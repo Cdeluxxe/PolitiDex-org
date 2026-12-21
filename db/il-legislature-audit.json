@@ -1,0 +1,1930 @@
+{
+  "state": "IL",
+  "stateName": "Illinois",
+  "legislature": "Illinois General Assembly",
+  "session": "104th General Assembly (2025-2026)",
+  "allTalliesVerified": true,
+  "unrecognizedNames": [],
+  "ambiguousNames": [],
+  "counts": {
+    "curatedBills": 36,
+    "countingRolls": 72,
+    "senateRolls": 36,
+    "houseRolls": 36,
+    "lopsidedRollsSkipped": 0,
+    "totalChamberVoteRows": 6372,
+    "matchedActiveVoteRows": 6234,
+    "activeSenateRoster": 59,
+    "matchedActiveSenators": 59,
+    "activeHouseRoster": 117,
+    "matchedActiveHouse": 115,
+    "activeProfiledLegislators": 176,
+    "matchedActiveProfiledLegislators": 174,
+    "postSessionAppointeesWithNoVotes": 2,
+    "nonRosterSenateVoters": 1,
+    "nonRosterHouseVoters": 4
+  },
+  "unmatchedActiveRoster": {
+    "senate": [],
+    "house": [
+      "heitman_il",
+      "doody_il"
+    ]
+  },
+  "postSessionAppointees": {
+    "note": "Active profiled Illinois House members appointed after every House roll call in this set. They cast none of these votes, so they have no State record votes here; no predecessor's votes are assigned to them.",
+    "members": [
+      {
+        "id": "doody_il",
+        "name": "Scott Doody",
+        "seat": "HD 118",
+        "note": "Sworn in June 25, 2026, after every House vote in this set; cast none of these votes. Predecessor Paul Jacobs (HD 118) cast them and they are matched to Jacobs's own profile.",
+        "votesInThisSet": 0
+      },
+      {
+        "id": "heitman_il",
+        "name": "Jessica Dixon Heitman",
+        "seat": "HD 97",
+        "note": "Took office July 20, 2026, after every House vote in this set; cast none of these votes. Predecessor Harry Benton cast them and is logged as a former-member voter.",
+        "votesInThisSet": 0
+      }
+    ]
+  },
+  "chamberChange": {
+    "note": "Paul Jacobs (jacobs_il) is profiled as Illinois State Senator, SD 59, after his June 17, 2026 appointment. He served as State Representative for HD 118 through all 36 House roll calls in this set, so his 36 House votes are matched to his profile. None of the 36 Senate roll calls list him (SD 59 was held by Dale Fowler).",
+    "id": "jacobs_il",
+    "houseVoteRows": 36
+  },
+  "nonRosterVoters": {
+    "note": "Voters on the selected official 104th General Assembly floor roll calls who are not active profiled Illinois legislators in cmp-data.js: one sitting member profiled only as a U.S. House candidate (HD 8 La Shawn K. Ford) and four former-member voters (Senate SD 59 Dale Fowler; House HD 97 Harry Benton, HD 42 Terra Costa Howard, HD 55 Martin Moylan). Their votes are not assigned to anyone.",
+    "senate": [
+      {
+        "name": "Dale Fowler (SD 59)",
+        "kind": "former-member voter (left the Senate; Paul Jacobs appointed to SD 59 on June 17, 2026)",
+        "votes": 36
+      }
+    ],
+    "house": [
+      {
+        "name": "Harry Benton (HD 97)",
+        "kind": "former-member voter (Jessica Dixon Heitman took office July 20, 2026)",
+        "votes": 36
+      },
+      {
+        "name": "La Shawn K. Ford (HD 8)",
+        "kind": "sitting member profiled only as U.S. House Candidate (IL-7)",
+        "votes": 36
+      },
+      {
+        "name": "Martin Moylan (HD 55)",
+        "kind": "former-member voter (succeeded by Justin Cochran)",
+        "votes": 16
+      },
+      {
+        "name": "Terra Costa Howard (HD 42)",
+        "kind": "former-member voter (succeeded by Margaret A. DeLaRosa)",
+        "votes": 14
+      }
+    ]
+  },
+  "rollSelectionNotes": [
+    "HB 1312 House: the October 30, 2025 concurrence on Senate Amendments 1, 2, and 5 (75-32, PDF date October 30, 2025) is used; the House 'SUSPEND RULE' motion and the April 7, 2025 passage of the original POW/MIA Recognition Day shell (106-0) are excluded. The enrolled act is the Illinois Bivens Act and Court Access, Safety, and Participation Act.",
+    "HB 3564 House: the April 8, 2026 concurrence (64-40) is used; the failed February 26, 2026 concurrences and the April 8, 2025 passage of the original bill are excluded. The enrolled act limits landlord fees, including move-in fees.",
+    "HB 2546 House: the PDF header reads 'CONSIDERATION POSTPONED / PASSED'; bill history confirms Third Reading passage on April 8, 2025 (74-40).",
+    "Where a chamber later concurred in the other chamber's amendments on a passing contested roll call, that later concurrence is the chamber's latest passing floor roll call and is used."
+  ],
+  "rollVerification": [
+    {
+      "bill": "SB 8",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-04-10",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 8 / THIRD READING / Apr 10, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB0008_04102025_041000T.pdf",
+      "officialTally": [
+        33,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        33,
+        19,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 7
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 8",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-28",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 8 / SAFE GUN STORAGE / SENATE BILLS / THIRD READING / PASSED / May 28, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB0008_05282025_019000T.pdf",
+      "officialTally": [
+        69,
+        40,
+        0
+      ],
+      "recomputedTally": [
+        69,
+        40,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 6,
+        "E": 2,
+        "A": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1373",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-04-08",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 1373 / PEACE OFFICER&FIREARMS-ETRACE / HOUSE BILLS / THIRD READING / Apr 08, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB1373_04082025_011000T.pdf",
+      "officialTally": [
+        75,
+        40,
+        0
+      ],
+      "recomputedTally": [
+        75,
+        40,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 1,
+        "E": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1373",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-31",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 1373 / THIRD READING / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB1373_05312025_003000T.pdf",
+      "officialTally": [
+        43,
+        11,
+        0
+      ],
+      "recomputedTally": [
+        43,
+        11,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 5
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3329",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-04-29",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 3329 / THIRD READING / Apr 29, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB3329_04292026_010000T.pdf",
+      "officialTally": [
+        42,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        42,
+        12,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 5
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3329",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-05-21",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 3329 / DOM VIOLENCE ORDER-VIOLATION / SENATE BILLS / THIRD READING / PASSED / May 21, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB3329_05212026_077000T.pdf",
+      "officialTally": [
+        78,
+        28,
+        0
+      ],
+      "recomputedTally": [
+        78,
+        28,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 3,
+        "E": 9
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3489",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-04-08",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 3489 / PHARMACISTS-CONTRACEPTIVES / HOUSE BILLS / THIRD READING / PASSED / Apr 08, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB3489_04082025_028000T.pdf",
+      "officialTally": [
+        77,
+        36,
+        0
+      ],
+      "recomputedTally": [
+        77,
+        36,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 2,
+        "E": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3489",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-22",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 3489 / THIRD READING / May 22, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB3489_05222025_023000T.pdf",
+      "officialTally": [
+        41,
+        16,
+        0
+      ],
+      "recomputedTally": [
+        41,
+        16,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3341",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-20",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 3341 / THIRD READING / May 20, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB3341_05202026_002000T.pdf",
+      "officialTally": [
+        37,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        37,
+        19,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3341",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-05-27",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 3341 / BIRTH CONTROL-MINORS CONSENT / SENATE BILLS / THIRD READING / PASSED / May 27, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB3341_05272026_010000T.pdf",
+      "officialTally": [
+        73,
+        38,
+        0
+      ],
+      "recomputedTally": [
+        73,
+        38,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 2,
+        "E": 5
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5295",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-05-31",
+      "motion": "Concurrence in Senate Amendments",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 5295 / REPRODUCTIVE HEALTH PRIVACY / CONCUR IN SENATE AMENDMENTS / CONCURRENCE / CONCURRED / May 31, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB5295sam001_05312026_042000C.pdf",
+      "officialTally": [
+        73,
+        39,
+        0
+      ],
+      "recomputedTally": [
+        73,
+        39,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5295",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-30",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 5295 / THIRD READING / May 30, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB5295_05302026_017000T.pdf",
+      "officialTally": [
+        38,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        38,
+        19,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4834",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-08",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4834 / CONTROLLED SUB-TESTOSTERONE / HOUSE BILL / THIRD READING / PASSED / Apr 08, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4834_04082026_041000T.pdf",
+      "officialTally": [
+        68,
+        37,
+        0
+      ],
+      "recomputedTally": [
+        68,
+        37,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 9
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4834",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-20",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4834 / THIRD READING / May 20, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4834_05202026_032000T.pdf",
+      "officialTally": [
+        39,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        39,
+        19,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1189",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-04-08",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 1189 / PREVAILING WAGE-FED PROJECT / HOUSE BILLS / THIRD READING / PASSED / Apr 08, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB1189_04082025_070000T.pdf",
+      "officialTally": [
+        82,
+        28,
+        1
+      ],
+      "recomputedTally": [
+        82,
+        28,
+        1
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 2,
+        "E": 5
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1189",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-21",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 1189 / THIRD READING / May 21, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB1189_05212025_011000T.pdf",
+      "officialTally": [
+        40,
+        18,
+        0
+      ],
+      "recomputedTally": [
+        40,
+        18,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1976",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-21",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 1976 / THIRD READING / May 21, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB1976_05212025_002000T.pdf",
+      "officialTally": [
+        38,
+        19,
+        1
+      ],
+      "recomputedTally": [
+        38,
+        19,
+        1
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1976",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-30",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 1976 / WORKERS RIGHTS AND SAFETY / SENATE BILLS / THIRD READING / PASSED / May 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB1976_05302025_034000T.pdf",
+      "officialTally": [
+        80,
+        32,
+        0
+      ],
+      "recomputedTally": [
+        80,
+        32,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2164",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-04-09",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 2164 / THIRD READING / Apr 09, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB2164_04092025_039000T.pdf",
+      "officialTally": [
+        37,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        37,
+        19,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2164",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-22",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 2164 / WAGE PAYMENT-COLLECTION / SENATE BILLS / THIRD READING / PASSED / May 22, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB2164_05222025_020000T.pdf",
+      "officialTally": [
+        75,
+        38,
+        0
+      ],
+      "recomputedTally": [
+        75,
+        38,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 2,
+        "E": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4725",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-16",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4725 / WORKER PROTECTION UNIT / HOUSE BILLS / THIRD READING / PASSED / Apr 16, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4725_04162026_047000T.pdf",
+      "officialTally": [
+        79,
+        23,
+        0
+      ],
+      "recomputedTally": [
+        79,
+        23,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 5,
+        "E": 11
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4725",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-20",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4725 / THIRD READING / May 20, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4725_05202026_028000T.pdf",
+      "officialTally": [
+        43,
+        14,
+        1
+      ],
+      "recomputedTally": [
+        43,
+        14,
+        1
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4844",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-16",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4844 / JUROR PAY-EMPLOYER / HOUSE BILLS / THIRD READING / PASSED / Apr 16, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4844_04162026_057000T.pdf",
+      "officialTally": [
+        69,
+        34,
+        0
+      ],
+      "recomputedTally": [
+        69,
+        34,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 11
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4844",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-20",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4844 / THIRD READING / May 20, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4844_05202026_034000T.pdf",
+      "officialTally": [
+        35,
+        20,
+        1
+      ],
+      "recomputedTally": [
+        35,
+        20,
+        1
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2339",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-10-30",
+      "motion": "Concurrence in House Amendment 2",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 2339 / CONCUR IN HOUSE AMENDMENT / CONCURRENCE / Oct 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB2339ham002_10302025_033000C.pdf",
+      "officialTally": [
+        37,
+        20,
+        0
+      ],
+      "recomputedTally": [
+        37,
+        20,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2339",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-31",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 2339 / PRIVACY IN THE WORKPLACE / SENATE BILLS / THIRD READING / PASSED / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB2339_05312025_018000T.pdf",
+      "officialTally": [
+        75,
+        42,
+        0
+      ],
+      "recomputedTally": [
+        75,
+        42,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1312",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-10-30",
+      "motion": "Concurrence in Senate Amendments 1, 2, and 5",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 1312 / POW MIA RECOGNITION DAY / CONCUR IN SENATE AMENDMENT NO. 1, 2, AND 5 / CONCURRED / Oct 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB1312sam001_10302025_015000C.pdf",
+      "officialTally": [
+        75,
+        32,
+        0
+      ],
+      "recomputedTally": [
+        75,
+        32,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 1,
+        "E": 10
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1312",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-10-30",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 1312 / THIRD READING / Oct 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB1312_10302025_026000T.pdf",
+      "officialTally": [
+        40,
+        18,
+        0
+      ],
+      "recomputedTally": [
+        40,
+        18,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5024",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-08",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 5024 / MUNI CD-DETENTION FACILITIES / HOUSE BILL / THIRD READING / PASSED / Apr 08, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB5024_04082026_053000T.pdf",
+      "officialTally": [
+        72,
+        35,
+        2
+      ],
+      "recomputedTally": [
+        72,
+        35,
+        2
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 9
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5024",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-31",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 5024 / THIRD READING / May 31, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB5024_05312026_057000T.pdf",
+      "officialTally": [
+        39,
+        17,
+        0
+      ],
+      "recomputedTally": [
+        39,
+        17,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3247",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-28",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 3247 / SCH CD-PROHIBT DENIAL FREE ED / HOUSE BILLS / THIRD READING / PASSED / May 28, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB3247_05282025_021000T.pdf",
+      "officialTally": [
+        70,
+        40,
+        1
+      ],
+      "recomputedTally": [
+        70,
+        40,
+        1
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 2,
+        "A": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3247",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-31",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 3247 / THIRD READING / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB3247_05312025_060000T.pdf",
+      "officialTally": [
+        32,
+        20,
+        0
+      ],
+      "recomputedTally": [
+        32,
+        20,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 7
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2516",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-31",
+      "motion": "Concurrence in Senate Amendment 1",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 2516 / PFAS PRODUCT BAN / CONCUR IN SENATE AMENDMENT NO. 1 / CONCURRED / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB2516sam001_05312025_048000C.pdf",
+      "officialTally": [
+        77,
+        39,
+        0
+      ],
+      "recomputedTally": [
+        77,
+        39,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 1,
+        "E": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2516",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-29",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 2516 / THIRD READING / May 29, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB2516_05292025_011000T.pdf",
+      "officialTally": [
+        45,
+        9,
+        0
+      ],
+      "recomputedTally": [
+        45,
+        9,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 5
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2419",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-30",
+      "motion": "Concurrence in Senate Amendment 1",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 2419 / EPA-LOCAL SITING REVIEW / CONCUR IN SENATE AMENDMENT NO.1 / CONCURRED / May 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB2419sam001_05302025_030000C.pdf",
+      "officialTally": [
+        77,
+        39,
+        0
+      ],
+      "recomputedTally": [
+        77,
+        39,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2419",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-22",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 2419 / THIRD READING / May 22, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB2419_05222025_048000T.pdf",
+      "officialTally": [
+        37,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        37,
+        19,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3772",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-04-29",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 3772 / THIRD READING / Apr 29, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB3772_04292026_014000T.pdf",
+      "officialTally": [
+        43,
+        11,
+        0
+      ],
+      "recomputedTally": [
+        43,
+        11,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 5
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3772",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-05-30",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 3772 / EPA-ENVIRONMENTAL JUSTICE / SENATE BILLS / THIRD READING / PASSED / May 30, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB3772_05302026_012000T.pdf",
+      "officialTally": [
+        73,
+        39,
+        0
+      ],
+      "recomputedTally": [
+        73,
+        39,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5070",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-09",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 5070 / EPA-FEDERAL BACKSTOP / HOUSE BILL / THIRD READING / PASSED / Apr 09, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB5070_04092026_069000T.pdf",
+      "officialTally": [
+        69,
+        28,
+        0
+      ],
+      "recomputedTally": [
+        69,
+        28,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 1,
+        "E": 19,
+        "A": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5070",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-14",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 5070 / THIRD READING / May 14, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB5070_05142026_018000T.pdf",
+      "officialTally": [
+        45,
+        11,
+        0
+      ],
+      "recomputedTally": [
+        45,
+        11,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4418",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-09",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4418 / EPA-STORMWATER-PLASTIC PELLET / HOUSE BILL / THIRD READING / PASSED / Apr 09, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4418_04092026_042000T.pdf",
+      "officialTally": [
+        69,
+        33,
+        0
+      ],
+      "recomputedTally": [
+        69,
+        33,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 15,
+        "A": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4418",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-28",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4418 / THIRD READING / May 28, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4418_05282026_025000T.pdf",
+      "officialTally": [
+        44,
+        13,
+        0
+      ],
+      "recomputedTally": [
+        44,
+        13,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3272",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-04-14",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 3272 / THIRD READING / Apr 14, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB3272_04142026_005000T.pdf",
+      "officialTally": [
+        41,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        41,
+        12,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 6
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3272",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-05-21",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 3272 / RENEWABLE ENERGY ACCESS PLANS / SENATE BILLS / THIRD READING / PASSED / May 21, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB3272_05212026_075000T.pdf",
+      "officialTally": [
+        70,
+        35,
+        0
+      ],
+      "recomputedTally": [
+        70,
+        35,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 9
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3564",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-08",
+      "motion": "Concurrence in Senate Amendments 3, 7, and 8",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 3564 / HUMAN RIGHTS ACT-REAL ESTATE / CONCUR IN SENATE AMENDMENTS / CONCURRENCE / CONCURRED / Apr 08, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB3564sam003_04082026_054000C.pdf",
+      "officialTally": [
+        64,
+        40,
+        0
+      ],
+      "recomputedTally": [
+        64,
+        40,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 5,
+        "E": 9
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3564",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-10-30",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 3564 / THIRD READING / Oct 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB3564_10302025_025000T.pdf",
+      "officialTally": [
+        39,
+        16,
+        1
+      ],
+      "recomputedTally": [
+        39,
+        16,
+        1
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5234",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-09",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 5234 / LANDLORD-TENANT FEES / HOUSE BILL / THIRD READING / PASSED / Apr 09, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB5234_04092026_071000T.pdf",
+      "officialTally": [
+        67,
+        31,
+        0
+      ],
+      "recomputedTally": [
+        67,
+        31,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 19,
+        "A": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 5234",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-30",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 5234 / THIRD READING / May 30, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB5234_05302026_013000T.pdf",
+      "officialTally": [
+        41,
+        15,
+        1
+      ],
+      "recomputedTally": [
+        41,
+        15,
+        1
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4571",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-14",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4571 / CTY CD-AFFORDABLE HOUSING / HOUSE BILLS / THIRD READING / PASSED / Apr 14, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4571_04142026_009000T.pdf",
+      "officialTally": [
+        76,
+        33,
+        0
+      ],
+      "recomputedTally": [
+        76,
+        33,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 2,
+        "E": 7
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4571",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-31",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4571 / THIRD READING / May 31, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4571_05312026_002000T.pdf",
+      "officialTally": [
+        44,
+        14,
+        0
+      ],
+      "recomputedTally": [
+        44,
+        14,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4339",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-08",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4339 / SCH CD-HIGH SCH-REGISTER VOTER / HOUSE BILL / THIRD READING / PASSED / Apr 08, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4339_04082026_015000T.pdf",
+      "officialTally": [
+        77,
+        24,
+        0
+      ],
+      "recomputedTally": [
+        77,
+        24,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 9,
+        "E": 8
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4339",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-29",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4339 / THIRD READING / May 29, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4339_05292026_001000T.pdf",
+      "officialTally": [
+        41,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        41,
+        12,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 6
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1797",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-31",
+      "motion": "Concurrence in House Amendment 1",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 1797 / CONCUR IN HOUSE AMENDMENT / CONCURRENCE / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB1797ham001_05312025_072000C.pdf",
+      "officialTally": [
+        41,
+        15,
+        0
+      ],
+      "recomputedTally": [
+        41,
+        15,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1797",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-30",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 1797 / DIGITAL ASSETS & CONS PROT ACT / SENATE BILLS / THIRD READING / PASSED / May 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB1797_05302025_013000T.pdf",
+      "officialTally": [
+        76,
+        38,
+        1
+      ],
+      "recomputedTally": [
+        76,
+        38,
+        1
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 3
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2319",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-31",
+      "motion": "Concurrence in House Amendment 1",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 2319 / CONCUR IN HOUSE AMENDMENT / CONCURRENCE / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB2319ham001_05312025_073000C.pdf",
+      "officialTally": [
+        39,
+        18,
+        0
+      ],
+      "recomputedTally": [
+        39,
+        18,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2319",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-31",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 2319 / VIRTUAL CURRENCY CONSUM PROT / SENATE BILLS / THIRD READING / PASSED / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB2319_05312025_016000T.pdf",
+      "officialTally": [
+        81,
+        36,
+        0
+      ],
+      "recomputedTally": [
+        81,
+        36,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4420",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-16",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4420 / COLLEGE PRESS ACT-PUBLIC MEDIA / HOUSE BILLS / THIRD READING / PASSED / Apr 16, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4420_04162026_009000T.pdf",
+      "officialTally": [
+        75,
+        36,
+        0
+      ],
+      "recomputedTally": [
+        75,
+        36,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 1,
+        "E": 6
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4420",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-20",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4420 / THIRD READING / May 20, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4420_05202026_019000T.pdf",
+      "officialTally": [
+        39,
+        19,
+        0
+      ],
+      "recomputedTally": [
+        39,
+        19,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1181",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-31",
+      "motion": "Concurrence in House Amendment 1",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 1181 / CONCUR IN HOUSE AMENDMENT / CONCURRENCE / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB1181ham001_05312025_018000C.pdf",
+      "officialTally": [
+        47,
+        10,
+        0
+      ],
+      "recomputedTally": [
+        47,
+        10,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1181",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-05-22",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 1181 / PUBLIC EXPRESSION PROTECTION / SENATE BILLS / THIRD READING / PASSED / May 22, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB1181_05222025_053000T.pdf",
+      "officialTally": [
+        75,
+        38,
+        0
+      ],
+      "recomputedTally": [
+        75,
+        38,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "E": 4,
+        "A": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1085",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-10-30",
+      "motion": "Concurrence in Senate Amendments 1 and 3",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 1085 / INS CD-MENTAL HEALTH PARITY / CONCUR IN SENATE AMENDMENT NO. 1 AND 3 / CONCURRED / Oct 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB1085sam001_10302025_012000C.pdf",
+      "officialTally": [
+        86,
+        19,
+        1
+      ],
+      "recomputedTally": [
+        86,
+        19,
+        1
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 3,
+        "E": 9
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1085",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-10-30",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 1085 / THIRD READING / Oct 30, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB1085_10302025_022000T.pdf",
+      "officialTally": [
+        48,
+        10,
+        0
+      ],
+      "recomputedTally": [
+        48,
+        10,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4461",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-16",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4461 / HOSPITAL COLLECTION LIENS / HOUSE BILLS / THIRD READING / PASSED / Apr 16, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4461_04162026_003000T.pdf",
+      "officialTally": [
+        74,
+        37,
+        0
+      ],
+      "recomputedTally": [
+        74,
+        37,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 1,
+        "E": 6
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4461",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-19",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4461 / THIRD READING / May 19, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4461_05192026_013000T.pdf",
+      "officialTally": [
+        46,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        46,
+        12,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 1
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4456",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-04-15",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 4456 / LOW-INCOME UTILITY RATES / HOUSE BILLS / THIRD READING / PASSED / Apr 15, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB4456_04152026_008000T.pdf",
+      "officialTally": [
+        74,
+        37,
+        0
+      ],
+      "recomputedTally": [
+        74,
+        37,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 1,
+        "E": 6
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 4456",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-05-19",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 4456 / THIRD READING / May 19, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB4456_05192026_012000T.pdf",
+      "officialTally": [
+        42,
+        17,
+        0
+      ],
+      "recomputedTally": [
+        42,
+        17,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {},
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2546",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2025-04-08",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 2546 / CD CORR-PAROLE REVIEW / CONSIDERATION POSTPONED / PASSED / Apr 08, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB2546_04082025_004000.pdf",
+      "officialTally": [
+        74,
+        40,
+        0
+      ],
+      "recomputedTally": [
+        74,
+        40,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 2,
+        "E": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2546",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-22",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 2546 / THIRD READING / May 22, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB2546_05222025_050000T.pdf",
+      "officialTally": [
+        33,
+        21,
+        0
+      ],
+      "recomputedTally": [
+        33,
+        21,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 5
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3333",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2026-04-15",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / Senate Bill No. 3333 / THIRD READING / Apr 15, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400SB3333_04152026_020000T.pdf",
+      "officialTally": [
+        35,
+        18,
+        0
+      ],
+      "recomputedTally": [
+        35,
+        18,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 6
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3333",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-05-29",
+      "motion": "Third Reading",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / SENATE BILL 3333 / CD CORR-SENTENCE CREDIT / SENATE BILLS / THIRD READING / PASSED / May 29, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400SB3333_05292026_006000T.pdf",
+      "officialTally": [
+        70,
+        37,
+        0
+      ],
+      "recomputedTally": [
+        70,
+        37,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 5,
+        "E": 6
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3772",
+      "session": "104th",
+      "chamber": "H",
+      "date": "2026-05-30",
+      "motion": "Concurrence in Senate Amendments 2 and 4",
+      "pdfHeader": "ONE HUNDRED FOURTH / GENERAL ASSEMBLY / HOUSE ROLL CALL / HOUSE BILL 3772 / SCH CD-SUSPENSION/EXPULSION / CONCUR IN SENATE AMENDMENTS / CONCURRENCE / CONCURRED / May 30, 2026",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/house/10400HB3772sam002_05302026_011000C.pdf",
+      "officialTally": [
+        72,
+        40,
+        0
+      ],
+      "recomputedTally": [
+        72,
+        40,
+        0
+      ],
+      "memberRows": 118,
+      "otherCodes": {
+        "NV": 4,
+        "E": 2
+      },
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 3772",
+      "session": "104th",
+      "chamber": "S",
+      "date": "2025-05-31",
+      "motion": "Third Reading",
+      "pdfHeader": "104th General Assembly / Senate Vote / ________________________________________________________________ / House Bill No. 3772 / THIRD READING / May 31, 2025",
+      "votesUrl": "https://ilga.gov/Documents/legislation/votehistory/104/senate/10400HB3772_05312025_058000T.pdf",
+      "officialTally": [
+        30,
+        21,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        21,
+        0
+      ],
+      "memberRows": 59,
+      "otherCodes": {
+        "NV": 8
+      },
+      "lopsided": false,
+      "verified": true
+    }
+  ]
+}

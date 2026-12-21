@@ -134,6 +134,7 @@ import { gaAttachStateRecord } from "../lib/ga-legislature-votes.js";
 import { waAttachStateRecord } from "../lib/wa-legislature-votes.js";
 import { flAttachStateRecord } from "../lib/fl-legislature-votes.js";
 import { caAttachStateRecord } from "../lib/ca-legislature-votes.js";
+import { ilAttachStateRecord } from "../lib/il-legislature-votes.js";
 import { measureAxis } from "../lib/vr-axis.js";
 // Offline-pack build/cache lives in the shared lib (shared with the ingest path).
 import {
@@ -849,6 +850,9 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
     waAttachStateRecord(
     // A Florida legislator with counting votes in db/fl-legislature-votes.json also gets
     // the separate State record (netlify/lib/fl-legislature-votes.ts); otherwise unchanged.
+    // An Illinois legislator with counting votes in db/il-legislature-votes.json also gets
+    // the separate State record (netlify/lib/il-legislature-votes.ts); otherwise unchanged.
+    ilAttachStateRecord(
     // A California legislator with counting votes in db/ca-legislature-votes.json also gets
     // the separate State record (netlify/lib/ca-legislature-votes.ts); otherwise unchanged.
     caAttachStateRecord(
@@ -931,7 +935,7 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
     politicianId, params),
     politicianId, params),
     politicianId, params),
-    politicianId, params)))));
+    politicianId, params))))));
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: { "content-type": "application/json", ...publicCdnHeaders({ status: 200, body, cacheControl: "public, max-age=120, stale-while-revalidate=600", varyQuery: true }) },
