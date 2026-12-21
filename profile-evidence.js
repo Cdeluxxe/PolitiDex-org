@@ -483,6 +483,10 @@
       mark_johnson:     'mark_johnson_mn',
       mike_lee:         'lee',
       mike_smith:       'mike_smith_sheriff',
+      // Kansas full-roster pass (Dec 21, 2026): Kansas Senate stance keys from
+      // state-senate-stances-w9.js whose sitting senators are now profiled as _ks shells.
+      chase_blasi:      'chase_blasi_ks',
+      dinah_sykes:      'dinah_sykes_ks',
     };
 
     // Resolve any id to one a profile can actually open, in a single step.
