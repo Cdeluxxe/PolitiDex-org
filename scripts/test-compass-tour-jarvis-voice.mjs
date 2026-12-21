@@ -48,10 +48,10 @@ check("Pause/Resume helpers exist and are exported", /function toggleCompassPaus
   vm.createContext(win);
   vm.runInContext(js, win);
   const f = win.PDXCompassOverlay.formatForSpeech;
-  check("pronunciation: 'Welcome to PolitiDex.' stays single-word 'Welcome to PolitiDex.'", f("Welcome to PolitiDex.") === "Welcome to PolitiDex.", f("Welcome to PolitiDex."));
-  check("pronunciation: handoff line keeps single-word PolitiDex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.");
-  check("pronunciation: old 'Polla tuh dex' and 'Politi dex' respellings are gone", !/Polla tuh|Politi dex/.test(f("PolitiDex and Politidex and Politi Dex")));
-  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on PolitiDex");
+  check("pronunciation: 'Welcome to PolitiDex.' is spoken as short-i 'Welcome to Politidex.'", f("Welcome to PolitiDex.") === "Welcome to Politidex.", f("Welcome to PolitiDex."));
+  check("pronunciation: handoff line is spoken with short-i Politidex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for Politidex — now you can unmute your mic anytime to talk with me whenever you're ready.");
+  check("pronunciation: no spaced or hyphenated respellings ('Polla tuh dex', 'Politi dex')", !/Polla tuh|Politi dex|[-]/.test(f("PolitiDex and Politidex and Politi Dex")) && f("PolitiDex and Politidex and Politi Dex") === "Politidex and Politidex and Politidex", f("PolitiDex and Politidex and Politi Dex"));
+  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on Politidex");
   const male = win.PDXCompassOverlay.pickVoice;
   win.speechSynthesis = { getVoices: () => [{ name: "Google UK English Female", lang: "en-GB" }, { name: "Microsoft Andrew Online (Natural) - English (United States)", lang: "en-US" }] };
   check("voice fallback: Andrew (Jarvis-style US male) beats Google UK English Female", /Andrew/.test((male("british_concierge") || {}).name || ""));
