@@ -1,0 +1,2545 @@
+{
+ "state": "KY",
+ "stateName": "Kentucky",
+ "legislature": "Kentucky General Assembly",
+ "session": "2025 Regular Session and 2026 Regular Session",
+ "allTalliesVerified": true,
+ "unrecognizedNames": [],
+ "ambiguousNames": [],
+ "counts": {
+  "curatedBills": 20,
+  "enactedByGovernorSignature": 1,
+  "enactedByVetoOverride": 14,
+  "enactedWithoutGovernorSignature": 5,
+  "selectedRolls": 40,
+  "countingRolls": 40,
+  "senateRolls": 20,
+  "houseRolls": 20,
+  "lopsidedRollsSkipped": 0,
+  "totalChamberVoteRows": 2760,
+  "memberRowsStored": 2760,
+  "matchedActiveVoteRows": 60,
+  "activeSenateRoster": 3,
+  "matchedActiveSenators": 3,
+  "activeHouseRoster": 0,
+  "matchedActiveHouse": 0,
+  "activeProfiledLegislators": 3,
+  "matchedActiveProfiledLegislators": 3,
+  "nonRosterSenateVoters": 36,
+  "nonRosterHouseVoters": 100
+ },
+ "unmatchedActiveRoster": {
+  "senate": [],
+  "house": []
+ },
+ "profiledLegislators": {
+  "robert_stivers": {
+   "name": "Robert Stivers",
+   "office": "State Senate President",
+   "matchedRollCallName": "Stivers",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "max_wise": {
+   "name": "Max Wise",
+   "office": "SD 16",
+   "matchedRollCallName": "Wise",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "gerald_neal": {
+   "name": "Gerald Neal",
+   "office": "SD 33",
+   "matchedRollCallName": "Neal",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  }
+ },
+ "actVerification": {
+  "acts": [
+   {
+    "bill": "HB 4",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 120",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0120.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 27, 2025.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2025-03-20",
+    "overrideDatesInHistory": [
+     "2025-03-27",
+     "2025-03-27"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/25rs/hb4/veto.pdf",
+    "lastAction": "03/28/25: delivered to Secretary of State (Acts Ch. 120)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/hb4.html"
+   },
+   {
+    "bill": "HB 2",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 100",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0100.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 27, 2025.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2025-03-25",
+    "overrideDatesInHistory": [
+     "2025-03-27",
+     "2025-03-27"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/25rs/hb2/veto.pdf",
+    "lastAction": "03/27/25: delivered to Secretary of State (Acts Ch. 100)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/hb2.html"
+   },
+   {
+    "bill": "HB 684",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 125",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0125.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 27, 2025.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2025-03-25",
+    "overrideDatesInHistory": [
+     "2025-03-27",
+     "2025-03-27"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/25rs/hb684/veto.pdf",
+    "lastAction": "03/28/25: delivered to Secretary of State (Acts Ch. 125)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/hb684.html"
+   },
+   {
+    "bill": "HB 398",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 105",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0105.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 27, 2025.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2025-03-24",
+    "overrideDatesInHistory": [
+     "2025-03-27",
+     "2025-03-27"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/25rs/hb398/veto.pdf",
+    "lastAction": "03/27/25: delivered to Secretary of State (Acts Ch. 105)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/hb398.html"
+   },
+   {
+    "bill": "HB 137",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 79",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0079.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Became law without Governor's signature March 25, 2025.",
+    "enactment": "Became law without Governor's signature",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "governorVetoMessageUrl": null,
+    "lastAction": "03/25/25: became law without Governor's Signature (Acts Ch. 79)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/hb137.html"
+   },
+   {
+    "bill": "SB 84",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 112",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0112.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 27, 2025.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2025-03-24",
+    "overrideDatesInHistory": [
+     "2025-03-27",
+     "2025-03-27"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/25rs/sb84/veto.pdf",
+    "lastAction": "03/27/25: delivered to Secretary of State (Acts Ch. 112)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/sb84.html"
+   },
+   {
+    "bill": "SB 2",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 99",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0099.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Became law without Governor's signature March 27, 2025.",
+    "enactment": "Became law without Governor's signature",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "governorVetoMessageUrl": null,
+    "lastAction": "03/27/25: became law without Governor's Signature (Acts Ch. 99)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/sb2.html"
+   },
+   {
+    "bill": "HB 520",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 97",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0097.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Became law without Governor's signature March 27, 2025.",
+    "enactment": "Became law without Governor's signature",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "governorVetoMessageUrl": null,
+    "lastAction": "03/27/25: became law without Governor's Signature (Acts Ch. 97)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/hb520.html"
+   },
+   {
+    "bill": "HB 45",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 57",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0057.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Signed by Governor March 24, 2025.",
+    "enactment": "Signed by Governor",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "governorVetoMessageUrl": null,
+    "lastAction": "03/24/25: signed by Governor (Acts Ch. 57)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/hb45.html"
+   },
+   {
+    "bill": "SB 183",
+    "session": "2025",
+    "actsChapter": "2025 Acts Chapter 115",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/25RS/documents/0115.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 27, 2025.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2025-03-26",
+    "overrideDatesInHistory": [
+     "2025-03-27",
+     "2025-03-27"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/25rs/sb183/veto.pdf",
+    "lastAction": "03/27/25: delivered to Secretary of State (Acts Ch. 115)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/25rs/sb183.html"
+   },
+   {
+    "bill": "HB 1",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 4",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0004.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 17, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-03-13",
+    "overrideDatesInHistory": [
+     "2026-03-16",
+     "2026-03-17"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/hb1/veto.pdf",
+    "lastAction": "03/17/26: delivered to Secretary of State (Acts Ch. 4)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/hb1.html"
+   },
+   {
+    "bill": "HB 139",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 175",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0175.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden April 14, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-04-10",
+    "overrideDatesInHistory": [
+     "2026-04-14",
+     "2026-04-14"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/hb139/veto.pdf",
+    "lastAction": "04/14/26: delivered to Secretary of State (Acts Ch. 175)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/hb139.html"
+   },
+   {
+    "bill": "HB 78",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 177",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0177.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden April 14, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-04-03",
+    "overrideDatesInHistory": [
+     "2026-04-14",
+     "2026-04-14"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/hb78/veto.pdf",
+    "lastAction": "04/14/26: delivered to Secretary of State (Acts Ch. 177)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/hb78.html"
+   },
+   {
+    "bill": "HB 312",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 173",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0173.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden April 14, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-04-03",
+    "overrideDatesInHistory": [
+     "2026-04-14",
+     "2026-04-14"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/hb312/veto.pdf",
+    "lastAction": "04/14/26: delivered to Secretary of State (Acts Ch. 173)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/hb312.html"
+   },
+   {
+    "bill": "SB 199",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 11",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0011.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden April 1, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-03-31",
+    "overrideDatesInHistory": [
+     "2026-03-31",
+     "2026-04-01"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/sb199/veto.pdf",
+    "lastAction": "04/01/26: delivered to Secretary of State (Acts Ch. 11)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/sb199.html"
+   },
+   {
+    "bill": "SB 183",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 10",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0010.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden March 31, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-03-27",
+    "overrideDatesInHistory": [
+     "2026-03-31",
+     "2026-03-31"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/sb183/veto.pdf",
+    "lastAction": "03/31/26: delivered to Secretary of State (Acts Ch. 10)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/sb183.html"
+   },
+   {
+    "bill": "SB 100",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 157",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0157.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden April 14, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-04-13",
+    "overrideDatesInHistory": [
+     "2026-04-14",
+     "2026-04-14"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/sb100/veto.pdf",
+    "lastAction": "04/14/26: delivered to Secretary of State (Acts Ch. 157)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/sb100.html"
+   },
+   {
+    "bill": "HB 398",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 95",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0095.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Became law without Governor's signature April 12, 2026.",
+    "enactment": "Became law without Governor's signature",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "governorVetoMessageUrl": null,
+    "lastAction": "04/12/26: became law without Governor's Signature (Acts Ch. 95)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/hb398.html"
+   },
+   {
+    "bill": "SB 1",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 153",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0153.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Veto Overridden April 14, 2026.",
+    "enactment": "Governor's veto overridden",
+    "vetoedByGovernor": "2026-04-13",
+    "overrideDatesInHistory": [
+     "2026-04-14",
+     "2026-04-14"
+    ],
+    "governorVetoMessageUrl": "https://apps.legislature.ky.gov/record/26rs/sb1/veto.pdf",
+    "lastAction": "04/14/26: delivered to Secretary of State (Acts Ch. 153)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/sb1.html"
+   },
+   {
+    "bill": "SB 8",
+    "session": "2026",
+    "actsChapter": "2026 Acts Chapter 185",
+    "actsChapterUrl": "https://apps.legislature.ky.gov/law/acts/26RS/documents/0185.pdf",
+    "actsHeaderChecked": true,
+    "actsEnactmentNote": "Became law without Governor's signature April 15, 2026.",
+    "enactment": "Became law without Governor's signature",
+    "vetoedByGovernor": null,
+    "overrideDatesInHistory": [],
+    "governorVetoMessageUrl": null,
+    "lastAction": "04/15/26: became law without Governor's Signature (Acts Ch. 185)",
+    "billRecordUrl": "https://apps.legislature.ky.gov/record/26rs/sb8.html"
+   }
+  ]
+ },
+ "fullChamberRows": {
+  "note": "Every member row printed on each selected official vote history PDF page is stored in the roll's 'members' map in db/ky-legislature-votes.json ('S:' or 'H:' plus the printed roll-call name -> Y/N/A). Kentucky roll calls print surnames; printed variants of the same House member across sessions (2025 'Lewis' and 2026 'Lewis C'; 'Frazier Gordon' and 'Gordon') are normalized to one key, and the printed names are kept in the top-level 'memberNames' map. Only active profiled Kentucky legislators are copied into 'v'. When more Kentucky legislators are profiled, their rows can be matched from 'members' without re-downloading."
+ },
+ "candidateProfilesOnRollCalls": [],
+ "nonRosterVoters": {
+  "note": "Voters on the selected counting floor roll calls who are not active profiled Kentucky legislators in cmp-data.js. Only Senate President Robert Stivers, Sen. Max Wise and Sen. Gerald Neal are profiled as Kentucky state legislators, so every other voter is logged here.",
+  "senate": [
+   {
+    "name": "Berg",
+    "memberKey": "S:Berg",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boswell",
+    "memberKey": "S:Boswell",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carpenter",
+    "memberKey": "S:Carpenter",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carroll",
+    "memberKey": "S:Carroll",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "ChambersArmstrong",
+    "memberKey": "S:ChambersArmstrong",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Clemons",
+    "memberKey": "S:Clemons",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Deneen",
+    "memberKey": "S:Deneen",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Douglas",
+    "memberKey": "S:Douglas",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Elkins",
+    "memberKey": "S:Elkins",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Funke Frommeyer",
+    "memberKey": "S:Funke Frommeyer",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Girdler",
+    "memberKey": "S:Girdler",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Givens",
+    "memberKey": "S:Givens",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Herron",
+    "memberKey": "S:Herron",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Higdon",
+    "memberKey": "S:Higdon",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Howell",
+    "memberKey": "S:Howell",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Madon",
+    "memberKey": "S:Madon",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mays Bledsoe",
+    "memberKey": "S:Mays Bledsoe",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McDaniel",
+    "memberKey": "S:McDaniel",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Meredith",
+    "memberKey": "S:Meredith",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mills",
+    "memberKey": "S:Mills",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nemes",
+    "memberKey": "S:Nemes",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nunn",
+    "memberKey": "S:Nunn",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Raque Adams",
+    "memberKey": "S:Raque Adams",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rawlings",
+    "memberKey": "S:Rawlings",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Reed",
+    "memberKey": "S:Reed",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Richardson",
+    "memberKey": "S:Richardson",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Smith",
+    "memberKey": "S:Smith",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Storm",
+    "memberKey": "S:Storm",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Thomas",
+    "memberKey": "S:Thomas",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Tichenor",
+    "memberKey": "S:Tichenor",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Webb",
+    "memberKey": "S:Webb",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "West",
+    "memberKey": "S:West",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wheeler",
+    "memberKey": "S:Wheeler",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Williams",
+    "memberKey": "S:Williams",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wilson",
+    "memberKey": "S:Wilson",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Yates",
+    "memberKey": "S:Yates",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 10
+   }
+  ],
+  "house": [
+   {
+    "name": "Aull",
+    "memberKey": "H:Aull",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Baker",
+    "memberKey": "H:Baker",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Banta",
+    "memberKey": "H:Banta",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bauman",
+    "memberKey": "H:Bauman",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bivens",
+    "memberKey": "H:Bivens",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Blanton",
+    "memberKey": "H:Blanton",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bojanowski",
+    "memberKey": "H:Bojanowski",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bowling",
+    "memberKey": "H:Bowling",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Branscum",
+    "memberKey": "H:Branscum",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bratcher S.",
+    "memberKey": "H:Bratcher S.",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bray",
+    "memberKey": "H:Bray",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bridges",
+    "memberKey": "H:Bridges",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Brown",
+    "memberKey": "H:Brown",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Burke",
+    "memberKey": "H:Burke",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Callaway",
+    "memberKey": "H:Callaway",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Calloway",
+    "memberKey": "H:Calloway",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Camuel",
+    "memberKey": "H:Camuel",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Chester-Burton",
+    "memberKey": "H:Chester-Burton",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Clines",
+    "memberKey": "H:Clines",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Decker",
+    "memberKey": "H:Decker",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Dietz",
+    "memberKey": "H:Dietz",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Doan",
+    "memberKey": "H:Doan",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Donworth",
+    "memberKey": "H:Donworth",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Dossett",
+    "memberKey": "H:Dossett",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Dotson",
+    "memberKey": "H:Dotson",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Duvall",
+    "memberKey": "H:Duvall",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Elliott",
+    "memberKey": "H:Elliott",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fister",
+    "memberKey": "H:Fister",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Flannery",
+    "memberKey": "H:Flannery",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fleming",
+    "memberKey": "H:Fleming",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Freeland",
+    "memberKey": "H:Freeland",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fugate",
+    "memberKey": "H:Fugate",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gentry",
+    "memberKey": "H:Gentry",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gooch",
+    "memberKey": "H:Gooch",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gordon",
+    "memberKey": "H:Gordon",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Griffee",
+    "memberKey": "H:Griffee",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Grossberg",
+    "memberKey": "H:Grossberg",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Grossl",
+    "memberKey": "H:Grossl",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hale",
+    "memberKey": "H:Hale",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hampton",
+    "memberKey": "H:Hampton",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hancock",
+    "memberKey": "H:Hancock",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hart",
+    "memberKey": "H:Hart",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Heavrin",
+    "memberKey": "H:Heavrin",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hodgson",
+    "memberKey": "H:Hodgson",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Holloway",
+    "memberKey": "H:Holloway",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Huff T",
+    "memberKey": "H:Huff T",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Imes",
+    "memberKey": "H:Imes",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jackson",
+    "memberKey": "H:Jackson",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Johnson",
+    "memberKey": "H:Johnson",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "King",
+    "memberKey": "H:King",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Koch",
+    "memberKey": "H:Koch",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kulkarni",
+    "memberKey": "H:Kulkarni",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lawrence",
+    "memberKey": "H:Lawrence",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lehman",
+    "memberKey": "H:Lehman",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lewis",
+    "memberKey": "H:Lewis C",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lewis D",
+    "memberKey": "H:Lewis D",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lewis S",
+    "memberKey": "H:Lewis S",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lockett",
+    "memberKey": "H:Lockett",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Maddox",
+    "memberKey": "H:Maddox",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Marzian",
+    "memberKey": "H:Marzian",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Massaroni",
+    "memberKey": "H:Massaroni",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McCool",
+    "memberKey": "H:McCool",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McPherson",
+    "memberKey": "H:McPherson",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Meade",
+    "memberKey": "H:Meade",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Meredith",
+    "memberKey": "H:Meredith",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Miles",
+    "memberKey": "H:Miles",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Moore",
+    "memberKey": "H:Moore",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Moser",
+    "memberKey": "H:Moser",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Neighbors",
+    "memberKey": "H:Neighbors",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Nemes",
+    "memberKey": "H:Nemes",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Osborne",
+    "memberKey": "H:Osborne",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Payne",
+    "memberKey": "H:Payne",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Petrie",
+    "memberKey": "H:Petrie",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pollock",
+    "memberKey": "H:Pollock",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Proctor",
+    "memberKey": "H:Proctor",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rabourn",
+    "memberKey": "H:Rabourn",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Raymer",
+    "memberKey": "H:Raymer",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Riley",
+    "memberKey": "H:Riley",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Roarx",
+    "memberKey": "H:Roarx",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Roberts",
+    "memberKey": "H:Roberts",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rudy",
+    "memberKey": "H:Rudy",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sharp",
+    "memberKey": "H:Sharp",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Smith",
+    "memberKey": "H:Smith",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Stalker",
+    "memberKey": "H:Stalker",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Stevenson P",
+    "memberKey": "H:Stevenson P",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Tackett Laferty",
+    "memberKey": "H:Tackett Laferty",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Tate",
+    "memberKey": "H:Tate",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Thomas",
+    "memberKey": "H:Thomas",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Thompson",
+    "memberKey": "H:Thompson",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Tipton",
+    "memberKey": "H:Tipton",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Truett",
+    "memberKey": "H:Truett",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Upchurch",
+    "memberKey": "H:Upchurch",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Watkins",
+    "memberKey": "H:Watkins",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wesley",
+    "memberKey": "H:Wesley",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Whitaker",
+    "memberKey": "H:Whitaker",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "White",
+    "memberKey": "H:White",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Williams",
+    "memberKey": "H:Williams",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Willner",
+    "memberKey": "H:Willner",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wilson",
+    "memberKey": "H:Wilson",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Witten",
+    "memberKey": "H:Witten",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   }
+  ]
+ },
+ "rollSelectionNotes": [
+  "For bills the Governor vetoed and the General Assembly enacted by override, each chamber's successful veto override roll call is the final binding enactment vote and is selected. In 2026 the House override roll calls are labeled 'Veto Override'; in 2025 the House override roll calls are labeled 'Final Passage' and are identified by the 'veto overridden' date in the bill history. Senate override roll calls are labeled 'Override Veto Final Passage'.",
+  "For bills signed by the Governor or enacted without the Governor's signature, each chamber's last passage vote on the enacted text is selected (House 'Pass' or 'Final Passage'; Senate 'PASS', 'FINAL PASSAGE' or 'FINAL PASS').",
+  "Kentucky override votes need a majority of the members elected to each chamber (20 senators, 51 representatives); every selected override roll call meets that threshold.",
+  "All selected roll calls are contested (losing side at least 10% of yea + nay), so none is skipped as lopsided."
+ ],
+ "rollVerification": [
+  {
+   "bill": "HB 4",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #3664 (Veto override)",
+   "printedMotion": "Override Veto Final Passage HB 4",
+   "rollCall": "RSN 3664",
+   "voteHistoryPage": 9,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 120",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb4/vote_history.pdf",
+   "officialTally": [
+    32,
+    6,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    32,
+    6,
+    0
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 4",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-27",
+   "motion": "House roll call #330 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 330",
+   "voteHistoryPage": 8,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 120",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb4/vote_history.pdf",
+   "officialTally": [
+    79,
+    19,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 79,
+    "NAYS": 19,
+    "ABSTAINED": 0,
+    "NOT VOTING": 2
+   },
+   "recomputedTally": [
+    79,
+    19,
+    2
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #3599 (Veto override)",
+   "printedMotion": "Override Veto Final Passage HB 2",
+   "rollCall": "RSN 3599",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 100",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb2/vote_history.pdf",
+   "officialTally": [
+    31,
+    6,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    31,
+    6,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-27",
+   "motion": "House roll call #315 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 315",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 100",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb2/vote_history.pdf",
+   "officialTally": [
+    80,
+    19,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 80,
+    "NAYS": 19,
+    "ABSTAINED": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    80,
+    19,
+    1
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 684",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #3663 (Veto override)",
+   "printedMotion": "Override Veto Final Passage HB 684",
+   "rollCall": "RSN 3663",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 125",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb684/vote_history.pdf",
+   "officialTally": [
+    30,
+    6,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 30,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 2
+   },
+   "recomputedTally": [
+    30,
+    6,
+    2
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 684",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-27",
+   "motion": "House roll call #321 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 321",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 125",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb684/vote_history.pdf",
+   "officialTally": [
+    84,
+    15,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 84,
+    "NAYS": 15,
+    "ABSTAINED": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    84,
+    15,
+    1
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 398",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #3604 (Veto override)",
+   "printedMotion": "Override Veto Final Passage HB 398",
+   "rollCall": "RSN 3604",
+   "voteHistoryPage": 9,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 105",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb398/vote_history.pdf",
+   "officialTally": [
+    29,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 29,
+    "NAYS": 9,
+    "PASSES": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    29,
+    9,
+    0
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 398",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-27",
+   "motion": "House roll call #318 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 318",
+   "voteHistoryPage": 8,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 105",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb398/vote_history.pdf",
+   "officialTally": [
+    78,
+    22,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 78,
+    "NAYS": 22,
+    "ABSTAINED": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    78,
+    22,
+    0
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 137",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-12",
+   "motion": "Senate roll call #3491 (PASS HB 137)",
+   "printedMotion": "PASS HB 137",
+   "rollCall": "RSN 3491",
+   "voteHistoryPage": 2,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 79",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb137/vote_history.pdf",
+   "officialTally": [
+    31,
+    6,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    31,
+    6,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 137",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-02-19",
+   "motion": "House roll call #32 (Pass)",
+   "printedMotion": "Pass",
+   "rollCall": "RCS 32",
+   "voteHistoryPage": 1,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 79",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb137/vote_history.pdf",
+   "officialTally": [
+    73,
+    16,
+    11
+   ],
+   "officialTallyDetail": {
+    "YEAS": 73,
+    "NAYS": 16,
+    "ABSTAINED": 0,
+    "NOT VOTING": 11
+   },
+   "recomputedTally": [
+    73,
+    16,
+    11
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 84",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #3587 (Veto override)",
+   "printedMotion": "Override Veto Final Passage SB 84",
+   "rollCall": "RSN 3587",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 112",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/sb84/vote_history.pdf",
+   "officialTally": [
+    32,
+    6,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    32,
+    6,
+    0
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 84",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-27",
+   "motion": "House roll call #336 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 336",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 112",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/sb84/vote_history.pdf",
+   "officialTally": [
+    74,
+    18,
+    8
+   ],
+   "officialTallyDetail": {
+    "YEAS": 74,
+    "NAYS": 18,
+    "ABSTAINED": 0,
+    "NOT VOTING": 8
+   },
+   "recomputedTally": [
+    74,
+    18,
+    8
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 2",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-02-18",
+   "motion": "Senate roll call #3362 (PASS SB 2)",
+   "printedMotion": "PASS SB 2",
+   "rollCall": "RSN 3362",
+   "voteHistoryPage": 1,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 99",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/sb2/vote_history.pdf",
+   "officialTally": [
+    31,
+    6,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    31,
+    6,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 2",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-14",
+   "motion": "House roll call #309 (Final Passage)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 309",
+   "voteHistoryPage": 3,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 99",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/sb2/vote_history.pdf",
+   "officialTally": [
+    73,
+    12,
+    15
+   ],
+   "officialTallyDetail": {
+    "YEAS": 73,
+    "NAYS": 12,
+    "ABSTAINED": 0,
+    "NOT VOTING": 15
+   },
+   "recomputedTally": [
+    73,
+    12,
+    15
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 520",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-14",
+   "motion": "Senate roll call #3569 (FINAL PASS HB 520)",
+   "printedMotion": "FINAL PASS HB 520",
+   "rollCall": "RSN 3569",
+   "voteHistoryPage": 2,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 97",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb520/vote_history.pdf",
+   "officialTally": [
+    25,
+    12,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 25,
+    "NAYS": 12,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    25,
+    12,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 520",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-04",
+   "motion": "House roll call #135 (Pass)",
+   "printedMotion": "Pass",
+   "rollCall": "RCS 135",
+   "voteHistoryPage": 1,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 97",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb520/vote_history.pdf",
+   "officialTally": [
+    78,
+    21,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 78,
+    "NAYS": 21,
+    "ABSTAINED": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    78,
+    21,
+    1
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 45",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-11",
+   "motion": "Senate roll call #3467 (PASS HB 45 W/ scs1)",
+   "printedMotion": "PASS HB 45 W/ scs1",
+   "rollCall": "RSN 3467",
+   "voteHistoryPage": 2,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 57",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb45/vote_history.pdf",
+   "officialTally": [
+    29,
+    6,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 29,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 3
+   },
+   "recomputedTally": [
+    29,
+    6,
+    3
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 45",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-14",
+   "motion": "House roll call #292 (Final Passage)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 292",
+   "voteHistoryPage": 3,
+   "kind": "passage",
+   "actsChapter": "2025 Acts Chapter 57",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/hb45/vote_history.pdf",
+   "officialTally": [
+    77,
+    12,
+    11
+   ],
+   "officialTallyDetail": {
+    "YEAS": 77,
+    "NAYS": 12,
+    "ABSTAINED": 0,
+    "NOT VOTING": 11
+   },
+   "recomputedTally": [
+    77,
+    12,
+    11
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 183",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #3589 (Veto override)",
+   "printedMotion": "Override Veto Final Passage SB 183",
+   "rollCall": "RSN 3589",
+   "voteHistoryPage": 3,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 115",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/sb183/vote_history.pdf",
+   "officialTally": [
+    31,
+    7,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 7,
+    "PASSES": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    31,
+    7,
+    0
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 183",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-27",
+   "motion": "House roll call #332 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 332",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2025 Acts Chapter 115",
+   "votesUrl": "https://apps.legislature.ky.gov/record/25rs/sb183/vote_history.pdf",
+   "officialTally": [
+    72,
+    17,
+    11
+   ],
+   "officialTallyDetail": {
+    "YEAS": 72,
+    "NAYS": 17,
+    "ABSTAINED": 0,
+    "NOT VOTING": 11
+   },
+   "recomputedTally": [
+    72,
+    17,
+    11
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-17",
+   "motion": "Senate roll call #3943 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE HB 1",
+   "rollCall": "RSN 3943",
+   "voteHistoryPage": 6,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 4",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb1/vote_history.pdf",
+   "officialTally": [
+    31,
+    5,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 5,
+    "PASSES": 0,
+    "NOT VOTING": 2
+   },
+   "recomputedTally": [
+    31,
+    5,
+    2
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-16",
+   "motion": "House roll call #255 (Veto override)",
+   "printedMotion": "Veto Override",
+   "rollCall": "RCS 255",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 4",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb1/vote_history.pdf",
+   "officialTally": [
+    77,
+    14,
+    9
+   ],
+   "officialTallyDetail": {
+    "YEAS": 77,
+    "NAYS": 14,
+    "ABSTAINED": 1,
+    "NOT VOTING": 8
+   },
+   "recomputedTally": [
+    77,
+    14,
+    9
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 139",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-14",
+   "motion": "Senate roll call #4165 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE HB 139",
+   "rollCall": "RSN 4165",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 175",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb139/vote_history.pdf",
+   "officialTally": [
+    32,
+    6,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    32,
+    6,
+    0
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 139",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-14",
+   "motion": "House roll call #459 (Veto override)",
+   "printedMotion": "Veto Override",
+   "rollCall": "RCS 459",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 175",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb139/vote_history.pdf",
+   "officialTally": [
+    80,
+    20,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 80,
+    "NAYS": 20,
+    "ABSTAINED": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    80,
+    20,
+    0
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 78",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-14",
+   "motion": "Senate roll call #4163 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE HB 78",
+   "rollCall": "RSN 4163",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 177",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb78/vote_history.pdf",
+   "officialTally": [
+    31,
+    6,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    31,
+    6,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 78",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-14",
+   "motion": "House roll call #457 (Veto override)",
+   "printedMotion": "Veto Override",
+   "rollCall": "RCS 457",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 177",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb78/vote_history.pdf",
+   "officialTally": [
+    80,
+    19,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 80,
+    "NAYS": 19,
+    "ABSTAINED": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    80,
+    19,
+    1
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 312",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-14",
+   "motion": "Senate roll call #4167 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE HB 312",
+   "rollCall": "RSN 4167",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 173",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb312/vote_history.pdf",
+   "officialTally": [
+    28,
+    9,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 28,
+    "NAYS": 9,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    28,
+    9,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 312",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-14",
+   "motion": "House roll call #461 (Veto override)",
+   "printedMotion": "Veto Override",
+   "rollCall": "RCS 461",
+   "voteHistoryPage": 3,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 173",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb312/vote_history.pdf",
+   "officialTally": [
+    81,
+    18,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 81,
+    "NAYS": 18,
+    "ABSTAINED": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    81,
+    18,
+    1
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 199",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-31",
+   "motion": "Senate roll call #4084 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE SB 199",
+   "rollCall": "RSN 4084",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 11",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb199/vote_history.pdf",
+   "officialTally": [
+    24,
+    12,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 24,
+    "NAYS": 12,
+    "PASSES": 0,
+    "NOT VOTING": 2
+   },
+   "recomputedTally": [
+    24,
+    12,
+    2
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 199",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-01",
+   "motion": "House roll call #409 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 409",
+   "voteHistoryPage": 6,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 11",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb199/vote_history.pdf",
+   "officialTally": [
+    56,
+    32,
+    12
+   ],
+   "officialTallyDetail": {
+    "YEAS": 56,
+    "NAYS": 32,
+    "ABSTAINED": 0,
+    "NOT VOTING": 12
+   },
+   "recomputedTally": [
+    56,
+    32,
+    12
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 183",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-31",
+   "motion": "Senate roll call #4038 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE SB 183",
+   "rollCall": "RSN 4038",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 10",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb183/vote_history.pdf",
+   "officialTally": [
+    31,
+    6,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    31,
+    6,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 183",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-31",
+   "motion": "House roll call #388 (Veto override)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 388",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 10",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb183/vote_history.pdf",
+   "officialTally": [
+    76,
+    15,
+    9
+   ],
+   "officialTallyDetail": {
+    "YEAS": 76,
+    "NAYS": 15,
+    "ABSTAINED": 0,
+    "NOT VOTING": 9
+   },
+   "recomputedTally": [
+    76,
+    15,
+    9
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 100",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-14",
+   "motion": "Senate roll call #4150 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE SB 100",
+   "rollCall": "RSN 4150",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 157",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb100/vote_history.pdf",
+   "officialTally": [
+    32,
+    6,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    32,
+    6,
+    0
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 100",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-14",
+   "motion": "House roll call #480 (Veto override)",
+   "printedMotion": "Veto Override",
+   "rollCall": "RCS 480",
+   "voteHistoryPage": 6,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 157",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb100/vote_history.pdf",
+   "officialTally": [
+    79,
+    18,
+    3
+   ],
+   "officialTallyDetail": {
+    "YEAS": 79,
+    "NAYS": 18,
+    "ABSTAINED": 0,
+    "NOT VOTING": 3
+   },
+   "recomputedTally": [
+    79,
+    18,
+    3
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 398",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-26",
+   "motion": "Senate roll call #4026 (PASS HB 398 w/ SCS 1)",
+   "printedMotion": "PASS HB 398 w/ SCS 1",
+   "rollCall": "RSN 4026",
+   "voteHistoryPage": 2,
+   "kind": "passage",
+   "actsChapter": "2026 Acts Chapter 95",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb398/vote_history.pdf",
+   "officialTally": [
+    30,
+    6,
+    2
+   ],
+   "officialTallyDetail": {
+    "YEAS": 30,
+    "NAYS": 6,
+    "PASSES": 0,
+    "NOT VOTING": 2
+   },
+   "recomputedTally": [
+    30,
+    6,
+    2
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 398",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-31",
+   "motion": "House roll call #373 (Final Passage)",
+   "printedMotion": "Final Passage",
+   "rollCall": "RCS 373",
+   "voteHistoryPage": 3,
+   "kind": "passage",
+   "actsChapter": "2026 Acts Chapter 95",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/hb398/vote_history.pdf",
+   "officialTally": [
+    81,
+    14,
+    5
+   ],
+   "officialTallyDetail": {
+    "YEAS": 81,
+    "NAYS": 14,
+    "ABSTAINED": 0,
+    "NOT VOTING": 5
+   },
+   "recomputedTally": [
+    81,
+    14,
+    5
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-14",
+   "motion": "Senate roll call #4145 (Veto override)",
+   "printedMotion": "OVERRIDE VETO FINAL PASSAGE SB 1",
+   "rollCall": "RSN 4145",
+   "voteHistoryPage": 4,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 153",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb1/vote_history.pdf",
+   "officialTally": [
+    31,
+    7,
+    0
+   ],
+   "officialTallyDetail": {
+    "YEAS": 31,
+    "NAYS": 7,
+    "PASSES": 0,
+    "NOT VOTING": 0
+   },
+   "recomputedTally": [
+    31,
+    7,
+    0
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 1",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-14",
+   "motion": "House roll call #475 (Veto override)",
+   "printedMotion": "Veto Override",
+   "rollCall": "RCS 475",
+   "voteHistoryPage": 5,
+   "kind": "override",
+   "actsChapter": "2026 Acts Chapter 153",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb1/vote_history.pdf",
+   "officialTally": [
+    79,
+    20,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 79,
+    "NAYS": 20,
+    "ABSTAINED": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    79,
+    20,
+    1
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 8",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-01",
+   "motion": "Senate roll call #4142 (FINAL PASSAGE OF SB 8 w/ HCS 2, HFA 5)",
+   "printedMotion": "FINAL PASSAGE OF SB 8 w/ HCS 2, HFA 5",
+   "rollCall": "RSN 4142",
+   "voteHistoryPage": 3,
+   "kind": "passage",
+   "actsChapter": "2026 Acts Chapter 185",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb8/vote_history.pdf",
+   "officialTally": [
+    32,
+    5,
+    1
+   ],
+   "officialTallyDetail": {
+    "YEAS": 32,
+    "NAYS": 5,
+    "PASSES": 0,
+    "NOT VOTING": 1
+   },
+   "recomputedTally": [
+    32,
+    5,
+    1
+   ],
+   "memberRows": 38,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 8",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-01",
+   "motion": "House roll call #450 (Pass)",
+   "printedMotion": "Pass",
+   "rollCall": "RCS 450",
+   "voteHistoryPage": 2,
+   "kind": "passage",
+   "actsChapter": "2026 Acts Chapter 185",
+   "votesUrl": "https://apps.legislature.ky.gov/record/26rs/sb8/vote_history.pdf",
+   "officialTally": [
+    76,
+    11,
+    13
+   ],
+   "officialTallyDetail": {
+    "YEAS": 76,
+    "NAYS": 11,
+    "ABSTAINED": 0,
+    "NOT VOTING": 13
+   },
+   "recomputedTally": [
+    76,
+    11,
+    13
+   ],
+   "memberRows": 100,
+   "historyTallyChecked": true,
+   "lopsided": false,
+   "verified": true
+  }
+ ]
+}
