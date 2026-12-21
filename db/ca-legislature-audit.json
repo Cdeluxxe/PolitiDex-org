@@ -1,0 +1,1786 @@
+{
+  "state": "CA",
+  "stateName": "California",
+  "legislature": "California Legislature",
+  "session": "2025-2026 Regular Session",
+  "allTalliesVerified": true,
+  "unrecognizedNames": [],
+  "ambiguousNames": [],
+  "counts": {
+    "curatedBills": 36,
+    "countingRolls": 72,
+    "senateRolls": 36,
+    "assemblyRolls": 36,
+    "lopsidedRollsSkipped": 0,
+    "totalChamberVoteRows": 4308,
+    "matchedActiveVoteRows": 4175,
+    "activeSenateRoster": 39,
+    "matchedActiveSenators": 39,
+    "activeAssemblyRoster": 77,
+    "matchedActiveAssembly": 77,
+    "nonRosterSenateVoters": 1,
+    "nonRosterAssemblyVoters": 3
+  },
+  "unmatchedActiveRoster": {
+    "senate": [],
+    "assembly": []
+  },
+  "nonRosterVoters": {
+    "note": "Voters on official 2025-2026 California floor roll calls who are not active profiled California legislators in cmp-data.js: active members not yet profiled (Assembly AD 42 Jacqui Irwin, AD 50 Robert Garcia) plus departed members whose seats are now vacant (Senate SD 10 Aisha Wahab; Assembly AD 3 James Gallagher, left June 2026).",
+    "senate": [
+      {
+        "name": "Wahab (SD 10)",
+        "votes": 36
+      }
+    ],
+    "assembly": [
+      {
+        "name": "Gallagher (AD 3)",
+        "votes": 25
+      },
+      {
+        "name": "Garcia (AD 50)",
+        "votes": 36
+      },
+      {
+        "name": "Irwin (AD 42)",
+        "votes": 36
+      }
+    ]
+  },
+  "vacancies": {
+    "note": "Seats with no member row on a counting floor roll call (vacant at the time of the vote).",
+    "seats": [
+      {
+        "bill": "AB 2601",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-30"
+      },
+      {
+        "bill": "AB 1448",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-27"
+      },
+      {
+        "bill": "AB 40",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-28"
+      },
+      {
+        "bill": "AB 1973",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-25"
+      },
+      {
+        "bill": "SB 948",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-24"
+      },
+      {
+        "bill": "AB 1807",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-26"
+      },
+      {
+        "bill": "AB 502",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-30"
+      },
+      {
+        "bill": "SB 947",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-30"
+      },
+      {
+        "bill": "AB 2469",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-31"
+      },
+      {
+        "bill": "AB 604",
+        "chamber": "A",
+        "seat": "AD 63",
+        "date": "2025-08-21"
+      },
+      {
+        "bill": "AB 282",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-08-30"
+      },
+      {
+        "bill": "SB 122",
+        "chamber": "A",
+        "seat": "AD 3",
+        "date": "2026-06-15"
+      }
+    ]
+  },
+  "rollVerification": [
+    {
+      "bill": "SB 79",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-12",
+      "sequenceNumber": 1040,
+      "motionId": 187296,
+      "motion": "Unfinished Business SB79 Wiener et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB79",
+      "officialTally": [
+        21,
+        8,
+        11
+      ],
+      "recomputedTally": [
+        21,
+        8,
+        11
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 79",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-11",
+      "sequenceNumber": 1060,
+      "motionId": 187045,
+      "motion": "SB 79 Wiener Senate Third Reading By Quirk-Silva",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB79",
+      "officialTally": [
+        43,
+        19,
+        18
+      ],
+      "recomputedTally": [
+        43,
+        19,
+        18
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 2601",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-28",
+      "sequenceNumber": 1064,
+      "motionId": 190839,
+      "motion": "Assembly 3rd Reading AB2601 Lee By Arreguín",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB2601",
+      "officialTally": [
+        29,
+        8,
+        3
+      ],
+      "recomputedTally": [
+        29,
+        8,
+        3
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 2601",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-30",
+      "sequenceNumber": 1039,
+      "motionId": 191019,
+      "motion": "AB 2601 Lee Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB2601",
+      "officialTally": [
+        44,
+        15,
+        20
+      ],
+      "recomputedTally": [
+        44,
+        15,
+        20
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 246",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-09",
+      "sequenceNumber": 1138,
+      "motionId": 186571,
+      "motion": "Assembly 3rd Reading AB246 Bryan et al. By Wahab",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB246",
+      "officialTally": [
+        27,
+        11,
+        2
+      ],
+      "recomputedTally": [
+        27,
+        11,
+        2
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 246",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-10",
+      "sequenceNumber": 1092,
+      "motionId": 186826,
+      "motion": "AB 246 Bryan Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB246",
+      "officialTally": [
+        50,
+        17,
+        13
+      ],
+      "recomputedTally": [
+        50,
+        17,
+        13
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 634",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-10",
+      "sequenceNumber": 1106,
+      "motionId": 186694,
+      "motion": "Unfinished Business SB634 Pérez et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB634",
+      "officialTally": [
+        22,
+        16,
+        2
+      ],
+      "recomputedTally": [
+        22,
+        16,
+        2
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 634",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-09",
+      "sequenceNumber": 1009,
+      "motionId": 186439,
+      "motion": "SB 634 Pérez Senate Third Reading By Bryan",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB634",
+      "officialTally": [
+        55,
+        20,
+        5
+      ],
+      "recomputedTally": [
+        55,
+        20,
+        5
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 692",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-10",
+      "sequenceNumber": 1125,
+      "motionId": 186736,
+      "motion": "Assembly 3rd Reading AB692 Kalra et al. By Pérez",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB692",
+      "officialTally": [
+        25,
+        11,
+        4
+      ],
+      "recomputedTally": [
+        25,
+        11,
+        4
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 692",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-11",
+      "sequenceNumber": 1086,
+      "motionId": 187064,
+      "motion": "AB 692 Kalra Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB692",
+      "officialTally": [
+        46,
+        20,
+        14
+      ],
+      "recomputedTally": [
+        46,
+        20,
+        14
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1340",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-08",
+      "sequenceNumber": 2817,
+      "motionId": 186415,
+      "motion": "Assembly 3rd Reading AB1340 Wicks et al. By Cortese",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1340",
+      "officialTally": [
+        29,
+        10,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        10,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1340",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-09",
+      "sequenceNumber": 1052,
+      "motionId": 186480,
+      "motion": "AB 1340 Wicks Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1340",
+      "officialTally": [
+        60,
+        15,
+        5
+      ],
+      "recomputedTally": [
+        60,
+        15,
+        5
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 2646",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-25",
+      "sequenceNumber": 1082,
+      "motionId": 190116,
+      "motion": "Assembly 3rd Reading AB2646 Krell By Umberg",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB2646",
+      "officialTally": [
+        30,
+        9,
+        1
+      ],
+      "recomputedTally": [
+        30,
+        9,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 2646",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-05-26",
+      "sequenceNumber": 1096,
+      "motionId": 188594,
+      "motion": "AB 2646 Krell Assembly Third Reading",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB2646",
+      "officialTally": [
+        58,
+        16,
+        6
+      ],
+      "recomputedTally": [
+        58,
+        16,
+        6
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 339",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-04",
+      "sequenceNumber": 2711,
+      "motionId": 186137,
+      "motion": "Assembly 3rd Reading AB339 Ortega By Durazo",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB339",
+      "officialTally": [
+        28,
+        11,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        11,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 339",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-08",
+      "sequenceNumber": 1090,
+      "motionId": 186324,
+      "motion": "AB 339 Ortega Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB339",
+      "officialTally": [
+        52,
+        12,
+        16
+      ],
+      "recomputedTally": [
+        52,
+        12,
+        16
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1207",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-13",
+      "sequenceNumber": 1186,
+      "motionId": 187252,
+      "motion": "Assembly 2nd Reading AB1207 Irwin et al. By Limón Urgency Clause",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1207",
+      "officialTally": [
+        29,
+        6,
+        5
+      ],
+      "recomputedTally": [
+        29,
+        6,
+        5
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1207",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-13",
+      "sequenceNumber": 1165,
+      "motionId": 187219,
+      "motion": "AB 1207 IRWIN Concurrence - Urgency Added",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1207",
+      "officialTally": [
+        58,
+        10,
+        12
+      ],
+      "recomputedTally": [
+        58,
+        10,
+        12
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1448",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-26",
+      "sequenceNumber": 5615,
+      "motionId": 190381,
+      "motion": "Assembly 3rd Reading AB1448 Hart et al. By Blakespear",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1448",
+      "officialTally": [
+        29,
+        10,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        10,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1448",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-27",
+      "sequenceNumber": 1102,
+      "motionId": 190593,
+      "motion": "AB 1448 Hart Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1448",
+      "officialTally": [
+        46,
+        18,
+        15
+      ],
+      "recomputedTally": [
+        46,
+        18,
+        15
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 40",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-25",
+      "sequenceNumber": 1153,
+      "motionId": 190206,
+      "motion": "Assembly 3rd Reading AB40 Bonta et al. By Arreguín",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB40",
+      "officialTally": [
+        30,
+        10,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        10,
+        0
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 40",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-28",
+      "sequenceNumber": 1015,
+      "motionId": 190775,
+      "motion": "AB 40 Bonta Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB40",
+      "officialTally": [
+        50,
+        17,
+        12
+      ],
+      "recomputedTally": [
+        50,
+        17,
+        12
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 260",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-09",
+      "sequenceNumber": 1212,
+      "motionId": 186621,
+      "motion": "Assembly 3rd Reading AB260 Aguiar-Curry et al. By Limón Urgency Clause",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB260",
+      "officialTally": [
+        30,
+        8,
+        2
+      ],
+      "recomputedTally": [
+        30,
+        8,
+        2
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 260",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-10",
+      "sequenceNumber": 1037,
+      "motionId": 186772,
+      "motion": "AB 260 Aguiar-Curry Concurrence - Urgency Added",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB260",
+      "officialTally": [
+        61,
+        12,
+        7
+      ],
+      "recomputedTally": [
+        61,
+        12,
+        7
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1973",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-25",
+      "sequenceNumber": 1032,
+      "motionId": 190106,
+      "motion": "Assembly 3rd Reading AB1973 Aguiar-Curry et al. By Pérez",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1973",
+      "officialTally": [
+        29,
+        10,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        10,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1973",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-25",
+      "sequenceNumber": 1091,
+      "motionId": 190026,
+      "motion": "AB 1973 Aguiar-Curry Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1973",
+      "officialTally": [
+        59,
+        17,
+        3
+      ],
+      "recomputedTally": [
+        59,
+        17,
+        3
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1312",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-08",
+      "sequenceNumber": 2884,
+      "motionId": 186427,
+      "motion": "Assembly 3rd Reading AB1312 Schiavo By Pérez",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1312",
+      "officialTally": [
+        27,
+        8,
+        5
+      ],
+      "recomputedTally": [
+        27,
+        8,
+        5
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1312",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-09",
+      "sequenceNumber": 1093,
+      "motionId": 186521,
+      "motion": "AB 1312 Schiavo Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1312",
+      "officialTally": [
+        62,
+        16,
+        2
+      ],
+      "recomputedTally": [
+        62,
+        16,
+        2
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 403",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-12",
+      "sequenceNumber": 1080,
+      "motionId": 187300,
+      "motion": "Unfinished Business SB403 Blakespear Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB403",
+      "officialTally": [
+        25,
+        9,
+        6
+      ],
+      "recomputedTally": [
+        25,
+        9,
+        6
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 403",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-11",
+      "sequenceNumber": 1013,
+      "motionId": 187001,
+      "motion": "SB 403 Blakespear Senate Third Reading By Zbur",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB403",
+      "officialTally": [
+        59,
+        12,
+        9
+      ],
+      "recomputedTally": [
+        59,
+        12,
+        9
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1127",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-12",
+      "sequenceNumber": 1034,
+      "motionId": 187281,
+      "motion": "Assembly 3rd Reading AB1127 Gabriel et al. By Blakespear",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1127",
+      "officialTally": [
+        29,
+        9,
+        2
+      ],
+      "recomputedTally": [
+        29,
+        9,
+        2
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1127",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-13",
+      "sequenceNumber": 1186,
+      "motionId": 187240,
+      "motion": "AB 1127 GABRIEL Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1127",
+      "officialTally": [
+        54,
+        16,
+        10
+      ],
+      "recomputedTally": [
+        54,
+        16,
+        10
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1263",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-11",
+      "sequenceNumber": 3444,
+      "motionId": 186918,
+      "motion": "Assembly 3rd Reading AB1263 Gipson et al. By Blakespear",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1263",
+      "officialTally": [
+        30,
+        10,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        10,
+        0
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1263",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-12",
+      "sequenceNumber": 1045,
+      "motionId": 187107,
+      "motion": "AB 1263 Gipson Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1263",
+      "officialTally": [
+        62,
+        13,
+        5
+      ],
+      "recomputedTally": [
+        62,
+        13,
+        5
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 704",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-09",
+      "sequenceNumber": 1176,
+      "motionId": 186558,
+      "motion": "Unfinished Business SB704 Arreguín et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB704",
+      "officialTally": [
+        29,
+        10,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        10,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 704",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-08",
+      "sequenceNumber": 1066,
+      "motionId": 186301,
+      "motion": "SB 704 Arreguín Senate Third Reading By Stefani",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB704",
+      "officialTally": [
+        57,
+        20,
+        3
+      ],
+      "recomputedTally": [
+        57,
+        20,
+        3
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 948",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-25",
+      "sequenceNumber": 1069,
+      "motionId": 190074,
+      "motion": "Unfinished Business SB948 Arreguín et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB948",
+      "officialTally": [
+        28,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        28,
+        12,
+        0
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 948",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-24",
+      "sequenceNumber": 1086,
+      "motionId": 189850,
+      "motion": "SB 948 Arreguín Senate Third Reading By Pellerin",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB948",
+      "officialTally": [
+        56,
+        19,
+        4
+      ],
+      "recomputedTally": [
+        56,
+        19,
+        4
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 495",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-10",
+      "sequenceNumber": 1163,
+      "motionId": 186738,
+      "motion": "Assembly 3rd Reading AB495 Celeste Rodriguez By Arreguín",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB495",
+      "officialTally": [
+        29,
+        10,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        10,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 495",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-11",
+      "sequenceNumber": 1057,
+      "motionId": 187043,
+      "motion": "AB 495 Celeste Rodriguez Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB495",
+      "officialTally": [
+        60,
+        20,
+        0
+      ],
+      "recomputedTally": [
+        60,
+        20,
+        0
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 580",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-10",
+      "sequenceNumber": 1104,
+      "motionId": 186690,
+      "motion": "Unfinished Business SB580 Durazo Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB580",
+      "officialTally": [
+        30,
+        10,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        10,
+        0
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 580",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-09",
+      "sequenceNumber": 1040,
+      "motionId": 186469,
+      "motion": "SB 580 Durazo Senate Third Reading By Bryan",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB580",
+      "officialTally": [
+        58,
+        19,
+        3
+      ],
+      "recomputedTally": [
+        58,
+        19,
+        3
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1261",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-09",
+      "sequenceNumber": 1216,
+      "motionId": 186637,
+      "motion": "Assembly 3rd Reading AB1261 Bonta et al. By Arreguín",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1261",
+      "officialTally": [
+        30,
+        8,
+        2
+      ],
+      "recomputedTally": [
+        30,
+        8,
+        2
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1261",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-10",
+      "sequenceNumber": 1050,
+      "motionId": 186785,
+      "motion": "AB 1261 Bonta Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1261",
+      "officialTally": [
+        63,
+        10,
+        7
+      ],
+      "recomputedTally": [
+        63,
+        10,
+        7
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1807",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-24",
+      "sequenceNumber": 5298,
+      "motionId": 189939,
+      "motion": "Assembly 3rd Reading AB1807 Gabriel et al. By Durazo",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1807",
+      "officialTally": [
+        30,
+        10,
+        0
+      ],
+      "recomputedTally": [
+        30,
+        10,
+        0
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 1807",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-26",
+      "sequenceNumber": 1064,
+      "motionId": 190264,
+      "motion": "AB 1807 Gabriel Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB1807",
+      "officialTally": [
+        60,
+        15,
+        4
+      ],
+      "recomputedTally": [
+        60,
+        15,
+        4
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 53",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-13",
+      "sequenceNumber": 1175,
+      "motionId": 187356,
+      "motion": "Unfinished Business SB53 Wiener et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB53",
+      "officialTally": [
+        29,
+        8,
+        3
+      ],
+      "recomputedTally": [
+        29,
+        8,
+        3
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 53",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-12",
+      "sequenceNumber": 1103,
+      "motionId": 187161,
+      "motion": "SB 53 Wiener Senate Third Reading By BAUER-KAHAN",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB53",
+      "officialTally": [
+        59,
+        7,
+        14
+      ],
+      "recomputedTally": [
+        59,
+        7,
+        14
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 56",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-11",
+      "sequenceNumber": 3445,
+      "motionId": 186921,
+      "motion": "Assembly 3rd Reading AB56 Bauer-Kahan et al. By Weber Pierson",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB56",
+      "officialTally": [
+        30,
+        5,
+        5
+      ],
+      "recomputedTally": [
+        30,
+        5,
+        5
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 56",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-12",
+      "sequenceNumber": 1014,
+      "motionId": 187076,
+      "motion": "AB 56 Bauer-Kahan Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB56",
+      "officialTally": [
+        59,
+        7,
+        14
+      ],
+      "recomputedTally": [
+        59,
+        7,
+        14
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 502",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-25",
+      "sequenceNumber": 1046,
+      "motionId": 190094,
+      "motion": "Assembly 3rd Reading AB502 Pellerin et al. By Blakespear Urgency Clause",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB502",
+      "officialTally": [
+        30,
+        9,
+        1
+      ],
+      "recomputedTally": [
+        30,
+        9,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 502",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-30",
+      "sequenceNumber": 1016,
+      "motionId": 190998,
+      "motion": "AB 502 Pellerin Concurrence - Urgency Added",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB502",
+      "officialTally": [
+        61,
+        17,
+        1
+      ],
+      "recomputedTally": [
+        61,
+        17,
+        1
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 947",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-31",
+      "sequenceNumber": 1023,
+      "motionId": 191113,
+      "motion": "Unfinished Business SB947 McNerney et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB947",
+      "officialTally": [
+        29,
+        10,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        10,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 947",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-30",
+      "sequenceNumber": 1068,
+      "motionId": 191046,
+      "motion": "SB 947 McNerney Senate Third Reading By Bryan",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB947",
+      "officialTally": [
+        53,
+        14,
+        12
+      ],
+      "recomputedTally": [
+        53,
+        14,
+        12
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 2469",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-30",
+      "sequenceNumber": 1130,
+      "motionId": 190967,
+      "motion": "Assembly 3rd Reading AB2469 Papan By Durazo",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB2469",
+      "officialTally": [
+        29,
+        9,
+        2
+      ],
+      "recomputedTally": [
+        29,
+        9,
+        2
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 2469",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-31",
+      "sequenceNumber": 1016,
+      "motionId": 191208,
+      "motion": "AB 2469 Papan Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB2469",
+      "officialTally": [
+        61,
+        12,
+        6
+      ],
+      "recomputedTally": [
+        61,
+        12,
+        6
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 604",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-08-21",
+      "sequenceNumber": 1010,
+      "motionId": 185801,
+      "motion": "Assembly 3rd Reading AB604 Aguiar-Curry et al. By Gonzalez Urgency Clause",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB604",
+      "officialTally": [
+        30,
+        9,
+        1
+      ],
+      "recomputedTally": [
+        30,
+        9,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 604",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-08-21",
+      "sequenceNumber": 1015,
+      "motionId": 185788,
+      "motion": "AB 604 AGUIAR-CURRY Concurrence - Urgency Added",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB604",
+      "officialTally": [
+        56,
+        20,
+        3
+      ],
+      "recomputedTally": [
+        56,
+        20,
+        3
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 42",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-13",
+      "sequenceNumber": 1174,
+      "motionId": 187355,
+      "motion": "Unfinished Business SB42 Umberg et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB42",
+      "officialTally": [
+        29,
+        8,
+        3
+      ],
+      "recomputedTally": [
+        29,
+        8,
+        3
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 42",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-12",
+      "sequenceNumber": 1094,
+      "motionId": 187153,
+      "motion": "SB 42 Umberg Senate Third Reading By Lee",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB42",
+      "officialTally": [
+        59,
+        20,
+        1
+      ],
+      "recomputedTally": [
+        59,
+        20,
+        1
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 282",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-08-28",
+      "sequenceNumber": 1008,
+      "motionId": 190853,
+      "motion": "Assembly 3rd Reading AB282 Pellerin By Wahab Urgency Clause",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB282",
+      "officialTally": [
+        29,
+        10,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        10,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 282",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-08-30",
+      "sequenceNumber": 1071,
+      "motionId": 191049,
+      "motion": "AB 282 Pellerin Concurrence - Urgency Added",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB282",
+      "officialTally": [
+        59,
+        18,
+        2
+      ],
+      "recomputedTally": [
+        59,
+        18,
+        2
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 63",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-13",
+      "sequenceNumber": 1176,
+      "motionId": 187357,
+      "motion": "Unfinished Business SB63 Wiener et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB63",
+      "officialTally": [
+        29,
+        8,
+        3
+      ],
+      "recomputedTally": [
+        29,
+        8,
+        3
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 63",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-12",
+      "sequenceNumber": 1099,
+      "motionId": 187158,
+      "motion": "SB 63 Wiener Senate Third Reading By Wilson",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB63",
+      "officialTally": [
+        46,
+        20,
+        14
+      ],
+      "recomputedTally": [
+        46,
+        20,
+        14
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 627",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-11",
+      "sequenceNumber": 3453,
+      "motionId": 186985,
+      "motion": "Unfinished Business SB627 Wiener et al. Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB627",
+      "officialTally": [
+        28,
+        11,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        11,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 627",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-09",
+      "sequenceNumber": 1092,
+      "motionId": 186520,
+      "motion": "SB 627 Wiener Senate Third Reading By Carrillo",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB627",
+      "officialTally": [
+        45,
+        23,
+        12
+      ],
+      "recomputedTally": [
+        45,
+        23,
+        12
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 122",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2026-06-18",
+      "sequenceNumber": 1008,
+      "motionId": 189044,
+      "motion": "Unfinished Business SB122 B. & F.R. (Laird) Concurrence",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB122",
+      "officialTally": [
+        27,
+        9,
+        4
+      ],
+      "recomputedTally": [
+        27,
+        9,
+        4
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 122",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2026-06-15",
+      "sequenceNumber": 1007,
+      "motionId": 189027,
+      "motion": "SB 122 B. & F. R. Senate Third Reading By GABRIEL",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260SB122",
+      "officialTally": [
+        56,
+        20,
+        3
+      ],
+      "recomputedTally": [
+        56,
+        20,
+        3
+      ],
+      "memberRows": 79,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 419",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-10",
+      "sequenceNumber": 1112,
+      "motionId": 186712,
+      "motion": "Assembly 3rd Reading AB419 Connolly By Pérez",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB419",
+      "officialTally": [
+        31,
+        8,
+        1
+      ],
+      "recomputedTally": [
+        31,
+        8,
+        1
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 419",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-11",
+      "sequenceNumber": 1029,
+      "motionId": 187016,
+      "motion": "AB 419 Connolly Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB419",
+      "officialTally": [
+        63,
+        9,
+        8
+      ],
+      "recomputedTally": [
+        63,
+        9,
+        8
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 572",
+      "session": "2025-2026",
+      "chamber": "S",
+      "date": "2025-09-12",
+      "sequenceNumber": 1098,
+      "motionId": 187277,
+      "motion": "Assembly 3rd Reading AB572 Kalra et al. By Cortese",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB572",
+      "officialTally": [
+        22,
+        10,
+        8
+      ],
+      "recomputedTally": [
+        22,
+        10,
+        8
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "AB 572",
+      "session": "2025-2026",
+      "chamber": "A",
+      "date": "2025-09-13",
+      "sequenceNumber": 1139,
+      "motionId": 187195,
+      "motion": "AB 572 Kalra Concurrence in Senate Amendments",
+      "votesUrl": "https://leginfo.legislature.ca.gov/faces/billVotesClient.xhtml?bill_id=202520260AB572",
+      "officialTally": [
+        42,
+        22,
+        16
+      ],
+      "recomputedTally": [
+        42,
+        22,
+        16
+      ],
+      "memberRows": 80,
+      "lopsided": false,
+      "verified": true
+    }
+  ]
+}
