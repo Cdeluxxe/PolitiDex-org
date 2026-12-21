@@ -144,7 +144,7 @@ t("earlier seed files and the Open States file are unchanged (byte-identical to 
 t("merge order: the Maine 133rd seed is spread last, after the roster-cleanup seed and the Michigan + Hawaii seed, behind the shared kill switch", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_MAINE_133RD from "../../db/raw-ingest-state-leg-url-seed-maine-133rd.json"'), "Maine seed imported");
-  assert.ok(core.includes("...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "Maine seed spread after the Michigan + Hawaii seed, before the final-4 seed");
+  assert.ok(core.includes("...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}), ...(STATE_LEG_URL_SEED_AL.politicians || {}), ...(STATE_LEG_URL_SEED_KY.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "Maine seed spread after the Michigan + Hawaii seed, before the final-4 seed");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 

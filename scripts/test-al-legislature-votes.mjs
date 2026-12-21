@@ -32,6 +32,7 @@ const activeAl = Object.entries(cmpSb.window.CMP_DATA || {}).filter(
 const ACTIVE_AL_IDS = new Set(activeAl.map(([id]) => id));
 const ACTIVE_AL_SENATE = activeAl.filter(([id, v]) => /^Alabama State Senator$/i.test(v.office || ""));
 const ACTIVE_AL_HOUSE = activeAl.filter(([id, v]) => /^Alabama State Representative$/i.test(v.office || ""));
+const senateIds = new Set(ACTIVE_AL_SENATE.map(([id]) => id));
 const BILL_URL = /^https:\/\/alaleg\.gov\/legislation\/[HS]B\d+-(2025RS|2026RS|2026SS1)$/;
 const SESSIONS = new Set(["2025RS", "2026RS", "2026SS1"]);
 
@@ -61,10 +62,15 @@ test("vr-alabama-bills.json has 20 curated enacted 2025-2026 Alabama Acts with z
   assert.equal(alBills.legislature, "Alabama Legislature");
   assert.equal(alBills.session, "2025-2026 Regular Sessions and 2026 First Special Session");
   assert.equal(alBills.bills.length, 20);
-  assert.equal(ACTIVE_AL_IDS.size, 3);
-  assert.equal(ACTIVE_AL_SENATE.length, 3);
-  assert.equal(ACTIVE_AL_HOUSE.length, 0);
-  assert.deepEqual([...ACTIVE_AL_IDS].sort(), ["bobby_singleton", "garlan_gudger", "steve_livingston"]);
+  assert.equal(ACTIVE_AL_IDS.size, 140);
+  assert.equal(ACTIVE_AL_SENATE.length, 35);
+  assert.equal(ACTIVE_AL_HOUSE.length, 105);
+  for (const id of ["bobby_singleton", "garlan_gudger", "steve_livingston"]) assert.ok(ACTIVE_AL_IDS.has(id), id);
+  // One sitting profile per district, no duplicate seats.
+  assert.equal(new Set(ACTIVE_AL_SENATE.map(([, v]) => v.district)).size, 35);
+  assert.equal(new Set(ACTIVE_AL_HOUSE.map(([, v]) => v.district)).size, 105);
+  // Phillip Ensler and Rhett Marques left the House; their candidate rows stay unlinked.
+  for (const id of ["phillip_ensler", "rhett_marques"]) assert.ok(!ACTIVE_AL_IDS.has(id) && !cmpSb.window.CMP_DATA[id].heldOffice, id);
 
   const forbidden = new Set(["weight", "weightLevel", "isPrimary", "primary"]);
   const seenBills = new Set();
@@ -113,7 +119,7 @@ test("alLopsided enforces strict 10% minority threshold", () => {
   assert.equal(alMod.alLopsided([0, 0, 0]), true);
 });
 
-test("al-legislature-audit.json verifies all 3 active profiled AL senators, SOS Act numbers, and allTalliesVerified", () => {
+test("al-legislature-audit.json verifies the 140 sitting profiled AL legislators, SOS Act numbers, and allTalliesVerified", () => {
   assert.equal(alAudit.state, "AL");
   assert.equal(alAudit.allTalliesVerified, true);
   assert.deepEqual(alAudit.unrecognizedNames, []);
@@ -124,23 +130,31 @@ test("al-legislature-audit.json verifies all 3 active profiled AL senators, SOS 
   assert.equal(alAudit.counts.senateRolls, 20);
   assert.equal(alAudit.counts.houseRolls, 13);
   assert.equal(alAudit.counts.lopsidedRollsSkipped, 7);
-  assert.equal(alAudit.counts.activeSenateRoster, 3);
-  assert.equal(alAudit.counts.matchedActiveSenators, 3);
-  assert.equal(alAudit.counts.activeHouseRoster, 0);
-  assert.equal(alAudit.counts.activeProfiledLegislators, 3);
-  assert.equal(alAudit.counts.matchedActiveProfiledLegislators, 3);
+  assert.equal(alAudit.counts.activeSenateRoster, 35);
+  assert.equal(alAudit.counts.matchedActiveSenators, 29);
+  assert.equal(alAudit.counts.activeHouseRoster, 105);
+  assert.equal(alAudit.counts.matchedActiveHouse, 89);
+  assert.equal(alAudit.counts.activeProfiledLegislators, 140);
+  assert.equal(alAudit.counts.matchedActiveProfiledLegislators, 118);
+  assert.equal(alAudit.counts.matchedActiveVoteRows, 1703);
+  assert.equal(alAudit.counts.totalChamberVoteRows, 2046);
   const nonRosterRows = [...alAudit.nonRosterVoters.senate, ...alAudit.nonRosterVoters.house].reduce((a, x) => a + x.votes, 0);
   assert.equal(alAudit.counts.totalChamberVoteRows, alAudit.counts.matchedActiveVoteRows + nonRosterRows);
-  assert.deepEqual(alAudit.unmatchedActiveRoster.senate, []);
-  assert.deepEqual(alAudit.unmatchedActiveRoster.house, []);
-  assert.ok(alAudit.nonRosterVoters.senate.every((x) => /^unprofiled sitting senator/.test(x.kind) && x.votes > 0));
-  assert.ok(alAudit.nonRosterVoters.house.every((x) => /^unprofiled sitting representative/.test(x.kind) && x.votes > 0));
-  assert.ok(alAudit.nonRosterVoters.house.length > 100);
+  // The 22 members elected Nov. 3, 2026 (6 Senate + 16 House) have no 2025-2026 votes.
+  assert.deepEqual([...alAudit.unmatchedActiveRoster.senate].sort(), ["jesse_battles", "jared_sluss", "rudolph_drake", "rusty_glover", "scott_ortis", "terry_waters"].sort());
+  assert.deepEqual([...alAudit.unmatchedActiveRoster.house].sort(), ["maurice_mccaney", "patrick_johnson", "mike_elliott", "nell_brown", "phil_segraves", "ally_montgomery", "debra_foster", "jeff_monroe", "lloyd_peeples", "bill_morris", "gigi_hayes", "alicia_escott_lumpkin", "john_knapp", "jasmyne_crimiel", "jody_linton", "danielle_duggar"].sort());
+  assert.ok(alAudit.nonRosterVoters.senate.every((x) => /^unprofiled 2025-2026 senator/.test(x.kind) && x.votes > 0));
+  assert.ok(alAudit.nonRosterVoters.house.every((x) => /^unprofiled 2025-2026 representative/.test(x.kind) && x.votes > 0));
+  assert.equal(alAudit.nonRosterVoters.senate.length, 6);
+  assert.equal(alAudit.nonRosterVoters.house.length, 21);
   for (const id of ACTIVE_AL_IDS) {
     const p = alAudit.profiledLegislators[id];
-    assert.ok(p && p.rollCalls === 20, "profiled senator missing from audit: " + id);
-    assert.equal(p.yes + p.no + p.notVoting, 20);
+    assert.ok(p, "profiled legislator missing from audit: " + id);
+    assert.equal(p.yes + p.no + p.notVoting, p.rollCalls);
+    if (senateIds.has(id)) assert.match(p.district, /^SD \d+$/);
+    else { assert.match(p.district, /^HD \d+$/); assert.ok(p.rollCalls <= 13, id); }
   }
+  for (const id of ["bobby_singleton", "garlan_gudger", "steve_livingston"]) assert.equal(alAudit.profiledLegislators[id].rollCalls, 20);
   assert.equal(alAudit.actVerification.acts.length, 20);
   for (const a of alAudit.actVerification.acts) {
     const b = alBills.bills.find((x) => x.bill === a.bill && x.session === a.session);
@@ -191,7 +205,7 @@ test("selected roll calls follow the verified later concurrence and conference c
   assert.ok(alVotes.rolls.every((r) => SESSIONS.has(r.s) && r.r === "Passed"));
 });
 
-test("alCountingRolls returns all 33 counting floor roll calls, all contested, and every voter ID is an active AL senator", () => {
+test("alCountingRolls returns all 33 counting floor roll calls, all contested, and every voter ID is a sitting profiled AL legislator", () => {
   const counting = alMod.alCountingRolls(alVotes, alBills);
   assert.equal(counting.size, 33);
   assert.equal(alVotes.rolls.length, 33);
@@ -203,13 +217,15 @@ test("alCountingRolls returns all 33 counting floor roll calls, all contested, a
     const vals = Object.values(r.v);
     assert.ok(vals.every((c) => c === "Y" || c === "N" || c === "A"));
     for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_AL_IDS.has(pid), "non-active AL voter ID in roll: " + pid);
-    if (Object.keys(r.v).length) assert.equal(r.c, "S", "only Senate rolls can carry profiled AL voters");
   }
   const voters = new Set(alVotes.rolls.flatMap((r) => Object.keys(r.v)));
-  assert.deepEqual([...voters].sort(), ["bobby_singleton", "garlan_gudger", "steve_livingston"]);
+  assert.equal(voters.size, 118);
+  for (const id of voters) assert.ok(ACTIVE_AL_IDS.has(id), id);
+  for (const r of alVotes.rolls) for (const id of Object.keys(r.v)) assert.equal(senateIds.has(id), r.c === "S", "voter chamber mismatch " + id);
+  assert.equal(alVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 1703);
 });
 
-test("alStateRecordFrom builds accurate StateRecord for the three profiled Alabama senators", () => {
+test("alStateRecordFrom builds accurate StateRecord for the profiled Alabama legislators", () => {
   for (const id of ["bobby_singleton", "garlan_gudger", "steve_livingston"]) {
     const rec = alMod.alStateRecordFrom(alVotes, alBills, id);
     assert.ok(rec && rec.total >= 15, "expected " + id + " to have >= 15 Senate Yes/No votes");
@@ -221,6 +237,16 @@ test("alStateRecordFrom builds accurate StateRecord for the three profiled Alaba
     assert.ok(rec.votes.every((v) => v.position === "yea" || v.position === "nay"));
     assert.ok(rec.votes.every((v) => v.key.startsWith("AL-")));
   }
+  for (const [id] of ACTIVE_AL_HOUSE) {
+    const rec = alMod.alStateRecordFrom(alVotes, alBills, id);
+    if (!rec) { assert.ok(alAudit.unmatchedActiveRoster.house.includes(id), "house member without record: " + id); continue; }
+    assert.equal(rec.state, "AL");
+    assert.ok(rec.votes.length >= 1, id);
+    assert.ok(rec.votes.every((v) => v.chamber === "house" && v.chamberLabel === "Alabama House"));
+    assert.ok(rec.votes.every((v) => BILL_URL.test(v.sourceUrl)));
+    assert.ok(rec.votes.every((v) => v.position === "yea" || v.position === "nay"));
+  }
+  assert.ok(ACTIVE_AL_HOUSE.some(([id]) => alMod.alStateRecordFrom(alVotes, alBills, id)), "House records light up");
   const singleton = alMod.alStateRecordFrom(alVotes, alBills, "bobby_singleton");
   assert.ok(singleton.votes.some((v) => v.position === "nay"), "Sen. Singleton cast No votes in this set");
   assert.equal(alMod.alStateRecordFrom(alVotes, alBills, "chris_welch"), null);
