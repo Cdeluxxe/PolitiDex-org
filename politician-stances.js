@@ -6368,12 +6368,29 @@
       { topic:'Paper Trails & Risk-Limiting Audits', icon:'🗳', pos:'support', issueKey:'election_security', issueStance:'support', text:'Co-wrote an op-ed with Michael McFaul and Alex Stamos arguing "we must act quickly and boldly to enhance the cybersecurity of our" election infrastructure, and backing requirements for "unhackable paper trails" and "risk-limiting audits across the United States." His framing: "Securing our democracy is not a partisan project."', evidence:'Washington Post op-ed, March 26, 2019, reposted on his House site.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/editorials/it-s-time-secure-2020-election'} },
       { topic:'Barriers to the Ballot', icon:'🗳', pos:'support', issueKey:'voting_access', issueStance:'support', text:'Co-authored an op-ed arguing that attacks on the right to the ballot "target communities of color, but also suppress the votes of women, people with disabilities, students, and the poor," and pressing the Senate to act: "we can\'t wait for another election cycle... to stop the American people from being denied the right to the ballot."', evidence:'Op-ed with Rev. William Barber, September 22, 2022.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/editorials/congress-has-duty-act-voting-rights-inequality-issues-ahead-midterms'} },
       { topic:'Reindustrialization', icon:'🏭', pos:'support', issueKey:'econ_growth', issueStance:'support', text:'A Silicon Valley congressman who promotes an "economic patriotism" agenda to rebuild domestic manufacturing, chips and jobs beyond the coasts.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov'} },
-      { topic:'Medicare for All', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Argues universal coverage under Medicare for All would lower costs and end medical debt.', source:{label:'Congress.gov', url:'https://www.congress.gov'} },
-      { topic:'Foreign-Policy Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'A leading advocate for war-powers reform and ending U.S. involvement in open-ended foreign conflicts.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov'} },
-      { topic:'Money in Politics', icon:'💸', pos:'support', issueKey:'campaign_finance', issueStance:'support', text:'Refuses PAC and lobbyist contributions and backs public financing and stronger disclosure.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov'} },
+      { topic:'Medicare for All', icon:'🏥', pos:'support', issueKey:'healthcare', issueStance:'support', text:'Argues universal coverage under Medicare for All would lower costs and end medical debt.', source:{label:'Congress.gov', url:'https://www.congress.gov'},
+        sources:[
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run)", label:"YouTube — Rep. Ro Khanna | NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run, Aug. 13, 2026 (at 5:49)", date:"2026-08-13", link:"https://www.youtube.com/watch?v=RKdaFGW1tks&t=349", excerpt:"“I'm for Medicare for all, free universal health care, but you could at least start just by this tax on the billionaires.”" }
+        ] },
+      { topic:'Foreign-Policy Restraint', icon:'🕊', pos:'support', issueKey:'restraint', issueStance:'support', text:'A leading advocate for war-powers reform and ending U.S. involvement in open-ended foreign conflicts.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov'},
+        sources:[
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 11:51)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=711", excerpt:"“And we need now an anti-war movement in this country.”" }
+        ] },
+      { topic:'Money in Politics', icon:'💸', pos:'support', issueKey:'campaign_finance', issueStance:'support', text:'Refuses PAC and lobbyist contributions and backs public financing and stronger disclosure.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov'},
+        sources:[
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 39:12)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=2352", excerpt:"“So, I don't take any pack money, right? I don't take any lobbyist money”" },
+          { type:"interview (YouTube, NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run)", label:"YouTube — Rep. Ro Khanna | NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run, Aug. 13, 2026 (at 30:02)", date:"2026-08-13", link:"https://www.youtube.com/watch?v=RKdaFGW1tks&t=1802", excerpt:"“It is about not having PAC and lobbyist money, overturning Citizens United, having term limits for members of Congress”" }
+        ] },
       { topic:'Voted Against H.R.1', icon:'📈', pos:'oppose', issueKey:'national_debt', issueStance:'oppose', text:'Voted no on the One Big Beautiful Bill Act, citing its Medicaid cuts and deficit effect; it passed the House 218–214 on July 3, 2025.', evidence:'Recorded a No vote on H.R. 1, Roll Call 190, July 3, 2025.', source:{label:'House Clerk', url:'https://clerk.house.gov/Votes/2025190'} },
       // ── Congressional Checks & Balances (July 2026, verified) ──
-      { topic:'War Powers & Congressional Authorization', icon:'⚖️', pos:'support', issueKey:'war_powers', issueStance:'support', text:'Co-authored the bipartisan war-powers resolution with Rep. Thomas Massie in June 2025 requiring a congressional vote before hostilities with Iran, calling strikes launched without one unconstitutional.', evidence:'Bipartisan war powers resolution, June 2025; public remarks, June 24, 2025.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov'} },
+      { topic:'War Powers & Congressional Authorization', icon:'⚖️', pos:'support', issueKey:'war_powers', issueStance:'support', text:'Co-authored the bipartisan war-powers resolution with Rep. Thomas Massie in June 2025 requiring a congressional vote before hostilities with Iran, calling strikes launched without one unconstitutional.', evidence:'Bipartisan war powers resolution, June 2025; public remarks, June 24, 2025.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov'},
+        sources:[
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 4:27)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=267", excerpt:"“Thomas Massie, who's a principled Republican and myself introduced a war powers resolution saying that the president should not get into a war with Iran without coming to Congress.”" }
+        ] },
       { topic:'Pentagon Budget & Modernization', icon:'🪖', pos:'mixed', issueKey:'strong_defense', issueStance:'mixed', text:'Was the lone committee vote against an $886 billion defense authorization, objecting to a "bloated defense budget that privileges defense contractors\' profits over a modern national security strategy" and naming specific cuts — retiring the B-1B, extending Minuteman III rather than building its replacement. But he pairs that with calls to spend more on cyber, AI, quantum, space, long-range missiles, submarines and drones, summarizing his own position as "it\'s not what we spend, but how we spend it."', evidence:'Op-ed explaining his lone no vote on the FY2024 National Defense Authorization Act in committee; his 2026 Foreign Affairs essay presses the rest of the Defense Department to follow the Marine Corps in passing an audit.', source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/ros-op-eds/why-i-was-proud-be-lone-vote-against-defense-budget'} },
       { topic:'Federal Spending', icon:'⚖️', pos:'mixed', issueKey:'cut_spending', issueStance:'mixed', text:'Authored a Progressive Deficit Reduction Plan to "reduce the deficit by $12 trillion over the next decade" that would "cut spending by modernizing the Pentagon, tackling Medicare Advantage upcoding and fraud, negotiating drug prices" — while redirecting the savings into new spending.', evidence:'His plan lists $2.4 trillion in cuts ($850B military, $830B Medicare Advantage fraud, $200B drug prices, $170B fossil-fuel subsidies, $333B procurement) and spends the proceeds on "childcare, universal healthcare, affordable housing, free college, advanced manufacturing, and good-paying jobs."', source:{ label:'Rep. Ro Khanna — Unveils Progressive Deficit Reduction Plan to Reduce Deficit by $12 Trillion', url:'https://khanna.house.gov/media/press-releases/rep-khanna-unveils-progressive-deficit-reduction-plan-reduce-deficit-12' } },
       { topic:'America First Foreign Policy', icon:'🌐', pos:'support', issueKey:'restraint', issueStance:'support', text:'Co-founded the bipartisan War Powers Caucus to make "congressional war making powers, military restraint, and removing the U.S. from endless wars the pillars of our foreign policy," and says Americans "want peace abroad and good-paying jobs at home."', evidence:'He calls for "redirecting massive defense spending toward priorities here at home" and urged investment in "good jobs at home, not billions in more missiles that we cannot afford." He distinguishes his restraint from abandonment — on Syria he called withdrawing troops so Turkish forces could attack Kurdish communities "incomprehensible."', source:{ label:'Rep. Ro Khanna — Khanna, Biggs Launch Bipartisan War Powers Caucus', url:'https://khanna.house.gov/media/press-releases/release-khanna-briggs-launch-bipartisan-war-powers-caucus' } },
@@ -6392,7 +6409,11 @@
       { topic:'Military Aid to Israel', icon:'🇮🇱', pos:'oppose', issueKey:'israel_support', issueStance:'oppose',
         text:'Opposes U.S. aid to Israel, including funding for offensive and defensive weapons such as the Iron Dome, having earlier objected to "a blank check for Netanyahu and offensive weapons unconditionally."',
         evidence:'His 2024 position affirmed Israel\'s right to self-defense and support for strengthening Iron Dome; by 2026 he argued Israel can buy the system with its own money.',
-        source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/press-releases/statement-khanna-castro-velazquez-doggett-jayapalocasio-cortez-balint-casar'} },
+        source:{label:'khanna.house.gov', url:'https://khanna.house.gov/media/press-releases/statement-khanna-castro-velazquez-doggett-jayapalocasio-cortez-balint-casar'},
+        sources:[
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 15:23)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=923", excerpt:"“Now, I voted against the offensive weapons aid about last year, but we approved it.”" }
+        ] },
       // ── Bookmark stance cards (Dec 17, 2026): the member's own X post and floor video; no khanna.house.gov release on the H.R. 185 override is posted ──
       { topic:"Epstein Files Transparency", icon:"📂", pos:"support", issueKey:"epstein_files_transparency", issueStance:"support", claim:'campaign',
         text:"Ahead of the override vote on H.R. 185, which he co-wrote with Rep. Massie, he posted: “Overriding Trump's veto and passing @RepThomasMassie and my Epstein 2.0 is about our moral renewal as a nation.”",
@@ -6400,7 +6421,270 @@
         source:{label:"x.com — social media post with video, 2026-12-17", url:"https://x.com/RepRoKhanna/status/2133588816497897700"},
         sources:[
           { type:"social media post (own X account, @RepRoKhanna) with video of his House floor remarks", label:"x.com — social media post with video, 2026-12-17", date:"2026-12-17", link:"https://x.com/RepRoKhanna/status/2133588816497897700", excerpt:"“Overriding Trump's veto and passing @RepThomasMassie and my Epstein 2.0 is about our moral renewal as a nation.” [Floor video: “today, when we pass Epstein 2.0 over Trump's veto…”]" },
-          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." }
+          { type:"official roll call (Clerk of the House)", label:"Clerk of the House — Roll Call 379, H.R. 185 veto override, 2026-12-17", date:"2026-12-17", link:"https://clerk.house.gov/Votes/2026379", excerpt:"On agreeing to pass, the objections of the President to the contrary notwithstanding: Passed, Yeas 415, Nays 5." },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278)", label:"YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278, Feb. 9, 2026 (at 3:44)", date:"2026-02-09", link:"https://www.youtube.com/watch?v=PH2q56vPPNc&t=224", excerpt:"“All he's got to do is put out a statement, release all the files.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Term Limits for Congress", icon:"⏳", pos:"support", issueKey:"term_limits", issueStance:"support",
+        text:"Supports term limits for members of Congress: no more than 12 years in the House or two terms in the Senate. On Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026, he said, “I don't think you should do more than 12 years as a house member or two terms as a senator.”",
+        evidence:"Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026, at 1:26:07.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026 (at 1:26:07)",
+        source:{label:"YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026 (at 1:26:07)", url:"https://www.youtube.com/watch?v=euyRmOQyhIs&t=5167"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271)", label:"YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026 (at 1:26:07)", date:"2026-01-15", link:"https://www.youtube.com/watch?v=euyRmOQyhIs&t=5167", excerpt:"“I don't think you should do more than 12 years as a house member or two terms as a senator.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Ban Congressional Stock Trading", icon:"🚫", pos:"support", issueKey:"stock_trading_ban", issueStance:"support",
+        text:"Strongly supports banning stock trading by members of Congress and requiring assets be held in a trust. On All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025, he said, “I am totally for uh a stock trading ban. I've led on that.”",
+        evidence:"All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025, at 51:44.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 51:44)",
+        source:{label:"YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 51:44)", url:"https://www.youtube.com/watch?v=4ysh99UaUOo&t=3104"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech)", label:"YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 51:44)", date:"2025-10-02", link:"https://www.youtube.com/watch?v=4ysh99UaUOo&t=3104", excerpt:"“I am totally for uh a stock trading ban. I've led on that.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Ban Members of Congress Becoming Lobbyists", icon:"🚪", pos:"support", issueKey:"lobbying_revolving_door", issueStance:"support",
+        text:"Backs a lifetime ban on members of Congress becoming lobbyists through his Drain the Swamp / political reform act. On This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, he said, “And that's why I have a bill uh it's called the Drain the Swamp Act or my political reform act and it says ban members of Congress from ever becoming lobbyists.”",
+        evidence:"This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, at 1:46:14.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:46:14)",
+        source:{label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:46:14)", url:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=6374"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:46:14)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=6374", excerpt:"“And that's why I have a bill uh it's called the Drain the Swamp Act or my political reform act and it says ban members of Congress from ever becoming lobbyists.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Term Limits for Supreme Court Justices", icon:"⚖️", pos:"support", issueKey:"scotus_reform", issueStance:"support",
+        text:"Includes term limits for Supreme Court justices in his political reform proposal. On All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023, he said, “Let's have term limits for Supreme Court justices.”",
+        evidence:"All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023, at 17:40.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023 (at 17:40)",
+        source:{label:"YouTube — Rep. Ro Khanna | All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023 (at 17:40)", url:"https://www.youtube.com/watch?v=rid9NMSeqXQ&t=1060"},
+        sources:[
+          { type:"interview (YouTube, All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more)", label:"YouTube — Rep. Ro Khanna | All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023 (at 17:40)", date:"2023-09-12", link:"https://www.youtube.com/watch?v=rid9NMSeqXQ&t=1060", excerpt:"“Let's have term limits for Supreme Court justices.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"H-1B Visas: Reform Abuse, Keep Program", icon:"💼", pos:"mixed", issueKey:"h1b_visas", issueStance:"mixed",
+        text:"Supports the H-1B program but says it has been abused and needs reform (prevailing wage, skilled categories). On PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025, he said, “I think the H1B program has been abused needs reform though I support it”",
+        evidence:"PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025, at 1:59:33.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025 (at 1:59:33)",
+        source:{label:"YouTube — Rep. Ro Khanna | PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025 (at 1:59:33)", url:"https://www.youtube.com/watch?v=-SXHAHNSibQ&t=7173"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast Ep. 540 w/ Ro Khanna)", label:"YouTube — Rep. Ro Khanna | PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025 (at 1:59:33)", date:"2025-01-28", link:"https://www.youtube.com/watch?v=-SXHAHNSibQ&t=7173", excerpt:"“I think the H1B program has been abused needs reform though I support it”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Secure Border", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support",
+        text:"Says the U.S. needs a secure border and that Democrats should acknowledge too many people were let in under the Biden administration. On All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025, he said, “We need a secure border.”",
+        evidence:"All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025, at 6:26.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 6:26)",
+        source:{label:"YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 6:26)", url:"https://www.youtube.com/watch?v=4ysh99UaUOo&t=386"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech)", label:"YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 6:26)", date:"2025-10-02", link:"https://www.youtube.com/watch?v=4ysh99UaUOo&t=386", excerpt:"“We need a secure border.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Asylum Claims", icon:"🛂", pos:"oppose", issueKey:"asylum_rules", issueStance:"oppose",
+        text:"Opposes shutting down essentially all asylum claims. On All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025, he said, “Now, I don't agree with Trump in the way he's shut down uh basically all asylum claims and and he's just taken it to to to zero. And I don't agree with that approach.”",
+        evidence:"All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025, at 6:47.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 6:47)",
+        source:{label:"YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 6:47)", url:"https://www.youtube.com/watch?v=4ysh99UaUOo&t=407"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech)", label:"YouTube — Rep. Ro Khanna | All-In Podcast: Ro Khanna Calls Out Both Parties: Immigration, Tech & Free Speech, Oct. 2, 2025 (at 6:47)", date:"2025-10-02", link:"https://www.youtube.com/watch?v=4ysh99UaUOo&t=407", excerpt:"“Now, I don't agree with Trump in the way he's shut down uh basically all asylum claims and and he's just taken it to to to zero. And I don't agree with that approach.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Mass Deportations", icon:"🚨", pos:"oppose", issueKey:"deportations", issueStance:"oppose",
+        text:"Supports deporting criminals but opposes mass deportation of long-term, law-abiding undocumented immigrants. On PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025, he said, “my view is that most Americans want the criminals uh out but they do not want the mass deportation of people who've been here for many years even if they came here undocumented if they're law- Abiding and if they're paying taxes”",
+        evidence:"PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025, at 1:18:21.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025 (at 1:18:21)",
+        source:{label:"YouTube — Rep. Ro Khanna | PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025 (at 1:18:21)", url:"https://www.youtube.com/watch?v=-SXHAHNSibQ&t=4701"},
+        sources:[
+          { type:"interview (YouTube, PBD Podcast Ep. 540 w/ Ro Khanna)", label:"YouTube — Rep. Ro Khanna | PBD Podcast Ep. 540 w/ Ro Khanna, Jan. 28, 2025 (at 1:18:21)", date:"2025-01-28", link:"https://www.youtube.com/watch?v=-SXHAHNSibQ&t=4701", excerpt:"“my view is that most Americans want the criminals uh out but they do not want the mass deportation of people who've been here for many years even if they came here undocumented if they're law- Abiding and if they're paying taxes”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Raise the Minimum / Living Wage", icon:"💵", pos:"support", issueKey:"minimum_wage", issueStance:"support",
+        text:"Supports raising the minimum/living wage to $15. On The Adam Friedland Show: RO KHANNA Talks Elon Musk, Bernie Sanders, Can We Fix This?, June 4, 2025, he said, “And had he won, we would have fought for a living wage, $15 wage.”",
+        evidence:"The Adam Friedland Show: RO KHANNA Talks Elon Musk, Bernie Sanders, Can We Fix This?, June 4, 2025, at 26:39.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | The Adam Friedland Show: RO KHANNA Talks Elon Musk, Bernie Sanders, Can We Fix This?, June 4, 2025 (at 26:39)",
+        source:{label:"YouTube — Rep. Ro Khanna | The Adam Friedland Show: RO KHANNA Talks Elon Musk, Bernie Sanders, Can We Fix This?, June 4, 2025 (at 26:39)", url:"https://www.youtube.com/watch?v=i2eQceT2eq0&t=1599"},
+        sources:[
+          { type:"interview (YouTube, The Adam Friedland Show: RO KHANNA Talks Elon Musk, Bernie Sanders, Can We Fix This?)", label:"YouTube — Rep. Ro Khanna | The Adam Friedland Show: RO KHANNA Talks Elon Musk, Bernie Sanders, Can We Fix This?, June 4, 2025 (at 26:39)", date:"2025-06-04", link:"https://www.youtube.com/watch?v=i2eQceT2eq0&t=1599", excerpt:"“And had he won, we would have fought for a living wage, $15 wage.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Billionaire Wealth Tax", icon:"📊", pos:"support", issueKey:"wealth_inequality_tax_fairness", issueStance:"support",
+        text:"Supports a wealth tax on billionaires, including a 5% billionaire tax. On On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026, he said, “Well, I've I've always been uh for a wealth tax.”",
+        evidence:"On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026, at 35:48.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026 (at 35:48)",
+        source:{label:"YouTube — Rep. Ro Khanna | On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026 (at 35:48)", url:"https://www.youtube.com/watch?v=Cw2RaCyNyWI&t=2148"},
+        sources:[
+          { type:"interview (YouTube, On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files)", label:"YouTube — Rep. Ro Khanna | On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026 (at 35:48)", date:"2026-01-15", link:"https://www.youtube.com/watch?v=Cw2RaCyNyWI&t=2148", excerpt:"“Well, I've I've always been uh for a wealth tax.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Lower Prescription Drug Prices", icon:"💉", pos:"support", issueKey:"health_drug_prices", issueStance:"support",
+        text:"Supports ensuring Americans pay no more for prescription drugs than people in other industrialized countries; introduced it as legislation. On This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, he said, “Trump, one thing that I agree with, he comes out and he says Americans shouldn't pay a higher price than any other industrialized country. Yeah, I'm the first congressperson actually uh to introduce his executive order as a law.”",
+        evidence:"This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, at 29:21.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 29:21)",
+        source:{label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 29:21)", url:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=1761"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 29:21)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=1761", excerpt:"“Trump, one thing that I agree with, he comes out and he says Americans shouldn't pay a higher price than any other industrialized country. Yeah, I'm the first congressperson actually uh to introduce his executive order as a law.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Reproductive Rights", icon:"✊", pos:"support", issueKey:"pro_choice", issueStance:"support",
+        text:"Says he has been 100% supportive of reproductive rights. On Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024, he said, “I've been uh 100% supportive of Reproductive Rights”",
+        evidence:"Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024, at 50:28.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024 (at 50:28)",
+        source:{label:"YouTube — Rep. Ro Khanna | Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024 (at 50:28)", url:"https://www.youtube.com/watch?v=S0D2Gpxo4E4&t=3028"},
+        sources:[
+          { type:"interview (YouTube, Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion)", label:"YouTube — Rep. Ro Khanna | Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024 (at 50:28)", date:"2024-02-22", link:"https://www.youtube.com/watch?v=S0D2Gpxo4E4&t=3028", excerpt:"“I've been uh 100% supportive of Reproductive Rights”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"LGBTQ & Trans Rights", icon:"🏳️‍🌈", pos:"support", issueKey:"lgbtq_rights", issueStance:"support",
+        text:"Says Democrats should not compromise on abortion, trans, or LGBT rights. On On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026, he said, “So I don't think that you compromise on abortion rights or trans rights or LGBT rights”",
+        evidence:"On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026, at 57:39.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026 (at 57:39)",
+        source:{label:"YouTube — Rep. Ro Khanna | On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026 (at 57:39)", url:"https://www.youtube.com/watch?v=Cw2RaCyNyWI&t=3459"},
+        sources:[
+          { type:"interview (YouTube, On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files)", label:"YouTube — Rep. Ro Khanna | On with Kara Swisher: The names are in there: Rep. Ro Khanna on Epstein files, Jan. 15, 2026 (at 57:39)", date:"2026-01-15", link:"https://www.youtube.com/watch?v=Cw2RaCyNyWI&t=3459", excerpt:"“So I don't think that you compromise on abortion rights or trans rights or LGBT rights”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Data Privacy / Internet Bill of Rights", icon:"🔒", pos:"support", issueKey:"privacy_rights", issueStance:"support",
+        text:"Supports data privacy protections: no data collection without consent, transparency on government-held data and algorithms; co-authored an Internet Bill of Rights. On This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, he said, “Your data should not be collected without your consent.”",
+        evidence:"This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, at 59:48.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 59:48)",
+        source:{label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 59:48)", url:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=3588"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 59:48)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=3588", excerpt:"“Your data should not be collected without your consent.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"AI Regulation", icon:"🤖", pos:"support", issueKey:"ai_regulation", issueStance:"support",
+        text:"Supports laws keeping humans in charge of AI and opposed the proposed 10-year moratorium on state AI regulation. On This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, he said, “It has we have to have laws that say ultimately uh human beings are in charge”",
+        evidence:"This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, at 1:11:46.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:11:46)",
+        source:{label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:11:46)", url:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=4306"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:11:46)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=4306", excerpt:"“It has we have to have laws that say ultimately uh human beings are in charge”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Human Control Over Military AI", icon:"💻", pos:"support", issueKey:"military_cyber_ai", issueStance:"support",
+        text:"Says a human must make decisions before any military use of AI or military strike. On This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, he said, “And I think that one of the things we need to adopt for the United States is there has to be a human being making decisions before any military use, any military strike.”",
+        evidence:"This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, at 1:06:38.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:06:38)",
+        source:{label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:06:38)", url:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=3998"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:06:38)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=3998", excerpt:"“And I think that one of the things we need to adopt for the United States is there has to be a human being making decisions before any military use, any military strike.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"AI, Automation & Worker Protections", icon:"🤖", pos:"support", issueKey:"ai_jobs_automation", issueStance:"support",
+        text:"Supports laws protecting workers amid AI automation (e.g., requiring human drivers for safety) and giving workers a say in how AI is used. On This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, he said, “That's why we need to pass laws saying no I I need a truck driver for safety.”",
+        evidence:"This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025, at 1:16:31.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:16:31)",
+        source:{label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:16:31)", url:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=4591"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #591: Ro Khanna)", label:"YouTube — Rep. Ro Khanna | This Past Weekend w/ Theo Von #591: Ro Khanna, June 20, 2025 (at 1:16:31)", date:"2025-06-20", link:"https://www.youtube.com/watch?v=y3jiUhCKhpw&t=4591", excerpt:"“That's why we need to pass laws saying no I I need a truck driver for safety.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Free Speech", icon:"🗣", pos:"support", issueKey:"free_speech", issueStance:"support",
+        text:"Describes himself as a staunch free-speech supporter; opposed Twitter removing the New York Post Hunter Biden laptop story. On Coleman Hughes: Coleman Challenges Ro Khanna on Israel, the Progressive Left—and 2028, Aug. 10, 2026, he said, “And I sent a private email at the time to Vijay Gaddde saying uh I don't believe Twitter should be taking down the uh post New York Post story.”",
+        evidence:"Coleman Hughes: Coleman Challenges Ro Khanna on Israel, the Progressive Left—and 2028, Aug. 10, 2026, at 3:55.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Coleman Hughes: Coleman Challenges Ro Khanna on Israel, the Progressive Left—and 2028, Aug. 10, 2026 (at 3:55)",
+        source:{label:"YouTube — Rep. Ro Khanna | Coleman Hughes: Coleman Challenges Ro Khanna on Israel, the Progressive Left—and 2028, Aug. 10, 2026 (at 3:55)", url:"https://www.youtube.com/watch?v=CpWy4ShR8NY&t=235"},
+        sources:[
+          { type:"interview (YouTube, Coleman Hughes: Coleman Challenges Ro Khanna on Israel, the Progressive Left—and 2028)", label:"YouTube — Rep. Ro Khanna | Coleman Hughes: Coleman Challenges Ro Khanna on Israel, the Progressive Left—and 2028, Aug. 10, 2026 (at 3:55)", date:"2026-08-10", link:"https://www.youtube.com/watch?v=CpWy4ShR8NY&t=235", excerpt:"“And I sent a private email at the time to Vijay Gaddde saying uh I don't believe Twitter should be taking down the uh post New York Post story.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Free Public College", icon:"🎓", pos:"support", issueKey:"edu_college_cost", issueStance:"support",
+        text:"Supports free public college and new trade schools. On Bloomberg: Ro Khanna on Stopping the Iran War, Epstein and Taxing Billionaires | The Mishal Husain Show, Mar. 20, 2026, he said, “that we need a living wage, that we need a free public college and a thousand new trade schools, a new economic patriotism”",
+        evidence:"Bloomberg: Ro Khanna on Stopping the Iran War, Epstein and Taxing Billionaires | The Mishal Husain Show, Mar. 20, 2026, at 9:45.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Bloomberg: Ro Khanna on Stopping the Iran War, Epstein and Taxing Billionaires | The Mishal Husain Show, Mar. 20, 2026 (at 9:45)",
+        source:{label:"YouTube — Rep. Ro Khanna | Bloomberg: Ro Khanna on Stopping the Iran War, Epstein and Taxing Billionaires | The Mishal Husain Show, Mar. 20, 2026 (at 9:45)", url:"https://www.youtube.com/watch?v=LV2DdMZwnCM&t=585"},
+        sources:[
+          { type:"interview (YouTube, Bloomberg: Ro Khanna on Stopping the Iran War, Epstein and Taxing Billionaires | The Mishal Husain Show)", label:"YouTube — Rep. Ro Khanna | Bloomberg: Ro Khanna on Stopping the Iran War, Epstein and Taxing Billionaires | The Mishal Husain Show, Mar. 20, 2026 (at 9:45)", date:"2026-03-20", link:"https://www.youtube.com/watch?v=LV2DdMZwnCM&t=585", excerpt:"“that we need a living wage, that we need a free public college and a thousand new trade schools, a new economic patriotism”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Student Loan Forgiveness", icon:"🎒", pos:"support", issueKey:"student_debt_college_access", issueStance:"support",
+        text:"Advocates forgiving student loans for working- and middle-class borrowers. On Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025, he said, “And that is why I've advocated for forgiving student loans for people in the working and middle class.”",
+        evidence:"Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025, at 1:18:11.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025 (at 1:18:11)",
+        source:{label:"YouTube — Rep. Ro Khanna | Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025 (at 1:18:11)", url:"https://www.youtube.com/watch?v=fGQt57SsIMY&t=4691"},
+        sources:[
+          { type:"town hall (YouTube, Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna)", label:"YouTube — Rep. Ro Khanna | Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025 (at 1:18:11)", date:"2025-07-21", link:"https://www.youtube.com/watch?v=fGQt57SsIMY&t=4691", excerpt:"“And that is why I've advocated for forgiving student loans for people in the working and middle class.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Invest in Public Schools", icon:"🍎", pos:"support", issueKey:"public_schools", issueStance:"support",
+        text:"Calls for shifting a share of Pentagon/overseas war spending into public schools. On Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025, he said, “How about we take 10% of that money, 10% of that money and put it in our public schools?”",
+        evidence:"Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025, at 47:01.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025 (at 47:01)",
+        source:{label:"YouTube — Rep. Ro Khanna | Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025 (at 47:01)", url:"https://www.youtube.com/watch?v=fGQt57SsIMY&t=2821"},
+        sources:[
+          { type:"town hall (YouTube, Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna)", label:"YouTube — Rep. Ro Khanna | Benefits Over Billionaires Town Hall in Greenville, SC, with Congressman Ro Khanna, July 21, 2025 (at 47:01)", date:"2025-07-21", link:"https://www.youtube.com/watch?v=fGQt57SsIMY&t=2821", excerpt:"“How about we take 10% of that money, 10% of that money and put it in our public schools?”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Unions & Union Density", icon:"🤝", pos:"support", issueKey:"union_rights", issueStance:"support",
+        text:"Supports increasing union density, including by linking federal contracts to it. On NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run, Aug. 13, 2026, he said, “we're going to increase the living wage, we're going to increase union density by linking federal contracts to that.”",
+        evidence:"NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run, Aug. 13, 2026, at 44:10.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run, Aug. 13, 2026 (at 44:10)",
+        source:{label:"YouTube — Rep. Ro Khanna | NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run, Aug. 13, 2026 (at 44:10)", url:"https://www.youtube.com/watch?v=RKdaFGW1tks&t=2650"},
+        sources:[
+          { type:"interview (YouTube, NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run)", label:"YouTube — Rep. Ro Khanna | NPR Newsmakers: Ro Khanna lays out progressive agenda as he 'seriously' considers presidential run, Aug. 13, 2026 (at 44:10)", date:"2026-08-13", link:"https://www.youtube.com/watch?v=RKdaFGW1tks&t=2650", excerpt:"“we're going to increase the living wage, we're going to increase union density by linking federal contracts to that.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Antitrust / Break Up Big Tech", icon:"🔍", pos:"support", issueKey:"antitrust_big_tech", issueStance:"support",
+        text:"Supports stronger antitrust enforcement on Big Tech and has said Facebook's Instagram and WhatsApp should have been separate. On Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024, he said, “and having competition and i' I've I've supported uh Stronger Anti-Trust enforcement on these companies”",
+        evidence:"Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024, at 37:38.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024 (at 37:38)",
+        source:{label:"YouTube — Rep. Ro Khanna | Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024 (at 37:38)", url:"https://www.youtube.com/watch?v=S0D2Gpxo4E4&t=2258"},
+        sources:[
+          { type:"interview (YouTube, Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion)", label:"YouTube — Rep. Ro Khanna | Bishop Barron Presents: Congressman Ro Khanna - Politics and Religion, Feb. 22, 2024 (at 37:38)", date:"2024-02-22", link:"https://www.youtube.com/watch?v=S0D2Gpxo4E4&t=2258", excerpt:"“and having competition and i' I've I've supported uh Stronger Anti-Trust enforcement on these companies”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Permitting Reform", icon:"⏱", pos:"mixed", issueKey:"permitting_reform", issueStance:"mixed",
+        text:"Supports a version of permitting reform (for chips plants, clean energy, housing) but disagreed with parts of the Manchin proposal such as the Mountain Valley Pipeline and Willow. On All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023, he said, “Well, look, I I I I am for a version of permitting reform.”",
+        evidence:"All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023, at 14:35.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023 (at 14:35)",
+        source:{label:"YouTube — Rep. Ro Khanna | All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023 (at 14:35)", url:"https://www.youtube.com/watch?v=rid9NMSeqXQ&t=875"},
+        sources:[
+          { type:"interview (YouTube, All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more)", label:"YouTube — Rep. Ro Khanna | All-In Summit: Ro Khanna on China, political reform, major challenges facing the US and more, Sep. 12, 2023 (at 14:35)", date:"2023-09-12", link:"https://www.youtube.com/watch?v=rid9NMSeqXQ&t=875", excerpt:"“Well, look, I I I I am for a version of permitting reform.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"CHIPS Act & Domestic Manufacturing", icon:"🔧", pos:"support", issueKey:"chips_manufacturing", issueStance:"support",
+        text:"Supports investing in the CHIPS and Science Act, which he says he co-authored, and additional \"Chips acts\" for other industries. On Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023, he said, “requires properly investing the 280 billion dollars in the chips and science act which I also co-authored”",
+        evidence:"Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023, at 12:09.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023 (at 12:09)",
+        source:{label:"YouTube — Rep. Ro Khanna | Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023 (at 12:09)", url:"https://www.youtube.com/watch?v=-D99SB7FC8g&t=729"},
+        sources:[
+          { type:"interview (YouTube, Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC)", label:"YouTube — Rep. Ro Khanna | Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023 (at 12:09)", date:"2023-04-25", link:"https://www.youtube.com/watch?v=-D99SB7FC8g&t=729", excerpt:"“requires properly investing the 280 billion dollars in the chips and science act which I also co-authored”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Deter Invasion of Taiwan", icon:"🇹🇼", pos:"support", issueKey:"taiwan_support", issueStance:"support",
+        text:"Supports deterrence to prevent a Chinese invasion or blockade of Taiwan. On Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023, he said, “we can deter Gigi ping from militarily invading or blockading Taiwan”",
+        evidence:"Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023, at 21:54.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023 (at 21:54)",
+        source:{label:"YouTube — Rep. Ro Khanna | Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023 (at 21:54)", url:"https://www.youtube.com/watch?v=-D99SB7FC8g&t=1314"},
+        sources:[
+          { type:"interview (YouTube, Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC)", label:"YouTube — Rep. Ro Khanna | Hoover Institution: Congressman Ro Khanna Articulates Vision for Peaceful Competition with the PRC, Apr. 25, 2023 (at 21:54)", date:"2023-04-25", link:"https://www.youtube.com/watch?v=-D99SB7FC8g&t=1314", excerpt:"“we can deter Gigi ping from militarily invading or blockading Taiwan”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Regime Change in Venezuela", icon:"🇻🇪", pos:"oppose", issueKey:"venezuela_policy", issueStance:"oppose",
+        text:"Opposes regime-change wars, including regime change in Venezuela. On Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026, he said, “I'm against these kind of regime change wars. I'm against going and trying to do regime change in Venezuela.”",
+        evidence:"Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026, at 1:06:05.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026 (at 1:06:05)",
+        source:{label:"YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026 (at 1:06:05)", url:"https://www.youtube.com/watch?v=euyRmOQyhIs&t=3965"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271)", label:"YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Unpacking What Could Be One of the Biggest Scandals in 100 Years | SRS #271, Jan. 15, 2026 (at 1:06:05)", date:"2026-01-15", link:"https://www.youtube.com/watch?v=euyRmOQyhIs&t=3965", excerpt:"“I'm against these kind of regime change wars. I'm against going and trying to do regime change in Venezuela.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Nuclear Power", icon:"⚛️", pos:"support", issueKey:"nuclear_power", issueStance:"support",
+        text:"Says he is very pro-nuclear and that nuclear has to be part of the mix for tackling climate change. On Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278, Feb. 9, 2026, he said, “I'm I'm very pro- nuclear.”",
+        evidence:"Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278, Feb. 9, 2026, at 1:31:56.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278, Feb. 9, 2026 (at 1:31:56)",
+        source:{label:"YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278, Feb. 9, 2026 (at 1:31:56)", url:"https://www.youtube.com/watch?v=PH2q56vPPNc&t=5516"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278)", label:"YouTube — Rep. Ro Khanna | Shawn Ryan Show: Ro Khanna - Why is Congress Afraid to Subpoena Every Name in the Epstein Files? | SRS #278, Feb. 9, 2026 (at 1:31:56)", date:"2026-02-09", link:"https://www.youtube.com/watch?v=PH2q56vPPNc&t=5516", excerpt:"“I'm I'm very pro- nuclear.”" }
+        ] },
+      // ── Rep. Ro Khanna YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Congressional Authority Over Tariffs", icon:"⚖️", pos:"support", issueKey:"tariffs_authority", issueStance:"support",
+        text:"Says tariff authority should rest with Congress rather than executive order; co-sponsored legislation reclaiming Congress's tariff authority. On Hoover Institution: Tangled Up in Blue with Rep. Ro Khanna: Tariffs, Trump, and Progressive Capitalism, Apr. 29, 2025, he said, “Well, I I agree with you on that it should be Congress and not executive order”",
+        evidence:"Hoover Institution: Tangled Up in Blue with Rep. Ro Khanna: Tariffs, Trump, and Progressive Capitalism, Apr. 29, 2025, at 8:48.",
+        detail:"Stated position, not a vote — YouTube — Rep. Ro Khanna | Hoover Institution: Tangled Up in Blue with Rep. Ro Khanna: Tariffs, Trump, and Progressive Capitalism, Apr. 29, 2025 (at 8:48)",
+        source:{label:"YouTube — Rep. Ro Khanna | Hoover Institution: Tangled Up in Blue with Rep. Ro Khanna: Tariffs, Trump, and Progressive Capitalism, Apr. 29, 2025 (at 8:48)", url:"https://www.youtube.com/watch?v=4Qu9Umk0u2k&t=528"},
+        sources:[
+          { type:"interview (YouTube, Hoover Institution: Tangled Up in Blue with Rep. Ro Khanna: Tariffs, Trump, and Progressive Capitalism)", label:"YouTube — Rep. Ro Khanna | Hoover Institution: Tangled Up in Blue with Rep. Ro Khanna: Tariffs, Trump, and Progressive Capitalism, Apr. 29, 2025 (at 8:48)", date:"2025-04-29", link:"https://www.youtube.com/watch?v=4Qu9Umk0u2k&t=528", excerpt:"“Well, I I agree with you on that it should be Congress and not executive order”" }
         ] },
     ],
     massie: [
