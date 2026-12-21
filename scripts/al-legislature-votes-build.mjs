@@ -19,11 +19,11 @@
 //   member-by-member from the named voter lists and asserted to match
 //   identically (allTalliesVerified: true).
 // - Every voter is matched deterministically by chamber + official roll-call
-//   name. Only 3 Alabama state legislators are active profiled profiles in
-//   cmp-data.js (Senators Bobby Singleton SD 24, Garlan Gudger SD 4, Steve
-//   Livingston SD 8); no Alabama House member is profiled. Every other voter is
-//   logged cleanly as an unprofiled sitting member, with zero unrecognized or
-//   ambiguous names among profiled legislators.
+//   name. All 140 sitting Alabama legislators (35 Senate + 105 House, the
+//   2026-2030 Legislature seated Nov. 4, 2026) are profiled in cmp-data.js.
+//   118 of them returned and are matched; the 22 newly elected members have no
+//   2025-2026 votes. Voters who left office on Nov. 4, 2026 are logged as
+//   non-roster voters, with zero unrecognized or ambiguous names.
 // - Lopsided roll calls (losing side under 10% of yes + no) are verified and
 //   logged but not written as counting rolls.
 //
@@ -89,13 +89,133 @@ const SELECTED = [
   ["2025RS/HB 141", "S", "vote-hb141-s333", [26, 4]],
 ];
 
-// Official Senate roll-call name -> active profiled Alabama PolitiDex profile.
+// Official roll-call name (2025-2026 sessions) -> sitting profiled Alabama PolitiDex profile.
+// The full sitting 2026-2030 Alabama Legislature (35 Senate + 105 House) is profiled in cmp-data.js.
+// 118 returning members (29 Senate + 89 House) cast 2025-2026 floor votes; roll-call spellings that differ
+// from the current roster name (middle initials, nicknames) are mapped explicitly. The 22 members elected
+// Nov. 3, 2026 have no 2025-2026 votes. Voters who left office on Nov. 4, 2026 are logged as non-roster voters.
 const SENATE_NAMES = {
+  "April Weaver": "april_weaver",
+  "Arthur Orr": "arthur_orr",
   "Bobby D. Singleton": "bobby_singleton",
+  "Chris Elliott": "chris_elliott",
+  "Clyde Chambliss": "clyde_chambliss",
+  "David Sessions": "david_sessions",
+  "Donnie Chesteen": "donnie_chesteen",
   "Garlan Gudger": "garlan_gudger",
+  "Gerald H. Allen": "gerald_allen",
+  "J.T. 'Jabo' Waggoner": "jabo_waggoner",
+  "Jay Hovey": "jay_hovey",
+  "Josh Carnley": "josh_carnley",
+  "Keith Kelley": "keith_kelley",
+  "Kirk Hatcher": "kirk_hatcher",
+  "Lance Bell": "lance_bell",
+  "Larry Stutts": "larry_stutts",
+  "Linda Coleman-Madison": "linda_coleman_madison",
+  "Matt Woods": "matt_woods",
+  "Merika Coleman": "merika_coleman",
+  "Randy Price": "randy_price",
+  "Robert Stewart": "rob_stewart",
+  "Rodger M. Smitherman": "rodger_smitherman",
+  "Shay Shelnutt": "shay_shelnutt",
   "Steve Livingston": "steve_livingston",
+  "Tim Melson": "tim_melson",
+  "Vivian Davis Figures": "vivian_figures",
+  "Wes Kitchens": "wes_kitchens",
+  "Will Barfoot": "will_barfoot",
+  "William M. Beasley": "billy_beasley",
 };
-const HOUSE_NAMES = {};
+const HOUSE_NAMES = {
+  "Adline Clarke": "adline_clarke",
+  "Alan Baker": "alan_baker",
+  "Allen Treadaway": "allen_treadaway",
+  "Andy Whitt": "andy_whitt",
+  "Anthony Daniels": "anthony_daniels",
+  "Arnold Mooney": "arnold_mooney",
+  "Artis 'A.J.' McCampbell": "a_j_mccampbell",
+  "Barbara Drummond": "barbara_drummond",
+  "Ben Harrison": "ben_harrison",
+  "Ben Robbins": "ben_robbins",
+  "Berry Forte": "berry_forte",
+  "Bill Lamb": "bill_lamb",
+  "Brock Colvin": "brock_colvin",
+  "Bryan Brinyark": "bryan_brinyark",
+  "Chad Robertson": "chad_robertson",
+  "Chip Brown": "chip_brown",
+  "Chris Blackshear": "chris_blackshear",
+  "Chris England": "chris_england",
+  "Chris Pringle": "chris_pringle",
+  "Chris Sells": "chris_sells",
+  "Cindy Myrex": "cindy_myrex",
+  "Corley Ellis": "corley_ellis",
+  "Craig Lipscomb": "craig_lipscomb",
+  "Curtis Travis": "curtis_travis",
+  "Danny Crawford": "danny_crawford",
+  "Danny Garrett": "danny_garrett",
+  "David Faulkner": "david_faulkner",
+  "David Standridge": "david_standridge",
+  "Donna Givens": "donna_givens",
+  "Ed Oliver": "ed_oliver",
+  "Ernie Yarbrough": "ernie_yarbrough",
+  "Frances Holk-Jones": "frances_holk_jones",
+  "Ginny Shaver": "ginny_shaver",
+  "Heath Allbright": "heath_allbright",
+  "Ivan Smith": "van_smith",
+  "James Lomax": "james_lomax",
+  "Jamie Kiel": "jamie_kiel",
+  "Jeana Ross": "jeana_ross",
+  "Jeff Sorrells": "jeff_sorrells",
+  "Jennifer Fidler": "jennifer_fidler",
+  "Jeremy Gray": "jeremy_gray",
+  "Jerry Starnes": "jerry_starnes",
+  "Joe Lovvorn": "joe_lovvorn",
+  "Kelvin Lawrence": "kelvin_lawrence",
+  "Kenneth Paschal": "kenneth_paschal",
+  "Kenyatté Hassell": "kenyatte_hassell",
+  "Kerry (Bubba) Underwood": "bubba_underwood",
+  "Kristin Nelson": "kristin_nelson",
+  "Laura Hall": "laura_hall",
+  "Mack Butler": "mack_butler",
+  "Marcus Paramore": "marcus_paramore",
+  "Margie Wilcox": "margie_wilcox",
+  "Marilyn Lands": "marilyn_lands",
+  "Mark Gidley": "mark_gidley",
+  "Mark Shirey": "mark_shirey",
+  "Mary Moore": "mary_moore",
+  "Matthew Hammett": "matthew_hammett",
+  "Mike Kirkland": "mike_kirkland",
+  "Mike Shaw": "mike_shaw",
+  "Napoleon Bracy": "napoleon_bracy",
+  "Nathaniel Ledbetter": "nathaniel_ledbetter",
+  "Neil Rafferty": "neil_rafferty",
+  "Norman Crow": "norman_crow",
+  "Ontario Tillman": "ontario_tillman",
+  "Parker Moore": "parker_moore",
+  "Patrice McClammy": "penni_mcclammy",
+  "Patrick Sellers": "patrick_sellers",
+  "Paul W. Lee": "paul_lee",
+  "Pebblin W. Warren": "pebblin_warren",
+  "Prince Chestnut": "prince_chestnut",
+  "Randy Wood": "randy_wood",
+  "Reed Ingram": "reed_ingram",
+  "Rex Reynolds": "rex_reynolds",
+  "Rick Rehm": "rick_rehm",
+  "Ritchie Whorton": "ritchie_whorton",
+  "Rolanda Hollis": "rolanda_hollis",
+  "Ron Bolton": "ron_bolton",
+  "Russell Bedsole": "russell_bedsole",
+  "Sam Jones": "sam_jones",
+  "Scott Stadthagen": "scott_stadthagen",
+  "Shane Stringer": "shane_stringer",
+  "Steve Clouse": "steve_clouse",
+  "Steve Hurst": "steve_hurst",
+  "Susan DuBose": "susan_dubose",
+  "TaShina Morris": "tashina_morris",
+  "Thomas Jackson": "thomas_jackson",
+  "Tim Wadsworth": "tim_wadsworth",
+  "Travis Hendrix": "travis_hendrix",
+  "Troy Stubbs": "troy_stubbs",
+};
 
 const SUBSTANTIVE = /Third Time and Pass|Concur In and Adopt|Conference Committee Report/i;
 const PROCEDURAL = /Budget Isolation|motion to Adopt$|^Motion to Adopt$|Table|Cosponsor|Cease Debate|Close Debate|Petition|Certification|Non-Concur/i;
@@ -132,7 +252,7 @@ function main() {
   const floors = JSON.parse(fs.readFileSync(FLOORS, "utf8"));
   const billsFile = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-alabama-bills.json"), "utf8"));
   const { senate, house } = loadActiveAlRoster();
-  if (senate.length !== 3 || house.length !== 0) throw new Error(`Roster ${senate.length} S / ${house.length} H`);
+  if (senate.length !== 35 || house.length !== 105) throw new Error(`Roster ${senate.length} S / ${house.length} H`);
   const rosterIds = { S: new Map(senate.map((p) => [p.id, p])), H: new Map(house.map((p) => [p.id, p])) };
   const billByRef = new Map(billsFile.bills.map((b) => [b.session + "/" + b.bill, b]));
 
@@ -230,7 +350,7 @@ function main() {
           continue;
         }
         const label = name + (ch === "S" ? " (Senate)" : " (House)");
-        const prev = nonRoster[ch].get(label) || { name: label, kind: ch === "S" ? "unprofiled sitting senator (not in cmp-data.js)" : "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)", votes: 0 };
+        const prev = nonRoster[ch].get(label) || { name: label, kind: ch === "S" ? "unprofiled 2025-2026 senator (left office Nov. 4, 2026; not in cmp-data.js)" : "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)", votes: 0 };
         prev.votes++;
         nonRoster[ch].set(label, prev);
       }
@@ -255,9 +375,9 @@ function main() {
   const unmatchedSenate = senate.filter((s) => !matched.S.has(s.id)).map((s) => s.id);
   const unmatchedHouse = house.filter((h) => !matched.H.has(h.id)).map((h) => h.id);
   const profiledVotes = {};
-  for (const p of senate) {
+  for (const p of [...senate, ...house]) {
     const rows = rollsOut.filter((r) => Object.prototype.hasOwnProperty.call(r.v, p.id));
-    profiledVotes[p.id] = { name: p.name, district: "SD " + p.district, rollCalls: rows.length, yes: rows.filter((r) => r.v[p.id] === "Y").length, no: rows.filter((r) => r.v[p.id] === "N").length, notVoting: rows.filter((r) => r.v[p.id] === "A").length };
+    profiledVotes[p.id] = { name: p.name, district: (p.chamber === "S" ? "SD " : "HD ") + p.district, rollCalls: rows.length, yes: rows.filter((r) => r.v[p.id] === "Y").length, no: rows.filter((r) => r.v[p.id] === "N").length, notVoting: rows.filter((r) => r.v[p.id] === "A").length };
   }
   const auditOut = {
     state: "AL", stateName: "Alabama", legislature: "Alabama Legislature", session: SESSION_LABEL,
@@ -288,7 +408,7 @@ function main() {
       acts: billsFile.bills.map((b) => ({ bill: b.bill, session: b.session, act: "Act " + floors[b.session + "/" + b.bill].acts[0], sosSignedByGovernor: floors[b.session + "/" + b.bill].sos.signed, sosApproved: floors[b.session + "/" + b.bill].sos.approved.split(/\s+/)[0] })),
     },
     nonRosterVoters: {
-      note: "Voters on the selected counting floor roll calls who are not active profiled Alabama legislators in cmp-data.js. Only three Alabama state senators are profiled; no Alabama House member is profiled, so every House voter is logged here.",
+      note: "Voters on the selected counting floor roll calls who are not sitting profiled Alabama legislators in cmp-data.js: 2025-2026 members whose terms ended Nov. 4, 2026 (Ala. Const. art. IV, sec. 46).",
       senate: listNon(nonRoster.S),
       house: listNon(nonRoster.H),
     },

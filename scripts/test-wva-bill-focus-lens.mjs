@@ -311,6 +311,7 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
         }
       },
       querySelector(sel) {
+        if (sel === ".pdxv3-hm") return this.children.find(c => c.className.includes("pdxv3-hm")) || null;
         if (sel === ":scope > .pdxv3-hm") return this.children.find(c => c.className.includes("pdxv3-hm")) || null;
         if (sel === ":scope > .pdxv3-card") return this.children.find(c => c.className.includes("pdxv3-card")) || null;
         if (sel === ":scope > .pdxtree-face") return this.children.find(c => c.className.includes("pdxtree-face")) || null;
@@ -398,7 +399,7 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   fakeWin.window = fakeWin;
   vm.runInContext(R("compact-wva-v3.js"), vm.createContext(fakeWin), { filename: "compact-wva-v3.js" });
 
-  const hm = root.querySelector(":scope > .pdxv3-hm");
+  const hm = hero.querySelector(":scope > .pdxv3-hm") || root.querySelector(":scope > .pdxv3-hm");
   ok(!!hm, "compact WvA header mounted");
   eq(activeLens, "focused", "profile lands on the default lens 'focused' (Focused 1–2)");
   eq(hm.getAttribute("data-pdxv3-lens"), "focused", "initial header lens is 'focused'");
