@@ -2590,6 +2590,10 @@
       '.pdx-sr-topics{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:.2rem;font-size:.74rem;color:#b8c9e2;line-height:1.4;}',
       '.pdx-sr-topics b{color:#dbe6f5;}',
       '.pdx-sr-tok.is-consistent{color:#6ee7a0;}.pdx-sr-tok.is-contradicts{color:#fca5a5;}.pdx-sr-tok.is-mixed{color:#fcd34d;}',
+      '.pdx-sr-scopes{display:inline-flex;gap:.25rem;margin:.4rem 0 .1rem;padding:.15rem;border:1px solid rgba(159,180,212,.28);border-radius:999px;}',
+      '.pdx-sr-scope{font:inherit;font-size:.72rem;font-weight:700;color:#9fdbff;background:transparent;border:0;border-radius:999px;padding:.2rem .6rem;cursor:pointer;min-height:1.6rem;}',
+      '.pdx-sr-scope.is-on{color:#0b1a33;background:#f5d77a;}',
+      '.pdx-sr-scope:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}',
       '.pdx-sr-votes>summary{list-style:none;font-size:.74rem;font-weight:700;color:#9fdbff;cursor:pointer;min-height:2rem;display:flex;align-items:center;}',
       '.pdx-sr-votes>summary::-webkit-details-marker{display:none;}',
       '.pdx-sr-votes>summary::before{content:"\\25B8";margin-right:.35rem;color:#8ea4c6;}',
@@ -2959,8 +2963,23 @@
       '<p>This score uses only ' + esc(stateName || 'state') + ' floor votes. It does not change the Direction Match number.</p></details>';
   }
   /** The labelled State record block, drawn under the vote list. '' when the person has no counting state votes. */
+  // Contested / Full record toggle. Only a State record that sends fullVotes
+  // (Massachusetts) gets it; every other state sends no fullVotes and is drawn exactly as before.
+  var _srScope = 'contested';
+  function srHasFull(rec) { return !!(rec && Array.isArray(rec.fullVotes)); }
+  function srToggleHtml(rec) {
+    if (!srHasFull(rec)) return '';
+    var full = _srScope === 'full';
+    var btn = function (scope, label, on) {
+      return '<button type="button" class="pdx-sr-scope' + (on ? ' is-on' : '') + '" data-sr-scope="' + scope + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
+    };
+    return '<div class="pdx-sr-scopes" role="group" aria-label="Which roll calls to show">' +
+      btn('contested', 'Contested', !full) + btn('full', 'Full record', full) + '</div>';
+  }
   function srBlockHtml(r, rec) {
-    if (!rec || !Array.isArray(rec.votes) || !rec.votes.length || !r) return '';
+    var fullView = srHasFull(rec) && _srScope === 'full';
+    var listed = fullView ? rec.fullVotes : (rec && rec.votes);
+    if (!rec || !r || (!Array.isArray(rec.votes) || (!rec.votes.length && !(srHasFull(rec) && rec.fullVotes.length)))) return '';
     var where = (r.stateName || 'Wyoming') + ' Legislature';
     var n = r.tested.length, html = '';
     html += '<div class="pdx-sr" data-sr-state="' + escAttr(r.state) + '" aria-label="' + escAttr('State record (' + where + ')') + '">';
@@ -2974,9 +2993,10 @@
       html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: not enough stated positions yet to score. ' + srInfoHtml(r.stateName) + '</p>';
     }
     if (n) html += '<ul class="pdx-sr-topics">' + r.tested.map(srTopicLine).join('') + '</ul>';
-    var cv = rec.votes.length;
-    html += '<details class="pdx-sr-votes"><summary>' + cv + ' counted vote' + (cv === 1 ? '' : 's') + '</summary>' +
-      '<ul class="pdx-sv-list">' + rec.votes.map(srVoteHtml).join('') + '</ul></details>';
+    html += srToggleHtml(rec);
+    var cv = Array.isArray(listed) ? listed.length : 0;
+    html += '<details class="pdx-sr-votes"' + (fullView ? ' open' : '') + '><summary>' + cv + (fullView ? ' recorded vote' : ' counted vote') + (cv === 1 ? '' : 's') + '</summary>' +
+      '<ul class="pdx-sv-list">' + (listed || []).map(srVoteHtml).join('') + '</ul></details>';
     html += '</div>';
     return html;
   }
@@ -3122,6 +3142,13 @@
       if (live && !live.__svBound) {
         live.__svBound = true;
         live.addEventListener('click', function (ev) {
+          var sc = ev.target && ev.target.closest ? ev.target.closest('[data-sr-scope]') : null;
+          if (sc && _sv && _sv.stateRecord && Array.isArray(_sv.stateRecord.fullVotes)) {
+            ev.preventDefault();
+            _srScope = sc.getAttribute('data-sr-scope') === 'full' ? 'full' : 'contested';
+            svPaint();
+            return;
+          }
           var b = ev.target && ev.target.closest ? ev.target.closest('[data-sv-more]') : null;
           if (b) { ev.preventDefault(); svMore(b); return; }
           var tp = ev.target && ev.target.closest ? ev.target.closest('[data-sv-topic]') : null;
