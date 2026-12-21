@@ -30,6 +30,7 @@ import {
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
+import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
@@ -736,6 +737,13 @@ async function resolveEntityJumpTurn(text, transcript, budgetEval, deps) {
       const idx = await loadEntityIndex(deps);
       turn = resolveCompassEntityNavigation(text, idx) || turn;
     }
+    if (turn.entity_jump && turn.entity_jump.kind === "vote" && turn.entity_jump.status === "match") {
+      try {
+        turn = await enrichVoteNavigationTurn(turn, {
+          loadLiveRollCall: deps && deps.loadLiveRollCall,
+        });
+      } catch {}
+    }
     let siteKnowledgeMeta = null;
     if (turn.entity_jump && turn.entity_jump.kind === "person_topic") {
       try {
@@ -968,6 +976,13 @@ export async function handleAgentRequest(body, deps) {
               : null,
             stance_found: Boolean(siteKnowledge.stanceHit),
             wva_found: Boolean(siteKnowledge.topicWva || (siteKnowledge.wvaSummary && siteKnowledge.wvaSummary.hasVerdict)),
+            ...(siteKnowledge.votingRecord ? { voting_record_found: Boolean(siteKnowledge.votingRecord.found) } : {}),
+            ...(siteKnowledge.billRecord ? { bill_found: Boolean(siteKnowledge.billRecord.found) } : {}),
+            ...(siteKnowledge.sunlightLedger ? { sunlight_found: Boolean(siteKnowledge.sunlightLedger.found) } : {}),
+            ...(siteKnowledge.campaignFunding ? { funding_found: Boolean(siteKnowledge.campaignFunding.found) } : {}),
+            ...(siteKnowledge.electionBallot ? { election_found: Boolean(siteKnowledge.electionBallot.found) } : {}),
+            ...(siteKnowledge.districtVoice ? { district_voice_found: Boolean(siteKnowledge.districtVoice.found) } : {}),
+            ...(Array.isArray(siteKnowledge.routes) && siteKnowledge.routes.length ? { routes: siteKnowledge.routes } : {}),
             gap_kind: siteKnowledge.gap ? siteKnowledge.gap.kind : null,
             disclosure: siteKnowledge.disclosure || null,
           }

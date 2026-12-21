@@ -26,6 +26,7 @@ import {
   resolveCompassTopic,
 } from "./compass-entity-resolver.mjs";
 import { sanitizePoliticianName } from "./compass-demand-gaps.mjs";
+import { detectSiteKnowledgeP2Intent, resolveCompassSiteKnowledgeP2 } from "./compass-site-knowledge-p2.mjs";
 
 const CORE_OF = (ISSUE_CORE_TABLE && ISSUE_CORE_TABLE.coreOf) || {};
 const PALETTE = (ISSUE_CORE_TABLE && ISSUE_CORE_TABLE.palette) || {};
@@ -569,6 +570,13 @@ export function siteKnowledgePromptBlock(k) {
  */
 export async function resolveCompassSiteKnowledge(text, opts = {}) {
   const index = opts.entityIndex || defaultCompassEntityIndex();
+  // Compass Mission 4 (Part 2): check high-signal voting-record, bill, Sunlight
+  // ledger, campaign-funding, election/ballot, and District Voice intents first
+  // (Word vs Action queries are guarded in P2 and stay on Mission 3).
+  if (detectSiteKnowledgeP2Intent(text)) {
+    const p2 = await resolveCompassSiteKnowledgeP2(text, { ...opts, entityIndex: index });
+    if (p2 && p2.matched) return p2;
+  }
   const q = detectSiteKnowledgeQuery(text, index);
   if (!q) {
     return {
