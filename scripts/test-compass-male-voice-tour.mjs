@@ -165,7 +165,7 @@ async function browserChecks() {
         const d = document.getElementById("pdx-compass-dockctl");
         return d && !d.hidden ? [...d.querySelectorAll("[data-dock]")].map((b) => b.getAttribute("data-dock") + ":" + b.getAttribute("aria-label")) : null;
       });
-      check(tag + ": corner dock shows Talk + mic-mute + voice-mute buttons", !!dock && dock.length === 3 && /^talk:/.test(dock[0]) && /^mic:/.test(dock[1]) && /^voice:/.test(dock[2]), JSON.stringify(dock));
+      check(tag + ": corner dock shows 2 buttons (mic + voice/pause, no duplicate talk)", !!dock && dock.length === 2 && /^mic:/.test(dock[0]) && /^voice:/.test(dock[1]), JSON.stringify(dock));
 
       if (vp.mobile) await p.tap('[data-followup="tour"]'); else await p.click('[data-followup="tour"]');
       await p.waitForTimeout(1500);
@@ -203,8 +203,8 @@ async function browserChecks() {
           // voice mute from the corner dock silences audio but keeps the visual tour
           await p.click('#pdx-compass-dockctl [data-dock="voice"]');
           await p.waitForTimeout(300);
-          const m = await p.evaluate(() => ({ muted: localStorage.getItem("pdx_compass_voice_muted_v1"), tour: document.documentElement.getAttribute("data-pdx-compass-tour"), pressed: document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').getAttribute("aria-pressed") }));
-          check(tag + ": corner voice-mute silences Compass while the visual tour continues", m.muted === "1" && m.tour === "active" && m.pressed === "true", JSON.stringify(m));
+          const m = await p.evaluate(() => ({ paused: window.PDXCompassOverlay.isCompassPaused(), tour: document.documentElement.getAttribute("data-pdx-compass-tour"), pressed: document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').getAttribute("aria-pressed") }));
+          check(tag + ": corner pause button pauses Compass while the tour stays open", m.paused === true && m.tour === "active" && m.pressed === "true", JSON.stringify(m));
           await p.click('#pdx-compass-dockctl [data-dock="mic"]');
           const mm = await p.evaluate(() => localStorage.getItem("pdx_compass_mic_muted_v1"));
           check(tag + ": corner mic-mute toggles and is remembered", mm === "1", String(mm));

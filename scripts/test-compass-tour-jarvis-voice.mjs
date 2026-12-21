@@ -1,8 +1,14 @@
 #!/usr/bin/env node
 /**
- * PD-597: Compass tour keeps the same Jarvis (en-US-AndrewNeural) male voice
- * from the intro through the "unmute your mic" handoff and the four-tab tour,
- * and "PolitiDex" is spoken "Polla tuh dex" (Pol-ih-tuh-dex), never "Politee-dex".
+ * PD-597: Compass Jarvis voice, single-word PolitiDex pronunciation, and mobile fixes:
+ * 1. Intro -> handoff -> 4-tab tour -> outro play pre-rendered en-US-AndrewNeural MP3s (0 speechSynthesis).
+ * 2. Compact dock pop-up has only 2 buttons (Mic mute/unmute + Pause/Resume; no duplicate Talk button).
+ *    Muting the mic NEVER stops/cancels Compass while thinking or speaking; Pause pauses Compass.
+ * 3. Post-mic AI reply reliably speaks via speechSynthesis (resumes paused synth, avoids cancel+speak race)
+ *    and shows readable reply text in the compact glimpse.
+ * 4. Expanded chat panel prevents rapid SpeechRecognition restart flashing loops (circuit breaker)
+ *    and stops visualViewport scroll thrashing.
+ * 5. Voice navigation command ("Take me to where I can set my stances") auto-commits and navigates to /me.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -32,24 +38,31 @@ for (const k of ["intro", "handoff", "tour-record", "tour-ballot", "tour-people"
   check("clip " + k + ".mp3 exists and is a valid MP3", buf.length > 4000 && (buf.slice(0, 3).toString() === "ID3" || (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0)), buf.length + " bytes");
 }
 check("tour steps still narrate with the male neural clips", /playClip\(key, \{/.test(js) && /tourSpeak\(step\.clip/.test(js));
+check("compact dock pill has no duplicate data-dock=\"talk\" button", !js.includes('data-dock="talk"') && js.includes('data-dock="mic"') && js.includes('data-dock="voice"'));
+check("Pause/Resume helpers exist and are exported", /function toggleCompassPause/.test(js) && /toggleCompassPause: toggleCompassPause/.test(js));
 
-// vm: pronunciation helper
+// vm: pronunciation & navigation intent helpers
 {
   const stubDoc = { readyState: "loading", documentElement: { classList: { toggle() {} }, setAttribute() {}, removeAttribute() {} }, addEventListener() {}, getElementById() { return null; }, querySelector() { return null; } };
   const win = { document: stubDoc, location: { pathname: "/about.html", search: "", hash: "" }, addEventListener() {}, CustomEvent: class {} };
   vm.createContext(win);
   vm.runInContext(js, win);
   const f = win.PDXCompassOverlay.formatForSpeech;
-  check("pronunciation: 'Welcome to PolitiDex.' → 'Welcome to Polla tuh dex.'", f("Welcome to PolitiDex.") === "Welcome to Polla tuh dex.", f("Welcome to PolitiDex."));
-  check("pronunciation: handoff line uses Polla tuh dex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for Polla tuh dex — now you can unmute your mic anytime to talk with me whenever you're ready.");
-  check("pronunciation: old 'Politi dex' respelling is gone", !/Politi dex/.test(f("PolitiDex and Politidex and Politi Dex")));
-  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on Polla tuh dex");
+  check("pronunciation: 'Welcome to PolitiDex.' stays single-word 'Welcome to PolitiDex.'", f("Welcome to PolitiDex.") === "Welcome to PolitiDex.", f("Welcome to PolitiDex."));
+  check("pronunciation: handoff line keeps single-word PolitiDex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.");
+  check("pronunciation: old 'Polla tuh dex' and 'Politi dex' respellings are gone", !/Polla tuh|Politi dex/.test(f("PolitiDex and Politidex and Politi Dex")));
+  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on PolitiDex");
   const male = win.PDXCompassOverlay.pickVoice;
   win.speechSynthesis = { getVoices: () => [{ name: "Google UK English Female", lang: "en-GB" }, { name: "Microsoft Andrew Online (Natural) - English (United States)", lang: "en-US" }] };
   check("voice fallback: Andrew (Jarvis-style US male) beats Google UK English Female", /Andrew/.test((male("british_concierge") || {}).name || ""));
+
+  const nav = win.PDXCompassOverlay.detectClientNavigationIntent;
+  const stNav = nav("Take me to where I can set my stances");
+  check("navigation intent: 'Take me to where I can set my stances' -> /me", stNav && stNav.route === "/me" && stNav.tile === "join", JSON.stringify(stNav));
+  check("navigation intent: non-navigation question returns null", nav("How often does Donald Trump vote on government transparency?") === null);
 }
 
-// Browser: real first-visit flow on a mobile viewport
+// Browser: real mobile checks (390x844)
 let chromium = null;
 for (const p of ["playwright-core", "/tmp/pw/node_modules/playwright-core", "playwright"]) {
   try { chromium = require(p).chromium; break; } catch {}
@@ -75,6 +88,7 @@ async function browserChecks() {
   const base = "http://127.0.0.1:" + srv.address().port;
   const browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"] });
   try {
+    // 1. Intro -> handoff -> 4-tab tour -> outro clips + compact dock 2 buttons + Pause/Resume
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     await ctx.addInitScript(() => {
       window.__clips = []; window.__spoken = [];
@@ -91,7 +105,12 @@ async function browserChecks() {
     let st = null;
     for (let i = 0; i < 140; i++) {
       await p.waitForTimeout(500);
-      st = await p.evaluate(() => ({ clips: window.__clips.slice(), spoken: window.__spoken.slice(), tour: document.getElementById("pdx-compass-overlay").getAttribute("data-compass-tour") }));
+      st = await p.evaluate(() => ({
+        clips: window.__clips.slice(),
+        spoken: window.__spoken.slice(),
+        tour: document.getElementById("pdx-compass-overlay").getAttribute("data-compass-tour"),
+        dockBtns: Array.from(document.querySelectorAll("#pdx-compass-dockctl button")).map((b) => b.getAttribute("data-dock"))
+      }));
       if (st.clips.includes("tour-outro.mp3")) break;
     }
     const seq = st.clips.filter((c, i, a) => a.indexOf(c) === i);
@@ -101,9 +120,162 @@ async function browserChecks() {
     check("handoff is NOT spoken by browser speechSynthesis", !st.spoken.some((t) => /AI guide for/.test(t)), JSON.stringify(st.spoken));
     check("no browser speechSynthesis voice is used anywhere in intro → handoff → tour", st.spoken.length === 0, JSON.stringify(st.spoken));
     check("four-tab tour follows the handoff with the male neural tour clips", iRec > iHand && ["tour-ballot.mp3", "tour-people.mp3", "tour-district.mp3"].every((c) => st.clips.includes(c)), JSON.stringify(seq));
+    check("compact dock pop-up has exactly 2 buttons (mic + voice/pause), no duplicate talk button", st.dockBtns.length === 2 && st.dockBtns[0] === "mic" && st.dockBtns[1] === "voice", JSON.stringify(st.dockBtns));
     const visible = await p.evaluate(() => document.body.innerText);
-    check("visible UI text never shows the phonetic respelling", !/Polla tuh|Polituh/i.test(visible));
+    check("visible UI text never shows phonetic respelling", !/Polla tuh|Polituh/i.test(visible));
     await ctx.close();
+
+    // 2. Bugs 2, 3, 4, 5 + Mute vs Pause spec in mobile browser with mocked SpeechRecognition & speechSynthesis
+    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx2.addInitScript(() => {
+      window.__recogs = [];
+      window.__ttsCalls = [];
+      window.__ttsResumes = 0;
+      window.__ttsCancels = 0;
+      window.__ttsPauses = 0;
+      window.__navigated = [];
+      window.__pdxNavigate = (url) => { window.__navigated.push(url); };
+      window.__rapidFailMode = false;
+
+      const fakeSynth = {
+        speaking: false,
+        pending: false,
+        paused: true, // simulate Android Chrome leaving synth paused after mic focus
+        getVoices() { return [{ name: "Microsoft Andrew Online (Natural) - English (United States)", lang: "en-US" }]; },
+        addEventListener() {},
+        resume() { this.paused = false; window.__ttsResumes++; },
+        pause() { this.paused = true; window.__ttsPauses++; },
+        cancel() { this.speaking = false; this.pending = false; window.__ttsCancels++; },
+        speak(u) {
+          if (!String(u.text || "").trim()) return;
+          this.speaking = true;
+          window.__ttsCalls.push({ text: String(u.text || ""), pausedAtSpeak: this.paused });
+          if (typeof u.onstart === "function") u.onstart();
+          setTimeout(() => {
+            this.speaking = false;
+            if (typeof u.onend === "function") u.onend();
+          }, 500);
+        }
+      };
+      Object.defineProperty(window, "speechSynthesis", { value: fakeSynth, configurable: true });
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; this.volume = 1; this.rate = 1; this.pitch = 1; };
+
+      window.SpeechRecognition = function () {
+        this.start = () => {
+          window.__recogs.push(this);
+          if (window.__rapidFailMode) {
+            setTimeout(() => { if (typeof this.onend === "function") this.onend(); }, 30);
+          }
+        };
+        this.stop = () => { if (typeof this.onend === "function") this.onend(); };
+        this.abort = () => {};
+        this.emitFinal = (txt) => {
+          if (typeof this.onresult === "function") {
+            const r = [{ transcript: txt }];
+            r.isFinal = true;
+            this.onresult({ resultIndex: 0, results: [r] });
+          }
+          // Mobile Chrome often fires onend right after a final speech result
+          if (typeof this.onend === "function") this.onend();
+        };
+      };
+    });
+    const p2 = await ctx2.newPage();
+    const longTrumpReply = "Donald Trump isn't a member of Congress, so he doesn't cast floor votes like a senator or House representative. Instead, PolitiDex tracks his executive actions, bill signings, vetoes, and public policy stances on government transparency.";
+    await p2.route("**/api/**", (r) => r.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ reply: longTrumpReply, mode: "frontier" })
+    }));
+    await p2.goto(base + "/", { waitUntil: "domcontentloaded" });
+    await p2.waitForSelector('[data-hero="dismiss"]', { timeout: 15000 });
+    await p2.evaluate(() => document.querySelector('[data-hero="dismiss"]').click());
+    await p2.waitForTimeout(400);
+
+    // Bug 3: Voice question -> AI reply MUST speak out loud (resumes paused synth) & show readable glimpse
+    await p2.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
+    await p2.waitForTimeout(250);
+    await p2.evaluate(() => {
+      const r = window.__recogs[window.__recogs.length - 1];
+      r.emitFinal("I want to know how often Donald Trump votes on government transparency");
+    });
+    await p2.waitForTimeout(1500);
+    const b3 = await p2.evaluate(() => ({
+      ttsCalls: window.__ttsCalls.slice(),
+      resumes: window.__ttsResumes,
+      glimpse: document.getElementById("pdx-compass-glimpse")?.textContent || ""
+    }));
+    check("Bug 3: post-mic AI reply speaks via speechSynthesis (and resumes paused synth)", b3.ttsCalls.some((c) => /Donald Trump isn't a member of Congress/.test(c.text) && c.pausedAtSpeak === false) && b3.resumes >= 1, JSON.stringify(b3));
+    check("Bug 3: compact reply glimpse is readable (>180 chars, not chopped at 2 lines)", b3.glimpse.length > 180 && /vetoes/.test(b3.glimpse), b3.glimpse);
+
+    // Mute vs Pause spec: muting mic while Compass is speaking MUST NOT stop/cancel Compass; Pause MUST pause it
+    const muteVsPause = await p2.evaluate(async () => {
+      const api = window.PDXCompassOverlay;
+      window.__ttsCancels = 0;
+      window.__ttsPauses = 0;
+      // Ensure mic starts unmuted
+      if (api.micMuted()) api.toggleMicMuted();
+      api.speak("Compass is speaking a full explanation about government transparency and voting records.");
+      await new Promise((r) => setTimeout(r, 180));
+      const stateBeforeMute = api.getState();
+      const speakingBeforeMute = window.speechSynthesis.speaking;
+      // Mute the user's mic while Compass is speaking!
+      api.toggleMicMuted();
+      const micMutedAfter = api.micMuted();
+      const stateAfterMute = api.getState();
+      const speakingAfterMute = window.speechSynthesis.speaking;
+      const cancelsAfterMute = window.__ttsCancels;
+      // Now tap Pause!
+      api.toggleCompassPause();
+      const pausedAfterPause = api.isCompassPaused();
+      const pausesAfterPause = window.__ttsPauses;
+      api.toggleCompassPause(); // resume
+      return { stateBeforeMute, speakingBeforeMute, micMutedAfter, stateAfterMute, speakingAfterMute, cancelsAfterMute, pausedAfterPause, pausesAfterPause };
+    });
+    check("Mute vs Pause: muting user mic while Compass is speaking does NOT stop or cancel Compass", muteVsPause.stateBeforeMute === "speaking" && muteVsPause.speakingBeforeMute === true && muteVsPause.micMutedAfter === true && muteVsPause.stateAfterMute === "speaking" && muteVsPause.speakingAfterMute === true && muteVsPause.cancelsAfterMute === 0, JSON.stringify(muteVsPause));
+    check("Mute vs Pause: Pause button pauses Compass playback cleanly", muteVsPause.pausedAfterPause === true && muteVsPause.pausesAfterPause >= 1, JSON.stringify(muteVsPause));
+
+    // Bug 4: Expanded chat panel + rapid empty SpeechRecognition onend -> circuit breaker stops flashing loop
+    await p2.evaluate(async () => {
+      const api = window.PDXCompassOverlay;
+      await new Promise((r) => setTimeout(r, 600));
+      // Open expanded chat drawer
+      document.querySelector('#pdx-eye-compass-btn')?.click();
+      await new Promise((r) => setTimeout(r, 150));
+      window.__recogs.length = 0;
+      window.__rapidFailMode = true;
+      if (api.micMuted()) api.toggleMicMuted();
+      // Start voice loop in expanded chat
+      document.querySelector('[data-co="mic"]')?.click();
+    });
+    await p2.waitForTimeout(3800);
+    const b4 = await p2.evaluate(() => ({
+      recogCount: window.__recogs.length,
+      voiceLoop: window.PDXCompassOverlay.voiceLoopActive(),
+      logText: document.querySelector(".pdx-co-log")?.textContent || ""
+    }));
+    check("Bug 4: rapid empty SpeechRecognition onend trips circuit breaker (<= 4 starts, stops flashing loop)", b4.recogCount >= 1 && b4.recogCount <= 4 && b4.voiceLoop === false && /Mic paused/i.test(b4.logText), JSON.stringify(b4));
+
+    // Bug 5: Voice navigation command ("Take me to where I can set my stances") auto-commits and navigates to /me
+    await p2.evaluate(() => {
+      window.__rapidFailMode = false;
+      window.__navigated.length = 0;
+      if (window.PDXCompassOverlay.micMuted()) window.PDXCompassOverlay.toggleMicMuted();
+      document.querySelector('[data-co="mic"]')?.click();
+    });
+    await p2.waitForTimeout(200);
+    await p2.evaluate(() => {
+      const r = window.__recogs[window.__recogs.length - 1];
+      r.emitFinal("Take me to where I can set my stances");
+    });
+    await p2.waitForTimeout(1200);
+    const b5 = await p2.evaluate(() => ({
+      navigated: window.__navigated.slice(),
+      logText: document.querySelector(".pdx-co-log")?.textContent || ""
+    }));
+    check("Bug 5: voice command 'Take me to where I can set my stances' auto-commits and navigates to /me", b5.navigated.includes("/me") && /Join the People/i.test(b5.logText), JSON.stringify(b5));
+
+    await ctx2.close();
   } finally {
     await browser.close();
     srv.close();
