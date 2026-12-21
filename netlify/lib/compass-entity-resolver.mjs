@@ -19,6 +19,7 @@
 
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
+import { resolveCompassRouteGapNavigation, verifyCompassRouteGapRoute } from "./compass-route-gaps.mjs";
 
 const PID_RE = /^[a-z0-9_]{1,80}$/;
 const SITTING_RE = /^(?:1[0-9]{2}|20[0-9]{2}[A-Z]{2})$/;
@@ -255,7 +256,7 @@ const QUESTION_RE = /\b(where|what|whats|why|how|who|whom|when|which|did|does|do
 // Site sections the #1882 client/site map already handles. If the target names
 // one of these, the entity resolver stays out of the way.
 const SITE_SECTION_RE =
-  /\b(sunlight|rocky mountain power|rate case|stance|stances|join the people|my profile|alignment|align|ballot|represent|representatives|location|district|districts|compare|tracker|bills page|bills and legislation|legislation|library|usa voice|voice|rooms?|education|academy|learn|lessons|compass|evidence|money|issues|about|record|say vs do|search|home|homepage|page|mandate|courts|community|account|settings|sign in|log in)\b/;
+  /\b(sunlight|rocky mountain power|rate case|stance|stances|join the people|my profile|alignment|align|ballot|represent|representatives|location|district|districts|compare|tracker|bills page|bills and legislation|legislation|library|usa voice|voice|rooms?|education|academy|learn|lessons|compass|evidence|money|issues|about|record|say vs do|search|home|homepage|page|mandate|courts|community|account|settings|sign in|log in|terms|terms of service|terms of use|tos|privacy|privacy policy|committee|subcommittee|roll call)\b/;
 
 function cleanTarget(s) {
   return String(s || "")
@@ -583,6 +584,8 @@ export function resolveCompassEntityNavigation(text, index = defaultCompassEntit
   if (topicTurnResult) return topicTurnResult;
   const tabTurnResult = resolveCompassPersonTabNavigation(text, index);
   if (tabTurnResult) return tabTurnResult;
+  const routeGapResult = resolveCompassRouteGapNavigation(text);
+  if (routeGapResult) return routeGapResult;
   const intent = detectCompassEntityNavIntent(text);
   if (!intent) return null;
   const { target, kind } = intent;
@@ -674,6 +677,8 @@ export function verifyCompassDetailRoute(route, index = defaultCompassEntityInde
     const ct = verifyCompareOrTopicRoute(r, index);
     if (ct !== undefined) return ct;
   }
+  const rg = verifyCompassRouteGapRoute(r);
+  if (rg !== undefined) return rg;
   const hp = /^(\/p\/[A-Za-z0-9_]{1,80})\/?#([a-z0-9-]{1,40})$/i.exec(r);
   if (hp) {
     const base = verifyCompassDetailRoute(hp[1], index);
