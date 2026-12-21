@@ -37,6 +37,15 @@ const SESSIONS = new Set(["2025", "2026"]);
 const SESSION_LABEL = "2025-2026 Term (2025 Regular Session and 2026 Regular Session)";
 const PROFILED = ["cameron_henry", "jeremy_stine", "royce_duplessis", "phillip_devillier"];
 const CROSSOVER = { "S:Edmonds": "edmonds", "S:Miguez": "blake_miguez", "S:Cathey": "stewart_cathey", "H:Firment": "firment", "H:Echols": "michael_echols" };
+// Sitting Louisiana legislators profiled as U.S. House candidates, linked into v (held seat verified on legis.la.gov).
+const CROSSOVER_EXPECT = {
+  edmonds: { mk: "S:Edmonds", yes: 20, no: 0, notVoting: 0, chamber: "senate", label: "Louisiana Senate", heldOffice: "Louisiana State Senator", heldDistrict: "SD 6", office: "U.S. House Candidate (LA-6)" },
+  blake_miguez: { mk: "S:Miguez", yes: 18, no: 0, notVoting: 2, chamber: "senate", label: "Louisiana Senate", heldOffice: "Louisiana State Senator", heldDistrict: "SD 22", office: "U.S. House Candidate (LA-6)" },
+  stewart_cathey: { mk: "S:Cathey", yes: 20, no: 0, notVoting: 0, chamber: "senate", label: "Louisiana Senate", heldOffice: "Louisiana State Senator", heldDistrict: "SD 33", office: "U.S. House Candidate (LA-5)" },
+  firment: { mk: "H:Firment", yes: 18, no: 0, notVoting: 2, chamber: "house", label: "Louisiana House", heldOffice: "Louisiana State Representative", heldDistrict: "HD 22", office: "U.S. House Candidate (LA-5)" },
+  michael_echols: { mk: "H:Echols", yes: 19, no: 0, notVoting: 1, chamber: "house", label: "Louisiana House", heldOffice: "Louisiana State Representative", heldDistrict: "HD 14", office: "U.S. House Candidate (LA-5)" },
+};
+const LINKED_IDS = [...PROFILED, ...Object.keys(CROSSOVER_EXPECT)];
 
 const tmpOut = path.join(os.tmpdir(), "la-legislature-votes-test-" + process.pid + ".mjs");
 buildSync({
@@ -145,7 +154,10 @@ test("la-legislature-audit.json verifies 4/4 active profiled Louisiana legislato
   assert.equal(c.matchedActiveProfiledLegislators, 4);
   const nonRoster = [...laAudit.nonRosterVoters.senate, ...laAudit.nonRosterVoters.house];
   const nonRosterRows = nonRoster.reduce((a, x) => a + x.votes, 0);
-  assert.equal(c.totalChamberVoteRows, c.matchedActiveVoteRows + nonRosterRows);
+  assert.equal(c.totalChamberVoteRows, c.matchedVoteRowsIncludingLinkedCandidates + nonRosterRows);
+  assert.equal(c.linkedCandidateLegislators, 5);
+  assert.equal(c.matchedLegislatorsIncludingLinkedCandidates, 9);
+  assert.equal(c.matchedVoteRowsIncludingLinkedCandidates, 180);
   assert.ok(!nonRoster.some((x) => x.memberKey === "H:Mr. Speaker" || x.memberKey === "S:Mr. President"), "presiding officers must not be logged as unprofiled");
   assert.deepEqual(laAudit.unmatchedActiveRoster.senate, []);
   assert.deepEqual(laAudit.unmatchedActiveRoster.house, []);
@@ -215,13 +227,21 @@ test("selected roll calls are each chamber's final binding enactment vote and ke
     assert.deepEqual([cnt("Y"), cnt("N"), cnt("A")], r.t, r.b + " " + r.c + " members tally");
     assert.ok(keys.every((n) => ["Y", "N", "A"].includes(r.members[n])));
     assert.ok(keys.every((n) => n.startsWith(r.c + ":") && laVotes.memberNames[n] === n.slice(2)), "member key without printed name");
-    // v is exactly the profiled legislators' rows from members
+    // v is exactly the profiled legislators' and linked crossover candidates' rows from members
     const expect = {};
     if (r.c === "S") {
       expect.cameron_henry = r.members["S:Mr. President"];
       expect.jeremy_stine = r.members["S:Stine"];
       expect.royce_duplessis = r.members["S:Duplessis"];
-    } else expect.phillip_devillier = r.members["H:Mr. Speaker"];
+      expect.edmonds = r.members["S:Edmonds"];
+      expect.blake_miguez = r.members["S:Miguez"];
+      expect.stewart_cathey = r.members["S:Cathey"];
+    } else {
+      expect.phillip_devillier = r.members["H:Mr. Speaker"];
+      expect.firment = r.members["H:Firment"];
+      expect.michael_echols = r.members["H:Echols"];
+    }
+    for (const k of Object.keys(expect)) if (expect[k] === undefined) delete expect[k];
     assert.deepEqual(r.v, expect, r.b + " " + r.c + " v");
   }
   assert.equal(stored, 2875);
@@ -231,7 +251,7 @@ test("selected roll calls are each chamber's final binding enactment vote and ke
   assert.ok("H:Boudreaux" in laVotes.memberNames && "S:Boudreaux" in laVotes.memberNames);
 });
 
-test("the 5 crossover candidates and unprofiled legislators have all 20 of their chamber rows stored in members but are not matched into v", () => {
+test("the 5 sitting Louisiana legislators profiled as U.S. House candidates are linked into v with all 20 of their chamber rows, and unprofiled legislators stay in members only", () => {
   for (const [mk, id] of Object.entries(CROSSOVER)) {
     const ch = mk[0];
     const rows = laVotes.rolls.filter((r) => r.c === ch);
@@ -239,30 +259,43 @@ test("the 5 crossover candidates and unprofiled legislators have all 20 of their
     assert.ok(rows.every((r) => mk in r.members), mk + " missing from a roll");
     assert.ok(CMP[id] && CMP[id].candidate === true && /Candidate/.test(CMP[id].office), id + " is no longer a candidate-only profile");
     assert.ok(!ACTIVE_LA_IDS.has(id));
-    assert.ok(laVotes.rolls.every((r) => !(id in r.v)), id + " must not be matched into v");
+    assert.ok(rows.every((r) => r.v[id] === r.members[mk]), id + " must be linked into v with the same code as members");
+    const e = CROSSOVER_EXPECT[id];
+    assert.equal(CMP[id].office, e.office, id + " display office keeps the candidacy");
+    assert.equal(CMP[id].heldOffice, e.heldOffice, id);
+    assert.equal(CMP[id].heldDistrict, e.heldDistrict, id);
+    const codes = rows.map((r) => r.v[id]);
+    assert.deepEqual([codes.filter((c) => c === "Y").length, codes.filter((c) => c === "N").length, codes.filter((c) => c === "A").length], [e.yes, e.no, e.notVoting], id);
   }
   const cands = laAudit.candidateProfilesOnRollCalls;
   assert.deepEqual(cands.map((x) => x.id).sort(), Object.values(CROSSOVER).sort());
-  assert.ok(cands.every((x) => x.rollCalls === 20));
+  assert.ok(cands.every((x) => x.rollCalls === 20 && x.linkedInV === true));
+  for (const x of cands) {
+    const e = CROSSOVER_EXPECT[x.id];
+    assert.deepEqual([x.yes, x.no, x.notVoting], [e.yes, e.no, e.notVoting], x.id);
+    assert.equal(x.heldOffice, e.heldOffice, x.id);
+    assert.equal(x.heldDistrict, e.heldDistrict, x.id);
+  }
   // Every stored member key is named, and unprofiled members keep their rows.
   for (const r of laVotes.rolls) for (const k of Object.keys(r.members)) assert.ok(laVotes.memberNames[k]);
 });
 
-test("laCountingRolls returns all 40 counting floor roll calls, all contested, and every voter ID is an active Louisiana legislator", () => {
+test("laCountingRolls returns all 40 counting floor roll calls, all contested, and every voter ID is one of the 9 linked Louisiana legislators", () => {
   const counting = laMod.laCountingRolls(laVotes, laBills);
   assert.equal(counting.size, 40);
   for (const [idx] of counting) {
     const r = laVotes.rolls[idx];
     assert.equal(laMod.laLopsided(r.t), false);
     assert.ok(Object.values(r.v).every((c) => c === "Y" || c === "N" || c === "A"));
-    for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_LA_IDS.has(pid), "non-active LA voter ID in roll: " + pid);
+    for (const pid of Object.keys(r.v)) assert.ok(LINKED_IDS.includes(pid), "unexpected LA voter ID in roll: " + pid);
   }
   const voters = new Set(laVotes.rolls.flatMap((r) => Object.keys(r.v)));
-  assert.deepEqual([...voters].sort(), [...PROFILED].sort());
-  assert.equal(laVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 80);
+  assert.deepEqual([...voters].sort(), [...LINKED_IDS].sort());
+  assert.equal(voters.size, 9);
+  assert.equal(laVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 180);
 });
 
-test("laStateRecordFrom builds accurate State records for all 4 active profiled Louisiana legislators and nothing for others", () => {
+test("laStateRecordFrom builds accurate State records for all 9 linked Louisiana legislators (4 profiled + 5 sitting legislators profiled as U.S. House candidates) and nothing for others", () => {
   const expect = {
     cameron_henry: { yes: 20, no: 0, chamber: "senate", label: "Louisiana Senate" },
     jeremy_stine: { yes: 20, no: 0, chamber: "senate", label: "Louisiana Senate" },
@@ -284,7 +317,19 @@ test("laStateRecordFrom builds accurate State records for all 4 active profiled 
     assert.ok(rec.votes.every((v) => /^Enacted \(signed by Governor /.test(v.outcome)), id);
     assert.ok(rec.votes.every((v) => v.issues.length >= 1 && v.issues.every((i) => CANONICAL_ISSUES.has(i.issueKey))), id);
   }
-  for (const id of [...Object.values(CROSSOVER), "jeff_landry", "mike_johnson", "ty_masterson", "chris_welch"]) {
+  for (const [id, e] of Object.entries(CROSSOVER_EXPECT)) {
+    const rec = laMod.laStateRecordFrom(laVotes, laBills, id);
+    assert.ok(rec, id);
+    assert.equal(rec.total, e.yes + e.no, id);
+    assert.equal(rec.votes.filter((v) => v.position === "yea").length, e.yes, id);
+    assert.equal(rec.votes.filter((v) => v.position === "nay").length, e.no, id);
+    assert.equal(rec.state, "LA");
+    assert.equal(rec.label, "State record (Louisiana Legislature)");
+    assert.ok(rec.votes.every((v) => v.chamber === e.chamber && v.chamberLabel === e.label), id);
+    assert.ok(rec.votes.every((v) => VOTE_URL.test(v.sourceUrl) && BILL_URL.test(v.digestUrl)), id);
+    assert.ok(rec.votes.every((v) => v.issues.length >= 1 && v.issues.every((i) => CANONICAL_ISSUES.has(i.issueKey))), id);
+  }
+  for (const id of ["jeff_landry", "mike_johnson", "ty_masterson", "chris_welch"]) {
     assert.equal(laMod.laStateRecordFrom(laVotes, laBills, id), null, id);
   }
 });
@@ -307,7 +352,21 @@ test("laAttachStateRecordFrom builds full StateVotesPage for Louisiana legislato
   assert.equal(hp.items[0].chamberLabel, "Louisiana House");
 
   const untouched = { kind: "other", total: 0, items: [] };
-  for (const id of ["chris_welch", "ty_masterson", "firment", "edmonds"]) {
+  for (const [id, e] of Object.entries(CROSSOVER_EXPECT)) {
+    const cp = laMod.laAttachStateRecordFrom(laVotes, laBills, null, id, { page: 1, pageSize: 20 });
+    assert.ok(cp && cp.stateRecord, id + " gets the Louisiana State record");
+    assert.equal(cp.politicianId, id);
+    assert.equal(cp.kind, "state-legislature-votes");
+    assert.equal(cp.stateRecord.state, "LA");
+    assert.equal(cp.total, e.yes + e.no, id);
+    assert.equal(cp.stateRecord.total, e.yes + e.no, id);
+    assert.ok(cp.items.every((it) => it.state === "LA" && it.chamberLabel === e.label), id);
+    // An existing page for the same candidate keeps its own fields and gains the State record.
+    const existing = { kind: "state-votes", politicianId: id, total: 0, items: [] };
+    const merged = laMod.laAttachStateRecordFrom(laVotes, laBills, existing, id, { page: 1, pageSize: 20 });
+    assert.equal(merged.stateRecord.total, e.yes + e.no, id);
+  }
+  for (const id of ["chris_welch", "ty_masterson", "misti_cordell"]) {
     assert.strictEqual(laMod.laAttachStateRecordFrom(laVotes, laBills, untouched, id, { page: 1, pageSize: 20 }), untouched, id);
   }
   assert.equal(laMod.laAttachStateRecord(null, "mike_johnson", { page: 1, pageSize: 20 }), null);

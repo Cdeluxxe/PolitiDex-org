@@ -16,6 +16,15 @@
 // and the name printed on the roll call, so future profiled Louisiana
 // legislators can be matched without re-downloading the official pages.
 //
+// LINKED CANDIDATE PROFILES. Five sitting Louisiana legislators are profiled as
+// U.S. House candidates (edmonds, blake_miguez, stewart_cathey, firment,
+// michael_echols). Their roll-call rows are also written into each roll's "v"
+// map by the build, so laStateRecordFrom returns their Louisiana State record
+// when their politicianId is requested. cmp-data.js names the seat each holds
+// today in heldOffice / heldDistrict (display office stays the candidacy), so
+// the profile's state-votes block renders it. Nothing here reads or changes
+// the federal record.
+//
 // COUNTING. For each mapped bill, ONE roll call per chamber counts: that
 // chamber's final binding passage floor roll call, skipped
 // when the losing side is under 10% of yes + no. Only the member's own Yes or

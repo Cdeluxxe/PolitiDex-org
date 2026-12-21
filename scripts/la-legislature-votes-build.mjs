@@ -28,9 +28,10 @@
 // - The active profiled Louisiana state legislators in cmp-data.js are House Speaker
 //   Phillip DeVillier (phillip_devillier, printed "Mr. Speaker"), Senate President Cameron
 //   Henry (cameron_henry, printed "Mr. President"), Sen. Jeremy Stine (jeremy_stine) and
-//   Sen. Royce Duplessis (royce_duplessis). Five sitting legislators profiled only as U.S.
+//   Sen. Royce Duplessis (royce_duplessis). Five sitting legislators profiled as U.S.
 //   House candidates (Sens. Rick Edmonds, Blake Miguez, Stewart Cathey Jr.; Reps. Gabe
-//   Firment, Michael Echols) are logged as crossover candidates and kept in "members".
+//   Firment, Michael Echols) are also matched into "v" (linked Dec 21, 2026), so their
+//   profiles get the Louisiana State record; their display office stays the candidacy.
 // - Lopsided roll calls (losing side under 10% of yea + nay) would be verified and
 //   logged but not written as counting rolls.
 //
@@ -56,14 +57,18 @@ const PROFILED = {
   H: { "Mr. Speaker": "phillip_devillier" },
   S: { "Mr. President": "cameron_henry", Stine: "jeremy_stine", Duplessis: "royce_duplessis" },
 };
-// Sitting Louisiana legislators profiled only as candidates: [profile id, chamber, printed names, profiledAs]
+// Sitting Louisiana legislators profiled as U.S. House candidates, linked into "v":
+// [profile id, chamber, printed names, profiledAs, heldOffice, heldDistrict]
 const CANDIDATES = [
-  ["edmonds", "S", ["Edmonds"], "U.S. House Candidate (LA-6)"],
-  ["blake_miguez", "S", ["Miguez"], "U.S. House Candidate (LA-6)"],
-  ["stewart_cathey", "S", ["Cathey"], "U.S. House Candidate (LA-5)"],
-  ["firment", "H", ["Firment"], "U.S. House Candidate (LA-5)"],
-  ["michael_echols", "H", ["Echols"], "U.S. House Candidate (LA-5)"],
+  ["edmonds", "S", ["Edmonds"], "U.S. House Candidate (LA-6)", "Louisiana State Senator", "SD 6"],
+  ["blake_miguez", "S", ["Miguez"], "U.S. House Candidate (LA-6)", "Louisiana State Senator", "SD 22"],
+  ["stewart_cathey", "S", ["Cathey"], "U.S. House Candidate (LA-5)", "Louisiana State Senator", "SD 33"],
+  ["firment", "H", ["Firment"], "U.S. House Candidate (LA-5)", "Louisiana State Representative", "HD 22"],
+  ["michael_echols", "H", ["Echols"], "U.S. House Candidate (LA-5)", "Louisiana State Representative", "HD 14"],
 ];
+const CANDIDATE_IDS = new Set(CANDIDATES.map((c) => c[0]));
+const CANDIDATE_KEY = {};
+for (const [id, ch, printed] of CANDIDATES) for (const p of printed) CANDIDATE_KEY[ch + ":" + p] = id;
 
 const pad = (n) => String(n).padStart(2, "0");
 const isLopsided = (y, n) => (y + n <= 0 ? true : Math.min(y, n) / (y + n) < LOPSIDED_BELOW);
@@ -124,9 +129,10 @@ function main() {
   const rosterIds = { S: new Set(senate.map((p) => p.id)), H: new Set(house.map((p) => p.id)) };
   for (const [n, id] of Object.entries(PROFILED.S)) if (!rosterIds.S.has(id)) throw new Error("Senate profile not on active roster: " + id);
   for (const [n, id] of Object.entries(PROFILED.H)) if (!rosterIds.H.has(id)) throw new Error("House profile not on active roster: " + id);
-  for (const [id, ch] of CANDIDATES.map((c) => [c[0], c[1]])) {
+  for (const [id, ch, , profiledAs, heldOffice, heldDistrict] of CANDIDATES) {
     const v = cmp[id];
-    if (!v || v.state !== "Louisiana" || !v.candidate || !/Candidate/.test(v.office || "")) throw new Error("Candidate profile changed: " + id);
+    if (!v || v.state !== "Louisiana" || !v.candidate || v.office !== profiledAs) throw new Error("Candidate profile changed: " + id);
+    if (v.heldOffice !== heldOffice || v.heldDistrict !== heldDistrict) throw new Error("Candidate heldOffice/heldDistrict missing: " + id);
     if (rosterIds[ch].has(id)) throw new Error("Candidate also active legislator: " + id);
   }
 
@@ -237,13 +243,13 @@ function main() {
           members[mk] = code;
           memberNames[mk] = printed;
           totalChamberVoteRows++;
-          const pid = PROFILED[ch][printed];
+          const pid = PROFILED[ch][printed] || CANDIDATE_KEY[mk];
           if (pid) {
-            if (!rosterIds[ch].has(pid)) { unrecognizedNames.push({ bill: b.bill, chamber: ch, name: printed, id: pid }); continue; }
+            if (!rosterIds[ch].has(pid) && !CANDIDATES.some((c) => c[0] === pid && c[1] === ch)) { unrecognizedNames.push({ bill: b.bill, chamber: ch, name: printed, id: pid }); continue; }
             if (voteMap[pid]) ambiguousNames.push({ bill: b.bill, chamber: ch, id: pid, name: printed });
             voteMap[pid] = code;
-            matchedActiveVoteRows++;
-            matched[ch].add(pid);
+            if (!CANDIDATE_IDS.has(pid)) matchedActiveVoteRows++;
+            if (!CANDIDATE_IDS.has(pid)) matched[ch].add(pid);
             continue;
           }
           const prev = nonRoster[ch].get(mk) || { name: printed, memberKey: mk, kind: ch === "S" ? "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)" : "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)", votes: 0 };
@@ -279,11 +285,12 @@ function main() {
     profiledVotes[p.id] = { name: p.name, district: p.district || (p.id === "phillip_devillier" ? "House Speaker" : ""), rollCalls: rows.length, yes: rows.filter((r) => r.v[p.id] === "Y").length, no: rows.filter((r) => r.v[p.id] === "N").length, notVoting: rows.filter((r) => r.v[p.id] === "A").length };
   }
   const memberRowsStored = rollsOut.reduce((a, r) => a + Object.keys(r.members).length, 0);
-  const cand = ([id, ch, printed, profiledAs]) => {
+  const cand = ([id, ch, printed, profiledAs, heldOffice, heldDistrict]) => {
     const keys = printed.map((p) => ch + ":" + p);
     const rows = rollsOut.filter((r) => r.c === ch && keys.some((kk) => Object.prototype.hasOwnProperty.call(r.members, kk)));
     const code = (r) => { const kk = keys.find((x) => Object.prototype.hasOwnProperty.call(r.members, x)); return r.members[kk]; };
-    return { id, name: cmp[id].name, chamber: ch, memberKeys: keys, profiledAs, rollCalls: rows.length, yes: rows.filter((r) => code(r) === "Y").length, no: rows.filter((r) => code(r) === "N").length, notVoting: rows.filter((r) => code(r) === "A").length };
+    const linked = rollsOut.filter((r) => Object.prototype.hasOwnProperty.call(r.v, id));
+    return { id, name: cmp[id].name, chamber: ch, memberKeys: keys, profiledAs, heldOffice, heldDistrict, linkedInV: linked.length === rows.length && linked.every((r) => r.v[id] === code(r)), rollCalls: rows.length, yes: rows.filter((r) => code(r) === "Y").length, no: rows.filter((r) => code(r) === "N").length, notVoting: rows.filter((r) => code(r) === "A").length };
   };
   const auditOut = {
     state: "LA", stateName: "Louisiana", legislature: "Louisiana Legislature", session: SESSION_LABEL,
@@ -307,6 +314,9 @@ function main() {
       matchedActiveHouse: matched.H.size,
       activeProfiledLegislators: senate.length + house.length,
       matchedActiveProfiledLegislators: matched.S.size + matched.H.size,
+      linkedCandidateLegislators: CANDIDATES.filter((c) => rollsOut.some((r) => Object.prototype.hasOwnProperty.call(r.v, c[0]))).length,
+      matchedLegislatorsIncludingLinkedCandidates: matched.S.size + matched.H.size + CANDIDATES.filter((c) => rollsOut.some((r) => Object.prototype.hasOwnProperty.call(r.v, c[0]))).length,
+      matchedVoteRowsIncludingLinkedCandidates: rollsOut.reduce((a, r) => a + Object.keys(r.v).length, 0),
       nonRosterSenateVoters: nonRoster.S.size,
       nonRosterHouseVoters: nonRoster.H.size,
     },
@@ -317,9 +327,9 @@ function main() {
       acts: actVerification,
     },
     fullChamberRows: {
-      note: "Every member row printed on each selected official roll-call document is stored in the roll's 'members' map in db/la-legislature-votes.json (chamber prefix plus printed roll-call name -> Y/N/A), with the printed name kept in the top-level 'memberNames' map. The chamber prefix keeps same-surname members of the two chambers distinct (for example H:Boudreaux and S:Boudreaux). The presiding officers are printed as 'Mr. Speaker' (House Speaker Phillip DeVillier) and 'Mr. President' (Senate President Cameron Henry). Only active profiled Louisiana legislators are copied into 'v'. When more Louisiana legislators are profiled, their rows can be matched from 'members' without re-downloading. Note: in 2025 roll calls Rep. Chance Henry is printed as 'Henry'; in 2026, after Rep. Dana Henry joined, he is printed as 'Henry, C.' (Dana Henry as 'Henry, D.').",
+      note: "Every member row printed on each selected official roll-call document is stored in the roll's 'members' map in db/la-legislature-votes.json (chamber prefix plus printed roll-call name -> Y/N/A), with the printed name kept in the top-level 'memberNames' map. The chamber prefix keeps same-surname members of the two chambers distinct (for example H:Boudreaux and S:Boudreaux). The presiding officers are printed as 'Mr. Speaker' (House Speaker Phillip DeVillier) and 'Mr. President' (Senate President Cameron Henry). Active profiled Louisiana legislators and the five sitting legislators profiled as U.S. House candidates are copied into 'v'. When more Louisiana legislators are profiled, their rows can be matched from 'members' without re-downloading. Note: in 2025 roll calls Rep. Chance Henry is printed as 'Henry'; in 2026, after Rep. Dana Henry joined, he is printed as 'Henry, C.' (Dana Henry as 'Henry, D.').",
     },
-    candidateProfilesOnRollCalls: CANDIDATES.map((c) => ({ ...cand(c), note: "Sitting Louisiana " + (c[1] === "S" ? "senator" : "representative") + " profiled only as a candidate, so not matched; " + (c[1] === "S" ? "his" : "his") + " rows are stored in 'members'." })),
+    candidateProfilesOnRollCalls: CANDIDATES.map((c) => ({ ...cand(c), note: "Sitting Louisiana " + (c[1] === "S" ? "senator" : "representative") + " profiled as a U.S. House candidate; linked into 'v' so the profile gets the Louisiana State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'." })),
     nonRosterVoters: { senate: listNon(nonRoster.S), house: listNon(nonRoster.H) },
     rollSelectionNotes: [
       "For each Act, each chamber's last passage vote on the enacted text is selected: final passage when the bill was returned without changes, the originating chamber's concurrence in the other chamber's amendments, or adoption of the conference committee report (SB 312, 2026).",

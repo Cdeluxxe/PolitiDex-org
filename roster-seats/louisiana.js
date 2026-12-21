@@ -7,18 +7,23 @@
   'use strict';
   var T = window.PDX_SEAT_ROSTER = window.PDX_SEAT_ROSTER || {};
   var rows = {
+    "blake_miguez": {"name":"Blake Miguez","office":"Louisiana State Senator","state":"Louisiana","district":"SD 22","party":"R"},
     "cameron_henry": {"name":"Cameron Henry","office":"Louisiana State Senator","state":"Louisiana","district":"SD 9","party":"R"},
     "cassidy": {"name":"Bill Cassidy","office":"Senate HELP Committee Chair","state":"Louisiana","party":"R"},
     "clay_higgins": {"name":"Clay Higgins","office":"U.S. Representative","state":"Louisiana · LA-03","party":"R"},
     "cleo_fields": {"name":"Cleo Fields","office":"U.S. Representative","state":"Louisiana · LA-06","party":"D"},
+    "edmonds": {"name":"\"Rick\" Edmonds","office":"Louisiana State Senator","state":"Louisiana","district":"SD 6","party":"R"},
+    "firment": {"name":"\"Gabe\" Firment","office":"Louisiana State Representative","state":"Louisiana","district":"HD 22","party":"R"},
     "jeff_landry": {"name":"Jeff Landry","office":"Governor","state":"Louisiana","party":"R"},
     "jeremy_stine": {"name":"Jeremy Stine","office":"Louisiana State Senator","state":"Louisiana","district":"SD 27","party":"R"},
     "julia_letlow": {"name":"Julia Letlow","office":"U.S. Representative","state":"Louisiana · LA-05","party":"R"},
     "kennedy_john": {"name":"John Kennedy","office":"U.S. Senator","state":"Louisiana","party":"R"},
+    "michael_echols": {"name":"Michael Echols","office":"Louisiana State Representative","state":"Louisiana","district":"HD 14","party":"R"},
     "mike_johnson": {"name":"Mike Johnson","office":"Speaker of the U.S. House","state":"Louisiana","district":"LA-4","party":"R"},
     "phillip_devillier": {"name":"Phillip DeVillier","office":"State House Speaker","state":"Louisiana","party":"R"},
     "royce_duplessis": {"name":"Royce Duplessis","office":"Louisiana State Senator","state":"Louisiana","district":"SD 5","party":"D"},
     "scalise": {"name":"Steve Scalise","office":"House Majority Leader","state":"Louisiana","district":"LA-1","party":"R"},
+    "stewart_cathey": {"name":"Stewart Cathey, Jr.","office":"Louisiana State Senator","state":"Louisiana","district":"SD 33","party":"R"},
     "troy_carter": {"name":"Troy A. Carter","office":"U.S. Representative","state":"Louisiana · LA-02","party":"D"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }

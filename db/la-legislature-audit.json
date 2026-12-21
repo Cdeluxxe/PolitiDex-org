@@ -24,8 +24,11 @@
   "matchedActiveHouse": 1,
   "activeProfiledLegislators": 4,
   "matchedActiveProfiledLegislators": 4,
-  "nonRosterSenateVoters": 37,
-  "nonRosterHouseVoters": 111
+  "linkedCandidateLegislators": 5,
+  "matchedLegislatorsIncludingLinkedCandidates": 9,
+  "matchedVoteRowsIncludingLinkedCandidates": 180,
+  "nonRosterSenateVoters": 34,
+  "nonRosterHouseVoters": 109
  },
  "unmatchedActiveRoster": {
   "senate": [],
@@ -331,7 +334,7 @@
   ]
  },
  "fullChamberRows": {
-  "note": "Every member row printed on each selected official roll-call document is stored in the roll's 'members' map in db/la-legislature-votes.json (chamber prefix plus printed roll-call name -> Y/N/A), with the printed name kept in the top-level 'memberNames' map. The chamber prefix keeps same-surname members of the two chambers distinct (for example H:Boudreaux and S:Boudreaux). The presiding officers are printed as 'Mr. Speaker' (House Speaker Phillip DeVillier) and 'Mr. President' (Senate President Cameron Henry). Only active profiled Louisiana legislators are copied into 'v'. When more Louisiana legislators are profiled, their rows can be matched from 'members' without re-downloading. Note: in 2025 roll calls Rep. Chance Henry is printed as 'Henry'; in 2026, after Rep. Dana Henry joined, he is printed as 'Henry, C.' (Dana Henry as 'Henry, D.')."
+  "note": "Every member row printed on each selected official roll-call document is stored in the roll's 'members' map in db/la-legislature-votes.json (chamber prefix plus printed roll-call name -> Y/N/A), with the printed name kept in the top-level 'memberNames' map. The chamber prefix keeps same-surname members of the two chambers distinct (for example H:Boudreaux and S:Boudreaux). The presiding officers are printed as 'Mr. Speaker' (House Speaker Phillip DeVillier) and 'Mr. President' (Senate President Cameron Henry). Active profiled Louisiana legislators and the five sitting legislators profiled as U.S. House candidates are copied into 'v'. When more Louisiana legislators are profiled, their rows can be matched from 'members' without re-downloading. Note: in 2025 roll calls Rep. Chance Henry is printed as 'Henry'; in 2026, after Rep. Dana Henry joined, he is printed as 'Henry, C.' (Dana Henry as 'Henry, D.')."
  },
  "candidateProfilesOnRollCalls": [
   {
@@ -342,11 +345,14 @@
     "S:Edmonds"
    ],
    "profiledAs": "U.S. House Candidate (LA-6)",
+   "heldOffice": "Louisiana State Senator",
+   "heldDistrict": "SD 6",
+   "linkedInV": true,
    "rollCalls": 20,
    "yes": 20,
    "no": 0,
    "notVoting": 0,
-   "note": "Sitting Louisiana senator profiled only as a candidate, so not matched; his rows are stored in 'members'."
+   "note": "Sitting Louisiana senator profiled as a U.S. House candidate; linked into 'v' so the profile gets the Louisiana State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   },
   {
    "id": "blake_miguez",
@@ -356,11 +362,14 @@
     "S:Miguez"
    ],
    "profiledAs": "U.S. House Candidate (LA-6)",
+   "heldOffice": "Louisiana State Senator",
+   "heldDistrict": "SD 22",
+   "linkedInV": true,
    "rollCalls": 20,
    "yes": 18,
    "no": 0,
    "notVoting": 2,
-   "note": "Sitting Louisiana senator profiled only as a candidate, so not matched; his rows are stored in 'members'."
+   "note": "Sitting Louisiana senator profiled as a U.S. House candidate; linked into 'v' so the profile gets the Louisiana State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   },
   {
    "id": "stewart_cathey",
@@ -370,11 +379,14 @@
     "S:Cathey"
    ],
    "profiledAs": "U.S. House Candidate (LA-5)",
+   "heldOffice": "Louisiana State Senator",
+   "heldDistrict": "SD 33",
+   "linkedInV": true,
    "rollCalls": 20,
    "yes": 20,
    "no": 0,
    "notVoting": 0,
-   "note": "Sitting Louisiana senator profiled only as a candidate, so not matched; his rows are stored in 'members'."
+   "note": "Sitting Louisiana senator profiled as a U.S. House candidate; linked into 'v' so the profile gets the Louisiana State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   },
   {
    "id": "firment",
@@ -384,11 +396,14 @@
     "H:Firment"
    ],
    "profiledAs": "U.S. House Candidate (LA-5)",
+   "heldOffice": "Louisiana State Representative",
+   "heldDistrict": "HD 22",
+   "linkedInV": true,
    "rollCalls": 20,
    "yes": 18,
    "no": 0,
    "notVoting": 2,
-   "note": "Sitting Louisiana representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+   "note": "Sitting Louisiana representative profiled as a U.S. House candidate; linked into 'v' so the profile gets the Louisiana State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   },
   {
    "id": "michael_echols",
@@ -398,11 +413,14 @@
     "H:Echols"
    ],
    "profiledAs": "U.S. House Candidate (LA-5)",
+   "heldOffice": "Louisiana State Representative",
+   "heldDistrict": "HD 14",
+   "linkedInV": true,
    "rollCalls": 20,
    "yes": 19,
    "no": 0,
    "notVoting": 1,
-   "note": "Sitting Louisiana representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+   "note": "Sitting Louisiana representative profiled as a U.S. House candidate; linked into 'v' so the profile gets the Louisiana State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   }
  ],
  "nonRosterVoters": {
@@ -456,12 +474,6 @@
     "votes": 20
    },
    {
-    "name": "Cathey",
-    "memberKey": "S:Cathey",
-    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Cloud",
     "memberKey": "S:Cloud",
     "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
@@ -470,12 +482,6 @@
    {
     "name": "Connick",
     "memberKey": "S:Connick",
-    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Edmonds",
-    "memberKey": "S:Edmonds",
     "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
     "votes": 20
    },
@@ -542,12 +548,6 @@
    {
     "name": "McMath",
     "memberKey": "S:McMath",
-    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Miguez",
-    "memberKey": "S:Miguez",
     "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
     "votes": 20
    },
@@ -842,12 +842,6 @@
     "votes": 20
    },
    {
-    "name": "Echols",
-    "memberKey": "H:Echols",
-    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Edmonston",
     "memberKey": "H:Edmonston",
     "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
@@ -868,12 +862,6 @@
    {
     "name": "Farnum",
     "memberKey": "H:Farnum",
-    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Firment",
-    "memberKey": "H:Firment",
     "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
     "votes": 20
    },
