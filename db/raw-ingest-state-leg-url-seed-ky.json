@@ -1,0 +1,1909 @@
+{
+ "_note": "Kentucky full sitting roster URL seed, spread AFTER the final-4 seed's predecessors and BEFORE the final-4 seed (so the final-4 seed stays last), after the Maine 133rd seed, the Michigan + Hawaii seed, the roster-cleanup seed, batch 4, batch 3, batch 2, batch 1 and the Open States file before step 6 runs (netlify/lib/raw-ingest-core.mjs OPENSTATES_WITH_STATE_LEG_SEED). Same record shape as db/raw-ingest-openstates-member-pages-2026-12.json and the earlier state-leg URL seeds, all left byte-for-byte unchanged. One official legislature.ky.gov member page per newly profiled sitting Kentucky state legislator (35 Senate + 100 House); robert_stivers, max_wise and gerald_neal were already profiled and are not re-seeded. Every seeded URL passes page-ownership.mjs as the legislator's own page (legislature_member_page). Zero Tavily calls.",
+ "version": "state-leg-url-seed-ky-v1",
+ "batch": 7,
+ "states": [
+  "KY"
+ ],
+ "source": "https://data.openstates.org/people/current/ky.csv; https://legislature.ky.gov/Legislators/senate; https://legislature.ky.gov/Legislators/house-of-representatives (fetched 2026-12-21)",
+ "fetched_on": "2026-12-21",
+ "summary": {
+  "seeded": 135,
+  "by_state_chamber": {
+   "KY house": 100,
+   "KY senate": 35
+  }
+ },
+ "politicians": {
+  "adams_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=136",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "36",
+   "openstates_id": "ocd-person/38ae421f-f4fa-40f6-b025-a75bc6b42f35",
+   "openstates_name": "Julie Adams",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 36) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Julie Adams (ocd-person/38ae421f-f4fa-40f6-b025-a75bc6b42f35), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=136",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "armstrong_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=119",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "19",
+   "openstates_id": "ocd-person/8dbecabb-ef15-4925-8e50-26331e738a05",
+   "openstates_name": "Cassie Armstrong",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 19) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Cassie Armstrong (ocd-person/8dbecabb-ef15-4925-8e50-26331e738a05), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=119",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "aull_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=79",
+   "state": "KY",
+   "chamber": "house",
+   "district": "79",
+   "openstates_id": "ocd-person/51dc7033-7377-44d4-a5d8-7bd36b371896",
+   "openstates_name": "Chad Aull",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 79) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Chad Aull (ocd-person/51dc7033-7377-44d4-a5d8-7bd36b371896), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=79",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "baker_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=85",
+   "state": "KY",
+   "chamber": "house",
+   "district": "85",
+   "openstates_id": "ocd-person/2eab3a78-154d-43cd-8278-73ad2e166b08",
+   "openstates_name": "Shane Baker",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 85) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Shane Baker (ocd-person/2eab3a78-154d-43cd-8278-73ad2e166b08), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=85",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "banta_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=63",
+   "state": "KY",
+   "chamber": "house",
+   "district": "63",
+   "openstates_id": "ocd-person/27b951aa-c951-4160-9373-721ca3b6a9db",
+   "openstates_name": "Kim Banta",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 63) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Kim Banta (ocd-person/27b951aa-c951-4160-9373-721ca3b6a9db), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=63",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bauman_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=28",
+   "state": "KY",
+   "chamber": "house",
+   "district": "28",
+   "openstates_id": "ocd-person/b86f4912-39b1-44a0-90a8-0b233921a094",
+   "openstates_name": "Jared Bauman",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 28) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Jared Bauman (ocd-person/b86f4912-39b1-44a0-90a8-0b233921a094), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=28",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "berg_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=126",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "26",
+   "openstates_id": "ocd-person/b45a3156-f662-4884-9c13-b33a4c2d9105",
+   "openstates_name": "Karen Berg",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 26) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Karen Berg (ocd-person/b45a3156-f662-4884-9c13-b33a4c2d9105), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=126",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bivens_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=24",
+   "state": "KY",
+   "chamber": "house",
+   "district": "24",
+   "openstates_id": "ocd-person/af59339a-aedf-4d1c-94b6-de071030773b",
+   "openstates_name": "Ryan Bivens",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 24) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Ryan Bivens (ocd-person/af59339a-aedf-4d1c-94b6-de071030773b), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=24",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "blanton_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=92",
+   "state": "KY",
+   "chamber": "house",
+   "district": "92",
+   "openstates_id": "ocd-person/7cda4251-f26b-4bab-bf88-ed61b947018e",
+   "openstates_name": "John Blanton",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 92) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named John Blanton (ocd-person/7cda4251-f26b-4bab-bf88-ed61b947018e), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=92",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bledsoe_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=112",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "12",
+   "openstates_id": "ocd-person/7c03bd44-8541-49b0-9794-a9e606c292ce",
+   "openstates_name": "Amanda Bledsoe",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 12) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Amanda Bledsoe (ocd-person/7c03bd44-8541-49b0-9794-a9e606c292ce), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=112",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bojanowski_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=32",
+   "state": "KY",
+   "chamber": "house",
+   "district": "32",
+   "openstates_id": "ocd-person/77db7bcf-dfa8-4365-bb3a-4ca0351a8368",
+   "openstates_name": "Tina Bojanowski",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 32) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Tina Bojanowski (ocd-person/77db7bcf-dfa8-4365-bb3a-4ca0351a8368), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=32",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "boswell_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=108",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "8",
+   "openstates_id": "ocd-person/2d6a7358-f685-4476-aa31-b92cf72b11ec",
+   "openstates_name": "Gary Boswell",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 8) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Gary Boswell (ocd-person/2d6a7358-f685-4476-aa31-b92cf72b11ec), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=108",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bowling_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=87",
+   "state": "KY",
+   "chamber": "house",
+   "district": "87",
+   "openstates_id": "ocd-person/e7f7a316-4eb0-4be9-adf9-e7067b20dcfc",
+   "openstates_name": "Adam Bowling",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 87) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Adam Bowling (ocd-person/e7f7a316-4eb0-4be9-adf9-e7067b20dcfc), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=87",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "brandon_smith_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=130",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "30",
+   "openstates_id": "ocd-person/209d5334-d4a2-45f3-b910-0cd52f96dd4e",
+   "openstates_name": "Brandon Smith",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 30) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Brandon Smith (ocd-person/209d5334-d4a2-45f3-b910-0cd52f96dd4e), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=130",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "branscum_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=83",
+   "state": "KY",
+   "chamber": "house",
+   "district": "83",
+   "openstates_id": "ocd-person/ff91cf3b-77a1-47b0-81b3-1c18f006349a",
+   "openstates_name": "Josh Branscum",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 83) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Josh Branscum (ocd-person/ff91cf3b-77a1-47b0-81b3-1c18f006349a), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=83",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bratcher_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=25",
+   "state": "KY",
+   "chamber": "house",
+   "district": "25",
+   "openstates_id": "ocd-person/e0860aa8-43ba-4bf2-94d7-3632c7375ab6",
+   "openstates_name": "Steve Bratcher",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 25) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Steve Bratcher (ocd-person/e0860aa8-43ba-4bf2-94d7-3632c7375ab6), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=25",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bray_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=71",
+   "state": "KY",
+   "chamber": "house",
+   "district": "71",
+   "openstates_id": "ocd-person/a110d6ba-f17f-4847-b0e9-327c82cd7122",
+   "openstates_name": "Josh Bray",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 71) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Josh Bray (ocd-person/a110d6ba-f17f-4847-b0e9-327c82cd7122), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=71",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bridges_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=3",
+   "state": "KY",
+   "chamber": "house",
+   "district": "3",
+   "openstates_id": "ocd-person/c033dd77-f8d7-4558-8582-9e0088ae5406",
+   "openstates_name": "Randy Bridges",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 3) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Randy Bridges (ocd-person/c033dd77-f8d7-4558-8582-9e0088ae5406), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=3",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "brown_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=77",
+   "state": "KY",
+   "chamber": "house",
+   "district": "77",
+   "openstates_id": "ocd-person/bb3e5fee-3bda-4a5d-95ee-dc31ff9defed",
+   "openstates_name": "George Brown",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 77) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named George Brown (ocd-person/bb3e5fee-3bda-4a5d-95ee-dc31ff9defed), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=77",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "burke_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=75",
+   "state": "KY",
+   "chamber": "house",
+   "district": "75",
+   "openstates_id": "ocd-person/8048f367-9d46-4be5-9cb8-7a249d06cb13",
+   "openstates_name": "Lindsey Burke",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 75) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Lindsey Burke (ocd-person/8048f367-9d46-4be5-9cb8-7a249d06cb13), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=75",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "callaway_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=37",
+   "state": "KY",
+   "chamber": "house",
+   "district": "37",
+   "openstates_id": "ocd-person/67b233b8-474d-49ce-81a8-7f48eec3c79a",
+   "openstates_name": "Emily Callaway",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 37) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Emily Callaway (ocd-person/67b233b8-474d-49ce-81a8-7f48eec3c79a), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=37",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "calloway_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=10",
+   "state": "KY",
+   "chamber": "house",
+   "district": "10",
+   "openstates_id": "ocd-person/f218fb5a-2336-4f82-b192-acc3893dabdf",
+   "openstates_name": "Josh Calloway",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 10) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Josh Calloway (ocd-person/f218fb5a-2336-4f82-b192-acc3893dabdf), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=10",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "camuel_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=93",
+   "state": "KY",
+   "chamber": "house",
+   "district": "93",
+   "openstates_id": "ocd-person/943724d5-5e02-4d0f-bd79-a74e30f18d1a",
+   "openstates_name": "Adrielle Camuel",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 93) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Adrielle Camuel (ocd-person/943724d5-5e02-4d0f-bd79-a74e30f18d1a), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=93",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "carpenter_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=134",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "34",
+   "openstates_id": "ocd-person/b2299f51-c122-46ac-9937-3a6a7b682bb8",
+   "openstates_name": "Jared Carpenter",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 34) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Jared Carpenter (ocd-person/b2299f51-c122-46ac-9937-3a6a7b682bb8), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=134",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "carroll_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=102",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "2",
+   "openstates_id": "ocd-person/0ec7d376-4235-44e7-a6d7-d63962dff167",
+   "openstates_name": "Danny Carroll",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 2) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Danny Carroll (ocd-person/0ec7d376-4235-44e7-a6d7-d63962dff167), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=102",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "chesterburton_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=44",
+   "state": "KY",
+   "chamber": "house",
+   "district": "44",
+   "openstates_id": "ocd-person/c8a9f2cf-9a79-45f6-94df-346b546e1d9b",
+   "openstates_name": "Beverly Chester-Burton",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 44) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Beverly Chester-Burton (ocd-person/c8a9f2cf-9a79-45f6-94df-346b546e1d9b), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=44",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "chris_lewis_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=29",
+   "state": "KY",
+   "chamber": "house",
+   "district": "29",
+   "openstates_id": "ocd-person/7da80b33-fc71-4d7f-8c96-e6068bd4c19b",
+   "openstates_name": "Chris Lewis",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 29) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Chris Lewis (ocd-person/7da80b33-fc71-4d7f-8c96-e6068bd4c19b), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=29",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "clemons_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=137",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "37",
+   "openstates_id": "ocd-person/b0cb8f76-4b91-472c-97e2-106ef21f3342",
+   "openstates_name": "Gary Clemons",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 37) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Gary Clemons (ocd-person/b0cb8f76-4b91-472c-97e2-106ef21f3342), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=137",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "clines_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=68",
+   "state": "KY",
+   "chamber": "house",
+   "district": "68",
+   "openstates_id": "ocd-person/34a39b2d-1ff6-4ced-adf2-32f92fa781b1",
+   "openstates_name": "Mike Clines",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 68) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Mike Clines (ocd-person/34a39b2d-1ff6-4ced-adf2-32f92fa781b1), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=68",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "decker_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=58",
+   "state": "KY",
+   "chamber": "house",
+   "district": "58",
+   "openstates_id": "ocd-person/2c5c20cc-807b-44c8-a1a9-582fe69ca87c",
+   "openstates_name": "Jennifer Decker",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 58) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Jennifer Decker (ocd-person/2c5c20cc-807b-44c8-a1a9-582fe69ca87c), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=58",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "deneen_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=110",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "10",
+   "openstates_id": "ocd-person/b76a3218-b1bd-475c-a775-7a6cbefbc1f3",
+   "openstates_name": "Matt Deneen",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 10) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Matt Deneen (ocd-person/b76a3218-b1bd-475c-a775-7a6cbefbc1f3), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=110",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "derek_lewis_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=90",
+   "state": "KY",
+   "chamber": "house",
+   "district": "90",
+   "openstates_id": "ocd-person/60ef609e-8aed-4698-a626-664f536a6122",
+   "openstates_name": "Derek Lewis",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 90) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Derek Lewis (ocd-person/60ef609e-8aed-4698-a626-664f536a6122), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=90",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "dietz_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=65",
+   "state": "KY",
+   "chamber": "house",
+   "district": "65",
+   "openstates_id": "ocd-person/737ae037-a61c-4649-9c08-bf5fe052ff36",
+   "openstates_name": "Stephanie Dietz",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 65) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Stephanie Dietz (ocd-person/737ae037-a61c-4649-9c08-bf5fe052ff36), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=65",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "doan_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=69",
+   "state": "KY",
+   "chamber": "house",
+   "district": "69",
+   "openstates_id": "ocd-person/a41c47ce-cbfa-49e3-8a21-5666f24ef96a",
+   "openstates_name": "Steven Doan",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 69) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Steven Doan (ocd-person/a41c47ce-cbfa-49e3-8a21-5666f24ef96a), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=69",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "donworth_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=76",
+   "state": "KY",
+   "chamber": "house",
+   "district": "76",
+   "openstates_id": "ocd-person/2b9ac6b5-8979-40b1-b2d1-8241b93061a7",
+   "openstates_name": "Anne Donworth",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 76) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Anne Donworth (ocd-person/2b9ac6b5-8979-40b1-b2d1-8241b93061a7), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=76",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "dossett_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=9",
+   "state": "KY",
+   "chamber": "house",
+   "district": "9",
+   "openstates_id": "ocd-person/c6904810-37a8-428d-8342-7831d7dc100c",
+   "openstates_name": "Myron Dossett",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 9) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Myron Dossett (ocd-person/c6904810-37a8-428d-8342-7831d7dc100c), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=9",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "dotson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=73",
+   "state": "KY",
+   "chamber": "house",
+   "district": "73",
+   "openstates_id": "ocd-person/718ec3d2-325d-4ddf-b72b-728cea857222",
+   "openstates_name": "Ryan Dotson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 73) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Ryan Dotson (ocd-person/718ec3d2-325d-4ddf-b72b-728cea857222), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=73",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "douglas_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=122",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "22",
+   "openstates_id": "ocd-person/a7cd8577-c315-4bf0-b95f-3259ab7dfce7",
+   "openstates_name": "Don Douglas",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 22) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Don Douglas (ocd-person/a7cd8577-c315-4bf0-b95f-3259ab7dfce7), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=122",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "duvall_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=17",
+   "state": "KY",
+   "chamber": "house",
+   "district": "17",
+   "openstates_id": "ocd-person/ad2d1d2a-b838-4727-ac0f-a6fb64298b14",
+   "openstates_name": "Robert Duvall",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 17) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Robert Duvall (ocd-person/ad2d1d2a-b838-4727-ac0f-a6fb64298b14), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=17",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "elkins_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=128",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "28",
+   "openstates_id": "ocd-person/139d004c-7a19-4153-a58b-919a1b70180e",
+   "openstates_name": "Greg Elkins",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 28) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Greg Elkins (ocd-person/139d004c-7a19-4153-a58b-919a1b70180e), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=128",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "elliott_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=54",
+   "state": "KY",
+   "chamber": "house",
+   "district": "54",
+   "openstates_id": "ocd-person/d93e2493-49a8-4395-b7e0-5842893344e1",
+   "openstates_name": "Daniel Elliott",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 54) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Daniel Elliott (ocd-person/d93e2493-49a8-4395-b7e0-5842893344e1), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=54",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "fister_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=56",
+   "state": "KY",
+   "chamber": "house",
+   "district": "56",
+   "openstates_id": "ocd-person/c88c6162-de24-4d8b-98a9-f1788390d043",
+   "openstates_name": "Dan Fister",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 56) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Dan Fister (ocd-person/c88c6162-de24-4d8b-98a9-f1788390d043), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=56",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "flannery_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=96",
+   "state": "KY",
+   "chamber": "house",
+   "district": "96",
+   "openstates_id": "ocd-person/8ae56ea2-3f37-490b-a3dc-0dec9fe85c7c",
+   "openstates_name": "Patrick Flannery",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 96) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Patrick Flannery (ocd-person/8ae56ea2-3f37-490b-a3dc-0dec9fe85c7c), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=96",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "fleming_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=48",
+   "state": "KY",
+   "chamber": "house",
+   "district": "48",
+   "openstates_id": "ocd-person/d7b86c25-2f90-4d8b-a92e-4b4ef5dd0512",
+   "openstates_name": "Ken Fleming",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 48) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Ken Fleming (ocd-person/d7b86c25-2f90-4d8b-a92e-4b4ef5dd0512), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=48",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "freeland_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=6",
+   "state": "KY",
+   "chamber": "house",
+   "district": "6",
+   "openstates_id": "ocd-person/db36edd8-6c2f-4441-aa30-5b4dc48b3357",
+   "openstates_name": "Chris Freeland",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 6) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Chris Freeland (ocd-person/db36edd8-6c2f-4441-aa30-5b4dc48b3357), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=6",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "frommeyer_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=124",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "24",
+   "openstates_id": "ocd-person/b7112818-3357-413d-acae-a46bf3442b1d",
+   "openstates_name": "Shelley Frommeyer",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 24) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Shelley Frommeyer (ocd-person/b7112818-3357-413d-acae-a46bf3442b1d), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=124",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "fugate_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=84",
+   "state": "KY",
+   "chamber": "house",
+   "district": "84",
+   "openstates_id": "ocd-person/6843e90b-a30a-4dbf-885c-7321ccc8f73f",
+   "openstates_name": "Chris Fugate",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 84) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Chris Fugate (ocd-person/6843e90b-a30a-4dbf-885c-7321ccc8f73f), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=84",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "gentry_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=46",
+   "state": "KY",
+   "chamber": "house",
+   "district": "46",
+   "openstates_id": "ocd-person/dfaa3769-decc-4c1c-9c0b-7195153ab6c8",
+   "openstates_name": "Al Gentry",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 46) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Al Gentry (ocd-person/dfaa3769-decc-4c1c-9c0b-7195153ab6c8), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=46",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "gex_williams_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=120",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "20",
+   "openstates_id": "ocd-person/6aa07729-a16f-4465-a605-7afbbe982882",
+   "openstates_name": "Gex Williams",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 20) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Gex Williams (ocd-person/6aa07729-a16f-4465-a605-7afbbe982882), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=120",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "girdler_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=115",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "15",
+   "openstates_id": "ocd-person/34ed9881-46b8-41ba-b625-3d350140d2b9",
+   "openstates_name": "Rick Girdler",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 15) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Rick Girdler (ocd-person/34ed9881-46b8-41ba-b625-3d350140d2b9), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=115",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "givens_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=109",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "9",
+   "openstates_id": "ocd-person/5594a97f-7358-427e-af84-43150a21c97e",
+   "openstates_name": "David Givens",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 9) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named David Givens (ocd-person/5594a97f-7358-427e-af84-43150a21c97e), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=109",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "gooch_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=12",
+   "state": "KY",
+   "chamber": "house",
+   "district": "12",
+   "openstates_id": "ocd-person/f40ed494-ce37-43f4-b323-1bc2b6197831",
+   "openstates_name": "Jim Gooch",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 12) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Jim Gooch (ocd-person/f40ed494-ce37-43f4-b323-1bc2b6197831), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=12",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "gordon_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=81",
+   "state": "KY",
+   "chamber": "house",
+   "district": "81",
+   "openstates_id": "ocd-person/96ab59e2-44c2-4c3d-ac8a-1ee24acc5b55",
+   "openstates_name": "Deanna Gordon",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 81) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Deanna Gordon (ocd-person/96ab59e2-44c2-4c3d-ac8a-1ee24acc5b55), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=81",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "griffee_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=26",
+   "state": "KY",
+   "chamber": "house",
+   "district": "26",
+   "openstates_id": "ocd-person/eddce954-34a0-4b9a-aaca-6114e6bf418f",
+   "openstates_name": "Peyton Griffee",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 26) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Peyton Griffee (ocd-person/eddce954-34a0-4b9a-aaca-6114e6bf418f), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=26",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "grossberg_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=30",
+   "state": "KY",
+   "chamber": "house",
+   "district": "30",
+   "openstates_id": "ocd-person/d4dd968d-1508-476b-bde1-7504a47288f0",
+   "openstates_name": "Daniel Grossberg",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 30) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Daniel Grossberg (ocd-person/d4dd968d-1508-476b-bde1-7504a47288f0), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=30",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "grossl_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=88",
+   "state": "KY",
+   "chamber": "house",
+   "district": "88",
+   "openstates_id": "ocd-person/bc34f3ad-05ad-494c-bb80-bd2eb99e4fe9",
+   "openstates_name": "Vanessa Grossl",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 88) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Vanessa Grossl (ocd-person/bc34f3ad-05ad-494c-bb80-bd2eb99e4fe9), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=88",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hale_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=74",
+   "state": "KY",
+   "chamber": "house",
+   "district": "74",
+   "openstates_id": "ocd-person/ebd5f90d-e3cc-45ef-97ff-d51ff1685bcc",
+   "openstates_name": "David Hale",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 74) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named David Hale (ocd-person/ebd5f90d-e3cc-45ef-97ff-d51ff1685bcc), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=74",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hampton_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=62",
+   "state": "KY",
+   "chamber": "house",
+   "district": "62",
+   "openstates_id": "ocd-person/79a62906-5436-4ac8-adea-0c566273bbde",
+   "openstates_name": "Tony Hampton",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 62) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Tony Hampton (ocd-person/79a62906-5436-4ac8-adea-0c566273bbde), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=62",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hancock_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=57",
+   "state": "KY",
+   "chamber": "house",
+   "district": "57",
+   "openstates_id": "ocd-person/4ce23404-165d-4c96-9130-56acaf2e73a7",
+   "openstates_name": "Erika Hancock",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 57) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Erika Hancock (ocd-person/4ce23404-165d-4c96-9130-56acaf2e73a7), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=57",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hart_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=78",
+   "state": "KY",
+   "chamber": "house",
+   "district": "78",
+   "openstates_id": "ocd-person/b1a31b02-5d89-42be-97d4-7d08d99161d8",
+   "openstates_name": "Mark Hart",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 78) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Mark Hart (ocd-person/b1a31b02-5d89-42be-97d4-7d08d99161d8), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=78",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "heavrin_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=18",
+   "state": "KY",
+   "chamber": "house",
+   "district": "18",
+   "openstates_id": "ocd-person/d3176059-683c-48be-9c43-a57da08a2f49",
+   "openstates_name": "Samara Heavrin",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 18) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Samara Heavrin (ocd-person/d3176059-683c-48be-9c43-a57da08a2f49), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=18",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "herron_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=135",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "35",
+   "openstates_id": "ocd-person/15b970f1-bd55-4876-80d5-13570b8f1a1a",
+   "openstates_name": "Keturah Herron",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 35) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Keturah Herron (ocd-person/15b970f1-bd55-4876-80d5-13570b8f1a1a), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=135",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "higdon_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=114",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "14",
+   "openstates_id": "ocd-person/4042b29b-c6bb-407e-856d-9197a03d55ff",
+   "openstates_name": "Jimmy Higdon",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 14) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Jimmy Higdon (ocd-person/4042b29b-c6bb-407e-856d-9197a03d55ff), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=114",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "hodgson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=36",
+   "state": "KY",
+   "chamber": "house",
+   "district": "36",
+   "openstates_id": "ocd-person/2f3255d6-7801-4089-a275-f01e00444ee0",
+   "openstates_name": "John Hodgson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 36) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named John Hodgson (ocd-person/2f3255d6-7801-4089-a275-f01e00444ee0), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=36",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "holloway_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=2",
+   "state": "KY",
+   "chamber": "house",
+   "district": "2",
+   "openstates_id": "ocd-person/5cb48d67-2db5-4b6e-89b1-1509110bd708",
+   "openstates_name": "Kim Holloway",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 2) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Kim Holloway (ocd-person/5cb48d67-2db5-4b6e-89b1-1509110bd708), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=2",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "howell_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=101",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "1",
+   "openstates_id": "ocd-person/a796965c-0c0f-43b2-975b-d9726b34acd8",
+   "openstates_name": "Jason Howell",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 1) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Jason Howell (ocd-person/a796965c-0c0f-43b2-975b-d9726b34acd8), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=101",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "huff_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=49",
+   "state": "KY",
+   "chamber": "house",
+   "district": "49",
+   "openstates_id": "ocd-person/7d2b01df-9356-4eaa-923f-144e3f229860",
+   "openstates_name": "Thomas Huff",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 49) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Thomas Huff (ocd-person/7d2b01df-9356-4eaa-923f-144e3f229860), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=49",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "imes_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=5",
+   "state": "KY",
+   "chamber": "house",
+   "district": "5",
+   "openstates_id": "ocd-person/ad063b4f-a860-48c3-abfb-18e977a21caf",
+   "openstates_name": "Mary Beth Imes",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 5) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Mary Beth Imes (ocd-person/ad063b4f-a860-48c3-abfb-18e977a21caf), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=5",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "jackson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=20",
+   "state": "KY",
+   "chamber": "house",
+   "district": "20",
+   "openstates_id": "ocd-person/0e905c68-fbcc-4392-865e-a4dbc5d2ea42",
+   "openstates_name": "Kevin Jackson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 20) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Kevin Jackson (ocd-person/0e905c68-fbcc-4392-865e-a4dbc5d2ea42), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=20",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "jason_nemes_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=33",
+   "state": "KY",
+   "chamber": "house",
+   "district": "33",
+   "openstates_id": "ocd-person/c56fc398-975e-47b9-919a-fbdd0c9f721d",
+   "openstates_name": "Jason Nemes",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 33) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Jason Nemes (ocd-person/c56fc398-975e-47b9-919a-fbdd0c9f721d), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=33",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "johnson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=13",
+   "state": "KY",
+   "chamber": "house",
+   "district": "13",
+   "openstates_id": "ocd-person/ed9307f1-cd95-4004-9e72-46970ea64adf",
+   "openstates_name": "DJ Johnson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 13) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named DJ Johnson (ocd-person/ed9307f1-cd95-4004-9e72-46970ea64adf), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=13",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "king_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=55",
+   "state": "KY",
+   "chamber": "house",
+   "district": "55",
+   "openstates_id": "ocd-person/cd95ada0-14f0-4b63-aeea-f4a92525eeaf",
+   "openstates_name": "Kim King",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 55) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Kim King (ocd-person/cd95ada0-14f0-4b63-aeea-f4a92525eeaf), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=55",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "koch_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=72",
+   "state": "KY",
+   "chamber": "house",
+   "district": "72",
+   "openstates_id": "ocd-person/1b8bc567-b895-4fae-8b3f-7a7160ca5138",
+   "openstates_name": "Matt Koch",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 72) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Matt Koch (ocd-person/1b8bc567-b895-4fae-8b3f-7a7160ca5138), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=72",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "kulkarni_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=40",
+   "state": "KY",
+   "chamber": "house",
+   "district": "40",
+   "openstates_id": "ocd-person/bee3f0dd-450a-41a2-b9b9-e056d0a0f14d",
+   "openstates_name": "Nima Kulkarni",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 40) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Nima Kulkarni (ocd-person/bee3f0dd-450a-41a2-b9b9-e056d0a0f14d), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=40",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "laferty_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=95",
+   "state": "KY",
+   "chamber": "house",
+   "district": "95",
+   "openstates_id": "ocd-person/6bc2a8c3-3370-4586-b0b7-a5028f336d12",
+   "openstates_name": "Ashley Laferty",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 95) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Ashley Laferty (ocd-person/6bc2a8c3-3370-4586-b0b7-a5028f336d12), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=95",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "lehman_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=67",
+   "state": "KY",
+   "chamber": "house",
+   "district": "67",
+   "openstates_id": "ocd-person/7afd2d36-9415-44ff-b96d-0010cf4f864e",
+   "openstates_name": "Matt Lehman",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 67) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Matt Lehman (ocd-person/7afd2d36-9415-44ff-b96d-0010cf4f864e), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=67",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "lockett_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=39",
+   "state": "KY",
+   "chamber": "house",
+   "district": "39",
+   "openstates_id": "ocd-person/9a6d1b5a-6cb4-421e-b7c2-2cb27cfa4cc9",
+   "openstates_name": "Matt Lockett",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 39) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Matt Lockett (ocd-person/9a6d1b5a-6cb4-421e-b7c2-2cb27cfa4cc9), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=39",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "maddox_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=61",
+   "state": "KY",
+   "chamber": "house",
+   "district": "61",
+   "openstates_id": "ocd-person/a8988de2-d65f-461c-96d1-4f1cddc6a969",
+   "openstates_name": "Savannah Maddox",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 61) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Savannah Maddox (ocd-person/a8988de2-d65f-461c-96d1-4f1cddc6a969), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=61",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "madon_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=129",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "29",
+   "openstates_id": "ocd-person/d7adea26-9f4f-477f-a0bd-4b29ae9072b4",
+   "openstates_name": "Scott Madon",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 29) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Scott Madon (ocd-person/d7adea26-9f4f-477f-a0bd-4b29ae9072b4), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=129",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "marzian_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=41",
+   "state": "KY",
+   "chamber": "house",
+   "district": "41",
+   "openstates_id": "ocd-person/86342422-7a28-4631-b3d7-3912eb444ffd",
+   "openstates_name": "Mary Lou Marzian",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 41) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Mary Lou Marzian (ocd-person/86342422-7a28-4631-b3d7-3912eb444ffd), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=41",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "massaroni_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=50",
+   "state": "KY",
+   "chamber": "house",
+   "district": "50",
+   "openstates_id": "ocd-person/70d58905-dd36-4e9a-b281-639600e6b945",
+   "openstates_name": "Candy Massaroni",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 50) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Candy Massaroni (ocd-person/70d58905-dd36-4e9a-b281-639600e6b945), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=50",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mccool_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=97",
+   "state": "KY",
+   "chamber": "house",
+   "district": "97",
+   "openstates_id": "ocd-person/22e056d2-728a-425a-a0a1-19e0e5cc59cb",
+   "openstates_name": "Bobby McCool",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 97) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Bobby McCool (ocd-person/22e056d2-728a-425a-a0a1-19e0e5cc59cb), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=97",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mcdaniel_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=123",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "23",
+   "openstates_id": "ocd-person/b32a95c9-42ba-449b-8581-97b9cef73c6a",
+   "openstates_name": "Chris McDaniel",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 23) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Chris McDaniel (ocd-person/b32a95c9-42ba-449b-8581-97b9cef73c6a), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=123",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mcpherson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=22",
+   "state": "KY",
+   "chamber": "house",
+   "district": "22",
+   "openstates_id": "ocd-person/5a327e3b-ae91-4279-ae17-9214aad32fa9",
+   "openstates_name": "Shawn McPherson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 22) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Shawn McPherson (ocd-person/5a327e3b-ae91-4279-ae17-9214aad32fa9), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=22",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "meade_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=80",
+   "state": "KY",
+   "chamber": "house",
+   "district": "80",
+   "openstates_id": "ocd-person/3643503c-1da8-4a57-90f1-54f063b1d25e",
+   "openstates_name": "David Meade",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 80) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named David Meade (ocd-person/3643503c-1da8-4a57-90f1-54f063b1d25e), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=80",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "michael_meredith_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=19",
+   "state": "KY",
+   "chamber": "house",
+   "district": "19",
+   "openstates_id": "ocd-person/f013115a-6bbc-48ac-aab4-7949dd902701",
+   "openstates_name": "Michael Meredith",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 19) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Michael Meredith (ocd-person/f013115a-6bbc-48ac-aab4-7949dd902701), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=19",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mike_nemes_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=138",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "38",
+   "openstates_id": "ocd-person/230c230d-7313-4a94-8eb3-60f57a86543c",
+   "openstates_name": "Mike Nemes",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 38) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Mike Nemes (ocd-person/230c230d-7313-4a94-8eb3-60f57a86543c), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=138",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mike_wilson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=132",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "32",
+   "openstates_id": "ocd-person/64af8584-1675-47fd-acfb-1cec59dfdda5",
+   "openstates_name": "Mike Wilson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 32) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Mike Wilson (ocd-person/64af8584-1675-47fd-acfb-1cec59dfdda5), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=132",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "miles_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=7",
+   "state": "KY",
+   "chamber": "house",
+   "district": "7",
+   "openstates_id": "ocd-person/92576283-508e-4613-b1a0-3d227edf4068",
+   "openstates_name": "Suzanne Miles",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 7) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Suzanne Miles (ocd-person/92576283-508e-4613-b1a0-3d227edf4068), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=7",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mills_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=104",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "4",
+   "openstates_id": "ocd-person/366daab1-a877-49b9-86b8-e3c497143bf0",
+   "openstates_name": "Robby Mills",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 4) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Robby Mills (ocd-person/366daab1-a877-49b9-86b8-e3c497143bf0), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=104",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "moore_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=45",
+   "state": "KY",
+   "chamber": "house",
+   "district": "45",
+   "openstates_id": "ocd-person/1ce736fd-c1ca-4366-a235-9509fdb2dcaf",
+   "openstates_name": "Adam Moore",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 45) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Adam Moore (ocd-person/1ce736fd-c1ca-4366-a235-9509fdb2dcaf), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=45",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "moser_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=64",
+   "state": "KY",
+   "chamber": "house",
+   "district": "64",
+   "openstates_id": "ocd-person/92511255-ca06-4241-bd91-0cafd92e3d5c",
+   "openstates_name": "Kim Moser",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 64) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Kim Moser (ocd-person/92511255-ca06-4241-bd91-0cafd92e3d5c), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=64",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "neighbors_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=21",
+   "state": "KY",
+   "chamber": "house",
+   "district": "21",
+   "openstates_id": "ocd-person/f7bb262c-026f-4af2-9e17-939692c96e89",
+   "openstates_name": "Amy Neighbors",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 21) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Amy Neighbors (ocd-person/f7bb262c-026f-4af2-9e17-939692c96e89), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=21",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "nick_wilson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=82",
+   "state": "KY",
+   "chamber": "house",
+   "district": "82",
+   "openstates_id": "ocd-person/716d7b2c-0576-4bf8-b5a9-b6fa2c1f8024",
+   "openstates_name": "Nick Wilson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 82) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Nick Wilson (ocd-person/716d7b2c-0576-4bf8-b5a9-b6fa2c1f8024), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=82",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "nunn_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=117",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "17",
+   "openstates_id": "ocd-person/86bd13c4-c404-4a34-aaf4-561621f2b2d8",
+   "openstates_name": "Matt Nunn",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 17) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Matt Nunn (ocd-person/86bd13c4-c404-4a34-aaf4-561621f2b2d8), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=117",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "osborne_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=59",
+   "state": "KY",
+   "chamber": "house",
+   "district": "59",
+   "openstates_id": "ocd-person/bf8bfdc3-66f2-417c-8178-9ed16bf8843f",
+   "openstates_name": "David Osborne",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 59) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named David Osborne (ocd-person/bf8bfdc3-66f2-417c-8178-9ed16bf8843f), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=59",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "payne_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=11",
+   "state": "KY",
+   "chamber": "house",
+   "district": "11",
+   "openstates_id": "ocd-person/fded60a9-de72-47ba-bf20-90dddd9f9138",
+   "openstates_name": "J.T. Payne",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 11) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named J.T. Payne (ocd-person/fded60a9-de72-47ba-bf20-90dddd9f9138), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=11",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "petrie_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=16",
+   "state": "KY",
+   "chamber": "house",
+   "district": "16",
+   "openstates_id": "ocd-person/3fac3a9c-78ad-4b24-8483-f1786fac9c9e",
+   "openstates_name": "Jason Petrie",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 16) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Jason Petrie (ocd-person/3fac3a9c-78ad-4b24-8483-f1786fac9c9e), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=16",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "pollock_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=51",
+   "state": "KY",
+   "chamber": "house",
+   "district": "51",
+   "openstates_id": "ocd-person/3e417407-423f-45d3-b18a-c2845cd1ec57",
+   "openstates_name": "Sarge Pollock",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 51) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Sarge Pollock (ocd-person/3e417407-423f-45d3-b18a-c2845cd1ec57), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=51",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "proctor_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=60",
+   "state": "KY",
+   "chamber": "house",
+   "district": "60",
+   "openstates_id": "ocd-person/1ad4657b-84d4-4ce1-864e-2f1f75686cc7",
+   "openstates_name": "Marianne Proctor",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 60) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Marianne Proctor (ocd-person/1ad4657b-84d4-4ce1-864e-2f1f75686cc7), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=60",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "rabourn_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=47",
+   "state": "KY",
+   "chamber": "house",
+   "district": "47",
+   "openstates_id": "ocd-person/4342be62-2791-4d48-b601-43949239cd94",
+   "openstates_name": "Felicia Rabourn",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 47) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Felicia Rabourn (ocd-person/4342be62-2791-4d48-b601-43949239cd94), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=47",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "rawlings_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=111",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "11",
+   "openstates_id": "ocd-person/b702771e-135c-4444-b148-a321ee8088b2",
+   "openstates_name": "Steve Rawlings",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 11) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Steve Rawlings (ocd-person/b702771e-135c-4444-b148-a321ee8088b2), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=111",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "raymer_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=15",
+   "state": "KY",
+   "chamber": "house",
+   "district": "15",
+   "openstates_id": "ocd-person/be2fd4e3-6dfe-4d54-8c45-631eac63bc27",
+   "openstates_name": "Rebecca Raymer",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 15) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Rebecca Raymer (ocd-person/be2fd4e3-6dfe-4d54-8c45-631eac63bc27), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=15",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "reed_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=107",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "7",
+   "openstates_id": "ocd-person/e46eb488-2e34-4f33-840f-917496473c64",
+   "openstates_name": "Aaron Reed",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 7) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Aaron Reed (ocd-person/e46eb488-2e34-4f33-840f-917496473c64), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=107",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "reggie_thomas_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=113",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "13",
+   "openstates_id": "ocd-person/42b259db-9ddb-4588-a463-b1a38c944c66",
+   "openstates_name": "Reggie Thomas",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 13) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Reggie Thomas (ocd-person/42b259db-9ddb-4588-a463-b1a38c944c66), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=113",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "richardson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=103",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "3",
+   "openstates_id": "ocd-person/3109e3ae-10c1-417e-bf7f-bf4f539bd3c8",
+   "openstates_name": "Craig Richardson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 3) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Craig Richardson (ocd-person/3109e3ae-10c1-417e-bf7f-bf4f539bd3c8), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=103",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "riley_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=23",
+   "state": "KY",
+   "chamber": "house",
+   "district": "23",
+   "openstates_id": "ocd-person/817df40b-8e76-460d-81cf-63277866268a",
+   "openstates_name": "Steve Riley",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 23) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Steve Riley (ocd-person/817df40b-8e76-460d-81cf-63277866268a), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=23",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "roarx_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=38",
+   "state": "KY",
+   "chamber": "house",
+   "district": "38",
+   "openstates_id": "ocd-person/1217ac1a-4ca4-4fe4-953b-572beb008bed",
+   "openstates_name": "Rachel Roarx",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 38) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Rachel Roarx (ocd-person/1217ac1a-4ca4-4fe4-953b-572beb008bed), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=38",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "roberts_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=66",
+   "state": "KY",
+   "chamber": "house",
+   "district": "66",
+   "openstates_id": "ocd-person/1c369689-ed04-484c-ab53-c50bd6011192",
+   "openstates_name": "T.J. Roberts",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 66) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named T.J. Roberts (ocd-person/1c369689-ed04-484c-ab53-c50bd6011192), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=66",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "rudy_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=1",
+   "state": "KY",
+   "chamber": "house",
+   "district": "1",
+   "openstates_id": "ocd-person/f73e54d0-9547-4688-b97d-4818b104d160",
+   "openstates_name": "Steven Rudy",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 1) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Steven Rudy (ocd-person/f73e54d0-9547-4688-b97d-4818b104d160), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=1",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "scott_lewis_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=14",
+   "state": "KY",
+   "chamber": "house",
+   "district": "14",
+   "openstates_id": "ocd-person/07773b3f-387f-4e4e-ba79-571940c186f0",
+   "openstates_name": "Scott Lewis",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 14) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Scott Lewis (ocd-person/07773b3f-387f-4e4e-ba79-571940c186f0), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=14",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "sharp_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=100",
+   "state": "KY",
+   "chamber": "house",
+   "district": "100",
+   "openstates_id": "ocd-person/65469c71-edc2-4c9f-87da-bcf4d3277591",
+   "openstates_name": "Scott Sharp",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 100) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Scott Sharp (ocd-person/65469c71-edc2-4c9f-87da-bcf4d3277591), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=100",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "stalker_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=34",
+   "state": "KY",
+   "chamber": "house",
+   "district": "34",
+   "openstates_id": "ocd-person/bb3f614a-7fa0-4e55-a76b-dedfea0fdaa9",
+   "openstates_name": "Sarah Stalker",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 34) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Sarah Stalker (ocd-person/bb3f614a-7fa0-4e55-a76b-dedfea0fdaa9), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=34",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "steve_meredith_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=105",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "5",
+   "openstates_id": "ocd-person/8915acb8-6089-451f-be08-c79b0be59c40",
+   "openstates_name": "Steve Meredith",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 5) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Steve Meredith (ocd-person/8915acb8-6089-451f-be08-c79b0be59c40), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=105",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "stevenson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=43",
+   "state": "KY",
+   "chamber": "house",
+   "district": "43",
+   "openstates_id": "ocd-person/897f811e-273d-4fc1-9268-0087e57444cf",
+   "openstates_name": "Pamela Stevenson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 43) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Pamela Stevenson (ocd-person/897f811e-273d-4fc1-9268-0087e57444cf), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=43",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "storm_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=121",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "21",
+   "openstates_id": "ocd-person/257271f3-68b1-4481-94e5-f98300493413",
+   "openstates_name": "Brandon Storm",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 21) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Brandon Storm (ocd-person/257271f3-68b1-4481-94e5-f98300493413), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=121",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tate_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=27",
+   "state": "KY",
+   "chamber": "house",
+   "district": "27",
+   "openstates_id": "ocd-person/911af3e2-7435-4f82-a477-99cb078ea99b",
+   "openstates_name": "Nancy Tate",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 27) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Nancy Tate (ocd-person/911af3e2-7435-4f82-a477-99cb078ea99b), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=27",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "thompson_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=98",
+   "state": "KY",
+   "chamber": "house",
+   "district": "98",
+   "openstates_id": "ocd-person/1439bad2-f18b-49e2-94ca-21f2b563dfdd",
+   "openstates_name": "Aaron Thompson",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 98) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Aaron Thompson (ocd-person/1439bad2-f18b-49e2-94ca-21f2b563dfdd), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=98",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tichenor_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=106",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "6",
+   "openstates_id": "ocd-person/db2324a8-1ae2-4e3a-81e5-ac83cb7bbb05",
+   "openstates_name": "Lindsey Tichenor",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 6) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Lindsey Tichenor (ocd-person/db2324a8-1ae2-4e3a-81e5-ac83cb7bbb05), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=106",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tipton_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=53",
+   "state": "KY",
+   "chamber": "house",
+   "district": "53",
+   "openstates_id": "ocd-person/d6c9aa9b-3c6b-411a-bff1-fc1c38d4bce0",
+   "openstates_name": "James Tipton",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 53) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named James Tipton (ocd-person/d6c9aa9b-3c6b-411a-bff1-fc1c38d4bce0), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=53",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "tom_smith_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=86",
+   "state": "KY",
+   "chamber": "house",
+   "district": "86",
+   "openstates_id": "ocd-person/5764151d-bf80-422b-bc46-93ac2be910cc",
+   "openstates_name": "Tom Smith",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 86) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Tom Smith (ocd-person/5764151d-bf80-422b-bc46-93ac2be910cc), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=86",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "truett_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=89",
+   "state": "KY",
+   "chamber": "house",
+   "district": "89",
+   "openstates_id": "ocd-person/b2834b48-3186-4fbd-aa3e-daa1d38fa308",
+   "openstates_name": "Timmy Truett",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 89) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Timmy Truett (ocd-person/b2834b48-3186-4fbd-aa3e-daa1d38fa308), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=89",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "upchurch_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=52",
+   "state": "KY",
+   "chamber": "house",
+   "district": "52",
+   "openstates_id": "ocd-person/7aa13bf4-126a-4901-bfeb-2244bd2d3cc3",
+   "openstates_name": "Ken Upchurch",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 52) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Ken Upchurch (ocd-person/7aa13bf4-126a-4901-bfeb-2244bd2d3cc3), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=52",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "wade_williams_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=4",
+   "state": "KY",
+   "chamber": "house",
+   "district": "4",
+   "openstates_id": "ocd-person/66619aa2-a521-4318-b5d7-b4c36954b43d",
+   "openstates_name": "Wade Williams",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 4) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Wade Williams (ocd-person/66619aa2-a521-4318-b5d7-b4c36954b43d), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=4",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "walker_thomas_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=8",
+   "state": "KY",
+   "chamber": "house",
+   "district": "8",
+   "openstates_id": "ocd-person/ec846db3-c75b-4460-ba72-3e2b3fd9e04d",
+   "openstates_name": "Walker Thomas",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 8) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Walker Thomas (ocd-person/ec846db3-c75b-4460-ba72-3e2b3fd9e04d), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=8",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "watkins_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=42",
+   "state": "KY",
+   "chamber": "house",
+   "district": "42",
+   "openstates_id": "ocd-person/118003d1-9f48-4ef8-bbd0-748d17ebb699",
+   "openstates_name": "Joshua Watkins",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 42) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Joshua Watkins (ocd-person/118003d1-9f48-4ef8-bbd0-748d17ebb699), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=42",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "webb_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=118",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "18",
+   "openstates_id": "ocd-person/42990da5-7020-4327-bbd8-496955b00040",
+   "openstates_name": "Robin Webb",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 18) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Robin Webb (ocd-person/42990da5-7020-4327-bbd8-496955b00040), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=118",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "wesley_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=91",
+   "state": "KY",
+   "chamber": "house",
+   "district": "91",
+   "openstates_id": "ocd-person/91eec267-436a-49a5-9d41-b6b2632d0a51",
+   "openstates_name": "Bill Wesley",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 91) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Bill Wesley (ocd-person/91eec267-436a-49a5-9d41-b6b2632d0a51), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=91",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "west_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=127",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "27",
+   "openstates_id": "ocd-person/1f3bbab4-2be0-496c-9c3b-b8f340f6b404",
+   "openstates_name": "Steve West",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 27) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Steve West (ocd-person/1f3bbab4-2be0-496c-9c3b-b8f340f6b404), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=127",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "wheeler_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=131",
+   "state": "KY",
+   "chamber": "senate",
+   "district": "31",
+   "openstates_id": "ocd-person/18063ded-67cb-46a9-b558-14d5da92b860",
+   "openstates_name": "Phillip Wheeler",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Senator, SD 31) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY senate record named Phillip Wheeler (ocd-person/18063ded-67cb-46a9-b558-14d5da92b860), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=131",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "whitaker_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=94",
+   "state": "KY",
+   "chamber": "house",
+   "district": "94",
+   "openstates_id": "ocd-person/3f4b9459-8c62-4d89-b2d6-9d0e951ed24f",
+   "openstates_name": "Mitch Whitaker",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 94) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Mitch Whitaker (ocd-person/3f4b9459-8c62-4d89-b2d6-9d0e951ed24f), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=94",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "white_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=99",
+   "state": "KY",
+   "chamber": "house",
+   "district": "99",
+   "openstates_id": "ocd-person/29b248e1-4033-41f6-ba30-136f2aa55045",
+   "openstates_name": "Richard White",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 99) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Richard White (ocd-person/29b248e1-4033-41f6-ba30-136f2aa55045), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=99",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "william_lawrence_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=70",
+   "state": "KY",
+   "chamber": "house",
+   "district": "70",
+   "openstates_id": "ocd-person/3d3b33bc-8852-48fe-90cf-42ce9551424c",
+   "openstates_name": "William Lawrence",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 70) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named William Lawrence (ocd-person/3d3b33bc-8852-48fe-90cf-42ce9551424c), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=70",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "willner_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=35",
+   "state": "KY",
+   "chamber": "house",
+   "district": "35",
+   "openstates_id": "ocd-person/6dd815a4-fc3c-4e79-8cd5-a574d8cf0af8",
+   "openstates_name": "Lisa Willner",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 35) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Lisa Willner (ocd-person/6dd815a4-fc3c-4e79-8cd5-a574d8cf0af8), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=35",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "witten_ky": {
+   "url": "https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=31",
+   "state": "KY",
+   "chamber": "house",
+   "district": "31",
+   "openstates_id": "ocd-person/c85ace8f-67e3-438d-afeb-e6442aec43cd",
+   "openstates_name": "Susan Witten",
+   "accepted_because": [
+    "sitting Kentucky legislator (Kentucky State Representative, HD 31) added with the full sitting Kentucky General Assembly roster",
+    "exactly one current Open States KY house record named Susan Witten (ocd-person/c85ace8f-67e3-438d-afeb-e6442aec43cd), and the official legislature.ky.gov membership list names the same member in that district",
+    "the Open States record lists their official legislature.ky.gov member page https://legislature.ky.gov/Legislators/Pages/Legislator-Profile.aspx?DistrictNumber=31",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  }
+ }
+}

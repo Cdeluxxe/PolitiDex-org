@@ -70961,6 +70961,685 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "barbara_drummond": {"name": "Barbara Drummond", "office": "Alabama State Representative", "state": "Alabama", "district": "HD 103", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "margie_wilcox": {"name": "Margie Wilcox", "office": "Alabama State Representative", "state": "Alabama", "district": "HD 104", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "chip_brown": {"name": "Chip Brown", "office": "Alabama State Representative", "state": "Alabama", "district": "HD 105", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+
+ // ── Kentucky General Assembly full sitting roster (December 2026): 35 State Senators + 100 State Representatives
+ //    from the official legislature.ky.gov membership lists, cross-checked with Open States current/ky.csv.
+ //    (Robert Stivers, Max Wise and Gerald Neal already exist above and are not duplicated.) ──
+ "howell_ky": {
+  "name": "Jason Howell", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate101.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 1", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "carroll_ky": {
+  "name": "Danny Carroll", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate102.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 2", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "richardson_ky": {
+  "name": "Craig Richardson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate103.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 3", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mills_ky": {
+  "name": "Robby Mills", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate104.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 4", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steve_meredith_ky": {
+  "name": "Steve Meredith", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate105.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 5", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tichenor_ky": {
+  "name": "Lindsey Tichenor", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate106.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 6", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "reed_ky": {
+  "name": "Aaron Reed", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate107.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 7", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "boswell_ky": {
+  "name": "Gary Boswell", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate108.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 8", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "givens_ky": {
+  "name": "David Givens", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate109.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 9", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deneen_ky": {
+  "name": "Matt Deneen", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate110.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 10", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rawlings_ky": {
+  "name": "Steve Rawlings", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate111.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 11", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bledsoe_ky": {
+  "name": "Amanda Bledsoe", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate112.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 12", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "reggie_thomas_ky": {
+  "name": "Reggie Thomas", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate113.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 13", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "higdon_ky": {
+  "name": "Jimmy Higdon", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate114.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 14", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "girdler_ky": {
+  "name": "Rick Girdler", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate115.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 15", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nunn_ky": {
+  "name": "Matt Nunn", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate117.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 17", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "webb_ky": {
+  "name": "Robin Webb", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate118.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 18", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "armstrong_ky": {
+  "name": "Cassie Armstrong", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate119.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 19", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gex_williams_ky": {
+  "name": "Gex Williams", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate120.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 20", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "storm_ky": {
+  "name": "Brandon Storm", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate121.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 21", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "douglas_ky": {
+  "name": "Don Douglas", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate122.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 22", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcdaniel_ky": {
+  "name": "Chris McDaniel", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate123.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 23", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "frommeyer_ky": {
+  "name": "Shelley Frommeyer", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate124.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 24", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "berg_ky": {
+  "name": "Karen Berg", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate126.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 26", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "west_ky": {
+  "name": "Steve West", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate127.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 27", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elkins_ky": {
+  "name": "Greg Elkins", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate128.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 28", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "madon_ky": {
+  "name": "Scott Madon", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate129.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 29", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brandon_smith_ky": {
+  "name": "Brandon Smith", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate130.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 30", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wheeler_ky": {
+  "name": "Phillip Wheeler", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate131.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 31", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_wilson_ky": {
+  "name": "Mike Wilson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate132.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 32", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "carpenter_ky": {
+  "name": "Jared Carpenter", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate134.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 34", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "herron_ky": {
+  "name": "Keturah Herron", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate135.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 35", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adams_ky": {
+  "name": "Julie Adams", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate136.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 36", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clemons_ky": {
+  "name": "Gary Clemons", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate137.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 37", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_nemes_ky": {
+  "name": "Mike Nemes", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate138.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
+  "district": "SD 38", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rudy_ky": {
+  "name": "Steven Rudy", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house1.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 1", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "holloway_ky": {
+  "name": "Kim Holloway", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house2.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 2", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bridges_ky": {
+  "name": "Randy Bridges", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house3.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 3", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wade_williams_ky": {
+  "name": "Wade Williams", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house4.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 4", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "imes_ky": {
+  "name": "Mary Beth Imes", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house5.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 5", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "freeland_ky": {
+  "name": "Chris Freeland", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house6.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 6", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "miles_ky": {
+  "name": "Suzanne Miles", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house7.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 7", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "walker_thomas_ky": {
+  "name": "Walker Thomas", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house8.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 8", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dossett_ky": {
+  "name": "Myron Dossett", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house9.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 9", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "calloway_ky": {
+  "name": "Josh Calloway", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house10.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 10", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "payne_ky": {
+  "name": "J.T. Payne", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house11.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 11", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gooch_ky": {
+  "name": "Jim Gooch", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house12.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 12", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "johnson_ky": {
+  "name": "DJ Johnson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house13.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 13", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_lewis_ky": {
+  "name": "Scott Lewis", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house14.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 14", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "raymer_ky": {
+  "name": "Rebecca Raymer", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house15.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 15", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "petrie_ky": {
+  "name": "Jason Petrie", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house16.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 16", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duvall_ky": {
+  "name": "Robert Duvall", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house17.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 17", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heavrin_ky": {
+  "name": "Samara Heavrin", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house18.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 18", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "michael_meredith_ky": {
+  "name": "Michael Meredith", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house19.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 19", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jackson_ky": {
+  "name": "Kevin Jackson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house20.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 20", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "neighbors_ky": {
+  "name": "Amy Neighbors", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house21.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 21", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mcpherson_ky": {
+  "name": "Shawn McPherson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house22.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 22", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "riley_ky": {
+  "name": "Steve Riley", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house23.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 23", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bivens_ky": {
+  "name": "Ryan Bivens", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house24.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 24", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bratcher_ky": {
+  "name": "Steve Bratcher", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house25.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 25", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "griffee_ky": {
+  "name": "Peyton Griffee", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house26.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 26", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tate_ky": {
+  "name": "Nancy Tate", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house27.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 27", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bauman_ky": {
+  "name": "Jared Bauman", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house28.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 28", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_lewis_ky": {
+  "name": "Chris Lewis", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house29.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 29", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grossberg_ky": {
+  "name": "Daniel Grossberg", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house30.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 30", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "witten_ky": {
+  "name": "Susan Witten", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house31.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 31", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bojanowski_ky": {
+  "name": "Tina Bojanowski", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house32.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 32", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jason_nemes_ky": {
+  "name": "Jason Nemes", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house33.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 33", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stalker_ky": {
+  "name": "Sarah Stalker", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house34.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 34", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "willner_ky": {
+  "name": "Lisa Willner", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house35.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 35", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hodgson_ky": {
+  "name": "John Hodgson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house36.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 36", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "callaway_ky": {
+  "name": "Emily Callaway", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house37.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 37", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roarx_ky": {
+  "name": "Rachel Roarx", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house38.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 38", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lockett_ky": {
+  "name": "Matt Lockett", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house39.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 39", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kulkarni_ky": {
+  "name": "Nima Kulkarni", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house40.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 40", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marzian_ky": {
+  "name": "Mary Lou Marzian", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house41.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 41", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "watkins_ky": {
+  "name": "Joshua Watkins", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house42.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 42", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stevenson_ky": {
+  "name": "Pamela Stevenson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house43.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 43", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chesterburton_ky": {
+  "name": "Beverly Chester-Burton", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house44.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 44", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moore_ky": {
+  "name": "Adam Moore", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house45.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 45", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gentry_ky": {
+  "name": "Al Gentry", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house46.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 46", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rabourn_ky": {
+  "name": "Felicia Rabourn", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house47.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 47", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fleming_ky": {
+  "name": "Ken Fleming", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house48.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 48", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "huff_ky": {
+  "name": "Thomas Huff", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house49.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 49", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "massaroni_ky": {
+  "name": "Candy Massaroni", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house50.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 50", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pollock_ky": {
+  "name": "Sarge Pollock", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house51.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 51", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "upchurch_ky": {
+  "name": "Ken Upchurch", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house52.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 52", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tipton_ky": {
+  "name": "James Tipton", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house53.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 53", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elliott_ky": {
+  "name": "Daniel Elliott", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house54.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 54", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "king_ky": {
+  "name": "Kim King", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house55.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 55", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fister_ky": {
+  "name": "Dan Fister", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house56.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 56", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hancock_ky": {
+  "name": "Erika Hancock", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house57.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 57", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "decker_ky": {
+  "name": "Jennifer Decker", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house58.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 58", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "osborne_ky": {
+  "name": "David Osborne", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house59.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 59", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "proctor_ky": {
+  "name": "Marianne Proctor", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house60.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 60", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maddox_ky": {
+  "name": "Savannah Maddox", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house61.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 61", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hampton_ky": {
+  "name": "Tony Hampton", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house62.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 62", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "banta_ky": {
+  "name": "Kim Banta", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house63.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 63", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "moser_ky": {
+  "name": "Kim Moser", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house64.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 64", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dietz_ky": {
+  "name": "Stephanie Dietz", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house65.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 65", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "roberts_ky": {
+  "name": "T.J. Roberts", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house66.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 66", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lehman_ky": {
+  "name": "Matt Lehman", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house67.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 67", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clines_ky": {
+  "name": "Mike Clines", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house68.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 68", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "doan_ky": {
+  "name": "Steven Doan", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house69.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 69", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "william_lawrence_ky": {
+  "name": "William Lawrence", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house70.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 70", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bray_ky": {
+  "name": "Josh Bray", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house71.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 71", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "koch_ky": {
+  "name": "Matt Koch", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house72.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 72", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dotson_ky": {
+  "name": "Ryan Dotson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house73.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 73", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hale_ky": {
+  "name": "David Hale", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house74.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 74", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "burke_ky": {
+  "name": "Lindsey Burke", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house75.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 75", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "donworth_ky": {
+  "name": "Anne Donworth", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house76.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 76", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brown_ky": {
+  "name": "George Brown", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house77.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 77", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "hart_ky": {
+  "name": "Mark Hart", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house78.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 78", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "aull_ky": {
+  "name": "Chad Aull", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house79.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 79", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "meade_ky": {
+  "name": "David Meade", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house80.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 80", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gordon_ky": {
+  "name": "Deanna Gordon", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house81.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 81", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nick_wilson_ky": {
+  "name": "Nick Wilson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house82.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 82", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "branscum_ky": {
+  "name": "Josh Branscum", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house83.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 83", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fugate_ky": {
+  "name": "Chris Fugate", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house84.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 84", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "baker_ky": {
+  "name": "Shane Baker", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house85.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 85", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tom_smith_ky": {
+  "name": "Tom Smith", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house86.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 86", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bowling_ky": {
+  "name": "Adam Bowling", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house87.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 87", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "grossl_ky": {
+  "name": "Vanessa Grossl", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house88.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 88", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "truett_ky": {
+  "name": "Timmy Truett", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house89.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 89", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "derek_lewis_ky": {
+  "name": "Derek Lewis", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house90.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 90", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wesley_ky": {
+  "name": "Bill Wesley", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house91.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 91", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blanton_ky": {
+  "name": "John Blanton", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house92.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 92", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "camuel_ky": {
+  "name": "Adrielle Camuel", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house93.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 93", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "whitaker_ky": {
+  "name": "Mitch Whitaker", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house94.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 94", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "laferty_ky": {
+  "name": "Ashley Laferty", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house95.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 95", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "flannery_ky": {
+  "name": "Patrick Flannery", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house96.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 96", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mccool_ky": {
+  "name": "Bobby McCool", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house97.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 97", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "thompson_ky": {
+  "name": "Aaron Thompson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house98.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 98", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "white_ky": {
+  "name": "Richard White", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house99.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 99", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sharp_ky": {
+  "name": "Scott Sharp", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house100.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
+  "district": "HD 100", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.
