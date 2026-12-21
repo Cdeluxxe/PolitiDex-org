@@ -1,0 +1,2914 @@
+{
+ "state": "VT",
+ "stateName": "Vermont",
+ "legislature": "Vermont General Assembly",
+ "session": "2025-2026 Biennium (2025 and 2026 Regular Sessions)",
+ "allTalliesVerified": true,
+ "unrecognizedNames": [],
+ "ambiguousNames": [],
+ "counts": {
+  "curatedBills": 20,
+  "enactedByGovernorSignature": 11,
+  "enactedWithoutGovernorSignature": 1,
+  "adoptedConstitutionalProposals": 1,
+  "vetoedByGovernor": 7,
+  "selectedRolls": 31,
+  "countingRolls": 26,
+  "senateRolls": 9,
+  "houseRolls": 17,
+  "lopsidedRollsSkipped": 5,
+  "totalChamberVoteRows": 2817,
+  "memberRowsStored": 2817,
+  "matchedActiveVoteRows": 2750,
+  "activeSenateRoster": 30,
+  "matchedActiveSenators": 30,
+  "activeHouseRoster": 150,
+  "matchedActiveHouse": 150,
+  "activeProfiledLegislators": 180,
+  "matchedActiveProfiledLegislators": 180,
+  "nonRosterSenateVoters": 2,
+  "nonRosterHouseVoters": 7
+ },
+ "unmatchedActiveRoster": {
+  "senate": [],
+  "house": []
+ },
+ "profiledLegislators": {
+  "beck_vt": {
+   "name": "Scott Beck",
+   "office": "Vermont State Senator",
+   "district": "Caledonia",
+   "personId": "40390",
+   "rollCalls": 9,
+   "yes": 6,
+   "no": 3,
+   "notVoting": 0
+  },
+  "benson_vt": {
+   "name": "John Benson",
+   "office": "Vermont State Senator",
+   "district": "Orange",
+   "personId": "41940",
+   "rollCalls": 4,
+   "yes": 1,
+   "no": 3,
+   "notVoting": 0
+  },
+  "bongartz_vt": {
+   "name": "Seth Bongartz",
+   "office": "Vermont State Senator",
+   "district": "Bennington",
+   "personId": "40388",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "brennan_vt": {
+   "name": "Pat Brennan",
+   "office": "Vermont State Senator",
+   "district": "Grand Isle",
+   "personId": "40392",
+   "rollCalls": 9,
+   "yes": 7,
+   "no": 2,
+   "notVoting": 0
+  },
+  "brock_vt": {
+   "name": "Randy Brock",
+   "office": "Vermont State Senator",
+   "district": "Franklin",
+   "personId": "29338",
+   "rollCalls": 9,
+   "yes": 5,
+   "no": 4,
+   "notVoting": 0
+  },
+  "chittenden_vt": {
+   "name": "Thomas Chittenden",
+   "office": "Vermont State Senator",
+   "district": "Chittenden South East",
+   "personId": "34724",
+   "rollCalls": 9,
+   "yes": 8,
+   "no": 1,
+   "notVoting": 0
+  },
+  "clarkson_vt": {
+   "name": "Alison Clarkson",
+   "office": "Vermont State Senator",
+   "district": "Windsor",
+   "personId": "27152",
+   "rollCalls": 9,
+   "yes": 7,
+   "no": 2,
+   "notVoting": 0
+  },
+  "collamore_vt": {
+   "name": "Brian Collamore",
+   "office": "Vermont State Senator",
+   "district": "Rutland",
+   "personId": "24031",
+   "rollCalls": 9,
+   "yes": 5,
+   "no": 4,
+   "notVoting": 0
+  },
+  "cummings_vt": {
+   "name": "Ann Cummings",
+   "office": "Vermont State Senator",
+   "district": "Washington",
+   "personId": "14604",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "gulick_vt": {
+   "name": "Martine Larocque Gulick",
+   "office": "Vermont State Senator",
+   "district": "Chittenden Central",
+   "personId": "37408",
+   "rollCalls": 9,
+   "yes": 7,
+   "no": 2,
+   "notVoting": 0
+  },
+  "hardy_vt": {
+   "name": "Ruth Hardy",
+   "office": "Vermont State Senator",
+   "district": "Addison",
+   "personId": "30978",
+   "rollCalls": 9,
+   "yes": 6,
+   "no": 3,
+   "notVoting": 0
+  },
+  "harrison_vt": {
+   "name": "Wendy Harrison",
+   "office": "Vermont State Senator",
+   "district": "Windham",
+   "personId": "37406",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "hashim_vt": {
+   "name": "Nader Hashim",
+   "office": "Vermont State Senator",
+   "district": "Windham",
+   "personId": "37407",
+   "rollCalls": 9,
+   "yes": 8,
+   "no": 1,
+   "notVoting": 0
+  },
+  "heffernan_vt": {
+   "name": "Steven Heffernan",
+   "office": "Vermont State Senator",
+   "district": "Addison",
+   "personId": "40387",
+   "rollCalls": 9,
+   "yes": 4,
+   "no": 5,
+   "notVoting": 0
+  },
+  "ingalls_vt": {
+   "name": "Russ Ingalls",
+   "office": "Vermont State Senator",
+   "district": "Essex",
+   "personId": "34725",
+   "rollCalls": 9,
+   "yes": 1,
+   "no": 8,
+   "notVoting": 0
+  },
+  "kesha_ram_hinsdale": {
+   "name": "Kesha Ram Hinsdale",
+   "office": "Vermont State Senator",
+   "district": "Chittenden South East",
+   "personId": "34727",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "lyons_vt": {
+   "name": "Ginny Lyons",
+   "office": "Vermont State Senator",
+   "district": "Chittenden South East",
+   "personId": "14616",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "major_vt": {
+   "name": "Joe Major",
+   "office": "Vermont State Senator",
+   "district": "Windsor",
+   "personId": "40395",
+   "rollCalls": 9,
+   "yes": 8,
+   "no": 1,
+   "notVoting": 0
+  },
+  "mattos_vt": {
+   "name": "Christopher Mattos",
+   "office": "Vermont State Senator",
+   "district": "Chittenden North",
+   "personId": "40391",
+   "rollCalls": 9,
+   "yes": 6,
+   "no": 3,
+   "notVoting": 0
+  },
+  "morley_vt": {
+   "name": "John Morley III",
+   "office": "Vermont State Senator",
+   "district": "Orleans",
+   "personId": "41884",
+   "rollCalls": 4,
+   "yes": 2,
+   "no": 2,
+   "notVoting": 0
+  },
+  "norris_vt": {
+   "name": "Robert Norris",
+   "office": "Vermont State Senator",
+   "district": "Franklin",
+   "personId": "37409",
+   "rollCalls": 9,
+   "yes": 4,
+   "no": 4,
+   "notVoting": 1
+  },
+  "perchlik_vt": {
+   "name": "Andrew Perchlik",
+   "office": "Vermont State Senator",
+   "district": "Washington",
+   "personId": "30982",
+   "rollCalls": 9,
+   "yes": 8,
+   "no": 1,
+   "notVoting": 0
+  },
+  "phil_baruth": {
+   "name": "Philip Baruth",
+   "office": "Vermont State Senator",
+   "district": "Chittenden Central",
+   "personId": "15791",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "plunkett_vt": {
+   "name": "Robert Plunkett",
+   "office": "Vermont State Senator",
+   "district": "Bennington",
+   "personId": "40389",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "vyhovsky_vt": {
+   "name": "Tanya Vyhovsky",
+   "office": "Vermont State Senator",
+   "district": "Chittenden Central",
+   "personId": "37410",
+   "rollCalls": 9,
+   "yes": 5,
+   "no": 4,
+   "notVoting": 0
+  },
+  "watson_vt": {
+   "name": "Anne Watson",
+   "office": "Vermont State Senator",
+   "district": "Washington",
+   "personId": "37411",
+   "rollCalls": 9,
+   "yes": 7,
+   "no": 2,
+   "notVoting": 0
+  },
+  "weeks_vt": {
+   "name": "David Weeks",
+   "office": "Vermont State Senator",
+   "district": "Rutland",
+   "personId": "37412",
+   "rollCalls": 9,
+   "yes": 5,
+   "no": 4,
+   "notVoting": 0
+  },
+  "westman_vt": {
+   "name": "Richard Westman",
+   "office": "Vermont State Senator",
+   "district": "Lamoille",
+   "personId": "15796",
+   "rollCalls": 9,
+   "yes": 5,
+   "no": 3,
+   "notVoting": 1
+  },
+  "white_vt": {
+   "name": "Becca White",
+   "office": "Vermont State Senator",
+   "district": "Windsor",
+   "personId": "37414",
+   "rollCalls": 9,
+   "yes": 7,
+   "no": 2,
+   "notVoting": 0
+  },
+  "williams_vt": {
+   "name": "Terry Williams",
+   "office": "Vermont State Senator",
+   "district": "Rutland",
+   "personId": "37413",
+   "rollCalls": 9,
+   "yes": 4,
+   "no": 5,
+   "notVoting": 0
+  },
+  "arsenault_vt": {
+   "name": "Angela Arsenault",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-2",
+   "personId": "37362",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "austin_vt": {
+   "name": "Sarita Austin",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-19",
+   "personId": "30952",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bailey_vt": {
+   "name": "Richard Bailey",
+   "office": "Vermont State Representative",
+   "district": "Lamoille-2",
+   "personId": "40417",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 11,
+   "notVoting": 4
+  },
+  "bartholomew_vt": {
+   "name": "John Bartholomew",
+   "office": "Vermont State Representative",
+   "district": "Windsor-1",
+   "personId": "15769",
+   "rollCalls": 17,
+   "yes": 14,
+   "no": 0,
+   "notVoting": 3
+  },
+  "bartley_vt": {
+   "name": "Ashley Bartley",
+   "office": "Vermont State Representative",
+   "district": "Franklin-1",
+   "personId": "37389",
+   "rollCalls": 17,
+   "yes": 8,
+   "no": 8,
+   "notVoting": 1
+  },
+  "berbeco_vt": {
+   "name": "Daisy Berbeco",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-21",
+   "personId": "37391",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 0,
+   "notVoting": 2
+  },
+  "birong_vt": {
+   "name": "Matthew Birong",
+   "office": "Vermont State Representative",
+   "district": "Addison-3",
+   "personId": "30938",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bishop_vt": {
+   "name": "Doug Bishop",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-20",
+   "personId": "40411",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "black_vt": {
+   "name": "Alyssa Black",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-24",
+   "personId": "34710",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bluemle_vt": {
+   "name": "Tiffany Bluemle",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-13",
+   "personId": "34720",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bos_lun_vt": {
+   "name": "Michelle Bos-Lun",
+   "office": "Vermont State Representative",
+   "district": "Windham-3",
+   "personId": "34699",
+   "rollCalls": 17,
+   "yes": 12,
+   "no": 1,
+   "notVoting": 4
+  },
+  "bosch_vt": {
+   "name": "Dave Bosch",
+   "office": "Vermont State Representative",
+   "district": "Rutland-2",
+   "personId": "40423",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 12,
+   "notVoting": 1
+  },
+  "boutin_vt": {
+   "name": "Michael Boutin",
+   "office": "Vermont State Representative",
+   "district": "Washington-3",
+   "personId": "40432",
+   "rollCalls": 17,
+   "yes": 9,
+   "no": 8,
+   "notVoting": 0
+  },
+  "boyden_vt": {
+   "name": "Lucy Boyden",
+   "office": "Vermont State Representative",
+   "district": "Lamoille-3",
+   "personId": "37384",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 1,
+   "notVoting": 1
+  },
+  "brady_vt": {
+   "name": "Erin Brady",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-2",
+   "personId": "34740",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "branagan_vt": {
+   "name": "Carolyn Branagan",
+   "office": "Vermont State Representative",
+   "district": "Franklin-1",
+   "personId": "37388",
+   "rollCalls": 17,
+   "yes": 8,
+   "no": 9,
+   "notVoting": 0
+  },
+  "brigham_vt": {
+   "name": "Jack Brigham",
+   "office": "Vermont State Representative",
+   "district": "Franklin-8",
+   "personId": "43013",
+   "rollCalls": 9,
+   "yes": 3,
+   "no": 4,
+   "notVoting": 2
+  },
+  "brown_vt": {
+   "name": "Jana Brown",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-1",
+   "personId": "34716",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "burditt_vt": {
+   "name": "Thomas Burditt",
+   "office": "Vermont State Representative",
+   "district": "Rutland-2",
+   "personId": "15771",
+   "rollCalls": 17,
+   "yes": 6,
+   "no": 10,
+   "notVoting": 1
+  },
+  "burke_vt": {
+   "name": "Mollie Burke",
+   "office": "Vermont State Representative",
+   "district": "Windham-8",
+   "personId": "14690",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "burkhardt_vt": {
+   "name": "Bridget Burkhardt",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-8",
+   "personId": "40408",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "burrows_vt": {
+   "name": "Elizabeth Burrows",
+   "office": "Vermont State Representative",
+   "district": "Windsor-1",
+   "personId": "34722",
+   "rollCalls": 17,
+   "yes": 13,
+   "no": 1,
+   "notVoting": 3
+  },
+  "burtt_vt": {
+   "name": "Greg Burtt",
+   "office": "Vermont State Representative",
+   "district": "Caledonia-Washington",
+   "personId": "40406",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 11,
+   "notVoting": 4
+  },
+  "campbell_vt": {
+   "name": "R. Scott Campbell",
+   "office": "Vermont State Representative",
+   "district": "Caledonia-Essex",
+   "personId": "30946",
+   "rollCalls": 17,
+   "yes": 13,
+   "no": 0,
+   "notVoting": 4
+  },
+  "candice_white_vt": {
+   "name": "Candice White",
+   "office": "Vermont State Representative",
+   "district": "Washington-2",
+   "personId": "40431",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "canfield_vt": {
+   "name": "William Canfield",
+   "office": "Vermont State Representative",
+   "district": "Rutland-10",
+   "personId": "14569",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 12,
+   "notVoting": 0
+  },
+  "carris_duncan_vt": {
+   "name": "Emily Carris Duncan",
+   "office": "Vermont State Representative",
+   "district": "Windham-6",
+   "personId": "40435",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "casey_vt": {
+   "name": "Conor Casey",
+   "office": "Vermont State Representative",
+   "district": "Washington-4",
+   "personId": "37376",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "chapin_vt": {
+   "name": "Ela Chapin",
+   "office": "Vermont State Representative",
+   "district": "Washington-5",
+   "personId": "37374",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 0,
+   "notVoting": 2
+  },
+  "charlton_vt": {
+   "name": "Tom Charlton",
+   "office": "Vermont State Representative",
+   "district": "Windsor-Windham",
+   "personId": "40439",
+   "rollCalls": 17,
+   "yes": 8,
+   "no": 9,
+   "notVoting": 0
+  },
+  "christie_vt": {
+   "name": "Kevin Christie",
+   "office": "Vermont State Representative",
+   "district": "Windsor-6",
+   "personId": "15774",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 0,
+   "notVoting": 13
+  },
+  "cina_vt": {
+   "name": "Brian Cina",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-15",
+   "personId": "27162",
+   "rollCalls": 17,
+   "yes": 11,
+   "no": 1,
+   "notVoting": 5
+  },
+  "coffin_vt": {
+   "name": "VL Coffin IV",
+   "office": "Vermont State Representative",
+   "district": "Windsor-2",
+   "personId": "40438",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 13,
+   "notVoting": 0
+  },
+  "cole_vt": {
+   "name": "Esme Cole",
+   "office": "Vermont State Representative",
+   "district": "Windsor-6",
+   "personId": "37368",
+   "rollCalls": 17,
+   "yes": 14,
+   "no": 1,
+   "notVoting": 2
+  },
+  "conlon_vt": {
+   "name": "Peter Conlon",
+   "office": "Vermont State Representative",
+   "district": "Addison-2",
+   "personId": "27155",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "cooper_vt": {
+   "name": "Jonathan Cooper",
+   "office": "Vermont State Representative",
+   "district": "Bennington-1",
+   "personId": "40399",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "corcoran_vt": {
+   "name": "Timothy Corcoran II",
+   "office": "Vermont State Representative",
+   "district": "Bennington-2",
+   "personId": "14546",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "critchlow_vt": {
+   "name": "Wendy Critchlow",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-19",
+   "personId": "40410",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "demar_vt": {
+   "name": "Penny Demar",
+   "office": "Vermont State Representative",
+   "district": "Franklin-7",
+   "personId": "37386",
+   "rollCalls": 17,
+   "yes": 3,
+   "no": 14,
+   "notVoting": 0
+  },
+  "dickinson_vt": {
+   "name": "Eileen Dickinson",
+   "office": "Vermont State Representative",
+   "district": "Franklin-2",
+   "personId": "14677",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 11,
+   "notVoting": 2
+  },
+  "dobrovich_vt": {
+   "name": "Joshua Dobrovich",
+   "office": "Vermont State Representative",
+   "district": "Orange-3",
+   "personId": "40419",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 12,
+   "notVoting": 3
+  },
+  "dodge_vt": {
+   "name": "Leonora Dodge",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-23",
+   "personId": "37390",
+   "rollCalls": 17,
+   "yes": 13,
+   "no": 0,
+   "notVoting": 4
+  },
+  "dolan_vt": {
+   "name": "Karen Dolan",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-22",
+   "personId": "34708",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "dolgin_vt": {
+   "name": "Debbie Dolgin",
+   "office": "Vermont State Representative",
+   "district": "Caledonia-Essex",
+   "personId": "40405",
+   "rollCalls": 17,
+   "yes": 6,
+   "no": 11,
+   "notVoting": 0
+  },
+  "donahue_vt": {
+   "name": "Anne Donahue",
+   "office": "Vermont State Representative",
+   "district": "Washington-1",
+   "personId": "14557",
+   "rollCalls": 17,
+   "yes": 10,
+   "no": 3,
+   "notVoting": 4
+  },
+  "duke_vt": {
+   "name": "Abbey Duke",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-17",
+   "personId": "40324",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "durfee_vt": {
+   "name": "David Durfee",
+   "office": "Vermont State Representative",
+   "district": "Bennington-3",
+   "personId": "30944",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "eastes_vt": {
+   "name": "Zon Eastes",
+   "office": "Vermont State Representative",
+   "district": "Windham-1",
+   "personId": "40434",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "emmons_vt": {
+   "name": "Alice Emmons",
+   "office": "Vermont State Representative",
+   "district": "Windsor-3",
+   "personId": "14512",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "feltus_vt": {
+   "name": "Martha Feltus",
+   "office": "Vermont State Representative",
+   "district": "Caledonia-3",
+   "personId": "20375",
+   "rollCalls": 17,
+   "yes": 9,
+   "no": 7,
+   "notVoting": 1
+  },
+  "galfetti_vt": {
+   "name": "Gina Galfetti",
+   "office": "Vermont State Representative",
+   "district": "Washington-Orange",
+   "personId": "37372",
+   "rollCalls": 17,
+   "yes": 8,
+   "no": 8,
+   "notVoting": 1
+  },
+  "garofano_vt": {
+   "name": "Rey Garofano",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-23",
+   "personId": "36257",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "goldman_vt": {
+   "name": "Leslie Goldman",
+   "office": "Vermont State Representative",
+   "district": "Windham-3",
+   "personId": "34698",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "goodnow_vt": {
+   "name": "Ian Goodnow",
+   "office": "Vermont State Representative",
+   "district": "Windham-9",
+   "personId": "40436",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "goslant_vt": {
+   "name": "Kenneth Goslant",
+   "office": "Vermont State Representative",
+   "district": "Washington-1",
+   "personId": "30968",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 12,
+   "notVoting": 1
+  },
+  "graning_vt": {
+   "name": "Edye Graning",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-3",
+   "personId": "37363",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "greer_vt": {
+   "name": "Will Greer",
+   "office": "Vermont State Representative",
+   "district": "Bennington-2",
+   "personId": "40400",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "gregoire_vt": {
+   "name": "James Gregoire",
+   "office": "Vermont State Representative",
+   "district": "Franklin-6",
+   "personId": "30958",
+   "rollCalls": 17,
+   "yes": 6,
+   "no": 7,
+   "notVoting": 4
+  },
+  "hango_vt": {
+   "name": "Lisa Hango",
+   "office": "Vermont State Representative",
+   "district": "Franklin-5",
+   "personId": "31854",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 11,
+   "notVoting": 1
+  },
+  "harple_vt": {
+   "name": "Leanne Harple",
+   "office": "Vermont State Representative",
+   "district": "Orleans-4",
+   "personId": "40422",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 1,
+   "notVoting": 1
+  },
+  "harvey_vt": {
+   "name": "Zachary Harvey",
+   "office": "Vermont State Representative",
+   "district": "Rutland-3",
+   "personId": "40459",
+   "rollCalls": 17,
+   "yes": 1,
+   "no": 15,
+   "notVoting": 1
+  },
+  "headrick_vt": {
+   "name": "Troy Headrick",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-15",
+   "personId": "37392",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "higley_vt": {
+   "name": "Mark Higley",
+   "office": "Vermont State Representative",
+   "district": "Orleans-Lamoille",
+   "personId": "14681",
+   "rollCalls": 17,
+   "yes": 3,
+   "no": 12,
+   "notVoting": 2
+  },
+  "holcombe_vt": {
+   "name": "Rebecca Holcombe",
+   "office": "Vermont State Representative",
+   "district": "Windsor-Orange-2",
+   "personId": "37366",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "hooper_vt": {
+   "name": "Philip Jay Hooper",
+   "office": "Vermont State Representative",
+   "district": "Orange-Washington-Addison",
+   "personId": "27174",
+   "rollCalls": 17,
+   "yes": 10,
+   "no": 3,
+   "notVoting": 4
+  },
+  "houghton_vt": {
+   "name": "Lori Houghton",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-22",
+   "personId": "27166",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "howard_vt": {
+   "name": "Mary Howard",
+   "office": "Vermont State Representative",
+   "district": "Rutland-6",
+   "personId": "27177",
+   "rollCalls": 17,
+   "yes": 13,
+   "no": 0,
+   "notVoting": 4
+  },
+  "howland_vt": {
+   "name": "Christopher Howland",
+   "office": "Vermont State Representative",
+   "district": "Rutland-4",
+   "personId": "40425",
+   "rollCalls": 17,
+   "yes": 1,
+   "no": 15,
+   "notVoting": 1
+  },
+  "hoyt_vt": {
+   "name": "Michael Hoyt",
+   "office": "Vermont State Representative",
+   "district": "Windsor-4",
+   "personId": "41882",
+   "rollCalls": 10,
+   "yes": 8,
+   "no": 1,
+   "notVoting": 1
+  },
+  "hunter_vt": {
+   "name": "Robert Hunter",
+   "office": "Vermont State Representative",
+   "district": "Bennington-4",
+   "personId": "40401",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "james_vt": {
+   "name": "Kathleen James",
+   "office": "Vermont State Representative",
+   "district": "Bennington-4",
+   "personId": "30945",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "jim_casey_vt": {
+   "name": "Jim Casey",
+   "office": "Vermont State Representative",
+   "district": "Addison-Rutland",
+   "personId": "40398",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 14,
+   "notVoting": 1
+  },
+  "kascenska_vt": {
+   "name": "John Kascenska",
+   "office": "Vermont State Representative",
+   "district": "Essex-Caledonia",
+   "personId": "36986",
+   "rollCalls": 17,
+   "yes": 9,
+   "no": 8,
+   "notVoting": 0
+  },
+  "kase_long_vt": {
+   "name": "Kase Long",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-Franklin",
+   "personId": "43336",
+   "rollCalls": 7,
+   "yes": 2,
+   "no": 4,
+   "notVoting": 1
+  },
+  "keyser_vt": {
+   "name": "Chris Keyser",
+   "office": "Vermont State Representative",
+   "district": "Rutland-7",
+   "personId": "40426",
+   "rollCalls": 17,
+   "yes": 6,
+   "no": 11,
+   "notVoting": 0
+  },
+  "kimbell_vt": {
+   "name": "Charles Kimbell",
+   "office": "Vermont State Representative",
+   "district": "Windsor-5",
+   "personId": "27184",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "kirk_white_vt": {
+   "name": "Kirk White",
+   "office": "Vermont State Representative",
+   "district": "Windsor-Addison",
+   "personId": "34694",
+   "rollCalls": 17,
+   "yes": 12,
+   "no": 1,
+   "notVoting": 4
+  },
+  "kleppner_vt": {
+   "name": "Bram Kleppner",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-13",
+   "personId": "40409",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "kornheiser_vt": {
+   "name": "Emilie Kornheiser",
+   "office": "Vermont State Representative",
+   "district": "Windham-7",
+   "personId": "30972",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "krasnow_vt": {
+   "name": "Emilie Krasnow",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-9",
+   "personId": "37394",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 0,
+   "notVoting": 2
+  },
+  "krowinski_vt": {
+   "name": "Jill Krowinski",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-16",
+   "personId": "19342",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 0,
+   "notVoting": 15
+  },
+  "labor_vt": {
+   "name": "Larry Labor",
+   "office": "Vermont State Representative",
+   "district": "Essex-Orleans",
+   "personId": "36152",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 15,
+   "notVoting": 0
+  },
+  "lalley_vt": {
+   "name": "Kate Lalley",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-6",
+   "personId": "37370",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 0,
+   "notVoting": 2
+  },
+  "lalonde_vt": {
+   "name": "Martin LaLonde",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-12",
+   "personId": "24010",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "lamont_vt": {
+   "name": "Saudia LaMont",
+   "office": "Vermont State Representative",
+   "district": "Lamoille-Washington",
+   "personId": "37383",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 1,
+   "notVoting": 1
+  },
+  "laroche_vt": {
+   "name": "Wayne Laroche",
+   "office": "Vermont State Representative",
+   "district": "Franklin-5",
+   "personId": "36828",
+   "rollCalls": 17,
+   "yes": 6,
+   "no": 11,
+   "notVoting": 0
+  },
+  "lipsky_vt": {
+   "name": "Jed Lipsky",
+   "office": "Vermont State Representative",
+   "district": "Lamoille-1",
+   "personId": "37385",
+   "rollCalls": 17,
+   "yes": 11,
+   "no": 4,
+   "notVoting": 2
+  },
+  "logan_vt": {
+   "name": "Kate Logan",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-16",
+   "personId": "37405",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 1,
+   "notVoting": 1
+  },
+  "long_vt": {
+   "name": "Emily Long",
+   "office": "Vermont State Representative",
+   "district": "Windham-5",
+   "personId": "24012",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 1,
+   "notVoting": 1
+  },
+  "lueders_vt": {
+   "name": "Karen Lueders",
+   "office": "Vermont State Representative",
+   "district": "Addison-4",
+   "personId": "41827",
+   "rollCalls": 10,
+   "yes": 10,
+   "no": 0,
+   "notVoting": 0
+  },
+  "luneau_vt": {
+   "name": "Joe Luneau",
+   "office": "Vermont State Representative",
+   "district": "Franklin-3",
+   "personId": "40416",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 13,
+   "notVoting": 0
+  },
+  "maguire_vt": {
+   "name": "Eric Maguire",
+   "office": "Vermont State Representative",
+   "district": "Rutland-5",
+   "personId": "37379",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 6,
+   "notVoting": 6
+  },
+  "malay_vt": {
+   "name": "Alicia Malay",
+   "office": "Vermont State Representative",
+   "district": "Rutland-8",
+   "personId": "40427",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 10,
+   "notVoting": 5
+  },
+  "marcotte_vt": {
+   "name": "Michael Marcotte",
+   "office": "Vermont State Representative",
+   "district": "Orleans-Lamoille",
+   "personId": "14568",
+   "rollCalls": 17,
+   "yes": 8,
+   "no": 9,
+   "notVoting": 0
+  },
+  "masland_vt": {
+   "name": "James Masland",
+   "office": "Vermont State Representative",
+   "district": "Windsor-Orange-2",
+   "personId": "14523",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "mccann_vt": {
+   "name": "Kate McCann",
+   "office": "Vermont State Representative",
+   "district": "Washington-4",
+   "personId": "37375",
+   "rollCalls": 17,
+   "yes": 14,
+   "no": 1,
+   "notVoting": 2
+  },
+  "mccoy_vt": {
+   "name": "Patricia McCoy",
+   "office": "Vermont State Representative",
+   "district": "Rutland-1",
+   "personId": "24015",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 11,
+   "notVoting": 1
+  },
+  "mcgill_vt": {
+   "name": "Jubilee McGill",
+   "office": "Vermont State Representative",
+   "district": "Addison-5",
+   "personId": "37355",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "michael_morgan_vt": {
+   "name": "Michael Morgan",
+   "office": "Vermont State Representative",
+   "district": "Grand Isle-Chittenden",
+   "personId": "34693",
+   "rollCalls": 17,
+   "yes": 6,
+   "no": 10,
+   "notVoting": 1
+  },
+  "micklus_vt": {
+   "name": "Tony Micklus",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-Franklin",
+   "personId": "40415",
+   "rollCalls": 17,
+   "yes": 9,
+   "no": 7,
+   "notVoting": 1
+  },
+  "mihaly_vt": {
+   "name": "Marc Mihaly",
+   "office": "Vermont State Representative",
+   "district": "Washington-6",
+   "personId": "37373",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "minier_vt": {
+   "name": "Brian Minier",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-11",
+   "personId": "37396",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "morgan_vt": {
+   "name": "Leland Morgan",
+   "office": "Vermont State Representative",
+   "district": "Grand Isle-Chittenden",
+   "personId": "30960",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 9,
+   "notVoting": 3
+  },
+  "morris_vt": {
+   "name": "Kristi Morris",
+   "office": "Vermont State Representative",
+   "district": "Windsor-3",
+   "personId": "33012",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 0,
+   "notVoting": 2
+  },
+  "morrissey_vt": {
+   "name": "Mary Morrissey",
+   "office": "Vermont State Representative",
+   "district": "Bennington-5",
+   "personId": "14525",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 12,
+   "notVoting": 0
+  },
+  "morrow_vt": {
+   "name": "Christopher Morrow",
+   "office": "Vermont State Representative",
+   "district": "Windham-Windsor-Bennington",
+   "personId": "40437",
+   "rollCalls": 17,
+   "yes": 15,
+   "no": 2,
+   "notVoting": 0
+  },
+  "mrowicki_vt": {
+   "name": "Michael Mrowicki",
+   "office": "Vermont State Representative",
+   "district": "Windham-4",
+   "personId": "14598",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "nelson_vt": {
+   "name": "Richard Nelson",
+   "office": "Vermont State Representative",
+   "district": "Orleans-1",
+   "personId": "40420",
+   "rollCalls": 17,
+   "yes": 3,
+   "no": 14,
+   "notVoting": 0
+  },
+  "nielsen_vt": {
+   "name": "Todd Nielsen",
+   "office": "Vermont State Representative",
+   "district": "Rutland-9",
+   "personId": "40428",
+   "rollCalls": 17,
+   "yes": 1,
+   "no": 12,
+   "notVoting": 4
+  },
+  "nigro_vt": {
+   "name": "Michael Nigro",
+   "office": "Vermont State Representative",
+   "district": "Bennington-5",
+   "personId": "34714",
+   "rollCalls": 17,
+   "yes": 13,
+   "no": 0,
+   "notVoting": 4
+  },
+  "north_vt": {
+   "name": "Rob North",
+   "office": "Vermont State Representative",
+   "district": "Addison-3",
+   "personId": "40396",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 11,
+   "notVoting": 2
+  },
+  "noyes_vt": {
+   "name": "Daniel Noyes",
+   "office": "Vermont State Representative",
+   "district": "Lamoille-2",
+   "personId": "27171",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "nugent_vt": {
+   "name": "Kate Nugent",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-10",
+   "personId": "37397",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "o_brien_vt": {
+   "name": "John O'Brien",
+   "office": "Vermont State Representative",
+   "district": "Windsor-Orange-1",
+   "personId": "30977",
+   "rollCalls": 17,
+   "yes": 11,
+   "no": 1,
+   "notVoting": 5
+  },
+  "ode_vt": {
+   "name": "Carol Ode",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-18",
+   "personId": "27161",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "oliver_vt": {
+   "name": "Thomas Oliver",
+   "office": "Vermont State Representative",
+   "district": "Franklin-4",
+   "personId": "37387",
+   "rollCalls": 17,
+   "yes": 3,
+   "no": 14,
+   "notVoting": 0
+  },
+  "olson_vt": {
+   "name": "Herb Olson",
+   "office": "Vermont State Representative",
+   "district": "Addison-4",
+   "personId": "40397",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "page_vt": {
+   "name": "Woodman Page",
+   "office": "Vermont State Representative",
+   "district": "Orleans-2",
+   "personId": "30964",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 12,
+   "notVoting": 0
+  },
+  "parsons_vt": {
+   "name": "Joseph Parsons",
+   "office": "Vermont State Representative",
+   "district": "Orange-Caledonia",
+   "personId": "34718",
+   "rollCalls": 17,
+   "yes": 1,
+   "no": 7,
+   "notVoting": 9
+  },
+  "pezzo_vt": {
+   "name": "Gayle Pezzo",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-20",
+   "personId": "40412",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "pinsonault_vt": {
+   "name": "Sandy Pinsonault",
+   "office": "Vermont State Representative",
+   "district": "Bennington-Rutland",
+   "personId": "40402",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 11,
+   "notVoting": 1
+  },
+  "pouech_vt": {
+   "name": "Phil Pouech",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-4",
+   "personId": "37365",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "powers_vt": {
+   "name": "Debra Powers",
+   "office": "Vermont State Representative",
+   "district": "Caledonia-1",
+   "personId": "40403",
+   "rollCalls": 17,
+   "yes": 1,
+   "no": 15,
+   "notVoting": 1
+  },
+  "priestley_vt": {
+   "name": "Monique Priestley",
+   "office": "Vermont State Representative",
+   "district": "Orange-2",
+   "personId": "37382",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "pritchard_vt": {
+   "name": "Chris Pritchard",
+   "office": "Vermont State Representative",
+   "district": "Rutland-Bennington",
+   "personId": "40429",
+   "rollCalls": 17,
+   "yes": 5,
+   "no": 12,
+   "notVoting": 0
+  },
+  "quimby_vt": {
+   "name": "Beth Quimby",
+   "office": "Vermont State Representative",
+   "district": "Caledonia-3",
+   "personId": "39966",
+   "rollCalls": 17,
+   "yes": 8,
+   "no": 8,
+   "notVoting": 1
+  },
+  "rachelson_vt": {
+   "name": "Barbara Rachelson",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-14",
+   "personId": "20377",
+   "rollCalls": 17,
+   "yes": 14,
+   "no": 0,
+   "notVoting": 3
+  },
+  "satcowitz_vt": {
+   "name": "Larry Satcowitz",
+   "office": "Vermont State Representative",
+   "district": "Orange-Washington-Addison",
+   "personId": "34703",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "scheu_vt": {
+   "name": "Robin Scheu",
+   "office": "Vermont State Representative",
+   "district": "Addison-1",
+   "personId": "27154",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "scully_vt": {
+   "name": "Kevin Scully",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-18",
+   "personId": "43533",
+   "rollCalls": 6,
+   "yes": 3,
+   "no": 1,
+   "notVoting": 2
+  },
+  "sheldon_vt": {
+   "name": "Amy Sheldon",
+   "office": "Vermont State Representative",
+   "district": "Addison-1",
+   "personId": "24022",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "sibilia_vt": {
+   "name": "Laura Sibilia",
+   "office": "Vermont State Representative",
+   "district": "Windham-2",
+   "personId": "24023",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "soucy_vt": {
+   "name": "David Soucy",
+   "office": "Vermont State Representative",
+   "district": "Washington-Orange",
+   "personId": "43427",
+   "rollCalls": 7,
+   "yes": 3,
+   "no": 4,
+   "notVoting": 0
+  },
+  "southworth_vt": {
+   "name": "Mike Southworth",
+   "office": "Vermont State Representative",
+   "district": "Caledonia-2",
+   "personId": "40404",
+   "rollCalls": 17,
+   "yes": 3,
+   "no": 14,
+   "notVoting": 0
+  },
+  "squirrell_vt": {
+   "name": "Trevor Squirrell",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-3",
+   "personId": "27159",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "steady_vt": {
+   "name": "Brenda Steady",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-25",
+   "personId": "40414",
+   "rollCalls": 17,
+   "yes": 4,
+   "no": 12,
+   "notVoting": 1
+  },
+  "stevens_vt": {
+   "name": "Thomas Stevens",
+   "office": "Vermont State Representative",
+   "district": "Washington-Chittenden",
+   "personId": "14689",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "stone_vt": {
+   "name": "Mary-Katherine Stone",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-14",
+   "personId": "37395",
+   "rollCalls": 17,
+   "yes": 14,
+   "no": 1,
+   "notVoting": 2
+  },
+  "sweeney_vt": {
+   "name": "Shawn Sweeney",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-7",
+   "personId": "40407",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "tagliavia_vt": {
+   "name": "Mike Tagliavia",
+   "office": "Vermont State Representative",
+   "district": "Orange-1",
+   "personId": "40418",
+   "rollCalls": 17,
+   "yes": 1,
+   "no": 16,
+   "notVoting": 0
+  },
+  "taylor_vt": {
+   "name": "Valorie Taylor",
+   "office": "Vermont State Representative",
+   "district": "Rutland-11",
+   "personId": "41956",
+   "rollCalls": 10,
+   "yes": 2,
+   "no": 7,
+   "notVoting": 1
+  },
+  "tomlinson_vt": {
+   "name": "Chloe Tomlinson",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-21",
+   "personId": "40413",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 0
+  },
+  "torre_vt": {
+   "name": "Dara Torre",
+   "office": "Vermont State Representative",
+   "district": "Washington-2",
+   "personId": "37378",
+   "rollCalls": 17,
+   "yes": 14,
+   "no": 0,
+   "notVoting": 3
+  },
+  "walker_vt": {
+   "name": "Matt Walker",
+   "office": "Vermont State Representative",
+   "district": "Franklin-4",
+   "personId": "36564",
+   "rollCalls": 17,
+   "yes": 3,
+   "no": 11,
+   "notVoting": 3
+  },
+  "waszazak_vt": {
+   "name": "Teddy Waszazak",
+   "office": "Vermont State Representative",
+   "district": "Washington-3",
+   "personId": "40433",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "waters_evans_vt": {
+   "name": "Chea Waters Evans",
+   "office": "Vermont State Representative",
+   "district": "Chittenden-5",
+   "personId": "37367",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  },
+  "wells_vt": {
+   "name": "Ken Wells",
+   "office": "Vermont State Representative",
+   "district": "Orleans-3",
+   "personId": "40421",
+   "rollCalls": 17,
+   "yes": 3,
+   "no": 11,
+   "notVoting": 3
+  },
+  "winter_vt": {
+   "name": "Kevin Winter",
+   "office": "Vermont State Representative",
+   "district": "Rutland-Windsor",
+   "personId": "40430",
+   "rollCalls": 17,
+   "yes": 2,
+   "no": 11,
+   "notVoting": 4
+  },
+  "wood_vt": {
+   "name": "Theresa Wood",
+   "office": "Vermont State Representative",
+   "district": "Washington-Chittenden",
+   "personId": "25699",
+   "rollCalls": 17,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 1
+  },
+  "yacovone_vt": {
+   "name": "David Yacovone",
+   "office": "Vermont State Representative",
+   "district": "Lamoille-Washington",
+   "personId": "27172",
+   "rollCalls": 17,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 0
+  }
+ },
+ "nonRosterVoters": {
+  "senate": [
+   {
+    "personId": "40393",
+    "memberKey": "S:40393",
+    "name": "Larry Hart (Orange District)",
+    "terminationReason": "Resigned November 14, 2025",
+    "kind": "resigned 2025-2026 senator",
+    "votes": 5
+   },
+   {
+    "personId": "40394",
+    "memberKey": "S:40394",
+    "name": "Samuel Douglass (Orleans District)",
+    "terminationReason": "Resigned October 27, 2025",
+    "kind": "resigned 2025-2026 senator",
+    "votes": 5
+   }
+  ],
+  "house": [
+   {
+    "personId": "30955",
+    "memberKey": "H:30955",
+    "name": "Casey Toof (Franklin-8)",
+    "terminationReason": "Resigned Jan. 16, 2026",
+    "kind": "resigned 2025-2026 representative",
+    "votes": 7
+   },
+   {
+    "personId": "37400",
+    "memberKey": "H:37400",
+    "name": "Chris Taylor (Chittenden-Franklin)",
+    "terminationReason": "Resigned March 27, 2026",
+    "kind": "resigned 2025-2026 representative",
+    "votes": 10
+   },
+   {
+    "personId": "14579",
+    "memberKey": "H:14579",
+    "name": "Francis McFaun (Washington-Orange)",
+    "terminationReason": "Resigned April 3, 2026",
+    "kind": "resigned 2025-2026 representative",
+    "votes": 10
+   },
+   {
+    "personId": "34695",
+    "memberKey": "H:34695",
+    "name": "Heather Surprenant (Windsor-4)",
+    "terminationReason": "Resigned Sept. 29, 2025",
+    "kind": "resigned 2025-2026 representative",
+    "votes": 7
+   },
+   {
+    "personId": "28878",
+    "memberKey": "H:28878",
+    "name": "Jim Harrison (Rutland-11)",
+    "terminationReason": "Resigned Jan. 6, 2026",
+    "kind": "resigned 2025-2026 representative",
+    "votes": 7
+   },
+   {
+    "personId": "30939",
+    "memberKey": "H:30939",
+    "name": "Mari Cordes (Addison-4)",
+    "terminationReason": "Resigned June 19, 2025",
+    "kind": "resigned 2025-2026 representative",
+    "votes": 7
+   },
+   {
+    "personId": "30948",
+    "memberKey": "H:30948",
+    "name": "Robert Hooper (Chittenden-18)",
+    "terminationReason": "Resigned March 16, 2026",
+    "kind": "resigned 2025-2026 representative",
+    "votes": 9
+   }
+  ]
+ },
+ "fullChamberRows": {
+  "note": "Every member row from each counting official Vermont General Assembly roll call JSON (bill/loadBillRollCallDetails/2026/{VoteHeaderID}) is stored in the roll's 'members' map in db/vt-legislature-votes.json ('S:<PersonID>' or 'H:<PersonID>' -> Y/N/A), with official names and districts in 'memberNames'. All 180 active profiled Vermont legislators are matched into 'v'; the 9 resigned 2025-2026 members are preserved in 'members'/'memberNames'. In Vermont, many bills pass one chamber by voice vote; where both chambers held a roll call, both are verified and any lopsided roll (<10% minority) is logged in rollVerification and skipped from counting rolls."
+ },
+ "candidateProfilesOnRollCalls": [],
+ "rollVerification": [
+  {
+   "bill": "H.454",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-16",
+   "voteHeaderId": 80,
+   "motion": "Senate roll call #80 (Shall the Senate accept and adopt the report of the Committee of Conference?)",
+   "printedQuestion": "Shall the Senate accept and adopt the report of the Committee of Conference?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/80",
+   "journalLabel": "6/16/2025 SJ 94 P. 2003",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj250616.pdf#page=111",
+   "officialTally": [
+    17,
+    12,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 17,
+    "Nay": 12,
+    "Absent": 1,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    17,
+    12,
+    1
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.454",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-11",
+   "voteHeaderId": 47,
+   "motion": "House roll call #47 (Shall the bill pass?)",
+   "printedQuestion": "Shall the bill pass?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/47",
+   "journalLabel": "4/11/2025 HJ 51 P. 1092",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250411.pdf#page=126",
+   "officialTally": [
+    87,
+    55,
+    8
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 55,
+    "Absent": 7,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    87,
+    55,
+    8
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.493",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-05-01",
+   "voteHeaderId": 60,
+   "motion": "Senate roll call #60 (Shall the bill pass in concurrence with proposal of amendment?)",
+   "printedQuestion": "Shall the bill pass in concurrence with proposal of amendment?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/60",
+   "journalLabel": "5/1/2025 SJ 69 P. 757",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj250501.pdf#page=5",
+   "officialTally": [
+    20,
+    10,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 20,
+    "Nay": 10,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    20,
+    10,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.493",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-15",
+   "voteHeaderId": 67,
+   "motion": "House roll call #67 (Shall the House adopt the report of the Committee of Conference on its part?)",
+   "printedQuestion": "Shall the House adopt the report of the Committee of Conference on its part?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/67",
+   "journalLabel": "5/15/2025 HJ 70 P. 1743",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250515.pdf#page=175",
+   "officialTally": [
+    132,
+    3,
+    15
+   ],
+   "officialTallyDetail": {
+    "Yea": 132,
+    "Nay": 3,
+    "Absent": 14,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    132,
+    3,
+    15
+   ],
+   "memberRows": 150,
+   "lopsided": true,
+   "verified": true
+  },
+  {
+   "bill": "S.28",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-17",
+   "voteHeaderId": 49,
+   "motion": "House roll call #49 (Shall the bill be read a third time?)",
+   "printedQuestion": "Shall the bill be read a third time?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/49",
+   "journalLabel": "4/17/2025 HJ 54 P. 1140",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250417.pdf#page=19",
+   "officialTally": [
+    97,
+    43,
+    10
+   ],
+   "officialTallyDetail": {
+    "Yea": 97,
+    "Nay": 43,
+    "Absent": 9,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    97,
+    43,
+    10
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.126",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-21",
+   "voteHeaderId": 68,
+   "motion": "House roll call #68 (Shall the bill pass in concurrence with proposal of amendment?)",
+   "printedQuestion": "Shall the bill pass in concurrence with proposal of amendment?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/68",
+   "journalLabel": "5/21/2025 HJ 77 P. 1902",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250521.pdf#page=28",
+   "officialTally": [
+    99,
+    38,
+    13
+   ],
+   "officialTallyDetail": {
+    "Yea": 99,
+    "Nay": 38,
+    "Absent": 12,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    99,
+    38,
+    13
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.218",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-28",
+   "voteHeaderId": 34,
+   "motion": "House roll call #34 (Shall the bill pass?)",
+   "printedQuestion": "Shall the bill pass?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/34",
+   "journalLabel": "3/28/2025 HJ 43 P. 786",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250328.pdf#page=12",
+   "officialTally": [
+    119,
+    24,
+    7
+   ],
+   "officialTallyDetail": {
+    "Yea": 119,
+    "Nay": 24,
+    "Absent": 6,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    119,
+    24,
+    7
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.45",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-18",
+   "voteHeaderId": 18,
+   "motion": "Senate roll call #18 (Shall the bill be read the third time?)",
+   "printedQuestion": "Shall the bill be read the third time?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/18",
+   "journalLabel": "3/18/2025 SJ 39 P. 267",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj250318.pdf#page=5",
+   "officialTally": [
+    25,
+    5,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 25,
+    "Nay": 5,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    25,
+    5,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.69",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-12",
+   "voteHeaderId": 13,
+   "motion": "Senate roll call #13 (Shall the bill be amended as recommended by the Committee on Institutions?)",
+   "printedQuestion": "Shall the bill be amended as recommended by the Committee on Institutions?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/13",
+   "journalLabel": "3/12/2025 SJ 36 P. 236",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj250312.pdf#page=3",
+   "officialTally": [
+    25,
+    5,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 25,
+    "Nay": 5,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    25,
+    5,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.69",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-23",
+   "voteHeaderId": 70,
+   "motion": "House roll call #70 (Shall the House propose to the Senate to amend the bill as recommended by the Committee on Commerce and Economic Development?)",
+   "printedQuestion": "Shall the House propose to the Senate to amend the bill as recommended by the Committee on Commerce and Economic Development?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/70",
+   "journalLabel": "5/23/2025 HJ 78 P. 1950",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250523.pdf#page=27",
+   "officialTally": [
+    133,
+    9,
+    8
+   ],
+   "officialTallyDetail": {
+    "Yea": 133,
+    "Nay": 9,
+    "Absent": 7,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    133,
+    9,
+    8
+   ],
+   "memberRows": 150,
+   "lopsided": true,
+   "verified": true
+  },
+  {
+   "bill": "PR.3",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-01",
+   "voteHeaderId": 55,
+   "motion": "House roll call #55 (Shall the House adopt the constitutional proposal in concurrence?)",
+   "printedQuestion": "Shall the House adopt the constitutional proposal in concurrence?",
+   "kind": "const_amend",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/55",
+   "journalLabel": "5/1/2025 HJ 61 P. 1222",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250501.pdf#page=4",
+   "officialTally": [
+    125,
+    15,
+    10
+   ],
+   "officialTallyDetail": {
+    "Yea": 125,
+    "Nay": 15,
+    "Absent": 9,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    125,
+    15,
+    10
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "PR.3",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-20",
+   "voteHeaderId": 21,
+   "motion": "Senate roll call #21 (Shall the Senate concur in Proposal 3 to the Constitution, and request the concurrence of the House?)",
+   "printedQuestion": "Shall the Senate concur in Proposal 3 to the Constitution, and request the concurrence of the House?",
+   "kind": "const_amend",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/21",
+   "journalLabel": "3/20/2025 SJ 42 P. 309",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj250320.pdf#page=310",
+   "officialTally": [
+    29,
+    0,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 29,
+    "Nay": 0,
+    "Absent": 1,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    29,
+    0,
+    1
+   ],
+   "memberRows": 30,
+   "lopsided": true,
+   "verified": true
+  },
+  {
+   "bill": "H.489",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-21",
+   "voteHeaderId": 23,
+   "motion": "House roll call #23 (Shall the bill be read a third time?)",
+   "printedQuestion": "Shall the bill be read a third time?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/23",
+   "journalLabel": "3/21/2025 HJ 39 P. 686",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250321.pdf#page=35",
+   "officialTally": [
+    91,
+    55,
+    4
+   ],
+   "officialTallyDetail": {
+    "Yea": 91,
+    "Nay": 55,
+    "Absent": 3,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    91,
+    55,
+    4
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.489",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-03",
+   "voteHeaderId": 38,
+   "motion": "Senate roll call #38 (Shall the bill pass in concurrence?)",
+   "printedQuestion": "Shall the bill pass in concurrence?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/38",
+   "journalLabel": "4/3/2025 SJ 51 P. 421",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj250403.pdf#page=4",
+   "officialTally": [
+    17,
+    13,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 17,
+    "Nay": 13,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    17,
+    13,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.91",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-29",
+   "voteHeaderId": 75,
+   "motion": "House roll call #75 (Shall the House adopt the report of the Committee of Conference on its part?)",
+   "printedQuestion": "Shall the House adopt the report of the Committee of Conference on its part?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/75",
+   "journalLabel": "5/29/2025 HJ 81 P. 2380",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj250529.pdf#page=77",
+   "officialTally": [
+    92,
+    42,
+    16
+   ],
+   "officialTallyDetail": {
+    "Yea": 92,
+    "Nay": 42,
+    "Absent": 15,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    92,
+    42,
+    16
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.849",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-12",
+   "voteHeaderId": 103,
+   "motion": "House roll call #103 (Shall the bill be amended as recommended by the Committee on Judiciary?)",
+   "printedQuestion": "Shall the bill be amended as recommended by the Committee on Judiciary?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/103",
+   "journalLabel": "3/12/2026 HJ 123 P. 476",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260312.pdf#page=8",
+   "officialTally": [
+    97,
+    39,
+    14
+   ],
+   "officialTallyDetail": {
+    "Yea": 97,
+    "Nay": 39,
+    "Absent": 13,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    97,
+    39,
+    14
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.849",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-14",
+   "voteHeaderId": 128,
+   "motion": "Senate roll call #128 (Shall the bill be read the third time?)",
+   "printedQuestion": "Shall the bill be read the third time?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/128",
+   "journalLabel": "4/14/2026 SJ 157 P. 600",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj260414.pdf#page=2",
+   "officialTally": [
+    23,
+    7,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 23,
+    "Nay": 7,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    23,
+    7,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.951",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-27",
+   "voteHeaderId": 121,
+   "motion": "House roll call #121 (Shall the bill pass?)",
+   "printedQuestion": "Shall the bill pass?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/121",
+   "journalLabel": "3/27/2026 HJ 133 P. 903",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260327.pdf#page=8",
+   "officialTally": [
+    97,
+    40,
+    12
+   ],
+   "officialTallyDetail": {
+    "Yea": 97,
+    "Nay": 40,
+    "Absent": 11,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    97,
+    40,
+    12
+   ],
+   "memberRows": 149,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.951",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-28",
+   "voteHeaderId": 133,
+   "motion": "Senate roll call #133 (Shall the Senate propose to the House to amend the bill as recommended by the Committee on Appropriations?)",
+   "printedQuestion": "Shall the Senate propose to the House to amend the bill as recommended by the Committee on Appropriations?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/133",
+   "journalLabel": "4/28/2026 SJ 167 P. 764",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj260428.pdf#page=131",
+   "officialTally": [
+    23,
+    7,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 23,
+    "Nay": 7,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    23,
+    7,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.949",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-29",
+   "voteHeaderId": 190,
+   "motion": "House roll call #190 (Shall the House adopt the report of the Committee of Conference on its part?)",
+   "printedQuestion": "Shall the House adopt the report of the Committee of Conference on its part?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/190",
+   "journalLabel": "5/29/2026 HJ 170 P. 2430",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260529.pdf#page=48",
+   "officialTally": [
+    111,
+    23,
+    16
+   ],
+   "officialTallyDetail": {
+    "Yea": 111,
+    "Nay": 23,
+    "Absent": 15,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    111,
+    23,
+    16
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.949",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-29",
+   "voteHeaderId": 134,
+   "motion": "Senate roll call #134 (Shall the bill be read the third time?)",
+   "printedQuestion": "Shall the bill be read the third time?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/134",
+   "journalLabel": "4/29/2026 SJ 168 P. 787",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj260429.pdf#page=23",
+   "officialTally": [
+    28,
+    2,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 28,
+    "Nay": 2,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    28,
+    2,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": true,
+   "verified": true
+  },
+  {
+   "bill": "S.209",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-07",
+   "voteHeaderId": 146,
+   "motion": "House roll call #146 (Shall the House propose to the Senate to amend the bill as recommended by the Committee on Judiciary?)",
+   "printedQuestion": "Shall the House propose to the Senate to amend the bill as recommended by the Committee on Judiciary?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/146",
+   "journalLabel": "5/7/2026 HJ 154 P. 1459",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260507.pdf#page=14",
+   "officialTally": [
+    109,
+    30,
+    11
+   ],
+   "officialTallyDetail": {
+    "Yea": 109,
+    "Nay": 30,
+    "Absent": 10,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    109,
+    30,
+    11
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.209",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-02-12",
+   "voteHeaderId": 96,
+   "motion": "Senate roll call #96 (Shall the bill be read the third time?)",
+   "printedQuestion": "Shall the bill be read the third time?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/96",
+   "journalLabel": "2/12/2026 SJ 122 P. 122",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj260212.pdf#page=5",
+   "officialTally": [
+    27,
+    2,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 27,
+    "Nay": 2,
+    "Absent": 1,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    27,
+    2,
+    1
+   ],
+   "memberRows": 30,
+   "lopsided": true,
+   "verified": true
+  },
+  {
+   "bill": "H.527",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-26",
+   "voteHeaderId": 177,
+   "motion": "House roll call #177 (Shall the House concur in the Senate proposal of amendment?)",
+   "printedQuestion": "Shall the House concur in the Senate proposal of amendment?",
+   "kind": "enacted",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/177",
+   "journalLabel": "5/26/2026 HJ 167 P. 2030",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260526.pdf#page=14",
+   "officialTally": [
+    122,
+    14,
+    14
+   ],
+   "officialTallyDetail": {
+    "Yea": 122,
+    "Nay": 14,
+    "Absent": 13,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    122,
+    14,
+    14
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.190",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-22",
+   "voteHeaderId": 174,
+   "motion": "House roll call #174 (Shall the House propose to the Senate to amend the bill as recommended by the Committee on Health Care, as amended?)",
+   "printedQuestion": "Shall the House propose to the Senate to amend the bill as recommended by the Committee on Health Care, as amended?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/174",
+   "journalLabel": "5/22/2026 HJ 166 P. 2001",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260522.pdf#page=50",
+   "officialTally": [
+    87,
+    44,
+    19
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 44,
+    "Absent": 18,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    87,
+    44,
+    19
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.190",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-28",
+   "voteHeaderId": 185,
+   "motion": "Senate roll call #185 (Shall the Senate concur in the House proposal of amendment?)",
+   "printedQuestion": "Shall the Senate concur in the House proposal of amendment?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/185",
+   "journalLabel": "5/28/2026 SJ 185 P. 1684",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj260528.pdf#page=10",
+   "officialTally": [
+    17,
+    13,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 17,
+    "Nay": 13,
+    "Absent": 0,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    17,
+    13,
+    0
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.727",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-15",
+   "voteHeaderId": 155,
+   "motion": "Senate roll call #155 (Shall the Senate propose to the House to amend the bill as recommended by the Committee on Natural Resources and Energy?)",
+   "printedQuestion": "Shall the Senate propose to the House to amend the bill as recommended by the Committee on Natural Resources and Energy?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/155",
+   "journalLabel": "5/15/2026 SJ 178 P. 1204",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/sj260515.pdf#page=35",
+   "officialTally": [
+    26,
+    3,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 26,
+    "Nay": 3,
+    "Absent": 1,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    26,
+    3,
+    1
+   ],
+   "memberRows": 30,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.727",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-29",
+   "voteHeaderId": 188,
+   "motion": "House roll call #188 (Shall the bill pass, notwithstanding the Governor’s refusal to approve the bill?)",
+   "printedQuestion": "Shall the bill pass, notwithstanding the Governor’s refusal to approve the bill?",
+   "kind": "veto_override",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/188",
+   "journalLabel": "5/29/2026 HJ 170 P. 2399",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260529.pdf#page=17",
+   "officialTally": [
+    83,
+    52,
+    15
+   ],
+   "officialTallyDetail": {
+    "Yea": 83,
+    "Nay": 52,
+    "Absent": 15,
+    "Not Voting": 0
+   },
+   "recomputedTally": [
+    83,
+    52,
+    15
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.218",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-15",
+   "voteHeaderId": 129,
+   "motion": "House roll call #129 (Shall the bill pass in concurrence?)",
+   "printedQuestion": "Shall the bill pass in concurrence?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/129",
+   "journalLabel": "4/15/2026 HJ 144 P. 1050",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260415.pdf#page=3",
+   "officialTally": [
+    85,
+    54,
+    10
+   ],
+   "officialTallyDetail": {
+    "Yea": 85,
+    "Nay": 54,
+    "Absent": 9,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    85,
+    54,
+    10
+   ],
+   "memberRows": 149,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "H.710",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-02-18",
+   "voteHeaderId": 98,
+   "motion": "House roll call #98 (Shall the bill be read a third time?)",
+   "printedQuestion": "Shall the bill be read a third time?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/98",
+   "journalLabel": "2/18/2026 HJ 116 P. 359",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260218.pdf#page=45",
+   "officialTally": [
+    108,
+    30,
+    11
+   ],
+   "officialTallyDetail": {
+    "Yea": 108,
+    "Nay": 30,
+    "Absent": 10,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    108,
+    30,
+    11
+   ],
+   "memberRows": 149,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "S.230",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-21",
+   "voteHeaderId": 167,
+   "motion": "House roll call #167 (Shall the House concur in the Senate proposal of amendment to the House proposal of amendment?)",
+   "printedQuestion": "Shall the House concur in the Senate proposal of amendment to the House proposal of amendment?",
+   "kind": "vetoed",
+   "votesUrl": "https://legislature.vermont.gov/bill/roll-call/2026/167",
+   "journalLabel": "5/21/2026 HJ 162 P. 1910",
+   "journalUrl": "https://legislature.vermont.gov/Documents/2026/Docs/JOURNAL/hj260521.pdf#page=28",
+   "officialTally": [
+    85,
+    48,
+    17
+   ],
+   "officialTallyDetail": {
+    "Yea": 85,
+    "Nay": 48,
+    "Absent": 16,
+    "Not Voting": 1
+   },
+   "recomputedTally": [
+    85,
+    48,
+    17
+   ],
+   "memberRows": 150,
+   "lopsided": false,
+   "verified": true
+  }
+ ]
+}

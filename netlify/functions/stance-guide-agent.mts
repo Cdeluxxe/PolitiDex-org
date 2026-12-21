@@ -25,6 +25,9 @@ import {
 } from "../lib/stance-guide-agent-core.mjs";
 import { lookupZipReps } from "../lib/compass-zip-lookup.mjs";
 import { getStore } from "@netlify/blobs";
+import { and, eq } from "drizzle-orm";
+import { db } from "../../db/index.js";
+import { pdxStatedPositions } from "../../db/schema.js";
 // Politician / bill jumps: explicit "take me to <politician>" / "go to <bill>"
 // requests are resolved in stance-guide-agent-core.mjs against db/share-index.json
 // and the committed bill pages (netlify/lib/compass-entity-bills.mjs). Bill pages
@@ -203,6 +206,7 @@ export default async (req: Request) => {
       callThinkingModel,
       callVoiceModel,
       loadExtraBillRows,
+      loadLiveStances,
       env: {
         STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
         STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
@@ -239,6 +243,31 @@ async function loadExtraBillRows(): Promise<string[][]> {
     rows = [];
   }
   generatedBillRowsCache = { at: Date.now(), rows };
+  return rows;
+}
+
+// Live promoted Evidence Locker stances (pdx_stated_positions), cached 5 min per warm instance.
+// Gracefully returns [] when no DB URL is configured or DB is unreachable (local/offline tests).
+const liveStancesCache = new Map<string, { at: number; rows: any[] }>();
+async function loadLiveStances(pid: string): Promise<any[]> {
+  if (!pid || (!process.env.NETLIFY_DATABASE_URL && !process.env.DATABASE_URL)) return [];
+  const cached = liveStancesCache.get(pid);
+  if (cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.rows;
+  let rows: any[] = [];
+  try {
+    const dbRows = await db
+      .select()
+      .from(pdxStatedPositions)
+      .where(and(eq(pdxStatedPositions.politicianId, pid), eq(pdxStatedPositions.status, "active")));
+    rows = Array.isArray(dbRows) ? dbRows : [];
+  } catch {
+    rows = [];
+  }
+  liveStancesCache.set(pid, { at: Date.now(), rows });
+  if (liveStancesCache.size > 500) {
+    const first = liveStancesCache.keys().next().value;
+    if (first) liveStancesCache.delete(first);
+  }
   return rows;
 }
 
