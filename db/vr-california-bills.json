@@ -1,0 +1,621 @@
+{
+  "state": "CA",
+  "stateName": "California",
+  "legislature": "California Legislature",
+  "session": "2025-2026 Regular Session",
+  "source": "California Legislature official bill information and floor vote records (leginfo.legislature.ca.gov; pubinfo_2025 bulk data extract)",
+  "bills": [
+    {
+      "bill": "SB 79",
+      "billNumber": 79,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Housing development: transit-oriented development",
+      "officialTitle": "Housing development: transit-oriented development.",
+      "outcome": "Enacted (approved by Governor October 10, 2025; Ch. 2025-512)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB79",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes housing developments near major transit stops an allowed use on residential, mixed-use, or commercial sites, with height and density standards tied to proximity to transit, overriding local limits to allow more homes near transit."
+        }
+      ]
+    },
+    {
+      "bill": "AB 2601",
+      "billNumber": 2601,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Planning and zoning: housing development: streamlined approval and subdivisions",
+      "officialTitle": "Planning and zoning: housing development: streamlined approval and subdivisions.",
+      "outcome": "Enacted (approved by Governor September 30, 2026; Ch. 2026-955)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB2601",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets an application for a two-unit housing development in a single-family zone be processed at the same time as the urban lot split parcel map, streamlining approvals for small-lot home building."
+        }
+      ]
+    },
+    {
+      "bill": "AB 246",
+      "billNumber": 246,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Social Security Tenant Protection Act of 2025",
+      "officialTitle": "Social Security Tenant Protection Act of 2025.",
+      "outcome": "Enacted (approved by Governor October 6, 2025; Ch. 2025-337)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB246",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets tenants raise a Social Security hardship, a loss of income from interrupted federal Social Security payments, as a defense against eviction for unpaid rent through January 2029, protecting tenants from losing housing."
+        }
+      ]
+    },
+    {
+      "bill": "SB 634",
+      "billNumber": 634,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Local government: homelessness",
+      "officialTitle": "Local government: homelessness.",
+      "outcome": "Enacted (approved by Governor October 10, 2025; Ch. 2025-521)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB634",
+      "issues": [
+        {
+          "issueKey": "homeless",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars local governments from adopting or enforcing ordinances that prohibit people or organizations from providing support services or basic survival assistance to people experiencing homelessness."
+        }
+      ]
+    },
+    {
+      "bill": "AB 692",
+      "billNumber": 692,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Employment: contracts in restraint of trade",
+      "officialTitle": "Employment: contracts in restraint of trade.",
+      "outcome": "Enacted (approved by Governor October 13, 2025; Ch. 2025-703)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB692",
+      "issues": [
+        {
+          "issueKey": "noncompete_agreements",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it unlawful for employment contracts signed on or after January 1, 2026 to require workers to repay employers, training providers, or debt collectors if they leave a job, voiding stay-or-pay terms that restrain workers from changing jobs."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1340",
+      "billNumber": 1340,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Transportation network company drivers: labor relations",
+      "officialTitle": "Transportation network company drivers: labor relations.",
+      "outcome": "Enacted (approved by Governor October 3, 2025; Ch. 2025-335)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1340",
+      "issues": [
+        {
+          "issueKey": "gig_worker_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives transportation network company drivers the right to form driver organizations, choose representatives, and bargain collectively with rideshare companies."
+        }
+      ]
+    },
+    {
+      "bill": "AB 2646",
+      "billNumber": 2646,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Employment: minimum wages: agricultural workers",
+      "officialTitle": "Employment: minimum wages: agricultural workers.",
+      "outcome": "Enacted (approved by Governor September 30, 2026; Ch. 2026-956)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB2646",
+      "issues": [
+        {
+          "issueKey": "minimum_wage",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets the minimum hourly wage for approved agricultural employees at $19.75, adjusted annually for cost of living starting January 1, 2027."
+        }
+      ]
+    },
+    {
+      "bill": "AB 339",
+      "billNumber": 339,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Local public employee organizations: notice requirements",
+      "officialTitle": "Local public employee organizations: notice requirements.",
+      "outcome": "Enacted (approved by Governor October 13, 2025; Ch. 2025-687)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB339",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires public agencies to give recognized employee organizations at least 45 days written notice before contracting out work within the scope of represented job classifications."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1207",
+      "billNumber": 1207,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Climate change: market-based compliance mechanism: extension",
+      "officialTitle": "Climate change: market-based compliance mechanism: extension.",
+      "outcome": "Enacted (approved by Governor September 19, 2025; Ch. 2025-117)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1207",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends and updates California cap-and-invest market-based greenhouse gas compliance program, directing allowance value to limit ratepayer impacts while meeting state emissions reduction goals."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1448",
+      "billNumber": 1448,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Coastal resources: California Coastal Sanctuary: tidelands and submerged lands: oil and gas development",
+      "officialTitle": "Coastal resources: California Coastal Sanctuary: tidelands and submerged lands: oil and gas development.",
+      "outcome": "Enacted (approved by Governor September 29, 2026; Ch. 2026-812)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1448",
+      "issues": [
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits new state leases for oil or gas extraction in areas designated as California marine protected areas or national marine sanctuaries."
+        }
+      ]
+    },
+    {
+      "bill": "AB 40",
+      "billNumber": 40,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "California Environmental Quality Act: environmental impact reports: coal handling, storage, and export",
+      "officialTitle": "California Environmental Quality Act: environmental impact reports: coal handling, storage, and export.",
+      "outcome": "Enacted (approved by Governor September 30, 2026; Ch. 2026-864)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB40",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires a full environmental impact report before approval of large bulk coal handling, storage, or export facilities and requires new review when coal volumes or types change."
+        }
+      ]
+    },
+    {
+      "bill": "AB 260",
+      "billNumber": 260,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Sexual and reproductive health care",
+      "officialTitle": "Sexual and reproductive health care.",
+      "outcome": "Enacted (approved by Governor September 26, 2025; Ch. 2025-136)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB260",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals unconstitutional criminal abortion provisions and protects access to mifepristone and medication abortion, including allowing prescriptions to be dispensed without patient or prescriber names on the label."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1973",
+      "billNumber": 1973,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Abortion: authorized procedures",
+      "officialTitle": "Abortion: authorized procedures.",
+      "outcome": "Enacted (approved by Governor September 27, 2026; Ch. 2026-487)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1973",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes the first-trimester limit on abortions performed by authorized nurse practitioners, certified nurse-midwives, and physician assistants, expanding who can provide abortion care."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1312",
+      "billNumber": 1312,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Hospital pricing",
+      "officialTitle": "Hospital pricing.",
+      "outcome": "Enacted (approved by Governor October 7, 2025; Ch. 2025-450)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1312",
+      "issues": [
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires hospitals to screen patients for eligibility and presumptively enroll qualifying low-income patients, such as CalFresh or CalWORKs recipients, in charity care and discount payment policies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 403",
+      "billNumber": 403,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "End of Life Option Act: sunset",
+      "officialTitle": "End of Life Option Act: sunset.",
+      "outcome": "Enacted (approved by Governor October 3, 2025; Ch. 2025-315)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB403",
+      "issues": [
+        {
+          "issueKey": "medical_freedom",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals the January 1, 2031 sunset of the End of Life Option Act, extending California medical aid-in-dying law indefinitely."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1127",
+      "billNumber": 1127,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Firearms: converter pistols",
+      "officialTitle": "Firearms: converter pistols.",
+      "outcome": "Enacted (approved by Governor October 10, 2025; Ch. 2025-572)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1127",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits licensed firearms dealers from selling or transferring semiautomatic pistols that can be readily converted into machine guns with a pistol converter, starting July 1, 2026."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1263",
+      "billNumber": 1263,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Firearms: ghost guns",
+      "officialTitle": "Firearms: ghost guns.",
+      "outcome": "Enacted (approved by Governor October 11, 2025; Ch. 2025-636)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1263",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it a misdemeanor to knowingly aid or facilitate the unlawful manufacture of firearms, including assault weapons or firearms made with a 3D printer or CNC milling machine."
+        }
+      ]
+    },
+    {
+      "bill": "SB 704",
+      "billNumber": 704,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Firearms: firearm barrels",
+      "officialTitle": "Firearms: firearm barrels.",
+      "outcome": "Enacted (approved by Governor October 10, 2025; Ch. 2025-591)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB704",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires firearm barrel sales and transfers to be completed in person through a licensed firearms dealer, with eligibility checks and transaction records starting July 1, 2027."
+        }
+      ]
+    },
+    {
+      "bill": "SB 948",
+      "billNumber": 948,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Firearms: safety certificates",
+      "officialTitle": "Firearms: safety certificates.",
+      "outcome": "Enacted (approved by Governor September 26, 2026; Ch. 2026-465)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB948",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires personal firearm importers to certify they hold a valid firearm safety certificate and bars bringing a firearm into California without obtaining one within 180 days."
+        }
+      ]
+    },
+    {
+      "bill": "AB 495",
+      "billNumber": 495,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Family Preparedness Plan Act of 2025",
+      "officialTitle": "Family Preparedness Plan Act of 2025.",
+      "outcome": "Enacted (approved by Governor October 12, 2025; Ch. 2025-664)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB495",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Expands who may serve as a caregiver for children whose parents are detained or deported and limits immigration enforcement information sharing and assistance at schools and child care facilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 580",
+      "billNumber": 580,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Attorney General: immigration enforcement policies",
+      "officialTitle": "Attorney General: immigration enforcement policies.",
+      "outcome": "Enacted (approved by Governor October 12, 2025; Ch. 2025-670)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB580",
+      "issues": [
+        {
+          "issueKey": "sanctuary_cities",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Directs the Attorney General to publish model policies on interacting with immigration enforcement and guidance limiting the availability of state and local database information for immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1261",
+      "billNumber": 1261,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Immigration: immigrant youth: access to legal counsel",
+      "officialTitle": "Immigration: immigrant youth: access to legal counsel.",
+      "outcome": "Enacted (approved by Governor October 12, 2025; Ch. 2025-665)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1261",
+      "issues": [
+        {
+          "issueKey": "immigration_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides state-funded legal counsel, subject to available funding, to immigrant youth in California through contracts with qualified nonprofit legal services organizations."
+        }
+      ]
+    },
+    {
+      "bill": "AB 1807",
+      "billNumber": 1807,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Immigration enforcement: use of state-owned property",
+      "officialTitle": "Immigration enforcement: use of state-owned property.",
+      "outcome": "Enacted (approved by Governor September 29, 2026; Ch. 2026-744)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1807",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits using state-owned property for immigration enforcement, including staging, assembling, or deploying vehicles, equipment, or personnel for immigration enforcement."
+        }
+      ]
+    },
+    {
+      "bill": "SB 53",
+      "billNumber": 53,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Artificial intelligence models: large developers",
+      "officialTitle": "Artificial intelligence models: large developers.",
+      "outcome": "Enacted (approved by Governor September 29, 2025; Ch. 2025-138)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53",
+      "issues": [
+        {
+          "issueKey": "ai_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enacts the Transparency in Frontier Artificial Intelligence Act, requiring large frontier AI developers to publish and follow a frontier AI safety framework and report critical safety incidents."
+        }
+      ]
+    },
+    {
+      "bill": "AB 56",
+      "billNumber": 56,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Social media: warning labels",
+      "officialTitle": "Social media: warning labels.",
+      "outcome": "Enacted (approved by Governor October 13, 2025; Ch. 2025-671)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB56",
+      "issues": [
+        {
+          "issueKey": "kids_online_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires covered social media platforms to show users a black box warning about social media mental health risks when they first log on each day and repeatedly during extended use."
+        }
+      ]
+    },
+    {
+      "bill": "AB 502",
+      "billNumber": 502,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Elections: deceptive media in advertisements",
+      "officialTitle": "Elections: deceptive media in advertisements.",
+      "outcome": "Enacted (approved by Governor September 19, 2026; Ch. 2026-333)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB502",
+      "issues": [
+        {
+          "issueKey": "ai_deepfakes_elections",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens the ban on distributing materially deceptive election media in campaign advertisements and tightens disclosure requirements for altered content."
+        }
+      ]
+    },
+    {
+      "bill": "SB 947",
+      "billNumber": 947,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Employment: automated decision systems",
+      "officialTitle": "Employment: automated decision systems.",
+      "outcome": "Enacted (approved by Governor September 30, 2026; Ch. 2026-859)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB947",
+      "issues": [
+        {
+          "issueKey": "ai_jobs_automation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits employer use of automated decision systems in discipline and termination decisions and gives employees the right to see the data an automated system used against them."
+        }
+      ]
+    },
+    {
+      "bill": "AB 2469",
+      "billNumber": 2469,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Data centers: water use disclosures",
+      "officialTitle": "Data centers: water use disclosures.",
+      "outcome": "Enacted (approved by Governor September 21, 2026; Ch. 2026-436)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB2469",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars cities and counties from approving new or expanded data centers unless the applicant provides a water scarcity plan and water supply assessment and meets related water conditions."
+        }
+      ]
+    },
+    {
+      "bill": "AB 604",
+      "billNumber": 604,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Redistricting: congressional districts",
+      "officialTitle": "Redistricting: congressional districts.",
+      "outcome": "Enacted (approved by Governor August 21, 2025; Ch. 2025-96)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB604",
+      "issues": [
+        {
+          "issueKey": "democracy_balance",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Enacts a mid-decade redraw of California congressional districts tied to Proposition 50, replacing commission-drawn districts outside the normal post-census redistricting cycle."
+        }
+      ]
+    },
+    {
+      "bill": "SB 42",
+      "billNumber": 42,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Political Reform Act of 1974: public campaign financing: California Fair Elections Act of 2026",
+      "officialTitle": "Political Reform Act of 1974: public campaign financing: California Fair Elections Act of 2026.",
+      "outcome": "Enacted (approved by Governor October 2, 2025; Ch. 2025-245)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB42",
+      "issues": [
+        {
+          "issueKey": "campaign_finance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes the state ban on public campaign financing so state and local governments may offer public funds to candidates who meet strict criteria and expenditure limits."
+        }
+      ]
+    },
+    {
+      "bill": "AB 282",
+      "billNumber": 282,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Elections: seizure of election materials",
+      "officialTitle": "Elections: seizure of election materials.",
+      "outcome": "Enacted (approved by Governor September 19, 2026; Ch. 2026-330)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB282",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it a felony to seize ballots, election records, or certified voting technology before election results are certified by the elections official."
+        }
+      ]
+    },
+    {
+      "bill": "SB 63",
+      "billNumber": 63,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "San Francisco Bay area: local revenue measure: public transit funding",
+      "officialTitle": "San Francisco Bay area: local revenue measure: public transit funding.",
+      "outcome": "Enacted (approved by Governor October 13, 2025; Ch. 2025-740)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB63",
+      "issues": [
+        {
+          "issueKey": "transit",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a Bay Area public transit revenue district and authorizes a 0.5% transactions and use tax for 14 years to fund public transit operations in five Bay Area counties."
+        }
+      ]
+    },
+    {
+      "bill": "SB 627",
+      "billNumber": 627,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Law enforcement: masks",
+      "officialTitle": "Law enforcement: masks.",
+      "outcome": "Enacted (approved by Governor September 20, 2025; Ch. 2025-125)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB627",
+      "issues": [
+        {
+          "issueKey": "police_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it a crime for local, state, or federal law enforcement officers to wear facial coverings while performing their duties, except as specified."
+        }
+      ]
+    },
+    {
+      "bill": "SB 122",
+      "billNumber": 122,
+      "year": 2026,
+      "session": "2025-2026",
+      "title": "Taxation",
+      "officialTitle": "Taxation.",
+      "outcome": "Enacted (approved by Governor June 29, 2026; Ch. 2026-23)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB122",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Extends California sales and use tax to digital products such as prewritten software transferred electronically or accessed remotely, broadening the tax base."
+        }
+      ]
+    },
+    {
+      "bill": "AB 419",
+      "billNumber": 419,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Educational equity: immigration enforcement",
+      "officialTitle": "Educational equity: immigration enforcement.",
+      "outcome": "Enacted (approved by Governor October 12, 2025; Ch. 2025-663)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB419",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Requires local educational agencies to post information about immigration enforcement rights and policies in administrative buildings and on school websites."
+        }
+      ]
+    },
+    {
+      "bill": "AB 572",
+      "billNumber": 572,
+      "year": 2025,
+      "session": "2025-2026",
+      "title": "Criminal procedure: interrogations",
+      "officialTitle": "Criminal procedure: interrogations.",
+      "outcome": "Enacted (approved by Governor October 13, 2025; Ch. 2025-697)",
+      "sourceUrl": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB572",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires peace officers or prosecutors to identify themselves and inform immediate family members of people killed or seriously injured by police before a formal investigative interview."
+        }
+      ]
+    }
+  ]
+}
