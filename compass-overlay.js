@@ -1261,6 +1261,7 @@
       if (ui.root.getAttribute('data-mode') === 'chat') ui.root.setAttribute('data-mode', 'idle');
       ui.orb.setAttribute('aria-expanded', 'false');
     }
+    finishCompassPageNavTurn(res);
   }
 
   /* ── Sunlight Governance solution grounding (client side) ─────────────────
@@ -1778,15 +1779,21 @@
     if (voiceLoop) stopVoiceLoop();
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
+    var pnFallback = detectClientPageNavFallback(text);
     setState('thinking');
     var sgReply = buildLocalCompassReply(text);
+    var pnOffline = function () {
+      if (pnFallback) { runClientPageNavFallback(pnFallback, false); return true; }
+      return false;
+    };
     ensureController().then(function (c) {
-      if (!c) { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); return; }
+      if (!c) { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); return; }
       return c.sendTurn(text).then(function (res) {
+        if ((!res || res.fallback_to_manual || res.mode === 'manual') && pnOffline()) return;
         if (sgReply && (!res || res.fallback_to_manual || res.mode === 'manual')) res = sunlightLocalResult(sgReply);
         handleResult(res, false);
       });
-    }).catch(function () { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); });
+    }).catch(function () { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); });
   }
 
   function sunlightLocalResult(reply) {
@@ -1974,16 +1981,22 @@
     lastInputWasVoice = true;
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, true); return; }
+    var pnFallback = detectClientPageNavFallback(text);
     setState('thinking');
     setMicUi(voiceLoop ? 'busy' : 'idle');
     var sgReply = buildLocalCompassReply(text);
+    var pnOffline = function () {
+      if (pnFallback) { runClientPageNavFallback(pnFallback, true); return true; }
+      return false;
+    };
     ensureController().then(function (c) {
-      if (!c) { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); return; }
+      if (!c) { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); return; }
       return c.sendTurn(text).then(function (res) {
+        if ((!res || res.fallback_to_manual || res.mode === 'manual') && pnOffline()) return;
         if (sgReply && (!res || res.fallback_to_manual || res.mode === 'manual')) res = sunlightLocalResult(sgReply);
         handleResult(res, true);
       });
-    }).catch(function () { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); });
+    }).catch(function () { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); });
   }
 
   function startRecognitionTurn(keepBuffer) {
@@ -3263,8 +3276,314 @@
     takeCompassActionHandoff(false);
     scheduleCompassActionRetries(a);
   }
+  /* ══ Compass fix #3: "show, don't tell" page navigation ═══════════════════
+     Colt's Dec 21 mobile tests: Compass should drive the real page instead of
+     trapping the visitor in a chat panel full of text. When a turn carries
+     stage_directions.page_nav (netlify/lib/compass-page-nav.mjs) or navigates to
+     a politician profile, /find or a Sunlight page, Compass:
+       · dismisses a blocking homepage welcome modal / first-visit popup;
+       · collapses the chat panel WITHOUT stopping speech;
+       · stores the landing target in sessionStorage so the next page scrolls to
+         All Issues by Topic (#pdxsec-stancetree / the matching topic row) or
+         focuses + highlights the ZIP box (#pdx-map-search-input) on /find, and
+         keeps the chat panel collapsed on arrival;
+       · shows a compact "Open Sunlight Governance" chip for concept questions.
+     Client fallbacks cover "my reps" and Sunlight questions when the online
+     side is resting. */
+  var PAGE_NAV_KEY = 'pdx_compass_page_nav';
+  var PAGE_NAV_TTL_MS = 60000;
+  var pageNavChipPending = null;
+  var pageNavArrived = false;
+  var pageNavHighlightTimer = null;
+
+  function pageNavPath(p) {
+    var x = String(p || '/').toLowerCase().split(/[?#]/)[0].replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    return x === '/index' ? '/' : x;
+  }
+  function sanitizeCompassPageNav(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var kind = String(raw.kind || '');
+    if (['person', 'reps', 'sunlight'].indexOf(kind) === -1) return null;
+    var out = { kind: kind };
+    if (raw.scroll === 'stances' || raw.scroll === 'topic') out.scroll = raw.scroll;
+    if (typeof raw.topic === 'string' && /^[a-z0-9_]{1,80}$/.test(raw.topic)) out.topic = raw.topic;
+    if (raw.focus === 'zip') out.focus = 'zip';
+    if (raw.collapse) out.collapse = true;
+    if (raw.chip && typeof raw.chip === 'object' && typeof raw.chip.route === 'string') {
+      var href = safeCompassNavHref(raw.chip.route);
+      if (href) out.chip = { route: href, label: String(raw.chip.label || 'Open page').replace(/[<>]/g, '').slice(0, 80) };
+    }
+    return out;
+  }
+  // Existing navigation actions (entity jumps, client "take me to" intents) get
+  // the same landing hints from their route.
+  function inferCompassPageNav(route) {
+    var safe = route ? safeCompassNavHref(route) : '';
+    if (!safe) return null;
+    var d = splitCompassRoute(safe);
+    var p = pageNavPath(d.path);
+    if (/^\/p\/[a-z0-9_]+$/i.test(p)) {
+      var tm = /[?&]topic=([a-z0-9_]+)/i.exec(d.query || '');
+      if (tm) return { kind: 'person', scroll: 'topic', topic: tm[1].toLowerCase(), collapse: true };
+      if (d.hash === '#stances') return { kind: 'person', scroll: 'stances', collapse: true };
+      return { kind: 'person', collapse: true };
+    }
+    if (p === '/find') return { kind: 'reps', focus: 'zip', collapse: true };
+    if (/^\/sunlight(\b|[-\/])/i.test(p)) return { kind: 'sunlight', collapse: true };
+    return null;
+  }
+  function writeCompassPageNavHandoff(pn, href) {
+    try {
+      var st = ss();
+      if (!st || !pn) return;
+      var target = href ? pageNavPath(splitCompassRoute(href).path) : pageNavPath(root.location && root.location.pathname);
+      st.setItem(PAGE_NAV_KEY, JSON.stringify({ pn: pn, path: target, at: Date.now() }));
+      st.setItem(PAGE_NAV_KEY + '_collapsed', '1');
+    } catch (e) {}
+  }
+  function readCompassPageNavHandoff(consume) {
+    try {
+      var st = ss();
+      if (!st) return null;
+      var raw = st.getItem(PAGE_NAV_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.pn || Date.now() - Number(o.at || 0) > PAGE_NAV_TTL_MS) { st.removeItem(PAGE_NAV_KEY); return null; }
+      if (consume) st.removeItem(PAGE_NAV_KEY);
+      return o;
+    } catch (e) { return null; }
+  }
+  function compassPageNavWantsCollapsed() {
+    try { return !!(ss() && ss().getItem(PAGE_NAV_KEY + '_collapsed') === '1'); } catch (e) { return false; }
+  }
+
+  // Close the homepage welcome modal / first-visit popup that can block the page.
+  function dismissBlockingWelcomeForPageNav() {
+    try {
+      var coach = doc.getElementById('pdx-first-visit-coach');
+      if (coach && isShown(coach)) {
+        var skip = coach.querySelector('[data-pdxfc-act="skip"]');
+        if (skip) { try { skip.click(); } catch (e) {} }
+        if (isShown(coach)) { coach.hidden = true; try { coach.style.display = 'none'; } catch (e) {} }
+        try { doc.dispatchEvent(new CustomEvent('pdx:coach-dismissed')); } catch (e) {}
+      }
+    } catch (e) {}
+    try {
+      var ov = doc.getElementById('pdx-welcome-overlay');
+      if (ov && isShown(ov)) {
+        if (typeof root.pdxCloseWelcome === 'function') { try { root.pdxCloseWelcome(); } catch (e) {} }
+        if (isShown(ov)) { ov.style.display = 'none'; ov.hidden = true; }
+      }
+    } catch (e) {}
+  }
+
+  // Collapse the chat panel to the orb. Unlike sitBack(), never stops speech,
+  // the mic loop or clips, so a spoken confirmation finishes.
+  function collapseCompassPanelForPageNav() {
+    if (!ui) return;
+    try {
+      if (ui.welcome) ui.welcome.hidden = true;
+      if (ui.chat) ui.chat.hidden = true;
+      ui.root.setAttribute('data-mode', 'idle');
+      if (ui.orb) ui.orb.setAttribute('aria-expanded', 'false');
+      markChatSessionOpen(false);
+      if (typeof syncDrawerToViewport === 'function') syncDrawerToViewport();
+      if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    } catch (e) {}
+  }
+
+  function highlightPageNavTarget(el) {
+    try {
+      var prevShadow = el.style.boxShadow, prevTrans = el.style.transition;
+      el.style.transition = 'box-shadow .3s ease';
+      el.style.boxShadow = '0 0 0 4px rgba(245,200,66,.85)';
+      el.setAttribute('data-pdx-compass-page-nav-highlight', '1');
+      if (pageNavHighlightTimer) clearTimeout(pageNavHighlightTimer);
+      pageNavHighlightTimer = setTimeout(function () {
+        try { el.style.boxShadow = prevShadow; el.removeAttribute('data-pdx-compass-page-nav-highlight'); setTimeout(function () { el.style.transition = prevTrans; }, 350); } catch (e) {}
+      }, 3200);
+    } catch (e) {}
+  }
+  function pageNavScrollTo(el) {
+    programmaticScrollUntil = Date.now() + 1200;
+    try { el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+  function firstVisibleById(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      var el = doc.getElementById(ids[i]);
+      if (el) return el;
+    }
+    return null;
+  }
+  // Land on the stored target, retrying while the page's sections mount.
+  function landCompassPageNav(pn) {
+    var tries = 0;
+    (function attempt() {
+      var done = false;
+      try {
+        if (pn.kind === 'reps' || pn.focus === 'zip') {
+          var inp = doc.getElementById('pdx-map-search-input');
+          if (inp) {
+            try { inp.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+            try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (e2) {} }
+            highlightPageNavTarget(inp.closest && inp.closest('.pdx-map-search, form, label') && inp.closest('.pdx-map-search') ? inp.closest('.pdx-map-search') : inp);
+            done = true;
+          }
+        } else if (pn.kind === 'person' && (pn.scroll === 'stances' || pn.scroll === 'topic')) {
+          if (pn.scroll === 'topic' && pn.topic) {
+            var row = null;
+            try {
+              var rows = doc.querySelectorAll('[data-pdxtree-issue="' + pn.topic + '"]');
+              for (var i = 0; i < rows.length && !row; i++) if (!rows[i].closest('[data-pdxtree-flat]')) row = rows[i];
+              if (!row && rows.length) row = rows[0];
+            } catch (e) {}
+            if (typeof root._pdxJumpToTopicFromUrl === 'function' && tries === 0) { try { root._pdxJumpToTopicFromUrl(); } catch (e) {} }
+            if (row && row.getBoundingClientRect().height > 0) { done = true; }
+            else if (tries >= 20) {
+              var sec0 = firstVisibleById(['pdxsec-stancetree', 'pdxsec-stances', 'pdxsec-stated']);
+              if (sec0) { pageNavScrollTo(sec0); done = true; }
+            }
+          } else {
+            var sec = firstVisibleById(['pdxsec-stancetree', 'pdxsec-stances', 'pdxsec-stated']);
+            if (sec) { pageNavScrollTo(sec); done = true; }
+          }
+        } else {
+          done = true;
+        }
+      } catch (e) { done = true; }
+      if (!done && tries++ < 40) setTimeout(attempt, 250);
+    })();
+  }
+
+  function renderCompassPageNavChip(chip) {
+    if (!ui || !ui.log || !chip || !chip.route) return;
+    var href = safeCompassNavHref(chip.route);
+    if (!href) return;
+    var row = doc.createElement('div');
+    row.className = 'pdx-co-nav-cue pdx-co-page-nav-chip';
+    var a = doc.createElement('a');
+    a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm';
+    a.href = href;
+    a.textContent = (chip.label || 'Open page') + ' \u2192';
+    a.addEventListener('click', function (ev) {
+      try { if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button)) return; } catch (e) {}
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var pn = inferCompassPageNav(href) || { kind: 'sunlight', collapse: true };
+      dismissBlockingWelcomeForPageNav();
+      collapseCompassPanelForPageNav();
+      writeCompassPageNavHandoff(pn, href);
+      if (compassNavIsCurrent(href)) { resumeCompassPageNav(); return; }
+      scheduleCompassPageNavigation(href, { spoken: !!lastInputWasVoice });
+    });
+    row.appendChild(a);
+    ui.log.appendChild(row);
+    scrollLogToBottom();
+  }
+
+  // Called from executeStageDirections for every turn's stage directions.
+  function applyCompassPageNavDirections(dirs) {
+    try {
+      var pn = sanitizeCompassPageNav(dirs.page_nav);
+      if (!pn) {
+        var nav = dirs.navigate || dirs.open_tab;
+        var route = nav ? (typeof nav === 'string' ? nav : (nav.route || nav.tab || '')) : '';
+        if (route && String(route).charAt(0) === '/') pn = inferCompassPageNav(route);
+      }
+      if (!pn) return;
+      if (pn.chip) { pageNavChipPending = pn.chip; return; }
+      var nav2 = dirs.navigate || dirs.open_tab;
+      var route2 = nav2 ? (typeof nav2 === 'string' ? nav2 : (nav2.route || nav2.tab || '')) : '';
+      var href = route2 ? safeCompassNavHref(route2) : '';
+      dismissBlockingWelcomeForPageNav();
+      if (pn.collapse !== false) collapseCompassPanelForPageNav();
+      writeCompassPageNavHandoff(pn, href);
+      // Already on the target page: land now instead of waiting for a load.
+      if (!href || compassNavIsCurrent(href) || pageNavPath(splitCompassRoute(href).path) === pageNavPath(root.location && root.location.pathname)) {
+        setTimeout(resumeCompassPageNav, 300);
+      }
+    } catch (e) {}
+  }
+
+  // After handleResult appended the reply: place any pending chip under it and
+  // keep the panel collapsed for navigation turns (handleResult may re-render).
+  function finishCompassPageNavTurn(res) {
+    try {
+      var sd = res && res.stage_directions;
+      if (pageNavChipPending) {
+        var chip = pageNavChipPending;
+        pageNavChipPending = null;
+        renderCompassPageNavChip(chip);
+      }
+      var pn = sd ? (sanitizeCompassPageNav(sd.page_nav) || null) : null;
+      if (pn && pn.collapse && ui && ui.chat && !ui.chat.hidden) collapseCompassPanelForPageNav();
+    } catch (e) {}
+  }
+
+  // Arrival on the target page (or same-page landing).
+  function resumeCompassPageNav() {
+    var o = readCompassPageNavHandoff(false);
+    if (!o) return;
+    if (pageNavPath(o.path) !== pageNavPath(root.location && root.location.pathname)) return; // belongs to another page
+    readCompassPageNavHandoff(true);
+    pageNavArrived = true;
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+    landCompassPageNav(o.pn || {});
+    // Late welcome popups / chat restores: keep the page clear for a few seconds.
+    [600, 1500, 3000].forEach(function (ms) {
+      setTimeout(function () {
+        dismissBlockingWelcomeForPageNav();
+        if (ui && ui.chat && !ui.chat.hidden && compassPageNavWantsCollapsed()) collapseCompassPanelForPageNav();
+      }, ms);
+    });
+    setTimeout(function () { pageNavArrived = false; try { ss() && ss().removeItem(PAGE_NAV_KEY + '_collapsed'); } catch (e) {} }, 8000);
+  }
+
+  /* Client fallbacks (offline / resting AI) for "my reps" and Sunlight. */
+  function pageNavNorm(text) {
+    return String(text || '').replace(/[\u2019\u2018`]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+  var PAGE_NAV_MY_REPS_RE = /\b(my|our) (reps?|representatives?|senators?|congress(man|woman|member|people)|house member|legislators?|lawmakers?|elected officials?|delegation)\b|\bwho (represents|is representing) (me|us)\b|\bwho are (my|our)\b|\bwho('s| is| are) (my|our)\b|\bmy (ballot|districts?)\b|\b(ballot (and|&) location)\b/;
+  function detectClientPageNavFallback(text) {
+    var t = pageNavNorm(text);
+    if (!t || t.length > 300) return null;
+    if (/\b\d{5}\b/.test(t) || /\b(compare|comparison|side by side)\b/.test(t)) return null;
+    if (/\bwhere (can|do|could|would|should) (i|we) (find|see|look)\b|\bshow me where\b/.test(t)) return null;
+    if (/\bhow (do|does|can) (i|we)\b.*\bset (my|our) stances?\b/.test(t)) return null;
+    if (PAGE_NAV_MY_REPS_RE.test(t)) {
+      return { reply: "Opening Ballot & Location. Enter your ZIP or address in the lookup box and I'll show you your reps and their votes.",
+        stage_directions: { navigate: { route: '/find', label: 'Ballot & Location' }, page_nav: { kind: 'reps', focus: 'zip', collapse: true } } };
+    }
+    if (/\bsunlight\b/.test(t)) {
+      if (/\b(fix|fixes|solve|solutions?|how does it help|help fix)\b/.test(t) && !/\b(take me|go to|bring me|open|navigate|head to|jump to|send me|show me|pull up|visit)\b/.test(t)) return null;
+      var route = '/sunlight', label = 'Sunlight Governance';
+      if (/\b(pharma\w*|drug (prices?|pricing)|prescription)\b/.test(t)) { route = '/sunlight-pharma'; label = 'Sunlight Pharma & Drug Pricing'; }
+      else if (/\b(health ?care|hospitals?)\b/.test(t)) { route = '/sunlight-healthcare'; label = 'Sunlight Healthcare'; }
+      else if (/\b(banking|banks?)\b/.test(t)) { route = '/sunlight-banking'; label = 'Sunlight Banking'; }
+      else if (/\bconcrete\b/.test(t)) { route = '/sunlight-concrete'; label = 'Sunlight Concrete'; }
+      else if (/\b(rocky mountain power|rate case)\b/.test(t)) { route = '/sunlight/rocky-mountain-power'; label = 'Rocky Mountain Power Rate Case'; }
+      if (/\b(take me|go to|bring me|open|navigate|head to|jump to|send me|show me|pull up|visit)\b/.test(t) && !/\bhow (do|does|can)\b/.test(t)) {
+        return { reply: 'Opening ' + label + '.', stage_directions: { navigate: { route: route, label: label }, page_nav: { kind: 'sunlight', collapse: true } } };
+      }
+      var reply = route === '/sunlight'
+        ? "Sunlight Governance is PolitiDex's open ledger for systems people can't opt out of, putting costs, profits, contracts and decisions in one public place. Tap below to see it on the page."
+        : label + " is one of PolitiDex's open Sunlight Governance ledgers. Tap below to see it on the page.";
+      return { reply: reply, stage_directions: { page_nav: { kind: 'sunlight', chip: { route: route, label: 'Open ' + label } } }, sunlight_solution: true };
+    }
+    return null;
+  }
+  function runClientPageNavFallback(fb, spoken) {
+    var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
+    appendMessage('compass', fb.reply);
+    if (keepCompact) setGlimpse('Compass: ' + fb.reply, 'reply');
+    executeStageDirections(fb.stage_directions);
+    finishCompassPageNavTurn(fb);
+    if (spoken) speak(fb.reply, afterSpokenReply); else setState('idle');
+  }
+
   function executeStageDirections(dirs) {
     if (!dirs || typeof dirs !== 'object') return false;
+    applyCompassPageNavDirections(dirs);
     var s = readSettings();
     var isDocked = s.roamingMode === 'dock';
     var acted = false;
@@ -4621,6 +4940,7 @@
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     setTimeout(resumeAcrossPages, 400);
     setTimeout(resumeCompassInpageAction, 450);
+    setTimeout(resumeCompassPageNav, 350);
     watchWelcomeExtras();
     return ui.root;
   }
@@ -4897,7 +5217,8 @@
     }
     if (g && !onFind) showGuidePrompt('Compass is still with you — ask anything, or tap Stop Compass to end.');
     // Conversation left open on the previous page → reopen it with full history.
-    if (!g && chatSessionOpen() && hasSavedChat() && ui.root.getAttribute('data-mode') !== 'chat' && !welcomeOpen()) {
+    if (!g && chatSessionOpen() && hasSavedChat() && ui.root.getAttribute('data-mode') !== 'chat' && !welcomeOpen() &&
+        !(pageNavArrived || compassPageNavWantsCollapsed() || readCompassPageNavHandoff(false))) {
       showChat({ focus: false });
     }
     syncStopButton();
@@ -6450,6 +6771,9 @@
     runCompassInpageAction: runCompassInpageAction,
     executeCompassInpageAction: executeCompassInpageAction,
     resumeCompassInpageAction: resumeCompassInpageAction,
+    resumeCompassPageNav: resumeCompassPageNav,
+    detectClientPageNavFallback: detectClientPageNavFallback,
+    inferCompassPageNav: inferCompassPageNav,
     COMPASS_INPAGE_ACTIONS: COMPASS_INPAGE_ACTIONS,
     COMPASS_ACTION_HANDOFF_KEY: COMPASS_ACTION_HANDOFF_KEY
   };

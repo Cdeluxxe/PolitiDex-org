@@ -101,7 +101,12 @@ let modelCalls = 0;
 const deps = { issueKeys: ["healthcare"], callThinkingModel: async () => { modelCalls++; return JSON.stringify({ reply: "model" }); }, env: {} };
 for (const [q] of queries) {
   const res = await handleAgentRequest({ message: q }, deps);
-  check("server answers without model call: " + q, res && res.sunlight_solution === true && linksIn(res.reply).includes("/sunlight") && res.proposed_stance === null && res.saved === false);
+  // Compass fix #3: "What is Sunlight Governance?" now gets the concise answer
+  // plus a compact "Open Sunlight Governance" chip (stage_directions.page_nav.chip)
+  // instead of the long markdown-linked answer.
+  const chip = res && res.stage_directions && res.stage_directions.page_nav && res.stage_directions.page_nav.chip;
+  const conciseChip = q === "What is Sunlight Governance?" && !!chip && chip.route === "/sunlight" && chip.label === "Open Sunlight Governance" && /Sunlight Governance/.test(res.reply);
+  check("server answers without model call: " + q, res && res.sunlight_solution === true && (linksIn(res.reply).includes("/sunlight") || conciseChip) && res.proposed_stance === null && res.saved === false);
 }
 check("no model calls for solution questions", modelCalls === 0, String(modelCalls));
 const capped = await handleAgentRequest({ message: "How do we fix drug prices?", budget: { spentUsd: 99, turnsUsed: 999 } }, deps);
