@@ -15943,18 +15943,18 @@
   to = "/district-me-hd-132.html"
   status = 200
 
-# Maine House District 1 — daigle_me
+# Maine Senate District 1 — daigle_me
 [[redirects]]
-  from = "/district/me-hd-1"
-  to = "/district-me-hd-1.html"
+  from = "/district/me-sd-1"
+  to = "/district-me-sd-1.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-1/"
-  to = "/district-me-hd-1.html"
+  from = "/district/me-sd-1/"
+  to = "/district-me-sd-1.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-1.html"
-  to = "/district-me-hd-1.html"
+  from = "/district/me-sd-1.html"
+  to = "/district-me-sd-1.html"
   status = 200
 
 # Maine House District 2 — albert_me
@@ -15971,20 +15971,6 @@
   to = "/district-me-hd-2.html"
   status = 200
 
-# Maine House District 3 — babin_me
-[[redirects]]
-  from = "/district/me-hd-3"
-  to = "/district-me-hd-3.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-3/"
-  to = "/district-me-hd-3.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-3.html"
-  to = "/district-me-hd-3.html"
-  status = 200
-
 # Maine House District 4 — guerrette_me
 [[redirects]]
   from = "/district/me-hd-4"
@@ -15999,20 +15985,6 @@
   to = "/district-me-hd-4.html"
   status = 200
 
-# Maine House District 5 — underwood_me
-[[redirects]]
-  from = "/district/me-hd-5"
-  to = "/district-me-hd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-5/"
-  to = "/district-me-hd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-5.html"
-  to = "/district-me-hd-5.html"
-  status = 200
-
 # Maine House District 6 — ardell_me
 [[redirects]]
   from = "/district/me-hd-6"
@@ -16025,20 +15997,6 @@
 [[redirects]]
   from = "/district/me-hd-6.html"
   to = "/district-me-hd-6.html"
-  status = 200
-
-# Maine House District 7 — swallow_me
-[[redirects]]
-  from = "/district/me-hd-7"
-  to = "/district-me-hd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-7/"
-  to = "/district-me-hd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-7.html"
-  to = "/district-me-hd-7.html"
   status = 200
 
 # Maine House District 8 — quint_me
@@ -16097,18 +16055,18 @@
   to = "/district-me-hd-11.html"
   status = 200
 
-# Maine House District 12 — faulkingham_me
+# Maine Senate District 6 — faulkingham_me
 [[redirects]]
-  from = "/district/me-hd-12"
-  to = "/district-me-hd-12.html"
+  from = "/district/me-sd-6"
+  to = "/district-me-sd-6.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-12/"
-  to = "/district-me-hd-12.html"
+  from = "/district/me-sd-6/"
+  to = "/district-me-sd-6.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-12.html"
-  to = "/district-me-hd-12.html"
+  from = "/district/me-sd-6.html"
+  to = "/district-me-sd-6.html"
   status = 200
 
 # Maine House District 13 — white_me
@@ -16251,18 +16209,18 @@
   to = "/district-me-hd-22.html"
   status = 200
 
-# Maine House District 23 — roeder_me
+# Maine Senate District 9 — roeder_me
 [[redirects]]
-  from = "/district/me-hd-23"
-  to = "/district-me-hd-23.html"
+  from = "/district/me-sd-9"
+  to = "/district-me-sd-9.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-23/"
-  to = "/district-me-hd-23.html"
+  from = "/district/me-sd-9/"
+  to = "/district-me-sd-9.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-23.html"
-  to = "/district-me-hd-23.html"
+  from = "/district/me-sd-9.html"
+  to = "/district-me-sd-9.html"
   status = 200
 
 # Maine House District 24 — faircloth_me
@@ -16307,20 +16265,6 @@
   to = "/district-me-hd-26.html"
   status = 200
 
-# Maine House District 27 — drinkwater_me
-[[redirects]]
-  from = "/district/me-hd-27"
-  to = "/district-me-hd-27.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-27/"
-  to = "/district-me-hd-27.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-27.html"
-  to = "/district-me-hd-27.html"
-  status = 200
-
 # Maine House District 28 — gifford_me
 [[redirects]]
   from = "/district/me-hd-28"
@@ -16363,32 +16307,18 @@
   to = "/district-me-hd-30.html"
   status = 200
 
-# Maine House District 31 — perkins_me
+# Maine Senate District 4 — perkins_me
 [[redirects]]
-  from = "/district/me-hd-31"
-  to = "/district-me-hd-31.html"
+  from = "/district/me-sd-4"
+  to = "/district-me-sd-4.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-31/"
-  to = "/district-me-hd-31.html"
+  from = "/district/me-sd-4/"
+  to = "/district-me-sd-4.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-31.html"
-  to = "/district-me-hd-31.html"
-  status = 200
-
-# Maine House District 32 — foster_me
-[[redirects]]
-  from = "/district/me-hd-32"
-  to = "/district-me-hd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-32/"
-  to = "/district-me-hd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-32.html"
-  to = "/district-me-hd-32.html"
+  from = "/district/me-sd-4.html"
+  to = "/district-me-sd-4.html"
   status = 200
 
 # Maine House District 33 — fredette_me
@@ -16403,20 +16333,6 @@
 [[redirects]]
   from = "/district/me-hd-33.html"
   to = "/district-me-hd-33.html"
-  status = 200
-
-# Maine House District 34 — griffin_me
-[[redirects]]
-  from = "/district/me-hd-34"
-  to = "/district-me-hd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-34/"
-  to = "/district-me-hd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-34.html"
-  to = "/district-me-hd-34.html"
   status = 200
 
 # Maine House District 35 — thorne_me
@@ -16475,20 +16391,6 @@
   to = "/district-me-hd-38.html"
   status = 200
 
-# Maine House District 39 — dodge_me
-[[redirects]]
-  from = "/district/me-hd-39"
-  to = "/district-me-hd-39.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-39/"
-  to = "/district-me-hd-39.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-39.html"
-  to = "/district-me-hd-39.html"
-  status = 200
-
 # Maine House District 40 — ray_me
 [[redirects]]
   from = "/district/me-hd-40"
@@ -16501,20 +16403,6 @@
 [[redirects]]
   from = "/district/me-hd-40.html"
   to = "/district-me-hd-40.html"
-  status = 200
-
-# Maine House District 41 — doudera_me
-[[redirects]]
-  from = "/district/me-hd-41"
-  to = "/district-me-hd-41.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-41/"
-  to = "/district-me-hd-41.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-41.html"
-  to = "/district-me-hd-41.html"
   status = 200
 
 # Maine House District 42 — geiger_me
@@ -16531,60 +16419,18 @@
   to = "/district-me-hd-42.html"
   status = 200
 
-# Maine House District 43 — matlack_me
+# Maine Senate District 12 — matlack_me
 [[redirects]]
-  from = "/district/me-hd-43"
-  to = "/district-me-hd-43.html"
+  from = "/district/me-sd-12"
+  to = "/district-me-sd-12.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-43/"
-  to = "/district-me-hd-43.html"
+  from = "/district/me-sd-12/"
+  to = "/district-me-sd-12.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-43.html"
-  to = "/district-me-hd-43.html"
-  status = 200
-
-# Maine House District 44 — pluecker_me
-[[redirects]]
-  from = "/district/me-hd-44"
-  to = "/district-me-hd-44.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-44/"
-  to = "/district-me-hd-44.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-44.html"
-  to = "/district-me-hd-44.html"
-  status = 200
-
-# Maine House District 45 — simmons_me
-[[redirects]]
-  from = "/district/me-hd-45"
-  to = "/district-me-hd-45.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-45/"
-  to = "/district-me-hd-45.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-45.html"
-  to = "/district-me-hd-45.html"
-  status = 200
-
-# Maine House District 46 — crafts_me
-[[redirects]]
-  from = "/district/me-hd-46"
-  to = "/district-me-hd-46.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-46/"
-  to = "/district-me-hd-46.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-46.html"
-  to = "/district-me-hd-46.html"
+  from = "/district/me-sd-12.html"
+  to = "/district-me-sd-12.html"
   status = 200
 
 # Maine House District 47 — farrin_me
@@ -16599,34 +16445,6 @@
 [[redirects]]
   from = "/district/me-hd-47.html"
   to = "/district-me-hd-47.html"
-  status = 200
-
-# Maine House District 48 — stover_me
-[[redirects]]
-  from = "/district/me-hd-48"
-  to = "/district-me-hd-48.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-48/"
-  to = "/district-me-hd-48.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-48.html"
-  to = "/district-me-hd-48.html"
-  status = 200
-
-# Maine House District 49 — hepler_me
-[[redirects]]
-  from = "/district/me-hd-49"
-  to = "/district-me-hd-49.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-49/"
-  to = "/district-me-hd-49.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-49.html"
-  to = "/district-me-hd-49.html"
   status = 200
 
 # Maine House District 50 — sinclair_me
@@ -16699,20 +16517,6 @@
   to = "/district-me-hd-54.html"
   status = 200
 
-# Maine House District 55 — shagoury_me
-[[redirects]]
-  from = "/district/me-hd-55"
-  to = "/district-me-hd-55.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-55/"
-  to = "/district-me-hd-55.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-55.html"
-  to = "/district-me-hd-55.html"
-  status = 200
-
 # Maine House District 56 — greenwood_me
 [[redirects]]
   from = "/district/me-hd-56"
@@ -16753,20 +16557,6 @@
 [[redirects]]
   from = "/district/me-hd-58.html"
   to = "/district-me-hd-58.html"
-  status = 200
-
-# Maine House District 59 — rollins_me
-[[redirects]]
-  from = "/district/me-hd-59"
-  to = "/district-me-hd-59.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-59/"
-  to = "/district-me-hd-59.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-59.html"
-  to = "/district-me-hd-59.html"
   status = 200
 
 # Maine House District 60 — bridgeo_me
@@ -16853,34 +16643,6 @@
   to = "/district-me-hd-65.html"
   status = 200
 
-# Maine House District 66 — nutting_me
-[[redirects]]
-  from = "/district/me-hd-66"
-  to = "/district-me-hd-66.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-66/"
-  to = "/district-me-hd-66.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-66.html"
-  to = "/district-me-hd-66.html"
-  status = 200
-
-# Maine House District 67 — rudnicki_me
-[[redirects]]
-  from = "/district/me-hd-67"
-  to = "/district-me-hd-67.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-67/"
-  to = "/district-me-hd-67.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-67.html"
-  to = "/district-me-hd-67.html"
-  status = 200
-
 # Maine House District 68 — collamore_me
 [[redirects]]
   from = "/district/me-hd-68"
@@ -16937,18 +16699,18 @@
   to = "/district-me-hd-71.html"
   status = 200
 
-# Maine House District 72 — caruso_me
+# Maine Senate District 5 — caruso_me
 [[redirects]]
-  from = "/district/me-hd-72"
-  to = "/district-me-hd-72.html"
+  from = "/district/me-sd-5"
+  to = "/district-me-sd-5.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-72/"
-  to = "/district-me-hd-72.html"
+  from = "/district/me-sd-5/"
+  to = "/district-me-sd-5.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-72.html"
-  to = "/district-me-hd-72.html"
+  from = "/district/me-sd-5.html"
+  to = "/district-me-sd-5.html"
   status = 200
 
 # Maine House District 73 — soboleski_me
@@ -16963,34 +16725,6 @@
 [[redirects]]
   from = "/district/me-hd-73.html"
   to = "/district-me-hd-73.html"
-  status = 200
-
-# Maine House District 74 — hall_me
-[[redirects]]
-  from = "/district/me-hd-74"
-  to = "/district-me-hd-74.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-74/"
-  to = "/district-me-hd-74.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-74.html"
-  to = "/district-me-hd-74.html"
-  status = 200
-
-# Maine House District 75 — bunker_me
-[[redirects]]
-  from = "/district/me-hd-75"
-  to = "/district-me-hd-75.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-75/"
-  to = "/district-me-hd-75.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-75.html"
-  to = "/district-me-hd-75.html"
   status = 200
 
 # Maine House District 76 — lyman_me
@@ -17049,62 +16783,6 @@
   to = "/district-me-hd-79.html"
   status = 200
 
-# Maine House District 80 — jackson_me
-[[redirects]]
-  from = "/district/me-hd-80"
-  to = "/district-me-hd-80.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-80/"
-  to = "/district-me-hd-80.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-80.html"
-  to = "/district-me-hd-80.html"
-  status = 200
-
-# Maine House District 81 — wood_me
-[[redirects]]
-  from = "/district/me-hd-81"
-  to = "/district-me-hd-81.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-81/"
-  to = "/district-me-hd-81.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-81.html"
-  to = "/district-me-hd-81.html"
-  status = 200
-
-# Maine House District 82 — wadsworth_me
-[[redirects]]
-  from = "/district/me-hd-82"
-  to = "/district-me-hd-82.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-82/"
-  to = "/district-me-hd-82.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-82.html"
-  to = "/district-me-hd-82.html"
-  status = 200
-
-# Maine House District 83 — cimino_me
-[[redirects]]
-  from = "/district/me-hd-83"
-  to = "/district-me-hd-83.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-83/"
-  to = "/district-me-hd-83.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-83.html"
-  to = "/district-me-hd-83.html"
-  status = 200
-
 # Maine House District 84 — walker_me
 [[redirects]]
   from = "/district/me-hd-84"
@@ -17119,32 +16797,18 @@
   to = "/district-me-hd-84.html"
   status = 200
 
-# Maine House District 85 — pomerleau_me
+# Maine Senate District 22 — pomerleau_me
 [[redirects]]
-  from = "/district/me-hd-85"
-  to = "/district-me-hd-85.html"
+  from = "/district/me-sd-22"
+  to = "/district-me-sd-22.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-85/"
-  to = "/district-me-hd-85.html"
+  from = "/district/me-sd-22/"
+  to = "/district-me-sd-22.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-85.html"
-  to = "/district-me-hd-85.html"
-  status = 200
-
-# Maine House District 86 — olsen_me
-[[redirects]]
-  from = "/district/me-hd-86"
-  to = "/district-me-hd-86.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-86/"
-  to = "/district-me-hd-86.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-86.html"
-  to = "/district-me-hd-86.html"
+  from = "/district/me-sd-22.html"
+  to = "/district-me-sd-22.html"
   status = 200
 
 # Maine House District 87 — boyer_me
@@ -17161,20 +16825,6 @@
   to = "/district-me-hd-87.html"
   status = 200
 
-# Maine House District 88 — chapman_me
-[[redirects]]
-  from = "/district/me-hd-88"
-  to = "/district-me-hd-88.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-88/"
-  to = "/district-me-hd-88.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-88.html"
-  to = "/district-me-hd-88.html"
-  status = 200
-
 # Maine House District 89 — lee_me
 [[redirects]]
   from = "/district/me-hd-89"
@@ -17187,34 +16837,6 @@
 [[redirects]]
   from = "/district/me-hd-89.html"
   to = "/district-me-hd-89.html"
-  status = 200
-
-# Maine House District 90 — libby_me
-[[redirects]]
-  from = "/district/me-hd-90"
-  to = "/district-me-hd-90.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-90/"
-  to = "/district-me-hd-90.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-90.html"
-  to = "/district-me-hd-90.html"
-  status = 200
-
-# Maine House District 91 — morris_me
-[[redirects]]
-  from = "/district/me-hd-91"
-  to = "/district-me-hd-91.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-91/"
-  to = "/district-me-hd-91.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-91.html"
-  to = "/district-me-hd-91.html"
   status = 200
 
 # Maine House District 92 — steve_wood_me
@@ -17259,46 +16881,18 @@
   to = "/district-me-hd-94.html"
   status = 200
 
-# Maine House District 95 — abdi_me
+# Maine Senate District 17 — mason_me
 [[redirects]]
-  from = "/district/me-hd-95"
-  to = "/district-me-hd-95.html"
+  from = "/district/me-sd-17"
+  to = "/district-me-sd-17.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-95/"
-  to = "/district-me-hd-95.html"
+  from = "/district/me-sd-17/"
+  to = "/district-me-sd-17.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-95.html"
-  to = "/district-me-hd-95.html"
-  status = 200
-
-# Maine House District 96 — lajoie_me
-[[redirects]]
-  from = "/district/me-hd-96"
-  to = "/district-me-hd-96.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-96/"
-  to = "/district-me-hd-96.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-96.html"
-  to = "/district-me-hd-96.html"
-  status = 200
-
-# Maine House District 97 — mason_me
-[[redirects]]
-  from = "/district/me-hd-97"
-  to = "/district-me-hd-97.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-97/"
-  to = "/district-me-hd-97.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-97.html"
-  to = "/district-me-hd-97.html"
+  from = "/district/me-sd-17.html"
+  to = "/district-me-sd-17.html"
   status = 200
 
 # Maine House District 98 — webb_me
@@ -17357,48 +16951,6 @@
   to = "/district-me-hd-101.html"
   status = 200
 
-# Maine House District 102 — sachs_me
-[[redirects]]
-  from = "/district/me-hd-102"
-  to = "/district-me-hd-102.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-102/"
-  to = "/district-me-hd-102.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-102.html"
-  to = "/district-me-hd-102.html"
-  status = 200
-
-# Maine House District 103 — bell_me
-[[redirects]]
-  from = "/district/me-hd-103"
-  to = "/district-me-hd-103.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-103/"
-  to = "/district-me-hd-103.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-103.html"
-  to = "/district-me-hd-103.html"
-  status = 200
-
-# Maine House District 104 — arata_me
-[[redirects]]
-  from = "/district/me-hd-104"
-  to = "/district-me-hd-104.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-104/"
-  to = "/district-me-hd-104.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-104.html"
-  to = "/district-me-hd-104.html"
-  status = 200
-
 # Maine House District 105 — graham_me
 [[redirects]]
   from = "/district/me-hd-105"
@@ -17413,34 +16965,6 @@
   to = "/district-me-hd-105.html"
   status = 200
 
-# Maine House District 106 — bagshaw_me
-[[redirects]]
-  from = "/district/me-hd-106"
-  to = "/district-me-hd-106.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-106/"
-  to = "/district-me-hd-106.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-106.html"
-  to = "/district-me-hd-106.html"
-  status = 200
-
-# Maine House District 107 — cooper_me
-[[redirects]]
-  from = "/district/me-hd-107"
-  to = "/district-me-hd-107.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-107/"
-  to = "/district-me-hd-107.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-107.html"
-  to = "/district-me-hd-107.html"
-  status = 200
-
 # Maine House District 108 — terry_me
 [[redirects]]
   from = "/district/me-hd-108"
@@ -17453,20 +16977,6 @@
 [[redirects]]
   from = "/district/me-hd-108.html"
   to = "/district-me-hd-108.html"
-  status = 200
-
-# Maine House District 109 — sato_me
-[[redirects]]
-  from = "/district/me-hd-109"
-  to = "/district-me-hd-109.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-109/"
-  to = "/district-me-hd-109.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-109.html"
-  to = "/district-me-hd-109.html"
   status = 200
 
 # Maine House District 110 — mitchell_me
@@ -17497,20 +17007,6 @@
   to = "/district-me-hd-111.html"
   status = 200
 
-# Maine House District 112 — crockett_me
-[[redirects]]
-  from = "/district/me-hd-112"
-  to = "/district-me-hd-112.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-112/"
-  to = "/district-me-hd-112.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-112.html"
-  to = "/district-me-hd-112.html"
-  status = 200
-
 # Maine House District 113 — lookner_me
 [[redirects]]
   from = "/district/me-hd-113"
@@ -17523,34 +17019,6 @@
 [[redirects]]
   from = "/district/me-hd-113.html"
   to = "/district-me-hd-113.html"
-  status = 200
-
-# Maine House District 114 — pugh_me
-[[redirects]]
-  from = "/district/me-hd-114"
-  to = "/district-me-hd-114.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-114/"
-  to = "/district-me-hd-114.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-114.html"
-  to = "/district-me-hd-114.html"
-  status = 200
-
-# Maine House District 115 — brennan_me
-[[redirects]]
-  from = "/district/me-hd-115"
-  to = "/district-me-hd-115.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-115/"
-  to = "/district-me-hd-115.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-115.html"
-  to = "/district-me-hd-115.html"
   status = 200
 
 # Maine House District 116 — zager_me
@@ -17595,48 +17063,6 @@
   to = "/district-me-hd-118.html"
   status = 200
 
-# Maine House District 119 — skold_me
-[[redirects]]
-  from = "/district/me-hd-119"
-  to = "/district-me-hd-119.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-119/"
-  to = "/district-me-hd-119.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-119.html"
-  to = "/district-me-hd-119.html"
-  status = 200
-
-# Maine House District 120 — dhalac_me
-[[redirects]]
-  from = "/district/me-hd-120"
-  to = "/district-me-hd-120.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-120/"
-  to = "/district-me-hd-120.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-120.html"
-  to = "/district-me-hd-120.html"
-  status = 200
-
-# Maine House District 121 — kessler_me
-[[redirects]]
-  from = "/district/me-hd-121"
-  to = "/district-me-hd-121.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-121/"
-  to = "/district-me-hd-121.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-121.html"
-  to = "/district-me-hd-121.html"
-  status = 200
-
 # Maine House District 122 — beck_me
 [[redirects]]
   from = "/district/me-hd-122"
@@ -17665,18 +17091,18 @@
   to = "/district-me-hd-123.html"
   status = 200
 
-# Maine House District 124 — warren_me
+# Maine Senate District 30 — warren_me
 [[redirects]]
-  from = "/district/me-hd-124"
-  to = "/district-me-hd-124.html"
+  from = "/district/me-sd-30"
+  to = "/district-me-sd-30.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-124/"
-  to = "/district-me-hd-124.html"
+  from = "/district/me-sd-30/"
+  to = "/district-me-sd-30.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-124.html"
-  to = "/district-me-hd-124.html"
+  from = "/district/me-sd-30.html"
+  to = "/district-me-sd-30.html"
   status = 200
 
 # Maine House District 125 — murphy_me
@@ -17763,20 +17189,6 @@
   to = "/district-me-hd-130.html"
   status = 200
 
-# Maine House District 131 — gramlich_me
-[[redirects]]
-  from = "/district/me-hd-131"
-  to = "/district-me-hd-131.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-131/"
-  to = "/district-me-hd-131.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-131.html"
-  to = "/district-me-hd-131.html"
-  status = 200
-
 # Maine House District 133 — malon_me
 [[redirects]]
   from = "/district/me-hd-133"
@@ -17805,18 +17217,18 @@
   to = "/district-me-hd-134.html"
   status = 200
 
-# Maine House District 135 — sayre_me
+# Maine Senate District 34 — sayre_me
 [[redirects]]
-  from = "/district/me-hd-135"
-  to = "/district-me-hd-135.html"
+  from = "/district/me-sd-34"
+  to = "/district-me-sd-34.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-135/"
-  to = "/district-me-hd-135.html"
+  from = "/district/me-sd-34/"
+  to = "/district-me-sd-34.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-135.html"
-  to = "/district-me-hd-135.html"
+  from = "/district/me-sd-34.html"
+  to = "/district-me-sd-34.html"
   status = 200
 
 # Maine House District 136 — eder_me
@@ -17833,48 +17245,6 @@
   to = "/district-me-hd-136.html"
   status = 200
 
-# Maine House District 137 — carlow_me
-[[redirects]]
-  from = "/district/me-hd-137"
-  to = "/district-me-hd-137.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-137/"
-  to = "/district-me-hd-137.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-137.html"
-  to = "/district-me-hd-137.html"
-  status = 200
-
-# Maine House District 138 — blier_me
-[[redirects]]
-  from = "/district/me-hd-138"
-  to = "/district-me-hd-138.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-138/"
-  to = "/district-me-hd-138.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-138.html"
-  to = "/district-me-hd-138.html"
-  status = 200
-
-# Maine House District 139 — woodsome_me
-[[redirects]]
-  from = "/district/me-hd-139"
-  to = "/district-me-hd-139.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-139/"
-  to = "/district-me-hd-139.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-139.html"
-  to = "/district-me-hd-139.html"
-  status = 200
-
 # Maine House District 140 — parry_me
 [[redirects]]
   from = "/district/me-hd-140"
@@ -17887,76 +17257,6 @@
 [[redirects]]
   from = "/district/me-hd-140.html"
   to = "/district-me-hd-140.html"
-  status = 200
-
-# Maine House District 141 — lanigan_me
-[[redirects]]
-  from = "/district/me-hd-141"
-  to = "/district-me-hd-141.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-141/"
-  to = "/district-me-hd-141.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-141.html"
-  to = "/district-me-hd-141.html"
-  status = 200
-
-# Maine House District 142 — mastraccio_me
-[[redirects]]
-  from = "/district/me-hd-142"
-  to = "/district-me-hd-142.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-142/"
-  to = "/district-me-hd-142.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-142.html"
-  to = "/district-me-hd-142.html"
-  status = 200
-
-# Maine House District 143 — fredericks_me
-[[redirects]]
-  from = "/district/me-hd-143"
-  to = "/district-me-hd-143.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-143/"
-  to = "/district-me-hd-143.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-143.html"
-  to = "/district-me-hd-143.html"
-  status = 200
-
-# Maine House District 144 — adams_me
-[[redirects]]
-  from = "/district/me-hd-144"
-  to = "/district-me-hd-144.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-144/"
-  to = "/district-me-hd-144.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-144.html"
-  to = "/district-me-hd-144.html"
-  status = 200
-
-# Maine House District 145 — foley_me
-[[redirects]]
-  from = "/district/me-hd-145"
-  to = "/district-me-hd-145.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-145/"
-  to = "/district-me-hd-145.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-145.html"
-  to = "/district-me-hd-145.html"
   status = 200
 
 # Maine House District 146 — runte_me
@@ -17987,46 +17287,18 @@
   to = "/district-me-hd-147.html"
   status = 200
 
-# Maine House District 148 — lavigne_me
+# Maine Senate District 35 — meyer_me
 [[redirects]]
-  from = "/district/me-hd-148"
-  to = "/district-me-hd-148.html"
+  from = "/district/me-sd-35"
+  to = "/district-me-sd-35.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-148/"
-  to = "/district-me-hd-148.html"
+  from = "/district/me-sd-35/"
+  to = "/district-me-sd-35.html"
   status = 200
 [[redirects]]
-  from = "/district/me-hd-148.html"
-  to = "/district-me-hd-148.html"
-  status = 200
-
-# Maine House District 149 — roberts_me
-[[redirects]]
-  from = "/district/me-hd-149"
-  to = "/district-me-hd-149.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-149/"
-  to = "/district-me-hd-149.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-149.html"
-  to = "/district-me-hd-149.html"
-  status = 200
-
-# Maine House District 150 — meyer_me
-[[redirects]]
-  from = "/district/me-hd-150"
-  to = "/district-me-hd-150.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-150/"
-  to = "/district-me-hd-150.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-hd-150.html"
-  to = "/district-me-hd-150.html"
+  from = "/district/me-sd-35.html"
+  to = "/district-me-sd-35.html"
   status = 200
 
 # Maine House District 151 — mathieson_me
@@ -18043,18 +17315,18 @@
   to = "/district-me-hd-151.html"
   status = 200
 
-# Maine Senate District 1 — bernard_me
+# Maine House District 3 — bernard_me
 [[redirects]]
-  from = "/district/me-sd-1"
-  to = "/district-me-sd-1.html"
+  from = "/district/me-hd-3"
+  to = "/district-me-hd-3.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-1/"
-  to = "/district-me-sd-1.html"
+  from = "/district/me-hd-3/"
+  to = "/district-me-hd-3.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-1.html"
-  to = "/district-me-sd-1.html"
+  from = "/district/me-hd-3.html"
+  to = "/district-me-hd-3.html"
   status = 200
 
 # Maine Senate District 2 — trey_stewart
@@ -18071,60 +17343,32 @@
   to = "/district-me-sd-2.html"
   status = 200
 
-# Maine Senate District 3 — brad_farrin_me
+# Maine House District 34 — guerin_me
 [[redirects]]
-  from = "/district/me-sd-3"
-  to = "/district-me-sd-3.html"
+  from = "/district/me-hd-34"
+  to = "/district-me-hd-34.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-3/"
-  to = "/district-me-sd-3.html"
+  from = "/district/me-hd-34/"
+  to = "/district-me-hd-34.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-3.html"
-  to = "/district-me-sd-3.html"
-  status = 200
-
-# Maine Senate District 4 — guerin_me
-[[redirects]]
-  from = "/district/me-sd-4"
-  to = "/district-me-sd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-4/"
-  to = "/district-me-sd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-4.html"
-  to = "/district-me-sd-4.html"
+  from = "/district/me-hd-34.html"
+  to = "/district-me-hd-34.html"
   status = 200
 
-# Maine Senate District 5 — black_me
+# Maine House District 74 — black_me
 [[redirects]]
-  from = "/district/me-sd-5"
-  to = "/district-me-sd-5.html"
+  from = "/district/me-hd-74"
+  to = "/district-me-hd-74.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-5/"
-  to = "/district-me-sd-5.html"
+  from = "/district/me-hd-74/"
+  to = "/district-me-hd-74.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-5.html"
-  to = "/district-me-sd-5.html"
-  status = 200
-
-# Maine Senate District 6 — moore_me
-[[redirects]]
-  from = "/district/me-sd-6"
-  to = "/district-me-sd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-6/"
-  to = "/district-me-sd-6.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-6.html"
-  to = "/district-me-sd-6.html"
+  from = "/district/me-hd-74.html"
+  to = "/district-me-hd-74.html"
   status = 200
 
 # Maine Senate District 7 — grohoski_me
@@ -18155,20 +17399,6 @@
   to = "/district-me-sd-8.html"
   status = 200
 
-# Maine Senate District 9 — baldacci_me
-[[redirects]]
-  from = "/district/me-sd-9"
-  to = "/district-me-sd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-9/"
-  to = "/district-me-sd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-9.html"
-  to = "/district-me-sd-9.html"
-  status = 200
-
 # Maine Senate District 10 — david_haggan_me
 [[redirects]]
   from = "/district/me-sd-10"
@@ -18195,20 +17425,6 @@
 [[redirects]]
   from = "/district/me-sd-11.html"
   to = "/district-me-sd-11.html"
-  status = 200
-
-# Maine Senate District 12 — beebe_center_me
-[[redirects]]
-  from = "/district/me-sd-12"
-  to = "/district-me-sd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-12/"
-  to = "/district-me-sd-12.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-12.html"
-  to = "/district-me-sd-12.html"
   status = 200
 
 # Maine Senate District 13 — reny_me
@@ -18239,46 +17455,18 @@
   to = "/district-me-sd-14.html"
   status = 200
 
-# Maine Senate District 15 — bradstreet_me
+# Maine House District 91 — timberlake_me
 [[redirects]]
-  from = "/district/me-sd-15"
-  to = "/district-me-sd-15.html"
+  from = "/district/me-hd-91"
+  to = "/district-me-hd-91.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-15/"
-  to = "/district-me-sd-15.html"
+  from = "/district/me-hd-91/"
+  to = "/district-me-hd-91.html"
   status = 200
 [[redirects]]
-  from = "/district/me-sd-15.html"
-  to = "/district-me-sd-15.html"
-  status = 200
-
-# Maine Senate District 16 — cyrway_me
-[[redirects]]
-  from = "/district/me-sd-16"
-  to = "/district-me-sd-16.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-16/"
-  to = "/district-me-sd-16.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-16.html"
-  to = "/district-me-sd-16.html"
-  status = 200
-
-# Maine Senate District 17 — timberlake_me
-[[redirects]]
-  from = "/district/me-sd-17"
-  to = "/district-me-sd-17.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-17/"
-  to = "/district-me-sd-17.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-17.html"
-  to = "/district-me-sd-17.html"
+  from = "/district/me-hd-91.html"
+  to = "/district-me-hd-91.html"
   status = 200
 
 # Maine Senate District 19 — martin_me
@@ -18293,48 +17481,6 @@
 [[redirects]]
   from = "/district/me-sd-19.html"
   to = "/district-me-sd-19.html"
-  status = 200
-
-# Maine Senate District 20 — bickford_me
-[[redirects]]
-  from = "/district/me-sd-20"
-  to = "/district-me-sd-20.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-20/"
-  to = "/district-me-sd-20.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-20.html"
-  to = "/district-me-sd-20.html"
-  status = 200
-
-# Maine Senate District 21 — rotundo_me
-[[redirects]]
-  from = "/district/me-sd-21"
-  to = "/district-me-sd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-21/"
-  to = "/district-me-sd-21.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-21.html"
-  to = "/district-me-sd-21.html"
-  status = 200
-
-# Maine Senate District 22 — jim_libby_me
-[[redirects]]
-  from = "/district/me-sd-22"
-  to = "/district-me-sd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-22/"
-  to = "/district-me-sd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-22.html"
-  to = "/district-me-sd-22.html"
   status = 200
 
 # Maine Senate District 23 — mattie_daughtry
@@ -18421,34 +17567,6 @@
   to = "/district-me-sd-28.html"
   status = 200
 
-# Maine Senate District 29 — carney_me
-[[redirects]]
-  from = "/district/me-sd-29"
-  to = "/district-me-sd-29.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-29/"
-  to = "/district-me-sd-29.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-29.html"
-  to = "/district-me-sd-29.html"
-  status = 200
-
-# Maine Senate District 30 — brenner_me
-[[redirects]]
-  from = "/district/me-sd-30"
-  to = "/district-me-sd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-30/"
-  to = "/district-me-sd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-30.html"
-  to = "/district-me-sd-30.html"
-  status = 200
-
 # Maine Senate District 31 — bailey_me
 [[redirects]]
   from = "/district/me-sd-31"
@@ -18489,48 +17607,6 @@
 [[redirects]]
   from = "/district/me-sd-33.html"
   to = "/district-me-sd-33.html"
-  status = 200
-
-# Maine Senate District 34 — rafferty_me
-[[redirects]]
-  from = "/district/me-sd-34"
-  to = "/district-me-sd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-34/"
-  to = "/district-me-sd-34.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-34.html"
-  to = "/district-me-sd-34.html"
-  status = 200
-
-# Maine Senate District 35 — lawrence_me
-[[redirects]]
-  from = "/district/me-sd-35"
-  to = "/district-me-sd-35.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-35/"
-  to = "/district-me-sd-35.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-35.html"
-  to = "/district-me-sd-35.html"
-  status = 200
-
-# Maine Senate District 18 — rick_bennett
-[[redirects]]
-  from = "/district/me-sd-18"
-  to = "/district-me-sd-18.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-18/"
-  to = "/district-me-sd-18.html"
-  status = 200
-[[redirects]]
-  from = "/district/me-sd-18.html"
-  to = "/district-me-sd-18.html"
   status = 200
 
 # Michigan House District 24 — ranjeev_puri

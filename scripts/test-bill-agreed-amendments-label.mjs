@@ -71,6 +71,13 @@ eq(core.stageLabel("resolved", "house", "119", "house"), FINAL, "no text given: 
   eq(r.rows.find((x) => x.s === "resolved").a, FINAL, "S. 240 resolved row keeps the final label");
   eq(r.sl, "Enacted — became law", "S. 240 status unchanged");
 }
+// H.R. 6703 Dec 16 (House agreed to the Senate amendment with amendments, H. Res. 1704) is a ping-pong step too.
+{
+  const r = rowsOf("119|H.R. 6703");
+  eq(r.rows.find((x) => x.d === "2026-12-16").a, HOUSE_BACK, "H.R. 6703 Dec 16 row label");
+  eq(r.rows.find((x) => x.d === "2026-12-17").a, FINAL, "H.R. 6703 Dec 17 Senate agreement keeps the final label");
+  eq(r.sl, "Passed both chambers — not yet law", "H.R. 6703 status unchanged by the Dec 16 ping-pong label");
+}
 // Every other resolved step on file keeps the final label.
 {
   let n = 0, bad = [];
@@ -78,7 +85,7 @@ eq(core.stageLabel("resolved", "house", "119", "house"), FINAL, "no text given: 
     if (x.s !== "resolved") continue;
     n++;
     const l = label(x, k.split("|")[0], rec.ch);
-    if (l !== FINAL && !(k === "119|H.R. 2317" || (k === "119|H.R. 2290" && x.d === "2026-12-14"))) bad.push(k + " " + x.d);
+    if (l !== FINAL && !(k === "119|H.R. 2317" || (k === "119|H.R. 2290" && x.d === "2026-12-14") || (k === "119|H.R. 6703" && x.d === "2026-12-16"))) bad.push(k + " " + x.d);
   }
   ok(n > 100, "resolved steps scanned (" + n + ")");
   eq(bad.join(","), "", "only the ping-pong steps change label");

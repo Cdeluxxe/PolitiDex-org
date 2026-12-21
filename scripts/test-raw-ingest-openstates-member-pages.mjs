@@ -107,6 +107,20 @@ t("resolver: steps 1–5 win (a row a discovered own site resolves gets no Open 
   assert.deepEqual(ro.find((r) => r.politician_id === "jane_doe_ga").sources.map((s) => s.resolved_by), ["discovered"]);
 });
 
+// The Maine 133rd Legislature seated in Dec 2026: departed 132nd senators stay on the roster as "Former ..." rows and
+// timberlake_me moved from the Senate to the House. Their committed 132nd Open States entries are historical, so the
+// ownership rule is checked against the office the entry was recorded for (its state and chamber), not today's office.
+const SHARE_PEOPLE = JSON.parse(readFileSync(path.join(root, "db/share-index.json"), "utf8")).people || {};
+const STATE_NAMES = { ME: "Maine" };
+function ownAsRecorded(pid, v) {
+  const args = { link: v.url, politicianId: pid, sourceType: R.OPENSTATES_SOURCE_TYPE };
+  if (pageOwnership(args).own) return true;
+  const cur = SHARE_PEOPLE[pid];
+  if (!cur || v.state !== "ME") return false;
+  const recorded = `${STATE_NAMES[v.state]} State ${v.chamber === "senate" ? "Senator" : "Representative"}`;
+  if (cur.o === recorded) return false;
+  return pageOwnership(args, { people: { ...SHARE_PEOPLE, [pid]: { ...cur, o: recorded } } }).own;
+}
 const committed = JSON.parse(readFileSync(path.join(root, "db/raw-ingest-openstates-member-pages-2026-12.json"), "utf8"));
 t("committed file: reviewable entries, unique https URLs, each passes the ownership rule", () => {
   const entries = Object.entries(committed.politicians);
@@ -115,7 +129,7 @@ t("committed file: reviewable entries, unique https URLs, each passes the owners
   for (const [pid, v] of entries) {
     assert.match(v.url, /^https:\/\//); assert.ok(v.accepted_because.length >= 3 && v.openstates_id.startsWith("ocd-person/"));
     assert.ok(!urls.has(R.normUrl(v.url)), `duplicate ${v.url}`); urls.add(R.normUrl(v.url));
-    assert.ok(pageOwnership({ link: v.url, politicianId: pid, sourceType: R.OPENSTATES_SOURCE_TYPE }).own, `${pid} ${v.url}`);
+    assert.ok(ownAsRecorded(pid, v), `${pid} ${v.url}`);
   }
 });
 // ── Allowlisted legislature hosts (page-ownership.mjs OPEN_STATES_MEMBER_HOSTS) ──

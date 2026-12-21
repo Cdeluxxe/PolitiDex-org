@@ -24392,7 +24392,7 @@
     }
    ],
    "st": "passed_both",
-   "sl": "Passed the Senate with changes — back to the House",
+   "sl": "Passed both chambers — not yet law",
    "o": {
     "c": "house",
     "d": "2025-12-15"
@@ -24417,6 +24417,16 @@
      "d": "2026-12-15",
      "a": "Passed the Senate",
      "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-16",
+     "a": "House agreed with changes — back to the Senate",
+     "x": "House agreed to Senate amendment with amendments pursuant to H. Res. 1704"
+    },
+    {
+     "d": "2026-12-17",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate agreed to the House amendments to Senate amendment to H.R. 6703 by Unanimous Consent."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
@@ -33326,8 +33336,8 @@
      "r": "Sec. 4102"
     }
    ],
-   "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
    "o": {
     "c": "house",
     "d": "2026-12-09"
@@ -33350,6 +33360,16 @@
      "d": "2026-12-11",
      "a": "Passed the House",
      "x": "On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."
+    },
+    {
+     "d": "2026-12-18",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317."
+    },
+    {
+     "d": "2026-12-18",
+     "a": "Presented to the President",
+     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
@@ -43006,6 +43026,11 @@
      "d": "2026-12-16",
      "a": "Passed the House",
      "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 423 - 0 (Roll no. 375)."
+    },
+    {
+     "d": "2026-12-18",
+     "a": "Presented to the President",
+     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/6019"
