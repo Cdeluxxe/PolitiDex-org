@@ -40733,6 +40733,16 @@
    "n": "S. 4668",
    "c": "senate",
    "t": "A bill to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes.",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Sets federal NIL and eligibility rules for college sports and preempts conflicting state NIL laws; cleared both chambers.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm#:~:text=SEC.%20101.",
+     "r": "Sec. 101"
+    }
+   ],
    "st": "passed_both",
    "sl": "Passed both chambers — not yet law",
    "o": {

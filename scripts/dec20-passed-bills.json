@@ -120,8 +120,14 @@
       "introduced": "2026-06-02",
       "status": "passed_both",
       "congressGovUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4668",
-      "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4668eah/html/BILLS-119s4668eah.htm",
-      "issues": [],
+      "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Sets federal rules for college sports: Sec. 101 bars schools, conferences and athletic associations from restricting student athletes' name, image, and likeness (NIL) deals, with disclosure and NIL-agreement database duties (Sec. 104); Sec. 121 bars states from keeping laws that govern athlete NIL compensation, transfers or eligibility, replacing the state-by-state patchwork with one federal standard; Sec. 118 shields enforcement of those rules from antitrust liability. On Cut Federal Red Tape, 'support' means fewer federal rules: a yea adds federal requirements and reporting duties for schools, conferences and agents, so a yea is read as opposing here and a nay as supporting. Passed the Senate 77-22 (Record Vote 250) on September 28, 2026, the House as amended 218-205 (Roll 364) on December 15, 2026, and the Senate agreed to the House amendments 71-27 (Record Vote 333) on December 20, 2026."
+        }
+      ],
       "rolls": [
         {
           "chamber": "senate",

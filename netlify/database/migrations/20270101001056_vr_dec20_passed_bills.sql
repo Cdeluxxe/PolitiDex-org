@@ -10,7 +10,7 @@
 -- ────────────────────────────────────────────────────────────────────────────
 -- MERGE ORDER. Migration 20270101001056. Main's highest is 001055. A migration that sorts before one already applied makes
 -- the Netlify preview fail; renumber this one if main moves past it.
--- WHAT IT ADDS. 4 new measures (H.R. 7432, H.R. 8481, H.R. 7613, S. 4668), 5 roll calls with every roster member's vote, and 4 vr_measure_issues rows, one per topic side.
+-- WHAT IT ADDS. 4 new measures (H.R. 7432, H.R. 8481, H.R. 7613, S. 4668), 5 roll calls with every roster member's vote, and 5 vr_measure_issues rows, one per topic side.
 -- Each separate idea counts 1 on its topic. No new keys, routes or gates; no scoring, ground-truth, Evidence Locker or publish rule changes.
 -- pack-generation: derived — every inserted vr_measure_issues row moves mappingVersion() in netlify/lib/vr-pack.ts.
 
@@ -970,8 +970,12 @@ BEGIN
       short_title, summary, introduced_at, status, source_url, source_label, external_ids)
     VALUES ('bill', 119, 'senate', 'S. 4668', 'A bill to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes.',
       'Protect College Sports Act of 2026', 'Establishes federal requirements for college student-athlete name, image, and likeness (NIL) agreements, provides a limited antitrust exemption for schools and conferences to pool and sell college sports media rights, and authorizes HBCU facilities and capital financing grants.', DATE '2026-06-02', 'passed_both', 'https://www.congress.gov/bill/119th-congress/senate-bill/4668', 'Congress.gov',
-      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-bill/4668', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119s4668eah/html/BILLS-119s4668eah.htm'))
+      jsonb_build_object('congressGovUrl', 'https://www.congress.gov/bill/119th-congress/senate-bill/4668', 'mappingTextUrl', 'https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm'))
     RETURNING id INTO m_id;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'gov_regulation' AND support_meaning = 'yea_opposes') THEN
+    INSERT INTO vr_measure_issues (measure_id, issue_key, support_meaning, rationale, source_url)
+    VALUES (m_id, 'gov_regulation', 'yea_opposes', 'Sets federal rules for college sports: Sec. 101 bars schools, conferences and athletic associations from restricting student athletes'' name, image, and likeness (NIL) deals, with disclosure and NIL-agreement database duties (Sec. 104); Sec. 121 bars states from keeping laws that govern athlete NIL compensation, transfers or eligibility, replacing the state-by-state patchwork with one federal standard; Sec. 118 shields enforcement of those rules from antitrust liability. On Cut Federal Red Tape, ''support'' means fewer federal rules: a yea adds federal requirements and reporting duties for schools, conferences and agents, so a yea is read as opposing here and a nay as supporting. Passed the Senate 77-22 (Record Vote 250) on September 28, 2026, the House as amended 218-205 (Roll 364) on December 15, 2026, and the Senate agreed to the House amendments 71-27 (Record Vote 333) on December 20, 2026.', 'https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm');
   END IF;
   -- senate 119/2 roll 250 · 2026-09-28 · On Passage of the Bill S. 4668 · Bill Passed (77-22) · 100 voters, 100 linked to the roster
   -- why stored: Initial Senate passage of S. 4668 (77-22); a recorded passage decision on the college sports NIL and media-rights bill.

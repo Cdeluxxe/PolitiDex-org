@@ -21714,6 +21714,8 @@
       "Requires federal courts to issue natural lifetime no-contact orders for victims of violent or sexual felonies; cleared both chambers.",
     'H.R. 7613|119|infrastructure':
       "Requires ADS-B collision-prevention technology and tighter FAA and military airspace safety oversight; cleared House 413-9.",
+    'S. 4668|119|gov_regulation':
+      "Sets federal NIL and eligibility rules for college sports and preempts conflicting state NIL laws; cleared both chambers.",
     // Unmapped bills + Senate / December 2026 batch: scripts/bill-mapping-unmapped-dec2026.json, migration 20270101001045.
     'H.R. 3493|119|health_drug_prices':
       "Would tie U.S. prescription drug prices to international benchmarks to lower drug costs; introduced in the House.",

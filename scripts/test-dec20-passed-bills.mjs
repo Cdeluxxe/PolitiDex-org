@@ -50,9 +50,9 @@ for (const M of DATA.measures) {
     rolls++;
   }
 }
-assert.equal(sides, 4);
+assert.equal(sides, 5);
 assert.equal(rolls, 5);
-assert.equal((docs["119|S. 4668"].m || []).length, 0, "S. 4668 carries no invented issue key");
+assert.deepEqual((docs["119|S. 4668"].m || []).map((x) => [x.k, x.d]), [["gov_regulation", "o"]], "S. 4668 is mapped to gov_regulation only, yea_opposes (adds federal rules)");
 assert.equal(rollKind("senate", "On Cloture Motion"), null);
 assert.equal(rollKind("house", "On Motion to Recommit"), null);
 assert.equal(rollKind("senate", "On Passage of the Bill S. 4668"), "passage");

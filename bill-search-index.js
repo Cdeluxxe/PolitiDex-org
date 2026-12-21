@@ -608,7 +608,7 @@ window.PDX_BILL_SEARCH = [
   ["119","S. 4608","Federal Death Penalty Prohibition Act","pending","senate",["justice_reform","death_penalty"],{"justice_reform":"s","death_penalty":"o"}],
   ["119","S. 4620","Mandatory E-Verify Act of 2026","pending","senate",["e_verify"],{"e_verify":"s"}],
   ["119","S. 4622","PATCH Act","pending","senate",["medical_debt"],{"medical_debt":"s"}],
-  ["119","S. 4668","A bill to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes.","passed_both","senate",[]],
+  ["119","S. 4668","A bill to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes.","passed_both","senate",["gov_regulation"],{"gov_regulation":"o"}],
   ["119","S. 4727","Artificial Intelligence Environmental Impacts Act of 2026","pending","senate",["datacenter_water","datacenter_power"]],
   ["119","S. 4746","American Innovation and Choice Online Act","pending","senate",["antitrust_big_tech"],{"antitrust_big_tech":"s"}],
   ["119","S. 4784","National Defense Authorization Act for Fiscal Year 2027","pending","senate",["strong_defense"],{"strong_defense":"s"}],
