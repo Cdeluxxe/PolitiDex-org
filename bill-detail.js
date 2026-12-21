@@ -1288,7 +1288,7 @@
   // with no sided topic). Display only: nothing here scores.
   var TL_BLOCKS = [/^vetoed\b/i, /\bfailed\b/i, /\bdied\b/i, /^not passed out of\b/i, /^enacting clause struck\b/i,
     /\breturned by (?:house|senate) committee without\b/i, /^filed without passage\b/i, /\bprocedural vote against\b/i];
-  var TL_ADVANCES = [/^veto override passed\b/i, /^veto overridden\b/i, /^passed\b/i, /^both chambers agreed\b/i, /^signed by\b/i,
+  var TL_ADVANCES = [/^veto override passed\b/i, /^veto overridden\b/i, /^passed\b/i, /^both chambers agreed\b/i, /^(?:house|senate) agreed with changes\b/i, /^signed by\b/i,
     /^became law\b/i, /^became public law\b/i, /^confirmed\b/i, /^adopted\b/i, /^agreed to\b/i, /^amendment agreed to\b/i];
   var TL_STAGE_MOTION = { passed_house: 1, passed_senate: 1, passed_both: 1, enacted: 1, signed: 1, confirmed: 1, adopted: 1,
     veto_overridden: 1, failed: -1, vetoed: -1 };

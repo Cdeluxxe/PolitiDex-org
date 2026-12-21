@@ -103,7 +103,10 @@ export function deriveStatus(sitting, number, rec, endedOn) {
 
   const passedH = has("passed", "house");
   const passedS = has("passed", "senate");
-  const both = (passedH && passedS) || has("resolved");
+  // A "resolved" step where the chamber agreed to the other chamber's amendment
+  // WITH an amendment of its own is a ping-pong step, not agreement on one text.
+  const resolvedFinal = a.some((x) => x.s === "resolved" && !agreedWithChanges(x));
+  const both = (passedH && passedS) || resolvedFinal;
   const committeeOut = has("committee_failed");
 
   if (kind === "simple_res") {
@@ -117,7 +120,13 @@ export function deriveStatus(sitting, number, rec, endedOn) {
     if (kind === "concurrent_res") return { st: "adopted", why: "" };
     // The second chamber passed it with an amendment and the first has not agreed since: both
     // chambers have acted, but on different texts, so it goes back (H.R. 2317, Dec. 3, 2026).
-    if (!ended && !utah && kind === "bill" && !has("resolved") && origin) {
+    if (!ended && !utah && kind === "bill" && !resolvedFinal && origin) {
+      // The latest ping-pong step agreed with changes: it goes back to the other chamber.
+      const ping = a.filter((x) => x.s === "resolved" && agreedWithChanges(x)).sort((p, q) => (p.d || "").localeCompare(q.d || "")).pop();
+      if (ping) {
+        const pc = pingChamber(ping);
+        if (pc) return { st: "passed_both", why: "agreed-changes-" + pc };
+      }
       const lastPass = (c) => a.filter((x) => x.s === "passed" && x.c === c).map((x) => x.d || "").sort().pop();
       const second = origin === "house" ? "senate" : "house";
       const late = a.filter((x) => x.s === "passed" && x.c === second).sort((p, q) => (p.d || "").localeCompare(q.d || "")).pop();
@@ -150,7 +159,7 @@ export function statusLabel(st, why, sitting) {
     case "enacted": return utah ? "Enacted — signed into law" : "Enacted — became law";
     case "vetoed": return `Failed — ${why || "vetoed"}`;
     case "failed": return `Failed — ${why || "did not pass"}`;
-    case "passed_both": return why === "amended-senate" ? "Passed the Senate with changes — back to the House" : why === "amended-house" ? "Passed the House with changes — back to the Senate" : "Passed both chambers — not yet law";
+    case "passed_both": return why === "amended-senate" ? "Passed the Senate with changes — back to the House" : why === "amended-house" ? "Passed the House with changes — back to the Senate" : why === "agreed-changes-house" ? agreedWithChangesLabel("house") : why === "agreed-changes-senate" ? agreedWithChangesLabel("senate") : "Passed both chambers — not yet law";
     case "passed_house": return "Passed the House — not law";
     case "passed_senate": return "Passed the Senate — not law";
     case "adopted": return "Adopted";
@@ -161,7 +170,28 @@ export function statusLabel(st, why, sitting) {
 
 // ── History ─────────────────────────────────────────────────────────────────
 // One printed label per stage. `x` (the record's own text) sits beside it.
-export function stageLabel(s, c, sitting, origin) {
+// "House agreed to the Senate amendment with amendment", "...agreed to Senate
+// amendments with amendments", "concurred ... with an amendment": the chamber
+// accepted the other chamber's change but added one of its own, so the measure
+// goes back. Plain concurrence ("agreed to the Senate amendment", "concurs with
+// Senate amendment", "agreed to the House amendments to Senate amendments")
+// does not match.
+const AGREED_WITH_CHANGES = /\b(?:agree[sd]?|concurr?(?:ed|s)?)\b[^.]*?\bwith (?:an |a further |further )?amendments?\b/i;
+export function agreedWithChanges(x) {
+  return !!x && x.s === "resolved" && AGREED_WITH_CHANGES.test(String(x.x || ""));
+}
+function pingChamber(x) {
+  if (x && (x.c === "house" || x.c === "senate")) return x.c;
+  const m = /^\s*(house|senate)\b/i.exec(String((x && x.x) || ""));
+  return m ? m[1].toLowerCase() : "";
+}
+export function agreedWithChangesLabel(c) {
+  return c === "house" ? "House agreed with changes — back to the Senate" : c === "senate" ? "Senate agreed with changes — back to the House" : "Agreed with changes — back to the other chamber";
+}
+
+// text (optional) is the record's own wording of the action, used to tell a
+// ping-pong "agreed ... with amendment" step from a final agreement.
+export function stageLabel(s, c, sitting, origin, text) {
   const utah = isUtah(sitting);
   const ch = chamberWord(c);
   switch (s) {
@@ -175,7 +205,13 @@ export function stageLabel(s, c, sitting, origin) {
     case "passed": return `Passed the ${ch}`;
     case "failed_vote": return ch ? `Failed on the ${ch} floor` : "Failed on the floor";
     case "blocked": return `${ch || "Senate"} procedural vote against the measure`;
-    case "resolved": return "Both chambers agreed to one text";
+    case "resolved": {
+      if (text != null && agreedWithChanges({ s, c, x: text })) {
+        const pc = pingChamber({ c, x: text });
+        if (pc) return agreedWithChangesLabel(pc);
+      }
+      return "Both chambers agreed to one text";
+    }
     case "presented": return utah ? "Sent to the Governor" : "Presented to the President";
     case "signed": return utah ? "Signed by the Governor" : "Signed by the President";
     case "law": return "Became law";
@@ -197,7 +233,7 @@ export function stageLabel(s, c, sitting, origin) {
 const sittingName = (s) => (/^\d+$/.test(s) ? `${s}th Congress` : `${String(s).slice(0, 4)} General Session`);
 
 export function historyRows(sitting, number, rec, status, endedOn) {
-  const rows = ((rec && rec.a) || []).map((x) => ({ d: x.d, s: x.s, a: stageLabel(x.s, x.c, sitting, rec.ch), x: x.x }))
+  const rows = ((rec && rec.a) || []).map((x) => ({ d: x.d, s: x.s, a: stageLabel(x.s, x.c, sitting, rec.ch, x.x), x: x.x }))
     .filter((r) => r.a);
   // An ended sitting with no final action on the record: one dated row saying
   // the sitting closed. Utah records already carry their own "filed" action.
