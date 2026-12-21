@@ -1,0 +1,2516 @@
+{
+  "state": "AR",
+  "stateName": "Arkansas",
+  "legislature": "Arkansas General Assembly",
+  "session": "95th General Assembly (2025 Regular Session and 2026 First Extraordinary Session)",
+  "allTalliesVerified": true,
+  "unrecognizedNames": [],
+  "ambiguousNames": [],
+  "counts": {
+    "curatedBills": 20,
+    "selectedRolls": 40,
+    "countingRolls": 40,
+    "senateRolls": 20,
+    "houseRolls": 20,
+    "lopsidedRollsSkipped": 0,
+    "totalChamberVoteRows": 2699,
+    "matchedActiveVoteRows": 2562,
+    "activeSenateRoster": 33,
+    "matchedActiveSenators": 32,
+    "activeHouseRoster": 100,
+    "matchedActiveHouse": 98,
+    "activeProfiledLegislators": 133,
+    "matchedActiveProfiledLegislators": 130,
+    "unprofiledSeats": 2,
+    "nonRosterSenateVoters": 4,
+    "nonRosterHouseVoters": 3
+  },
+  "unmatchedActiveRoster": {
+    "senate": [
+      "wilson_ar"
+    ],
+    "house": [
+      "kara_armas_ar",
+      "teeter_ar"
+    ]
+  },
+  "profiledLegislators": {
+    "wilson_ar": {
+      "name": "Harrell Wilson",
+      "district": "SD 1",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "stone_ar": {
+      "name": "Matt Stone",
+      "district": "SD 2",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "crowell_ar": {
+      "name": "Steve Crowell",
+      "district": "SD 3",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "hickey_ar": {
+      "name": "Jimmy Hickey",
+      "district": "SD 4",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 3,
+      "notVoting": 1
+    },
+    "rice_ar": {
+      "name": "Terry Rice",
+      "district": "SD 5",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 1,
+      "notVoting": 3
+    },
+    "mckee_ar": {
+      "name": "Matt McKee",
+      "district": "SD 6",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "clark_ar": {
+      "name": "Alan Clark",
+      "district": "SD 7",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 3,
+      "notVoting": 1
+    },
+    "flowers_ar": {
+      "name": "Stephanie Flowers",
+      "district": "SD 8",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 17,
+      "notVoting": 3
+    },
+    "murdock_ar": {
+      "name": "Reginald Murdock",
+      "district": "SD 9",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 17,
+      "notVoting": 3
+    },
+    "caldwell_ar": {
+      "name": "Ron Caldwell",
+      "district": "SD 10",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 2,
+      "notVoting": 2
+    },
+    "hill_ar": {
+      "name": "Ricky Hill",
+      "district": "SD 11",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "scott_ar": {
+      "name": "Jamie Scott",
+      "district": "SD 12",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 17,
+      "notVoting": 3
+    },
+    "english_ar": {
+      "name": "Jane English",
+      "district": "SD 13",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 0,
+      "notVoting": 2
+    },
+    "tucker_ar": {
+      "name": "Clarke Tucker",
+      "district": "SD 14",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 20,
+      "notVoting": 0
+    },
+    "hammer_ar": {
+      "name": "Kim Hammer",
+      "district": "SD 16",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "mark_johnson_ar": {
+      "name": "Mark Johnson",
+      "district": "SD 17",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "wallace_ar": {
+      "name": "Dave Wallace",
+      "district": "SD 19",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "sullivan_ar": {
+      "name": "Dan Sullivan",
+      "district": "SD 20",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "blake_johnson": {
+      "name": "Blake Johnson",
+      "district": "SD 21",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "payton_ar": {
+      "name": "John Payton",
+      "district": "SD 22",
+      "rollCalls": 20,
+      "yes": 14,
+      "no": 1,
+      "notVoting": 5
+    },
+    "flippo_ar": {
+      "name": "Scott Flippo",
+      "district": "SD 23",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "irvin_ar": {
+      "name": "Missy Irvin",
+      "district": "SD 24",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "davis_ar": {
+      "name": "Breanne Davis",
+      "district": "SD 25",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "simon_ar": {
+      "name": "Brad Simon",
+      "district": "SD 26",
+      "rollCalls": 1,
+      "yes": 1,
+      "no": 0,
+      "notVoting": 0
+    },
+    "boyd_ar": {
+      "name": "Justin Boyd",
+      "district": "SD 27",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "king_ar": {
+      "name": "Bryan King",
+      "district": "SD 28",
+      "rollCalls": 20,
+      "yes": 12,
+      "no": 3,
+      "notVoting": 5
+    },
+    "petty_ar": {
+      "name": "Jim Petty",
+      "district": "SD 29",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "greg_leding": {
+      "name": "Greg Leding",
+      "district": "SD 30",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 18,
+      "notVoting": 1
+    },
+    "penzo_ar": {
+      "name": "Clint Penzo",
+      "district": "SD 31",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 4,
+      "notVoting": 0
+    },
+    "bryant_ar": {
+      "name": "Josh Bryant",
+      "district": "SD 32",
+      "rollCalls": 20,
+      "yes": 13,
+      "no": 1,
+      "notVoting": 6
+    },
+    "bart_hester": {
+      "name": "Bart Hester",
+      "district": "SD 33",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "dotson_ar": {
+      "name": "Jim Dotson",
+      "district": "SD 34",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "dees_ar": {
+      "name": "Tyler Dees",
+      "district": "SD 35",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "wooldridge_ar": {
+      "name": "Jeremy Wooldridge",
+      "district": "HD 1",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "steimel_ar": {
+      "name": "Trey Steimel",
+      "district": "HD 2",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "painter_ar": {
+      "name": "Stetson Painter",
+      "district": "HD 3",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 2,
+      "notVoting": 1
+    },
+    "nazarenko_ar": {
+      "name": "Jason Nazarenko",
+      "district": "HD 4",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "mcnair_ar": {
+      "name": "Ron McNair",
+      "district": "HD 5",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 1,
+      "notVoting": 4
+    },
+    "breaux_ar": {
+      "name": "Harlan Breaux",
+      "district": "HD 6",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 1,
+      "notVoting": 2
+    },
+    "mckenzie_ar": {
+      "name": "Brit McKenzie",
+      "district": "HD 7",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 1,
+      "notVoting": 2
+    },
+    "kara_armas_ar": {
+      "name": "Kara Armas",
+      "district": "HD 8",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "gonzales_worthen_ar": {
+      "name": "Diana Gonzales Worthen",
+      "district": "HD 9",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 18,
+      "notVoting": 1
+    },
+    "mcalindon_ar": {
+      "name": "Mindy McAlindon",
+      "district": "HD 10",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "rebecca_burkes_ar": {
+      "name": "Rebecca Burkes",
+      "district": "HD 11",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "duke_ar": {
+      "name": "Hope Duke",
+      "district": "HD 12",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "scott_richardson_ar": {
+      "name": "Scott Richardson",
+      "district": "HD 13",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "nick_burkes_ar": {
+      "name": "Nick Burkes",
+      "district": "HD 14",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "john_carr_ar": {
+      "name": "John Carr",
+      "district": "HD 15",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "underwood_ar": {
+      "name": "Kendon Underwood",
+      "district": "HD 16",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "torres_ar": {
+      "name": "Randy Torres",
+      "district": "HD 17",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "lundstrum_ar": {
+      "name": "Robin Lundstrum",
+      "district": "HD 18",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "unger_ar": {
+      "name": "Steve Unger",
+      "district": "HD 19",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "garner_ar": {
+      "name": "Denise Garner",
+      "district": "HD 20",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 19,
+      "notVoting": 1
+    },
+    "clowney_ar": {
+      "name": "Nicole Clowney",
+      "district": "HD 21",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 18,
+      "notVoting": 2
+    },
+    "whitaker_ar": {
+      "name": "David Whitaker",
+      "district": "HD 22",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 18,
+      "notVoting": 2
+    },
+    "kendra_moore_ar": {
+      "name": "Kendra Moore",
+      "district": "HD 23",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 0,
+      "notVoting": 5
+    },
+    "hall_ar": {
+      "name": "Brad Hall",
+      "district": "HD 24",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 0,
+      "notVoting": 5
+    },
+    "puryear_ar": {
+      "name": "Chad Puryear",
+      "district": "HD 25",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "eaton_ar": {
+      "name": "James Eaton",
+      "district": "HD 26",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "walker_ar": {
+      "name": "Steven Walker",
+      "district": "HD 27",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "schulz_ar": {
+      "name": "Bart Schulz",
+      "district": "HD 28",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 1,
+      "notVoting": 2
+    },
+    "mcclure_ar": {
+      "name": "Rick McClure",
+      "district": "HD 29",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "cavenaugh_ar": {
+      "name": "Fran Cavenaugh",
+      "district": "HD 30",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 4,
+      "notVoting": 1
+    },
+    "gazaway_ar": {
+      "name": "Jimmy Gazaway",
+      "district": "HD 31",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 0,
+      "notVoting": 5
+    },
+    "ladyman_ar": {
+      "name": "Jack Ladyman",
+      "district": "HD 32",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 1,
+      "notVoting": 1
+    },
+    "milligan_ar": {
+      "name": "Jon Milligan",
+      "district": "HD 33",
+      "rollCalls": 20,
+      "yes": 14,
+      "no": 0,
+      "notVoting": 6
+    },
+    "joey_carr_ar": {
+      "name": "Joey Carr",
+      "district": "HD 34",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 4,
+      "notVoting": 1
+    },
+    "mcgruder_ar": {
+      "name": "Jessie McGruder",
+      "district": "HD 35",
+      "rollCalls": 20,
+      "yes": 3,
+      "no": 16,
+      "notVoting": 1
+    },
+    "rye_ar": {
+      "name": "Johnny Rye",
+      "district": "HD 36",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "hollowell_ar": {
+      "name": "Steve Hollowell",
+      "district": "HD 37",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "tosh_ar": {
+      "name": "Dwight Tosh",
+      "district": "HD 38",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "long_ar": {
+      "name": "Wayne Long",
+      "district": "HD 39",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "pearce_ar": {
+      "name": "Shad Pearce",
+      "district": "HD 40",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "alyssa_brown_ar": {
+      "name": "Alyssa Brown",
+      "district": "HD 41",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 0,
+      "notVoting": 2
+    },
+    "meeks_ar": {
+      "name": "Stephen Meeks",
+      "district": "HD 42",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 1,
+      "notVoting": 4
+    },
+    "beck_ar": {
+      "name": "Rick Beck",
+      "district": "HD 43",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "teeter_ar": {
+      "name": "Bill Teeter",
+      "district": "HD 44",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "pilkington_ar": {
+      "name": "Aaron Pilkington",
+      "district": "HD 45",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "eubanks_ar": {
+      "name": "Jon Eubanks",
+      "district": "HD 46",
+      "rollCalls": 20,
+      "yes": 14,
+      "no": 2,
+      "notVoting": 4
+    },
+    "lee_johnson_ar": {
+      "name": "Lee Johnson",
+      "district": "HD 47",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "rose_ar": {
+      "name": "Ryan Rose",
+      "district": "HD 48",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "jay_richardson_ar": {
+      "name": "Jay Richardson",
+      "district": "HD 49",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 15,
+      "notVoting": 4
+    },
+    "gramlich_ar": {
+      "name": "Zack Gramlich",
+      "district": "HD 50",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "crawford_ar": {
+      "name": "Cindy Crawford",
+      "district": "HD 51",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "richmond_ar": {
+      "name": "Marcus Richmond",
+      "district": "HD 52",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "duffield_ar": {
+      "name": "Matt Duffield",
+      "district": "HD 53",
+      "rollCalls": 20,
+      "yes": 11,
+      "no": 5,
+      "notVoting": 4
+    },
+    "bentley_ar": {
+      "name": "Mary Bentley",
+      "district": "HD 54",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "matt_brown_ar": {
+      "name": "Matt Brown",
+      "district": "HD 55",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "magie_ar": {
+      "name": "Steve Magie",
+      "district": "HD 56",
+      "rollCalls": 20,
+      "yes": 5,
+      "no": 14,
+      "notVoting": 1
+    },
+    "cooper_ar": {
+      "name": "Cameron Cooper",
+      "district": "HD 57",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 2,
+      "notVoting": 1
+    },
+    "eaves_ar": {
+      "name": "Les Eaves",
+      "district": "HD 58",
+      "rollCalls": 20,
+      "yes": 14,
+      "no": 0,
+      "notVoting": 6
+    },
+    "wooten_ar": {
+      "name": "Jim Wooten",
+      "district": "HD 59",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 4,
+      "notVoting": 1
+    },
+    "lynch_ar": {
+      "name": "Roger Lynch",
+      "district": "HD 60",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "jeremiah_moore_ar": {
+      "name": "Jeremiah Moore",
+      "district": "HD 61",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 0,
+      "notVoting": 2
+    },
+    "mcelroy_ar": {
+      "name": "Mark McElroy",
+      "district": "HD 62",
+      "rollCalls": 20,
+      "yes": 10,
+      "no": 8,
+      "notVoting": 2
+    },
+    "barnett_ar": {
+      "name": "Lincoln Barnett",
+      "district": "HD 63",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 17,
+      "notVoting": 2
+    },
+    "ferguson_ar": {
+      "name": "Ken Ferguson",
+      "district": "HD 64",
+      "rollCalls": 20,
+      "yes": 2,
+      "no": 11,
+      "notVoting": 7
+    },
+    "barnes_ar": {
+      "name": "Glenn Barnes",
+      "district": "HD 65",
+      "rollCalls": 20,
+      "yes": 3,
+      "no": 12,
+      "notVoting": 5
+    },
+    "perry_ar": {
+      "name": "Mark Perry",
+      "district": "HD 66",
+      "rollCalls": 20,
+      "yes": 2,
+      "no": 15,
+      "notVoting": 3
+    },
+    "karilyn_brown_ar": {
+      "name": "Karilyn Brown",
+      "district": "HD 67",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "evans_ar": {
+      "name": "Brian Evans",
+      "district": "HD 68",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 0,
+      "notVoting": 5
+    },
+    "ray_ar": {
+      "name": "David Ray",
+      "district": "HD 69",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "holladay_ar": {
+      "name": "Alex Holladay",
+      "district": "HD 70",
+      "rollCalls": 1,
+      "yes": 0,
+      "no": 1,
+      "notVoting": 0
+    },
+    "achor_ar": {
+      "name": "Brandon Achor",
+      "district": "HD 71",
+      "rollCalls": 20,
+      "yes": 14,
+      "no": 0,
+      "notVoting": 6
+    },
+    "steele_ar": {
+      "name": "Tracy Steele",
+      "district": "HD 72",
+      "rollCalls": 20,
+      "yes": 3,
+      "no": 16,
+      "notVoting": 1
+    },
+    "collins_ar": {
+      "name": "Andrew Collins",
+      "district": "HD 73",
+      "rollCalls": 20,
+      "yes": 0,
+      "no": 20,
+      "notVoting": 0
+    },
+    "mccullough_ar": {
+      "name": "Tippi McCullough",
+      "district": "HD 74",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 19,
+      "notVoting": 0
+    },
+    "hudson_ar": {
+      "name": "Ashley Hudson",
+      "district": "HD 75",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 19,
+      "notVoting": 0
+    },
+    "springer_ar": {
+      "name": "Joy Springer",
+      "district": "HD 76",
+      "rollCalls": 20,
+      "yes": 2,
+      "no": 15,
+      "notVoting": 3
+    },
+    "allen_ar": {
+      "name": "Fred Allen",
+      "district": "HD 77",
+      "rollCalls": 20,
+      "yes": 2,
+      "no": 14,
+      "notVoting": 4
+    },
+    "brooks_ar": {
+      "name": "Keith Brooks",
+      "district": "HD 78",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "shephard_ar": {
+      "name": "Tara Shephard",
+      "district": "HD 79",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 16,
+      "notVoting": 3
+    },
+    "ennett_ar": {
+      "name": "Denise Ennett",
+      "district": "HD 80",
+      "rollCalls": 20,
+      "yes": 1,
+      "no": 19,
+      "notVoting": 0
+    },
+    "hawk_ar": {
+      "name": "R.J. Hawk",
+      "district": "HD 81",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "furman_ar": {
+      "name": "Tony Furman",
+      "district": "HD 82",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 1,
+      "notVoting": 2
+    },
+    "childress_ar": {
+      "name": "Paul Childress",
+      "district": "HD 83",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 1,
+      "notVoting": 0
+    },
+    "warren_ar": {
+      "name": "Les Warren",
+      "district": "HD 84",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 0,
+      "notVoting": 4
+    },
+    "mcgrew_ar": {
+      "name": "Richard McGrew",
+      "district": "HD 85",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 1,
+      "notVoting": 1
+    },
+    "maddox_ar": {
+      "name": "John Maddox",
+      "district": "HD 86",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "vaught_ar": {
+      "name": "DeAnn Vaught",
+      "district": "HD 87",
+      "rollCalls": 20,
+      "yes": 12,
+      "no": 0,
+      "notVoting": 8
+    },
+    "henley_ar": {
+      "name": "Dolly Henley",
+      "district": "HD 88",
+      "rollCalls": 20,
+      "yes": 13,
+      "no": 4,
+      "notVoting": 3
+    },
+    "gonzales_ar": {
+      "name": "Justin Gonzales",
+      "district": "HD 89",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "womack_ar": {
+      "name": "Richard Womack",
+      "district": "HD 90",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 5,
+      "notVoting": 0
+    },
+    "cozart_ar": {
+      "name": "Bruce Cozart",
+      "district": "HD 91",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "mayberry_ar": {
+      "name": "Julie Mayberry",
+      "district": "HD 92",
+      "rollCalls": 20,
+      "yes": 12,
+      "no": 3,
+      "notVoting": 5
+    },
+    "holcomb_ar": {
+      "name": "Mike Holcomb",
+      "district": "HD 93",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 0,
+      "notVoting": 2
+    },
+    "wardlaw_ar": {
+      "name": "Jeff Wardlaw",
+      "district": "HD 94",
+      "rollCalls": 20,
+      "yes": 11,
+      "no": 4,
+      "notVoting": 5
+    },
+    "beaty_ar": {
+      "name": "Howard Beaty",
+      "district": "HD 95",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "barker_ar": {
+      "name": "Sonia Barker",
+      "district": "HD 96",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "shepherd_ar": {
+      "name": "Matthew Shepherd",
+      "district": "HD 97",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "andrews_ar": {
+      "name": "Wade Andrews",
+      "district": "HD 98",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "jean_ar": {
+      "name": "Lane Jean",
+      "district": "HD 99",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "dalby_ar": {
+      "name": "Carol Dalby",
+      "district": "HD 100",
+      "rollCalls": 20,
+      "yes": 14,
+      "no": 0,
+      "notVoting": 6
+    }
+  },
+  "actVerification": {
+    "note": "Each curated bill's Act number and bill number were checked against the official Arkansas General Assembly Acts index (arkleg.state.ar.us/Acts/SearchByRange) and the official Act PDF, and the approval date in each outcome matches the APPROVED line printed on the Act PDF. The 2026 Fiscal Session enacted no contested Act (its only non-appropriation Act, HB 1103 homestead property tax credit, passed 34-0 and 94-0), so the 2026 contested Act comes from the 2026 First Extraordinary Session.",
+    "acts": [
+      {
+        "bill": "HB 1001",
+        "session": "2026S1",
+        "act": "Act 1",
+        "actPdfApproved": "5/6/26",
+        "billPageActDate": "5/6/2026"
+      },
+      {
+        "bill": "HB 1489",
+        "session": "2025R",
+        "act": "Act 302",
+        "actPdfApproved": "3/18/25",
+        "billPageActDate": "3/18/2025"
+      },
+      {
+        "bill": "SB 591",
+        "session": "2025R",
+        "act": "Act 973",
+        "actPdfApproved": "4/22/25",
+        "billPageActDate": "4/22/2025"
+      },
+      {
+        "bill": "SB 437",
+        "session": "2025R",
+        "act": "Act 945",
+        "actPdfApproved": "4/21/25",
+        "billPageActDate": "4/21/2025"
+      },
+      {
+        "bill": "HB 1204",
+        "session": "2025R",
+        "act": "Act 28",
+        "actPdfApproved": "2/11/25",
+        "billPageActDate": "2/11/2025"
+      },
+      {
+        "bill": "SB 3",
+        "session": "2025R",
+        "act": "Act 116",
+        "actPdfApproved": "2/18/25",
+        "billPageActDate": "2/18/2025"
+      },
+      {
+        "bill": "HB 1222",
+        "session": "2025R",
+        "act": "Act 154",
+        "actPdfApproved": "2/25/25",
+        "billPageActDate": "2/25/2025"
+      },
+      {
+        "bill": "SB 207",
+        "session": "2025R",
+        "act": "Act 218",
+        "actPdfApproved": "2/27/25",
+        "billPageActDate": "2/27/2025"
+      },
+      {
+        "bill": "HB 1974",
+        "session": "2025R",
+        "act": "Act 948",
+        "actPdfApproved": "4/21/25",
+        "billPageActDate": "4/21/2025"
+      },
+      {
+        "bill": "SB 426",
+        "session": "2025R",
+        "act": "Act 654",
+        "actPdfApproved": "4/16/25",
+        "billPageActDate": "4/16/2025"
+      },
+      {
+        "bill": "SB 624",
+        "session": "2025R",
+        "act": "Act 732",
+        "actPdfApproved": "4/17/25",
+        "billPageActDate": "4/17/2025"
+      },
+      {
+        "bill": "HB 1512",
+        "session": "2025R",
+        "act": "Act 341",
+        "actPdfApproved": "3/18/25",
+        "billPageActDate": "3/18/2025"
+      },
+      {
+        "bill": "SB 520",
+        "session": "2025R",
+        "act": "Act 747",
+        "actPdfApproved": "4/17/25",
+        "billPageActDate": "4/17/2025"
+      },
+      {
+        "bill": "HB 1916",
+        "session": "2025R",
+        "act": "Act 979",
+        "actPdfApproved": "4/22/25",
+        "billPageActDate": "4/22/2025"
+      },
+      {
+        "bill": "HB 1142",
+        "session": "2025R",
+        "act": "Act 859",
+        "actPdfApproved": "4/17/25",
+        "billPageActDate": "4/17/2025"
+      },
+      {
+        "bill": "HB 1365",
+        "session": "2025R",
+        "act": "Act 938",
+        "actPdfApproved": "4/21/25",
+        "billPageActDate": "4/21/2025"
+      },
+      {
+        "bill": "SB 223",
+        "session": "2025R",
+        "act": "Act 400",
+        "actPdfApproved": "3/25/25",
+        "billPageActDate": "3/25/2025"
+      },
+      {
+        "bill": "SB 433",
+        "session": "2025R",
+        "act": "Act 573",
+        "actPdfApproved": "4/14/25",
+        "billPageActDate": "4/14/2025"
+      },
+      {
+        "bill": "HB 1060",
+        "session": "2025R",
+        "act": "Act 134",
+        "actPdfApproved": "2/25/25",
+        "billPageActDate": "2/25/2025"
+      },
+      {
+        "bill": "HB 1706",
+        "session": "2025R",
+        "act": "Act 829",
+        "actPdfApproved": "4/17/25",
+        "billPageActDate": "4/17/2025"
+      }
+    ]
+  },
+  "succession": {
+    "note": "Current profiled members who did not cast votes in this set because they took office after the votes: Harrell Wilson (wilson_ar, SD 1, succeeded Ben Gilmore), Brad Simon (simon_ar, SD 26, succeeded Gary Stubblefield), Kara Armas (kara_armas_ar, HD 8, succeeded Austin McCollum), Bill Teeter (teeter_ar, HD 44, succeeded Stan Berry). Their predecessors' votes are logged as former-member voters and are not assigned to the successors. Alex Holladay (holladay_ar, HD 70, succeeded Carlton Wing) voted on the 2026 First Extraordinary Session House roll call."
+  },
+  "unprofiledSeats": {
+    "note": "SD 15 and SD 18 are not profiled in cmp-data.js. Their holders' votes are logged as non-roster voters.",
+    "seats": [
+      {
+        "seat": "SD 15",
+        "note": "Fredrick J. Love held SD 15 through every Senate roll call in this set. cmp-data.js lists Fred Love only as a Governor Candidate, so his SD 15 votes are logged as an unprofiled sitting senator."
+      },
+      {
+        "seat": "SD 18",
+        "note": "Jonathan Dismang held SD 18 through every Senate roll call in this set and later resigned. SD 18 is not profiled in cmp-data.js."
+      }
+    ]
+  },
+  "nonRosterVoters": {
+    "note": "Voters on the selected official 95th General Assembly floor roll calls who are not active profiled Arkansas legislators in cmp-data.js.",
+    "senate": [
+      {
+        "name": "Ben Gilmore (SD 1)",
+        "kind": "former-member voter (SD 1 senator through the 2026 sessions; later resigned; successor Harrell Wilson, wilson_ar)",
+        "votes": 20
+      },
+      {
+        "name": "Fredrick J. Love (SD 15)",
+        "kind": "sitting senator not profiled as a legislator (SD 15; cmp-data.js has Fred Love only as a Governor Candidate)",
+        "votes": 20
+      },
+      {
+        "name": "Gary Stubblefield (SD 26)",
+        "kind": "former-member voter (died in office; successor Brad Simon, simon_ar)",
+        "votes": 19
+      },
+      {
+        "name": "Jonathan Dismang (SD 18)",
+        "kind": "former-member voter (SD 18 senator through the 2026 sessions; later resigned; SD 18 is not profiled)",
+        "votes": 20
+      }
+    ],
+    "house": [
+      {
+        "name": "Austin McCollum (HD 8)",
+        "kind": "former-member voter (HD 8 representative through the 2026 sessions; later resigned; successor Kara Armas, kara_armas_ar)",
+        "votes": 20
+      },
+      {
+        "name": "Carlton Wing (HD 70)",
+        "kind": "former-member voter (resigned; successor Alex Holladay, holladay_ar)",
+        "votes": 19
+      },
+      {
+        "name": "Stan Berry (HD 44)",
+        "kind": "former-member voter (died in office; successor Bill Teeter, teeter_ar)",
+        "votes": 19
+      }
+    ]
+  },
+  "rollSelectionNotes": [
+    "SB 3 Senate (February 12, 2025 third reading, 24-6) and SB 207 Senate (February 26, 2025 third reading, 25-9) use the later Senate third reading after the Senate concurred in the House amendment, rather than the earlier January 29 / February 12, 2025 Senate passage.",
+    "SB 437 Senate: the April 16, 2025 third reading after concurrence in House Amendment 1 (18-14) is used; the April 7, 2025 Senate passage (29-1) is earlier and lopsided.",
+    "SB 591 Senate: the April 8, 2025 third reading failed (15-9) and was expunged; the April 9, 2025 passage (29-6) is used.",
+    "HB 1365 House: the March 5, 2025 passage was expunged on March 19, 2025; the April 3, 2025 passage (60-24) is used.",
+    "Emergency clause, expungement, and reconsideration motions are never selected.",
+    "All 40 selected roll calls are contested (losing side at least 10% of yeas + nays), so none is skipped as lopsided."
+  ],
+  "rollVerification": [
+    {
+      "bill": "HB 1001",
+      "session": "2026S1",
+      "chamber": "H",
+      "date": "2026-05-05",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1695",
+      "act": "Act 1",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1001&rcs=1695&chamber=House&ddBienniumSession=2025%2F2026S1",
+      "officialTally": {
+        "yeas": 79,
+        "nays": 17,
+        "nonVoting": 3,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        79,
+        17,
+        3
+      ],
+      "recomputedTally": [
+        79,
+        17,
+        3
+      ],
+      "memberRows": 99,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1001",
+      "session": "2026S1",
+      "chamber": "S",
+      "date": "2026-05-06",
+      "motion": "Read the third time and passed",
+      "rcs": "1637",
+      "act": "Act 1",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1001&rcs=1637&chamber=Senate&ddBienniumSession=2025%2F2026S1",
+      "officialTally": {
+        "yeas": 27,
+        "nays": 6,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 2
+      },
+      "officialTallyTriple": [
+        27,
+        6,
+        2
+      ],
+      "recomputedTally": [
+        27,
+        6,
+        2
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1489",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-03-04",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "403",
+      "act": "Act 302",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1489&rcs=403&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 67,
+        "nays": 23,
+        "nonVoting": 8,
+        "present": 2,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        67,
+        23,
+        10
+      ],
+      "recomputedTally": [
+        67,
+        23,
+        10
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1489",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-03-11",
+      "motion": "Read the third time and passed",
+      "rcs": "487",
+      "act": "Act 302",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1489&rcs=487&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 26,
+        "nays": 9,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        26,
+        9,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        9,
+        0
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 591",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-09",
+      "motion": "Read the third time and passed",
+      "rcs": "1108",
+      "act": "Act 973",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB591&rcs=1108&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 29,
+        "nays": 6,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        29,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        29,
+        6,
+        0
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 591",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-16",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1386",
+      "act": "Act 973",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB591&rcs=1386&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 63,
+        "nays": 17,
+        "nonVoting": 16,
+        "present": 4,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        63,
+        17,
+        20
+      ],
+      "recomputedTally": [
+        63,
+        17,
+        20
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 437",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-16",
+      "motion": "Read the third time and passed",
+      "rcs": "1347",
+      "act": "Act 945",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB437&rcs=1347&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 18,
+        "nays": 14,
+        "nonVoting": 0,
+        "present": 3,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        18,
+        14,
+        3
+      ],
+      "recomputedTally": [
+        18,
+        14,
+        3
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 437",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-16",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1364",
+      "act": "Act 945",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB437&rcs=1364&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 73,
+        "nays": 11,
+        "nonVoting": 3,
+        "present": 13,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        73,
+        11,
+        16
+      ],
+      "recomputedTally": [
+        73,
+        11,
+        16
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1204",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-01-29",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "53",
+      "act": "Act 28",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1204&rcs=53&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 71,
+        "nays": 18,
+        "nonVoting": 6,
+        "present": 5,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        71,
+        18,
+        11
+      ],
+      "recomputedTally": [
+        71,
+        18,
+        11
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1204",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-02-06",
+      "motion": "Read the third time and passed",
+      "rcs": "110",
+      "act": "Act 28",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1204&rcs=110&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 18,
+        "nays": 17,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        18,
+        17,
+        0
+      ],
+      "recomputedTally": [
+        18,
+        17,
+        0
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-02-12",
+      "motion": "Read the third time and passed",
+      "rcs": "180",
+      "act": "Act 116",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB3&rcs=180&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 24,
+        "nays": 6,
+        "nonVoting": 2,
+        "present": 0,
+        "excused": 3
+      },
+      "officialTallyTriple": [
+        24,
+        6,
+        5
+      ],
+      "recomputedTally": [
+        24,
+        6,
+        5
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 3",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-02-06",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "130",
+      "act": "Act 116",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB3&rcs=130&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 65,
+        "nays": 27,
+        "nonVoting": 4,
+        "present": 4,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        65,
+        27,
+        8
+      ],
+      "recomputedTally": [
+        65,
+        27,
+        8
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1222",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-02-10",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "137",
+      "act": "Act 154",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1222&rcs=137&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 62,
+        "nays": 30,
+        "nonVoting": 4,
+        "present": 4,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        62,
+        30,
+        8
+      ],
+      "recomputedTally": [
+        62,
+        30,
+        8
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1222",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-02-18",
+      "motion": "Read the third time and passed",
+      "rcs": "266",
+      "act": "Act 154",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1222&rcs=266&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 25,
+        "nays": 8,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 2
+      },
+      "officialTallyTriple": [
+        25,
+        8,
+        2
+      ],
+      "recomputedTally": [
+        25,
+        8,
+        2
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 207",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-02-26",
+      "motion": "Read the third time and passed",
+      "rcs": "339",
+      "act": "Act 218",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB207&rcs=339&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 25,
+        "nays": 9,
+        "nonVoting": 1,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        25,
+        9,
+        1
+      ],
+      "recomputedTally": [
+        25,
+        9,
+        1
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 207",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-02-24",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "326",
+      "act": "Act 218",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB207&rcs=326&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 67,
+        "nays": 26,
+        "nonVoting": 5,
+        "present": 2,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        67,
+        26,
+        7
+      ],
+      "recomputedTally": [
+        67,
+        26,
+        7
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1974",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-10",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1168",
+      "act": "Act 948",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1974&rcs=1168&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 76,
+        "nays": 20,
+        "nonVoting": 4,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        76,
+        20,
+        4
+      ],
+      "recomputedTally": [
+        76,
+        20,
+        4
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1974",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-16",
+      "motion": "Read the third time and passed",
+      "rcs": "1336",
+      "act": "Act 948",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1974&rcs=1336&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 29,
+        "nays": 6,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        29,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        29,
+        6,
+        0
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 426",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-02",
+      "motion": "Read the third time and passed",
+      "rcs": "765",
+      "act": "Act 654",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB426&rcs=765&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 28,
+        "nays": 5,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 2
+      },
+      "officialTallyTriple": [
+        28,
+        5,
+        2
+      ],
+      "recomputedTally": [
+        28,
+        5,
+        2
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 426",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-09",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1141",
+      "act": "Act 654",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB426&rcs=1141&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 73,
+        "nays": 20,
+        "nonVoting": 5,
+        "present": 2,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        73,
+        20,
+        7
+      ],
+      "recomputedTally": [
+        73,
+        20,
+        7
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 624",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-08",
+      "motion": "Read the third time and passed",
+      "rcs": "956",
+      "act": "Act 732",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB624&rcs=956&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 19,
+        "nays": 4,
+        "nonVoting": 7,
+        "present": 5,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        19,
+        4,
+        12
+      ],
+      "recomputedTally": [
+        19,
+        4,
+        12
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 624",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-14",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1297",
+      "act": "Act 732",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB624&rcs=1297&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 77,
+        "nays": 16,
+        "nonVoting": 6,
+        "present": 1,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        77,
+        16,
+        7
+      ],
+      "recomputedTally": [
+        77,
+        16,
+        7
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1512",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-03-13",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "557",
+      "act": "Act 341",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1512&rcs=557&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 81,
+        "nays": 17,
+        "nonVoting": 2,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        81,
+        17,
+        2
+      ],
+      "recomputedTally": [
+        81,
+        17,
+        2
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1512",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-03-17",
+      "motion": "Read the third time and passed",
+      "rcs": "595",
+      "act": "Act 341",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1512&rcs=595&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 27,
+        "nays": 6,
+        "nonVoting": 1,
+        "present": 0,
+        "excused": 1
+      },
+      "officialTallyTriple": [
+        27,
+        6,
+        2
+      ],
+      "recomputedTally": [
+        27,
+        6,
+        2
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 520",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-08",
+      "motion": "Read the third time and passed",
+      "rcs": "962",
+      "act": "Act 747",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB520&rcs=962&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 22,
+        "nays": 7,
+        "nonVoting": 4,
+        "present": 2,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        22,
+        7,
+        6
+      ],
+      "recomputedTally": [
+        22,
+        7,
+        6
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 520",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-14",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1253",
+      "act": "Act 747",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB520&rcs=1253&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 68,
+        "nays": 22,
+        "nonVoting": 7,
+        "present": 3,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        68,
+        22,
+        10
+      ],
+      "recomputedTally": [
+        68,
+        22,
+        10
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1916",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-09",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1091",
+      "act": "Act 979",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1916&rcs=1091&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 73,
+        "nays": 16,
+        "nonVoting": 10,
+        "present": 1,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        73,
+        16,
+        11
+      ],
+      "recomputedTally": [
+        73,
+        16,
+        11
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1916",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-15",
+      "motion": "Read the third time and passed",
+      "rcs": "1307",
+      "act": "Act 979",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1916&rcs=1307&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 29,
+        "nays": 6,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        29,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        29,
+        6,
+        0
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1142",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-02",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "862",
+      "act": "Act 859",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1142&rcs=862&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 79,
+        "nays": 13,
+        "nonVoting": 5,
+        "present": 3,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        79,
+        13,
+        8
+      ],
+      "recomputedTally": [
+        79,
+        13,
+        8
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1142",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-14",
+      "motion": "Read the third time and passed",
+      "rcs": "1189",
+      "act": "Act 859",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1142&rcs=1189&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 29,
+        "nays": 6,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        29,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        29,
+        6,
+        0
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1365",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-03",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "944",
+      "act": "Act 938",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1365&rcs=944&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 60,
+        "nays": 24,
+        "nonVoting": 9,
+        "present": 7,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        60,
+        24,
+        16
+      ],
+      "recomputedTally": [
+        60,
+        24,
+        16
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1365",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-15",
+      "motion": "Read the third time and passed",
+      "rcs": "1292",
+      "act": "Act 938",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1365&rcs=1292&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 24,
+        "nays": 6,
+        "nonVoting": 4,
+        "present": 1,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        24,
+        6,
+        5
+      ],
+      "recomputedTally": [
+        24,
+        6,
+        5
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 223",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-02-25",
+      "motion": "Read the third time and passed",
+      "rcs": "327",
+      "act": "Act 400",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB223&rcs=327&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 25,
+        "nays": 8,
+        "nonVoting": 2,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        25,
+        8,
+        2
+      ],
+      "recomputedTally": [
+        25,
+        8,
+        2
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 223",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-03-19",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "662",
+      "act": "Act 400",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB223&rcs=662&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 79,
+        "nays": 17,
+        "nonVoting": 4,
+        "present": 0,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        79,
+        17,
+        4
+      ],
+      "recomputedTally": [
+        79,
+        17,
+        4
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 433",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-03-19",
+      "motion": "Read the third time and passed",
+      "rcs": "637",
+      "act": "Act 573",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB433&rcs=637&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 27,
+        "nays": 4,
+        "nonVoting": 0,
+        "present": 3,
+        "excused": 1
+      },
+      "officialTallyTriple": [
+        27,
+        4,
+        4
+      ],
+      "recomputedTally": [
+        27,
+        4,
+        4
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 433",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-07",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "1002",
+      "act": "Act 573",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=SB433&rcs=1002&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 71,
+        "nays": 20,
+        "nonVoting": 7,
+        "present": 2,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        71,
+        20,
+        9
+      ],
+      "recomputedTally": [
+        71,
+        20,
+        9
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1060",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-02-11",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "176",
+      "act": "Act 134",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1060&rcs=176&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 70,
+        "nays": 16,
+        "nonVoting": 11,
+        "present": 3,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        70,
+        16,
+        14
+      ],
+      "recomputedTally": [
+        70,
+        16,
+        14
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1060",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-02-18",
+      "motion": "Read the third time and passed",
+      "rcs": "259",
+      "act": "Act 134",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1060&rcs=259&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 27,
+        "nays": 6,
+        "nonVoting": 0,
+        "present": 0,
+        "excused": 2
+      },
+      "officialTallyTriple": [
+        27,
+        6,
+        2
+      ],
+      "recomputedTally": [
+        27,
+        6,
+        2
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1706",
+      "session": "2025R",
+      "chamber": "H",
+      "date": "2025-04-01",
+      "motion": "Read the third time and passed and ordered transmitted to the Senate",
+      "rcs": "816",
+      "act": "Act 829",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1706&rcs=816&chamber=House&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 79,
+        "nays": 14,
+        "nonVoting": 3,
+        "present": 4,
+        "excused": 0
+      },
+      "officialTallyTriple": [
+        79,
+        14,
+        7
+      ],
+      "recomputedTally": [
+        79,
+        14,
+        7
+      ],
+      "memberRows": 100,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1706",
+      "session": "2025R",
+      "chamber": "S",
+      "date": "2025-04-14",
+      "motion": "Read the third time and passed",
+      "rcs": "1248",
+      "act": "Act 829",
+      "votesUrl": "https://arkleg.state.ar.us/Bills/Votes?id=HB1706&rcs=1248&chamber=Senate&ddBienniumSession=2025%2F2025R",
+      "officialTally": {
+        "yeas": 28,
+        "nays": 4,
+        "nonVoting": 1,
+        "present": 1,
+        "excused": 1
+      },
+      "officialTallyTriple": [
+        28,
+        4,
+        3
+      ],
+      "recomputedTally": [
+        28,
+        4,
+        3
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    }
+  ]
+}
