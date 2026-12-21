@@ -1,0 +1,359 @@
+{
+ "state": "KS",
+ "stateName": "Kansas",
+ "legislature": "Kansas Legislature",
+ "session": "2025-2026 Biennium (2025 Regular Session and 2026 Regular Session)",
+ "source": "Kansas Legislature official bill pages with legislative history and roll-call vote pages (kslegislature.gov) for the 2025-2026 biennium; Session Laws chapter numbers, approval dates and veto override certifications from the Kansas Secretary of State Session Laws of Kansas (sos.ks.gov)",
+ "bills": [
+  {
+   "bill": "SB 63",
+   "billNumber": 63,
+   "year": 2025,
+   "session": "2025",
+   "title": "Help Not Harm Act restricting gender transition care for minors",
+   "officialTitle": "Concerning children and minors; relating to healthcare of minors; enacting the help not harm act; prohibiting healthcare providers from treating a child whose gender identity is inconsistent with the child’s sex; authorizing a civil cause of action against healthcare providers for providing such treatments; restricting use of state funds to promote gender transitioning; prohibiting professional liability insurance from covering damages for healthcare providers that provide gender transition treatment to children; requiring professional discipline against a healthcare provider who performs such treatments; adding violation of the act to the definition of unprofessional conduct for physicians; amending K.S.A. 65-2837 and repealing the existing section.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature February 18, 2025; 2025 Session Laws of Kansas chapter 1)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB63/",
+   "issues": [
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Prohibits health care providers from providing gender transition treatment to minors whose gender identity is inconsistent with their sex, and bars state funds from promoting gender transitioning."
+    }
+   ]
+  },
+  {
+   "bill": "SB 4",
+   "billNumber": 4,
+   "year": 2025,
+   "session": "2025",
+   "title": "Advance voting ballots due by 7:00 p.m. on election day",
+   "officialTitle": "Concerning elections; relating to advance voting ballots; requiring the return of such ballots by 7:00 p.m. on the day of the election; amending K.S.A. 25-1132 and repealing the existing section.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature March 25, 2025; 2025 Session Laws of Kansas chapter 8)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB4/",
+   "issues": [
+    {
+     "issueKey": "election_integrity",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires advance voting ballots to be returned by 7:00 p.m. on election day, ending the three-day grace period for mailed ballots."
+    },
+    {
+     "issueKey": "mail_voting",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Ends the grace period that let advance voting ballots postmarked by election day be counted if received in the following days, requiring receipt by 7:00 p.m. on election day."
+    }
+   ]
+  },
+  {
+   "bill": "SB 5",
+   "billNumber": 5,
+   "year": 2025,
+   "session": "2025",
+   "title": "Ban on federal funds for Kansas elections without legislative approval",
+   "officialTitle": "Concerning elections; relating to the transparency in revenues underwriting elections act; prohibiting the use of funds provided by the United States government for the conduct of elections and election-related activities unless approved by the legislature; amending K.S.A. 25-2436 and repealing the existing section.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 10, 2025; 2025 Session Laws of Kansas chapter 113)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB5/",
+   "issues": [
+    {
+     "issueKey": "election_integrity",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits using funds provided by the United States government to conduct elections or election-related activities unless the legislature approves."
+    }
+   ]
+  },
+  {
+   "bill": "SB 6",
+   "billNumber": 6,
+   "year": 2025,
+   "session": "2025",
+   "title": "Ban on ranked-choice voting in Kansas elections",
+   "officialTitle": "Concerning elections; prohibiting the use of any form of ranked-choice voting methods in conducting elections.",
+   "outcome": "Enacted (signed by Governor March 26, 2025; 2025 Session Laws of Kansas chapter 18)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB6/",
+   "issues": [
+    {
+     "issueKey": "ranked_choice_voting",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Prohibits the use of any form of ranked-choice voting method in conducting elections."
+    }
+   ]
+  },
+  {
+   "bill": "SB 114",
+   "billNumber": 114,
+   "year": 2025,
+   "session": "2025",
+   "title": "Nonpublic and virtual school students allowed in public school activities",
+   "officialTitle": "Concerning education; relating to certain ancillary school district activities; authorizing nonpublic school students and virtual school students to participate in such activities; making it unlawful for a school district or the state high school activities association to discriminate against such students based on enrollment status; amending K.S.A. 2024 Supp. 72-7121 and repealing the existing section.",
+   "outcome": "Enacted (signed by Governor April 7, 2025; 2025 Session Laws of Kansas chapter 69)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB114/",
+   "issues": [
+    {
+     "issueKey": "school_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lets nonpublic and virtual school students take part in ancillary public school activities and makes it unlawful for school districts or the activities association to discriminate against them based on enrollment status."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2054",
+   "billNumber": 2054,
+   "year": 2025,
+   "session": "2025",
+   "title": "Higher campaign contribution limits",
+   "officialTitle": "Concerning elections; relating to campaign contribution limits; increasing the limits on certain campaign contributions; amending K.S.A. 25-4153 and repealing the existing section.",
+   "outcome": "Enacted (signed by Governor April 8, 2025; 2025 Session Laws of Kansas chapter 100)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2054/",
+   "issues": [
+    {
+     "issueKey": "campaign_finance",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Increases the limits on certain campaign contributions under the campaign finance act."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2382",
+   "billNumber": 2382,
+   "year": 2025,
+   "session": "2025",
+   "title": "Fetal development presentation required in school growth and sexuality courses",
+   "officialTitle": "Concerning education; requiring school districts to include a human fetal development presentation as part of the curriculum for any course that addresses human growth, human development or human sexuality; authorizing the state board of education to establish the rate of compensation for members of the state board; amending K.S.A. 72-253 and repealing the existing section.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 10, 2025; 2025 Session Laws of Kansas chapter 111)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2382/",
+   "issues": [
+    {
+     "issueKey": "pro_life",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires school districts to include a human fetal development presentation in any course that addresses human growth, development or sexuality."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2062",
+   "billNumber": 2062,
+   "year": 2025,
+   "session": "2025",
+   "title": "Child support for unborn children from conception",
+   "officialTitle": "Concerning children and families; relating to orders of child support; providing for child support for unborn children from the date of conception and including the direct medical and pregnancy-related expenses of the mother; requiring the court to consider the value of retirement accounts when determining support orders; eliminating the exemption and retirement moneys from claims to fulfill child support obligations; providing for an income tax exemption for unborn and stillborn children; amending K.S.A. 20-165, 23-2205, 23-3001 and 23-3002 and K.S.A. 2024 Supp. 60-2308 and 79-32,121 and repealing the existing sections. WHEREAS, The amendments made to the provisions of K.S.A. 23-3002 and K.S.A. 2024 Supp. 60-2308 by this act shall be known as the support compliance and accountability for responsible support act (SCARS). Now, therefore:",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 10, 2025; 2025 Session Laws of Kansas chapter 112)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2062/",
+   "issues": [
+    {
+     "issueKey": "pro_life",
+     "supportMeaning": "yea_supports",
+     "rationale": "Provides for child support orders for unborn children from the date of conception, including the mother's direct medical and pregnancy-related expenses, and adds an income tax exemption for unborn and stillborn children."
+    }
+   ]
+  },
+  {
+   "bill": "SB 29",
+   "billNumber": 29,
+   "year": 2025,
+   "session": "2025",
+   "title": "Local health officers barred from prohibiting public gatherings",
+   "officialTitle": "Concerning public health; removing the authorization for a county or joint board of health or local health officer to prohibit public gatherings when necessary for the control of infectious or contagious diseases; amending K.S.A. 65-119 and 65-129b and K.S.A. 2024 Supp. 65-101 and repealing the existing sections.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 10, 2025; 2025 Session Laws of Kansas chapter 115)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB29/",
+   "issues": [
+    {
+     "issueKey": "medical_freedom",
+     "supportMeaning": "yea_supports",
+     "rationale": "Removes the authority of county or joint boards of health and local health officers to prohibit public gatherings to control infectious or contagious diseases."
+    }
+   ]
+  },
+  {
+   "bill": "SB 269",
+   "billNumber": 269,
+   "year": 2025,
+   "session": "2025",
+   "title": "Future income tax rate cuts tied to revenue growth",
+   "officialTitle": "Concerning taxation; relating to income and privilege taxes; providing that future tax rate decreases be contingent on exceeding revenue estimates and retaining a certain amount in the budget stabilization fund; amending K.S.A. 2024 Supp. 79-1107, 79-1108 and 79-32,110 and repealing the existing sections.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 10, 2025; 2025 Session Laws of Kansas chapter 116)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB269/",
+   "issues": [
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets up future income and privilege tax rate decreases that take effect when state revenue growth exceeds inflation-adjusted revenue estimates and the budget stabilization fund keeps a set balance."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2183",
+   "billNumber": 2183,
+   "year": 2026,
+   "session": "2026",
+   "title": "No court deference to state agency interpretations of law",
+   "officialTitle": "Concerning state agencies; relating to interpretation of statutes, rules and regulations and documents with the force and effect of law; prohibiting deference to the agency’s interpretation by a state court or an administrative hearing officer hearing an administrative action.",
+   "outcome": "Enacted (signed by Governor February 5, 2026; 2026 Session Laws of Kansas chapter 1)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2183/",
+   "issues": [
+    {
+     "issueKey": "checks_balances",
+     "supportMeaning": "yea_supports",
+     "rationale": "Bars state courts and administrative hearing officers from deferring to a state agency's interpretation of statutes and regulations, requiring de novo review."
+    }
+   ]
+  },
+  {
+   "bill": "SB 244",
+   "billNumber": 244,
+   "year": 2026,
+   "session": "2026",
+   "title": "Single-sex multiple-occupancy spaces and biological sex definitions",
+   "officialTitle": "Concerning identification of biological sex; requiring the designation of multiple-occupancy private spaces in public buildings for use by only one sex; imposing criminal and civil penalties for violations; providing a cause of action for individuals aggrieved by an invasion of privacy or other harm when accessing a multiple-occupancy private space; amending the women’s bill of rights; defining the term “gender” to mean biological sex at birth for purposes of statutory construction; directing the director of the division of vehicles to invalidate and reissue driver’s licenses when necessary to correct the gender identification on such licenses; directing the office of vital statistics to invalidate and reissue birth certificates when necessary to correct the sex identification on such certificates; removing the definition of “gender” from the help not harm act; amending K.S.A. 8-234a and K.S.A. 2025 Supp. 8-243, 65-28,137 and 77-207 and repealing the existing sections.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature February 18, 2026; 2026 Session Laws of Kansas chapter 3)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB244/",
+   "issues": [
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Requires multiple-occupancy private spaces in public buildings to be designated for use by only one sex, defines gender as biological sex at birth, and directs reissuance of driver's licenses and birth certificates to correct gender or sex identification."
+    }
+   ]
+  },
+  {
+   "bill": "SB 368",
+   "billNumber": 368,
+   "year": 2026,
+   "session": "2026",
+   "title": "Income tax deduction for health care sharing ministry expenses",
+   "officialTitle": "Concerning income taxation; relating to Kansas adjusted gross income; enacting the health care sharing ministries tax deduction act; providing a subtraction modification for qualified health care sharing expenses paid by a qualified individual and certain qualified health care shares received by a qualified individual; amending K.S.A. 2025 Supp. 79-32,117 and repealing the existing section.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature March 27, 2026; 2026 Session Laws of Kansas chapter 26)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB368/",
+   "issues": [
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates an income tax subtraction modification for qualified health care sharing ministry expenses paid by a qualified individual."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2635",
+   "billNumber": 2635,
+   "year": 2026,
+   "session": "2026",
+   "title": "Pregnancy Center Autonomy and Rights of Expression Act",
+   "officialTitle": "Concerning healthcare; enacting the pregnancy center autonomy and rights of expression act; providing statutory protection for private, nonprofit pregnancy centers and medical pregnancy centers to provide life-affirming care, support and material resources; creating a private cause of action for violations of the act; creating a right of intervention in legal proceedings challenging the act.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature March 27, 2026; 2026 Session Laws of Kansas chapter 27)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2635/",
+   "issues": [
+    {
+     "issueKey": "pro_life",
+     "supportMeaning": "yea_supports",
+     "rationale": "Enacts the pregnancy center autonomy and rights of expression act protecting private pregnancy centers that provide life-affirming care, with a private cause of action."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2402",
+   "billNumber": 2402,
+   "year": 2026,
+   "session": "2026",
+   "title": "School boards to consider community eligibility school meal participation",
+   "officialTitle": "Concerning education; relating to school districts; requiring eligible boards of education to consider participation in the community eligibility provision; providing a financial hardship exception to such participation; requiring the state department of education to assist school districts seeking such participation; relating to public innovative districts; extending the application deadline to operate as a public innovative district from December 1 to May 1; deeming applications approved if not approved or denied within a certain number of days; amending K.S.A. 72-4223 and 72-4225 and repealing the existing sections.",
+   "outcome": "Enacted (signed by Governor April 7, 2026; 2026 Session Laws of Kansas chapter 78)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2402/",
+   "issues": [
+    {
+     "issueKey": "public_schools",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires boards of education in eligible high-need districts to consider joining the federal community eligibility provision, which provides free school meals to all students, unless they declare a financial hardship in an open meeting."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2437",
+   "billNumber": 2437,
+   "year": 2026,
+   "session": "2026",
+   "title": "SAVE Kansas Act voter registration verification",
+   "officialTitle": "Concerning elections; relating to voter registration; authorizing the use of additional resources for verifying voter registration records; establishing the SAVE Kansas act; requiring periodic comparisons with the federal systematic alien verification for entitlements (SAVE) database; requiring quarterly reports to the secretary of state of certain information of noncitizens receiving public assistance benefits; imposing restrictions on websites that can accept and transmit voter registration applications; removing individuals disqualified for voting from voter registration records; providing an open records exemption for certain information related to voter registration; amending K.S.A. 2025 Supp. 25-2316c and 25-2324 and repealing the existing sections.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 9, 2026; 2026 Session Laws of Kansas chapter 141)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2437/",
+   "issues": [
+    {
+     "issueKey": "election_integrity",
+     "supportMeaning": "yea_supports",
+     "rationale": "Authorizes more resources to verify voter registration records, requires periodic comparisons with the federal SAVE database, restricts websites that accept voter registration applications, and removes disqualified individuals from voter rolls."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2333",
+   "billNumber": 2333,
+   "year": 2026,
+   "session": "2026",
+   "title": "Kansas Intellectual Rights and Knowledge Act for postsecondary students",
+   "officialTitle": "Concerning education; relating to postsecondary educational institutions; enacting the Kansas intellectual rights and knowledge act; providing a civil cause of action and penalties for violations of such act; authorizing students and student associations to exercise political and ideological beliefs, values and missions; amending K.S.A. 60-5311, 60-5312 and 60-5313 and repealing the existing sections. WHEREAS, Charlie Kirk was a courageous American whose life was tragically and unjustly cut short in an act of political violence on September 10, 2025, at Utah Valley University; and WHEREAS, In 2012, Charlie Kirk, at 18 years old, founded Turning Point USA, a student movement with the mission to “identify, educate, train, and organize students to promote the principles of fiscal responsibility, free markets and limited government”; and WHEREAS, Charlie Kirk was a devoted Christian who boldly lived out his faith with conviction, courage and compassion and used his platform to encourage the free exchange of ideas, respectfully engaging in public debates on college campuses across America, including on college campuses in Kansas, as well as at foreign universities like Oxford; and WHEREAS, Charlie Kirk embodied the principles of the First Amendment of the Constitution of the United States by exercising his God-given right to speak freely and challenge prevailing narratives, and he did so with honor, courage and respect for his fellow Americans, serving as a role model for young Americans across the political spectrum; and WHEREAS, The assassination of Charlie Kirk was not only a heinous act of violence but a sobering reminder of the growing threat posed by political extremism and violence in our society; and WHEREAS, Such acts of politically motivated violence are antithetical to the principles of our nation, where differences of opinion are not to be silenced but are to be debated with civility, reason and mutual respect; and WHEREAS, Leaders at every level, including government, education, media and beyond, must stand united in unequivocal condemnation of political violence, regardless of ideology; and WHEREAS, The tragic loss of Charlie Kirk should serve as a turning point to recommit ourselves to the timeless American principles of liberty governed by truth and the virtues of peaceful dialogue; and WHEREAS, The First Amendment of the United States Constitution protects the rights of freedom of speech, freedom of the press, freedom of religion, freedom of association and to petition the Government for all citizens; and WHEREAS, The Supreme Court has called public universities, “peculiarly the marketplace of ideas,” Healy v. James, 408 U.S. 169, 180 (1972), where young adults learn to exercise these constitutional rights necessary to participate in our system of government and to tolerate others’ exercise of the same rights. There is “no room for the view that…First Amendment protections should apply with less force on college campuses than in the community at large,” Healy, 408 U.S. at 180; and WHEREAS, College campuses should be bastions of intellectual diversity, open debate and the free exchange of ideas, regardless of political or ideological affiliation; and WHEREAS, While speaking at Kansas State University on September 13, 2024, Charlie Kirk’s microphone was turned off while he was still answering student questions, forcing him to continue his event by dangerously walking into the crowd; and WHEREAS, In 2022, the University of Kansas School of Law attempted to suppress speakers for a student association based merely on the viewpoint of the speakers invited on campus; and WHEREAS, The legislature finds that public universities in this state are failing to provide adequate safeguards for the First Amendment rights of students, leading to a stifling of expression on campus; and WHEREAS, The legislature condemns the politically motivated death of Charlie Kirk, all politically motivated violence and those who celebrate such violence; and WHEREAS, The legislature extends its condolences to Erika Kirk, their two young children, the entire Kirk family and Turning Point USA and all its subsidiaries in the loss of their husband, father, family member and organizational leader; and WHEREAS, The legislature has determined that a significant amount of taxpayer dollars is appropriated to public institutions of higher education each year and as such, this legislature must ensure that all public institutions of higher education receiving state funds recognize freedom of speech as a fundamental right for all. Now, therefore:",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 9, 2026; 2026 Session Laws of Kansas chapter 143)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2333/",
+   "issues": [
+    {
+     "issueKey": "free_speech",
+     "supportMeaning": "yea_supports",
+     "rationale": "Enacts the Kansas intellectual rights and knowledge act authorizing postsecondary students and student associations to exercise their political and ideological beliefs, with a civil cause of action for violations."
+    }
+   ]
+  },
+  {
+   "bill": "SB 361",
+   "billNumber": 361,
+   "year": 2026,
+   "session": "2026",
+   "title": "Kansas opts into federal scholarship granting organization tax credit",
+   "officialTitle": "Concerning education; relating to federal tax credits for contributions to scholarship granting organizations; electing to participate in the federal tax credit for individual contributions to scholarship granting organizations.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 9, 2026; 2026 Session Laws of Kansas chapter 147)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB361/",
+   "issues": [
+    {
+     "issueKey": "school_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Elects for Kansas to participate in the federal tax credit for individual contributions to scholarship granting organizations."
+    }
+   ]
+  },
+  {
+   "bill": "SB 391",
+   "billNumber": 391,
+   "year": 2026,
+   "session": "2026",
+   "title": "Cities and counties barred from requiring landlords to accept housing vouchers",
+   "officialTitle": "Concerning private rental housing; prohibiting cities and counties from adopting or enforcing any ordinance or resolution that requires landlords to lease housing to tenants receiving financial assistance from or through the housing choice voucher program or any other housing assistance program or that otherwise restricts a landlord’s ability to consider the income source of a prospective tenant.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 10, 2026; 2026 Session Laws of Kansas chapter 152)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/SB391/",
+   "issues": [
+    {
+     "issueKey": "property_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits cities and counties from requiring landlords to lease to tenants using housing choice vouchers or from restricting how landlords consider income sources, credit, or deposits."
+    },
+    {
+     "issueKey": "housing_support",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Voids local ordinances that bar landlords from refusing tenants who pay rent with housing choice vouchers or other housing assistance."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2727",
+   "billNumber": 2727,
+   "year": 2026,
+   "session": "2026",
+   "title": "Plaintiff option to limit recovery under the Woman's-Right-to-Know Act",
+   "officialTitle": "Concerning abortion; relating to the woman’s-right-to-know act; providing for the plaintiff to elect to limit recovery in claims brought for violations of such act; making the laws providing for medical malpractice screening panels inapplicable when such election is made; amending K.S.A. 2025 Supp. 65-6708 and repealing the existing section.",
+   "outcome": "Enacted (Governor's veto overridden by the Legislature April 9, 2026; 2026 Session Laws of Kansas chapter 135)",
+   "sourceUrl": "https://www.kslegislature.gov/b2025_26/bills/HB2727/",
+   "issues": [
+    {
+     "issueKey": "pro_life",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lets a plaintiff elect to limit recovery in claims under the woman's-right-to-know act and makes medical malpractice screening panel laws inapplicable when that election is made."
+    }
+   ]
+  }
+ ]
+}
