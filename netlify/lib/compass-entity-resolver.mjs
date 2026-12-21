@@ -1,0 +1,694 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Compass — verified politician (/p/<slug>) and bill (/b/<sitting>/<number>) jumps
+// ─────────────────────────────────────────────────────────────────────────────
+// Paired follow-up to the full-site navigation site map (compass-site-map.mjs).
+// Resolves explicit navigation requests ("take me to Bernie Sanders", "open
+// Mike Lee's profile", "go to H.R. 8035", "take me to the Ukraine Security
+// Supplemental Appropriations Act") to routes that exist in the repo's own
+// data:
+//   · politicians: db/share-index.json `people` (generated from cmp-data.js, the
+//     roster person.html renders) — the key IS the /p/<slug> id;
+//   · bills: bill-search-index.js (committed /b/ pages, mirrored in
+//     compass-entity-bills.mjs) plus the generated bill pages the scheduled bill
+//     job adds (bill-pages index blob), which the function passes in.
+// Nothing is guessed: a route is only returned when it is in that data. Several
+// matches → a clarifying reply naming them, no navigation. No match → a reply
+// pointing at /reps or /library?mode=legislation, no navigation.
+// Ordinary questions ("where does Bernie Sanders stand on healthcare?") are
+// not navigation requests and return null so the normal Compass Q&A answers.
+
+import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
+import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
+
+const PID_RE = /^[a-z0-9_]{1,80}$/;
+const SITTING_RE = /^(?:1[0-9]{2}|20[0-9]{2}[A-Z]{2})$/;
+const BILL_NUMBER_RE = /^[A-Za-z][A-Za-z.\- ]{0,30}[0-9][A-Za-z0-9.\- ]{0,20}$|^[A-Za-z]+ — [A-Za-z]+$/;
+
+export function compassPersonRoute(pid) {
+  return PID_RE.test(String(pid || "")) ? "/p/" + pid : null;
+}
+
+export function compassBillRoute(sitting, number) {
+  const s = String(sitting || "");
+  const n = String(number || "");
+  if (!SITTING_RE.test(s) || !n || n.length > 80) return null;
+  return "/b/" + s + "/" + encodeURIComponent(n);
+}
+
+// ── Normalisation ───────────────────────────────────────────────────────────
+export function normalizeEntityText(s) {
+  return String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[\u2019\u2018`]/g, "'")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9'\s]/g, " ")
+    .replace(/'s(?=\s|$)/g, " ")
+    .replace(/s'(?=\s|$)/g, "s")
+    .replace(/'/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const SUFFIXES = new Set(["jr", "sr", "ii", "iii", "iv", "v"]);
+function nameTokens(s) {
+  return normalizeEntityText(s).split(" ").filter((t) => t && !SUFFIXES.has(t));
+}
+
+const STATE_NAMES = [
+  "alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware",
+  "florida", "georgia", "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas", "kentucky",
+  "louisiana", "maine", "maryland", "massachusetts", "michigan", "minnesota", "mississippi", "missouri",
+  "montana", "nebraska", "nevada", "new hampshire", "new jersey", "new mexico", "new york",
+  "north carolina", "north dakota", "ohio", "oklahoma", "oregon", "pennsylvania", "rhode island",
+  "south carolina", "south dakota", "tennessee", "texas", "utah", "vermont", "virginia", "washington",
+  "west virginia", "wisconsin", "wyoming", "district of columbia",
+];
+const STATE_ABBR = {
+  al: "alabama", ak: "alaska", az: "arizona", ar: "arkansas", ca: "california", co: "colorado", ct: "connecticut",
+  de: "delaware", fl: "florida", ga: "georgia", hi: "hawaii", id: "idaho", il: "illinois", in: "indiana",
+  ia: "iowa", ks: "kansas", ky: "kentucky", la: "louisiana", me: "maine", md: "maryland", ma: "massachusetts",
+  mi: "michigan", mn: "minnesota", ms: "mississippi", mo: "missouri", mt: "montana", ne: "nebraska", nv: "nevada",
+  nh: "new hampshire", nj: "new jersey", nm: "new mexico", ny: "new york", nc: "north carolina", nd: "north dakota",
+  oh: "ohio", ok: "oklahoma", or: "oregon", pa: "pennsylvania", ri: "rhode island", sc: "south carolina",
+  sd: "south dakota", tn: "tennessee", tx: "texas", ut: "utah", vt: "vermont", va: "virginia", wa: "washington",
+  wv: "west virginia", wi: "wisconsin", wy: "wyoming", dc: "district of columbia",
+};
+
+// ── Index ───────────────────────────────────────────────────────────────────
+function officeFlags(office) {
+  const o = String(office || "").toLowerCase();
+  const candidate = /candidate/.test(o);
+  const former = /^former\b/.test(o);
+  const federal = /\bu\.?s\.?\b|united states/.test(o);
+  return {
+    senator: /senator/.test(o) && !/state senator/.test(o) || (/senate/.test(o) && federal),
+    stateSenator: /state senator|state senate/.test(o),
+    representative: /representative|assembly|delegate|house/.test(o),
+    federalRep: federal && /representative|house/.test(o),
+    governor: /governor/.test(o),
+    president: /president/.test(o) && !/vice/.test(o),
+    vicePresident: /vice president/.test(o),
+    candidate,
+    former,
+    sitting: !candidate && !former,
+  };
+}
+
+function sittingLabel(s) {
+  if (/^\d+$/.test(s)) return s + ordinal(Number(s)) + " Congress";
+  const m = /^(\d{4})GS$/.exec(s);
+  if (m) return "Utah " + m[1] + " General Session";
+  return s;
+}
+function ordinal(n) {
+  const v = n % 100;
+  if (v >= 11 && v <= 13) return "th";
+  return { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th";
+}
+
+export function buildCompassEntityIndex(opts = {}) {
+  const share = opts.shareIndex || SHARE_INDEX;
+  const people = [];
+  const personRoutes = new Set();
+  const bySlug = new Map();
+  for (const [pid, row] of Object.entries((share && share.people) || {})) {
+    if (!PID_RE.test(pid) || !row || typeof row.n !== "string" || !row.n.trim()) continue;
+    const tokens = nameTokens(row.n);
+    if (!tokens.length) continue;
+    const stateText = normalizeEntityText(String(row.s || ""));
+    const p = {
+      pid,
+      route: "/p/" + pid,
+      name: row.n.trim(),
+      office: String(row.o || "").trim(),
+      state: String(row.s || "").trim(),
+      stateText,
+      tokens,
+      full: tokens.join(" "),
+      last: tokens[tokens.length - 1],
+      first: tokens[0],
+      flags: officeFlags(row.o),
+    };
+    people.push(p);
+    personRoutes.add(p.route);
+    bySlug.set(pid, p);
+  }
+  const aliases = new Map();
+  for (const [from, to] of Object.entries((share && share.personAliases) || {})) {
+    if (PID_RE.test(from) && bySlug.has(to)) {
+      aliases.set(from, to);
+      personRoutes.add("/p/" + from);
+    }
+  }
+
+  const bills = [];
+  const billRoutes = new Set();
+  const seen = new Set();
+  const addBill = (sitting, number, title) => {
+    const route = compassBillRoute(sitting, number);
+    if (!route || !BILL_NUMBER_RE.test(String(number))) return;
+    const key = sitting + "|" + number;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const parsed = parseBillNumber(String(number));
+    const b = {
+      sitting: String(sitting),
+      number: String(number),
+      title: String(title || "").trim(),
+      route,
+      type: parsed ? parsed.type : "",
+      num: parsed ? parsed.num : "",
+      titleNorm: normalizeEntityText(title || ""),
+      amendment: /amdt/i.test(String(number)),
+      nomination: /—/.test(String(number)),
+    };
+    b.titleCore = titleCore(b.titleNorm);
+    bills.push(b);
+    billRoutes.add(route);
+  };
+  for (const r of opts.billRows || COMPASS_BILL_ROWS) if (Array.isArray(r)) addBill(r[0], r[1], r[2]);
+  for (const r of opts.extraBillRows || []) if (Array.isArray(r)) addBill(r[0], r[1], r[2]);
+
+  return { people, bySlug, aliases, personRoutes, bills, billRoutes };
+}
+
+function titleCore(t) {
+  return String(t || "")
+    .replace(/^(the|a|an)\s+/, "")
+    .replace(/\s+(of\s+)?(19|20)\d\d$/, "")
+    .trim();
+}
+
+let DEFAULT_INDEX = null;
+export function defaultCompassEntityIndex() {
+  if (!DEFAULT_INDEX) DEFAULT_INDEX = buildCompassEntityIndex();
+  return DEFAULT_INDEX;
+}
+
+// ── Bill numbers ────────────────────────────────────────────────────────────
+const TYPE_WORDS = [
+  [/^(h r|hr|house bill|house resolution bill)$/, "hr"],
+  [/^(s|senate bill|sb)$/, "s"],
+  [/^(h j res|hj res|hjres|hjr|house joint resolution)$/, "hjres"],
+  [/^(s j res|sj res|sjres|sjr|senate joint resolution)$/, "sjres"],
+  [/^(h con res|hconres|hcr|house concurrent resolution)$/, "hconres"],
+  [/^(s con res|sconres|scr|senate concurrent resolution)$/, "sconres"],
+  [/^(h res|hres|house resolution)$/, "hres"],
+  [/^(s res|sres|senate resolution)$/, "sres"],
+  [/^(h amdt|hamdt|house amendment)$/, "hamdt"],
+  [/^(s amdt|samdt|senate amendment)$/, "samdt"],
+  [/^(h b|hb|utah house bill)$/, "hb"],
+  [/^(s b|utah senate bill)$/, "sb"],
+];
+function typeKey(raw) {
+  const t = String(raw || "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
+  for (const [re, key] of TYPE_WORDS) if (re.test(t)) return key;
+  return "";
+}
+export function parseBillNumber(number) {
+  const m = /^(.+?)\s*(\d+)\s*$/.exec(String(number || "").trim());
+  if (!m) return null;
+  const type = typeKey(m[1]);
+  return type ? { type, num: String(Number(m[2])) } : null;
+}
+
+// Find a bill citation inside free text. Returns { type, num, congress } or null.
+export function findBillCitation(text) {
+  let t = " " + String(text || "").toLowerCase().replace(/[\u2019]/g, "'") + " ";
+  let congress = "";
+  const cg = /\b(\d{3})\s*(?:st|nd|rd|th)?\s+congress\b/.exec(t) || /\bcongress\s+(\d{3})\b/.exec(t);
+  if (cg) { congress = cg[1]; t = t.replace(cg[0], " "); }
+  const utah = /\b(20\d\d)\s+(?:utah\s+)?(?:general\s+session|gs)\b/.exec(t);
+  if (utah) { congress = utah[1] + "GS"; t = t.replace(utah[0], " "); }
+  t = t.replace(/\b([hs])\s*\.\s*/g, "$1 ").replace(/\b(res|amdt|j|con)\s*\.\s*/g, "$1 ");
+  t = t.replace(/([a-z])\.(?=\s|$|\d)/g, "$1 "); // trailing dot: "h b. 37" → "h b 37"
+  t = t.replace(/([a-z])(\d)/g, "$1 $2").replace(/\s+/g, " ");
+  const patterns = [
+    [/\b(house joint resolution|h j res|hj res|hjres|hjr) (\d+)\b/, "hjres"],
+    [/\b(senate joint resolution|s j res|sj res|sjres|sjr) (\d+)\b/, "sjres"],
+    [/\b(house concurrent resolution|h con res|hconres|hcr) (\d+)\b/, "hconres"],
+    [/\b(senate concurrent resolution|s con res|sconres|scr) (\d+)\b/, "sconres"],
+    [/\b(house amendment|h amdt|hamdt) (\d+)\b/, "hamdt"],
+    [/\b(senate amendment|s amdt|samdt) (\d+)\b/, "samdt"],
+    [/\b(house resolution|h res|hres) (\d+)\b/, "hres"],
+    [/\b(senate resolution|s res|sres) (\d+)\b/, "sres"],
+    [/\b(utah house bill|h b|hb) (\d+)\b/, "hb"],
+    [/\b(utah senate bill|s b|sb) (\d+)\b/, "sb"],
+    [/\b(house bill|h r|hr) (\d+)\b/, "hr"],
+    [/\b(senate bill|s) (\d+)\b/, "s"],
+  ];
+  for (const [re, type] of patterns) {
+    const m = re.exec(t);
+    if (m) return { type, num: String(Number(m[2])), congress, raw: m[0].trim() };
+  }
+  return null;
+}
+
+// ── Intent detection ────────────────────────────────────────────────────────
+const NAV_LEAD_RE =
+  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|now)\s+)*(?:please\s+)?(take me to|take me|go to|bring me to|bring me|navigate to|navigate me to|navigate|head to|head over to|jump to|send me to|send me|get me to|open up|open|show me|pull up|visit|view|load)\b\s*(.*)$/;
+
+const QUESTION_RE = /\b(where|what|whats|why|how|who|whom|when|which|did|does|do|is|are|was|were|has|have|had|stand|stands|stance|stances|position|positions|vote|votes|voted|voting|record|support|supports|supported|oppose|opposes|opposed|believe|believes|think|thinks|say|says|said|explain|tell|compare|versus|vs|sponsor|sponsored|cosponsor|passed|fail|failed)\b/;
+
+// Site sections the #1882 client/site map already handles. If the target names
+// one of these, the entity resolver stays out of the way.
+const SITE_SECTION_RE =
+  /\b(sunlight|rocky mountain power|rate case|stance|stances|join the people|my profile|alignment|align|ballot|represent|representatives|location|district|districts|compare|tracker|bills page|bills and legislation|legislation|library|usa voice|voice|rooms?|education|academy|learn|lessons|compass|evidence|money|issues|about|record|say vs do|search|home|homepage|page|mandate|courts|community|account|settings|sign in|log in)\b/;
+
+function cleanTarget(s) {
+  return String(s || "")
+    .replace(/[?!.\s]+$/g, "")
+    .replace(/^(?:to|the|a|an)\s+/i, "")
+    .trim();
+}
+
+function stripPossessive(t) {
+  let s = String(t || "").trim();
+  // "mike lee s" / "bernie sanders s" left by normalizeEntityText splitting "'s".
+  s = s.replace(/\b([a-z0-9]+)\s+s\b(?=\s|$)/g, "$1");
+  s = s.replace(/(?:'s|')$/, "").trim();
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function bareCitationOnly(norm, c) {
+  // The whole message must be the citation (plus "bill"/"the"/congress words).
+  let t = " " + norm + " ";
+  t = t.replace(/\b\d{3}\s*(?:st|nd|rd|th)?\s+congress\b|\bcongress\s+\d{3}\b/g, " ");
+  t = t.replace(/\b(the|bill|of|act)\b/g, " ");
+  const words = t.split(/[\s.]+/).filter(Boolean);
+  const citeWords = String(c.raw || "").toLowerCase().replace(/([a-z])(\d)/g, "$1 $2").split(/[\s.]+/).filter(Boolean);
+  return words.join("").replace(/\s/g, "") === citeWords.join("");
+}
+
+function bareTitleOnly(norm) {
+  if (!/\b(act|resolution|bill)$/.test(norm)) return false;
+  const words = norm.split(" ").filter(Boolean);
+  if (words.length < 2 || words.length > 14) return false;
+  const t = resolveCompassBillTitle(norm);
+  return t.status === "one" || t.status === "many";
+}
+
+/**
+ * Detect an explicit request to open a politician or bill. Returns
+ * { target, kind: "person"|"bill"|"either", verb } or null.
+ */
+export function detectCompassEntityNavIntent(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 240) return null;
+  const norm = normalizeEntityText(raw);
+  if (!norm) return null;
+
+  // "who is / where's the profile of X" style profile lookups.
+  let target = "";
+  let verb = "";
+  const lead = NAV_LEAD_RE.exec(norm);
+  if (lead) {
+    verb = lead[1];
+    target = lead[2];
+  } else {
+    const prof = /^(?:(?:show|open|see|view)\s+)?(?:me\s+)?([a-z0-9'\s]+?)(?:'s|s')?\s+(?:profile|bill file|bill page)(?:\s+page)?$/.exec(norm);
+    if (prof && /profile|bill/.test(norm)) { target = prof[1]; verb = "profile"; }
+    else {
+      // Bare "Sen. Mike Lee" / "Bernie Sanders profile": only a title + name or
+      // an explicit "profile" suffix counts; a bare name alone stays with Q&A.
+      const bare = /^(.+?)\s+profile(?:\s+page)?$/.exec(norm);
+      const titled = /^(?:sen|senator|rep|representative|congressman|congresswoman|gov|governor|president|vice president)\s+[a-z]/.test(norm);
+      if (bare) { target = bare[1]; verb = "profile"; }
+      else if (titled) { target = norm; verb = "title"; }
+      else { target = ""; }
+    }
+  }
+  let bareEntity = false;
+  if (!target) {
+    // Bare bill citation or bill title typed on its own ("hr8035", "HR 8035",
+    // "H.B. 37", "Laken Riley Act"): treat as a request to open that bill file.
+    const bareCite = findBillCitation(raw);
+    if (bareCite && bareCitationOnly(norm, bareCite)) { target = norm; bareEntity = true; }
+    else if (bareTitleOnly(norm)) { target = norm; bareEntity = true; }
+    else return null;
+  }
+  target = cleanTarget(target);
+  if (!target) return null;
+
+  // Polite tail.
+  target = target.replace(/\s+(please|for me|now|thanks|thank you)$/g, "").trim();
+
+  let kind = "either";
+  let explicit = false;
+  // "my profile" is the visitor's own Join the People page (site map), never a politician.
+  const myProfile = /\b(?:my|your) profile\b/.test(target);
+  if (!myProfile && /\bprofile\b/.test(target)) {
+    // "profile" anywhere: "mike lee profile in hawaii", "profile of mike lee",
+    // "mike lee s profile page".
+    kind = "person";
+    explicit = true;
+    target = target
+      .replace(/^(?:the\s+)?profile(?:\s+page)?\s+(?:of|for)\s+/, " ")
+      .replace(/\s*\bprofile(?:\s+page)?\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    target = stripPossessive(target);
+  } else if (!myProfile && /\bpage\b/.test(target) && !!lead && !/\b(?:bills?|home|issues?|stances?|money|evidence|ballot|library|legislation|voice|about|compass|academy|education|learn|tracker|compare|alignment|align|mandate|courts|community|sunlight)\s+page\b/.test(target)) {
+    // "mike lee s page in hawaii", "the page for mike lee in hawaii".
+    kind = "person";
+    explicit = true;
+    target = target
+      .replace(/^(?:the\s+)?page\s+(?:of|for)\s+/, " ")
+      .replace(/\s*\bpage\b/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    target = stripPossessive(target);
+  } else if (/^(?:the\s+)?bill\s+/.test(target) || /\s+(?:bill|bill file|bill page)$/.test(target)) {
+    kind = "bill";
+    explicit = true;
+    target = target.replace(/^(?:the\s+)?bill\s+(?:called\s+|named\s+)?/, "").replace(/\s+(?:bill file|bill page|bill)$/, "").trim();
+  }
+  target = stripPossessive(target.replace(/^(?:the|a|an)\s+/, "").trim());
+  if (!target) return null;
+
+  const citation = findBillCitation(raw);
+  if (citation && kind !== "person") {
+    kind = "bill";
+    explicit = true;
+  }
+
+  // Questions about a politician or bill stay with Q&A.
+  if (QUESTION_RE.test(target) || (!lead && QUESTION_RE.test(norm))) return null;
+  if (lead && /^(show me|open|view)$/.test(verb) && QUESTION_RE.test(norm)) return null;
+  if (bareEntity) explicit = true;
+
+  // Site sections are handled by the site map.
+  if (!citation && SITE_SECTION_RE.test(target)) return null;
+
+  return { target, kind, explicit, verb, citation };
+}
+
+// ── Resolution ──────────────────────────────────────────────────────────────
+function personLabel(p) {
+  const bits = [p.office, p.state].filter(Boolean).join(", ");
+  return p.name + (bits ? " (" + bits + ")" : "");
+}
+function billLabel(b) {
+  return b.number + (b.title ? " " + b.title : "") + " (" + sittingLabel(b.sitting) + ")";
+}
+
+function prominence(p) {
+  let s = 0;
+  if (p.flags.sitting) s += 4;
+  if (/president|vice president/i.test(p.office)) s += 4;
+  if (/\bU\.S\.\b/.test(p.office) || /Leader|Speaker/.test(p.office)) s += 3;
+  if (/^Governor$/i.test(p.office)) s += 3;
+  if (p.flags.candidate) s -= 2;
+  if (p.flags.former) s -= 1;
+  return s;
+}
+
+function extractQualifiers(target) {
+  let t = " " + target + " ";
+  const q = { title: "", state: "", district: "" };
+  const titleRes = [
+    [/\b(?:vice president|vp)\b/, "vicePresident"],
+    [/\bpresident\b/, "president"],
+    [/\b(?:governor|gov)\b/, "governor"],
+    [/\b(?:senator|sen|senators)\b/, "senator"],
+    [/\b(?:representative|rep|congressman|congresswoman|congressmember)\b/, "representative"],
+  ];
+  for (const [re, key] of titleRes) {
+    if (re.test(t)) { q.title = key; t = t.replace(re, " "); break; }
+  }
+  const dist = /\b([a-z]{2})\s+(\d{1,2})\b/.exec(t);
+  if (dist && STATE_ABBR[dist[1]] && /\d/.test(dist[0])) {
+    // keep district text for matching later only if state known; treat as state qualifier
+  }
+  for (const st of STATE_NAMES.slice().sort((a, b) => b.length - a.length)) {
+    const re = new RegExp("\\b(?:of|from|in)?\\s*" + st + "\\b");
+    if (re.test(t) && t.replace(re, " ").trim()) {
+      q.state = st;
+      t = t.replace(re, " ");
+      break;
+    }
+  }
+  if (!q.state) {
+    const m = /\b(?:of|from|in)\s+([a-z]{2})\b/.exec(t);
+    if (m && STATE_ABBR[m[1]]) { q.state = STATE_ABBR[m[1]]; t = t.replace(m[0], " "); }
+  }
+  t = t.replace(/\s+/g, " ").trim();
+  return { q, rest: t };
+}
+
+function matchesTitle(p, title) {
+  if (!title) return true;
+  const f = p.flags;
+  if (title === "senator") return f.senator || f.stateSenator;
+  if (title === "representative") return f.representative;
+  if (title === "governor") return f.governor;
+  if (title === "president") return f.president;
+  if (title === "vicePresident") return f.vicePresident;
+  return true;
+}
+function matchesState(p, state) {
+  if (!state) return true;
+  return new RegExp("\\b" + state + "\\b").test(p.stateText);
+}
+
+function dedupePeople(list) {
+  const seen = new Set();
+  return list.filter((p) => (seen.has(p.pid) ? false : (seen.add(p.pid), true)));
+}
+
+export function resolveCompassPerson(target, index = defaultCompassEntityIndex()) {
+  const { q, rest } = extractQualifiers(normalizeEntityText(target));
+  const tokens = nameTokens(rest);
+  if (!tokens.length) return { status: "none" };
+  const want = tokens.join(" ");
+  let cands = [];
+  let how = "";
+  // slug spoken/typed directly ("bmoore")
+  if (tokens.length === 1 && index.bySlug.has(tokens[0])) { cands = [index.bySlug.get(tokens[0])]; how = "slug"; }
+  if (!cands.length && tokens.length === 1 && index.aliases.has(tokens[0])) { cands = [index.bySlug.get(index.aliases.get(tokens[0]))]; how = "slug"; }
+  if (!cands.length) {
+    cands = index.people.filter((p) => p.full === want);
+    how = "full";
+  }
+  if (!cands.length && tokens.length >= 2) {
+    // first + last, ignoring middle names/initials
+    cands = index.people.filter((p) => p.tokens.length >= 2 && p.first === tokens[0] && p.last === tokens[tokens.length - 1]);
+    how = "firstlast";
+  }
+  if (!cands.length && tokens.length >= 2) {
+    // "bernie" nickname? only accept when the last name matches and first initial matches and unique later
+    cands = index.people.filter((p) => p.last === tokens[tokens.length - 1] && p.tokens.length >= 2 && p.first[0] === tokens[0][0] && tokens[0].length >= 3 && (p.first.startsWith(tokens[0]) || tokens[0].startsWith(p.first)));
+    how = "prefix";
+  }
+  if (!cands.length && tokens.length === 1 && tokens[0].length >= 3) {
+    cands = index.people.filter((p) => p.last === tokens[0]);
+    how = "last";
+  }
+  cands = dedupePeople(cands).filter((p) => matchesTitle(p, q.title) && matchesState(p, q.state));
+  if (!cands.length) return { status: "none", how };
+  if (cands.length === 1) return { status: "one", person: cands[0], how };
+  // A bare surname shared by many: only narrow to sitting officeholders when
+  // exactly one remains; otherwise clarify.
+  if (how === "last" || how === "prefix" || how === "firstlast" || how === "full") {
+    const exactFull = cands.filter((p) => p.full === want);
+    if (exactFull.length === 1 && how !== "last") return { status: "one", person: exactFull[0], how };
+  }
+  const sorted = cands.slice().sort((a, b) => prominence(b) - prominence(a) || a.name.localeCompare(b.name));
+  return { status: "many", people: sorted, how };
+}
+
+function billMatchesCitation(b, c) {
+  if (b.num !== c.num) return false;
+  if (c.congress && b.sitting !== c.congress) return false;
+  if (b.type === c.type) return true;
+  // Spoken "S B 274" normalises to "s b 274"; accept state senate bill too.
+  return false;
+}
+
+export function resolveCompassBillCitation(c, index = defaultCompassEntityIndex()) {
+  let hits = index.bills.filter((b) => billMatchesCitation(b, c));
+  if (!hits.length && c.type === "s") {
+    // "SB" spoken as "S B" → state senate bills.
+  }
+  if (!hits.length) return { status: "none" };
+  if (hits.length === 1) return { status: "one", bill: hits[0] };
+  hits = hits.slice().sort((a, b) => String(b.sitting).localeCompare(String(a.sitting)));
+  return { status: "many", bills: hits };
+}
+
+export function resolveCompassBillTitle(target, index = defaultCompassEntityIndex()) {
+  const want = titleCore(normalizeEntityText(target).replace(/\b(bill|act)\b$/, (m) => m));
+  if (!want || want.length < 4) return { status: "none" };
+  const pool = index.bills.filter((b) => !b.amendment);
+  let hits = pool.filter((b) => b.titleNorm === want || b.titleCore === want);
+  if (!hits.length) {
+    const wantNoAct = want.replace(/\s+act$/, "");
+    hits = pool.filter((b) => b.titleCore.replace(/\s+act$/, "") === wantNoAct);
+  }
+  if (!hits.length && want.split(" ").length >= 2) {
+    const re = new RegExp("\\b" + want.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+    hits = pool.filter((b) => re.test(b.titleNorm));
+  }
+  if (!hits.length) return { status: "none" };
+  // Same bill in several sittings, or House + Senate companions → clarify.
+  const uniq = [];
+  const seen = new Set();
+  for (const b of hits) if (!seen.has(b.route)) { seen.add(b.route); uniq.push(b); }
+  if (uniq.length === 1) return { status: "one", bill: uniq[0] };
+  uniq.sort((a, b) => String(b.sitting).localeCompare(String(a.sitting)));
+  return { status: "many", bills: uniq };
+}
+
+const REPS = { route: "/reps", label: "Who Represents Me" };
+const LIBRARY = { route: "/library?mode=legislation", label: "Bills & Legislation" };
+
+function listPeople(list) {
+  const top = list.slice(0, 4).map(personLabel);
+  const more = list.length > 4 ? " and " + (list.length - 4) + " more" : "";
+  return top.join("; ") + more;
+}
+function listBills(list) {
+  const top = list.slice(0, 4).map(billLabel);
+  const more = list.length > 4 ? " and " + (list.length - 4) + " more" : "";
+  return top.join("; ") + more;
+}
+
+function turn(reply, nav, extra) {
+  return {
+    mode: "frontier",
+    interrupted: false,
+    fallback_to_manual: false,
+    reply,
+    active_topic_key: null,
+    proposed_stance: null,
+    suggested_topics: [],
+    actions: [],
+    stage_directions: nav ? { navigate: nav } : null,
+    entity_jump: extra || null,
+    saved: false,
+  };
+}
+
+/**
+ * Resolve an explicit politician/bill navigation request.
+ * Returns a Compass turn (navigate to a verified route, clarify, or not found)
+ * or null when the message is not an entity navigation request.
+ */
+export function resolveCompassEntityNavigation(text, index = defaultCompassEntityIndex()) {
+  const intent = detectCompassEntityNavIntent(text);
+  if (!intent) return null;
+  const { target, kind } = intent;
+
+  if (kind !== "person") {
+    const c = intent.citation || findBillCitation(target);
+    if (c) {
+      const r = resolveCompassBillCitation(c, index);
+      if (r.status === "one") return billTurn(r.bill);
+      if (r.status === "many") {
+        return turn(
+          "More than one PolitiDex bill file matches " + c.raw.toUpperCase() + ": " + listBills(r.bills) +
+            ". Which one should I open? You can say the Congress or session, for example \"the 119th Congress\".",
+          null,
+          { status: "ambiguous", kind: "bill", matches: r.bills.slice(0, 4).map((b) => b.route) }
+        );
+      }
+      if (kind === "bill" || intent.explicit) return billNotFound(c.raw.toUpperCase());
+    }
+    if (kind !== "person") {
+      const t = resolveCompassBillTitle(target, index);
+      if (t.status === "one") return billTurn(t.bill);
+      if (t.status === "many") {
+        return turn(
+          "More than one PolitiDex bill file matches \"" + target + "\": " + listBills(t.bills) + ". Which one should I open?",
+          null,
+          { status: "ambiguous", kind: "bill", matches: t.bills.slice(0, 4).map((b) => b.route) }
+        );
+      }
+      if (kind === "bill" || /\b(act|bill|resolution|amendment|law)$/.test(target)) return billNotFound(target);
+    }
+  }
+
+  if (kind !== "bill") {
+    const p = resolveCompassPerson(target, index);
+    if (p.status === "one") return personTurn(p.person);
+    if (p.status === "many") {
+      return turn(
+        "More than one profiled official matches \"" + target + "\": " + listPeople(p.people) +
+          ". Which one should I open? You can add the state or office.",
+        null,
+        { status: "ambiguous", kind: "person", matches: p.people.slice(0, 4).map((x) => x.route) }
+      );
+    }
+    if (kind === "person" || intent.explicit || looksLikeName(target)) return personNotFound(target);
+  }
+  return null;
+}
+
+function looksLikeName(target) {
+  const toks = normalizeEntityText(target).split(" ").filter(Boolean);
+  return toks.length >= 1 && toks.length <= 5 && toks.every((t) => /^[a-z']+$/.test(t));
+}
+
+function personTurn(p) {
+  return turn("Opening " + personLabel(p) + ".", { route: p.route, label: p.name + " Profile" }, { status: "match", kind: "person", route: p.route });
+}
+function billTurn(b) {
+  return turn(
+    "Opening " + b.number + (b.title ? ", " + b.title : "") + " (" + sittingLabel(b.sitting) + ").",
+    { route: b.route, label: b.number + " Bill File" },
+    { status: "match", kind: "bill", route: b.route }
+  );
+}
+function personNotFound(target) {
+  return turn(
+    "I couldn't find a PolitiDex profile for \"" + target + "\", so I won't open a page that may not exist. You can search politicians on Who Represents Me (/reps) or the Politician Tracker (/tracker).",
+    null,
+    { status: "not_found", kind: "person", suggest: [REPS.route, "/tracker"] }
+  );
+}
+function billNotFound(target) {
+  return turn(
+    "I couldn't find a PolitiDex bill file for \"" + target + "\", so I won't open a page that may not exist. You can browse bills in the Legislation library (/library?mode=legislation).",
+    null,
+    { status: "not_found", kind: "bill", suggest: [LIBRARY.route] }
+  );
+}
+
+/**
+ * Verify a model-proposed detail route. /p/<slug> must be a roster id or a
+ * known alias; /b/<sitting>/<number> must be an indexed bill page. Returns the
+ * canonical route, or null when the slug is invented. Other routes pass through.
+ */
+export function verifyCompassDetailRoute(route, index = defaultCompassEntityIndex()) {
+  if (typeof route !== "string") return null;
+  const r = route.trim();
+  const pm = /^\/p\/([A-Za-z0-9_]{1,80})\/?$/.exec(r);
+  if (pm) {
+    const pid = pm[1];
+    if (index.bySlug.has(pid)) return "/p/" + pid;
+    const lower = pid.toLowerCase();
+    if (index.bySlug.has(lower)) return "/p/" + lower;
+    if (index.aliases.has(lower)) return "/p/" + index.aliases.get(lower);
+    return null;
+  }
+  if (/^\/b\//i.test(r)) {
+    let dec = r;
+    try { dec = decodeURIComponent(r); } catch { return null; }
+    const bm = /^\/b\/([^/]+)\/(.+?)\/?$/.exec(dec);
+    if (bm) {
+      const route2 = compassBillRoute(bm[1], bm[2]);
+      if (route2 && index.billRoutes.has(route2)) return route2;
+      // Same bill with different casing (a model may lowercase it): canonical case.
+      if (route2) {
+        const lower = route2.toLowerCase();
+        for (const known of index.billRoutes) if (known.toLowerCase() === lower) return known;
+      }
+      return null;
+    }
+    // Legacy short form /b/<slug> (e.g. /b/hr1) from #1882: keep as is.
+    return r;
+  }
+  return r;
+}

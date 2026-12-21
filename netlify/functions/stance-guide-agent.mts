@@ -24,6 +24,12 @@ import {
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
 import { lookupZipReps } from "../lib/compass-zip-lookup.mjs";
+import { getStore } from "@netlify/blobs";
+// Politician / bill jumps: explicit "take me to <politician>" / "go to <bill>"
+// requests are resolved in stance-guide-agent-core.mjs against db/share-index.json
+// and the committed bill pages (netlify/lib/compass-entity-bills.mjs). Bill pages
+// the scheduled bill job generated later live in Blobs "bill-pages" index
+// "index/pages-v1"; they are read here at runtime (never bundled) and merged in.
 // Full-site navigation: the system prompt built in stance-guide-agent-core.mjs
 // carries the verified POLITIDEX SITE MAP (netlify/lib/compass-site-map.mjs), and
 // stage_directions.navigate is validated there so Compass only ever returns a
@@ -196,6 +202,7 @@ export default async (req: Request) => {
       issueKeys: ISSUE_KEYS,
       callThinkingModel,
       callVoiceModel,
+      loadExtraBillRows,
       env: {
         STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
         STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
@@ -214,6 +221,26 @@ export default async (req: Request) => {
     headers: { "Cache-Control": "no-store" },
   });
 };
+
+// Generated bill pages: one small index blob, cached per warm instance for 10 min.
+let generatedBillRowsCache: { at: number; rows: string[][] } | null = null;
+async function loadExtraBillRows(): Promise<string[][]> {
+  if (generatedBillRowsCache && Date.now() - generatedBillRowsCache.at < 10 * 60 * 1000) {
+    return generatedBillRowsCache.rows;
+  }
+  let rows: string[][] = [];
+  try {
+    const idx: any = await getStore("bill-pages").get("index/pages-v1", { type: "json" });
+    const pages = idx && typeof idx === "object" && idx.pages && typeof idx.pages === "object" ? idx.pages : {};
+    for (const e of Object.values<any>(pages)) {
+      if (e && e.s && e.n) rows.push([String(e.s), String(e.n), String(e.t || "")]);
+    }
+  } catch {
+    rows = [];
+  }
+  generatedBillRowsCache = { at: Date.now(), rows };
+  return rows;
+}
 
 export const config: Config = {
   path: "/api/stance-guide-agent",
