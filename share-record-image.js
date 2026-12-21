@@ -851,6 +851,145 @@
     return { lines: lines, clipped: false };
   }
 
+  // ── BILL SHARE-CARD REDESIGN: navy-and-gold + canonical branch colour ────────
+  // Mirrors the issue share card (#1860): deep navy gradient (#0d1730 → #0a1124 →
+  // #070b18) with the primary branch's wash at the top, a branch-coloured border
+  // (thicker along the top) inside a thin gold hairline, and a branch-coloured glow.
+  // The branch pill names the bill's primary core issue branch, and the secondary
+  // branch tags follow in canonical PDXIssueColors order. Every colour comes from
+  // PDXIssueColors; an unmapped bill gets the gold accent and no borrowed branch.
+  // Drawn in the brand band beside the wordmark, so the card's height and every
+  // section below it stay exactly where they were.
+  function billBranchSkin(rec) {
+    var C = null;
+    try { C = window.PDXIssueColors; } catch (e) { C = null; }
+    var tok = function (k) {
+      try { if (k && C && typeof C.getIssueColor === 'function') { var t = C.getIssueColor(k); if (t && t.mapped && t.key) return t; } } catch (e) {}
+      return null;
+    };
+    var order = [];
+    try { order = C && typeof C.coreOrder === 'function' ? C.coreOrder().map(str) : []; } catch (e) { order = []; }
+    var rank = function (k) { var i = order.indexOf(k); return i < 0 ? 1e9 : i; };
+    var primary = tok(rec.issueKey);
+    var pool = [];
+    (rec.rows || []).forEach(function (r) { if (r && r.key) pool.push(r.key); });
+    (rec.pills || []).forEach(function (t) { if (t && t.key) pool.push(t.key); });
+    var cores = [], seen = {};
+    pool.forEach(function (k) { var t = tok(k); if (t && !seen[t.key]) { seen[t.key] = 1; cores.push(t); } });
+    cores.sort(function (a, b) { return rank(a.key) - rank(b.key); });
+    if (!primary && cores.length) primary = cores[0];
+    var secondary = cores.filter(function (t) { return !primary || t.key !== primary.key; });
+    return {
+      primary: primary ? { key: primary.key, label: primary.label, color: primary.color, soft: primary.soft, wash: primary.wash, ink: primary.ink } : null,
+      secondary: secondary.map(function (t) { return { key: t.key, label: t.label, color: t.color, soft: t.soft, ink: t.ink }; })
+    };
+  }
+
+  // Brand band: x from just right of the wordmark to just left of the BILL badge.
+  // Row 1 carries the primary branch pill, and the secondary branch tags (canonical
+  // PDXIssueColors order) flow on beside it, so the first row fills to the right instead of
+  // leaving it empty. When the next tag is too wide for what is left of row 1, it is set on
+  // two balanced lines inside a narrower pill if that fits. Secondary type never drops below
+  // 22px on the 1080px canvas (about 8px at a 390px phone width), and up to three rows are
+  // used before a gold "+N" tag counts the rest.
+  function billBranchBandOps(skin, measure, ops, texts) {
+    var X0 = 306, X1 = 902, gap = 10, SEC_FS = 22, MAX_ROWS = 3;
+    var pr = skin.primary;
+    if (!pr && !skin.secondary.length) return;
+    function textW(label, f, ls) { return measure(label, f) + ls * label.length; }
+    function mk(it, fs) {
+      var f = (it.primary ? '800 ' : '700 ') + fs + 'px ' + COND, ls = it.primary ? 1.8 : 1.0;
+      var label = String(it.t.label || '').toUpperCase();
+      var dot = it.primary ? 22 : 14;
+      var w = textW(label, f, ls) + (it.primary ? 46 : 26) + dot;
+      return { it: it, f: f, ls: ls, label: label, lines: [label], dot: dot, w: w, h: it.primary ? 50 : 40, fs: fs };
+    }
+    // Two balanced lines: the split that makes the wider line as narrow as possible.
+    function mkTwo(m) {
+      var words = m.label.split(/\s+/).filter(Boolean);
+      if (words.length < 2) return null;
+      var best = null;
+      for (var i = 1; i < words.length; i++) {
+        var a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+        var w = Math.max(textW(a, m.f, m.ls), textW(b, m.f, m.ls));
+        if (!best || w < best.w) best = { lines: [a, b], w: w };
+      }
+      var t = {};
+      for (var k in m) t[k] = m[k];
+      t.lines = best.lines; t.w = best.w + 26 + m.dot; t.h = 62; t.two = true;
+      return t;
+    }
+    function mkMore(n) {
+      var m = mk({ t: { key: '', label: '+' + n, color: '#d4af37', soft: 'rgba(212,175,55,0.12)', ink: '#e6cf86' }, primary: false }, SEC_FS);
+      m.more = true;
+      return m;
+    }
+    var prim = pr ? mk({ t: pr, primary: true }, 26) : null;
+    var items = skin.secondary.map(function (t) { return mk({ t: t, primary: false }, SEC_FS); });
+    var startX = X0 + (prim ? prim.w + gap : 0);
+    function flow(list) {
+      var rows = [[]], x = startX;
+      list.forEach(function (src) {
+        var m = src, row = rows[rows.length - 1];
+        var left = rows.length === 1 ? startX : X0;
+        if (!row.length) x = left;
+        if (x + m.w > X1 && (row.length || rows.length === 1)) {
+          var two = rows.length === 1 ? mkTwo(m) : null;
+          if (two && x + two.w <= X1) m = two;
+          else { rows.push([]); row = rows[rows.length - 1]; x = X0; }
+        }
+        m.x = x; row.push(m); x += m.w + gap;
+      });
+      return rows;
+    }
+    var rows = flow(items);
+    if (rows.length > MAX_ROWS) {
+      // Keep the canonical prefix that leaves room for the gold "+N" tag on the last row.
+      var keep = items.length - 1;
+      for (; keep > 0; keep--) {
+        var trial = flow(items.slice(0, keep).concat([mkMore(items.length - keep)]));
+        if (trial.length <= MAX_ROWS) break;
+      }
+      rows = flow(items.slice(0, keep).concat([mkMore(items.length - keep)]));
+    }
+    var nRows = Math.min(MAX_ROWS, rows.length);
+    var heights = rows.slice(0, nRows).map(function (row, ri) {
+      var h = ri === 0 ? 52 : 42;
+      row.forEach(function (m) { if (m.two) h = Math.max(h, m.h + 4); });
+      if (ri === 0 && prim) h = Math.max(h, prim.h + 2);
+      return h;
+    });
+    var gapY = nRows >= 3 ? 5 : 8;
+    var totalH = heights.reduce(function (a, b) { return a + b; }, 0) + gapY * (nRows - 1);
+    var y = 90 - totalH / 2;   // centred on the BILL badge (y 64..116), inside the wordmark's span
+    rows.slice(0, nRows).forEach(function (row, ri) {
+      var rh = heights[ri];
+      if (ri === 0 && prim) {
+        var cy1 = y + rh / 2, t0 = prim.it.t, py0 = cy1 - prim.h / 2;
+        ops.push({ op: 'pill', x: X0, y: py0, w: prim.w, h: prim.h, fill: t0.soft, line: t0.color, lw: 3, r: prim.h / 2, branch: 'primary', branchKey: t0.key });
+        ops.push({ op: 'dot', x: X0 + 26, y: cy1, r: 7, fill: t0.color });
+        ops.push({ op: 'text', t: prim.label, x: X0 + 48, y: cy1 + prim.fs * 0.36, font: prim.f, color: t0.ink, align: 'left', ls: prim.ls });
+        texts.push(prim.label);
+      }
+      row.forEach(function (m) {
+        var t = m.it.t, py = y + (rh - m.h) / 2, cy = py + m.h / 2;
+        var dx = m.it.primary ? 26 : 17;
+        ops.push({ op: 'pill', x: m.x, y: py, w: m.w, h: m.h, fill: t.soft, line: t.color, lw: m.it.primary ? 3 : 2, r: Math.min(m.h / 2, 22),
+          branch: m.more ? 'more' : (m.it.primary ? 'primary' : 'secondary'), branchKey: t.key });
+        ops.push({ op: 'dot', x: m.x + dx, y: cy, r: m.it.primary ? 7 : 5, fill: t.color });
+        var tx = m.x + dx + m.dot;
+        if (m.two) {
+          ops.push({ op: 'text', t: m.lines[0], x: tx, y: cy - m.fs * 0.12, font: m.f, color: t.ink, align: 'left', ls: m.ls });
+          ops.push({ op: 'text', t: m.lines[1], x: tx, y: cy + m.fs * 0.98, font: m.f, color: t.ink, align: 'left', ls: m.ls });
+        } else {
+          ops.push({ op: 'text', t: m.label, x: tx, y: cy + m.fs * 0.36, font: m.f, color: t.ink, align: 'left', ls: m.ls });
+        }
+        texts.push(m.label);
+      });
+      y += rh + gapY;
+    });
+  }
+
   // Builds the full draw list for one record. Every string on the image comes
   // through here, which is what lets the test read the image's words without a
   // browser. Returns { ops, texts, family, person }.
@@ -891,12 +1030,16 @@
     var NEUTRAL = { bg: 'rgba(159,180,212,0.10)', line: 'rgba(159,180,212,0.22)', ink: '#8aa0c4', lw: 2 };
 
     // ground: the site's page colour with the profile-hero wash at the top
-    ops.push({ op: 'ground' });
+    // Bill cards: the navy-and-gold redesign, tinted by the primary branch colour.
+    var billSkin = rec.kind === 'bill' ? billBranchSkin(rec) : null;
+    if (billSkin) ops.push({ op: 'ground', bill: true, branch: billSkin.primary ? billSkin.primary.color : '', wash: billSkin.primary ? billSkin.primary.wash : '', soft: billSkin.primary ? billSkin.primary.soft : '' });
+    else ops.push({ op: 'ground' });
 
     // Brand row: the PDX mark the site puts in every letterhead's corner, the wordmark, the evidence label.
     // The real logo asset (assets/politidex-wordmark.png, 720x393: scales + PoliDex + tagline).
     ops.push({ op: 'logo', x: PAD - 8, y: 26, h: 128 });
     texts.push('POLITIDEX');   // the wordmark reads PoliDex; kept so the image's words can be checked
+    if (billSkin) billBranchBandOps(billSkin, measure, ops, texts);
     // A stance card's corner badge says what the picture is; its evidence type is named in the Evidence block.
     var ev = rec.kind === 'stance' ? 'STANCE' : (rec.kind === 'bill' ? 'BILL' : (rec.evType ? EV_LABEL[rec.evType] : ''));
     if (ev) {
@@ -2116,7 +2259,27 @@
     var ctx = canvas.getContext('2d');
     ctx.textBaseline = 'alphabetic';
     p.ops.forEach(function (o) {
-      if (o.op === 'ground') {
+      if (o.op === 'ground' && o.bill) {
+        // Bill share-card redesign: deep navy gradient, primary-branch wash at the top,
+        // branch border (3px, thicker 8px along the top), gold hairline, branch glow.
+        var bgN = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        bgN.addColorStop(0, '#0d1730'); bgN.addColorStop(0.45, '#0a1124'); bgN.addColorStop(1, '#070b18');
+        ctx.fillStyle = bgN; ctx.fillRect(0, 0, W, canvas.height);
+        var bc = o.branch || '#d4af37', brgb = rgbOf(bc);
+        var washA = o.branch ? 0.26 : 0.10;
+        var bw = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, W * 0.72);
+        bw.addColorStop(0, 'rgba(' + brgb + ',' + washA + ')'); bw.addColorStop(0.6, 'rgba(' + brgb + ',0)');
+        ctx.fillStyle = bw; ctx.fillRect(0, 0, W, W * 0.72);
+        ctx.save();
+        // branch glow just inside the edge
+        ctx.shadowColor = 'rgba(' + brgb + ',0.45)'; ctx.shadowBlur = 28;
+        ctx.strokeStyle = bc; ctx.lineWidth = 3;
+        ctx.strokeRect(6, 6, W - 12, canvas.height - 12);
+        ctx.restore();
+        ctx.fillStyle = bc; ctx.fillRect(0, 0, W, 8);
+        ctx.strokeStyle = 'rgba(212,175,55,0.55)'; ctx.lineWidth = 2;
+        ctx.strokeRect(14, 14, W - 28, canvas.height - 28);
+      } else if (o.op === 'ground') {
         ctx.fillStyle = BG; ctx.fillRect(0, 0, W, canvas.height);
         var g = ctx.createLinearGradient(0, 0, 0, 640);
         g.addColorStop(0, 'rgba(30,53,96,0.42)'); g.addColorStop(1, 'rgba(30,53,96,0)');
@@ -2501,6 +2664,35 @@
     return who + ' voted ' + rec.vote + (rec.ident ? ' on ' + rec.ident : '') + (rec.date ? ', ' + rec.date : '') + '. Source: ' + rec.citation + '. ' + slugUrl(rec.pid);
   }
 
+  // The bill share sheets (the lens picker and the preview + Share/Save fallback) wear the
+  // same navy-and-gold card as the image: deep navy gradient, gold hairline, and — once the
+  // bill's payload is known — the primary branch colour on the border, top edge and glow.
+  // The bill preview's "Share image" becomes the full-width gold call to action.
+  var BILL_SHEET_NAVY = 'radial-gradient(120% 60% at 50% 0%,rgba(212,175,55,0.10),transparent 60%),linear-gradient(180deg,#0d1730 0%,#0a1124 45%,#070b18 100%)';
+  function billSheetPanelStyle(radius) {
+    return 'background:' + BILL_SHEET_NAVY + ';border:1px solid rgba(212,175,55,0.45);border-top:3px solid rgba(212,175,55,0.75);border-radius:' + radius + ';' +
+      'box-shadow:0 -12px 40px rgba(0,0,0,0.55),0 0 0 1px rgba(212,175,55,0.28),0 0 28px rgba(212,175,55,0.12);';
+  }
+  // `src` is the bill payload (picker) or the normalized bill record itself (preview sheet).
+  function billSheetSkin(panel, src) {
+    if (!panel || !panel.style || !src) return;
+    var rec;
+    if (src.kind === 'bill') rec = src;
+    else { try { rec = fromBill(src); } catch (e) { return; } }
+    var skin = billBranchSkin(rec || {});
+    var pr = skin && skin.primary;
+    if (!pr) return;
+    var wash = pr.wash || pr.soft;
+    panel.style.background = 'radial-gradient(120% 60% at 50% 0%,' + wash + ',transparent 60%),linear-gradient(180deg,#0d1730 0%,#0a1124 45%,#070b18 100%)';
+    panel.style.borderColor = pr.color;
+    panel.style.borderTopColor = pr.color;
+    panel.style.boxShadow = '0 -12px 40px rgba(0,0,0,0.55),0 0 0 1px rgba(212,175,55,0.28),0 0 28px ' + (pr.soft || 'rgba(212,175,55,0.12)');
+    panel.setAttribute('data-pdx-bill-branch', pr.key);
+  }
+  var BILL_GOLD_CTA = 'display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:10px 18px;border-radius:12px;' +
+    'border:1px solid #f1d98a;background:linear-gradient(180deg,#f3dc8e 0%,#d4af37 55%,#b8912a 100%);color:#0a0f1e;' +
+    'font:800 17px/1.2 "Barlow Condensed",Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 6px 18px rgba(212,175,55,0.28),inset 0 1px 0 rgba(255,255,255,0.45);cursor:pointer;';
+
   // ── the fallback sheet: preview + Share (fresh tap) + Save ─────────────────
   // Used when the platform refused the share (no file sharing, or the tap's
   // activation expired while the image was drawn). A second tap on "Share
@@ -2578,17 +2770,21 @@
     el.style.cssText = 'position:fixed;inset:0;z-index:' + clear.z + ';background:rgba(3,8,18,.82);display:flex;align-items:center;justify-content:center;padding:' + clear.pad + ';box-sizing:border-box;';
     var canFiles = false;
     try { canFiles = !!(navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: 'image/png' })] })); } catch (e) {}
+    var billSheet = !!(rec && rec.kind === 'bill');
     el.innerHTML =
-      '<div style="background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:14px;max-width:420px;width:100%;max-height:100%;overflow:auto;padding:14px;color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
+      '<div' + (billSheet ? ' data-pdx-bill-sheet="preview"' : '') + ' style="' + (billSheet ? billSheetPanelStyle('14px') : 'background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:14px;') + 'max-width:420px;width:100%;max-height:100%;overflow:auto;padding:14px;color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
         '<img alt="Share image preview" style="display:block;width:100%;height:auto;border-radius:8px;" src="' + url + '">' +
         (msg ? '<p style="margin:.6rem 0 0;color:#9fb4d4;font-size:13px;">' + msg + '</p>' : '') +
         '<p data-shr="hint" style="margin:.5rem 0 0;padding:4px 6px;border-radius:6px;color:#9fb4d4;font-size:13px;font-weight:600;">Tip: press and hold the picture to save it.</p>' +
-        '<div style="display:flex;gap:8px;margin-top:12px;">' +
-          (canFiles ? '<button type="button" data-shr="share" style="flex:1;min-height:44px;border-radius:10px;border:0;background:#f5c842;color:#111;font-weight:700;">Share image</button>' : '') +
+        (billSheet && canFiles ? '<div style="margin-top:12px;"><button type="button" data-shr="share" data-pdx-bill-sharecta="1" style="' + BILL_GOLD_CTA + '">Share image</button></div>' : '') +
+        '<div style="display:flex;gap:8px;margin-top:' + (billSheet && canFiles ? '8' : '12') + 'px;">' +
+          (canFiles && !billSheet ? '<button type="button" data-shr="share" style="flex:1;min-height:44px;border-radius:10px;border:0;background:#f5c842;color:#111;font-weight:700;">Share image</button>' : '') +
           '<button type="button" data-shr="save" style="flex:1;min-height:44px;border-radius:10px;border:1px solid rgba(159,180,212,.35);background:rgba(159,180,212,.1);color:#dbe6f5;font-weight:700;">Save image</button>' +
           '<button type="button" data-shr="close" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(159,180,212,.25);background:transparent;color:#9fb4d4;">Close</button>' +
         '</div>' +
       '</div>';
+    // The preview sheet wears the bill's primary branch colour, like the picker and the image.
+    if (billSheet) { try { billSheetSkin(el.querySelector('[data-pdx-bill-sheet="preview"]'), rec); } catch (eSkin) {} }
     // Swap the preview to a data: URL so press-and-hold "Download image" works everywhere.
     try {
       if (typeof FileReader === 'function') {
@@ -3612,14 +3808,14 @@
 
   // ── the picker: "Whole bill" + one button per lens ─────────────────────────────────────────
   function closePicker() { var el = document.getElementById('pdx-bcard-sheet'); if (el && el.parentNode) el.parentNode.removeChild(el); }
-  function pickerShell(titleText) {
+  function pickerShell(titleText, bill) {
     closePicker();
     var el = document.createElement('div');
     el.id = 'pdx-bcard-sheet';
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Share this bill as an image');
     var clear = sheetClearance();
     el.style.cssText = 'position:fixed;inset:0;z-index:' + clear.z + ';background:rgba(3,8,18,.78);display:flex;align-items:flex-end;justify-content:center;padding:' + clear.pad + ';box-sizing:border-box;';
-    el.innerHTML = '<div data-bc="panel" style="background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:16px 16px 0 0;max-width:460px;width:100%;max-height:86%;overflow:auto;padding:16px 14px;color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
+    el.innerHTML = '<div data-bc="panel"' + (bill ? ' data-pdx-bill-sheet="picker"' : '') + ' style="' + (bill ? billSheetPanelStyle('16px 16px 0 0') : 'background:#0f1d36;border:1px solid rgba(159,180,212,.25);border-radius:16px 16px 0 0;') + 'max-width:460px;width:100%;max-height:86%;overflow:auto;padding:16px 14px;color:#dbe6f5;font:500 14px/1.4 Inter,Arial,sans-serif;">' +
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;"><strong data-bc="title" style="font:700 15px/1.25 \'Barlow Condensed\',Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f5c842;"></strong>' +
       '<button type="button" data-bc="close" aria-label="Close" style="min-height:36px;min-width:36px;border-radius:10px;border:1px solid rgba(159,180,212,.25);background:transparent;color:#9fb4d4;font-size:18px;line-height:1;">×</button></div>' +
       '<div data-bc="body"></div></div>';
@@ -3652,10 +3848,11 @@
   // to 'direct' when the bill has one card only (no lenses) and it was shared straight away.
   function pickBill(ref, detail, btn) {
     ref = ref || {};
-    var el = pickerShell('Share ' + (clean(ref.number) || 'this bill') + ' as an image');
+    var el = pickerShell('Share ' + (clean(ref.number) || 'this bill') + ' as an image', true);
     pickerMsg(el, 'Getting the bill…');
     return payloadFor(ref, detail).then(function (payload) {
       if (!el.parentNode) return null;
+      try { if (payload) billSheetSkin(el.querySelector('[data-bc="panel"]'), payload); } catch (eSkin) {}
       if (!payload) { pickerMsg(el, 'There is no picture card for this bill yet, because it has no sourced list of what is in it and no summary, vote or topic on file. You can share its link.', ref); return el; }
       var choices = billChoices(payload);
       if (choices.length === 1) { closePicker(); return share(billRecord(payload, ''), btn).then(function () { return 'direct'; }); }
