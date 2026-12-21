@@ -1,0 +1,374 @@
+{
+ "state": "TN",
+ "stateName": "Tennessee",
+ "legislature": "Tennessee General Assembly",
+ "session": "114th General Assembly (2025-2026)",
+ "source": "Tennessee General Assembly official bill information pages with enacted summaries and inline House and Senate floor roll-call votes (wapp.capitol.tn.gov) for the 114th General Assembly",
+ "bills": [
+  {
+   "bill": "SB 1004",
+   "billNumber": 1004,
+   "year": 2025,
+   "session": "114th",
+   "title": "Criminal abortion medical exception clarification",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 9; Title 29; Title 33; Title 37; Title 38; Title 39; Title 40; Title 53; Title 56; Title 62; Title 63; Title 68 and Title 71, relative to abortion.",
+   "outcome": "Enacted (signed by Governor April 17, 2025; Public Chapter 217)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1004&ga=114",
+   "issues": [
+    {
+     "issueKey": "pro_life",
+     "supportMeaning": "yea_supports",
+     "rationale": "Clarifies the 'serious risk of substantial and irreversible impairment of a major bodily function' exception to Tennessee's criminal abortion offense, listing qualifying medically diagnosed conditions while excluding any condition related to the woman's mental health."
+    }
+   ]
+  },
+  {
+   "bill": "SB 449",
+   "billNumber": 449,
+   "year": 2025,
+   "session": "114th",
+   "title": "Fertility Treatment and Contraceptive Protection Act",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 63 and Title 68, relative to reproductive health care.",
+   "outcome": "Enacted (signed by Governor April 24, 2025; Public Chapter 247)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0449&ga=114",
+   "issues": [
+    {
+     "issueKey": "contraception_access",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes that an individual has a right to engage in activities associated with contraception and that state law does not prohibit them."
+    },
+    {
+     "issueKey": "ivf_access",
+     "supportMeaning": "yea_supports",
+     "rationale": "Acknowledges the right to perform, receive, or use fertility treatment, including in vitro fertilization and other assisted reproductive technology."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2018",
+   "billNumber": 2018,
+   "year": 2026,
+   "session": "114th",
+   "title": "Immigration detainers honored by law enforcement agencies",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 7; Title 38 and Title 41, relative to enforcement of immigration laws.",
+   "outcome": "Enacted (signed by Governor May 19, 2026; Public Chapter 1001)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2018&ga=114",
+   "issues": [
+    {
+     "issueKey": "deportations",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires memoranda of understanding between certain law enforcement agencies and federal officials on immigration enforcement to require the agency to accept and honor any immigration detainer received from federal immigration authorities."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1704",
+   "billNumber": 1704,
+   "year": 2026,
+   "session": "114th",
+   "title": "State offenses for refusing to depart or reentering after removal",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 7; Title 38; Title 39; Title 40 and Title 41, relative to immigration.",
+   "outcome": "Enacted (signed by Governor April 21, 2026; Public Chapter 771)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1704&ga=114",
+   "issues": [
+    {
+     "issueKey": "deportations",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates Class A misdemeanors for intentionally failing or refusing to depart while a final order of removal is outstanding and for intentionally entering or being found in Tennessee after being denied admission, excluded, deported, or removed."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2219",
+   "billNumber": 2219,
+   "year": 2026,
+   "session": "114th",
+   "title": "County sheriffs required to join a federal 287(g) program",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 7; Title 8; Title 16; Title 17; Title 38; Title 39; Title 40 and Title 41, relative to immigration.",
+   "outcome": "Enacted (signed by Governor May 19, 2026; Public Chapter 1015)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2219&ga=114",
+   "issues": [
+    {
+     "issueKey": "deportations",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the sheriff of each county to enter into an agreement under an available federal 287(g) immigration enforcement program."
+    },
+    {
+     "issueKey": "border_security",
+     "supportMeaning": "yea_supports",
+     "rationale": "Mandates county sheriff participation in federal 287(g) immigration enforcement agreements."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1707",
+   "billNumber": 1707,
+   "year": 2026,
+   "session": "114th",
+   "title": "Courts required to cooperate with federal immigration enforcement",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 7; Title 8; Title 16; Title 17 and Title 38, relative to immigration.",
+   "outcome": "Enacted (signed by Governor May 7, 2026; Public Chapter 953)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1707&ga=114",
+   "issues": [
+    {
+     "issueKey": "deportations",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires, until February 1, 2029, each court to cooperate with the U.S. Department of Homeland Security and federal immigration authorities, and allows judges who obstruct their lawful operations to be referred for judicial misconduct proceedings."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2532",
+   "billNumber": 2532,
+   "year": 2026,
+   "session": "114th",
+   "title": "Education Freedom Scholarships cap raised to 35,000",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 49, relative to education.",
+   "outcome": "Enacted (signed by Governor May 7, 2026; Public Chapter 963)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2532&ga=114",
+   "issues": [
+    {
+     "issueKey": "school_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Increases, from 25,000 to 35,000, the maximum number of Education Freedom Scholarships that may be awarded to eligible students."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1360",
+   "billNumber": 1360,
+   "year": 2025,
+   "session": "114th",
+   "title": "Arms dealer and seller civil liability limits and firearm preemption",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 29, Chapter 42 and Title 39, relative to weapons.",
+   "outcome": "Enacted (signed by Governor May 2, 2025; Public Chapter 329)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1360&ga=114",
+   "issues": [
+    {
+     "issueKey": "gun_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Limits civil liability actions against arms dealers, manufacturers, and sellers, expands protected 'qualified products', and strengthens preemption of local regulation of firearms."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1093",
+   "billNumber": 1093,
+   "year": 2025,
+   "session": "114th",
+   "title": "Machine gun conversion devices and firearm offense penalties",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 39 and Title 40, relative to firearms.",
+   "outcome": "Enacted (signed by Governor May 21, 2025; Public Chapter 513)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1093&ga=114",
+   "issues": [
+    {
+     "issueKey": "gun_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands the definition of 'machine gun' to include parts designed solely to convert a firearm into a machine gun and raises intentional or knowing machine gun offenses from a Class E to a Class C felony."
+    },
+    {
+     "issueKey": "tough_on_crime",
+     "supportMeaning": "yea_supports",
+     "rationale": "Makes a defendant convicted of aggravated assault involving a firearm used from within a motor vehicle ineligible for parole."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1084",
+   "billNumber": 1084,
+   "year": 2025,
+   "session": "114th",
+   "title": "Dismantling DEI Departments Act",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 5; Title 6; Title 7; Title 8 and Title 49, Chapter 7, relative to the \"Dismantling DEI Departments Act.\"",
+   "outcome": "Enacted (signed by Governor May 9, 2025; Public Chapter 458)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1084&ga=114",
+   "issues": [
+    {
+     "issueKey": "end_dei",
+     "supportMeaning": "yea_supports",
+     "rationale": "Enacts the 'Dismantling DEI Departments Act' covering state and local government and public higher education."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2070",
+   "billNumber": 2070,
+   "year": 2026,
+   "session": "114th",
+   "title": "Tennessee Energy Freedom Act",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 60 and Title 68, relative to the \"Tennessee Energy Freedom Act.\"",
+   "outcome": "Enacted (signed by Governor April 16, 2026; Public Chapter 756)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2070&ga=114",
+   "issues": [
+    {
+     "issueKey": "energy_production",
+     "supportMeaning": "yea_supports",
+     "rationale": "Declares a right to engage in and invest in coal, oil, and natural gas activities and bars liability for covered emissions from those activities unless a violation of federal environmental law is proven."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1603",
+   "billNumber": 1603,
+   "year": 2026,
+   "session": "114th",
+   "title": "Medical cannabis: state rescheduling requires legislative framework",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 9; Title 24; Title 29; Title 33; Title 38; Title 39; Title 40; Title 41; Title 43; Title 45; Title 50; Title 53; Title 57; Title 63; Title 67; Title 68 and Title 71, relative to medical cannabis.",
+   "outcome": "Enacted (signed by Governor April 23, 2026; Public Chapter 789)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1603&ga=114",
+   "issues": [
+    {
+     "issueKey": "cannabis_reform",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Prohibits the commissioner from rescheduling or deleting marijuana under state law if federal law changes, unless the General Assembly has established a regulatory framework for marijuana and authorized it."
+    }
+   ]
+  },
+  {
+   "bill": "SB 799",
+   "billNumber": 799,
+   "year": 2025,
+   "session": "114th",
+   "title": "Statewide parties generally required to nominate by primary election",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 2, relative to elections.",
+   "outcome": "Enacted (signed by Governor April 24, 2025; Public Chapter 259)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0799&ga=114",
+   "issues": [
+    {
+     "issueKey": "election_integrity",
+     "supportMeaning": "yea_supports",
+     "rationale": "Generally requires statewide political parties to nominate candidates in primary elections for offices filled at partisan August or November elections, with limited county exceptions."
+    }
+   ]
+  },
+  {
+   "bill": "SB 2690",
+   "billNumber": 2690,
+   "year": 2026,
+   "session": "114th",
+   "title": "State appropriations for fiscal years 2025-2026 and 2026-2027",
+   "officialTitle": "AN ACT to make appropriations for the purpose of defraying the expenses of the state government for the fiscal years beginning July 1, 2025, and July 1, 2026, in the administration, operation and maintenance of the legislative, executive and judicial branches of the various departments, institutions, offices and agencies of the state; for certain state aid and obligations; for capital outlay, for the se",
+   "outcome": "Enacted (signed by Governor May 22, 2026; Public Chapter 1142)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB2690&ga=114",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Makes appropriations for the fiscal years beginning July 1, 2025, and July 1, 2026, for the operation of state government, state aid, and capital outlay."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2186",
+   "billNumber": 2186,
+   "year": 2026,
+   "session": "114th",
+   "title": "Metro counties may cut or exempt local sales tax on groceries",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 5; Title 6; Title 7 and Title 67, Chapter 6, relative to local government.",
+   "outcome": "Enacted (signed by Governor May 19, 2026; Public Chapter 1014)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2186&ga=114",
+   "issues": [
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Authorizes counties with a metropolitan form of government to levy the local option sales tax on food and food ingredients at a lower rate or exempt them entirely."
+    },
+    {
+     "issueKey": "cost_living",
+     "supportMeaning": "yea_supports",
+     "rationale": "Allows metropolitan counties to reduce or eliminate the local sales tax on groceries."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2502",
+   "billNumber": 2502,
+   "year": 2026,
+   "session": "114th",
+   "title": "Tax on international money transmission",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 38; Title 39; Title 45; Title 47; Title 49 and Title 67, relative to money transmission.",
+   "outcome": "Enacted (signed by Governor May 21, 2026; Public Chapter 1035)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2502&ga=114",
+   "issues": [
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Clarifies that transmitting money from Tennessee to a location outside the United States is a taxable service, with the tax generally levied on the amount transmitted."
+    }
+   ]
+  },
+  {
+   "bill": "SB 218",
+   "billNumber": 218,
+   "year": 2026,
+   "session": "114th",
+   "title": "Presumption against release on recognizance for certain felonies",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 40, relative to pretrial release for certain offenses.",
+   "outcome": "Enacted (signed by Governor March 26, 2026; Public Chapter 604)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0218&ga=114",
+   "issues": [
+    {
+     "issueKey": "tough_on_crime",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes a presumption against pretrial release on personal recognizance for defendants charged with a felony involving use or display of a firearm or serious bodily injury or death of the victim."
+    },
+    {
+     "issueKey": "bail_reform",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Creates a presumption against release on personal recognizance for specified felony defendants and requires written findings when a magistrate finds the presumption rebutted."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1788",
+   "billNumber": 1788,
+   "year": 2026,
+   "session": "114th",
+   "title": "Limits on local governments relocating homeless individuals",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 5; Title 6; Title 7 and Title 71, Chapter 5, relative to the relocation of homeless persons.",
+   "outcome": "Enacted (signed by Governor April 27, 2026; Public Chapter 832)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1788&ga=114",
+   "issues": [
+    {
+     "issueKey": "homeless",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits local governments from relocating homeless individuals unless the relocation meets certain criteria, and lets the receiving jurisdiction seek damages and injunctive relief."
+    }
+   ]
+  },
+  {
+   "bill": "SB 674",
+   "billNumber": 674,
+   "year": 2026,
+   "session": "114th",
+   "title": "State preemption of local employment terms and conditions",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 7 and Title 50, relative to the regulation of employment.",
+   "outcome": "Enacted (signed by Governor March 6, 2026; Public Chapter 552)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0674&ga=114",
+   "issues": [
+    {
+     "issueKey": "gov_regulation",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Provides that the General Assembly occupies the entire field of regulating terms and conditions of employment and bars local governments from requiring employment terms that exceed or conflict with state or federal law."
+    }
+   ]
+  },
+  {
+   "bill": "SB 468",
+   "billNumber": 468,
+   "year": 2026,
+   "session": "114th",
+   "title": "Riley Gaines Women's Safety and Protection Act",
+   "officialTitle": "AN ACT to amend Tennessee Code Annotated, Title 4; Title 37; Title 41; Title 49 and Title 68, relative to public safety.",
+   "outcome": "Enacted (signed by Governor May 22, 2026; Public Chapter 1052)",
+   "sourceUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0468&ga=114",
+   "issues": [
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Defines sex in state law by biological sex observed or clinically verified at birth, excluding gender identity, for protections in facilities such as correctional facilities, shelters, dormitories, and restrooms."
+    }
+   ]
+  }
+ ]
+}

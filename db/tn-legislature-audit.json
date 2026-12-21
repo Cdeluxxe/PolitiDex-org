@@ -1,0 +1,960 @@
+{
+  "state": "TN",
+  "stateName": "Tennessee",
+  "legislature": "Tennessee General Assembly",
+  "session": "114th General Assembly (2025-2026)",
+  "allTalliesVerified": true,
+  "unrecognizedNames": [],
+  "ambiguousNames": [],
+  "counts": {
+    "curatedBills": 20,
+    "countingRolls": 40,
+    "senateRolls": 20,
+    "houseRolls": 20,
+    "lopsidedRollsSkipped": 0,
+    "totalChamberVoteRows": 2475,
+    "matchedActiveVoteRows": 2441,
+    "activeSenateRoster": 33,
+    "matchedActiveSenators": 33,
+    "activeHouseRoster": 97,
+    "matchedActiveHouse": 97,
+    "activeProfiledLegislators": 130,
+    "matchedActiveProfiledLegislators": 130,
+    "unprofiledSeats": 2,
+    "nonRosterSenateVoters": 0,
+    "nonRosterHouseVoters": 3
+  },
+  "unmatchedActiveRoster": {
+    "senate": [],
+    "house": []
+  },
+  "lankfordSuccession": {
+    "note": "Michael Lankford (lankford_tn, HD 75) was appointed December 8, 2025 and sworn in January 13, 2026, succeeding Jeff Burkhart. His votes appear only on the 2026 roll calls in this set; Burkhart's 2025 HD 75 votes are logged as a former-member voter and are not assigned to Lankford.",
+    "id": "lankford_tn",
+    "voteRows": 14
+  },
+  "unprofiledSeats": {
+    "note": "HD 31 and HD 84 are not profiled in cmp-data.js. Both seats were held through every House roll call in this set by members who left office after the session (August 31, 2026), so their votes are logged as former-member voters.",
+    "seats": [
+      {
+        "seat": "HD 31",
+        "note": "Not profiled in cmp-data.js. Ron Travis held HD 31 through every House vote in this set and left office August 31, 2026; Andy Swafford took office November 3, 2026."
+      },
+      {
+        "seat": "HD 84",
+        "note": "Not profiled in cmp-data.js. Joe Towns Jr. held HD 84 through every House vote in this set and resigned August 31, 2026."
+      }
+    ]
+  },
+  "nonRosterVoters": {
+    "note": "Voters on the selected official 114th General Assembly floor roll calls who are not active profiled Tennessee legislators in cmp-data.js: three former House members (HD 75 Jeff Burkhart, HD 84 Joe Towns Jr., HD 31 Ron Travis).",
+    "senate": [],
+    "house": [
+      {
+        "name": "Jeff Burkhart (HD 75)",
+        "kind": "former-member voter (died in office; HD 75 seat filled by Michael Lankford, appointed December 8, 2025, sworn in January 13, 2026)",
+        "votes": 6
+      },
+      {
+        "name": "Joe Towns Jr. (HD 84)",
+        "kind": "former-member voter (resigned August 31, 2026, after the 114th General Assembly session; HD 84 is not profiled)",
+        "votes": 10
+      },
+      {
+        "name": "Ron Travis (HD 31)",
+        "kind": "former-member voter (left office August 31, 2026, after the 114th General Assembly session; successor Andy Swafford took office November 3, 2026; HD 31 is not profiled)",
+        "votes": 18
+      }
+    ]
+  },
+  "rollSelectionNotes": [
+    "SB 449 Senate: the April 14, 2025 concurrence in House Amendment 4 (27-3) is used; the March 17, 2025 Senate passage (29-0) is lopsided and earlier.",
+    "HB 2018 House (April 16, 2026 concurrence in Senate Amendment 2), HB 2532 House (April 16, 2026 concurrence in Senate Amendment 5) and HB 2502 House (April 22, 2026 concurrence in Senate Amendment 2) use the later concurrence rather than the earlier third consideration passage.",
+    "SB 218 Senate (March 12, 2026 concurrence in House Amendment 3, 26-6) and SB 1788 Senate (April 9, 2026 concurrence in House Amendment 2) use the later concurrence rather than the 2025/March 2026 third consideration passage.",
+    "HB 1707 (April 23, 2026) and SB 468 (House April 22, 2026; Senate April 21, 2026) use the adoption of the conference committee report, the chamber's final passing floor vote.",
+    "SB 1585 Senate: the April 22, 2026 third consideration failed (16-14); it is not used anywhere because SB 1585 is not curated.",
+    "Previous question, amendment, tabling, and re-referral motions are never selected."
+  ],
+  "rollVerification": [
+    {
+      "bill": "SB 1004",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2025-04-16",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB1004",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1004&ga=114",
+      "officialTally": [
+        71,
+        18,
+        4
+      ],
+      "recomputedTally": [
+        71,
+        18,
+        4
+      ],
+      "memberRows": 93,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1004",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2025-04-07",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "SB1004",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1004&ga=114",
+      "officialTally": [
+        25,
+        3,
+        4
+      ],
+      "recomputedTally": [
+        25,
+        3,
+        4
+      ],
+      "memberRows": 32,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 449",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2025-04-10",
+      "motion": "REGULAR CALENDAR AS AMENDED PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB0449",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0449&ga=114",
+      "officialTally": [
+        54,
+        37,
+        8
+      ],
+      "recomputedTally": [
+        54,
+        37,
+        8
+      ],
+      "memberRows": 99,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 449",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2025-04-14",
+      "motion": "Motion to Concur House Amendment # 4",
+      "rollCallBill": "SB0449",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0449&ga=114",
+      "officialTally": [
+        27,
+        3,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        3,
+        0
+      ],
+      "memberRows": 30,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2018",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-16",
+      "motion": "MESSAGE CALENDAR CONCUR IN SENATE AMENDMENT # 2",
+      "rollCallBill": "HB2018",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2018&ga=114",
+      "officialTally": [
+        76,
+        18,
+        0
+      ],
+      "recomputedTally": [
+        76,
+        18,
+        0
+      ],
+      "memberRows": 94,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2018",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-14",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "HB2018",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2018&ga=114",
+      "officialTally": [
+        27,
+        5,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        5,
+        0
+      ],
+      "memberRows": 32,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1704",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-03-16",
+      "motion": "REGULAR CALENDAR AS AMENDED PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "HB1704",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1704&ga=114",
+      "officialTally": [
+        73,
+        22,
+        0
+      ],
+      "recomputedTally": [
+        73,
+        22,
+        0
+      ],
+      "memberRows": 95,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1704",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-06",
+      "motion": "Third Consideration",
+      "rollCallBill": "HB1704",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1704&ga=114",
+      "officialTally": [
+        26,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        6,
+        0
+      ],
+      "memberRows": 32,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2219",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-20",
+      "motion": "REGULAR CALENDAR AS AMENDED PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "HB2219",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2219&ga=114",
+      "officialTally": [
+        71,
+        25,
+        0
+      ],
+      "recomputedTally": [
+        71,
+        25,
+        0
+      ],
+      "memberRows": 96,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2219",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-23",
+      "motion": "Third Consideration",
+      "rollCallBill": "HB2219",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2219&ga=114",
+      "officialTally": [
+        24,
+        7,
+        0
+      ],
+      "recomputedTally": [
+        24,
+        7,
+        0
+      ],
+      "memberRows": 31,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1707",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-23",
+      "motion": "MOTION TO ADOPT CONFERENCE COMMITTEE REPORT",
+      "rollCallBill": "HB1707",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1707&ga=114",
+      "officialTally": [
+        72,
+        17,
+        0
+      ],
+      "recomputedTally": [
+        72,
+        17,
+        0
+      ],
+      "memberRows": 89,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1707",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-23",
+      "motion": "Motion to Adopt Conference Committee Report",
+      "rollCallBill": "HB1707",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1707&ga=114",
+      "officialTally": [
+        26,
+        5,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        5,
+        0
+      ],
+      "memberRows": 31,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2532",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-16",
+      "motion": "MESSAGE CALENDAR CONCUR IN SENATE AMENDMENT # 5",
+      "rollCallBill": "HB2532",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2532&ga=114",
+      "officialTally": [
+        63,
+        28,
+        1
+      ],
+      "recomputedTally": [
+        63,
+        28,
+        1
+      ],
+      "memberRows": 92,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2532",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-16",
+      "motion": "Third Consideration",
+      "rollCallBill": "HB2532",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2532&ga=114",
+      "officialTally": [
+        18,
+        14,
+        0
+      ],
+      "recomputedTally": [
+        18,
+        14,
+        0
+      ],
+      "memberRows": 32,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1360",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2025-04-15",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB1360",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1360&ga=114",
+      "officialTally": [
+        72,
+        20,
+        0
+      ],
+      "recomputedTally": [
+        72,
+        20,
+        0
+      ],
+      "memberRows": 92,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1360",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2025-04-15",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "SB1360",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1360&ga=114",
+      "officialTally": [
+        26,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        6,
+        0
+      ],
+      "memberRows": 32,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1093",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2025-04-21",
+      "motion": "REGULAR CALENDAR AS AMENDED PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "HB1093",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1093&ga=114",
+      "officialTally": [
+        67,
+        12,
+        8
+      ],
+      "recomputedTally": [
+        67,
+        12,
+        8
+      ],
+      "memberRows": 87,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1093",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2025-04-22",
+      "motion": "Third Consideration",
+      "rollCallBill": "HB1093",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1093&ga=114",
+      "officialTally": [
+        23,
+        8,
+        0
+      ],
+      "recomputedTally": [
+        23,
+        8,
+        0
+      ],
+      "memberRows": 31,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1084",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2025-04-22",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB1084",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1084&ga=114",
+      "officialTally": [
+        72,
+        25,
+        0
+      ],
+      "recomputedTally": [
+        72,
+        25,
+        0
+      ],
+      "memberRows": 97,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1084",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2025-04-22",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "SB1084",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1084&ga=114",
+      "officialTally": [
+        27,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        6,
+        0
+      ],
+      "memberRows": 33,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2070",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-03-12",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "HB2070",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2070&ga=114",
+      "officialTally": [
+        69,
+        18,
+        1
+      ],
+      "recomputedTally": [
+        69,
+        18,
+        1
+      ],
+      "memberRows": 88,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2070",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-03-23",
+      "motion": "Third Consideration",
+      "rollCallBill": "HB2070",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2070&ga=114",
+      "officialTally": [
+        26,
+        5,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        5,
+        0
+      ],
+      "memberRows": 31,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1603",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-13",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB1603",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1603&ga=114",
+      "officialTally": [
+        73,
+        22,
+        0
+      ],
+      "recomputedTally": [
+        73,
+        22,
+        0
+      ],
+      "memberRows": 95,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1603",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-03-26",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "SB1603",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1603&ga=114",
+      "officialTally": [
+        21,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        21,
+        12,
+        0
+      ],
+      "memberRows": 33,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 799",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2025-04-14",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB0799",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0799&ga=114",
+      "officialTally": [
+        60,
+        25,
+        2
+      ],
+      "recomputedTally": [
+        60,
+        25,
+        2
+      ],
+      "memberRows": 87,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 799",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2025-04-09",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "SB0799",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0799&ga=114",
+      "officialTally": [
+        27,
+        3,
+        1
+      ],
+      "recomputedTally": [
+        27,
+        3,
+        1
+      ],
+      "memberRows": 31,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2690",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-16",
+      "motion": "APPROPRIATIONS CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB2690",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB2690&ga=114",
+      "officialTally": [
+        83,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        83,
+        12,
+        0
+      ],
+      "memberRows": 95,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2690",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-16",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "SB2690",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB2690&ga=114",
+      "officialTally": [
+        26,
+        5,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        5,
+        0
+      ],
+      "memberRows": 31,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2186",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-06",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "HB2186",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2186&ga=114",
+      "officialTally": [
+        76,
+        16,
+        2
+      ],
+      "recomputedTally": [
+        76,
+        16,
+        2
+      ],
+      "memberRows": 94,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2186",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-15",
+      "motion": "Third Consideration",
+      "rollCallBill": "HB2186",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2186&ga=114",
+      "officialTally": [
+        27,
+        5,
+        1
+      ],
+      "recomputedTally": [
+        27,
+        5,
+        1
+      ],
+      "memberRows": 33,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2502",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-22",
+      "motion": "MESSAGE CALENDAR CONCUR IN SENATE AMENDMENT # 2",
+      "rollCallBill": "HB2502",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2502&ga=114",
+      "officialTally": [
+        70,
+        19,
+        2
+      ],
+      "recomputedTally": [
+        70,
+        19,
+        2
+      ],
+      "memberRows": 91,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2502",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-16",
+      "motion": "as Amended Third Consideration",
+      "rollCallBill": "HB2502",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2502&ga=114",
+      "officialTally": [
+        21,
+        7,
+        0
+      ],
+      "recomputedTally": [
+        21,
+        7,
+        0
+      ],
+      "memberRows": 28,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 218",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-03-05",
+      "motion": "REGULAR CALENDAR AS AMENDED PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB0218",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0218&ga=114",
+      "officialTally": [
+        65,
+        25,
+        0
+      ],
+      "recomputedTally": [
+        65,
+        25,
+        0
+      ],
+      "memberRows": 90,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 218",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-03-12",
+      "motion": "Motion to Concur House Amendment # 3",
+      "rollCallBill": "SB0218",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0218&ga=114",
+      "officialTally": [
+        26,
+        6,
+        0
+      ],
+      "recomputedTally": [
+        26,
+        6,
+        0
+      ],
+      "memberRows": 32,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1788",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-06",
+      "motion": "REGULAR CALENDAR AS AMENDED PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB1788",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1788&ga=114",
+      "officialTally": [
+        76,
+        20,
+        0
+      ],
+      "recomputedTally": [
+        76,
+        20,
+        0
+      ],
+      "memberRows": 96,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1788",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-09",
+      "motion": "Motion to Concur House Amendment # 2",
+      "rollCallBill": "SB1788",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB1788&ga=114",
+      "officialTally": [
+        25,
+        4,
+        0
+      ],
+      "recomputedTally": [
+        25,
+        4,
+        0
+      ],
+      "memberRows": 29,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 674",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-02-23",
+      "motion": "REGULAR CALENDAR PASSAGE ON THIRD CONSIDERATION",
+      "rollCallBill": "SB0674",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0674&ga=114",
+      "officialTally": [
+        70,
+        22,
+        1
+      ],
+      "recomputedTally": [
+        70,
+        22,
+        1
+      ],
+      "memberRows": 93,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 674",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2025-04-09",
+      "motion": "Third Consideration",
+      "rollCallBill": "SB0674",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0674&ga=114",
+      "officialTally": [
+        24,
+        5,
+        0
+      ],
+      "recomputedTally": [
+        24,
+        5,
+        0
+      ],
+      "memberRows": 29,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 468",
+      "session": "114th",
+      "chamber": "H",
+      "date": "2026-04-22",
+      "motion": "MESSAGE CALENDAR MOTION TO ADOPT CONFERENCE COMMITTEE REPORT",
+      "rollCallBill": "SB0468",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0468&ga=114",
+      "officialTally": [
+        71,
+        18,
+        0
+      ],
+      "recomputedTally": [
+        71,
+        18,
+        0
+      ],
+      "memberRows": 89,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 468",
+      "session": "114th",
+      "chamber": "S",
+      "date": "2026-04-21",
+      "motion": "Motion to Adopt Conference Committee Report",
+      "rollCallBill": "SB0468",
+      "votesUrl": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SB0468&ga=114",
+      "officialTally": [
+        25,
+        5,
+        0
+      ],
+      "recomputedTally": [
+        25,
+        5,
+        0
+      ],
+      "memberRows": 30,
+      "lopsided": false,
+      "verified": true
+    }
+  ]
+}
