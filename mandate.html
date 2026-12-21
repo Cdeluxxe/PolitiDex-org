@@ -1908,10 +1908,10 @@
         </div>
         <div class="pp-actions">
           <div class="pp-sort" role="tablist" aria-label="Sort proposals">
-            <button type="button" class="pp-sort-btn is-active" data-sort="top" onclick="setProposalSort('top')">🔥 Most Supported</button>
-            <button type="button" class="pp-sort-btn" data-sort="new" onclick="setProposalSort('new')">✨ Newest</button>
+            <button type="button" class="pp-sort-btn is-active" data-compass-action="mandate_sort:top" data-sort="top" onclick="setProposalSort('top')">🔥 Most Supported</button>
+            <button type="button" class="pp-sort-btn" data-compass-action="mandate_sort:new" data-sort="new" onclick="setProposalSort('new')">✨ Newest</button>
           </div>
-          <button type="button" class="pp-team-btn" id="pp-team-toggle" style="display:none;" aria-pressed="false" title="Show only proposals that involve your representatives or the people you follow" onclick="toggleProposalTeamFilter(this)">
+          <button type="button" data-compass-action="mandate_team" class="pp-team-btn" id="pp-team-toggle" style="display:none;" aria-pressed="false" title="Show only proposals that involve your representatives or the people you follow" onclick="toggleProposalTeamFilter(this)">
             🎯 <span id="pp-team-toggle-label">Involves my picks</span>
           </button>
         </div>

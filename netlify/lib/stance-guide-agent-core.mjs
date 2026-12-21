@@ -28,6 +28,7 @@ import {
   resolveCompassEntityNavigation,
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
+import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -191,6 +192,14 @@ export function validateStageDirections(raw, entityIndex = null) {
     } else if (route && !route.startsWith("/") && SAFE_STAGE_TARGET_RE.test(route)) {
       out.navigate = label ? { route, label } : { route };
     }
+  }
+
+  // Mission 2: safe in-page action. Only allowlisted action ids with
+  // allowlisted values survive; selectors, scripts, URLs, unknown ids, bad ZIPs
+  // and anything save/confirm-like are dropped.
+  if (raw.action !== undefined && raw.action !== null) {
+    const act = validateCompassInpageAction(raw.action);
+    if (act) out.action = act;
   }
 
   const rawWalk = Array.isArray(raw.walkthrough)

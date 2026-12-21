@@ -692,7 +692,7 @@
            Bill/Legislation browse). Rendered + wired by digital-library.js; the
            search box above is shared across both modes. ?mode=legislation on
            this address selects the second one — see SEAM 2 above. -->
-      <div id="dlib-modes" class="dlib-modes" role="tablist" aria-label="Library mode"></div>
+      <div id="dlib-modes" data-compass-action="library_mode" class="dlib-modes" role="tablist" aria-label="Library mode"></div>
 
       <div class="dlib-section-head" id="dlib-head-collections"><h3>Collections</h3><span>Jump into any part of the record</span></div>
       <div id="dlib-collections" class="dlib-collections"></div>
@@ -704,7 +704,7 @@
       </div>
       <!-- Legislation facet bar: congress / chamber / status / issue. Shown only
            in Legislation mode; built by digital-library.js. -->
-      <div id="dlib-bill-facets" class="dlib-billfacets" hidden></div>
+      <div id="dlib-bill-facets" data-compass-action="library_facets" class="dlib-billfacets" hidden></div>
       <div class="dlib-count" id="dlib-count" aria-live="polite"></div>
       <div id="dlib-grid" class="dlib-grid"></div>
       <div id="dlib-empty" class="dlib-empty" hidden>Nothing in the archive matches that yet. Try a broader keyword, clear the issue filter, or switch the type back to Everything.</div>

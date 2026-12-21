@@ -1092,7 +1092,7 @@
                  explicitly because dropping the form also drops implicit
                  submission, and Enter is how an address gets searched. -->
             <div class="pdx-map-search-field" role="search">
-              <input id="pdx-map-search-input" class="pdx-map-search-input" type="text" inputmode="search" autocomplete="off"
+              <input data-compass-action="zip_lookup" id="pdx-map-search-input" class="pdx-map-search-input" type="text" inputmode="search" autocomplete="off"
                      enterkeyhint="search"
                      placeholder="Search your address or city, e.g. 123 Main St, Layton" aria-label="Search your address to find your districts"
                      onkeydown="if(event.key==='Enter'){event.preventDefault();window.pdxMapSearchAddress&&window.pdxMapSearchAddress();}" />

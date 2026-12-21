@@ -2543,7 +2543,7 @@ window.PDXLazy = (function () {
             </div>
 
             <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
-              <select id="myteam-browse-office" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[140px] min-h-[44px]">
+              <select data-compass-action="tracker_office" id="myteam-browse-office" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[140px] min-h-[44px]">
                 <option value="">— Filter Office —</option>
                 <option value="president">President</option>
                 <option value="senator">U.S. Senator</option>
@@ -2555,13 +2555,13 @@ window.PDXLazy = (function () {
                 <option value="cabinet">Cabinet</option>
               </select>
 
-              <select id="myteam-browse-status" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[150px] min-h-[44px]">
+              <select data-compass-action="tracker_status" id="myteam-browse-status" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[150px] min-h-[44px]">
                 <option value="">— Filter Status —</option>
                 <option value="office">✅ Current Officeholder</option>
                 <option value="candidate">🗳️ 2026 Candidate</option>
               </select>
 
-              <select id="myteam-browse-party" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]">
+              <select data-compass-action="tracker_party" id="myteam-browse-party" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]">
                 <option value="">— Filter Party —</option>
                 <option value="R">Republican</option>
                 <option value="D">Democrat</option>
@@ -2572,7 +2572,7 @@ window.PDXLazy = (function () {
                    _pdxPopulateStateFilter() so every state that has politicians
                    is reachable here. The options below are a static fallback for
                    the moment before that runs. -->
-              <select id="myteam-browse-state" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]" aria-label="Filter by state">
+              <select data-compass-action="tracker_state" id="myteam-browse-state" onchange="myteamBrowseFilter()" class="bg-navy-950/80 border border-white/10 text-white font-condensed text-sm rounded-xl px-3 py-2 min-w-[130px] min-h-[44px]" aria-label="Filter by state">
                 <option value="">🇺🇸 All States (National view)</option>
                 <option value="National">🏛 National / Federal</option>
               </select>
@@ -2611,7 +2611,7 @@ window.PDXLazy = (function () {
                 <option value="alpha">Name (A–Z)</option>
               </select>
 
-              <button onclick="myteamBrowseReset()" class="font-condensed text-xs text-steel-500 hover:text-white uppercase transition-colors px-3 py-2.5 rounded-xl border border-white/5 bg-white/5" style="min-height: 44px;">Reset</button>
+              <button type="button" data-compass-action="tracker_reset" onclick="myteamBrowseReset()" class="font-condensed text-xs text-steel-500 hover:text-white uppercase transition-colors px-3 py-2.5 rounded-xl border border-white/5 bg-white/5" style="min-height: 44px;">Reset</button>
             </div>
           </div>
 

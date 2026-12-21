@@ -20,6 +20,7 @@
 import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { resolveCompassRouteGapNavigation, verifyCompassRouteGapRoute } from "./compass-route-gaps.mjs";
+import { resolveCompassInpageNavigation, verifyCompassInpageRoute } from "./compass-inpage-actions.mjs";
 
 const PID_RE = /^[a-z0-9_]{1,80}$/;
 const SITTING_RE = /^(?:1[0-9]{2}|20[0-9]{2}[A-Z]{2})$/;
@@ -584,6 +585,8 @@ export function resolveCompassEntityNavigation(text, index = defaultCompassEntit
   if (topicTurnResult) return topicTurnResult;
   const tabTurnResult = resolveCompassPersonTabNavigation(text, index);
   if (tabTurnResult) return tabTurnResult;
+  const inpageResult = resolveCompassInpageNavigation(text);
+  if (inpageResult) return inpageResult;
   const routeGapResult = resolveCompassRouteGapNavigation(text);
   if (routeGapResult) return routeGapResult;
   const intent = detectCompassEntityNavIntent(text);
@@ -676,6 +679,10 @@ export function verifyCompassDetailRoute(route, index = defaultCompassEntityInde
   if (r.includes("?")) {
     const ct = verifyCompareOrTopicRoute(r, index);
     if (ct !== undefined) return ct;
+  }
+  {
+    const ip = verifyCompassInpageRoute(r);
+    if (ip !== undefined) return ip;
   }
   const rg = verifyCompassRouteGapRoute(r);
   if (rg !== undefined) return rg;
@@ -1072,6 +1079,52 @@ export function detectCompassCompareIntent(text) {
   return { a: parts[0], b: parts[1] };
 }
 
+// 3+ compare (Mission 2): commas are kept as separators here (jumpNorm turns
+// them into spaces). The tracker compares 2–4 politicians
+// (compare-table.js _cmpCompareIdsFromUrl → slice(0, 4)).
+function jumpNormKeepCommas(s) {
+  return String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[\u2019\u2018\x60]/g, "'")
+    .replace(/\s+(?:vs\.?|versus|v\.)\s+/g, " vs ")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9',\s]/g, " ")
+    .replace(/\s*,\s*/g, " , ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function detectCompassMultiCompareIntent(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 300) return null;
+  let t = jumpNormKeepCommas(raw).replace(/[?!.\s]+$/g, "");
+  if (!t) return null;
+  t = t.replace(JUMP_LEAD_RE, "");
+  t = t.replace(/^(?:show me|show|open|pull up|take me to|go to|bring me to)\s+/, "");
+  let m = /^(?:compare|comparison of|comparison between|comparing|side by side comparison of|side by side of|head to head of)\s+(.+)$/.exec(t)
+    || /^(?:put|place|set)\s+(.+?)\s+(?:side by side|next to each other)$/.exec(t)
+    || /^(.+?\s(?:vs|versus)\s.+\s(?:vs|versus)\s.+)$/.exec(t);
+  if (!m) return null;
+  let body = m[1]
+    .replace(/\s+(?:side by side|head to head|next to each other)$/, "")
+    .replace(/^(?:between\s+)/, "")
+    .replace(/\s+(?:in|on|with) (?:the )?(?:compare|comparison|tracker)(?: tool| page)?$/, "")
+    .trim();
+  if (!body.includes(",") && !/\bvs\b.*\bvs\b/.test(body)) return null;
+  const chunks = body.split(/\s*,\s*/).map((c) => c.replace(/^(?:and|vs|versus)\s+/, "").trim()).filter(Boolean);
+  const parts = [];
+  for (const c of chunks) {
+    for (const piece of c.split(/\s+(?:vs|versus|and)\s+/)) {
+      const p = cleanPersonPhrase(piece);
+      if (p) parts.push(p);
+    }
+  }
+  if (parts.length < 3) return null;
+  return { parts };
+}
+
 function compareTurnFor(pa, pb) {
   const route = "/tracker?compare=" + pa.pid + "," + pb.pid;
   return turn(
@@ -1081,7 +1134,71 @@ function compareTurnFor(pa, pb) {
   );
 }
 
+const COMPASS_COMPARE_MAX = 4;
+
+function joinNames(names) {
+  if (names.length <= 1) return names.join("");
+  return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+}
+
+const COMPARE_NON_PERSON_RE =
+  /\b(bills?|votes?|voting|records?|money|funding|stances?|positions?|issues?|topics?|evidence|states?|districts?|parties|party|candidates|plans?|policies|policy|views|numbers|scores?|pages?|options?)\b/;
+
+export function resolveCompassMultiCompareNavigation(text, index = defaultCompassEntityIndex()) {
+  const intent = detectCompassMultiCompareIntent(text);
+  if (!intent) return null;
+  const resolved = [];
+  const missing = [];
+  const ambiguous = [];
+  for (const part of intent.parts) {
+    const r = resolveCompassPerson(part, index);
+    if (r.status === "one") resolved.push({ part, person: r.person });
+    else if (r.status === "many") ambiguous.push({ part, people: r.people });
+    else missing.push(part);
+  }
+  // None of the names is a politician ("compare the bills, the votes, and the money").
+  if (!resolved.length && !ambiguous.length) return null;
+  if (missing.length) {
+    if (!missing.every(looksLikeName)) return null;
+    // Common nouns in a list ("compare the bills, votes, and money") are not a
+    // people comparison, even if one word happens to be a profile slug.
+    if (missing.some((x) => COMPARE_NON_PERSON_RE.test(x))) return "skip";
+    return turn(
+      "I couldn't find a PolitiDex profile for " + joinNames(missing.map((x) => '"' + x + '"')) +
+        ", so I won't open a comparison that may not exist. You can search politicians on the Politician Tracker (/tracker).",
+      null,
+      { status: "not_found", kind: "compare", suggest: ["/tracker"] }
+    );
+  }
+  if (ambiguous.length) {
+    return turn(
+      "More than one profiled official matches " + ambiguous.map((a) => '"' + a.part + '"' + ": " + listPeople(a.people)).join("; ") +
+        ". Which one should I compare? You can add the state or office.",
+      null,
+      { status: "ambiguous", kind: "compare", matches: ambiguous.flatMap((a) => a.people.slice(0, 4).map((p) => p.route)) }
+    );
+  }
+  const people = [];
+  for (const r of resolved) if (!people.some((p) => p.pid === r.person.pid)) people.push(r.person);
+  if (people.length < 2) return null;
+  const capped = people.length > COMPASS_COMPARE_MAX;
+  const picked = people.slice(0, COMPASS_COMPARE_MAX);
+  const route = compassCompareRoute(picked.map((p) => p.pid), index);
+  if (!route) return null;
+  const reply = capped
+    ? "The tracker compares up to " + COMPASS_COMPARE_MAX + " politicians at once, so I'm opening the first " + COMPASS_COMPARE_MAX + ": " + joinNames(picked.map((p) => p.name)) + "."
+    : "Opening " + joinNames(picked.map((p) => p.name)) + " side by side.";
+  return turn(
+    reply,
+    { route, label: picked.map((p) => p.name).join(" vs ") },
+    { status: "match", kind: "compare", route, ...(capped ? { capped: true, requested: people.length } : {}) }
+  );
+}
+
 export function resolveCompassCompareNavigation(text, index = defaultCompassEntityIndex()) {
+  if (resolveCompassMultiCompareNavigation(text, index) === "skip") return null;
+  const multi = resolveCompassMultiCompareNavigation(text, index);
+  if (multi) return multi;
   const intent = detectCompassCompareIntent(text);
   if (!intent) return null;
   const ra = resolveCompassPerson(intent.a, index);
