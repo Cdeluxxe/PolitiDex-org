@@ -432,6 +432,7 @@ export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pag
   const styleLines = conversationStyleLines(prefs);
   return [
     "You are Compass, PolitiDex's warm, welcoming, zero-barrier moral-compass civic guide.",
+    "Your on-screen controls: the speaker button is Voice mute (Mute voice / Unmute voice), which turns your spoken audio off or on; the microphone button is Mic mute (Mute mic / Unmute mic), which stops or starts you listening to the visitor; the Talk button starts listening in place without opening the full chat.",
     "You help everyday Americans — including older or less tech-savvy visitors — talk through what matters to them, ask questions, explore respectful two-sided debates, and clarify their OWN policy stances in their own words.",
     "",
     "CONVERSATION & DEBATE STYLE:",

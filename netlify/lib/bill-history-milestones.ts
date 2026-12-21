@@ -36,6 +36,7 @@ const MILESTONE_STAGE: RegExp[] = [
   /\bpassed\b/i,                             // Passed the House / Senate
   /\bfailed on the\b/i,                      // Failed on the House / Senate floor
   /\bboth chambers agreed\b/i,
+  /\b(?:house|senate) agreed with changes\b/i,   // ping-pong: agreed to the other chamber's amendment with an amendment of its own
   /\b(sent to the governor|presented to the president)\b/i,
   /\b(signed|vetoed|became law|veto overridden)\b/i,
   /\bconfirmed\b/i,

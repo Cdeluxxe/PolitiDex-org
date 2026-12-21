@@ -223,7 +223,7 @@ for (const [id, m] of Object.entries(CARDS.mandates)) for (const b of m.bills) {
   const d = DOCS["119|H.R. 2317"];
   ok(d && d.n === "H.R. 2317", "H.R. 2317 has a bill document");
   if (d) {
-    eq(d.sl, "Passed the Senate with changes — back to the House", "H.R. 2317: the Senate amended it, so it is not 'passed both chambers'");
+    eq(d.sl, "House agreed with changes — back to the Senate", "H.R. 2317: the House agreed to the Senate amendment with an amendment of its own (Dec. 16), so it is back in the Senate, not 'passed both chambers'");
     eq((d.m || []).length, 7, "H.R. 2317: seven hand topics");
     ok((d.m || []).every((x) => x.l && !x.d), "H.R. 2317: every topic has its line and none has a side");
     ok(!(d.ld), "H.R. 2317: not a ledger bill");
