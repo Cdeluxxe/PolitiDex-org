@@ -30,6 +30,17 @@ const activeKs = Object.entries(cmpSb.window.CMP_DATA || {}).filter(
     (/^(Kansas State Senator|Kansas State Representative|State Senate President|State House Speaker)$/i.test(v.office || ""))
 );
 const ACTIVE_KS_IDS = new Set(activeKs.map(([id]) => id));
+// Sitting Kansas legislators profiled as 2026 statewide candidates, linked through heldOffice / heldDistrict.
+const LINKED_KS = {
+  cindy_holscher: { heldOffice: "Kansas State Senator", heldDistrict: "District 8", office: "Governor Candidate", slug: "sen_holscher_cindy_1" },
+  jeffrey_klemp: { heldOffice: "Kansas State Senator", heldDistrict: "District 5", office: "Lieutenant Governor Candidate", slug: "sen_klemp_jeff_1" },
+  pat_proctor: { heldOffice: "Kansas State Representative", heldDistrict: "District 41", office: "Secretary of State Candidate", slug: "rep_proctor_pat_1" },
+  kc_ohaebosim: { heldOffice: "Kansas State Representative", heldDistrict: "District 89", office: "Lieutenant Governor Candidate", slug: "rep_ohaebosim_kc_1" },
+};
+const LINKED_KS_IDS = new Set(Object.keys(LINKED_KS));
+const CMP = cmpSb.window.CMP_DATA || {};
+// Every current sitting member matched into "v": 161 profiled legislators + 4 linked candidate profiles = 165.
+const MATCHED_KS_IDS = new Set([...ACTIVE_KS_IDS, ...LINKED_KS_IDS]);
 const BILL_URL = /^https:\/\/www\.kslegislature\.gov\/b2025_26\/bills\/[HS]B\d+\/$/;
 const VOTE_URL = /^https:\/\/www\.kslegislature\.gov\/b2025_26\/vote\/\?apn=b2025_26\/year[12]\/(senate|house)\/legislative_days\/day\d{3}_\d{8}\/vote_records\/(vote_)?\d+_[HS]B\d+\.odt$/;
 const SESSIONS = new Set(["2025", "2026"]);
@@ -61,8 +72,19 @@ test("vr-kansas-bills.json has 20 curated enacted 2025-2026 Kansas Acts with zer
   assert.equal(ksBills.legislature, "Kansas Legislature");
   assert.equal(ksBills.session, SESSION_LABEL);
   assert.equal(ksBills.bills.length, 20);
-  assert.equal(ACTIVE_KS_IDS.size, 1);
-  assert.deepEqual([...ACTIVE_KS_IDS], ["ty_masterson"]);
+  assert.equal(ACTIVE_KS_IDS.size, 161);
+  assert.ok(ACTIVE_KS_IDS.has("ty_masterson"));
+  assert.equal(activeKs.filter(([, v]) => /Senator|Senate President/.test(v.office)).length, 38);
+  assert.equal(activeKs.filter(([, v]) => /Representative/.test(v.office)).length, 123);
+  for (const [id, e] of Object.entries(LINKED_KS)) {
+    assert.equal(CMP[id].heldOffice, e.heldOffice, id);
+    assert.equal(CMP[id].heldDistrict, e.heldDistrict, id);
+    assert.equal(CMP[id].office, e.office, id);
+    assert.equal(CMP[id].candidate, true, id);
+    assert.ok(!ACTIVE_KS_IDS.has(id), id);
+    const dup = activeKs.filter(([, v]) => String(v.district || "") === e.heldDistrict && (/Senator/.test(v.office) === /Senator/.test(e.heldOffice)));
+    assert.equal(dup.length, 0, "duplicate profile for " + id + ": " + dup.map(([d]) => d));
+  }
 
   const forbidden = new Set(["weight", "weightLevel", "isPrimary", "primary"]);
   const seenBills = new Set();
@@ -135,19 +157,26 @@ test("ks-legislature-audit.json verifies the active profiled Kansas legislator, 
   assert.equal(ksAudit.counts.lopsidedRollsSkipped, 0);
   assert.equal(ksAudit.counts.totalChamberVoteRows, 3300);
   assert.equal(ksAudit.counts.memberRowsStored, 3300);
-  assert.equal(ksAudit.counts.matchedActiveVoteRows, 20);
-  assert.equal(ksAudit.counts.activeSenateRoster, 1);
-  assert.equal(ksAudit.counts.matchedActiveSenators, 1);
-  assert.equal(ksAudit.counts.activeHouseRoster, 0);
-  assert.equal(ksAudit.counts.activeProfiledLegislators, 1);
-  assert.equal(ksAudit.counts.matchedActiveProfiledLegislators, 1);
+  assert.equal(ksAudit.counts.matchedActiveVoteRows, 3136);
+  assert.equal(ksAudit.counts.activeSenateRoster, 38);
+  assert.equal(ksAudit.counts.matchedActiveSenators, 38);
+  assert.equal(ksAudit.counts.activeHouseRoster, 123);
+  assert.equal(ksAudit.counts.matchedActiveHouse, 123);
+  assert.equal(ksAudit.counts.activeProfiledLegislators, 161);
+  assert.equal(ksAudit.counts.matchedActiveProfiledLegislators, 161);
+  assert.equal(ksAudit.counts.linkedCandidateProfiles, 4);
+  assert.equal(ksAudit.counts.linkedCandidateVoteRows, 80);
+  assert.equal(ksAudit.counts.matchedVoteRowsIncludingLinkedCandidates, 3216);
   const nonRoster = [...ksAudit.nonRosterVoters.senate, ...ksAudit.nonRosterVoters.house];
   const nonRosterRows = nonRoster.reduce((a, x) => a + x.votes, 0);
-  assert.equal(ksAudit.counts.totalChamberVoteRows, ksAudit.counts.matchedActiveVoteRows + nonRosterRows);
+  assert.equal(ksAudit.counts.totalChamberVoteRows, ksAudit.counts.matchedActiveVoteRows + ksAudit.counts.linkedCandidateVoteRows + nonRosterRows);
   assert.ok(!nonRoster.some((x) => /Masterson/.test(x.name)), "Senate President Masterson must not be logged as unprofiled");
+  assert.equal(nonRoster.length, 8, "only the 8 departed member slugs stay unmatched");
+  assert.equal(nonRosterRows, 84);
   assert.deepEqual(ksAudit.unmatchedActiveRoster.senate, []);
   assert.deepEqual(ksAudit.unmatchedActiveRoster.house, []);
-  assert.deepEqual(Object.keys(ksAudit.profiledLegislators), ["ty_masterson"]);
+  assert.equal(Object.keys(ksAudit.profiledLegislators).length, 161);
+  assert.deepEqual(new Set(Object.keys(ksAudit.profiledLegislators)), ACTIVE_KS_IDS);
   assert.equal(ksAudit.profiledLegislators.ty_masterson.rollCalls, 20);
   assert.equal(ksAudit.profiledLegislators.ty_masterson.yes, 20);
   assert.equal(ksAudit.actVerification.acts.length, 20);
@@ -224,11 +253,15 @@ test("selected roll calls are each chamber's final binding enactment vote and ke
   assert.equal(ksVotes.memberNames.sen_claeys_joseph_1, "Sen. Claeys");
   const sb63s = find("2025", "SB 63", "S");
   assert.ok("sen_claeys_jr_1" in sb63s.members && "sen_claeys_joseph_1" in sb63s.members);
-  // Candidate crossover profiles are kept in members but not matched into v.
-  assert.ok(ksVotes.rolls.filter((r) => r.c === "S").every((r) => "sen_holscher_cindy_1" in r.members));
+  // Candidate crossover profiles are kept in members and linked into v through heldOffice / heldDistrict.
+  assert.ok(ksVotes.rolls.filter((r) => r.c === "S").every((r) => "sen_holscher_cindy_1" in r.members && "sen_klemp_jeff_1" in r.members));
   assert.ok(ksVotes.rolls.filter((r) => r.c === "H").every((r) => "rep_proctor_pat_1" in r.members && "rep_ohaebosim_kc_1" in r.members));
-  assert.deepEqual(ksAudit.candidateProfilesOnRollCalls.map((x) => x.id).sort(), ["cindy_holscher", "kc_ohaebosim", "pat_proctor"]);
-  assert.ok(ksAudit.candidateProfilesOnRollCalls.every((x) => x.rollCalls === 20));
+  assert.deepEqual(ksAudit.candidateProfilesOnRollCalls.map((x) => x.id).sort(), ["cindy_holscher", "jeffrey_klemp", "kc_ohaebosim", "pat_proctor"]);
+  assert.ok(ksAudit.candidateProfilesOnRollCalls.every((x) => x.rollCalls === 20 && x.linkedVoteRows === 20));
+  for (const [id, e] of Object.entries(LINKED_KS)) {
+    const ch = e.slug.startsWith("sen_") ? "S" : "H";
+    assert.ok(ksVotes.rolls.filter((r) => r.c === ch).every((r) => r.v[id] === r.members[e.slug]), id + " linked vote equals stored member row");
+  }
 });
 
 test("ksCountingRolls returns all 40 counting floor roll calls, all contested, and every voter ID is an active Kansas legislator", () => {
@@ -238,11 +271,11 @@ test("ksCountingRolls returns all 40 counting floor roll calls, all contested, a
     const r = ksVotes.rolls[idx];
     assert.equal(ksMod.ksLopsided(r.t), false);
     assert.ok(Object.values(r.v).every((c) => c === "Y" || c === "N" || c === "A"));
-    for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_KS_IDS.has(pid), "non-active KS voter ID in roll: " + pid);
+    for (const pid of Object.keys(r.v)) assert.ok(MATCHED_KS_IDS.has(pid), "non-active KS voter ID in roll: " + pid);
   }
   const voters = new Set(ksVotes.rolls.flatMap((r) => Object.keys(r.v)));
-  assert.deepEqual([...voters], ["ty_masterson"]);
-  assert.equal(ksVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 20);
+  assert.equal(voters.size, 165);
+  assert.deepEqual(voters, MATCHED_KS_IDS);
   assert.ok(ksVotes.rolls.filter((r) => r.v.ty_masterson).every((r) => r.c === "S" && r.v.ty_masterson === r.members.sen_masterson_ty_1));
 });
 
@@ -256,7 +289,13 @@ test("ksStateRecordFrom builds accurate StateRecord for Senate President Ty Mast
   assert.ok(rec.votes.every((v) => v.position === "yea"));
   assert.ok(rec.votes.every((v) => VOTE_URL.test(v.sourceUrl) && BILL_URL.test(v.digestUrl)));
   assert.ok(rec.votes.every((v) => v.key.startsWith("KS-")));
-  assert.equal(ksMod.ksStateRecordFrom(ksVotes, ksBills, "cindy_holscher"), null);
+  for (const [id, e] of Object.entries(LINKED_KS)) {
+    const rec2 = ksMod.ksStateRecordFrom(ksVotes, ksBills, id);
+    const yn = ksVotes.rolls.filter((r) => (r.v[id] === "Y" || r.v[id] === "N")).length;
+    assert.ok(rec2 && rec2.total === yn && yn > 0, id + " linked State record");
+    const label = /Senator/.test(e.heldOffice) ? "Kansas Senate" : "Kansas House";
+    assert.ok(rec2.votes.every((v) => v.chamberLabel === label), id + " chamber");
+  }
   assert.equal(ksMod.ksStateRecordFrom(ksVotes, ksBills, "chris_welch"), null);
 });
 

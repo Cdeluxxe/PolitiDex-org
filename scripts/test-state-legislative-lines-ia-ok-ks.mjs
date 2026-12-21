@@ -140,9 +140,13 @@ for (const p of PLACES) {
     ok(rep && /^(Iowa State Representative|State House Speaker)$/.test(W.CMP_DATA[rep].heldOffice || W.CMP_DATA[rep].office || ""), `Iowa HD ${hd}: the representative on file is not named`);
     eq(ss.pid, sen, `Iowa: the State Senate level does not name the SD ${sd} senator on file`);
     eq(sh.pid, rep, `Iowa: the State House level does not name the HD ${hd} representative on file`);
+  } else if (p === KS) {
+    // Kansas full sitting roster is profiled (Dec 21, 2026), so the card names the members on file.
+    eq(ss.pid, "patrick_schmidt_ks", `Kansas: the State Senate member on file for SD ${sd} is not named`);
+    eq(sh.pid, "john_alcala_ks", `Kansas: the State House member on file for HD ${hd} is not named`);
   } else {
-  eq(ss.pid, null, `${p.state}: a State Senate member was invented for SD ${sd}`);
-  eq(sh.pid, null, `${p.state}: a State House member was invented for HD ${hd}`);
+    eq(ss.pid, null, `${p.state}: a State Senate member was invented for SD ${sd}`);
+    eq(sh.pid, null, `${p.state}: a State House member was invented for HD ${hd}`);
   }
   ok(ss.mapped && sh.mapped, `${p.state}: a legislative level is not marked mapped`);
   eq(ss.distLabel, "State Senate · District " + sd, `${p.state}: the State Senate heading is not District ${sd}`);
@@ -152,9 +156,13 @@ for (const p of PLACES) {
     if (sen) has(out, W.CMP_DATA[sen].name, `Iowa SD ${sd}: the senator on file is not on the card`);
     if (rep) has(out, W.CMP_DATA[rep].name, `Iowa HD ${hd}: the representative on file is not on the card`);
     lacks(out, "no member on file yet", "Iowa: a seat with a member on file reads as empty");
+  } else if (p === KS) {
+    has(out, W.CMP_DATA.patrick_schmidt_ks.name, `Kansas SD ${sd}: the senator on file is not on the card`);
+    has(out, W.CMP_DATA.john_alcala_ks.name, `Kansas HD ${hd}: the representative on file is not on the card`);
+    lacks(out, "no member on file yet", "Kansas: a Topeka legislative row still says nobody is on file");
   } else {
-  has(out, `District ${sd} — no member on file yet`, `${p.state}: the State Senate row does not say nobody is on file`);
-  has(out, `District ${hd} — no member on file yet`, `${p.state}: the State House row does not say nobody is on file`);
+    has(out, `District ${sd} — no member on file yet`, `${p.state}: the State Senate row does not say nobody is on file`);
+    has(out, `District ${hd} — no member on file yet`, `${p.state}: the State House row does not say nobody is on file`);
   }
   lacks(out, "only maps state legislative districts in", `${p.state}: the reader is told their lines are not drawn`);
   ok(!EQUITY.test(out.replace(/<[^>]+>/g, " ")), `${p.state}: the card carries equity language`);
@@ -162,7 +170,7 @@ for (const p of PLACES) {
 {
   // Every seat in all six chambers names nobody.
   const W = boot(at(IA, "1", "1"));
-  const CHAMBERS = [["Iowa", 50, 100], ["Oklahoma", 48, 101], ["Kansas", 40, 125]];
+  const CHAMBERS = [["Iowa", 50, 100], ["Oklahoma", 48, 101]];
   const named = [];
   for (const [st, nSen, nLow] of CHAMBERS) {
     if (st === "Iowa") continue; // Iowa's full sitting roster is checked below.
@@ -206,6 +214,23 @@ for (const p of PLACES) {
     eq(W._pdxStateLegSeat("Iowa", "statehouse", 20), "josh_turek", "Iowa HD 20: the linked crossover representative is not named");
     eq(W._pdxStateLegSeat("Iowa", "statehouse", 71), "lindsay_james", "Iowa HD 71: the linked crossover representative is not named");
   }
+  // Kansas: every seat names exactly the district-keyed Kansas legislator on file
+  // (profiled shells, or a linked statewide-candidate crossover through heldOffice / heldDistrict).
+  {
+    const wrong = [];
+    let ksNamed = 0;
+    for (const [ch, max, office] of [["statesenate", 40, "Kansas State Senator"], ["statehouse", 125, "Kansas State Representative"]]) {
+      for (let d = 1; d <= max; d++) {
+        const pid = W._pdxStateLegSeat("Kansas", ch, d);
+        const claim = Object.entries(W.CMP_DATA).filter(([id, v]) => v && String(v.state || "").split("·")[0].trim() === "Kansas" && !v.former &&
+          ((v.office === office && String(v.district || "") === "District " + d) || (v.heldOffice === office && String(v.heldDistrict || "") === "District " + d) || (id === "ty_masterson" && ch === "statesenate" && v.office === "State Senate President" && String(v.district || "") === "District " + d))).map(([id]) => id);
+        if (pid) ksNamed++;
+        if (claim.length !== 1 || pid !== claim[0]) wrong.push(`${ch} ${d}: named ${pid}, claims ${claim.join(",")}`);
+      }
+    }
+    eq(wrong.length, 0, `Kansas: a seat did not name exactly its member on file (${wrong.slice(0, 5).join("; ")})`);
+    eq(ksNamed, 165, "Kansas: not every one of the 165 sitting seats names its member");
+  }
   // The records that come closest: chamber leaders with no district, members of
   // Congress, and U.S. House candidates whose district field is a CONGRESSIONAL
   // number ("U.S. House Candidate (IA-1)", district "1"). None may sit in a
@@ -226,7 +251,14 @@ for (const p of PLACES) {
         ok(seated !== p, `roster: ${p} (${W.CMP_DATA[p].office}) was seated in ${st} ${ch} ${d}`);
         continue;
       }
-      eq(seated, null, `roster: ${p} (${W.CMP_DATA[p].office}) was seated in ${st} ${ch} ${d}`);
+      if (st === "Kansas") {
+        // Kansas seats are now filled by their own legislators; the near miss itself must not be the one seated.
+        // ty_masterson is Kansas Senate President and the SD 16 senator on file, so he is expected there.
+        if (p !== "ty_masterson") ok(seated !== p, `roster: ${p} (${W.CMP_DATA[p].office}) was seated in Kansas ${ch} ${d}`);
+        ok(seated && W.CMP_DATA[seated] && String(W.CMP_DATA[seated].state) === "Kansas", `roster: Kansas ${ch} ${d} does not name a Kansas legislator`);
+      } else {
+        eq(seated, null, `roster: ${p} (${W.CMP_DATA[p].office}) was seated in ${st} ${ch} ${d}`);
+      }
     }
   }
 }

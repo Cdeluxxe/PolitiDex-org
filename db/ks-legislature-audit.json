@@ -17,24 +17,1307 @@
   "lopsidedRollsSkipped": 0,
   "totalChamberVoteRows": 3300,
   "memberRowsStored": 3300,
-  "matchedActiveVoteRows": 20,
-  "activeSenateRoster": 1,
-  "matchedActiveSenators": 1,
-  "activeHouseRoster": 0,
-  "matchedActiveHouse": 0,
-  "activeProfiledLegislators": 1,
-  "matchedActiveProfiledLegislators": 1,
-  "nonRosterSenateVoters": 42,
-  "nonRosterHouseVoters": 131
+  "matchedActiveVoteRows": 3136,
+  "activeSenateRoster": 38,
+  "matchedActiveSenators": 38,
+  "activeHouseRoster": 123,
+  "matchedActiveHouse": 123,
+  "activeProfiledLegislators": 161,
+  "matchedActiveProfiledLegislators": 161,
+  "nonRosterSenateVoters": 2,
+  "nonRosterHouseVoters": 6,
+  "linkedCandidateProfiles": 4,
+  "linkedCandidateVoteRows": 80,
+  "matchedVoteRowsIncludingLinkedCandidates": 3216
  },
  "unmatchedActiveRoster": {
   "senate": [],
   "house": []
  },
  "profiledLegislators": {
+  "craig_bowser_ks": {
+   "name": "Craig Bowser",
+   "district": "District 1",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "marci_francisco_ks": {
+   "name": "Marci Francisco",
+   "district": "District 2",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "rick_kloos_ks": {
+   "name": "Rick Kloos",
+   "district": "District 3",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "david_haley_ks": {
+   "name": "David Haley",
+   "district": "District 4",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "pat_pettey_ks": {
+   "name": "Pat Pettey",
+   "district": "District 6",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "ethan_corson_ks": {
+   "name": "Ethan Corson",
+   "district": "District 7",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 18,
+   "notVoting": 0
+  },
+  "beverly_gossage_ks": {
+   "name": "Beverly Gossage",
+   "district": "District 9",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mike_thompson_ks": {
+   "name": "Mike Thompson",
+   "district": "District 10",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "kellie_warren_ks": {
+   "name": "Kellie Warren",
+   "district": "District 11",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "caryn_tyson_ks": {
+   "name": "Caryn Tyson",
+   "district": "District 12",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "tim_shallenburger_ks": {
+   "name": "Tim Shallenburger",
+   "district": "District 13",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "mike_fagg_ks": {
+   "name": "Mike Fagg",
+   "district": "District 14",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "virgil_peck_ks": {
+   "name": "Virgil Peck",
+   "district": "District 15",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
   "ty_masterson": {
    "name": "Ty Masterson",
    "district": "Senate President",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mike_argabright_ks": {
+   "name": "Mike Argabright",
+   "district": "District 17",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 3,
+   "notVoting": 0
+  },
+  "kenny_titus_ks": {
+   "name": "Kenny Titus",
+   "district": "District 18",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "patrick_schmidt_ks": {
+   "name": "Patrick Schmidt",
+   "district": "District 19",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "brenda_dietrich_ks": {
+   "name": "Brenda Dietrich",
+   "district": "District 20",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 4,
+   "notVoting": 0
+  },
+  "dinah_sykes_ks": {
+   "name": "Dinah Sykes",
+   "district": "District 21",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 18,
+   "notVoting": 1
+  },
+  "brad_starnes_ks": {
+   "name": "Brad Starnes",
+   "district": "District 22",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "adam_thomas_ks": {
+   "name": "Adam Thomas",
+   "district": "District 23",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "scott_hill_ks": {
+   "name": "Scott Hill",
+   "district": "District 24",
+   "rollCalls": 9,
+   "yes": 9,
+   "no": 0,
+   "notVoting": 0
+  },
+  "silas_miller_ks": {
+   "name": "Silas Miller",
+   "district": "District 25",
+   "rollCalls": 9,
+   "yes": 0,
+   "no": 6,
+   "notVoting": 3
+  },
+  "chase_blasi_ks": {
+   "name": "Chase Blasi",
+   "district": "District 26",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "joe_claeys_ks": {
+   "name": "Joe Claeys",
+   "district": "District 27",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mike_petersen_ks": {
+   "name": "Mike Petersen",
+   "district": "District 28",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "oletha_faust_goudeau_ks": {
+   "name": "Oletha Faust-Goudeau",
+   "district": "District 29",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 18,
+   "notVoting": 0
+  },
+  "renee_erickson_ks": {
+   "name": "Renee Erickson",
+   "district": "District 30",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "stephen_owens_ks": {
+   "name": "Stephen Owens",
+   "district": "District 31",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "larry_alley_ks": {
+   "name": "Larry Alley",
+   "district": "District 32",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "tory_marie_blew_ks": {
+   "name": "Tory Marie Blew",
+   "district": "District 33",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "mike_murphy_ks": {
+   "name": "Mike Murphy",
+   "district": "District 34",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "t_j_rose_ks": {
+   "name": "T.J. Rose",
+   "district": "District 35",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "elaine_bowers_ks": {
+   "name": "Elaine Bowers",
+   "district": "District 36",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "doug_shane_ks": {
+   "name": "Doug Shane",
+   "district": "District 37",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "ron_ryckman_ks": {
+   "name": "Ron Ryckman",
+   "district": "District 38",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bill_clifford_ks": {
+   "name": "Bill Clifford",
+   "district": "District 39",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "rick_billinger_ks": {
+   "name": "Rick Billinger",
+   "district": "District 40",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "dale_helwig_ks": {
+   "name": "Dale Helwig",
+   "district": "District 1",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "ken_collins_ks": {
+   "name": "Ken Collins",
+   "district": "District 2",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 4,
+   "notVoting": 1
+  },
+  "chuck_smith_ks": {
+   "name": "Chuck Smith",
+   "district": "District 3",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "rick_james_ks": {
+   "name": "Rick James",
+   "district": "District 4",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "courtney_sappington_ks": {
+   "name": "Courtney Sappington",
+   "district": "District 5",
+   "rollCalls": 10,
+   "yes": 10,
+   "no": 0,
+   "notVoting": 0
+  },
+  "samantha_poetter_parshall_ks": {
+   "name": "Samantha Poetter Parshall",
+   "district": "District 6",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "dan_goddard_ks": {
+   "name": "Dan Goddard",
+   "district": "District 7",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "chris_croft_ks": {
+   "name": "Chris Croft",
+   "district": "District 8",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "fred_gardner_ks": {
+   "name": "Fred Gardner",
+   "district": "District 9",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "suzanne_wikle_ks": {
+   "name": "Suzanne Wikle",
+   "district": "District 10",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "ron_bryce_ks": {
+   "name": "Ron Bryce",
+   "district": "District 11",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "doug_blex_ks": {
+   "name": "Doug Blex",
+   "district": "District 12",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "duane_droge_ks": {
+   "name": "Duane Droge",
+   "district": "District 13",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "charlotte_esau_ks": {
+   "name": "Charlotte Esau",
+   "district": "District 14",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "lauren_bohi_ks": {
+   "name": "Lauren Bohi",
+   "district": "District 15",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "linda_featherston_ks": {
+   "name": "Linda Featherston",
+   "district": "District 16",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "jo_ella_hoye_ks": {
+   "name": "Jo Ella Hoye",
+   "district": "District 17",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "cindy_neighbor_ks": {
+   "name": "Cindy Neighbor",
+   "district": "District 18",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "stephanie_sawyer_clayton_ks": {
+   "name": "Stephanie Sawyer-Clayton",
+   "district": "District 19",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "mari_lynn_poskin_ks": {
+   "name": "Mari-Lynn Poskin",
+   "district": "District 20",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "jerry_stogsdill_ks": {
+   "name": "Jerry Stogsdill",
+   "district": "District 21",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "lindsay_vaughn_ks": {
+   "name": "Lindsay Vaughn",
+   "district": "District 22",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "susan_ruiz_ks": {
+   "name": "Susan Ruiz",
+   "district": "District 23",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "jarrod_ousley_ks": {
+   "name": "Jarrod Ousley",
+   "district": "District 24",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "rui_xu_ks": {
+   "name": "Rui Xu",
+   "district": "District 25",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "chip_vanhouden_ks": {
+   "name": "Chip VanHouden",
+   "district": "District 26",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "sean_tarwater_ks": {
+   "name": "Sean Tarwater",
+   "district": "District 27",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "carl_turner_ks": {
+   "name": "Carl Turner",
+   "district": "District 28",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "heather_meyer_ks": {
+   "name": "Heather Meyer",
+   "district": "District 29",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "laura_williams_ks": {
+   "name": "Laura Williams",
+   "district": "District 30",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "louis_ruiz_ks": {
+   "name": "Louis Ruiz",
+   "district": "District 31",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 14,
+   "notVoting": 6
+  },
+  "pam_curtis_ks": {
+   "name": "Pam Curtis",
+   "district": "District 32",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "carolyn_caiharr_ks": {
+   "name": "Carolyn Caiharr",
+   "district": "District 33",
+   "rollCalls": 10,
+   "yes": 10,
+   "no": 0,
+   "notVoting": 0
+  },
+  "val_winn_ks": {
+   "name": "Val Winn",
+   "district": "District 34",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 18,
+   "notVoting": 2
+  },
+  "wanda_paige_ks": {
+   "name": "Wanda Paige",
+   "district": "District 35",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "lynn_melton_ks": {
+   "name": "Lynn Melton",
+   "district": "District 36",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "melissa_oropeza_ks": {
+   "name": "Melissa Oropeza",
+   "district": "District 37",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "tim_johnson_ks": {
+   "name": "Tim Johnson",
+   "district": "District 38",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "angela_stiens_ks": {
+   "name": "Angela Stiens",
+   "district": "District 39",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "dave_buehler_ks": {
+   "name": "Dave Buehler",
+   "district": "District 40",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "lance_neelly_ks": {
+   "name": "Lance Neelly",
+   "district": "District 42",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bill_sutton_ks": {
+   "name": "Bill Sutton",
+   "district": "District 43",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "barbara_ballard_ks": {
+   "name": "Barbara Ballard",
+   "district": "District 44",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "mike_amyx_ks": {
+   "name": "Mike Amyx",
+   "district": "District 45",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "brooklynne_mosley_ks": {
+   "name": "Brooklynne Mosley",
+   "district": "District 46",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "ronald_ellis_ks": {
+   "name": "Ronald Ellis",
+   "district": "District 47",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "dan_osman_ks": {
+   "name": "Dan Osman",
+   "district": "District 48",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "nikki_mcdonald_ks": {
+   "name": "Nikki McDonald",
+   "district": "District 49",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "kyle_mcnorton_ks": {
+   "name": "Kyle McNorton",
+   "district": "District 50",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "megan_steele_ks": {
+   "name": "Megan Steele",
+   "district": "District 51",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "jesse_borjon_ks": {
+   "name": "Jesse Borjon",
+   "district": "District 52",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 4,
+   "notVoting": 0
+  },
+  "kirk_haskins_ks": {
+   "name": "Kirk Haskins",
+   "district": "District 53",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "ken_corbet_ks": {
+   "name": "Ken Corbet",
+   "district": "District 54",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "tobias_schlingensiepen_ks": {
+   "name": "Tobias Schlingensiepen",
+   "district": "District 55",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "virgil_weigel_ks": {
+   "name": "Virgil Weigel",
+   "district": "District 56",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 17,
+   "notVoting": 3
+  },
+  "john_alcala_ks": {
+   "name": "John Alcala",
+   "district": "District 57",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 9,
+   "notVoting": 11
+  },
+  "alexis_simmons_ks": {
+   "name": "Alexis Simmons",
+   "district": "District 58",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "rebecca_schmoe_ks": {
+   "name": "Rebecca Schmoe",
+   "district": "District 59",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mark_schreiber_ks": {
+   "name": "Mark Schreiber",
+   "district": "District 60",
+   "rollCalls": 20,
+   "yes": 4,
+   "no": 16,
+   "notVoting": 0
+  },
+  "francis_awerkamp_ks": {
+   "name": "Francis Awerkamp",
+   "district": "District 61",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "sean_willcott_ks": {
+   "name": "Sean Willcott",
+   "district": "District 62",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "allen_reavis_ks": {
+   "name": "Allen Reavis",
+   "district": "District 63",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bill_bloom_ks": {
+   "name": "Bill Bloom",
+   "district": "District 64",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 4,
+   "notVoting": 0
+  },
+  "shawn_chauncey_ks": {
+   "name": "Shawn Chauncey",
+   "district": "District 65",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "sydney_carlin_ks": {
+   "name": "Sydney Carlin",
+   "district": "District 66",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "angel_roeser_ks": {
+   "name": "Angel Roeser",
+   "district": "District 67",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "nate_butler_ks": {
+   "name": "Nate Butler",
+   "district": "District 68",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "clarke_sanders_ks": {
+   "name": "Clarke Sanders",
+   "district": "District 69",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "greg_wilson_ks": {
+   "name": "Greg Wilson",
+   "district": "District 70",
+   "rollCalls": 10,
+   "yes": 10,
+   "no": 0,
+   "notVoting": 0
+  },
+  "steve_howe_ks": {
+   "name": "Steve Howe",
+   "district": "District 71",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "avery_anderson_ks": {
+   "name": "Avery Anderson",
+   "district": "District 72",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "rick_wilborn_ks": {
+   "name": "Rick Wilborn",
+   "district": "District 73",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "mike_king_ks": {
+   "name": "Mike King",
+   "district": "District 74",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "will_carpenter_ks": {
+   "name": "Will Carpenter",
+   "district": "District 75",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "brad_barrett_ks": {
+   "name": "Brad Barrett",
+   "district": "District 76",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "kristey_williams_ks": {
+   "name": "Kristey Williams",
+   "district": "District 77",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "robyn_essex_ks": {
+   "name": "Robyn Essex",
+   "district": "District 78",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "web_roth_ks": {
+   "name": "Web Roth",
+   "district": "District 79",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bill_rhiley_ks": {
+   "name": "Bill Rhiley",
+   "district": "District 80",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "blake_carpenter_ks": {
+   "name": "Blake Carpenter",
+   "district": "District 81",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "leah_howell_ks": {
+   "name": "Leah Howell",
+   "district": "District 82",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "henry_helgerson_ks": {
+   "name": "Henry Helgerson",
+   "district": "District 83",
+   "rollCalls": 20,
+   "yes": 4,
+   "no": 15,
+   "notVoting": 1
+  },
+  "ford_carr_ks": {
+   "name": "Ford Carr",
+   "district": "District 84",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "steve_brunk_ks": {
+   "name": "Steve Brunk",
+   "district": "District 85",
+   "rollCalls": 10,
+   "yes": 10,
+   "no": 0,
+   "notVoting": 0
+  },
+  "abi_boatman_ks": {
+   "name": "Abi Boatman",
+   "district": "District 86",
+   "rollCalls": 10,
+   "yes": 0,
+   "no": 10,
+   "notVoting": 0
+  },
+  "susan_estes_ks": {
+   "name": "Susan Estes",
+   "district": "District 87",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "sandy_pickert_ks": {
+   "name": "Sandy Pickert",
+   "district": "District 88",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "steve_huebert_ks": {
+   "name": "Steve Huebert",
+   "district": "District 90",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "emil_bergquist_ks": {
+   "name": "Emil Bergquist",
+   "district": "District 91",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "john_carmichael_ks": {
+   "name": "John Carmichael",
+   "district": "District 92",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "brian_bergkamp_ks": {
+   "name": "Brian Bergkamp",
+   "district": "District 93",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "leo_delperdang_ks": {
+   "name": "Leo Delperdang",
+   "district": "District 94",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "tom_sawyer_ks": {
+   "name": "Tom Sawyer",
+   "district": "District 95",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "tom_kessler_ks": {
+   "name": "Tom Kessler",
+   "district": "District 96",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "nick_hoheisel_ks": {
+   "name": "Nick Hoheisel",
+   "district": "District 97",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "cyndi_howerton_ks": {
+   "name": "Cyndi Howerton",
+   "district": "District 98",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "susan_humphries_ks": {
+   "name": "Susan Humphries",
+   "district": "District 99",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "dan_hawkins_ks": {
+   "name": "Dan Hawkins",
+   "district": "District 100",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "joe_seiwert_ks": {
+   "name": "Joe Seiwert",
+   "district": "District 101",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "kyler_sweely_ks": {
+   "name": "Kyler Sweely",
+   "district": "District 102",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "angela_martinez_ks": {
+   "name": "Angela Martinez",
+   "district": "District 103",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "paul_waggoner_ks": {
+   "name": "Paul Waggoner",
+   "district": "District 104",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "jill_ward_ks": {
+   "name": "Jill Ward",
+   "district": "District 105",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "lisa_moser_ks": {
+   "name": "Lisa Moser",
+   "district": "District 106",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "dawn_wolf_ks": {
+   "name": "Dawn Wolf",
+   "district": "District 107",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "brandon_woodard_ks": {
+   "name": "Brandon Woodard",
+   "district": "District 108",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 18,
+   "notVoting": 1
+  },
+  "troy_waymaster_ks": {
+   "name": "Troy Waymaster",
+   "district": "District 109",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "ken_rahjes_ks": {
+   "name": "Ken Rahjes",
+   "district": "District 110",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "barb_wasinger_ks": {
+   "name": "Barb Wasinger",
+   "district": "District 111",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "sherri_brantley_ks": {
+   "name": "Sherri Brantley",
+   "district": "District 112",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "brett_fairchild_ks": {
+   "name": "Brett Fairchild",
+   "district": "District 113",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "kevin_schwertfeger_ks": {
+   "name": "Kevin Schwertfeger",
+   "district": "District 114",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "gary_white_ks": {
+   "name": "Gary White",
+   "district": "District 115",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "kyle_hoffman_ks": {
+   "name": "Kyle Hoffman",
+   "district": "District 116",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "adam_turk_ks": {
+   "name": "Adam Turk",
+   "district": "District 117",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "jim_minnix_ks": {
+   "name": "Jim Minnix",
+   "district": "District 118",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 2,
+   "notVoting": 1
+  },
+  "jason_goetz_ks": {
+   "name": "Jason Goetz",
+   "district": "District 119",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "adam_smith_ks": {
+   "name": "Adam Smith",
+   "district": "District 120",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "mike_storm_ks": {
+   "name": "Mike Storm",
+   "district": "District 121",
+   "rollCalls": 8,
+   "yes": 8,
+   "no": 0,
+   "notVoting": 0
+  },
+  "lon_pishny_ks": {
+   "name": "Lon Pishny",
+   "district": "District 122",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "bob_lewis_ks": {
+   "name": "Bob Lewis",
+   "district": "District 123",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "marty_long_ks": {
+   "name": "Marty Long",
+   "district": "District 124",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "shannon_francis_ks": {
+   "name": "Shannon Francis",
+   "district": "District 125",
    "rollCalls": 20,
    "yes": 20,
    "no": 0,
@@ -332,7 +1615,7 @@
   ]
  },
  "fullChamberRows": {
-  "note": "Every member row printed on each selected official roll-call page is stored in the roll's 'members' map in db/ks-legislature-votes.json (official kslegislature.gov legislator page slug -> Y/N/A). Slugs are used as keys because two 2025 senators (J.R. Claeys and Joseph Claeys) are both printed as 'Sen. J. Claeys'; the printed roll-call name for each slug is kept in the top-level 'memberNames' map. Only active profiled Kansas legislators are copied into 'v'. When more Kansas legislators are profiled, their rows can be matched from 'members' without re-downloading."
+  "note": "Every member row printed on each selected official roll-call page is stored in the roll's 'members' map in db/ks-legislature-votes.json (official kslegislature.gov legislator page slug -> Y/N/A). Slugs are used as keys because two 2025 senators (J.R. Claeys and Joseph Claeys) are both printed as 'Sen. J. Claeys'; the printed roll-call name for each slug is kept in the top-level 'memberNames' map. All 165 sitting Kansas legislators (161 profiled as Kansas state legislators, including Senate President Ty Masterson, and four sitting legislators profiled as statewide candidates and linked through heldOffice / heldDistrict: cindy_holscher, jeffrey_klemp, pat_proctor, kc_ohaebosim) are copied into 'v' (Dec 21, 2026)."
  },
  "candidateProfilesOnRollCalls": [
   {
@@ -341,11 +1624,29 @@
    "rollCallSlug": "sen_holscher_cindy_1",
    "rollCallName": "Sen. Holscher",
    "profiledAs": "Governor Candidate",
+   "heldOffice": "Kansas State Senator",
+   "heldDistrict": "District 8",
    "rollCalls": 20,
    "yes": 0,
    "no": 20,
    "notVoting": 0,
-   "note": "Sitting Kansas senator profiled only as a candidate, so not matched; her rows are stored in 'members'."
+   "linkedVoteRows": 20,
+   "note": "Sitting Kansas senator profiled as a statewide candidate; linked into 'v' so the profile gets the Kansas State record (heldOffice / heldDistrict name the seat held today). Her rows are also stored in 'members'."
+  },
+  {
+   "id": "jeffrey_klemp",
+   "name": "Jeffrey Klemp",
+   "rollCallSlug": "sen_klemp_jeff_1",
+   "rollCallName": "Sen. Klemp",
+   "profiledAs": "Lieutenant Governor Candidate",
+   "heldOffice": "Kansas State Senator",
+   "heldDistrict": "District 5",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0,
+   "linkedVoteRows": 20,
+   "note": "Sitting Kansas senator profiled as a statewide candidate; linked into 'v' so the profile gets the Kansas State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   },
   {
    "id": "pat_proctor",
@@ -353,11 +1654,14 @@
    "rollCallSlug": "rep_proctor_pat_1",
    "rollCallName": "Rep. Proctor",
    "profiledAs": "Secretary of State Candidate",
+   "heldOffice": "Kansas State Representative",
+   "heldDistrict": "District 41",
    "rollCalls": 20,
    "yes": 20,
    "no": 0,
    "notVoting": 0,
-   "note": "Sitting Kansas representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+   "linkedVoteRows": 20,
+   "note": "Sitting Kansas representative profiled as a statewide candidate; linked into 'v' so the profile gets the Kansas State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   },
   {
    "id": "kc_ohaebosim",
@@ -365,882 +1669,60 @@
    "rollCallSlug": "rep_ohaebosim_kc_1",
    "rollCallName": "Rep. Ohaebosim",
    "profiledAs": "Lieutenant Governor Candidate",
+   "heldOffice": "Kansas State Representative",
+   "heldDistrict": "District 89",
    "rollCalls": 20,
    "yes": 0,
    "no": 20,
    "notVoting": 0,
-   "note": "Sitting Kansas representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+   "linkedVoteRows": 20,
+   "note": "Sitting Kansas representative profiled as a statewide candidate; linked into 'v' so the profile gets the Kansas State record (heldOffice / heldDistrict name the seat held today). His rows are also stored in 'members'."
   }
  ],
  "nonRosterVoters": {
-  "note": "Voters on the selected counting floor roll calls who are not active profiled Kansas legislators in cmp-data.js. Only Senate President Ty Masterson is profiled as a Kansas state legislator, so every other voter is logged here.",
+  "note": "Voters on the selected counting floor roll calls who are not current sitting Kansas legislators. Every one of the 165 sitting members (Dec 2026: 40 senators, 125 representatives) is profiled or linked, so only departed members who voted earlier in the 2025-2026 biennium remain here.",
   "senate": [
    {
-    "name": "Sen. Alley [sen_alley_larry_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Argabright [sen_argabright_mike_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Billinger [sen_billinger_rick_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Blasi [sen_blasi_chase_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Blew [sen_blew_marie_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Bowers [sen_bowers_elaine_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Bowser [sen_bowser_craig_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Claeys [sen_claeys_joseph_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 9
-   },
-   {
-    "name": "Sen. Clifford [sen_clifford_william_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Corson [sen_corson_ethan_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Dietrich [sen_dietrich_brenda_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Erickson [sen_erickson_renee_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Fagg [sen_fagg_michael_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Faust Goudeau [sen_faust_goudeau_oletha_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Francisco [sen_francisco_marci_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Gossage [sen_gossage_beverly_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Haley [sen_haley_david_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Hill [sen_hill_scott_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 9
-   },
-   {
-    "name": "Sen. Holscher [sen_holscher_cindy_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. J. Claeys [sen_claeys_joseph_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 11
-   },
-   {
     "name": "Sen. J. Claeys [sen_claeys_jr_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 11
-   },
-   {
-    "name": "Sen. Klemp [sen_klemp_jeff_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Kloos [sen_kloos_rick_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Miller [sen_miller_silas_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 9
-   },
-   {
-    "name": "Sen. Murphy [sen_murphy_michael_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Owens [sen_owens_stephen_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Peck [sen_peck_virgil_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Petersen [sen_petersen_mike_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Pettey [sen_pettey_pat_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Rose [sen_rose_tj_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Ryckman [sen_ryckman_ronald_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Schmidt [sen_schmidt_patrick_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Shallenburger [sen_shallenburger_tim_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Shane [sen_shane_doug_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Starnes [sen_starnes_brad_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Sykes [sen_sykes_dinah_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Thomas [sen_thomas_adam_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Thompson [sen_thompson_mike_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Titus [sen_titus_kenny_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sen. Tyson [sen_tyson_caryn_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
    },
    {
     "name": "Sen. Ware [sen_ware_mary_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 11
-   },
-   {
-    "name": "Sen. Warren [sen_warren_kellie_1]",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
    }
   ],
   "house": [
    {
-    "name": "Rep. A. Smith [rep_smith_adam_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Alcala [rep_alcala_john_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Amyx [rep_amyx_mike_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Anderson [rep_anderson_avery_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Awerkamp [rep_awerkamp_francis_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. B. Carpenter [rep_carpenter_blake_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Ballard [rep_ballard_barbara_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Barrett [rep_barrett_bradley_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Rep. Barth [rep_barth_carrie_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 10
-   },
-   {
-    "name": "Rep. Bergkamp [rep_bergkamp_brian_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Bergquist [rep_bergquist_emil_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Blex [rep_blex_doug_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Bloom [rep_bloom_lewis_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Boatman [rep_boatman_abi_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 10
-   },
-   {
-    "name": "Rep. Bohi [rep_bohi_lauren_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Borjon [rep_borjon_jesse_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Brantley [rep_brantley_sherri_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Brownlee Paige [rep_paige_wanda_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Brunk [rep_brunk_steve_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 10
-   },
-   {
-    "name": "Rep. Bryce [rep_bryce_ron_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Buehler [rep_buehler_david_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Butler [rep_butler_nathan_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. C. Smith [rep_smith_charles_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Caiharr [rep_caiharr_carolyn_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 10
-   },
-   {
-    "name": "Rep. Carlin [rep_carlin_sydney_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Carmichael [rep_carmichael_john_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Carr [rep_carr_ford_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Chauncey [rep_chauncey_shawn_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Collins [rep_collins_kenneth_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Corbet [rep_corbet_ken_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Croft [rep_croft_chris_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Curtis [rep_curtis_pam_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Delperdang [rep_delperdang_leo_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Droge [rep_droge_duane_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Ellis [rep_ellis_ronald_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Esau [rep_esau_charlotte_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Essex [rep_essex_robyn_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Estes [rep_estes_susan_2]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Fairchild [rep_fairchild_brett_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Featherston [rep_featherston_linda_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Francis [rep_francis_shannon_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Gardner [rep_gardner_fred_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Goddard [rep_goddard_dan_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Goetz [rep_goetz_jason_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Haskins [rep_haskins_kirk_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Hawkins [rep_hawkins_daniel_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Helgerson [rep_helgerson_henry_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Helwig [rep_helwig_dale_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
    },
    {
     "name": "Rep. Hill [rep_hill_scott_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 10
-   },
-   {
-    "name": "Rep. Hoffman [rep_hoffman_kyle_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Hoheisel [rep_hoheisel_nick_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Howe [rep_howe_steven_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Howell [rep_howell_leah_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Howerton [rep_howerton_cyndi_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Hoye [rep_hoye_jo_ella_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Huebert [rep_huebert_steve_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Humphries [rep_humphries_susan_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. James [rep_james_ricky_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Johnson [rep_johnson_timothy_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. K. Williams [rep_williams_kristey_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Kessler [rep_kessler_tom_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. King [rep_king_mike_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. L. Ruiz [rep_ruiz_louis_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. L. Williams [rep_williams_laura_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Lewis [rep_lewis_bob_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Long [rep_long_martin_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Martinez [rep_martinez_angela_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. McDonald [rep_mcdonald_nikki_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. McNorton [rep_mcnorton_kyle_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Melton [rep_melton_lynn_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Meyer [rep_meyer_heather_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
    },
    {
     "name": "Rep. Miller [rep_miller_silas_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 10
-   },
-   {
-    "name": "Rep. Minnix [rep_minnix_jim_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Moser [rep_moser_lisa_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Mosley [rep_mosley_brooklynne_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Neelly [rep_neelly_lance_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Neighbor [rep_neighbor_cindy_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Ohaebosim [rep_ohaebosim_kc_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Oropeza [rep_oropeza_melissa_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Osman [rep_osman_dan_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Ousley [rep_ousley_jarrod_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
    },
    {
     "name": "Rep. Penn [rep_penn_patrick_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 10
-   },
-   {
-    "name": "Rep. Pickert [rep_pickert_sandy_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Pishny [rep_pishny_lon_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Poetter Parshall [rep_poetter_samantha_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Poskin [rep_poskin_mari_lynn_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Proctor [rep_proctor_pat_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Rahjes [rep_rahjes_ken_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Reavis [rep_reavis_allen_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
    },
    {
     "name": "Rep. Resman [rep_resman_john_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 12
    },
    {
-    "name": "Rep. Rhiley [rep_rhiley_bill_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Roeser [rep_roeser_angelina_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Roth [rep_roth_webster_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. S. Ruiz [rep_ruiz_susan_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Sanders [rep_sanders_clarke_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Sappington [rep_sappington_courtney_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 10
-   },
-   {
-    "name": "Rep. Sawyer [rep_sawyer_tom_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Sawyer Clayton [rep_clayton_stephanie_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Schlingensiepen [rep_schlingensiepen_tobias_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Schmoe [rep_schmoe_rebecca_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Schreiber [rep_schreiber_mark_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Schwertfeger [rep_schwertfeger_kevin_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Seiwert [rep_seiwert_joe_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Simmons [rep_simmons_alexis_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Steele [rep_steele_megan_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Stiens [rep_stiens_angela_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Stogsdill [rep_stogsdill_jerry_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Storm [rep_storm_mike_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 8
-   },
-   {
-    "name": "Rep. Sutton [rep_sutton_william_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Sweely [rep_sweely_kyler_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Tarwater [rep_tarwater_sean_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
     "name": "Rep. Thompson [rep_thompson_mike_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "kind": "departed member (no longer in the sitting Kansas Legislature; not profiled)",
     "votes": 10
-   },
-   {
-    "name": "Rep. Turk [rep_turk_adam_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Turner [rep_turner_carl_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. VanHouden [rep_vanhouden_charles_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Vaughn [rep_vaughn_lindsay_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. W. Carpenter [rep_carpenter_will_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Waggoner [rep_waggoner_paul_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Ward [rep_ward_jill_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Wasinger [rep_wasinger_barbara_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Waymaster [rep_waymaster_troy_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Weigel [rep_weigel_virgil_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. White [rep_white_gary_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Wikle [rep_wikle_suzanne_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Wilborn [rep_wilborn_rick_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Willcott [rep_willcott_sean_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Wilson [rep_wilson_greg_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 10
-   },
-   {
-    "name": "Rep. Winn [rep_winn_valdenia_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Wolf [rep_wolf_dawn_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Woodard [rep_woodard_brandon_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rep. Xu [rep_xu_rui_1]",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
    }
   ]
  },
