@@ -1,0 +1,621 @@
+{
+  "state": "IL",
+  "stateName": "Illinois",
+  "legislature": "Illinois General Assembly",
+  "session": "104th General Assembly (2025-2026)",
+  "source": "Illinois General Assembly official bill status pages and chamber roll-call vote PDFs (ilga.gov)",
+  "bills": [
+    {
+      "bill": "SB 8",
+      "billNumber": 8,
+      "year": 2025,
+      "session": "104th",
+      "title": "Safe Gun Storage Act",
+      "officialTitle": "Creates the Safe Gun Storage Act.",
+      "outcome": "Enacted (approved by Governor July 28, 2025; Public Act 104-0031)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=8&GAID=18&DocTypeID=SB&LegId=157098&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires firearm owners to keep firearms in a locked container or otherwise secured when they know or reasonably should know a minor, at-risk person, or prohibited person is likely to gain access, with civil penalties for violations."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1373",
+      "billNumber": 1373,
+      "year": 2025,
+      "session": "104th",
+      "title": "Peace officer firearms tracing (ATF eTrace)",
+      "officialTitle": "Peace Officer & Firearms - eTrace.",
+      "outcome": "Enacted (approved by Governor July 28, 2025; Public Act 104-0030)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=1373&GAID=18&DocTypeID=HB&LegId=157312&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires law enforcement agencies that recover crime guns, unlawfully possessed firearms, or abandoned firearms to trace them through the ATF eTrace platform and share trace reports with other Illinois agencies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3329",
+      "billNumber": 3329,
+      "year": 2026,
+      "session": "104th",
+      "title": "Domestic violence order of protection: firearm surrender violations",
+      "officialTitle": "Domestic Violence Order - Violation.",
+      "outcome": "Enacted (approved by Governor July 31, 2026; Public Act 104-0721)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3329&GAID=18&DocTypeID=SB&LegId=166140&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "gun_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes it a crime to knowingly transfer a firearm or firearm parts to a respondent who is under an order to surrender firearms, and requires notice to the petitioner before a warrant to seize those firearms is corrected or negated."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3489",
+      "billNumber": 3489,
+      "year": 2025,
+      "session": "104th",
+      "title": "Pharmacists: contraceptives including emergency contraception",
+      "officialTitle": "Pharmacists - Contraceptives.",
+      "outcome": "Enacted (approved by Governor August 15, 2025; Public Act 104-0312)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3489&GAID=18&DocTypeID=HB&LegId=162152&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets pharmacists assess, consult on, and dispense contraceptives including emergency contraception, and requires Medicaid to cover pharmacist patient care services for those contraceptives."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3341",
+      "billNumber": 3341,
+      "year": 2026,
+      "session": "104th",
+      "title": "Birth control services to minors: minor consent",
+      "officialTitle": "Birth Control - Minors Consent.",
+      "outcome": "Enacted (approved by Governor July 10, 2026; Public Act 104-0570)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3341&GAID=18&DocTypeID=SB&LegId=166210&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "contraception_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows any minor to give effective consent for contraceptive services or supplies without the consent of any other person."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5295",
+      "billNumber": 5295,
+      "year": 2026,
+      "session": "104th",
+      "title": "Reproductive Health Records Privacy Act",
+      "officialTitle": "Reproductive Health Privacy.",
+      "outcome": "Enacted (approved by Governor June 24, 2026; Public Act 104-0471)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=5295&GAID=18&DocTypeID=HB&LegId=167022&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "pro_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Reproductive Health Records Privacy Act, requiring health information exchanges to segregate abortion care information, restrict access by out-of-state entities, and limit disclosure, with enforcement by private action and the Attorney General."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4834",
+      "billNumber": 4834,
+      "year": 2026,
+      "session": "104th",
+      "title": "Prescription Monitoring Program: testosterone and abortion medication privacy",
+      "officialTitle": "Controlled Substance - Testosterone.",
+      "outcome": "Enacted (approved by Governor June 29, 2026; Public Act 104-0535)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4834&GAID=18&DocTypeID=HB&LegId=166080&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes testosterone, mifepristone, misoprostol, GnRH analogues, and estrogen from the Prescription Monitoring Program and requires existing testosterone records to be purged, protecting patient privacy for those prescriptions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1189",
+      "billNumber": 1189,
+      "year": 2025,
+      "session": "104th",
+      "title": "Prevailing wage: federal construction projects",
+      "officialTitle": "Prevailing Wage - Federal Project.",
+      "outcome": "Enacted (approved by Governor August 14, 2025; Public Act 104-0160)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=1189&GAID=18&DocTypeID=HB&LegId=156971&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Extends Illinois prevailing wage requirements to federal construction projects administered or controlled by a public body when the state prevailing rate is at least the federal Davis-Bacon rate."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1976",
+      "billNumber": 1976,
+      "year": 2025,
+      "session": "104th",
+      "title": "Illinois Workers' Rights and Worker Safety Act",
+      "officialTitle": "Workers Rights and Safety.",
+      "outcome": "Enacted (approved by Governor August 14, 2025; Public Act 104-0161)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=1976&GAID=18&DocTypeID=SB&LegId=161369&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars state agencies from weakening worker rights or worker safety rules below the federal standards in effect on January 19, 2025, and lets agencies adopt standards stronger than federal law."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2164",
+      "billNumber": 2164,
+      "year": 2025,
+      "session": "104th",
+      "title": "Illinois Wage Payment and Collection Act changes",
+      "officialTitle": "Wage Payment - Collection.",
+      "outcome": "Enacted (approved by Governor August 1, 2025; Public Act 104-0135)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=2164&GAID=18&DocTypeID=SB&LegId=161860&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens collection of unpaid wages under the Illinois Wage Payment and Collection Act, revising penalties, damages, fines, fees, and Department of Labor administrative fees."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4725",
+      "billNumber": 4725,
+      "year": 2026,
+      "session": "104th",
+      "title": "Attorney General worker protection investigation powers",
+      "officialTitle": "Worker Protection Unit.",
+      "outcome": "Enacted (approved by Governor July 31, 2026; Public Act 104-0676)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4725&GAID=18&DocTypeID=HB&LegId=165817&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Gives the Attorney General investigative powers such as subpoenas, interrogatories, workplace inspections, and worker interviews to enforce worker protection laws before bringing an action."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4844",
+      "billNumber": 4844,
+      "year": 2026,
+      "session": "104th",
+      "title": "Jury duty pay by employers",
+      "officialTitle": "Juror Pay - Employer.",
+      "outcome": "Enacted (approved by Governor July 31, 2026; Public Act 104-0683)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4844&GAID=18&DocTypeID=HB&LegId=166108&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires employers with more than 25 employees to pay employees their regular rate of pay for time served on jury duty."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2339",
+      "billNumber": 2339,
+      "year": 2025,
+      "session": "104th",
+      "title": "Right to Privacy in the Workplace Act: work authorization discrepancies",
+      "officialTitle": "Privacy in the Workplace.",
+      "outcome": "Enacted (approved by Governor December 12, 2025; Public Act 104-0455)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=2339&GAID=18&DocTypeID=SB&LegId=162276&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "privacy_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars employers enrolled in E-Verify from imposing work authorization checks beyond what the system requires, and gives employees notice and protection from adverse action when outside parties report discrepancies in taxpayer identification or identity documents."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1312",
+      "billNumber": 1312,
+      "year": 2025,
+      "session": "104th",
+      "title": "Illinois Bivens Act and Court Access, Safety, and Participation Act",
+      "officialTitle": "Public Act 104-0440 (enrolled HB 1312): Illinois Bivens Act; Court Access, Safety, and Participation Act.",
+      "outcome": "Enacted (approved by Governor December 9, 2025; Public Act 104-0440)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=1312&GAID=18&DocTypeID=HB&LegId=157202&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Enrolled as the Illinois Bivens Act and the Court Access, Safety, and Participation Act: creates civil liability for constitutional violations during civil immigration enforcement and prohibits civil immigration arrests of people attending or leaving Illinois court proceedings."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5024",
+      "billNumber": 5024,
+      "year": 2026,
+      "session": "104th",
+      "title": "Municipal limits on immigration detention facilities",
+      "officialTitle": "Municipal Code - Detention Facilities.",
+      "outcome": "Enacted (approved by Governor August 7, 2026; Public Act 104-0786)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=5024&GAID=18&DocTypeID=HB&LegId=166465&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Bars locating, constructing, or operating a detention center facility, including federal immigration detention facilities, within 1,500 feet of schools, day cares, parks, homes, public housing, cemeteries, or places of worship."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3247",
+      "billNumber": 3247,
+      "year": 2025,
+      "session": "104th",
+      "title": "School Code: no denial of free education based on immigration status",
+      "officialTitle": "School Code - Prohibit Denial of Free Education.",
+      "outcome": "Enacted (approved by Governor August 15, 2025; Public Act 104-0288)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3247&GAID=18&DocTypeID=HB&LegId=161733&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits denying a child a free public education, or excluding a child from school programs, based on the child's or a family member's actual or perceived citizenship or immigration status."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2516",
+      "billNumber": 2516,
+      "year": 2025,
+      "session": "104th",
+      "title": "PFAS product ban",
+      "officialTitle": "PFAS Product Ban.",
+      "outcome": "Enacted (approved by Governor August 15, 2025; Public Act 104-0231)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=2516&GAID=18&DocTypeID=HB&LegId=160345&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bans selling or distributing cookware, cosmetics, dental floss, juvenile products, menstrual products, intimate apparel, and food packaging that contain intentionally added PFAS forever chemicals."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2419",
+      "billNumber": 2419,
+      "year": 2025,
+      "session": "104th",
+      "title": "Environmental Protection Act: local siting review and cumulative impacts",
+      "officialTitle": "EPA - Local Siting Review.",
+      "outcome": "Enacted (approved by Governor August 15, 2025; Public Act 104-0223)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=2419&GAID=18&DocTypeID=HB&LegId=160170&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local siting reviews of pollution control facilities to consider vehicle emissions, cumulative and disparate pollution impacts on nearby communities, and public accessibility of the review process."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3772",
+      "billNumber": 3772,
+      "year": 2026,
+      "session": "104th",
+      "title": "Environmental justice review of air permits",
+      "officialTitle": "EPA - Environmental Justice.",
+      "outcome": "Enacted (approved by Governor August 7, 2026; Public Act 104-0827)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3772&GAID=18&DocTypeID=SB&LegId=167086&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the Illinois EPA to evaluate whether air construction permit applicants are in environmental justice areas, whether emissions can be reduced, and the applicant's violation history, and creates an Office of Environmental Justice."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5070",
+      "billNumber": 5070,
+      "year": 2026,
+      "session": "104th",
+      "title": "Environmental Protection Act: federal backstop",
+      "officialTitle": "EPA - Federal Backstop.",
+      "outcome": "Enacted (approved by Governor June 26, 2026; Public Act 104-0510)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=5070&GAID=18&DocTypeID=HB&LegId=166584&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "air_quality",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides that the Pollution Control Board shall not adopt air, water, drinking water, hazardous waste, or landfill standards less stringent than existing Board regulations, and may adopt standards stricter than federal EPA rules."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4418",
+      "billNumber": 4418,
+      "year": 2026,
+      "session": "104th",
+      "title": "Stormwater controls for plastic pellets",
+      "officialTitle": "EPA - Stormwater - Plastic Pellet.",
+      "outcome": "Enacted (approved by Governor August 7, 2026; Public Act 104-0772)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4418&GAID=18&DocTypeID=HB&LegId=165082&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs the Illinois EPA to add stormwater pollution prevention requirements for plastic pellets and other preproduction plastic materials to NPDES permits for regulated facilities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3272",
+      "billNumber": 3272,
+      "year": 2026,
+      "session": "104th",
+      "title": "Renewable energy access plans",
+      "officialTitle": "Renewable Energy Access Plans.",
+      "outcome": "Enacted (approved by Governor July 31, 2026; Public Act 104-0717)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3272&GAID=18&DocTypeID=SB&LegId=166043&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets the Illinois Commerce Commission retain technical and policy experts to help develop updates to the state's renewable energy access plans."
+        }
+      ]
+    },
+    {
+      "bill": "HB 5234",
+      "billNumber": 5234,
+      "year": 2026,
+      "session": "104th",
+      "title": "Landlord-tenant fee disclosure and limits",
+      "officialTitle": "Landlord - Tenant Fees.",
+      "outcome": "Enacted (approved by Governor June 26, 2026; Public Act 104-0514)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=5234&GAID=18&DocTypeID=HB&LegId=166928&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires landlords to disclose all non-optional fees in listings and on the first page of the lease, and prohibits bundled service fees and certain tenant fees such as application fees over $50."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3564",
+      "billNumber": 3564,
+      "year": 2026,
+      "session": "104th",
+      "title": "Landlord and Tenant Act: rental fee transparency and move-in fee limits",
+      "officialTitle": "Public Act 104-0479 (enrolled HB 3564): Landlord and Tenant Act rental fee transparency and limitations; Illinois Human Rights Act.",
+      "outcome": "Enacted (approved by Governor June 26, 2026; Public Act 104-0479)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3564&GAID=18&DocTypeID=HB&LegId=162254&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Enrolled with landlord fee limits: requires non-optional rental fees to be disclosed on the first page of the lease, caps rental application fees, prohibits move-in fees and charges before or at the start of a tenancy, and limits late fees."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4571",
+      "billNumber": 4571,
+      "year": 2026,
+      "session": "104th",
+      "title": "Counties Code: affordable housing property",
+      "officialTitle": "Counties Code - Affordable Housing.",
+      "outcome": "Enacted (approved by Governor July 10, 2026; Public Act 104-0554)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4571&GAID=18&DocTypeID=HB&LegId=165431&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets specified counties acquire, transfer, lease, or sell real property below market rate to create or preserve affordable housing for people earning up to 150% of area median income."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4339",
+      "billNumber": 4339,
+      "year": 2026,
+      "session": "104th",
+      "title": "High school voter registration opportunity",
+      "officialTitle": "School Code - High School - Register Voter.",
+      "outcome": "Enacted (approved by Governor July 10, 2026; Public Act 104-0549)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4339&GAID=18&DocTypeID=HB&LegId=164865&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "voting_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires school districts with grades 9 through 12 to give all eligible graduating high school students the opportunity to register to vote, beginning with the 2026-2027 school year."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1797",
+      "billNumber": 1797,
+      "year": 2025,
+      "session": "104th",
+      "title": "Digital Assets and Consumer Protection Act",
+      "officialTitle": "Digital Assets & Consumer Protection Act.",
+      "outcome": "Enacted (approved by Governor August 18, 2025; Public Act 104-0428)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=1797&GAID=18&DocTypeID=SB&LegId=160946&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Digital Assets and Consumer Protection Act, putting digital asset business activity under Department of Financial and Professional Regulation oversight with registration, custody, and customer protection rules."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2319",
+      "billNumber": 2319,
+      "year": 2025,
+      "session": "104th",
+      "title": "Virtual Currency Kiosk Consumer Protection Act",
+      "officialTitle": "Virtual Currency Consumer Protection.",
+      "outcome": "Enacted (approved by Governor August 18, 2025; Public Act 104-0429)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=2319&GAID=18&DocTypeID=SB&LegId=162168&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "crypto_cbdc",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Virtual Currency Kiosk Consumer Protection Act, requiring crypto ATM operators to give fraud warnings and receipts, provide live customer service, and maintain anti-fraud and compliance programs."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4420",
+      "billNumber": 4420,
+      "year": 2026,
+      "session": "104th",
+      "title": "College Campus Press Act: public media independence",
+      "officialTitle": "College Press Act - Public Media.",
+      "outcome": "Enacted (approved by Governor June 26, 2026; Public Act 104-0488)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4420&GAID=18&DocTypeID=HB&LegId=165094&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Declares public media produced at state-sponsored colleges and universities a public forum for the employees who produce it and bars prior review by the institution's public officials."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1181",
+      "billNumber": 1181,
+      "year": 2025,
+      "session": "104th",
+      "title": "Uniform Public Expression Protection Act",
+      "officialTitle": "Public Expression Protection.",
+      "outcome": "Enacted (approved by Governor August 21, 2025; Public Act 104-0431)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=1181&GAID=18&DocTypeID=SB&LegId=158993&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "free_speech",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Uniform Public Expression Protection Act, an anti-SLAPP law letting people seek early dismissal of lawsuits targeting their speech on matters of public concern or participation in government proceedings."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1085",
+      "billNumber": 1085,
+      "year": 2025,
+      "session": "104th",
+      "title": "Insurance mental health and substance use parity",
+      "officialTitle": "Insurance Code - Mental Health Parity.",
+      "outcome": "Enacted (approved by Governor December 12, 2025; Public Act 104-0446)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=1085&GAID=18&DocTypeID=HB&LegId=156791&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "health_mental",
+          "supportMeaning": "yea_supports",
+          "rationale": "Sets reimbursement standards for mental health and substance use disorder treatment and requires health insurance plans to cover specified medically necessary mental health and substance use services."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4461",
+      "billNumber": 4461,
+      "year": 2026,
+      "session": "104th",
+      "title": "Fair Patient Billing Act: no hospital liens on patient homes",
+      "officialTitle": "Hospital Collection Liens.",
+      "outcome": "Enacted (approved by Governor June 26, 2026; Public Act 104-0490)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4461&GAID=18&DocTypeID=HB&LegId=165182&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "medical_debt",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars hospitals from filing for or being granted a lien on a patient's primary residence or other real property in a legal action over unpaid medical debt."
+        }
+      ]
+    },
+    {
+      "bill": "HB 4456",
+      "billNumber": 4456,
+      "year": 2026,
+      "session": "104th",
+      "title": "Low-income utility discount rates",
+      "officialTitle": "Low-Income Utility Rates.",
+      "outcome": "Enacted (approved by Governor July 9, 2026; Public Act 104-0540)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=4456&GAID=18&DocTypeID=HB&LegId=165172&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "cost_living",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes the Illinois Commerce Commission to approve low-income discount rates covering the entirety of qualifying residential electric and gas customers' bills, which utilities may fund through a surcharge."
+        }
+      ]
+    },
+    {
+      "bill": "HB 2546",
+      "billNumber": 2546,
+      "year": 2025,
+      "session": "104th",
+      "title": "Parole review for people under 21 at the time of the offense",
+      "officialTitle": "Code of Corrections - Parole Review.",
+      "outcome": "Enacted (approved by Governor August 15, 2025; Public Act 104-0233)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=2546&GAID=18&DocTypeID=HB&LegId=160393&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets people who were under 21 at the time of their offense petition early for parole review and sets timelines for the Prisoner Review Board to schedule that review."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3333",
+      "billNumber": 3333,
+      "year": 2026,
+      "session": "104th",
+      "title": "Sentence credit for pretrial programs and community work",
+      "officialTitle": "Code of Corrections - Sentence Credit.",
+      "outcome": "Enacted (approved by Governor July 31, 2026; Public Act 104-0722)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3333&GAID=18&DocTypeID=SB&LegId=166186&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands eligibility for sentence credit to people who completed substance abuse, work, parenting, or re-entry programs while in pretrial detention, and to supervised community work before commitment."
+        }
+      ]
+    },
+    {
+      "bill": "HB 3772",
+      "billNumber": 3772,
+      "year": 2026,
+      "session": "104th",
+      "title": "School Code: limits on early childhood and early grade suspensions and expulsions",
+      "officialTitle": "School Code - Suspension/Expulsion.",
+      "outcome": "Enacted (approved by Governor July 10, 2026; Public Act 104-0546)",
+      "sourceUrl": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3772&GAID=18&DocTypeID=HB&LegId=162639&SessionID=114",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Restricts suspensions in state-funded early childhood programs, bars expelling students in kindergarten through grade 2 except as required by law, and limits long suspensions of young students."
+        }
+      ]
+    }
+  ]
+}
