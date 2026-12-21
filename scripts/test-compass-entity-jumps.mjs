@@ -126,7 +126,6 @@ for (const [q, kind, suggest] of [
 
 console.log("Normal policy Q&A stays with the AI backend");
 for (const q of [
-  "Where does Bernie Sanders stand on healthcare?",
   "What did Ro Khanna vote on H.R. 8035?",
   "Take me to where I can set my stances",
   "Tell me about the Laken Riley Act",
@@ -136,6 +135,12 @@ for (const q of [
 ]) {
   const a = await ask(q);
   check(JSON.stringify(q) + " goes to the AI backend", a.ai && !a.r?.entity_jump, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
+}
+{
+  // Compare + topic jumps: a politician + issue question now opens that stance row.
+  const q = "Where does Bernie Sanders stand on healthcare?";
+  const a = await ask(q);
+  check(JSON.stringify(q) + " opens /p/sanders?topic=healthcare#stances", a.route === "/p/sanders?topic=healthcare#stances" && !a.ai, JSON.stringify({ ai: a.ai, route: a.route, ej: a.r?.entity_jump }));
 }
 {
   const before = modelCalls;

@@ -1507,8 +1507,45 @@
     if (pendingPageNav && pendingPageNav.timer) clearTimeout(pendingPageNav.timer);
     pendingPageNav = null;
   }
+  // Compass compare (/tracker?compare=a,b) and topic (/p/<slug>?topic=<key>#stances)
+  // jumps that land on the page the visitor is already on: change the address in
+  // place and let that page's own handler (compare-table.js / person-file.js)
+  // open the comparison or jump to the issue row, instead of reloading.
+  function compassSamePageDeepLink(href) {
+    try {
+      var safe = safeCompassNavHref(href);
+      if (!safe) return false;
+      var d = splitCompassRoute(safe);
+      var loc = root.location || {};
+      var norm = function (x) { return String(x || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/'; };
+      var dp = norm(d.path), cp = norm(loc.pathname);
+      var isCompare = dp === '/tracker' && /[?&]compare=/.test(d.query || '');
+      var isTopic = /^\/p\/[a-z0-9_]+$/i.test(dp) && /[?&]topic=/.test(d.query || '');
+      if (!isCompare && !isTopic) return false;
+      if (dp !== cp) return false;
+      if (isTopic) {
+        var here = cp.replace(/^\/p\//, '');
+        if (!here) return false;
+      }
+      var before = String(loc.search || '') + String(loc.hash || '');
+      var next = d.path + (d.query || '') + (d.hash || '');
+      root.history.pushState(null, '', next);
+      var after = String(loc.search || '') + String(loc.hash || '');
+      if (before !== after) {
+        try { root.dispatchEvent(new PopStateEvent('popstate', { state: null })); } catch (e) { try { root.dispatchEvent(new Event('popstate')); } catch (e2) {} }
+        if (String(loc.hash || '') && d.hash && before.split('#')[1] !== String(loc.hash || '').slice(1)) {
+          try { root.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) { try { root.dispatchEvent(new Event('hashchange')); } catch (e2) {} }
+        }
+      }
+      if (isCompare && typeof root._cmpOpenFromUrl === 'function') { try { root._cmpOpenFromUrl(true); } catch (e) {} }
+      if (isTopic && typeof root._pdxJumpToTopicFromUrl === 'function') { try { root._pdxJumpToTopicFromUrl(); } catch (e) {} }
+      return true;
+    } catch (e) { return false; }
+  }
+
   function goToCompassHref(href) {
     try {
+      if (compassSamePageDeepLink(href)) return;
       if (typeof root.__pdxNavigate === 'function') root.__pdxNavigate(href);
       else root.location.assign(href);
     } catch (e) {}

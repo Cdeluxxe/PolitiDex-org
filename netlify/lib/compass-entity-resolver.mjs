@@ -577,6 +577,12 @@ function turn(reply, nav, extra) {
  * or null when the message is not an entity navigation request.
  */
 export function resolveCompassEntityNavigation(text, index = defaultCompassEntityIndex()) {
+  const compareTurnResult = resolveCompassCompareNavigation(text, index);
+  if (compareTurnResult) return compareTurnResult;
+  const topicTurnResult = resolveCompassPersonTopicNavigation(text, index);
+  if (topicTurnResult) return topicTurnResult;
+  const tabTurnResult = resolveCompassPersonTabNavigation(text, index);
+  if (tabTurnResult) return tabTurnResult;
   const intent = detectCompassEntityNavIntent(text);
   if (!intent) return null;
   const { target, kind } = intent;
@@ -664,6 +670,15 @@ function billNotFound(target) {
 export function verifyCompassDetailRoute(route, index = defaultCompassEntityIndex()) {
   if (typeof route !== "string") return null;
   const r = route.trim();
+  if (r.includes("?")) {
+    const ct = verifyCompareOrTopicRoute(r, index);
+    if (ct !== undefined) return ct;
+  }
+  const hp = /^(\/p\/[A-Za-z0-9_]{1,80})\/?#([a-z0-9-]{1,40})$/i.exec(r);
+  if (hp) {
+    const base = verifyCompassDetailRoute(hp[1], index);
+    return base && PERSON_TAB_HASHES.has(hp[2].toLowerCase()) ? base + "#" + hp[2].toLowerCase() : null;
+  }
   const pm = /^\/p\/([A-Za-z0-9_]{1,80})\/?$/.exec(r);
   if (pm) {
     const pid = pm[1];
@@ -691,4 +706,510 @@ export function verifyCompassDetailRoute(route, index = defaultCompassEntityInde
     return r;
   }
   return r;
+}
+
+// ── Politician tab deep-links ───────────────────────────────────────────────
+// "Show me Mike Lee's voting record", "Take me to Rand Paul's Word vs Action",
+// "Open Bernie Sanders' stances". Resolves the politician with the same roster
+// index as plain jumps and lands on that section of /p/<slug> through the
+// section hash person-file.js maps (SECTION_HASH). Only sections that exist on
+// the person file are offered:
+//   voting-record  Voting Record / Official Record (falls back per file)
+//   word-vs-action Word vs Action
+//   stances        All issues by topic / stated positions
+//   bills          Bills sponsored and co-sponsored
+//   money          Money & Funding (donors, campaign finance)
+//   evidence       Connected Evidence
+//   overview       top of the file
+// Analytical questions ("where does Bernie Sanders stand on healthcare?",
+// "how did Mike Lee vote on H.R. 8035?") are left to Compass Q&A.
+export const COMPASS_PERSON_TABS = {
+  "voting-record": { label: "voting record", title: "Voting Record" },
+  "word-vs-action": { label: "Word vs. Action", title: "Word vs. Action" },
+  stances: { label: "stances", title: "Stances" },
+  bills: { label: "sponsored bills", title: "Bills" },
+  money: { label: "Money and Funding", title: "Money" },
+  evidence: { label: "evidence", title: "Evidence" },
+  overview: { label: "overview", title: "Overview" },
+};
+const PERSON_TAB_HASHES = new Set([...Object.keys(COMPASS_PERSON_TABS), "gaps", "record", "verdict", "votes", "voting", "voting-history", "wva", "positions", "stance", "donors", "funding", "finance", "sponsored", "legislation", "top", "bio"]);
+
+// Ordered: earlier entries win when phrases overlap.
+const TAB_PHRASES = [
+  ["word-vs-action", /\b(?:word|words)\s+(?:vs|versus|v|and)\s+(?:action|actions|deed|deeds)\b|\bwva\b|\bword action\b|\bkeeps? (?:his|her|their) word\b|\bkept (?:his|her|their) word\b|\bkeep (?:his|her|their) promises\b/],
+  ["voting-record", /\b(?:voting records?|voting history|vote history|voting history|roll call votes?|roll calls?|recorded votes?|votes|voting|voted)\b/],
+  ["bills", /\b(?:sponsored bills|bills sponsored|co sponsored bills|sponsorships?|sponsored legislation|bills|legislation)\b/],
+  ["money", /\b(?:donors?|donations|campaign finance|campaign funding|campaign money|funding|finances|money|funders|pac money)\b/],
+  ["evidence", /\b(?:evidence|receipts)\b/],
+  ["stances", /\b(?:stances|stance|positions|position|stand|stands|views|policy positions|issue positions)\b/],
+  ["overview", /\b(?:overview|bio|biography)\b/],
+];
+
+const TAB_NAV_LEAD_RE =
+  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|now)\s+)*(?:please\s+)?(take me to|take me|go to|bring me to|bring me|navigate to|navigate me to|navigate|head to|head over to|jump to|send me to|send me|get me to|open up|open|show me|show|pull up|visit|view|load|see|find)\b\s*(.*)$/;
+
+// Voice transcription quirks.
+function normalizeTabText(s) {
+  let t = String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[\u2019\u2018`]/g, "'")
+    .replace(/\bw\s*\.\s*v\s*\.\s*a\b\.?/g, " wva ")
+    .replace(/\bversus\b/g, "versus")
+    .replace(/[^a-z0-9'\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  t = t.replace(/\bword verses action\b/g, "word versus action");
+  return t;
+}
+
+function stripTabPossessives(t) {
+  return t
+    .replace(/'s(?=\s|$)/g, " ")
+    .replace(/s'(?=\s|$)/g, "s")
+    .replace(/'/g, "")
+    .replace(/\b([a-z0-9]+)\s+s\b(?=\s|$)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Detect "<politician> + <profile section>". Returns
+ * { tab, person, verb, lead } or null.
+ */
+export function detectCompassPersonTabIntent(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 240) return null;
+  let norm = normalizeTabText(raw);
+  if (!norm) return null;
+  norm = norm.replace(/[?!.\s]+$/g, "");
+  if (/\b(my|your|our) (stances?|profile|alignment|ballot|money|votes?|voting)\b/.test(norm)) return null;
+  if (/\b(sunlight|how do we|how can we|fix congress)\b/.test(norm)) return null;
+
+  const lead = TAB_NAV_LEAD_RE.exec(norm);
+  let body = lead ? lead[2] : norm;
+  const verb = lead ? lead[1] : "";
+
+  // Question forms that ask to SEE a section ("where does Bernie Sanders stand",
+  // "does Rand Paul keep his word") count only when no issue/bill is named.
+  const whereStand = /^where (?:does|do|did) (.+?) (?:stand|stands)$/.exec(norm);
+  const keepWord = /^(?:does|do|did|is|has) (.+?) (?:keeps?|kept|keep) (?:his|her|their) (?:word|promises)$/.exec(norm);
+  const howVote = /^how (?:did|does|do|has) (.+?) (?:vote|voted)$/.exec(norm);
+  let questionForm = false;
+  if (!lead && whereStand) { body = whereStand[1] + " stand"; questionForm = true; }
+  else if (!lead && keepWord) { body = keepWord[1] + " keeps his word"; questionForm = true; }
+  else if (!lead && howVote) { body = howVote[1] + " voted"; questionForm = true; }
+  else if (!lead && /^(?:where|what|whats|why|how|who|whom|when|which|did|is|are|was|were|can|could|should|will|would|tell|explain|compare)\b/.test(norm)) {
+    return null;
+  }
+  // "does X keep his word" is handled above; any other does/has question stays Q&A.
+  if (!lead && !questionForm && /^(?:does|has|have|had)\b/.test(norm)) return null;
+
+  // A named issue or bill makes it an analytical question, not a section jump.
+  if (/\b(?:on|about|regarding|for the|over)\b/.test(body)) return null;
+  if (findBillCitation(raw)) return null;
+
+  let tab = "";
+  let phrase = null;
+  for (const [key, re] of TAB_PHRASES) {
+    const m = re.exec(body);
+    if (m) { tab = key; phrase = m[0]; break; }
+  }
+  if (!tab) return null;
+
+  // Bare section words that are also site sections ("show me the bills", "open
+  // the money page") stay with the site map unless a person is named.
+  let person = (" " + body + " ").replace(" " + phrase + " ", " ");
+  person = person
+    .replace(/\b(?:the|a|an|of|for|section|tab|page|his|her|their|please|now|thanks|thank you)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  person = stripTabPossessives(person);
+  person = person.replace(/^(?:to|at)\s+/, "").trim();
+  if (!person) return null;
+  if (/\b(page|site|politidex|compass|library|tracker|home)\b/.test(person)) return null;
+  // Without a navigation verb, only "<name>'s <section>" / "<name> <section>"
+  // with a section noun is a jump; a lone verb-less question already returned.
+  return { tab, person, verb, lead: !!lead, questionForm };
+}
+
+function possessiveName(name) {
+  return /s$/i.test(name) ? name + "'" : name + "'s";
+}
+
+function tabTurn(p, tab, verb) {
+  const meta = COMPASS_PERSON_TABS[tab];
+  const route = p.route + "#" + tab;
+  const taking = /^(take me|take me to|bring me|bring me to|go to|navigate|navigate to|navigate me to|head to|head over to|jump to|send me|send me to|get me to)$/.test(verb || "");
+  const reply = (taking ? "Taking you to " : "Opening ") + possessiveName(p.name) + " " + meta.label + ".";
+  return turn(reply, { route, label: p.name + " " + meta.title }, { status: "match", kind: "person_tab", tab, route });
+}
+
+export function resolveCompassPersonTabNavigation(text, index = defaultCompassEntityIndex()) {
+  const intent = detectCompassPersonTabIntent(text);
+  if (!intent) return null;
+  const p = resolveCompassPerson(intent.person, index);
+  const meta = COMPASS_PERSON_TABS[intent.tab];
+  if (p.status === "one") return tabTurn(p.person, intent.tab, intent.verb);
+  if (p.status === "many") {
+    return turn(
+      "More than one profiled official matches \"" + intent.person + "\": " + listPeople(p.people) +
+        ". Whose " + meta.label + " should I open? You can add the state or office.",
+      null,
+      { status: "ambiguous", kind: "person_tab", tab: intent.tab, matches: p.people.slice(0, 4).map((x) => x.route + "#" + intent.tab) }
+    );
+  }
+  // Not a known person. With a navigation verb and a name-like remainder, say so;
+  // otherwise leave the message to the existing entity/site/Q&A routing.
+  const nameWords = normalizeEntityText(intent.person).split(" ").filter(Boolean);
+  if ((intent.lead || intent.questionForm) && nameWords.length >= 2 && looksLikeName(intent.person) && !SITE_SECTION_RE.test(intent.person)) {
+    return personNotFound(intent.person);
+  }
+  return null;
+}
+
+// ── Compass compare + topic jumps (paired follow-up to the tab deep-links) ──
+// Head-to-head: "Compare Mike Lee and Bernie Sanders", "Bernie Sanders vs Rand
+// Paul", "Put Ted Cruz and AOC side by side", "Head to head: ..." resolve to
+// /tracker?compare=<pid1>,<pid2>, which compare-table.js hydrates by selecting
+// both roster ids and opening #compare-overlay.
+// Topic-filtered stances: "Where does Bernie Sanders stand on healthcare?",
+// "Show me Mike Lee's stance on border security", "Ted Cruz on gun rights",
+// "Rand Paul's position on surveillance" resolve to
+// /p/<slug>?topic=<issueKey>#stances, which person-file.js lands on the
+// matching row of All Issues by Topic.
+import ISSUE_KEYS from "../../db/issue-keys.json" with { type: "json" };
+import STANCE_KEYS from "../../db/compass-stance-keys.json" with { type: "json" };
+
+const ISSUE_KEY_RE = /^[a-z0-9_]{1,80}$/;
+const CANON_ISSUE_KEYS = (ISSUE_KEYS.keys || []).filter((k) => ISSUE_KEY_RE.test(k));
+const CANON_ISSUE_SET = new Set(CANON_ISSUE_KEYS);
+
+function topicNorm(s) {
+  return String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[\u2019\u2018\x60]/g, "'")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+// Spoken variants that name a canonical key but are not in its keyword list.
+const TOPIC_SYNONYMS = {
+  "health care": "healthcare",
+  "health": "healthcare",
+  "guns": "gun_rights",
+  "gun": "gun_rights",
+  "2nd amendment": "gun_rights",
+  "second amendment": "gun_rights",
+  "the border": "border_security",
+  "border": "border_security",
+  "immigration": "immigration_reform",
+  "climate": "climate_action",
+  "climate change": "climate_action",
+  "drug prices": "health_drug_prices",
+  "prescription drug prices": "health_drug_prices",
+  "taxes": "econ_balance",
+};
+
+let TOPIC_INDEX = null;
+function topicIndex() {
+  if (TOPIC_INDEX) return TOPIC_INDEX;
+  const labels = (SHARE_INDEX && SHARE_INDEX.issues) || {};
+  const byKey = new Map();
+  const byLabel = new Map();
+  const byKeyword = new Map();
+  const push = (m, k, v) => { if (!k) return; if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(v)) m.get(k).push(v); };
+  for (const key of CANON_ISSUE_KEYS) {
+    push(byKey, topicNorm(key.replace(/_/g, " ")), key);
+    const lab = topicNorm(String(labels[key] || "").replace(/^[^\p{L}\p{N}]+/u, ""));
+    push(byLabel, lab, key);
+    for (const w of (ISSUE_KEYS.keywords && ISSUE_KEYS.keywords[key]) || []) push(byKeyword, topicNorm(w), key);
+  }
+  // "abortion" is listed under pro_life and repro_balance only; pro_choice is a
+  // candidate too, so a politician with pro_choice on file lands on that row.
+  if (CANON_ISSUE_SET.has("pro_choice")) push(byKeyword, "abortion", "pro_choice");
+  TOPIC_INDEX = { byKey, byLabel, byKeyword };
+  return TOPIC_INDEX;
+}
+
+function personStanceKeys(pid) {
+  try {
+    const row = STANCE_KEYS && STANCE_KEYS.keys && STANCE_KEYS.keys[pid];
+    return new Set((Array.isArray(row) ? row : []).filter((k) => typeof k === "string"));
+  } catch { return new Set(); }
+}
+
+export function compassTopicLabel(key) {
+  const labels = (SHARE_INDEX && SHARE_INDEX.issues) || {};
+  const lab = topicNorm(String(labels[key] || "").replace(/^[^\p{L}\p{N}]+/u, ""));
+  return lab || String(key || "").replace(/_/g, " ");
+}
+
+/**
+ * Map a spoken/typed topic phrase to canonical issue keys.
+ * Exact key match outranks exact label match, which outranks an exact keyword
+ * match. Returns { status: "one", key, candidates, how } |
+ * { status: "tie", candidates, how } | { status: "none" }.
+ * pid (optional) breaks keyword ties toward a topic that politician has a
+ * stated position on.
+ */
+export function resolveCompassTopic(phrase, pid) {
+  let p = topicNorm(phrase);
+  p = p.replace(/^(?:the|a|an)\s+/, "").replace(/\s+(?:issues?|policy|policies|topic)$/, "").trim();
+  if (!p) return { status: "none" };
+  const idx = topicIndex();
+  const tiers = [
+    ["key", idx.byKey.get(p) || idx.byKey.get(p.replace(/^(?:the|a|an)\s+/, ""))],
+    ["label", idx.byLabel.get(p)],
+    ["keyword", idx.byKeyword.get(p)],
+  ];
+  for (const [how, hitsRaw] of tiers) {
+    const hits = (hitsRaw || []).slice();
+    if (!hits.length) continue;
+    if (hits.length === 1) return { status: "one", key: hits[0], candidates: hits, how };
+    const stance = pid ? personStanceKeys(pid) : new Set();
+    const onFile = hits.filter((k) => stance.has(k));
+    if (onFile.length === 1) return { status: "one", key: onFile[0], candidates: hits, how: how + "+stance" };
+    // No stance on file to break the tie: keep the pre-existing keyword order
+    // ("abortion" -> pro_life) rather than letting the added candidate win.
+    let pool = onFile.length ? onFile.slice() : hits.slice();
+    if (!onFile.length && p === "abortion" && pool.length > 1) pool = pool.filter((k) => k !== "pro_choice");
+    pool.sort();
+    return { status: "one", key: pool[0], candidates: hits, how: how + "+tie", tie: true };
+  }
+  const syn = TOPIC_SYNONYMS[p] || TOPIC_SYNONYMS["the " + p];
+  if (syn && CANON_ISSUE_SET.has(syn)) return { status: "one", key: syn, candidates: [syn], how: "synonym" };
+  // Singular/plural tolerance ("gun right", "drug price").
+  if (/s$/.test(p)) {
+    const alt = p.replace(/s$/, "");
+    for (const m of [idx.byKey, idx.byLabel, idx.byKeyword]) if (m.has(alt) && m.get(alt).length === 1) return { status: "one", key: m.get(alt)[0], candidates: m.get(alt), how: "plural" };
+  }
+  return { status: "none" };
+}
+
+export function compassPersonTopicRoute(pid, key) {
+  const base = compassPersonRoute(pid);
+  return base && ISSUE_KEY_RE.test(String(key || "")) && CANON_ISSUE_SET.has(key) ? base + "?topic=" + key + "#stances" : null;
+}
+
+function canonicalPid(pid, index) {
+  const p = String(pid || "");
+  if (index.bySlug.has(p)) return p;
+  const lower = p.toLowerCase();
+  if (index.bySlug.has(lower)) return lower;
+  if (index.aliases.has(lower)) return index.aliases.get(lower);
+  return "";
+}
+
+export function compassCompareRoute(pids, index = defaultCompassEntityIndex()) {
+  const out = [];
+  for (const raw of pids || []) {
+    const c = canonicalPid(raw, index);
+    if (!c) return null;
+    if (!out.includes(c)) out.push(c);
+  }
+  if (out.length < 2 || out.length > 4) return null;
+  return "/tracker?compare=" + out.join(",");
+}
+
+function jumpNorm(s) {
+  return String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[\u2019\u2018\x60]/g, "'")
+    .replace(/\s+(?:vs\.?|versus|v\.)\s+/g, " vs ")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9'\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function cleanPersonPhrase(s) {
+  let t = stripTabPossessives(String(s || "").replace(/'/g, "'"));
+  t = t.replace(/^(?:the|a|an)\s+/, "").replace(/\s+(?:please|for me|now|thanks|thank you)$/g, "").trim();
+  t = t.replace(/^(?:to|at)\s+/, "").trim();
+  return t;
+}
+
+const JUMP_LEAD_RE =
+  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|let's|now)\s+)*(?:please\s+)?/;
+
+// ── Head-to-head compare ────────────────────────────────────────────────────
+export function detectCompassCompareIntent(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 240) return null;
+  let t = jumpNorm(raw).replace(/[?!.\s]+$/g, "");
+  if (!t) return null;
+  t = t.replace(JUMP_LEAD_RE, "");
+  t = t.replace(/^(?:show me|show|open|pull up|take me to|go to|bring me to)\s+/, "");
+  let body = "";
+  let m;
+  if ((m = /^(?:head to head|head 2 head)(?:\s+(?:comparison|compare))?\s+(?:of\s+|between\s+)?(.+)$/.exec(t))) body = m[1];
+  else if ((m = /^(?:compare|comparison of|comparison between|comparing)\s+(.+)$/.exec(t))) body = m[1];
+  else if ((m = /^(?:put|place|set)\s+(.+?)\s+(?:side by side|next to each other|head to head)$/.exec(t))) body = m[1];
+  else if ((m = /^(?:side by side comparison|side by side)(?:\s+(?:of|between|for))?\s+(.+)$/.exec(t))) body = m[1];
+  else if ((m = /^(.+?\s(?:vs|versus)\s.+)$/.exec(t))) body = m[1];
+  else if ((m = /^(?:how does|how do)\s+(.+?)\s+(?:compare|stack up)\s+(?:to|with|against)\s+(.+)$/.exec(t))) body = m[1] + " and " + m[2];
+  if (!body) return null;
+  body = body
+    .replace(/\s+(?:side by side|head to head|next to each other)$/, "")
+    .replace(/^(?:between\s+)/, "")
+    .replace(/\s+(?:in|on|with) (?:the )?(?:compare|comparison|tracker)(?: tool| page)?$/, "")
+    .trim();
+  const parts = body.split(/\s+(?:vs|versus|and|with|to|against)\s+/).map(cleanPersonPhrase).filter(Boolean);
+  if (parts.length !== 2) return null;
+  return { a: parts[0], b: parts[1] };
+}
+
+function compareTurnFor(pa, pb) {
+  const route = "/tracker?compare=" + pa.pid + "," + pb.pid;
+  return turn(
+    "Opening " + pa.name + " and " + pb.name + " side by side.",
+    { route, label: pa.name + " vs " + pb.name },
+    { status: "match", kind: "compare", route }
+  );
+}
+
+export function resolveCompassCompareNavigation(text, index = defaultCompassEntityIndex()) {
+  const intent = detectCompassCompareIntent(text);
+  if (!intent) return null;
+  const ra = resolveCompassPerson(intent.a, index);
+  const rb = resolveCompassPerson(intent.b, index);
+  // Neither side is a known politician ("compare two reps", "compare the bills"):
+  // not a head-to-head request; leave it to the site map / Q&A.
+  if (ra.status === "none" && rb.status === "none") return null;
+  if (ra.status === "none" || rb.status === "none") {
+    const missing = ra.status === "none" ? intent.a : intent.b;
+    if (!looksLikeName(missing)) return null;
+    return turn(
+      "I couldn't find a PolitiDex profile for \"" + missing + "\", so I won't open a comparison that may not exist. You can search politicians on the Politician Tracker (/tracker).",
+      null,
+      { status: "not_found", kind: "compare", suggest: ["/tracker"] }
+    );
+  }
+  if (ra.status === "one" && rb.status === "one") {
+    if (ra.person.pid === rb.person.pid) return null;
+    return compareTurnFor(ra.person, rb.person);
+  }
+  const lefts = ra.status === "one" ? [ra.person] : ra.people.slice(0, 4);
+  const rights = rb.status === "one" ? [rb.person] : rb.people.slice(0, 4);
+  const matches = [];
+  for (const l of lefts) for (const r of rights) {
+    if (l.pid === r.pid) continue;
+    const route = "/tracker?compare=" + l.pid + "," + r.pid;
+    if (!matches.includes(route)) matches.push(route);
+  }
+  const amb = [];
+  if (ra.status === "many") amb.push("\"" + intent.a + "\": " + listPeople(ra.people));
+  if (rb.status === "many") amb.push("\"" + intent.b + "\": " + listPeople(rb.people));
+  const other = ra.status === "many" && rb.status === "one" ? rb.person : rb.status === "many" && ra.status === "one" ? ra.person : null;
+  return turn(
+    "More than one profiled official matches " + amb.join(" and ") + ". Which one should I compare" +
+      (other ? " with " + other.name : "") + "? You can add the state or office.",
+    null,
+    { status: "ambiguous", kind: "compare", matches: matches.slice(0, 6) }
+  );
+}
+
+// ── Topic-filtered stance jumps ─────────────────────────────────────────────
+export function detectCompassPersonTopicIntent(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 240) return null;
+  let t = jumpNorm(raw).replace(/[?!.\s]+$/g, "");
+  if (!t) return null;
+  t = t.replace(JUMP_LEAD_RE, "");
+  if (/\b(my|your|our) (stances?|positions?|views?)\b/.test(t)) return null;
+  if (findBillCitation(raw) && /\b(vote|voted|voting)\b/.test(t)) return null;
+  const pats = [
+    // where does X stand on Y / where does X's stance on Y
+    [/^(?:where|what) (?:does|do|did) (.+?) (?:stand|stands|stood) (?:on|about|regarding)\s+(?:the issue of\s+)?(.+)$/, false],
+    [/^(?:what is|whats|what are|what were|what was) (.+?) (?:stance|stances|position|positions|views?|stand) (?:on|about|regarding)\s+(.+)$/, false],
+    [/^(?:show me|show|tell me|open|pull up|take me to|go to|bring me to|see|find|view)\s+(?:where\s+)?(.+?) (?:stands?|stance|stances|positions?|views?) (?:on|about|regarding)\s+(.+)$/, false],
+    [/^(?:show me|show|open|pull up|take me to|go to|bring me to|see|find|view)\s+(?:where\s+)?(.+?) (?:stands?) (?:on|about|regarding)\s+(.+)$/, false],
+    [/^(.+?) (?:stance|stances|positions?|views?) (?:on|about|regarding)\s+(.+)$/, false],
+    [/^(?:show me|show|open|pull up|take me to|go to|bring me to)\s+(.+?) on (.+)$/, true],
+    [/^(.+?) on (.+)$/, true],
+  ];
+  for (const [re, bare] of pats) {
+    const m = re.exec(t);
+    if (!m) continue;
+    let person = m[1].replace(/^(?:show me|show|open|tell me|pull up)\s+/, "");
+    person = person.replace(/\s+(?:does|do)$/, "");
+    person = cleanPersonPhrase(person);
+    person = person.replace(/\s+(?:stance|stances|position|positions|views?)$/, "").trim();
+    person = cleanPersonPhrase(person);
+    const topic = m[2].replace(/\s+(?:please|for me)$/, "").trim();
+    if (!person || !topic) continue;
+    if (/\b(page|site|politidex|compass|tracker|compare)\b/.test(person)) continue;
+    return { person, topic, bare };
+  }
+  return null;
+}
+
+export function resolveCompassPersonTopicNavigation(text, index = defaultCompassEntityIndex()) {
+  const intent = detectCompassPersonTopicIntent(text);
+  if (!intent) return null;
+  const p = resolveCompassPerson(intent.person, index);
+  const solePid = p.status === "one" ? p.person.pid : "";
+  const topic = resolveCompassTopic(intent.topic, solePid);
+  if (topic.status === "none") return null;
+  // Bare "<name> on <topic>" only counts when the topic itself is a known issue
+  // phrase and the name resolves; otherwise it is ordinary conversation.
+  if (p.status === "none") {
+    if (intent.bare) return null;
+    const words = normalizeEntityText(intent.person).split(" ").filter(Boolean);
+    if (words.length >= 2 && looksLikeName(intent.person) && !SITE_SECTION_RE.test(intent.person)) return personNotFound(intent.person);
+    return null;
+  }
+  if (p.status === "many") {
+    if (intent.bare && p.how === "last") return null;
+    // Re-run the tie break per candidate so each choice lands on the topic that
+    // candidate actually has a stance on.
+    const matches = p.people.slice(0, 4).map((x) => {
+      const tt = resolveCompassTopic(intent.topic, x.pid);
+      return compassPersonTopicRoute(x.pid, tt.status === "one" ? tt.key : topic.key);
+    }).filter(Boolean);
+    return turn(
+      "More than one profiled official matches \"" + intent.person + "\": " + listPeople(p.people) +
+        ". Whose stance on " + intent.topic + " should I open? You can add the state or office.",
+      null,
+      { status: "ambiguous", kind: "person_topic", topic: topic.key, matches }
+    );
+  }
+  const route = compassPersonTopicRoute(p.person.pid, topic.key);
+  if (!route) return null;
+  return turn(
+    "Opening " + possessiveName(p.person.name) + " stance on " + intent.topic + ".",
+    { route, label: p.person.name + " on " + intent.topic },
+    { status: "match", kind: "person_topic", topic: topic.key, route }
+  );
+}
+
+function verifyCompareOrTopicRoute(r, index) {
+  const cm = /^\/(tracker|compare)\/?\?(.*)$/i.exec(r);
+  if (cm) {
+    const params = new URLSearchParams(cm[2]);
+    if (!params.has("compare")) return /^\/compare$/i.test(cm[1]) ? "/tracker" + r.slice(("/" + cm[1]).length) : r;
+    const ids = String(params.get("compare") || "").split(",").map((s) => s.trim()).filter(Boolean);
+    if (ids.length < 2) return null;
+    return compassCompareRoute(ids, index);
+  }
+  const tm = /^\/p\/([A-Za-z0-9_]{1,80})\/?\?([^#]*)(#.*)?$/.exec(r);
+  if (tm) {
+    const params = new URLSearchParams(tm[2]);
+    if (!params.has("topic")) return r;
+    const base = verifyCompassDetailRoute("/p/" + tm[1], index);
+    const key = String(params.get("topic") || "").trim().toLowerCase();
+    if (!base || !CANON_ISSUE_SET.has(key)) return null;
+    const hash = tm[3] ? tm[3].toLowerCase() : "#stances";
+    if (!/^#(?:stances|stance|positions)$/.test(hash)) return null;
+    return base + "?topic=" + key + "#stances";
+  }
+  return undefined;
 }
