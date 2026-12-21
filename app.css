@@ -2241,6 +2241,23 @@
       .pdxsp-stage-identity > .profile-hero-gold .profile-hero-gold-t { font-size: 0.6rem; letter-spacing: 0.05em; }
     }
 
+    /* ── Word vs Action card: drop the empty band at its top and bottom ──────
+       The promoted Word vs Action card is a <section>, so on screens up to
+       768px the generic "section:not(#hero) { padding: 3.5rem !important }"
+       page-section spacing won over the card's own 7–12px padding and opened a
+       ~56px empty strip above "WORD VS ACTION · HOW THE SCORE IS BUILT" and
+       another below the card's last line. Give the card back its own padding
+       (the :not(#hero) keeps this ahead of that rule on specificity), and on
+       phones snug the Bills pill between the portrait / seat and the card. */
+    @media (max-width: 768px) {
+      section.pdxv3-hm:not(#hero) { padding-top: 12px !important; padding-bottom: 12px !important; }
+    }
+    @media (max-width: 640px) {
+      section.pdxv3-hm:not(#hero) { padding-top: 8px !important; padding-bottom: 10px !important; }
+      .profile-hero.pdxv3-wva-promoted .profile-hero-id > .pdx-gm-posbox { margin-top: 0.3rem !important; }
+      .profile-hero.pdxv3-wva-promoted > .pdxv3-hm { margin-top: 0.4rem; }
+    }
+
     /* Activity footer — a compact "last touched / how much is tracked" strip. */
     .pdx-activity-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .pdx-activity-chip {
