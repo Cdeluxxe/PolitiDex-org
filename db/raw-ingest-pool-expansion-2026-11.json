@@ -4,8 +4,8 @@
  "summary": {
   "new_politicians": 804,
   "newly_elected": 88,
-  "new_pages": 1742,
-  "new_issue_pairs": 3196,
+  "new_pages": 1741,
+  "new_issue_pairs": 3195,
   "existing_pages_with_extra_pairs": 142,
   "existing_extra_pairs": 510,
   "newly_elected_federal_with_pairs": 13,
@@ -15783,22 +15783,13 @@
      "source_type": "campaign issues page",
      "source_class": "curated_page",
      "source_tier": 1,
-     "source_id": "pool-home",
+     "source_id": "pool-page",
      "url": "https://zamorafornewmexico.com/",
      "issue_pairs": [
       "lower_taxes",
       "border_security",
       "immig_fentanyl"
      ]
-    },
-    {
-     "politician_id": "martin_zamora",
-     "topic": "water",
-     "source_type": "official issue page",
-     "source_class": "curated_page",
-     "source_tier": 1,
-     "source_id": "pool-members-legislator",
-     "url": "https://www.nmlegis.gov/members/Legislator?SponCode=HZAMO"
     }
    ]
   },

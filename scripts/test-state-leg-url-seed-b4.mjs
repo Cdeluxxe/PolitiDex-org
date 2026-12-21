@@ -124,7 +124,7 @@ t("batch 1, batch 2, batch 3 and the Open States file are unchanged (byte-identi
 t("merge order: batch 4 is spread last, after batch 3 and the Open States file", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_BATCH4 from "../../db/raw-ingest-state-leg-url-seed-batch4.json"'), "batch 4 imported");
-  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}) } }"), "batch 4 spread after batch 3, before the roster-cleanup seed, the Michigan + Hawaii seed and the Maine 133rd seed");
+  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "batch 4 spread after batch 3, before the roster-cleanup seed, the Michigan + Hawaii seed, the Maine 133rd seed and the final-4 seed");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 
@@ -148,6 +148,10 @@ const mhUrls = new Map(Object.entries(mhSeed.politicians).map(([p, v]) => [p, v.
 const meSeed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json"));
 const meIds = new Set(Object.keys(meSeed.politicians));
 const meUrls = new Map(Object.entries(meSeed.politicians).filter(([, v]) => v.url).map(([p, v]) => [p, v.url]));
+// Final-4 seed, spread last, after the Maine 133rd seed (howell_mt).
+const f4Seed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json"));
+const f4Ids = new Set(Object.keys(f4Seed.politicians));
+const f4Urls = new Map(Object.entries(f4Seed.politicians).map(([p, v]) => [p, v.url]));
 const seedIds = new Set(Object.keys(seed.politicians));
 const earlierIds = new Set([...Object.keys(b1.politicians), ...Object.keys(b2.politicians), ...Object.keys(b3.politicians)]);
 
@@ -190,12 +194,15 @@ t("galaviz_id overrides the stale Open States ID house row with the Idaho Senate
   assert.equal(res && res.url, "https://legislature.idaho.gov/legislators/c2mhy/");
 });
 
-t("howell_mt is not seeded and still has no URL; its hash route fails ownership", () => {
+t("howell_mt is not in batch 4; the later final-4 seed gives it the Montana Explorer hash route, which the Montana-only rule reads as its own page", () => {
+  assert.equal("howell_mt" in seed.politicians, false, "howell_mt left out of batch 4");
   const r = on.rows.find((x) => x.pid === "howell_mt");
   assert.ok(r);
-  assert.equal(r.urls.length, 0);
+  assert.deepEqual(r.urls, ["https://legislators.legmt.gov/#/legislator/117"]);
+  assert.equal(f4Seed.politicians.howell_mt.url, "https://legislators.legmt.gov/#/legislator/117");
   const o = pageOwnership({ link: "https://legislators.legmt.gov/#/legislator/117", politicianId: "howell_mt", sourceType: B.SOURCE_TYPE });
-  assert.equal(o.own, false);
+  assert.equal(o.own, true);
+  assert.equal(o.kind, "legislature_member_page");
 });
 
 t("every row batch 4 does not seed is unchanged by batch 4; no row loses a URL", () => {
@@ -204,22 +211,22 @@ t("every row batch 4 does not seed is unchanged by batch 4; no row loses a URL",
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !rcIds.has(r.pid) && !mhIds.has(r.pid) && !meIds.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !rcIds.has(r.pid) && !mhIds.has(r.pid) && !meIds.has(r.pid) && !f4Ids.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);
   assert.equal(lost, 0);
 });
 
-t("earlier resolutions are unchanged: batch 1 still resolves 310 rows, batch 2 its 260 and batch 3 its 425", () => {
+t("earlier resolutions are unchanged: batch 1 still resolves 311 rows (310 + zamora_nm since the final-4 cleanup), batch 2 its 260 and batch 3 its 425", () => {
   const res = new Map(on.res.filter((x) => x.via === "openstates").map((x) => [x.pid, x.url]));
   for (const src of [b1, b2, b3]) for (const [pid, v] of Object.entries(src.politicians)) if (res.has(pid)) assert.equal(res.get(pid), v.url, pid);
-  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b1.politicians).length, 310);
+  assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b1.politicians).length, 311);
   assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b2.politicians).length, 260);
   assert.equal(on.res.filter((x) => x.via === "openstates" && x.pid in b3.politicians).length, 425);
 });
 
-t("net coverage: sitting tier-3 gap 112 -> 118 as of batch 4, 102 after the roster-cleanup and Maine 133rd seeds (AK 1->0, TX 2->0, MO 1->0, NY 1->0, IN 1->0, ID 1->0, NM 3->1, DE 1->1; was 200 -> 190 before the Dec 2026 roster cleanup; 177 -> 169 and 167 before the Maine 133rd cleanup marked 65 departed Maine gap rows Former)", () => {
+t("net coverage: sitting tier-3 gap 108 -> 114 as of batch 4, 98 after the roster-cleanup and Maine 133rd seeds (before the Michigan + Hawaii and final-4 seeds; AK 1->0, TX 2->0, MO 1->0, NY 1->0, IN 1->0, ID 1->0, NM 2->0, DE 1->1; was 200 -> 190 before the Dec 2026 roster cleanup; 177 -> 169 and 167 before the Maine 133rd cleanup marked 65 departed Maine gap rows Former)", () => {
   const b4Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.url]));
   // A URL that the roster-cleanup seed or the Michigan + Hawaii seed added later does not count as "had before batch 4" or as covered right after batch 4.
   const fromMh = (r, u) => mhIds.has(r.pid) && u === mhUrls.get(r.pid);
@@ -239,14 +246,14 @@ t("net coverage: sitting tier-3 gap 112 -> 118 as of batch 4, 102 after the rost
     if (!r.urls.length || (seedIds.has(r.pid) && !hadBefore(r)) || (mhIds.has(r.pid) && !hadBefore(r))) { before++; per[st].b++; } // rows whose only URL came from the Michigan + Hawaii seed were gaps before batch 4
   }
   console.log("    gap before -> after:", before, "->", after, JSON.stringify(per));
-  assert.equal(before, 112);
-  assert.equal(after, 118);
-  assert.equal(now, 102, "sitting tier-3 gap after the roster cleanup and the Maine 133rd cleanup and seed");
-  assert.deepEqual(["AK", "TX", "MO", "NY", "IN", "ID", "NM", "DE"].map((s) => [per[s].b, per[s].a]), [[1, 0], [2, 0], [1, 0], [1, 0], [1, 0], [1, 0], [3, 1], [1, 1]]);
+  assert.equal(before, 108);
+  assert.equal(after, 114);
+  assert.equal(now, 98, "sitting tier-3 gap after the roster cleanup and the Maine 133rd cleanup and seed, with belatti_hi and cochran_hi Former and before the Michigan + Hawaii and final-4 seeds");
+  assert.deepEqual(["AK", "TX", "MO", "NY", "IN", "ID", "NM", "DE"].map((s) => [per[s].b, per[s].a]), [[1, 0], [2, 0], [1, 0], [1, 0], [1, 0], [1, 0], [2, 0], [1, 1]]);
   const scattered = Object.entries(per).filter(([s, v]) => !["HI", "ME", "MI"].includes(s)).reduce((a, [, v]) => a + v.a, 0);
-  assert.equal(scattered, 4, "scattered gaps left right after batch 4: 25 -> 4 after the roster cleanup");
-  assert.equal(scattered - 2, 2, "scattered gaps left now: howell_mt and zamora_nm");
-  assert.equal(per.HI.a + per.ME.a + per.MI.a, 114, "HI 40 + ME 14 (chamber moves, covered by the Maine 133rd seed) + MI 60 (165 before the Maine 133rd cleanup)");
+  assert.equal(scattered, 2, "scattered gaps left right after batch 4: gallant_nv and gorman_de, covered by the roster-cleanup seed (25 -> 4 after the roster cleanup, before the final-4 cleanup let zamora_nm take his batch-1 page)");
+  assert.equal(on.rows.filter((r) => { const st = r.tier === 3 ? sittingAny(r.pid) : null; return st && !["HI", "ME", "MI"].includes(st) && !r.urls.length; }).length, 0, "scattered gaps left now, after the roster-cleanup seed and the final-4 cleanup: none");
+  assert.equal(per.HI.a + per.ME.a + per.MI.a, 112, "HI 38 + ME 14 (chamber moves, covered by the Maine 133rd seed) + MI 60 (HI 40 before the final-4 cleanup marked belatti_hi and cochran_hi Former)");
 });
 
 console.log("\n" + passed + " passed, " + failures + " failed");

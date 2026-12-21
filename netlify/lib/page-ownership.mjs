@@ -232,6 +232,16 @@ function openStatesMemberPage(host, link, st, t) {
   const at = `${u.pathname}${u.search}`.toLowerCase();
   return h.pages.some((p) => p.office.test(t.office) && p.at.test(at));
 }
+// Montana Legislator Explorer member pages (final-4 tier-3 cleanup): see ruleOwnership.
+function montanaExplorerMemberPage(host, link, t) {
+  if (host !== "legislators.legmt.gov") return false;
+  if (!t || !t.known) return false;
+  if (!/^Montana\b/.test(t.state) || !/^Montana State (?:Representative|Senator)\b/.test(t.office)) return false;
+  let u; try { u = new URL(String(link)); } catch { return false; }
+  if (u.protocol !== "https:" || u.username || u.password || u.port || u.search) return false;
+  if (u.pathname !== "/") return false;
+  return /^#\/legislator\/\d{1,6}$/.test(u.hash);
+}
 const FEDERAL_AGENCY = /^(?:[a-z0-9-]+\.)*(?:cms|hhs|dhs|doj|justice|state|defense|war|treasury|energy|epa|usda|commerce|labor|dol|ed|hud|va|dot|transportation|interior|doi|nasa|sba|ftc|fcc|sec|fda|cdc|nih|opm|gsa|ustr|usaid|fema|ice|cbp|uscis|irs|ssa|nlrb|eeoc|fec|osc|oge|whitehouse|omb)\.gov$/;
 
 const STATE_ABBR = { alabama: "al", alaska: "ak", arizona: "az", arkansas: "ar", california: "ca", colorado: "co", connecticut: "ct", delaware: "de", florida: "fl", georgia: "ga", hawaii: "hi", idaho: "id", illinois: "il", indiana: "in", iowa: "ia", kansas: "ks", kentucky: "ky", louisiana: "la", maine: "me", maryland: "md", massachusetts: "ma", michigan: "mi", minnesota: "mn", mississippi: "ms", missouri: "mo", montana: "mt", nebraska: "ne", nevada: "nv", newhampshire: "nh", newjersey: "nj", newmexico: "nm", newyork: "ny", northcarolina: "nc", northdakota: "nd", ohio: "oh", oklahoma: "ok", oregon: "or", pennsylvania: "pa", rhodeisland: "ri", southcarolina: "sc", southdakota: "sd", tennessee: "tn", texas: "tx", utah: "ut", vermont: "vt", virginia: "va", washington: "wa", westvirginia: "wv", wisconsin: "wi", wyoming: "wy" };
@@ -908,6 +918,12 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [], title
         return { own: true, kind: "legislature_member_page", reason: "their member page in the Hawaii Legislature's own directory" };
       }
       if (openStatesMemberPage(host, link, st, t)) return { own: true, kind: "legislature_member_page", reason: `their own member page on ${host} (Open States)` };
+      // Montana's Legislator Explorer (final-4 tier-3 cleanup): the official member
+      // page is a hash route, https://legislators.legmt.gov/#/legislator/<id>.
+      // Only that exact host, only the site root path with no query, only that
+      // hash route with a numeric id, and only for a sitting Montana state
+      // legislator. The root, any other hash route, and anyone else stay refused.
+      if (montanaExplorerMemberPage(host, link, t)) return { own: true, kind: "legislature_member_page", reason: "their member page in the Montana Legislature's Legislator Explorer" };
       if (named()) return { own: true, kind: "named_speaker", reason: "legislature page, but the quote is attributed to them" };
       return { own: false, kind: "legislature_other", reason: `a ${host} page that is not the member's own page (bill, chamber, caucus or another member)` };
     }

@@ -149,7 +149,7 @@ const b1Ids = new Set(Object.keys(b1.politicians));
 // Batch 3 (spread after batch 2) touches its own rows too; they are not "rows neither seed touches".
 const b3Ids = new Set(Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch3.json")).politicians));
 // Batch 4 (spread after batch 3) touches its own rows too, including galaviz_id, whose stale Open States ID house row it overrides.
-const b4Ids = new Set([...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-mi-hi.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json")).politicians)]); // + the roster-cleanup seed spread after batch 4, the Michigan + Hawaii seed spread after it, and the Maine 133rd seed spread after that
+const b4Ids = new Set([...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-mi-hi.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json")).politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json")).politicians)]); // + the roster-cleanup seed spread after batch 4, the Michigan + Hawaii seed spread after it, and the Maine 133rd seed spread after that
 
 const STATE_NAME = { "West Virginia": "WV", Arizona: "AZ", Minnesota: "MN", Indiana: "IN", Missouri: "MO", Nevada: "NV" };
 const sittingAny = (pid) => {
@@ -207,7 +207,7 @@ t("existing batch 1 and Open States resolutions are unchanged by batch 2", () =>
   }
   assert.ok(checked > 1000, "checked " + checked);
   for (const pid of b1Ids) if (res.has(pid)) assert.equal(res.get(pid), b1.politicians[pid].url, pid);
-  assert.equal(on.res.filter((x) => x.via === "openstates" && b1Ids.has(x.pid)).length, 310, "batch 1 still resolves its 310 rows");
+  assert.equal(on.res.filter((x) => x.via === "openstates" && b1Ids.has(x.pid)).length, 311, "batch 1 still resolves its 311 rows (310 + zamora_nm since the final-4 cleanup)");
 });
 
 // The kill switch turns off batch 1 as well, so compare against batch 1 alone (batch 2 file emptied in memory is not
@@ -216,7 +216,7 @@ const b2Urls = new Map(Object.entries(seed.politicians).map(([p, v]) => [p, v.ur
 // A URL that batch 3 added later does not count as "had before batch 2".
 const b3Urls = new Map(Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch3.json")).politicians).map(([p, v]) => [p, v.url]));
 // A URL that batch 4 added later does not count as "had before batch 2" either.
-const b4Urls = new Map([...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")).politicians), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-mi-hi.json")).politicians), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json")).politicians).filter(([, v]) => v.url)].map(([p, v]) => [p, v.url]));
+const b4Urls = new Map([...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json")).politicians), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")).politicians), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-mi-hi.json")).politicians), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json")).politicians).filter(([, v]) => v.url), ...Object.entries(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json")).politicians)].map(([p, v]) => [p, v.url]));
 const hadBefore = (r) => r.urls.some((u) => !(seedIds.has(r.pid) && u === b2Urls.get(r.pid)) && !(b3Ids.has(r.pid) && u === b3Urls.get(r.pid)) && !(b4Ids.has(r.pid) && u === b4Urls.get(r.pid)));
 
 t("net coverage gain: seeded sitting tier-3 legislators who gain a URL, per state", () => {

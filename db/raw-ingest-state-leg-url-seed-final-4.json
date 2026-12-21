@@ -1,0 +1,32 @@
+{
+ "_note": "Final-4 tier-3 cleanup seed, spread AFTER the roster-cleanup seed, batch 4, batch 3, batch 2, batch 1 and the Open States file before step 6 runs (netlify/lib/raw-ingest-resolve.mjs resolveOpenStates). One row: howell_mt (S.J. Howell, Montana State Representative, HD 100), whose official member page is the Montana Legislator Explorer hash route https://legislators.legmt.gov/#/legislator/117. The Montana Legislature's own bills site links sponsors as https://legislators.legmt.gov/#/legislator/<id>; the Legislature's API (bearbeta.legmt.gov/legislators/v1/legislators/117) names id 117 as SJ Howell, HOUSE DISTRICT 100, end date 2028-12-31, and lists him in the 2027 session. page-ownership.mjs reads the hash route as their own page (legislature_member_page) through the narrow Montana-only rule added in this change, and normUrl keeps the #/legislator/<id> route for legislators.legmt.gov so member pages are not collapsed to the host root. zamora_nm needs no new row: batch 1 already seeds his NM House page, which step 6 skipped only because the page sat on his separate NM-3 candidacy row martin_zamora; that page is moved off martin_zamora in this change. Zero Tavily calls.",
+ "version": "state-leg-url-seed-final-4-v1",
+ "batch": 6,
+ "states": [
+  "MT"
+ ],
+ "source": "https://legislators.legmt.gov/#/legislator/117; https://bearbeta.legmt.gov/legislators/v1/legislators/117; https://data.openstates.org/people/current/mt.csv (fetched 2026-12-20)",
+ "fetched_on": "2026-12-20",
+ "summary": {
+  "seeded": 1,
+  "by_state_chamber": {
+   "MT house": 1
+  }
+ },
+ "politicians": {
+  "howell_mt": {
+   "url": "https://legislators.legmt.gov/#/legislator/117",
+   "state": "MT",
+   "chamber": "house",
+   "district": "100",
+   "openstates_id": "ocd-person/9f2826d8-7d78-45bd-b5a8-2bbc9f7eff2d",
+   "openstates_name": "S.J. Howell",
+   "accepted_because": [
+    "sitting Montana legislator (Montana State Representative, HD 100) with no raw-ingest URL",
+    "the Montana Legislature's Legislator Explorer lists id 117 as SJ Howell, House District 100, through 2028 (bearbeta.legmt.gov legislators API, checked 2026-12-20)",
+    "the current Open States MT record for S.J. Howell (ocd-person/9f2826d8-7d78-45bd-b5a8-2bbc9f7eff2d) lists https://legislators.legmt.gov/#/legislator/117",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  }
+ }
+}
