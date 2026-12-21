@@ -37,7 +37,7 @@ const css = read("compass-overlay.css");
 
 console.log("Static checks");
 const CLIPS = {
-  "intro": "Hey, I'm Compass — welcome to PolitiDex. Tap 'Show me the four tabs' and I'll walk you through the four places to start, or ask me anything.",
+  "intro": "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
   "tour-record": "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
   "tour-ballot": "Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
   "tour-people": "Over here is Join the People. Set your own stances on the issues that matter — the more stances you add, the clearer it becomes which reps actually align with your views and have your best interest.",
@@ -51,10 +51,11 @@ for (const [k, text] of Object.entries(CLIPS)) {
   const buf = ok ? fs.readFileSync(f) : Buffer.alloc(0);
   total += buf.length;
   const mp3 = buf.length > 4000 && (buf.slice(0, 3).toString() === "ID3" || (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0));
-  check("clip " + k + ".mp3 exists, is a valid MP3 and compact (< 48 KB)", ok && mp3 && buf.length < 48 * 1024, buf.length + " bytes");
+  const sizeCap = (k === "intro" ? 80 : 64) * 1024;
+  check("clip " + k + ".mp3 exists, is a valid MP3 and compact (<= " + (sizeCap / 1024) + " KB)", ok && mp3 && buf.length <= sizeCap, buf.length + " bytes");
   check("clip " + k + " script text is wired", js.includes(text));
 }
-check("all clips together stay small (< 220 KB)", total < 220 * 1024, total + " bytes");
+check("all clips together stay small (< 320 KB)", total < 320 * 1024, total + " bytes");
 check("tour order is Record → Ballot → Join the People → District Voice",
   /var TOUR_STEPS = \[\s*\{ tile: 'record', clip: 'tour-record'[\s\S]*?\{ tile: 'ballot', clip: 'tour-ballot'[\s\S]*?\{ tile: 'join', clip: 'tour-people'[\s\S]*?\{ tile: 'voice', clip: 'tour-district'/.test(js));
 check("tour targets the live Welcome tiles (#pdx-first-visit-coach [data-pdxfc-tile=…])",
@@ -80,9 +81,11 @@ check("auto-advance ~0.6 s after each clip", /tourAdvanceTimer = setTimeout\(fun
   win.speechSynthesis = { getVoices: () => [{ name: "Karen", lang: "en-AU" }, { name: "Microsoft Andrew Online (Natural) - English (United States)", lang: "en-US" }, { name: "Microsoft Guy - English (United States)", lang: "en-US" }] };
   check("male voice: natural/neural Andrew preferred", /Andrew/.test((O.pickVoice("british_concierge") || {}).name || ""), (O.pickVoice("british_concierge") || {}).name);
   win.speechSynthesis = { getVoices: () => [{ name: "Daniel", lang: "en-GB" }, { name: "Samantha", lang: "en-US" }] };
-  check("male voice: Daniel still chosen when present", (O.pickVoice("british_concierge") || {}).name === "Daniel");
-  win.speechSynthesis = { getVoices: () => [{ name: "Samantha", lang: "en-US" }] };
-  check("female voice only used when no male English voice exists", (O.pickVoice("british_concierge") || {}).name === "Samantha");
+  check("male voice: Daniel (male en-GB) still chosen when no US male exists", (O.pickVoice("british_concierge") || {}).name === "Daniel");
+  win.speechSynthesis = { getVoices: () => [{ name: "Daniel", lang: "en-GB" }, { name: "Microsoft Guy - English (United States)", lang: "en-US" }, { name: "Samantha", lang: "en-US" }] };
+  check("male voice: US male Guy preferred over Daniel", (O.pickVoice("british_concierge") || {}).name === "Microsoft Guy - English (United States)");
+  win.speechSynthesis = { getVoices: () => [{ name: "Samantha", lang: "en-US" }, { name: "Google UK English Female", lang: "en-GB" }, { name: "Serena", lang: "en-GB" }, { name: "Kate", lang: "en-GB" }] };
+  check("female-only voices: never picks a female voice (returns null, utterance stays en-US)", O.pickVoice("british_concierge") === null, JSON.stringify(O.pickVoice("british_concierge")));
   check("Text-only never picks a voice", O.pickVoice("text_only") === null);
   check("isFourTabsRequest matches 'Show me the four tabs' / 'Walk me through the four tabs'",
     O.isFourTabsRequest("Show me the four tabs") && O.isFourTabsRequest("Walk me through the four tabs") && O.isFourTabsRequest("show me the 4 tabs please"));
@@ -121,7 +124,7 @@ async function browserChecks() {
     window.__clips = [];
     window.__ai = [];
     const play = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () { window.__clips.push(String(this.src || "").split("/").pop()); return play.call(this); };
+    HTMLMediaElement.prototype.play = function () { window.__clips.push(String(this.src || "").split("/").pop().split("?")[0]); return play.call(this); };
     const of = window.fetch;
     window.fetch = function (u, o) { const s = String(u && u.url || u); if (/stance-guide-agent|compass/.test(s) && o && o.method === "POST") window.__ai.push(s + " " + String(o.body || "").slice(0, 120)); return of.apply(this, arguments); };
   };

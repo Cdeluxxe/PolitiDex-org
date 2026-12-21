@@ -1684,7 +1684,6 @@ html[data-pdx-compass-tour="active"] #pdx-compass-overlay .pdx-co-followup { dis
 .pdx-co-tourbar-step {
   font: 700 0.74rem/1 "Barlow", system-ui, sans-serif;
   color: #f5c542;
-  max-width: 44vw;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -2128,4 +2127,57 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   outline: 2px solid #f5c542;
   outline-offset: 2px;
   border-radius: 999px;
+}
+
+/* End-of-tour layout (Colt, Dec 20 2026): a fixed bar at left:50% can only grow
+   to the right half of the viewport, which squeezed the 4 starting options into
+   a vertical stack on phones. When the tour is complete, span the full width
+   (small side margins) and lay the 4 options out horizontally across the top,
+   with the Done / Mute / Skip controls on the row below. */
+.pdx-co-tourbar-step { max-width: none; }
+.pdx-co-tourbar[data-complete="true"] {
+  left: 8px;
+  right: 8px;
+  transform: none;
+  width: auto;
+  max-width: none;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.45rem;
+  border-radius: 1rem;
+}
+.pdx-co-tourbar[data-complete="true"] .pdx-co-tourbar-pills {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.25rem;
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+}
+.pdx-co-tourbar[data-complete="true"] .pdx-co-tourpill {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  padding: 0.3rem 0.2rem;
+  font-size: 0.64rem;
+  line-height: 1.1;
+}
+.pdx-co-tourbar[data-complete="true"] .pdx-co-tourbar-btn { flex: 0 0 auto; }
+.pdx-co-tourbar[data-complete="true"]::after { content: none; }
+@media (min-width: 720px) {
+  .pdx-co-tourbar[data-complete="true"] {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(720px, calc(100vw - 32px));
+  }
+  .pdx-co-tourbar[data-complete="true"] .pdx-co-tourpill { font-size: 0.74rem; padding: 0.35rem 0.6rem; }
 }

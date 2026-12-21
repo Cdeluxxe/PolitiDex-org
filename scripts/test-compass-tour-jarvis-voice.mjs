@@ -93,7 +93,7 @@ async function browserChecks() {
     await ctx.addInitScript(() => {
       window.__clips = []; window.__spoken = [];
       const play = HTMLMediaElement.prototype.play;
-      HTMLMediaElement.prototype.play = function () { const n = String(this.src || "").split("/").pop(); if (/\.mp3$/.test(n)) window.__clips.push(n); return play.call(this); };
+      HTMLMediaElement.prototype.play = function () { const n = String(this.src || "").split("/").pop().split("?")[0]; if (/\.mp3$/.test(n)) window.__clips.push(n); return play.call(this); };
       const synth = window.speechSynthesis;
       if (synth) { const orig = synth.speak.bind(synth); synth.speak = (u) => { if (String(u.text || "").trim()) window.__spoken.push(String(u.text || "")); return orig(u); }; }
     });
