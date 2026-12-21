@@ -178,7 +178,7 @@
   /* Male-voice preference for dynamic chat replies (Colt, Dec 20 2026: a warm
      "Jarvis"-style male voice, never a robotic female default). Female-named
      voices are skipped whenever any male English voice exists. */
-  var MALE_VOICE_NAMES = ['google uk english male', 'en-gb-x-gbb', 'en-gb-x-gbd', 'en-gb-x-rjs',
+  var MALE_VOICE_NAMES = ['microsoft andrew', 'google uk english male', 'en-gb-x-gbb', 'en-gb-x-gbd', 'en-gb-x-rjs',
     'en-us-x-iom', 'en-us-x-iol', 'en-us-x-tpd', 'en-au-x-aub', 'en-au-x-aud', 'en-in-x-end', 'en-in-x-ene',
     'microsoft guy', 'microsoft andrew', 'microsoft brian', 'microsoft david', 'microsoft mark', 'microsoft ryan',
     'microsoft guy online', 'daniel', 'alex', 'aaron', 'arthur', 'oliver', 'george', 'fred', 'tom', 'guy',
@@ -462,7 +462,7 @@
           var u = new root.SpeechSynthesisUtterance(formatForSpeech("Hello, I'm Compass. I'm here to help you find true north on PolitiDex."));
           var v = pickVoice(st.voicePreset);
           if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
-          else u.lang = (VOICE_PRESETS[st.voicePreset] || {}).lang || 'en-US';
+          else u.lang = 'en-US'; // no voice object: avoid a British-female browser default
           u.pitch = (VOICE_PRESETS[st.voicePreset] || {}).pitch || 1;
           u.rate = SPEED_RATES[st.voiceSpeed] || 1;
           root.speechSynthesis.speak(u);
@@ -804,7 +804,8 @@
   /* Speech-only text cleanup: visible text is never changed by this.
      - [Name](/p/slug) → Name; bare (/p/slug) or /p/slug routes are dropped so TTS
        never reads a URL slug aloud.
-     - "PolitiDex" is spoken as "Politi dex" (rhymes with Pokédex, not "Poly-dex"). */
+     - "PolitiDex" is spoken as "Polla tuh dex" ("Pol-ih-tuh-dex", soft "uh"
+       like Pokédex — never "Politee-dex"). Visible text stays "PolitiDex". */
   function formatForSpeech(text) {
     var t = String(text == null ? '' : text);
     t = t.replace(/\[([^\]\n]+)\]\(\s*\/[^)\s]*\s*\)/g, '$1');
@@ -812,7 +813,7 @@
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
     t = t.replace(/\(\s*\/sunlight[A-Za-z0-9_\/.%-]*(?:#[A-Za-z0-9_-]+)?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/sunlight(?:[\/-][A-Za-z0-9_.%-]+)*\/?(?:#[A-Za-z0-9_-]+)?/g, '$1');
-    t = t.replace(/\bPoliti\s?[Dd]ex\b/g, 'Politi dex');
+    t = t.replace(/\bPoliti\s?[Dd]ex\b/g, 'Polla tuh dex');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
 
@@ -1058,7 +1059,7 @@
       var u = new root.SpeechSynthesisUtterance(formatForSpeech(text));
       var v = pickVoice(s.voicePreset);
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
-      else u.lang = (VOICE_PRESETS[s.voicePreset] || {}).lang || 'en-US';
+      else u.lang = 'en-US'; // no voice object: avoid a British-female browser default
       var basePitch = (VOICE_PRESETS[s.voicePreset] || {}).pitch || 1;
       u.pitch = (v && !isMaleVoice(v)) ? Math.min(basePitch, 0.90) : basePitch;
       u.rate = SPEED_RATES[s.voiceSpeed] || 1;
@@ -2954,8 +2955,9 @@
       u = new root.SpeechSynthesisUtterance(formatForSpeech(HERO_SPEECH));
       var v = pickVoice(s.voicePreset || 'british_concierge');
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
-      else u.lang = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).lang || 'en-GB';
-      u.pitch = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).pitch || 0.9;
+      else u.lang = 'en-US'; // never inherit a British-female browser default
+      var ip = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).pitch || 0.9;
+      u.pitch = (v && !isMaleVoice(v)) ? Math.min(ip, 0.85) : ip;
       u.rate = SPEED_RATES[s.voiceSpeed] || 1;
       u.volume = 1;
       u.onstart = function () {
@@ -3093,8 +3095,27 @@
       if (state === 'speaking') setState('idle');
       if (!heroActive) releaseFirstIntroLock();
     };
+    if (!heroVoiceAllowed()) {
+      // Muted: keep the caption up long enough to read, then hand off.
+      heroLater(finish, 2600);
+      return;
+    }
+    // Same pre-rendered warm male neural voice (en-US-AndrewNeural) as the intro
+    // clip and the four-tab tour clips, so the handoff never switches to the
+    // browser's built-in speechSynthesis voice (British female on many phones).
+    heroSpeechState = 'starting';
+    playClip('handoff', {
+      onStart: function () { heroSpeechState = 'speaking'; setState('speaking'); },
+      onEnd: finish,
+      onBlocked: function () { speakFirstIntroHandoffFallback(finish); }
+    });
+    heroLater(finish, Math.min(20000, 3000 + HERO_READY_HANDOFF.length * 90));
+  }
+
+  /* Only if handoff.mp3 cannot load/play: built-in voice, male-preferred. */
+  function speakFirstIntroHandoffFallback(finish) {
+    if (firstIntroHandoffDone) return;
     if (!heroVoiceAllowed() || !root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') {
-      // Muted / no TTS: keep the caption up long enough to read, then hand off.
       heroLater(finish, 2600);
       return;
     }
@@ -3103,6 +3124,9 @@
       var u = new root.SpeechSynthesisUtterance(formatForSpeech(HERO_READY_HANDOFF));
       var v = pickVoice(s.voicePreset || 'british_concierge');
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+      else u.lang = 'en-US'; // never inherit a British-female browser default
+      var hp = (VOICE_PRESETS[s.voicePreset] || VOICE_PRESETS.british_concierge).pitch || 0.9;
+      u.pitch = (v && !isMaleVoice(v)) ? Math.min(hp, 0.85) : hp;
       u.rate = SPEED_RATES[s.voiceSpeed] || 1;
       u.onstart = function () { heroSpeechState = 'speaking'; setState('speaking'); };
       u.onend = finish;
@@ -4196,9 +4220,10 @@
     'tour-ballot': "Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
     'tour-people': "Over here is Join the People. Set your own stances on the issues that matter — the more stances you add, the clearer it becomes which reps actually align with your views and have your best interest.",
     'tour-district': "District Voice — where verified constituents speak up, organize locally, and reach their representatives directly.",
-    'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything."
+    'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything.",
+    'handoff': "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready."
   };
-  var CLIP_SECONDS = { 'intro': 8.9, 'tour-record': 8.6, 'tour-ballot': 7.5, 'tour-people': 10.2, 'tour-district': 7.1, 'tour-outro': 4.1 };
+  var CLIP_SECONDS = { 'intro': 8.9, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.5, 'tour-people': 10.2, 'tour-district': 7.1, 'tour-outro': 4.1 };
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;
   var clipSeq = 0;

@@ -371,7 +371,9 @@ if (playwright) {
 
     // ── Compass walkthrough fixes v2 ─────────────────────────────────────
     const fakeVoice = () => {
-      window.__recog = []; window.__spoken = [];
+      window.__recog = []; window.__spoken = []; window.__clips = [];
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () { const n = String(this.src || "").split("/").pop(); if (/\.mp3$/.test(n)) window.__clips.push(n); return play.call(this); };
       class FakeSR {
         constructor() { window.__recog.push(this); }
         start() { this.started = true; }
@@ -390,7 +392,7 @@ if (playwright) {
       const line = document.querySelector(".pdx-co-hero-line"); const lr = line && line.getBoundingClientRect();
       return {
         locked: A.firstIntroLocked(), loop: A.voiceLoopActive(), mode: root.getAttribute("data-mode"),
-        chatHidden: document.querySelector(".pdx-co-chat").hidden, spoken: (window.__spoken || []).slice(), recog: (window.__recog || []).length,
+        chatHidden: document.querySelector(".pdx-co-chat").hidden, spoken: (window.__spoken || []).slice(), clips: (window.__clips || []).slice(), recog: (window.__recog || []).length,
         glimpse: g && !g.hidden ? g.textContent : null, heroCenter: hr ? (hr.left + hr.right) / 2 : null,
         lineCenter: lr ? (lr.left + lr.right) / 2 : null, vw: innerWidth, mm: A.micMuted(), vm: A.voiceMuted(),
         micLabel: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.getAttribute("aria-label"),
@@ -456,9 +458,9 @@ if (playwright) {
       after = await snapV2(p7);
       if (!after.locked && after.tour === "active") break;
     }
-    check("Fix 7: AI-guide 'unmute your mic anytime' handoff is spoken after the intro clip",
-      after.spoken.some((t) => /AI guide for Politi ?[Dd]ex — now you can unmute your mic anytime to talk with me whenever you're ready\./.test(t)),
-      JSON.stringify(after.spoken));
+    check("Fix 7: AI-guide 'unmute your mic anytime' handoff is spoken after the intro clip (male neural handoff.mp3, same voice as the intro)",
+      (after.clips || []).includes("handoff.mp3") || after.spoken.some((t) => /AI guide for (?:Politi ?[Dd]ex|Polla tuh dex) — now you can unmute your mic anytime to talk with me whenever you're ready\./.test(t)),
+      JSON.stringify({ clips: after.clips, spoken: after.spoken }));
     check("Fix 7: four-directions tour auto-starts after the handoff, with mic still muted and not listening",
       after.locked === false && after.tour === "active" && after.mm === true && after.loop === false && after.recog === 0 && after.chatHidden === true,
       JSON.stringify(after));
