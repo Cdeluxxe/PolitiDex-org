@@ -123,16 +123,21 @@ await t("a tier-3 federal legislator with no pages receives a Congress.gov URL o
   const p = core.planRun({}, { roster, counts: {}, max: 36 });
   assert.ok(p.politicians.includes("pat_example"), "planned once it has a page");
   assert.ok(p.sources.some((x) => x.url === s.url), "its Congress.gov page is on the pull list");
-  // Real roster: sitting U.S. Representative Aaron Bean (full-roster, tier 3) is resolved from the Congress member roster.
-  const bean = rowOf(core.ROSTER, "aaron_bean");
+  // Real roster: sitting U.S. Representative Alma Adams (full-roster, tier 3) is resolved from the Congress member roster.
+  // (Aaron Bean was the original example; he joined the curated pool as tier 2 once his first stance cards landed.)
+  const bean = rowOf(core.ROSTER, "alma_adams");
   assert.equal(bean.tier, 3);
-  const m = MEMBERS.find((x) => x.slug === "aaron_bean");
-  assert.deepEqual(bean.sources.map((x) => x.url), [`https://www.congress.gov/member/aaron-bean/${m.bioguide}`]);
-  assert.equal(rowOf(base.ROSTER, "aaron_bean").sources.length, 0, "no page without the resolver");
-  const real = planned(core.ROSTER, "aaron_bean");
-  assert.ok(real, "aaron_bean is reached by the real rotation within one cycle");
-  assert.ok(real.sources.some((x) => x.politician_id === "aaron_bean" && x.source_class === "congress_gov"));
-  assert.ok(core.RESOLUTION.resolved.filter((x) => x.via === "congress_gov").length > 200, `most sitting federal tier-3 rows resolve (${core.RESOLUTION.resolved.length})`);
+  const m = MEMBERS.find((x) => x.slug === "alma_adams");
+  assert.deepEqual(bean.sources.map((x) => x.url), [`https://www.congress.gov/member/alma-adams/${m.bioguide}`]);
+  assert.equal(rowOf(base.ROSTER, "alma_adams").sources.length, 0, "no page without the resolver");
+  const real = planned(core.ROSTER, "alma_adams");
+  assert.ok(real, "alma_adams is reached by the real rotation within one cycle");
+  assert.ok(real.sources.some((x) => x.politician_id === "alma_adams" && x.source_class === "congress_gov"));
+  // Floor lowered from 200 to 40: zero-card batches and pool expansions give House members their own house.gov pages,
+  // so they stop resolving through Congress.gov (53 resolve through Congress.gov now).
+  const congressGov = core.RESOLUTION.resolved.filter((x) => x.via === "congress_gov");
+  assert.ok(congressGov.length > 40, `sitting federal tier-3 rows resolve through Congress.gov (${congressGov.length})`);
+  for (const x of congressGov) assert.match(x.url, /^https:\/\/www\.congress\.gov\/member\//, `${x.politician_id}: Congress.gov member page`);
 });
 
 await t("a politician with a clean official URL from another trusted source receives it, and is planned", () => {

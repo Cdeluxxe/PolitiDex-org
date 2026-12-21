@@ -73,7 +73,11 @@ await t("every configured feed is in the roster once, as a non-harvestable offic
 
 await t("corrections: dead or moved URLs are replaced or dropped, and the replacement is already used once", () => {
   const pages = (pid) => { const r = core.ROSTER.find((x) => x.politician_id === pid); return [...r.sources, ...(r.official ? [r.official] : [])].map((s) => s.url); };
-  assert.ok(core.URL_CORRECTIONS_APPLIED.length >= 6);
+  // Every correction is either applied on this roster or already moot because its dead URL is no longer on the row
+  // (the loop below checks every dead `from` URL is gone). A floor on the applied count went stale as sources moved.
+  assert.ok(core.URL_CORRECTIONS_APPLIED.length >= 1, "corrections are applied");
+  assert.ok(core.URL_CORRECTIONS_APPLIED.length <= corr.URL_CORRECTIONS.length, "no correction applied twice");
+  for (const a of core.URL_CORRECTIONS_APPLIED) assert.ok(corr.URL_CORRECTIONS.some((c) => c.politician_id === a.politician_id && c.from === a.from), `${a.politician_id}: applied correction is a known one`);
   assert.ok(pages("britt").includes("https://www.britt.senate.gov/media/press-releases/") && !pages("britt").some((u) => /britt\.senate\.gov\/news/.test(u)));
   assert.ok(!pages("brian_mast").some((u) => /mast\.house\.gov\/media\/press-releases/.test(u)));
   assert.ok(pages("angie_craig").includes("https://democrats-agriculture.house.gov/") && !pages("angie_craig").some((u) => /agriculture-democrats/.test(u)));

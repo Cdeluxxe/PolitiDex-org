@@ -170,8 +170,11 @@ await t("federal Congress.gov resolutions and all previously resolved rows are u
   const prev = before.RESOLUTION, now = core.RESOLUTION;
   const key = (x) => `${x.politician_id} ${x.via} ${x.url}`;
   assert.deepEqual(now.resolved.filter((x) => x.via !== "legislature_directory").map(key), prev.resolved.map(key), "steps 1 and 2 resolve exactly what they did");
-  // Floor lowered from 200 to 100: each zero-card batch gives House members their own house.gov pages, so they stop resolving through Congress.gov (212 on main with batch 6, 187 with batch 7).
-  assert.ok(now.resolved.filter((x) => x.via === "congress_gov").length > 100);
+  // Floor lowered from 200 to 100, then to 40: each zero-card batch and pool expansion gives House members their own
+  // house.gov pages, so they stop resolving through Congress.gov (212 on main with batch 6, 187 with batch 7, 53 now).
+  const congressGov = now.resolved.filter((x) => x.via === "congress_gov");
+  assert.ok(congressGov.length > 40, `federal rows still resolve through Congress.gov (${congressGov.length})`);
+  for (const x of congressGov) assert.match(x.url, /^https:\/\/www\.congress\.gov\/member\//, `${x.politician_id}: Congress.gov member page`);
   const added = new Set(now.resolved.filter((x) => x.via === "legislature_directory").map((x) => x.politician_id));
   assert.ok(added.size >= 1);
   for (const [i, b] of before.ROSTER.entries()) {

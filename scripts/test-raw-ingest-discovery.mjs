@@ -29,6 +29,9 @@ const D = await import("../netlify/lib/raw-ingest-discovery.mjs");
 // Step 6 (Open States member pages) has its own suite, test-raw-ingest-openstates-member-pages.mjs,
 // which checks steps 1–5 are unchanged by it.
 process.env.PDX_RAW_INGEST_NO_OPENSTATES = "1";
+// The "tier order unchanged" check reads the plain tier rotation, as before the focus lane and the Tier 0 zero-card lane.
+process.env.PDX_RAW_INGEST_NO_FOCUS_LIST = "1";
+process.env.PDX_RAW_INGEST_NO_TIER0 = "1";
 process.env.PDX_RAW_INGEST_NO_DISCOVERED = "1";
 const before = await import(`${coreUrl}?without-discovered`);
 delete process.env.PDX_RAW_INGEST_NO_DISCOVERED;
@@ -55,8 +58,16 @@ await t("the committed results are reviewable: each URL has a source type, how i
   assert.ok(Object.keys(DOC.politicians).length > 0, "the job found sources");
   const beforeUnresolved = new Set(before.RESOLUTION.unresolved.map((u) => u.politician_id));
   for (const [pid, rec] of Object.entries(DOC.politicians)) {
-    assert.ok(beforeUnresolved.has(pid), `${pid} was page-less after steps 1–4`);
-    assert.equal(Number(rowOf(before.ROSTER, pid).tier), 3, `${pid} is tier 3`);
+    if (!beforeUnresolved.has(pid)) {
+      // Later curated seeds (focus-list pages, Wyoming legislator pages, pool rows) or a
+      // Congress.gov resolution gave this row pages after the discovery job ran, so the
+      // discovered URL is no longer attached. The committed entry must still be reviewable.
+      const b = rowOf(before.ROSTER, pid);
+      assert.ok(b && pagesOf(b).length > 0, `${pid} was page-less after steps 1–4`);
+      assert.ok(!rowOf(core.ROSTER, pid).sources.some((s) => s.resolved_by === "discovered"), `${pid}: a row with later pages does not also carry discovered pages`);
+    } else {
+      assert.equal(Number(rowOf(before.ROSTER, pid).tier), 3, `${pid} is tier 3`);
+    }
     assert.ok(rec.urls.length >= 1 && rec.urls.length <= D.MAX_DISCOVERED_PER_POLITICIAN, `${pid}: 1–3 URLs`);
     assert.ok(rec.urls.filter((e) => e.source_class === "own_site").length <= 2, `${pid}: at most two own-site pages`);
     assert.ok(new Set(rec.urls.filter((e) => e.source_class === "own_site").map((e) => R.hostOf(e.url))).size <= 1, `${pid}: one own site`);
@@ -69,7 +80,10 @@ await t("the committed results are reviewable: each URL has a source type, how i
       assert.equal(e.checked.status, 200, `${e.url}: fetched and checked`);
       if (e.source_class === "youtube") assert.equal(e.url, `https://www.youtube.com/feeds/videos.xml?channel_id=${e.channel_id}`);
       else {
-        const id = R.identityOf(pid, core.RESOLVER_PEOPLE[pid]);
+        // Classify against the office recorded when the job accepted the URL: 30 people have since
+        // changed office (e.g. a U.S. House candidate now sitting as a state legislator), which is
+        // roster drift, not a change to the committed discovery result.
+        const id = R.identityOf(pid, { ...(core.RESOLVER_PEOPLE[pid] || {}), ...(rec.office ? { o: rec.office } : {}), ...(rec.state ? { s: rec.state } : {}) });
         // A host hand-confirmed as theirs (db/own-campaign-hosts.json) counts as listed, as in the job's --seed stage.
         const ownHost = (OWN_HOSTS[pid] || []).some((x) => x.host === R.hostOf(e.url));
         assert.ok(D.classifyCandidate(e.url, id, { listed: ["fec", "open_states"].includes(e.found_by) || e.kind === "issues_page" || ownHost }).ok, `${e.url} still classifies`);
@@ -222,7 +236,8 @@ await t("every previously resolved row is unchanged", () => {
   }
   for (const k of ["MAX_SOURCES_PER_RUN", "MAX_POLITICIANS_PER_RUN", "MAX_SOURCES_PER_POLITICIAN", "BASELINE_STRONG", "BASELINE_WEAK", "POOL_VERSION"]) assert.equal(core[k], before[k]);
   assert.ok(core.planRun({}, { counts: {} }).politicians.every((p) => rowOf(core.ROSTER, p).tier === 1), "tier order unchanged");
-  assert.match(R.resolutionLine(core.RESOLUTION), / \d+ discovered\) ·/);
+  // Step 6 (Open States member pages) added a count after the discovered count.
+  assert.match(R.resolutionLine(core.RESOLUTION), / \d+ discovered[,)]/);
 });
 
 await t("discovery does not run during the live cron pull", () => {

@@ -143,13 +143,22 @@ await t("general archives and retired URLs stay out", () => {
 });
 
 // ── 3. Tier 1 unaffected ───────────────────────────────────────────────────
+// Same slug as scripts/build-raw-ingest-pool-expansion-2026-11.mjs.
+const poolSlug = (url) => {
+  const u = new URL(url);
+  const v = u.searchParams.get("v");
+  return ((u.pathname.replace(/^\/+|\/+$/g, "") + (v ? `-${v}` : "")).replace(/[^a-z0-9]+/gi, "-").toLowerCase() || "home").slice(0, 60);
+};
+
 await t("tier 1 pages are unaffected: every non-tier-2 page reads as tier 1, pool pages keep their ids", () => {
   for (const s of ALL) if (s.source_tier !== 2) assert.equal(core.sourceTierOf(s), 1, s.url);
   for (const r of POOL.politicians) {
     const t1 = r.sources.filter((s) => s.source_tier === 1);
     assert.ok(t1.every((s) => s.source_class === "curated_page"), `${r.politician_id}: tier-1 pool pages are curated first-party pages`);
     // A row's tier-1 source ids depend on its tier-1 pages alone.
-    if (t1.length === 1) assert.equal(t1[0].source_id, "pool-page", `${r.politician_id}: single tier-1 page keeps "pool-page"`);
+    // A row whose tier-1 pages share one URL slug (e.g. several news/documentsingle.aspx releases that differ only
+    // by DocumentID) keeps the first and drops the rest, so one tier-1 page can still carry its "pool-<slug>" id.
+    if (t1.length === 1) assert.ok(t1[0].source_id === "pool-page" || t1[0].source_id === `pool-${poolSlug(t1[0].url)}`, `${r.politician_id}: single tier-1 page keeps "pool-page" or its "pool-<slug>" id (${t1[0].source_id})`);
     for (const s of r.sources.filter((x) => x.source_tier === 2)) assert.match(s.source_id, /^tier2-/);
     // Tier-1 pages come first.
     const firstT2 = r.sources.findIndex((s) => s.source_tier === 2);
