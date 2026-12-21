@@ -829,12 +829,11 @@
   /* Speech-only text cleanup: visible text is never changed by this.
      - [Name](/p/slug) → Name; bare (/p/slug) or /p/slug routes are dropped so TTS
        never reads a URL slug aloud.
-     - "PolitiDex" is spoken as the single respelling "Politidex" (lowercase d).
-       The neural voice (en-US-AndrewNeural) reads the capital-D
-       "PolitiDex" as "Polit-EE-dex" (long E); "Politidex" comes out as
-       "pah-LIT-ih-dex" (short i, like "politics" + "dex") as one smooth word
-       with no added pause. Never spaced or hyphenated ("Pol-ih-tih-dex" gets
-       spelled out letter by letter). Visible text stays "PolitiDex". */
+     - "PolitiDex" is spoken as "Pol-lit-e-dex", the pronunciation Colt picked
+       from the voice samples (Option 4, Dec 21): "POHL-lit-ee-dex", first
+       syllable like "pole". The literal "PolitiDex" is read "Polit-EE-dex"
+       (long E) and "Politidex" stresses the second syllable. Visible text
+       stays "PolitiDex". */
   function formatForSpeech(text) {
     var t = String(text == null ? '' : text);
     t = t.replace(/\[([^\]\n]+)\]\(\s*\/[^)\s]*\s*\)/g, '$1');
@@ -842,7 +841,7 @@
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
     t = t.replace(/\(\s*\/sunlight[A-Za-z0-9_\/.%-]*(?:#[A-Za-z0-9_-]+)?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/sunlight(?:[\/-][A-Za-z0-9_.%-]+)*\/?(?:#[A-Za-z0-9_-]+)?/g, '$1');
-    t = t.replace(/\bpoliti\s*dex\b/gi, 'Politidex');
+    t = t.replace(/\bpoliti\s*dex\b/gi, 'Pol-lit-e-dex');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
 
@@ -5151,7 +5150,7 @@
      four Welcome tiles in turn, narrating with the matching clip and a
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
-  var CLIP_VERSION = '?v=andrew-3'; // cache-bust so phones never replay a stale cached clip (andrew-3: short-i PolitiDex intro + handoff)
+  var CLIP_VERSION = '?v=andrew-4'; // cache-bust so phones never replay a stale cached clip (andrew-4: Colt's pick "Pol-lit-e-dex" intro + handoff)
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
@@ -5161,7 +5160,7 @@
     'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything.",
     'handoff': "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready."
   };
-  var CLIP_SECONDS = { 'intro': 9.2, 'handoff': 5.7, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
+  var CLIP_SECONDS = { 'intro': 9.6, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
   var compassPaused = false;
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;

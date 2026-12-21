@@ -2,7 +2,7 @@
 // Tests — Compass video fixes (Colt screen recording, Dec 20 2026)
 //   1. Voice lock: live Q&A speechSynthesis never picks a female / British-female
 //      voice; natural US male voices first, male en-GB Daniel as male fallback.
-//      All assets/compass-audio/*.mp3 URLs carry ?v=andrew-3 cache-busting.
+//      All assets/compass-audio/*.mp3 URLs carry ?v=andrew-4 cache-busting.
 //   2. Sunlight hijack: site how-to questions ("How can I set my stances?") never
 //      trigger the Sunlight Governance answer; "How can I set my stances?" answers
 //      directly and points to /me (server + browser fallback). Real solution
@@ -65,7 +65,7 @@ console.log("1. Voice lock + cache-busting");
   check("british_concierge preferred list has no female voices", !/Female|Serena|Kate/.test(presetBlock), presetBlock);
   const srcAssign = [...js.matchAll(/\.src = CLIP_BASE \+ \w+ \+ '\.mp3'([^;]*);/g)];
   check("every compass-audio clip src assignment exists (preload + play)", srcAssign.length === 2, String(srcAssign.length));
-  check("every compass-audio clip URL carries ?v=andrew-3", /var CLIP_VERSION = '\?v=andrew-3'/.test(js) && srcAssign.every((m) => /CLIP_VERSION/.test(m[1])), JSON.stringify(srcAssign.map((m) => m[0])));
+  check("every compass-audio clip URL carries ?v=andrew-4", /var CLIP_VERSION = '\?v=andrew-4'/.test(js) && srcAssign.every((m) => /CLIP_VERSION/.test(m[1])), JSON.stringify(srcAssign.map((m) => m[0])));
 }
 
 console.log("2. Sunlight hijack");
@@ -191,7 +191,7 @@ if (!chromium || !exe) {
       check(tag + ": Done / Mute / Skip controls sit below the options row", s.btns.length === 3 && s.btns.every((b) => b.top >= pillBottom - 1), JSON.stringify(s.btns));
       check(tag + ": caption sits below the end-of-tour bar", !!s.k && s.k.top >= s.bar.bottom - 1, JSON.stringify({ k: s.k, barBottom: s.bar.bottom }));
       const clipSrcs = s.srcs.filter((u) => /compass-audio\//.test(u));
-      check(tag + ": played clips use ?v=andrew-3", clipSrcs.length > 0 && clipSrcs.every((u) => /\.mp3\?v=andrew-3$/.test(u)), JSON.stringify(clipSrcs));
+      check(tag + ": played clips use ?v=andrew-4", clipSrcs.length > 0 && clipSrcs.every((u) => /\.mp3\?v=andrew-4$/.test(u)), JSON.stringify(clipSrcs));
       await ctx.close();
     }
 
