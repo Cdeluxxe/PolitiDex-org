@@ -8866,17 +8866,29 @@
       { topic:'Food & Nutrition', icon:'🥦', pos:'support', issueKey:'healthcare', issueStance:'support',
         text:'The face of "Make America Healthy Again," targeting ultraprocessed foods and chemical additives.',
         detail:'Pushes to remove synthetic dyes and certain additives, reform federal dietary guidelines, and reorient agencies toward chronic-disease prevention.',
-        evidence:'Launched the MAHA agenda at HHS (2025).' },
+        evidence:'Launched the MAHA agenda at HHS (2025).',
+        sources:[
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In, Apr. 29, 2025 (at 14:16)", date:"2025-04-29", link:"https://www.youtube.com/watch?v=ZofNzZ8UoPk&t=856", excerpt:"“we're going to get rid of all the food dyes within two”" }
+        ] },
       { topic:'Environment', icon:'💧', pos:'support', issueKey:'climate_action', issueStance:'support',
         text:'A longtime environmental lawyer who spent decades litigating pollution cases.',
         detail:'Built his reputation as chief prosecuting attorney for Riverkeeper and the Waterkeeper Alliance, suing polluters over the Hudson River and beyond.',
-        evidence:'Led Hudson Riverkeeper environmental litigation (1980s–2000s).' },
+        evidence:'Led Hudson Riverkeeper environmental litigation (1980s–2000s).',
+        sources:[
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Dr. Phil's One On One Interview With Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil's One On One Interview With Robert F. Kennedy Jr., June 28, 2024 (at 1:07:30)", date:"2024-06-28", link:"https://www.youtube.com/watch?v=qIf8atKfXNw&t=4050", excerpt:"“I believe climate change is existential I believe that it's related to human emissions”" }
+        ] },
       { topic:'Federal Health Agencies', icon:'🏛', pos:'mixed', issueKey:'reform_balance', issueStance:'mixed',
         text:'Promises to overhaul the FDA, CDC, and NIH, citing what he calls industry capture.',
         detail:'Has clashed with agency scientists and reshuffled advisory committees, raising questions about the line between reform and politicizing health science.' },
       { topic:'Fluoride & Water', icon:'🚰', pos:'oppose', issueKey:'healthcare', issueStance:'oppose',
         text:'Opposes the long-standing practice of adding fluoride to public drinking water.',
-        detail:'Has urged communities to end fluoridation, a position most dental and medical bodies say ignores strong evidence of cavity prevention.' },
+        detail:'Has urged communities to end fluoridation, a position most dental and medical bodies say ignores strong evidence of cavity prevention.',
+        sources:[
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026 (at 7:24)", date:"2026-02-12", link:"https://www.youtube.com/watch?v=yp8z-IaUmD0&t=444", excerpt:"“And fluoride is crazy cuz we know it reduces IQ.”" }
+        ] },
       // ── Folded in from the retired `kennedy_rfk` id (identity merge, July 2026) ──
       // One person had accumulated two stance blocks under two ids. `rfkjr` is the
       // canonical id (see db/vr-pid-aliases.json); these six cards came over from
@@ -8886,14 +8898,283 @@
       // medical_freedom, health_balance, gov_waste), so each lights up a comparison
       // surface the originals do not reach. Every topic string stays distinct, which
       // is what findStance() needs to keep all eleven cards reachable.
-      { topic:'Chronic Disease & Food', icon:'🥗', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'Built HHS around a "Make America Healthy Again" agenda targeting chronic disease, ultra-processed foods, and additives — pressing food makers to drop certain synthetic dyes and reorienting nutrition guidance.', evidence:'Confirmed HHS Secretary in February 2025; launched the MAHA initiative.', source:{label:'HHS — Make America Healthy Again', url:'https://www.hhs.gov/'} },
-      { topic:'Prescription Drug Prices', icon:'💊', pos:'support', issueKey:'health_drug_prices', issueStance:'support', text:'Has criticized high U.S. drug prices and pharmaceutical marketing, backing transparency and price efforts, while feuding publicly with parts of the industry.', source:{label:'U.S. Dept. of Health & Human Services', url:'https://www.hhs.gov/about/leadership/robert-f-kennedy-jr.html'} },
+      { topic:'Chronic Disease & Food', icon:'🥗', pos:'support', issueKey:'healthcare_costs', issueStance:'support', text:'Built HHS around a "Make America Healthy Again" agenda targeting chronic disease, ultra-processed foods, and additives — pressing food makers to drop certain synthetic dyes and reorienting nutrition guidance.', evidence:'Confirmed HHS Secretary in February 2025; launched the MAHA initiative.', source:{label:'HHS — Make America Healthy Again', url:'https://www.hhs.gov/'},
+        sources:[
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026 (at 45:21)", date:"2026-02-12", link:"https://www.youtube.com/watch?v=yp8z-IaUmD0&t=2721", excerpt:"“70% of the food that our kids eat is ultra-processed food and it's just poison.”" }
+        ] },
+      { topic:'Prescription Drug Prices', icon:'💊', pos:'support', issueKey:'health_drug_prices', issueStance:'support', text:'Has criticized high U.S. drug prices and pharmaceutical marketing, backing transparency and price efforts, while feuding publicly with parts of the industry.', source:{label:'U.S. Dept. of Health & Human Services', url:'https://www.hhs.gov/about/leadership/robert-f-kennedy-jr.html'},
+        sources:[
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"hearing testimony (YouTube, AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget)", label:"YouTube — Sec. Robert F. Kennedy Jr. | AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget, Apr. 22, 2026 (at 11:37)", date:"2026-04-22", link:"https://www.youtube.com/watch?v=mAobncKo0Pw&t=697", excerpt:"“We negotiated most favored nation drug prices with 16 of the largest drug companies, so Americans no longer pay more than other people in wealthy countries for the same medications.”" },
+          { type:"hearing testimony (YouTube, C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services)", label:"YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 2:12:49)", date:"2025-01-29", link:"https://www.youtube.com/watch?v=NeeC7nGm6cI&t=7969", excerpt:"“that we should not be paying more than other countries for the same damn drug”" }
+        ] },
       { topic:'Vaccine Policy', icon:'💉', pos:'support', issueKey:'medical_freedom', issueStance:'support', text:'A longtime critic of vaccine safety review who has reshaped federal vaccine advisory panels and emphasized "informed consent" — a record public-health groups warn undermines established vaccine science, and that he frames as restoring trust.', source:{label:'U.S. Dept. of Health & Human Services', url:'https://www.hhs.gov/about/leadership/robert-f-kennedy-jr.html'} },
-      { topic:'Food-Industry Regulation', icon:'🏭', pos:'mixed', issueKey:'health_balance', issueStance:'mixed', text:'Wants tighter scrutiny of food chemicals and pesticides and more say for consumers, blending deregulatory rhetoric with new restrictions on additives — a mix that crosses traditional lines.', source:{label:'HHS — Make America Healthy Again', url:'https://www.hhs.gov/'} },
+      { topic:'Food-Industry Regulation', icon:'🏭', pos:'mixed', issueKey:'health_balance', issueStance:'mixed', text:'Wants tighter scrutiny of food chemicals and pesticides and more say for consumers, blending deregulatory rhetoric with new restrictions on additives — a mix that crosses traditional lines.', source:{label:'HHS — Make America Healthy Again', url:'https://www.hhs.gov/'},
+        sources:[
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026 (at 14:42)", date:"2026-02-12", link:"https://www.youtube.com/watch?v=yp8z-IaUmD0&t=882", excerpt:"“But right now, if you end uh glyphosate outright, it would put out of business 80% of our farmers.”" }
+        ] },
       // ── Recent action (Batch 16, July 2026, verified) ──
       { topic:'Overhauling Vaccine Advisers', icon:'💉', pos:'support', issueKey:'medical_freedom', issueStance:'support', text:'In June 2025 removed all 17 members of the CDC\'s Advisory Committee on Immunization Practices and named new appointees, after HHS narrowed COVID-19 vaccine recommendations for healthy children and pregnant women — steps he framed as restoring trust and that many medical and public-health groups warned break with established vaccine science.', evidence:'Replaced the entire ACIP vaccine-advisory panel, June 2025.', source:{label:'hhs.gov', url:'https://www.hhs.gov/'} },
       // ── Recent action (Batch 17, July 2026, verified) ──
-      { topic:'Restructuring HHS', icon:'🏛', pos:'support', issueKey:'gov_waste', issueStance:'support', text:'Launched a sweeping HHS reorganization in March 2025 — cutting roughly 20,000 positions and consolidating agencies into a new "Administration for a Healthy America" — cast as streamlining a bloated bureaucracy, while critics warned it could weaken federal public-health capacity.', evidence:'Announced the HHS restructuring and ~20,000-position reduction, March 2025.', source:{label:'hhs.gov', url:'https://www.hhs.gov/'} },
+      { topic:'Restructuring HHS', icon:'🏛', pos:'support', issueKey:'gov_waste', issueStance:'support', text:'Launched a sweeping HHS reorganization in March 2025 — cutting roughly 20,000 positions and consolidating agencies into a new "Administration for a Healthy America" — cast as streamlining a bloated bureaucracy, while critics warned it could weaken federal public-health capacity.', evidence:'Announced the HHS restructuring and ~20,000-position reduction, March 2025.', source:{label:'hhs.gov', url:'https://www.hhs.gov/'},
+        sources:[
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Joe Rogan Experience #2461 - Robert F. Kennedy, Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 2:20)", date:"2026-02-27", link:"https://www.youtube.com/watch?v=wk7DQom821s&t=140", excerpt:"“we lose just in Medicaid and Medicare hundred billion dollars a year”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Restrict SNAP Purchases of Soda and Candy", icon:"🥤", pos:'support', issueKey:'snap_benefits', issueStance:'support',
+        text:"Supports state SNAP waivers that stop taxpayer-funded food stamps from buying soda and candy. On Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, he said, “If you want to drink a Coke, you ought to be able to. We live in the United States. We're not going to take anything away from anybody. But the taxpayer shouldn't be paying for it.”",
+        evidence:"Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, at 45:47.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 45:47)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 45:47)", url:"https://www.youtube.com/watch?v=wk7DQom821s&t=2747"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2461 - Robert F. Kennedy, Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 45:47)", date:"2026-02-27", link:"https://www.youtube.com/watch?v=wk7DQom821s&t=2747", excerpt:"“If you want to drink a Coke, you ought to be able to. We live in the United States. We're not going to take anything away from anybody. But the taxpayer shouldn't be paying for it.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Free Speech Over Censorship", icon:"🗣", pos:'support', issueKey:'free_speech', issueStance:'support',
+        text:"Says democracy and censorship are incompatible and opposes government censorship of speech. On Tucker Carlson: RFK Jr: Teaming up With Trump, Pavel Durov’s Arrest, CIA, and the Fall of the Democrat Party, Aug. 26, 2024, he said, “how can you have a democracy with censorship you cannot have a democracy they're absolutely incompatible”",
+        evidence:"Tucker Carlson: RFK Jr: Teaming up With Trump, Pavel Durov’s Arrest, CIA, and the Fall of the Democrat Party, Aug. 26, 2024, at 10:03.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Tucker Carlson: RFK Jr: Teaming up With Trump, Pavel Durov’s Arrest, CIA, and the Fall of the Democrat Party, Aug. 26, 2024 (at 10:03)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Tucker Carlson: RFK Jr: Teaming up With Trump, Pavel Durov’s Arrest, CIA, and the Fall of the Democrat Party, Aug. 26, 2024 (at 10:03)", url:"https://www.youtube.com/watch?v=8O-ZM0RxG4g&t=603"},
+        sources:[
+          { type:"interview (YouTube, Tucker Carlson: RFK Jr: Teaming up With Trump, Pavel Durov’s Arrest, CIA, and the Fall of the Democrat Party)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Tucker Carlson: RFK Jr: Teaming up With Trump, Pavel Durov’s Arrest, CIA, and the Fall of the Democrat Party, Aug. 26, 2024 (at 10:03)", date:"2024-08-26", link:"https://www.youtube.com/watch?v=8O-ZM0RxG4g&t=603", excerpt:"“how can you have a democracy with censorship you cannot have a democracy they're absolutely incompatible”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Abortion: Choice Until Viability, States After", icon:"⚖️", pos:'mixed', issueKey:'repro_balance', issueStance:'mixed',
+        text:"Says abortion before viability should be the woman's choice, but the state has a right to protect a child once it reaches viability. On Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, he said, “I think the state does have a right to protect a child once they reach viability.”",
+        evidence:"Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, at 2:21:35.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:21:35)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:21:35)", url:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8495"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:21:35)", date:"2024-06-17", link:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8495", excerpt:"“I think the state does have a right to protect a child once they reach viability.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Second Amendment", icon:"🔫", pos:'support', issueKey:'gun_rights', issueStance:'support',
+        text:"Says he will not take anyone's guns and opposes an assault on the Second Amendment. On Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, he said, “Second Amendment is I'm not going to take anybody's guns.”",
+        evidence:"Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, at 2:25:57.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:25:57)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:25:57)", url:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8757"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:25:57)", date:"2024-06-17", link:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8757", excerpt:"“Second Amendment is I'm not going to take anybody's guns.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support for Israel", icon:"🇮🇱", pos:'support', issueKey:'israel_support', issueStance:'support',
+        text:"Calls Israel's war a just and moral war while saying he is heartbroken by Palestinian civilian deaths. On The Sage Steele Show: Robert Kennedy Jr., May 8, 2024, he said, “I think Israel's war is a just War it's a moral war”",
+        evidence:"The Sage Steele Show: Robert Kennedy Jr., May 8, 2024, at 59:27.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 59:27)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 59:27)", url:"https://www.youtube.com/watch?v=ovu7Hu1oEiQ&t=3567"},
+        sources:[
+          { type:"interview (YouTube, The Sage Steele Show: Robert Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 59:27)", date:"2024-05-08", link:"https://www.youtube.com/watch?v=ovu7Hu1oEiQ&t=3567", excerpt:"“I think Israel's war is a just War it's a moral war”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Secure the Border", icon:"🛂", pos:'support', issueKey:'border_security', issueStance:'support',
+        text:"Says he would shut down illegal border crossings overnight because a country cannot exist without secure borders. On The Sage Steele Show: Robert Kennedy Jr., May 8, 2024, he said, “I would shut it down overnight you can't have a country if it doesn't have secure borders”",
+        evidence:"The Sage Steele Show: Robert Kennedy Jr., May 8, 2024, at 59:57.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 59:57)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 59:57)", url:"https://www.youtube.com/watch?v=ovu7Hu1oEiQ&t=3597"},
+        sources:[
+          { type:"interview (YouTube, The Sage Steele Show: Robert Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 59:57)", date:"2024-05-08", link:"https://www.youtube.com/watch?v=ovu7Hu1oEiQ&t=3597", excerpt:"“I would shut it down overnight you can't have a country if it doesn't have secure borders”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Legal Immigration", icon:"🌎", pos:'support', issueKey:'immig_legal', issueStance:'support',
+        text:"Supports legal immigration while insisting immigrants come in legally. On Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, he said, “We need workers in here and we need legal immigrants in here. But they should come in legally and every country has to do that.”",
+        evidence:"Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, at 2:15:46.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 2:15:46)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 2:15:46)", url:"https://www.youtube.com/watch?v=wk7DQom821s&t=8146"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2461 - Robert F. Kennedy, Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 2:15:46)", date:"2026-02-27", link:"https://www.youtube.com/watch?v=wk7DQom821s&t=8146", excerpt:"“We need workers in here and we need legal immigrants in here. But they should come in legally and every country has to do that.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Opposition to the Ukraine War", icon:"🕊", pos:'oppose', issueKey:'ukraine_policy', issueStance:'oppose',
+        text:"Opposed the Ukraine war, which he ran against as a presidential candidate. On Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, he said, “I one of the things I ran against was the Ukraine war.”",
+        evidence:"Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, at 14:10.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 14:10)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 14:10)", url:"https://www.youtube.com/watch?v=wk7DQom821s&t=850"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2461 - Robert F. Kennedy, Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 14:10)", date:"2026-02-27", link:"https://www.youtube.com/watch?v=wk7DQom821s&t=850", excerpt:"“I one of the things I ran against was the Ukraine war.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Anti-War Foreign Policy", icon:"☮️", pos:'support', issueKey:'no_new_wars', issueStance:'support',
+        text:"Describes himself as very anti-war, calling the Ukraine conflict a conflict of choice. On The Sage Steele Show: Robert Kennedy Jr., May 8, 2024, he said, “well you know I'm I'm very anti-war”",
+        evidence:"The Sage Steele Show: Robert Kennedy Jr., May 8, 2024, at 57:44.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 57:44)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 57:44)", url:"https://www.youtube.com/watch?v=ovu7Hu1oEiQ&t=3464"},
+        sources:[
+          { type:"interview (YouTube, The Sage Steele Show: Robert Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | The Sage Steele Show: Robert Kennedy Jr., May 8, 2024 (at 57:44)", date:"2024-05-08", link:"https://www.youtube.com/watch?v=ovu7Hu1oEiQ&t=3464", excerpt:"“well you know I'm I'm very anti-war”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"International Treaties to Regulate AI", icon:"🤖", pos:'support', issueKey:'ai_regulation', issueStance:'support',
+        text:"Calls for nations to negotiate reasonable treaties on how to regulate AI and biological weapons. On Lex Fridman Podcast #388: Robert F. Kennedy Jr: CIA, Power, Corruption, War, Freedom, and Meaning, July 6, 2023, he said, “and negotiate reasonable treaties on how we regulate Ai and biological weapons”",
+        evidence:"Lex Fridman Podcast #388: Robert F. Kennedy Jr: CIA, Power, Corruption, War, Freedom, and Meaning, July 6, 2023, at 1:07:55.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Lex Fridman Podcast #388: Robert F. Kennedy Jr: CIA, Power, Corruption, War, Freedom, and Meaning, July 6, 2023 (at 1:07:55)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Lex Fridman Podcast #388: Robert F. Kennedy Jr: CIA, Power, Corruption, War, Freedom, and Meaning, July 6, 2023 (at 1:07:55)", url:"https://www.youtube.com/watch?v=NPtBkw5uD-0&t=4075"},
+        sources:[
+          { type:"interview (YouTube, Lex Fridman Podcast #388: Robert F. Kennedy Jr: CIA, Power, Corruption, War, Freedom, and Meaning)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Lex Fridman Podcast #388: Robert F. Kennedy Jr: CIA, Power, Corruption, War, Freedom, and Meaning, July 6, 2023 (at 1:07:55)", date:"2023-07-06", link:"https://www.youtube.com/watch?v=NPtBkw5uD-0&t=4075", excerpt:"“and negotiate reasonable treaties on how we regulate Ai and biological weapons”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Social Security", icon:"👵", pos:'support', issueKey:'social_security', issueStance:'support',
+        text:"Says cutting Social Security is a red line for him and that people who paid in should be taken care of. On All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, he said, “I would say it's a red line for me to touch Social Security”",
+        evidence:"All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, at 26:02.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 26:02)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 26:02)", url:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=1562"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast: In conversation with Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 26:02)", date:"2023-05-05", link:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=1562", excerpt:"“I would say it's a red line for me to touch Social Security”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"3% Mortgages for Single-Family Homes", icon:"🏠", pos:'support', issueKey:'housing_first_time', issueStance:'support',
+        text:"Proposed making a 3% mortgage available to every American buying a single-family home. On This Past Weekend w/ Theo Von #464: Robert F. Kennedy Jr., Sep. 25, 2023, he said, “I'm going to make a three percent mortgage available to every American for a single family home”",
+        evidence:"This Past Weekend w/ Theo Von #464: Robert F. Kennedy Jr., Sep. 25, 2023, at 1:40:28.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #464: Robert F. Kennedy Jr., Sep. 25, 2023 (at 1:40:28)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #464: Robert F. Kennedy Jr., Sep. 25, 2023 (at 1:40:28)", url:"https://www.youtube.com/watch?v=zxGjncnX9n8&t=6028"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #464: Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #464: Robert F. Kennedy Jr., Sep. 25, 2023 (at 1:40:28)", date:"2023-09-25", link:"https://www.youtube.com/watch?v=zxGjncnX9n8&t=6028", excerpt:"“I'm going to make a three percent mortgage available to every American for a single family home”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Nuclear Power", icon:"⚛️", pos:'mixed', issueKey:'nuclear_power', issueStance:'mixed',
+        text:"Says he would be for nuclear power only if it can be made safe and economical; defends opposing the Indian Point plant. On All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, he said, “now nuclear power I'm all for it if they can ever make it safe or if they ever make it economical”",
+        evidence:"All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, at 1:07:32.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 1:07:32)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 1:07:32)", url:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=4052"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast: In conversation with Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 1:07:32)", date:"2023-05-05", link:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=4052", excerpt:"“now nuclear power I'm all for it if they can ever make it safe or if they ever make it economical”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Reform Prior Authorization", icon:"📋", pos:'support', issueKey:'prior_auth_reform', issueStance:'support',
+        text:"Brokered voluntary agreements with major insurers to eliminate prior authorization for almost all procedures. On Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, he said, “eliminate prior authorization for almost all their procedures.”",
+        evidence:"Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, at 1:26:02.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 1:26:02)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 1:26:02)", url:"https://www.youtube.com/watch?v=wk7DQom821s&t=5162"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2461 - Robert F. Kennedy, Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 1:26:02)", date:"2026-02-27", link:"https://www.youtube.com/watch?v=wk7DQom821s&t=5162", excerpt:"“eliminate prior authorization for almost all their procedures.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"No Corporate Immunity from Liability", icon:"⚖️", pos:'oppose', issueKey:'pharma_liability', issueStance:'oppose',
+        text:"Opposes giving companies immunity from liability because it removes the incentive to make products safer. On Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, he said, “which is you know to me it's not good to give any company immunity from liability.”",
+        evidence:"Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, at 1:56:56.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 1:56:56)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 1:56:56)", url:"https://www.youtube.com/watch?v=wk7DQom821s&t=7016"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2461 - Robert F. Kennedy, Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 1:56:56)", date:"2026-02-27", link:"https://www.youtube.com/watch?v=wk7DQom821s&t=7016", excerpt:"“which is you know to me it's not good to give any company immunity from liability.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Transgender Athletes in Women's Sports", icon:"🏅", pos:'oppose', issueKey:'trans_athletes', issueStance:'oppose',
+        text:"Respects bodily autonomy but opposes people born male competing on women's sports teams. On All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, he said, “I do not believe that uh that somebody who was born a biological man should be able to compete later on in life whatever choice they made on a woman's team”",
+        evidence:"All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, at 1:16:49.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 1:16:49)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 1:16:49)", url:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=4609"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast: In conversation with Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 1:16:49)", date:"2023-05-05", link:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=4609", excerpt:"“I do not believe that uh that somebody who was born a biological man should be able to compete later on in life whatever choice they made on a woman's team”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Bell-to-Bell Cell Phone Bans in Schools", icon:"📵", pos:'support', issueKey:'kids_online_safety', issueStance:'support',
+        text:"Supports state bell-to-bell rules barring kids from using cell phones in schools. On Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, he said, “We're going state by state and we're asking them to do bell-to-bell legislation”",
+        evidence:"Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026, at 51:56.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 51:56)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 51:56)", url:"https://www.youtube.com/watch?v=wk7DQom821s&t=3116"},
+        sources:[
+          { type:"interview (YouTube, Joe Rogan Experience #2461 - Robert F. Kennedy, Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Joe Rogan Experience #2461 - Robert F. Kennedy, Jr., Feb. 27, 2026 (at 51:56)", date:"2026-02-27", link:"https://www.youtube.com/watch?v=wk7DQom821s&t=3116", excerpt:"“We're going state by state and we're asking them to do bell-to-bell legislation”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Warrantless Surveillance", icon:"🔒", pos:'support', issueKey:'privacy_rights', issueStance:'support',
+        text:"Criticizes COVID-era track-and-trace surveillance as abandoning Fourth Amendment protections against warrantless searches. On Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, he said, “We got rid of the Fourth Amendment's prohibitions against warrantless searches and seizures with all the track and trace surveillance.”",
+        evidence:"Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, at 2:26:48.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:26:48)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:26:48)", url:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8808"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:26:48)", date:"2024-06-17", link:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8808", excerpt:"“We got rid of the Fourth Amendment's prohibitions against warrantless searches and seizures with all the track and trace surveillance.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Support Farmers and Regenerative Agriculture", icon:"🚜", pos:'support', issueKey:'rural_ag', issueStance:'support',
+        text:"Wants to keep farmers in business while incentivizing transitions to regenerative, no-till and less chemically intensive agriculture. On C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025, he said, “transition we offer and incentivize transitions to regenerative agriculture”",
+        evidence:"C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025, at 2:50:58.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 2:50:58)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 2:50:58)", url:"https://www.youtube.com/watch?v=NeeC7nGm6cI&t=10258"},
+        sources:[
+          { type:"hearing testimony (YouTube, C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services)", label:"YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 2:50:58)", date:"2025-01-29", link:"https://www.youtube.com/watch?v=NeeC7nGm6cI&t=10258", excerpt:"“transition we offer and incentivize transitions to regenerative agriculture”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Radical Transparency at HHS", icon:"🔍", pos:'support', issueKey:'gov_transparency', issueStance:'support',
+        text:"Pledges radical transparency so Congress and the public can access taxpayer-funded health agency information. On C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025, he said, “Senator is radical transparency Democrats and Republicans ought to be able to come in and get information”",
+        evidence:"C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025, at 1:52:33.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 1:52:33)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 1:52:33)", url:"https://www.youtube.com/watch?v=NeeC7nGm6cI&t=6753"},
+        sources:[
+          { type:"hearing testimony (YouTube, C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services)", label:"YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 1:52:33)", date:"2025-01-29", link:"https://www.youtube.com/watch?v=NeeC7nGm6cI&t=6753", excerpt:"“Senator is radical transparency Democrats and Republicans ought to be able to come in and get information”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Hospital Price Transparency", icon:"🏥", pos:'support', issueKey:'health_price_transparency', issueStance:'support',
+        text:"Supports requiring every hospital to publish its prices for every procedure. On This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026, he said, “the other thing that we're doing is we're doing price transparency so that every hospital will have to publish its prices for every procedure.”",
+        evidence:"This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026, at 54:25.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026 (at 54:25)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026 (at 54:25)", url:"https://www.youtube.com/watch?v=yp8z-IaUmD0&t=3265"},
+        sources:[
+          { type:"interview (YouTube, This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | This Past Weekend w/ Theo Von #639: Robert F. Kennedy Jr., Feb. 12, 2026 (at 54:25)", date:"2026-02-12", link:"https://www.youtube.com/watch?v=yp8z-IaUmD0&t=3265", excerpt:"“the other thing that we're doing is we're doing price transparency so that every hospital will have to publish its prices for every procedure.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"End the Revolving Door", icon:"🔄", pos:'support', issueKey:'lobbying_revolving_door', issueStance:'support',
+        text:"Pledges to end the revolving door so regulators cannot go to work for the industry they regulated. On Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In, Apr. 29, 2025, he said, “And we're going to end that so that people cannot go to work for the industry that they're that they've been regulated.”",
+        evidence:"Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In, Apr. 29, 2025, at 53:40.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In, Apr. 29, 2025 (at 53:40)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In, Apr. 29, 2025 (at 53:40)", url:"https://www.youtube.com/watch?v=ZofNzZ8UoPk&t=3220"},
+        sources:[
+          { type:"interview (YouTube, Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil Primetime: Inside RFK Jr.’s Health Agenda 100 Days In, Apr. 29, 2025 (at 53:40)", date:"2025-04-29", link:"https://www.youtube.com/watch?v=ZofNzZ8UoPk&t=3220", excerpt:"“And we're going to end that so that people cannot go to work for the industry that they're that they've been regulated.”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Medicaid: Critical but Needs Reform", icon:"🏥", pos:'mixed', issueKey:'medicaid', issueStance:'mixed',
+        text:"Calls Medicaid a critical program but says it is not working as well as it should and needs to work better. On C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025, he said, “I believe that Medicaid is a critical program but that it's not working as well as it ought to be”",
+        evidence:"C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025, at 2:31:49.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 2:31:49)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 2:31:49)", url:"https://www.youtube.com/watch?v=NeeC7nGm6cI&t=9109"},
+        sources:[
+          { type:"hearing testimony (YouTube, C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services)", label:"YouTube — Sec. Robert F. Kennedy Jr. | C-SPAN: Robert F. Kennedy, Jr. Senate Confirmation Hearing to be Secretary of Health & Human Services, Jan. 29, 2025 (at 2:31:49)", date:"2025-01-29", link:"https://www.youtube.com/watch?v=NeeC7nGm6cI&t=9109", excerpt:"“I believe that Medicaid is a critical program but that it's not working as well as it ought to be”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Mass Lockdowns", icon:"😷", pos:'oppose', issueKey:'pandemic_preparedness', issueStance:'oppose',
+        text:"Opposes mass lockdowns, citing pandemic protocols that said to quarantine the sick and protect the vulnerable while keeping society moving. On All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, he said, “unanimously you do not use lockdowns Mass lockdown you quarantine the sick you protect the vulnerable but you keep Society moving”",
+        evidence:"All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023, at 47:22.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 47:22)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 47:22)", url:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=2842"},
+        sources:[
+          { type:"interview (YouTube, All-In Podcast: In conversation with Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | All-In Podcast: In conversation with Robert F. Kennedy Jr., May 5, 2023 (at 47:22)", date:"2023-05-05", link:"https://www.youtube.com/watch?v=nA0OXZuaG0g&t=2842", excerpt:"“unanimously you do not use lockdowns Mass lockdown you quarantine the sick you protect the vulnerable but you keep Society moving”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Child Care System", icon:"👶", pos:'support', issueKey:'child_care', issueStance:'support',
+        text:"Says the country needs a child care system so financial pressure is never a reason to terminate a pregnancy. On Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, he said, “And I think we need a child care system in this country”",
+        evidence:"Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024, at 2:24:29.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:24:29)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:24:29)", url:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8669"},
+        sources:[
+          { type:"interview (YouTube, Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Shawn Ryan Show: Robert F. Kennedy Jr. - CIA Propaganda & Information Manipulation | SRS #117, June 17, 2024 (at 2:24:29)", date:"2024-06-17", link:"https://www.youtube.com/watch?v=cAuYKHAGLOA&t=8669", excerpt:"“And I think we need a child care system in this country”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Offshore Wind, Favor Onshore Wind", icon:"🌬", pos:'mixed', issueKey:'energy_production', issueStance:'mixed',
+        text:"Opposes offshore wind farms while strongly favoring onshore wind. On Jordan B Peterson EP 484: The Great Partisan Shift | Robert F. Kennedy Jr., Sep. 26, 2024, he said, “foreign they nobody would build a wind farm offshore wind I'm very much in favor of onshore wi”",
+        evidence:"Jordan B Peterson EP 484: The Great Partisan Shift | Robert F. Kennedy Jr., Sep. 26, 2024, at 29:18.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Jordan B Peterson EP 484: The Great Partisan Shift | Robert F. Kennedy Jr., Sep. 26, 2024 (at 29:18)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Jordan B Peterson EP 484: The Great Partisan Shift | Robert F. Kennedy Jr., Sep. 26, 2024 (at 29:18)", url:"https://www.youtube.com/watch?v=bKniGfvOePc&t=1758"},
+        sources:[
+          { type:"interview (YouTube, Jordan B Peterson EP 484: The Great Partisan Shift | Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Jordan B Peterson EP 484: The Great Partisan Shift | Robert F. Kennedy Jr., Sep. 26, 2024 (at 29:18)", date:"2024-09-26", link:"https://www.youtube.com/watch?v=bKniGfvOePc&t=1758", excerpt:"“foreign they nobody would build a wind farm offshore wind I'm very much in favor of onshore wi”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Cut Military Spending", icon:"✂️", pos:'support', issueKey:'cut_spending', issueStance:'support',
+        text:"Proposed cutting the military budget back to Cold War Eisenhower-era levels. On Dr. Phil's One On One Interview With Robert F. Kennedy Jr., June 28, 2024, he said, “I'm going to do that by cutting the military”",
+        evidence:"Dr. Phil's One On One Interview With Robert F. Kennedy Jr., June 28, 2024, at 52:47.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil's One On One Interview With Robert F. Kennedy Jr., June 28, 2024 (at 52:47)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil's One On One Interview With Robert F. Kennedy Jr., June 28, 2024 (at 52:47)", url:"https://www.youtube.com/watch?v=qIf8atKfXNw&t=3167"},
+        sources:[
+          { type:"interview (YouTube, Dr. Phil's One On One Interview With Robert F. Kennedy Jr.)", label:"YouTube — Sec. Robert F. Kennedy Jr. | Dr. Phil's One On One Interview With Robert F. Kennedy Jr., June 28, 2024 (at 52:47)", date:"2024-06-28", link:"https://www.youtube.com/watch?v=qIf8atKfXNw&t=3167", excerpt:"“I'm going to do that by cutting the military”" }
+        ] },
+      // ── Sec. Robert F. Kennedy Jr. YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Crack Down on Illicit Imported Vapes", icon:"🚭", pos:'support', issueKey:'tobacco_nicotine', issueStance:'support',
+        text:"Agreed FDA should have authority to stop illicit imported vapes from port shopping to evade inspection. On AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget, Apr. 22, 2026, he said, “Yeah, you should have that authority.”",
+        evidence:"AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget, Apr. 22, 2026, at 2:02:54.",
+        detail:"Stated position, not a vote — YouTube — Sec. Robert F. Kennedy Jr. | AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget, Apr. 22, 2026 (at 2:02:54)",
+        source:{label:"YouTube — Sec. Robert F. Kennedy Jr. | AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget, Apr. 22, 2026 (at 2:02:54)", url:"https://www.youtube.com/watch?v=mAobncKo0Pw&t=7374"},
+        sources:[
+          { type:"hearing testimony (YouTube, AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget)", label:"YouTube — Sec. Robert F. Kennedy Jr. | AP: LIVE: RFK Jr. faces Senate health committee hearing on HHS budget, Apr. 22, 2026 (at 2:02:54)", date:"2026-04-22", link:"https://www.youtube.com/watch?v=mAobncKo0Pw&t=7374", excerpt:"“Yeah, you should have that authority.”" }
+        ] },
     ],
     dballard: [
       { topic:'Veterans Affairs', icon:'🎖', pos:'support', issueKey:'veterans', issueStance:'support',
