@@ -1,0 +1,325 @@
+{
+ "state": "WI",
+ "stateName": "Wisconsin",
+ "legislature": "Wisconsin Legislature",
+ "session": "2025-2026 Regular Session",
+ "curatedBills": 20,
+ "enactedActs": 7,
+ "vetoedBills": 13,
+ "countingRolls": 40,
+ "lopsidedSkipped": [],
+ "storedChamberMembers": {
+  "senate": 33,
+  "assembly": 99,
+  "totalMemberRows": 2640
+ },
+ "crossoverCandidates": [],
+ "profiledLegislators": {
+  "mary_felzkowski": {
+   "name": "Mary Felzkowski",
+   "chamber": "S",
+   "district": "SD 12",
+   "matchedRollCallName": "FELZKOWSKI",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "devin_lemahieu": {
+   "name": "Devin LeMahieu",
+   "chamber": "S",
+   "district": "SD 9",
+   "matchedRollCallName": "LEMAHIEU",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "dianne_hesselbein": {
+   "name": "Dianne Hesselbein",
+   "chamber": "S",
+   "district": "SD 27",
+   "matchedRollCallName": "HESSELBEIN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "marklein_wi": {
+   "name": "Howard Marklein",
+   "chamber": "S",
+   "district": "SD 17",
+   "matchedRollCallName": "MARKLEIN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "smith_wi": {
+   "name": "Jeff Smith",
+   "chamber": "S",
+   "district": "SD 31",
+   "matchedRollCallName": "SMITH",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "greta_neubauer": {
+   "name": "Greta Neubauer",
+   "chamber": "H",
+   "district": "State Assembly Minority Leader",
+   "matchedRollCallName": "NEUBAUER",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "robin_vos": {
+   "name": "Robin Vos",
+   "chamber": "H",
+   "district": "State Assembly Speaker",
+   "matchedRollCallName": "SPEAKER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "sheehan_wi": {
+   "name": "Joe Sheehan",
+   "chamber": "H",
+   "district": "HD 26",
+   "matchedRollCallName": "SHEEHAN",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "zimmerman_wi": {
+   "name": "Shannon Zimmerman",
+   "chamber": "H",
+   "district": "HD 30",
+   "matchedRollCallName": "ZIMMERMAN",
+   "countingVotes": 13,
+   "absentVotes": 7
+  },
+  "jacobson_wi": {
+   "name": "Jenna Jacobson",
+   "chamber": "H",
+   "district": "HD 50",
+   "matchedRollCallName": "JACOBSON, J",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "novak_wi": {
+   "name": "Todd Novak",
+   "chamber": "H",
+   "district": "HD 51",
+   "matchedRollCallName": "NOVAK",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "donovan_wi": {
+   "name": "Bob Donovan",
+   "chamber": "H",
+   "district": "HD 61",
+   "matchedRollCallName": "DONOVAN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "snyder_wi": {
+   "name": "Patrick Snyder",
+   "chamber": "H",
+   "district": "HD 85",
+   "matchedRollCallName": "SNYDER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "franklin_wi": {
+   "name": "Benjamin Franklin",
+   "chamber": "H",
+   "district": "HD 88",
+   "matchedRollCallName": "FRANKLIN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "spaude_wi": {
+   "name": "Ryan Spaude",
+   "chamber": "H",
+   "district": "HD 89",
+   "matchedRollCallName": "SPAUDE",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "emerson_wi": {
+   "name": "Jodi Emerson",
+   "chamber": "H",
+   "district": "HD 91",
+   "matchedRollCallName": "EMERSON",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "moses_wi": {
+   "name": "Clint Moses",
+   "chamber": "H",
+   "district": "HD 92",
+   "matchedRollCallName": "MOSES",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "doyle_wi": {
+   "name": "Steve Doyle",
+   "chamber": "H",
+   "district": "HD 94",
+   "matchedRollCallName": "DOYLE",
+   "countingVotes": 16,
+   "absentVotes": 4
+  }
+ },
+ "billVerification": [
+  {
+   "bill": "AB 2",
+   "year": 2025,
+   "actNumber": 42,
+   "vetoed": false,
+   "outcome": "Enacted (Approved by the Governor October 31, 2025; 2025 Wisconsin Act 42)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab2"
+  },
+  {
+   "bill": "SB 279",
+   "year": 2025,
+   "actNumber": 58,
+   "vetoed": false,
+   "outcome": "Enacted (Approved by the Governor December 9, 2025; 2025 Wisconsin Act 58)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb279"
+  },
+  {
+   "bill": "AB 89",
+   "year": 2026,
+   "actNumber": 106,
+   "vetoed": false,
+   "outcome": "Enacted (Approved by the Governor March 20, 2026; 2025 Wisconsin Act 106)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab89"
+  },
+  {
+   "bill": "AB 598",
+   "year": 2026,
+   "actNumber": 115,
+   "vetoed": false,
+   "outcome": "Enacted (Approved by the Governor March 20, 2026; 2025 Wisconsin Act 115)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab598"
+  },
+  {
+   "bill": "AB 180",
+   "year": 2026,
+   "actNumber": 116,
+   "vetoed": false,
+   "outcome": "Enacted (Approved by the Governor March 23, 2026; 2025 Wisconsin Act 116)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180"
+  },
+  {
+   "bill": "AB 453",
+   "year": 2026,
+   "actNumber": 173,
+   "vetoed": false,
+   "outcome": "Enacted (Approved by the Governor April 2, 2026; 2025 Wisconsin Act 173)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab453"
+  },
+  {
+   "bill": "SB 533",
+   "year": 2026,
+   "actNumber": 244,
+   "vetoed": false,
+   "outcome": "Enacted (Approved by the Governor April 9, 2026; 2025 Wisconsin Act 244)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb533"
+  },
+  {
+   "bill": "AB 5",
+   "year": 2025,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor October 31, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab5"
+  },
+  {
+   "bill": "AB 39",
+   "year": 2025,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor October 31, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab39"
+  },
+  {
+   "bill": "AB 168",
+   "year": 2025,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor October 31, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab168"
+  },
+  {
+   "bill": "AB 308",
+   "year": 2025,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor December 5, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab308"
+  },
+  {
+   "bill": "SB 291",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor March 13, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb291"
+  },
+  {
+   "bill": "SB 7",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor March 20, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb7"
+  },
+  {
+   "bill": "SB 277",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor March 20, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb277"
+  },
+  {
+   "bill": "SB 498",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor March 20, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb498"
+  },
+  {
+   "bill": "AB 602",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor March 30, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab602"
+  },
+  {
+   "bill": "AB 100",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor March 31, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab100"
+  },
+  {
+   "bill": "AB 104",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor March 31, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab104"
+  },
+  {
+   "bill": "AB 461",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor April 3, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab461"
+  },
+  {
+   "bill": "SB 36",
+   "year": 2026,
+   "actNumber": null,
+   "vetoed": true,
+   "outcome": "Vetoed by the Governor April 3, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb36"
+  }
+ ]
+}
