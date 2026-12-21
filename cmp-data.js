@@ -63456,9 +63456,19 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // IL-7 · DEMOCRATIC
+ // Sitting Illinois HD 8 Representative (ilga.gov: "La Shawn K. Ford (D)",
+ // "Representative", "January 2007 - Present", 8th District,
+ // https://www.ilga.gov/House/Members/Details/3272). He won Illinois's 7th
+ // congressional district on Nov 3, 2026 and takes that seat in Jan 2027; the
+ // display office stays his IL-7 candidacy row ("U.S. House Candidate (IL-7)"),
+ // so his IL-7 candidate listings and board are unchanged. heldOffice /
+ // heldDistrict name
+ // the Illinois House seat he holds today (as for eric_barlow), so the HD 8
+ // seat walk and his Illinois State record find him.
  "la_ford": {
   "name": "La Shawn K. Ford", "office": "U.S. House Candidate (IL-7)",
   "state": "Illinois", "district": "7",
+  "heldOffice": "Illinois State Representative", "heldDistrict": "HD 8",
   "party": "D", "partyFiled": "DEMOCRATIC", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []

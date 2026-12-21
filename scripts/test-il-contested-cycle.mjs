@@ -15,10 +15,11 @@
 //   1. AN ILLINOIS LOCATION IN A CONTESTED SEAT names the right sitting
 //      members on Who Represents Me, with at least one formal act and its
 //      effect line under the row, and the door to /ballot/il.
-//   2. A VACANT OR UNCONTESTED SEAT: House 8 reads "District 8 — no member on
-//      file yet"; Senate 2 (held, on the ballot, not one of the races) shows
-//      its sitting member with no act block and no board; Senate 4 is
-//      elected in 2028.
+//   2. AN UNCONTESTED SEAT: House 8 names its sitting member, La Shawn K. Ford
+//      (la_ford, on file as his IL-7 candidacy row, with heldOffice /
+//      heldDistrict naming HD 8); Senate 2 (held, on the ballot, not one of
+//      the races) shows its sitting member with no act block and no board;
+//      Senate 4 is elected in 2028.
 //   3. THE DATA: every act names a measure on file, a roll call on ilga.gov
 //      and a person in one of the races; every incumbent is the member the
 //      resolver seats; every race lists exactly the names the State Board of
@@ -133,21 +134,27 @@ section("2 · a vacant or uncontested seat");
 {
   const loc = at("Chicago", "Cook County", "7", "2", "8");
   const W = bootIL(loc);
-  eq(levelOf(W, "statehouse").pid, null, "HD 8: no member is named");
+  // HD 8: La Shawn K. Ford is the sitting Representative (ilga.gov, January
+  // 2007 - Present). His row keeps its IL-7 candidacy display office and names
+  // the seat he holds today in heldOffice / heldDistrict.
+  eq(levelOf(W, "statehouse").pid, "la_ford", "HD 8: the sitting representative");
   eq(levelOf(W, "statesenate").pid, "aquino_il", "SD 2: the sitting member");
   const out = band(W);
-  has(out, "District 8 — no member on file yet", "HD 8: the row says nobody is on file");
+  has(out, "La Shawn K. Ford", "HD 8: the sitting representative is on the card");
+  lacks(out, "District 8 — no member on file yet", "HD 8: the row still says nobody is on file");
   has(out, "Omar Aquino", "SD 2: the sitting member is on the card");
-  eq(actBlocks(out).length, 0, "an empty or uncontested seat carries no act block");
-  eq(out, band(boot(loc, { "who-represents-me.js": HEAD("who-represents-me.js") })), "SD 2 / HD 8: the card is HEAD's");
+  eq(actBlocks(out).length, 0, "an uncontested seat carries no act block");
+  lacks(band(boot(loc, { "who-represents-me.js": HEAD("who-represents-me.js") })), "District 8 — no member on file yet",
+    "SD 2 / HD 8: HEAD's card renderer still reads HD 8 as empty");
   const V = voice();
   for (const s of ["il-statesenate-2", "il-statesenate-4", "il-statehouse-8", "il-statesenate-33", "il-statehouse-47", "il-statehouse-51", "il-statehouse-118", "il-statehouse-48"]) {
     eq(V.boardPath(s), "", `${s}: no board`);
   }
   ok(!N.race("statesenate", 2), "SD 2 is not one of the races on file");
   const page = W.PDXIlBallot.pageHtml({ located: true, state: "Illinois", levels: [
-    { key: "statesenate", district: "2", pid: "aquino_il" }, { key: "statehouse", district: "8", pid: null }] });
-  has(page, "District 8 — no member on file yet", "ballot view: an empty seat says nobody is on file");
+    { key: "statesenate", district: "2", pid: "aquino_il" }, { key: "statehouse", district: "8", pid: "la_ford" }] });
+  has(page, "La Shawn K. Ford", "ballot view: an uncontested seat shows its sitting member");
+  lacks(page, "District 8 — no member on file yet", "ballot view: HD 8 still says nobody is on file");
   has(page, "Omar Aquino", "ballot view: an uncontested seat shows its sitting member");
   has(page, "Not one of the contested races on file for this ballot.", "ballot view: a seat with no race says so");
   lacks(page, "pdxpa-board", "ballot view: no board door for a seat with no race");
@@ -333,7 +340,38 @@ section("5 · District Voice: a board for each contested seat and no other");
 section("6 · every other state is unchanged");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  for (const f of ["cmp-data.js", "voter-hub-location.js", "seated-member.js", ...EARLIER, "ballot-pa.html", "ballot-ga.html",
+  // The HD 8 follow-up (Dec 2026) gave la_ford heldOffice / heldDistrict and
+  // taught the seat walk to judge a candidate row that names its held seat on
+  // that seat. Set exactly those edits aside on both sides, so everything
+  // else in the two files is still held byte-identical to HEAD.
+  const FORD_CMP_LINES = [
+    " // Sitting Illinois HD 8 Representative (ilga.gov: \"La Shawn K. Ford (D)\",",
+    " // \"Representative\", \"January 2007 - Present\", 8th District,",
+    " // https://www.ilga.gov/House/Members/Details/3272). He won Illinois's 7th",
+    " // congressional district on Nov 3, 2026 and takes that seat in Jan 2027; the",
+    " // display office stays his IL-7 candidacy row (\"U.S. House Candidate (IL-7)\"),",
+    " // so his IL-7 candidate listings and board are unchanged. heldOffice /",
+    " // heldDistrict name",
+    " // the Illinois House seat he holds today (as for eric_barlow), so the HD 8",
+    " // seat walk and his Illinois State record find him.",
+  ].join("\n") + "\n";
+  const FORD_HELD = '  "heldOffice": "Illinois State Representative", "heldDistrict": "HD 8",\n';
+  const FORD_VHL_FROM = "      if (!_pdxArchiveInOffice(rec)) continue;\n      if (_pdxSlugShared(pid)) continue;\n      var tbl = idx[ch];\n      var npos = _pdxLegPositionsOf(st, ch);";
+  const FORD_VHL_TO = "      // A candidate row that names the seat held today (heldOffice) is judged\n      // on that seat, as the generated roster-seats rows already are.\n      if (!_pdxArchiveInOffice(rec.heldOffice ? { office: rec.heldOffice } : rec)) continue;\n      if (_pdxSlugShared(pid)) continue;\n      var tbl = idx[ch];\n      var npos = _pdxLegPositionsOf(st, ch);";
+  const count = (h, n) => String(h).split(n).length - 1;
+  {
+    const cmp = R("cmp-data.js"), vhl = R("voter-hub-location.js");
+    eq(count(cmp, FORD_CMP_LINES), 1, "cmp-data.js: the HD 8 follow-up comment above la_ford is not exactly as declared");
+    eq(count(cmp, FORD_HELD), 1, "cmp-data.js: la_ford's heldOffice / heldDistrict line is not exactly as declared");
+    eq(count(vhl, FORD_VHL_TO), 1, "voter-hub-location.js: the held-seat check is not exactly as declared");
+    const cmpWas = String(HEAD("cmp-data.js"));
+    ok(cmpWas.indexOf(FORD_HELD) < 0 || cmpWas.indexOf(FORD_CMP_LINES) >= 0, "cmp-data.js: HEAD carries the held line without its comment");
+    const liftCmp = (h) => String(h).split(FORD_CMP_LINES).join("").split(FORD_HELD).join("");
+    ok(liftCmp(cmp) === liftCmp(cmpWas), "cmp-data.js: moved beyond la_ford's HD 8 held-seat lines");
+    const liftVhl = (h) => String(h).split(FORD_VHL_TO).join(FORD_VHL_FROM);
+    ok(liftVhl(vhl) === liftVhl(HEAD("voter-hub-location.js")), "voter-hub-location.js: moved beyond the held-seat check");
+  }
+  for (const f of ["seated-member.js", ...EARLIER, "ballot-pa.html", "ballot-ga.html",
     "ballot-nc.html", "ballot-mi.html", "ballot-oh.html", "ballot-wi.html", "ballot-fl.html", "ballot-az.html",
     "ballot-ny.html", "ballot-tx.html"]) {
     ok(settled(f), `${f}: byte-identical to HEAD`);

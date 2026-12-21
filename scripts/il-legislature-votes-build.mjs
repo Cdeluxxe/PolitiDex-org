@@ -150,7 +150,11 @@ const HOUSE_NAMES = {
   "Davidsmeyer": "davidsmeyer_il", "Davis,Jed": "jed_davis_il", "Davis,Lisa": "lisa_davis_il", "Davis,Will": "will_davis_il",
   "DeLaRosa": "delarosa_il", "DeLuca": "deluca_il", "Deering": "deering_il", "Delgado": "delgado_il",
   "Deuter": "deuter_il", "Didech": "didech_il", "Du Buclet": "buclet_il", "Elik": "elik_il",
-  "Evans": "evans_il", "Faver Dias": "dias_il", "Friess": "friess_il", "Fritts": "fritts_il",
+  "Evans": "evans_il", "Faver Dias": "dias_il",
+  // La Shawn K. Ford (HD 8) is on file as his 2026 U.S. House (IL-7) candidacy
+  // row; heldOffice / heldDistrict name the Illinois House seat he holds today.
+  "Ford": "la_ford",
+  "Friess": "friess_il", "Fritts": "fritts_il",
   "Gabel": "gabel_il", "Gill": "gill_il", "Gong-Gershowitz": "gong_gershowitz_il", "González": "gonzalez_il",
   "González,Edgar": "gonzalez_il", "Gordon-Booth": "gordon_booth_il", "Grant": "grant_il", "Grasse": "grasse_il",
   "Guerrero-Cuellar": "guerrero_cuellar_il", "Guzzardi": "guzzardi_il", "Haas": "haas_il", "Halbrook": "halbrook_il",
@@ -182,7 +186,6 @@ const HOUSE_NAMES = {
 const NON_ROSTER = {
   S: { "Fowler": { name: "Dale Fowler (SD 59)", kind: "former-member voter (left the Senate; Paul Jacobs appointed to SD 59 on June 17, 2026)" } },
   H: {
-    "Ford": { name: "La Shawn K. Ford (HD 8)", kind: "sitting member profiled only as U.S. House Candidate (IL-7)" },
     "Benton": { name: "Harry Benton (HD 97)", kind: "former-member voter (Jessica Dixon Heitman took office July 20, 2026)" },
     "Costa Howard": { name: "Terra Costa Howard (HD 42)", kind: "former-member voter (succeeded by Margaret A. DeLaRosa)" },
     "Moylan": { name: "Martin Moylan (HD 55)", kind: "former-member voter (succeeded by Justin Cochran)" },
@@ -230,8 +233,11 @@ function loadActiveIlRoster() {
   const senate = [], house = [];
   for (const [id, v] of Object.entries(cmp)) {
     if (!v || v.state !== "Illinois" || v.former || v.status === "former") continue;
-    const off = String(v.office || "");
-    const district = Number(String(v.district || "").replace(/\D+/g, ""));
+    // A member on file under another office (a 2026 candidacy) names the seat
+    // held today in heldOffice / heldDistrict.
+    const held = Boolean(v.heldOffice);
+    const off = String(held ? v.heldOffice : v.office || "");
+    const district = Number(String((held && v.heldDistrict) || v.district || "").replace(/\D+/g, ""));
     const leader = LEADER_PROFILES.get(id);
     if (leader) {
       if (district !== leader.district) throw new Error("Leader district mismatch " + id);
@@ -377,7 +383,7 @@ function main() {
       houseVoteRows: matchedRows.S.get("jacobs_il") || 0,
     },
     nonRosterVoters: {
-      note: "Voters on the selected official 104th General Assembly floor roll calls who are not active profiled Illinois legislators in cmp-data.js: one sitting member profiled only as a U.S. House candidate (HD 8 La Shawn K. Ford) and four former-member voters (Senate SD 59 Dale Fowler; House HD 97 Harry Benton, HD 42 Terra Costa Howard, HD 55 Martin Moylan). Their votes are not assigned to anyone.",
+      note: "Voters on the selected official 104th General Assembly floor roll calls who are not active profiled Illinois legislators in cmp-data.js: four former-member voters (Senate SD 59 Dale Fowler; House HD 97 Harry Benton, HD 42 Terra Costa Howard, HD 55 Martin Moylan). Their votes are not assigned to anyone.",
       senate: listNon(nonRoster.S),
       house: listNon(nonRoster.H),
     },
