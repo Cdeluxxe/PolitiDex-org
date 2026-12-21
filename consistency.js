@@ -3510,6 +3510,69 @@
         '.pdxdos-rec-why{margin-top:0.1rem;}' +
         '.pdxdos-step{flex-wrap:wrap;}' +
         '.pdxdos-stepb{flex:1 1 9rem;min-height:2.6rem;}' +
+      '}' +
+      // ── ISSUE SHARE-CARD REDESIGN ───────────────────────────────────────
+      // Navy-and-gold card, tinted by the issue's canonical branch colour
+      // (--pdx-ic / --pdx-ic-wash, lifted onto the sheet by _gapSheetSkinHtml).
+      // The visual order is set with CSS only (flex order + a two-column grid),
+      // so the DOM order the drawer tests read is unchanged:
+      //   1 hero (wordmark · photo, name, office/state · branch pill + issue ·
+      //     Word vs Action verdict · voting-record cue)
+      //   2 stated stance beside Quick proof
+      //   3 latest measures / voting record
+      //   4 gold "Share this issue" call to action.
+      '#pdxc-gap-back .pdxgap-sheet{background:radial-gradient(120% 60% at 50% 0%,var(--pdx-ic-wash,rgba(212,175,55,0.10)),transparent 60%),linear-gradient(180deg,#0d1730 0%,#0a1124 45%,#070b18 100%);' +
+        'border:1px solid var(--pdx-ic,rgba(212,175,55,0.45));border-top:3px solid var(--pdx-ic,rgba(212,175,55,0.75));' +
+        'box-shadow:0 -12px 40px rgba(0,0,0,0.55),0 0 0 1px rgba(212,175,55,0.28),0 0 28px var(--pdx-ic-soft,rgba(212,175,55,0.12));}' +
+      '.pdxgap-sheet .pdxgap-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start;column-gap:0.6rem;}' +
+      '.pdxgap-sheet .pdxgap-body>*{grid-column:1 / -1;order:30;min-width:0;}' +
+      // Unwrap the header so its parts can take their place in the card's flow.
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-h2,.pdxgap-sheet .pdxgap-h2>.pdxgap-hrow,.pdxgap-sheet .pdxgap-hrow>.pdxgap-hmeta{display:contents;}' +
+      // 1 · hero
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-brand{order:1;grid-column:1 / -1;margin:0.1rem 4.6rem 0.55rem 0;padding-bottom:0.45rem;border-bottom:1px solid rgba(212,175,55,0.35);}' +
+      '.pdxgap-sheet .pdxgap-brand img{width:4.1rem;max-width:4.1rem;filter:drop-shadow(0 0 6px rgba(212,175,55,0.25));}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-id{order:2;grid-column:1 / -1;margin:0 0 0.6rem;padding:0.55rem 0.65rem;border-radius:0.8rem;' +
+        'border:1px solid rgba(212,175,55,0.28);background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(13,23,48,0.35) 55%,var(--pdx-ic-soft,transparent));}' +
+      '.pdxgap-sheet .pdxgap-face{border:2px solid #d4af37;border-radius:0.8rem;box-shadow:0 0 0 2px rgba(10,15,30,0.9),0 0 0 3px rgba(212,175,55,0.45),0 0 14px rgba(212,175,55,0.25);}' +
+      '.pdxgap-sheet .pdxgap-who{font-size:1.12rem;color:#f6efd9;}' +
+      '.pdxgap-sheet .pdxgap-who-sub{color:#d9c58a;font-size:0.72rem;}' +
+      '.pdxgap-sheet .pdxgap-id .pdxgap-eyebrow{color:#c9b26a;}' +
+      '.pdxgap-sheet .pdxgap-branch{order:3;grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;gap:0.35rem;margin:0 0 0.35rem;' +
+        'padding:0.12rem 0.6rem 0.12rem 0.45rem;border-radius:999px;font-size:0.66rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;' +
+        'color:var(--pdx-ic-ink,#cbd5e1);border:1px solid var(--pdx-ic,#94A3B8);background:var(--pdx-ic-soft,rgba(148,163,184,0.14));}' +
+      '.pdxgap-branch-dot{width:0.5rem;height:0.5rem;border-radius:50%;background:var(--pdx-ic,#94A3B8);box-shadow:0 0 6px var(--pdx-ic,#94A3B8);}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-title,.pdxgap-sheet .pdxgap-hrow>.pdxgap-titlerow{order:4;grid-column:1 / -1;margin:0 0 0.45rem;}' +
+      '.pdxgap-sheet .pdxgap-title{color:#f8f4e6;}' +
+      '.pdxgap-sheet .pdxgap-title.pdxc-ic{border-left-color:var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,transparent),transparent 70%);}' +
+      '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:5;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:6;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-htally{order:7;justify-self:start;margin:0.1rem 0 0.35rem;color:#e6cf86;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-note{order:8;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-hshare{order:1;position:absolute;top:0.45rem;right:2.65rem;grid-column:auto;}' +
+      '.pdxgap-sheet .pdxgap-hshare .pdxsa-share-btn.pdxgap-shareico{border-color:rgba(212,175,55,0.5);color:#e6cf86;}' +
+      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="sentence"]{order:9;}' +
+      // 2 · stated stance beside Quick proof
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance{order:10;grid-column:1;align-self:start;margin:0.35rem 0 0;padding:0.55rem 0.6rem 0.3rem;' +
+        'border:1px solid rgba(212,175,55,0.3);border-bottom:0;border-radius:0.6rem 0.6rem 0 0;background:rgba(212,175,55,0.06);}' +
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov{order:11;grid-column:1;align-self:start;margin:0;padding:0.1rem 0.6rem 0.55rem;' +
+        'border:1px solid rgba(212,175,55,0.3);border-top:0;border-radius:0 0 0.6rem 0.6rem;background:rgba(212,175,55,0.06);}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-sig{order:12;grid-column:1;margin-top:0.45rem;}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:10;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
+      '.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp))>.pdxgap-sig{grid-column:1 / -1;}' +
+      '.pdxgap-sheet .pdxgap-qp-h{color:#e6cf86;}' +
+      // 3 · formal record, latest measures and the vote table
+      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="record"]{order:20;margin-top:0.8rem;color:#e6cf86;border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:0.25rem;}' +
+      // 4 · gold share call to action
+      '.pdxgap-sheet .pdxgap-sharefoot{order:40;margin:0.9rem 0 0.2rem;}' +
+      '.pdxgap-sheet .pdxsa-share-btn.pdxgap-sharecta{display:inline-flex;align-items:center;justify-content:center;gap:0.45rem;width:100%;min-height:2.9rem;padding:0.6rem 1.1rem;' +
+        'border-radius:0.75rem;border:1px solid #f1d98a;background:linear-gradient(180deg,#f3dc8e 0%,#d4af37 55%,#b8912a 100%);color:#0a0f1e;' +
+        'font-family:"Barlow Condensed",sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;' +
+        'box-shadow:0 6px 18px rgba(212,175,55,0.28),inset 0 1px 0 rgba(255,255,255,0.45);cursor:pointer;}' +
+      '.pdxgap-sheet .pdxsa-share-btn.pdxgap-sharecta:hover,.pdxgap-sheet .pdxsa-share-btn.pdxgap-sharecta:focus-visible{color:#0a0f1e;filter:brightness(1.06);outline:2px solid #f6efd9;outline-offset:2px;}' +
+      '.pdxgap-sheet .pdxgap-sharecta .pdxsa-ico{font-size:1.05rem;}' +
+      '@media (max-width:339px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
+        '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body>.pdxgap-sig,.pdxgap-sheet .pdxgap-body>.pdxgap-qp{grid-column:1 / -1;grid-row:auto;}' +
+        '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:13;}}' +
       '}';
     var st = document.createElement('style');
     st.id = 'pdx-consistency-css';
@@ -5215,7 +5278,7 @@
       if (!SA || typeof SA.buttonHtml !== 'function' || !pid) return '';
       if (mode === 'text') {
         return '<div class="pdxgap-sharefoot" data-pdxgap-share="text">' +
-          SA.buttonHtml({ pid: pid, issueKey: issueKey || '', cls: 'pdxgap-sharetxt',
+          SA.buttonHtml({ pid: pid, issueKey: issueKey || '', cls: 'pdxgap-sharetxt pdxgap-sharecta',
                           text: 'Share this issue' }) +
           '</div>';
       }
@@ -22958,6 +23021,41 @@
     }
     return html + '</button>';
   }
+  // ── ISSUE SHARE CARD: THE CANONICAL BRANCH PILL ─────────────────────────────
+  // The core-issue ("branch") this key belongs to, named and coloured by
+  // PDXIssueColors — the one module that owns issue colour — so the pill on the
+  // share card is the same branch, in the same colour, as everywhere else on the
+  // site. Display only. An unmapped key gets the neutral "Other issue" pill
+  // rather than a borrowed branch.
+  function _gapBranchPillHtml(issueKey) {
+    var IC = window.PDXIssueColors;
+    if (!IC || typeof IC.getIssueColor !== 'function' || !issueKey) return '';
+    var t = null;
+    try { t = IC.getIssueColor(issueKey); } catch (e) { t = null; }
+    if (!t || !t.label) return '';
+    var style = '';
+    try { style = IC.styleFor(issueKey) || ''; } catch (e2) { style = ''; }
+    return '<span class="pdxgap-branch' + (t.mapped ? ' pdxc-ic' : ' pdxgap-branch-other') + '"' +
+      ' data-pdxgap-branch="' + escAttr(t.key || 'other') + '"' +
+      (style ? ' style="' + style + '"' : '') + '>' +
+      '<span class="pdxgap-branch-dot" aria-hidden="true"></span>' + esc(t.label) + '</span>';
+  }
+  // The sheet itself (.pdxgap-sheet) sits OUTSIDE the HTML _gapViewHtml returns,
+  // and custom properties only inherit downwards. So the card's branch colour
+  // rides in on a scoped <style> appended after the foot share: it paints the
+  // sheet and the header with the issue's --pdx-ic / --pdx-ic-wash. It is last in
+  // the string, adds no visible box, and carries the same values styleFor gives
+  // the title, so the two can never disagree.
+  function _gapSheetSkinHtml(issueKey) {
+    var IC = window.PDXIssueColors;
+    if (!IC || typeof IC.styleFor !== 'function' || !issueKey) return '';
+    var style = '';
+    try { style = IC.styleFor(issueKey) || ''; } catch (e) { style = ''; }
+    style = String(style).replace(/[^\w\s:#;,().%\-]/g, '');
+    if (!style) return '';
+    return '<style data-pdxgap-isc-skin="1">#pdxc-gap-back .pdxgap-sheet{' + style + '}</style>';
+  }
+
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
     var say = saydoIssue(pid, issueKey);
@@ -23123,6 +23221,7 @@
       '<div class="pdxgap-h pdxgap-h2">' +
         _gapBrandHtml() +
         '<div class="pdxgap-hrow" data-pdxgap-sec="header">' +
+          _gapBranchPillHtml(issueKey) +
           _issueTitleHtml(issueKey, lbl, _titleAttr, pid) +
           '<div class="pdxgap-meta pdxgap-hmeta"' + (_noSide ? ' data-pdxgap-noside="1"' : '') + '>' + _metaHtml + '</div>' +
         '</div>' +
@@ -23398,8 +23497,10 @@
       '<div class="pdxgap-foot">🏛️ formal record and 🧾 public record are kept separate — this shows both side by side, it never blends them into one score. ' +
         LT('contradiction', 'What counts as a contradiction') + ' · ' +
         LHOWTO('say-vs-do', 'How to read this') + '</div>' +
-      // SHARE, quietly, at the foot of the drawer.
-      _saShareHtml(pid, issueKey, 'text');
+      // SHARE, as the gold call to action at the foot of the card.
+      _saShareHtml(pid, issueKey, 'text') +
+      // The issue's canonical branch colour, lifted onto the sheet.
+      _gapSheetSkinHtml(issueKey);
   }
 
   // ── HOW MANY MAPPINGS ON THIS ISSUE NOBODY HAS EXPLAINED ────────────────────
