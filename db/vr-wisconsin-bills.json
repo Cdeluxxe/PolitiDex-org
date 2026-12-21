@@ -1,0 +1,380 @@
+{
+ "state": "WI",
+ "stateName": "Wisconsin",
+ "legislature": "Wisconsin Legislature",
+ "session": "2025-2026 Regular Session",
+ "source": "Wisconsin State Legislature official proposal history pages (docs.legis.wisconsin.gov/2025/proposals/reg), official 2025 Wisconsin Acts (docs.legis.wisconsin.gov/2025/related/acts), and official Senate and Assembly floor roll-call vote records (docs.legis.wisconsin.gov/document/votes/2025) for the 2025-2026 legislative session",
+ "bills": [
+  {
+   "bill": "AB 2",
+   "billNumber": 2,
+   "year": 2025,
+   "session": "2025-2026",
+   "title": "Ban on student wireless communication devices during school instructional time",
+   "officialTitle": "Relating to: requiring school boards to adopt policies to prohibit the use of wireless communication devices during instructional time.",
+   "outcome": "Enacted (Approved by the Governor October 31, 2025; 2025 Wisconsin Act 42)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab2",
+   "issues": [
+    {
+     "issueKey": "public_schools",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires Wisconsin public school boards to adopt policies prohibiting students from using cell phones and other wireless communication devices during instructional time, with exceptions for emergencies and documented medical or IEP needs."
+    },
+    {
+     "issueKey": "kids_online_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Limits student smartphone and wireless device use during school instructional hours to reduce classroom distraction and online exposure."
+    }
+   ]
+  },
+  {
+   "bill": "SB 279",
+   "billNumber": 279,
+   "year": 2025,
+   "session": "2025-2026",
+   "title": "Grants to law enforcement agencies for data-sharing platforms",
+   "officialTitle": "Relating to: grants to law enforcement agencies for data-sharing platforms.",
+   "outcome": "Enacted (Approved by the Governor December 9, 2025; 2025 Wisconsin Act 58)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb279",
+   "issues": [
+    {
+     "issueKey": "back_police",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes state grants for Wisconsin law enforcement agencies to adopt and operate cross-agency investigative data-sharing platforms."
+    }
+   ]
+  },
+  {
+   "bill": "AB 89",
+   "billNumber": 89,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Enhanced criminal penalties for retail and organized theft crimes",
+   "officialTitle": "Relating to: theft crimes and providing a penalty. (FE)",
+   "outcome": "Enacted (Approved by the Governor March 20, 2026; 2025 Wisconsin Act 106)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab89",
+   "issues": [
+    {
+     "issueKey": "tough_on_crime",
+     "supportMeaning": "yea_supports",
+     "rationale": "Strengthens criminal penalties and felony aggregation thresholds for retail and organized theft offenses."
+    }
+   ]
+  },
+  {
+   "bill": "AB 598",
+   "billNumber": 598,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Patient-representative consent for admissions to health care facilities",
+   "officialTitle": "Relating to: consent to admissions to certain health care facilities by patient representatives without requiring a petition for guardianship or protective placement. (FE)",
+   "outcome": "Enacted (Approved by the Governor March 20, 2026; 2025 Wisconsin Act 115)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab598",
+   "issues": [
+    {
+     "issueKey": "long_term_care",
+     "supportMeaning": "yea_supports",
+     "rationale": "Allows designated family members or patient representatives to consent to an incapacitated patient's admission to a nursing home or rehabilitation facility without a court guardianship petition."
+    }
+   ]
+  },
+  {
+   "bill": "AB 180",
+   "billNumber": 180,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "FoodShare (SNAP) waiver prohibiting purchases of candy and soft drinks",
+   "officialTitle": "Relating to: requiring the Department of Health Services to seek any necessary waiver to prohibit the purchase of candy or soft drinks with FoodShare benefits. (FE)",
+   "outcome": "Enacted (Approved by the Governor March 23, 2026; 2025 Wisconsin Act 116)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180",
+   "issues": [
+    {
+     "issueKey": "snap_benefits",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Directs Wisconsin DHS to seek a federal waiver restricting FoodShare (SNAP) benefit purchases by barring candy and soft drinks."
+    }
+   ]
+  },
+  {
+   "bill": "AB 453",
+   "billNumber": 453,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Mandatory local approval of consistent residential rezoning and housing TID updates",
+   "officialTitle": "Relating to: required approvals of rezoning requests related to residential development, contents of and consistency of local ordinances with local comprehensive plans, certain tax incremental district project costs related to residential development, and tax incremental district lifespan extension. (FE)",
+   "outcome": "Enacted (Approved by the Governor April 2, 2026; 2025 Wisconsin Act 173)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab453",
+   "issues": [
+    {
+     "issueKey": "housing_build",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires municipalities to approve residential rezoning requests consistent with their comprehensive plans and expands tax incremental financing tools for residential housing development."
+    }
+   ]
+  },
+  {
+   "bill": "SB 533",
+   "billNumber": 533,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Criminal penalty for intentionally disarming a correctional officer",
+   "officialTitle": "Relating to: intentionally disarming a correctional officer and providing a penalty.",
+   "outcome": "Enacted (Approved by the Governor April 9, 2026; 2025 Wisconsin Act 244)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb533",
+   "issues": [
+    {
+     "issueKey": "tough_on_crime",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a felony criminal penalty for intentionally disarming a correctional officer."
+    },
+    {
+     "issueKey": "back_police",
+     "supportMeaning": "yea_supports",
+     "rationale": "Extends disarming-an-officer criminal protections to state and local correctional officers."
+    }
+   ]
+  },
+  {
+   "bill": "AB 5",
+   "billNumber": 5,
+   "year": 2025,
+   "session": "2025-2026",
+   "title": "Public inspection of school board textbooks, curricula, and instructional materials",
+   "officialTitle": "Relating to: requiring school boards to make textbooks, curricula, and instructional materials available for inspection by school district residents.",
+   "outcome": "Vetoed by the Governor October 31, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab5",
+   "issues": [
+    {
+     "issueKey": "edu_parental",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires public school boards to make textbooks, curricula, and instructional materials available for inspection by parents and district residents."
+    }
+   ]
+  },
+  {
+   "bill": "AB 39",
+   "billNumber": 39,
+   "year": 2025,
+   "session": "2025-2026",
+   "title": "In-person return-to-office mandate for state employees",
+   "officialTitle": "Relating to: requiring state employees to perform their work at the offices of their employer.",
+   "outcome": "Vetoed by the Governor October 31, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab39",
+   "issues": [
+    {
+     "issueKey": "civil_service_control",
+     "supportMeaning": "yea_supports",
+     "rationale": "Mandates that Wisconsin state agency employees perform their work in person at employer offices, restricting executive-branch remote work."
+    }
+   ]
+  },
+  {
+   "bill": "AB 168",
+   "billNumber": 168,
+   "year": 2025,
+   "session": "2025-2026",
+   "title": "Unemployment insurance work-search and eligibility changes",
+   "officialTitle": "Relating to: various changes to the unemployment insurance law. (FE)",
+   "outcome": "Vetoed by the Governor October 31, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab168",
+   "issues": [
+    {
+     "issueKey": "safety_net_work_requirements",
+     "supportMeaning": "yea_supports",
+     "rationale": "Tightens Wisconsin unemployment insurance eligibility, work-search verification, and benefit-claim rules."
+    }
+   ]
+  },
+  {
+   "bill": "AB 308",
+   "billNumber": 308,
+   "year": 2025,
+   "session": "2025-2026",
+   "title": "Prohibiting state funding for health services for unlawfully present individuals",
+   "officialTitle": "Relating to: prohibiting funding for health services for unlawfully present individuals. (FE)",
+   "outcome": "Vetoed by the Governor December 5, 2025 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab308",
+   "issues": [
+    {
+     "issueKey": "immigrant_benefits",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Prohibits using Wisconsin state funds to pay for health care services for individuals who are unlawfully present in the United States."
+    }
+   ]
+  },
+  {
+   "bill": "SB 291",
+   "billNumber": 291,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Business development tax credit eligibility for employer child care expenditures",
+   "officialTitle": "Relating to: making certain child care expenditures eligible for the business development tax credit. (FE)",
+   "outcome": "Vetoed by the Governor March 13, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb291",
+   "issues": [
+    {
+     "issueKey": "child_care",
+     "supportMeaning": "yea_supports",
+     "rationale": "Allows employers to claim Wisconsin business development tax credits for qualifying child care investments and expenditures for workers."
+    },
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands business tax credit eligibility to offset employer-sponsored child care costs."
+    }
+   ]
+  },
+  {
+   "bill": "SB 7",
+   "billNumber": 7,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Ban on foreign adversaries acquiring Wisconsin agricultural or forestry land",
+   "officialTitle": "Relating to: prohibiting a foreign adversary from acquiring agricultural or forestry land in this state.",
+   "outcome": "Vetoed by the Governor March 20, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb7",
+   "issues": [
+    {
+     "issueKey": "foreign_farmland_ownership",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits governments and entities tied to designated foreign adversaries from acquiring Wisconsin agricultural or forestry land."
+    }
+   ]
+  },
+  {
+   "bill": "SB 277",
+   "billNumber": 277,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Automatic expiration (sunset) of state administrative rules",
+   "officialTitle": "Relating to: the expiration of administrative rules. (FE)",
+   "outcome": "Vetoed by the Governor March 20, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb277",
+   "issues": [
+    {
+     "issueKey": "gov_regulation",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets automatic expiration dates on Wisconsin state agency administrative rules unless reviewed and readopted."
+    }
+   ]
+  },
+  {
+   "bill": "SB 498",
+   "billNumber": 498,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Free speech, academic freedom, and due process at UW System and technical colleges",
+   "officialTitle": "Relating to: free speech and academic freedom at University of Wisconsin System institutions and technical colleges, due process in disciplinary proceedings at University of Wisconsin System institutions and technical colleges, and causes of action against the Board of Regents of the University of Wisconsin System and technical college district boards. (FE)",
+   "outcome": "Vetoed by the Governor March 20, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb498",
+   "issues": [
+    {
+     "issueKey": "free_speech",
+     "supportMeaning": "yea_supports",
+     "rationale": "Codifies campus free speech, academic freedom, and student disciplinary due-process protections across UW System campuses and Wisconsin technical colleges."
+    }
+   ]
+  },
+  {
+   "bill": "AB 602",
+   "billNumber": 602,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Participation in the federal tax credit program for scholarship-granting organizations",
+   "officialTitle": "Relating to: participating in the federal tax credit program for contributions to scholarship granting organizations.",
+   "outcome": "Vetoed by the Governor March 30, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab602",
+   "issues": [
+    {
+     "issueKey": "school_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Opts Wisconsin into the federal tax credit scholarship program supporting private-school scholarship-granting organizations."
+    }
+   ]
+  },
+  {
+   "bill": "AB 100",
+   "billNumber": 100,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Designating K-12 school athletic teams based on biological sex",
+   "officialTitle": "Relating to: designating athletic sports and teams operated or sponsored by public schools or private schools participating in a parental choice program based on the sex of the participants.",
+   "outcome": "Vetoed by the Governor March 31, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab100",
+   "issues": [
+    {
+     "issueKey": "trans_athletes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires public schools and choice-program private schools to designate K-12 athletic teams by biological sex and bars males from girls' and women's teams."
+    }
+   ]
+  },
+  {
+   "bill": "AB 104",
+   "billNumber": 104,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "Prohibiting gender-transition medical interventions for minors under 18",
+   "officialTitle": "Relating to: prohibiting gender transition medical intervention for individuals under 18 years of age.",
+   "outcome": "Vetoed by the Governor March 31, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab104",
+   "issues": [
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Prohibits health care providers from performing gender-transition surgeries or prescribing puberty-blocking drugs or cross-sex hormones to minors under age 18."
+    }
+   ]
+  },
+  {
+   "bill": "AB 461",
+   "billNumber": 461,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "State individual income tax subtraction for overtime compensation",
+   "officialTitle": "Relating to: an income tax subtraction for certain overtime compensation. (FE)",
+   "outcome": "Vetoed by the Governor April 3, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab461",
+   "issues": [
+    {
+     "issueKey": "tax_middle_class",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a Wisconsin individual income tax subtraction for qualifying overtime wages earned by hourly workers."
+    },
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Reduces state individual income taxes on overtime compensation."
+    }
+   ]
+  },
+  {
+   "bill": "SB 36",
+   "billNumber": 36,
+   "year": 2026,
+   "session": "2025-2026",
+   "title": "State individual income tax exemption for cash tips paid to employees",
+   "officialTitle": "Relating to: an income tax exemption for cash tips paid to an employee. (FE)",
+   "outcome": "Vetoed by the Governor April 3, 2026 (Passed both chambers)",
+   "sourceUrl": "https://docs.legis.wisconsin.gov/2025/proposals/reg/sen/bill/sb36",
+   "issues": [
+    {
+     "issueKey": "no_tax_on_tips",
+     "supportMeaning": "yea_supports",
+     "rationale": "Exempts qualifying cash tips paid to employees from Wisconsin state individual income tax."
+    },
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Cuts Wisconsin individual income taxes by exempting employee cash tips."
+    }
+   ]
+  }
+ ],
+ "_refused": [
+  {
+   "bill": "SB 45",
+   "why": "2025 Wisconsin Act 15 is the omnibus 2025-2027 biennial Executive Budget Act (approved with partial vetoes), bundling hundreds of unrelated tax, K-12, UW, Medicaid, and transportation items that do not point one way on a single issue key."
+  }
+ ]
+}
