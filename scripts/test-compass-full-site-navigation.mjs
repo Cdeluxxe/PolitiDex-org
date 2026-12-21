@@ -61,7 +61,7 @@ function repoResolves(route) {
   if (p === "/") return fs.existsSync(path.join(ROOT, "index.html"));
   return fs.existsSync(path.join(ROOT, p.replace(/^\//, "") + ".html"));
 }
-check("site map has 28 routes", site.COMPASS_SITE_MAP.length === 28, String(site.COMPASS_SITE_MAP.length));
+check("site map has 30 routes", site.COMPASS_SITE_MAP.length === 30, String(site.COMPASS_SITE_MAP.length));
 let dead = [];
 for (const e of site.COMPASS_SITE_MAP) {
   const ok = repoResolves(e.route) && fs.existsSync(path.join(ROOT, e.page));
