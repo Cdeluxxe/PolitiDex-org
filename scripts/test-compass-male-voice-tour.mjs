@@ -9,7 +9,7 @@
 //      Colt's order (Record → Ballot → Join the People → District Voice), matching clip per
 //      stop, karaoke caption, Step/Next/Skip bar, tile tap jumps, outro returns to corner.
 //   5. Corner dock mic-mute + voice-mute controls; tighter corner question bubble.
-//   6. Mobile autoplay blocked → "Tap to hear Compass" → first tap plays intro.mp3 once.
+//   6. Mobile autoplay blocked → tap-to-start welcome ("Tap to let Compass introduce PolitiDex") → first tap plays intro.mp3 once.
 //
 // Run: node scripts/test-compass-male-voice-tour.mjs
 
@@ -192,11 +192,16 @@ async function browserChecks() {
 
       // auto-advance through the remaining stops
       const order = [];
-      for (let i = 0; i < 40; i++) {
+      let jumped = false;
+      for (let i = 0; i < 60; i++) {
         s = await snap(p);
         if (s.spot && order[order.length - 1] !== s.spot) order.push(s.spot);
         if (/Tour complete/.test(s.step || "") || !s.tour) break;
-        if (i === 6) {
+        // Once the tour has auto-advanced on to Ballot, tap the District Voice tile to jump ahead.
+        // (Waiting for Ballot keeps the Record → Ballot part of the auto-advance order observable;
+        // the Andrew tour-record clip runs ~8.6 s, so a fixed early tick would jump before Ballot.)
+        if (!jumped && order.includes("ballot")) {
+          jumped = true;
           // tap a tile directly → jump to that stop
           const sel = '#pdx-first-visit-coach [data-pdxfc-tile="voice"]';
           if (vp.mobile) await p.tap(sel); else await p.click(sel);
@@ -208,10 +213,14 @@ async function browserChecks() {
           await p.waitForTimeout(300);
           const m = await p.evaluate(() => ({ paused: window.PDXCompassOverlay.isCompassPaused(), tour: document.documentElement.getAttribute("data-pdx-compass-tour"), pressed: document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').getAttribute("aria-pressed") }));
           check(tag + ": corner pause button pauses Compass while the tour stays open", m.paused === true && m.tour === "active" && m.pressed === "true", JSON.stringify(m));
+          // First welcome leaves the mic muted by default (stored '1'); the unlocked mic button toggles it.
+          const micState = () => p.evaluate(() => ({ stored: localStorage.getItem("pdx_compass_mic_muted_v1"), muted: window.PDXCompassOverlay.micMuted(), pressed: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').getAttribute("aria-pressed"), locked: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').getAttribute("aria-disabled") === "true" }));
+          const m0 = await micState();
           await p.click('#pdx-compass-dockctl [data-dock="mic"]');
-          const mm = await p.evaluate(() => localStorage.getItem("pdx_compass_mic_muted_v1"));
-          check(tag + ": corner mic-mute toggles and is remembered", mm === "1", String(mm));
+          const m1 = await micState();
           await p.click('#pdx-compass-dockctl [data-dock="mic"]');
+          const m2 = await micState();
+          check(tag + ": corner mic-mute toggles and is remembered", !m0.locked && m0.muted === true && m0.stored === "1" && m1.muted === false && m1.stored !== "1" && m1.pressed === "false" && m2.muted === true && m2.stored === "1" && m2.pressed === "true", JSON.stringify({ before: m0, afterFirstClick: m1, afterSecondClick: m2 }));
 
           await p.click('#pdx-compass-dockctl [data-dock="voice"]'); // unmute again
           await p.waitForTimeout(300);
@@ -270,9 +279,16 @@ async function browserChecks() {
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
       await p.waitForSelector("#pdx-compass-hero", { timeout: 15000 });
       await p.waitForFunction(() => { const c = document.querySelector(".pdx-co-hear"); return c && !c.hidden; }, null, { timeout: 8000 }).catch(() => {});
-      const cue = await p.evaluate(() => { const c = document.querySelector(".pdx-co-hear"); return c && !c.hidden ? c.textContent.trim() : ""; });
-      check("blocked autoplay: 'Tap to hear Compass' pill is shown", /Tap to hear Compass/.test(cue), cue);
-      await p.touchscreen.tap(200, 520);
+      // Tap-to-start welcome (intentional since the video-feedback polish): the intro never autoplays,
+      // so on a blocked-autoplay mobile browser the hero waits on its own "Tap to let Compass introduce PolitiDex" button.
+      const cue = await p.evaluate(() => {
+        const b = document.querySelector('#pdx-compass-hero [data-hero="start"]');
+        const shown = !!b && !b.hidden && getComputedStyle(b).display !== "none" && b.getBoundingClientRect().width > 0;
+        const pill = document.querySelector(".pdx-co-hear");
+        return { start: shown ? b.textContent.trim() : "", pill: pill && !pill.hidden ? pill.textContent.trim() : "", introPlays: window.__clips.filter((c) => c === "intro.mp3").length };
+      });
+      check("blocked autoplay: welcome waits on 'Tap to let Compass introduce PolitiDex' and intro has not played", /Tap to let Compass introduce PolitiDex/.test(cue.start) && cue.introPlays === 0, JSON.stringify(cue));
+      await p.tap('#pdx-compass-hero [data-hero="start"]');
       await p.waitForTimeout(1500);
       const clips = await p.evaluate(() => window.__clips.filter((c) => c === "intro.mp3").length);
       const playing = await p.evaluate(() => { const c = document.querySelector(".pdx-co-hear"); return c && !c.hidden ? c.textContent.trim() : ""; });
