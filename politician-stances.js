@@ -18663,6 +18663,30 @@
         sources:[
           { type:"official House issues page", label:"haridopolos.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://haridopolos.house.gov/issues/veterans-0", excerpt:"\"We owe our veterans far more than words—we owe them action.\" ... \"Our nation has a sacred obligation to ensure the men and women who served in uniform receive timely health care, reliable benefits, and the respect they deserve.\"" },
         ] },
+      // ── Dec 18, 2026 Breitbart News event “The Florida Formula” remarks (reported by Breitbart News) ──
+      { topic:"Help First-Time Homebuyers", icon:"🔑", pos:"support", issueKey:"housing_first_time", issueStance:"support", claim:'campaign',
+        text:"Describing how Republicans can show they “can lead on affordability,” he said: “We can help first-time homebuyers, and we have — we believe in the free market, even in healthcare, because this socialistic model has only brought us debt and I think healthcare insecurity.”",
+        detail:"Stated position, not a vote — breitbart.com — Breitbart News event remarks, 2026-12-18.",
+        source:{label:"Breitbart News — “Exclusive — Rep. Mike Haridopolos: Democrats Didn’t Win the Midterms, Republicans Lost,” Dec. 18, 2026", url:"https://www.breitbart.com/politics/2026/12/18/exclusive-rep-mike-haridopolos-democrats-didnt-win-the-midterms-republicans-lost/"},
+        sources:[
+          { type:"interview (Breitbart News event “The Florida Formula: How Pro-Business Policies Fuel Economic Growth,” Palm Beach, FL; reported by Breitbart News)", label:"Breitbart News — “Exclusive — Rep. Mike Haridopolos: Democrats Didn’t Win the Midterms, Republicans Lost,” Dec. 18, 2026", date:"2026-12-18", link:"https://www.breitbart.com/politics/2026/12/18/exclusive-rep-mike-haridopolos-democrats-didnt-win-the-midterms-republicans-lost/", excerpt:"“We can help first-time homebuyers, and we have — we believe in the free market, even in healthcare, because this socialistic model has only brought us debt and I think healthcare insecurity,”" },
+        ] },
+      // ── Dec 18, 2026 Breitbart News event “The Florida Formula” remarks (reported by Breitbart News) ──
+      { topic:"Build More Housing", icon:"🏗️", pos:"support", issueKey:"housing_build", issueStance:"support", claim:'campaign',
+        text:"Citing passage of the Road to Housing bill, he asked: “how do you reduce housing costs? You build more freaking houses. That’s how you reduce costs.” He added: “You’re not going to subsidize your way to affordability.”",
+        detail:"Stated position, not a vote — breitbart.com — Breitbart News event remarks, 2026-12-18.",
+        source:{label:"Breitbart News — “Exclusive — Rep. Mike Haridopolos: Democrats ‘Kicked Our Butt on Social Media’ in Midterms,” Dec. 18, 2026", url:"https://www.breitbart.com/politics/2026/12/18/exclusive-rep-mike-haridopolos-democrats-kicked-our-butt-on-social-media-in-midterms/"},
+        sources:[
+          { type:"interview (Breitbart News event “The Florida Formula: How Pro-Business Policies Fuel Economic Growth,” Palm Beach, FL; reported by Breitbart News)", label:"Breitbart News — “Exclusive — Rep. Mike Haridopolos: Democrats ‘Kicked Our Butt on Social Media’ in Midterms,” Dec. 18, 2026", date:"2026-12-18", link:"https://www.breitbart.com/politics/2026/12/18/exclusive-rep-mike-haridopolos-democrats-kicked-our-butt-on-social-media-in-midterms/", excerpt:"“We also passed the Road to Housing bill, which again, how do you reduce housing costs? You build more freaking houses. That’s how you reduce costs.” ... “You’re not going to subsidize your way to affordability,”" },
+        ] },
+      // ── Dec 18, 2026 Breitbart News event “The Florida Formula” remarks (reported by Breitbart News) ──
+      { topic:"Free-Market Healthcare", icon:"🏥", pos:"support", issueKey:"healthcare_market", issueStance:"support", claim:'campaign',
+        text:"Said Republicans “believe in the free market, even in healthcare, because this socialistic model has only brought us debt and I think healthcare insecurity.” Earlier he said the path to prosperity “for not just a few but all Americans is the free market,” adding “Competition breeds success.”",
+        detail:"Stated position, not a vote — breitbart.com — Breitbart News event remarks, 2026-12-18.",
+        source:{label:"Breitbart News — “Exclusive — Rep. Mike Haridopolos: Democrats Didn’t Win the Midterms, Republicans Lost,” Dec. 18, 2026", url:"https://www.breitbart.com/politics/2026/12/18/exclusive-rep-mike-haridopolos-democrats-didnt-win-the-midterms-republicans-lost/"},
+        sources:[
+          { type:"interview (Breitbart News event “The Florida Formula: How Pro-Business Policies Fuel Economic Growth,” Palm Beach, FL; reported by Breitbart News)", label:"Breitbart News — “Exclusive — Rep. Mike Haridopolos: Democrats Didn’t Win the Midterms, Republicans Lost,” Dec. 18, 2026", date:"2026-12-18", link:"https://www.breitbart.com/politics/2026/12/18/exclusive-rep-mike-haridopolos-democrats-didnt-win-the-midterms-republicans-lost/", excerpt:"“We can help first-time homebuyers, and we have — we believe in the free market, even in healthcare, because this socialistic model has only brought us debt and I think healthcare insecurity,”" },
+        ] },
     ],
     darren_soto: [ // Darren Soto — U.S. Representative (FL-09); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
       { topic:"Protecting the ACA, Medicare & Medicaid", icon:"🏥", pos:"support", issueKey:"healthcare", issueStance:"support", claim:'campaign',
