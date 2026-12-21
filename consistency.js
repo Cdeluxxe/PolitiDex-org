@@ -21705,6 +21705,15 @@
       "Agreed to the Senate's America the Beautiful Act, funding repairs at national parks and on public lands; 408-15.",
     'H.Res. 1704|119|lands_energy':
       "Agreed to let Interior lease minerals under the city of Carlsbad, New Mexico, with no surface drilling; 408-15.",
+    // December 20, 2026 passed bills: scripts/dec20-passed-bills.json, migration 20270101001056.
+    'H.R. 7432|119|family_support':
+      "Expands federal Chafee foster-care transition funds for education vouchers, legal help and workforce support; cleared both chambers.",
+    'H.R. 7432|119|housing_support':
+      "Improves federal housing coordination and expands supportive housing for youth leaving foster care; cleared both chambers.",
+    'H.R. 8481|119|tough_on_crime':
+      "Requires federal courts to issue natural lifetime no-contact orders for victims of violent or sexual felonies; cleared both chambers.",
+    'H.R. 7613|119|infrastructure':
+      "Requires ADS-B collision-prevention technology and tighter FAA and military airspace safety oversight; cleared House 413-9.",
     // Unmapped bills + Senate / December 2026 batch: scripts/bill-mapping-unmapped-dec2026.json, migration 20270101001045.
     'H.R. 3493|119|health_drug_prices':
       "Would tie U.S. prescription drug prices to international benchmarks to lower drug costs; introduced in the House.",

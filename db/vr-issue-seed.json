@@ -13117,6 +13117,60 @@
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8840ih/html/BILLS-119hr8840ih.htm"
         }
       ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7432",
+      "_comment": "Fostering the Future Act (passed House by voice vote May 19, 2026; passed Senate by Unanimous Consent Dec 14, 2026). Mirrors netlify/database/migrations/20270101001056_vr_dec20_passed_bills.sql.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7432",
+      "issues": [
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Amends section 477 of the Social Security Act (John H. Chafee Foster Care Program) to expand education and training vouchers, legal consulting, workforce development, and transition services for youth who have experienced foster care (Sec. 4, Sec. 8, Sec. 11). Passed the House by voice vote May 19, 2026 and the Senate by unanimous consent December 14, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7432enr/html/BILLS-119hr7432enr.htm"
+        },
+        {
+          "issueKey": "housing_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Improves coordination with federal housing assistance programs and expands supportive housing services for youth transitioning out of foster care (Sec. 5, Sec. 6). Passed the House by voice vote May 19, 2026 and the Senate by unanimous consent December 14, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7432enr/html/BILLS-119hr7432enr.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 8481",
+      "_comment": "Kayleigh's Law Act of 2026 (passed House by voice vote Aug 31, 2026; passed Senate by Voice Vote Dec 18, 2026). Mirrors netlify/database/migrations/20270101001056_vr_dec20_passed_bills.sql.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8481",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Amends title 18, United States Code, to require federal courts to issue natural lifetime no-contact injunctions protecting victims of defendants convicted of felony crimes of violence or sex offenses (Sec. 2). Passed the House by voice vote August 31, 2026 and the Senate by voice vote December 18, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr8481rfs/html/BILLS-119hr8481rfs.htm"
+        }
+      ]
+    },
+    {
+      "measureType": "bill",
+      "congress": 119,
+      "chamber": "house",
+      "number": "H.R. 7613",
+      "_comment": "ROTOR Act (passed House 396-10 Roll 110; passed Senate with amendment by Voice Vote Dec 10, 2026; House concurred 413-9 Roll 367 Dec 16, 2026). Mirrors netlify/database/migrations/20270101001056_vr_dec20_passed_bills.sql.",
+      "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7613",
+      "issues": [
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Strengthens federal aviation and national airspace safety by requiring ADS-B In and Out collision-prevention technology, updating FAA air traffic control oversight, and expanding DOD-DOT airspace coordination (Sec. 101, Sec. 105, Sec. 106). Passed the House 396-10 (Roll no. 110), passed the Senate with an amendment by voice vote December 10, 2026, and cleared the House 413-9 (Roll no. 367) on December 16, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613eas/html/BILLS-119hr7613eas.htm"
+        }
+      ]
     }
   ],
   "_phase12_overlap_priority": {

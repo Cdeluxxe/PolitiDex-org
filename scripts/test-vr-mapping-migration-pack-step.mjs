@@ -241,6 +241,8 @@ const ACTIVE = [
   "gen-close-vote-mappings-migration.mjs",
   // December 2026 passed and overridden bills, batch 1 (migration 20270101001042), modeled on close-vote mappings.
   "gen-dec-2026-bills-batch1-migration.mjs",
+  // December 20, 2026 passed bills batch (migration 20270101001056), modeled on dec-2026-bills-batch1.
+  "gen-dec20-passed-bills-migration.mjs",
   // Unmapped bills + Senate / December 2026 batch (migration 20270101001045).
   "gen-bill-mapping-unmapped-dec2026-migration.mjs",
   // Post-reset bill mappings (Dec 2026, migration 20270101001043): air quality mappings, H.J.Res. 89 title fix, House roll 199.
