@@ -577,6 +577,8 @@ function turn(reply, nav, extra) {
  * or null when the message is not an entity navigation request.
  */
 export function resolveCompassEntityNavigation(text, index = defaultCompassEntityIndex()) {
+  const tabTurnResult = resolveCompassPersonTabNavigation(text, index);
+  if (tabTurnResult) return tabTurnResult;
   const intent = detectCompassEntityNavIntent(text);
   if (!intent) return null;
   const { target, kind } = intent;
@@ -664,6 +666,11 @@ function billNotFound(target) {
 export function verifyCompassDetailRoute(route, index = defaultCompassEntityIndex()) {
   if (typeof route !== "string") return null;
   const r = route.trim();
+  const hp = /^(\/p\/[A-Za-z0-9_]{1,80})\/?#([a-z0-9-]{1,40})$/i.exec(r);
+  if (hp) {
+    const base = verifyCompassDetailRoute(hp[1], index);
+    return base && PERSON_TAB_HASHES.has(hp[2].toLowerCase()) ? base + "#" + hp[2].toLowerCase() : null;
+  }
   const pm = /^\/p\/([A-Za-z0-9_]{1,80})\/?$/.exec(r);
   if (pm) {
     const pid = pm[1];
@@ -691,4 +698,165 @@ export function verifyCompassDetailRoute(route, index = defaultCompassEntityInde
     return r;
   }
   return r;
+}
+
+// ── Politician tab deep-links ───────────────────────────────────────────────
+// "Show me Mike Lee's voting record", "Take me to Rand Paul's Word vs Action",
+// "Open Bernie Sanders' stances". Resolves the politician with the same roster
+// index as plain jumps and lands on that section of /p/<slug> through the
+// section hash person-file.js maps (SECTION_HASH). Only sections that exist on
+// the person file are offered:
+//   voting-record  Voting Record / Official Record (falls back per file)
+//   word-vs-action Word vs Action
+//   stances        All issues by topic / stated positions
+//   bills          Bills sponsored and co-sponsored
+//   money          Money & Funding (donors, campaign finance)
+//   evidence       Connected Evidence
+//   overview       top of the file
+// Analytical questions ("where does Bernie Sanders stand on healthcare?",
+// "how did Mike Lee vote on H.R. 8035?") are left to Compass Q&A.
+export const COMPASS_PERSON_TABS = {
+  "voting-record": { label: "voting record", title: "Voting Record" },
+  "word-vs-action": { label: "Word vs. Action", title: "Word vs. Action" },
+  stances: { label: "stances", title: "Stances" },
+  bills: { label: "sponsored bills", title: "Bills" },
+  money: { label: "Money and Funding", title: "Money" },
+  evidence: { label: "evidence", title: "Evidence" },
+  overview: { label: "overview", title: "Overview" },
+};
+const PERSON_TAB_HASHES = new Set([...Object.keys(COMPASS_PERSON_TABS), "gaps", "record", "verdict", "votes", "voting", "voting-history", "wva", "positions", "stance", "donors", "funding", "finance", "sponsored", "legislation", "top", "bio"]);
+
+// Ordered: earlier entries win when phrases overlap.
+const TAB_PHRASES = [
+  ["word-vs-action", /\b(?:word|words)\s+(?:vs|versus|v|and)\s+(?:action|actions|deed|deeds)\b|\bwva\b|\bword action\b|\bkeeps? (?:his|her|their) word\b|\bkept (?:his|her|their) word\b|\bkeep (?:his|her|their) promises\b/],
+  ["voting-record", /\b(?:voting records?|voting history|vote history|voting history|roll call votes?|roll calls?|recorded votes?|votes|voting|voted)\b/],
+  ["bills", /\b(?:sponsored bills|bills sponsored|co sponsored bills|sponsorships?|sponsored legislation|bills|legislation)\b/],
+  ["money", /\b(?:donors?|donations|campaign finance|campaign funding|campaign money|funding|finances|money|funders|pac money)\b/],
+  ["evidence", /\b(?:evidence|receipts)\b/],
+  ["stances", /\b(?:stances|stance|positions|position|stand|stands|views|policy positions|issue positions)\b/],
+  ["overview", /\b(?:overview|bio|biography)\b/],
+];
+
+const TAB_NAV_LEAD_RE =
+  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|now)\s+)*(?:please\s+)?(take me to|take me|go to|bring me to|bring me|navigate to|navigate me to|navigate|head to|head over to|jump to|send me to|send me|get me to|open up|open|show me|show|pull up|visit|view|load|see|find)\b\s*(.*)$/;
+
+// Voice transcription quirks.
+function normalizeTabText(s) {
+  let t = String(s || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[\u2019\u2018`]/g, "'")
+    .replace(/\bw\s*\.\s*v\s*\.\s*a\b\.?/g, " wva ")
+    .replace(/\bversus\b/g, "versus")
+    .replace(/[^a-z0-9'\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  t = t.replace(/\bword verses action\b/g, "word versus action");
+  return t;
+}
+
+function stripTabPossessives(t) {
+  return t
+    .replace(/'s(?=\s|$)/g, " ")
+    .replace(/s'(?=\s|$)/g, "s")
+    .replace(/'/g, "")
+    .replace(/\b([a-z0-9]+)\s+s\b(?=\s|$)/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Detect "<politician> + <profile section>". Returns
+ * { tab, person, verb, lead } or null.
+ */
+export function detectCompassPersonTabIntent(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 240) return null;
+  let norm = normalizeTabText(raw);
+  if (!norm) return null;
+  norm = norm.replace(/[?!.\s]+$/g, "");
+  if (/\b(my|your|our) (stances?|profile|alignment|ballot|money|votes?|voting)\b/.test(norm)) return null;
+  if (/\b(sunlight|how do we|how can we|fix congress)\b/.test(norm)) return null;
+
+  const lead = TAB_NAV_LEAD_RE.exec(norm);
+  let body = lead ? lead[2] : norm;
+  const verb = lead ? lead[1] : "";
+
+  // Question forms that ask to SEE a section ("where does Bernie Sanders stand",
+  // "does Rand Paul keep his word") count only when no issue/bill is named.
+  const whereStand = /^where (?:does|do|did) (.+?) (?:stand|stands)$/.exec(norm);
+  const keepWord = /^(?:does|do|did|is|has) (.+?) (?:keeps?|kept|keep) (?:his|her|their) (?:word|promises)$/.exec(norm);
+  const howVote = /^how (?:did|does|do|has) (.+?) (?:vote|voted)$/.exec(norm);
+  let questionForm = false;
+  if (!lead && whereStand) { body = whereStand[1] + " stand"; questionForm = true; }
+  else if (!lead && keepWord) { body = keepWord[1] + " keeps his word"; questionForm = true; }
+  else if (!lead && howVote) { body = howVote[1] + " voted"; questionForm = true; }
+  else if (!lead && /^(?:where|what|whats|why|how|who|whom|when|which|did|is|are|was|were|can|could|should|will|would|tell|explain|compare)\b/.test(norm)) {
+    return null;
+  }
+  // "does X keep his word" is handled above; any other does/has question stays Q&A.
+  if (!lead && !questionForm && /^(?:does|has|have|had)\b/.test(norm)) return null;
+
+  // A named issue or bill makes it an analytical question, not a section jump.
+  if (/\b(?:on|about|regarding|for the|over)\b/.test(body)) return null;
+  if (findBillCitation(raw)) return null;
+
+  let tab = "";
+  let phrase = null;
+  for (const [key, re] of TAB_PHRASES) {
+    const m = re.exec(body);
+    if (m) { tab = key; phrase = m[0]; break; }
+  }
+  if (!tab) return null;
+
+  // Bare section words that are also site sections ("show me the bills", "open
+  // the money page") stay with the site map unless a person is named.
+  let person = (" " + body + " ").replace(" " + phrase + " ", " ");
+  person = person
+    .replace(/\b(?:the|a|an|of|for|section|tab|page|his|her|their|please|now|thanks|thank you)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  person = stripTabPossessives(person);
+  person = person.replace(/^(?:to|at)\s+/, "").trim();
+  if (!person) return null;
+  if (/\b(page|site|politidex|compass|library|tracker|home)\b/.test(person)) return null;
+  // Without a navigation verb, only "<name>'s <section>" / "<name> <section>"
+  // with a section noun is a jump; a lone verb-less question already returned.
+  return { tab, person, verb, lead: !!lead, questionForm };
+}
+
+function possessiveName(name) {
+  return /s$/i.test(name) ? name + "'" : name + "'s";
+}
+
+function tabTurn(p, tab, verb) {
+  const meta = COMPASS_PERSON_TABS[tab];
+  const route = p.route + "#" + tab;
+  const taking = /^(take me|take me to|bring me|bring me to|go to|navigate|navigate to|navigate me to|head to|head over to|jump to|send me|send me to|get me to)$/.test(verb || "");
+  const reply = (taking ? "Taking you to " : "Opening ") + possessiveName(p.name) + " " + meta.label + ".";
+  return turn(reply, { route, label: p.name + " " + meta.title }, { status: "match", kind: "person_tab", tab, route });
+}
+
+export function resolveCompassPersonTabNavigation(text, index = defaultCompassEntityIndex()) {
+  const intent = detectCompassPersonTabIntent(text);
+  if (!intent) return null;
+  const p = resolveCompassPerson(intent.person, index);
+  const meta = COMPASS_PERSON_TABS[intent.tab];
+  if (p.status === "one") return tabTurn(p.person, intent.tab, intent.verb);
+  if (p.status === "many") {
+    return turn(
+      "More than one profiled official matches \"" + intent.person + "\": " + listPeople(p.people) +
+        ". Whose " + meta.label + " should I open? You can add the state or office.",
+      null,
+      { status: "ambiguous", kind: "person_tab", tab: intent.tab, matches: p.people.slice(0, 4).map((x) => x.route + "#" + intent.tab) }
+    );
+  }
+  // Not a known person. With a navigation verb and a name-like remainder, say so;
+  // otherwise leave the message to the existing entity/site/Q&A routing.
+  const nameWords = normalizeEntityText(intent.person).split(" ").filter(Boolean);
+  if ((intent.lead || intent.questionForm) && nameWords.length >= 2 && looksLikeName(intent.person) && !SITE_SECTION_RE.test(intent.person)) {
+    return personNotFound(intent.person);
+  }
+  return null;
 }
