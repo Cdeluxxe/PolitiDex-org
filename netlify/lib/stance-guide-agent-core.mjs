@@ -32,6 +32,7 @@ import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
+import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, annotateCompassPageNav } from "./compass-page-nav.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -768,7 +769,38 @@ async function resolveEntityJumpTurn(text, transcript, budgetEval, deps) {
         }
       } catch {}
     }
-    return { ...turn, ...(siteKnowledgeMeta ? { site_knowledge: siteKnowledgeMeta } : {}), transcript, budget: budgetEval };
+    // Compass fix #3: attach scroll/collapse hints so the overlay lands on the section.
+    return annotateCompassPageNav({ ...turn, ...(siteKnowledgeMeta ? { site_knowledge: siteKnowledgeMeta } : {}), transcript, budget: budgetEval });
+  } catch {
+    return null;
+  }
+}
+
+// Compass fix #3 ("show, don't tell"): deterministic page navigation for
+// politician + issue questions, "my reps" lookups and Sunlight Governance
+// questions. No model call and no budget spend. Returns null when the words
+// are not one of those, so every other turn keeps its existing path.
+function pageNavTurn(text, transcript, budgetEval, deps) {
+  if (typeof text !== "string" || !text.trim()) return null;
+  try {
+    // Only "my reps" and Sunlight questions run ahead of the existing routers.
+    const turn = buildCompassMyRepsTurn(text) || buildCompassSunlightPageTurn(text);
+    if (!turn) return null;
+    return { ...turn, transcript, budget: budgetEval };
+  } catch {
+    return null;
+  }
+}
+
+// Politician + issue questions ("What issue does Trump most align with?") run
+// AFTER the existing entity routers, so voting-record / tab / topic jumps keep
+// their own routes, and only when those routers left the question unanswered.
+function politicianIssueNavTurn(text, transcript, budgetEval) {
+  if (typeof text !== "string" || !text.trim()) return null;
+  try {
+    const turn = resolveCompassPoliticianIssueNavigation(text, defaultCompassEntityIndex());
+    if (!turn) return null;
+    return { ...turn, transcript, budget: budgetEval };
   } catch {
     return null;
   }
@@ -822,18 +854,23 @@ export async function handleAgentRequest(body, deps) {
     if (setStancesTurn) return setStancesTurn;
   }
 
+  if (mode !== "voice" && typeof body?.message === "string") {
+    const pnTurn = pageNavTurn(body.message, null, budgetEval, deps);
+    if (pnTurn) return pnTurn;
+  }
+
   if (mode !== "voice" && typeof body?.message === "string" && detectSunlightSolutionIntent(body.message)) {
     const sunlightTurn = buildSunlightSolutionTurn(body.message, null, budgetEval);
     if (sunlightTurn) return sunlightTurn;
   }
 
-  // Politician / bill jumps (typed): "take me to Bernie Sanders", "go to H.R. 8035".
-  // Resolved deterministically against the roster and bill index, no model call
-  // and no budget spend, so it also works when the monthly allowance is used up.
   if (mode !== "voice" && typeof body?.message === "string") {
     const entityTurn = await resolveEntityJumpTurn(body.message, null, budgetEval, deps);
     if (entityTurn) return entityTurn;
+    const piTurn = politicianIssueNavTurn(body.message, null, budgetEval);
+    if (piTurn) return piTurn;
   }
+
 
   if (!budgetEval.allowed) {
     return buildManualFallback(budgetEval.reason || "monthly_budget_cap_reached", null, budgetEval);
@@ -882,6 +919,11 @@ export async function handleAgentRequest(body, deps) {
     const setStancesTurn = buildSetStancesHowToTurn(userText, transcript, budgetEval);
     if (setStancesTurn) return setStancesTurn;
   }
+  if (mode === "voice") {
+    const pnTurn = pageNavTurn(userText, transcript, budgetEval, deps);
+    if (pnTurn) return pnTurn;
+  }
+
   if (mode === "voice" && detectSunlightSolutionIntent(userText)) {
     const sunlightTurn = buildSunlightSolutionTurn(userText, transcript, budgetEval);
     if (sunlightTurn) return sunlightTurn;
@@ -901,6 +943,10 @@ export async function handleAgentRequest(body, deps) {
   if (mode === "voice") {
     const entityTurn = await resolveEntityJumpTurn(userText, transcript, budgetEval, deps);
     if (entityTurn) return entityTurn;
+  }
+  if (mode === "voice") {
+    const piTurn = politicianIssueNavTurn(userText, transcript, budgetEval);
+    if (piTurn) return piTurn;
   }
 
   if (typeof callThinkingModel !== "function") {
