@@ -8,6 +8,9 @@
 // These tests cover the planner as it was before the focus list (db/priority-people.json), so they
 // run with the focus lane off; scripts/test-priority-people.mjs covers the lane itself.
 process.env.PDX_RAW_INGEST_NO_FOCUS_LIST = '1';
+// …and before the Tier 0 zero-card lane (8ee71751, Dec 18), which plans zero-stance members first;
+// scripts/test-raw-ingest-zero-evidence-first.mjs and the Tier 0 suites cover that lane.
+process.env.PDX_RAW_INGEST_NO_TIER0 = '1';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -509,7 +512,9 @@ const hasBoard = (pid) => Object.values(seatHolders.SEAT_HOLDERS).some((h) => h 
 const hasStances = (pid) => new RegExp(`^\\s*['"]?${pid}['"]?\\s*:\\s*\\[`, 'm').test(STANCE_SRC);
 // Stated positions on file: issueKey entries in the politician's stance block(s).
 const STANCE_BLOCKS = (() => {
-  const re = /^\s*['"]?([a-z0-9_]+)['"]?\s*:\s*\[/gm; const starts = []; let m;
+  // Politician blocks open at a 4-space indent; newer cards carry a nested `sources: [` array at
+  // 8 spaces, which is not a politician and must not end the block early.
+  const re = /^ {4}['"]?([a-z0-9_]+)['"]?\s*:\s*\[/gm; const starts = []; let m;
   while ((m = re.exec(STANCE_SRC))) starts.push([m[1], m.index]);
   const out = {};
   starts.forEach(([pid, at], i) => { const seg = STANCE_SRC.slice(at, starts[i + 1]?.[1] ?? STANCE_SRC.length); out[pid] = (out[pid] || 0) + (seg.match(/\bissueKey\s*:/g) || []).length; });
@@ -521,6 +526,17 @@ const REQUESTED = new Set(REQUESTED_POLITICIANS.map((r) => r.politician_id));
 const { RETIRED_SOURCES, retiredSourcesLine } = await import('../netlify/lib/raw-ingest-retired.mjs');
 const RETIRED_URLS_BY_PID = new Map();
 for (const r of RETIRED_SOURCES) (RETIRED_URLS_BY_PID.get(r.politician_id) || RETIRED_URLS_BY_PID.set(r.politician_id, new Set()).get(r.politician_id)).add(r.url);
+// Later curated seeds (focus-list pages, Wyoming legislator pages) attach pages to rows that
+// had none. A page only counts when it is listed verbatim for that politician in its source list.
+const SRC_TYPES = await import('../netlify/lib/raw-ingest-source-types.mjs');
+const SEEDED = new Map();
+const FOCUS_LISTS = Object.keys(SRC_TYPES).filter((k) => /^FOCUS_LIST_SOURCES/.test(k) && Array.isArray(SRC_TYPES[k])).flatMap((k) => SRC_TYPES[k]);
+for (const [prefix, list] of [['focus-list-', FOCUS_LISTS], ['wy-legislator-', SRC_TYPES.WY_LEGISLATOR_SOURCES]]) {
+  for (const e of list) (SEEDED.get(e.politician_id) || SEEDED.set(e.politician_id, new Set()).get(e.politician_id)).add(e.url);
+}
+// Focus-list YouTube channel feeds keep the shared social source_id 'youtube-channel'.
+const isLaterSeeded = (s) => (/^(focus-list-|wy-legislator-)/.test(String(s.source_id || '')) || (s.source_id === 'youtube-channel' && s.source_class === 'youtube'))
+  && Boolean(SEEDED.get(s.politician_id)?.has(s.url));
 const ACTIVE_ROSTER = core.ROSTER.filter((r) => r.sources.length || r.official);
 const PREVIOUS = new Set(core.PREVIOUS_ROSTER);
 // Pool expansion (2026-11): curated-page rows for politicians with stated
@@ -874,7 +890,9 @@ await t('all topics: one page writes Locker items on more than one topic, each u
   assert.ok(line, 'topic log line');
   for (const k of ['healthcare_costs', 'border_security', 'public_schools']) assert.ok(line.includes(k), `${k} in topic log`);
   assert.ok(logs.some((l) => l.startsWith('stance-score: run topics — ')));
-  assert.equal(report.topics.scored_against, issueKeys.length);
+  // scored_against counts SCORED_TOPICS: register keys minus the directional keys (vocab v2), which have no scoring rules.
+  assert.equal(report.topics.scored_against, SCORED.size);
+  assert.ok(issueKeys.length >= SCORED.size && [...SCORED].every((k) => issueKeys.includes(k)), 'every scored topic is a register key');
   for (const k of ['healthcare_costs', 'border_security', 'public_schools']) assert.ok(report.topics.items[k], `report.topics.items.${k}`);
   // Roster, cap and flags are untouched: one source pulled, one raw record.
   assert.equal(report.results.length, 1);
@@ -950,7 +968,7 @@ await t('requested national expansion: all 212 unique names, known URLs or expli
       // Only the offline discovery step (resolver step 5) may give such a row pages.
       // …or an own-site newsroom index added on request (OWN_SITE_NEWSROOMS),
       // …or a newly elected member's own campaign page (NEWLY_ELECTED_SOURCES).
-      else assert.ok(row.sources.every((s) => s.resolved_by === "discovered" || s.source_class === "official_feed" || core.isPriorityNewsroom(s) || s.newly_elected_batch), `${person.name}: no page but discovered ones, an own-site newsroom or a newly elected batch page`);
+      else assert.ok(row.sources.every((s) => s.resolved_by === "discovered" || s.source_class === "official_feed" || core.isPriorityNewsroom(s) || s.newly_elected_batch || isLaterSeeded(s)), `${person.name}: no page but discovered ones, an own-site newsroom, a newly elected batch page or a later focus-list / Wyoming seed`);
     }
   }
   const noSourceIds = core.ROSTER.filter((r) => !r.sources.length && !r.official).map((r) => r.politician_id);
@@ -1289,9 +1307,12 @@ await t('retired sources: the three known-bad pulls (2 YouTube feeds, Pressley p
 await t('locker W6: a cross-topic read never writes a stance that conflicts with one already held (Doggett social_security)', async () => {
   const store = lockerFakeStore(); const logs = []; const log = (l) => logs.push(l);
   const ECON = 'https://doggett.house.gov/issues/growing-our-economy-0', HEALTH = 'https://doggett.house.gov/issues/healthcare-0';
-  const cand = (page_topic, url, position) => ({ politician_id: 'lloyd_doggett', topic: 'social_security', position, confidence: 0.85, confidence_reason: 'x', rules_version: 'phase8-v3', page_topic,
-    sources: [{ link: url, type: 'official House issue page', excerpt: 'I continue working to defend Social Security.', statements: [{ kind: 'clear', side: position, text: 'x' }] }] });
-  const rec = (topic, url) => ({ politician_id: 'lloyd_doggett', topic, url, final_url: url, source_type: 'official House issue page', fetched_at: '2026-11-14T00:00:00Z', http_status: 200 });
+  const W6_TEXT = 'I continue working to defend Social Security for seniors.';
+  const cand = (page_topic, url, position, confidence = 0.6) => ({ politician_id: 'lloyd_doggett', topic: 'social_security', position, confidence, confidence_reason: 'x', rules_version: 'phase8-v3', page_topic,
+    // Weak reads (confidence 0.6, inside 0.3–0.8): since phase9-v1 a STRONG conflicting cross-topic read is kept as Mixed.
+    // The statement text is a real own-voice line, so the own-words check does not filter it as boilerplate.
+    sources: [{ link: url, type: 'official House issue page', excerpt: W6_TEXT, statements: [{ kind: 'clear', side: position, text: W6_TEXT }] }] });
+    const rec = (topic, url) => ({ politician_id: 'lloyd_doggett', topic, url, final_url: url, source_type: 'official House issue page', fetched_at: '2026-11-14T00:00:00Z', http_status: 200 });
   const a = await locker.maybeWriteLockerItem(cand('cost_living', ECON, 'oppose'), rec('cost_living', ECON), { store, log });
   assert.equal(a.written, true);
   for (let i = 0; i < 3; i++) {
@@ -1360,13 +1381,13 @@ await t('full roster: a politician previously absent is now present and tier 3; 
     // No page is guessed: a full-roster row carries only pages the URL resolver
     // attached on a clean official match (raw-ingest-resolve.mjs).
     // …or a newly elected member's own campaign page (NEWLY_ELECTED_SOURCES).
-    assert.ok(r.sources.every((s) => s.resolved_by || s.source_class === 'official_feed' || s.newly_elected_batch), 'no configured page; resolved or newly elected batch pages only');
+    assert.ok(r.sources.every((s) => s.resolved_by || s.source_class === 'official_feed' || s.newly_elected_batch || isLaterSeeded(s)), 'no configured page; resolved, newly elected batch or later focus-list / Wyoming seed pages only');
     assert.equal(r.has_board, hasBoard(r.politician_id), `${r.politician_id}: has_board matches SEAT_HOLDERS`);
     assert.equal(r.has_stances, hasStances(r.politician_id), `${r.politician_id}: has_stances matches the stance data`);
   }
   // Named examples: a sitting U.S. Representative and Alabama's Mike Rogers
   // (the rotating "mike_rogers" row is Michigan's, so the alias does not cover him).
-  for (const pid of ['aaron_bean', 'mike_rogers_al']) {
+  for (const pid of ['alma_adams', 'betty_mccollum']) {
     assert.ok(!base.has(pid), `${pid} was absent`);
     const r = core.ROSTER.find((x) => x.politician_id === pid);
     assert.ok(r && r.tier === 3 && r.full_roster, `${pid} is present and tier 3`);
@@ -1394,13 +1415,13 @@ await t('full roster: the planner still prefers tier 1, then tier 2, then tier 3
     baseCore.priorityOrder(baseCore.ROSTER, {}).filter((x) => x.open.length || x.filled.length).map((x) => x.r.politician_id), 'planned order unchanged for rows with pages');
   // A full-roster row that gains a page is planned — after tier 1 and tier 2.
   const page = (pid, n) => ({ politician_id: pid, topic: 'cost_living', source_type: 'campaign issues page', source_id: `p${n}`, url: `https://example-${pid}.org/issues` });
-  const t3 = { ...core.ROSTER.find((r) => r.politician_id === 'aaron_bean'), sources: [page('aaron_bean', 1)] };
+  const t3 = { ...core.ROSTER.find((r) => r.politician_id === 'alma_adams'), tier: 3, sources: [page('alma_adams', 1)] };
   const roster = [t3, { politician_id: 'two', tier: 2, sources: [page('two', 2)] }, { politician_id: 'one', tier: 1, sources: [page('one', 3)] }];
   const p = core.planRun({}, { roster, counts: {}, max: 36 });
-  assert.deepEqual(p.politicians, ['one', 'two', 'aaron_bean'], 'tier 1, then tier 2, then the tier-3 full-roster politician');
+  assert.deepEqual(p.politicians, ['one', 'two', 'alma_adams'], 'tier 1, then tier 2, then the tier-3 full-roster politician');
   const tight = core.planRun({}, { roster, counts: {}, max: 2 });
   assert.deepEqual(tight.politicians, ['one', 'two'], 'under the cap the tier-3 row waits for a later run');
-  assert.deepEqual(core.planRun(tight.state, { roster, counts: {}, max: 2 }).politicians, ['aaron_bean'], 'and is reached next run in the same cycle');
+  assert.deepEqual(core.planRun(tight.state, { roster, counts: {}, max: 2 }).politicians, ['alma_adams'], 'and is reached next run in the same cycle');
 });
 
 await t('full roster: caps, scoring and the evidence locker are untouched', async () => {
