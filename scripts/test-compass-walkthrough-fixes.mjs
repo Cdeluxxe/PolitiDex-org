@@ -212,8 +212,8 @@ check("Fix 3: docked + top-bar + chat speaker buttons use 'Mute voice' / 'Unmute
   indexSrc.includes('aria-label="Mute voice — turn Compass spoken audio off"'));
 check("Fix 3: Compass system prompt explains Voice mute vs Mic mute",
   /Voice mute \(Mute voice \/ Unmute voice\)/.test(guideSrc) && /Mic mute \(Mute mic \/ Unmute mic\)/.test(guideSrc));
-check("Fix 2: docked pill and top bar render a Talk button that talks in place",
-  overlaySrc.includes('data-dock="talk"') && indexSrc.includes('data-co-bar="talk"') && overlaySrc.includes("function toggleInPlaceTalk"));
+check("Fix 2: compact dock pill has only Mic + Pause/Voice (no duplicate Talk button) while top bar keeps Talk",
+  !overlaySrc.includes('data-dock="talk"') && overlaySrc.includes('data-dock="mic"') && overlaySrc.includes('data-dock="voice"') && indexSrc.includes('data-co-bar="talk"') && overlaySrc.includes("function toggleInPlaceTalk"));
 check("Fix 1: docked controls stop propagation and continuous listening works while chat is closed",
   /el\.addEventListener\('click', function \(ev\) \{\s*var b = ev\.target\.closest && ev\.target\.closest\('\[data-dock\]'\);\s*ev\.stopPropagation\(\);/.test(overlaySrc) &&
   !/listeningSurfaceOpen\(\)[\s\S]{0,0}/.test("") && (overlaySrc.match(/listeningSurfaceOpen\(\)/g) || []).length >= 5);
@@ -371,7 +371,9 @@ if (playwright) {
 
     // ── Compass walkthrough fixes v2 ─────────────────────────────────────
     const fakeVoice = () => {
-      window.__recog = []; window.__spoken = [];
+      window.__recog = []; window.__spoken = []; window.__clips = [];
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () { const n = String(this.src || "").split("/").pop(); if (/\.mp3$/.test(n)) window.__clips.push(n); return play.call(this); };
       class FakeSR {
         constructor() { window.__recog.push(this); }
         start() { this.started = true; }
@@ -390,7 +392,7 @@ if (playwright) {
       const line = document.querySelector(".pdx-co-hero-line"); const lr = line && line.getBoundingClientRect();
       return {
         locked: A.firstIntroLocked(), loop: A.voiceLoopActive(), mode: root.getAttribute("data-mode"),
-        chatHidden: document.querySelector(".pdx-co-chat").hidden, spoken: (window.__spoken || []).slice(), recog: (window.__recog || []).length,
+        chatHidden: document.querySelector(".pdx-co-chat").hidden, spoken: (window.__spoken || []).slice(), clips: (window.__clips || []).slice(), recog: (window.__recog || []).length,
         glimpse: g && !g.hidden ? g.textContent : null, heroCenter: hr ? (hr.left + hr.right) / 2 : null,
         lineCenter: lr ? (lr.left + lr.right) / 2 : null, vw: innerWidth, mm: A.micMuted(), vm: A.voiceMuted(),
         micLabel: document.querySelector('#pdx-compass-dockctl [data-dock="mic"]')?.getAttribute("aria-label"),
@@ -429,7 +431,6 @@ if (playwright) {
     await p7.evaluate(() => { const r = window.__recog[window.__recog.length - 1]; if (r) r.say("hey what is this background noise"); });
     await p7.evaluate(() => {
       document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click();
-      document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click();
     });
     await p7.waitForTimeout(300);
     const midAfter = await snapV2(p7);
@@ -456,9 +457,9 @@ if (playwright) {
       after = await snapV2(p7);
       if (!after.locked && after.tour === "active") break;
     }
-    check("Fix 7: AI-guide 'unmute your mic anytime' handoff is spoken after the intro clip",
-      after.spoken.some((t) => /AI guide for Politi ?[Dd]ex — now you can unmute your mic anytime to talk with me whenever you're ready\./.test(t)),
-      JSON.stringify(after.spoken));
+    check("Fix 7: AI-guide 'unmute your mic anytime' handoff is spoken after the intro clip (male neural handoff.mp3, same voice as the intro)",
+      (after.clips || []).includes("handoff.mp3") || after.spoken.some((t) => /AI guide for (?:Politi ?[Dd]ex|Polla tuh dex) — now you can unmute your mic anytime to talk with me whenever you're ready\./.test(t)),
+      JSON.stringify({ clips: after.clips, spoken: after.spoken }));
     check("Fix 7: four-directions tour auto-starts after the handoff, with mic still muted and not listening",
       after.locked === false && after.tour === "active" && after.mm === true && after.loop === false && after.recog === 0 && after.chatHidden === true,
       JSON.stringify(after));
@@ -496,30 +497,26 @@ if (playwright) {
     const labels0 = await snapV2(p1);
     check("Fix 3: docked mic and speaker buttons carry distinct mic / voice labels",
       /mic/i.test(labels0.micLabel || "") && !/voice/.test(labels0.micLabel || "") && /^Mute voice/.test(labels0.voiceLabel || ""), JSON.stringify(labels0));
-    // First welcome leaves the mic muted by default; unmute it so the docked mic test starts from listening.
-    if (labels0.mm === true) { await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click()); await p1.waitForTimeout(300); }
-    await p1.evaluate(() => { if (window.PDXCompassOverlay.voiceLoopActive()) document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click(); });
-    await p1.waitForTimeout(200);
+    // First welcome leaves the mic muted by default; test idle voice toggle first.
     await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').click());
     await p1.waitForTimeout(300);
     const v1 = await snapV2(p1);
     check("Fix 1: tapping docked Voice mute toggles in place and does NOT open the full chat",
       v1.vm === true && v1.chatHidden === true && v1.mode !== "chat" && /^Unmute voice/.test(v1.voiceLabel || ""), JSON.stringify(v1));
     await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="voice"]').click());
+    // Unmuting docked Mic starts continuous listening in place with the compact top glimpse, chat stays closed.
+    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
+    await p1.waitForTimeout(400);
+    const t1 = await snapV2(p1);
+    check("Fix 2: unmuting docked Mic starts continuous listening in place with the compact top glimpse, chat stays closed",
+      t1.mm === false && t1.loop === true && t1.chatHidden === true && t1.mode !== "chat" && /Listening/.test(t1.glimpse || ""), JSON.stringify(t1));
     await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
     await p1.waitForTimeout(300);
     const m1 = await snapV2(p1);
     check("Fix 1/3: tapping docked Mic mute stops listening in place and does NOT open the full chat",
       m1.mm === true && m1.loop === false && m1.chatHidden === true && m1.mode !== "chat", JSON.stringify(m1));
     await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="mic"]').click());
-    await p1.waitForTimeout(300);
-    await p1.evaluate(() => { if (window.PDXCompassOverlay.voiceLoopActive()) document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click(); });
-    await p1.waitForTimeout(200);
-    await p1.evaluate(() => document.querySelector('#pdx-compass-dockctl [data-dock="talk"]').click());
     await p1.waitForTimeout(400);
-    const t1 = await snapV2(p1);
-    check("Fix 2: docked Talk starts continuous listening in place with the compact top glimpse, chat stays closed",
-      t1.loop === true && t1.chatHidden === true && t1.mode !== "chat" && /Listening/.test(t1.glimpse || ""), JSON.stringify(t1));
     await p1.evaluate(() => { const r = window.__recog[window.__recog.length - 1]; r.say("What about public lands in Utah"); });
     await p1.waitForTimeout(3500);
     const r1 = await snapV2(p1);

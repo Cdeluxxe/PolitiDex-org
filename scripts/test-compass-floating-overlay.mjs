@@ -385,7 +385,7 @@ check("federal reps lookup data has senators + house districts", (() => { const 
 check("open-ended follow-up question instruction", coreSrc.includes("OPEN-ENDED ENGAGEMENT") && coreSrc.includes("open-ended follow-up question"));
 check("drawer lifts above bottom chrome", js.includes("function bottomChromeHeight") && js.includes("gap + chrome + 8"));
 check("roomy composer min-height", /\.pdx-co-input \{ min-height: 72px; \}/.test(css));
-check("keyboard auto-scroll on focus + viewport resize", js.includes("function scrollLogToBottom") && js.includes("ui.input.addEventListener('focus'") && js.includes("if (!ui.chat.hidden) scrollLogToBottom();"));
+check("keyboard auto-scroll on focus + viewport resize", js.includes("function scrollLogToBottom") && js.includes("ui.input.addEventListener('focus'") && /if \(!ui\.chat\.hidden.*scrollLogToBottom\(\)/.test(js));
 check("header compass watermark", js.includes("pdx-co-head-watermark") && css.includes(".pdx-co-head-watermark") && css.includes("pointer-events: none;\n  z-index: 0;"));
 check("Compass reachable above Welcome", css.includes("pdx-co-over-welcome") && js.includes("function weaveIntoWelcome") && read("first-visit-coach.js").includes("Compass can explain each."));
 check("spoken Compass intro (auto-talk) + first-tap unlock + Tap to mute", js.includes("Hey, I'm Compass. Welcome to PolitiDex.") && js.includes("Tap to mute") && js.includes("armGestureUnlock"));
@@ -410,7 +410,7 @@ check("Truth North emblem: star specks along orbital rings", (js.match(/pdx-tn-s
 check("Truth North emblem: Eye of Light hub with sky-blue iris", js.includes('class="pdx-tn-eye"') && js.includes('pdx-co-iris') || js.includes('pdx-wm-iris'));
 check("Truth North emblem reused as drawer header watermark", js.includes("pdx-tn-watermark") && js.includes('pdx-wm-eye-clip'));
 check("orb states idle/listening/thinking/talking styled", ["idle", "listening", "thinking", "talking"].every((st) => st === "idle" || css.includes('data-orb-state="' + st + '"')) && js.includes("function setOrbState"));
-check("speechSynthesis lifecycle maps speaking to talking visuals", js.includes("next === 'speaking' ? 'talking'") && /u\.onstart = function \(\) \{ setState\('speaking'\); \}/.test(js));
+check("speechSynthesis lifecycle maps speaking to talking visuals", js.includes("next === 'speaking' ? 'talking'") && /u\.onstart = function \(\) \{[\s\S]{0,120}setState\('speaking'\);/.test(js));
 check("living sun rays: state-reactive motion", css.includes("pdxTnRayBreathe") && css.includes("pdxTnRayInward") && css.includes("pdxTnRaySweep") && css.includes("pdxTnRayFlare"));
 check("eye blink lids + gaze group", js.includes("pdx-tn-lid-upper") && js.includes("pdx-tn-lid-lower") && js.includes('class="pdx-co-eye-iris') && css.includes("--pdx-eye-x") && js.includes("function blinkEye") && js.includes("function scheduleSaccade"));
 check("reduced motion disables emblem animation", css.includes("prefers-reduced-motion: reduce") && css.includes(".pdx-tn-ray, .pdx-tn-rays"));
