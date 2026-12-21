@@ -48,10 +48,10 @@ check("Pause/Resume helpers exist and are exported", /function toggleCompassPaus
   vm.createContext(win);
   vm.runInContext(js, win);
   const f = win.PDXCompassOverlay.formatForSpeech;
-  check("pronunciation: 'Welcome to PolitiDex.' stays single-word 'Welcome to PolitiDex.'", f("Welcome to PolitiDex.") === "Welcome to PolitiDex.", f("Welcome to PolitiDex."));
-  check("pronunciation: handoff line keeps single-word PolitiDex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.");
-  check("pronunciation: old 'Polla tuh dex' and 'Politi dex' respellings are gone", !/Polla tuh|Politi dex/.test(f("PolitiDex and Politidex and Politi Dex")));
-  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on PolitiDex");
+  check("pronunciation: 'Welcome to PolitiDex.' is spoken as 'Welcome to Pol-lit-e-dex.'", f("Welcome to PolitiDex.") === "Welcome to Pol-lit-e-dex.", f("Welcome to PolitiDex."));
+  check("pronunciation: handoff line is spoken as Pol-lit-e-dex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for Pol-lit-e-dex — now you can unmute your mic anytime to talk with me whenever you're ready.");
+  check("pronunciation: every variant is spoken as Colt's pick 'Pol-lit-e-dex'", !/Polla tuh|Politi dex|Politidex/.test(f("PolitiDex and Politidex and Politi Dex")) && f("PolitiDex and Politidex and Politi Dex") === "Pol-lit-e-dex and Pol-lit-e-dex and Pol-lit-e-dex", f("PolitiDex and Politidex and Politi Dex"));
+  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on Pol-lit-e-dex");
   const male = win.PDXCompassOverlay.pickVoice;
   win.speechSynthesis = { getVoices: () => [{ name: "Google UK English Female", lang: "en-GB" }, { name: "Microsoft Andrew Online (Natural) - English (United States)", lang: "en-US" }] };
   check("voice fallback: Andrew (Jarvis-style US male) beats Google UK English Female", /Andrew/.test((male("british_concierge") || {}).name || ""));
