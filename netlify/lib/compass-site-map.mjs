@@ -1,0 +1,146 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Compass — PolitiDex site map for full-site navigation
+// ─────────────────────────────────────────────────────────────────────────────
+// Every route below was checked against the repo (a root *.html document served
+// by Netlify pretty URLs, or an explicit netlify.toml rewrite) and against the
+// live site. Nothing here is guessed:
+//   /education, /learn, /bills, /compare and /bill/<slug> are NOT live pages
+//   (they 404), so they are only accepted as ALIASES that resolve to the real
+//   page: Voter Academy (/academy), the Legislation library
+//   (/library?mode=legislation), the Politician Tracker (/tracker) and /b/<slug>.
+// compass-overlay.js carries the same table on the client;
+// scripts/test-compass-full-site-navigation.mjs checks the two stay identical.
+
+export const COMPASS_SITE_MAP = Object.freeze([
+  { key: "home", route: "/", label: "PolitiDex Home", page: "index.html", about: "the PolitiDex homepage" },
+  { key: "say_vs_do", route: "/#say-vs-do", label: "Search / Say vs Do (Find the Record)", page: "index.html", about: "the homepage search, the All-Seeing Eye, where you search politicians, bills or claims and see Say vs Do receipts" },
+  { key: "find", route: "/find", label: "Find My Districts (Voting Location)", page: "find.html", about: "the map where you set your address or ZIP so PolitiDex names your exact seats" },
+  { key: "reps", route: "/reps", label: "Who Represents Me", page: "reps.html", about: "your seats and who holds them, plus who else is running" },
+  { key: "me", route: "/me", label: "Join the People (PersonalDex)", page: "me.html", about: "your personal workspace: your positions, your ballot so far and saved evidence" },
+  { key: "my_stances", route: "/my-stances", label: "Your Stances", page: "my-stances.html", about: "where you set where you stand on the issues" },
+  { key: "align", route: "/align", label: "Alignment", page: "align.html", about: "who lines up with your stances and whether their record backs it up" },
+  { key: "ballot", route: "/ballot", label: "Ballot & Ballot Workshop", page: "ballot.html", about: "your ballot: see who holds your seats and pick who you want on your ballot" },
+  { key: "bills", route: "/library?mode=legislation", label: "Bills & Legislation", page: "library.html", about: "the Legislation library: bills and measures by topic" },
+  { key: "library", route: "/library", label: "The Library", page: "library.html", about: "the Digital Library archive" },
+  { key: "tracker", route: "/tracker", label: "Politician Tracker (Compare Reps)", page: "tracker.html", about: "browse every politician and compare records side by side" },
+  { key: "voice", route: "/voice", label: "District Voice", page: "voice.html", about: "District Voice, USA Voice, the Open Forum and the other community rooms" },
+  { key: "usa", route: "/usa", label: "USA Voice", page: "usa.html", about: "the national board" },
+  { key: "academy", route: "/academy", label: "Voter Academy (Education Hub)", page: "academy.html", about: "short lessons on how power, money and your vote work" },
+  { key: "stances", route: "/stances", label: "Browse Issues", page: "stances.html", about: "every documented position grouped by issue" },
+  { key: "evidence", route: "/evidence", label: "Evidence Locker", page: "evidence.html", about: "every receipt in one place" },
+  { key: "money", route: "/money", label: "Follow the Money", page: "money.html", about: "who funds your representatives" },
+  { key: "mandate", route: "/mandate", label: "The People's Mandate", page: "mandate.html", about: "reforms the people are asking for" },
+  { key: "courts", route: "/courts", label: "Utah Courts", page: "courts.html", about: "judicial retention" },
+  { key: "community", route: "/community", label: "Community", page: "community.html", about: "the Evidence Exchange and the Open board" },
+  { key: "about", route: "/about", label: "About PolitiDex", page: "about.html", about: "how PolitiDex works, mission and methodology" },
+  { key: "compass", route: "/compass", label: "Full Compass Session", page: "compass.html", about: "the full Compass stance guide page" },
+  { key: "sunlight", route: "/sunlight", label: "Sunlight Governance", page: "sunlight.html", about: "the Sunlight Governance hub, the whole ledger in the open" },
+  { key: "sunlight_pharma", route: "/sunlight-pharma", label: "Sunlight Pharma & Drug Pricing", page: "sunlight-pharma.html", about: "the Sunlight pharma and drug pricing ledger" },
+  { key: "sunlight_healthcare", route: "/sunlight-healthcare", label: "Sunlight Healthcare", page: "sunlight-healthcare.html", about: "the Sunlight healthcare ledger" },
+  { key: "sunlight_banking", route: "/sunlight-banking", label: "Sunlight Banking", page: "sunlight-banking.html", about: "the Sunlight banking ledger" },
+  { key: "sunlight_concrete", route: "/sunlight-concrete", label: "Sunlight Concrete", page: "sunlight-concrete.html", about: "the Sunlight concrete and public works ledger" },
+  { key: "sunlight_rmp", route: "/sunlight/rocky-mountain-power", label: "Rocky Mountain Power Rate Case", page: "sunlight-rocky-mountain-power.html", about: "the first working Sunlight example" },
+]);
+
+// Old or shorthand spellings the model (or an older prompt) may emit. Each maps
+// to a real route above (or a real detail pattern below).
+export const COMPASS_ROUTE_ALIASES = Object.freeze({
+  "/compass.html": "/compass",
+  "/education": "/academy",
+  "/learn": "/academy",
+  "/bills": "/library?mode=legislation",
+  "/compare": "/tracker",
+  "/sunlight-governance": "/sunlight",
+  "/index.html": "/",
+  "/home": "/",
+});
+
+// Detail pages: /p/<slug> (person.html), /b/<slug> (bill.html),
+// /i/<slug> (issue.html), /issue/<slug> (spotlight.html), /d/<slug> (index.html),
+// /ballot/<state> (state ballot pages).
+export const COMPASS_DETAIL_ROUTE_RE = /^\/(?:p|b|i|issue|d)\/[a-z0-9_-]{1,80}$/i;
+// State ballot pages that have an explicit netlify.toml rewrite (no /ballot/ut).
+export const COMPASS_BALLOT_SUBPAGES = Object.freeze([
+  "az", "ca", "co", "fl", "fl-amendment-3", "ga", "il", "mi", "mn", "nc", "nv", "ny", "oh", "pa", "tx", "ut-amendment-a", "ut-amendment-b", "wa", "wi",
+].map((s) => "/ballot/" + s));
+const DETAIL_PREFIX_ALIASES = Object.freeze({ "/bill/": "/b/", "/person/": "/p/" });
+
+const SAFE_QUERY_RE = /^\?[a-z0-9_=&%.,+-]*$/i;
+const SAFE_HASH_RE = /^#[a-z0-9_-]{1,80}$/i;
+
+function splitRoute(route) {
+  let s = String(route || "").trim();
+  let hash = "";
+  let query = "";
+  const h = s.indexOf("#");
+  if (h >= 0) { hash = s.slice(h); s = s.slice(0, h); }
+  const q = s.indexOf("?");
+  if (q >= 0) { query = s.slice(q); s = s.slice(0, q); }
+  return { path: s, query, hash };
+}
+
+/**
+ * Resolve a model-proposed navigation route to a verified same-origin PolitiDex
+ * route, or null. Never returns off-origin, protocol-relative, scheme, or
+ * unknown paths.
+ */
+export function resolveCompassSiteRoute(route) {
+  if (typeof route !== "string") return null;
+  const raw = route.trim();
+  if (!raw || raw.length > 200) return null;
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.startsWith("/\\")) return null;
+  if (/[\\\s<>"'\x60]/.test(raw)) return null;
+  const { path, query, hash } = splitRoute(raw);
+  if (query && !SAFE_QUERY_RE.test(query)) return null;
+  if (hash && !SAFE_HASH_RE.test(hash)) return null;
+  if (path.includes("//") || path.includes("..") || /%2f|%5c|%2e/i.test(path)) return null;
+  let p = path.toLowerCase();
+  if (p.length > 1) p = p.replace(/\/+$/, "") || "/";
+  if (p.endsWith(".html") && p !== "/compass.html" && p !== "/index.html") {
+    const pretty = p.slice(0, -5);
+    if (COMPASS_SITE_MAP.some((e) => e.route.split(/[?#]/)[0] === pretty)) p = pretty;
+  }
+  for (const [from, to] of Object.entries(DETAIL_PREFIX_ALIASES)) {
+    if (p.startsWith(from)) p = to + p.slice(from.length);
+  }
+  let aliasQuery = "";
+  if (Object.prototype.hasOwnProperty.call(COMPASS_ROUTE_ALIASES, p)) {
+    const a = splitRoute(COMPASS_ROUTE_ALIASES[p]);
+    p = a.path;
+    aliasQuery = a.query;
+  }
+  if (COMPASS_DETAIL_ROUTE_RE.test(p) || COMPASS_BALLOT_SUBPAGES.includes(p)) return p + query + hash;
+  const entries = COMPASS_SITE_MAP.filter((e) => splitRoute(e.route).path === p);
+  if (!entries.length) return null;
+  if (query) return p + query + hash;
+  const exact = entries.find((e) => !splitRoute(e.route).query) || entries[0];
+  const b = splitRoute(exact.route);
+  return b.path + (b.query || aliasQuery) + (hash || b.hash);
+}
+
+export function compassSiteMapLabel(route) {
+  const r = resolveCompassSiteRoute(route);
+  if (!r) return "";
+  const hit = COMPASS_SITE_MAP.find((e) => e.route === r);
+  if (hit) return hit.label;
+  if (/^\/p\//.test(r)) return "Politician Profile";
+  if (/^\/b\//.test(r)) return "Bill File";
+  return "";
+}
+
+export function compassSiteMapPromptLines() {
+  const lines = [
+    "POLITIDEX SITE MAP (verified live pages; use ONLY these routes for navigation):",
+  ];
+  for (const e of COMPASS_SITE_MAP) lines.push("- " + e.route + " — " + e.label + ": " + e.about);
+  lines.push("- /p/<slug> — a politician's profile (for example /p/bmoore); /b/<slug> — a bill file (for example /b/hr1).");
+  lines.push(
+    "NAVIGATION REQUESTS:",
+    '- When the visitor asks to go somewhere on PolitiDex ("take me to where I can set my stances", "open District Voice", "show me the bills page", "take me to Sunlight pharma", "let me compare two reps", "open my ballot", "open the education hub"), add "stage_directions": { "navigate": { "route": "<exact route from the site map>", "label": "<its label>" } } and make "reply" a brief, friendly spoken confirmation (for example "Taking you to District Voice now.").',
+    "- Setting stances: /me (Join the People) or /my-stances. Bills: /library?mode=legislation. Compare reps: /tracker. Education hub: /academy. Ballot workshop: /ballot. Search / Say vs Do: /#say-vs-do.",
+    "- Never invent a route and never use an outside URL. If you are not sure which page they mean, ask one short question instead of navigating.",
+    "- Do not navigate for ordinary questions about an issue or a politician; only when the visitor asks to go, open, or be taken somewhere.",
+    '- Navigation never saves anything: user stances are still only saved by the visitor\'s own "Confirm & Save" click.'
+  );
+  return lines;
+}

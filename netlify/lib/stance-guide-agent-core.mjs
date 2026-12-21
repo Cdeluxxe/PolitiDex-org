@@ -16,6 +16,13 @@ import {
   detectSunlightSolutionIntent,
   sunlightSolutionPromptLines,
 } from "./compass-sunlight-solutions.mjs";
+import {
+  resolveCompassSiteRoute,
+  compassSiteMapLabel,
+  compassSiteMapPromptLines,
+} from "./compass-site-map.mjs";
+
+export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
 export const ALLOWED_DIRECTIONS = new Set(["support", "mixed", "oppose", "unclear"]);
 export const ALLOWED_ACTION_TYPES = new Set([
@@ -160,7 +167,15 @@ export function validateStageDirections(raw) {
     const label = typeof navRaw === "object" && navRaw.label
       ? String(navRaw.label).replace(/[\r\n]+/g, " ").trim().slice(0, 80)
       : "";
-    if (route && (SAFE_NAV_ROUTE_RE.test(route) || SAFE_STAGE_TARGET_RE.test(route))) {
+    // Full-site navigation: a path route must resolve to a verified PolitiDex
+    // page in the site map (aliases like /bills or /education resolve to the
+    // real page). Off-origin, scheme, protocol-relative and unknown paths are
+    // dropped. Bare on-page target IDs (tabs/buttons) keep the old behavior.
+    const siteRoute = route.startsWith("/") ? resolveCompassSiteRoute(route) : null;
+    if (siteRoute) {
+      const navLabel = label || compassSiteMapLabel(route);
+      out.navigate = navLabel ? { route: siteRoute, label: navLabel } : { route: siteRoute };
+    } else if (route && !route.startsWith("/") && SAFE_STAGE_TARGET_RE.test(route)) {
       out.navigate = label ? { route, label } : { route };
     }
   }
@@ -481,6 +496,8 @@ export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pag
     ...sunlightSolutionPromptLines(),
     "CANONICAL POLITIDEX ISSUE KEYS:",
     keysList,
+    "",
+    ...compassSiteMapPromptLines(),
     ...(visitorLocation && typeof visitorLocation === "object" ? ["", visitorLocationBlock(visitorLocation)] : []),
     ...(pageManifest && typeof pageManifest === "object" && Array.isArray(pageManifest.targets) && pageManifest.targets.length ? ["", pageManifestBlock(pageManifest)] : []),
   ].join("\n");
