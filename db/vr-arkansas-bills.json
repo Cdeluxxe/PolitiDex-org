@@ -1,0 +1,354 @@
+{
+  "state": "AR",
+  "stateName": "Arkansas",
+  "legislature": "Arkansas General Assembly",
+  "session": "95th General Assembly (2025 Regular Session and 2026 First Extraordinary Session)",
+  "source": "Arkansas General Assembly official bill detail pages with Senate and House floor roll-call votes (arkleg.state.ar.us) for the 95th General Assembly; Act numbers and approval dates confirmed from the official Act PDFs published on arkleg.state.ar.us",
+  "bills": [
+    {
+      "bill": "HB 1001",
+      "billNumber": 1001,
+      "year": 2026,
+      "session": "2026S1",
+      "title": "Income tax rate cuts for individuals, trusts, estates, and corporations",
+      "officialTitle": "TO REDUCE THE INCOME TAX RATES FOR INDIVIDUALS, TRUSTS, ESTATES, AND CORPORATIONS.",
+      "outcome": "Enacted (signed by Governor May 6, 2026; Act 1 of 2026, First Extraordinary Session)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1001&ddBienniumSession=2025%2F2026S1",
+      "issues": [
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Reduces Arkansas individual, trust, estate, and corporation income tax rates."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1489",
+      "billNumber": 1489,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Nitrogen gas added as a method of execution",
+      "officialTitle": "TO AMEND THE METHOD OF EXECUTION TO INCLUDE NITROGEN GAS.",
+      "outcome": "Enacted (signed by Governor March 18, 2025; Act 302 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1489&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds nitrogen hypoxia as a method of carrying out the death penalty in Arkansas."
+        }
+      ]
+    },
+    {
+      "bill": "SB 591",
+      "billNumber": 591,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Race-selection abortion prohibited (Race Discrimination by Abortion Prohibition Act)",
+      "officialTitle": "TO PROHIBIT RACE-SELECTION ABORTION IN THIS STATE; AND TO CREATE THE RACE DISCRIMINATION BY ABORTION PROHIBITION ACT.",
+      "outcome": "Enacted (signed by Governor April 22, 2025; Act 973 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB591&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "pro_life",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits abortions performed because of the race of the unborn child and creates the Race Discrimination by Abortion Prohibition Act."
+        }
+      ]
+    },
+    {
+      "bill": "SB 437",
+      "billNumber": 437,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Arkansas Wind Energy Development Act: state and local permits for wind facilities",
+      "officialTitle": "TO CREATE THE ARKANSAS WIND ENERGY DEVELOPMENT ACT.",
+      "outcome": "Enacted (signed by Governor April 21, 2025; Act 945 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB437&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates a permitting and regulatory framework for utility-scale wind energy facilities, requiring permits from the Arkansas Public Service Commission and local governments."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1204",
+      "billNumber": 1204,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Medical damages limited to amounts actually paid or owed",
+      "officialTitle": "TO ESTABLISH RECOVERY OF DAMAGES FOR NECESSARY MEDICAL CARE, TREATMENT, OR SERVICES RENDERED.",
+      "outcome": "Enacted (signed by Governor February 11, 2025; Act 28 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1204&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "healthcare_costs",
+          "supportMeaning": "yea_supports",
+          "rationale": "Limits recovery of damages for past necessary medical care to costs actually paid by or on behalf of the plaintiff or remaining unpaid and owed."
+        }
+      ]
+    },
+    {
+      "bill": "SB 3",
+      "billNumber": 3,
+      "year": 2025,
+      "session": "2025R",
+      "title": "State and public entities barred from discrimination or preferential treatment",
+      "officialTitle": "TO PROHIBIT DISCRIMINATION OR PREFERENTIAL TREATMENT BY THE STATE OF ARKANSAS AND OTHER PUBLIC ENTITIES.",
+      "outcome": "Enacted (signed by Governor February 18, 2025; Act 116 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB3&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits discrimination or preferential treatment by the State of Arkansas and other public entities."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1222",
+      "billNumber": 1222,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Attorney General review of ballot titles; conflicting initiative petitions barred",
+      "officialTitle": "TO REQUIRE THE ATTORNEY GENERAL TO REVIEW BALLOT TITLES FOR CONFLICTS WITH THE UNITED STATES CONSTITUTION AND FEDERAL STATUTES; AND TO PROHIBIT THE SUBMISSION OF CONFLICTING INITIATIVE PETITIONS AND REFERENDUM PETITIONS.",
+      "outcome": "Enacted (signed by Governor February 25, 2025; Act 154 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1222&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires the Attorney General to review initiative and referendum ballot titles for conflicts with federal law and prohibits submission of conflicting petitions."
+        }
+      ]
+    },
+    {
+      "bill": "SB 207",
+      "billNumber": 207,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Petition canvassers required to disclose that petition fraud is a crime",
+      "officialTitle": "TO AMEND THE LAW CONCERNING INITIATIVE AND REFERENDUM PETITIONS; TO REQUIRE A CANVASSER TO DISCLOSE THAT PETITION FRAUD IS A CRIMINAL OFFENSE; AND TO DECLARE AN EMERGENCY.",
+      "outcome": "Enacted (signed by Governor February 27, 2025; Act 218 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB207&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires initiative and referendum petition canvassers to disclose to signers that petition fraud is a criminal offense."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1974",
+      "billNumber": 1974,
+      "year": 2025,
+      "session": "2025R",
+      "title": "E-Verify requirement for state entities (E-Verify Requirement Act)",
+      "officialTitle": "TO PROHIBIT STATE ENTITIES FROM EMPLOYING UNAUTHORIZED ALIENS; TO ESTABLISH THE E-VERIFY REQUIREMENT ACT; AND TO REQUIRE STATE ENTITIES TO USE E-VERIFY TO CONFIRM EMPLOYMENT ELIGIBILITY.",
+      "outcome": "Enacted (signed by Governor April 21, 2025; Act 948 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1974&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "e_verify",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits state entities from employing unauthorized aliens and requires state entities to use E-Verify to confirm employment eligibility."
+        }
+      ]
+    },
+    {
+      "bill": "SB 426",
+      "billNumber": 426,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Defense Against Criminal Illegals Act: enhanced penalties for violent felonies",
+      "officialTitle": "TO CREATE THE DEFENSE AGAINST CRIMINAL ILLEGALS ACT; AND TO ESTABLISH ENHANCED PENALTIES FOR ILLEGAL ALIENS WHO COMMIT SERIOUS FELONIES INVOLVING VIOLENCE.",
+      "outcome": "Enacted (signed by Governor April 16, 2025; Act 654 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB426&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Establishes enhanced criminal penalties for illegal aliens who commit serious felonies involving violence."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Targets illegal aliens convicted of serious violent felonies with enhanced penalties under the Defense Against Criminal Illegals Act."
+        }
+      ]
+    },
+    {
+      "bill": "SB 624",
+      "billNumber": 624,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Public school choice: students may transfer to another public school in their resident district",
+      "officialTitle": "TO AMEND THE ARKANSAS OPPORTUNITY PUBLIC SCHOOL CHOICE ACT; TO AMEND THE PUBLIC SCHOOL CHOICE ACT OF 2015; AND TO ALLOW A STUDENT TO TRANSFER TO ANOTHER PUBLIC SCHOOL WITHIN HIS OR HER RESIDENT DISTRICT.",
+      "outcome": "Enacted (signed by Governor April 17, 2025; Act 732 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB624&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Amends the Arkansas public school choice laws to allow a student to transfer to another public school within his or her resident district."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1512",
+      "billNumber": 1512,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Arkansas ACCESS Act education overhaul",
+      "officialTitle": "TO CREATE THE ARKANSAS ACCESS ACT; AND TO AMEND VARIOUS PROVISIONS OF THE ARKANSAS CODE AS THEY RELATE TO EDUCATION IN THE STATE OF ARKANSAS.",
+      "outcome": "Enacted (signed by Governor March 18, 2025; Act 341 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1512&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Arkansas ACCESS Act, a broad rewrite of K-12, higher education, literacy, teacher, and scholarship provisions of the Arkansas education code."
+        }
+      ]
+    },
+    {
+      "bill": "SB 520",
+      "billNumber": 520,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Local government DEI offices, policies, and practices prohibited",
+      "officialTitle": "TO PROHIBIT DIVERSITY, EQUITY, AND INCLUSION OFFICES, OFFICERS, POLICIES, OR PRACTICES IN LOCAL GOVERNMENT.",
+      "outcome": "Enacted (signed by Governor April 17, 2025; Act 747 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB520&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits diversity, equity, and inclusion offices, officers, policies, or practices in local government."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1916",
+      "billNumber": 1916,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Gender-affirming interventions on minors added as medical malpractice claims",
+      "officialTitle": "TO AMEND THE PROTECTING MINORS FROM MEDICAL MALPRACTICE ACT OF 2023; AND TO INCLUDE GENDER-AFFIRMING INTERVENTIONS AS A RIGHT OF ACTION FOR MEDICAL MALPRACTICE.",
+      "outcome": "Enacted (signed by Governor April 22, 2025; Act 979 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1916&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "lgbtq_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Adds gender-affirming interventions on minors as a right of action for medical malpractice under the Protecting Minors from Medical Malpractice Act."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1142",
+      "billNumber": 1142,
+      "year": 2025,
+      "session": "2025R",
+      "title": "RESTORE Act: restorative reproductive medicine and required IVF insurance coverage",
+      "officialTitle": "TO CREATE THE REPRODUCTIVE EMPOWERMENT AND SUPPORT THROUGH OPTIMAL RESTORATION (RESTORE) ACT.",
+      "outcome": "Enacted (signed by Governor April 17, 2025; Act 859 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1142&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "ivf_access",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires health insurance coverage for in vitro fertilization and directs Title X-funded facilities to provide fertility awareness-based services under the RESTORE Act."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1365",
+      "billNumber": 1365,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Racial and gender quotas removed from state board and commission membership",
+      "officialTitle": "TO REMOVE RACIAL AND GENDER QUOTAS AND QUALIFICATIONS OF MEMBERSHIP FOR CERTAIN BOARDS, COMMITTEES, COUNCILS, AND COMMISSIONS.",
+      "outcome": "Enacted (signed by Governor April 21, 2025; Act 938 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1365&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Removes racial and gender quotas and membership qualifications for certain state boards, committees, councils, and commissions."
+        }
+      ]
+    },
+    {
+      "bill": "SB 223",
+      "billNumber": 223,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Religious Rights at Public Schools Act of 2025",
+      "officialTitle": "TO CREATE THE RELIGIOUS RIGHTS AT PUBLIC SCHOOLS ACT OF 2025.",
+      "outcome": "Enacted (signed by Governor March 25, 2025; Act 400 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB223&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the Religious Rights at Public Schools Act of 2025 protecting religious expression by students and staff in public schools."
+        }
+      ]
+    },
+    {
+      "bill": "SB 433",
+      "billNumber": 433,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Display of the national motto and the Ten Commandments",
+      "officialTitle": "REGARDING THE DISPLAY OF THE NATIONAL MOTTO AND THE TEN COMMANDMENTS.",
+      "outcome": "Enacted (signed by Governor April 14, 2025; Act 573 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=SB433&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "religious_liberty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Provides for the display of the national motto and the Ten Commandments."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1060",
+      "billNumber": 1060,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Required instruction on communist and autocratic systems and the constitutional republic",
+      "officialTitle": "TO REVISE THE INSTRUCTION PROVIDED ON THE FAILURE OF COMMUNIST AND AUTOCRATIC SYSTEMS AND TO REINFORCE IN REQUIRED INSTRUCTION THE RESILIENCY OF THE CONSTITUTIONAL REPUBLIC SYSTEM ADOPTED BY THE UNITED STATES OF AMERICA.",
+      "outcome": "Enacted (signed by Governor February 25, 2025; Act 134 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1060&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "civics_education",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises required instruction on the failure of communist and autocratic systems and reinforces instruction on the constitutional republic system of the United States."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1706",
+      "billNumber": 1706,
+      "year": 2025,
+      "session": "2025R",
+      "title": "Ranked choice voting prohibited",
+      "officialTitle": "TO AMEND THE LAW CONCERNING ELECTIONS; AND TO PROHIBIT RANKED CHOICE VOTING.",
+      "outcome": "Enacted (signed by Governor April 17, 2025; Act 829 of 2025)",
+      "sourceUrl": "https://arkleg.state.ar.us/Bills/Detail?id=HB1706&ddBienniumSession=2025%2F2025R",
+      "issues": [
+        {
+          "issueKey": "ranked_choice_voting",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits the use of ranked choice voting in Arkansas elections."
+        }
+      ]
+    }
+  ]
+}
