@@ -18648,6 +18648,7 @@
         source:{label:"haridopolos.house.gov — official issue page, read 2026-12-18", url:"https://haridopolos.house.gov/issues/tax-reform-and-economy"},
         sources:[
           { type:"official House issues page", label:"haridopolos.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://haridopolos.house.gov/issues/tax-reform-and-economy", excerpt:"\"We have learned that reducing burdensome taxes and regulations creates an economic engine where everyone is lifted together.\" ... \"I’m also committed to no tax on tips, no tax on social security, no tax on overtime and a 15% corporate tax rate for firms that create jobs in the USA.\"" },
+          { type:"social media post (own X account, @RepHaridopolos; matching the Dec 20, 2026 Facebook post of his NewsNation The Hill Sunday clip)", label:"X — @RepHaridopolos, “That means building on our tax relief…”, 2026-12-20", date:"2026-12-20", link:"https://x.com/RepHaridopolos/status/2134681733572300812", excerpt:"“That means building on our tax relief, lowering costs, unleashing American energy, and making sure Washington spends less so families can keep more of their hard-earned money.”", weight:"strong" },
         ] },
       { topic:"Securing the Border", icon:"🛂", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
         text:"On his official Immigration page, he writes: \"A nation without borders is not a nation at all.\" and \"I am committed to restoring law and order by securing the border, strengthening immigration enforcement, and ending policies that incentivize illegal immigration.\"",
@@ -18662,6 +18663,30 @@
         source:{label:"haridopolos.house.gov — official issue page, read 2026-12-18", url:"https://haridopolos.house.gov/issues/veterans-0"},
         sources:[
           { type:"official House issues page", label:"haridopolos.house.gov — official issue page, read 2026-12-18", date:"2026-12-18", link:"https://haridopolos.house.gov/issues/veterans-0", excerpt:"\"We owe our veterans far more than words—we owe them action.\" ... \"Our nation has a sacred obligation to ensure the men and women who served in uniform receive timely health care, reliable benefits, and the respect they deserve.\"" },
+        ] },
+      // ── Dec 20, 2026 Facebook post of his NewsNation The Hill Sunday clip (same text on his official X account) ──
+      { topic:"Lowering Costs for Families", icon:"🛒", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
+        text:"As Vice Chair of the Republican Study Committee, he says his pro-growth agenda means “lowering costs” and “making sure Washington spends less so families can keep more of their hard-earned money,” adding “We have made real progress, but there is more work to do.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-20.",
+        source:{label:"X — @RepHaridopolos, Dec. 20, 2026", url:"https://x.com/RepHaridopolos/status/2134681733572300812"},
+        sources:[
+          { type:"social media post (own X account, @RepHaridopolos; matching the Dec 20, 2026 Facebook post of his NewsNation The Hill Sunday clip)", label:"X — @RepHaridopolos, Republican Study Committee pro-growth agenda post, 2026-12-20", date:"2026-12-20", link:"https://x.com/RepHaridopolos/status/2134681733572300812", excerpt:"“That means building on our tax relief, lowering costs, unleashing American energy, and making sure Washington spends less so families can keep more of their hard-earned money. We have made real progress, but there is more work to do.”" },
+        ] },
+      // ── Dec 20, 2026 Facebook post of his NewsNation The Hill Sunday clip (same text on his official X account) ──
+      { topic:"Domestic Energy Production", icon:"🛢", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"Says advancing a pro-growth agenda that puts American families first means “unleashing American energy.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-20.",
+        source:{label:"X — @RepHaridopolos, Dec. 20, 2026", url:"https://x.com/RepHaridopolos/status/2134681733572300812"},
+        sources:[
+          { type:"social media post (own X account, @RepHaridopolos; matching the Dec 20, 2026 Facebook post of his NewsNation The Hill Sunday clip)", label:"X — @RepHaridopolos, Republican Study Committee pro-growth agenda post, 2026-12-20", date:"2026-12-20", link:"https://x.com/RepHaridopolos/status/2134681733572300812", excerpt:"“That means building on our tax relief, lowering costs, unleashing American energy, and making sure Washington spends less so families can keep more of their hard-earned money.”" },
+        ] },
+      // ── Dec 20, 2026 Facebook post of his NewsNation The Hill Sunday clip (same text on his official X account) ──
+      { topic:"Cutting Spending", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
+        text:"Says his pro-growth agenda includes “making sure Washington spends less so families can keep more of their hard-earned money.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-20.",
+        source:{label:"X — @RepHaridopolos, Dec. 20, 2026", url:"https://x.com/RepHaridopolos/status/2134681733572300812"},
+        sources:[
+          { type:"social media post (own X account, @RepHaridopolos; matching the Dec 20, 2026 Facebook post of his NewsNation The Hill Sunday clip)", label:"X — @RepHaridopolos, Republican Study Committee pro-growth agenda post, 2026-12-20", date:"2026-12-20", link:"https://x.com/RepHaridopolos/status/2134681733572300812", excerpt:"“…and making sure Washington spends less so families can keep more of their hard-earned money.”" },
         ] },
     ],
     darren_soto: [ // Darren Soto — U.S. Representative (FL-09); zero-stance backfill Batch 6 (Dec 18, 2026), own official page or release
