@@ -1,0 +1,657 @@
+{
+  "state": "FL",
+  "stateName": "Florida",
+  "legislature": "Florida Legislature",
+  "session": "2025-2026 Regular Sessions and 2025C, 2026D, 2026F Special Sessions",
+  "source": "Florida Legislature official bill pages and chamber floor vote records (www.flsenate.gov)",
+  "bills": [
+    {
+      "bill": "SB 56",
+      "billNumber": 56,
+      "year": 2025,
+      "session": "2025",
+      "title": "Geoengineering and Weather Modification Activities",
+      "officialTitle": "Geoengineering and Weather Modification Activities",
+      "outcome": "Enacted (approved by Governor June 23, 2025; Ch. 2025-157)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/56",
+      "issues": [
+        {
+          "issueKey": "enviro_energy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Repeals Florida's weather-modification licensing law and prohibits injecting substances into the atmosphere to affect temperature, weather, or sunlight, tightening state environmental regulation of atmospheric interventions."
+        }
+      ]
+    },
+    {
+      "bill": "HB 443",
+      "billNumber": 443,
+      "year": 2025,
+      "session": "2025",
+      "title": "Education",
+      "officialTitle": "Education",
+      "outcome": "Enacted (approved by Governor June 2, 2025; Ch. 2025-106)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/443",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Treats charter schools as public facilities for concurrency, lets charter boards adopt their own student conduct codes, and lets full-time virtual students join interscholastic teams, expanding charter and virtual school options."
+        }
+      ]
+    },
+    {
+      "bill": "HB 653",
+      "billNumber": 653,
+      "year": 2025,
+      "session": "2025",
+      "title": "Aggravating Factors for Capital Felonies",
+      "officialTitle": "Aggravating Factors for Capital Felonies",
+      "outcome": "Enacted (approved by Governor June 16, 2025; Ch. 2025-138)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/653",
+      "issues": [
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds a capital-felony aggravating factor when the crime was committed against a head of state, expanding the aggravators that can support a death sentence."
+        },
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Broadens aggravating factors in capital felony sentencing."
+        }
+      ]
+    },
+    {
+      "bill": "HB 903",
+      "billNumber": 903,
+      "year": 2025,
+      "session": "2025",
+      "title": "Corrections",
+      "officialTitle": "Corrections",
+      "outcome": "Enacted (approved by Governor May 23, 2025; Ch. 2025-81)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/903",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows consecutive prison terms for certain offenses committed alongside another felony and restricts prisoner lawsuits over confinement conditions and disciplinary reports."
+        },
+        {
+          "issueKey": "justice_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Limits prisoner civil actions over confinement by requiring exhaustion of remedies, a one-year limit, and a showing of physical injury."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1080",
+      "billNumber": 1080,
+      "year": 2025,
+      "session": "2025",
+      "title": "Local Government Land Regulation",
+      "officialTitle": "Local Government Land Regulation",
+      "outcome": "Enacted (approved by Governor June 25, 2025; Ch. 2025-177)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/1080",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Shortens timeframes for processing development permit and development order applications and limits certain school district and local permitting fees."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Speeds local development approvals and limits fees tied to building permits, easing housing and development construction."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1205",
+      "billNumber": 1205,
+      "year": 2025,
+      "session": "2025",
+      "title": "Constitutional Amendment Initiative Petitions",
+      "officialTitle": "Amendments to the State Constitution",
+      "outcome": "Enacted (approved by Governor May 5, 2025; Ch. 2025-21)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/1205",
+      "issues": [
+        {
+          "issueKey": "democracy_balance",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Adds sponsor and petition-circulator registration, stricter signature verification, and new criminal penalties for citizen initiative petitions to amend the Florida Constitution."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1219",
+      "billNumber": 1219,
+      "year": 2025,
+      "session": "2025",
+      "title": "Employment Agreements (Noncompete and Garden Leave)",
+      "officialTitle": "Employment Agreements",
+      "outcome": "Enacted (became law without Governor's signature July 8, 2025; Ch. 2025-213)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/1219",
+      "issues": [
+        {
+          "issueKey": "noncompete_agreements",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Declares covered noncompete and garden-leave agreements not restraints of trade and requires courts to issue preliminary injunctions against employees alleged to have breached them."
+        },
+        {
+          "issueKey": "econ_workers",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Strengthens enforcement of noncompete and garden-leave agreements against covered employees, limiting worker mobility."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1804",
+      "billNumber": 1804,
+      "year": 2025,
+      "session": "2025",
+      "title": "Capital Human Trafficking of Vulnerable Persons",
+      "officialTitle": "Capital Human Trafficking of Vulnerable Persons for Sexual Exploitation",
+      "outcome": "Enacted (approved by Governor June 23, 2025; Ch. 2025-156)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/1804",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Makes capital human trafficking of children under 12 a capital offense, requires sexual-predator designation, and eases admission of memorialized confessions."
+        },
+        {
+          "issueKey": "death_penalty",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes capital punishment for offenders convicted of capital human trafficking of vulnerable children."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2C",
+      "billNumber": 2,
+      "year": 2025,
+      "session": "2025C",
+      "title": "Immigration Enforcement",
+      "officialTitle": "Immigration",
+      "outcome": "Enacted (approved by Governor Feb. 14, 2025; Ch. 2025-1)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025C/2C",
+      "issues": [
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates the State Board of Immigration Enforcement, bars driver licenses for unauthorized aliens, and adds felony and dangerous-offender penalties tied to unauthorized immigrants."
+        },
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Stands up a state immigration enforcement board and council to coordinate enforcement and removal efforts with federal authorities."
+        }
+      ]
+    },
+    {
+      "bill": "SB 4C",
+      "billNumber": 4,
+      "year": 2025,
+      "session": "2025C",
+      "title": "Unauthorized Alien Entry Crimes",
+      "officialTitle": "Immigration",
+      "outcome": "Enacted (approved by Governor Feb. 14, 2025; Ch. 2025-2)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025C/4C",
+      "issues": [
+        {
+          "issueKey": "deportations",
+          "supportMeaning": "yea_supports",
+          "rationale": "Creates state crimes for adult unauthorized aliens who enter Florida after eluding federal inspection or after removal, with enhanced penalties for repeat offenses."
+        },
+        {
+          "issueKey": "border_security",
+          "supportMeaning": "yea_supports",
+          "rationale": "Adds state criminal penalties targeting unauthorized entry into Florida by unauthorized aliens."
+        }
+      ]
+    },
+    {
+      "bill": "HB 399",
+      "billNumber": 399,
+      "year": 2026,
+      "session": "2026",
+      "title": "Land Use and Development Regulations",
+      "officialTitle": "Land Use and Development Regulations",
+      "outcome": "Enacted (approved by Governor Mar. 30, 2026; Ch. 2026-7)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/399",
+      "issues": [
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Caps development application fees to costs, requires administrative approval of minor exceptions for large destination resorts, and sets compatibility factors for residential uses."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local plans to include residential compatibility factors and streamlines approvals, easing housing development."
+        }
+      ]
+    },
+    {
+      "bill": "SB 484",
+      "billNumber": 484,
+      "year": 2026,
+      "session": "2026",
+      "title": "Data Centers",
+      "officialTitle": "Data Centers",
+      "outcome": "Enacted (approved by Governor May 8, 2026; Ch. 2026-65)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/484",
+      "issues": [
+        {
+          "issueKey": "datacenter_water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars water management districts and DEP from issuing consumptive-use water permits to large-scale data centers under specified circumstances."
+        },
+        {
+          "issueKey": "datacenter_growth",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Restricts water permits for large-scale data centers and keeps local planning authority over large-load customers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 757",
+      "billNumber": 757,
+      "year": 2026,
+      "session": "2026",
+      "title": "School Safety",
+      "officialTitle": "School Safety",
+      "outcome": "Enacted (approved by Governor May 18, 2026; Ch. 2026-80)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/757",
+      "issues": [
+        {
+          "issueKey": "school_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets public postsecondary institutions join school guardian programs, requires sheriff guardian training, and creates an offense for discharging a firearm within 1,000 feet of a school."
+        }
+      ]
+    },
+    {
+      "bill": "HB 905",
+      "billNumber": 905,
+      "year": 2026,
+      "session": "2026",
+      "title": "Foreign Influence",
+      "officialTitle": "Foreign Influence",
+      "outcome": "Enacted (approved by Governor May 11, 2026; Ch. 2026-66)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/905",
+      "issues": [
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Penalizes officials and entities that solicit or accept things of value from foreign countries of concern or designated foreign terrorist organizations and allows business tax receipts to be revoked."
+        }
+      ]
+    },
+    {
+      "bill": "HB 991",
+      "billNumber": 991,
+      "year": 2026,
+      "session": "2026",
+      "title": "Elections and Citizenship Verification",
+      "officialTitle": "Elections",
+      "outcome": "Enacted (approved by Governor Apr. 2, 2026; Ch. 2026-26)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/991",
+      "issues": [
+        {
+          "issueKey": "proof_of_citizenship",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires applicants' U.S. citizenship status to be recorded in the statewide voter registration system and flags applicants whose DHSMV records do not show citizenship."
+        },
+        {
+          "issueKey": "election_integrity",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens voter registration verification by recording and checking citizenship status."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1134",
+      "billNumber": 1134,
+      "year": 2026,
+      "session": "2026",
+      "title": "Local Government DEI Prohibition",
+      "officialTitle": "Official Actions of Local Governments",
+      "outcome": "Enacted (approved by Governor Apr. 23, 2026; Ch. 2026-43)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1134",
+      "issues": [
+        {
+          "issueKey": "end_dei",
+          "supportMeaning": "yea_supports",
+          "rationale": "Prohibits counties and municipalities from funding, promoting, or taking official action on diversity, equity, and inclusion, voids DEI policies, and makes violations misfeasance or malfeasance."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1217",
+      "billNumber": 1217,
+      "year": 2026,
+      "session": "2026",
+      "title": "Prohibited Governmental Net Zero Policies",
+      "officialTitle": "Prohibited Governmental Policies Regulating Greenhouse Gas Emissions",
+      "outcome": "Enacted (approved by Governor Apr. 23, 2026; Ch. 2026-45)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1217",
+      "issues": [
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Prohibits governmental entities from adopting, funding, or charging fees to advance net zero greenhouse gas policies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1296",
+      "billNumber": 1296,
+      "year": 2026,
+      "session": "2026",
+      "title": "Public Employees Relations Commission",
+      "officialTitle": "Public Employees Relations Commission",
+      "outcome": "Enacted (approved by Governor May 5, 2026; Ch. 2026-58)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1296",
+      "issues": [
+        {
+          "issueKey": "union_rights",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Tightens registration and renewal requirements for public employee organizations and treats legislatively directed local salary appropriations as a financial urgency in bargaining."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1471",
+      "billNumber": 1471,
+      "year": 2026,
+      "session": "2026",
+      "title": "Systems of Law and Terrorist Organizations",
+      "officialTitle": "Systems of Law and Terrorist Organizations",
+      "outcome": "Enacted (approved by Governor Apr. 7, 2026; Ch. 2026-28)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1471",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Allows administrative dissolution of corporations designated as terrorist organizations and criminalizes receiving military training from, or providing material support to, domestic terrorist organizations."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1D",
+      "billNumber": 1,
+      "year": 2026,
+      "session": "2026D",
+      "title": "Congressional Redistricting",
+      "officialTitle": "Establishing the Congressional Districts of the State",
+      "outcome": "Enacted (approved by Governor July 1, 2026; Ch. 2026-229)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026D/1D",
+      "issues": [
+        {
+          "issueKey": "democracy_balance",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Enacts a mid-decade redraw of Florida's congressional districts outside the normal post-census redistricting cycle."
+        }
+      ]
+    },
+    {
+      "bill": "SB 4F",
+      "billNumber": 4,
+      "year": 2026,
+      "session": "2026F",
+      "title": "Property Tax Administration",
+      "officialTitle": "Property Tax Administration",
+      "outcome": "Enacted (approved by Governor July 1, 2026; Ch. 2026-240)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026F/4F",
+      "issues": [
+        {
+          "issueKey": "property_tax",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises limits on maximum county and municipal ad valorem tax levies and millage rates and allows a longer ballot summary for a proposed property tax constitutional amendment."
+        },
+        {
+          "issueKey": "lower_taxes",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens caps on local property tax levies."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2502",
+      "billNumber": 2502,
+      "year": 2025,
+      "session": "2025",
+      "title": "Implementing the 2025-2026 General Appropriations Act",
+      "officialTitle": "Implementing the 2025-2026 General Appropriations Act",
+      "outcome": "Enacted (approved by Governor July 3, 2025; Ch. 2025-199)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/2502",
+      "issues": [
+        {
+          "issueKey": "audit_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs carry-forward spending plans that commit excess reserve balances to specified projects and authorizes budget amendments realigning Medicaid funding, setting conditions on how appropriated funds are spent."
+        }
+      ]
+    },
+    {
+      "bill": "SB 2510",
+      "billNumber": 2510,
+      "year": 2025,
+      "session": "2025",
+      "title": "Prekindergarten Through Grade 12 Education Budget Conforming",
+      "officialTitle": "Prekindergarten Through Grade 12 Education",
+      "outcome": "Enacted (approved by Governor July 3, 2025; Ch. 2025-203)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/2510",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Eases establishment of Schools of Hope charter schools and transfers loan fund money to the Schools of Hope program."
+        }
+      ]
+    },
+    {
+      "bill": "HB 875",
+      "billNumber": 875,
+      "year": 2025,
+      "session": "2025",
+      "title": "Educator Preparation",
+      "officialTitle": "Educator Preparation",
+      "outcome": "Enacted (approved by Governor June 2, 2025; Ch. 2025-107)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/875",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Directs a workgroup to revise the Florida Educator Accomplished Practices and requires development of a teacher examination and implementation plan for teacher preparation programs."
+        }
+      ]
+    },
+    {
+      "bill": "SB 182",
+      "billNumber": 182,
+      "year": 2026,
+      "session": "2026",
+      "title": "Education",
+      "officialTitle": "Education",
+      "outcome": "Enacted (approved by Governor Apr. 21, 2026; Ch. 2026-33)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/182",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars dismissing students from certain charter schools based on academic performance."
+        },
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires cursive writing instruction and creates a School Teacher Training and Mentoring Program."
+        }
+      ]
+    },
+    {
+      "bill": "SB 686",
+      "billNumber": 686,
+      "year": 2026,
+      "session": "2026",
+      "title": "Agricultural Enclaves",
+      "officialTitle": "Agricultural Enclaves",
+      "outcome": "Enacted (approved by Governor Apr. 21, 2026; Ch. 2026-34)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/686",
+      "issues": [
+        {
+          "issueKey": "property_rights",
+          "supportMeaning": "yea_supports",
+          "rationale": "Lets owners seek certification of agricultural enclaves and develop certified parcels for commercial, industrial, or single-family residential use."
+        },
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Authorizes residential development on certified agricultural enclaves."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1434",
+      "billNumber": 1434,
+      "year": 2026,
+      "session": "2026",
+      "title": "Infill Redevelopment Act",
+      "officialTitle": "Infill Redevelopment",
+      "outcome": "Enacted (approved by Governor May 22, 2026; Ch. 2026-84)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1434",
+      "issues": [
+        {
+          "issueKey": "housing_build",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires local governments to permit qualifying infill parcels to be developed with residential uses and bars local rules that restrict such development."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1329",
+      "billNumber": 1329,
+      "year": 2026,
+      "session": "2026",
+      "title": "Local Government Finances",
+      "officialTitle": "Local Government Finances",
+      "outcome": "Enacted (approved by Governor June 25, 2026; Ch. 2026-161)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1329",
+      "issues": [
+        {
+          "issueKey": "gov_transparency",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires counties to post budget development calendars, hold budget workshops, and post budget reduction exercises on county websites."
+        }
+      ]
+    },
+    {
+      "bill": "SB 1028",
+      "billNumber": 1028,
+      "year": 2026,
+      "session": "2026",
+      "title": "Citizens Property Insurance Corporation",
+      "officialTitle": "Citizens Property Insurance Corporation",
+      "outcome": "Enacted (approved by Governor June 17, 2026; Ch. 2026-150)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1028",
+      "issues": [
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Bars Citizens from issuing new commercial coverage under certain circumstances and creates a personal lines clearinghouse to move policies to private authorized insurers."
+        }
+      ]
+    },
+    {
+      "bill": "HB 445",
+      "billNumber": 445,
+      "year": 2026,
+      "session": "2026",
+      "title": "Dangerous Crimes",
+      "officialTitle": "Dangerous Crimes",
+      "outcome": "Enacted (approved by Governor Apr. 1, 2026; Ch. 2026-19)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/445",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Requires courts to remand anyone convicted of a dangerous crime to custody immediately pending sentencing and revises the definition of dangerous crime."
+        },
+        {
+          "issueKey": "bail_reform",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Removes the possibility of release on bond after conviction for a dangerous crime while awaiting sentencing."
+        }
+      ]
+    },
+    {
+      "bill": "SB 212",
+      "billNumber": 212,
+      "year": 2026,
+      "session": "2026",
+      "title": "Sexual Offenders and Sexual Predators",
+      "officialTitle": "Sexual Offenders and Sexual Predators",
+      "outcome": "Enacted (approved by Governor Apr. 1, 2026; Ch. 2026-17)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/212",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Tightens residency and proximity restrictions for certain sexual offenders, adds school notice requirements, and authorizes warrantless arrest on probable cause."
+        }
+      ]
+    },
+    {
+      "bill": "HB 351",
+      "billNumber": 351,
+      "year": 2025,
+      "session": "2025",
+      "title": "Dangerous Excessive Speeding",
+      "officialTitle": "Dangerous Excessive Speeding",
+      "outcome": "Enacted (approved by Governor May 23, 2025; Ch. 2025-77)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/351",
+      "issues": [
+        {
+          "issueKey": "tough_on_crime",
+          "supportMeaning": "yea_supports",
+          "rationale": "Defines dangerous excessive speeding as a criminal offense and requires people cited for certain driving infractions to appear at a hearing."
+        }
+      ]
+    },
+    {
+      "bill": "SB 248",
+      "billNumber": 248,
+      "year": 2025,
+      "session": "2025",
+      "title": "Student Participation in Extracurricular Sports",
+      "officialTitle": "Student Participation in Interscholastic and Intrascholastic Extracurricular Sports",
+      "outcome": "Enacted (approved by Governor May 22, 2025; Ch. 2025-52)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2025/248",
+      "issues": [
+        {
+          "issueKey": "school_choice",
+          "supportMeaning": "yea_supports",
+          "rationale": "Expands conditions under which home education and private school students may participate in interscholastic sports at FHSAA member schools."
+        }
+      ]
+    },
+    {
+      "bill": "HB 1279",
+      "billNumber": 1279,
+      "year": 2026,
+      "session": "2026",
+      "title": "Education",
+      "officialTitle": "Education",
+      "outcome": "Enacted (approved by Governor May 5, 2026; Ch. 2026-59)",
+      "sourceUrl": "https://www.flsenate.gov/Session/Bill/2026/1279",
+      "issues": [
+        {
+          "issueKey": "public_schools",
+          "supportMeaning": "yea_supports",
+          "rationale": "Revises virtual instruction information requirements and educational emergency conditions and authorizes students to carry FDA-approved epinephrine delivery devices."
+        }
+      ]
+    }
+  ]
+}

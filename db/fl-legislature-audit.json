@@ -1,0 +1,1933 @@
+{
+  "state": "FL",
+  "stateName": "Florida",
+  "legislature": "Florida Legislature",
+  "session": "2025-2026 Regular Sessions and 2025C, 2026D, 2026F Special Sessions",
+  "allTalliesVerified": true,
+  "unrecognizedNames": [],
+  "ambiguousNames": [],
+  "counts": {
+    "curatedBills": 34,
+    "countingRolls": 57,
+    "senateRolls": 24,
+    "houseRolls": 33,
+    "lopsidedRollsSkipped": 11,
+    "totalChamberVoteRows": 4828,
+    "matchedActiveVoteRows": 4560,
+    "activeSenateRoster": 39,
+    "matchedActiveSenators": 39,
+    "activeHouseRoster": 116,
+    "matchedActiveHouse": 116,
+    "nonRosterSenateVoters": 5,
+    "nonRosterHouseVoters": 10
+  },
+  "unmatchedActiveRoster": {
+    "senate": [],
+    "house": []
+  },
+  "nonRosterVoters": {
+    "note": "Voters on official 2025-2026 Florida floor roll calls who are not active profiled Florida legislators in cmp-data.js: predecessor/departed members later replaced in their seat, plus departed members whose seats are now vacant or held by members not yet profiled (Senate SD 39 vacant; House HD 13, HD 55, HD 78, HD 113 held by members not yet profiled).",
+    "senate": [
+      {
+        "name": "Avila (SD 39)",
+        "votes": 24
+      },
+      {
+        "name": "Collins (SD 14)",
+        "votes": 12
+      },
+      {
+        "name": "Fine (SD 19)",
+        "votes": 2
+      },
+      {
+        "name": "Ingoglia (SD 11)",
+        "votes": 12
+      },
+      {
+        "name": "Thompson (SD 15)",
+        "votes": 2
+      }
+    ],
+    "house": [
+      {
+        "name": "Bracy Davis (HD 40)",
+        "votes": 15
+      },
+      {
+        "name": "Caruso (HD 87)",
+        "votes": 15
+      },
+      {
+        "name": "Casello (HD 90)",
+        "votes": 15
+      },
+      {
+        "name": "Lopez, V. (HD 113)",
+        "votes": 15
+      },
+      {
+        "name": "Mayfield (HD 32)",
+        "votes": 13
+      },
+      {
+        "name": "Nixon (HD 13)",
+        "votes": 33
+      },
+      {
+        "name": "Persons-Mulicka (HD 78)",
+        "votes": 32
+      },
+      {
+        "name": "Steele (HD 55)",
+        "votes": 33
+      },
+      {
+        "name": "Temple (HD 52)",
+        "votes": 15
+      },
+      {
+        "name": "Tomkow (HD 51)",
+        "votes": 30
+      }
+    ]
+  },
+  "rollVerification": [
+    {
+      "bill": "SB 56",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-03",
+      "sequenceNumber": 8,
+      "version": "S 56 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/56/Vote/SenateVote_s00056c2008.PDF",
+      "officialTally": [
+        28,
+        9,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        9,
+        1
+      ],
+      "billPageTally": [
+        28,
+        9
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 56",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-04-30",
+      "sequenceNumber": 388,
+      "version": "S 56 c2",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/56/Vote/HouseVote_s00056c2388.PDF",
+      "officialTally": [
+        82,
+        28,
+        9
+      ],
+      "recomputedTally": [
+        82,
+        28,
+        9
+      ],
+      "billPageTally": [
+        82,
+        28
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 443",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-30",
+      "sequenceNumber": 52,
+      "version": "H 443 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/443/Vote/SenateVote_h00443c2052.PDF",
+      "officialTally": [
+        30,
+        7,
+        1
+      ],
+      "recomputedTally": [
+        30,
+        7,
+        1
+      ],
+      "billPageTally": [
+        30,
+        7
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 443",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-05-01",
+      "sequenceNumber": 393,
+      "version": "H 443 c2",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/443/Vote/HouseVote_h00443c2393.PDF",
+      "officialTally": [
+        86,
+        25,
+        8
+      ],
+      "recomputedTally": [
+        86,
+        25,
+        8
+      ],
+      "billPageTally": [
+        86,
+        25
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 653",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-30",
+      "sequenceNumber": 54,
+      "version": "H 653 Filed",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/653/Vote/SenateVote_h00653__054.PDF",
+      "officialTally": [
+        25,
+        12,
+        1
+      ],
+      "recomputedTally": [
+        25,
+        12,
+        1
+      ],
+      "billPageTally": [
+        25,
+        12
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 653",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-04-24",
+      "sequenceNumber": 206,
+      "version": "H 653 Filed",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/653/Vote/HouseVote_h00653__206.PDF",
+      "officialTally": [
+        99,
+        13,
+        7
+      ],
+      "recomputedTally": [
+        99,
+        13,
+        7
+      ],
+      "billPageTally": [
+        99,
+        13
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 903",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-29",
+      "sequenceNumber": 32,
+      "version": "H 903 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/903/Vote/SenateVote_h00903c2032.PDF",
+      "officialTally": [
+        26,
+        11,
+        1
+      ],
+      "recomputedTally": [
+        26,
+        11,
+        1
+      ],
+      "billPageTally": [
+        26,
+        11
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 903",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-04-16",
+      "sequenceNumber": 129,
+      "version": "H 903 c2",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/903/Vote/HouseVote_h00903c2129.PDF",
+      "officialTally": [
+        83,
+        33,
+        3
+      ],
+      "recomputedTally": [
+        83,
+        33,
+        3
+      ],
+      "billPageTally": [
+        83,
+        33
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1080",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-05-01",
+      "sequenceNumber": 15,
+      "version": "S 1080 e1",
+      "motion": "Returning Messages",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1080/Vote/SenateVote_s01080e1015.PDF",
+      "officialTally": [
+        29,
+        8,
+        1
+      ],
+      "recomputedTally": [
+        29,
+        8,
+        1
+      ],
+      "billPageTally": [
+        29,
+        8
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1080",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-04-30",
+      "sequenceNumber": 345,
+      "version": "S 1080 e1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1080/Vote/HouseVote_s01080e1345.PDF",
+      "officialTally": [
+        84,
+        29,
+        6
+      ],
+      "recomputedTally": [
+        84,
+        29,
+        6
+      ],
+      "billPageTally": [
+        84,
+        29
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1205",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-05-02",
+      "sequenceNumber": 10,
+      "version": "H 1205 e1",
+      "motion": "Returning Messages",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1205/Vote/SenateVote_h01205e1010.PDF",
+      "officialTally": [
+        28,
+        9,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        9,
+        1
+      ],
+      "billPageTally": [
+        28,
+        9
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1205",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-05-01",
+      "sequenceNumber": 403,
+      "version": "H 1205 e1",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1205/Vote/HouseVote_h01205e1403.PDF",
+      "officialTally": [
+        81,
+        30,
+        8
+      ],
+      "recomputedTally": [
+        81,
+        30,
+        8
+      ],
+      "billPageTally": [
+        81,
+        30
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1219",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-24",
+      "sequenceNumber": 51,
+      "version": "H 1219 c3",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1219/Vote/SenateVote_h01219c3051.PDF",
+      "officialTally": [
+        28,
+        9,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        9,
+        1
+      ],
+      "billPageTally": [
+        28,
+        9
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1219",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-04-23",
+      "sequenceNumber": 166,
+      "version": "H 1219 c3",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1219/Vote/HouseVote_h01219c3166.PDF",
+      "officialTally": [
+        91,
+        21,
+        7
+      ],
+      "recomputedTally": [
+        91,
+        21,
+        7
+      ],
+      "billPageTally": [
+        91,
+        21
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1804",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-28",
+      "sequenceNumber": 24,
+      "version": "S 1804 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1804/Vote/SenateVote_s01804c2024.PDF",
+      "officialTally": [
+        27,
+        11,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        11,
+        0
+      ],
+      "billPageTally": [
+        27,
+        11
+      ],
+      "memberRows": 38,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1804",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-04-30",
+      "sequenceNumber": 359,
+      "version": "S 1804 e1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/1804/Vote/HouseVote_s01804e1359.PDF",
+      "officialTally": [
+        95,
+        17,
+        7
+      ],
+      "recomputedTally": [
+        95,
+        17,
+        7
+      ],
+      "billPageTally": [
+        95,
+        17
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2C",
+      "session": "2025C",
+      "chamber": "S",
+      "date": "2025-02-13",
+      "sequenceNumber": 4,
+      "version": "S 2C Filed",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025C/2C/Vote/SenateVote_s00002C__004.PDF",
+      "officialTally": [
+        27,
+        10,
+        3
+      ],
+      "recomputedTally": [
+        27,
+        10,
+        3
+      ],
+      "billPageTally": [
+        27,
+        10
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2C",
+      "session": "2025C",
+      "chamber": "H",
+      "date": "2025-02-13",
+      "sequenceNumber": 13,
+      "version": "S 2C Filed",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025C/2C/Vote/HouseVote_s00002C__013.PDF",
+      "officialTally": [
+        85,
+        30,
+        4
+      ],
+      "recomputedTally": [
+        85,
+        30,
+        4
+      ],
+      "billPageTally": [
+        85,
+        30
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 4C",
+      "session": "2025C",
+      "chamber": "S",
+      "date": "2025-02-13",
+      "sequenceNumber": 2,
+      "version": "S 4C Filed",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025C/4C/Vote/SenateVote_s00004C__002.PDF",
+      "officialTally": [
+        25,
+        11,
+        4
+      ],
+      "recomputedTally": [
+        25,
+        11,
+        4
+      ],
+      "billPageTally": [
+        25,
+        11
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 4C",
+      "session": "2025C",
+      "chamber": "H",
+      "date": "2025-02-13",
+      "sequenceNumber": 12,
+      "version": "S 4C Filed",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025C/4C/Vote/HouseVote_s00004C__012.PDF",
+      "officialTally": [
+        85,
+        29,
+        5
+      ],
+      "recomputedTally": [
+        85,
+        29,
+        5
+      ],
+      "billPageTally": [
+        85,
+        29
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 399",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-13",
+      "sequenceNumber": 9,
+      "version": "H 399 e1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/399/Vote/SenateVote_h00399e1009.PDF",
+      "officialTally": [
+        27,
+        11,
+        1
+      ],
+      "recomputedTally": [
+        27,
+        11,
+        1
+      ],
+      "billPageTally": [
+        27,
+        11
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 399",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-13",
+      "sequenceNumber": 858,
+      "version": "H 399 e1",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/399/Vote/HouseVote_h00399e1858.PDF",
+      "officialTally": [
+        73,
+        27,
+        17
+      ],
+      "recomputedTally": [
+        73,
+        27,
+        17
+      ],
+      "billPageTally": [
+        73,
+        27
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 484",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-13",
+      "sequenceNumber": 6,
+      "version": "S 484 e1",
+      "motion": "Returning Messages",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/484/Vote/SenateVote_s00484e1006.PDF",
+      "officialTally": [
+        31,
+        6,
+        2
+      ],
+      "recomputedTally": [
+        31,
+        6,
+        2
+      ],
+      "billPageTally": [
+        31,
+        6
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 484",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 809,
+      "version": "S 484 e1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/484/Vote/HouseVote_s00484e1809.PDF",
+      "officialTally": [
+        92,
+        16,
+        9
+      ],
+      "recomputedTally": [
+        92,
+        16,
+        9
+      ],
+      "billPageTally": [
+        92,
+        16
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 757",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-11",
+      "sequenceNumber": 25,
+      "version": "H 757 e1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/757/Vote/SenateVote_h00757e1025.PDF",
+      "officialTally": [
+        26,
+        10,
+        3
+      ],
+      "recomputedTally": [
+        26,
+        10,
+        3
+      ],
+      "billPageTally": [
+        26,
+        10
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 757",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-12",
+      "sequenceNumber": 834,
+      "version": "H 757 e1",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/757/Vote/HouseVote_h00757e1834.PDF",
+      "officialTally": [
+        88,
+        20,
+        9
+      ],
+      "recomputedTally": [
+        88,
+        20,
+        9
+      ],
+      "billPageTally": [
+        88,
+        20
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 905",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-12",
+      "sequenceNumber": 13,
+      "version": "H 905 e1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/905/Vote/SenateVote_h00905e1013.PDF",
+      "officialTally": [
+        28,
+        11,
+        0
+      ],
+      "recomputedTally": [
+        28,
+        11,
+        0
+      ],
+      "billPageTally": [
+        28,
+        11
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 905",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-13",
+      "sequenceNumber": 853,
+      "version": "H 905 e1",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/905/Vote/HouseVote_h00905e1853.PDF",
+      "officialTally": [
+        83,
+        17,
+        17
+      ],
+      "recomputedTally": [
+        83,
+        17,
+        17
+      ],
+      "billPageTally": [
+        83,
+        17
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 991",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-12",
+      "sequenceNumber": 4,
+      "version": "H 991 e1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/991/Vote/SenateVote_h00991e1004.PDF",
+      "officialTally": [
+        27,
+        12,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        12,
+        0
+      ],
+      "billPageTally": [
+        27,
+        12
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 991",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-12",
+      "sequenceNumber": 847,
+      "version": "H 991 e1",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/991/Vote/HouseVote_h00991e1847.PDF",
+      "officialTally": [
+        77,
+        28,
+        12
+      ],
+      "recomputedTally": [
+        77,
+        28,
+        12
+      ],
+      "billPageTally": [
+        77,
+        28
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1134",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-04",
+      "sequenceNumber": 34,
+      "version": "S 1134 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1134/Vote/SenateVote_s01134c2034.PDF",
+      "officialTally": [
+        25,
+        11,
+        3
+      ],
+      "recomputedTally": [
+        25,
+        11,
+        3
+      ],
+      "billPageTally": [
+        25,
+        11
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1134",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-10",
+      "sequenceNumber": 761,
+      "version": "S 1134 e1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1134/Vote/HouseVote_s01134e1761.PDF",
+      "officialTally": [
+        77,
+        37,
+        3
+      ],
+      "recomputedTally": [
+        77,
+        37,
+        3
+      ],
+      "billPageTally": [
+        77,
+        37
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1217",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-11",
+      "sequenceNumber": 23,
+      "version": "H 1217 c1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1217/Vote/SenateVote_h01217c1023.PDF",
+      "officialTally": [
+        24,
+        12,
+        3
+      ],
+      "recomputedTally": [
+        24,
+        12,
+        3
+      ],
+      "billPageTally": [
+        24,
+        12
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1217",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-05",
+      "sequenceNumber": 703,
+      "version": "H 1217 c1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1217/Vote/HouseVote_h01217c1703.PDF",
+      "officialTally": [
+        80,
+        29,
+        8
+      ],
+      "recomputedTally": [
+        80,
+        29,
+        8
+      ],
+      "billPageTally": [
+        80,
+        29
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1296",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-06",
+      "sequenceNumber": 33,
+      "version": "S 1296 e1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1296/Vote/SenateVote_s01296e1033.PDF",
+      "officialTally": [
+        20,
+        14,
+        5
+      ],
+      "recomputedTally": [
+        20,
+        14,
+        5
+      ],
+      "billPageTally": [
+        20,
+        14
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1296",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 798,
+      "version": "S 1296 e1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1296/Vote/HouseVote_s01296e1798.PDF",
+      "officialTally": [
+        73,
+        37,
+        7
+      ],
+      "recomputedTally": [
+        73,
+        37,
+        7
+      ],
+      "billPageTally": [
+        73,
+        37
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1471",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-05",
+      "sequenceNumber": 33,
+      "version": "H 1471 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1471/Vote/SenateVote_h01471c2033.PDF",
+      "officialTally": [
+        25,
+        11,
+        3
+      ],
+      "recomputedTally": [
+        25,
+        11,
+        3
+      ],
+      "billPageTally": [
+        25,
+        11
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1471",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-12",
+      "sequenceNumber": 820,
+      "version": "H 1471 c2",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1471/Vote/HouseVote_h01471c2820.PDF",
+      "officialTally": [
+        80,
+        25,
+        12
+      ],
+      "recomputedTally": [
+        80,
+        25,
+        12
+      ],
+      "billPageTally": [
+        80,
+        25
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1D",
+      "session": "2026D",
+      "chamber": "S",
+      "date": "2026-04-29",
+      "sequenceNumber": 4,
+      "version": "H 1D Filed",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026D/1D/Vote/SenateVote_h00001D__004.PDF",
+      "officialTally": [
+        21,
+        17,
+        2
+      ],
+      "recomputedTally": [
+        21,
+        17,
+        2
+      ],
+      "billPageTally": [
+        21,
+        17
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1D",
+      "session": "2026D",
+      "chamber": "H",
+      "date": "2026-04-29",
+      "sequenceNumber": 863,
+      "version": "H 1D Filed",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026D/1D/Vote/HouseVote_h00001D__863.PDF",
+      "officialTally": [
+        83,
+        28,
+        8
+      ],
+      "recomputedTally": [
+        83,
+        28,
+        8
+      ],
+      "billPageTally": [
+        83,
+        28
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 4F",
+      "session": "2026F",
+      "chamber": "S",
+      "date": "2026-06-02",
+      "sequenceNumber": 7,
+      "version": "S 4F c1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026F/4F/Vote/SenateVote_s00004Fc1007.PDF",
+      "officialTally": [
+        30,
+        8,
+        2
+      ],
+      "recomputedTally": [
+        30,
+        8,
+        2
+      ],
+      "billPageTally": [
+        30,
+        8
+      ],
+      "memberRows": 40,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 4F",
+      "session": "2026F",
+      "chamber": "H",
+      "date": "2026-06-02",
+      "sequenceNumber": 902,
+      "version": "S 4F c1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026F/4F/Vote/HouseVote_s00004Fc1902.PDF",
+      "officialTally": [
+        75,
+        27,
+        16
+      ],
+      "recomputedTally": [
+        75,
+        27,
+        16
+      ],
+      "billPageTally": [
+        75,
+        27
+      ],
+      "memberRows": 118,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2502",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-06-16",
+      "sequenceNumber": 2,
+      "version": "S 2502 Filed",
+      "motion": "Conference Committee Report",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/2502/Vote/SenateVote_s02502__002.PDF",
+      "officialTally": [
+        24,
+        8,
+        7
+      ],
+      "recomputedTally": [
+        24,
+        8,
+        7
+      ],
+      "billPageTally": [
+        24,
+        8
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2502",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-06-16",
+      "sequenceNumber": 435,
+      "version": "S 2502 Filed",
+      "motion": "Conference Committee Report Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/2502/Vote/HouseVote_s02502__435.PDF",
+      "officialTally": [
+        87,
+        18,
+        15
+      ],
+      "recomputedTally": [
+        87,
+        18,
+        15
+      ],
+      "billPageTally": [
+        87,
+        18
+      ],
+      "memberRows": 120,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2510",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-06-16",
+      "sequenceNumber": 7,
+      "version": "S 2510 Filed",
+      "motion": "Conference Committee Report",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/2510/Vote/SenateVote_s02510__007.PDF",
+      "officialTally": [
+        25,
+        9,
+        5
+      ],
+      "recomputedTally": [
+        25,
+        9,
+        5
+      ],
+      "billPageTally": [
+        25,
+        9
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 2510",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-06-16",
+      "sequenceNumber": 440,
+      "version": "S 2510 Filed",
+      "motion": "Conference Committee Report Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/2510/Vote/HouseVote_s02510__440.PDF",
+      "officialTally": [
+        80,
+        24,
+        16
+      ],
+      "recomputedTally": [
+        80,
+        24,
+        16
+      ],
+      "billPageTally": [
+        80,
+        24
+      ],
+      "memberRows": 120,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 875",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-05-02",
+      "sequenceNumber": 20,
+      "version": "H 875 e1",
+      "motion": "Returning Messages",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/875/Vote/SenateVote_h00875e1020.PDF",
+      "officialTally": [
+        31,
+        0,
+        7
+      ],
+      "recomputedTally": [
+        31,
+        0,
+        7
+      ],
+      "billPageTally": [
+        31,
+        0
+      ],
+      "memberRows": 38,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 875",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-05-02",
+      "sequenceNumber": 408,
+      "version": "H 875 e1",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/875/Vote/HouseVote_h00875e1408.PDF",
+      "officialTally": [
+        91,
+        22,
+        6
+      ],
+      "recomputedTally": [
+        91,
+        22,
+        6
+      ],
+      "billPageTally": [
+        91,
+        22
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 182",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-12",
+      "sequenceNumber": 5,
+      "version": "S 182 c2",
+      "motion": "Returning Messages",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/182/Vote/SenateVote_s00182c2005.PDF",
+      "officialTally": [
+        37,
+        0,
+        2
+      ],
+      "recomputedTally": [
+        37,
+        0,
+        2
+      ],
+      "billPageTally": [
+        37,
+        0
+      ],
+      "memberRows": 39,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "SB 182",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-12",
+      "sequenceNumber": 850,
+      "version": "S 182 c2",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/182/Vote/HouseVote_s00182c2850.PDF",
+      "officialTally": [
+        91,
+        11,
+        15
+      ],
+      "recomputedTally": [
+        91,
+        11,
+        15
+      ],
+      "billPageTally": [
+        91,
+        11
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 686",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-02-26",
+      "sequenceNumber": 18,
+      "version": "S 686 c3",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/686/Vote/SenateVote_s00686c3018.PDF",
+      "officialTally": [
+        34,
+        2,
+        3
+      ],
+      "recomputedTally": [
+        34,
+        2,
+        3
+      ],
+      "billPageTally": [
+        34,
+        2
+      ],
+      "memberRows": 39,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "SB 686",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 792,
+      "version": "S 686 c3",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/686/Vote/HouseVote_s00686c3792.PDF",
+      "officialTally": [
+        90,
+        20,
+        7
+      ],
+      "recomputedTally": [
+        90,
+        20,
+        7
+      ],
+      "billPageTally": [
+        90,
+        20
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1434",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-05",
+      "sequenceNumber": 22,
+      "version": "S 1434 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1434/Vote/SenateVote_s01434c2022.PDF",
+      "officialTally": [
+        36,
+        0,
+        3
+      ],
+      "recomputedTally": [
+        36,
+        0,
+        3
+      ],
+      "billPageTally": [
+        36,
+        0
+      ],
+      "memberRows": 39,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "SB 1434",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-10",
+      "sequenceNumber": 765,
+      "version": "S 1434 c2",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1434/Vote/HouseVote_s01434c2765.PDF",
+      "officialTally": [
+        87,
+        24,
+        6
+      ],
+      "recomputedTally": [
+        87,
+        24,
+        6
+      ],
+      "billPageTally": [
+        87,
+        24
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1329",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-06",
+      "sequenceNumber": 11,
+      "version": "H 1329 e1",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1329/Vote/SenateVote_h01329e1011.PDF",
+      "officialTally": [
+        34,
+        0,
+        5
+      ],
+      "recomputedTally": [
+        34,
+        0,
+        5
+      ],
+      "billPageTally": [
+        34,
+        0
+      ],
+      "memberRows": 39,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 1329",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-12",
+      "sequenceNumber": 831,
+      "version": "H 1329 e1",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1329/Vote/HouseVote_h01329e1831.PDF",
+      "officialTally": [
+        87,
+        19,
+        11
+      ],
+      "recomputedTally": [
+        87,
+        19,
+        11
+      ],
+      "billPageTally": [
+        87,
+        19
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1028",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-04",
+      "sequenceNumber": 29,
+      "version": "S 1028 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1028/Vote/SenateVote_s01028c2029.PDF",
+      "officialTally": [
+        33,
+        1,
+        5
+      ],
+      "recomputedTally": [
+        33,
+        1,
+        5
+      ],
+      "billPageTally": [
+        33,
+        1
+      ],
+      "memberRows": 39,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "SB 1028",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-09",
+      "sequenceNumber": 746,
+      "version": "S 1028 e1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1028/Vote/HouseVote_s01028e1746.PDF",
+      "officialTally": [
+        88,
+        19,
+        10
+      ],
+      "recomputedTally": [
+        88,
+        19,
+        10
+      ],
+      "billPageTally": [
+        88,
+        19
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 445",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-04",
+      "sequenceNumber": 32,
+      "version": "H 445 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/445/Vote/SenateVote_h00445c2032.PDF",
+      "officialTally": [
+        37,
+        0,
+        2
+      ],
+      "recomputedTally": [
+        37,
+        0,
+        2
+      ],
+      "billPageTally": [
+        37,
+        0
+      ],
+      "memberRows": 39,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 445",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-02-25",
+      "sequenceNumber": 594,
+      "version": "H 445 c2",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/445/Vote/HouseVote_h00445c2594.PDF",
+      "officialTally": [
+        93,
+        20,
+        4
+      ],
+      "recomputedTally": [
+        93,
+        20,
+        4
+      ],
+      "billPageTally": [
+        93,
+        20
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 212",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-02-26",
+      "sequenceNumber": 25,
+      "version": "S 212 c3",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/212/Vote/SenateVote_s00212c3025.PDF",
+      "officialTally": [
+        31,
+        6,
+        2
+      ],
+      "recomputedTally": [
+        31,
+        6,
+        2
+      ],
+      "billPageTally": [
+        31,
+        6
+      ],
+      "memberRows": 39,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 212",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-11",
+      "sequenceNumber": 796,
+      "version": "S 212 e1",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/212/Vote/HouseVote_s00212e1796.PDF",
+      "officialTally": [
+        103,
+        9,
+        5
+      ],
+      "recomputedTally": [
+        103,
+        9,
+        5
+      ],
+      "billPageTally": [
+        103,
+        9
+      ],
+      "memberRows": 117,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 351",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-24",
+      "sequenceNumber": 30,
+      "version": "H 351 c3",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/351/Vote/SenateVote_h00351c3030.PDF",
+      "officialTally": [
+        37,
+        0,
+        1
+      ],
+      "recomputedTally": [
+        37,
+        0,
+        1
+      ],
+      "billPageTally": [
+        37,
+        0
+      ],
+      "memberRows": 38,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 351",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-04-23",
+      "sequenceNumber": 184,
+      "version": "H 351 c3",
+      "motion": "Passage Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/351/Vote/HouseVote_h00351c3184.PDF",
+      "officialTally": [
+        75,
+        38,
+        6
+      ],
+      "recomputedTally": [
+        75,
+        38,
+        6
+      ],
+      "billPageTally": [
+        75,
+        38
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 248",
+      "session": "2025",
+      "chamber": "S",
+      "date": "2025-04-30",
+      "sequenceNumber": 9,
+      "version": "S 248 c2",
+      "motion": "Returning Messages",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/248/Vote/SenateVote_s00248c2009.PDF",
+      "officialTally": [
+        36,
+        1,
+        1
+      ],
+      "recomputedTally": [
+        36,
+        1,
+        1
+      ],
+      "billPageTally": [
+        36,
+        1
+      ],
+      "memberRows": 38,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "SB 248",
+      "session": "2025",
+      "chamber": "H",
+      "date": "2025-05-02",
+      "sequenceNumber": 419,
+      "version": "S 248 c2",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2025/248/Vote/HouseVote_s00248c2419.PDF",
+      "officialTally": [
+        88,
+        10,
+        21
+      ],
+      "recomputedTally": [
+        88,
+        10,
+        21
+      ],
+      "billPageTally": [
+        88,
+        10
+      ],
+      "memberRows": 119,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1279",
+      "session": "2026",
+      "chamber": "S",
+      "date": "2026-03-13",
+      "sequenceNumber": 5,
+      "version": "H 1279 c2",
+      "motion": "Third Reading",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1279/Vote/SenateVote_h01279c2005.PDF",
+      "officialTally": [
+        36,
+        1,
+        2
+      ],
+      "recomputedTally": [
+        36,
+        1,
+        2
+      ],
+      "billPageTally": [
+        36,
+        1
+      ],
+      "memberRows": 39,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 1279",
+      "session": "2026",
+      "chamber": "H",
+      "date": "2026-03-13",
+      "sequenceNumber": 855,
+      "version": "H 1279 c2",
+      "motion": "Passage",
+      "votePdfUrl": "https://www.flsenate.gov/Session/Bill/2026/1279/Vote/HouseVote_h01279c2855.PDF",
+      "officialTally": [
+        81,
+        16,
+        20
+      ],
+      "recomputedTally": [
+        81,
+        16,
+        20
+      ],
+      "billPageTally": [
+        81,
+        16
+      ],
+      "memberRows": 117,
+      "lopsided": false,
+      "verified": true
+    }
+  ]
+}
