@@ -1,0 +1,931 @@
+{
+ "state": "CT",
+ "stateName": "Connecticut",
+ "legislature": "Connecticut General Assembly",
+ "session": "2025 Regular Session, November 2025 Special Session, and 2026 Regular Session",
+ "source": "Connecticut General Assembly official bill status pages and Senate and House roll-call vote PDFs (cga.ct.gov) for the 2025 Regular Session, November 2025 Special Session, and 2026 Regular Session; Public Act numbers confirmed from the official Public Act PDFs",
+ "bills": {
+  "2025RS|HB 7066": {
+   "title": "School procedures for immigration authorities and drone restrictions",
+   "officialTitle": "AN ACT CONCERNING INTERACTIONS BETWEEN SCHOOL PERSONNEL AND IMMIGRATION AUTHORITIES, THE PURCHASE AND OPERATION OF CERTAIN DRONES, GRANTS TO CERTAIN NONPROFIT ORGANIZATIONS, AND STUDENT ATHLETE COMPENSATION THROUGH ENDORSEMENT CONTRACTS AND REVENUE SHARING AGREEMENTS.",
+   "session": "2025RS",
+   "billNum": "HB 7066",
+   "outcome": "Enacted (signed by Governor March 3, 2025; Public Act 25-1)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07066&which_year=2025"
+  },
+  "2025RS|HB 7213": {
+   "title": "Minors' consent for reproductive health care without parental notice",
+   "officialTitle": "AN ACT CONCERNING ACCESS TO REPRODUCTIVE HEALTH CARE.",
+   "session": "2025RS",
+   "billNum": "HB 7213",
+   "outcome": "Enacted (signed by Governor June 9, 2025; Public Act 25-28)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07213&which_year=2025"
+  },
+  "2025RS|HB 7259": {
+   "title": "Civil immigration detainer limits and criminal justice revisions",
+   "officialTitle": "AN ACT CONCERNING REVISIONS TO VARIOUS STATUTES CONCERNING CRIMINAL JUSTICE.",
+   "session": "2025RS",
+   "billNum": "HB 7259",
+   "outcome": "Enacted (signed by Governor June 9, 2025; Public Act 25-29)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07259&which_year=2025"
+  },
+  "2025RS|SB 9": {
+   "title": "Climate resilience, sustainable planning and pesticide limits",
+   "officialTitle": "AN ACT CONCERNING THE ENVIRONMENT, CLIMATE AND SUSTAINABLE MUNICIPAL AND STATE PLANNING, AND THE USE OF NEONICOTINOIDS AND SECOND-GENERATION ANTICOAGULANT RODENTICIDES.",
+   "session": "2025RS",
+   "billNum": "SB 9",
+   "outcome": "Enacted (signed by Governor June 10, 2025; Public Act 25-33)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00009&which_year=2025"
+  },
+  "2025RS|HB 7042": {
+   "title": "Firearm Industry Responsibility Act implementation",
+   "officialTitle": "AN ACT CONCERNING IMPLEMENTATION OF THE FIREARM INDUSTRY RESPONSIBILITY ACT, FIREARMS PERMITS AND ELIGIBILITY CERTIFICATES AND SELF-DEFENSE.",
+   "session": "2025RS",
+   "billNum": "HB 7042",
+   "outcome": "Enacted (signed by Governor June 10, 2025; Public Act 25-43)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07042&which_year=2025"
+  },
+  "2025RS|SB 1": {
+   "title": "Early childhood endowment and special education resources",
+   "officialTitle": "AN ACT INCREASING RESOURCES FOR STUDENTS, SCHOOLS AND SPECIAL EDUCATION.",
+   "session": "2025RS",
+   "billNum": "SB 1",
+   "outcome": "Enacted (signed by Governor June 23, 2025; Public Act 25-93)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00001&which_year=2025"
+  },
+  "2025RS|SB 10": {
+   "title": "Health insurance and patient protection",
+   "officialTitle": "AN ACT CONCERNING HEALTH INSURANCE AND PATIENT PROTECTION.",
+   "session": "2025RS",
+   "billNum": "SB 10",
+   "outcome": "Enacted (signed by Governor June 24, 2025; Public Act 25-94)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00010&which_year=2025"
+  },
+  "2025RS|HB 5004": {
+   "title": "Greenhouse gas reduction goals and renewable energy",
+   "officialTitle": "AN ACT CONCERNING THE PROTECTION OF THE ENVIRONMENT AND THE DEVELOPMENT OF RENEWABLE ENERGY SOURCES AND ASSOCIATED JOB SECTORS.",
+   "session": "2025RS",
+   "billNum": "HB 5004",
+   "outcome": "Enacted (signed by Governor July 1, 2025; Public Act 25-125)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05004&which_year=2025"
+  },
+  "2025RS|HB 7287": {
+   "title": "State budget for the FY 2026-2027 biennium",
+   "officialTitle": "AN ACT CONCERNING THE STATE BUDGET FOR THE BIENNIUM ENDING JUNE 30, 2027, AND MAKING APPROPRIATIONS THEREFOR, AND PROVISIONS RELATED TO REVENUE AND OTHER ITEMS IMPLEMENTING THE STATE BUDGET.",
+   "session": "2025RS",
+   "billNum": "HB 7287",
+   "outcome": "Enacted (signed by Governor June 30, 2025; Public Act 25-168)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB07287&which_year=2025"
+  },
+  "2025NovSS|HB 8002": {
+   "title": "Housing growth planning and first-time homebuyer savings",
+   "officialTitle": "AN ACT CONCERNING HOUSING GROWTH.",
+   "session": "2025NovSS",
+   "billNum": "HB 8002",
+   "outcome": "Enacted (signed by Governor November 26, 2025; Public Act 25-1, November 2025 Special Session)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB08002&which_year=2025"
+  },
+  "2025NovSS|HB 8004": {
+   "title": "Children's behavioral health and November 2025 special session provisions",
+   "officialTitle": "AN ACT CONCERNING CHILDREN'S BEHAVIORAL HEALTH, A STANDARD SELF-EMPLOYMENT EXPENSE DEDUCTION FOR TEMPORARY FAMILY ASSISTANCE, THE TELECOMMUNICATIONS SURCHARGE TO SUPPORT THE FIREFIGHTERS CANCER RELIEF PROGRAM, COURTHOUSE OPERATIONS, DATA PROTECTION AND PROCEDURES FOR REDISTRICTING AND CORRECTING DISTRICTING ERRORS.",
+   "session": "2025NovSS",
+   "billNum": "HB 8004",
+   "outcome": "Enacted (signed by Governor November 18, 2025; Public Act 25-3, November 2025 Special Session)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB08004&which_year=2025"
+  },
+  "2026RS|SB 298": {
+   "title": "State fund reallocations, warehouse worker protections and election procedures",
+   "officialTitle": "AN ACT CONCERNING THE REALLOCATION OF CERTAIN STATE FUNDS AND VARIOUS PROVISIONS RELATING TO EDUCATION, PUBLIC SAFETY, GENERAL GOVERNMENT, ELECTIONS, INTERMEDIATE CARE FACILITIES AND WAREHOUSE DISTRIBUTION CENTERS.",
+   "session": "2026RS",
+   "billNum": "SB 298",
+   "outcome": "Enacted (signed by Governor March 3, 2026; Public Act 26-1)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00298&which_year=2026"
+  },
+  "2026RS|HB 5044": {
+   "title": "Connecticut vaccine standards",
+   "officialTitle": "AN ACT ESTABLISHING CONNECTICUT VACCINE STANDARDS.",
+   "session": "2026RS",
+   "billNum": "HB 5044",
+   "outcome": "Enacted (signed by Governor April 27, 2026; Public Act 26-3)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05044&which_year=2026"
+  },
+  "2026RS|HB 5350": {
+   "title": "Cannabis, hemp and infused beverage regulation",
+   "officialTitle": "AN ACT CONCERNING CANNABIS, HEMP AND INFUSED BEVERAGE REGULATION.",
+   "session": "2026RS",
+   "billNum": "HB 5350",
+   "outcome": "Enacted (signed by Governor May 20, 2026; Public Act 26-8)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05350&which_year=2026"
+  },
+  "2026RS|HB 5003": {
+   "title": "Workforce development and working conditions",
+   "officialTitle": "AN ACT CONCERNING WORKFORCE DEVELOPMENT AND WORKING CONDITIONS IN THE STATE.",
+   "session": "2026RS",
+   "billNum": "HB 5003",
+   "outcome": "Enacted (signed by Governor May 11, 2026; Public Act 26-12)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05003&which_year=2026"
+  },
+  "2026RS|SB 397": {
+   "title": "Civil rights actions, police oversight and license plate reader data",
+   "officialTitle": "AN ACT CONCERNING DEMOCRACY AND GOVERNMENT ACCOUNTABILITY AND THE USE AND RETENTION OF DATA DERIVED FROM AUTOMATED LICENSE PLATE READER SYSTEMS.",
+   "session": "2026RS",
+   "billNum": "SB 397",
+   "outcome": "Enacted (signed by Governor May 4, 2026; Public Act 26-14)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00397&which_year=2026"
+  },
+  "2026RS|HB 5468": {
+   "title": "Parent-managed learning (homeschool) withdrawal rules",
+   "officialTitle": "AN ACT CONCERNING THE PROVISION OF PARENT-MANAGED LEARNING.",
+   "session": "2026RS",
+   "billNum": "HB 5468",
+   "outcome": "Enacted (signed by Governor May 26, 2026; Public Act 26-37)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05468&which_year=2026"
+  },
+  "2026RS|HB 5043": {
+   "title": "Convertible pistols and unfinished frames ban",
+   "officialTitle": "AN ACT CONCERNING CONVERTIBLE PISTOLS, UNFINISHED FRAMES OR UNFINISHED LOWER RECEIVERS, VOLUNTARY RELINQUISHMENT OF FIREARMS AND AMMUNITION AND REFUNDABILITY OF PERMITS FOR SALE AT RETAIL OF FIREARMS AND FOR CARRYING OF PISTOLS AND REVOLVERS.",
+   "session": "2026RS",
+   "billNum": "HB 5043",
+   "outcome": "Enacted (signed by Governor May 26, 2026; Public Act 26-41)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05043&which_year=2026"
+  },
+  "2026RS|HB 5001": {
+   "title": "No-excuse absentee voting for all",
+   "officialTitle": "AN ACT CONCERNING ABSENTEE VOTING FOR ALL AND VARIOUS OTHER REFORMS RELATED TO THE ADMINISTRATION OF ELECTIONS.",
+   "session": "2026RS",
+   "billNum": "HB 5001",
+   "outcome": "Enacted (signed by Governor May 15, 2026; Public Act 26-42)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=HB05001&which_year=2026"
+  },
+  "2026RS|SB 1": {
+   "title": "State budget adjustments for FY 2027",
+   "officialTitle": "AN ACT MAKING ADJUSTMENTS TO THE STATE BUDGET FOR THE BIENNIUM ENDING JUNE 30, 2027, MAKING DEFICIENCY APPROPRIATIONS FOR THE FISCAL YEAR ENDING JUNE 30, 2026, AUTHORIZING AND ADJUSTING BONDS OF THE STATE AND CONCERNING PROVISIONS RELATING TO REVENUE, SCHOOL CONSTRUCTION AND OTHER ITEMS TO IMPLEMENT THE STATE BUDGET.",
+   "session": "2026RS",
+   "billNum": "SB 1",
+   "outcome": "Enacted (signed by Governor May 26, 2026; Public Act 26-68)",
+   "sourceUrl": "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&bill_num=SB00001&which_year=2026"
+  }
+ },
+ "rolls": [
+  {
+   "b": "HB 7066",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-02-24",
+   "vk": "HB7066_20250224_H_rc27",
+   "m": "House Roll Call Vote 27 (EMERGENCY CERTIFICATION)",
+   "r": "Passed",
+   "t": [
+    94,
+    49,
+    7
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00027-R00HB07066-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 7066",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-02-25",
+   "vk": "HB7066_20250225_S_rc38",
+   "m": "Senate Roll Call Vote 38 (PASS)",
+   "r": "Passed",
+   "t": [
+    25,
+    9,
+    1
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00038-R00HB07066-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 7213",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-05-01",
+   "vk": "HB7213_20250501_H_rc65",
+   "m": "House Roll Call Vote 65 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    117,
+    27,
+    7
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00065-R00HB07213-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 7213",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-05-27",
+   "vk": "HB7213_20250527_S_rc241",
+   "m": "Senate Roll Call Vote 241 (PASS)",
+   "r": "Passed",
+   "t": [
+    31,
+    5,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00241-R00HB07213-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "Y"
+   }
+  },
+  {
+   "b": "HB 7259",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-05-21",
+   "vk": "HB7259_20250521_H_rc169",
+   "m": "House Roll Call Vote 169 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    96,
+    51,
+    4
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00169-R00HB07259-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 7259",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-05-27",
+   "vk": "HB7259_20250527_S_rc247",
+   "m": "Senate Roll Call Vote 247 (PASS)",
+   "r": "Passed",
+   "t": [
+    25,
+    11,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00247-R00HB07259-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "SB 9",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-05-28",
+   "vk": "SB9_20250528_H_rc200",
+   "m": "House Roll Call Vote 200 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    115,
+    33,
+    3
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00200-R00SB00009-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "SB 9",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-05-15",
+   "vk": "SB9_20250515_S_rc176",
+   "m": "Senate Roll Call Vote 176 (ADOPT AS AMENDED BY SEN A)",
+   "r": "Passed",
+   "t": [
+    28,
+    8,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00176-R00SB00009-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 7042",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-04-30",
+   "vk": "HB7042_20250430_H_rc54",
+   "m": "House Roll Call Vote 54 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    100,
+    46,
+    5
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00054-R00HB07042-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 7042",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-05-30",
+   "vk": "HB7042_20250530_S_rc284",
+   "m": "Senate Roll Call Vote 284 (PASS)",
+   "r": "Passed",
+   "t": [
+    25,
+    11,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00284-R00HB07042-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "SB 1",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-05-31",
+   "vk": "SB1_20250531_H_rc251",
+   "m": "House Roll Call Vote 251 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    101,
+    45,
+    5
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00251-R00SB00001-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "SB 1",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-05-30",
+   "vk": "SB1_20250530_S_rc304",
+   "m": "Senate Roll Call Vote 304 (PASS AS AMENDED BY SEN A)",
+   "r": "Passed",
+   "t": [
+    32,
+    4,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00304-R00SB00001-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "SB 10",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-06-02",
+   "vk": "SB10_20250602_H_rc272",
+   "m": "House Roll Call Vote 272 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    122,
+    26,
+    3
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00272-R00SB00010-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "SB 10",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-05-21",
+   "vk": "SB10_20250521_S_rc211",
+   "m": "Senate Roll Call Vote 211 (PASS AS AMENDED BY SENATE A)",
+   "r": "Passed",
+   "t": [
+    31,
+    5,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00211-R00SB00010-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 5004",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-05-01",
+   "vk": "HB5004_20250501_H_rc62",
+   "m": "House Roll Call Vote 62 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    98,
+    47,
+    6
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00062-R00HB05004-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 5004",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-06-04",
+   "vk": "HB5004_20250604_S_rc383",
+   "m": "Senate Roll Call Vote 383 (PASS)",
+   "r": "Passed",
+   "t": [
+    26,
+    10,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00383-R00HB05004-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 7287",
+   "s": "2025RS",
+   "c": "H",
+   "d": "2025-06-02",
+   "vk": "HB7287_20250602_H_rc290",
+   "m": "House Roll Call Vote 290 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    99,
+    49,
+    3
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00290-R00HB07287-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 7287",
+   "s": "2025RS",
+   "c": "S",
+   "d": "2025-06-03",
+   "vk": "HB7287_20250603_S_rc360",
+   "m": "Senate Roll Call Vote 360 (PASS EMERGENCY CERTIFICATION)",
+   "r": "Passed",
+   "t": [
+    25,
+    11,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00360-R00HB07287-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 8002",
+   "s": "2025NovSS",
+   "c": "H",
+   "d": "2025-11-12",
+   "vk": "HB8002_20251112_H_rc385",
+   "m": "House Roll Call Vote 385 (EMERGENCY CERTIFICATION)",
+   "r": "Passed",
+   "t": [
+    90,
+    56,
+    4
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00385-R00HB08002-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 8002",
+   "s": "2025NovSS",
+   "c": "S",
+   "d": "2025-11-14",
+   "vk": "HB8002_20251114_S_rc452",
+   "m": "Senate Roll Call Vote 452 (PASS)",
+   "r": "Passed",
+   "t": [
+    24,
+    10,
+    2
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00452-R00HB08002-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 8004",
+   "s": "2025NovSS",
+   "c": "H",
+   "d": "2025-11-12",
+   "vk": "HB8004_20251112_H_rc388",
+   "m": "House Roll Call Vote 388 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    96,
+    48,
+    6
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/H/PDF/2025HV-00388-R00HB08004-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 8004",
+   "s": "2025NovSS",
+   "c": "S",
+   "d": "2025-11-13",
+   "vk": "HB8004_20251113_S_rc443",
+   "m": "Senate Roll Call Vote 443 (PASS)",
+   "r": "Passed",
+   "t": [
+    27,
+    8,
+    1
+   ],
+   "u": "https://www.cga.ct.gov/2025/VOTE/S/PDF/2025SV-00443-R00HB08004-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "SB 298",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-02-26",
+   "vk": "SB298_20260226_H_rc9",
+   "m": "House Roll Call Vote 9 (EMERGENCY CERTIFICATION)",
+   "r": "Passed",
+   "t": [
+    96,
+    48,
+    7
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00009-R00SB00298-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "SB 298",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-02-25",
+   "vk": "SB298_20260225_S_rc13",
+   "m": "Senate Roll Call Vote 13 (PASS)",
+   "r": "Passed",
+   "t": [
+    26,
+    10,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00013-R00SB00298-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 5044",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-04-21",
+   "vk": "HB5044_20260421_H_rc81",
+   "m": "House Roll Call Vote 81 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    89,
+    60,
+    2
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00081-R00HB05044-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 5044",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-04-23",
+   "vk": "HB5044_20260423_S_rc154",
+   "m": "Senate Roll Call Vote 154 (PASS)",
+   "r": "Passed",
+   "t": [
+    22,
+    12,
+    2
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00154-R00HB05044-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 5350",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-04-20",
+   "vk": "HB5350_20260420_H_rc77",
+   "m": "House Roll Call Vote 77 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    83,
+    61,
+    7
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00077-R00HB05350-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 5350",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-04-30",
+   "vk": "HB5350_20260430_S_rc221",
+   "m": "Senate Roll Call Vote 221 (PASS)",
+   "r": "Passed",
+   "t": [
+    18,
+    17,
+    1
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00221-R00HB05350-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "A"
+   }
+  },
+  {
+   "b": "HB 5003",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-04-28",
+   "vk": "HB5003_20260428_H_rc120",
+   "m": "House Roll Call Vote 120 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    117,
+    29,
+    5
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00120-R00HB05003-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 5003",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-05-01",
+   "vk": "HB5003_20260501_S_rc227",
+   "m": "Senate Roll Call Vote 227 (PASS)",
+   "r": "Passed",
+   "t": [
+    28,
+    7,
+    1
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00227-R00HB05003-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "SB 397",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-05-01",
+   "vk": "SB397_20260501_H_rc175",
+   "m": "House Roll Call Vote 175 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    91,
+    53,
+    7
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00175-R00SB00397-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "SB 397",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-04-14",
+   "vk": "SB397_20260414_S_rc103",
+   "m": "Senate Roll Call Vote 103 (PASS AS AMENDED BY SEN A AND B)",
+   "r": "Passed",
+   "t": [
+    24,
+    10,
+    2
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00103-R00SB00397-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 5468",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-04-23",
+   "vk": "HB5468_20260423_H_rc99",
+   "m": "House Roll Call Vote 99 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    96,
+    53,
+    2
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00099-R00HB05468-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 5468",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-05-04",
+   "vk": "HB5468_20260504_S_rc261",
+   "m": "Senate Roll Call Vote 261 (PASS)",
+   "r": "Passed",
+   "t": [
+    22,
+    14,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00261-R00HB05468-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 5043",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-04-22",
+   "vk": "HB5043_20260422_H_rc85",
+   "m": "House Roll Call Vote 85 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    86,
+    64,
+    1
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00085-R00HB05043-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 5043",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-05-06",
+   "vk": "HB5043_20260506_S_rc345",
+   "m": "Senate Roll Call Vote 345 (PASS)",
+   "r": "Passed",
+   "t": [
+    22,
+    11,
+    3
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00345-R00HB05043-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "HB 5001",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-04-23",
+   "vk": "HB5001_20260423_H_rc97",
+   "m": "House Roll Call Vote 97 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    101,
+    49,
+    1
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00097-R00HB05001-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "HB 5001",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-05-06",
+   "vk": "HB5001_20260506_S_rc370",
+   "m": "Senate Roll Call Vote 370",
+   "r": "Passed",
+   "t": [
+    25,
+    11,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00370-R00HB05001-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  },
+  {
+   "b": "SB 1",
+   "s": "2026RS",
+   "c": "H",
+   "d": "2026-05-02",
+   "vk": "SB1_20260502_H_rc204",
+   "m": "House Roll Call Vote 204 (AS AMENDED)",
+   "r": "Passed",
+   "t": [
+    127,
+    21,
+    3
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/H/PDF/2026HV-00204-R00SB00001-HV.PDF",
+   "v": {
+    "matt_ritter": "Y"
+   }
+  },
+  {
+   "b": "SB 1",
+   "s": "2026RS",
+   "c": "S",
+   "d": "2026-05-02",
+   "vk": "SB1_20260502_S_rc234",
+   "m": "Senate Roll Call Vote 234 (PASS AS AMENDED BY SEN A)",
+   "r": "Passed",
+   "t": [
+    30,
+    6,
+    0
+   ],
+   "u": "https://www.cga.ct.gov/2026/VOTE/S/PDF/2026SV-00234-R00SB00001-SV.PDF",
+   "v": {
+    "bob_duff": "Y",
+    "martin_looney": "Y",
+    "stephen_harding": "N"
+   }
+  }
+ ]
+}

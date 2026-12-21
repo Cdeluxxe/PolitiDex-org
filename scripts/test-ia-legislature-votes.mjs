@@ -270,7 +270,7 @@ test("voting-record function wires the Iowa State record outside the newest stat
   const attaches = calls.filter((c) => c !== "wyStateVotesPage");
   assert.equal(attaches.filter((c) => c === "iaAttachStateRecord").length, 1);
   const ii = attaches.indexOf("iaAttachStateRecord");
-  assert.ok(["arAttachStateRecord", "ctAttachStateRecord"].includes(attaches[ii + 1]), "Iowa wraps Arkansas or Connecticut directly: " + attaches[ii + 1]);
+  assert.equal(attaches[ii + 1], "ctAttachStateRecord", "Iowa wraps Connecticut directly: " + attaches[ii + 1]);
 });
 
 console.log("\nPassed " + pass + "/" + pass + " Iowa General Assembly voting record tests.");
