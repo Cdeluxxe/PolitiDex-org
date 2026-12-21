@@ -58,7 +58,16 @@ section("1 · the holder table");
     const h = SEAT_HOLDERS[s];
     ok(!!h && /^[a-z][a-z0-9_]*$/.test(h.pid) && !!h.name, `${s} names a sitting pid and a name`);
   }
-  eq(Object.keys(SEAT_HOLDERS).sort().join(","), seats.sort().join(","), "the table covers exactly the composer seats");
+  for (const s of seats) ok(Object.prototype.hasOwnProperty.call(SEAT_HOLDERS, s), s + " is in the holder table");
+  // A row outside the composer seats is a seat whose board is gone: either its
+  // holder left office and it is VACANT (pid/name null, the departed holder in
+  // previous), or its recorded holder still sits but no longer in that seat.
+  const retired = Object.keys(SEAT_HOLDERS).filter((s) => !Object.prototype.hasOwnProperty.call(COMPOSER_SEATS, s));
+  for (const s of retired) {
+    const h = SEAT_HOLDERS[s];
+    ok(h.pid === null ? (h.name === null && Array.isArray(h.previous) && h.previous.length > 0) : typeof h.pid === "string",
+      s + ": a retired seat is vacant with its history kept, or keeps its recorded holder");
+  }
   // district-board.js's own pid for every board that writes one down.
   const win = makeSandbox();
   vm.runInContext(R("district-board.js"), vm.createContext(win), { filename: "district-board.js" });

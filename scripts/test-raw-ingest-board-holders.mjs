@@ -57,7 +57,9 @@ async function t(name, f) {
 }
 const pagesOf = (r) => [...(r.sources || []), ...(r.official ? [r.official] : [])];
 const plain = (x) => JSON.parse(JSON.stringify(x));
-const LEG_SEATS = Object.entries(SEAT_HOLDERS).filter(([k]) => /^[a-z]{2}-state(?:house|senate)-/.test(k));
+// A VACANT seat (pid null: its holder left office and no successor is seated
+// yet) has no sitting member, so only seats with a sitting holder are checked.
+const LEG_SEATS = Object.entries(SEAT_HOLDERS).filter(([k, h]) => /^[a-z]{2}-state(?:house|senate)-/.test(k) && h?.pid);
 const ids = new Set(core.ROSTER.map((r) => r.politician_id));
 const aliasTargets = new Set(core.ROSTER.map((r) => SHARE.personAliases?.[r.politician_id]).filter(Boolean));
 const onRoster = (pid) => ids.has(pid) || ids.has(SHARE.personAliases?.[pid]) || aliasTargets.has(pid);
@@ -77,7 +79,7 @@ const holderRows = core.ROSTER.filter((r) => r.full_roster && SEAT_OF.has(r.poli
 });
 
 await t("every legislative board seat's sitting member is present on the rotation roster", () => {
-  assert.ok(LEG_SEATS.length >= 1954, `legislative board seats (${LEG_SEATS.length})`);
+  assert.ok(LEG_SEATS.length >= 1892, `legislative board seats (${LEG_SEATS.length})`);
   for (const [seat, h] of LEG_SEATS) assert.ok(h?.pid && onRoster(h.pid), `${seat}: ${h?.pid} is on the roster`);
   assert.equal(new Set(core.ROSTER.map((r) => r.politician_id)).size, core.ROSTER.length, "one row per politician");
   assert.ok(holderRows.length > 1500, `board holders on the full roster (${holderRows.length}; ${boardRows.length} as board_seat rows)`);
