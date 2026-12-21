@@ -935,7 +935,12 @@ async function getMemberStateVotes(politicianId: string, url: URL): Promise<Resp
     politicianId, params),
     politicianId, params),
     politicianId, params),
-    politicianId, params))))));
+    politicianId, params),
+    politicianId, params),
+    politicianId, params),
+    politicianId, params),
+    politicianId, params),
+    politicianId, params);
   return new Response(JSON.stringify(body), {
     status: 200,
     headers: { "content-type": "application/json", ...publicCdnHeaders({ status: 200, body, cacheControl: "public, max-age=120, stale-while-revalidate=600", varyQuery: true }) },
