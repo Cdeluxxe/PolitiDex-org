@@ -28,10 +28,10 @@ const activeIl = Object.entries(cmpSb.window.CMP_DATA || {}).filter(
     v.state === "Illinois" &&
     !v.former &&
     v.status !== "former" &&
-    (/^(Illinois State Senator|Illinois State Representative)$/i.test(v.office || "") || (LEADERS[id] && LEADERS[id].test(v.office || "")))
+    (/^(Illinois State Senator|Illinois State Representative)$/i.test(v.heldOffice || v.office || "") || (LEADERS[id] && LEADERS[id].test(v.office || "")))
 );
 const ACTIVE_IL_IDS = new Set(activeIl.map(([id]) => id));
-const ACTIVE_IL_SENATE = activeIl.filter(([id, v]) => /^Illinois State Senator$/i.test(v.office || "") || id === "don_harmon");
+const ACTIVE_IL_SENATE = activeIl.filter(([id, v]) => /^Illinois State Senator$/i.test(v.heldOffice || v.office || "") || id === "don_harmon");
 const ACTIVE_IL_HOUSE = activeIl.filter(([id]) => !ACTIVE_IL_SENATE.some(([sid]) => sid === id));
 const APPOINTEES = ["doody_il", "heitman_il"];
 
@@ -60,9 +60,9 @@ test("vr-illinois-bills.json has 36 curated enacted 104th GA bills with zero bil
   assert.equal(ilBills.stateName, "Illinois");
   assert.equal(ilBills.legislature, "Illinois General Assembly");
   assert.equal(ilBills.bills.length, 36);
-  assert.equal(ACTIVE_IL_IDS.size, 176);
+  assert.equal(ACTIVE_IL_IDS.size, 177);
   assert.equal(ACTIVE_IL_SENATE.length, 59);
-  assert.equal(ACTIVE_IL_HOUSE.length, 117);
+  assert.equal(ACTIVE_IL_HOUSE.length, 118);
 
   const forbidden = new Set(["weight", "weightLevel", "isPrimary", "primary"]);
   const seenBills = new Set();
@@ -103,7 +103,7 @@ test("ilLopsided enforces strict 10% minority threshold", () => {
   assert.equal(ilMod.ilLopsided([0, 0, 0]), true);
 });
 
-test("il-legislature-audit.json verifies 174/176 active profiled IL roster (59 Senate + 115 House), 2 post-session appointees, and allTalliesVerified", () => {
+test("il-legislature-audit.json verifies 175/177 active profiled IL roster (59 Senate + 116 House), 2 post-session appointees, and allTalliesVerified", () => {
   assert.equal(ilAudit.state, "IL");
   assert.equal(ilAudit.allTalliesVerified, true);
   assert.deepEqual(ilAudit.unrecognizedNames, []);
@@ -115,10 +115,10 @@ test("il-legislature-audit.json verifies 174/176 active profiled IL roster (59 S
   assert.equal(ilAudit.counts.lopsidedRollsSkipped, 0);
   assert.equal(ilAudit.counts.activeSenateRoster, 59);
   assert.equal(ilAudit.counts.matchedActiveSenators, 59);
-  assert.equal(ilAudit.counts.activeHouseRoster, 117);
-  assert.equal(ilAudit.counts.matchedActiveHouse, 115);
-  assert.equal(ilAudit.counts.activeProfiledLegislators, 176);
-  assert.equal(ilAudit.counts.matchedActiveProfiledLegislators, 174);
+  assert.equal(ilAudit.counts.activeHouseRoster, 118);
+  assert.equal(ilAudit.counts.matchedActiveHouse, 116);
+  assert.equal(ilAudit.counts.activeProfiledLegislators, 177);
+  assert.equal(ilAudit.counts.matchedActiveProfiledLegislators, 175);
   assert.deepEqual(ilAudit.unmatchedActiveRoster.senate, []);
   assert.deepEqual([...ilAudit.unmatchedActiveRoster.house].sort(), [...APPOINTEES].sort());
   assert.deepEqual(ilAudit.postSessionAppointees.members.map((m) => m.id).sort(), [...APPOINTEES].sort());
@@ -128,10 +128,10 @@ test("il-legislature-audit.json verifies 174/176 active profiled IL roster (59 S
   assert.deepEqual(ilAudit.nonRosterVoters.senate.map((x) => x.name), ["Dale Fowler (SD 59)"]);
   assert.deepEqual(ilAudit.nonRosterVoters.house.map((x) => x.name), [
     "Harry Benton (HD 97)",
-    "La Shawn K. Ford (HD 8)",
     "Martin Moylan (HD 55)",
     "Terra Costa Howard (HD 42)",
   ]);
+  assert.ok(!JSON.stringify(ilAudit.nonRosterVoters).includes("Ford"), "La Shawn K. Ford is no longer a non-roster voter");
   assert.equal(ilAudit.rollVerification.length, 72);
   assert.ok(ilAudit.rollVerification.every((r) => r.verified === true));
   assert.ok(
@@ -182,7 +182,7 @@ test("ilCountingRolls returns all 72 counting floor roll calls, all contested, a
     for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_IL_IDS.has(pid), "non-active IL voter ID in roll: " + pid);
   }
   const voters = new Set(ilVotes.rolls.flatMap((r) => Object.keys(r.v)));
-  assert.equal(voters.size, 174);
+  assert.equal(voters.size, 175);
   for (const id of ACTIVE_IL_IDS) {
     if (APPOINTEES.includes(id)) assert.ok(!voters.has(id), "post-session appointee must have no votes: " + id);
     else assert.ok(voters.has(id), "active profiled IL legislator missing: " + id);
@@ -191,6 +191,34 @@ test("ilCountingRolls returns all 72 counting floor roll calls, all contested, a
   const jacobs = ilVotes.rolls.filter((r) => r.v.jacobs_il);
   assert.equal(jacobs.length, 36);
   assert.ok(jacobs.every((r) => r.c === "H"));
+});
+
+test("HD 8 Rep. La Shawn K. Ford (la_ford, on file as his IL-7 candidacy row) has his 36 House roll calls", () => {
+  const rec = cmpSb.window.CMP_DATA.la_ford;
+  assert.equal(rec.office, "U.S. House Candidate (IL-7)", "display office keeps his IL-7 candidacy");
+  assert.equal(rec.candidate, true);
+  assert.equal(rec.heldOffice, "Illinois State Representative");
+  assert.equal(rec.heldDistrict, "HD 8");
+  assert.ok(ACTIVE_IL_IDS.has("la_ford"));
+  assert.ok(ACTIVE_IL_HOUSE.some(([id]) => id === "la_ford"));
+  const rolls = ilVotes.rolls.filter((r) => Object.prototype.hasOwnProperty.call(r.v, "la_ford"));
+  assert.equal(rolls.length, 36);
+  assert.ok(rolls.every((r) => r.c === "H"), "Ford's votes are House roll calls");
+  assert.ok(rolls.every((r) => /^https:\/\/ilga\.gov\/Documents\/legislation\/votehistory\/104\/house\//.test(r.u)));
+  const codes = rolls.map((r) => r.v.la_ford);
+  assert.equal(codes.filter((c) => c === "Y").length, 28);
+  assert.equal(codes.filter((c) => c === "A").length, 8);
+  assert.equal(codes.filter((c) => c === "N").length, 0);
+  // The State record lists his Yes/No votes (28 Yea, 0 Nay); the 8 absent rows are not listed.
+  const state = ilMod.ilStateRecordFrom(ilVotes, ilBills, "la_ford");
+  assert.ok(state);
+  assert.equal(state.total, 28);
+  assert.equal(state.votes.length, 28);
+  assert.ok(state.votes.every((v) => v.chamber === "house" && v.position === "yea"));
+  const page = ilMod.ilAttachStateRecordFrom(ilVotes, ilBills, null, "la_ford", { page: 1, pageSize: 20 });
+  assert.ok(page && page.stateRecord);
+  assert.equal(page.stateRecord.total, 28);
+  assert.equal(page.total, 28);
 });
 
 test("post-session appointees Scott Doody and Jessica Dixon Heitman honestly have 0 votes", () => {

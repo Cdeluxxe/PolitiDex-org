@@ -13,16 +13,16 @@
     "houseRolls": 36,
     "lopsidedRollsSkipped": 0,
     "totalChamberVoteRows": 6372,
-    "matchedActiveVoteRows": 6234,
+    "matchedActiveVoteRows": 6270,
     "activeSenateRoster": 59,
     "matchedActiveSenators": 59,
-    "activeHouseRoster": 117,
-    "matchedActiveHouse": 115,
-    "activeProfiledLegislators": 176,
-    "matchedActiveProfiledLegislators": 174,
+    "activeHouseRoster": 118,
+    "matchedActiveHouse": 116,
+    "activeProfiledLegislators": 177,
+    "matchedActiveProfiledLegislators": 175,
     "postSessionAppointeesWithNoVotes": 2,
     "nonRosterSenateVoters": 1,
-    "nonRosterHouseVoters": 4
+    "nonRosterHouseVoters": 3
   },
   "unmatchedActiveRoster": {
     "senate": [],
@@ -56,7 +56,7 @@
     "houseVoteRows": 36
   },
   "nonRosterVoters": {
-    "note": "Voters on the selected official 104th General Assembly floor roll calls who are not active profiled Illinois legislators in cmp-data.js: one sitting member profiled only as a U.S. House candidate (HD 8 La Shawn K. Ford) and four former-member voters (Senate SD 59 Dale Fowler; House HD 97 Harry Benton, HD 42 Terra Costa Howard, HD 55 Martin Moylan). Their votes are not assigned to anyone.",
+    "note": "Voters on the selected official 104th General Assembly floor roll calls who are not active profiled Illinois legislators in cmp-data.js: four former-member voters (Senate SD 59 Dale Fowler; House HD 97 Harry Benton, HD 42 Terra Costa Howard, HD 55 Martin Moylan). Their votes are not assigned to anyone.",
     "senate": [
       {
         "name": "Dale Fowler (SD 59)",
@@ -68,11 +68,6 @@
       {
         "name": "Harry Benton (HD 97)",
         "kind": "former-member voter (Jessica Dixon Heitman took office July 20, 2026)",
-        "votes": 36
-      },
-      {
-        "name": "La Shawn K. Ford (HD 8)",
-        "kind": "sitting member profiled only as U.S. House Candidate (IL-7)",
         "votes": 36
       },
       {

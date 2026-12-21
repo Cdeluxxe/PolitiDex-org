@@ -167,8 +167,13 @@ for (const [p, sd, hd, pid, nm, lpid] of NAMED) {
         named.add(pid);
         const rec = W.CMP_DATA[pid];
         ok(rec && String(rec.state).indexOf(st) === 0, `roster: ${pid} is not a ${st} record`);
-        ok(rec && /\bstate\b|\bassembly/i.test(rec.office), `roster: ${pid}'s office (${rec && rec.office}) does not name a state chamber`);
-        ok(rec && new RegExp("^(SD|HD|District)?\\s*" + d + "$").test(String(rec.district || "").trim()), `roster: ${pid}'s record does not name ${ch} ${d}`);
+        // A candidate row that still holds a state seat (la_ford: U.S. House
+        // Candidate (IL-7), sitting Illinois HD 8 Representative) names that seat
+        // in heldOffice / heldDistrict; the seat walk reads those first.
+        const seatOffice = rec && (rec.heldOffice || rec.office);
+        const seatDistrict = rec && (rec.heldDistrict || rec.district);
+        ok(rec && /\bstate\b|\bassembly/i.test(seatOffice), `roster: ${pid}'s office (${seatOffice}) does not name a state chamber`);
+        ok(rec && new RegExp("^(SD|HD|District)?\\s*" + d + "$").test(String(seatDistrict || "").trim()), `roster: ${pid}'s record does not name ${ch} ${d}`);
         eq(W.pdxSeatClaim(pid, ch, d) === "mismatch", false, `roster: ${pid} seated in ${st} ${ch} ${d}, which its record contradicts`);
       }
     }

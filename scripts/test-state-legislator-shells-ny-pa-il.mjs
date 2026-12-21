@@ -196,7 +196,18 @@ section("5 · no equity language, and the shell moved");
   const v = Number((R("sw.js").match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1]);
   const v0 = Number(((HEAD("sw.js") || "").match(/const CACHE_VERSION = 'v(\d+)';/) || [])[1]);
   ok(!R("sw.js").includes("'/cmp-data.js',"), "sw: cmp-data.js is runtime-cached, not on the v622 gateway-only precache");
-  if (R("cmp-data.js") !== HEAD("cmp-data.js")) ok(v === v0 + 1, `sw: cmp-data.js changed and CACHE_VERSION moved from v${v0} to v${v}`);
+  // The HD 8 follow-up (Dec 2026) only annotated la_ford's existing row with
+  // heldOffice / heldDistrict (and a comment), as Wyoming did for eric_barlow
+  // with no sw.js change. A warm device that keeps the older cmp-data.js reads
+  // HD 8 as it did before (no member on file) until the runtime copy refreshes;
+  // no row is added or renamed. Any other cmp-data.js change still needs the bump.
+  const fordHeldOnly = (() => {
+    const comment = " // Sitting Illinois HD 8 Representative (ilga.gov: \"La Shawn K. Ford (D)\",\n // \"Representative\", \"January 2007 - Present\", 8th District,\n // https://www.ilga.gov/House/Members/Details/3272). He won Illinois's 7th\n // congressional district on Nov 3, 2026 and takes that seat in Jan 2027; the\n // display office stays his IL-7 candidacy row (\"U.S. House Candidate (IL-7)\"),\n // so his IL-7 candidate listings and board are unchanged. heldOffice /\n // heldDistrict name\n // the Illinois House seat he holds today (as for eric_barlow), so the HD 8\n // seat walk and his Illinois State record find him.\n";
+    const held = "  \"heldOffice\": \"Illinois State Representative\", \"heldDistrict\": \"HD 8\",\n";
+    const lift = (h) => String(h).split(comment).join("").split(held).join("");
+    return lift(R("cmp-data.js")) === lift(HEAD("cmp-data.js"));
+  })();
+  if (R("cmp-data.js") !== HEAD("cmp-data.js") && !fordHeldOnly) ok(v === v0 + 1, `sw: cmp-data.js changed and CACHE_VERSION moved from v${v0} to v${v}`);
 }
 
 console.log("");

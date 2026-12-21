@@ -5067,6 +5067,12 @@
    "state": "Illinois",
    "chamber": "State Senate",
    "district": 13
+  },
+  {
+   "pid": "la_ford",
+   "state": "Illinois",
+   "chamber": "State House",
+   "district": 8
   }
  ],
  "districtSet": [
@@ -5144,14 +5150,6 @@
    "chamber": "State House",
    "district": 37,
    "rosterOffice": "U.S. House Candidate (NY-7)"
-  },
-  {
-   "pid": "la_ford",
-   "name": "La Shawn K. Ford",
-   "state": "Illinois",
-   "chamber": "State House",
-   "district": 8,
-   "rosterOffice": "U.S. House Candidate (IL-7)"
   }
  ],
  "officeCorrected": [
@@ -5164,6 +5162,20 @@
    "was": "New York State Senator",
    "source": "https://www.nysenate.gov/senators/michael-gianaris",
    "note": "Served from January 1, 2011 to August 10, 2026; https://www.nysenate.gov/district/12 reads \"Vacant Senatorial Seat\"."
+  }
+ ],
+ "heldSeatUpdates": [
+  {
+   "pid": "la_ford",
+   "name": "La Shawn K. Ford",
+   "state": "Illinois",
+   "chamber": "State House",
+   "district": 8,
+   "rosterOffice": "U.S. House Candidate (IL-7)",
+   "heldOffice": "Illinois State Representative",
+   "heldDistrict": "HD 8",
+   "source": "https://www.ilga.gov/House/Members/Details/3272",
+   "note": "Dec 2026 follow-up to the Illinois State record: ilga.gov lists La Shawn K. Ford (D) as the sitting Representative for the 8th District, January 2007 - Present. His row keeps its IL-7 candidacy display office and gains heldOffice / heldDistrict for HD 8 (the eric_barlow held-seat pattern), so it moved from onFileAsCandidate to alreadyHeld and HD 8 now names la_ford."
   }
  ]
 }

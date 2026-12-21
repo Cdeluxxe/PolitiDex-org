@@ -115,6 +115,7 @@
     "kifowit_il": {"name":"Stephanie A. Kifowit","office":"Illinois State Representative","state":"Illinois","district":"HD 84"},
     "kimberly_lightford": {"name":"Kimberly Lightford","office":"Illinois State Senator","state":"Illinois","district":"SD 4","party":"D"},
     "koehler_il": {"name":"David Koehler","office":"Illinois State Senator","state":"Illinois","district":"SD 46"},
+    "la_ford": {"name":"La Shawn K. Ford","office":"Illinois State Representative","state":"Illinois","district":"HD 8","party":"D"},
     "lapointe_il": {"name":"Lindsey LaPointe","office":"Illinois State Representative","state":"Illinois","district":"HD 19"},
     "lauren_underwood": {"name":"Lauren Underwood","office":"U.S. Representative","state":"Illinois · IL-14","party":"D"},
     "lewis_il": {"name":"Seth Lewis","office":"Illinois State Senator","state":"Illinois","district":"SD 24"},
