@@ -124,7 +124,7 @@ t("batch 1, batch 2, batch 3 and the Open States file are unchanged (byte-identi
 t("merge order: batch 4 is spread last, after batch 3 and the Open States file", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_BATCH4 from "../../db/raw-ingest-state-leg-url-seed-batch4.json"'), "batch 4 imported");
-  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "batch 4 spread after batch 3, before the roster-cleanup seed, the Michigan + Hawaii seed, the Maine 133rd seed and the final-4 seed");
+  assert.ok(core.includes("...(OPENSTATES_MEMBER_PAGES.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH2.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH3.politicians || {}), ...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}), ...(STATE_LEG_URL_SEED_KS.politicians || {}), ...(STATE_LEG_URL_SEED_FINAL_4.politicians || {}) } }"), "batch 4 spread after batch 3, before the roster-cleanup seed, the Michigan + Hawaii seed, the Maine 133rd seed and the final-4 seed");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
 
@@ -151,6 +151,7 @@ const meUrls = new Map(Object.entries(meSeed.politicians).filter(([, v]) => v.ur
 // Final-4 seed, spread last, after the Maine 133rd seed (howell_mt).
 const f4Seed = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json"));
 const f4Ids = new Set(Object.keys(f4Seed.politicians));
+const ksIds = new Set(Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-ks.json")).politicians)); // Kansas full-roster seed, spread after the Maine 133rd seed and before the final-4 seed
 const f4Urls = new Map(Object.entries(f4Seed.politicians).map(([p, v]) => [p, v.url]));
 const seedIds = new Set(Object.keys(seed.politicians));
 const earlierIds = new Set([...Object.keys(b1.politicians), ...Object.keys(b2.politicians), ...Object.keys(b3.politicians)]);
@@ -211,7 +212,7 @@ t("every row batch 4 does not seed is unchanged by batch 4; no row loses a URL",
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !rcIds.has(r.pid) && !mhIds.has(r.pid) && !meIds.has(r.pid) && !f4Ids.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !rcIds.has(r.pid) && !mhIds.has(r.pid) && !meIds.has(r.pid) && !f4Ids.has(r.pid) && !ksIds.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);

@@ -1,0 +1,2419 @@
+{
+ "_note": "Kansas full-roster URL seed for the raw-ingest URL resolver's step 6 (netlify/lib/raw-ingest-resolve.mjs resolveOpenStates), spread last after the final-4 seed, the Maine 133rd seed, the Michigan + Hawaii seed, the roster-cleanup seed, batches 4, 3, 2 and 1 and the Open States file. Rows for the 160 sitting Kansas legislators newly profiled as Kansas State Senator / Kansas State Representative (_ks ids). Same record shape as db/raw-ingest-openstates-member-pages-2026-12.json and the earlier state-leg URL seeds, all left byte-for-byte unchanged. Every seeded URL is the official kslegislature.gov member page listed by Open States and passes page-ownership.mjs as the legislator's own page (legislature_member_page). Senate President Ty Masterson and the four sitting legislators profiled as statewide candidates (cindy_holscher, jeffrey_klemp, pat_proctor, kc_ohaebosim) are not seeded here. Zero Tavily calls.",
+ "version": "state-leg-url-seed-ks-v1",
+ "batch": "ks-full-roster",
+ "states": [
+  "KS"
+ ],
+ "source": "https://data.openstates.org/people/current/ks.csv; https://www.kslegislature.gov/li/b2025_26/members/<slug>/ (fetched 2026-12-21)",
+ "fetched_on": "2026-12-21",
+ "summary": {
+  "seeded": 160,
+  "by_state_chamber": {
+   "KS senate": 37,
+   "KS house": 123
+  }
+ },
+ "politicians": {
+  "abi_boatman_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_boatman_abi_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "86",
+   "openstates_id": "ocd-person/052c229e-ad06-4b61-abec-4e64858b3a3b",
+   "openstates_name": "Abi Boatman",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 86) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Abi Boatman (ocd-person/052c229e-ad06-4b61-abec-4e64858b3a3b), District 86",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_boatman_abi_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 86 representative when checked on 2026-12-21"
+   ]
+  },
+  "adam_smith_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_smith_adam_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "120",
+   "openstates_id": "ocd-person/c1802270-0126-4be5-b7e7-1a9a472f5fd7",
+   "openstates_name": "Adam Smith",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 120) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Adam Smith (ocd-person/c1802270-0126-4be5-b7e7-1a9a472f5fd7), District 120",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_smith_adam_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 120 representative when checked on 2026-12-21"
+   ]
+  },
+  "adam_thomas_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_thomas_adam_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "23",
+   "openstates_id": "ocd-person/2c46aedb-f7a4-4f9a-bade-5ae192acc2a3",
+   "openstates_name": "Adam Thomas",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 23) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Adam Thomas (ocd-person/2c46aedb-f7a4-4f9a-bade-5ae192acc2a3), District 23",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_thomas_adam_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 23 senator when checked on 2026-12-21"
+   ]
+  },
+  "adam_turk_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_turk_adam_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "117",
+   "openstates_id": "ocd-person/d7dd1de1-73e2-438a-bf25-c70e12ede30d",
+   "openstates_name": "Adam Turk",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 117) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Adam Turk (ocd-person/d7dd1de1-73e2-438a-bf25-c70e12ede30d), District 117",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_turk_adam_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 117 representative when checked on 2026-12-21"
+   ]
+  },
+  "alexis_simmons_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_simmons_alexis_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "58",
+   "openstates_id": "ocd-person/f3a06f5c-fe9a-42c9-ad04-82e1532b6979",
+   "openstates_name": "Alexis Simmons",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 58) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Alexis Simmons (ocd-person/f3a06f5c-fe9a-42c9-ad04-82e1532b6979), District 58",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_simmons_alexis_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 58 representative when checked on 2026-12-21"
+   ]
+  },
+  "allen_reavis_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_reavis_allen_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "63",
+   "openstates_id": "ocd-person/47445ee6-4c28-496c-b5a2-2f666fc62d46",
+   "openstates_name": "Allen Reavis",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 63) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Allen Reavis (ocd-person/47445ee6-4c28-496c-b5a2-2f666fc62d46), District 63",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_reavis_allen_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 63 representative when checked on 2026-12-21"
+   ]
+  },
+  "angel_roeser_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_roeser_angelina_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "67",
+   "openstates_id": "ocd-person/372f4e97-d36e-41c3-aae3-fd69da828ee5",
+   "openstates_name": "Angel Roeser",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 67) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Angel Roeser (ocd-person/372f4e97-d36e-41c3-aae3-fd69da828ee5), District 67",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_roeser_angelina_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 67 representative when checked on 2026-12-21"
+   ]
+  },
+  "angela_martinez_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_martinez_angela_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "103",
+   "openstates_id": "ocd-person/a587476a-1201-4d9f-b8b7-ac6f74b3f6ce",
+   "openstates_name": "Angela Martinez",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 103) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Angela Martinez (ocd-person/a587476a-1201-4d9f-b8b7-ac6f74b3f6ce), District 103",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_martinez_angela_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 103 representative when checked on 2026-12-21"
+   ]
+  },
+  "angela_stiens_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_stiens_angela_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "39",
+   "openstates_id": "ocd-person/e0cddd71-639c-4b74-8dea-bc189418034d",
+   "openstates_name": "Angela Stiens",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 39) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Angela Stiens (ocd-person/e0cddd71-639c-4b74-8dea-bc189418034d), District 39",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_stiens_angela_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 39 representative when checked on 2026-12-21"
+   ]
+  },
+  "avery_anderson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_anderson_avery_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "72",
+   "openstates_id": "ocd-person/4544fc4e-fff8-4bbe-bc29-4e28c6be3179",
+   "openstates_name": "Avery Anderson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 72) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Avery Anderson (ocd-person/4544fc4e-fff8-4bbe-bc29-4e28c6be3179), District 72",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_anderson_avery_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 72 representative when checked on 2026-12-21"
+   ]
+  },
+  "barb_wasinger_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_wasinger_barbara_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "111",
+   "openstates_id": "ocd-person/7aac5ab6-1590-4cfe-8c02-d61f292497c8",
+   "openstates_name": "Barb Wasinger",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 111) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Barb Wasinger (ocd-person/7aac5ab6-1590-4cfe-8c02-d61f292497c8), District 111",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_wasinger_barbara_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 111 representative when checked on 2026-12-21"
+   ]
+  },
+  "barbara_ballard_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_ballard_barbara_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "44",
+   "openstates_id": "ocd-person/3bf41768-e1b5-4017-8ab5-8d1fb1d6521c",
+   "openstates_name": "Barbara Ballard",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 44) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Barbara Ballard (ocd-person/3bf41768-e1b5-4017-8ab5-8d1fb1d6521c), District 44",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_ballard_barbara_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 44 representative when checked on 2026-12-21"
+   ]
+  },
+  "beverly_gossage_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_gossage_beverly_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "9",
+   "openstates_id": "ocd-person/35630402-1f6a-4a3e-b6cf-48c1b93bd6ae",
+   "openstates_name": "Beverly Gossage",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 9) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Beverly Gossage (ocd-person/35630402-1f6a-4a3e-b6cf-48c1b93bd6ae), District 9",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_gossage_beverly_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 9 senator when checked on 2026-12-21"
+   ]
+  },
+  "bill_bloom_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_bloom_lewis_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "64",
+   "openstates_id": "ocd-person/e6316819-6e7e-4560-9acf-a7c28e5cfbe7",
+   "openstates_name": "Bill Bloom",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 64) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Bill Bloom (ocd-person/e6316819-6e7e-4560-9acf-a7c28e5cfbe7), District 64",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_bloom_lewis_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 64 representative when checked on 2026-12-21"
+   ]
+  },
+  "bill_clifford_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_clifford_william_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "39",
+   "openstates_id": "ocd-person/463dcd61-1bf6-4182-ae6f-a840e43ea7fe",
+   "openstates_name": "Bill Clifford",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 39) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Bill Clifford (ocd-person/463dcd61-1bf6-4182-ae6f-a840e43ea7fe), District 39",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_clifford_william_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 39 senator when checked on 2026-12-21"
+   ]
+  },
+  "bill_rhiley_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_rhiley_bill_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "80",
+   "openstates_id": "ocd-person/d01abc3e-cce3-450e-8d2c-41491b5bbde6",
+   "openstates_name": "Bill Rhiley",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 80) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Bill Rhiley (ocd-person/d01abc3e-cce3-450e-8d2c-41491b5bbde6), District 80",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_rhiley_bill_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 80 representative when checked on 2026-12-21"
+   ]
+  },
+  "bill_sutton_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_sutton_william_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "43",
+   "openstates_id": "ocd-person/dc23fc2c-0f64-4fab-96ec-951f0efbe7bb",
+   "openstates_name": "Bill Sutton",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 43) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Bill Sutton (ocd-person/dc23fc2c-0f64-4fab-96ec-951f0efbe7bb), District 43",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_sutton_william_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 43 representative when checked on 2026-12-21"
+   ]
+  },
+  "blake_carpenter_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_carpenter_blake_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "81",
+   "openstates_id": "ocd-person/38998536-e18f-44bb-8e80-01bfee04e991",
+   "openstates_name": "Blake Carpenter",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 81) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Blake Carpenter (ocd-person/38998536-e18f-44bb-8e80-01bfee04e991), District 81",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_carpenter_blake_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 81 representative when checked on 2026-12-21"
+   ]
+  },
+  "bob_lewis_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_lewis_bob_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "123",
+   "openstates_id": "ocd-person/05ca3b77-c9d8-4d8e-92bf-603b2f71eda6",
+   "openstates_name": "Bob Lewis",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 123) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Bob Lewis (ocd-person/05ca3b77-c9d8-4d8e-92bf-603b2f71eda6), District 123",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_lewis_bob_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 123 representative when checked on 2026-12-21"
+   ]
+  },
+  "brad_barrett_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_barrett_bradley_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "76",
+   "openstates_id": "ocd-person/cb7f246f-5619-4086-8e6a-79614bcbaca6",
+   "openstates_name": "Brad Barrett",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 76) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Brad Barrett (ocd-person/cb7f246f-5619-4086-8e6a-79614bcbaca6), District 76",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_barrett_bradley_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 76 representative when checked on 2026-12-21"
+   ]
+  },
+  "brad_starnes_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_starnes_brad_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "22",
+   "openstates_id": "ocd-person/2b66826b-7af3-4053-8d3b-90dbcf4f0740",
+   "openstates_name": "Brad Starnes",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 22) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Brad Starnes (ocd-person/2b66826b-7af3-4053-8d3b-90dbcf4f0740), District 22",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_starnes_brad_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 22 senator when checked on 2026-12-21"
+   ]
+  },
+  "brandon_woodard_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_woodard_brandon_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "108",
+   "openstates_id": "ocd-person/c56cf970-39c2-4821-8723-a85dfe09cd6b",
+   "openstates_name": "Brandon Woodard",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 108) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Brandon Woodard (ocd-person/c56cf970-39c2-4821-8723-a85dfe09cd6b), District 108",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_woodard_brandon_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 108 representative when checked on 2026-12-21"
+   ]
+  },
+  "brenda_dietrich_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_dietrich_brenda_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "20",
+   "openstates_id": "ocd-person/57c530cc-4575-431e-9118-11f64fa3a573",
+   "openstates_name": "Brenda Dietrich",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 20) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Brenda Dietrich (ocd-person/57c530cc-4575-431e-9118-11f64fa3a573), District 20",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_dietrich_brenda_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 20 senator when checked on 2026-12-21"
+   ]
+  },
+  "brett_fairchild_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_fairchild_brett_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "113",
+   "openstates_id": "ocd-person/ca3f1bf6-44e0-4d67-b242-3cd29905723c",
+   "openstates_name": "Brett Fairchild",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 113) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Brett Fairchild (ocd-person/ca3f1bf6-44e0-4d67-b242-3cd29905723c), District 113",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_fairchild_brett_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 113 representative when checked on 2026-12-21"
+   ]
+  },
+  "brian_bergkamp_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_bergkamp_brian_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "93",
+   "openstates_id": "ocd-person/ee28d684-dc5b-4923-a56f-7fef74c9ef67",
+   "openstates_name": "Brian Bergkamp",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 93) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Brian Bergkamp (ocd-person/ee28d684-dc5b-4923-a56f-7fef74c9ef67), District 93",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_bergkamp_brian_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 93 representative when checked on 2026-12-21"
+   ]
+  },
+  "brooklynne_mosley_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_mosley_brooklynne_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "46",
+   "openstates_id": "ocd-person/7191d22a-a111-4e14-b3d2-87c4084bea1b",
+   "openstates_name": "Brooklynne Mosley",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 46) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Brooklynne Mosley (ocd-person/7191d22a-a111-4e14-b3d2-87c4084bea1b), District 46",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_mosley_brooklynne_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 46 representative when checked on 2026-12-21"
+   ]
+  },
+  "carl_turner_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_turner_carl_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "28",
+   "openstates_id": "ocd-person/71b474cb-1732-41fc-b525-4d53911cbbbe",
+   "openstates_name": "Carl Turner",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 28) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Carl Turner (ocd-person/71b474cb-1732-41fc-b525-4d53911cbbbe), District 28",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_turner_carl_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 28 representative when checked on 2026-12-21"
+   ]
+  },
+  "carolyn_caiharr_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_caiharr_carolyn_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "33",
+   "openstates_id": "ocd-person/f1e5ad82-52f7-4a6a-b028-40df8a3f929b",
+   "openstates_name": "Carolyn Caiharr",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 33) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Carolyn Caiharr (ocd-person/f1e5ad82-52f7-4a6a-b028-40df8a3f929b), District 33",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_caiharr_carolyn_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 33 representative when checked on 2026-12-21"
+   ]
+  },
+  "caryn_tyson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_tyson_caryn_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "12",
+   "openstates_id": "ocd-person/cc84252c-b7c6-484d-a036-dd38a90b1b04",
+   "openstates_name": "Caryn Tyson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 12) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Caryn Tyson (ocd-person/cc84252c-b7c6-484d-a036-dd38a90b1b04), District 12",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_tyson_caryn_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 12 senator when checked on 2026-12-21"
+   ]
+  },
+  "charlotte_esau_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_esau_charlotte_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "14",
+   "openstates_id": "ocd-person/e9245d69-ed9f-456c-9c78-01fc5a1f4244",
+   "openstates_name": "Charlotte Esau",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 14) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Charlotte Esau (ocd-person/e9245d69-ed9f-456c-9c78-01fc5a1f4244), District 14",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_esau_charlotte_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 14 representative when checked on 2026-12-21"
+   ]
+  },
+  "chase_blasi_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_blasi_chase_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "26",
+   "openstates_id": "ocd-person/c0c78c6c-d725-4f3b-8ae5-11446753d9a7",
+   "openstates_name": "Chase Blasi",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 26) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Chase Blasi (ocd-person/c0c78c6c-d725-4f3b-8ae5-11446753d9a7), District 26",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_blasi_chase_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 26 senator when checked on 2026-12-21"
+   ]
+  },
+  "chip_vanhouden_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_vanhouden_charles_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "26",
+   "openstates_id": "ocd-person/bb92c4f1-d89e-4147-9b09-5fc1f56fca1c",
+   "openstates_name": "Chip VanHouden",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 26) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Chip VanHouden (ocd-person/bb92c4f1-d89e-4147-9b09-5fc1f56fca1c), District 26",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_vanhouden_charles_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 26 representative when checked on 2026-12-21"
+   ]
+  },
+  "chris_croft_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_croft_chris_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "8",
+   "openstates_id": "ocd-person/e0cd5e74-7229-4c04-be9e-aa688868e703",
+   "openstates_name": "Chris Croft",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 8) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Chris Croft (ocd-person/e0cd5e74-7229-4c04-be9e-aa688868e703), District 8",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_croft_chris_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 8 representative when checked on 2026-12-21"
+   ]
+  },
+  "chuck_smith_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_smith_charles_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "3",
+   "openstates_id": "ocd-person/8b617466-af12-4848-8cca-ed088fb196da",
+   "openstates_name": "Chuck Smith",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 3) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Chuck Smith (ocd-person/8b617466-af12-4848-8cca-ed088fb196da), District 3",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_smith_charles_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 3 representative when checked on 2026-12-21"
+   ]
+  },
+  "cindy_neighbor_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_neighbor_cindy_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "18",
+   "openstates_id": "ocd-person/eafd24b5-d096-4fa0-92c4-3b4ced58c40f",
+   "openstates_name": "Cindy Neighbor",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 18) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Cindy Neighbor (ocd-person/eafd24b5-d096-4fa0-92c4-3b4ced58c40f), District 18",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_neighbor_cindy_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 18 representative when checked on 2026-12-21"
+   ]
+  },
+  "clarke_sanders_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_sanders_clarke_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "69",
+   "openstates_id": "ocd-person/3df522a5-5542-4ad4-b1bf-54736e60c601",
+   "openstates_name": "Clarke Sanders",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 69) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Clarke Sanders (ocd-person/3df522a5-5542-4ad4-b1bf-54736e60c601), District 69",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_sanders_clarke_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 69 representative when checked on 2026-12-21"
+   ]
+  },
+  "courtney_sappington_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_sappington_courtney_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "5",
+   "openstates_id": "ocd-person/3618106c-5f38-4df6-bf12-d58576bd7c93",
+   "openstates_name": "Courtney Sappington",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 5) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Courtney Sappington (ocd-person/3618106c-5f38-4df6-bf12-d58576bd7c93), District 5",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_sappington_courtney_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 5 representative when checked on 2026-12-21"
+   ]
+  },
+  "craig_bowser_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_bowser_craig_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "1",
+   "openstates_id": "ocd-person/b4963502-06af-4855-bc95-8db7972d2e04",
+   "openstates_name": "Craig Bowser",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 1) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Craig Bowser (ocd-person/b4963502-06af-4855-bc95-8db7972d2e04), District 1",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_bowser_craig_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 1 senator when checked on 2026-12-21"
+   ]
+  },
+  "cyndi_howerton_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_howerton_cyndi_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "98",
+   "openstates_id": "ocd-person/c333ddca-e5a2-4638-910c-a816bcddd666",
+   "openstates_name": "Cyndi Howerton",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 98) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Cyndi Howerton (ocd-person/c333ddca-e5a2-4638-910c-a816bcddd666), District 98",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_howerton_cyndi_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 98 representative when checked on 2026-12-21"
+   ]
+  },
+  "dale_helwig_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_helwig_dale_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "1",
+   "openstates_id": "ocd-person/9972db5e-e19b-48ab-9d3a-10983c96fc5c",
+   "openstates_name": "Dale Helwig",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 1) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Dale Helwig (ocd-person/9972db5e-e19b-48ab-9d3a-10983c96fc5c), District 1",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_helwig_dale_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 1 representative when checked on 2026-12-21"
+   ]
+  },
+  "dan_goddard_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_goddard_dan_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "7",
+   "openstates_id": "ocd-person/2d7cf122-fd6c-406c-a158-de6c61ff0afa",
+   "openstates_name": "Dan Goddard",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 7) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Dan Goddard (ocd-person/2d7cf122-fd6c-406c-a158-de6c61ff0afa), District 7",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_goddard_dan_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 7 representative when checked on 2026-12-21"
+   ]
+  },
+  "dan_hawkins_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_hawkins_daniel_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "100",
+   "openstates_id": "ocd-person/26eb8f32-d499-4b8b-82c6-8fef014633a3",
+   "openstates_name": "Dan Hawkins",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 100) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Dan Hawkins (ocd-person/26eb8f32-d499-4b8b-82c6-8fef014633a3), District 100",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_hawkins_daniel_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 100 representative when checked on 2026-12-21"
+   ]
+  },
+  "dan_osman_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_osman_dan_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "48",
+   "openstates_id": "ocd-person/d9b94e4b-d2b0-4139-8135-cba9ff03e8b7",
+   "openstates_name": "Dan Osman",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 48) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Dan Osman (ocd-person/d9b94e4b-d2b0-4139-8135-cba9ff03e8b7), District 48",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_osman_dan_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 48 representative when checked on 2026-12-21"
+   ]
+  },
+  "dave_buehler_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_buehler_david_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "40",
+   "openstates_id": "ocd-person/0a2abc46-725c-4637-bf38-dc83cb7f90fd",
+   "openstates_name": "Dave Buehler",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 40) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Dave Buehler (ocd-person/0a2abc46-725c-4637-bf38-dc83cb7f90fd), District 40",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_buehler_david_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 40 representative when checked on 2026-12-21"
+   ]
+  },
+  "david_haley_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_haley_david_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "4",
+   "openstates_id": "ocd-person/0a700e33-0ae7-4627-936c-982317c26b9d",
+   "openstates_name": "David Haley",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 4) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named David Haley (ocd-person/0a700e33-0ae7-4627-936c-982317c26b9d), District 4",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_haley_david_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 4 senator when checked on 2026-12-21"
+   ]
+  },
+  "dawn_wolf_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_wolf_dawn_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "107",
+   "openstates_id": "ocd-person/39cab563-99a8-4412-8112-7b88b0911714",
+   "openstates_name": "Dawn Wolf",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 107) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Dawn Wolf (ocd-person/39cab563-99a8-4412-8112-7b88b0911714), District 107",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_wolf_dawn_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 107 representative when checked on 2026-12-21"
+   ]
+  },
+  "dinah_sykes_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_sykes_dinah_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "21",
+   "openstates_id": "ocd-person/549c712e-1cc1-4ca7-9ef7-b09bb36d7229",
+   "openstates_name": "Dinah Sykes",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 21) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Dinah Sykes (ocd-person/549c712e-1cc1-4ca7-9ef7-b09bb36d7229), District 21",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_sykes_dinah_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 21 senator when checked on 2026-12-21"
+   ]
+  },
+  "doug_blex_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_blex_doug_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "12",
+   "openstates_id": "ocd-person/050b34c6-14a3-4998-a67a-13c02217a666",
+   "openstates_name": "Doug Blex",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 12) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Doug Blex (ocd-person/050b34c6-14a3-4998-a67a-13c02217a666), District 12",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_blex_doug_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 12 representative when checked on 2026-12-21"
+   ]
+  },
+  "doug_shane_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_shane_doug_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "37",
+   "openstates_id": "ocd-person/d0ae10e6-5c26-4be4-af00-036b23664127",
+   "openstates_name": "Doug Shane",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 37) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Doug Shane (ocd-person/d0ae10e6-5c26-4be4-af00-036b23664127), District 37",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_shane_doug_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 37 senator when checked on 2026-12-21"
+   ]
+  },
+  "duane_droge_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_droge_duane_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "13",
+   "openstates_id": "ocd-person/75db09fb-b9dd-4c6f-ae73-bfde55d7dd62",
+   "openstates_name": "Duane Droge",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 13) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Duane Droge (ocd-person/75db09fb-b9dd-4c6f-ae73-bfde55d7dd62), District 13",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_droge_duane_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 13 representative when checked on 2026-12-21"
+   ]
+  },
+  "elaine_bowers_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_bowers_elaine_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "36",
+   "openstates_id": "ocd-person/416dbc91-431f-4dc6-8c8a-ca2db2cd3300",
+   "openstates_name": "Elaine Bowers",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 36) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Elaine Bowers (ocd-person/416dbc91-431f-4dc6-8c8a-ca2db2cd3300), District 36",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_bowers_elaine_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 36 senator when checked on 2026-12-21"
+   ]
+  },
+  "emil_bergquist_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_bergquist_emil_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "91",
+   "openstates_id": "ocd-person/06e5710d-2c6a-4baa-829f-803417539415",
+   "openstates_name": "Emil Bergquist",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 91) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Emil Bergquist (ocd-person/06e5710d-2c6a-4baa-829f-803417539415), District 91",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_bergquist_emil_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 91 representative when checked on 2026-12-21"
+   ]
+  },
+  "ethan_corson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_corson_ethan_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "7",
+   "openstates_id": "ocd-person/76d729c5-1b4d-4966-8c99-5ac8b74d8719",
+   "openstates_name": "Ethan Corson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 7) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Ethan Corson (ocd-person/76d729c5-1b4d-4966-8c99-5ac8b74d8719), District 7",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_corson_ethan_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 7 senator when checked on 2026-12-21"
+   ]
+  },
+  "ford_carr_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_carr_ford_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "84",
+   "openstates_id": "ocd-person/96643a66-5a00-41ba-9aa6-fc126a92849c",
+   "openstates_name": "Ford Carr",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 84) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Ford Carr (ocd-person/96643a66-5a00-41ba-9aa6-fc126a92849c), District 84",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_carr_ford_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 84 representative when checked on 2026-12-21"
+   ]
+  },
+  "francis_awerkamp_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_awerkamp_francis_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "61",
+   "openstates_id": "ocd-person/aa7fa5a0-596b-4f52-9af5-732b76f875e9",
+   "openstates_name": "Francis Awerkamp",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 61) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Francis Awerkamp (ocd-person/aa7fa5a0-596b-4f52-9af5-732b76f875e9), District 61",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_awerkamp_francis_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 61 representative when checked on 2026-12-21"
+   ]
+  },
+  "fred_gardner_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_gardner_fred_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "9",
+   "openstates_id": "ocd-person/3ebdf5bf-c602-4181-914d-fd63b564ea2b",
+   "openstates_name": "Fred Gardner",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 9) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Fred Gardner (ocd-person/3ebdf5bf-c602-4181-914d-fd63b564ea2b), District 9",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_gardner_fred_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 9 representative when checked on 2026-12-21"
+   ]
+  },
+  "gary_white_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_white_gary_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "115",
+   "openstates_id": "ocd-person/b5ed1fef-035c-4454-90ae-6434d0540f43",
+   "openstates_name": "Gary White",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 115) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Gary White (ocd-person/b5ed1fef-035c-4454-90ae-6434d0540f43), District 115",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_white_gary_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 115 representative when checked on 2026-12-21"
+   ]
+  },
+  "greg_wilson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_wilson_greg_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "70",
+   "openstates_id": "ocd-person/68b27ef7-a338-4295-b31b-2c984bdbdbf1",
+   "openstates_name": "Greg Wilson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 70) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Greg Wilson (ocd-person/68b27ef7-a338-4295-b31b-2c984bdbdbf1), District 70",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_wilson_greg_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 70 representative when checked on 2026-12-21"
+   ]
+  },
+  "heather_meyer_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_meyer_heather_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "29",
+   "openstates_id": "ocd-person/eaf4ca2d-ba48-4c99-88cc-2845e7237143",
+   "openstates_name": "Heather Meyer",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 29) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Heather Meyer (ocd-person/eaf4ca2d-ba48-4c99-88cc-2845e7237143), District 29",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_meyer_heather_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 29 representative when checked on 2026-12-21"
+   ]
+  },
+  "henry_helgerson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_helgerson_henry_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "83",
+   "openstates_id": "ocd-person/d951217c-00c1-4957-842b-02ecf79ee70d",
+   "openstates_name": "Henry Helgerson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 83) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Henry Helgerson (ocd-person/d951217c-00c1-4957-842b-02ecf79ee70d), District 83",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_helgerson_henry_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 83 representative when checked on 2026-12-21"
+   ]
+  },
+  "jarrod_ousley_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_ousley_jarrod_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "24",
+   "openstates_id": "ocd-person/65fa3818-4803-4821-8533-51a7802694ec",
+   "openstates_name": "Jarrod Ousley",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 24) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Jarrod Ousley (ocd-person/65fa3818-4803-4821-8533-51a7802694ec), District 24",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_ousley_jarrod_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 24 representative when checked on 2026-12-21"
+   ]
+  },
+  "jason_goetz_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_goetz_jason_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "119",
+   "openstates_id": "ocd-person/55f1cbff-5420-44f1-8d6e-1970317cd150",
+   "openstates_name": "Jason Goetz",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 119) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Jason Goetz (ocd-person/55f1cbff-5420-44f1-8d6e-1970317cd150), District 119",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_goetz_jason_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 119 representative when checked on 2026-12-21"
+   ]
+  },
+  "jerry_stogsdill_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_stogsdill_jerry_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "21",
+   "openstates_id": "ocd-person/4a358caf-0fad-4d45-8fa7-3c5ef062a544",
+   "openstates_name": "Jerry Stogsdill",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 21) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Jerry Stogsdill (ocd-person/4a358caf-0fad-4d45-8fa7-3c5ef062a544), District 21",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_stogsdill_jerry_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 21 representative when checked on 2026-12-21"
+   ]
+  },
+  "jesse_borjon_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_borjon_jesse_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "52",
+   "openstates_id": "ocd-person/0c2ba27f-4208-475d-a625-a12c5f0581b5",
+   "openstates_name": "Jesse Borjon",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 52) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Jesse Borjon (ocd-person/0c2ba27f-4208-475d-a625-a12c5f0581b5), District 52",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_borjon_jesse_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 52 representative when checked on 2026-12-21"
+   ]
+  },
+  "jill_ward_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_ward_jill_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "105",
+   "openstates_id": "ocd-person/6d763b0e-63b6-4b79-9d38-bad4095c9d28",
+   "openstates_name": "Jill Ward",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 105) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Jill Ward (ocd-person/6d763b0e-63b6-4b79-9d38-bad4095c9d28), District 105",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_ward_jill_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 105 representative when checked on 2026-12-21"
+   ]
+  },
+  "jim_minnix_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_minnix_jim_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "118",
+   "openstates_id": "ocd-person/ca29b8ff-9845-40ba-a196-458cef943041",
+   "openstates_name": "Jim Minnix",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 118) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Jim Minnix (ocd-person/ca29b8ff-9845-40ba-a196-458cef943041), District 118",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_minnix_jim_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 118 representative when checked on 2026-12-21"
+   ]
+  },
+  "jo_ella_hoye_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_hoye_jo_ella_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "17",
+   "openstates_id": "ocd-person/f66696d0-6a3c-4b91-9f41-ed016e74d4ef",
+   "openstates_name": "Jo Ella Hoye",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 17) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Jo Ella Hoye (ocd-person/f66696d0-6a3c-4b91-9f41-ed016e74d4ef), District 17",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_hoye_jo_ella_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 17 representative when checked on 2026-12-21"
+   ]
+  },
+  "joe_claeys_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_claeys_joseph_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "27",
+   "openstates_id": "ocd-person/918f677f-eac8-4e2d-acc9-eb2c3e4de80f",
+   "openstates_name": "Joe Claeys",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 27) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Joe Claeys (ocd-person/918f677f-eac8-4e2d-acc9-eb2c3e4de80f), District 27",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_claeys_joseph_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 27 senator when checked on 2026-12-21"
+   ]
+  },
+  "joe_seiwert_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_seiwert_joe_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "101",
+   "openstates_id": "ocd-person/29dad718-27f5-4cbb-9a2c-56fad33e4569",
+   "openstates_name": "Joe Seiwert",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 101) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Joe Seiwert (ocd-person/29dad718-27f5-4cbb-9a2c-56fad33e4569), District 101",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_seiwert_joe_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 101 representative when checked on 2026-12-21"
+   ]
+  },
+  "john_alcala_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_alcala_john_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "57",
+   "openstates_id": "ocd-person/f29363f0-8ac1-4c25-a8a7-74db5cefd9a4",
+   "openstates_name": "John Alcala",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 57) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named John Alcala (ocd-person/f29363f0-8ac1-4c25-a8a7-74db5cefd9a4), District 57",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_alcala_john_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 57 representative when checked on 2026-12-21"
+   ]
+  },
+  "john_carmichael_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_carmichael_john_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "92",
+   "openstates_id": "ocd-person/0ce6641b-4793-4194-8a6b-de220fcb20d5",
+   "openstates_name": "John Carmichael",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 92) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named John Carmichael (ocd-person/0ce6641b-4793-4194-8a6b-de220fcb20d5), District 92",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_carmichael_john_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 92 representative when checked on 2026-12-21"
+   ]
+  },
+  "kellie_warren_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_warren_kellie_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "11",
+   "openstates_id": "ocd-person/85a66c0d-6f9e-4a55-947e-4d3dc28af0d8",
+   "openstates_name": "Kellie Warren",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 11) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Kellie Warren (ocd-person/85a66c0d-6f9e-4a55-947e-4d3dc28af0d8), District 11",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_warren_kellie_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 11 senator when checked on 2026-12-21"
+   ]
+  },
+  "ken_collins_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_collins_kenneth_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "2",
+   "openstates_id": "ocd-person/9d1f2540-8f56-49c1-be08-2ee7b7faed8e",
+   "openstates_name": "Ken Collins",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 2) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Ken Collins (ocd-person/9d1f2540-8f56-49c1-be08-2ee7b7faed8e), District 2",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_collins_kenneth_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 2 representative when checked on 2026-12-21"
+   ]
+  },
+  "ken_corbet_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_corbet_ken_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "54",
+   "openstates_id": "ocd-person/afee9b4c-c30b-4cba-b5a2-e20a186c75b1",
+   "openstates_name": "Ken Corbet",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 54) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Ken Corbet (ocd-person/afee9b4c-c30b-4cba-b5a2-e20a186c75b1), District 54",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_corbet_ken_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 54 representative when checked on 2026-12-21"
+   ]
+  },
+  "ken_rahjes_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_rahjes_ken_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "110",
+   "openstates_id": "ocd-person/782cdea1-59a1-4930-8126-ffd1264420f9",
+   "openstates_name": "Ken Rahjes",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 110) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Ken Rahjes (ocd-person/782cdea1-59a1-4930-8126-ffd1264420f9), District 110",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_rahjes_ken_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 110 representative when checked on 2026-12-21"
+   ]
+  },
+  "kenny_titus_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_titus_kenny_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "18",
+   "openstates_id": "ocd-person/8a353296-bd2d-4fd6-b1b9-d8b3c8b3f771",
+   "openstates_name": "Kenny Titus",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 18) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Kenny Titus (ocd-person/8a353296-bd2d-4fd6-b1b9-d8b3c8b3f771), District 18",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_titus_kenny_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 18 senator when checked on 2026-12-21"
+   ]
+  },
+  "kevin_schwertfeger_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_schwertfeger_kevin_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "114",
+   "openstates_id": "ocd-person/d0ddb22e-8135-4ca0-856a-4c00c29f1d47",
+   "openstates_name": "Kevin Schwertfeger",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 114) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Kevin Schwertfeger (ocd-person/d0ddb22e-8135-4ca0-856a-4c00c29f1d47), District 114",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_schwertfeger_kevin_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 114 representative when checked on 2026-12-21"
+   ]
+  },
+  "kirk_haskins_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_haskins_kirk_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "53",
+   "openstates_id": "ocd-person/a81f29c0-88a5-4984-a36e-214eddb912fb",
+   "openstates_name": "Kirk Haskins",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 53) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Kirk Haskins (ocd-person/a81f29c0-88a5-4984-a36e-214eddb912fb), District 53",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_haskins_kirk_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 53 representative when checked on 2026-12-21"
+   ]
+  },
+  "kristey_williams_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_williams_kristey_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "77",
+   "openstates_id": "ocd-person/81803637-3bf0-4bbe-9ae4-7724488955b7",
+   "openstates_name": "Kristey Williams",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 77) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Kristey Williams (ocd-person/81803637-3bf0-4bbe-9ae4-7724488955b7), District 77",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_williams_kristey_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 77 representative when checked on 2026-12-21"
+   ]
+  },
+  "kyle_hoffman_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_hoffman_kyle_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "116",
+   "openstates_id": "ocd-person/c51517ec-db1e-433d-a1d0-683547ae34a2",
+   "openstates_name": "Kyle Hoffman",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 116) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Kyle Hoffman (ocd-person/c51517ec-db1e-433d-a1d0-683547ae34a2), District 116",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_hoffman_kyle_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 116 representative when checked on 2026-12-21"
+   ]
+  },
+  "kyle_mcnorton_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_mcnorton_kyle_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "50",
+   "openstates_id": "ocd-person/2abcd1bf-54b0-4abe-a716-065895d88d6b",
+   "openstates_name": "Kyle McNorton",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 50) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Kyle McNorton (ocd-person/2abcd1bf-54b0-4abe-a716-065895d88d6b), District 50",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_mcnorton_kyle_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 50 representative when checked on 2026-12-21"
+   ]
+  },
+  "kyler_sweely_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_sweely_kyler_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "102",
+   "openstates_id": "ocd-person/630804aa-ee95-4839-9b15-7522ef06d5dd",
+   "openstates_name": "Kyler Sweely",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 102) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Kyler Sweely (ocd-person/630804aa-ee95-4839-9b15-7522ef06d5dd), District 102",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_sweely_kyler_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 102 representative when checked on 2026-12-21"
+   ]
+  },
+  "lance_neelly_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_neelly_lance_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "42",
+   "openstates_id": "ocd-person/a1546322-9d4b-467c-a65a-57dddcc9c4cf",
+   "openstates_name": "Lance Neelly",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 42) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Lance Neelly (ocd-person/a1546322-9d4b-467c-a65a-57dddcc9c4cf), District 42",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_neelly_lance_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 42 representative when checked on 2026-12-21"
+   ]
+  },
+  "larry_alley_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_alley_larry_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "32",
+   "openstates_id": "ocd-person/4c340817-c498-4df6-afe4-d3251ce6594b",
+   "openstates_name": "Larry Alley",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 32) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Larry Alley (ocd-person/4c340817-c498-4df6-afe4-d3251ce6594b), District 32",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_alley_larry_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 32 senator when checked on 2026-12-21"
+   ]
+  },
+  "laura_williams_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_williams_laura_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "30",
+   "openstates_id": "ocd-person/0ebc0742-f24c-4ab3-9155-7a4c37e2fa87",
+   "openstates_name": "Laura Williams",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 30) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Laura Williams (ocd-person/0ebc0742-f24c-4ab3-9155-7a4c37e2fa87), District 30",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_williams_laura_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 30 representative when checked on 2026-12-21"
+   ]
+  },
+  "lauren_bohi_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_bohi_lauren_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "15",
+   "openstates_id": "ocd-person/20c5c197-1683-45a4-a6f6-32b9cab0ba93",
+   "openstates_name": "Lauren Bohi",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 15) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Lauren Bohi (ocd-person/20c5c197-1683-45a4-a6f6-32b9cab0ba93), District 15",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_bohi_lauren_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 15 representative when checked on 2026-12-21"
+   ]
+  },
+  "leah_howell_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_howell_leah_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "82",
+   "openstates_id": "ocd-person/567cbef1-19d5-4e90-9b32-d7f2d45428d6",
+   "openstates_name": "Leah Howell",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 82) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Leah Howell (ocd-person/567cbef1-19d5-4e90-9b32-d7f2d45428d6), District 82",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_howell_leah_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 82 representative when checked on 2026-12-21"
+   ]
+  },
+  "leo_delperdang_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_delperdang_leo_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "94",
+   "openstates_id": "ocd-person/0f185c85-3f64-4f47-9a64-048b1e009181",
+   "openstates_name": "Leo Delperdang",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 94) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Leo Delperdang (ocd-person/0f185c85-3f64-4f47-9a64-048b1e009181), District 94",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_delperdang_leo_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 94 representative when checked on 2026-12-21"
+   ]
+  },
+  "linda_featherston_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_featherston_linda_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "16",
+   "openstates_id": "ocd-person/dd5d95d7-16a3-4094-8c3f-d1319fb5b61a",
+   "openstates_name": "Linda Featherston",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 16) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Linda Featherston (ocd-person/dd5d95d7-16a3-4094-8c3f-d1319fb5b61a), District 16",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_featherston_linda_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 16 representative when checked on 2026-12-21"
+   ]
+  },
+  "lindsay_vaughn_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_vaughn_lindsay_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "22",
+   "openstates_id": "ocd-person/4a16a87e-2567-4361-9874-aaee47278840",
+   "openstates_name": "Lindsay Vaughn",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 22) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Lindsay Vaughn (ocd-person/4a16a87e-2567-4361-9874-aaee47278840), District 22",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_vaughn_lindsay_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 22 representative when checked on 2026-12-21"
+   ]
+  },
+  "lisa_moser_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_moser_lisa_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "106",
+   "openstates_id": "ocd-person/019607dd-e8e2-4c2e-b4cc-e95ccddb54a2",
+   "openstates_name": "Lisa Moser",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 106) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Lisa Moser (ocd-person/019607dd-e8e2-4c2e-b4cc-e95ccddb54a2), District 106",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_moser_lisa_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 106 representative when checked on 2026-12-21"
+   ]
+  },
+  "lon_pishny_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_pishny_lon_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "122",
+   "openstates_id": "ocd-person/783cb220-757e-47e3-9d95-5d6be22c8ee2",
+   "openstates_name": "Lon Pishny",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 122) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Lon Pishny (ocd-person/783cb220-757e-47e3-9d95-5d6be22c8ee2), District 122",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_pishny_lon_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 122 representative when checked on 2026-12-21"
+   ]
+  },
+  "louis_ruiz_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_ruiz_louis_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "31",
+   "openstates_id": "ocd-person/6a7f0eed-6a34-4bd2-842c-2978ca9c6008",
+   "openstates_name": "Louis Ruiz",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 31) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Louis Ruiz (ocd-person/6a7f0eed-6a34-4bd2-842c-2978ca9c6008), District 31",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_ruiz_louis_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 31 representative when checked on 2026-12-21"
+   ]
+  },
+  "lynn_melton_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_melton_lynn_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "36",
+   "openstates_id": "ocd-person/c1529b6d-c377-4491-9397-d61c1301243a",
+   "openstates_name": "Lynn Melton",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 36) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Lynn Melton (ocd-person/c1529b6d-c377-4491-9397-d61c1301243a), District 36",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_melton_lynn_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 36 representative when checked on 2026-12-21"
+   ]
+  },
+  "marci_francisco_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_francisco_marci_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "2",
+   "openstates_id": "ocd-person/4fca7c3e-1f7c-455e-b555-a293ff578e60",
+   "openstates_name": "Marci Francisco",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 2) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Marci Francisco (ocd-person/4fca7c3e-1f7c-455e-b555-a293ff578e60), District 2",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_francisco_marci_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 2 senator when checked on 2026-12-21"
+   ]
+  },
+  "mari_lynn_poskin_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_poskin_mari_lynn_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "20",
+   "openstates_id": "ocd-person/46d9caea-ab2c-4a6e-a08c-ebc927403dc8",
+   "openstates_name": "Mari-Lynn Poskin",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 20) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Mari-Lynn Poskin (ocd-person/46d9caea-ab2c-4a6e-a08c-ebc927403dc8), District 20",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_poskin_mari_lynn_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 20 representative when checked on 2026-12-21"
+   ]
+  },
+  "mark_schreiber_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_schreiber_mark_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "60",
+   "openstates_id": "ocd-person/1748d756-be07-4eaf-be90-82992092e990",
+   "openstates_name": "Mark Schreiber",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 60) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Mark Schreiber (ocd-person/1748d756-be07-4eaf-be90-82992092e990), District 60",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_schreiber_mark_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 60 representative when checked on 2026-12-21"
+   ]
+  },
+  "marty_long_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_long_martin_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "124",
+   "openstates_id": "ocd-person/ef29753b-3048-4126-bc08-353befde18ab",
+   "openstates_name": "Marty Long",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 124) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Marty Long (ocd-person/ef29753b-3048-4126-bc08-353befde18ab), District 124",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_long_martin_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 124 representative when checked on 2026-12-21"
+   ]
+  },
+  "megan_steele_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_steele_megan_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "51",
+   "openstates_id": "ocd-person/2b9bf649-25fe-4910-8ee9-fe1de5e978da",
+   "openstates_name": "Megan Steele",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 51) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Megan Steele (ocd-person/2b9bf649-25fe-4910-8ee9-fe1de5e978da), District 51",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_steele_megan_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 51 representative when checked on 2026-12-21"
+   ]
+  },
+  "melissa_oropeza_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_oropeza_melissa_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "37",
+   "openstates_id": "ocd-person/faf6de90-d016-4f46-8b12-0be42d361030",
+   "openstates_name": "Melissa Oropeza",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 37) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Melissa Oropeza (ocd-person/faf6de90-d016-4f46-8b12-0be42d361030), District 37",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_oropeza_melissa_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 37 representative when checked on 2026-12-21"
+   ]
+  },
+  "mike_amyx_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_amyx_mike_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "45",
+   "openstates_id": "ocd-person/05204bb3-1917-4f12-848e-b83f68f5fddf",
+   "openstates_name": "Mike Amyx",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 45) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Mike Amyx (ocd-person/05204bb3-1917-4f12-848e-b83f68f5fddf), District 45",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_amyx_mike_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 45 representative when checked on 2026-12-21"
+   ]
+  },
+  "mike_argabright_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_argabright_mike_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "17",
+   "openstates_id": "ocd-person/8810cb09-9e5a-49a9-a37c-00ab2924a16b",
+   "openstates_name": "Mike Argabright",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 17) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Mike Argabright (ocd-person/8810cb09-9e5a-49a9-a37c-00ab2924a16b), District 17",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_argabright_mike_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 17 senator when checked on 2026-12-21"
+   ]
+  },
+  "mike_fagg_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_fagg_michael_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "14",
+   "openstates_id": "ocd-person/a0787678-986f-459f-bba3-38d46ef55d8b",
+   "openstates_name": "Mike Fagg",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 14) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Mike Fagg (ocd-person/a0787678-986f-459f-bba3-38d46ef55d8b), District 14",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_fagg_michael_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 14 senator when checked on 2026-12-21"
+   ]
+  },
+  "mike_king_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_king_mike_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "74",
+   "openstates_id": "ocd-person/59368846-3703-44a5-a898-d7ab00c32c8b",
+   "openstates_name": "Mike King",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 74) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Mike King (ocd-person/59368846-3703-44a5-a898-d7ab00c32c8b), District 74",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_king_mike_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 74 representative when checked on 2026-12-21"
+   ]
+  },
+  "mike_murphy_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_murphy_michael_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "34",
+   "openstates_id": "ocd-person/8b446a75-944d-4292-8af0-f5114be39021",
+   "openstates_name": "Mike Murphy",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 34) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Mike Murphy (ocd-person/8b446a75-944d-4292-8af0-f5114be39021), District 34",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_murphy_michael_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 34 senator when checked on 2026-12-21"
+   ]
+  },
+  "mike_petersen_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_petersen_mike_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "28",
+   "openstates_id": "ocd-person/4d244ceb-6d50-4670-93db-22ad153b3961",
+   "openstates_name": "Mike Petersen",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 28) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Mike Petersen (ocd-person/4d244ceb-6d50-4670-93db-22ad153b3961), District 28",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_petersen_mike_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 28 senator when checked on 2026-12-21"
+   ]
+  },
+  "mike_storm_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_storm_mike_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "121",
+   "openstates_id": "ocd-person/daab06b2-f8a1-4ef4-96b4-3826ab4a3905",
+   "openstates_name": "Mike Storm",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 121) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Mike Storm (ocd-person/daab06b2-f8a1-4ef4-96b4-3826ab4a3905), District 121",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_storm_mike_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 121 representative when checked on 2026-12-21"
+   ]
+  },
+  "mike_thompson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_thompson_mike_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "10",
+   "openstates_id": "ocd-person/97943c08-7d1f-400e-b71d-7a20e939b1d9",
+   "openstates_name": "Mike Thompson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 10) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Mike Thompson (ocd-person/97943c08-7d1f-400e-b71d-7a20e939b1d9), District 10",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_thompson_mike_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 10 senator when checked on 2026-12-21"
+   ]
+  },
+  "nate_butler_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_butler_nathan_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "68",
+   "openstates_id": "ocd-person/529d7e5b-3acd-467b-b6b2-bf4314fcf633",
+   "openstates_name": "Nate Butler",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 68) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Nate Butler (ocd-person/529d7e5b-3acd-467b-b6b2-bf4314fcf633), District 68",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_butler_nathan_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 68 representative when checked on 2026-12-21"
+   ]
+  },
+  "nick_hoheisel_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_hoheisel_nick_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "97",
+   "openstates_id": "ocd-person/df19b642-2877-4b6d-ab29-bbdd26deaa26",
+   "openstates_name": "Nick Hoheisel",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 97) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Nick Hoheisel (ocd-person/df19b642-2877-4b6d-ab29-bbdd26deaa26), District 97",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_hoheisel_nick_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 97 representative when checked on 2026-12-21"
+   ]
+  },
+  "nikki_mcdonald_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_mcdonald_nikki_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "49",
+   "openstates_id": "ocd-person/7bb01d00-be23-4fb4-ab33-074c2826b69e",
+   "openstates_name": "Nikki McDonald",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 49) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Nikki McDonald (ocd-person/7bb01d00-be23-4fb4-ab33-074c2826b69e), District 49",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_mcdonald_nikki_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 49 representative when checked on 2026-12-21"
+   ]
+  },
+  "oletha_faust_goudeau_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_faust_goudeau_oletha_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "29",
+   "openstates_id": "ocd-person/9f48288b-b1a9-43a1-884b-5cc2abfa4e4f",
+   "openstates_name": "Oletha Faust-Goudeau",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 29) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Oletha Faust-Goudeau (ocd-person/9f48288b-b1a9-43a1-884b-5cc2abfa4e4f), District 29",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_faust_goudeau_oletha_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 29 senator when checked on 2026-12-21"
+   ]
+  },
+  "pam_curtis_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_curtis_pam_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "32",
+   "openstates_id": "ocd-person/57e6524f-40c5-4708-89ad-c80570bf31b1",
+   "openstates_name": "Pam Curtis",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 32) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Pam Curtis (ocd-person/57e6524f-40c5-4708-89ad-c80570bf31b1), District 32",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_curtis_pam_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 32 representative when checked on 2026-12-21"
+   ]
+  },
+  "pat_pettey_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_pettey_pat_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "6",
+   "openstates_id": "ocd-person/148ed29a-4c96-4e69-9791-29b2bd3f09b6",
+   "openstates_name": "Pat Pettey",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 6) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Pat Pettey (ocd-person/148ed29a-4c96-4e69-9791-29b2bd3f09b6), District 6",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_pettey_pat_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 6 senator when checked on 2026-12-21"
+   ]
+  },
+  "patrick_schmidt_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_schmidt_patrick_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "19",
+   "openstates_id": "ocd-person/8a08b0a9-eeff-495c-8fc8-7bbfe3e4dc26",
+   "openstates_name": "Patrick Schmidt",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 19) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Patrick Schmidt (ocd-person/8a08b0a9-eeff-495c-8fc8-7bbfe3e4dc26), District 19",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_schmidt_patrick_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 19 senator when checked on 2026-12-21"
+   ]
+  },
+  "paul_waggoner_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_waggoner_paul_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "104",
+   "openstates_id": "ocd-person/8dc23ca9-1ad8-466d-83d4-453f1bf324b0",
+   "openstates_name": "Paul Waggoner",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 104) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Paul Waggoner (ocd-person/8dc23ca9-1ad8-466d-83d4-453f1bf324b0), District 104",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_waggoner_paul_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 104 representative when checked on 2026-12-21"
+   ]
+  },
+  "rebecca_schmoe_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_schmoe_rebecca_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "59",
+   "openstates_id": "ocd-person/23c34f8e-b06b-4de9-91c3-44892dbb2b7d",
+   "openstates_name": "Rebecca Schmoe",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 59) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Rebecca Schmoe (ocd-person/23c34f8e-b06b-4de9-91c3-44892dbb2b7d), District 59",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_schmoe_rebecca_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 59 representative when checked on 2026-12-21"
+   ]
+  },
+  "renee_erickson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_erickson_renee_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "30",
+   "openstates_id": "ocd-person/3093633a-62dc-4e93-a305-258a20bfd0f2",
+   "openstates_name": "Renee Erickson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 30) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Renee Erickson (ocd-person/3093633a-62dc-4e93-a305-258a20bfd0f2), District 30",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_erickson_renee_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 30 senator when checked on 2026-12-21"
+   ]
+  },
+  "rick_billinger_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_billinger_rick_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "40",
+   "openstates_id": "ocd-person/e5d951f2-88c7-47d4-ac28-08c175ba440d",
+   "openstates_name": "Rick Billinger",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 40) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Rick Billinger (ocd-person/e5d951f2-88c7-47d4-ac28-08c175ba440d), District 40",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_billinger_rick_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 40 senator when checked on 2026-12-21"
+   ]
+  },
+  "rick_james_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_james_ricky_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "4",
+   "openstates_id": "ocd-person/241d0891-9169-443e-be77-d3d00a57f401",
+   "openstates_name": "Rick James",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 4) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Rick James (ocd-person/241d0891-9169-443e-be77-d3d00a57f401), District 4",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_james_ricky_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 4 representative when checked on 2026-12-21"
+   ]
+  },
+  "rick_kloos_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_kloos_rick_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "3",
+   "openstates_id": "ocd-person/5281ab3e-91a8-43be-bcc7-5d9d4c2a2545",
+   "openstates_name": "Rick Kloos",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 3) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Rick Kloos (ocd-person/5281ab3e-91a8-43be-bcc7-5d9d4c2a2545), District 3",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_kloos_rick_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 3 senator when checked on 2026-12-21"
+   ]
+  },
+  "rick_wilborn_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_wilborn_rick_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "73",
+   "openstates_id": "ocd-person/d9e298ca-0584-41ff-bb18-082072dfe73f",
+   "openstates_name": "Rick Wilborn",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 73) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Rick Wilborn (ocd-person/d9e298ca-0584-41ff-bb18-082072dfe73f), District 73",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_wilborn_rick_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 73 representative when checked on 2026-12-21"
+   ]
+  },
+  "robyn_essex_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_essex_robyn_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "78",
+   "openstates_id": "ocd-person/d034154f-ba03-4c97-ac96-c4023968f9b3",
+   "openstates_name": "Robyn Essex",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 78) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Robyn Essex (ocd-person/d034154f-ba03-4c97-ac96-c4023968f9b3), District 78",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_essex_robyn_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 78 representative when checked on 2026-12-21"
+   ]
+  },
+  "ron_bryce_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_bryce_ron_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "11",
+   "openstates_id": "ocd-person/61d402db-ed53-4310-9c6b-c392755834a6",
+   "openstates_name": "Ron Bryce",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 11) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Ron Bryce (ocd-person/61d402db-ed53-4310-9c6b-c392755834a6), District 11",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_bryce_ron_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 11 representative when checked on 2026-12-21"
+   ]
+  },
+  "ron_ryckman_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_ryckman_ronald_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "38",
+   "openstates_id": "ocd-person/43caafd7-9177-40f4-b515-0681ef5930f3",
+   "openstates_name": "Ron Ryckman",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 38) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Ron Ryckman (ocd-person/43caafd7-9177-40f4-b515-0681ef5930f3), District 38",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_ryckman_ronald_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 38 senator when checked on 2026-12-21"
+   ]
+  },
+  "ronald_ellis_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_ellis_ronald_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "47",
+   "openstates_id": "ocd-person/6daed22d-40c3-492c-948a-d3de94499e53",
+   "openstates_name": "Ronald Ellis",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 47) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Ronald Ellis (ocd-person/6daed22d-40c3-492c-948a-d3de94499e53), District 47",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_ellis_ronald_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 47 representative when checked on 2026-12-21"
+   ]
+  },
+  "rui_xu_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_xu_rui_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "25",
+   "openstates_id": "ocd-person/c4495c7d-3d3a-4651-9c8b-e3c975c0b84c",
+   "openstates_name": "Rui Xu",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 25) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Rui Xu (ocd-person/c4495c7d-3d3a-4651-9c8b-e3c975c0b84c), District 25",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_xu_rui_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 25 representative when checked on 2026-12-21"
+   ]
+  },
+  "samantha_poetter_parshall_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_poetter_samantha_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "6",
+   "openstates_id": "ocd-person/31351496-5fc5-44fc-911f-0e7547a50a72",
+   "openstates_name": "Samantha Poetter Parshall",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 6) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Samantha Poetter Parshall (ocd-person/31351496-5fc5-44fc-911f-0e7547a50a72), District 6",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_poetter_samantha_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 6 representative when checked on 2026-12-21"
+   ]
+  },
+  "sandy_pickert_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_pickert_sandy_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "88",
+   "openstates_id": "ocd-person/8e21a303-1c30-4c02-a8f8-8eacccb6873c",
+   "openstates_name": "Sandy Pickert",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 88) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Sandy Pickert (ocd-person/8e21a303-1c30-4c02-a8f8-8eacccb6873c), District 88",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_pickert_sandy_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 88 representative when checked on 2026-12-21"
+   ]
+  },
+  "scott_hill_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_hill_scott_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "24",
+   "openstates_id": "ocd-person/64c3ae14-1ec8-46ed-b317-bcd9722319f5",
+   "openstates_name": "Scott Hill",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 24) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Scott Hill (ocd-person/64c3ae14-1ec8-46ed-b317-bcd9722319f5), District 24",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_hill_scott_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 24 senator when checked on 2026-12-21"
+   ]
+  },
+  "sean_tarwater_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_tarwater_sean_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "27",
+   "openstates_id": "ocd-person/a65df523-1cb7-4ee3-ac85-1eec82b3fe2c",
+   "openstates_name": "Sean Tarwater",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 27) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Sean Tarwater (ocd-person/a65df523-1cb7-4ee3-ac85-1eec82b3fe2c), District 27",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_tarwater_sean_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 27 representative when checked on 2026-12-21"
+   ]
+  },
+  "sean_willcott_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_willcott_sean_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "62",
+   "openstates_id": "ocd-person/c4b83a00-d449-498a-915f-7a7943110545",
+   "openstates_name": "Sean Willcott",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 62) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Sean Willcott (ocd-person/c4b83a00-d449-498a-915f-7a7943110545), District 62",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_willcott_sean_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 62 representative when checked on 2026-12-21"
+   ]
+  },
+  "shannon_francis_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_francis_shannon_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "125",
+   "openstates_id": "ocd-person/cc0df3af-9c8b-4834-a629-c16e4c8debcb",
+   "openstates_name": "Shannon Francis",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 125) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Shannon Francis (ocd-person/cc0df3af-9c8b-4834-a629-c16e4c8debcb), District 125",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_francis_shannon_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 125 representative when checked on 2026-12-21"
+   ]
+  },
+  "shawn_chauncey_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_chauncey_shawn_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "65",
+   "openstates_id": "ocd-person/97a9a84c-4616-44eb-845c-1e7064c41066",
+   "openstates_name": "Shawn Chauncey",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 65) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Shawn Chauncey (ocd-person/97a9a84c-4616-44eb-845c-1e7064c41066), District 65",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_chauncey_shawn_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 65 representative when checked on 2026-12-21"
+   ]
+  },
+  "sherri_brantley_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_brantley_sherri_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "112",
+   "openstates_id": "ocd-person/cf31199e-7382-4bbe-9359-92c92b428861",
+   "openstates_name": "Sherri Brantley",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 112) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Sherri Brantley (ocd-person/cf31199e-7382-4bbe-9359-92c92b428861), District 112",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_brantley_sherri_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 112 representative when checked on 2026-12-21"
+   ]
+  },
+  "silas_miller_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_miller_silas_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "25",
+   "openstates_id": "ocd-person/38e5e1b5-72d2-4968-be98-032e8320d475",
+   "openstates_name": "Silas Miller",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 25) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Silas Miller (ocd-person/38e5e1b5-72d2-4968-be98-032e8320d475), District 25",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_miller_silas_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 25 senator when checked on 2026-12-21"
+   ]
+  },
+  "stephanie_sawyer_clayton_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_clayton_stephanie_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "19",
+   "openstates_id": "ocd-person/6c410bc7-76fd-4488-aca4-5158a5a55d70",
+   "openstates_name": "Stephanie Sawyer-Clayton",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 19) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Stephanie Sawyer-Clayton (ocd-person/6c410bc7-76fd-4488-aca4-5158a5a55d70), District 19",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_clayton_stephanie_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 19 representative when checked on 2026-12-21"
+   ]
+  },
+  "stephen_owens_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_owens_stephen_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "31",
+   "openstates_id": "ocd-person/413cc3ff-a3b9-465b-827d-4aeb4b0b42c1",
+   "openstates_name": "Stephen Owens",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 31) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Stephen Owens (ocd-person/413cc3ff-a3b9-465b-827d-4aeb4b0b42c1), District 31",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_owens_stephen_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 31 senator when checked on 2026-12-21"
+   ]
+  },
+  "steve_brunk_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_brunk_steve_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "85",
+   "openstates_id": "ocd-person/434a4028-6a95-4e5c-8f5e-98c8762f6570",
+   "openstates_name": "Steve Brunk",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 85) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Steve Brunk (ocd-person/434a4028-6a95-4e5c-8f5e-98c8762f6570), District 85",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_brunk_steve_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 85 representative when checked on 2026-12-21"
+   ]
+  },
+  "steve_howe_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_howe_steven_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "71",
+   "openstates_id": "ocd-person/e5b4d1e8-40a3-4f75-af3a-36fc7e84a228",
+   "openstates_name": "Steve Howe",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 71) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Steve Howe (ocd-person/e5b4d1e8-40a3-4f75-af3a-36fc7e84a228), District 71",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_howe_steven_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 71 representative when checked on 2026-12-21"
+   ]
+  },
+  "steve_huebert_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_huebert_steve_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "90",
+   "openstates_id": "ocd-person/528160f1-93ab-49f0-89d5-c00cf6e87b81",
+   "openstates_name": "Steve Huebert",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 90) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Steve Huebert (ocd-person/528160f1-93ab-49f0-89d5-c00cf6e87b81), District 90",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_huebert_steve_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 90 representative when checked on 2026-12-21"
+   ]
+  },
+  "susan_estes_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_estes_susan_2/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "87",
+   "openstates_id": "ocd-person/075f264c-efcf-408f-baf8-b3f9306bae36",
+   "openstates_name": "Susan Estes",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 87) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Susan Estes (ocd-person/075f264c-efcf-408f-baf8-b3f9306bae36), District 87",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_estes_susan_2)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 87 representative when checked on 2026-12-21"
+   ]
+  },
+  "susan_humphries_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_humphries_susan_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "99",
+   "openstates_id": "ocd-person/4ab616b7-79d2-4d89-ae25-cd4ea4e8c4c8",
+   "openstates_name": "Susan Humphries",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 99) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Susan Humphries (ocd-person/4ab616b7-79d2-4d89-ae25-cd4ea4e8c4c8), District 99",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_humphries_susan_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 99 representative when checked on 2026-12-21"
+   ]
+  },
+  "susan_ruiz_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_ruiz_susan_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "23",
+   "openstates_id": "ocd-person/c06bc779-d072-495b-95f8-e5f4e67bdd4c",
+   "openstates_name": "Susan Ruiz",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 23) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Susan Ruiz (ocd-person/c06bc779-d072-495b-95f8-e5f4e67bdd4c), District 23",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_ruiz_susan_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 23 representative when checked on 2026-12-21"
+   ]
+  },
+  "suzanne_wikle_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_wikle_suzanne_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "10",
+   "openstates_id": "ocd-person/e8b970b6-7dee-4073-bc8a-2e6d00193742",
+   "openstates_name": "Suzanne Wikle",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 10) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Suzanne Wikle (ocd-person/e8b970b6-7dee-4073-bc8a-2e6d00193742), District 10",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_wikle_suzanne_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 10 representative when checked on 2026-12-21"
+   ]
+  },
+  "sydney_carlin_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_carlin_sydney_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "66",
+   "openstates_id": "ocd-person/61dc8b8f-5016-4114-b08a-b2dd0cb16993",
+   "openstates_name": "Sydney Carlin",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 66) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Sydney Carlin (ocd-person/61dc8b8f-5016-4114-b08a-b2dd0cb16993), District 66",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_carlin_sydney_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 66 representative when checked on 2026-12-21"
+   ]
+  },
+  "t_j_rose_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_rose_tj_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "35",
+   "openstates_id": "ocd-person/5327f35f-aecc-4ecb-a23a-9136c8e503e1",
+   "openstates_name": "T.J. Rose",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 35) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named T.J. Rose (ocd-person/5327f35f-aecc-4ecb-a23a-9136c8e503e1), District 35",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_rose_tj_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 35 senator when checked on 2026-12-21"
+   ]
+  },
+  "tim_johnson_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_johnson_timothy_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "38",
+   "openstates_id": "ocd-person/ecff64bf-dfd7-4df4-a1c2-681348e68fa8",
+   "openstates_name": "Tim Johnson",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 38) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Tim Johnson (ocd-person/ecff64bf-dfd7-4df4-a1c2-681348e68fa8), District 38",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_johnson_timothy_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 38 representative when checked on 2026-12-21"
+   ]
+  },
+  "tim_shallenburger_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_shallenburger_tim_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "13",
+   "openstates_id": "ocd-person/c091ed05-ad26-42f2-b7e8-a830404cb152",
+   "openstates_name": "Tim Shallenburger",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 13) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Tim Shallenburger (ocd-person/c091ed05-ad26-42f2-b7e8-a830404cb152), District 13",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_shallenburger_tim_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 13 senator when checked on 2026-12-21"
+   ]
+  },
+  "tobias_schlingensiepen_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_schlingensiepen_tobias_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "55",
+   "openstates_id": "ocd-person/9e2cc4ba-4ac7-4554-ac51-b41f2c3667d1",
+   "openstates_name": "Tobias Schlingensiepen",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 55) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Tobias Schlingensiepen (ocd-person/9e2cc4ba-4ac7-4554-ac51-b41f2c3667d1), District 55",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_schlingensiepen_tobias_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 55 representative when checked on 2026-12-21"
+   ]
+  },
+  "tom_kessler_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_kessler_tom_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "96",
+   "openstates_id": "ocd-person/9cef565d-6e73-4090-80bc-a752310efc4c",
+   "openstates_name": "Tom Kessler",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 96) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Tom Kessler (ocd-person/9cef565d-6e73-4090-80bc-a752310efc4c), District 96",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_kessler_tom_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 96 representative when checked on 2026-12-21"
+   ]
+  },
+  "tom_sawyer_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_sawyer_tom_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "95",
+   "openstates_id": "ocd-person/e6ca4faa-17ec-4256-9265-fbba8afcbb0e",
+   "openstates_name": "Tom Sawyer",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 95) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Tom Sawyer (ocd-person/e6ca4faa-17ec-4256-9265-fbba8afcbb0e), District 95",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_sawyer_tom_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 95 representative when checked on 2026-12-21"
+   ]
+  },
+  "tory_marie_blew_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_blew_marie_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "33",
+   "openstates_id": "ocd-person/80f9f23c-fa36-43ef-b97e-a9563bd4237b",
+   "openstates_name": "Tory Marie Blew",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 33) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Tory Marie Blew (ocd-person/80f9f23c-fa36-43ef-b97e-a9563bd4237b), District 33",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_blew_marie_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 33 senator when checked on 2026-12-21"
+   ]
+  },
+  "troy_waymaster_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_waymaster_troy_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "109",
+   "openstates_id": "ocd-person/655437d6-f80f-4e14-b061-c28a8977cf0f",
+   "openstates_name": "Troy Waymaster",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 109) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Troy Waymaster (ocd-person/655437d6-f80f-4e14-b061-c28a8977cf0f), District 109",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_waymaster_troy_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 109 representative when checked on 2026-12-21"
+   ]
+  },
+  "val_winn_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_winn_valdenia_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "34",
+   "openstates_id": "ocd-person/8d608ede-12f3-4ec4-8206-2c3dde0db6b7",
+   "openstates_name": "Val Winn",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 34) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Val Winn (ocd-person/8d608ede-12f3-4ec4-8206-2c3dde0db6b7), District 34",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_winn_valdenia_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 34 representative when checked on 2026-12-21"
+   ]
+  },
+  "virgil_peck_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/sen_peck_virgil_1/",
+   "state": "KS",
+   "chamber": "senate",
+   "district": "15",
+   "openstates_id": "ocd-person/90f4cf61-cce8-4f87-8495-c0dc298c8d27",
+   "openstates_name": "Virgil Peck",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Senator, District 15) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS senate record named Virgil Peck (ocd-person/90f4cf61-cce8-4f87-8495-c0dc298c8d27), District 15",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug sen_peck_virgil_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 15 senator when checked on 2026-12-21"
+   ]
+  },
+  "virgil_weigel_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_weigel_virgil_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "56",
+   "openstates_id": "ocd-person/acb8f24a-aecd-43a5-887c-be8bbf963e3d",
+   "openstates_name": "Virgil Weigel",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 56) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Virgil Weigel (ocd-person/acb8f24a-aecd-43a5-887c-be8bbf963e3d), District 56",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_weigel_virgil_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 56 representative when checked on 2026-12-21"
+   ]
+  },
+  "wanda_paige_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_paige_wanda_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "35",
+   "openstates_id": "ocd-person/eb221993-26e9-4046-a626-ca753e4e7f6d",
+   "openstates_name": "Wanda Paige",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 35) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Wanda Paige (ocd-person/eb221993-26e9-4046-a626-ca753e4e7f6d), District 35",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_paige_wanda_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 35 representative when checked on 2026-12-21"
+   ]
+  },
+  "web_roth_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_roth_webster_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "79",
+   "openstates_id": "ocd-person/41909a90-1eff-473a-8cb7-3c8770f667f4",
+   "openstates_name": "Web Roth",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 79) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Web Roth (ocd-person/41909a90-1eff-473a-8cb7-3c8770f667f4), District 79",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_roth_webster_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 79 representative when checked on 2026-12-21"
+   ]
+  },
+  "will_carpenter_ks": {
+   "url": "https://www.kslegislature.gov/li/b2025_26/members/rep_carpenter_will_1/",
+   "state": "KS",
+   "chamber": "house",
+   "district": "75",
+   "openstates_id": "ocd-person/695c8e66-9ee6-4431-8bd4-b7435b04e2c7",
+   "openstates_name": "Will Carpenter",
+   "accepted_because": [
+    "sitting Kansas legislator (Kansas State Representative, District 75) newly profiled in the full Kansas roster, with no raw-ingest URL",
+    "exactly one current Open States KS house record named Will Carpenter (ocd-person/695c8e66-9ee6-4431-8bd4-b7435b04e2c7), District 75",
+    "the current Open States KS record lists this official member page (official kslegislature.gov slug rep_carpenter_will_1)",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "answered HTTP 200 and named the District 75 representative when checked on 2026-12-21"
+   ]
+  }
+ }
+}

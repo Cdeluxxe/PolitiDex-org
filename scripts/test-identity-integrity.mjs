@@ -551,6 +551,12 @@ const DISTINCT_PEOPLE = {
   "dave wallace": ["dave_wallace", "wallace_ar"],
   "bill coleman": ["bill_coleman", "coleman_ok"],
   "roy cooper": ["cooper_wv", "roy_cooper"],
+  // Kansas full-roster pass (Dec 21, 2026): sitting Kansas legislators who share a display
+  // name with an unrelated person already on the roster (different state or office).
+  "adam smith": ["adam_smith", "adam_smith_ks"],
+  "mike thompson": ["mike_thompson", "mike_thompson_ks", "thompson_ms"],
+  "brad barrett": ["barrett_in", "brad_barrett_ks"],
+  "mike murphy": ["mike_murphy", "mike_murphy_ks"],
 };
 let nameChecked = 0;
 for (const [key, ids] of byName) {

@@ -150,7 +150,7 @@ const mh = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-mi-hi.json")); // Mic
 // its seeded URLs count as added later, like batch 4, the roster-cleanup seed and the Michigan + Hawaii seed.
 const me = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json"));
 const f4 = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-final-4.json")); // final-4 seed (howell_mt), spread last, after the Maine 133rd seed
-const b4Ids = new Set([...Object.keys(b4.politicians), ...Object.keys(rc.politicians), ...Object.keys(mh.politicians), ...Object.keys(me.politicians), ...Object.keys(f4.politicians)]);
+const b4Ids = new Set([...Object.keys(b4.politicians), ...Object.keys(rc.politicians), ...Object.keys(mh.politicians), ...Object.keys(me.politicians), ...Object.keys(f4.politicians), ...Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-ks.json")).politicians)]);
 const b4Urls = new Map([...Object.entries(b4.politicians), ...Object.entries(rc.politicians), ...Object.entries(mh.politicians), ...Object.entries(me.politicians).filter(([, v]) => v.url), ...Object.entries(f4.politicians)].map(([p, v]) => [p, v.url]));
 
 const STATE_NAME = { "New Hampshire": "NH", "West Virginia": "WV", Arizona: "AZ", "New Jersey": "NJ", "New York": "NY", Utah: "UT", Alaska: "AK", Colorado: "CO", Delaware: "DE", Hawaii: "HI", Idaho: "ID", Indiana: "IN", Maine: "ME", Michigan: "MI", Minnesota: "MN", Missouri: "MO", Mississippi: "MS", Montana: "MT", "North Dakota": "ND", Nebraska: "NE", "New Mexico": "NM", Nevada: "NV", Oklahoma: "OK", "Rhode Island": "RI", "South Dakota": "SD", Texas: "TX", Wyoming: "WY" };

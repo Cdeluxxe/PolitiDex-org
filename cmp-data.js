@@ -4645,7 +4645,7 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "ty_masterson": {
   "name": "Ty Masterson",
   "photo": "https://www.kslegislature.gov/static/li_pics/sen_masterson_ty_1.jpg",
-  "office": "State Senate President",
+  "office": "State Senate President", "district": "District 16",
   "state": "Kansas",
   "party": "R",
   "score": 53,
@@ -60919,25 +60919,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · Democratic
+ // Sitting Kansas SD 8 senator (kslegislature.gov member page); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Kansas seat held today (as for the Louisiana crossovers in #1907), so the Kansas State record finds her.
  "cindy_holscher": {
   "name": "Cindy Holscher", "office": "Governor Candidate",
   "state": "Kansas",
+  "heldOffice": "Kansas State Senator", "heldDistrict": "District 8",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // Lieutenant Governor · Democratic
+ // Sitting Kansas HD 89 representative (kslegislature.gov member page); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Kansas seat held today (as for the Louisiana crossovers in #1907), so the Kansas State record finds him.
  "kc_ohaebosim": {
   "name": "KC Ohaebosim", "office": "Lieutenant Governor Candidate",
   "state": "Kansas",
+  "heldOffice": "Kansas State Representative", "heldDistrict": "District 89",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // Lieutenant Governor · Republican
+ // Sitting Kansas SD 5 senator (kslegislature.gov member page); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Kansas seat held today (as for the Louisiana crossovers in #1907), so the Kansas State record finds him.
  "jeffrey_klemp": {
   "name": "Jeffrey Klemp", "office": "Lieutenant Governor Candidate",
   "state": "Kansas",
+  "heldOffice": "Kansas State Senator", "heldDistrict": "District 5",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -60959,9 +60971,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Secretary of State · Republican
+ // Sitting Kansas HD 41 representative (kslegislature.gov member page); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Kansas seat held today (as for the Louisiana crossovers in #1907), so the Kansas State record finds him.
  "pat_proctor": {
   "name": "Pat Proctor", "office": "Secretary of State Candidate",
   "state": "Kansas",
+  "heldOffice": "Kansas State Representative", "heldDistrict": "District 41",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -69671,8 +69687,973 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "william_dolan_nh": {"name": "William Dolan", "office": "Former New Hampshire State Representative", "state": "New Hampshire", "district": "Hillsborough 9", "party": "D", "candidate": false, "termEnd": "2026", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "wilson_nh": {"name": "Vicki Wilson", "office": "Former New Hampshire State Representative", "state": "New Hampshire", "district": "Rockingham 9", "party": "R", "candidate": false, "termEnd": "2026", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "woodcock_nh": {"name": "Stephen Woodcock", "office": "Former New Hampshire State Representative", "state": "New Hampshire", "district": "Carroll 1", "party": "D", "candidate": false, "termEnd": "2026", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "woods_nh": {"name": "Gary Woods", "office": "Former New Hampshire State Representative", "state": "New Hampshire", "district": "Merrimack 30", "party": "D", "candidate": false, "termEnd": "2026", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []}
+ "woods_nh": {"name": "Gary Woods", "office": "Former New Hampshire State Representative", "state": "New Hampshire", "district": "Merrimack 30", "party": "D", "candidate": false, "termEnd": "2026", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
 
+ // Kansas Legislature, sitting 2025-2026 members (roster-only shells): https://data.openstates.org/people/current/ks.csv,
+ // cross-checked member by member against the official kslegislature.gov member pages (chamber, district, party).
+ // Senate President Ty Masterson (ty_masterson) is already profiled. Four sitting legislators already profiled as 2026
+ // statewide candidates (cindy_holscher SD 8, jeffrey_klemp SD 5, pat_proctor HD 41, kc_ohaebosim HD 89) are linked
+ // through heldOffice / heldDistrict on their candidacy rows instead of duplicated here.
+ "craig_bowser_ks": {
+  "name": "Craig Bowser", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marci_francisco_ks": {
+  "name": "Marci Francisco", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_kloos_ks": {
+  "name": "Rick Kloos", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_haley_ks": {
+  "name": "David Haley", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pat_pettey_ks": {
+  "name": "Pat Pettey", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ethan_corson_ks": {
+  "name": "Ethan Corson", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "beverly_gossage_ks": {
+  "name": "Beverly Gossage", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_thompson_ks": {
+  "name": "Mike Thompson", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kellie_warren_ks": {
+  "name": "Kellie Warren", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "caryn_tyson_ks": {
+  "name": "Caryn Tyson", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tim_shallenburger_ks": {
+  "name": "Tim Shallenburger", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_fagg_ks": {
+  "name": "Mike Fagg", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "virgil_peck_ks": {
+  "name": "Virgil Peck", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_argabright_ks": {
+  "name": "Mike Argabright", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kenny_titus_ks": {
+  "name": "Kenny Titus", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patrick_schmidt_ks": {
+  "name": "Patrick Schmidt", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brenda_dietrich_ks": {
+  "name": "Brenda Dietrich", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dinah_sykes_ks": {
+  "name": "Dinah Sykes", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brad_starnes_ks": {
+  "name": "Brad Starnes", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adam_thomas_ks": {
+  "name": "Adam Thomas", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_hill_ks": {
+  "name": "Scott Hill", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "silas_miller_ks": {
+  "name": "Silas Miller", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chase_blasi_ks": {
+  "name": "Chase Blasi", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joe_claeys_ks": {
+  "name": "Joe Claeys", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_petersen_ks": {
+  "name": "Mike Petersen", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "oletha_faust_goudeau_ks": {
+  "name": "Oletha Faust-Goudeau", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "renee_erickson_ks": {
+  "name": "Renee Erickson", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stephen_owens_ks": {
+  "name": "Stephen Owens", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "larry_alley_ks": {
+  "name": "Larry Alley", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tory_marie_blew_ks": {
+  "name": "Tory Marie Blew", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_murphy_ks": {
+  "name": "Mike Murphy", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "t_j_rose_ks": {
+  "name": "T.J. Rose", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elaine_bowers_ks": {
+  "name": "Elaine Bowers", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "doug_shane_ks": {
+  "name": "Doug Shane", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ron_ryckman_ks": {
+  "name": "Ron Ryckman", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bill_clifford_ks": {
+  "name": "Bill Clifford", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_billinger_ks": {
+  "name": "Rick Billinger", "office": "Kansas State Senator",
+  "state": "Kansas", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dale_helwig_ks": {
+  "name": "Dale Helwig", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ken_collins_ks": {
+  "name": "Ken Collins", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chuck_smith_ks": {
+  "name": "Chuck Smith", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_james_ks": {
+  "name": "Rick James", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "courtney_sappington_ks": {
+  "name": "Courtney Sappington", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "samantha_poetter_parshall_ks": {
+  "name": "Samantha Poetter Parshall", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dan_goddard_ks": {
+  "name": "Dan Goddard", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_croft_ks": {
+  "name": "Chris Croft", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "fred_gardner_ks": {
+  "name": "Fred Gardner", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "suzanne_wikle_ks": {
+  "name": "Suzanne Wikle", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ron_bryce_ks": {
+  "name": "Ron Bryce", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "doug_blex_ks": {
+  "name": "Doug Blex", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duane_droge_ks": {
+  "name": "Duane Droge", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "charlotte_esau_ks": {
+  "name": "Charlotte Esau", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lauren_bohi_ks": {
+  "name": "Lauren Bohi", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "linda_featherston_ks": {
+  "name": "Linda Featherston", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jo_ella_hoye_ks": {
+  "name": "Jo Ella Hoye", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cindy_neighbor_ks": {
+  "name": "Cindy Neighbor", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "stephanie_sawyer_clayton_ks": {
+  "name": "Stephanie Sawyer-Clayton", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mari_lynn_poskin_ks": {
+  "name": "Mari-Lynn Poskin", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jerry_stogsdill_ks": {
+  "name": "Jerry Stogsdill", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lindsay_vaughn_ks": {
+  "name": "Lindsay Vaughn", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "susan_ruiz_ks": {
+  "name": "Susan Ruiz", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jarrod_ousley_ks": {
+  "name": "Jarrod Ousley", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rui_xu_ks": {
+  "name": "Rui Xu", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chip_vanhouden_ks": {
+  "name": "Chip VanHouden", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sean_tarwater_ks": {
+  "name": "Sean Tarwater", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "carl_turner_ks": {
+  "name": "Carl Turner", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "heather_meyer_ks": {
+  "name": "Heather Meyer", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "laura_williams_ks": {
+  "name": "Laura Williams", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "louis_ruiz_ks": {
+  "name": "Louis Ruiz", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "pam_curtis_ks": {
+  "name": "Pam Curtis", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "carolyn_caiharr_ks": {
+  "name": "Carolyn Caiharr", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "val_winn_ks": {
+  "name": "Val Winn", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "wanda_paige_ks": {
+  "name": "Wanda Paige", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lynn_melton_ks": {
+  "name": "Lynn Melton", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "melissa_oropeza_ks": {
+  "name": "Melissa Oropeza", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tim_johnson_ks": {
+  "name": "Tim Johnson", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angela_stiens_ks": {
+  "name": "Angela Stiens", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dave_buehler_ks": {
+  "name": "Dave Buehler", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lance_neelly_ks": {
+  "name": "Lance Neelly", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bill_sutton_ks": {
+  "name": "Bill Sutton", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barbara_ballard_ks": {
+  "name": "Barbara Ballard", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_amyx_ks": {
+  "name": "Mike Amyx", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brooklynne_mosley_ks": {
+  "name": "Brooklynne Mosley", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ronald_ellis_ks": {
+  "name": "Ronald Ellis", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dan_osman_ks": {
+  "name": "Dan Osman", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nikki_mcdonald_ks": {
+  "name": "Nikki McDonald", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kyle_mcnorton_ks": {
+  "name": "Kyle McNorton", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 50", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "megan_steele_ks": {
+  "name": "Megan Steele", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 51", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jesse_borjon_ks": {
+  "name": "Jesse Borjon", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kirk_haskins_ks": {
+  "name": "Kirk Haskins", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ken_corbet_ks": {
+  "name": "Ken Corbet", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tobias_schlingensiepen_ks": {
+  "name": "Tobias Schlingensiepen", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "virgil_weigel_ks": {
+  "name": "Virgil Weigel", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_alcala_ks": {
+  "name": "John Alcala", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alexis_simmons_ks": {
+  "name": "Alexis Simmons", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rebecca_schmoe_ks": {
+  "name": "Rebecca Schmoe", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mark_schreiber_ks": {
+  "name": "Mark Schreiber", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "francis_awerkamp_ks": {
+  "name": "Francis Awerkamp", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 61", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sean_willcott_ks": {
+  "name": "Sean Willcott", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "allen_reavis_ks": {
+  "name": "Allen Reavis", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bill_bloom_ks": {
+  "name": "Bill Bloom", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shawn_chauncey_ks": {
+  "name": "Shawn Chauncey", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sydney_carlin_ks": {
+  "name": "Sydney Carlin", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 66", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angel_roeser_ks": {
+  "name": "Angel Roeser", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nate_butler_ks": {
+  "name": "Nate Butler", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clarke_sanders_ks": {
+  "name": "Clarke Sanders", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "greg_wilson_ks": {
+  "name": "Greg Wilson", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steve_howe_ks": {
+  "name": "Steve Howe", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "avery_anderson_ks": {
+  "name": "Avery Anderson", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_wilborn_ks": {
+  "name": "Rick Wilborn", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_king_ks": {
+  "name": "Mike King", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "will_carpenter_ks": {
+  "name": "Will Carpenter", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brad_barrett_ks": {
+  "name": "Brad Barrett", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kristey_williams_ks": {
+  "name": "Kristey Williams", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 77", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "robyn_essex_ks": {
+  "name": "Robyn Essex", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "web_roth_ks": {
+  "name": "Web Roth", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bill_rhiley_ks": {
+  "name": "Bill Rhiley", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "blake_carpenter_ks": {
+  "name": "Blake Carpenter", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "leah_howell_ks": {
+  "name": "Leah Howell", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "henry_helgerson_ks": {
+  "name": "Henry Helgerson", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ford_carr_ks": {
+  "name": "Ford Carr", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steve_brunk_ks": {
+  "name": "Steve Brunk", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 85", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "abi_boatman_ks": {
+  "name": "Abi Boatman", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "susan_estes_ks": {
+  "name": "Susan Estes", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sandy_pickert_ks": {
+  "name": "Sandy Pickert", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 88", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steve_huebert_ks": {
+  "name": "Steve Huebert", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "emil_bergquist_ks": {
+  "name": "Emil Bergquist", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 91", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_carmichael_ks": {
+  "name": "John Carmichael", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 92", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brian_bergkamp_ks": {
+  "name": "Brian Bergkamp", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "leo_delperdang_ks": {
+  "name": "Leo Delperdang", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 94", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tom_sawyer_ks": {
+  "name": "Tom Sawyer", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tom_kessler_ks": {
+  "name": "Tom Kessler", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nick_hoheisel_ks": {
+  "name": "Nick Hoheisel", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cyndi_howerton_ks": {
+  "name": "Cyndi Howerton", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "susan_humphries_ks": {
+  "name": "Susan Humphries", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 99", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dan_hawkins_ks": {
+  "name": "Dan Hawkins", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 100", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joe_seiwert_ks": {
+  "name": "Joe Seiwert", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 101", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kyler_sweely_ks": {
+  "name": "Kyler Sweely", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 102", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angela_martinez_ks": {
+  "name": "Angela Martinez", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 103", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "paul_waggoner_ks": {
+  "name": "Paul Waggoner", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 104", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jill_ward_ks": {
+  "name": "Jill Ward", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 105", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lisa_moser_ks": {
+  "name": "Lisa Moser", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 106", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dawn_wolf_ks": {
+  "name": "Dawn Wolf", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 107", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brandon_woodard_ks": {
+  "name": "Brandon Woodard", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 108", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "troy_waymaster_ks": {
+  "name": "Troy Waymaster", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 109", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ken_rahjes_ks": {
+  "name": "Ken Rahjes", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 110", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barb_wasinger_ks": {
+  "name": "Barb Wasinger", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 111", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sherri_brantley_ks": {
+  "name": "Sherri Brantley", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 112", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brett_fairchild_ks": {
+  "name": "Brett Fairchild", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 113", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kevin_schwertfeger_ks": {
+  "name": "Kevin Schwertfeger", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 114", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "gary_white_ks": {
+  "name": "Gary White", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 115", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kyle_hoffman_ks": {
+  "name": "Kyle Hoffman", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 116", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adam_turk_ks": {
+  "name": "Adam Turk", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 117", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jim_minnix_ks": {
+  "name": "Jim Minnix", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 118", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jason_goetz_ks": {
+  "name": "Jason Goetz", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 119", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adam_smith_ks": {
+  "name": "Adam Smith", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 120", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_storm_ks": {
+  "name": "Mike Storm", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 121", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lon_pishny_ks": {
+  "name": "Lon Pishny", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 122", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "bob_lewis_ks": {
+  "name": "Bob Lewis", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 123", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "marty_long_ks": {
+  "name": "Marty Long", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 124", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shannon_francis_ks": {
+  "name": "Shannon Francis", "office": "Kansas State Representative",
+  "state": "Kansas", "district": "District 125", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.

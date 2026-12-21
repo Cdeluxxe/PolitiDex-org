@@ -100,8 +100,183 @@ const SELECTED = [
 ];
 
 // Profiled Kansas state legislators: official kslegislature.gov legislator slug -> [profile id, printed name]
-const SENATE_SLUGS = { sen_masterson_ty_1: ["ty_masterson", "Sen. Masterson"] };
-const HOUSE_SLUGS = {};
+// Full sitting roster added Dec 21, 2026 (160 new "_ks" shells plus Senate President Ty Masterson).
+const SENATE_SLUGS = {
+  sen_alley_larry_1: ["larry_alley_ks", "Sen. Alley"],
+  sen_argabright_mike_1: ["mike_argabright_ks", "Sen. Argabright"],
+  sen_billinger_rick_1: ["rick_billinger_ks", "Sen. Billinger"],
+  sen_blasi_chase_1: ["chase_blasi_ks", "Sen. Blasi"],
+  sen_blew_marie_1: ["tory_marie_blew_ks", "Sen. Blew"],
+  sen_bowers_elaine_1: ["elaine_bowers_ks", "Sen. Bowers"],
+  sen_bowser_craig_1: ["craig_bowser_ks", "Sen. Bowser"],
+  sen_claeys_joseph_1: ["joe_claeys_ks", ["Sen. Claeys", "Sen. J. Claeys"]],
+  sen_clifford_william_1: ["bill_clifford_ks", "Sen. Clifford"],
+  sen_corson_ethan_1: ["ethan_corson_ks", "Sen. Corson"],
+  sen_dietrich_brenda_1: ["brenda_dietrich_ks", "Sen. Dietrich"],
+  sen_erickson_renee_1: ["renee_erickson_ks", "Sen. Erickson"],
+  sen_fagg_michael_1: ["mike_fagg_ks", "Sen. Fagg"],
+  sen_faust_goudeau_oletha_1: ["oletha_faust_goudeau_ks", "Sen. Faust Goudeau"],
+  sen_francisco_marci_1: ["marci_francisco_ks", "Sen. Francisco"],
+  sen_gossage_beverly_1: ["beverly_gossage_ks", "Sen. Gossage"],
+  sen_haley_david_1: ["david_haley_ks", "Sen. Haley"],
+  sen_hill_scott_1: ["scott_hill_ks", "Sen. Hill"],
+  sen_kloos_rick_1: ["rick_kloos_ks", "Sen. Kloos"],
+  sen_masterson_ty_1: ["ty_masterson", "Sen. Masterson"],
+  sen_miller_silas_1: ["silas_miller_ks", "Sen. Miller"],
+  sen_murphy_michael_1: ["mike_murphy_ks", "Sen. Murphy"],
+  sen_owens_stephen_1: ["stephen_owens_ks", "Sen. Owens"],
+  sen_peck_virgil_1: ["virgil_peck_ks", "Sen. Peck"],
+  sen_petersen_mike_1: ["mike_petersen_ks", "Sen. Petersen"],
+  sen_pettey_pat_1: ["pat_pettey_ks", "Sen. Pettey"],
+  sen_rose_tj_1: ["t_j_rose_ks", "Sen. Rose"],
+  sen_ryckman_ronald_1: ["ron_ryckman_ks", "Sen. Ryckman"],
+  sen_schmidt_patrick_1: ["patrick_schmidt_ks", "Sen. Schmidt"],
+  sen_shallenburger_tim_1: ["tim_shallenburger_ks", "Sen. Shallenburger"],
+  sen_shane_doug_1: ["doug_shane_ks", "Sen. Shane"],
+  sen_starnes_brad_1: ["brad_starnes_ks", "Sen. Starnes"],
+  sen_sykes_dinah_1: ["dinah_sykes_ks", "Sen. Sykes"],
+  sen_thomas_adam_1: ["adam_thomas_ks", "Sen. Thomas"],
+  sen_thompson_mike_1: ["mike_thompson_ks", "Sen. Thompson"],
+  sen_titus_kenny_1: ["kenny_titus_ks", "Sen. Titus"],
+  sen_tyson_caryn_1: ["caryn_tyson_ks", "Sen. Tyson"],
+  sen_warren_kellie_1: ["kellie_warren_ks", "Sen. Warren"],
+};
+const HOUSE_SLUGS = {
+  rep_alcala_john_1: ["john_alcala_ks", "Rep. Alcala"],
+  rep_amyx_mike_1: ["mike_amyx_ks", "Rep. Amyx"],
+  rep_anderson_avery_1: ["avery_anderson_ks", "Rep. Anderson"],
+  rep_awerkamp_francis_1: ["francis_awerkamp_ks", "Rep. Awerkamp"],
+  rep_ballard_barbara_1: ["barbara_ballard_ks", "Rep. Ballard"],
+  rep_barrett_bradley_1: ["brad_barrett_ks", "Rep. Barrett"],
+  rep_bergkamp_brian_1: ["brian_bergkamp_ks", "Rep. Bergkamp"],
+  rep_bergquist_emil_1: ["emil_bergquist_ks", "Rep. Bergquist"],
+  rep_blex_doug_1: ["doug_blex_ks", "Rep. Blex"],
+  rep_bloom_lewis_1: ["bill_bloom_ks", "Rep. Bloom"],
+  rep_boatman_abi_1: ["abi_boatman_ks", "Rep. Boatman"],
+  rep_bohi_lauren_1: ["lauren_bohi_ks", "Rep. Bohi"],
+  rep_borjon_jesse_1: ["jesse_borjon_ks", "Rep. Borjon"],
+  rep_brantley_sherri_1: ["sherri_brantley_ks", "Rep. Brantley"],
+  rep_brunk_steve_1: ["steve_brunk_ks", "Rep. Brunk"],
+  rep_bryce_ron_1: ["ron_bryce_ks", "Rep. Bryce"],
+  rep_buehler_david_1: ["dave_buehler_ks", "Rep. Buehler"],
+  rep_butler_nathan_1: ["nate_butler_ks", "Rep. Butler"],
+  rep_caiharr_carolyn_1: ["carolyn_caiharr_ks", "Rep. Caiharr"],
+  rep_carlin_sydney_1: ["sydney_carlin_ks", "Rep. Carlin"],
+  rep_carmichael_john_1: ["john_carmichael_ks", "Rep. Carmichael"],
+  rep_carpenter_blake_1: ["blake_carpenter_ks", "Rep. B. Carpenter"],
+  rep_carpenter_will_1: ["will_carpenter_ks", "Rep. W. Carpenter"],
+  rep_carr_ford_1: ["ford_carr_ks", "Rep. Carr"],
+  rep_chauncey_shawn_1: ["shawn_chauncey_ks", "Rep. Chauncey"],
+  rep_clayton_stephanie_1: ["stephanie_sawyer_clayton_ks", "Rep. Sawyer Clayton"],
+  rep_collins_kenneth_1: ["ken_collins_ks", "Rep. Collins"],
+  rep_corbet_ken_1: ["ken_corbet_ks", "Rep. Corbet"],
+  rep_croft_chris_1: ["chris_croft_ks", "Rep. Croft"],
+  rep_curtis_pam_1: ["pam_curtis_ks", "Rep. Curtis"],
+  rep_delperdang_leo_1: ["leo_delperdang_ks", "Rep. Delperdang"],
+  rep_droge_duane_1: ["duane_droge_ks", "Rep. Droge"],
+  rep_ellis_ronald_1: ["ronald_ellis_ks", "Rep. Ellis"],
+  rep_esau_charlotte_1: ["charlotte_esau_ks", "Rep. Esau"],
+  rep_essex_robyn_1: ["robyn_essex_ks", "Rep. Essex"],
+  rep_estes_susan_2: ["susan_estes_ks", "Rep. Estes"],
+  rep_fairchild_brett_1: ["brett_fairchild_ks", "Rep. Fairchild"],
+  rep_featherston_linda_1: ["linda_featherston_ks", "Rep. Featherston"],
+  rep_francis_shannon_1: ["shannon_francis_ks", "Rep. Francis"],
+  rep_gardner_fred_1: ["fred_gardner_ks", "Rep. Gardner"],
+  rep_goddard_dan_1: ["dan_goddard_ks", "Rep. Goddard"],
+  rep_goetz_jason_1: ["jason_goetz_ks", "Rep. Goetz"],
+  rep_haskins_kirk_1: ["kirk_haskins_ks", "Rep. Haskins"],
+  rep_hawkins_daniel_1: ["dan_hawkins_ks", "Rep. Hawkins"],
+  rep_helgerson_henry_1: ["henry_helgerson_ks", "Rep. Helgerson"],
+  rep_helwig_dale_1: ["dale_helwig_ks", "Rep. Helwig"],
+  rep_hoffman_kyle_1: ["kyle_hoffman_ks", "Rep. Hoffman"],
+  rep_hoheisel_nick_1: ["nick_hoheisel_ks", "Rep. Hoheisel"],
+  rep_howe_steven_1: ["steve_howe_ks", "Rep. Howe"],
+  rep_howell_leah_1: ["leah_howell_ks", "Rep. Howell"],
+  rep_howerton_cyndi_1: ["cyndi_howerton_ks", "Rep. Howerton"],
+  rep_hoye_jo_ella_1: ["jo_ella_hoye_ks", "Rep. Hoye"],
+  rep_huebert_steve_1: ["steve_huebert_ks", "Rep. Huebert"],
+  rep_humphries_susan_1: ["susan_humphries_ks", "Rep. Humphries"],
+  rep_james_ricky_1: ["rick_james_ks", "Rep. James"],
+  rep_johnson_timothy_1: ["tim_johnson_ks", "Rep. Johnson"],
+  rep_kessler_tom_1: ["tom_kessler_ks", "Rep. Kessler"],
+  rep_king_mike_1: ["mike_king_ks", "Rep. King"],
+  rep_lewis_bob_1: ["bob_lewis_ks", "Rep. Lewis"],
+  rep_long_martin_1: ["marty_long_ks", "Rep. Long"],
+  rep_martinez_angela_1: ["angela_martinez_ks", "Rep. Martinez"],
+  rep_mcdonald_nikki_1: ["nikki_mcdonald_ks", "Rep. McDonald"],
+  rep_mcnorton_kyle_1: ["kyle_mcnorton_ks", "Rep. McNorton"],
+  rep_melton_lynn_1: ["lynn_melton_ks", "Rep. Melton"],
+  rep_meyer_heather_1: ["heather_meyer_ks", "Rep. Meyer"],
+  rep_minnix_jim_1: ["jim_minnix_ks", "Rep. Minnix"],
+  rep_moser_lisa_1: ["lisa_moser_ks", "Rep. Moser"],
+  rep_mosley_brooklynne_1: ["brooklynne_mosley_ks", "Rep. Mosley"],
+  rep_neelly_lance_1: ["lance_neelly_ks", "Rep. Neelly"],
+  rep_neighbor_cindy_1: ["cindy_neighbor_ks", "Rep. Neighbor"],
+  rep_oropeza_melissa_1: ["melissa_oropeza_ks", "Rep. Oropeza"],
+  rep_osman_dan_1: ["dan_osman_ks", "Rep. Osman"],
+  rep_ousley_jarrod_1: ["jarrod_ousley_ks", "Rep. Ousley"],
+  rep_paige_wanda_1: ["wanda_paige_ks", "Rep. Brownlee Paige"],
+  rep_pickert_sandy_1: ["sandy_pickert_ks", "Rep. Pickert"],
+  rep_pishny_lon_1: ["lon_pishny_ks", "Rep. Pishny"],
+  rep_poetter_samantha_1: ["samantha_poetter_parshall_ks", "Rep. Poetter Parshall"],
+  rep_poskin_mari_lynn_1: ["mari_lynn_poskin_ks", "Rep. Poskin"],
+  rep_rahjes_ken_1: ["ken_rahjes_ks", "Rep. Rahjes"],
+  rep_reavis_allen_1: ["allen_reavis_ks", "Rep. Reavis"],
+  rep_rhiley_bill_1: ["bill_rhiley_ks", "Rep. Rhiley"],
+  rep_roeser_angelina_1: ["angel_roeser_ks", "Rep. Roeser"],
+  rep_roth_webster_1: ["web_roth_ks", "Rep. Roth"],
+  rep_ruiz_louis_1: ["louis_ruiz_ks", "Rep. L. Ruiz"],
+  rep_ruiz_susan_1: ["susan_ruiz_ks", "Rep. S. Ruiz"],
+  rep_sanders_clarke_1: ["clarke_sanders_ks", "Rep. Sanders"],
+  rep_sappington_courtney_1: ["courtney_sappington_ks", "Rep. Sappington"],
+  rep_sawyer_tom_1: ["tom_sawyer_ks", "Rep. Sawyer"],
+  rep_schlingensiepen_tobias_1: ["tobias_schlingensiepen_ks", "Rep. Schlingensiepen"],
+  rep_schmoe_rebecca_1: ["rebecca_schmoe_ks", "Rep. Schmoe"],
+  rep_schreiber_mark_1: ["mark_schreiber_ks", "Rep. Schreiber"],
+  rep_schwertfeger_kevin_1: ["kevin_schwertfeger_ks", "Rep. Schwertfeger"],
+  rep_seiwert_joe_1: ["joe_seiwert_ks", "Rep. Seiwert"],
+  rep_simmons_alexis_1: ["alexis_simmons_ks", "Rep. Simmons"],
+  rep_smith_adam_1: ["adam_smith_ks", "Rep. A. Smith"],
+  rep_smith_charles_1: ["chuck_smith_ks", "Rep. C. Smith"],
+  rep_steele_megan_1: ["megan_steele_ks", "Rep. Steele"],
+  rep_stiens_angela_1: ["angela_stiens_ks", "Rep. Stiens"],
+  rep_stogsdill_jerry_1: ["jerry_stogsdill_ks", "Rep. Stogsdill"],
+  rep_storm_mike_1: ["mike_storm_ks", "Rep. Storm"],
+  rep_sutton_william_1: ["bill_sutton_ks", "Rep. Sutton"],
+  rep_sweely_kyler_1: ["kyler_sweely_ks", "Rep. Sweely"],
+  rep_tarwater_sean_1: ["sean_tarwater_ks", "Rep. Tarwater"],
+  rep_turk_adam_1: ["adam_turk_ks", "Rep. Turk"],
+  rep_turner_carl_1: ["carl_turner_ks", "Rep. Turner"],
+  rep_vanhouden_charles_1: ["chip_vanhouden_ks", "Rep. VanHouden"],
+  rep_vaughn_lindsay_1: ["lindsay_vaughn_ks", "Rep. Vaughn"],
+  rep_waggoner_paul_1: ["paul_waggoner_ks", "Rep. Waggoner"],
+  rep_ward_jill_1: ["jill_ward_ks", "Rep. Ward"],
+  rep_wasinger_barbara_1: ["barb_wasinger_ks", "Rep. Wasinger"],
+  rep_waymaster_troy_1: ["troy_waymaster_ks", "Rep. Waymaster"],
+  rep_weigel_virgil_1: ["virgil_weigel_ks", "Rep. Weigel"],
+  rep_white_gary_1: ["gary_white_ks", "Rep. White"],
+  rep_wikle_suzanne_1: ["suzanne_wikle_ks", "Rep. Wikle"],
+  rep_wilborn_rick_1: ["rick_wilborn_ks", "Rep. Wilborn"],
+  rep_willcott_sean_1: ["sean_willcott_ks", "Rep. Willcott"],
+  rep_williams_kristey_1: ["kristey_williams_ks", "Rep. K. Williams"],
+  rep_williams_laura_1: ["laura_williams_ks", "Rep. L. Williams"],
+  rep_wilson_greg_1: ["greg_wilson_ks", "Rep. Wilson"],
+  rep_winn_valdenia_1: ["val_winn_ks", "Rep. Winn"],
+  rep_wolf_dawn_1: ["dawn_wolf_ks", "Rep. Wolf"],
+  rep_woodard_brandon_1: ["brandon_woodard_ks", "Rep. Woodard"],
+  rep_xu_rui_1: ["rui_xu_ks", "Rep. Xu"],
+};
+// Sitting Kansas legislators profiled as 2026 statewide candidates, linked into "v" through
+// heldOffice / heldDistrict on their candidacy rows (no duplicate profiles).
+const SENATE_CANDIDATE_SLUGS = {
+  sen_holscher_cindy_1: ["cindy_holscher", "Sen. Holscher"],
+  sen_klemp_jeff_1: ["jeffrey_klemp", "Sen. Klemp"],
+};
+const HOUSE_CANDIDATE_SLUGS = {
+  rep_ohaebosim_kc_1: ["kc_ohaebosim", "Rep. Ohaebosim"],
+  rep_proctor_pat_1: ["pat_proctor", "Rep. Proctor"],
+};
+const CANDIDATE_IDS = new Set([...Object.values(SENATE_CANDIDATE_SLUGS), ...Object.values(HOUSE_CANDIDATE_SLUGS)].map((x) => x[0]));
 
 const pad = (n) => String(n).padStart(2, "0");
 const slug = (bill) => bill.replace(/\s+/g, "");
@@ -133,7 +308,7 @@ function main() {
   const floors = JSON.parse(fs.readFileSync(FLOORS, "utf8"));
   const billsFile = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-kansas-bills.json"), "utf8"));
   const { senate, house } = loadActiveKsRoster();
-  if (senate.length !== 1 || house.length !== 0) throw new Error("Roster " + senate.length + " S / " + house.length + " H");
+  if (senate.length !== 38 || house.length !== 123) throw new Error("Roster " + senate.length + " S / " + house.length + " H");
   const rosterIds = { S: new Map(senate.map((p) => [p.id, p])), H: new Map(house.map((p) => [p.id, p])) };
   for (const [id] of Object.values(SENATE_SLUGS)) if (!rosterIds.S.has(id)) throw new Error("Senate profile not on active roster: " + id);
   for (const [id] of Object.values(HOUSE_SLUGS)) if (!rosterIds.H.has(id)) throw new Error("House profile not on active roster: " + id);
@@ -235,7 +410,7 @@ function main() {
     });
     if (lopsided) { lopsidedRollsSkipped++; continue; }
 
-    const table = ch === "S" ? SENATE_SLUGS : HOUSE_SLUGS;
+    const table = ch === "S" ? { ...SENATE_SLUGS, ...SENATE_CANDIDATE_SLUGS } : { ...HOUSE_SLUGS, ...HOUSE_CANDIDATE_SLUGS };
     const voteMap = {}, members = {};
     for (const code of ["Y", "N", "A"]) {
       for (const [, mslug, printed] of lists[code]) {
@@ -244,17 +419,16 @@ function main() {
         totalChamberVoteRows++;
         const hit = table[mslug];
         if (hit) {
-          if (hit[1] !== printed) { unrecognizedNames.push({ bill: b.bill, chamber: ch, slug: mslug, name: printed }); continue; }
+          if (!(Array.isArray(hit[1]) ? hit[1].includes(printed) : hit[1] === printed)) { unrecognizedNames.push({ bill: b.bill, chamber: ch, slug: mslug, name: printed }); continue; }
           const pid = hit[0];
-          if (!rosterIds[ch].has(pid)) { unrecognizedNames.push({ bill: b.bill, chamber: ch, name: printed, id: pid }); continue; }
+          if (!rosterIds[ch].has(pid) && !CANDIDATE_IDS.has(pid)) { unrecognizedNames.push({ bill: b.bill, chamber: ch, name: printed, id: pid }); continue; }
           if (voteMap[pid]) ambiguousNames.push({ bill: b.bill, chamber: ch, id: pid, name: printed });
           voteMap[pid] = code;
-          matchedActiveVoteRows++;
-          matched[ch].add(pid);
+          if (!CANDIDATE_IDS.has(pid)) { matchedActiveVoteRows++; matched[ch].add(pid); }
           continue;
         }
         const label = printed + " [" + mslug + "]";
-        const prev = nonRoster[ch].get(label) || { name: label, kind: ch === "S" ? "unprofiled sitting senator (not in cmp-data.js)" : "unprofiled sitting representative (not in cmp-data.js)", votes: 0 };
+        const prev = nonRoster[ch].get(label) || { name: label, kind: ch === "S" ? "departed senator (no longer in the sitting Kansas Senate; not profiled)" : "departed representative (no longer in the sitting Kansas House; not profiled)", votes: 0 };
         prev.votes++;
         nonRoster[ch].set(label, prev);
       }
