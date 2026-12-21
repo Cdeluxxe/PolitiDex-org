@@ -1,0 +1,349 @@
+{
+ "state": "AL",
+ "stateName": "Alabama",
+ "legislature": "Alabama Legislature",
+ "session": "2025-2026 Regular Sessions and 2026 First Special Session",
+ "source": "Alabama Legislature official bill records (alaleg.gov) with Senate and House floor roll-call votes, as republished member-by-member from Alabama's official records by LegiList (legilist.com); Act numbers and approval dates confirmed against the Alabama Secretary of State Legislative Acts database (arc-sos.state.al.us)",
+ "bills": [
+  {
+   "bill": "HB 202",
+   "billNumber": 202,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Law enforcement officer civil and criminal immunity (Back the Blue)",
+   "officialTitle": "Law enforcement officers; civil and criminal immunity from liability, further provided",
+   "outcome": "Enacted (signed by Governor May 15, 2025; Act 2025-423)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB202-2025RS",
+   "issues": [
+    {
+     "issueKey": "back_police",
+     "supportMeaning": "yea_supports",
+     "rationale": "Immunizes law enforcement officers and sheriff deputies from civil liability for certain conduct within their discretionary authority and from criminal prosecution for justified use of force, with procedures to assert that immunity."
+    }
+   ]
+  },
+  {
+   "bill": "HB 445",
+   "billNumber": 445,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Consumable hemp products: ABC Board licensing, 21 age limit, and excise tax",
+   "officialTitle": "Cannabinoids found in hemp; licensure and regulation of sale of consumable cannabinoid products by Alcoholic Beverage Control Board imposed",
+   "outcome": "Enacted (signed by Governor May 14, 2025; Act 2025-385)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB445-2025RS",
+   "issues": [
+    {
+     "issueKey": "cannabis_reform",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Puts consumable hemp products under Alcoholic Beverage Control Board licensing, bans sales to anyone under 21, imposes a 10 percent excise tax, and prohibits smokeable hemp products and online sales or direct delivery."
+    }
+   ]
+  },
+  {
+   "bill": "HB 8",
+   "billNumber": 8,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Tobacco and electronic nicotine delivery systems retail regulation",
+   "officialTitle": "Alcoholic Beverage Control Board, regulation of retail sale of certain tobacco products and electronic nicotine delivery systems, further provided",
+   "outcome": "Enacted (signed by Governor May 14, 2025; Act 2025-403)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB8-2025RS",
+   "issues": [
+    {
+     "issueKey": "tobacco_nicotine",
+     "supportMeaning": "yea_supports",
+     "rationale": "Tightens Alcoholic Beverage Control Board permitting and enforcement for retail sales of tobacco and electronic nicotine delivery systems, raises fines, and requires most ENDS products to be sold by permitted specialty retailers."
+    }
+   ]
+  },
+  {
+   "bill": "SB 158",
+   "billNumber": 158,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Foreign national driver licenses barred as voter photo ID",
+   "officialTitle": "Driver licenses; use of foreign national driver licenses as photo identification for voting prohibited",
+   "outcome": "Enacted (signed by Governor May 12, 2025; Act 2025-307)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB158-2025RS",
+   "issues": [
+    {
+     "issueKey": "voter_id",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits the use of a foreign national driver license as photo identification for purposes of voting."
+    }
+   ]
+  },
+  {
+   "bill": "SB 67",
+   "billNumber": 67,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Veterans Affairs commissioner appointed by the Governor; board made advisory",
+   "officialTitle": "Veterans Affairs, board membership revised, appointment and duties of commissioner provided for",
+   "outcome": "Enacted (signed by Governor March 18, 2025; Act 2025-37)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB67-2025RS",
+   "issues": [
+    {
+     "issueKey": "veterans",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the Governor to appoint the Commissioner of the State Department of Veterans Affairs to serve at the Governor's pleasure, revises the board membership, and makes the board advisory."
+    }
+   ]
+  },
+  {
+   "bill": "SB 79",
+   "billNumber": 79,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Sex-based terms defined; vital statistics recorded as sex at birth",
+   "officialTitle": "Sex-based terms, defined; vital statistics, report sex as male or female at birth required, legislative policy regarding sex and gender identity established",
+   "outcome": "Enacted (signed by Governor February 13, 2025; Act 2025-3)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB79-2025RS",
+   "issues": [
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Defines sex-based terms such as male, female, man, and woman in state law, authorizes single-sex spaces, and requires public vital statistics to record sex as male or female as observed at birth."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2",
+   "billNumber": 2,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Gulf of America Act",
+   "officialTitle": "Gulf of Mexico, renamed, observation and implementation by state and local entities and state and local employees required where practicable",
+   "outcome": "Enacted (signed by Governor April 7, 2026; Act 2026-364)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB2-2026RS",
+   "issues": [
+    {
+     "issueKey": "america_first",
+     "supportMeaning": "yea_supports",
+     "rationale": "Renames the Gulf of Mexico as the Gulf of America for all purposes within the state and requires state and local entities and employees to use the new name in maps, documents, educational materials, and websites."
+    }
+   ]
+  },
+  {
+   "bill": "SB 107",
+   "billNumber": 107,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Alabama Board of Funeral Services fees increased",
+   "officialTitle": "Alabama Board of Funeral Services; board authorized to impose administrative fee on funeral establishments for each funeral arranged; initial application, renewal, branch registration, and transfer fees increased",
+   "outcome": "Enacted (signed by Governor April 16, 2026; Act 2026-590)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB107-2026RS",
+   "issues": [
+    {
+     "issueKey": "gov_regulation",
+     "supportMeaning": "yea_supports",
+     "rationale": "Authorizes the Alabama Board of Funeral Services to charge funeral establishments a fee of up to $30 per funeral arranged and raises establishment application, renewal, branch, transfer, and preneed sales agent fees."
+    }
+   ]
+  },
+  {
+   "bill": "SB 209",
+   "billNumber": 209,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Public school sex education: sexual risk avoidance curriculum",
+   "officialTitle": "Public K-12 schools; sex education (sex ed) curriculum further provided for, sexual risk avoidance established as sex ed curriculum, policies of local boards of education",
+   "outcome": "Enacted (signed by Governor April 16, 2026; Act 2026-577)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB209-2026RS",
+   "issues": [
+    {
+     "issueKey": "edu_parental",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires sexual risk avoidance in public school sex education, bars such material for kindergarten through fourth grade, lets parents opt children out, and bars contractors who support abortion or do not endorse sexual risk avoidance."
+    }
+   ]
+  },
+  {
+   "bill": "SB 5",
+   "billNumber": 5,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Weekly Star-Spangled Banner broadcast in public schools (constitutional amendment)",
+   "officialTitle": "Public K-12 schools, broadcast of the Star-Spangled Banner required weekly, proposed statewide constitutional amendment",
+   "outcome": "Enacted (proposed constitutional amendment submitted to voters; Act 2026-424)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB5-2026RS",
+   "issues": [
+    {
+     "issueKey": "civics_education",
+     "supportMeaning": "yea_supports",
+     "rationale": "Proposes a constitutional amendment requiring each local board of education to adopt a policy for public K-12 schools to broadcast the first stanza of the Star-Spangled Banner at least once a week."
+    }
+   ]
+  },
+  {
+   "bill": "SB 99",
+   "billNumber": 99,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Ten Commandments displays in public school history classrooms",
+   "officialTitle": "Ten Commandments; required to be displayed in certain public schools, subject to the availability of donations",
+   "outcome": "Enacted (signed by Governor April 10, 2026; Act 2026-428)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB99-2026RS",
+   "issues": [
+    {
+     "issueKey": "religious_liberty",
+     "supportMeaning": "yea_supports",
+     "rationale": "Beginning January 1, 2027, and subject to donated funds or displays, requires a display containing the Ten Commandments and related historical information in every fifth through twelfth grade history classroom and at least one common area."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1",
+   "billNumber": 1,
+   "year": 2026,
+   "session": "2026SS1",
+   "title": "Special primary election for redrawn Congressional districts",
+   "officialTitle": "Elections; special primary election for redistricting certain Congressional districts authorized in certain circumstances",
+   "outcome": "Enacted (signed by Governor May 8, 2026; Act 2026-612)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB1-2026SS1",
+   "issues": [
+    {
+     "issueKey": "redistricting_gerrymandering",
+     "supportMeaning": "yea_supports",
+     "rationale": "Authorizes a special primary election in certain circumstances for Congressional districts affected by redistricting."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1",
+   "billNumber": 1,
+   "year": 2026,
+   "session": "2026SS1",
+   "title": "Special primary election for redrawn State Senate districts",
+   "officialTitle": "Elections; special primary election for redistricting certain State Senate districts authorized in certain circumstances",
+   "outcome": "Enacted (signed by Governor May 8, 2026; Act 2026-613)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB1-2026SS1",
+   "issues": [
+    {
+     "issueKey": "redistricting_gerrymandering",
+     "supportMeaning": "yea_supports",
+     "rationale": "Authorizes a special primary election in certain circumstances for State Senate districts affected by redistricting."
+    }
+   ]
+  },
+  {
+   "bill": "SB 63",
+   "billNumber": 63,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Fingerprints and DNA collected from illegal aliens in law enforcement custody",
+   "officialTitle": "Immigration, requires law enforcement agencies to collect and submit fingerprints and DNA from illegal aliens in custody",
+   "outcome": "Enacted (signed by Governor May 12, 2025; Act 2025-306)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB63-2025RS",
+   "issues": [
+    {
+     "issueKey": "border_security",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires law enforcement agencies to collect a full set of fingerprints and a DNA reference sample from an illegal alien in custody, defines illegal alien, and raises the fee assessed on certain arrest warrants."
+    }
+   ]
+  },
+  {
+   "bill": "HB 580",
+   "billNumber": 580,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Public university faculty senates limited to an advisory role; tenure policies required",
+   "officialTitle": "Public institutions of higher education; faculty senates limited to advisory role, tenure policy required, review and dismissal of tenured faculty authorized, governing boards",
+   "outcome": "Enacted (signed by Governor April 10, 2026; Act 2026-432)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB580-2026RS",
+   "issues": [
+    {
+     "issueKey": "gov_regulation",
+     "supportMeaning": "yea_supports",
+     "rationale": "Allows only the governing board of a public institution of higher education to establish a faculty senate, limits faculty senates to an advisory role, requires governing boards to adopt faculty tenure policies, and authorizes dismissal of tenured faculty."
+    }
+   ]
+  },
+  {
+   "bill": "HB 250",
+   "billNumber": 250,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Income tax exclusion for employer Trump Account and student loan payments",
+   "officialTitle": "Individual income taxes, to allow an exclusion from gross income for contributions to Trump Accounts and to make permanent the exclusion for amounts paid by an employer on qualified education loans",
+   "outcome": "Enacted (signed by Governor April 16, 2026; Act 2026-551)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB250-2026RS",
+   "issues": [
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Excludes employer contributions to an employee's or dependent's Trump Account from Alabama gross income and makes permanent the exclusion for employer payments on an employee's qualified education loans."
+    }
+   ]
+  },
+  {
+   "bill": "SB 199",
+   "billNumber": 199,
+   "year": 2026,
+   "session": "2026RS",
+   "title": "Sex offender supervision restrictions and required treatment",
+   "officialTitle": "Sex offenders; restrictions for certain sex offenders further provided, Board of Pardons and Paroles authorized to adopt rules",
+   "outcome": "Enacted (signed by Governor April 15, 2026; Act 2026-544)",
+   "sourceUrl": "https://alaleg.gov/legislation/SB199-2026RS",
+   "issues": [
+    {
+     "issueKey": "tough_on_crime",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lets parole or probation officers restrict adult sex offenders convicted of offenses involving a child from using post office boxes or electronic media, and allows required sex offender treatment, with violations a Class C felony."
+    }
+   ]
+  },
+  {
+   "bill": "HB 357",
+   "billNumber": 357,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Heated tobacco products defined and taxed",
+   "officialTitle": "Tobacco products, heated tobacco product definition and tax provided for",
+   "outcome": "Enacted (signed by Governor May 21, 2025; Act 2025-448)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB357-2025RS",
+   "issues": [
+    {
+     "issueKey": "tobacco_nicotine",
+     "supportMeaning": "yea_supports",
+     "rationale": "Defines heated tobacco products and levies a license or privilege tax of $0.017 per unit on them, plus local tobacco taxes where counties and municipalities levy one, with tax stamp requirements."
+    }
+   ]
+  },
+  {
+   "bill": "HB 165",
+   "billNumber": 165,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "Juneteenth designated an official state holiday",
+   "officialTitle": "State holidays; Juneteenth added as state holiday",
+   "outcome": "Enacted (signed by Governor May 8, 2025; Act 2025-303)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB165-2025RS",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Designates Juneteenth, June 19, as an official Alabama state holiday."
+    }
+   ]
+  },
+  {
+   "bill": "HB 141",
+   "billNumber": 141,
+   "year": 2025,
+   "session": "2025RS",
+   "title": "State employee salary deductions expanded",
+   "officialTitle": "State employees; salary deductions further provided for",
+   "outcome": "Enacted (signed by Governor April 1, 2025; Act 2025-69)",
+   "sourceUrl": "https://alaleg.gov/legislation/HB141-2025RS",
+   "issues": [
+    {
+     "issueKey": "gov_services",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands the deductions allowed from a state employee's salary to include financial instruments offered through state employee membership associations, while providing the state bears no liability for repayment."
+    }
+   ]
+  }
+ ]
+}
