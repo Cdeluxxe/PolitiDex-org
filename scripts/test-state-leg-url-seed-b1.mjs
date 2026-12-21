@@ -132,7 +132,7 @@ t("env kill switch: PDX_STATE_LEG_URL_SEED_DISABLED=1 leaves the seed out", () =
 
 // Rows seeded by later batches (2 and 3) change when the shared kill switch is off; they are not "rows the seed does not touch".
 // Batch 4 (spread after batch 3) touches its own rows too, including galaviz_id, whose stale Open States ID house row it overrides.
-const laterSeedIds = new Set(["db/raw-ingest-state-leg-url-seed-batch2.json", "db/raw-ingest-state-leg-url-seed-batch3.json", "db/raw-ingest-state-leg-url-seed-batch4.json", "db/raw-ingest-state-leg-url-seed-roster-cleanup.json", "db/raw-ingest-state-leg-url-seed-mi-hi.json", "db/raw-ingest-state-leg-url-seed-maine-133rd.json", "db/raw-ingest-state-leg-url-seed-al.json", "db/raw-ingest-state-leg-url-seed-final-4.json"].flatMap((f) => Object.keys(JSON.parse(readFileSync(path.join(root, f), "utf8")).politicians)));
+const laterSeedIds = new Set(["db/raw-ingest-state-leg-url-seed-batch2.json", "db/raw-ingest-state-leg-url-seed-batch3.json", "db/raw-ingest-state-leg-url-seed-batch4.json", "db/raw-ingest-state-leg-url-seed-roster-cleanup.json", "db/raw-ingest-state-leg-url-seed-mi-hi.json", "db/raw-ingest-state-leg-url-seed-maine-133rd.json", "db/raw-ingest-state-leg-url-seed-al.json", "db/raw-ingest-state-leg-url-seed-ks.json", "db/raw-ingest-state-leg-url-seed-final-4.json"].flatMap((f) => Object.keys(JSON.parse(readFileSync(path.join(root, f), "utf8")).politicians)));
 t("every row the seed does not touch is byte-identical with the seed on or off; no row loses a URL", () => {
   const b = new Map(off.rows.map((r) => [r.pid, r]));
   let changedOutside = 0, lost = 0;
