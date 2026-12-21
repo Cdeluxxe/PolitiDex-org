@@ -178,6 +178,7 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
       get innerHTML() { return this._html; },
       set innerHTML(v) { this._html = String(v); },
       querySelector(sel) {
+        if (sel === ".pdxv3-hm") return this.children.find(c => c.className.includes("pdxv3-hm")) || null;
         if (sel === ":scope > .pdxv3-hm") return this.children.find(c => c.className.includes("pdxv3-hm")) || null;
         if (sel === ".pdxv3-drop-badge-injected") return this.children.find(c => c.className.includes("pdxv3-drop-badge-injected")) || null;
         return null;
@@ -268,7 +269,7 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
   vm.runInContext(R("wva-branch-fair.js"), vmCtx, { filename: "wva-branch-fair.js" });
   vm.runInContext(R("compact-wva-v3.js"), vmCtx, { filename: "compact-wva-v3.js" });
 
-  const hm = root.querySelector(":scope > .pdxv3-hm");
+  const hm = hero.querySelector(":scope > .pdxv3-hm") || root.querySelector(":scope > .pdxv3-hm");
   ok(!!hm, "compact header mounted");
   eq(activeLens, "focused", "profile opens on Focused lens dominant");
   ok(hm.innerHTML.includes("Focused Score") && hm.innerHTML.includes(">79%<"), "Focused score 79% is dominant hero headline");
