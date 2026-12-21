@@ -3425,7 +3425,9 @@
       var key = (_PDX_LEG_NAMES[st] && _PDX_LEG_NAMES[st][ch]) ? _pdxLegKeyOfName(st, ch, _pdxHeldSeatDistrict(rec))
               : (_pdxLegDistrictOfRosterState(rec.state) || _pdxLegDistrictOfRosterDistrict(_pdxHeldSeatDistrict(rec), ch));
       if (!key) continue;
-      if (!_pdxArchiveInOffice(rec)) continue;
+      // A candidate row that names the seat held today (heldOffice) is judged
+      // on that seat, as the generated roster-seats rows already are.
+      if (!_pdxArchiveInOffice(rec.heldOffice ? { office: rec.heldOffice } : rec)) continue;
       if (_pdxSlugShared(pid)) continue;
       var tbl = idx[ch];
       var npos = _pdxLegPositionsOf(st, ch);
