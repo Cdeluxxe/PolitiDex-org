@@ -9,9 +9,9 @@
   "existing_pages_with_extra_pairs": 142,
   "existing_extra_pairs": 510,
   "newly_elected_federal_with_pairs": 13,
-  "tier2_pages": 33,
+  "tier2_pages": 34,
   "tier2_by_class": {
-   "congress_gov": 26,
+   "congress_gov": 27,
    "official_gov": 6,
    "youtube_video": 1
   },
@@ -24916,6 +24916,15 @@
     "source_tier": 2,
     "source_id": "tier2-bill-119th-congress-house-bill-1",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/1"
+   },
+   {
+    "politician_id": "trump",
+    "topic": "government_shutdowns",
+    "source_type": "official Congress.gov measure page",
+    "source_class": "congress_gov",
+    "source_tier": 2,
+    "source_id": "tier2-bill-119th-congress-house-bill-1520",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520"
    }
   ],
   "schumer": [
