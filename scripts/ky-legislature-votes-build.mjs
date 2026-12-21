@@ -29,9 +29,10 @@
 //   "S:"/"H:" plus the printed roll-call name, normalizing printed variants
 //   (2025 House "Lewis" and 2026 House "Lewis C"; "Frazier Gordon" and
 //   "Gordon"), with printed names kept in "memberNames".
-// - The active profiled Kentucky state legislators in cmp-data.js are Senate
-//   President Robert Stivers, Sen. Max Wise (SD 16) and Sen. Gerald Neal (SD 33),
-//   matched by the printed Senate roll-call names Stivers, Wise and Neal.
+// - cmp-data.js carries the full sitting Kentucky General Assembly roster (38 Senate
+//   + 100 House). Each profile is matched by its printed roll-call name (surnames,
+//   with initials where a chamber has more than one member of that surname). The
+//   2025 Senate SD 37 voter Yates left before 2026 and is not a sitting member.
 // - Lopsided roll calls (losing side under 10% of yea + nay) would be verified
 //   and logged but not written as counting rolls.
 //
@@ -97,8 +98,9 @@ const SELECTED = [
 ];
 
 // Profiled Kentucky state legislators: chamber + printed Senate roll-call name -> profile id
-const SENATE_NAMES = { Stivers: "robert_stivers", Wise: "max_wise", Neal: "gerald_neal" };
-const HOUSE_NAMES = {};
+const SENATE_NAMES = { "Howell": "howell_ky", "Carroll": "carroll_ky", "Richardson": "richardson_ky", "Mills": "mills_ky", "Meredith": "steve_meredith_ky", "Tichenor": "tichenor_ky", "Reed": "reed_ky", "Boswell": "boswell_ky", "Givens": "givens_ky", "Deneen": "deneen_ky", "Rawlings": "rawlings_ky", "Mays Bledsoe": "bledsoe_ky", "Thomas": "reggie_thomas_ky", "Higdon": "higdon_ky", "Girdler": "girdler_ky", "Wise": "max_wise", "Nunn": "nunn_ky", "Webb": "webb_ky", "ChambersArmstrong": "armstrong_ky", "Williams": "gex_williams_ky", "Storm": "storm_ky", "Douglas": "douglas_ky", "McDaniel": "mcdaniel_ky", "Funke Frommeyer": "frommeyer_ky", "Stivers": "robert_stivers", "Berg": "berg_ky", "West": "west_ky", "Elkins": "elkins_ky", "Madon": "madon_ky", "Smith": "brandon_smith_ky", "Wheeler": "wheeler_ky", "Wilson": "mike_wilson_ky", "Neal": "gerald_neal", "Carpenter": "carpenter_ky", "Herron": "herron_ky", "Raque Adams": "adams_ky", "Clemons": "clemons_ky", "Nemes": "mike_nemes_ky" };
+// 2025 House roll calls print Chris Lewis (HD 29) as "Lewis"; 2026 roll calls print "Lewis C".
+const HOUSE_NAMES = { "Rudy": "rudy_ky", "Holloway": "holloway_ky", "Bridges": "bridges_ky", "Williams": "wade_williams_ky", "Imes": "imes_ky", "Freeland": "freeland_ky", "Miles": "miles_ky", "Thomas": "walker_thomas_ky", "Dossett": "dossett_ky", "Calloway": "calloway_ky", "Payne": "payne_ky", "Gooch": "gooch_ky", "Johnson": "johnson_ky", "Lewis S": "scott_lewis_ky", "Raymer": "raymer_ky", "Petrie": "petrie_ky", "Duvall": "duvall_ky", "Heavrin": "heavrin_ky", "Meredith": "michael_meredith_ky", "Jackson": "jackson_ky", "Neighbors": "neighbors_ky", "McPherson": "mcpherson_ky", "Riley": "riley_ky", "Bivens": "bivens_ky", "Bratcher S.": "bratcher_ky", "Griffee": "griffee_ky", "Tate": "tate_ky", "Bauman": "bauman_ky", "Lewis C": "chris_lewis_ky", "Grossberg": "grossberg_ky", "Witten": "witten_ky", "Bojanowski": "bojanowski_ky", "Nemes": "jason_nemes_ky", "Stalker": "stalker_ky", "Willner": "willner_ky", "Hodgson": "hodgson_ky", "Callaway": "callaway_ky", "Roarx": "roarx_ky", "Lockett": "lockett_ky", "Kulkarni": "kulkarni_ky", "Marzian": "marzian_ky", "Watkins": "watkins_ky", "Stevenson P": "stevenson_ky", "Chester-Burton": "chesterburton_ky", "Moore": "moore_ky", "Gentry": "gentry_ky", "Rabourn": "rabourn_ky", "Fleming": "fleming_ky", "Huff T": "huff_ky", "Massaroni": "massaroni_ky", "Pollock": "pollock_ky", "Upchurch": "upchurch_ky", "Tipton": "tipton_ky", "Elliott": "elliott_ky", "King": "king_ky", "Fister": "fister_ky", "Hancock": "hancock_ky", "Decker": "decker_ky", "Osborne": "osborne_ky", "Proctor": "proctor_ky", "Maddox": "maddox_ky", "Hampton": "hampton_ky", "Banta": "banta_ky", "Moser": "moser_ky", "Dietz": "dietz_ky", "Roberts": "roberts_ky", "Lehman": "lehman_ky", "Clines": "clines_ky", "Doan": "doan_ky", "Lawrence": "william_lawrence_ky", "Bray": "bray_ky", "Koch": "koch_ky", "Dotson": "dotson_ky", "Hale": "hale_ky", "Burke": "burke_ky", "Donworth": "donworth_ky", "Brown": "brown_ky", "Hart": "hart_ky", "Aull": "aull_ky", "Meade": "meade_ky", "Gordon": "gordon_ky", "Wilson": "nick_wilson_ky", "Branscum": "branscum_ky", "Fugate": "fugate_ky", "Baker": "baker_ky", "Smith": "tom_smith_ky", "Bowling": "bowling_ky", "Grossl": "grossl_ky", "Truett": "truett_ky", "Lewis D": "derek_lewis_ky", "Wesley": "wesley_ky", "Blanton": "blanton_ky", "Camuel": "camuel_ky", "Whitaker": "whitaker_ky", "Tackett Laferty": "laferty_ky", "Flannery": "flannery_ky", "McCool": "mccool_ky", "Thompson": "thompson_ky", "White": "white_ky", "Sharp": "sharp_ky", "Lewis": "chris_lewis_ky" };
 const ALIAS = { H: { Lewis: "Lewis C", "Frazier Gordon": "Gordon" }, S: {} };
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -180,7 +182,7 @@ function loadActiveKyRoster() {
 function main() {
   const billsFile = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-kentucky-bills.json"), "utf8"));
   const { senate, house } = loadActiveKyRoster();
-  if (senate.length !== 3 || house.length !== 0) throw new Error("Roster " + senate.length + " S / " + house.length + " H: " + JSON.stringify([...senate, ...house]));
+  if (senate.length !== 38 || house.length !== 100) throw new Error("Roster " + senate.length + " S / " + house.length + " H: " + JSON.stringify([...senate, ...house]));
   const rosterIds = { S: new Map(senate.map((p) => [p.id, p])), H: new Map(house.map((p) => [p.id, p])) };
   for (const id of Object.values(SENATE_NAMES)) if (!rosterIds.S.has(id)) throw new Error("Senate profile not on active roster: " + id);
 
@@ -360,7 +362,7 @@ function main() {
   const profiledVotes = {};
   for (const p of [...senate, ...house]) {
     const rows = rollsOut.filter((r) => Object.prototype.hasOwnProperty.call(r.v, p.id));
-    profiledVotes[p.id] = { name: p.name, office: p.district, matchedRollCallName: Object.keys(SENATE_NAMES).find((n) => SENATE_NAMES[n] === p.id) || null, rollCalls: rows.length, yes: rows.filter((r) => r.v[p.id] === "Y").length, no: rows.filter((r) => r.v[p.id] === "N").length, notVoting: rows.filter((r) => r.v[p.id] === "A").length };
+    profiledVotes[p.id] = { name: p.name, office: p.district, matchedRollCallName: Object.keys(p.chamber === "S" ? SENATE_NAMES : HOUSE_NAMES).filter((n) => (p.chamber === "S" ? SENATE_NAMES : HOUSE_NAMES)[n] === p.id).join(" / ") || null, rollCalls: rows.length, yes: rows.filter((r) => r.v[p.id] === "Y").length, no: rows.filter((r) => r.v[p.id] === "N").length, notVoting: rows.filter((r) => r.v[p.id] === "A").length };
   }
   const memberRowsStored = rollsOut.reduce((a, r) => a + Object.keys(r.members).length, 0);
   const kinds = (k) => billsFile.bills.filter((b) => b._kind === k).length;
@@ -398,7 +400,7 @@ function main() {
     },
     candidateProfilesOnRollCalls: [],
     nonRosterVoters: {
-      note: "Voters on the selected counting floor roll calls who are not active profiled Kentucky legislators in cmp-data.js. Only Senate President Robert Stivers, Sen. Max Wise and Sen. Gerald Neal are profiled as Kentucky state legislators, so every other voter is logged here.",
+      note: "Voters on the selected counting floor roll calls who are not active profiled Kentucky legislators in cmp-data.js. Every sitting Kentucky state legislator is profiled, so the only voter logged here is former SD 37 Senator Yates (2025 rolls only).",
       senate: listNon(nonRoster.S),
       house: listNon(nonRoster.H),
     },

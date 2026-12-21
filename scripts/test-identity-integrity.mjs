@@ -551,6 +551,10 @@ const DISTINCT_PEOPLE = {
   "dave wallace": ["dave_wallace", "wallace_ar"],
   "bill coleman": ["bill_coleman", "coleman_ok"],
   "roy cooper": ["cooper_wv", "roy_cooper"],
+  // Kentucky full roster (Dec 2026): sitting Kentucky legislators who share a display name
+  // with unrelated people already on the roster in other states.
+  "matt lehman": ["lehman_in", "lehman_ky"],
+  "william lawrence": ["lawrence_nh", "william_lawrence", "william_lawrence_ky"],
   // Kansas full-roster pass (Dec 21, 2026): sitting Kansas legislators who share a display
   // name with an unrelated person already on the roster (different state or office).
   "adam smith": ["adam_smith", "adam_smith_ks"],

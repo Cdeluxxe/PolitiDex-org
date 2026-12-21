@@ -136,7 +136,11 @@ for (const [p, sd, hd, pid, nm, hl] of NAMED) {
   eq(ss.district, sd, `${p.state}: the State Senate district did not reach the level`);
   eq(ss.pid, pid, `${p.state}: SD ${sd}'s member on file was not named`);
   eq(sh.district, hd, `${p.state}: the lower-chamber district did not reach the level`);
-  if (p.state === "Alabama") {
+  if (p.state === "Kentucky") {
+    // The full sitting Kentucky House roster is on file, so HD 43 names its member.
+    eq(sh.pid, "stevenson_ky", "Kentucky: HD 43's member on file was not named");
+    eq(W.CMP_DATA.stevenson_ky.district, "HD 43", "Kentucky: stevenson_ky's record does not name HD 43");
+  } else if (p.state === "Alabama") {
     // Since the Dec 2026 Alabama full-roster import every Alabama House seat is claimed.
     eq(sh.pid, "tashina_morris", `${p.state}: HD 77's member on file was not named`);
     eq(W.CMP_DATA.tashina_morris && W.CMP_DATA.tashina_morris.name, "TaShina Morris", "Alabama: fixture name drifted");
@@ -145,7 +149,8 @@ for (const [p, sd, hd, pid, nm, hl] of NAMED) {
   const out = band(W);
   has(out, W.CMP_DATA[pid].name.replace(/'/g, "&#39;"), `${p.state}: the State Senate member is not on the card`);
   if (nm) eq(W.CMP_DATA[pid].name, nm, `${p.state}: fixture name drifted`);
-  if (p.state === "Alabama") has(out, "TaShina Morris", `${p.state}: the State House member is not on the card`);
+  if (p.state === "Kentucky") has(out, W.CMP_DATA.stevenson_ky.name, "Kentucky: the State House member is not on the card");
+  else if (p.state === "Alabama") has(out, "TaShina Morris", `${p.state}: the State House member is not on the card`);
   else has(out, `${hl} — no member on file yet`, `${p.state}: the unclaimed lower-chamber seat does not say nobody is on file`);
   eq(sh.distLabel, "State House · " + hl, `${p.state}: the lower-chamber heading is not the seat's label`);
   lacks(out, "only maps state legislative districts in", `${p.state}: the reader is told their lines are not drawn`);
@@ -183,7 +188,7 @@ eq(AL_FULL_ROSTER.length, 137, "roster: the Alabama full-roster import is not 13
     }
   }
   eq(JSON.stringify([...named].sort()),
-    JSON.stringify([...AL_FULL_ROSTER, "bobby_singleton", "garlan_gudger", "gerald_neal", "margie_bright_matthews", "max_wise", "shane_massey",
+    JSON.stringify([...AL_FULL_ROSTER, "adams_ky", "armstrong_ky", "aull_ky", "baker_ky", "banta_ky", "bauman_ky", "berg_ky", "bivens_ky", "blanton_ky", "bledsoe_ky", "bojanowski_ky", "boswell_ky", "bowling_ky", "brandon_smith_ky", "branscum_ky", "bratcher_ky", "bray_ky", "bridges_ky", "brown_ky", "burke_ky", "callaway_ky", "calloway_ky", "camuel_ky", "carpenter_ky", "carroll_ky", "chesterburton_ky", "chris_lewis_ky", "clemons_ky", "clines_ky", "decker_ky", "deneen_ky", "derek_lewis_ky", "dietz_ky", "doan_ky", "donworth_ky", "dossett_ky", "dotson_ky", "douglas_ky", "duvall_ky", "elkins_ky", "elliott_ky", "fister_ky", "flannery_ky", "fleming_ky", "freeland_ky", "frommeyer_ky", "fugate_ky", "gentry_ky", "gerald_neal", "gex_williams_ky", "girdler_ky", "givens_ky", "gooch_ky", "gordon_ky", "griffee_ky", "grossberg_ky", "grossl_ky", "hale_ky", "hampton_ky", "hancock_ky", "hart_ky", "heavrin_ky", "herron_ky", "higdon_ky", "hodgson_ky", "holloway_ky", "howell_ky", "huff_ky", "imes_ky", "jackson_ky", "jason_nemes_ky", "johnson_ky", "king_ky", "koch_ky", "kulkarni_ky", "laferty_ky", "lehman_ky", "lockett_ky", "maddox_ky", "madon_ky", "marzian_ky", "massaroni_ky", "max_wise", "mccool_ky", "mcdaniel_ky", "mcpherson_ky", "meade_ky", "michael_meredith_ky", "mike_nemes_ky", "mike_wilson_ky", "miles_ky", "mills_ky", "moore_ky", "moser_ky", "neighbors_ky", "nick_wilson_ky", "nunn_ky", "osborne_ky", "payne_ky", "petrie_ky", "pollock_ky", "proctor_ky", "rabourn_ky", "rawlings_ky", "raymer_ky", "reed_ky", "reggie_thomas_ky", "richardson_ky", "riley_ky", "roarx_ky", "roberts_ky", "rudy_ky", "scott_lewis_ky", "sharp_ky", "stalker_ky", "steve_meredith_ky", "stevenson_ky", "storm_ky", "tate_ky", "thompson_ky", "tichenor_ky", "tipton_ky", "tom_smith_ky", "truett_ky", "upchurch_ky", "wade_williams_ky", "walker_thomas_ky", "watkins_ky", "webb_ky", "wesley_ky", "west_ky", "wheeler_ky", "whitaker_ky", "white_ky", "william_lawrence_ky", "willner_ky", "witten_ky", "bobby_singleton", "garlan_gudger", "margie_bright_matthews", "shane_massey",
       "steve_livingston", "thomas_alexander"].sort()),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
   // Leaders whose records name no district, and U.S. House members whose titles
