@@ -131,6 +131,8 @@ export function canonicalCompassCommitteeRoute(path) {
   return "/committee/" + m[1].toUpperCase();
 }
 
+import { compassInpageActionPromptLines } from "./compass-inpage-actions.mjs";
+
 const SAFE_QUERY_RE = /^\?[a-z0-9_=&%.,+-]*$/i;
 const SAFE_HASH_RE = /^#[a-z0-9_-]{1,80}$/i;
 
@@ -220,7 +222,10 @@ export function compassSiteMapPromptLines() {
     "- Setting stances: /me (Join the People) or /my-stances. Bills: /library?mode=legislation. Compare reps: /tracker. Education hub: /academy. Ballot workshop: /ballot. Search / Say vs Do: /#say-vs-do. Legal: /terms and /privacy.",
     "- Never invent a route and never use an outside URL. If you are not sure which page they mean, ask one short question instead of navigating.",
     "- Do not navigate for ordinary questions about an issue or a politician; only when the visitor asks to go, open, or be taken somewhere.",
-    '- Navigation never saves anything: user stances are still only saved by the visitor\'s own "Confirm & Save" click.'
+    '- Navigation never saves anything: user stances are still only saved by the visitor\'s own "Confirm & Save" click.',
+
+    "",
+    ...compassInpageActionPromptLines()
   );
   return lines;
 }

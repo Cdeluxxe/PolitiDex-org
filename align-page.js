@@ -335,7 +335,7 @@
     var scopeBtns = el('ap-scope');
     if (scopeBtns) scopeBtns.innerHTML = ['ballot', 'all'].map(function (k) {
       var on = _scope === k;
-      return '<button type="button" class="ap-seg' + (on ? ' is-on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="PDXAlignPage.setScope(\'' + k + '\')">' + (k === 'ballot' ? '🗳️ My ballot' : '🏛️ Everyone') + '</button>';
+      return '<button type="button" class="ap-seg' + (on ? ' is-on' : '') + '" data-compass-action="align_scope:' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="PDXAlignPage.setScope(\'' + k + '\')">' + (k === 'ballot' ? '🗳️ My ballot' : '🏛️ Everyone') + '</button>';
     }).join('');
     if (hostS) hostS.innerHTML = signalsHtml(L, entries.length, pids.length);
   }

@@ -1448,6 +1448,51 @@
   }
 
   // Returns a verified same-origin PolitiDex route, or '' when unsafe/unknown.
+
+  // Mission 2: client mirror of verifyCompassInpageRoute (server). Returns the
+  // canonical route, '' when the route is one of these but invalid, or null when
+  // it is not one of these routes.
+  var COMPASS_VOICE_ROOM_ALIASES = { district: 'district', voice: 'district', 'my-district': 'district', usa: 'usa', national: 'usa', forum: 'forum', 'open-forum': 'forum', discussion: 'forum', leads: 'leads', exchange: 'leads', 'community-exchange': 'leads', evidence: 'leads', proposals: 'proposals', mandate: 'proposals', 'peoples-proposals': 'proposals' };
+  var COMPASS_BALLOT_SEAT_KEYS = ['senate', 'house', 'governor', 'statesenate', 'statehouse', 'local'];
+  function verifyClientInpageRoute(route) {
+    var r = String(route || '').trim();
+    var d = splitCompassRoute(r);
+    var base = String(d.path || '').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    var q = d.query ? d.query.slice(1) : '';
+    function keysOk(p, allowed) { var ok = true; p.forEach(function (_, k) { if (allowed.indexOf(k) === -1) ok = false; }); return ok; }
+    if (base === '/find' && q) {
+      var pf = new URLSearchParams(q);
+      if (!keysOk(pf, ['zip', 'topic'])) return '';
+      var z = pf.get('zip'), t = pf.get('topic');
+      if (z !== null && !/^\d{5}$/.test(z)) return '';
+      if (t !== null && !/^[a-z0-9_]{1,60}$/.test(t)) return '';
+      var parts = [];
+      if (z !== null) parts.push('zip=' + z);
+      if (t !== null) parts.push('topic=' + t);
+      return '/find' + (parts.length ? '?' + parts.join('&') : '');
+    }
+    if (base === '/voice' && q) {
+      var pv = new URLSearchParams(q);
+      if (!keysOk(pv, ['room'])) return '';
+      var room = String(pv.get('room') || '').toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(COMPASS_VOICE_ROOM_ALIASES, room)) return '';
+      var cr = COMPASS_VOICE_ROOM_ALIASES[room];
+      return cr === 'district' ? '/voice' : '/voice?room=' + cr;
+    }
+    if (base === '/ballot' && q) {
+      var pb = new URLSearchParams(q);
+      if (!keysOk(pb, ['seat'])) return '';
+      var seat = String(pb.get('seat') || '').toLowerCase();
+      return COMPASS_BALLOT_SEAT_KEYS.indexOf(seat) !== -1 ? '/ballot?seat=' + seat : '';
+    }
+    if (base === '/me' && q) {
+      var pm = new URLSearchParams(q);
+      if (!keysOk(pm, ['tab'])) return '';
+      var tab = String(pm.get('tab') || '').toLowerCase();
+      return ['positions', 'stars', 'ballot', 'saved'].indexOf(tab) !== -1 ? '/me?tab=' + tab : '';
+    }
+    return null;
+  }
   function resolveCompassSiteRoute(route) {
     if (typeof route !== 'string') return '';
     var raw = route.trim();
@@ -1507,6 +1552,9 @@
   function safeCompassNavHref(route) {
     var resolved = resolveCompassSiteRoute(route);
     if (!resolved) return '';
+    var inpage = verifyClientInpageRoute(resolved);
+    if (inpage === '') return '';
+    if (inpage) resolved = inpage;
     var base = resolved.split('#')[0].split('?')[0];
     if (base.charAt(0) !== '/' || base.charAt(1) === '/') return '';
     if (base !== '/' && !SAFE_HREF_RE.test(base) && !canonicalCompassBillFileRoute(base)) return '';
@@ -2903,6 +2951,316 @@
     return true;
   }
 
+
+  /* ══ Mission 2: safe in-page ZIP, click & filter actions ═══════════════════
+     Mirrors netlify/lib/compass-inpage-actions.mjs. Only allowlisted action ids
+     with allowlisted values run, only on their own page, and only on the fixed
+     hooks below (never a selector from the model). Nothing here saves, confirms,
+     submits, deletes or signs in/out: any control that looks like one of those,
+     sits in a <form> as a submit control, or is a link to another page or an
+     outside URL is refused. Cross-page: the action is stored in sessionStorage
+     (COMPASS_ACTION_HANDOFF_KEY) and run once when the target page loads. */
+  var COMPASS_ACTION_HANDOFF_KEY = 'pdx_compass_inpage_action_v1';
+  var COMPASS_ACTION_HANDOFF_TTL_MS = 120000;
+  var COMPASS_ACTION_STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+  var COMPASS_ACTION_STATE_ABBR = { al:'Alabama',ak:'Alaska',az:'Arizona',ar:'Arkansas',ca:'California',co:'Colorado',ct:'Connecticut',de:'Delaware',dc:'District of Columbia',fl:'Florida',ga:'Georgia',hi:'Hawaii',id:'Idaho',il:'Illinois',in:'Indiana',ia:'Iowa',ks:'Kansas',ky:'Kentucky',la:'Louisiana',me:'Maine',md:'Maryland',ma:'Massachusetts',mi:'Michigan',mn:'Minnesota',ms:'Mississippi',mo:'Missouri',mt:'Montana',ne:'Nebraska',nv:'Nevada',nh:'New Hampshire',nj:'New Jersey',nm:'New Mexico',ny:'New York',nc:'North Carolina',nd:'North Dakota',oh:'Ohio',ok:'Oklahoma',or:'Oregon',pa:'Pennsylvania',ri:'Rhode Island',sc:'South Carolina',sd:'South Dakota',tn:'Tennessee',tx:'Texas',ut:'Utah',vt:'Vermont',va:'Virginia',wa:'Washington',wv:'West Virginia',wi:'Wisconsin',wy:'Wyoming' };
+  var COMPASS_LIBRARY_TOPICS = ['economy','spending','health','immigration','energy','defense','elections','government','education','tech','justice','social','rural'];
+  var COMPASS_LIBRARY_STATUSES = ['introduced','passed_house','passed_senate','enacted','failed','vetoed','pending'];
+  var COMPASS_INPAGE_ACTIONS = {
+    zip_lookup: { page: '/find', kind: 'zip' },
+    tracker_office: { page: '/tracker', kind: 'select', values: ['', 'president', 'senator', 'representative', 'governor', 'state', 'local', 'candidate', 'cabinet'] },
+    tracker_status: { page: '/tracker', kind: 'select', values: ['', 'office', 'candidate'] },
+    tracker_party: { page: '/tracker', kind: 'select', values: ['', 'R', 'D', 'I'] },
+    tracker_state: { page: '/tracker', kind: 'select', state: true },
+    tracker_reset: { page: '/tracker', kind: 'click' },
+    library_mode: { page: '/library', kind: 'click', values: ['legislation', 'library'] },
+    library_phase: { page: '/library', kind: 'click', values: ['all', 'active', 'upcoming', 'enacted', 'followed'], needsMode: 'legislation' },
+    library_topic: { page: '/library', kind: 'click', values: [''].concat(COMPASS_LIBRARY_TOPICS), needsMode: 'legislation' },
+    library_chamber: { page: '/library', kind: 'select', values: ['', 'house', 'senate'], needsMode: 'legislation' },
+    library_status: { page: '/library', kind: 'select', values: [''].concat(COMPASS_LIBRARY_STATUSES), needsMode: 'legislation' },
+    align_scope: { page: '/align', kind: 'click', values: ['ballot', 'all'] },
+    mandate_sort: { page: '/mandate', kind: 'click', values: ['top', 'new'] },
+    mandate_team: { page: '/mandate', kind: 'click', toggle: true },
+    me_tab: { page: '/me', kind: 'click', values: ['positions', 'stars', 'ballot', 'saved'] },
+    sunlight_section: { page: '/sunlight', kind: 'scroll', values: ['sh-ledger', 'sh-bill', 'sh-before-after', 'sh-graph-h', 'sh-aim'] }
+  };
+  var COMPASS_ACTION_UNSAFE_RE = /\b(save|saved|confirm|submit|delete|remove|logout|log\s*out|sign\s*out|sign\s*in|log\s*in|publish|send|post|pay|checkout|purchase|revoke|disconnect|deactivate|clear\s*all|unfollow|unsubscribe)\b/i;
+  var COMPASS_ME_TAB_SECTIONS = { positions: 'me-positions', stars: 'me-stars', ballot: 'me-ballot', saved: 'me-saved' };
+
+  function compassCanonState(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (!s) return '';
+    if (/^national$/i.test(s)) return 'National';
+    var low = s.toLowerCase().replace(/\./g, '');
+    if (Object.prototype.hasOwnProperty.call(COMPASS_ACTION_STATE_ABBR, low)) return COMPASS_ACTION_STATE_ABBR[low];
+    for (var i = 0; i < COMPASS_ACTION_STATES.length; i++) if (COMPASS_ACTION_STATES[i].toLowerCase() === low) return COMPASS_ACTION_STATES[i];
+    return null;
+  }
+
+  function validateCompassInpageAction(raw) {
+    var obj = raw;
+    if (typeof raw === 'string') obj = { id: raw };
+    if (!obj || typeof obj !== 'object' || Object.prototype.toString.call(obj) === '[object Array]') return null;
+    var keys = Object.keys(obj);
+    for (var k = 0; k < keys.length; k++) if (['id', 'action', 'value', 'zip', 'page'].indexOf(keys[k]) === -1) return null;
+    var id = String(obj.id || obj.action || '').trim().toLowerCase();
+    if (!/^[a-z_]{2,40}$/.test(id) || !Object.prototype.hasOwnProperty.call(COMPASS_INPAGE_ACTIONS, id)) return null;
+    var spec = COMPASS_INPAGE_ACTIONS[id];
+    var out = { id: id, page: spec.page };
+    if (obj.page !== undefined && obj.page !== spec.page) return null;
+    var v = obj.value !== undefined ? obj.value : obj.zip;
+    if (spec.kind === 'zip') {
+      v = (typeof v === 'number' && Math.floor(v) === v) ? String(v) : String(v == null ? '' : v).trim();
+      if (!/^\d{5}$/.test(v)) return null;
+      out.value = v;
+      return out;
+    }
+    if (!spec.values && !spec.state) {
+      if (v !== undefined && v !== null && v !== '') return null;
+      return out;
+    }
+    if (v === undefined || v === null) v = '';
+    if (typeof v !== 'string') return null;
+    v = v.trim();
+    if (v.length > 40 || /[<>"'\/\\\x60]|javascript:|https?:/i.test(v)) return null;
+    if (spec.state) {
+      var st = compassCanonState(v);
+      if (st === null) return null;
+      out.value = st;
+      return out;
+    }
+    for (var j = 0; j < spec.values.length; j++) {
+      if (spec.values[j].toLowerCase() === v.toLowerCase()) { out.value = spec.values[j]; return out; }
+    }
+    return null;
+  }
+
+  function compassActionPath() {
+    var p = String((root.location && root.location.pathname) || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    return p === '/index' ? '/' : p;
+  }
+
+  // A control Compass may operate: never its own UI, never disabled, never a
+  // submit/reset control, never inside a form unless type=button, never a link
+  // that leaves the page, never anything that reads like save/confirm/submit.
+  function isSafeCompassActionControl(el, kind) {
+    if (!el || !el.tagName) return false;
+    if (ui && ui.root && ui.root.contains(el)) return false;
+    if (el.disabled || (el.getAttribute && el.getAttribute('aria-disabled') === 'true')) return false;
+    var tag = el.tagName.toUpperCase();
+    var typeAttr = String((el.getAttribute && el.getAttribute('type')) || '').toLowerCase();
+    if (typeAttr === 'submit' || typeAttr === 'reset') return false;
+    if (el.closest && el.closest('form') && !(tag === 'BUTTON' && typeAttr === 'button') && tag !== 'SELECT' && !(tag === 'INPUT' && kind === 'zip')) return false;
+    if (kind === 'zip') return tag === 'INPUT';
+    if (kind === 'select') return tag === 'SELECT';
+    var blob = [
+      (el.getAttribute && el.getAttribute('aria-label')) || '',
+      (el.getAttribute && el.getAttribute('data-action')) || '',
+      (el.getAttribute && el.getAttribute('data-compass-action')) || '',
+      el.id || '',
+      String(el.textContent || '').slice(0, 80),
+      (el.getAttribute && el.getAttribute('onclick')) || ''
+    ].join(' ');
+    if (COMPASS_ACTION_UNSAFE_RE.test(blob)) return false;
+    if (tag === 'A') {
+      var href = String(el.getAttribute('href') || '').trim();
+      if (String(el.getAttribute('target') || '').toLowerCase() === '_blank') return false;
+      if (!href || href.charAt(0) === '#') return true;
+      // Same-page links only (e.g. /me?tab=saved on /me).
+      try {
+        var u = new URL(href, root.location.href);
+        if (u.origin !== root.location.origin) return false;
+        var tp = u.pathname.toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+        return tp === compassActionPath();
+      } catch (e) { return false; }
+    }
+    return tag === 'BUTTON';
+  }
+
+  function compassActionHook(id, value) {
+    var v = String(value == null ? '' : value).replace(/["\\\]]/g, '');
+    switch (id) {
+      case 'zip_lookup': return '#pdx-map-search-input';
+      case 'tracker_office': return '#myteam-browse-office';
+      case 'tracker_status': return '#myteam-browse-status';
+      case 'tracker_party': return '#myteam-browse-party';
+      case 'tracker_state': return '#myteam-browse-state';
+      case 'tracker_reset': return '[data-compass-action="tracker_reset"]';
+      case 'library_mode': return '#dlib-modes [data-mode="' + v + '"]';
+      case 'library_phase': return '#dlib-bill-facets [data-jump="' + v + '"]';
+      case 'library_topic': return '#dlib-bill-facets [data-topic="' + v + '"]';
+      case 'library_chamber': return '#dlib-bill-facets select[data-bf="chamber"]';
+      case 'library_status': return '#dlib-bill-facets select[data-bf="status"]';
+      case 'align_scope': return '#ap-scope [data-compass-action="align_scope:' + v + '"]';
+      case 'mandate_sort': return '.pp-sort-btn[data-sort="' + v + '"]';
+      case 'mandate_team': return '#pp-team-toggle';
+      case 'me_tab': return '[data-me-tab="' + v + '"]';
+      case 'sunlight_section': return '#' + v;
+      default: return '';
+    }
+  }
+
+  function compassAlignSetScope(v) {
+    try {
+      if (root.PDXAlignPage && typeof root.PDXAlignPage.setScope === 'function') { root.PDXAlignPage.setScope(v === 'ballot' ? 'ballot' : 'all'); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  function compassFireChange(el) {
+    try { el.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {
+      try { var ev = doc.createEvent('HTMLEvents'); ev.initEvent('change', true, false); el.dispatchEvent(ev); } catch (e2) {}
+    }
+  }
+
+  function compassSetSelect(el, value) {
+    var opts = el.options || [];
+    var found = false;
+    for (var i = 0; i < opts.length; i++) if (String(opts[i].value) === String(value)) { found = true; break; }
+    if (!found) return false;
+    el.value = value;
+    compassFireChange(el);
+    return true;
+  }
+
+  // Runs one validated action on the current page. Returns true when done,
+  // false when the control is not there (yet) or refused.
+  function runCompassInpageAction(action) {
+    var a = validateCompassInpageAction(action);
+    if (!a) return false;
+    var spec = COMPASS_INPAGE_ACTIONS[a.id];
+    if (compassActionPath() !== spec.page) return false;
+    var sel = compassActionHook(a.id, a.value);
+    if (!sel) return false;
+    var el = null;
+    try { el = doc.querySelector(sel); } catch (e) { return false; }
+
+    if (a.id === 'zip_lookup') {
+      if (!el || !isSafeCompassActionControl(el, 'zip')) return false;
+      el.value = a.value;
+      try { if (typeof root.pdxMapSearchAddress === 'function') root.pdxMapSearchAddress(); } catch (e) {}
+      try { el.scrollIntoView({ block: 'center' }); } catch (e) {}
+      return true;
+    }
+    if (a.id === 'tracker_reset') {
+      if (!el || !isSafeCompassActionControl(el, 'click')) return false;
+      el.click();
+      return true;
+    }
+    if (a.id === 'mandate_team') {
+      if (!el || el.hidden || el.style.display === 'none' || !isSafeCompassActionControl(el, 'click')) return false;
+      if (el.getAttribute('aria-pressed') !== 'true') el.click();
+      return true;
+    }
+    if (a.id === 'me_tab') {
+      if (el && isSafeCompassActionControl(el, 'click')) { el.click(); return true; }
+      // Stat links render only once the desk paints; fall back to the region.
+      var sec = doc.getElementById(COMPASS_ME_TAB_SECTIONS[a.value] || '');
+      if (!sec) return false;
+      try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { sec.scrollIntoView(); } catch (e2) {} }
+      return true;
+    }
+    if (a.id === 'align_scope' && !el) {
+      // The scope switch only paints once the visitor has saved stances; the
+      // page's own setter is the same safe, reversible switch.
+      return compassAlignSetScope(a.value);
+    }
+
+    if (a.id === 'sunlight_section') {
+      if (!el) return false;
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+      return true;
+    }
+    if (spec.kind === 'select') {
+      if (!el || !isSafeCompassActionControl(el, 'select')) return false;
+      if (a.id === 'tracker_state' && typeof root._pdxSetStateFilter === 'function') {
+        var ok = false;
+        var options = el.options || [];
+        for (var i = 0; i < options.length; i++) if (String(options[i].value) === String(a.value)) ok = true;
+        if (!ok && a.value !== '') return false;
+        try { root._pdxSetStateFilter(a.value); return true; } catch (e) { return false; }
+      }
+      return compassSetSelect(el, a.value);
+    }
+    // click kinds
+    if (spec.needsMode === 'legislation') {
+      var modeBtn = doc.querySelector('#dlib-modes [data-mode="legislation"]');
+      if (modeBtn && modeBtn.getAttribute('aria-selected') !== 'true' && isSafeCompassActionControl(modeBtn, 'click')) modeBtn.click();
+      try { el = doc.querySelector(sel); } catch (e) { el = null; }
+    }
+    if (!el || !isSafeCompassActionControl(el, 'click')) return false;
+    if (a.id === 'library_phase' && a.value === 'followed' && el.getAttribute('aria-pressed') === 'true') return true;
+    if ((a.id === 'library_phase' || a.id === 'library_topic') && (el.classList.contains('is-on')) && a.value !== 'all' && a.value !== '') return true;
+    el.click();
+    return true;
+  }
+
+  function writeCompassActionHandoff(action) {
+    try { var st = ss(); if (st) st.setItem(COMPASS_ACTION_HANDOFF_KEY, JSON.stringify({ action: action, at: Date.now() })); } catch (e) {}
+  }
+  // peek=true reads without consuming, so the page that stored the handoff
+  // (still waiting to navigate) never eats it before the target page loads.
+  function takeCompassActionHandoff(peek) {
+    try {
+      var st = ss();
+      if (!st) return null;
+      var raw = st.getItem(COMPASS_ACTION_HANDOFF_KEY);
+      if (!raw) return null;
+      if (!peek) st.removeItem(COMPASS_ACTION_HANDOFF_KEY);
+      var o = JSON.parse(raw);
+      if (!o || !o.action || Date.now() - Number(o.at || 0) > COMPASS_ACTION_HANDOFF_TTL_MS) return null;
+      return validateCompassInpageAction(o.action);
+    } catch (e) { return null; }
+  }
+
+  function compassActionHref(action, navRoute) {
+    var a = validateCompassInpageAction(action);
+    if (!a) return '';
+    var safeNav = navRoute ? safeCompassNavHref(navRoute) : '';
+    if (safeNav) {
+      var np = splitCompassRoute(safeNav).path.toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+      if (np === a.page) return safeNav;
+    }
+    if (a.id === 'zip_lookup') return '/find?zip=' + a.value;
+    if (a.id === 'me_tab') return '/me?tab=' + a.value;
+    if (a.id === 'sunlight_section') return '/sunlight#' + a.value;
+    if (a.id === 'library_mode') return '/library?mode=' + a.value;
+    if (a.id === 'library_phase') return '/library?mode=legislation' + (a.value === 'followed' ? '&followed=1' : (a.value && a.value !== 'all' ? '&phase=' + a.value : ''));
+    if (a.id === 'library_topic' && a.value) return '/library?mode=legislation&category=' + a.value;
+    if (COMPASS_INPAGE_ACTIONS[a.id].needsMode === 'legislation') return '/library?mode=legislation';
+    return a.page;
+  }
+
+  function scheduleCompassActionRetries(action) {
+    var tries = 0;
+    (function attempt() {
+      if (runCompassInpageAction(action)) return;
+      if (tries++ < 30) setTimeout(attempt, 200);
+    })();
+  }
+
+  // Entry point for stage_directions.action. Returns true if handled.
+  function executeCompassInpageAction(rawAction, navRoute) {
+    var a = validateCompassInpageAction(rawAction);
+    if (!a) return false;
+    if (compassActionPath() === a.page) {
+      scheduleCompassActionRetries(a);
+      return true;
+    }
+    var href = compassActionHref(a, navRoute);
+    if (!href) return false;
+    writeCompassActionHandoff(a);
+    scheduleCompassPageNavigation(href, { spoken: !!lastInputWasVoice });
+    return true;
+  }
+
+  function resumeCompassInpageAction() {
+    var a = takeCompassActionHandoff(true);
+    if (!a) return;
+    if (compassActionPath() !== a.page) return; // belongs to another page: leave it for that page
+    takeCompassActionHandoff(false);
+    scheduleCompassActionRetries(a);
+  }
   function executeStageDirections(dirs) {
     if (!dirs || typeof dirs !== 'object') return false;
     var s = readSettings();
@@ -2965,7 +3323,15 @@
       if (runWalkthrough(walkSteps)) acted = true;
     }
 
-    var nav = dirs.navigate || dirs.open_tab;
+    // Mission 2: allowlisted in-page action (runs here, or hands off across pages).
+    var actionHandled = false;
+    if (dirs.action !== undefined && dirs.action !== null) {
+      var navForAction = dirs.navigate || dirs.open_tab;
+      var navRouteForAction = navForAction ? (typeof navForAction === 'string' ? navForAction : (navForAction.route || navForAction.tab || '')) : '';
+      if (executeCompassInpageAction(dirs.action, navRouteForAction)) { acted = true; actionHandled = true; }
+    }
+
+    var nav = actionHandled ? null : (dirs.navigate || dirs.open_tab);
     if (nav) {
       var route = typeof nav === 'string' ? nav : (nav.route || nav.tab || '');
       var navLabel = (typeof nav === 'object' && nav.label) ? nav.label : route;
@@ -4252,6 +4618,7 @@
     maybeFirstVisit();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     setTimeout(resumeAcrossPages, 400);
+    setTimeout(resumeCompassInpageAction, 450);
     watchWelcomeExtras();
     return ui.root;
   }
@@ -6063,7 +6430,13 @@
     executeStageDirections: executeStageDirections,
     cancelPendingPageNavigation: cancelPendingPageNavigation,
     speak: speak,
-    sendVoiceTranscript: sendVoiceTranscript
+    sendVoiceTranscript: sendVoiceTranscript,
+    validateCompassInpageAction: validateCompassInpageAction,
+    runCompassInpageAction: runCompassInpageAction,
+    executeCompassInpageAction: executeCompassInpageAction,
+    resumeCompassInpageAction: resumeCompassInpageAction,
+    COMPASS_INPAGE_ACTIONS: COMPASS_INPAGE_ACTIONS,
+    COMPASS_ACTION_HANDOFF_KEY: COMPASS_ACTION_HANDOFF_KEY
   };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);

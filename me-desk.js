@@ -768,7 +768,7 @@
     return out;
   }
   function statTile(tab, ico, n, label, sub) {
-    return '<a class="me-stat" data-me-tab="' + tab + '" href="/me?tab=' + tab + '">' +
+    return '<a class="me-stat" data-compass-action="me_tab" data-me-tab="' + tab + '" href="/me?tab=' + tab + '">' +
       '<span class="me-statico" aria-hidden="true">' + ico + '</span>' +
       '<span class="me-statn">' + esc(n) + '</span>' +
       '<span class="me-statl">' + esc(label) + '</span>' +

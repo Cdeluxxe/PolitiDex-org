@@ -1432,7 +1432,7 @@
     });
     var isAll = !_billFilters.phase && !_billFilters.followed;
     function jump(key, label, on, n) {
-      return '<button type="button" class="dlib-jump' + (on ? ' is-on' : '') + '" data-jump="' + key + '"' +
+      return '<button type="button" class="dlib-jump' + (on ? ' is-on' : '') + '" data-compass-action="library_phase:' + key + '" data-jump="' + key + '"' +
         ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
         label + (n != null ? ' <span class="dlib-jump-n">' + n + '</span>' : '') + '</button>';
     }
@@ -1451,9 +1451,9 @@
     var catList = ISSUE_CAT_ORDER.filter(function (c) { return catCounts[c]; });
     var topics = catList.length
       ? '<div class="dlib-topics" role="group" aria-label="Filter by topic">' +
-          '<button type="button" class="dlib-topic dlib-topic-all' + (!_billFilters.category ? ' is-on' : '') + '" data-topic="">🧭 All topics</button>' +
+           '<button type="button" data-compass-action="library_topic:" class="dlib-topic dlib-topic-all' + (!_billFilters.category ? ' is-on' : '') + '" data-topic="">🧭 All topics</button>' +
           catList.map(function (c) {
-            return '<button type="button" class="dlib-topic' + (_billFilters.category === c ? ' is-on' : '') + '" data-topic="' + c + '"' + tintAttr(c) + '>' +
+            return  '<button type="button" data-compass-action="library_topic:' + c + '" class="dlib-topic' + (_billFilters.category === c ? ' is-on' : '') + '" data-topic="' + c + '"' + tintAttr(c) + '>' +
               ISSUE_CAT[c].icon + ' ' + esc(ISSUE_CAT[c].label) + ' <span class="dlib-topic-n">' + catCounts[c] + '</span></button>';
           }).join('') +
         '</div>'
@@ -1469,8 +1469,8 @@
       topics +
       '<div class="dlib-facet-row">' +
         '<label>Congress <select data-bf="congress">' + opts(congresses, _billFilters.congress, function (v) { return v + 'th'; }) + '</select></label>' +
-        '<label>Chamber <select data-bf="chamber">' + opts(chambers, _billFilters.chamber, billChamberLabel) + '</select></label>' +
-        '<label>Status <select data-bf="status">' + opts(statuses, _billFilters.status, billStatusLabel) + '</select></label>' +
+        '<label>Chamber <select data-compass-action="library_chamber" data-bf="chamber">' + opts(chambers, _billFilters.chamber, billChamberLabel) + '</select></label>' +
+        '<label>Status <select data-compass-action="library_status" data-bf="status">' + opts(statuses, _billFilters.status, billStatusLabel) + '</select></label>' +
         '<label>Issue <select data-bf="issue">' + opts(issueKeys, _billFilters.issue, function (k) { return issueLabel(k) + ' (' + issues[k] + ')'; }) + '</select></label>' +
         sortSel +
       '</div>';
@@ -1641,7 +1641,7 @@
     if (!wrap) return;
     var modes = [{ k: 'legislation', label: '🏛️ Legislation' }, { k: 'library', label: '📚 Explore' }];
     wrap.innerHTML = modes.map(function (m) {
-      return '<button type="button" role="tab" class="dlib-mode' + (_state.mode === m.k ? ' is-active' : '') +
+      return  '<button type="button" role="tab" data-compass-action="library_mode:' + m.k + '" class="dlib-mode' + (_state.mode === m.k ? ' is-active' : '') +
         '" data-mode="' + m.k + '" aria-selected="' + (_state.mode === m.k) + '">' + m.label + '</button>';
     }).join('');
     wrap.querySelectorAll('[data-mode]').forEach(function (b) {
