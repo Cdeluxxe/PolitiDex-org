@@ -14,19 +14,43 @@
     "houseRolls": 13,
     "lopsidedRollsSkipped": 7,
     "totalChamberVoteRows": 2046,
-    "matchedActiveVoteRows": 60,
-    "activeSenateRoster": 3,
-    "matchedActiveSenators": 3,
-    "activeHouseRoster": 0,
-    "matchedActiveHouse": 0,
-    "activeProfiledLegislators": 3,
-    "matchedActiveProfiledLegislators": 3,
-    "nonRosterSenateVoters": 32,
-    "nonRosterHouseVoters": 110
+    "matchedActiveVoteRows": 1703,
+    "activeSenateRoster": 35,
+    "matchedActiveSenators": 29,
+    "activeHouseRoster": 105,
+    "matchedActiveHouse": 89,
+    "activeProfiledLegislators": 140,
+    "matchedActiveProfiledLegislators": 118,
+    "nonRosterSenateVoters": 6,
+    "nonRosterHouseVoters": 21
   },
   "unmatchedActiveRoster": {
-    "senate": [],
-    "house": []
+    "senate": [
+      "rudolph_drake",
+      "jared_sluss",
+      "jesse_battles",
+      "scott_ortis",
+      "terry_waters",
+      "rusty_glover"
+    ],
+    "house": [
+      "maurice_mccaney",
+      "patrick_johnson",
+      "mike_elliott",
+      "nell_brown",
+      "phil_segraves",
+      "ally_montgomery",
+      "debra_foster",
+      "jeff_monroe",
+      "lloyd_peeples",
+      "bill_morris",
+      "gigi_hayes",
+      "alicia_escott_lumpkin",
+      "john_knapp",
+      "jasmyne_crimiel",
+      "jody_linton",
+      "danielle_duggar"
+    ]
   },
   "profiledLegislators": {
     "garlan_gudger": {
@@ -52,6 +76,1102 @@
       "yes": 5,
       "no": 13,
       "notVoting": 2
+    },
+    "tim_melson": {
+      "name": "Tim Melson",
+      "district": "SD 1",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 2,
+      "notVoting": 2
+    },
+    "rudolph_drake": {
+      "name": "Rudolph Drake",
+      "district": "SD 2",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "arthur_orr": {
+      "name": "Arthur Orr",
+      "district": "SD 3",
+      "rollCalls": 20,
+      "yes": 17,
+      "no": 0,
+      "notVoting": 3
+    },
+    "matt_woods": {
+      "name": "Matt Woods",
+      "district": "SD 5",
+      "rollCalls": 10,
+      "yes": 10,
+      "no": 0,
+      "notVoting": 0
+    },
+    "larry_stutts": {
+      "name": "Larry Stutts",
+      "district": "SD 6",
+      "rollCalls": 20,
+      "yes": 13,
+      "no": 5,
+      "notVoting": 2
+    },
+    "jared_sluss": {
+      "name": "Jared Sluss",
+      "district": "SD 7",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "wes_kitchens": {
+      "name": "Wes Kitchens",
+      "district": "SD 9",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 1,
+      "notVoting": 4
+    },
+    "jesse_battles": {
+      "name": "Jesse Battles",
+      "district": "SD 10",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "lance_bell": {
+      "name": "Lance Bell",
+      "district": "SD 11",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 1,
+      "notVoting": 1
+    },
+    "keith_kelley": {
+      "name": "Keith Kelley",
+      "district": "SD 12",
+      "rollCalls": 20,
+      "yes": 15,
+      "no": 3,
+      "notVoting": 2
+    },
+    "randy_price": {
+      "name": "Randy Price",
+      "district": "SD 13",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 0,
+      "notVoting": 4
+    },
+    "april_weaver": {
+      "name": "April Weaver",
+      "district": "SD 14",
+      "rollCalls": 20,
+      "yes": 14,
+      "no": 6,
+      "notVoting": 0
+    },
+    "scott_ortis": {
+      "name": "Scott Ortis",
+      "district": "SD 15",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "jabo_waggoner": {
+      "name": "Jabo Waggoner",
+      "district": "SD 16",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "shay_shelnutt": {
+      "name": "Shay Shelnutt",
+      "district": "SD 17",
+      "rollCalls": 20,
+      "yes": 12,
+      "no": 5,
+      "notVoting": 3
+    },
+    "rodger_smitherman": {
+      "name": "Rodger Smitherman",
+      "district": "SD 18",
+      "rollCalls": 20,
+      "yes": 9,
+      "no": 9,
+      "notVoting": 2
+    },
+    "merika_coleman": {
+      "name": "Merika Coleman",
+      "district": "SD 19",
+      "rollCalls": 20,
+      "yes": 5,
+      "no": 14,
+      "notVoting": 1
+    },
+    "linda_coleman_madison": {
+      "name": "Linda Coleman-Madison",
+      "district": "SD 20",
+      "rollCalls": 20,
+      "yes": 6,
+      "no": 13,
+      "notVoting": 1
+    },
+    "gerald_allen": {
+      "name": "Gerald Allen",
+      "district": "SD 21",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 1,
+      "notVoting": 1
+    },
+    "terry_waters": {
+      "name": "Terry Waters",
+      "district": "SD 22",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "rob_stewart": {
+      "name": "Rob Stewart",
+      "district": "SD 23",
+      "rollCalls": 20,
+      "yes": 6,
+      "no": 11,
+      "notVoting": 3
+    },
+    "will_barfoot": {
+      "name": "Will Barfoot",
+      "district": "SD 25",
+      "rollCalls": 20,
+      "yes": 13,
+      "no": 1,
+      "notVoting": 6
+    },
+    "kirk_hatcher": {
+      "name": "Kirk Hatcher",
+      "district": "SD 26",
+      "rollCalls": 20,
+      "yes": 6,
+      "no": 10,
+      "notVoting": 4
+    },
+    "jay_hovey": {
+      "name": "Jay Hovey",
+      "district": "SD 27",
+      "rollCalls": 20,
+      "yes": 16,
+      "no": 0,
+      "notVoting": 4
+    },
+    "billy_beasley": {
+      "name": "Billy Beasley",
+      "district": "SD 28",
+      "rollCalls": 20,
+      "yes": 9,
+      "no": 2,
+      "notVoting": 9
+    },
+    "donnie_chesteen": {
+      "name": "Donnie Chesteen",
+      "district": "SD 29",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "clyde_chambliss": {
+      "name": "Clyde Chambliss",
+      "district": "SD 30",
+      "rollCalls": 20,
+      "yes": 20,
+      "no": 0,
+      "notVoting": 0
+    },
+    "josh_carnley": {
+      "name": "Josh Carnley",
+      "district": "SD 31",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 1,
+      "notVoting": 1
+    },
+    "chris_elliott": {
+      "name": "Chris Elliott",
+      "district": "SD 32",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 2,
+      "notVoting": 0
+    },
+    "vivian_figures": {
+      "name": "Vivian Figures",
+      "district": "SD 33",
+      "rollCalls": 20,
+      "yes": 6,
+      "no": 11,
+      "notVoting": 3
+    },
+    "rusty_glover": {
+      "name": "Rusty Glover",
+      "district": "SD 34",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "david_sessions": {
+      "name": "David Sessions",
+      "district": "SD 35",
+      "rollCalls": 20,
+      "yes": 18,
+      "no": 1,
+      "notVoting": 1
+    },
+    "maurice_mccaney": {
+      "name": "Maurice McCaney",
+      "district": "HD 1",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "ben_harrison": {
+      "name": "Ben Harrison",
+      "district": "HD 2",
+      "rollCalls": 13,
+      "yes": 8,
+      "no": 4,
+      "notVoting": 1
+    },
+    "bubba_underwood": {
+      "name": "Bubba Underwood",
+      "district": "HD 3",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 2,
+      "notVoting": 1
+    },
+    "parker_moore": {
+      "name": "Parker Moore",
+      "district": "HD 4",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "danny_crawford": {
+      "name": "Danny Crawford",
+      "district": "HD 5",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 0,
+      "notVoting": 1
+    },
+    "andy_whitt": {
+      "name": "Andy Whitt",
+      "district": "HD 6",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "ernie_yarbrough": {
+      "name": "Ernie Yarbrough",
+      "district": "HD 7",
+      "rollCalls": 13,
+      "yes": 9,
+      "no": 4,
+      "notVoting": 0
+    },
+    "patrick_johnson": {
+      "name": "Patrick Johnson",
+      "district": "HD 8",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "scott_stadthagen": {
+      "name": "Scott Stadthagen",
+      "district": "HD 9",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "marilyn_lands": {
+      "name": "Marilyn Lands",
+      "district": "HD 10",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 10,
+      "notVoting": 0
+    },
+    "heath_allbright": {
+      "name": "Heath Allbright",
+      "district": "HD 11",
+      "rollCalls": 7,
+      "yes": 7,
+      "no": 0,
+      "notVoting": 0
+    },
+    "cindy_myrex": {
+      "name": "Cindy Myrex",
+      "district": "HD 12",
+      "rollCalls": 7,
+      "yes": 7,
+      "no": 0,
+      "notVoting": 0
+    },
+    "mike_elliott": {
+      "name": "Mike Elliott",
+      "district": "HD 13",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "tim_wadsworth": {
+      "name": "Tim Wadsworth",
+      "district": "HD 14",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 2,
+      "notVoting": 1
+    },
+    "nell_brown": {
+      "name": "Nell Brown",
+      "district": "HD 15",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "bryan_brinyark": {
+      "name": "Bryan Brinyark",
+      "district": "HD 16",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 3,
+      "notVoting": 0
+    },
+    "phil_segraves": {
+      "name": "Phil Segraves",
+      "district": "HD 17",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "jamie_kiel": {
+      "name": "Jamie Kiel",
+      "district": "HD 18",
+      "rollCalls": 13,
+      "yes": 9,
+      "no": 4,
+      "notVoting": 0
+    },
+    "laura_hall": {
+      "name": "Laura Hall",
+      "district": "HD 19",
+      "rollCalls": 13,
+      "yes": 2,
+      "no": 8,
+      "notVoting": 3
+    },
+    "james_lomax": {
+      "name": "James Lomax",
+      "district": "HD 20",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "rex_reynolds": {
+      "name": "Rex Reynolds",
+      "district": "HD 21",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "ritchie_whorton": {
+      "name": "Ritchie Whorton",
+      "district": "HD 22",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 2,
+      "notVoting": 1
+    },
+    "mike_kirkland": {
+      "name": "Mike Kirkland",
+      "district": "HD 23",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "nathaniel_ledbetter": {
+      "name": "Nathaniel Ledbetter",
+      "district": "HD 24",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "ally_montgomery": {
+      "name": "Ally Montgomery",
+      "district": "HD 25",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "brock_colvin": {
+      "name": "Brock Colvin",
+      "district": "HD 26",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "jeana_ross": {
+      "name": "Jeana Ross",
+      "district": "HD 27",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "mack_butler": {
+      "name": "Mack Butler",
+      "district": "HD 28",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 2,
+      "notVoting": 0
+    },
+    "mark_gidley": {
+      "name": "Mark Gidley",
+      "district": "HD 29",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 2,
+      "notVoting": 1
+    },
+    "craig_lipscomb": {
+      "name": "Craig Lipscomb",
+      "district": "HD 30",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "troy_stubbs": {
+      "name": "Troy Stubbs",
+      "district": "HD 31",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 2,
+      "notVoting": 0
+    },
+    "debra_foster": {
+      "name": "Debra Foster",
+      "district": "HD 32",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "ben_robbins": {
+      "name": "Ben Robbins",
+      "district": "HD 33",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 2,
+      "notVoting": 1
+    },
+    "david_standridge": {
+      "name": "David Standridge",
+      "district": "HD 34",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "steve_hurst": {
+      "name": "Steve Hurst",
+      "district": "HD 35",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "randy_wood": {
+      "name": "Randy Wood",
+      "district": "HD 36",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "jeff_monroe": {
+      "name": "Jeff Monroe",
+      "district": "HD 37",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "kristin_nelson": {
+      "name": "Kristin Nelson",
+      "district": "HD 38",
+      "rollCalls": 7,
+      "yes": 7,
+      "no": 0,
+      "notVoting": 0
+    },
+    "ginny_shaver": {
+      "name": "Ginny Shaver",
+      "district": "HD 39",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "chad_robertson": {
+      "name": "Chad Robertson",
+      "district": "HD 40",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "corley_ellis": {
+      "name": "Corley Ellis",
+      "district": "HD 41",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "van_smith": {
+      "name": "Van Smith",
+      "district": "HD 42",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 2,
+      "notVoting": 0
+    },
+    "arnold_mooney": {
+      "name": "Arnold Mooney",
+      "district": "HD 43",
+      "rollCalls": 13,
+      "yes": 9,
+      "no": 4,
+      "notVoting": 0
+    },
+    "danny_garrett": {
+      "name": "Danny Garrett",
+      "district": "HD 44",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "susan_dubose": {
+      "name": "Susan DuBose",
+      "district": "HD 45",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 2,
+      "notVoting": 0
+    },
+    "david_faulkner": {
+      "name": "David Faulkner",
+      "district": "HD 46",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 0,
+      "notVoting": 1
+    },
+    "mike_shaw": {
+      "name": "Mike Shaw",
+      "district": "HD 47",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "lloyd_peeples": {
+      "name": "Lloyd Peeples",
+      "district": "HD 48",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "russell_bedsole": {
+      "name": "Russell Bedsole",
+      "district": "HD 49",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "bill_morris": {
+      "name": "Bill Morris",
+      "district": "HD 50",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "allen_treadaway": {
+      "name": "Allen Treadaway",
+      "district": "HD 51",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 2,
+      "notVoting": 1
+    },
+    "gigi_hayes": {
+      "name": "GiGi Hayes",
+      "district": "HD 52",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "anthony_daniels": {
+      "name": "Anthony Daniels",
+      "district": "HD 53",
+      "rollCalls": 13,
+      "yes": 2,
+      "no": 8,
+      "notVoting": 3
+    },
+    "neil_rafferty": {
+      "name": "Neil Rafferty",
+      "district": "HD 54",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 7,
+      "notVoting": 3
+    },
+    "travis_hendrix": {
+      "name": "Travis Hendrix",
+      "district": "HD 55",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 7,
+      "notVoting": 3
+    },
+    "ontario_tillman": {
+      "name": "Ontario Tillman",
+      "district": "HD 56",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 6,
+      "notVoting": 4
+    },
+    "patrick_sellers": {
+      "name": "Patrick Sellers",
+      "district": "HD 57",
+      "rollCalls": 13,
+      "yes": 6,
+      "no": 7,
+      "notVoting": 0
+    },
+    "rolanda_hollis": {
+      "name": "Rolanda Hollis",
+      "district": "HD 58",
+      "rollCalls": 13,
+      "yes": 4,
+      "no": 6,
+      "notVoting": 3
+    },
+    "mary_moore": {
+      "name": "Mary Moore",
+      "district": "HD 59",
+      "rollCalls": 13,
+      "yes": 2,
+      "no": 8,
+      "notVoting": 3
+    },
+    "alicia_escott_lumpkin": {
+      "name": "Alicia Escott Lumpkin",
+      "district": "HD 60",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "ron_bolton": {
+      "name": "Ron Bolton",
+      "district": "HD 61",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "bill_lamb": {
+      "name": "Bill Lamb",
+      "district": "HD 62",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "norman_crow": {
+      "name": "Norman Crow",
+      "district": "HD 63",
+      "rollCalls": 7,
+      "yes": 7,
+      "no": 0,
+      "notVoting": 0
+    },
+    "donna_givens": {
+      "name": "Donna Givens",
+      "district": "HD 64",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "john_knapp": {
+      "name": "John Knapp",
+      "district": "HD 65",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "alan_baker": {
+      "name": "Alan Baker",
+      "district": "HD 66",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "prince_chestnut": {
+      "name": "Prince Chestnut",
+      "district": "HD 67",
+      "rollCalls": 13,
+      "yes": 4,
+      "no": 8,
+      "notVoting": 1
+    },
+    "thomas_jackson": {
+      "name": "Thomas Jackson",
+      "district": "HD 68",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 8,
+      "notVoting": 2
+    },
+    "kelvin_lawrence": {
+      "name": "Kelvin Lawrence",
+      "district": "HD 69",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 8,
+      "notVoting": 2
+    },
+    "chris_england": {
+      "name": "Chris England",
+      "district": "HD 70",
+      "rollCalls": 13,
+      "yes": 2,
+      "no": 10,
+      "notVoting": 1
+    },
+    "a_j_mccampbell": {
+      "name": "A.J. McCampbell",
+      "district": "HD 71",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 6,
+      "notVoting": 4
+    },
+    "curtis_travis": {
+      "name": "Curtis Travis",
+      "district": "HD 72",
+      "rollCalls": 13,
+      "yes": 4,
+      "no": 7,
+      "notVoting": 2
+    },
+    "kenneth_paschal": {
+      "name": "Kenneth Paschal",
+      "district": "HD 73",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 2,
+      "notVoting": 0
+    },
+    "jasmyne_crimiel": {
+      "name": "Jasmyne Crimiel",
+      "district": "HD 74",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "reed_ingram": {
+      "name": "Reed Ingram",
+      "district": "HD 75",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 0,
+      "notVoting": 2
+    },
+    "penni_mcclammy": {
+      "name": "Penni McClammy",
+      "district": "HD 76",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 8,
+      "notVoting": 2
+    },
+    "tashina_morris": {
+      "name": "TaShina Morris",
+      "district": "HD 77",
+      "rollCalls": 13,
+      "yes": 5,
+      "no": 6,
+      "notVoting": 2
+    },
+    "kenyatte_hassell": {
+      "name": "Kenyatté Hassell",
+      "district": "HD 78",
+      "rollCalls": 13,
+      "yes": 5,
+      "no": 5,
+      "notVoting": 3
+    },
+    "joe_lovvorn": {
+      "name": "Joe Lovvorn",
+      "district": "HD 79",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "chris_blackshear": {
+      "name": "Chris Blackshear",
+      "district": "HD 80",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "ed_oliver": {
+      "name": "Ed Oliver",
+      "district": "HD 81",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 0,
+      "notVoting": 2
+    },
+    "pebblin_warren": {
+      "name": "Pebblin Warren",
+      "district": "HD 82",
+      "rollCalls": 13,
+      "yes": 5,
+      "no": 5,
+      "notVoting": 3
+    },
+    "jeremy_gray": {
+      "name": "Jeremy Gray",
+      "district": "HD 83",
+      "rollCalls": 13,
+      "yes": 2,
+      "no": 9,
+      "notVoting": 2
+    },
+    "berry_forte": {
+      "name": "Berry Forte",
+      "district": "HD 84",
+      "rollCalls": 13,
+      "yes": 6,
+      "no": 7,
+      "notVoting": 0
+    },
+    "rick_rehm": {
+      "name": "Rick Rehm",
+      "district": "HD 85",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 3,
+      "notVoting": 0
+    },
+    "paul_lee": {
+      "name": "Paul Lee",
+      "district": "HD 86",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "jeff_sorrells": {
+      "name": "Jeff Sorrells",
+      "district": "HD 87",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "jerry_starnes": {
+      "name": "Jerry Starnes",
+      "district": "HD 88",
+      "rollCalls": 13,
+      "yes": 13,
+      "no": 0,
+      "notVoting": 0
+    },
+    "marcus_paramore": {
+      "name": "Marcus Paramore",
+      "district": "HD 89",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "chris_sells": {
+      "name": "Chris Sells",
+      "district": "HD 90",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 0,
+      "notVoting": 1
+    },
+    "jody_linton": {
+      "name": "Jody Linton",
+      "district": "HD 91",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "matthew_hammett": {
+      "name": "Matthew Hammett",
+      "district": "HD 92",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "steve_clouse": {
+      "name": "Steve Clouse",
+      "district": "HD 93",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 1,
+      "notVoting": 1
+    },
+    "jennifer_fidler": {
+      "name": "Jennifer Fidler",
+      "district": "HD 94",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 2,
+      "notVoting": 0
+    },
+    "frances_holk_jones": {
+      "name": "Frances Holk-Jones",
+      "district": "HD 95",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "danielle_duggar": {
+      "name": "Danielle Duggar",
+      "district": "HD 96",
+      "rollCalls": 0,
+      "yes": 0,
+      "no": 0,
+      "notVoting": 0
+    },
+    "adline_clarke": {
+      "name": "Adline Clarke",
+      "district": "HD 97",
+      "rollCalls": 13,
+      "yes": 3,
+      "no": 7,
+      "notVoting": 3
+    },
+    "napoleon_bracy": {
+      "name": "Napoleon Bracy",
+      "district": "HD 98",
+      "rollCalls": 13,
+      "yes": 4,
+      "no": 8,
+      "notVoting": 1
+    },
+    "sam_jones": {
+      "name": "Sam Jones",
+      "district": "HD 99",
+      "rollCalls": 13,
+      "yes": 4,
+      "no": 7,
+      "notVoting": 2
+    },
+    "mark_shirey": {
+      "name": "Mark Shirey",
+      "district": "HD 100",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 3,
+      "notVoting": 0
+    },
+    "chris_pringle": {
+      "name": "Chris Pringle",
+      "district": "HD 101",
+      "rollCalls": 13,
+      "yes": 12,
+      "no": 1,
+      "notVoting": 0
+    },
+    "shane_stringer": {
+      "name": "Shane Stringer",
+      "district": "HD 102",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 3,
+      "notVoting": 0
+    },
+    "barbara_drummond": {
+      "name": "Barbara Drummond",
+      "district": "HD 103",
+      "rollCalls": 13,
+      "yes": 4,
+      "no": 8,
+      "notVoting": 1
+    },
+    "margie_wilcox": {
+      "name": "Margie Wilcox",
+      "district": "HD 104",
+      "rollCalls": 13,
+      "yes": 10,
+      "no": 2,
+      "notVoting": 1
+    },
+    "chip_brown": {
+      "name": "Chip Brown",
+      "district": "HD 105",
+      "rollCalls": 13,
+      "yes": 11,
+      "no": 2,
+      "notVoting": 0
     }
   },
   "actVerification": {
@@ -200,718 +1320,143 @@
     ]
   },
   "nonRosterVoters": {
-    "note": "Voters on the selected counting floor roll calls who are not active profiled Alabama legislators in cmp-data.js. Only three Alabama state senators are profiled; no Alabama House member is profiled, so every House voter is logged here.",
+    "note": "Voters on the selected counting floor roll calls who are not sitting profiled Alabama legislators in cmp-data.js: 2025-2026 members whose terms ended Nov. 4, 2026 (Ala. Const. art. IV, sec. 46).",
     "senate": [
       {
         "name": "Andrew Jones (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "April Weaver (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Arthur Orr (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Chris Elliott (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Clyde Chambliss (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 senator (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 20
       },
       {
         "name": "Dan Roberts (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "David Sessions (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Donnie Chesteen (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Gerald H. Allen (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 senator (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 20
       },
       {
         "name": "Greg Albritton (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "J.T. 'Jabo' Waggoner (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 senator (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 20
       },
       {
         "name": "Jack W. Williams (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Jay Hovey (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Josh Carnley (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Keith Kelley (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Kirk Hatcher (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Lance Bell (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Larry Stutts (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Linda Coleman-Madison (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Matt Woods (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 10
-      },
-      {
-        "name": "Merika Coleman (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Randy Price (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Robert Stewart (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Rodger M. Smitherman (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 senator (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 20
       },
       {
         "name": "Sam Givhan (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Shay Shelnutt (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Tim Melson (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 senator (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 20
       },
       {
         "name": "Tom Butler (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Vivian Davis Figures (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Wes Kitchens (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "Will Barfoot (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
-        "votes": 20
-      },
-      {
-        "name": "William M. Beasley (Senate)",
-        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 senator (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 20
       }
     ],
     "house": [
       {
-        "name": "Adline Clarke (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Alan Baker (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Allen Treadaway (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Andy Whitt (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Anthony Daniels (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Arnold Mooney (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Artis 'A.J.' McCampbell (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
         "name": "Barbara Boyd (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Barbara Drummond (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Ben Harrison (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Ben Robbins (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Berry Forte (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Bill Lamb (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Bob Fincher (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Brett Easterbrook (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
-      },
-      {
-        "name": "Brock Colvin (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Bryan Brinyark (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Chad Robertson (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Chip Brown (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Chris Blackshear (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Chris England (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Chris Pringle (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Chris Sells (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Cindy Myrex (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 7
       },
       {
         "name": "Corey Harbison (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 2
       },
       {
-        "name": "Corley Ellis (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Craig Lipscomb (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Curtis Travis (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
         "name": "Cynthia Almond (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 6
-      },
-      {
-        "name": "Danny Crawford (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Danny Garrett (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "David Faulkner (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "David Standridge (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
       },
       {
         "name": "Debbie Wood (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 6
       },
       {
-        "name": "Donna Givens (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Ed Oliver (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Ernie Yarbrough (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Frances Holk-Jones (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Ginny Shaver (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
         "name": "Gregory Barnes (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 7
-      },
-      {
-        "name": "Heath Allbright (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 7
-      },
-      {
-        "name": "Ivan Smith (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "James Lomax (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Jamie Kiel (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Jeana Ross (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Jeff Sorrells (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Jennifer Fidler (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Jeremy Gray (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Jerry Starnes (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
       },
       {
         "name": "Jim Carns (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Jim Hill (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Joe Lovvorn (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Juandalynn Givan (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Kelvin Datcher (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Kelvin Lawrence (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Kenneth Paschal (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Kenyatté Hassell (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Kerry (Bubba) Underwood (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Kristin Nelson (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 7
-      },
-      {
-        "name": "Laura Hall (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Leigh Hulsey (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Mack Butler (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Marcus Paramore (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Margie Wilcox (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Marilyn Lands (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Mark Gidley (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Mark Shirey (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Mary Moore (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Matt Simpson (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Matt Woods (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 6
       },
       {
-        "name": "Matthew Hammett (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Mike Kirkland (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Mike Shaw (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Napoleon Bracy (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Nathaniel Ledbetter (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Neil Rafferty (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Norman Crow (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 7
-      },
-      {
-        "name": "Ontario Tillman (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Parker Moore (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Patrice McClammy (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Patrick Sellers (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Paul W. Lee (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Pebblin W. Warren (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
         "name": "Phillip Ensler (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Phillip Pettus (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Phillip Rigsby (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Prince Chestnut (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Randall Shedd (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 1
       },
       {
-        "name": "Randy Wood (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Reed Ingram (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Rex Reynolds (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
         "name": "Rhett Marques (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Rick Rehm (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Ritchie Whorton (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Rolanda Hollis (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Ron Bolton (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Russell Bedsole (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Sam Jones (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Scott Stadthagen (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Shane Stringer (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Steve Clouse (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Steve Hurst (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Susan DuBose (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "TaShina Morris (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Terri Collins (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Thomas Jackson (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Tim Wadsworth (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       },
       {
         "name": "Tracy Estes (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Travis Hendrix (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
-        "votes": 13
-      },
-      {
-        "name": "Troy Stubbs (House)",
-        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "kind": "unprofiled 2025-2026 representative (left office Nov. 4, 2026; not in cmp-data.js)",
         "votes": 13
       }
     ]

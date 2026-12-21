@@ -136,22 +136,33 @@ for (const [p, sd, hd, pid, nm, hl] of NAMED) {
   eq(ss.district, sd, `${p.state}: the State Senate district did not reach the level`);
   eq(ss.pid, pid, `${p.state}: SD ${sd}'s member on file was not named`);
   eq(sh.district, hd, `${p.state}: the lower-chamber district did not reach the level`);
-  eq(sh.pid, null, `${p.state}: a lower-chamber member was named for a seat no record claims`);
+  if (p.state === "Alabama") {
+    // Since the Dec 2026 Alabama full-roster import every Alabama House seat is claimed.
+    eq(sh.pid, "tashina_morris", `${p.state}: HD 77's member on file was not named`);
+    eq(W.CMP_DATA.tashina_morris && W.CMP_DATA.tashina_morris.name, "TaShina Morris", "Alabama: fixture name drifted");
+  } else eq(sh.pid, null, `${p.state}: a lower-chamber member was named for a seat no record claims`);
   ok(ss.mapped && sh.mapped, `${p.state}: a legislative level is not marked mapped`);
   const out = band(W);
   has(out, W.CMP_DATA[pid].name.replace(/'/g, "&#39;"), `${p.state}: the State Senate member is not on the card`);
   if (nm) eq(W.CMP_DATA[pid].name, nm, `${p.state}: fixture name drifted`);
-  has(out, `${hl} — no member on file yet`, `${p.state}: the unclaimed lower-chamber seat does not say nobody is on file`);
+  if (p.state === "Alabama") has(out, "TaShina Morris", `${p.state}: the State House member is not on the card`);
+  else has(out, `${hl} — no member on file yet`, `${p.state}: the unclaimed lower-chamber seat does not say nobody is on file`);
   eq(sh.distLabel, "State House · " + hl, `${p.state}: the lower-chamber heading is not the seat's label`);
   lacks(out, "only maps state legislative districts in", `${p.state}: the reader is told their lines are not drawn`);
   ok(!EQUITY.test(out.replace(/<[^>]+>/g, " ")), `${p.state}: the card carries equity language`);
 }
 {
-  // A seat nobody claims: the Montgomery address's own SD 26.
+  // The Montgomery address's own SD 26, claimed by Kirk Hatcher since the Dec 2026 Alabama full-roster import.
   const W = boot(at(AL, "26", "77"));
-  eq(levelOf(W, "statesenate").pid, null, "Alabama SD 26: a member was invented");
-  has(band(W), "District 26 — no member on file yet", "Alabama SD 26: the row does not say nobody is on file");
+  eq(levelOf(W, "statesenate").pid, "kirk_hatcher", "Alabama SD 26: the member on file was not named");
+  has(band(W), "Kirk Hatcher", "Alabama SD 26: the State Senate member is not on the card");
 }
+// The 137 Alabama legislators added by the Dec 2026 full-roster import (the three already-profiled senators are listed below).
+const AL_FULL_ROSTER = Object.entries(boot(at(KY, "1", "1")).CMP_DATA)
+  .filter(([id, v]) => v && v.state === "Alabama" && /^(SD|HD) \d+$/.test(String(v.district || "")) &&
+    /^Alabama State (Senator|Representative)$/.test(v.office || "") && !["bobby_singleton", "garlan_gudger", "steve_livingston"].includes(id))
+  .map(([id]) => id);
+eq(AL_FULL_ROSTER.length, 137, "roster: the Alabama full-roster import is not 137 new legislators");
 {
   // Every seat in all six chambers.
   const W = boot(at(KY, "1", "1"));
@@ -172,8 +183,8 @@ for (const [p, sd, hd, pid, nm, hl] of NAMED) {
     }
   }
   eq(JSON.stringify([...named].sort()),
-    JSON.stringify(["bobby_singleton", "garlan_gudger", "gerald_neal", "margie_bright_matthews", "max_wise", "shane_massey",
-      "steve_livingston", "thomas_alexander"]),
+    JSON.stringify([...AL_FULL_ROSTER, "bobby_singleton", "garlan_gudger", "gerald_neal", "margie_bright_matthews", "max_wise", "shane_massey",
+      "steve_livingston", "thomas_alexander"].sort()),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
   // Leaders whose records name no district, and U.S. House members whose titles
   // say "House", are never placed in a legislative seat.
