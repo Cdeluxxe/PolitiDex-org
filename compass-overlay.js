@@ -1307,25 +1307,239 @@
     return [opener, pillars, sunlightTopicLine(hit.topic), 'Which part of this would you like to look at more closely?'].join(' ');
   }
 
+  /* ── PolitiDex site map for full-site navigation ─────────────────────────
+     Mirrors netlify/lib/compass-site-map.mjs. Every route is a real page in
+     the repo (pretty-URL *.html or a netlify.toml rewrite). /education,
+     /learn, /bills and /compare are not live pages, so they are aliases only. */
+  var COMPASS_SITE_MAP = [
+    { key: 'home', route: '/', label: 'PolitiDex Home' },
+    { key: 'say_vs_do', route: '/#say-vs-do', label: 'Search / Say vs Do (Find the Record)' },
+    { key: 'find', route: '/find', label: 'Find My Districts (Voting Location)' },
+    { key: 'reps', route: '/reps', label: 'Who Represents Me' },
+    { key: 'me', route: '/me', label: 'Join the People (PersonalDex)' },
+    { key: 'my_stances', route: '/my-stances', label: 'Your Stances' },
+    { key: 'align', route: '/align', label: 'Alignment' },
+    { key: 'ballot', route: '/ballot', label: 'Ballot & Ballot Workshop' },
+    { key: 'bills', route: '/library?mode=legislation', label: 'Bills & Legislation' },
+    { key: 'library', route: '/library', label: 'The Library' },
+    { key: 'tracker', route: '/tracker', label: 'Politician Tracker (Compare Reps)' },
+    { key: 'voice', route: '/voice', label: 'District Voice' },
+    { key: 'usa', route: '/usa', label: 'USA Voice' },
+    { key: 'academy', route: '/academy', label: 'Voter Academy (Education Hub)' },
+    { key: 'stances', route: '/stances', label: 'Browse Issues' },
+    { key: 'evidence', route: '/evidence', label: 'Evidence Locker' },
+    { key: 'money', route: '/money', label: 'Follow the Money' },
+    { key: 'mandate', route: '/mandate', label: "The People's Mandate" },
+    { key: 'courts', route: '/courts', label: 'Utah Courts' },
+    { key: 'community', route: '/community', label: 'Community' },
+    { key: 'about', route: '/about', label: 'About PolitiDex' },
+    { key: 'compass', route: '/compass', label: 'Full Compass Session' },
+    { key: 'sunlight', route: '/sunlight', label: 'Sunlight Governance' },
+    { key: 'sunlight_pharma', route: '/sunlight-pharma', label: 'Sunlight Pharma & Drug Pricing' },
+    { key: 'sunlight_healthcare', route: '/sunlight-healthcare', label: 'Sunlight Healthcare' },
+    { key: 'sunlight_banking', route: '/sunlight-banking', label: 'Sunlight Banking' },
+    { key: 'sunlight_concrete', route: '/sunlight-concrete', label: 'Sunlight Concrete' },
+    { key: 'sunlight_rmp', route: '/sunlight/rocky-mountain-power', label: 'Rocky Mountain Power Rate Case' }
+  ];
+  var COMPASS_ROUTE_ALIASES = {
+    '/compass.html': '/compass',
+    '/education': '/academy',
+    '/learn': '/academy',
+    '/bills': '/library?mode=legislation',
+    '/compare': '/tracker',
+    '/sunlight-governance': '/sunlight',
+    '/index.html': '/',
+    '/home': '/'
+  };
+  var COMPASS_DETAIL_ROUTE_RE = /^\/(?:p|b|i|issue|d)\/[a-z0-9_-]{1,80}$/i;
+  var COMPASS_BALLOT_SUBPAGES = ['az', 'ca', 'co', 'fl', 'fl-amendment-3', 'ga', 'il', 'mi', 'mn', 'nc', 'nv', 'ny', 'oh', 'pa', 'tx', 'ut-amendment-a', 'ut-amendment-b', 'wa', 'wi'].map(function (x) { return '/ballot/' + x; });
+
+  function splitCompassRoute(route) {
+    var s = String(route || '').trim();
+    var hash = '', query = '';
+    var h = s.indexOf('#');
+    if (h >= 0) { hash = s.slice(h); s = s.slice(0, h); }
+    var q = s.indexOf('?');
+    if (q >= 0) { query = s.slice(q); s = s.slice(0, q); }
+    return { path: s, query: query, hash: hash };
+  }
+
+  // Returns a verified same-origin PolitiDex route, or '' when unsafe/unknown.
+  function resolveCompassSiteRoute(route) {
+    if (typeof route !== 'string') return '';
+    var raw = route.trim();
+    if (!raw || raw.length > 200) return '';
+    if (raw.charAt(0) !== '/' || raw.charAt(1) === '/' || raw.charAt(1) === '\\') return '';
+    if (/[\\\s<>"'\x60]/.test(raw)) return '';
+    var parts = splitCompassRoute(raw);
+    var path = parts.path, query = parts.query, hash = parts.hash;
+    if (query && !/^\?[a-z0-9_=&%.,+-]*$/i.test(query)) return '';
+    if (hash && !/^#[a-z0-9_-]{1,80}$/i.test(hash)) return '';
+    if (path.indexOf('//') !== -1 || path.indexOf('..') !== -1 || /%2f|%5c|%2e/i.test(path)) return '';
+    var p = path.toLowerCase();
+    if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
+    if (/\.html$/.test(p) && p !== '/compass.html' && p !== '/index.html') {
+      var pretty = p.slice(0, -5);
+      if (COMPASS_SITE_MAP.some(function (e) { return e.route.split(/[?#]/)[0] === pretty; })) p = pretty;
+    }
+    if (p.indexOf('/bill/') === 0) p = '/b/' + p.slice(6);
+    if (p.indexOf('/person/') === 0) p = '/p/' + p.slice(8);
+    var aliasQuery = '';
+    if (Object.prototype.hasOwnProperty.call(COMPASS_ROUTE_ALIASES, p)) {
+      var a = splitCompassRoute(COMPASS_ROUTE_ALIASES[p]);
+      p = a.path;
+      aliasQuery = a.query;
+    }
+    if (COMPASS_DETAIL_ROUTE_RE.test(p) || COMPASS_BALLOT_SUBPAGES.indexOf(p) !== -1) return p + query + hash;
+    var entries = COMPASS_SITE_MAP.filter(function (e) { return splitCompassRoute(e.route).path === p; });
+    if (!entries.length) return '';
+    if (query) return p + query + hash;
+    var exact = entries.filter(function (e) { return !splitCompassRoute(e.route).query; })[0] || entries[0];
+    var b = splitCompassRoute(exact.route);
+    return b.path + (b.query || aliasQuery) + (hash || b.hash);
+  }
+
+  function compassSiteMapLabel(route) {
+    var r = resolveCompassSiteRoute(route);
+    if (!r) return '';
+    for (var i = 0; i < COMPASS_SITE_MAP.length; i++) if (COMPASS_SITE_MAP[i].route === r) return COMPASS_SITE_MAP[i].label;
+    if (/^\/p\//.test(r)) return 'Politician Profile';
+    if (/^\/b\//.test(r)) return 'Bill File';
+    return '';
+  }
+
+  // Final safety gate before any programmatic navigation: same-origin relative
+  // path only, and it must resolve to a verified site-map route.
+  function safeCompassNavHref(route) {
+    var resolved = resolveCompassSiteRoute(route);
+    if (!resolved) return '';
+    var base = resolved.split('#')[0].split('?')[0];
+    if (base.charAt(0) !== '/' || base.charAt(1) === '/') return '';
+    if (base !== '/' && !SAFE_HREF_RE.test(base)) return '';
+    try {
+      var u = new URL(resolved, root.location && root.location.href ? root.location.href : 'https://politidex.fyi/');
+      if (root.location && root.location.origin && root.location.origin !== 'null' && u.origin !== root.location.origin) return '';
+    } catch (e) { return ''; }
+    return enrichFindHref(resolved);
+  }
+
+  function compassNavIsCurrent(href) {
+    try {
+      var loc = root.location || {};
+      var d = splitCompassRoute(href);
+      var dp = d.path.toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+      var cp = String(loc.pathname || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+      if (dp === '/index') dp = '/';
+      if (cp === '/index') cp = '/';
+      if (dp !== cp) return false;
+      if (d.query && d.query !== String(loc.search || '')) return false;
+      if (d.hash && d.hash !== String(loc.hash || '')) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  var pendingPageNav = null;
+  function cancelPendingPageNavigation() {
+    if (pendingPageNav && pendingPageNav.timer) clearTimeout(pendingPageNav.timer);
+    pendingPageNav = null;
+  }
+  function goToCompassHref(href) {
+    try {
+      if (typeof root.__pdxNavigate === 'function') root.__pdxNavigate(href);
+      else root.location.assign(href);
+    } catch (e) {}
+  }
+  // Navigate after a short pause so the reply (and spoken confirmation) lands
+  // first. If Compass is still speaking, wait for it (bounded), then go.
+  function scheduleCompassPageNavigation(href, opts) {
+    if (!href || compassNavIsCurrent(href)) return false;
+    cancelPendingPageNavigation();
+    var spoken = !!(opts && opts.spoken);
+    var started = Date.now();
+    var nav = { href: href, timer: null };
+    pendingPageNav = nav;
+    function tick() {
+      if (pendingPageNav !== nav) return;
+      var speaking = false;
+      try { speaking = !!(root.speechSynthesis && (root.speechSynthesis.speaking || root.speechSynthesis.pending)); } catch (e) {}
+      if (spoken && speaking && Date.now() - started < 12000) { nav.timer = setTimeout(tick, 250); return; }
+      pendingPageNav = null;
+      if (compassNavIsCurrent(href)) return;
+      goToCompassHref(href);
+    }
+    nav.timer = setTimeout(tick, spoken ? 700 : 900);
+    return true;
+  }
+
   function detectClientNavigationIntent(text) {
-    var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    var t = String(text || '').toLowerCase().replace(/[\u2019']/g, "'").replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
     if (!t) return null;
-    var hasNavVerb = /\b(take me|go to|bring me|open|show me|navigate|head to|jump to|where (can|do) i|let me)\b/.test(t);
+    var hasNavVerb = /\b(take me|go to|bring me|open|show me|navigate|head to|jump to|where (can|do) i|let me|send me|get me to)\b/.test(t);
     if (!hasNavVerb) return null;
+    // Conversational questions ("show me how the bills work", "open question: why...")
+    // stay with the AI backend unless the phrasing is an explicit "take me" request.
+    if (/\b(how|why|what|who|when|whether|explain|mean|means|work|works)\b/.test(t) &&
+        !/\b(take me|bring me|go to|navigate|head to|jump to|send me|where (can|do) i)\b/.test(t)) return null;
+    function hit(route, label, reply, tile) { var o = { route: route, label: label, reply: reply }; if (tile) o.tile = tile; return o; }
+    // Sunlight ledgers first (specific before the hub).
+    if (/\bsunlight\b/.test(t) || /\b(rocky mountain power|rate case)\b/.test(t)) {
+      if (/\b(pharma\w*|drug (prices?|pricing)|prescription)\b/.test(t)) return hit('/sunlight-pharma', 'Sunlight Pharma & Drug Pricing', 'Taking you to Sunlight Pharma and Drug Pricing.');
+      if (/\b(health ?care|hospitals?)\b/.test(t)) return hit('/sunlight-healthcare', 'Sunlight Healthcare', 'Taking you to Sunlight Healthcare.');
+      if (/\b(banking|banks?)\b/.test(t)) return hit('/sunlight-banking', 'Sunlight Banking', 'Taking you to Sunlight Banking.');
+      if (/\bconcrete\b/.test(t)) return hit('/sunlight-concrete', 'Sunlight Concrete', 'Taking you to Sunlight Concrete.');
+      if (/\b(rocky mountain power|rate case|utilities|power)\b/.test(t)) return hit('/sunlight/rocky-mountain-power', 'Rocky Mountain Power Rate Case', 'Taking you to the Rocky Mountain Power rate case page.');
+      if (/\bsunlight\b/.test(t)) return hit('/sunlight', 'Sunlight Governance', 'Taking you to Sunlight Governance.');
+    }
     if (/\b(set (my |your )?stances?|my stances?|join the people|start my profile|my profile)\b/.test(t)) {
-      return { route: '/me', label: 'Join the People (Set Your Stances)', tile: 'join', reply: 'Taking you to Join the People where you can set your stances and compare them with politicians.' };
+      return hit('/me', 'Join the People (Set Your Stances)', 'Taking you to Join the People where you can set your stances and compare them with politicians.', 'join');
     }
-    if (/\b(build (my |a )?ballot|my ballot|ballot and location|ballot)\b/.test(t)) {
-      return { route: '/ballot', label: 'Ballot & Location', tile: 'ballot', reply: 'Opening Ballot & Location so you can see your seats and build your ballot.' };
+    if (/\b(alignment tool|alignment page|alignment hub|my alignment|who lines up with me|align page|alignment)\b/.test(t)) {
+      return hit('/align', 'Alignment', 'Opening Alignment so you can see who lines up with your stances.');
     }
-    if (/\b(find my reps?|who represents me|set my location|my representatives?)\b/.test(t)) {
-      return { route: '/find', label: 'Find My Reps', tile: 'ballot', reply: 'Opening the location finder so you can see who represents you.' };
+    if (/\b(build (my |a )?ballot|my ballot|ballot and location|ballot workshop|the ballot|ballot)\b/.test(t)) {
+      return hit('/ballot', 'Ballot & Location', 'Opening Ballot & Location so you can see your seats and build your ballot.', 'ballot');
     }
-    if (/\b(district voice|my rooms?|community rooms?)\b/.test(t)) {
-      return { route: '/voice', label: 'District Voice', tile: 'voice', reply: 'Taking you to District Voice.' };
+    if (/\b(find my reps?|who represents me|set my location|my representatives?|voting location|find my districts?)\b/.test(t)) {
+      return hit('/find', 'Find My Reps', 'Opening the location finder so you can see who represents you.', 'ballot');
     }
-    if (/\b(explore the record|all seeing eye|search politicians?)\b/.test(t)) {
-      return { route: '/#say-vs-do', label: 'Explore the Record', tile: 'record', reply: 'Taking you to Explore the Record.' };
+    if (/\b(compare (two |some |the )?(reps?|politicians?|candidates|records)|politician tracker|all politicians|tracker)\b/.test(t) || /\blet me compare\b/.test(t)) {
+      return hit('/tracker', 'Politician Tracker (Compare Reps)', 'Opening the Politician Tracker where you can browse and compare reps side by side.');
+    }
+    if (/\b(bills? page|bills and legislation|legislation( library| page)?|the bills|bills library|library of bills)\b/.test(t)) {
+      return hit('/library?mode=legislation', 'Bills & Legislation', 'Opening the Legislation library with the bills and measures.');
+    }
+    if (/\b(the library|digital library)\b/.test(t)) {
+      return hit('/library', 'The Library', 'Opening the Library.');
+    }
+    if (/\busa voice\b/.test(t)) {
+      return hit('/usa', 'USA Voice', 'Taking you to USA Voice.');
+    }
+    if (/\b(district voice|my rooms?|community rooms?|voice rooms?)\b/.test(t)) {
+      return hit('/voice', 'District Voice', 'Taking you to District Voice.', 'voice');
+    }
+    if (/\b(education hub|voter academy|the academy|academy|learn page|education page|lessons)\b/.test(t)) {
+      return hit('/academy', 'Voter Academy (Education Hub)', 'Opening the Voter Academy, the PolitiDex education hub.');
+    }
+    if (/\b(full compass|compass page|compass session)\b/.test(t)) {
+      return hit('/compass', 'Full Compass Session', 'Opening the full Compass page.');
+    }
+    if (/\b(evidence locker|evidence page)\b/.test(t)) {
+      return hit('/evidence', 'Evidence Locker', 'Opening the Evidence Locker.');
+    }
+    if (/\b(follow the money|money page)\b/.test(t)) {
+      return hit('/money', 'Follow the Money', 'Opening Follow the Money.');
+    }
+    if (/\b(browse issues|issues page|stances page)\b/.test(t)) {
+      return hit('/stances', 'Browse Issues', 'Opening Browse Issues.');
+    }
+    if (/\b(about politidex|about page)\b/.test(t)) {
+      return hit('/about', 'About PolitiDex', 'Opening About PolitiDex.');
+    }
+    if (/\b(explore the record|all seeing eye|search politicians?|say vs do|find the record|search page)\b/.test(t)) {
+      return hit('/#say-vs-do', 'Explore the Record', 'Taking you to Explore the Record.', 'record');
+    }
+    if (/\b(home ?page|go home|back home|take me home|bring me home|main page|front page)\b/.test(t)) {
+      return hit('/', 'PolitiDex Home', 'Taking you back to the PolitiDex homepage.');
     }
     return null;
   }
@@ -1340,13 +1554,14 @@
       if (tileBtn) { try { tileBtn.click(); } catch (e) {} }
     }
     executeStageDirections({ navigate: { route: nav.route, label: nav.label } });
-    var targetHref = enrichFindHref(nav.route);
+    var targetHref = safeCompassNavHref(nav.route);
     var curPath = (root.location && root.location.pathname) || '/';
-    var shouldNavigate = targetHref && targetHref.charAt(0) === '/' && targetHref.indexOf('/#') !== 0 && targetHref !== curPath;
+    var shouldNavigate = !!targetHref && targetHref.indexOf('/#') !== 0 && !compassNavIsCurrent(targetHref);
+    if (targetHref && targetHref.indexOf('/#') === 0 && curPath !== '/' && curPath !== '/index.html') shouldNavigate = true;
     if (spoken) {
       speak(nav.reply, function () {
         if (shouldNavigate) {
-          try { if (typeof root.__pdxNavigate === 'function') root.__pdxNavigate(targetHref); else root.location.assign(targetHref); } catch (e) {}
+          goToCompassHref(targetHref);
         } else {
           afterSpokenReply();
         }
@@ -1355,7 +1570,7 @@
       setState('idle');
       if (shouldNavigate) {
         setTimeout(function () {
-          try { if (typeof root.__pdxNavigate === 'function') root.__pdxNavigate(targetHref); else root.location.assign(targetHref); } catch (e) {}
+          goToCompassHref(targetHref);
         }, 450);
       }
     }
@@ -2632,17 +2847,30 @@
         } else if (route === '/reps' && typeof root.pdxFindMyReps === 'function' && (root.location && root.location.pathname === '/')) {
           try { root.pdxFindMyReps(); } catch (e) {}
           acted = true;
-        } else if (SAFE_HREF_RE.test(route.split('#')[0].split('?')[0]) && ui && ui.log) {
-          var row = doc.createElement('div');
-          row.className = 'pdx-co-nav-cue';
-          var a = doc.createElement('a');
-          a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm';
-          a.href = enrichFindHref(route);
-          a.textContent = 'Open ' + (navLabel || route) + ' →';
-          row.appendChild(a);
-          ui.log.appendChild(row);
-          scrollLogToBottom();
-          acted = true;
+        } else {
+          // Cross-page route from Compass: keep the clickable fallback pill AND
+          // take the visitor there with a safe same-origin navigation.
+          var safeHref = safeCompassNavHref(route);
+          if (safeHref && ui && ui.log) {
+            var row = doc.createElement('div');
+            row.className = 'pdx-co-nav-cue';
+            var a = doc.createElement('a');
+            a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm';
+            a.href = safeHref;
+            a.textContent = 'Open ' + (navLabel && navLabel !== route ? navLabel : (compassSiteMapLabel(route) || navLabel || route)) + ' →';
+            row.appendChild(a);
+            ui.log.appendChild(row);
+            scrollLogToBottom();
+            acted = true;
+            var resolvedRoute = resolveCompassSiteRoute(route);
+            var crossPage = resolvedRoute.indexOf('/#') !== 0 || !/^\/(index\.html)?$/.test(String((root.location && root.location.pathname) || '/'));
+            if (crossPage && !compassNavIsCurrent(safeHref)) {
+              scheduleCompassPageNavigation(safeHref, { spoken: !!lastInputWasVoice });
+            } else if (resolvedRoute.indexOf('/#') === 0) {
+              var hashEl = doc.getElementById(resolvedRoute.split('#')[1]);
+              if (hashEl) { try { hashEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {} }
+            }
+          }
         }
       }
     }
@@ -5679,6 +5907,12 @@
     resumeCompassPlayback: resumeCompassPlayback,
     isCompassPaused: function () { return !!compassPaused; },
     detectClientNavigationIntent: detectClientNavigationIntent,
+    COMPASS_SITE_MAP: COMPASS_SITE_MAP,
+    COMPASS_ROUTE_ALIASES: COMPASS_ROUTE_ALIASES,
+    resolveCompassSiteRoute: resolveCompassSiteRoute,
+    safeCompassNavHref: safeCompassNavHref,
+    executeStageDirections: executeStageDirections,
+    cancelPendingPageNavigation: cancelPendingPageNavigation,
     speak: speak,
     sendVoiceTranscript: sendVoiceTranscript
   };

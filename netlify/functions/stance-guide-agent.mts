@@ -24,6 +24,10 @@ import {
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
 import { lookupZipReps } from "../lib/compass-zip-lookup.mjs";
+// Full-site navigation: the system prompt built in stance-guide-agent-core.mjs
+// carries the verified POLITIDEX SITE MAP (netlify/lib/compass-site-map.mjs), and
+// stage_directions.navigate is validated there so Compass only ever returns a
+// real same-origin PolitiDex route. Still never writes user stances to any DB.
 
 const ISSUE_KEYS: string[] = Array.isArray((issueKeysData as any)?.keys)
   ? (issueKeysData as any).keys.filter((k: any) => typeof k === "string")
