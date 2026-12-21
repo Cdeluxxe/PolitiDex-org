@@ -25722,6 +25722,113 @@
  "status": [
   {
    "date": "2026-12-19",
+   "key": "119|H.R. 11270",
+   "sitting": "119",
+   "number": "H.R. 11270",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "change": "updated",
+   "before": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|H.R. 7432",
+   "sitting": "119",
+   "number": "H.R. 7432",
+   "title": "To amend section 477 of the Social Security Act to improve coordination with Federal housing assistance programs for youth who have experienced foster care.",
+   "change": "updated",
+   "before": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7432"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|H.R. 8481",
+   "sitting": "119",
+   "number": "H.R. 8481",
+   "title": "To amend title 18, United States Code, to provide for the issuance of natural lifetime injunctions for certain victims.",
+   "change": "updated",
+   "before": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8481"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|H.R. 7432",
+   "sitting": "119",
+   "number": "H.R. 7432",
+   "title": "To amend section 477 of the Social Security Act to improve coordination with Federal housing assistance programs for youth who have experienced foster care.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7432"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|H.R. 7613",
+   "sitting": "119",
+   "number": "H.R. 7613",
+   "title": "To require certain aircraft to be equipped and operating with collision prevention technology, to improve helicopter route safety and separation around airports, to update air traffic control processes and procedures, to address national airspace system safety in Department of Defense activities, and for other purposes.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7613"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|H.R. 8481",
+   "sitting": "119",
+   "number": "H.R. 8481",
+   "title": "To amend title 18, United States Code, to provide for the issuance of natural lifetime injunctions for certain victims.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8481"
+  },
+  {
+   "date": "2026-12-19",
+   "key": "119|S. 4668",
+   "sitting": "119",
+   "number": "S. 4668",
+   "title": "A bill to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes.",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/4668"
+  },
+  {
+   "date": "2026-12-19",
    "key": "119|H.R. 185",
    "sitting": "119",
    "number": "H.R. 185",

@@ -25863,6 +25863,72 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7404"
   },
+  "119|H.R. 7432": {
+   "s": "119",
+   "n": "H.R. 7432",
+   "c": "house",
+   "t": "To amend section 477 of the Social Security Act to improve coordination with Federal housing assistance programs for youth who have experienced foster care.",
+   "m": [
+    {
+     "i": "Affordable Housing & Renters",
+     "k": "housing_support",
+     "l": "Improves federal housing coordination and expands supportive housing for youth leaving foster care; cleared both chambers.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7432enr/html/BILLS-119hr7432enr.htm#:~:text=SEC.%205.",
+     "r": "Sec. 5"
+    },
+    {
+     "i": "Help Families with Kids",
+     "k": "family_support",
+     "l": "Expands federal Chafee foster-care transition funds for education vouchers, legal help and workforce support; cleared both chambers.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7432enr/html/BILLS-119hr7432enr.htm#:~:text=SEC.%204.",
+     "r": "Sec. 4"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-02-09"
+   },
+   "sp": {
+    "s": [
+     "darin_lahood"
+    ],
+    "c": [
+     "gwen_moore",
+     "nicole_malliotakis",
+     "vern_buchanan",
+     "david_schweikert",
+     "danny_davis",
+     "mike_lawler"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-02-09",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-05-11",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-643, Part I."
+    },
+    {
+     "d": "2026-05-19",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3558-3560)"
+    },
+    {
+     "d": "2026-12-14",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S6505-6506)"
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7432"
+  },
   "119|H.R. 7478": {
    "s": "119",
    "n": "H.R. 7478",
@@ -26298,6 +26364,157 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7608"
+  },
+  "119|H.R. 7613": {
+   "s": "119",
+   "n": "H.R. 7613",
+   "c": "house",
+   "t": "To require certain aircraft to be equipped and operating with collision prevention technology, to improve helicopter route safety and separation around airports, to update air traffic control processes and procedures, to address national airspace system safety in Department of Defense activities, and for other purposes.",
+   "m": [
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "l": "Requires ADS-B collision-prevention technology and tighter FAA and military airspace safety oversight; cleared House 413-9.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7613eas/html/BILLS-119hr7613eas.htm#:~:text=SEC.%20101.",
+     "r": "Sec. 101"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-02-20"
+   },
+   "sp": {
+    "s": [
+     "sam_graves"
+    ],
+    "c": [
+     "rick_larsen",
+     "mike_rogers_al",
+     "adam_smith",
+     "troy_nehls",
+     "andre_carson",
+     "rick_crawford",
+     "david_rouzer",
+     "tracey_mann",
+     "mike_ezell",
+     "vince_fong",
+     "jeff_hurd",
+     "robert_wittman",
+     "jennifer_kiggans",
+     "rich_mccormick",
+     "austin_scott",
+     "joe_wilson",
+     "joe_courtney",
+     "hank_johnson",
+     "julia_brownley",
+     "frederica_wilson",
+     "mark_desaulnier",
+     "sharice_davids",
+     "laura_friedman",
+     "donald_beyer",
+     "suhas_subramanyam",
+     "gilbert_cisneros",
+     "derek_tran",
+     "chuck_fleischmann",
+     "william_keating",
+     "shomari_figures",
+     "wesley_bell",
+     "rfine",
+     "john_rose",
+     "john_garamendi",
+     "hillary_scholten",
+     "troy_carter",
+     "bonnie_watson_coleman",
+     "bruce_westerman",
+     "pete_stauber",
+     "william_timmons",
+     "lance_gooden",
+     "owens",
+     "brian_babin",
+     "valerie_foushee",
+     "jefferson_van_drew",
+     "chrissy_houlahan",
+     "daniel_webster",
+     "don_bacon",
+     "donald_norcross",
+     "seth_moulton",
+     "scott_desjarlais",
+     "kristen_mcdonald_rivet",
+     "mark_alford",
+     "trent_kelly",
+     "jefferson_shreve",
+     "marilyn_strickland",
+     "john_larson",
+     "jeff_crank",
+     "kennedy",
+     "jared_huffman",
+     "dan_goldman",
+     "debbie_wasserman_schultz",
+     "kathy_castor",
+     "mike_bost",
+     "troy_balderson",
+     "nicholas_begich",
+     "gus_bilirakis",
+     "lizzie_fletcher",
+     "gabe_evans",
+     "frank_lucas",
+     "adrian_smith",
+     "derrick_van_orden",
+     "addison_mcdowell",
+     "mark_messmer",
+     "sylvia_garcia",
+     "thomas_kean",
+     "stefanik",
+     "john_mcguire",
+     "brad_knott",
+     "brad_finstad",
+     "shri_thanedar",
+     "sarah_mcbride",
+     "jay_obernolte",
+     "mike_lawler",
+     "bill_huizenga",
+     "mike_thompson"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-20",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-04-09",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Armed Services. H. Rept. 119-608, Part I."
+    },
+    {
+     "d": "2026-04-09",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Transportation and Infrastructure. H. Rept. 119-608, Part II."
+    },
+    {
+     "d": "2026-04-14",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 396 - 10 (Roll no. 110). (text: CR H2856-2870)"
+    },
+    {
+     "d": "2026-12-10",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Voice Vote. (text of amendment in the nature of a substitute: CR S6328-6346)"
+    },
+    {
+     "d": "2026-12-16",
+     "a": "Both chambers agreed to one text",
+     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 413 - 9 (Roll no. 367)."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7613"
   },
   "119|H.R. 7691": {
    "s": "119",
@@ -27698,6 +27915,81 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8447"
+  },
+  "119|H.R. 8481": {
+   "s": "119",
+   "n": "H.R. 8481",
+   "c": "house",
+   "t": "To amend title 18, United States Code, to provide for the issuance of natural lifetime injunctions for certain victims.",
+   "m": [
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Requires federal courts to issue natural lifetime no-contact orders for victims of violent or sexual felonies; cleared both chambers.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8481rfs/html/BILLS-119hr8481rfs.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "house",
+    "d": "2026-04-23"
+   },
+   "sp": {
+    "s": [
+     "abraham_hamadeh"
+    ],
+    "c": [
+     "andy_biggs",
+     "tim_burchett",
+     "david_schweikert",
+     "david_joyce",
+     "troy_downing",
+     "brian_babin",
+     "david_taylor",
+     "gary_palmer",
+     "nancy_mace",
+     "marlin_stutzman",
+     "eli_crane",
+     "paul_gosar",
+     "barry_moore",
+     "juan_ciscomani",
+     "daniel_meuser",
+     "w_steube",
+     "chris_smith",
+     "mike_ezell",
+     "brandon_gill",
+     "ken_calvert"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-04-23",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-07-06",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Judiciary. H. Rept. 119-731."
+    },
+    {
+     "d": "2026-08-31",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5270-5271)"
+    },
+    {
+     "d": "2026-12-18",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Voice Vote."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8481"
   },
   "119|H.R. 8488": {
    "s": "119",
@@ -40455,6 +40747,72 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4622"
+  },
+  "119|S. 4668": {
+   "s": "119",
+   "n": "S. 4668",
+   "c": "senate",
+   "t": "A bill to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes.",
+   "m": [
+    {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Sets federal NIL and eligibility rules for college sports and preempts conflicting state NIL laws; cleared both chambers.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4668es/html/BILLS-119s4668es.htm#:~:text=SEC.%20101.",
+     "r": "Sec. 101"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "senate",
+    "d": "2026-06-02"
+   },
+   "sp": {
+    "s": [
+     "cruz"
+    ],
+    "c": [
+     "cantwell",
+     "schmitt",
+     "coons",
+     "welch",
+     "capito",
+     "hickenlooper",
+     "ricketts",
+     "hoeven",
+     "lujan"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-06-02",
+     "a": "Introduced in the Senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-06-24",
+     "a": "Reported from Senate committee",
+     "x": "Committee on Commerce, Science, and Transportation. Reported by Senator Cruz with an amendment in the nature of a substitute. Without written report."
+    },
+    {
+     "d": "2026-09-28",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Yea-Nay Vote. 77 - 22. Record Vote Number: 250. (text: CR S5044-5063)"
+    },
+    {
+     "d": "2026-12-15",
+     "a": "Passed the House",
+     "x": "On passage Passed by the Yeas and Nays: 218 - 205 (Roll no. 364). (text: CR H7204-7225)"
+    },
+    {
+     "d": "2026-12-20",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate agreed to the House amendments to S. 4668 by Yea-Nay Vote. 71 - 27. Record Vote Number: 333."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4668"
   },
   "119|S. 4727": {
    "s": "119",
