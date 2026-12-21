@@ -5879,7 +5879,11 @@
           { type:'joint statement', label:'Warren, Hawley introduce bipartisan bill to limit stock buybacks in defense contracting, March 26, 2026', date:'2026-03-26', link:'https://www.warren.senate.gov/newsroom/press-releases/warren-hawley-introduce-bipartisan-bill-to-limit-stock-buybacks-in-defense-contracting-following-president-trumps-executive-order/', excerpt:'“Now, it’s time for Congress to act by codifying the President’s executive order into law, ensuring that America’s warfighters are prioritized over corporate profit.”', weight:'strong' },
           { type:'recorded vote', label:'U.S. Senate — Roll Call Vote 195 (2026)', date:'2026-07-14', link:'https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00195.htm', excerpt:'Voted yes on cloture on the motion to proceed to S. 4784, which was rejected 50–46; not a vote on Section 815 itself.', weight:'strong' },
         ] },
-      { topic:'Big Tech & Antitrust', icon:'🖥', pos:'support', issueKey:'econ_corp_account', issueStance:'support', text:'A populist conservative who breaks with free-market orthodoxy to back antitrust action and tighter regulation of large technology companies.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'} },
+      { topic:'Big Tech & Antitrust', icon:'🖥', pos:'support', issueKey:'econ_corp_account', issueStance:'support', text:'A populist conservative who breaks with free-market orthodoxy to back antitrust action and tighter regulation of large technology companies.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
+        sources:[
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings)", label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 13:18)", date:"2026-03-26", link:"https://www.youtube.com/watch?v=l__rMsICvVU&t=798", excerpt:"“That means I believe in antitrust enforcement. I hope we'll have more of it.”" }
+        ] },
       { topic:'Workers & Wages', icon:'👷', pos:'support', issueKey:'econ_workers', issueStance:'support', text:'Has courted union workers, walked a picket line, and proposed capping credit-card interest rates at 10% — backing organized labor and a federal ceiling on consumer-lending rates.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
         sources:[
           // ── Facebook screenshot (Dec 20, 2026) of Hawley's Dec 19 post promoting his NYT op-ed "Republicans Need to Change Course" (hawley.senate.gov republication, Dec 17, 2026) ──
@@ -5892,9 +5896,21 @@
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“We should start in January by passing a bipartisan health law, immediately. That means reversing harmful cuts to hospitals and protecting the poor. It also means codifying President Trump’s drug pricing policy to ensure Americans pay no more than Canadians or Europeans for the same medication. Our law should also eliminate taxes on health care by making out-of-pocket health costs fully deductible.”', weight:'strong' },
           { type:'official press release', label:'hawley.senate.gov — Hawley Wins Pro-Life Concession on Health Package, Allows Bill to Proceed, 2026-12-19', date:'2026-12-19', link:'https://www.hawley.senate.gov/hawley-wins-pro-life-concession-on-health-package-allows-bill-to-proceed/', excerpt:'“With these protections in place, I’m glad to support this package that will help our rural hospitals, deliver stability for providers, and improve access to care for patients.”', weight:'strong' },
         ] },
-      { topic:'China & Manufacturing', icon:'🏭', pos:'support', issueKey:'tariffs_growth', issueStance:'support', text:'Backs tariffs and economic decoupling from China to rebuild American manufacturing and protect domestic industry.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'} },
-      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'A hardliner on immigration enforcement and border security.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'} },
-      { topic:'Abortion', icon:'🕊', pos:'support', issueKey:'pro_life', issueStance:'support', text:'Holds a consistent pro-life record.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'} },
+      { topic:'China & Manufacturing', icon:'🏭', pos:'support', issueKey:'tariffs_growth', issueStance:'support', text:'Backs tariffs and economic decoupling from China to rebuild American manufacturing and protect domestic industry.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
+        sources:[
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25)", label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 18:13)", date:"2025-12-15", link:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=1093", excerpt:"“Tariffs can be part of that.”" }
+        ] },
+      { topic:'Border Security', icon:'🛡', pos:'support', issueKey:'border_security', issueStance:'support', text:'A hardliner on immigration enforcement and border security.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
+        sources:[
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, Jan. 22, 2025 (at 1:01:32)", date:"2025-01-22", link:"https://www.youtube.com/watch?v=12zT582IjU8&t=3692", excerpt:"“but that border has got to be secure it's got to be closed from the cartels”" }
+        ] },
+      { topic:'Abortion', icon:'🕊', pos:'support', issueKey:'pro_life', issueStance:'support', text:'Holds a consistent pro-life record.', source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov'},
+        sources:[
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026)", label:"YouTube — Sen. Josh Hawley | Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026, Sep. 28, 2026 (at 5:57)", date:"2026-09-28", link:"https://www.youtube.com/watch?v=U4vMMqqmWR4&t=357", excerpt:"“If you're pro-life, you cannot be for the abortion drug.”" }
+        ] },
       // ── Recent action (Batch 16, July 2026, verified) ──
       { topic:'Opposed the AI Moratorium', icon:'🤖', pos:'support', issueKey:'states_federal_power', issueStance:'support', text:'Opposed a proposed decade-long federal pause on state artificial-intelligence laws, calling it "really terrible policy" and saying states should be able to "try out different regimes that they think will work for their state" to protect consumers and children.', evidence:'Interview during the 2025 budget debate, in which he said the provision would reach the President\'s desk only over what he called firm opposition from him.', source:{label:'NOTUS', url:'https://www.notus.org/technology/senate-reconciliation-bill-ai-regulation-moratorium-hawley'} },
       // ── Recent action (Batch 17, July 2026, verified) ──
@@ -5904,6 +5920,8 @@
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“Congress can also ease the burden of crushing credit card interest rates. … With rates hovering at a stunning 22 percent, we see more and more families trapped in a debt cycle that suppresses household spending and erodes quality of life. Mr. Trump has rightly proposed a 10 percent cap on these usurious rates. Many Democrats agree. I say let’s get that done and deliver relief to over 100 million Americans in debt.”', weight:'strong' },
           { type:'official press release', label:'hawley.senate.gov — Hawley, Sanders Introduce Bill to Curb Exploitative Credit Card Interest Rates, 2025-02-04', date:'2025-02-04', link:'https://www.hawley.senate.gov/hawley-sanders-introduce-bill-to-curb-exploitative-credit-card-interest-rates-provide-relief-to-working-americans/', excerpt:'“Capping credit card interest rates at 10%, just like President Trump campaigned on, is a simple way to provide meaningful relief to working people. Let’s do it.”', weight:'strong' },
           { type:'congress.gov (official bill text)', label:'congress.gov — S. 381, 10 Percent Credit Card Interest Rate Cap Act, introduced 2025-02-04', date:'2025-02-04', link:'https://www.congress.gov/bill/119th-congress/senate-bill/381', excerpt:'To amend the Truth in Lending Act to cap credit card interest rates at 10 percent. Mr. Sanders (for himself and Mr. Hawley) introduced the following bill.', weight:'strong' },
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, Jan. 22, 2025 (at 28:10)", date:"2025-01-22", link:"https://www.youtube.com/watch?v=12zT582IjU8&t=1690", excerpt:"“I mean here's what i' do I would cap the rates and I've I'm I'm glad president Trump has now said he wants to do that”" }
         ] },
       // ── Dec 2026 NYT op-ed "Republicans Need to Change Course" (Facebook screenshot Dec 20, 2026; hawley.senate.gov, Dec 17, 2026) — new topic cards ──
       { topic:'First Union Contracts', icon:'🤝', pos:'support', issueKey:'union_rights', issueStance:'support',
@@ -5913,6 +5931,8 @@
         sources:[
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“Next, we should pass the first bipartisan labor bill in decades. Unions are weaker today than they were in the 1960s because corporations will simply refuse to negotiate for a contract — even when workers vote to unionize. My legislation, which passed the House this year, puts a shot clock on getting a first contract done, enhancing bargaining power for labor.”', weight:'strong' },
           { type:'official press release', label:'hawley.senate.gov — Hawley Applauds House Passage of Faster Labor Contracts Act, 2026-06-09', date:'2026-06-09', link:'https://www.hawley.senate.gov/hawley-applauds-house-passage-of-faster-labor-contracts-act/', excerpt:'“We need real labor reform that puts workers first. For too long, mega corporations have denied workers’ rights and refused to meet them in good faith at the bargaining table. I’m glad to see the House has done the right thing for working-class Americans. The Senate needs to pass my bill and get this done.”', weight:'strong' },
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, Jan. 22, 2025 (at 51:53)", date:"2025-01-22", link:"https://www.youtube.com/watch?v=12zT582IjU8&t=3113", excerpt:"“it's things like let's protect collective bargaining rights”" }
         ] },
       { topic:'Pro-Family Economy', icon:'🍼', pos:'support', issueKey:'family_support', issueStance:'support',
         text:'Says being pro-family today "means fighting for an economy in which couples can afford to get married and start a family on a single income," and that Scripture’s call to protect the family still unites Americans across party and creed.',
@@ -5921,6 +5941,8 @@
         sources:[
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“Republicans in Congress often say they are pro-family. Good. That’s vital. But to be pro-family today means fighting for an economy in which couples can afford to get married and start a family on a single income. Working people deserve the kind of wages that will allow them to have kids and buy that first house — without the gnawing fear that their lives can be upended by a bad diagnosis, an emergency expense or a high interest rate.”', weight:'strong' },
           { type:'official op-ed republication', label:'hawley.senate.gov — same op-ed, closing paragraph, 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“Scripture’s injunctions to remember the poor, honor work, reject usury and protect the family still unite us across party and creed.”', weight:'strong' },
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Albert Mohler: In the Library: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | Albert Mohler: In the Library: Senator Josh Hawley, Apr. 22, 2026 (at 1:07:19)", date:"2026-04-22", link:"https://www.youtube.com/watch?v=ErTlbzjZnoc&t=4039", excerpt:"“We need the the tax code since I mentioned it needs to reward marriage. It needs to promote the family.”" }
         ] },
       { topic:'Data Centers, Local Approval & Ratepayers', icon:'⚡', pos:'support', issueKey:'datacenter_power', issueStance:'support',
         text:'Says "no more data centers should be built unless artificial intelligence companies get locals’ approval and agree to fully protect ratepayers from utility rate hikes or related costs," and introduced a one-year moratorium on AI data centers unless they meet ratepayer, community-input and disclosure conditions.',
@@ -5929,6 +5951,8 @@
         sources:[
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“And finally, we can give local residents control over data centers. No more data centers should be built unless artificial intelligence companies get locals’ approval and agree to fully protect ratepayers from utility rate hikes or related costs.”', weight:'strong' },
           { type:'official press release', label:'hawley.senate.gov — Hawley Introduces AI Data Center Moratorium Bill to Protect American Families, 2026-12-09', date:'2026-12-09', link:'https://www.hawley.senate.gov/hawley-introduces-ai-data-center-moratorium-bill-to-protect-american-families/', excerpt:'“We have seen a massive buildout of AI data centers in communities across the nation. Yet American families bear the burden of high utility bills,” said Senator Hawley. “We need a federal AI data center moratorium until Congress passes a bill of rights giving taxpayers guarantees of no rate increases.”', weight:'strong' },
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings)", label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 5:05)", date:"2026-03-26", link:"https://www.youtube.com/watch?v=l__rMsICvVU&t=305", excerpt:"“We need to guarantee in the law federally that there will be no increase in electricity rates because of data centers.”" }
         ] },
       { topic:'AI Chatbots & Kids’ Safety', icon:'🧒', pos:'support', issueKey:'kids_online_safety', issueStance:'support',
         text:'Says AI companies "must stop their A.I. agents from telling our kids to kill themselves."',
@@ -5936,11 +5960,224 @@
         source:{label:'hawley.senate.gov — op-ed, December 17, 2026', url:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/'},
         sources:[
           { type:'official op-ed republication', label:'hawley.senate.gov — Hawley Op-Ed: Republican Leaders Need to Change Course (New York Times), 2026-12-17', date:'2026-12-17', link:'https://www.hawley.senate.gov/hawley-op-ed-republican-leaders-need-to-change-course/', excerpt:'“At the same time, those companies must stop their A.I. agents from telling our kids to kill themselves.”', weight:'strong' },
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"interview (YouTube, Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings)", label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 1:52)", date:"2026-03-26", link:"https://www.youtube.com/watch?v=l__rMsICvVU&t=112", excerpt:"“Well, I mean I think the first thing we need to do is we need to pass legislation that would prevent AI chatbots from targeting minor children.”" }
         ] },
       { topic:'Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_support', issueStance:'support',
         text:'Says the U.S. "must stand with Israel now more than ever" and that aid should have moved immediately, and proposed redirecting Ukraine funding to Israel rather than passing the two together.',
         evidence:'Supports Israel aid while opposing Ukraine funding — his objection is to the package, not to the assistance.',
-        source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov/hawley-statement-on-anniversary-of-october-7-attacks'} },
+        source:{label:'hawley.senate.gov', url:'https://www.hawley.senate.gov/hawley-statement-on-anniversary-of-october-7-attacks'},
+        sources:[
+          // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) — extra evidence ──
+          { type:"speech (YouTube, Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus)", label:"YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 15:54)", date:"2019-11-12", link:"https://www.youtube.com/watch?v=GP0Nyhi1xxg&t=954", excerpt:"“rogue regimes and to protect valued partners like Israel these priorities are essential and they remain in America's interests”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Raise the Minimum Wage", icon:"💵", pos:"support", issueKey:"minimum_wage", issueStance:"support",
+        text:"Says the minimum wage should be raised and that a bipartisan majority could do it. On Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, he said, “The minimum wage, I think we ought to raise the minimum wage.”",
+        evidence:"Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, at 10:02.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 10:02)",
+        source:{label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 10:02)", url:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=602"},
+        sources:[
+          { type:"interview (YouTube, Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25)", label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 10:02)", date:"2025-12-15", link:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=602", excerpt:"“The minimum wage, I think we ought to raise the minimum wage.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Cap Prescription Drug Prices", icon:"💉", pos:"support", issueKey:"health_drug_prices", issueStance:"support",
+        text:"Wants to cap prescription drug prices, citing his bill with Sen. Welch indexing prices to Europe and Canada. On Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, he said, “So, I would love to cap the cost of prescription drugs. We should do that.”",
+        evidence:"Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, at 3:43.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:43)",
+        source:{label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:43)", url:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=223"},
+        sources:[
+          { type:"interview (YouTube, Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25)", label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:43)", date:"2025-12-15", link:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=223", excerpt:"“So, I would love to cap the cost of prescription drugs. We should do that.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Lower Health Care Costs", icon:"💵", pos:"support", issueKey:"healthcare_costs", issueStance:"support",
+        text:"Says he is for trying everything that will bring health care costs down across the board. On Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, he said, “I I am for trying everything that will get the cost of healthcare down across the board.”",
+        evidence:"Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, at 3:39.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:39)",
+        source:{label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:39)", url:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=219"},
+        sources:[
+          { type:"interview (YouTube, Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25)", label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:39)", date:"2025-12-15", link:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=219", excerpt:"“I I am for trying everything that will get the cost of healthcare down across the board.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"No Taxes on Health Care Spending", icon:"💰", pos:"support", issueKey:"lower_taxes", issueStance:"support",
+        text:"Proposes exempting all consumer health care spending, including premiums and deductibles, from taxes. On Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, he said, “I think we ought to exempt all healthcare spending by consumers from taxes just like we did with no taxes on tips, no taxes on overtime.”",
+        evidence:"Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, December 15, 2025, at 3:47.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:47)",
+        source:{label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:47)", url:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=227"},
+        sources:[
+          { type:"interview (YouTube, Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25)", label:"YouTube — Sen. Josh Hawley | Semafor: Senator Hawley’s Interview at Semafor Architects of the New Economy | 12.10.25, Dec. 15, 2025 (at 3:47)", date:"2025-12-15", link:"https://www.youtube.com/watch?v=NjQIFlR2lZY&t=227", excerpt:"“I think we ought to exempt all healthcare spending by consumers from taxes just like we did with no taxes on tips, no taxes on overtime.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Reverse NAFTA and WTO Offshoring", icon:"🏭", pos:"support", issueKey:"econ_trade", issueStance:"support",
+        text:"Calls NAFTA and China's entry into the WTO disastrous trade decisions that shipped jobs overseas and says the tide must be reversed. On Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, January 22, 2025, he said, “those have been disastrous decisions”",
+        evidence:"Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, January 22, 2025, at 53:50.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, Jan. 22, 2025 (at 53:50)",
+        source:{label:"YouTube — Sen. Josh Hawley | Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, Jan. 22, 2025 (at 53:50)", url:"https://www.youtube.com/watch?v=12zT582IjU8&t=3230"},
+        sources:[
+          { type:"interview (YouTube, Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | Better Bad Ideas w/Sean O'Brien | Ep. 2: Senator Josh Hawley, Jan. 22, 2025 (at 53:50)", date:"2025-01-22", link:"https://www.youtube.com/watch?v=12zT582IjU8&t=3230", excerpt:"“those have been disastrous decisions”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Local Water Access from Data Centers", icon:"💧", pos:"support", issueKey:"datacenter_water", issueStance:"support",
+        text:"Says Congress should guarantee no loss of access to water for local residents from data center buildout. On Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, March 26, 2026, he said, “if we don't do something to guarantee no increases in electricity bills, no loss of access to water, if we don't do that, local residents are going to start saying no to all of these data centers.”",
+        evidence:"Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, March 26, 2026, at 6:20.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 6:20)",
+        source:{label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 6:20)", url:"https://www.youtube.com/watch?v=l__rMsICvVU&t=380"},
+        sources:[
+          { type:"interview (YouTube, Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings)", label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 6:20)", date:"2026-03-26", link:"https://www.youtube.com/watch?v=l__rMsICvVU&t=380", excerpt:"“if we don't do something to guarantee no increases in electricity bills, no loss of access to water, if we don't do that, local residents are going to start saying no to all of these data centers.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Track AI Job Losses", icon:"🤖", pos:"support", issueKey:"ai_jobs_automation", issueStance:"support",
+        text:"Backs a bipartisan bill requiring reports on jobs created and lost because of AI so Congress has data before legislating. On Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, March 26, 2026, he said, “we've got a bipartisan bill that is included in that framework that would require reports on jobs, jobs created, jobs lost because of AI.”",
+        evidence:"Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, March 26, 2026, at 4:24.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 4:24)",
+        source:{label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 4:24)", url:"https://www.youtube.com/watch?v=l__rMsICvVU&t=264"},
+        sources:[
+          { type:"interview (YouTube, Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings)", label:"YouTube — Sen. Josh Hawley | Axios AI+ Summit: \"No More Excuses\": Hawley demands action after Meta, YouTube liability rulings, Mar. 26, 2026 (at 4:24)", date:"2026-03-26", link:"https://www.youtube.com/watch?v=l__rMsICvVU&t=264", excerpt:"“we've got a bipartisan bill that is included in that framework that would require reports on jobs, jobs created, jobs lost because of AI.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Targeted Repeal of Section 230", icon:"🌐", pos:"oppose", issueKey:"section_230", issueStance:"oppose",
+        text:"Supports a targeted repeal of Section 230 so users can sue platforms that discriminate against them in violation of their terms of service. On Hoover Institution: A Conversation With Senator Hawley, September 17, 2020, he said, “that would be a targeted repeal of section 230 that i think would be tremendous”",
+        evidence:"Hoover Institution: A Conversation With Senator Hawley, September 17, 2020, at 18:51.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Hoover Institution: A Conversation With Senator Hawley, Sep. 17, 2020 (at 18:51)",
+        source:{label:"YouTube — Sen. Josh Hawley | Hoover Institution: A Conversation With Senator Hawley, Sep. 17, 2020 (at 18:51)", url:"https://www.youtube.com/watch?v=d0lAPBxBA_g&t=1131"},
+        sources:[
+          { type:"interview (YouTube, Hoover Institution: A Conversation With Senator Hawley)", label:"YouTube — Sen. Josh Hawley | Hoover Institution: A Conversation With Senator Hawley, Sep. 17, 2020 (at 18:51)", date:"2020-09-17", link:"https://www.youtube.com/watch?v=d0lAPBxBA_g&t=1131", excerpt:"“that would be a targeted repeal of section 230 that i think would be tremendous”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect Privacy from Mass Camera Surveillance", icon:"🔒", pos:"support", issueKey:"privacy_rights", issueStance:"support",
+        text:"As subcommittee chair, says the Bill of Rights protects personal privacy and control of one's own data against AI camera surveillance networks. On Senate Judiciary Subcommittee hearing chaired by Hawley: Flock camera surveillance network, September 28, 2026, he said, “It includes the right to personal privacy, control of your own data and information that is protected in our bill of rights.”",
+        evidence:"Senate Judiciary Subcommittee hearing chaired by Hawley: Flock camera surveillance network, September 28, 2026, at 4:26.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Senate Judiciary Subcommittee hearing chaired by Hawley: Flock camera surveillance network, Sep. 28, 2026 (at 4:26)",
+        source:{label:"YouTube — Sen. Josh Hawley | Senate Judiciary Subcommittee hearing chaired by Hawley: Flock camera surveillance network, Sep. 28, 2026 (at 4:26)", url:"https://www.youtube.com/watch?v=KCEdX3o5KfU&t=266"},
+        sources:[
+          { type:"Senate hearing (YouTube, Senate Judiciary Subcommittee hearing chaired by Hawley: Flock camera surveillance network)", label:"YouTube — Sen. Josh Hawley | Senate Judiciary Subcommittee hearing chaired by Hawley: Flock camera surveillance network, Sep. 28, 2026 (at 4:26)", date:"2026-09-28", link:"https://www.youtube.com/watch?v=KCEdX3o5KfU&t=266", excerpt:"“It includes the right to personal privacy, control of your own data and information that is protected in our bill of rights.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Confront China as the Defining Threat", icon:"🇨🇳", pos:"support", issueKey:"china_policy", issueStance:"support",
+        text:"Calls China's bid for domination the greatest security threat of the century and says foreign policy must be oriented to it. On Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, November 12, 2019, he said, “China's bid for domination is the greatest security threat to this country in this century”",
+        evidence:"Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, November 12, 2019, at 15:31.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 15:31)",
+        source:{label:"YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 15:31)", url:"https://www.youtube.com/watch?v=GP0Nyhi1xxg&t=931"},
+        sources:[
+          { type:"speech (YouTube, Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus)", label:"YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 15:31)", date:"2019-11-12", link:"https://www.youtube.com/watch?v=GP0Nyhi1xxg&t=931", excerpt:"“China's bid for domination is the greatest security threat to this country in this century”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Deny Beijing Dominance over Taiwan", icon:"🇹🇼", pos:"support", issueKey:"taiwan_support", issueStance:"support",
+        text:"Says the U.S. task is to deny Beijing the ability to impose its will on Taiwan, Hong Kong and allies. On Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, November 12, 2019, he said, “rather it is to deny Beijing's ability to impose its will without whether it be upon Hong Kong or Taiwan or our allies and partners or upon us”",
+        evidence:"Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, November 12, 2019, at 17:39.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 17:39)",
+        source:{label:"YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 17:39)", url:"https://www.youtube.com/watch?v=GP0Nyhi1xxg&t=1059"},
+        sources:[
+          { type:"speech (YouTube, Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus)", label:"YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 17:39)", date:"2019-11-12", link:"https://www.youtube.com/watch?v=GP0Nyhi1xxg&t=1059", excerpt:"“rather it is to deny Beijing's ability to impose its will without whether it be upon Hong Kong or Taiwan or our allies and partners or upon us”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Foreign Policy Restraint, Not Remaking the World", icon:"🕊", pos:"support", issueKey:"restraint", issueStance:"support",
+        text:"Argues American foreign policy should not try to remake the world but keep Americans safe and prosperous, and that the public is tired of endless wars. On Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, November 12, 2019, he said, “American foreign policy should not be to remake the world but to keep Americans safe and prosperous”",
+        evidence:"Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, November 12, 2019, at 7:30.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 7:30)",
+        source:{label:"YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 7:30)", url:"https://www.youtube.com/watch?v=GP0Nyhi1xxg&t=450"},
+        sources:[
+          { type:"speech (YouTube, Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus)", label:"YouTube — Sen. Josh Hawley | Senator Josh Hawley: It's Time to Rethink America's Foreign Policy Consensus, Nov. 12, 2019 (at 7:30)", date:"2019-11-12", link:"https://www.youtube.com/watch?v=GP0Nyhi1xxg&t=450", excerpt:"“American foreign policy should not be to remake the world but to keep Americans safe and prosperous”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Ban the Abortion Drug", icon:"💊", pos:"oppose", issueKey:"mifepristone", issueStance:"oppose",
+        text:"Says Congress should ban mifepristone, the abortion pill, rather than leave it to states or courts. On Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026, September 28, 2026, he said, “There is a role for Congress and it is to ban methresstone.”",
+        evidence:"Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026, September 28, 2026, at 11:19.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026, Sep. 28, 2026 (at 11:19)",
+        source:{label:"YouTube — Sen. Josh Hawley | Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026, Sep. 28, 2026 (at 11:19)", url:"https://www.youtube.com/watch?v=U4vMMqqmWR4&t=679"},
+        sources:[
+          { type:"interview (YouTube, Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026)", label:"YouTube — Sen. Josh Hawley | Family Research Council: Senator Hawley and Erin Hawley at Pray, Vote, Stand 2026, Sep. 28, 2026 (at 11:19)", date:"2026-09-28", link:"https://www.youtube.com/watch?v=U4vMMqqmWR4&t=679", excerpt:"“There is a role for Congress and it is to ban methresstone.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Protect the Postal Service for Rural Communities", icon:"📮", pos:"support", issueKey:"postal_service", issueStance:"support",
+        text:"Calls the post office a lifeline to rural communities and says he has been an outspoken advocate for maintaining the Postal Service. On Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley, April 18, 2020, he said, “I have been a very outspoken advocate for maintaining the health of the postal service”",
+        evidence:"Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley, April 18, 2020, at 19:51.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley, Apr. 18, 2020 (at 19:51)",
+        source:{label:"YouTube — Sen. Josh Hawley | Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley, Apr. 18, 2020 (at 19:51)", url:"https://www.youtube.com/watch?v=fXg8UfyjBCs&t=1191"},
+        sources:[
+          { type:"town hall (YouTube, Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley, Apr. 18, 2020 (at 19:51)", date:"2020-04-18", link:"https://www.youtube.com/watch?v=fXg8UfyjBCs&t=1191", excerpt:"“I have been a very outspoken advocate for maintaining the health of the postal service”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Require Voter ID", icon:"🪪", pos:"support", issueKey:"voter_id", issueStance:"support",
+        text:"Praises Missouri's voter ID, citizenship and ballot-harvesting rules and says the country ought to adopt them. On Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, he said, “We require voter ID. We require citizenship. We banned mail-in balloting ballot harvesting, I should say. So, I think we ought to do all of those things.”",
+        evidence:"Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, at 6:34.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 6:34)",
+        source:{label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 6:34)", url:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=394"},
+        sources:[
+          { type:"press gaggle (YouTube, Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas)", label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 6:34)", date:"2026-03-12", link:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=394", excerpt:"“We require voter ID. We require citizenship. We banned mail-in balloting ballot harvesting, I should say. So, I think we ought to do all of those things.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Require Proof of Citizenship to Vote", icon:"🪪", pos:"support", issueKey:"proof_of_citizenship", issueStance:"support",
+        text:"Supports requiring proof of citizenship, citing Missouri's rules, as part of the SAVE America Act debate. On Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, he said, “We require citizenship.”",
+        evidence:"Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, at 6:34.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 6:34)",
+        source:{label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 6:34)", url:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=394"},
+        sources:[
+          { type:"press gaggle (YouTube, Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas)", label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 6:34)", date:"2026-03-12", link:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=394", excerpt:"“We require citizenship.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Restore the Talking Filibuster", icon:"🎙", pos:"support", issueKey:"senate_filibuster", issueStance:"support",
+        text:"Supports restoring the talking filibuster rather than the silent 60-vote threshold, and says he has urged Leader Thune to do it. On Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, he said, “I've been recommending to him for months now that we do the talking filibuster and and we make Democrats hold the floor.”",
+        evidence:"Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, at 7:09.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 7:09)",
+        source:{label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 7:09)", url:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=429"},
+        sources:[
+          { type:"press gaggle (YouTube, Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas)", label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 7:09)", date:"2026-03-12", link:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=429", excerpt:"“I've been recommending to him for months now that we do the talking filibuster and and we make Democrats hold the floor.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Suspend the Gas Tax to Lower Gas Prices", icon:"🛒", pos:"support", issueKey:"cost_living", issueStance:"support",
+        text:"Says Congress could suspend the federal gas tax to bring down high gas prices. On Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, he said, “I mean, for one thing, we could suspend the gas tax, which is like 20 cents a gallon, you know?”",
+        evidence:"Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, at 1:18.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 1:18)",
+        source:{label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 1:18)", url:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=78"},
+        sources:[
+          { type:"press gaggle (YouTube, Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas)", label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 1:18)", date:"2026-03-12", link:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=78", excerpt:"“I mean, for one thing, we could suspend the gas tax, which is like 20 cents a gallon, you know?”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Speed Up Permitting and Refineries", icon:"⏱", pos:"support", issueKey:"permitting_reform", issueStance:"support",
+        text:"Suggests speeding up permitting and bringing new refineries online to lower energy costs. On Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, he said, “We can try and speed up permitting.”",
+        evidence:"Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, March 12, 2026, at 1:23.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 1:23)",
+        source:{label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 1:23)", url:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=83"},
+        sources:[
+          { type:"press gaggle (YouTube, Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas)", label:"YouTube — Sen. Josh Hawley | Forbes Breaking News: FULL GAGGLE: Josh Hawley Discusses Iran War, Cost Of Gas, Mar. 12, 2026 (at 1:23)", date:"2026-03-12", link:"https://www.youtube.com/watch?v=Zhyp0LMTNmo&t=83", excerpt:"“We can try and speed up permitting.”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Defend First Amendment Rights", icon:"🗣", pos:"support", issueKey:"free_speech", issueStance:"support",
+        text:"Describes himself as a First Amendment guy who defends peaceful protest while distinguishing it from criminal violence. On The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021, he said, “first amendment guy i will take my stand there every single time”",
+        evidence:"The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021, at 45:37.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021 (at 45:37)",
+        source:{label:"YouTube — Sen. Josh Hawley | The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021 (at 45:37)", url:"https://www.youtube.com/watch?v=zT5_gCrWxV8&t=2737"},
+        sources:[
+          { type:"interview (YouTube, The Interview with Hugh Hewitt: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021 (at 45:37)", date:"2021-05-06", link:"https://www.youtube.com/watch?v=zT5_gCrWxV8&t=2737", excerpt:"“first amendment guy i will take my stand there every single time”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Defend Election Integrity Laws", icon:"🗳", pos:"support", issueKey:"election_integrity", issueStance:"support",
+        text:"Vows to keep talking about election integrity and defend laws like voter ID, rejecting the claim that voter ID is Jim Crow. On The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021, he said, “forget i'm going to absolutely talk about election integrity i'm going to defend the laws we have in missouri for instance which are election integrity laws like voter id which is not jim crow”",
+        evidence:"The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021, at 52:22.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021 (at 52:22)",
+        source:{label:"YouTube — Sen. Josh Hawley | The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021 (at 52:22)", url:"https://www.youtube.com/watch?v=zT5_gCrWxV8&t=3142"},
+        sources:[
+          { type:"interview (YouTube, The Interview with Hugh Hewitt: Senator Josh Hawley)", label:"YouTube — Sen. Josh Hawley | The Interview with Hugh Hewitt: Senator Josh Hawley, May 6, 2021 (at 52:22)", date:"2021-05-06", link:"https://www.youtube.com/watch?v=zT5_gCrWxV8&t=3142", excerpt:"“forget i'm going to absolutely talk about election integrity i'm going to defend the laws we have in missouri for instance which are election integrity laws like voter id which is not jim crow”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Oppose Biological Males in Women's Sports", icon:"🏅", pos:"oppose", issueKey:"trans_athletes", issueStance:"oppose",
+        text:"Criticizes allowing biological men to compete in women's sports. On Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023, he said, “look what the left is trying to do with having biological men play women's sports I mean it's it's crazy”",
+        evidence:"Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023, at 29:51.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023 (at 29:51)",
+        source:{label:"YouTube — Sen. Josh Hawley | Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023 (at 29:51)", url:"https://www.youtube.com/watch?v=ZvNaEZO3gRE&t=1791"},
+        sources:[
+          { type:"interview (YouTube, Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk))", label:"YouTube — Sen. Josh Hawley | Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023 (at 29:51)", date:"2023-05-16", link:"https://www.youtube.com/watch?v=ZvNaEZO3gRE&t=1791", excerpt:"“look what the left is trying to do with having biological men play women's sports I mean it's it's crazy”" }
+        ] },
+      // ── Sen. Josh Hawley YouTube stance sweep (Dec 20, 2026) ──
+      { topic:"Give Parents Power in Schools", icon:"👪", pos:"support", issueKey:"edu_parental", issueStance:"support",
+        text:"Says parents need more power in schools to advocate for their children against curricula he opposes. On Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023, he said, “we've got to give parents some power again in these schools so that they can be advocates for their children”",
+        evidence:"Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023, at 35:33.",
+        detail:"Stated position, not a vote — YouTube — Sen. Josh Hawley | Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023 (at 35:33)",
+        source:{label:"YouTube — Sen. Josh Hawley | Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023 (at 35:33)", url:"https://www.youtube.com/watch?v=ZvNaEZO3gRE&t=2133"},
+        sources:[
+          { type:"interview (YouTube, Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk))", label:"YouTube — Sen. Josh Hawley | Premiere Collectibles: Josh Hawley's Book Signing & Interview | Manhood (with Charlie Kirk), May 16, 2023 (at 35:33)", date:"2023-05-16", link:"https://www.youtube.com/watch?v=ZvNaEZO3gRE&t=2133", excerpt:"“we've got to give parents some power again in these schools so that they can be advocates for their children”" }
+        ] },
     ],
     murkowski: [ // Lisa Murkowski — 🏛 U.S. Senator (R-AK)
       { topic:'Independent Swing Vote', icon:'⚖️', pos:'mixed', issueKey:'democracy_balance', issueStance:'mixed', text:'One of the Senate\'s key swing votes — she voted to convict in the 2021 impeachment trial and against some administration nominees.', source:{label:'murkowski.senate.gov', url:'https://www.murkowski.senate.gov'} },

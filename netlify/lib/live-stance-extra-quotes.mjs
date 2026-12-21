@@ -248,6 +248,16 @@ export const LIVE_STANCE_EXTRA_QUOTES = {
       speaker: "Ron DeSantis", pronoun: "he",
     }],
   },
+  hawley: {
+    rural_ag: [{
+      direction: "support",
+      quote: "AG coops were kind of a lifeblood of my family and of our family farms and so you know I just can't say enough good things about the role that local coops had to play",
+      video_id: "fXg8UfyjBCs", t: 2023, date: "2020-04-18",
+      show: "Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley", kind: "town hall",
+      episode_title: "Greater Kansas City Chamber of Commerce: VIRTUAL Town Hall with Senator Josh Hawley",
+      speaker: "Josh Hawley", pronoun: "he",
+    }],
+  },
 };
 
 export function timestampLink(q) {
