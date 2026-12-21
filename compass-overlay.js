@@ -846,7 +846,7 @@
   /* Safe inline links for PolitiDex relative paths in Compass replies
      (e.g. /p/bmoore, (/p/lee), /bills, /find). Builds text nodes + <a>
      elements only; never assigns innerHTML from reply text. */
-  var INLINE_PATH_RE = /(^|[\s(\[{"'])(\/(?:p|b|bill|bills|find|voice|education|learn|ballot|me|compare|issues?)(?:\/[A-Za-z0-9_-]+)*\/?)(?=$|[\s)\]}"'.,;:!?])/g;
+  var INLINE_PATH_RE = /(^|[\s(\[{"'])(\/(?:p|b|bill|bills|find|voice|education|learn|ballot|me|compare|issues?|terms|privacy|district|vote|committee)(?:\/[A-Za-z0-9_-]+)*\/?)(?=$|[\s)\]}"'.,;:!?])/g;
   var SAFE_HREF_RE = /^\/[a-z0-9\/_-]+$/i;
   function repMiniCard(slug, name) {
     var a = doc.createElement('a');
@@ -1378,6 +1378,8 @@
     { key: 'courts', route: '/courts', label: 'Utah Courts' },
     { key: 'community', route: '/community', label: 'Community' },
     { key: 'about', route: '/about', label: 'About PolitiDex' },
+    { key: 'terms', route: '/terms', label: 'Terms of Use' },
+    { key: 'privacy', route: '/privacy', label: 'Privacy Policy' },
     { key: 'compass', route: '/compass', label: 'Full Compass Session' },
     { key: 'sunlight', route: '/sunlight', label: 'Sunlight Governance' },
     { key: 'sunlight_pharma', route: '/sunlight-pharma', label: 'Sunlight Pharma & Drug Pricing' },
@@ -1393,6 +1395,10 @@
     '/bills': '/library?mode=legislation',
     '/compare': '/tracker',
     '/sunlight-governance': '/sunlight',
+    '/terms-of-service': '/terms',
+    '/terms-of-use': '/terms',
+    '/tos': '/terms',
+    '/privacy-policy': '/privacy',
     '/index.html': '/',
     '/home': '/'
   };
@@ -1413,6 +1419,21 @@
     try { decoded = decodeURIComponent(num); } catch (e) { return ''; }
     if (!/^[A-Za-z0-9][A-Za-z0-9.\- \u2014]{0,79}$/.test(decoded) || decoded.indexOf('..') !== -1 || decoded !== decoded.trim()) return '';
     return '/b/' + sitting + '/' + num;
+  }
+  function canonicalCompassDistrictRoute(path) {
+    var m = /^\/district\/([a-z]{2}-[a-z0-9_-]{1,60})(?:\.html)?\/?$/i.exec(String(path || ''));
+    return m ? '/district/' + m[1].toLowerCase() : '';
+  }
+  function canonicalCompassVoteRoute(path) {
+    var m = /^\/vote\/(\d{1,3})\/(house|senate)\/(\d{1,2})\/(?!0+$)(\d{1,5})\/?$/i.exec(String(path || ''));
+    if (!m) return '';
+    var congress = Number(m[1]), chamber = m[2].toLowerCase(), session = Number(m[3]), roll = Number(m[4]);
+    if (congress < 1 || congress > 125 || (session !== 1 && session !== 2) || roll < 1 || roll > 2000) return '';
+    return '/vote/' + congress + '/' + chamber + '/' + session + '/' + roll;
+  }
+  function canonicalCompassCommitteeRoute(path) {
+    var m = /^\/committee\/([A-Za-z]{2,6}[0-9]{2})\/?$/.exec(String(path || ''));
+    return m ? '/committee/' + m[1].toUpperCase() : '';
   }
   var COMPASS_BALLOT_SUBPAGES = ['az', 'ca', 'co', 'fl', 'fl-amendment-3', 'ga', 'il', 'mi', 'mn', 'nc', 'nv', 'ny', 'oh', 'pa', 'tx', 'ut-amendment-a', 'ut-amendment-b', 'wa', 'wi'].map(function (x) { return '/ballot/' + x; });
 
@@ -1440,6 +1461,12 @@
     if (path.indexOf('//') !== -1 || path.indexOf('..') !== -1 || /%2f|%5c|%2e/i.test(path)) return '';
     var billFile = canonicalCompassBillFileRoute(path);
     if (billFile) return billFile + query + hash;
+    var committeeRoute = canonicalCompassCommitteeRoute(path);
+    if (committeeRoute) return committeeRoute + query + hash;
+    var voteRoute = canonicalCompassVoteRoute(path);
+    if (voteRoute) return voteRoute + query + hash;
+    var districtRoute = canonicalCompassDistrictRoute(path);
+    if (districtRoute) return districtRoute + query + hash;
     var p = path.toLowerCase();
     if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
     if (/\.html$/.test(p) && p !== '/compass.html' && p !== '/index.html') {
@@ -1469,6 +1496,9 @@
     for (var i = 0; i < COMPASS_SITE_MAP.length; i++) if (COMPASS_SITE_MAP[i].route === r) return COMPASS_SITE_MAP[i].label;
     if (/^\/p\//.test(r)) return 'Politician Profile';
     if (/^\/b\//.test(r)) return 'Bill File';
+    if (/^\/district\//.test(r)) return 'District Board';
+    if (/^\/vote\//.test(r)) return 'Roll Call Vote';
+    if (/^\/committee\//.test(r)) return 'Committee';
     return '';
   }
 
@@ -1635,6 +1665,12 @@
     }
     if (/\b(about politidex|about page)\b/.test(t)) {
       return hit('/about', 'About PolitiDex', 'Opening About PolitiDex.');
+    }
+    if (/\b(terms of service|terms of use|terms page|the terms|tos)\b/.test(t) || /^(take me to|go to|bring me to|open|show me|navigate to|head to|jump to|pull up|view|visit)\s+(the\s+)?terms$/.test(t)) {
+      return hit('/terms', 'Terms of Use', 'Opening PolitiDex Terms of Use.');
+    }
+    if (/\b(privacy policy|privacy page|privacy notice|the privacy)\b/.test(t) || /^(take me to|go to|bring me to|open|show me|navigate to|head to|jump to|pull up|view|visit)\s+(the\s+)?privacy$/.test(t)) {
+      return hit('/privacy', 'Privacy Policy', 'Opening the PolitiDex Privacy Policy.');
     }
     if (/\b(explore the record|all seeing eye|search politicians?|say vs do|find the record|search page)\b/.test(t)) {
       return hit('/#say-vs-do', 'Explore the Record', 'Taking you to Explore the Record.', 'record');

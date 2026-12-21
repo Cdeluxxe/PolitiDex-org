@@ -29,10 +29,12 @@ export const COMPASS_SITE_MAP = Object.freeze([
   { key: "stances", route: "/stances", label: "Browse Issues", page: "stances.html", about: "every documented position grouped by issue" },
   { key: "evidence", route: "/evidence", label: "Evidence Locker", page: "evidence.html", about: "every receipt in one place" },
   { key: "money", route: "/money", label: "Follow the Money", page: "money.html", about: "who funds your representatives" },
-  { key: "mandate", route: "/mandate", label: "The People's Mandate", page: "mandate.html", about: "reforms the people are asking for" },
-  { key: "courts", route: "/courts", label: "Utah Courts", page: "courts.html", about: "judicial retention" },
-  { key: "community", route: "/community", label: "Community", page: "community.html", about: "the Evidence Exchange and the Open board" },
+  { key: "mandate", route: "/mandate", label: "The People's Mandate", page: "mandate.html", about: "what people across the country are asking their representatives to do" },
+  { key: "courts", route: "/courts", label: "Utah Courts", page: "courts.html", about: "Utah judges and court retention records" },
+  { key: "community", route: "/community", label: "Community", page: "community.html", about: "community rooms and local voices" },
   { key: "about", route: "/about", label: "About PolitiDex", page: "about.html", about: "how PolitiDex works, mission and methodology" },
+  { key: "terms", route: "/terms", label: "Terms of Use", page: "terms.html", about: "PolitiDex terms of use and service rules" },
+  { key: "privacy", route: "/privacy", label: "Privacy Policy", page: "privacy.html", about: "how PolitiDex handles your privacy and data" },
   { key: "compass", route: "/compass", label: "Full Compass Session", page: "compass.html", about: "the full Compass stance guide page" },
   { key: "sunlight", route: "/sunlight", label: "Sunlight Governance", page: "sunlight.html", about: "the Sunlight Governance hub, the whole ledger in the open" },
   { key: "sunlight_pharma", route: "/sunlight-pharma", label: "Sunlight Pharma & Drug Pricing", page: "sunlight-pharma.html", about: "the Sunlight pharma and drug pricing ledger" },
@@ -51,6 +53,10 @@ export const COMPASS_ROUTE_ALIASES = Object.freeze({
   "/bills": "/library?mode=legislation",
   "/compare": "/tracker",
   "/sunlight-governance": "/sunlight",
+  "/terms-of-service": "/terms",
+  "/terms-of-use": "/terms",
+  "/tos": "/terms",
+  "/privacy-policy": "/privacy",
   "/index.html": "/",
   "/home": "/",
 });
@@ -89,6 +95,42 @@ export function canonicalCompassBillFileRoute(path) {
   return "/b/" + sitting + "/" + num;
 }
 
+// District boards live at /district/<slug> (rewritten to /district-<slug>.html).
+// Server-side verifyCompassDetailRoute verifies the slug against the live
+// district-*.html registry.
+export const COMPASS_DISTRICT_ROUTE_RE = /^\/district\/([a-z]{2}-[a-z0-9_-]{1,60})(?:\.html)?\/?$/i;
+export function canonicalCompassDistrictRoute(path) {
+  const m = COMPASS_DISTRICT_ROUTE_RE.exec(String(path || ""));
+  if (!m) return null;
+  return "/district/" + m[1].toLowerCase();
+}
+
+// Roll-call vote pages live at /vote/:congress/:chamber/:session/:roll
+// (rewritten to /api/vote-page/:congress/:chamber/:session/:roll).
+export const COMPASS_VOTE_ROUTE_RE = /^\/vote\/(\d{1,3})\/(house|senate)\/(\d{1,2})\/(?!0+$)(\d{1,5})\/?$/i;
+export function canonicalCompassVoteRoute(path) {
+  const m = COMPASS_VOTE_ROUTE_RE.exec(String(path || ""));
+  if (!m) return null;
+  const congress = Number(m[1]);
+  const chamber = m[2].toLowerCase();
+  const session = Number(m[3]);
+  const roll = Number(m[4]);
+  if (congress < 1 || congress > 125) return null;
+  if (session !== 1 && session !== 2) return null;
+  if (roll < 1 || roll > 2000) return null;
+  return "/vote/" + congress + "/" + chamber + "/" + session + "/" + roll;
+}
+
+// Committee pages live at /committee/:code (rewritten to /api/committee-page/:code).
+// Codes are upper-case (e.g. SSJU00, WM00). Server-side verifyCompassDetailRoute
+// verifies the code against db/person-committees.json.
+export const COMPASS_COMMITTEE_ROUTE_RE = /^\/committee\/([A-Za-z]{2,6}[0-9]{2})\/?$/;
+export function canonicalCompassCommitteeRoute(path) {
+  const m = COMPASS_COMMITTEE_ROUTE_RE.exec(String(path || ""));
+  if (!m) return null;
+  return "/committee/" + m[1].toUpperCase();
+}
+
 const SAFE_QUERY_RE = /^\?[a-z0-9_=&%.,+-]*$/i;
 const SAFE_HASH_RE = /^#[a-z0-9_-]{1,80}$/i;
 
@@ -120,6 +162,12 @@ export function resolveCompassSiteRoute(route) {
   if (path.includes("//") || path.includes("..") || /%2f|%5c|%2e/i.test(path)) return null;
   const billFile = canonicalCompassBillFileRoute(path);
   if (billFile) return billFile + query + hash;
+  const committeeRoute = canonicalCompassCommitteeRoute(path);
+  if (committeeRoute) return committeeRoute + query + hash;
+  const voteRoute = canonicalCompassVoteRoute(path);
+  if (voteRoute) return voteRoute + query + hash;
+  const districtRoute = canonicalCompassDistrictRoute(path);
+  if (districtRoute) return districtRoute + query + hash;
   let p = path.toLowerCase();
   if (p.length > 1) p = p.replace(/\/+$/, "") || "/";
   if (p.endsWith(".html") && p !== "/compass.html" && p !== "/index.html") {
@@ -151,6 +199,9 @@ export function compassSiteMapLabel(route) {
   if (hit) return hit.label;
   if (/^\/p\//.test(r)) return "Politician Profile";
   if (/^\/b\//.test(r)) return "Bill File";
+  if (/^\/district\//.test(r)) return "District Board";
+  if (/^\/vote\//.test(r)) return "Roll Call Vote";
+  if (/^\/committee\//.test(r)) return "Committee";
   return "";
 }
 
@@ -159,11 +210,14 @@ export function compassSiteMapPromptLines() {
     "POLITIDEX SITE MAP (verified live pages; use ONLY these routes for navigation):",
   ];
   for (const e of COMPASS_SITE_MAP) lines.push("- " + e.route + " — " + e.label + ": " + e.about);
-  lines.push("- /p/<slug> — a politician's profile (for example /p/bmoore); /b/<sitting>/<number> — a bill file (for example /b/118/H.R.%208035). Only use a profile or bill route that appears in PolitiDex data or on the page; never guess a slug.");
+  lines.push(
+    "- /p/<slug> — a politician's profile (for example /p/bmoore); /b/<sitting>/<number> — a bill file (for example /b/118/H.R.%208035). Only use a profile or bill route that appears in PolitiDex data or on the page; never guess a slug.",
+    "- /district/<slug> — a district board (for example /district/ut-cd-1, /district/tx-cd-21, /district/ut-hd-16, /district/ut-sd-3); /vote/<congress>/<chamber>/<session>/<roll> — a published congressional roll-call vote (for example /vote/119/senate/1/42 or /vote/119/house/1/150); /committee/<code> — a congressional committee page (for example /committee/SSJU00 or /committee/WM00). Never invent a district slug, roll call number, or committee code."
+  );
   lines.push(
     "NAVIGATION REQUESTS:",
-    '- When the visitor asks to go somewhere on PolitiDex ("take me to where I can set my stances", "open District Voice", "show me the bills page", "take me to Sunlight pharma", "let me compare two reps", "open my ballot", "open the education hub"), add "stage_directions": { "navigate": { "route": "<exact route from the site map>", "label": "<its label>" } } and make "reply" a brief, friendly spoken confirmation (for example "Taking you to District Voice now.").',
-    "- Setting stances: /me (Join the People) or /my-stances. Bills: /library?mode=legislation. Compare reps: /tracker. Education hub: /academy. Ballot workshop: /ballot. Search / Say vs Do: /#say-vs-do.",
+    '- When the visitor asks to go somewhere on PolitiDex ("take me to where I can set my stances", "open District Voice", "show me the bills page", "take me to Sunlight pharma", "let me compare two reps", "open my ballot", "open the education hub", "open terms of service", "show me the privacy policy"), add "stage_directions": { "navigate": { "route": "<exact route from the site map>", "label": "<its label>" } } and make "reply" a brief, friendly spoken confirmation (for example "Taking you to District Voice now.").',
+    "- Setting stances: /me (Join the People) or /my-stances. Bills: /library?mode=legislation. Compare reps: /tracker. Education hub: /academy. Ballot workshop: /ballot. Search / Say vs Do: /#say-vs-do. Legal: /terms and /privacy.",
     "- Never invent a route and never use an outside URL. If you are not sure which page they mean, ask one short question instead of navigating.",
     "- Do not navigate for ordinary questions about an issue or a politician; only when the visitor asks to go, open, or be taken somewhere.",
     '- Navigation never saves anything: user stances are still only saved by the visitor\'s own "Confirm & Save" click.'

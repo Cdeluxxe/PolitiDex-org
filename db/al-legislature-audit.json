@@ -1,0 +1,1860 @@
+{
+  "state": "AL",
+  "stateName": "Alabama",
+  "legislature": "Alabama Legislature",
+  "session": "2025-2026 Regular Sessions and 2026 First Special Session",
+  "allTalliesVerified": true,
+  "unrecognizedNames": [],
+  "ambiguousNames": [],
+  "counts": {
+    "curatedBills": 20,
+    "selectedRolls": 40,
+    "countingRolls": 33,
+    "senateRolls": 20,
+    "houseRolls": 13,
+    "lopsidedRollsSkipped": 7,
+    "totalChamberVoteRows": 2046,
+    "matchedActiveVoteRows": 60,
+    "activeSenateRoster": 3,
+    "matchedActiveSenators": 3,
+    "activeHouseRoster": 0,
+    "matchedActiveHouse": 0,
+    "activeProfiledLegislators": 3,
+    "matchedActiveProfiledLegislators": 3,
+    "nonRosterSenateVoters": 32,
+    "nonRosterHouseVoters": 110
+  },
+  "unmatchedActiveRoster": {
+    "senate": [],
+    "house": []
+  },
+  "profiledLegislators": {
+    "garlan_gudger": {
+      "name": "Garlan Gudger",
+      "district": "SD 4",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "steve_livingston": {
+      "name": "Steve Livingston",
+      "district": "SD 8",
+      "rollCalls": 20,
+      "yes": 19,
+      "no": 0,
+      "notVoting": 1
+    },
+    "bobby_singleton": {
+      "name": "Bobby Singleton",
+      "district": "SD 24",
+      "rollCalls": 20,
+      "yes": 5,
+      "no": 13,
+      "notVoting": 2
+    }
+  },
+  "actVerification": {
+    "note": "Each curated bill's Act number and bill number were checked against the Alabama Secretary of State Legislative Acts database (arc-sos.state.al.us); signed bills also match the SOS approved date.",
+    "acts": [
+      {
+        "bill": "HB 202",
+        "session": "2025RS",
+        "act": "Act 2025-423",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-15-2025"
+      },
+      {
+        "bill": "HB 445",
+        "session": "2025RS",
+        "act": "Act 2025-385",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-14-2025"
+      },
+      {
+        "bill": "HB 8",
+        "session": "2025RS",
+        "act": "Act 2025-403",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-14-2025"
+      },
+      {
+        "bill": "SB 158",
+        "session": "2025RS",
+        "act": "Act 2025-307",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-12-2025"
+      },
+      {
+        "bill": "SB 67",
+        "session": "2025RS",
+        "act": "Act 2025-37",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "3-18-2025"
+      },
+      {
+        "bill": "SB 79",
+        "session": "2025RS",
+        "act": "Act 2025-3",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "2-13-2025"
+      },
+      {
+        "bill": "HB 2",
+        "session": "2026RS",
+        "act": "Act 2026-364",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-7-2026"
+      },
+      {
+        "bill": "SB 107",
+        "session": "2026RS",
+        "act": "Act 2026-590",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-16-2026"
+      },
+      {
+        "bill": "SB 209",
+        "session": "2026RS",
+        "act": "Act 2026-577",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-16-2026"
+      },
+      {
+        "bill": "SB 5",
+        "session": "2026RS",
+        "act": "Act 2026-424",
+        "sosSignedByGovernor": "No",
+        "sosApproved": "4-9-2026"
+      },
+      {
+        "bill": "SB 99",
+        "session": "2026RS",
+        "act": "Act 2026-428",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-10-2026"
+      },
+      {
+        "bill": "HB 1",
+        "session": "2026SS1",
+        "act": "Act 2026-612",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-8-2026"
+      },
+      {
+        "bill": "SB 1",
+        "session": "2026SS1",
+        "act": "Act 2026-613",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-8-2026"
+      },
+      {
+        "bill": "SB 63",
+        "session": "2025RS",
+        "act": "Act 2025-306",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-12-2025"
+      },
+      {
+        "bill": "HB 580",
+        "session": "2026RS",
+        "act": "Act 2026-432",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-10-2026"
+      },
+      {
+        "bill": "HB 250",
+        "session": "2026RS",
+        "act": "Act 2026-551",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-16-2026"
+      },
+      {
+        "bill": "SB 199",
+        "session": "2026RS",
+        "act": "Act 2026-544",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-15-2026"
+      },
+      {
+        "bill": "HB 357",
+        "session": "2025RS",
+        "act": "Act 2025-448",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-21-2025"
+      },
+      {
+        "bill": "HB 165",
+        "session": "2025RS",
+        "act": "Act 2025-303",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "5-8-2025"
+      },
+      {
+        "bill": "HB 141",
+        "session": "2025RS",
+        "act": "Act 2025-69",
+        "sosSignedByGovernor": "Yes",
+        "sosApproved": "4-1-2025"
+      }
+    ]
+  },
+  "nonRosterVoters": {
+    "note": "Voters on the selected counting floor roll calls who are not active profiled Alabama legislators in cmp-data.js. Only three Alabama state senators are profiled; no Alabama House member is profiled, so every House voter is logged here.",
+    "senate": [
+      {
+        "name": "Andrew Jones (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "April Weaver (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Arthur Orr (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Chris Elliott (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Clyde Chambliss (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Dan Roberts (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "David Sessions (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Donnie Chesteen (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Gerald H. Allen (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Greg Albritton (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "J.T. 'Jabo' Waggoner (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Jack W. Williams (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Jay Hovey (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Josh Carnley (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Keith Kelley (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Kirk Hatcher (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Lance Bell (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Larry Stutts (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Linda Coleman-Madison (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Matt Woods (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 10
+      },
+      {
+        "name": "Merika Coleman (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Randy Price (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Robert Stewart (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Rodger M. Smitherman (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Sam Givhan (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Shay Shelnutt (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Tim Melson (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Tom Butler (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Vivian Davis Figures (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Wes Kitchens (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "Will Barfoot (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      },
+      {
+        "name": "William M. Beasley (Senate)",
+        "kind": "unprofiled sitting senator (not in cmp-data.js)",
+        "votes": 20
+      }
+    ],
+    "house": [
+      {
+        "name": "Adline Clarke (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Alan Baker (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Allen Treadaway (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Andy Whitt (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Anthony Daniels (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Arnold Mooney (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Artis 'A.J.' McCampbell (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Barbara Boyd (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Barbara Drummond (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Ben Harrison (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Ben Robbins (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Berry Forte (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Bill Lamb (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Bob Fincher (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Brett Easterbrook (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Brock Colvin (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Bryan Brinyark (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Chad Robertson (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Chip Brown (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Chris Blackshear (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Chris England (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Chris Pringle (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Chris Sells (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Cindy Myrex (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 7
+      },
+      {
+        "name": "Corey Harbison (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 2
+      },
+      {
+        "name": "Corley Ellis (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Craig Lipscomb (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Curtis Travis (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Cynthia Almond (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 6
+      },
+      {
+        "name": "Danny Crawford (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Danny Garrett (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "David Faulkner (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "David Standridge (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Debbie Wood (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 6
+      },
+      {
+        "name": "Donna Givens (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Ed Oliver (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Ernie Yarbrough (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Frances Holk-Jones (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Ginny Shaver (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Gregory Barnes (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 7
+      },
+      {
+        "name": "Heath Allbright (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 7
+      },
+      {
+        "name": "Ivan Smith (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "James Lomax (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jamie Kiel (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jeana Ross (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jeff Sorrells (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jennifer Fidler (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jeremy Gray (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jerry Starnes (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jim Carns (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Jim Hill (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Joe Lovvorn (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Juandalynn Givan (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Kelvin Datcher (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Kelvin Lawrence (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Kenneth Paschal (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Kenyatté Hassell (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Kerry (Bubba) Underwood (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Kristin Nelson (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 7
+      },
+      {
+        "name": "Laura Hall (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Leigh Hulsey (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Mack Butler (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Marcus Paramore (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Margie Wilcox (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Marilyn Lands (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Mark Gidley (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Mark Shirey (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Mary Moore (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Matt Simpson (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Matt Woods (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 6
+      },
+      {
+        "name": "Matthew Hammett (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Mike Kirkland (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Mike Shaw (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Napoleon Bracy (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Nathaniel Ledbetter (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Neil Rafferty (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Norman Crow (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 7
+      },
+      {
+        "name": "Ontario Tillman (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Parker Moore (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Patrice McClammy (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Patrick Sellers (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Paul W. Lee (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Pebblin W. Warren (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Phillip Ensler (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Phillip Pettus (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Phillip Rigsby (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Prince Chestnut (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Randall Shedd (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 1
+      },
+      {
+        "name": "Randy Wood (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Reed Ingram (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Rex Reynolds (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Rhett Marques (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Rick Rehm (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Ritchie Whorton (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Rolanda Hollis (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Ron Bolton (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Russell Bedsole (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Sam Jones (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Scott Stadthagen (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Shane Stringer (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Steve Clouse (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Steve Hurst (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Susan DuBose (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "TaShina Morris (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Terri Collins (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Thomas Jackson (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Tim Wadsworth (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Tracy Estes (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Travis Hendrix (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      },
+      {
+        "name": "Troy Stubbs (House)",
+        "kind": "unprofiled sitting representative (no Alabama House member is profiled in cmp-data.js)",
+        "votes": 13
+      }
+    ]
+  },
+  "rollSelectionNotes": [
+    "HB 445 House (May 6, 2025 concurrence, 60-27), HB 8 House (May 6, 2025 concurrence, 52-43) and HB 357 House (May 7, 2025 concurrence, 89-8) use the later concurrence rather than the earlier third reading passage.",
+    "SB 199 House (April 9, 2026 adoption of the conference committee report, 99-0) and HB 141 House (March 19, 2025 concurrence, 101-0) use the chamber's final passing floor vote.",
+    "Seven curated bills are contested in the Senate but lopsided in the House on the selected roll call (SB 63, HB 580, HB 250, SB 199, HB 357, HB 165, HB 141); those lopsided House roll calls are verified but not written as counting rolls.",
+    "SB 5 is a proposed constitutional amendment (Act 2026-424); the Secretary of State records it as not signed by the Governor.",
+    "Budget isolation resolutions, amendment adoption, tabling, cosponsor, and debate motions are never selected."
+  ],
+  "rollVerification": [
+    {
+      "bill": "HB 202",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-05-14",
+      "motion": "Reynolds Concur In and Adopt",
+      "voteId": "vote-hb202-h1246",
+      "act": "Act 2025-423",
+      "votesUrl": "https://alaleg.gov/legislation/HB202-2025RS",
+      "officialTally": [
+        73,
+        28,
+        2
+      ],
+      "recomputedTally": [
+        73,
+        28,
+        2
+      ],
+      "memberRows": 103,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 202",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-05-14",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb202-s1085",
+      "act": "Act 2025-423",
+      "votesUrl": "https://alaleg.gov/legislation/HB202-2025RS",
+      "officialTally": [
+        25,
+        6,
+        3
+      ],
+      "recomputedTally": [
+        25,
+        6,
+        3
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 445",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-05-06",
+      "motion": "Whitt Concur In and Adopt",
+      "voteId": "vote-hb445-h1198",
+      "act": "Act 2025-385",
+      "votesUrl": "https://alaleg.gov/legislation/HB445-2025RS",
+      "officialTally": [
+        60,
+        27,
+        16
+      ],
+      "recomputedTally": [
+        60,
+        27,
+        16
+      ],
+      "memberRows": 103,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 445",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-05-06",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb445-s997",
+      "act": "Act 2025-385",
+      "votesUrl": "https://alaleg.gov/legislation/HB445-2025RS",
+      "officialTally": [
+        19,
+        13,
+        2
+      ],
+      "recomputedTally": [
+        19,
+        13,
+        2
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 8",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-05-06",
+      "motion": "Drummond Concur In and Adopt",
+      "voteId": "vote-hb8-h1197",
+      "act": "Act 2025-403",
+      "votesUrl": "https://alaleg.gov/legislation/HB8-2025RS",
+      "officialTally": [
+        52,
+        43,
+        8
+      ],
+      "recomputedTally": [
+        52,
+        43,
+        8
+      ],
+      "memberRows": 103,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 8",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-05-06",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb8-s992",
+      "act": "Act 2025-403",
+      "votesUrl": "https://alaleg.gov/legislation/HB8-2025RS",
+      "officialTally": [
+        28,
+        5,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        5,
+        1
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 158",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-04-17",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb158-s760",
+      "act": "Act 2025-307",
+      "votesUrl": "https://alaleg.gov/legislation/SB158-2025RS",
+      "officialTally": [
+        25,
+        6,
+        3
+      ],
+      "recomputedTally": [
+        25,
+        6,
+        3
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 158",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-05-07",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb158-h1225",
+      "act": "Act 2025-307",
+      "votesUrl": "https://alaleg.gov/legislation/SB158-2025RS",
+      "officialTally": [
+        82,
+        13,
+        8
+      ],
+      "recomputedTally": [
+        82,
+        13,
+        8
+      ],
+      "memberRows": 103,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 67",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-02-18",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-sb67-s130",
+      "act": "Act 2025-37",
+      "votesUrl": "https://alaleg.gov/legislation/SB67-2025RS",
+      "officialTally": [
+        21,
+        9,
+        4
+      ],
+      "recomputedTally": [
+        21,
+        9,
+        4
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 67",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-03-06",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb67-h376",
+      "act": "Act 2025-37",
+      "votesUrl": "https://alaleg.gov/legislation/SB67-2025RS",
+      "officialTally": [
+        56,
+        39,
+        9
+      ],
+      "recomputedTally": [
+        56,
+        39,
+        9
+      ],
+      "memberRows": 104,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 79",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-02-06",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-sb79-s13",
+      "act": "Act 2025-3",
+      "votesUrl": "https://alaleg.gov/legislation/SB79-2025RS",
+      "officialTally": [
+        26,
+        5,
+        3
+      ],
+      "recomputedTally": [
+        26,
+        5,
+        3
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 79",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-02-12",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb79-h72",
+      "act": "Act 2025-3",
+      "votesUrl": "https://alaleg.gov/legislation/SB79-2025RS",
+      "officialTally": [
+        77,
+        12,
+        16
+      ],
+      "recomputedTally": [
+        77,
+        12,
+        16
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 2",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-02-24",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb2-h536",
+      "act": "Act 2026-364",
+      "votesUrl": "https://alaleg.gov/legislation/HB2-2026RS",
+      "officialTally": [
+        74,
+        30,
+        1
+      ],
+      "recomputedTally": [
+        74,
+        30,
+        1
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true,
+      "restoredUnlistedVotes": [
+        {
+          "name": "Kristin Nelson",
+          "vote": "Y"
+        }
+      ]
+    },
+    {
+      "bill": "HB 2",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-03-31",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-hb2-s1009",
+      "act": "Act 2026-364",
+      "votesUrl": "https://alaleg.gov/legislation/HB2-2026RS",
+      "officialTally": [
+        26,
+        5,
+        4
+      ],
+      "recomputedTally": [
+        26,
+        5,
+        4
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 107",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-03-12",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-sb107-s843",
+      "act": "Act 2026-590",
+      "votesUrl": "https://alaleg.gov/legislation/SB107-2026RS",
+      "officialTally": [
+        22,
+        5,
+        8
+      ],
+      "recomputedTally": [
+        22,
+        5,
+        8
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 107",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-04-08",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb107-h1321",
+      "act": "Act 2026-590",
+      "votesUrl": "https://alaleg.gov/legislation/SB107-2026RS",
+      "officialTally": [
+        80,
+        13,
+        12
+      ],
+      "recomputedTally": [
+        80,
+        13,
+        12
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 209",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-02-19",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb209-s497",
+      "act": "Act 2026-577",
+      "votesUrl": "https://alaleg.gov/legislation/SB209-2026RS",
+      "officialTally": [
+        26,
+        3,
+        6
+      ],
+      "recomputedTally": [
+        26,
+        3,
+        6
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 209",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-04-07",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb209-h1213",
+      "act": "Act 2026-577",
+      "votesUrl": "https://alaleg.gov/legislation/SB209-2026RS",
+      "officialTally": [
+        82,
+        16,
+        7
+      ],
+      "recomputedTally": [
+        82,
+        16,
+        7
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-03-03",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb5-s692",
+      "act": "Act 2026-424",
+      "votesUrl": "https://alaleg.gov/legislation/SB5-2026RS",
+      "officialTally": [
+        23,
+        5,
+        7
+      ],
+      "recomputedTally": [
+        23,
+        5,
+        7
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 5",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-04-09",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb5-h1353",
+      "act": "Act 2026-424",
+      "votesUrl": "https://alaleg.gov/legislation/SB5-2026RS",
+      "officialTally": [
+        75,
+        27,
+        3
+      ],
+      "recomputedTally": [
+        75,
+        27,
+        3
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 99",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-03-31",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb99-s979",
+      "act": "Act 2026-428",
+      "votesUrl": "https://alaleg.gov/legislation/SB99-2026RS",
+      "officialTally": [
+        28,
+        6,
+        1
+      ],
+      "recomputedTally": [
+        28,
+        6,
+        1
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 99",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-04-09",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb99-h1347",
+      "act": "Act 2026-428",
+      "votesUrl": "https://alaleg.gov/legislation/SB99-2026RS",
+      "officialTally": [
+        81,
+        10,
+        14
+      ],
+      "recomputedTally": [
+        81,
+        10,
+        14
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1",
+      "session": "2026SS1",
+      "chamber": "H",
+      "date": "2026-05-06",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-hb1-h2",
+      "act": "Act 2026-612",
+      "votesUrl": "https://alaleg.gov/legislation/HB1-2026SS1",
+      "officialTally": [
+        75,
+        29,
+        1
+      ],
+      "recomputedTally": [
+        75,
+        29,
+        1
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 1",
+      "session": "2026SS1",
+      "chamber": "S",
+      "date": "2026-05-08",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-hb1-s10",
+      "act": "Act 2026-612",
+      "votesUrl": "https://alaleg.gov/legislation/HB1-2026SS1",
+      "officialTally": [
+        27,
+        8,
+        0
+      ],
+      "recomputedTally": [
+        27,
+        8,
+        0
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1",
+      "session": "2026SS1",
+      "chamber": "S",
+      "date": "2026-05-06",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb1-s7",
+      "act": "Act 2026-613",
+      "votesUrl": "https://alaleg.gov/legislation/SB1-2026SS1",
+      "officialTally": [
+        26,
+        7,
+        2
+      ],
+      "recomputedTally": [
+        26,
+        7,
+        2
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 1",
+      "session": "2026SS1",
+      "chamber": "H",
+      "date": "2026-05-08",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb1-h4",
+      "act": "Act 2026-613",
+      "votesUrl": "https://alaleg.gov/legislation/SB1-2026SS1",
+      "officialTally": [
+        75,
+        29,
+        1
+      ],
+      "recomputedTally": [
+        75,
+        29,
+        1
+      ],
+      "memberRows": 105,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 63",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-02-13",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb63-s86",
+      "act": "Act 2025-306",
+      "votesUrl": "https://alaleg.gov/legislation/SB63-2025RS",
+      "officialTally": [
+        24,
+        7,
+        3
+      ],
+      "recomputedTally": [
+        24,
+        7,
+        3
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 63",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-05-06",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-sb63-h1182",
+      "act": "Act 2025-306",
+      "votesUrl": "https://alaleg.gov/legislation/SB63-2025RS",
+      "officialTally": [
+        76,
+        7,
+        20
+      ],
+      "recomputedTally": [
+        76,
+        7,
+        20
+      ],
+      "memberRows": 103,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 580",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-03-31",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb580-h1058",
+      "act": "Act 2026-432",
+      "votesUrl": "https://alaleg.gov/legislation/HB580-2026RS",
+      "officialTally": [
+        101,
+        0,
+        4
+      ],
+      "recomputedTally": [
+        101,
+        0,
+        4
+      ],
+      "memberRows": 105,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 580",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-04-09",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-hb580-s1312",
+      "act": "Act 2026-432",
+      "votesUrl": "https://alaleg.gov/legislation/HB580-2026RS",
+      "officialTally": [
+        27,
+        7,
+        1
+      ],
+      "recomputedTally": [
+        27,
+        7,
+        1
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 250",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-02-12",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-hb250-h395",
+      "act": "Act 2026-551",
+      "votesUrl": "https://alaleg.gov/legislation/HB250-2026RS",
+      "officialTally": [
+        85,
+        0,
+        20
+      ],
+      "recomputedTally": [
+        85,
+        0,
+        20
+      ],
+      "memberRows": 105,
+      "lopsided": true,
+      "verified": true,
+      "restoredUnlistedVotes": [
+        {
+          "name": "Kristin Nelson",
+          "vote": "Y"
+        }
+      ]
+    },
+    {
+      "bill": "HB 250",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-04-07",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-hb250-s1219",
+      "act": "Act 2026-551",
+      "votesUrl": "https://alaleg.gov/legislation/HB250-2026RS",
+      "officialTally": [
+        26,
+        6,
+        3
+      ],
+      "recomputedTally": [
+        26,
+        6,
+        3
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "SB 199",
+      "session": "2026RS",
+      "chamber": "H",
+      "date": "2026-04-09",
+      "motion": "Butler motion to Concur In and Adopt Conference Committee Report",
+      "voteId": "vote-sb199-h1356",
+      "act": "Act 2026-544",
+      "votesUrl": "https://alaleg.gov/legislation/SB199-2026RS",
+      "officialTally": [
+        99,
+        0,
+        6
+      ],
+      "recomputedTally": [
+        99,
+        0,
+        6
+      ],
+      "memberRows": 105,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "SB 199",
+      "session": "2026RS",
+      "chamber": "S",
+      "date": "2026-04-09",
+      "motion": "Gudger motion to Concur In and Adopt Conference Committee Report",
+      "voteId": "vote-sb199-s1306",
+      "act": "Act 2026-544",
+      "votesUrl": "https://alaleg.gov/legislation/SB199-2026RS",
+      "officialTally": [
+        26,
+        6,
+        3
+      ],
+      "recomputedTally": [
+        26,
+        6,
+        3
+      ],
+      "memberRows": 35,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 357",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-05-07",
+      "motion": "Hollis Concur In and Adopt",
+      "voteId": "vote-hb357-h1233",
+      "act": "Act 2025-448",
+      "votesUrl": "https://alaleg.gov/legislation/HB357-2025RS",
+      "officialTally": [
+        89,
+        8,
+        6
+      ],
+      "recomputedTally": [
+        89,
+        8,
+        6
+      ],
+      "memberRows": 103,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 357",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-05-07",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb357-s1006",
+      "act": "Act 2025-448",
+      "votesUrl": "https://alaleg.gov/legislation/HB357-2025RS",
+      "officialTally": [
+        24,
+        6,
+        4
+      ],
+      "recomputedTally": [
+        24,
+        6,
+        4
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 165",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-04-17",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb165-h897",
+      "act": "Act 2025-303",
+      "votesUrl": "https://alaleg.gov/legislation/HB165-2025RS",
+      "officialTally": [
+        85,
+        4,
+        14
+      ],
+      "recomputedTally": [
+        85,
+        4,
+        14
+      ],
+      "memberRows": 103,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 165",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-05-07",
+      "motion": "Motion to Read a Third Time and Pass",
+      "voteId": "vote-hb165-s1011",
+      "act": "Act 2025-303",
+      "votesUrl": "https://alaleg.gov/legislation/HB165-2025RS",
+      "officialTally": [
+        13,
+        5,
+        16
+      ],
+      "recomputedTally": [
+        13,
+        5,
+        16
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    },
+    {
+      "bill": "HB 141",
+      "session": "2025RS",
+      "chamber": "H",
+      "date": "2025-03-19",
+      "motion": "Hassell Motion to Concur In and Adopt",
+      "voteId": "vote-hb141-h492",
+      "act": "Act 2025-69",
+      "votesUrl": "https://alaleg.gov/legislation/HB141-2025RS",
+      "officialTally": [
+        101,
+        0,
+        3
+      ],
+      "recomputedTally": [
+        101,
+        0,
+        3
+      ],
+      "memberRows": 104,
+      "lopsided": true,
+      "verified": true
+    },
+    {
+      "bill": "HB 141",
+      "session": "2025RS",
+      "chamber": "S",
+      "date": "2025-03-18",
+      "motion": "Motion to Read a Third Time and Pass as Amended",
+      "voteId": "vote-hb141-s333",
+      "act": "Act 2025-69",
+      "votesUrl": "https://alaleg.gov/legislation/HB141-2025RS",
+      "officialTally": [
+        26,
+        4,
+        4
+      ],
+      "recomputedTally": [
+        26,
+        4,
+        4
+      ],
+      "memberRows": 34,
+      "lopsided": false,
+      "verified": true
+    }
+  ]
+}
