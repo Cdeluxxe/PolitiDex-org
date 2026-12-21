@@ -64925,6 +64925,18 @@
      "s": "passed",
      "c": "senate",
      "x": "Passed Senate with an amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-16",
+     "s": "resolved",
+     "c": "house",
+     "x": "House agreed to Senate amendment with amendments pursuant to H. Res. 1704"
+    },
+    {
+     "d": "2026-12-17",
+     "s": "resolved",
+     "c": "senate",
+     "x": "Senate agreed to the House amendments to Senate amendment to H.R. 6703 by Unanimous Consent."
     }
    ]
   },
@@ -80897,6 +80909,18 @@
      "s": "passed",
      "c": "house",
      "x": "On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."
+    },
+    {
+     "d": "2026-12-18",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317."
+    },
+    {
+     "d": "2026-12-18",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
     }
    ]
   },
@@ -94894,6 +94918,12 @@
      "s": "passed",
      "c": "house",
      "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 423 - 0 (Roll no. 375)."
+    },
+    {
+     "d": "2026-12-18",
+     "s": "presented",
+     "c": "",
+     "x": "Presented to President."
     }
    ]
   },
