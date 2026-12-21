@@ -26,10 +26,13 @@
 //   member-by-member from the named voter lists and asserted to match
 //   identically, and to match the floor-vote listing tally (allTalliesVerified).
 // - Every voter is matched deterministically by chamber + official roll-call
-//   name. The only active profiled Iowa state legislator in cmp-data.js is
-//   House Speaker Pat Grassley (pat_grassley, office "State House Speaker").
-//   Every other voter is logged as an unprofiled sitting member; every named
-//   member row is also stored in each roll's "members" map.
+//   name. Since the Dec 2026 full roster import, cmp-data.js profiles every
+//   sitting member of the 91st General Assembly (49 senators + 99 representatives;
+//   SD 11 and HD 38 vacant), including House Speaker Pat Grassley (pat_grassley,
+//   office "State House Speaker") and three sitting legislators profiled as
+//   federal candidates and linked by heldOffice / heldDistrict. Voters who left
+//   during the session are logged as departed members; every named member row
+//   is also stored in each roll's "members" map.
 // - Lopsided roll calls (losing side under 10% of yes + no) would be verified
 //   and logged but not written as counting rolls.
 //
@@ -96,8 +99,11 @@ const SELECTED = [
 ];
 
 // Profiled Iowa state legislators: official roll-call name -> profile id.
-const HOUSE_NAMES = { Grassley: "pat_grassley" };
-const SENATE_NAMES = {};
+// Sitting Iowa General Assembly (91st) legislators on the official legis.iowa.gov roster, Dec 2026:
+// official roll-call name -> profile id. The three sitting legislators profiled as federal candidates
+// (sarah_trone_garriott, josh_turek, lindsay_james) are matched through heldOffice / heldDistrict.
+const HOUSE_NAMES = { "Amos Jr.": "jerome_amos_jr_ia", "Andrews": "eddie_andrews_ia", "Baeth": "austin_baeth_ia", "Bagniewski": "sean_bagniewski_ia", "Barker": "brett_barker_ia", "Behn": "chad_behn_ia", "Bergan": "michael_r_bergan_ia", "Blom": "david_l_blom_ia", "Bloomingdale": "jane_bloomingdale_ia", "Boden": "brooke_boden_ia", "Bossman": "jacob_bossman_ia", "Bradley": "steven_p_bradley_ia", "Brown-Powers": "timi_m_brown_powers_ia", "Cisneros": "mark_cisneros_ia", "Collins": "taylor_r_collins_ia", "Cooling": "jeff_cooling_ia", "Croken": "ken_croken_ia", "Determann": "tom_determann_ia", "Dieken": "zach_dieken_ia", "Ehlert": "tracy_a_ehlert_ia", "Fett": "samantha_fett_ia", "Fisher": "dean_fisher_ia", "Gaines": "ruth_ann_gaines_ia", "Gearhart": "jason_gearhart_ia", "Gehlbach": "dan_gehlbach_ia", "Gerhold": "thomas_gerhold_ia", "Gjerde": "eric_j_gjerde_ia", "Golding": "cindy_golding_ia", "Gosa": "daniel_gosa_ia", "Grassley": "pat_grassley", "Gustoff": "bill_gustoff_ia", "Harris": "austin_harris_ia", "Hayes": "helena_hayes_ia", "Henderson": "bob_henderson_ia", "Hermanson": "christian_a_hermanson_ia", "Holt": "steven_c_holt_ia", "Hora": "heather_hora_ia", "Ingels": "chad_ingels_ia", "Jacoby": "david_jacoby_ia", "James": "lindsay_james", "Jeneary": "thomas_m_jeneary_ia", "Johnson, C.": "craig_p_johnson_ia", "Johnson, R.": "rob_johnson_ia", "Jones": "megan_jones_ia", "Judge": "kenan_judge_ia", "Kaufmann": "bobby_kaufmann_ia", "Kniff McCulla": "barb_kniff_mcculla_ia", "Konfrst": "jennifer_konfrst_ia", "Kressig": "bob_kressig_ia", "Kurth": "monica_kurth_ia", "Larson": "wendy_larson_ia", "Latham": "shannon_latham_ia", "Lawler": "judd_lawler_ia", "Levin": "elinor_a_levin_ia", "Lohse": "brian_k_lohse_ia", "Lundgren": "shannon_lundgren_ia", "Madison": "mary_lee_madison_ia", "Matson": "heather_matson_ia", "McBurney": "larry_mcburney_ia", "Meggers": "joshua_meggers_ia", "Meyer, A.": "ann_meyer_ia", "Meyer, B.": "brian_meyer_ia", "Mohr, G.": "gary_m_mohr_ia", "Mommsen": "norlin_g_mommsen_ia", "Moore, T.": "thomas_jay_moore_ia", "Nielsen": "amy_nielsen_ia", "Nordman": "carter_f_nordman_ia", "Olson": "rick_l_olson_ia", "Ramirez": "angel_ramirez_ia", "Rinker": "matthew_rinker_ia", "Scholten": "j_d_scholten_ia", "Shipley": "jeff_shipley_ia", "Sieck": "david_sieck_ia", "Siegrist": "brent_siegrist_ia", "Sitzmann": "travis_m_sitzmann_ia", "Smith": "jennifer_j_smith_ia", "Sorensen": "ray_sorensen_ia", "Srinivas": "megan_l_srinivas_ia", "Stone": "henry_stone_ia", "Thompson, M.": "mark_i_thompson_ia", "Thomson, C.": "charley_thomson_ia", "Turek": "josh_turek", "Vondran": "mike_vondran_ia", "Watkins": "blaine_c_watkins_ia", "Weldon": "ryan_weldon_ia", "Wengryn": "sam_wengryn_ia", "Wessel-Kroeschell": "beth_wessel_kroeschell_ia", "Wheeler": "skyler_wheeler_ia", "Wichtendahl": "aime_wichtendahl_ia", "Wilburn": "ross_wilburn_ia", "Williams": "craig_steven_williams_ia", "Wills, J.": "john_h_wills_ia", "Wilson": "elizabeth_wilson_ia", "Wilz, H.": "hans_c_wilz_ia", "Windschitl": "matt_w_windschitl_ia", "Wood": "devon_wood_ia", "Wulf": "derek_wulf_ia", "Young": "david_e_young_ia", "Zabner": "adam_zabner_ia" };
+const SENATE_NAMES = { "Alons": "kevin_alons_ia", "Bennett": "liz_bennett_ia", "Bisignano": "tony_bisignano_ia", "Blake": "matt_blake_ia", "Bousselot": "mike_bousselot_ia", "Campbell": "doug_campbell_ia", "Costello": "mark_costello_ia", "Dawson": "dan_dawson_ia", "Dickey": "adrian_dickey_ia", "Donahue": "molly_donahue_ia", "Dotzler": "william_a_dotzler_jr_ia", "Drey": "catelin_drey_ia", "Driscoll": "dawn_driscoll_ia", "Evans": "lynn_evans_ia", "Green": "jesse_green_ia", "Gruenhagen": "kerry_gruenhagen_ia", "Guth": "dennis_guth_ia", "Hardman": "renee_hardman_ia", "Klimesh": "mike_klimesh_ia", "Knox": "izaah_knox_ia", "Koelker": "carrie_koelker_ia", "Kraayenbrink": "tim_kraayenbrink_ia", "Lofgren": "mark_s_lofgren_ia", "McClintock": "charlie_mcclintock_ia", "Petersen": "janet_petersen_ia", "Pike": "mike_pike_ia", "Quirmbach": "herman_c_quirmbach_ia", "Reichman": "jeff_reichman_ia", "Rowley": "david_d_rowley_ia", "Rozenboom": "ken_rozenboom_ia", "Salmon": "sandy_salmon_ia", "Schultz": "jason_schultz_ia", "Shipley": "tom_shipley_ia", "Sinclair": "amy_sinclair_ia", "Sires": "dave_sires_ia", "Staed": "art_staed_ia", "Sweeney": "annette_sweeney_ia", "Taylor": "jeff_taylor_ia", "Townsend": "thomas_townsend_ia", "Trone Garriott": "sarah_trone_garriott", "Wahls": "zach_wahls_ia", "Warme": "kara_warme_ia", "Webster": "scott_webster_ia", "Weiner": "janice_weiner_ia", "Westrich": "cherielynn_westrich_ia", "Whitver": "jack_whitver_ia", "Winckler": "cindy_winckler_ia", "Zimmer": "mike_zimmer_ia", "Zumbach": "dan_zumbach_ia" };
 
 const pad = (n) => String(n).padStart(2, "0");
 const slug = (bill) => bill.replace(/\s+/g, "");
@@ -116,8 +122,9 @@ function loadActiveIaRoster() {
   const senate = [], house = [];
   for (const [id, v] of Object.entries(cmp)) {
     if (!v || v.state !== "Iowa" || v.former || v.status === "former") continue;
-    const off = String(v.office || "");
-    const district = String(v.district || "");
+    // A sitting legislator profiled as a candidate for another office names the Iowa seat held today in heldOffice / heldDistrict.
+    const off = String(v.heldOffice || v.office || "");
+    const district = String((v.heldOffice ? v.heldDistrict : v.district) || "");
     if (/^Iowa State Senator$/i.test(off)) senate.push({ id, chamber: "S", name: v.name, district });
     else if (id === "pat_grassley" && /^State House Speaker$/i.test(off)) house.push({ id, chamber: "H", name: v.name, district: "House Speaker" });
     else if (/^Iowa State Representative$/i.test(off)) house.push({ id, chamber: "H", name: v.name, district });
@@ -129,7 +136,7 @@ function main() {
   const floors = JSON.parse(fs.readFileSync(FLOORS, "utf8"));
   const billsFile = JSON.parse(fs.readFileSync(path.join(ROOT, "db/vr-iowa-bills.json"), "utf8"));
   const { senate, house } = loadActiveIaRoster();
-  if (senate.length !== 0 || house.length !== 1) throw new Error("Roster " + senate.length + " S / " + house.length + " H");
+  if (senate.length !== 49 || house.length !== 99) throw new Error("Roster " + senate.length + " S / " + house.length + " H");
   const rosterIds = { S: new Map(senate.map((p) => [p.id, p])), H: new Map(house.map((p) => [p.id, p])) };
   for (const id of Object.values(SENATE_NAMES)) if (!rosterIds.S.has(id)) throw new Error("Senate profile not on active roster: " + id);
   for (const id of Object.values(HOUSE_NAMES)) if (!rosterIds.H.has(id)) throw new Error("House profile not on active roster: " + id);
@@ -223,7 +230,7 @@ function main() {
           continue;
         }
         const label = name + (ch === "S" ? " (Senate)" : " (House)");
-        const prev = nonRoster[ch].get(label) || { name: label, kind: ch === "S" ? "unprofiled sitting senator (not in cmp-data.js)" : "unprofiled sitting representative (not in cmp-data.js)", votes: 0 };
+        const prev = nonRoster[ch].get(label) || { name: label, kind: ch === "S" ? "departed senator (left during the session; not a sitting member)" : "departed representative (left during the session; not a sitting member)", votes: 0 };
         prev.votes++;
         nonRoster[ch].set(label, prev);
       }
@@ -288,12 +295,12 @@ function main() {
       note: "Every named member row printed on each selected official roll-call PDF is stored in the roll's 'members' map in db/ia-legislature-votes.json (official roll-call name -> Y/N/A; 'Open' marks a vacant House seat printed as absent or not voting). Only active profiled Iowa legislators are copied into 'v'. When more Iowa legislators are profiled, their rows can be matched from 'members' by chamber and official roll-call name without re-downloading.",
     },
     candidateProfilesOnRollCalls: [
-      { id: "sarah_trone_garriott", name: "Sarah Trone Garriott", rollCallName: "Trone Garriott (Senate)", profiledAs: "U.S. House Candidate (IA-3)", note: "Sitting Iowa senator who appears on all 20 selected Senate roll calls; profiled only as a federal candidate, so not matched." },
-      { id: "josh_turek", name: "Josh Turek", rollCallName: "Turek (House)", profiledAs: "U.S. Senate Candidate", note: "Sitting Iowa representative who appears on all 20 selected House roll calls; profiled only as a federal candidate, so not matched." },
-      { id: "lindsay_james", name: "Lindsay James", rollCallName: "James (House)", profiledAs: "U.S. House Candidate (IA-2)", note: "Sitting Iowa representative who appears on all 20 selected House roll calls; profiled only as a federal candidate, so not matched." },
+      { id: "sarah_trone_garriott", name: "Sarah Trone Garriott", rollCallName: "Trone Garriott (Senate)", profiledAs: "U.S. House Candidate (IA-3)", heldOffice: "Iowa State Senator", heldDistrict: "SD 14", linkedInV: true, note: "Sitting Iowa SD 14 senator who appears on all 20 selected Senate roll calls; linked Dec 2026 through heldOffice / heldDistrict, so matched into v." },
+      { id: "josh_turek", name: "Josh Turek", rollCallName: "Turek (House)", profiledAs: "U.S. Senate Candidate", heldOffice: "Iowa State Representative", heldDistrict: "HD 20", linkedInV: true, note: "Sitting Iowa HD 20 representative who appears on all 20 selected House roll calls; linked Dec 2026 through heldOffice / heldDistrict, so matched into v." },
+      { id: "lindsay_james", name: "Lindsay James", rollCallName: "James (House)", profiledAs: "U.S. House Candidate (IA-2)", heldOffice: "Iowa State Representative", heldDistrict: "HD 71", linkedInV: true, note: "Sitting Iowa HD 71 representative who appears on all 20 selected House roll calls; linked Dec 2026 through heldOffice / heldDistrict, so matched into v." },
     ],
     nonRosterVoters: {
-      note: "Voters on the selected counting floor roll calls who are not active profiled Iowa legislators in cmp-data.js. Only House Speaker Pat Grassley is profiled as an Iowa state legislator, so every other voter is logged here. 'Open (House)' is a vacant House seat, not a voter.",
+      note: "Voters on the selected counting floor roll calls who are not active profiled Iowa legislators in cmp-data.js. Every sitting Iowa legislator is profiled (or linked as a federal-candidate profile), so the voters logged here are members who left during the 2025-2026 session (Senators Celsi, De Witt and Garrett; Representatives Dunwell, Scheetz and Sexton). 'Open (House)' is a vacant House seat, not a voter.",
       senate: listNon(nonRoster.S),
       house: listNon(nonRoster.H),
     },

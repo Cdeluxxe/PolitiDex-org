@@ -27,11 +27,12 @@ const activeIa = Object.entries(cmpSb.window.CMP_DATA || {}).filter(
     v.state === "Iowa" &&
     !v.former &&
     v.status !== "former" &&
-    (/^(Iowa State Senator|Iowa State Representative)$/i.test(v.office || "") || (id === "pat_grassley" && /^State House Speaker$/i.test(v.office || "")))
+    (/^(Iowa State Senator|Iowa State Representative)$/i.test(v.heldOffice || v.office || "") || (id === "pat_grassley" && /^State House Speaker$/i.test(v.office || "")))
 );
 const ACTIVE_IA_IDS = new Set(activeIa.map(([id]) => id));
-const ACTIVE_IA_SENATE = activeIa.filter(([id, v]) => /^Iowa State Senator$/i.test(v.office || ""));
-const ACTIVE_IA_HOUSE = activeIa.filter(([id, v]) => !/^Iowa State Senator$/i.test(v.office || ""));
+const ACTIVE_IA_SENATE = activeIa.filter(([id, v]) => /^Iowa State Senator$/i.test(v.heldOffice || v.office || ""));
+const ACTIVE_IA_HOUSE = activeIa.filter(([id, v]) => !/^Iowa State Senator$/i.test(v.heldOffice || v.office || ""));
+const CROSSOVER_IA = { sarah_trone_garriott: ["S", "Trone Garriott", "Iowa State Senator", "SD 14"], josh_turek: ["H", "Turek", "Iowa State Representative", "HD 20"], lindsay_james: ["H", "James", "Iowa State Representative", "HD 71"] };
 const BILL_URL = /^https:\/\/www\.legis\.iowa\.gov\/legislation\/billTracking\/billHistory\?billName=[HS]F%20\d+&ga=91$/;
 const VOTE_URL = /^https:\/\/www\.legis\.iowa\.gov\/legislation\/findLegislation\/floorVotes\?action=result&calendarItemID=\d+&useFile=true&chamberID=[HS]$/;
 const SESSIONS = new Set(["2025R", "2026R"]);
@@ -63,10 +64,12 @@ test("vr-iowa-bills.json has 20 curated enacted 91st GA Iowa Acts with zero bill
   assert.equal(iaBills.legislature, "Iowa General Assembly");
   assert.equal(iaBills.session, SESSION_LABEL);
   assert.equal(iaBills.bills.length, 20);
-  assert.equal(ACTIVE_IA_IDS.size, 1);
-  assert.deepEqual([...ACTIVE_IA_IDS], ["pat_grassley"]);
-  assert.equal(ACTIVE_IA_SENATE.length, 0);
-  assert.equal(ACTIVE_IA_HOUSE.length, 1);
+  // Full sitting roster (Dec 2026): 49 senators + 99 representatives; SD 11 and HD 38 vacant.
+  assert.equal(ACTIVE_IA_IDS.size, 148);
+  assert.ok(ACTIVE_IA_IDS.has("pat_grassley"));
+  for (const id of Object.keys(CROSSOVER_IA)) assert.ok(ACTIVE_IA_IDS.has(id), id + " linked by heldOffice");
+  assert.equal(ACTIVE_IA_SENATE.length, 49);
+  assert.equal(ACTIVE_IA_HOUSE.length, 99);
 
   const forbidden = new Set(["weight", "weightLevel", "isPrimary", "primary"]);
   const seenBills = new Set();
@@ -120,7 +123,7 @@ test("iaLopsided enforces strict 10% minority threshold", () => {
   assert.equal(iaMod.iaLopsided([0, 0, 0]), true);
 });
 
-test("ia-legislature-audit.json verifies the active profiled Iowa legislator, official Acts chapters, and allTalliesVerified", () => {
+test("ia-legislature-audit.json verifies the 148 active profiled Iowa legislators, official Acts chapters, and allTalliesVerified", () => {
   assert.equal(iaAudit.state, "IA");
   assert.equal(iaAudit.allTalliesVerified, true);
   assert.deepEqual(iaAudit.unrecognizedNames, []);
@@ -133,19 +136,22 @@ test("ia-legislature-audit.json verifies the active profiled Iowa legislator, of
   assert.equal(iaAudit.counts.lopsidedRollsSkipped, 0);
   assert.equal(iaAudit.counts.totalChamberVoteRows, 3000);
   assert.equal(iaAudit.counts.memberRowsStored, 3000);
-  assert.equal(iaAudit.counts.matchedActiveVoteRows, 20);
-  assert.equal(iaAudit.counts.activeSenateRoster, 0);
-  assert.equal(iaAudit.counts.activeHouseRoster, 1);
-  assert.equal(iaAudit.counts.matchedActiveHouse, 1);
-  assert.equal(iaAudit.counts.activeProfiledLegislators, 1);
-  assert.equal(iaAudit.counts.matchedActiveProfiledLegislators, 1);
+  assert.equal(iaAudit.counts.matchedActiveVoteRows, 2915);
+  assert.equal(iaAudit.counts.activeSenateRoster, 49);
+  assert.equal(iaAudit.counts.matchedActiveSenators, 49);
+  assert.equal(iaAudit.counts.activeHouseRoster, 99);
+  assert.equal(iaAudit.counts.matchedActiveHouse, 99);
+  assert.equal(iaAudit.counts.activeProfiledLegislators, 148);
+  assert.equal(iaAudit.counts.matchedActiveProfiledLegislators, 148);
   const nonRoster = [...iaAudit.nonRosterVoters.senate, ...iaAudit.nonRosterVoters.house];
   const nonRosterRows = nonRoster.reduce((a, x) => a + x.votes, 0);
   assert.equal(iaAudit.counts.totalChamberVoteRows, iaAudit.counts.matchedActiveVoteRows + nonRosterRows + iaAudit.counts.vacantSeatRows);
   assert.ok(!nonRoster.some((x) => /^Grassley /.test(x.name)), "Speaker Grassley must not be logged as unprofiled");
   assert.deepEqual(iaAudit.unmatchedActiveRoster.senate, []);
   assert.deepEqual(iaAudit.unmatchedActiveRoster.house, []);
-  assert.deepEqual(Object.keys(iaAudit.profiledLegislators), ["pat_grassley"]);
+  assert.equal(Object.keys(iaAudit.profiledLegislators).length, 148);
+  assert.deepEqual(Object.keys(iaAudit.profiledLegislators).sort(), [...ACTIVE_IA_IDS].sort());
+  assert.deepEqual([...iaAudit.nonRosterVoters.senate, ...iaAudit.nonRosterVoters.house].map((x) => x.name).sort(), ["Celsi (Senate)", "De Witt (Senate)", "Dunwell (House)", "Garrett (Senate)", "Scheetz (House)", "Sexton (House)"]);
   assert.equal(iaAudit.profiledLegislators.pat_grassley.rollCalls, 20);
   assert.equal(iaAudit.profiledLegislators.pat_grassley.yes, 20);
   assert.equal(iaAudit.actVerification.acts.length, 20);
@@ -206,10 +212,20 @@ test("selected roll calls are each chamber's final binding passage vote and keep
     assert.ok(names.every((n) => ["Y", "N", "A"].includes(r.members[n])));
   }
   assert.equal(stored, 3000);
-  // Federal-candidate crossover profiles are kept in members but not matched into v.
+  // Federal-candidate crossover profiles are kept in members and, since the Dec 2026 link, matched into v.
   assert.ok(iaVotes.rolls.filter((r) => r.c === "S").every((r) => "Trone Garriott" in r.members));
   assert.ok(iaVotes.rolls.filter((r) => r.c === "H").every((r) => "Turek" in r.members && "James" in r.members));
   assert.deepEqual(iaAudit.candidateProfilesOnRollCalls.map((x) => x.id).sort(), ["josh_turek", "lindsay_james", "sarah_trone_garriott"]);
+  for (const x of iaAudit.candidateProfilesOnRollCalls) {
+    const [, , heldOffice, heldDistrict] = CROSSOVER_IA[x.id];
+    assert.equal(x.linkedInV, true, x.id);
+    assert.equal(x.heldOffice, heldOffice, x.id);
+    assert.equal(x.heldDistrict, heldDistrict, x.id);
+    const p = cmpSb.window.CMP_DATA[x.id];
+    assert.equal(p.heldOffice, heldOffice, x.id);
+    assert.equal(p.heldDistrict, heldDistrict, x.id);
+    assert.equal(p.candidate, true, x.id + " display row stays the candidacy");
+  }
 });
 
 test("iaCountingRolls returns all 40 counting floor roll calls, all contested, and every voter ID is an active Iowa legislator", () => {
@@ -222,9 +238,18 @@ test("iaCountingRolls returns all 40 counting floor roll calls, all contested, a
     for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_IA_IDS.has(pid), "non-active IA voter ID in roll: " + pid);
   }
   const voters = new Set(iaVotes.rolls.flatMap((r) => Object.keys(r.v)));
-  assert.deepEqual([...voters], ["pat_grassley"]);
-  assert.equal(iaVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 20);
+  assert.equal(voters.size, 148);
+  assert.deepEqual([...voters].sort(), [...ACTIVE_IA_IDS].sort());
+  assert.equal(iaVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 2915);
   assert.ok(iaVotes.rolls.filter((r) => r.v.pat_grassley).every((r) => r.c === "H" && r.v.pat_grassley === r.members.Grassley));
+  // Every matched row equals the member's own printed roll-call row, and departed members are never matched.
+  for (const [id, [ch, printed]] of Object.entries(CROSSOVER_IA)) {
+    const rolls = iaVotes.rolls.filter((r) => r.c === ch);
+    assert.equal(rolls.length, 20);
+    assert.ok(rolls.every((r) => r.v[id] === r.members[printed]), id);
+    assert.ok(iaVotes.rolls.filter((r) => r.c !== ch).every((r) => !(id in r.v)), id);
+  }
+  for (const r of iaVotes.rolls) for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_IA_IDS.has(pid), pid);
 });
 
 test("iaStateRecordFrom builds accurate StateRecord for House Speaker Pat Grassley", () => {
@@ -237,7 +262,12 @@ test("iaStateRecordFrom builds accurate StateRecord for House Speaker Pat Grassl
   assert.ok(rec.votes.every((v) => v.position === "yea"));
   assert.ok(rec.votes.every((v) => VOTE_URL.test(v.sourceUrl) && BILL_URL.test(v.digestUrl)));
   assert.ok(rec.votes.every((v) => v.key.startsWith("IA-")));
-  assert.equal(iaMod.iaStateRecordFrom(iaVotes, iaBills, "josh_turek"), null);
+  for (const [id, [ch]] of Object.entries(CROSSOVER_IA)) {
+    const rec = iaMod.iaStateRecordFrom(iaVotes, iaBills, id);
+    assert.ok(rec && rec.total > 0, id + " linked crossover has an Iowa State record");
+    assert.ok(rec.votes.every((v) => v.chamber === (ch === "S" ? "senate" : "house")), id);
+  }
+  for (const id of ACTIVE_IA_IDS) assert.ok(iaMod.iaStateRecordFrom(iaVotes, iaBills, id), id + " has an Iowa State record");
   assert.equal(iaMod.iaStateRecordFrom(iaVotes, iaBills, "chris_welch"), null);
 });
 
