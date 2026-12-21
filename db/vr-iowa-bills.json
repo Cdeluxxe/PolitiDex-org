@@ -1,0 +1,210 @@
+{
+  "state": "IA",
+  "stateName": "Iowa",
+  "legislature": "Iowa General Assembly",
+  "session": "91st General Assembly (2025 Regular Session and 2026 Regular Session)",
+  "source": "Iowa Legislature official bill history pages (legis.iowa.gov) for the 91st General Assembly; Acts chapter numbers confirmed from the official Iowa Acts chapter PDFs and signing dates from the bill histories and the Governor's approval letters published on legis.iowa.gov",
+  "bills": [
+    {
+      "bill": "SF 418", "billNumber": 418, "year": 2025, "session": "2025R",
+      "title": "Gender identity removed from the Iowa Civil Rights Act; sex defined in statute",
+      "officialTitle": "A bill for an act relating to sex and gender, including those and related terms for purposes of statutory construction, indications of a person's sex on certain vital records, gender identity under the Iowa civil rights Act, and school curricula related to gender theory.",
+      "outcome": "Enacted (signed by Governor February 28, 2025; 2025 Iowa Acts chapter 1)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%20418&ga=91",
+      "issues": [
+        { "issueKey": "lgbtq_rights", "supportMeaning": "yea_opposes", "rationale": "Removes gender identity as a protected characteristic under the Iowa Civil Rights Act, defines sex in the Code by reproductive biology, and limits school curricula related to gender theory." }
+      ]
+    },
+    {
+      "bill": "HF 856", "billNumber": 856, "year": 2025, "session": "2025R",
+      "title": "Diversity, equity, and inclusion activities by public entities prohibited",
+      "officialTitle": "A bill for an act prohibiting public entities from engaging in certain activities relating to diversity, equity, and inclusion, creating a private cause of action, and including effective date provisions.",
+      "outcome": "Enacted (signed by Governor May 27, 2025; 2025 Iowa Acts chapter 113)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%20856&ga=91",
+      "issues": [
+        { "issueKey": "end_dei", "supportMeaning": "yea_supports", "rationale": "Prohibits public entities from engaging in certain diversity, equity, and inclusion activities and creates a private cause of action to enforce the prohibition." }
+      ]
+    },
+    {
+      "bill": "HF 785", "billNumber": 785, "year": 2025, "session": "2025R",
+      "title": "Charter school governing board residency and citizenship requirements",
+      "officialTitle": "A bill for an act modifying provisions related to charter school board member requirements.",
+      "outcome": "Enacted (signed by Governor April 25, 2025; 2025 Iowa Acts chapter 34)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%20785&ga=91",
+      "issues": [
+        { "issueKey": "school_choice", "supportMeaning": "yea_supports", "rationale": "Eases charter school governing board requirements by replacing the rule that non-area board members be Iowa residents with a U.S. citizenship requirement and allowing one member to live in another state." }
+      ]
+    },
+    {
+      "bill": "HF 924", "billNumber": 924, "year": 2025, "session": "2025R",
+      "title": "Minimum age to acquire or carry handguns lowered from 21 to 18",
+      "officialTitle": "A bill for an act relating to the minimum age for acquiring or carrying weapons.",
+      "outcome": "Enacted (signed by Governor April 18, 2025; 2025 Iowa Acts chapter 27)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%20924&ga=91",
+      "issues": [
+        { "issueKey": "gun_rights", "supportMeaning": "yea_supports", "rationale": "Lowers the minimum age for a permit to acquire a pistol or revolver and for related handgun transfers and possession from twenty-one to eighteen." }
+      ]
+    },
+    {
+      "bill": "HF 954", "billNumber": 954, "year": 2025, "session": "2025R",
+      "title": "Election administration, voter registration, and ranked choice voting prohibition",
+      "officialTitle": "A bill for an act relating to the conduct of elections, and including effective date and retroactive applicability provisions.",
+      "outcome": "Enacted (signed by Governor June 2, 2025; 2025 Iowa Acts chapter 123)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%20954&ga=91",
+      "issues": [
+        { "issueKey": "election_integrity", "supportMeaning": "yea_supports", "rationale": "Changes Iowa election administration, voter registration affidavit and directive rules, and election misconduct provisions." },
+        { "issueKey": "ranked_choice_voting", "supportMeaning": "yea_opposes", "rationale": "Prohibits the use of ranked choice voting in Iowa elections." }
+      ]
+    },
+    {
+      "bill": "SF 615", "billNumber": 615, "year": 2025, "session": "2025R",
+      "title": "Work requirements for the Iowa Health and Wellness Plan and public assistance",
+      "officialTitle": "A bill for an act relating to work requirements for the Iowa health and wellness plan, public assistance programs, an information technology fund, the public assistance modernization fund, and the Medicaid for employed people with disabilities program, and including effective date provisions.",
+      "outcome": "Enacted (signed by Governor June 6, 2025; 2025 Iowa Acts chapter 133)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%20615&ga=91",
+      "issues": [
+        { "issueKey": "safety_net_work_requirements", "supportMeaning": "yea_supports", "rationale": "Adds work requirements for the Iowa Health and Wellness Plan and other public assistance programs and sets eligibility rules tied to those requirements." }
+      ]
+    },
+    {
+      "bill": "HF 767", "billNumber": 767, "year": 2025, "session": "2025R",
+      "title": "Private sector employee drug testing rules for employers",
+      "officialTitle": "A bill for an act concerning private sector employee drug testing.",
+      "outcome": "Enacted (signed by Governor June 6, 2025; 2025 Iowa Acts chapter 141)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%20767&ga=91",
+      "issues": [
+        { "issueKey": "econ_workers", "supportMeaning": "yea_opposes", "rationale": "Changes private sector drug testing law so that civil liability for violations falls on the employer rather than any person who violates the section, broadens the safety-sensitive position definition, and lets employers send required notices electronically." }
+      ]
+    },
+    {
+      "bill": "SF 167", "billNumber": 167, "year": 2025, "session": "2025R",
+      "title": "School funding: state percent of growth for the 2025-2026 budget year",
+      "officialTitle": "A bill for an act relating to school funding by establishing the state percent of growth and the categorical state percent of growth for the budget year beginning July 1, 2025, modifying provisions relating to the property tax replacement payments, modifying provisions relating to the regular program state cost per pupil and funding for shared operational functions, and including effective date provisions.",
+      "outcome": "Enacted (signed by Governor May 19, 2025; 2025 Iowa Acts chapter 78)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%20167&ga=91",
+      "issues": [
+        { "issueKey": "public_schools", "supportMeaning": "yea_supports", "rationale": "Sets the state percent of growth and categorical state percent of growth for school district budgets for the budget year beginning July 1, 2025, and adjusts property tax replacement payments and the state cost per pupil." }
+      ]
+    },
+    {
+      "bill": "HF 299", "billNumber": 299, "year": 2025, "session": "2025R",
+      "title": "Schools and child care centers must share immunization exemption information",
+      "officialTitle": "A bill for an act relating to the provision of information relating to immunization exemptions.",
+      "outcome": "Enacted (signed by Governor May 27, 2025; 2025 Iowa Acts chapter 106)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%20299&ga=91",
+      "issues": [
+        { "issueKey": "medical_freedom", "supportMeaning": "yea_supports", "rationale": "Requires schools, child care centers, and private colleges to include information about immunization exemptions and how to claim them in communications about required immunizations." }
+      ]
+    },
+    {
+      "bill": "HF 865", "billNumber": 865, "year": 2025, "session": "2025R",
+      "title": "School harassment and bullying policy definition narrowed",
+      "officialTitle": "A bill for an act modifying provisions related to the harassment or bullying of students enrolled in school districts or accredited nonpublic schools.",
+      "outcome": "Enacted (signed by Governor May 27, 2025; 2025 Iowa Acts chapter 114)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%20865&ga=91",
+      "issues": [
+        { "issueKey": "school_safety", "supportMeaning": "yea_opposes", "rationale": "Narrows the statutory definition of harassment and bullying used in school anti-bullying policies by striking one of the conditions that conduct must meet and requiring an objectively hostile school environment." }
+      ]
+    },
+    {
+      "bill": "SF 2201", "billNumber": 2201, "year": 2026, "session": "2026R",
+      "title": "School funding: state percent of growth for the 2026-2027 budget year",
+      "officialTitle": "A bill for an act relating to school funding by establishing the state percent of growth and the categorical state percent of growth for the budget year beginning July 1, 2026, modifying provisions relating to property tax replacement payments, transportation equity aid funding, funding for school district budget adjustments, and school district enrollment, establishing an education support personnel salary supplement, making appropriations, and including effective date and applicability provisions.",
+      "outcome": "Enacted (signed by Governor February 26, 2026; 2026 Iowa Acts chapter 1001)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%202201&ga=91",
+      "issues": [
+        { "issueKey": "public_schools", "supportMeaning": "yea_supports", "rationale": "Sets the state percent of growth and categorical state percent of growth for school district budgets for the budget year beginning July 1, 2026, and funds transportation equity aid, budget adjustments, and an education support personnel salary supplement." }
+      ]
+    },
+    {
+      "bill": "HF 2788", "billNumber": 2788, "year": 2026, "session": "2026R",
+      "title": "Abortion definitions, informed consent, and abortion-inducing drug rules",
+      "officialTitle": "A bill for an act relating to abortions including definitions, informed consent, dispensing of abortion-inducing drugs, and other abortion-related provisions.",
+      "outcome": "Enacted (signed by Governor May 19, 2026; 2026 Iowa Acts chapter 1127)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%202788&ga=91",
+      "issues": [
+        { "issueKey": "pro_life", "supportMeaning": "yea_supports", "rationale": "Tightens abortion rules by requiring an in-person examination and coercion screening before an abortion and setting prerequisites for physicians who dispense abortion-inducing drugs." }
+      ]
+    },
+    {
+      "bill": "SF 2218", "billNumber": 2218, "year": 2026, "session": "2026R",
+      "title": "Citizenship and immigration status verification for jobs, licenses, voter registration, and bail",
+      "officialTitle": "A bill for an act relating to state regulatory compliance and eligibility requirements, including by modifying provisions related to the verification of the identity and employment eligibility of individuals by the board of educational examiners, school districts, accredited nonpublic schools, charter schools, and innovation zone schools; the provision of a false social security number to an employer, prospective employer, or a potential employee; qualifications for employment, professional licensure, voter registration, and bail; making penalties applicable; and including applicability provisions.",
+      "outcome": "Enacted (signed by Governor June 2, 2026; 2026 Iowa Acts chapter 1156)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%202218&ga=91",
+      "issues": [
+        { "issueKey": "proof_of_citizenship", "supportMeaning": "yea_supports", "rationale": "Requires verification of identity, citizenship, and immigration status for employment and licensure eligibility, voter registration, and pretrial detention decisions." }
+      ]
+    },
+    {
+      "bill": "SF 472", "billNumber": 472, "year": 2026, "session": "2026R",
+      "title": "Retention and recertification elections for public employee unions",
+      "officialTitle": "A bill for an act relating to retention and recertification elections for public employee collective bargaining units and including effective date and applicability provisions.",
+      "outcome": "Enacted (signed by Governor May 19, 2026; 2026 Iowa Acts chapter 1117)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%20472&ga=91",
+      "issues": [
+        { "issueKey": "union_rights", "supportMeaning": "yea_opposes", "rationale": "Changes the rules for retention and recertification elections for public employee collective bargaining units, including election notices, employee lists, objection procedures, and writs to compel employee lists." }
+      ]
+    },
+    {
+      "bill": "HF 2711", "billNumber": 2711, "year": 2026, "session": "2026R",
+      "title": "Affirmative action and race or gender requirements in state and local programs eliminated",
+      "officialTitle": "A bill for an act relating to state policies and programs with race or gender requirements.",
+      "outcome": "Enacted (signed by Governor June 2, 2026; 2026 Iowa Acts chapter 1186)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%202711&ga=91",
+      "issues": [
+        { "issueKey": "end_dei", "supportMeaning": "yea_supports", "rationale": "Eliminates state and local policies and programs that have affirmative action, race, minority, or gender requirements." }
+      ]
+    },
+    {
+      "bill": "SF 304", "billNumber": 304, "year": 2026, "session": "2026R",
+      "title": "Parental consent required for minors' vaccinations for sexually transmitted infections",
+      "officialTitle": "A bill for an act providing an exception to a minor's legal capacity to consent to the provision of medical care or services for a sexually transmitted disease or infection.",
+      "outcome": "Enacted (signed by Governor May 19, 2026; 2026 Iowa Acts chapter 1116)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%20304&ga=91",
+      "issues": [
+        { "issueKey": "edu_parental", "supportMeaning": "yea_supports", "rationale": "Removes a minor's ability to consent on their own to a vaccination for a sexually transmitted disease or infection, so parental consent is required." }
+      ]
+    },
+    {
+      "bill": "HF 2754", "billNumber": 2754, "year": 2026, "session": "2026R",
+      "title": "Charter schools, education savings accounts, and private instruction",
+      "officialTitle": "A bill for an act relating to education, including by modifying provisions related to charter school approval, contracts, funding, and operations, services provided to charter schools by area education agencies, charter school student participation in extracurricular activities provided by public schools, the Iowa public employees' retirement system, education savings accounts, independent accreditation, teacher training and licensure, the statewide voluntary preschool program, the district-to-community college sharing or concurrent enrollment program, open enrollment, school tuition organizations, private instruction, and innovation zone schools; making appropriations; and including effective date and applicability provisions.",
+      "outcome": "Enacted (signed by Governor May 12, 2026; 2026 Iowa Acts chapter 1086)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%202754&ga=91",
+      "issues": [
+        { "issueKey": "school_choice", "supportMeaning": "yea_supports", "rationale": "Expands charter school approval, funding, and operations, changes education savings accounts and school tuition organization rules, and revises private instruction provisions." }
+      ]
+    },
+    {
+      "bill": "HF 2329", "billNumber": 2329, "year": 2026, "session": "2026R",
+      "title": "Regulated loan interest rates and consumer credit service charges",
+      "officialTitle": "A bill for an act relating to interest rates and charges on regulated loans, and consumer credit transaction service charges.",
+      "outcome": "Enacted (signed by Governor May 2, 2026; 2026 Iowa Acts chapter 1072)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%202329&ga=91",
+      "issues": [
+        { "issueKey": "financial_regulation", "supportMeaning": "yea_opposes", "rationale": "Replaces the tiered maximum interest rates on regulated loans with a flat maximum of three percent per month and raises the allowed consumer credit transaction service charge to the lesser of three percent or one hundred dollars." }
+      ]
+    },
+    {
+      "bill": "HF 2527", "billNumber": 2527, "year": 2026, "session": "2026R",
+      "title": "Liability shield for climate effects of greenhouse gas emissions",
+      "officialTitle": "A bill for an act providing a limitation on civil or criminal liability for any alleged actual or potential effect on climate caused wholly or partly by a greenhouse gas emission.",
+      "outcome": "Enacted (signed by Governor April 30, 2026; 2026 Iowa Acts chapter 1061)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=HF%202527&ga=91",
+      "issues": [
+        { "issueKey": "climate_action", "supportMeaning": "yea_opposes", "rationale": "Limits civil or criminal liability for any alleged effect on climate caused wholly or partly by greenhouse gas emissions." }
+      ]
+    },
+    {
+      "bill": "SF 2422", "billNumber": 2422, "year": 2026, "session": "2026R",
+      "title": "Medicaid, SNAP, and Iowa Health and Wellness Plan eligibility verification",
+      "officialTitle": "A bill for an act relating to public assistance programs under the purview of the department of health and human services, including the supplemental nutrition assistance program, Medicaid, and the Iowa health and wellness plan, and including effective date provisions.",
+      "outcome": "Enacted (signed by Governor June 2, 2026; 2026 Iowa Acts chapter 1160)",
+      "sourceUrl": "https://www.legis.iowa.gov/legislation/billTracking/billHistory?billName=SF%202422&ga=91",
+      "issues": [
+        { "issueKey": "medicaid", "supportMeaning": "yea_opposes", "rationale": "Adds eligibility verification, reporting, waiver, and expenditure neutrality requirements for Medicaid, the supplemental nutrition assistance program, and the Iowa Health and Wellness Plan." }
+      ]
+    }
+  ]
+}
