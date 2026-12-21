@@ -1,0 +1,2309 @@
+{
+ "state": "LA",
+ "stateName": "Louisiana",
+ "legislature": "Louisiana Legislature",
+ "session": "2025-2026 Term (2025 Regular Session and 2026 Regular Session)",
+ "allTalliesVerified": true,
+ "unrecognizedNames": [],
+ "ambiguousNames": [],
+ "counts": {
+  "curatedBills": 20,
+  "enactedByGovernorSignature": 20,
+  "enactedWithoutSignature": 0,
+  "selectedRolls": 40,
+  "countingRolls": 40,
+  "senateRolls": 20,
+  "houseRolls": 20,
+  "lopsidedRollsSkipped": 0,
+  "totalChamberVoteRows": 2875,
+  "memberRowsStored": 2875,
+  "matchedActiveVoteRows": 80,
+  "activeSenateRoster": 3,
+  "matchedActiveSenators": 3,
+  "activeHouseRoster": 1,
+  "matchedActiveHouse": 1,
+  "activeProfiledLegislators": 4,
+  "matchedActiveProfiledLegislators": 4,
+  "nonRosterSenateVoters": 37,
+  "nonRosterHouseVoters": 111
+ },
+ "unmatchedActiveRoster": {
+  "senate": [],
+  "house": []
+ },
+ "profiledLegislators": {
+  "cameron_henry": {
+   "name": "Cameron Henry",
+   "district": "SD 9",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "jeremy_stine": {
+   "name": "Jeremy Stine",
+   "district": "SD 27",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "royce_duplessis": {
+   "name": "Royce Duplessis",
+   "district": "SD 5",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 17,
+   "notVoting": 2
+  },
+  "phillip_devillier": {
+   "name": "Phillip DeVillier",
+   "district": "House Speaker",
+   "rollCalls": 20,
+   "yes": 14,
+   "no": 0,
+   "notVoting": 6
+  }
+ },
+ "actVerification": {
+  "note": "Each curated bill's Act number and bill number were checked against the header of the official enrolled Act document on legis.la.gov ('ACT No. N', 'HOUSE/SENATE BILL NO. N', session). The bill page status reads 'Signed by the Governor - Act N', the bill history records 'Signed by the Governor. Becomes Act No. N.', and the official legis.la.gov Acts Approval Dates list shows the same Act number, bill and approval date. No curated Act is a constitutional amendment, and none was vetoed.",
+  "acts": [
+   {
+    "bill": "SB 15",
+    "session": "2025",
+    "act": "2025 Regular Session Act 399",
+    "actNumber": 399,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1425927",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 20, 2025",
+    "billPageStatus": "Signed by the Governor - Act 399"
+   },
+   {
+    "bill": "HB 99",
+    "session": "2025",
+    "act": "2025 Regular Session Act 139",
+    "actNumber": 139,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1425038",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 8, 2025",
+    "billPageStatus": "Signed by the Governor - Act 139"
+   },
+   {
+    "bill": "HB 289",
+    "session": "2025",
+    "act": "2025 Regular Session Act 175",
+    "actNumber": 175,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1425099",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 8, 2025",
+    "billPageStatus": "Signed by the Governor - Act 175"
+   },
+   {
+    "bill": "HB 407",
+    "session": "2025",
+    "act": "2025 Regular Session Act 273",
+    "actNumber": 273,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1428860",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 11, 2025",
+    "billPageStatus": "Signed by the Governor - Act 273"
+   },
+   {
+    "bill": "HB 425",
+    "session": "2025",
+    "act": "2025 Regular Session Act 275",
+    "actNumber": 275,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1425588",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 11, 2025",
+    "billPageStatus": "Signed by the Governor - Act 275"
+   },
+   {
+    "bill": "HB 575",
+    "session": "2025",
+    "act": "2025 Regular Session Act 383",
+    "actNumber": 383,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1426005",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 20, 2025",
+    "billPageStatus": "Signed by the Governor - Act 383"
+   },
+   {
+    "bill": "HB 307",
+    "session": "2025",
+    "act": "2025 Regular Session Act 351",
+    "actNumber": 351,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1425956",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 20, 2025",
+    "billPageStatus": "Signed by the Governor - Act 351"
+   },
+   {
+    "bill": "HB 554",
+    "session": "2025",
+    "act": "2025 Regular Session Act 292",
+    "actNumber": 292,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1425606",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 11, 2025",
+    "billPageStatus": "Signed by the Governor - Act 292"
+   },
+   {
+    "bill": "HB 153",
+    "session": "2025",
+    "act": "2025 Regular Session Act 151",
+    "actNumber": 151,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1425057",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 8, 2025",
+    "billPageStatus": "Signed by the Governor - Act 151"
+   },
+   {
+    "bill": "SB 245",
+    "session": "2025",
+    "act": "2025 Regular Session Act 467",
+    "actNumber": 467,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1426855",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=25RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 30, 2025",
+    "billPageStatus": "Signed by the Governor - Act 467"
+   },
+   {
+    "bill": "HB 691",
+    "session": "2026",
+    "act": "2026 Regular Session Act 6",
+    "actNumber": 6,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1475017",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "May 15, 2026",
+    "billPageStatus": "Signed by the Governor - Act 6"
+   },
+   {
+    "bill": "HB 1137",
+    "session": "2026",
+    "act": "2026 Regular Session Act 579",
+    "actNumber": 579,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1480354",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "May 29, 2026",
+    "billPageStatus": "Signed by the Governor - Act 579"
+   },
+   {
+    "bill": "HB 1203",
+    "session": "2026",
+    "act": "2026 Regular Session Act 885",
+    "actNumber": 885,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1481518",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 8, 2026",
+    "billPageStatus": "Signed by the Governor - Act 885"
+   },
+   {
+    "bill": "SB 312",
+    "session": "2026",
+    "act": "2026 Regular Session Act 756",
+    "actNumber": 756,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1480435",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 2, 2026",
+    "billPageStatus": "Signed by the Governor - Act 756"
+   },
+   {
+    "bill": "SB 306",
+    "session": "2026",
+    "act": "2026 Regular Session Act 379",
+    "actNumber": 379,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1478293",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "May 22, 2026",
+    "billPageStatus": "Signed by the Governor - Act 379"
+   },
+   {
+    "bill": "SB 307",
+    "session": "2026",
+    "act": "2026 Regular Session Act 487",
+    "actNumber": 487,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1480185",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "May 29, 2026",
+    "billPageStatus": "Signed by the Governor - Act 487"
+   },
+   {
+    "bill": "HB 775",
+    "session": "2026",
+    "act": "2026 Regular Session Act 835",
+    "actNumber": 835,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1481465",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 9, 2026",
+    "billPageStatus": "Signed by the Governor - Act 835"
+   },
+   {
+    "bill": "HB 578",
+    "session": "2026",
+    "act": "2026 Regular Session Act 814",
+    "actNumber": 814,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1481436",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 8, 2026",
+    "billPageStatus": "Signed by the Governor - Act 814"
+   },
+   {
+    "bill": "SB 58",
+    "session": "2026",
+    "act": "2026 Regular Session Act 349",
+    "actNumber": 349,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1478304",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "May 22, 2026",
+    "billPageStatus": "Signed by the Governor - Act 349"
+   },
+   {
+    "bill": "HB 137",
+    "session": "2026",
+    "act": "2026 Regular Session Act 619",
+    "actNumber": 619,
+    "actDocumentUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1480521",
+    "actDocumentHeaderChecked": true,
+    "approvalDatesListUrl": "https://legis.la.gov/legis/ActApprovalDates.aspx?sid=26RS",
+    "approvalListChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "June 2, 2026",
+    "billPageStatus": "Signed by the Governor - Act 619"
+   }
+  ]
+ },
+ "fullChamberRows": {
+  "note": "Every member row printed on each selected official roll-call document is stored in the roll's 'members' map in db/la-legislature-votes.json (chamber prefix plus printed roll-call name -> Y/N/A), with the printed name kept in the top-level 'memberNames' map. The chamber prefix keeps same-surname members of the two chambers distinct (for example H:Boudreaux and S:Boudreaux). The presiding officers are printed as 'Mr. Speaker' (House Speaker Phillip DeVillier) and 'Mr. President' (Senate President Cameron Henry). Only active profiled Louisiana legislators are copied into 'v'. When more Louisiana legislators are profiled, their rows can be matched from 'members' without re-downloading. Note: in 2025 roll calls Rep. Chance Henry is printed as 'Henry'; in 2026, after Rep. Dana Henry joined, he is printed as 'Henry, C.' (Dana Henry as 'Henry, D.')."
+ },
+ "candidateProfilesOnRollCalls": [
+  {
+   "id": "edmonds",
+   "name": "\"Rick\" Edmonds",
+   "chamber": "S",
+   "memberKeys": [
+    "S:Edmonds"
+   ],
+   "profiledAs": "U.S. House Candidate (LA-6)",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0,
+   "note": "Sitting Louisiana senator profiled only as a candidate, so not matched; his rows are stored in 'members'."
+  },
+  {
+   "id": "blake_miguez",
+   "name": "Blake Miguez",
+   "chamber": "S",
+   "memberKeys": [
+    "S:Miguez"
+   ],
+   "profiledAs": "U.S. House Candidate (LA-6)",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2,
+   "note": "Sitting Louisiana senator profiled only as a candidate, so not matched; his rows are stored in 'members'."
+  },
+  {
+   "id": "stewart_cathey",
+   "name": "Stewart Cathey, Jr.",
+   "chamber": "S",
+   "memberKeys": [
+    "S:Cathey"
+   ],
+   "profiledAs": "U.S. House Candidate (LA-5)",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0,
+   "note": "Sitting Louisiana senator profiled only as a candidate, so not matched; his rows are stored in 'members'."
+  },
+  {
+   "id": "firment",
+   "name": "\"Gabe\" Firment",
+   "chamber": "H",
+   "memberKeys": [
+    "H:Firment"
+   ],
+   "profiledAs": "U.S. House Candidate (LA-5)",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2,
+   "note": "Sitting Louisiana representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+  },
+  {
+   "id": "michael_echols",
+   "name": "Michael Echols",
+   "chamber": "H",
+   "memberKeys": [
+    "H:Echols"
+   ],
+   "profiledAs": "U.S. House Candidate (LA-5)",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1,
+   "note": "Sitting Louisiana representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+  }
+ ],
+ "nonRosterVoters": {
+  "senate": [
+   {
+    "name": "Abraham",
+    "memberKey": "S:Abraham",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Allain",
+    "memberKey": "S:Allain",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Barrow",
+    "memberKey": "S:Barrow",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Barthelemy",
+    "memberKey": "S:Barthelemy",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 9
+   },
+   {
+    "name": "Bass",
+    "memberKey": "S:Bass",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boudreaux",
+    "memberKey": "S:Boudreaux",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bouie",
+    "memberKey": "S:Bouie",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Carter",
+    "memberKey": "S:Carter",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Cathey",
+    "memberKey": "S:Cathey",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Cloud",
+    "memberKey": "S:Cloud",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Connick",
+    "memberKey": "S:Connick",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Edmonds",
+    "memberKey": "S:Edmonds",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fesi",
+    "memberKey": "S:Fesi",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Foil",
+    "memberKey": "S:Foil",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Harris",
+    "memberKey": "S:Harris",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hensgens",
+    "memberKey": "S:Hensgens",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hodges",
+    "memberKey": "S:Hodges",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jackson-Andrews",
+    "memberKey": "S:Jackson-Andrews",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jenkins",
+    "memberKey": "S:Jenkins",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kleinpeter",
+    "memberKey": "S:Kleinpeter",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lambert",
+    "memberKey": "S:Lambert",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Luneau",
+    "memberKey": "S:Luneau",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McMath",
+    "memberKey": "S:McMath",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Miguez",
+    "memberKey": "S:Miguez",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Miller",
+    "memberKey": "S:Miller",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mizell",
+    "memberKey": "S:Mizell",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Morris",
+    "memberKey": "S:Morris",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Myers",
+    "memberKey": "S:Myers",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Owen",
+    "memberKey": "S:Owen",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Pressly",
+    "memberKey": "S:Pressly",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Price",
+    "memberKey": "S:Price",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Reese",
+    "memberKey": "S:Reese",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Seabaugh",
+    "memberKey": "S:Seabaugh",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Selders",
+    "memberKey": "S:Selders",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Talbot",
+    "memberKey": "S:Talbot",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wheat",
+    "memberKey": "S:Wheat",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Womack",
+    "memberKey": "S:Womack",
+    "kind": "unprofiled sitting senator (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   }
+  ],
+  "house": [
+   {
+    "name": "Adams",
+    "memberKey": "H:Adams",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Amedee",
+    "memberKey": "H:Amedee",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bacala",
+    "memberKey": "H:Bacala",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bagley",
+    "memberKey": "H:Bagley",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bamburg",
+    "memberKey": "H:Bamburg",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Bayham",
+    "memberKey": "H:Bayham",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Beaullieu",
+    "memberKey": "H:Beaullieu",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Berault",
+    "memberKey": "H:Berault",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Billings",
+    "memberKey": "H:Billings",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boudreaux",
+    "memberKey": "H:Boudreaux",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Bourriaque",
+    "memberKey": "H:Bourriaque",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boyd",
+    "memberKey": "H:Boyd",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Boyer",
+    "memberKey": "H:Boyer",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Brass",
+    "memberKey": "H:Brass",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Braud",
+    "memberKey": "H:Braud",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Broussard",
+    "memberKey": "H:Broussard",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Brown",
+    "memberKey": "H:Brown",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Bryant",
+    "memberKey": "H:Bryant",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Butler",
+    "memberKey": "H:Butler",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carlson",
+    "memberKey": "H:Carlson",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carpenter",
+    "memberKey": "H:Carpenter",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carrier",
+    "memberKey": "H:Carrier",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carter, R.",
+    "memberKey": "H:Carter, R.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carter, W.",
+    "memberKey": "H:Carter, W.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Carver",
+    "memberKey": "H:Carver",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Chassion",
+    "memberKey": "H:Chassion",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Chenevert",
+    "memberKey": "H:Chenevert",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Coates",
+    "memberKey": "H:Coates",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Cox",
+    "memberKey": "H:Cox",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Crews",
+    "memberKey": "H:Crews",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Davis",
+    "memberKey": "H:Davis",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Deshotel",
+    "memberKey": "H:Deshotel",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Dewitt",
+    "memberKey": "H:Dewitt",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Dickerson",
+    "memberKey": "H:Dickerson",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Domangue",
+    "memberKey": "H:Domangue",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Echols",
+    "memberKey": "H:Echols",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Edmonston",
+    "memberKey": "H:Edmonston",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Egan",
+    "memberKey": "H:Egan",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Emerson",
+    "memberKey": "H:Emerson",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Farnum",
+    "memberKey": "H:Farnum",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Firment",
+    "memberKey": "H:Firment",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fisher",
+    "memberKey": "H:Fisher",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Fontenot",
+    "memberKey": "H:Fontenot",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Freeman",
+    "memberKey": "H:Freeman",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Freiberg",
+    "memberKey": "H:Freiberg",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Gadberry",
+    "memberKey": "H:Gadberry",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Galle",
+    "memberKey": "H:Galle",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Geymann",
+    "memberKey": "H:Geymann",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Glorioso",
+    "memberKey": "H:Glorioso",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Green",
+    "memberKey": "H:Green",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hebert",
+    "memberKey": "H:Hebert",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Henry",
+    "memberKey": "H:Henry",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Henry, C.",
+    "memberKey": "H:Henry, C.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Henry, D.",
+    "memberKey": "H:Henry, D.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Hilferty",
+    "memberKey": "H:Hilferty",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Horton",
+    "memberKey": "H:Horton",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Hughes",
+    "memberKey": "H:Hughes",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Illg",
+    "memberKey": "H:Illg",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jackson",
+    "memberKey": "H:Jackson",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Johnson, M.",
+    "memberKey": "H:Johnson, M.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Johnson, T.",
+    "memberKey": "H:Johnson, T.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Jordan",
+    "memberKey": "H:Jordan",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Kerner",
+    "memberKey": "H:Kerner",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Knox",
+    "memberKey": "H:Knox",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LaCombe",
+    "memberKey": "H:LaCombe",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "LaFleur",
+    "memberKey": "H:LaFleur",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Landry, J.",
+    "memberKey": "H:Landry, J.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Landry, M.",
+    "memberKey": "H:Landry, M.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Landry, T.",
+    "memberKey": "H:Landry, T.",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 16
+   },
+   {
+    "name": "Larvadain",
+    "memberKey": "H:Larvadain",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Lyons",
+    "memberKey": "H:Lyons",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mack",
+    "memberKey": "H:Mack",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Marcelle",
+    "memberKey": "H:Marcelle",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Martinez",
+    "memberKey": "H:Martinez",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "McCormick",
+    "memberKey": "H:McCormick",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McFarland",
+    "memberKey": "H:McFarland",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McMahen",
+    "memberKey": "H:McMahen",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "McMakin",
+    "memberKey": "H:McMakin",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Melerine",
+    "memberKey": "H:Melerine",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Mena",
+    "memberKey": "H:Mena",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Miller",
+    "memberKey": "H:Miller",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Moore",
+    "memberKey": "H:Moore",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Murray",
+    "memberKey": "H:Murray",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Muscarello",
+    "memberKey": "H:Muscarello",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Newell",
+    "memberKey": "H:Newell",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Orgeron",
+    "memberKey": "H:Orgeron",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Owen",
+    "memberKey": "H:Owen",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Phelps",
+    "memberKey": "H:Phelps",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Riser",
+    "memberKey": "H:Riser",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Romero",
+    "memberKey": "H:Romero",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Sawyer",
+    "memberKey": "H:Sawyer",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Schamerhorn",
+    "memberKey": "H:Schamerhorn",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Schlegel",
+    "memberKey": "H:Schlegel",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Spell",
+    "memberKey": "H:Spell",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "St. Blanc",
+    "memberKey": "H:St. Blanc",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Stagni",
+    "memberKey": "H:Stagni",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Tarver",
+    "memberKey": "H:Tarver",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Taylor",
+    "memberKey": "H:Taylor",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Thomas",
+    "memberKey": "H:Thomas",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Thompson",
+    "memberKey": "H:Thompson",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Turner",
+    "memberKey": "H:Turner",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Ventrella",
+    "memberKey": "H:Ventrella",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Villio",
+    "memberKey": "H:Villio",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Walters",
+    "memberKey": "H:Walters",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wilder",
+    "memberKey": "H:Wilder",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wiley",
+    "memberKey": "H:Wiley",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Willard",
+    "memberKey": "H:Willard",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Wright",
+    "memberKey": "H:Wright",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Wyble",
+    "memberKey": "H:Wyble",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Young",
+    "memberKey": "H:Young",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Zeringue",
+    "memberKey": "H:Zeringue",
+    "kind": "unprofiled sitting representative (not an active profiled Louisiana state legislator in cmp-data.js)",
+    "votes": 20
+   }
+  ]
+ },
+ "rollSelectionNotes": [
+  "For each Act, each chamber's last passage vote on the enacted text is selected: final passage when the bill was returned without changes, the originating chamber's concurrence in the other chamber's amendments, or adoption of the conference committee report (SB 312, 2026).",
+  "All selected roll calls are contested (losing side at least 10% of yea + nay), so none is skipped as lopsided.",
+  "All 20 curated Acts were signed by the Governor. The 2025 and 2026 Regular Sessions produced no full veto overrides; only line-item vetoes of appropriation bills appear."
+ ],
+ "rollVerification": [
+  {
+   "bill": "SB 15",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-10",
+   "motion": "Senate roll call #883 (Concurred)",
+   "sequence": 883,
+   "kind": "concurrence",
+   "historyAction": "Amendments proposed by the House read and concurred in by a vote of 28 yeas and 9 nays.",
+   "act": "2025 Regular Session Act 399",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1424097",
+   "officialTally": [
+    28,
+    9,
+    2
+   ],
+   "recomputedTally": [
+    28,
+    9,
+    2
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 15",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-09",
+   "motion": "House roll call #1039 (Passed)",
+   "sequence": 1039,
+   "kind": "passage",
+   "historyAction": "Read third time by title, roll called on final passage, yeas 71, nays 30. Finally passed, ordered to the Senate.",
+   "act": "2025 Regular Session Act 399",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1423582",
+   "officialTally": [
+    71,
+    30,
+    4
+   ],
+   "recomputedTally": [
+    71,
+    30,
+    4
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 99",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-05-29",
+   "motion": "Senate roll call #483 (Passed)",
+   "sequence": 483,
+   "kind": "passage",
+   "historyAction": "Rules suspended. Read by title, passed by a vote of 28 yeas and 10 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 139",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1419561",
+   "officialTally": [
+    28,
+    10,
+    1
+   ],
+   "recomputedTally": [
+    28,
+    10,
+    1
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 99",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-07",
+   "motion": "House roll call #269 (Passed)",
+   "sequence": 269,
+   "kind": "passage",
+   "historyAction": "Read third time by title, roll called on final passage, yeas 70, nays 27. Finally passed, title adopted, ordered to the Senate.",
+   "act": "2025 Regular Session Act 139",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1412486",
+   "officialTally": [
+    70,
+    27,
+    7
+   ],
+   "recomputedTally": [
+    70,
+    27,
+    7
+   ],
+   "memberRows": 104,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 289",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-02",
+   "motion": "Senate roll call #585 (Passed)",
+   "sequence": 585,
+   "kind": "passage",
+   "historyAction": "Read by title, passed by a vote of 27 yeas and 9 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 175",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1420549",
+   "officialTally": [
+    27,
+    9,
+    3
+   ],
+   "recomputedTally": [
+    27,
+    9,
+    3
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 289",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-12",
+   "motion": "House roll call #328 (Passed)",
+   "sequence": 328,
+   "kind": "passage",
+   "historyAction": "Read third time by title, roll called on final passage, yeas 81, nays 14. Finally passed, title adopted, ordered to the Senate.",
+   "act": "2025 Regular Session Act 175",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1413831",
+   "officialTally": [
+    81,
+    14,
+    9
+   ],
+   "recomputedTally": [
+    81,
+    14,
+    9
+   ],
+   "memberRows": 104,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 407",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-08",
+   "motion": "Senate roll call #713 (Passed)",
+   "sequence": 713,
+   "kind": "passage",
+   "historyAction": "Rules suspended. Read by title, passed by a vote of 29 yeas and 9 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 273",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1422781",
+   "officialTally": [
+    29,
+    9,
+    1
+   ],
+   "recomputedTally": [
+    29,
+    9,
+    1
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 407",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-22",
+   "motion": "House roll call #606 (Passed)",
+   "sequence": 606,
+   "kind": "passage",
+   "historyAction": "Read third time by title, roll called on final passage, yeas 71, nays 16. Finally passed, title adopted, ordered to the Senate.",
+   "act": "2025 Regular Session Act 273",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1417675",
+   "officialTally": [
+    71,
+    16,
+    18
+   ],
+   "recomputedTally": [
+    71,
+    16,
+    18
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 425",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-08",
+   "motion": "Senate roll call #715 (Passed)",
+   "sequence": 715,
+   "kind": "passage",
+   "historyAction": "Rules suspended.  The amended bill was read by title, passed by a vote of 30 yeas and 7 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 275",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1422786",
+   "officialTally": [
+    30,
+    7,
+    2
+   ],
+   "recomputedTally": [
+    30,
+    7,
+    2
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 425",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-09",
+   "motion": "House roll call #1003 (Concurred)",
+   "sequence": 1003,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 81, nays 19, Senate amendments concurred in.",
+   "act": "2025 Regular Session Act 275",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1423285",
+   "officialTally": [
+    81,
+    19,
+    5
+   ],
+   "recomputedTally": [
+    81,
+    19,
+    5
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 575",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-08",
+   "motion": "Senate roll call #764 (Passed)",
+   "sequence": 764,
+   "kind": "passage",
+   "historyAction": "Senate floor amendments read and adopted.  Read by title, passed by a vote of 28 yeas and 9 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 383",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1423004",
+   "officialTally": [
+    28,
+    9,
+    2
+   ],
+   "recomputedTally": [
+    28,
+    9,
+    2
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 575",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-10",
+   "motion": "House roll call #1141 (Concurred)",
+   "sequence": 1141,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 77, nays 19, Senate amendments concurred in.",
+   "act": "2025 Regular Session Act 383",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1424351",
+   "officialTally": [
+    77,
+    19,
+    9
+   ],
+   "recomputedTally": [
+    77,
+    19,
+    9
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 307",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-09",
+   "motion": "Senate roll call #780 (Passed)",
+   "sequence": 780,
+   "kind": "passage",
+   "historyAction": "Rules suspended.  Senate floor amendments read and adopted.  Read by title, passed by a vote of 27 yeas and 10 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 351",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1423332",
+   "officialTally": [
+    27,
+    10,
+    2
+   ],
+   "recomputedTally": [
+    27,
+    10,
+    2
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 307",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-10",
+   "motion": "House roll call #1117 (Concurred)",
+   "sequence": 1117,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 73, nays 12, Senate amendments concurred in.",
+   "act": "2025 Regular Session Act 351",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1424205",
+   "officialTally": [
+    73,
+    12,
+    20
+   ],
+   "recomputedTally": [
+    73,
+    12,
+    20
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 554",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-09",
+   "motion": "Senate roll call #787 (Passed)",
+   "sequence": 787,
+   "kind": "passage",
+   "historyAction": "Rules suspended. Read by title, passed by a vote of 28 yeas and 11 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 292",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1423351",
+   "officialTally": [
+    28,
+    11,
+    0
+   ],
+   "recomputedTally": [
+    28,
+    11,
+    0
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 554",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-06",
+   "motion": "House roll call #228 (Passed)",
+   "sequence": 228,
+   "kind": "passage",
+   "historyAction": "Read third time by title, amended, roll called on final passage, yeas 75, nays 21. Finally passed, title adopted, ordered to the Senate.",
+   "act": "2025 Regular Session Act 292",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1411888",
+   "officialTally": [
+    75,
+    21,
+    8
+   ],
+   "recomputedTally": [
+    75,
+    21,
+    8
+   ],
+   "memberRows": 104,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 153",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-02",
+   "motion": "Senate roll call #619 (Passed)",
+   "sequence": 619,
+   "kind": "passage",
+   "historyAction": "Read by title, passed by a vote of 28 yeas and 8 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2025 Regular Session Act 151",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1420644",
+   "officialTally": [
+    28,
+    8,
+    3
+   ],
+   "recomputedTally": [
+    28,
+    8,
+    3
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 153",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-05-05",
+   "motion": "House roll call #180 (Passed)",
+   "sequence": 180,
+   "kind": "passage",
+   "historyAction": "Read third time by title, amended, roll called on final passage, yeas 73, nays 24. Finally passed, title adopted, ordered to the Senate.",
+   "act": "2025 Regular Session Act 151",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1411316",
+   "officialTally": [
+    73,
+    24,
+    7
+   ],
+   "recomputedTally": [
+    73,
+    24,
+    7
+   ],
+   "memberRows": 104,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 245",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-06-10",
+   "motion": "Senate roll call #900 (Concurred)",
+   "sequence": 900,
+   "kind": "concurrence",
+   "historyAction": "Amendments proposed by the House read and concurred in by a vote of 30 yeas and 7 nays.",
+   "act": "2025 Regular Session Act 467",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1424136",
+   "officialTally": [
+    30,
+    7,
+    2
+   ],
+   "recomputedTally": [
+    30,
+    7,
+    2
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 245",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-06-09",
+   "motion": "House roll call #1028 (Passed)",
+   "sequence": 1028,
+   "kind": "passage",
+   "historyAction": "Read third time by title, amended, roll called on final passage, yeas 72, nays 28. Finally passed, ordered to the Senate.",
+   "act": "2025 Regular Session Act 467",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1423806",
+   "officialTally": [
+    72,
+    28,
+    5
+   ],
+   "recomputedTally": [
+    72,
+    28,
+    5
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 691",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-11",
+   "motion": "Senate roll call #703 (Passed)",
+   "sequence": 703,
+   "kind": "passage",
+   "historyAction": "Read by title, passed by a vote of 28 yeas and 8 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2026 Regular Session Act 6",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1471034",
+   "officialTally": [
+    28,
+    8,
+    3
+   ],
+   "recomputedTally": [
+    28,
+    8,
+    3
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 691",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-31",
+   "motion": "House roll call #236 (Passed)",
+   "sequence": 236,
+   "kind": "passage",
+   "historyAction": "Read third time by title, roll called on final passage, yeas 74, nays 29. Finally passed, title adopted, ordered to the Senate.",
+   "act": "2026 Regular Session Act 6",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1458012",
+   "officialTally": [
+    74,
+    29,
+    2
+   ],
+   "recomputedTally": [
+    74,
+    29,
+    2
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1137",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-13",
+   "motion": "Senate roll call #859 (Passed)",
+   "sequence": 859,
+   "kind": "passage",
+   "historyAction": "Rules suspended.  Senate floor amendments read and adopted.  Read by title, passed by a vote of 26 yeas and 9 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2026 Regular Session Act 579",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1472636",
+   "officialTally": [
+    26,
+    9,
+    4
+   ],
+   "recomputedTally": [
+    26,
+    9,
+    4
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1137",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-20",
+   "motion": "House roll call #1447 (Concurred)",
+   "sequence": 1447,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 70, nays 24, Senate amendments concurred in.",
+   "act": "2026 Regular Session Act 579",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1475027",
+   "officialTally": [
+    70,
+    24,
+    11
+   ],
+   "recomputedTally": [
+    70,
+    24,
+    11
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1203",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-28",
+   "motion": "Senate roll call #1516 (Passed)",
+   "sequence": 1516,
+   "kind": "passage",
+   "historyAction": "Senate floor amendments read and adopted.  Read by title, passed by a vote of 27 yeas and 7 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2026 Regular Session Act 885",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1478247",
+   "officialTally": [
+    27,
+    7,
+    5
+   ],
+   "recomputedTally": [
+    27,
+    7,
+    5
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 1203",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-29",
+   "motion": "House roll call #1755 (Concurred)",
+   "sequence": 1755,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 73, nays 19, Senate amendments concurred in.",
+   "act": "2026 Regular Session Act 885",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1479062",
+   "officialTally": [
+    73,
+    19,
+    13
+   ],
+   "recomputedTally": [
+    73,
+    19,
+    13
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 312",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-31",
+   "motion": "Senate roll call #1593 (Conference committee report adopted)",
+   "sequence": 1593,
+   "kind": "conference",
+   "historyAction": "Conference Committee Report read; adopted by a vote of 25 yeas and 9 nays.",
+   "act": "2026 Regular Session Act 756",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1479275",
+   "officialTally": [
+    25,
+    9,
+    5
+   ],
+   "recomputedTally": [
+    25,
+    9,
+    5
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 312",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-31",
+   "motion": "House roll call #1798 (Conference committee report adopted)",
+   "sequence": 1798,
+   "kind": "conference",
+   "historyAction": "Conference Committee Report read, roll called, yeas 62, nays 32. The Conference Committee Report was adopted.",
+   "act": "2026 Regular Session Act 756",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1479337",
+   "officialTally": [
+    62,
+    32,
+    11
+   ],
+   "recomputedTally": [
+    62,
+    32,
+    11
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 306",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-18",
+   "motion": "Senate roll call #907 (Concurred)",
+   "sequence": 907,
+   "kind": "concurrence",
+   "historyAction": "Amendments proposed by the House read and concurred in by a vote of 31 yeas and 5 nays.",
+   "act": "2026 Regular Session Act 379",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1473565",
+   "officialTally": [
+    31,
+    5,
+    3
+   ],
+   "recomputedTally": [
+    31,
+    5,
+    3
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 306",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-11",
+   "motion": "House roll call #1128 (Passed)",
+   "sequence": 1128,
+   "kind": "passage",
+   "historyAction": "Read third time by title, amended, roll called on final passage, yeas 75, nays 20. Finally passed, ordered to the Senate.",
+   "act": "2026 Regular Session Act 379",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1471201",
+   "officialTally": [
+    75,
+    20,
+    10
+   ],
+   "recomputedTally": [
+    75,
+    20,
+    10
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 307",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-20",
+   "motion": "Senate roll call #1058 (Concurred)",
+   "sequence": 1058,
+   "kind": "concurrence",
+   "historyAction": "Amendments proposed by the House read and concurred in by a vote of 26 yeas and 7 nays.",
+   "act": "2026 Regular Session Act 487",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1475147",
+   "officialTally": [
+    26,
+    7,
+    6
+   ],
+   "recomputedTally": [
+    26,
+    7,
+    6
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 307",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-19",
+   "motion": "House roll call #1367 (Passed)",
+   "sequence": 1367,
+   "kind": "passage",
+   "historyAction": "Read third time by title, amended, roll called on final passage, yeas 74, nays 23. Finally passed, ordered to the Senate.",
+   "act": "2026 Regular Session Act 487",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1474249",
+   "officialTally": [
+    74,
+    23,
+    8
+   ],
+   "recomputedTally": [
+    74,
+    23,
+    8
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 775",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-28",
+   "motion": "Senate roll call #1532 (Passed)",
+   "sequence": 1532,
+   "kind": "passage",
+   "historyAction": "Senate floor amendments read and adopted.  Read by title, passed by a vote of 28 yeas and 7 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2026 Regular Session Act 835",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1478405",
+   "officialTally": [
+    28,
+    7,
+    4
+   ],
+   "recomputedTally": [
+    28,
+    7,
+    4
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 775",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-29",
+   "motion": "House roll call #1738 (Concurred)",
+   "sequence": 1738,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 67, nays 30, Senate amendments concurred in.",
+   "act": "2026 Regular Session Act 835",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1478870",
+   "officialTally": [
+    67,
+    30,
+    8
+   ],
+   "recomputedTally": [
+    67,
+    30,
+    8
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 578",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-21",
+   "motion": "Senate roll call #1141 (Passed)",
+   "sequence": 1141,
+   "kind": "passage",
+   "historyAction": "Rules suspended.  Senate floor amendments read and adopted.  Read by title, passed by a vote of 27 yeas and 8 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2026 Regular Session Act 814",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1475722",
+   "officialTally": [
+    27,
+    8,
+    4
+   ],
+   "recomputedTally": [
+    27,
+    8,
+    4
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 578",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-27",
+   "motion": "House roll call #1597 (Concurred)",
+   "sequence": 1597,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 70, nays 25, Senate amendments concurred in.",
+   "act": "2026 Regular Session Act 814",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1477870",
+   "officialTally": [
+    70,
+    25,
+    10
+   ],
+   "recomputedTally": [
+    70,
+    25,
+    10
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 58",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-23",
+   "motion": "Senate roll call #87 (Passed)",
+   "sequence": 87,
+   "kind": "passage",
+   "historyAction": "Senate floor amendments read and adopted.  Read by title and passed by a vote of 28 yeas and 7 nays; ordered reengrossed and sent to the House.  Motion to reconsider tabled.",
+   "act": "2026 Regular Session Act 349",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1452847",
+   "officialTally": [
+    28,
+    7,
+    3
+   ],
+   "recomputedTally": [
+    28,
+    7,
+    3
+   ],
+   "memberRows": 38,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 58",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-13",
+   "motion": "House roll call #1264 (Passed)",
+   "sequence": 1264,
+   "kind": "passage",
+   "historyAction": "Read third time by title, roll called on final passage, yeas 80, nays 15. Finally passed, ordered to the Senate.",
+   "act": "2026 Regular Session Act 349",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1472517",
+   "officialTally": [
+    80,
+    15,
+    10
+   ],
+   "recomputedTally": [
+    80,
+    15,
+    10
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 137",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-05-21",
+   "motion": "Senate roll call #1131 (Passed)",
+   "sequence": 1131,
+   "kind": "passage",
+   "historyAction": "Rules suspended.  Senate floor amendments read and adopted.  Read by title, passed by a vote of 29 yeas and 6 nays, and ordered returned to the House.  Motion to reconsider tabled.",
+   "act": "2026 Regular Session Act 619",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1475704",
+   "officialTally": [
+    29,
+    6,
+    4
+   ],
+   "recomputedTally": [
+    29,
+    6,
+    4
+   ],
+   "memberRows": 39,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 137",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-05-27",
+   "motion": "House roll call #1589 (Concurred)",
+   "sequence": 1589,
+   "kind": "concurrence",
+   "historyAction": "Read by title, roll called, yeas 72, nays 21. The Senate amendments, having received two-thirds vote of the elected members, were concurred in.",
+   "act": "2026 Regular Session Act 619",
+   "votesUrl": "https://legis.la.gov/legis/ViewDocument.aspx?d=1477746",
+   "officialTally": [
+    72,
+    21,
+    12
+   ],
+   "recomputedTally": [
+    72,
+    21,
+    12
+   ],
+   "memberRows": 105,
+   "lopsided": false,
+   "verified": true
+  }
+ ]
+}
