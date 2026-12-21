@@ -1,0 +1,359 @@
+{
+ "state": "OR",
+ "stateName": "Oregon",
+ "legislature": "Oregon Legislative Assembly",
+ "session": "2025 Regular Session and 2026 Regular Session",
+ "source": "Oregon Legislative Assembly official OLIS public OData service (api.oregonlegislature.gov/odata/ODataService.svc: Measures, MeasureHistoryActions with printed floor vote text, MeasureVotes member floor votes, Legislators) and official OLIS bill overview pages (olis.oregonlegislature.gov/liz) for the 2025 Regular Session and 2026 Regular Session: enacted Oregon Laws chapters signed by the Governor and official Senate and House floor roll-call votes",
+ "bills": [
+  {
+   "bill": "SB 243",
+   "billNumber": 243,
+   "year": 2025,
+   "session": "2025",
+   "title": "Ban on rapid fire activators for firearms",
+   "officialTitle": "Relating to firearms; and prescribing an effective date.",
+   "outcome": "Enacted (signed by Governor July 24, 2025; 2025 Oregon Laws Chapter 594)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB243",
+   "issues": [
+    {
+     "issueKey": "gun_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates the crimes of unlawful transport, manufacture or transfer, and of unlawful possession, of a rapid fire activator, punishable by up to 10 years' imprisonment."
+    }
+   ]
+  },
+  {
+   "bill": "SB 916",
+   "billNumber": 916,
+   "year": 2025,
+   "session": "2025",
+   "title": "Unemployment insurance benefits for workers unemployed because of a labor dispute",
+   "officialTitle": "Relating to unemployment insurance benefits for employees unemployed due to a labor dispute.",
+   "outcome": "Enacted (signed by Governor June 24, 2025; 2025 Oregon Laws Chapter 432)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB916",
+   "issues": [
+    {
+     "issueKey": "union_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Ends the rule that disqualifies workers unemployed because of an active labor dispute from unemployment insurance benefits, so striking workers can qualify after an unpaid waiting week."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2138",
+   "billNumber": 2138,
+   "year": 2025,
+   "session": "2025",
+   "title": "Expanded middle housing and single room occupancy allowances",
+   "officialTitle": "Relating to land use; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor July 17, 2025; 2025 Oregon Laws Chapter 476)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2138",
+   "issues": [
+    {
+     "issueKey": "housing_build",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands allowable middle housing and single room occupancies, extends middle housing requirements to urban unincorporated lands, and makes retroactive the ban on private restrictions that limit middle housing, accessory dwelling units or housing density."
+    }
+   ]
+  },
+  {
+   "bill": "HB 3054",
+   "billNumber": 3054,
+   "year": 2025,
+   "session": "2025",
+   "title": "Six percent cap on rent increases for spaces in manufactured home parks and marinas",
+   "officialTitle": "Relating to residential tenancies for a space in a facility; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor June 24, 2025; 2025 Oregon Laws Chapter 387)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3054",
+   "issues": [
+    {
+     "issueKey": "housing_support",
+     "supportMeaning": "yea_supports",
+     "rationale": "Fixes at six percent the maximum rent increase for rental spaces in larger manufactured home parks and marinas beginning in 2026, with an exception for tenant-approved infrastructure upgrades."
+    }
+   ]
+  },
+  {
+   "bill": "SB 605",
+   "billNumber": 605,
+   "year": 2025,
+   "session": "2025",
+   "title": "Ban on reporting medical debt to consumer reporting agencies",
+   "officialTitle": "Relating to medical debt reporting.",
+   "outcome": "Enacted (signed by Governor June 17, 2025; 2025 Oregon Laws Chapter 343)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB605",
+   "issues": [
+    {
+     "issueKey": "medical_debt",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits medical service providers from reporting the amount or existence of medical debt to a consumer reporting agency and bars such agencies from including medical debt they know of in consumer reports."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2586",
+   "billNumber": 2586,
+   "year": 2025,
+   "session": "2025",
+   "title": "In-state tuition exemption for asylum-seeking university students",
+   "officialTitle": "Relating to nonresident tuition exemption for asylum seekers; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor May 27, 2025; 2025 Oregon Laws Chapter 150)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2586",
+   "issues": [
+    {
+     "issueKey": "immigrant_benefits",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lets an asylum seeker who is a student at an Oregon public university or Oregon Health and Science University receive the exemption from nonresident tuition and fees."
+    }
+   ]
+  },
+  {
+   "bill": "SB 827",
+   "billNumber": 827,
+   "year": 2025,
+   "session": "2025",
+   "title": "Solar and Storage Rebate Program expanded to paired energy storage",
+   "officialTitle": "Relating to the Oregon Solar and Storage Rebate Program.",
+   "outcome": "Enacted (signed by Governor May 28, 2025; 2025 Oregon Laws Chapter 230)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB827",
+   "issues": [
+    {
+     "issueKey": "climate_action",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands the Oregon Solar and Storage Rebate Program to offer rebates for energy storage systems paired with previously installed solar electric systems."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2688",
+   "billNumber": 2688,
+   "year": 2025,
+   "session": "2025",
+   "title": "Prevailing wage for off-site custom work on public works",
+   "officialTitle": "Relating to the application of a prevailing rate of wage to off-site custom work for use in public works; and prescribing an effective date.",
+   "outcome": "Enacted (signed by Governor July 31, 2025; 2025 Oregon Laws Chapter 612)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2688",
+   "issues": [
+    {
+     "issueKey": "econ_workers",
+     "supportMeaning": "yea_supports",
+     "rationale": "Applies the prevailing rate of wage to off-site bespoke work fabricated, preconstructed, assembled or constructed to specifications for a particular public works project."
+    }
+   ]
+  },
+  {
+   "bill": "SB 426",
+   "billNumber": 426,
+   "year": 2025,
+   "session": "2025",
+   "title": "Owner and contractor liability for unpaid construction wages",
+   "officialTitle": "Relating to wages.",
+   "outcome": "Enacted (signed by Governor June 9, 2025; 2025 Oregon Laws Chapter 287)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB426",
+   "issues": [
+    {
+     "issueKey": "econ_workers",
+     "supportMeaning": "yea_supports",
+     "rationale": "Makes a property owner and a direct contractor jointly and severally liable for unpaid wages owed to unrepresented employees of the direct contractor and subcontractors at any tier."
+    }
+   ]
+  },
+  {
+   "bill": "HB 3644",
+   "billNumber": 3644,
+   "year": 2025,
+   "session": "2025",
+   "title": "Statewide shelter program for homelessness",
+   "officialTitle": "Relating to a statewide shelter program; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor July 17, 2025; 2025 Oregon Laws Chapter 510)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3644",
+   "issues": [
+    {
+     "issueKey": "homeless",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the Housing and Community Services Department to establish a statewide shelter program in which regional coordinators administer funding to shelter providers."
+    }
+   ]
+  },
+  {
+   "bill": "HB 4088",
+   "billNumber": 4088,
+   "year": 2026,
+   "session": "2026",
+   "title": "State policy protecting reproductive health care and gender-affirming treatment",
+   "officialTitle": "Relating to health; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor March 31, 2026; 2026 Oregon Laws Chapter 52)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4088",
+   "issues": [
+    {
+     "issueKey": "pro_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Declares it state policy to protect engagement in reproductive health care, limits cooperation with out-of-state cases against that care, and protects midwives who provide it."
+    },
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Declares it state policy to protect engagement in gender-affirming treatment and makes certain records and information about that care private."
+    }
+   ]
+  },
+  {
+   "bill": "HB 4127",
+   "billNumber": 4127,
+   "year": 2026,
+   "session": "2026",
+   "title": "State payments to nonprofit reproductive health care providers ineligible for federal Medicaid funds",
+   "officialTitle": "Relating to Medicaid payments to reproductive health care providers; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor March 31, 2026; 2026 Oregon Laws Chapter 63)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4127",
+   "issues": [
+    {
+     "issueKey": "pro_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the Oregon Health Authority to use state funds to pay nonprofit reproductive health care providers that cannot receive federal Medicaid funds for services to medical assistance recipients."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1590",
+   "billNumber": 1590,
+   "year": 2026,
+   "session": "2026",
+   "title": "Ban on state help for federal privatization of federally owned public lands",
+   "officialTitle": "Relating to public lands; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor March 31, 2026; 2026 Oregon Laws Chapter 97)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1590",
+   "issues": [
+    {
+     "issueKey": "lands_keep_public",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits public bodies from assisting the federal government with privatization of certain federally owned lands."
+    }
+   ]
+  },
+  {
+   "bill": "HB 4138",
+   "billNumber": 4138,
+   "year": 2026,
+   "session": "2026",
+   "title": "Police uniform identification and limits on officer facial coverings",
+   "officialTitle": "Relating to limitations on the actions of public employees; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor March 31, 2026; 2026 Oregon Laws Chapter 66)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4138",
+   "issues": [
+    {
+     "issueKey": "police_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires law enforcement officers to wear uniforms with specified identifying information, bars officers from wearing facial coverings except in specified circumstances, and allows injunctions when the rules are violated."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1587",
+   "billNumber": 1587,
+   "year": 2026,
+   "session": "2026",
+   "title": "Limits on public body disclosure of personal information to data brokers",
+   "officialTitle": "Relating to data brokers; and prescribing an effective date.",
+   "outcome": "Enacted (signed by Governor March 31, 2026; 2026 Oregon Laws Chapter 96)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1587",
+   "issues": [
+    {
+     "issueKey": "privacy_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits public bodies from disclosing personally identifiable information to a data broker unless the data broker attests the information will not be sold or transferred for federal immigration enforcement."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1598",
+   "billNumber": 1598,
+   "year": 2026,
+   "session": "2026",
+   "title": "Health plan coverage of preventive health services and recommended immunizations",
+   "officialTitle": "Relating to access to health services; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor March 31, 2026; 2026 Oregon Laws Chapter 100)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1598",
+   "issues": [
+    {
+     "issueKey": "healthcare",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires certain health benefit plans to cover preventive health services under federal rules in effect on June 30, 2025, and immunizations later recommended by the Public Health Officer."
+    }
+   ]
+  },
+  {
+   "bill": "HB 4075",
+   "billNumber": 4075,
+   "year": 2026,
+   "session": "2026",
+   "title": "State loan guarantee to stabilize a rural hospital",
+   "officialTitle": "Relating to hospital finance; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor April 7, 2026; 2026 Oregon Laws Chapter 111)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4075",
+   "issues": [
+    {
+     "issueKey": "health_rural",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the State Treasurer to use up to $44 million from the Unclaimed Property and Estates Fund to guarantee a loan made to a rural hospital for financial stabilization."
+    }
+   ]
+  },
+  {
+   "bill": "HB 4031",
+   "billNumber": 4031,
+   "year": 2026,
+   "session": "2026",
+   "title": "Site certificate exemption for qualifying renewable energy facilities",
+   "officialTitle": "Relating to the siting of renewable energy facilities; and prescribing an effective date.",
+   "outcome": "Enacted (signed by Governor March 5, 2026; 2026 Oregon Laws Chapter 12)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4031",
+   "issues": [
+    {
+     "issueKey": "permitting_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Exempts qualifying renewable energy facilities from needing a site certificate from the Energy Facility Siting Council when they qualify for federal renewable tax credits and meet placed-in-service and application deadlines."
+    },
+    {
+     "issueKey": "climate_action",
+     "supportMeaning": "yea_supports",
+     "rationale": "Speeds siting of renewable energy facilities that qualify for federal renewable energy tax credits by removing the state site certificate requirement."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1594",
+   "billNumber": 1594,
+   "year": 2026,
+   "session": "2026",
+   "title": "Consultation on model policies limiting immigration enforcement at public facilities",
+   "officialTitle": "Relating to immigration; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor March 31, 2026; 2026 Oregon Laws Chapter 98)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1594",
+   "issues": [
+    {
+     "issueKey": "sanctuary_cities",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the Department of Justice to consult with the Office of Immigrant and Refugee Advancement when developing, reviewing or updating model policies intended to limit immigration enforcement at public facilities."
+    }
+   ]
+  },
+  {
+   "bill": "HB 4036",
+   "billNumber": 4036,
+   "year": 2026,
+   "session": "2026",
+   "title": "Bond fund to preserve affordable housing at risk of loss",
+   "officialTitle": "Relating to affordable housing; and declaring an emergency.",
+   "outcome": "Enacted (signed by Governor April 7, 2026; 2026 Oregon Laws Chapter 107)",
+   "sourceUrl": "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/HB4036",
+   "issues": [
+    {
+     "issueKey": "housing_support",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes the Housing Opportunity, Longevity and Durability Fund for Article XI-Q bond proceeds used by the Housing and Community Services Department to preserve affordable housing at risk of loss."
+    }
+   ]
+  }
+ ]
+}

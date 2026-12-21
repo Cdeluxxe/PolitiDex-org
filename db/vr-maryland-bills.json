@@ -1,0 +1,359 @@
+{
+ "state": "MD",
+ "stateName": "Maryland",
+ "legislature": "Maryland General Assembly",
+ "session": "2025 Regular Session and 2026 Regular Session",
+ "source": "Maryland General Assembly official legislation index (mgaleg.maryland.gov/<session>/misc/billsmasterlist/legislation.json), bill history pages (mgaleg.maryland.gov/mgawebsite/Legislation/Details), official Chapter PDFs, and official Senate and House floor roll-call vote PDFs for the 2025 and 2026 Regular Sessions (and the 2026 Special Session veto override): enacted Chapters, including a veto override and a Chapter enacted without the Governor's signature, and official floor roll-call votes",
+ "bills": [
+  {
+   "bill": "SB 848",
+   "billNumber": 848,
+   "year": 2025,
+   "session": "2025",
+   "title": "Public Health Abortion Grant Program",
+   "officialTitle": "AN ACT concerning Public Health Abortion Grant Program – Establishment",
+   "outcome": "Enacted (approved by the Governor May 13, 2025; 2025 Laws of Maryland Chapter 436)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0848?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "pro_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes the Public Health Abortion Grant Program and Fund to provide grants that improve access to abortion care clinical services in Maryland."
+    }
+   ]
+  },
+  {
+   "bill": "HB 424",
+   "billNumber": 424,
+   "year": 2025,
+   "session": "2025",
+   "title": "Prescription Drug Affordability Board upper payment limits",
+   "officialTitle": "AN ACT concerning Prescription Drug Affordability Board – Authority for Upper Payment Limits and Stakeholder Council Membership (Lowering Prescription Drug Costs for All Marylanders Now Act)",
+   "outcome": "Enacted (approved by the Governor May 20, 2025; 2025 Laws of Maryland Chapter 611)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0424?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "health_drug_prices",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires the Prescription Drug Affordability Board, under certain circumstances, to set upper payment limits for prescription drugs that have led or will lead to affordability challenges."
+    }
+   ]
+  },
+  {
+   "bill": "HB 853",
+   "billNumber": 853,
+   "year": 2025,
+   "session": "2025",
+   "title": "Maryland Second Look Act sentence reduction",
+   "officialTitle": "AN ACT concerning Criminal Procedure – Petition to Reduce Postconviction Review – Procedure to Reduce Duration of Sentence (Maryland Second Look Act)",
+   "outcome": "Enacted (approved by the Governor April 22, 2025; 2025 Laws of Maryland Chapter 96)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0853?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "justice_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lets certain people convicted between ages 18 and 25 who have served at least 20 years file a motion asking a court to reduce the duration of their sentence."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1222",
+   "billNumber": 1222,
+   "year": 2025,
+   "session": "2025",
+   "title": "Maryland Values Act limits on immigration enforcement at sensitive locations",
+   "officialTitle": "AN ACT concerning Public Safety – Immigration Enforcement (Maryland Values Act)",
+   "outcome": "Enacted (approved by the Governor May 20, 2025; 2025 Laws of Maryland Chapter 718)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1222?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "sanctuary_cities",
+     "supportMeaning": "yea_supports",
+     "rationale": "Limits federal immigration enforcement access to nonpublic areas of sensitive locations such as schools and libraries, and requires Attorney General guidance on immigration enforcement at those locations."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1503",
+   "billNumber": 1503,
+   "year": 2025,
+   "session": "2025",
+   "title": "Paid family and medical leave for Executive Branch employees",
+   "officialTitle": "AN ACT concerning State Personnel – Paid Family and Medical Leave",
+   "outcome": "Enacted (approved by the Governor May 20, 2025; 2025 Laws of Maryland Chapter 606)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1503?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "paid_leave",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires regulations governing paid family and medical leave benefits for Executive Branch employees and lets those employees request the leave beginning July 1, 2026."
+    }
+   ]
+  },
+  {
+   "bill": "HB 765",
+   "billNumber": 765,
+   "year": 2025,
+   "session": "2025",
+   "title": "Hospital sale of patient medical debt for cancellation",
+   "officialTitle": "AN ACT concerning Hospitals – Medical Debt Collection – Sale of Patient Debt",
+   "outcome": "Enacted (approved by the Governor May 20, 2025; 2025 Laws of Maryland Chapter 750)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0765?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "medical_debt",
+     "supportMeaning": "yea_supports",
+     "rationale": "Allows hospitals to sell patient medical debt only to a governmental unit or nonprofit for the purpose of canceling the debt, and bars further collection on debt that was sold."
+    }
+   ]
+  },
+  {
+   "bill": "SB 931",
+   "billNumber": 931,
+   "year": 2025,
+   "session": "2025",
+   "title": "Renewable Energy Certainty Act solar generation and siting",
+   "officialTitle": "AN ACT concerning Public Utilities – Generating Stations – Generation and Siting (Renewable Energy Certainty Act)",
+   "outcome": "Enacted (approved by the Governor May 20, 2025; 2025 Laws of Maryland Chapter 623)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0931?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "climate_action",
+     "supportMeaning": "yea_supports",
+     "rationale": "Creates a distributed generation certificate for certain distributed solar energy generating systems and sets siting and design requirements for generating stations, easing solar energy development."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1082",
+   "billNumber": 1082,
+   "year": 2025,
+   "session": "2025",
+   "title": "State-Based Health Insurance Subsidies Program",
+   "officialTitle": "AN ACT concerning Health Insurance – Individual Market Stabilization – Establishment of the State–Based Health Insurance Subsidies Program",
+   "outcome": "Enacted (approved by the Governor May 13, 2025; 2025 Laws of Maryland Chapter 468)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1082?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "aca_subsidies",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes a State-Based Health Insurance Subsidies Program to provide subsidies that offset reductions in federal advance premium tax credits for calendar years 2026 through 2028."
+    }
+   ]
+  },
+  {
+   "bill": "SB 120",
+   "billNumber": 120,
+   "year": 2025,
+   "session": "2025",
+   "title": "Limits on restrictions on solar collector systems",
+   "officialTitle": "AN ACT concerning Restrictions on Use – Solar Collector Systems – Alteration",
+   "outcome": "Enacted (approved by the Governor May 13, 2025; 2025 Laws of Maryland Chapter 516)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0120?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "climate_action",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits land use restrictions that raise the cost of installing a solar collector system by at least 5% or cut its efficiency by at least 10%, making rooftop and on-site solar easier to install."
+    }
+   ]
+  },
+  {
+   "bill": "HB 619",
+   "billNumber": 619,
+   "year": 2025,
+   "session": "2025",
+   "title": "Sales and use tax exemption for cannabis business sales",
+   "officialTitle": "AN ACT concerning Sales and Use Tax – Sales Between Cannabis Businesses and Cannabis Nurseries – Exemption",
+   "outcome": "Enacted (approved by the Governor May 20, 2025; 2025 Laws of Maryland Chapter 637)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0619?ys=2025RS",
+   "issues": [
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Expands the sales and use tax exemption for certain cannabis sales to include sales between licensed cannabis businesses and registered cannabis nurseries."
+    },
+    {
+     "issueKey": "cannabis_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Changes the tax treatment of Maryland's licensed cannabis industry by extending the sales and use tax exemption to sales between cannabis businesses and cannabis nurseries."
+    }
+   ]
+  },
+  {
+   "bill": "SB 245",
+   "billNumber": 245,
+   "year": 2026,
+   "session": "2026",
+   "title": "Prohibition on immigration enforcement agreements",
+   "officialTitle": "AN ACT concerning Public Safety – Immigration Enforcement Agreements – Prohibition",
+   "outcome": "Enacted (approved by the Governor February 17, 2026; 2026 Laws of Maryland Chapter 1)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0245?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "sanctuary_cities",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits the State, local governments, and county sheriffs from entering into immigration enforcement agreements and requires existing agreements to end when the Act takes effect."
+    }
+   ]
+  },
+  {
+   "bill": "SB 334",
+   "billNumber": 334,
+   "year": 2026,
+   "session": "2026",
+   "title": "Ban on machine gun convertible pistols",
+   "officialTitle": "AN ACT concerning Criminal Law – Firearm Crimes – Machine Gun Convertible Pistols",
+   "outcome": "Enacted (approved by the Governor May 26, 2026; 2026 Laws of Maryland Chapter 771)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0334?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "gun_safety",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits manufacturing, selling, purchasing, receiving, or transferring certain machine gun convertible pistols on or after January 1, 2027, subject to exceptions."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1530",
+   "billNumber": 1530,
+   "year": 2026,
+   "session": "2026",
+   "title": "Undocumented students out-of-state tuition exemption",
+   "officialTitle": "AN ACT concerning Higher Education – Undocumented Students – Out–of–State Tuition Exemption Eligibility",
+   "outcome": "Enacted (approved by the Governor May 26, 2026; 2026 Laws of Maryland Chapter 799)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1530?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "immigrant_benefits",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lowers from 3 years to 2 years the tax-filing period an undocumented student or the student's parent must meet to qualify for the out-of-state tuition exemption at public colleges."
+    }
+   ]
+  },
+  {
+   "bill": "SB 791",
+   "billNumber": 791,
+   "year": 2026,
+   "session": "2026",
+   "title": "Community Trust Act limits on immigration enforcement by corrections and police",
+   "officialTitle": "AN ACT concerning Correctional Services and Public Safety Criminal Procedure – Immigration Enforcement – Prohibitions (Community Trust Act)",
+   "outcome": "Enacted (became law without the Governor's signature under Article II, Section 17(c) of the Maryland Constitution May 31, 2026; 2026 Laws of Maryland Chapter 872)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0791?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "sanctuary_cities",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits state and local correctional facilities and law enforcement agents from taking certain actions related to immigration enforcement, subject to exceptions."
+    }
+   ]
+  },
+  {
+   "bill": "HB 862",
+   "billNumber": 862,
+   "year": 2026,
+   "session": "2026",
+   "title": "Two-person crew requirement for freight trains",
+   "officialTitle": "AN ACT concerning Railroads – Required Crew for Movement of Freight",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly August 3, 2026; 2026 Laws of Maryland Chapter 879)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0862?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "union_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires freight trains operated in Maryland to have at least two crew members, subject to exceptions, with fines for violations."
+    }
+   ]
+  },
+  {
+   "bill": "HB 115",
+   "billNumber": 115,
+   "year": 2026,
+   "session": "2026",
+   "title": "Automatic restoration of voter registration after release",
+   "officialTitle": "AN ACT concerning Election Law – Individuals Released From State Correctional Facilities – Automatic Restoration of Voter Registration",
+   "outcome": "Enacted (approved by the Governor May 12, 2026; 2026 Laws of Maryland Chapter 428)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0115?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "voting_access",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires procedures and electronic transmission to automatically restore voter registration for people released from State correctional facilities."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1076",
+   "billNumber": 1076,
+   "year": 2026,
+   "session": "2026",
+   "title": "Over-the-counter contraception access at community colleges",
+   "officialTitle": "AN ACT concerning Higher Education Institutions – Over–the–Counter Contraception – Access and Reporting",
+   "outcome": "Enacted (approved by the Governor May 26, 2026; 2026 Laws of Maryland Chapter 674)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb1076?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "contraception_access",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires each community college to give students access to all methods of over-the-counter contraception and requires annual reports on contraception access."
+    }
+   ]
+  },
+  {
+   "bill": "SB 141",
+   "billNumber": 141,
+   "year": 2026,
+   "session": "2026",
+   "title": "Election misinformation, disinformation, and deepfakes",
+   "officialTitle": "AN ACT concerning Election Law – Election Misinformation, Election Disinformation, and Deepfakes",
+   "outcome": "Enacted (approved by the Governor May 12, 2026; 2026 Laws of Maryland Chapter 444)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0141?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "ai_deepfakes_elections",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits knowingly or recklessly creating, using, or disseminating a deepfake to produce materially false election information, and directs the State Administrator of Elections to respond to credible reports."
+    }
+   ]
+  },
+  {
+   "bill": "HB 548",
+   "billNumber": 548,
+   "year": 2026,
+   "session": "2026",
+   "title": "Maryland Housing Certainty Act permitting and vested rights",
+   "officialTitle": "AN ACT concerning Land Use – Permitting – Development Rights (Maryland Housing Certainty Act)",
+   "outcome": "Enacted (approved by the Governor May 26, 2026; 2026 Laws of Maryland Chapter 591)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0548?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "housing_build",
+     "supportMeaning": "yea_supports",
+     "rationale": "Locks housing development approvals to the laws in effect when a complete application is submitted and grants approved projects vested development rights for at least 5 years, giving housing developers more certainty."
+    },
+    {
+     "issueKey": "permitting_reform",
+     "supportMeaning": "yea_supports",
+     "rationale": "Changes local permitting rules so housing development applications are governed only by the laws and regulations in effect when a complete application is submitted."
+    }
+   ]
+  },
+  {
+   "bill": "HB 372",
+   "billNumber": 372,
+   "year": 2026,
+   "session": "2026",
+   "title": "Hospital emergency pregnancy-related care and termination",
+   "officialTitle": "AN ACT concerning Hospitals – Emergency Pregnancy–Related Medical Conditions – Procedures",
+   "outcome": "Enacted (approved by the Governor May 26, 2026; 2026 Laws of Maryland Chapter 789)",
+   "sourceUrl": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0372?ys=2026RS",
+   "issues": [
+    {
+     "issueKey": "pro_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires hospitals to screen emergency department patients for emergency pregnancy-related conditions and to allow termination of a pregnancy in certain circumstances."
+    }
+   ]
+  }
+ ]
+}

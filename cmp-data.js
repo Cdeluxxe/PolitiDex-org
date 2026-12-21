@@ -63983,9 +63983,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // LA-5 · Republican
+ // Sitting Louisiana HD 22 representative (legis.la.gov roster); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Louisiana seat held today (as for la_ford), so the Louisiana State record finds him.
  "firment": {
   "name": "\"Gabe\" Firment", "office": "U.S. House Candidate (LA-5)",
   "state": "Louisiana", "district": "5",
+  "heldOffice": "Louisiana State Representative", "heldDistrict": "HD 22",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -64015,9 +64019,13 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // LA-5 · Republican
+ // Sitting Louisiana HD 14 representative (legis.la.gov roster); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Louisiana seat held today (as for la_ford), so the Louisiana State record finds him.
  "michael_echols": {
   "name": "Michael Echols", "office": "U.S. House Candidate (LA-5)",
   "state": "Louisiana", "district": "5",
+  "heldOffice": "Louisiana State Representative", "heldDistrict": "HD 14",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -64047,25 +64055,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // LA-5 · Republican
+ // Sitting Louisiana SD 33 senator (legis.la.gov roster); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Louisiana seat held today (as for la_ford), so the Louisiana State record finds him.
  "stewart_cathey": {
   "name": "Stewart Cathey, Jr.", "office": "U.S. House Candidate (LA-5)",
   "state": "Louisiana", "district": "5",
+  "heldOffice": "Louisiana State Senator", "heldDistrict": "SD 33",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // LA-6 · Republican
+ // Sitting Louisiana SD 6 senator (legis.la.gov roster); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Louisiana seat held today (as for la_ford), so the Louisiana State record finds him.
  "edmonds": {
   "name": "\"Rick\" Edmonds", "office": "U.S. House Candidate (LA-6)",
   "state": "Louisiana", "district": "6",
+  "heldOffice": "Louisiana State Senator", "heldDistrict": "SD 6",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
  // LA-6 · Republican
+ // Sitting Louisiana SD 22 senator (legis.la.gov roster); the display office stays the candidacy row,
+ // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
+ // the Louisiana seat held today (as for la_ford), so the Louisiana State record finds him.
  "blake_miguez": {
   "name": "Blake Miguez", "office": "U.S. House Candidate (LA-6)",
   "state": "Louisiana", "district": "6",
+  "heldOffice": "Louisiana State Senator", "heldDistrict": "SD 22",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
