@@ -102,7 +102,7 @@
     if (isFirstTipSeen()) return '';
     return '<div class="pdxv3-first-tip pdxv3-deck-tip" data-pdxv3-first-tip="1" role="note">' +
       '<b>Why are these numbers different?</b> Each card scores a different set of bills — Congress often packs unrelated riders into omnibus bills. ' +
-      'Tap a card peeking out behind, or use the arrow keys, to rotate it to the front.' +
+      'Tap a bill type to switch the score.' +
     '</div>';
   }
   var lensExplainOpen = false;
@@ -562,19 +562,51 @@
     try { applyProfileDefaultLens(pid); } catch (e) {}
     var html = '';
     try { html = headerHtml(pid); } catch (e) { html = ''; }
-    var box = hero.parentNode.querySelector(':scope > .pdxv3-hm');
-    if (!html) { if (box) box.parentNode.removeChild(box); return; }
+    // The header box lives inside the letterhead grid (row 8: under the photo,
+    // name, seat and the Sponsored bills quick-glance bar, above "On this page").
+    var box = hero.querySelector('.pdxv3-hm') || hero.parentNode.querySelector(':scope > .pdxv3-hm');
+    if (!html) {
+      if (hero.classList) hero.classList.remove('pdxv3-wva-promoted');
+      if (box) box.parentNode.removeChild(box);
+      return;
+    }
     if (!box) {
       box = document.createElement('section');
       box.className = 'pdxv3-hm';
       box.setAttribute('aria-label', 'Word vs Action — how the score is built');
-      hero.insertAdjacentElement('afterend', box);
     }
+    if (box.parentNode !== hero) hero.appendChild(box);
+    if (hero.classList) hero.classList.add('pdxv3-wva-promoted');
     box.setAttribute('data-pdxv3-lens', activeLens());
     if (box.getAttribute('data-pdxv3-sig') !== html) {
+      // Keep the moved Money / Spotlight chips alive across a re-render.
+      var keepStrip = box.querySelector(':scope > .pdxv3-topchips');
+      if (keepStrip) box.removeChild(keepStrip);
       box.innerHTML = html;
+      if (keepStrip) box.appendChild(keepStrip);
       box.setAttribute('data-pdxv3-sig', html);
     }
+    try { placeTopChips(hero, box); } catch (e) {}
+  }
+
+  // Money chips (FEC raised + AIPAC Tracker) and the Spotlight chip sit right
+  // under the Word vs Action breakdown. The money chips are the letterhead's own
+  // chips (moved, not copied, so their live repaints keep working); the Spotlight
+  // chip is the "In the news" Spotlight tile, moved up with its own wiring.
+  function placeTopChips(hero, box) {
+    var strip = box.querySelector(':scope > .pdxv3-topchips');
+    if (!strip) {
+      strip = document.createElement('div');
+      strip.className = 'pdxv3-topchips';
+      strip.setAttribute('role', 'group');
+      strip.setAttribute('aria-label', 'Money and Spotlight');
+    }
+    if (strip.parentNode !== box || strip.nextElementSibling) box.appendChild(strip);
+    var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host');
+    for (var i = 0; i < money.length; i++) strip.appendChild(money[i]);
+    var spot = hero.querySelector('.pdx-onpage [data-pdx-guide="spotlight-modal-section"]');
+    if (spot) strip.appendChild(spot);
+    strip.hidden = !strip.children.length;
   }
 
   // ── 2. COMPACT SIDE-BY-SIDE STANCE CARDS ─────────────────────────────────

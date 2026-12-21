@@ -670,3 +670,183 @@
   color: #94a3b8;
   font-size: 10.5px;
 }
+
+/* ── Profile top stack: promoted Word vs Action header ─────────────────────
+   Order under the photo / name / seat: Sponsored bills quick-glance bar,
+   then "Word vs Action — how the score is built", then the Money +
+   Spotlight chips. The duplicate Word vs Action summary card, the "stated
+   positions" pill and the redundant On-this-page tiles (By topic, Evidence,
+   Voting record) are hidden; Funding and In the news stay. */
+.profile-hero.pdxv3-wva-promoted > .pdxv3-hm {
+  grid-column: 1 / -1;
+  grid-row: 8;
+  margin: 0.55rem 0 0;
+  min-width: 0;
+}
+.profile-hero.pdxv3-wva-promoted .profile-hero-id > .pdx-gm-posbox {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  width: 100%;
+  margin-top: 0.45rem;
+}
+.profile-hero.pdxv3-wva-promoted .pdx-gm-posbox > .pdx-gm-posline:not(.pdx-gm-billsline),
+.profile-hero.pdxv3-wva-promoted .pdx-gm-stagehost,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage > .pdx-gm-stagebox,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage > .pdx-onpage-h,
+.profile-hero.pdxv3-wva-promoted .pdx-gm-board > .pdx-gm-k-dip:not(.is-solo),
+.profile-hero.pdxv3-wva-promoted .pdx-gm-board > .pdx-gm-k-cap,
+.profile-hero.pdxv3-wva-promoted .pdx-gm-board > .pdx-gm-k-ram {
+  display: none !important;
+}
+.profile-hero.pdxv3-wva-promoted .pdx-gm-billsline { max-width: 100%; }
+.profile-hero.pdxv3-wva-promoted .profile-hero-id > .pdx-onpage { margin-top: 0.55rem; }
+
+.pdxv3-topchips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.4rem;
+  margin: 0.5rem 0 0;
+  min-width: 0;
+}
+.pdxv3-topchips[hidden] { display: none !important; }
+.pdxv3-topchips > .pdx-mchip-host { display: inline-flex !important; min-width: 0; max-width: 100%; }
+.pdxv3-topchips > .pdx-onpage-a {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  width: auto;
+  min-height: 0;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 211, 77, 0.5);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.pdxv3-topchips > .pdx-onpage-a .pdx-gm-led,
+.pdxv3-topchips > .pdx-onpage-a .pdx-onpage-w,
+.pdxv3-topchips > .pdx-onpage-a .pdx-onpage-v:empty { display: none; }
+.pdxv3-topchips > .pdx-onpage-a .pdx-onpage-k { color: inherit; font-size: inherit; }
+
+/* ── Semi-compact 3-up "Filter by bill type" toggle ───────────────────────
+   Root cause of the empty green box: the global button rule in app.css
+   (button:not(.close-btn):not(.browse-search-clear) { position: relative })
+   outranks .pdxv3-deck [data-pdxv3-deck-card] { position: absolute }, so the
+   three absolutely-stacked deck cards fell back into normal flow, stacked
+   vertically and were clipped by the deck's fixed height + overflow:hidden;
+   the active card's solid green pill fill (.pdxv3-lens-btn.is-active) then
+   showed as a blank green slab. The switcher is now a semi-compact 3-up row
+   in DOM order (All Votes | Focused | Omnibus Bills): every option visible
+   with its label, score and vote count, and the Word vs Action % stays near
+   the top of the screen on phones. */
+.pdxv3-lens-bar.pdxv3-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  height: auto;
+  padding: 4px;
+  margin: 4px 0 0;
+  overflow: visible;
+  border-radius: 12px;
+  background: rgba(7, 13, 27, 0.92);
+  border: 1px solid rgba(147, 180, 230, 0.32);
+}
+.pdxv3-lens-bar.pdxv3-deck button.pdxv3-lens-btn[data-pdxv3-deck-card] {
+  position: relative !important;
+  top: auto;
+  left: auto;
+  width: auto;
+  max-width: none;
+  height: auto;
+  min-height: 58px;
+  margin: 0;
+  padding: 5px 3px 5px;
+  transform: none !important;
+  animation: none !important;
+  opacity: 1;
+  filter: none;
+  z-index: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+  border-radius: 9px;
+  border: 1.5px solid rgba(148, 176, 220, 0.28);
+  background: rgba(16, 27, 51, 0.75);
+  color: #cbd9ee;
+  cursor: pointer;
+  overflow: hidden;
+}
+.pdxv3-deck button[data-pdxv3-deck-card] .lb { font-size: 13.5px; white-space: normal; line-height: 1.05; }
+.pdxv3-deck button[data-pdxv3-deck-card] .sb { display: block; font-size: 9.5px; }
+.pdxv3-deck button[data-pdxv3-deck-card] .pdxv3-deck-pct {
+  font-size: 20px;
+  line-height: 1.05;
+  color: #e6eefb;
+}
+.pdxv3-deck button[data-pdxv3-deck-card] .ct { font-size: 10px; }
+.pdxv3-deck button[data-pdxv3-deck-card][data-pdxv3-lens="focused"] .pdxv3-deck-pct { color: #86efac; }
+.pdxv3-deck button[data-pdxv3-deck-card][data-pdxv3-lens="bundled"] .pdxv3-deck-pct { color: #fcd66b; }
+.pdxv3-deck button[data-pdxv3-deck-card][data-pdxv3-lens="all"] .pdxv3-deck-pct { color: #bfdbfe; }
+.pdxv3-deck button[data-pdxv3-deck-card].is-active {
+  background: #1d4ed8;
+  border-color: #dbeafe;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.4), 0 0 12px rgba(59, 130, 246, 0.5);
+}
+.pdxv3-deck button[data-pdxv3-deck-card].is-active[data-pdxv3-lens="focused"] {
+  background: #15803d;
+  border-color: #dcfce7;
+  box-shadow: 0 0 0 2px rgba(134, 239, 172, 0.4), 0 0 12px rgba(34, 197, 94, 0.5);
+}
+.pdxv3-deck button[data-pdxv3-deck-card].is-active[data-pdxv3-lens="bundled"] {
+  background: #b45309;
+  border-color: #fef3c7;
+  box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.4), 0 0 12px rgba(245, 158, 11, 0.5);
+}
+.pdxv3-deck button[data-pdxv3-deck-card].is-active .lb,
+.pdxv3-deck button[data-pdxv3-deck-card].is-active .sb,
+.pdxv3-deck button[data-pdxv3-deck-card].is-active .ct,
+.pdxv3-deck button[data-pdxv3-deck-card].is-active .pdxv3-deck-pct { color: #ffffff; }
+.pdxv3-deck button[data-pdxv3-deck-card].is-empty { opacity: 0.42; cursor: not-allowed; }
+@media (min-width: 760px) {
+  .pdxv3-lens-bar.pdxv3-deck { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .pdxv3-deck button[data-pdxv3-deck-card] .pdxv3-deck-pct { font-size: 24px; }
+  .pdxv3-deck button[data-pdxv3-deck-card] .lb { font-size: 15px; }
+}
+
+/* ── Semi-compact pass (mobile): keep the Word vs Action % above the fold ── */
+@media (max-width: 759px) {
+  .pdxv3-lens-wrap { margin-bottom: 4px; }
+  .pdxv3-lens-top { margin-bottom: 3px; min-height: 0; }
+  .pdxv3-lens-info { min-height: 28px !important; padding: 2px 9px; }
+  .pdxv3-lens-bar.pdxv3-deck { padding: 3px; gap: 4px; margin-top: 2px; }
+  .pdxv3-lens-bar.pdxv3-deck button.pdxv3-lens-btn[data-pdxv3-deck-card] {
+    min-height: 44px;
+    padding: 3px 2px;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas: "lb pct" "sb ct";
+    column-gap: 5px;
+    row-gap: 0;
+    align-content: center;
+    justify-content: center;
+  }
+  .pdxv3-deck button[data-pdxv3-deck-card] .lb { grid-area: lb; font-size: 12px; align-self: end; }
+  .pdxv3-deck button[data-pdxv3-deck-card] .pdxv3-deck-pct { grid-area: pct; font-size: 19px; align-self: end; }
+  .pdxv3-deck button[data-pdxv3-deck-card] .sb { grid-area: sb; font-size: 8.5px; align-self: start; line-height: 1.1; }
+  .pdxv3-deck button[data-pdxv3-deck-card] .ct { grid-area: ct; font-size: 9px; align-self: start; line-height: 1.1; }
+  .pdxv3-deck button[data-pdxv3-deck-card][data-pdxv3-lens="bundled"] .lb { font-size: 11px; }
+  /* The first-visit tip repeats the "What's the difference?" explainer; on phones it
+     pushed the Word vs Action % below the fold, so it only shows on wider screens. */
+  .pdxv3-deck-tip { display: none; }
+  .pdxv3-lens-note { margin-top: 3px; font-size: 10.5px; line-height: 1.25; }
+  .pdxv3-hm { padding-top: 7px; }
+}
