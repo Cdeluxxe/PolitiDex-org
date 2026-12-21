@@ -1,0 +1,2536 @@
+{
+ "state": "KS",
+ "stateName": "Kansas",
+ "legislature": "Kansas Legislature",
+ "session": "2025-2026 Biennium (2025 Regular Session and 2026 Regular Session)",
+ "allTalliesVerified": true,
+ "unrecognizedNames": [],
+ "ambiguousNames": [],
+ "counts": {
+  "curatedBills": 20,
+  "enactedByGovernorSignature": 5,
+  "enactedByVetoOverride": 15,
+  "selectedRolls": 40,
+  "countingRolls": 40,
+  "senateRolls": 20,
+  "houseRolls": 20,
+  "lopsidedRollsSkipped": 0,
+  "totalChamberVoteRows": 3300,
+  "memberRowsStored": 3300,
+  "matchedActiveVoteRows": 20,
+  "activeSenateRoster": 1,
+  "matchedActiveSenators": 1,
+  "activeHouseRoster": 0,
+  "matchedActiveHouse": 0,
+  "activeProfiledLegislators": 1,
+  "matchedActiveProfiledLegislators": 1,
+  "nonRosterSenateVoters": 42,
+  "nonRosterHouseVoters": 131
+ },
+ "unmatchedActiveRoster": {
+  "senate": [],
+  "house": []
+ },
+ "profiledLegislators": {
+  "ty_masterson": {
+   "name": "Ty Masterson",
+   "district": "Senate President",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  }
+ },
+ "actVerification": {
+  "note": "Each curated bill's Session Laws chapter number and bill number were checked against the header of the official Kansas Secretary of State Session Laws of Kansas chapter page (sos.ks.gov). Signed bills carry the chapter's 'Approved <date>' line, which matches the 'Approved by Governor' entry in the official kslegislature.gov bill history. Overridden bills carry the chapter's 'Governor's veto overridden' certification with the veto and override dates, the Governor's veto message published in the Session Laws says the bill was vetoed, and the bill history records 'Vetoed by Governor' and 'Motion to override veto prevailed' in both chambers. SB 79 (2025), whose veto the Senate overrode but the House sustained, is excluded.",
+  "acts": [
+   {
+    "bill": "SB 63",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 1",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-01-SB-63.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "February 11, 2025",
+    "overrideCertified": [
+     "February 18, 2025",
+     "February 18, 2025"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Message-01-SB-63.html"
+   },
+   {
+    "bill": "SB 4",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 8",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-08-SB-4.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "March 24, 2025",
+    "overrideCertified": [
+     "March 25, 2025",
+     "March 25, 2025"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Message-02-SB-4.html"
+   },
+   {
+    "bill": "SB 5",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 113",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-113-SB-5.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "March 26, 2025",
+    "overrideCertified": [
+     "April 10, 2025",
+     "April 10, 2025"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Message-03-SB-5.html"
+   },
+   {
+    "bill": "SB 6",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 18",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-18-SB-6.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "March 26, 2025",
+    "vetoedByGovernor": null,
+    "overrideCertified": null,
+    "governorVetoMessageUrl": null
+   },
+   {
+    "bill": "SB 114",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 69",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-69-SB-114.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "April 7, 2025",
+    "vetoedByGovernor": null,
+    "overrideCertified": null,
+    "governorVetoMessageUrl": null
+   },
+   {
+    "bill": "HB 2054",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 100",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-100-HB-2054.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "April 8, 2025",
+    "vetoedByGovernor": null,
+    "overrideCertified": null,
+    "governorVetoMessageUrl": null
+   },
+   {
+    "bill": "HB 2382",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 111",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-111-HB-2382.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 9, 2025",
+    "overrideCertified": [
+     "April 10, 2025",
+     "April 10, 2025"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Message-26-HB-2382.html"
+   },
+   {
+    "bill": "HB 2062",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 112",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-112-HB-2062.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 9, 2025",
+    "overrideCertified": [
+     "April 10, 2025",
+     "April 10, 2025"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Message-23-HB-2062.html"
+   },
+   {
+    "bill": "SB 29",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 115",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-115-SB-29.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 3, 2025",
+    "overrideCertified": [
+     "April 10, 2025",
+     "April 10, 2025"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Message-08-SB-29.html"
+   },
+   {
+    "bill": "SB 269",
+    "session": "2025",
+    "sessionLawsChapter": "2025 Session Laws of Kansas chapter 116",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Chapter-116-SB-269.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 9, 2025",
+    "overrideCertified": [
+     "April 10, 2025",
+     "April 10, 2025"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2025/Message-20-SB-269.html"
+   },
+   {
+    "bill": "HB 2183",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 1",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-01-HB-2183.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "February 5, 2026",
+    "vetoedByGovernor": null,
+    "overrideCertified": null,
+    "governorVetoMessageUrl": null
+   },
+   {
+    "bill": "SB 244",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 3",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-03-SB-244.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "February 13, 2026",
+    "overrideCertified": [
+     "February 17, 2026",
+     "February 18, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-01-SB-244.html"
+   },
+   {
+    "bill": "SB 368",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 26",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-26-SB-368.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "March 26, 2026",
+    "overrideCertified": [
+     "March 27, 2026",
+     "March 27, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-02-SB-368.html"
+   },
+   {
+    "bill": "HB 2635",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 27",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-27-HB-2635.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "March 27, 2026",
+    "overrideCertified": [
+     "March 27, 2026",
+     "March 27, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-03-HB-2635.html"
+   },
+   {
+    "bill": "HB 2402",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 78",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-78-HB-2402.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Signed by Governor",
+    "signedByGovernor": "April 7, 2026",
+    "vetoedByGovernor": null,
+    "overrideCertified": null,
+    "governorVetoMessageUrl": null
+   },
+   {
+    "bill": "HB 2437",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 141",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-141-HB-2437.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 8, 2026",
+    "overrideCertified": [
+     "April 9, 2026",
+     "April 9, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-20-HB-2437.html"
+   },
+   {
+    "bill": "HB 2333",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 143",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-143-HB-2333.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 8, 2026",
+    "overrideCertified": [
+     "April 9, 2026",
+     "April 9, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-18-HB-2333.html"
+   },
+   {
+    "bill": "SB 361",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 147",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-147-SB-361.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 8, 2026",
+    "overrideCertified": [
+     "April 9, 2026",
+     "April 9, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-13-SB-361.html"
+   },
+   {
+    "bill": "SB 391",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 152",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-152-SB-391.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 8, 2026",
+    "overrideCertified": [
+     "April 9, 2026",
+     "April 10, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-14-SB-391.html"
+   },
+   {
+    "bill": "HB 2727",
+    "session": "2026",
+    "sessionLawsChapter": "2026 Session Laws of Kansas chapter 135",
+    "sessionLawsUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Chapter-135-HB-2727.html",
+    "sessionLawsHeaderChecked": true,
+    "enactment": "Governor's veto overridden",
+    "signedByGovernor": null,
+    "vetoedByGovernor": "April 6, 2026",
+    "overrideCertified": [
+     "April 9, 2026",
+     "April 9, 2026"
+    ],
+    "governorVetoMessageUrl": "https://www.sos.ks.gov/publications/sessionlaws/2026/Messages-11-HB-2727.html"
+   }
+  ]
+ },
+ "fullChamberRows": {
+  "note": "Every member row printed on each selected official roll-call page is stored in the roll's 'members' map in db/ks-legislature-votes.json (official kslegislature.gov legislator page slug -> Y/N/A). Slugs are used as keys because two 2025 senators (J.R. Claeys and Joseph Claeys) are both printed as 'Sen. J. Claeys'; the printed roll-call name for each slug is kept in the top-level 'memberNames' map. Only active profiled Kansas legislators are copied into 'v'. When more Kansas legislators are profiled, their rows can be matched from 'members' without re-downloading."
+ },
+ "candidateProfilesOnRollCalls": [
+  {
+   "id": "cindy_holscher",
+   "name": "Cindy Holscher",
+   "rollCallSlug": "sen_holscher_cindy_1",
+   "rollCallName": "Sen. Holscher",
+   "profiledAs": "Governor Candidate",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0,
+   "note": "Sitting Kansas senator profiled only as a candidate, so not matched; her rows are stored in 'members'."
+  },
+  {
+   "id": "pat_proctor",
+   "name": "Pat Proctor",
+   "rollCallSlug": "rep_proctor_pat_1",
+   "rollCallName": "Rep. Proctor",
+   "profiledAs": "Secretary of State Candidate",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0,
+   "note": "Sitting Kansas representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+  },
+  {
+   "id": "kc_ohaebosim",
+   "name": "KC Ohaebosim",
+   "rollCallSlug": "rep_ohaebosim_kc_1",
+   "rollCallName": "Rep. Ohaebosim",
+   "profiledAs": "Lieutenant Governor Candidate",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0,
+   "note": "Sitting Kansas representative profiled only as a candidate, so not matched; his rows are stored in 'members'."
+  }
+ ],
+ "nonRosterVoters": {
+  "note": "Voters on the selected counting floor roll calls who are not active profiled Kansas legislators in cmp-data.js. Only Senate President Ty Masterson is profiled as a Kansas state legislator, so every other voter is logged here.",
+  "senate": [
+   {
+    "name": "Sen. Alley [sen_alley_larry_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Argabright [sen_argabright_mike_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Billinger [sen_billinger_rick_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Blasi [sen_blasi_chase_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Blew [sen_blew_marie_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Bowers [sen_bowers_elaine_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Bowser [sen_bowser_craig_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Claeys [sen_claeys_joseph_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 9
+   },
+   {
+    "name": "Sen. Clifford [sen_clifford_william_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Corson [sen_corson_ethan_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Dietrich [sen_dietrich_brenda_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Erickson [sen_erickson_renee_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Fagg [sen_fagg_michael_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Faust Goudeau [sen_faust_goudeau_oletha_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Francisco [sen_francisco_marci_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Gossage [sen_gossage_beverly_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Haley [sen_haley_david_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Hill [sen_hill_scott_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 9
+   },
+   {
+    "name": "Sen. Holscher [sen_holscher_cindy_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. J. Claeys [sen_claeys_joseph_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 11
+   },
+   {
+    "name": "Sen. J. Claeys [sen_claeys_jr_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 11
+   },
+   {
+    "name": "Sen. Klemp [sen_klemp_jeff_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Kloos [sen_kloos_rick_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Miller [sen_miller_silas_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 9
+   },
+   {
+    "name": "Sen. Murphy [sen_murphy_michael_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Owens [sen_owens_stephen_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Peck [sen_peck_virgil_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Petersen [sen_petersen_mike_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Pettey [sen_pettey_pat_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Rose [sen_rose_tj_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Ryckman [sen_ryckman_ronald_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Schmidt [sen_schmidt_patrick_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Shallenburger [sen_shallenburger_tim_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Shane [sen_shane_doug_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Starnes [sen_starnes_brad_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Sykes [sen_sykes_dinah_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Thomas [sen_thomas_adam_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Thompson [sen_thompson_mike_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Titus [sen_titus_kenny_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Tyson [sen_tyson_caryn_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Sen. Ware [sen_ware_mary_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 11
+   },
+   {
+    "name": "Sen. Warren [sen_warren_kellie_1]",
+    "kind": "unprofiled sitting senator (not in cmp-data.js)",
+    "votes": 20
+   }
+  ],
+  "house": [
+   {
+    "name": "Rep. A. Smith [rep_smith_adam_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Alcala [rep_alcala_john_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Amyx [rep_amyx_mike_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Anderson [rep_anderson_avery_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Awerkamp [rep_awerkamp_francis_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. B. Carpenter [rep_carpenter_blake_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Ballard [rep_ballard_barbara_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Barrett [rep_barrett_bradley_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Barth [rep_barth_carrie_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Bergkamp [rep_bergkamp_brian_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Bergquist [rep_bergquist_emil_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Blex [rep_blex_doug_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Bloom [rep_bloom_lewis_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Boatman [rep_boatman_abi_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Bohi [rep_bohi_lauren_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Borjon [rep_borjon_jesse_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Brantley [rep_brantley_sherri_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Brownlee Paige [rep_paige_wanda_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Brunk [rep_brunk_steve_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Bryce [rep_bryce_ron_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Buehler [rep_buehler_david_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Butler [rep_butler_nathan_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. C. Smith [rep_smith_charles_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Caiharr [rep_caiharr_carolyn_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Carlin [rep_carlin_sydney_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Carmichael [rep_carmichael_john_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Carr [rep_carr_ford_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Chauncey [rep_chauncey_shawn_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Collins [rep_collins_kenneth_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Corbet [rep_corbet_ken_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Croft [rep_croft_chris_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Curtis [rep_curtis_pam_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Delperdang [rep_delperdang_leo_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Droge [rep_droge_duane_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Ellis [rep_ellis_ronald_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Esau [rep_esau_charlotte_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Essex [rep_essex_robyn_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Estes [rep_estes_susan_2]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Fairchild [rep_fairchild_brett_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Featherston [rep_featherston_linda_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Francis [rep_francis_shannon_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Gardner [rep_gardner_fred_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Goddard [rep_goddard_dan_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Goetz [rep_goetz_jason_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Haskins [rep_haskins_kirk_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Hawkins [rep_hawkins_daniel_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Helgerson [rep_helgerson_henry_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Helwig [rep_helwig_dale_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Hill [rep_hill_scott_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Hoffman [rep_hoffman_kyle_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Hoheisel [rep_hoheisel_nick_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Howe [rep_howe_steven_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Howell [rep_howell_leah_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Howerton [rep_howerton_cyndi_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Hoye [rep_hoye_jo_ella_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Huebert [rep_huebert_steve_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Humphries [rep_humphries_susan_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. James [rep_james_ricky_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Johnson [rep_johnson_timothy_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. K. Williams [rep_williams_kristey_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Kessler [rep_kessler_tom_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. King [rep_king_mike_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. L. Ruiz [rep_ruiz_louis_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. L. Williams [rep_williams_laura_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Lewis [rep_lewis_bob_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Long [rep_long_martin_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Martinez [rep_martinez_angela_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. McDonald [rep_mcdonald_nikki_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. McNorton [rep_mcnorton_kyle_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Melton [rep_melton_lynn_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Meyer [rep_meyer_heather_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Miller [rep_miller_silas_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Minnix [rep_minnix_jim_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Moser [rep_moser_lisa_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Mosley [rep_mosley_brooklynne_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Neelly [rep_neelly_lance_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Neighbor [rep_neighbor_cindy_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Ohaebosim [rep_ohaebosim_kc_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Oropeza [rep_oropeza_melissa_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Osman [rep_osman_dan_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Ousley [rep_ousley_jarrod_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Penn [rep_penn_patrick_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Pickert [rep_pickert_sandy_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Pishny [rep_pishny_lon_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Poetter Parshall [rep_poetter_samantha_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Poskin [rep_poskin_mari_lynn_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Proctor [rep_proctor_pat_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Rahjes [rep_rahjes_ken_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Reavis [rep_reavis_allen_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Resman [rep_resman_john_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 12
+   },
+   {
+    "name": "Rep. Rhiley [rep_rhiley_bill_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Roeser [rep_roeser_angelina_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Roth [rep_roth_webster_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. S. Ruiz [rep_ruiz_susan_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Sanders [rep_sanders_clarke_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Sappington [rep_sappington_courtney_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Sawyer [rep_sawyer_tom_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Sawyer Clayton [rep_clayton_stephanie_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Schlingensiepen [rep_schlingensiepen_tobias_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Schmoe [rep_schmoe_rebecca_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Schreiber [rep_schreiber_mark_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Schwertfeger [rep_schwertfeger_kevin_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Seiwert [rep_seiwert_joe_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Simmons [rep_simmons_alexis_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Steele [rep_steele_megan_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Stiens [rep_stiens_angela_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Stogsdill [rep_stogsdill_jerry_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Storm [rep_storm_mike_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 8
+   },
+   {
+    "name": "Rep. Sutton [rep_sutton_william_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Sweely [rep_sweely_kyler_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Tarwater [rep_tarwater_sean_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Thompson [rep_thompson_mike_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Turk [rep_turk_adam_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Turner [rep_turner_carl_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. VanHouden [rep_vanhouden_charles_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Vaughn [rep_vaughn_lindsay_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. W. Carpenter [rep_carpenter_will_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Waggoner [rep_waggoner_paul_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Ward [rep_ward_jill_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Wasinger [rep_wasinger_barbara_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Waymaster [rep_waymaster_troy_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Weigel [rep_weigel_virgil_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. White [rep_white_gary_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Wikle [rep_wikle_suzanne_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Wilborn [rep_wilborn_rick_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Willcott [rep_willcott_sean_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Wilson [rep_wilson_greg_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 10
+   },
+   {
+    "name": "Rep. Winn [rep_winn_valdenia_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Wolf [rep_wolf_dawn_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Woodard [rep_woodard_brandon_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   },
+   {
+    "name": "Rep. Xu [rep_xu_rui_1]",
+    "kind": "unprofiled sitting representative (not in cmp-data.js)",
+    "votes": 20
+   }
+  ]
+ },
+ "rollSelectionNotes": [
+  "For bills the Governor vetoed and the Legislature enacted by override, each chamber's successful 'Motion to override veto' roll call is the final binding enactment vote and is selected.",
+  "For bills signed by the Governor, each chamber's last passage vote on the enacted text is selected: final action passage, Senate concurrence in House amendments (SB 6 Senate), or adoption of the conference committee report.",
+  "HB 2183 passed the Senate conference committee report on March 27, 2025 and the House conference committee report on January 22, 2026, and was signed February 5, 2026 as 2026 Session Laws chapter 1. Its enacted text prohibits court deference to state agency interpretations.",
+  "SB 391: the Senate overrode the veto on April 9, 2026 and the House on April 10, 2026; SB 244: the Senate overrode on February 17, 2026 and the House on February 18, 2026.",
+  "All selected roll calls are contested (losing side at least 10% of yea + nay), so none is skipped as lopsided."
+ ],
+ "rollVerification": [
+  {
+   "bill": "SB 63",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-02-18",
+   "motion": "Senate roll call #40 (Veto override prevailed)",
+   "rollCall": "vote_40_SB63",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 1",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day025_20250218/vote_records/vote_40_SB63.odt",
+   "officialTally": [
+    31,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 9,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    9,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 63",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-02-18",
+   "motion": "House roll call #78 (Veto override prevailed)",
+   "rollCall": "0078_SB63",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 1",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day025_20250218/vote_records/0078_SB63.odt",
+   "officialTally": [
+    85,
+    34,
+    6
+   ],
+   "officialTallyDetail": {
+    "Yea": 85,
+    "Nay": 34,
+    "Absent": 6,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    85,
+    34,
+    6
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 4",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-25",
+   "motion": "Senate roll call #251 (Veto override prevailed)",
+   "rollCall": "vote_251_SB4",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 8",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day048_20250325/vote_records/vote_251_SB4.odt",
+   "officialTally": [
+    30,
+    10,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 30,
+    "Nay": 10,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    30,
+    10,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 4",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-25",
+   "motion": "House roll call #313 (Veto override prevailed)",
+   "rollCall": "0313_SB4",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 8",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day048_20250325/vote_records/0313_SB4.odt",
+   "officialTally": [
+    84,
+    41,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 84,
+    "Nay": 41,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    84,
+    41,
+    0
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 5",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-10",
+   "motion": "Senate roll call #313 (Veto override prevailed)",
+   "rollCall": "vote_313_SB5",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 113",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day051_20250410/vote_records/vote_313_SB5.odt",
+   "officialTally": [
+    31,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 9,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    9,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 5",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-10",
+   "motion": "House roll call #384 (Veto override prevailed)",
+   "rollCall": "0384_SB5",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 113",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day051_20250410/vote_records/0384_SB5.odt",
+   "officialTally": [
+    87,
+    37,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 37,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    87,
+    37,
+    1
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 6",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-17",
+   "motion": "Senate roll call #137 (Concurred)",
+   "rollCall": "vote_137_SB6",
+   "kind": "concurrence",
+   "action": "Concur",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 18",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day042_20250317/vote_records/vote_137_SB6.odt",
+   "officialTally": [
+    30,
+    10,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 30,
+    "Nay": 10,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    30,
+    10,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 6",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-13",
+   "motion": "House roll call #228 (Passed)",
+   "rollCall": "0228_SB6",
+   "kind": "passage",
+   "action": "Emergency Final Action - Passed as amended;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 18",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day040_20250313/vote_records/0228_SB6.odt",
+   "officialTally": [
+    86,
+    37,
+    2
+   ],
+   "officialTallyDetail": {
+    "Yea": 86,
+    "Nay": 37,
+    "Absent": 2,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    86,
+    37,
+    2
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 114",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-26",
+   "motion": "Senate roll call #282 (Conference committee report adopted)",
+   "rollCall": "vote_282_SB114",
+   "kind": "conference",
+   "action": "Adopt CCR",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 69",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day049_20250326/vote_records/vote_282_SB114.odt",
+   "officialTally": [
+    32,
+    8,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 32,
+    "Nay": 8,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    32,
+    8,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 114",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-26",
+   "motion": "House roll call #334 (Conference committee report adopted)",
+   "rollCall": "0334_SB114",
+   "kind": "conference",
+   "action": "Conference Committee Report was adopted;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 69",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day049_20250326/vote_records/0334_SB114.odt",
+   "officialTally": [
+    84,
+    38,
+    3
+   ],
+   "officialTallyDetail": {
+    "Yea": 84,
+    "Nay": 38,
+    "Absent": 3,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    84,
+    38,
+    3
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2054",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #301 (Conference committee report adopted)",
+   "rollCall": "vote_301_HB2054",
+   "kind": "conference",
+   "action": "Adopt CCR",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 100",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day050_20250327/vote_records/vote_301_HB2054.odt",
+   "officialTally": [
+    26,
+    14,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 26,
+    "Nay": 14,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    26,
+    14,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2054",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-03-27",
+   "motion": "House roll call #367 (Conference committee report adopted)",
+   "rollCall": "0367_HB2054",
+   "kind": "conference",
+   "action": "Conference Committee Report was adopted;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 100",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day050_20250327/vote_records/0367_HB2054.odt",
+   "officialTally": [
+    72,
+    52,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 72,
+    "Nay": 52,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    72,
+    52,
+    1
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2382",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-10",
+   "motion": "Senate roll call #322 (Veto override prevailed)",
+   "rollCall": "vote_322_HB2382",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 111",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day051_20250410/vote_records/vote_322_HB2382.odt",
+   "officialTally": [
+    31,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 9,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    9,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2382",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-10",
+   "motion": "House roll call #380 (Veto override prevailed)",
+   "rollCall": "0380_HB2382",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 111",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day051_20250410/vote_records/0380_HB2382.odt",
+   "officialTally": [
+    84,
+    41,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 84,
+    "Nay": 41,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    84,
+    41,
+    0
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2062",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-10",
+   "motion": "Senate roll call #319 (Veto override prevailed)",
+   "rollCall": "vote_319_HB2062",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 112",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day051_20250410/vote_records/vote_319_HB2062.odt",
+   "officialTally": [
+    31,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 9,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    9,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2062",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-10",
+   "motion": "House roll call #377 (Veto override prevailed)",
+   "rollCall": "0377_HB2062",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 112",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day051_20250410/vote_records/0377_HB2062.odt",
+   "officialTally": [
+    87,
+    38,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 38,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    87,
+    38,
+    0
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 29",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-10",
+   "motion": "Senate roll call #314 (Veto override prevailed)",
+   "rollCall": "vote_314_SB29",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 115",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day051_20250410/vote_records/vote_314_SB29.odt",
+   "officialTally": [
+    31,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 9,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    9,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 29",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-10",
+   "motion": "House roll call #382 (Veto override prevailed)",
+   "rollCall": "0382_SB29",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 115",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day051_20250410/vote_records/0382_SB29.odt",
+   "officialTally": [
+    86,
+    38,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 86,
+    "Nay": 38,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    86,
+    38,
+    1
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 269",
+   "session": "2025",
+   "chamber": "S",
+   "date": "2025-04-10",
+   "motion": "Senate roll call #315 (Veto override prevailed)",
+   "rollCall": "vote_315_SB269",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 116",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day051_20250410/vote_records/vote_315_SB269.odt",
+   "officialTally": [
+    30,
+    10,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 30,
+    "Nay": 10,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    30,
+    10,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 269",
+   "session": "2025",
+   "chamber": "H",
+   "date": "2025-04-10",
+   "motion": "House roll call #385 (Veto override prevailed)",
+   "rollCall": "0385_SB269",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2025 Session Laws of Kansas chapter 116",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/house/legislative_days/day051_20250410/vote_records/0385_SB269.odt",
+   "officialTally": [
+    87,
+    37,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 37,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    87,
+    37,
+    1
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2183",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2025-03-27",
+   "motion": "Senate roll call #302 (Conference committee report adopted)",
+   "rollCall": "vote_302_HB2183",
+   "kind": "conference",
+   "action": "Adopt CCR",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 1",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year1/senate/legislative_days/day050_20250327/vote_records/vote_302_HB2183.odt",
+   "officialTally": [
+    30,
+    10,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 30,
+    "Nay": 10,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    30,
+    10,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2183",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-01-22",
+   "motion": "House roll call #12 (Conference committee report adopted)",
+   "rollCall": "0012_HB2183",
+   "kind": "conference",
+   "action": "Conference Committee Report was adopted;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 1",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day008_20260122/vote_records/0012_HB2183.odt",
+   "officialTally": [
+    83,
+    39,
+    3
+   ],
+   "officialTallyDetail": {
+    "Yea": 83,
+    "Nay": 39,
+    "Absent": 3,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    83,
+    39,
+    3
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 244",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-02-17",
+   "motion": "Senate roll call #53 (Veto override prevailed)",
+   "rollCall": "vote_53_SB244",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 3",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day026_20260217/vote_records/vote_53_SB244.odt",
+   "officialTally": [
+    31,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 9,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    9,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 244",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-02-18",
+   "motion": "House roll call #132 (Veto override prevailed)",
+   "rollCall": "0132_SB244",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 3",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day027_20260218/vote_records/0132_SB244.odt",
+   "officialTally": [
+    87,
+    37,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 37,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    87,
+    37,
+    1
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 368",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-27",
+   "motion": "Senate roll call #333 (Veto override prevailed)",
+   "rollCall": "vote_333_SB368",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 26",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day052_20260327/vote_records/vote_333_SB368.odt",
+   "officialTally": [
+    30,
+    9,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 30,
+    "Nay": 9,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    30,
+    9,
+    1
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 368",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-27",
+   "motion": "House roll call #366 (Veto override prevailed)",
+   "rollCall": "0366_SB368",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 26",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day052_20260327/vote_records/0366_SB368.odt",
+   "officialTally": [
+    87,
+    37,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 37,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    87,
+    37,
+    1
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2635",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-27",
+   "motion": "Senate roll call #364 (Veto override prevailed)",
+   "rollCall": "vote_364_HB2635",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 27",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day052_20260327/vote_records/vote_364_HB2635.odt",
+   "officialTally": [
+    30,
+    9,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 30,
+    "Nay": 9,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    30,
+    9,
+    1
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2635",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-27",
+   "motion": "House roll call #379 (Veto override prevailed)",
+   "rollCall": "0379_HB2635",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 27",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day052_20260327/vote_records/0379_HB2635.odt",
+   "officialTally": [
+    87,
+    35,
+    3
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 35,
+    "Absent": 3,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    87,
+    35,
+    3
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2402",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-03-27",
+   "motion": "Senate roll call #352 (Conference committee report adopted)",
+   "rollCall": "vote_352_HB2402",
+   "kind": "conference",
+   "action": "Adopt CCR",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 78",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day052_20260327/vote_records/vote_352_HB2402.odt",
+   "officialTally": [
+    31,
+    9,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 9,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    9,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2402",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-03-27",
+   "motion": "House roll call #384 (Conference committee report adopted)",
+   "rollCall": "0384_HB2402",
+   "kind": "conference",
+   "action": "Conference Committee Report was adopted;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 78",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day052_20260327/vote_records/0384_HB2402.odt",
+   "officialTally": [
+    91,
+    33,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 91,
+    "Nay": 33,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    91,
+    33,
+    1
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2437",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-09",
+   "motion": "Senate roll call #386 (Veto override prevailed)",
+   "rollCall": "vote_386_HB2437",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 141",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day053_20260409/vote_records/vote_386_HB2437.odt",
+   "officialTally": [
+    28,
+    11,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 28,
+    "Nay": 11,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    28,
+    11,
+    1
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2437",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-09",
+   "motion": "House roll call #408 (Veto override prevailed)",
+   "rollCall": "0408_HB2437",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 141",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day053_20260409/vote_records/0408_HB2437.odt",
+   "officialTally": [
+    84,
+    39,
+    2
+   ],
+   "officialTallyDetail": {
+    "Yea": 84,
+    "Nay": 39,
+    "Absent": 2,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    84,
+    39,
+    2
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2333",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-09",
+   "motion": "Senate roll call #385 (Veto override prevailed)",
+   "rollCall": "vote_385_HB2333",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 143",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day053_20260409/vote_records/vote_385_HB2333.odt",
+   "officialTally": [
+    29,
+    11,
+    0
+   ],
+   "officialTallyDetail": {
+    "Yea": 29,
+    "Nay": 11,
+    "Absent": 0,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    29,
+    11,
+    0
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2333",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-09",
+   "motion": "House roll call #406 (Veto override prevailed)",
+   "rollCall": "0406_HB2333",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 143",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day053_20260409/vote_records/0406_HB2333.odt",
+   "officialTally": [
+    85,
+    38,
+    2
+   ],
+   "officialTallyDetail": {
+    "Yea": 85,
+    "Nay": 38,
+    "Absent": 2,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    85,
+    38,
+    2
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 361",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-09",
+   "motion": "Senate roll call #374 (Veto override prevailed)",
+   "rollCall": "vote_374_SB361",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 147",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day053_20260409/vote_records/vote_374_SB361.odt",
+   "officialTally": [
+    29,
+    10,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 29,
+    "Nay": 10,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    29,
+    10,
+    1
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 361",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-09",
+   "motion": "House roll call #414 (Veto override prevailed)",
+   "rollCall": "0414_SB361",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 147",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day053_20260409/vote_records/0414_SB361.odt",
+   "officialTally": [
+    85,
+    38,
+    2
+   ],
+   "officialTallyDetail": {
+    "Yea": 85,
+    "Nay": 38,
+    "Absent": 2,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    85,
+    38,
+    2
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 391",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-09",
+   "motion": "Senate roll call #375 (Veto override prevailed)",
+   "rollCall": "vote_375_SB391",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 152",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day053_20260409/vote_records/vote_375_SB391.odt",
+   "officialTally": [
+    31,
+    8,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 8,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    8,
+    1
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "SB 391",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-10",
+   "motion": "House roll call #431 (Veto override prevailed)",
+   "rollCall": "0431_SB391",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 152",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day054_20260410/vote_records/0431_SB391.odt",
+   "officialTally": [
+    85,
+    38,
+    2
+   ],
+   "officialTallyDetail": {
+    "Yea": 85,
+    "Nay": 38,
+    "Absent": 2,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    85,
+    38,
+    2
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2727",
+   "session": "2026",
+   "chamber": "S",
+   "date": "2026-04-09",
+   "motion": "Senate roll call #378 (Veto override prevailed)",
+   "rollCall": "vote_378_HB2727",
+   "kind": "override",
+   "action": "Override",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 135",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/senate/legislative_days/day053_20260409/vote_records/vote_378_HB2727.odt",
+   "officialTally": [
+    31,
+    8,
+    1
+   ],
+   "officialTallyDetail": {
+    "Yea": 31,
+    "Nay": 8,
+    "Absent": 1,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    31,
+    8,
+    1
+   ],
+   "memberRows": 40,
+   "lopsided": false,
+   "verified": true
+  },
+  {
+   "bill": "HB 2727",
+   "session": "2026",
+   "chamber": "H",
+   "date": "2026-04-09",
+   "motion": "House roll call #401 (Veto override prevailed)",
+   "rollCall": "0401_HB2727",
+   "kind": "override",
+   "action": "Motion to override veto prevailed;",
+   "sessionLawsChapter": "2026 Session Laws of Kansas chapter 135",
+   "votesUrl": "https://www.kslegislature.gov/b2025_26/vote/?apn=b2025_26/year2/house/legislative_days/day053_20260409/vote_records/0401_HB2727.odt",
+   "officialTally": [
+    87,
+    36,
+    2
+   ],
+   "officialTallyDetail": {
+    "Yea": 87,
+    "Nay": 36,
+    "Absent": 2,
+    "Not Voting": 0,
+    "Present": 0
+   },
+   "recomputedTally": [
+    87,
+    36,
+    2
+   ],
+   "memberRows": 125,
+   "lopsided": false,
+   "verified": true
+  }
+ ]
+}
