@@ -13,6 +13,7 @@
 
 import {
   buildSunlightSolutionTurn,
+  buildSetStancesHowToTurn,
   detectSunlightSolutionIntent,
   sunlightSolutionPromptLines,
 } from "./compass-sunlight-solutions.mjs";
@@ -728,6 +729,12 @@ export async function handleAgentRequest(body, deps) {
   // Governance?") gets the grounded answer with links to the live Sunlight
   // pages directly — no model call and no budget spend, so it also works when
   // the monthly allowance is used up. Voice turns are checked after transcription.
+  // Site how-to: "How can I set my stances?" answers directly and points to /me.
+  if (mode !== "voice" && typeof body?.message === "string") {
+    const setStancesTurn = buildSetStancesHowToTurn(body.message, null, budgetEval);
+    if (setStancesTurn) return setStancesTurn;
+  }
+
   if (mode !== "voice" && typeof body?.message === "string" && detectSunlightSolutionIntent(body.message)) {
     const sunlightTurn = buildSunlightSolutionTurn(body.message, null, budgetEval);
     if (sunlightTurn) return sunlightTurn;
@@ -776,6 +783,10 @@ export async function handleAgentRequest(body, deps) {
     userText = userText.slice(0, MAX_MESSAGE_CHARS);
   }
 
+  if (mode === "voice") {
+    const setStancesTurn = buildSetStancesHowToTurn(userText, transcript, budgetEval);
+    if (setStancesTurn) return setStancesTurn;
+  }
   if (mode === "voice" && detectSunlightSolutionIntent(userText)) {
     const sunlightTurn = buildSunlightSolutionTurn(userText, transcript, budgetEval);
     if (sunlightTurn) return sunlightTurn;

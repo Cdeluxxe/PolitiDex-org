@@ -70,7 +70,8 @@
     british_concierge: {
       label: 'British Concierge',
       lang: 'en-GB',
-      names: ['Daniel', 'George', 'Google UK English Male', 'Arthur', 'Oliver', 'Google UK English Female', 'Serena', 'Kate'],
+      // Male voices only: natural US male voices first, male en-GB Daniel as a fallback. Never a female voice.
+      names: ['Microsoft Andrew', 'Andrew', 'Microsoft Guy', 'Guy', 'Christopher', 'Matthew', 'Alex', 'Aaron', 'Fred', 'Google US English Male', 'Daniel', 'Google UK English Male', 'Arthur', 'Oliver', 'George'],
       pitch: 0.9
     },
     warm_guide: {
@@ -225,40 +226,58 @@
     }
     return best;
   }
+  /* Voice lock (Colt, Dec 20 2026): live Q&A answers must always be a natural
+     US male voice. Order: Andrew → Guy → Christopher → Matthew → Alex → Aaron →
+     Fred → Google US English Male, then any other male en-US voice, then any
+     other male English voice, with male en-GB Daniel as the last male fallback.
+     Female voices (including British female Serena / Kate / Google UK English
+     Female) are never chosen; if no male voice exists the utterance stays on
+     the browser default with lang en-US. */
+  var US_MALE_VOICE_ORDER = ['microsoft andrew', 'andrew', 'microsoft guy', 'guy', 'christopher', 'matthew', 'alex', 'aaron', 'fred', 'google us english male'];
+  function voiceLang(v) { return String((v && v.lang) || '').toLowerCase().replace('_', '-'); }
+  function maleNameRank(v) {
+    var n = voiceHaystack(v);
+    for (var i = 0; i < US_MALE_VOICE_ORDER.length; i++) {
+      var m = US_MALE_VOICE_ORDER[i];
+      if (new RegExp('(^|[\\s(-])' + m + '($|[\\s)-])').test(n)) return i;
+    }
+    return -1;
+  }
+  function pickLockedMaleVoice(voices) {
+    var best = null, bestScore = -1;
+    for (var j = 0; j < voices.length; j++) {
+      var v = voices[j];
+      var vl = voiceLang(v);
+      if (vl.indexOf('en') !== 0 || isFemaleVoice(v) || !isMaleVoice(v)) continue;
+      var n = voiceHaystack(v);
+      var rank = maleNameRank(v);
+      var score;
+      if (rank !== -1 && vl.indexOf('en-us') === 0) score = 1000 - rank;
+      else if (vl.indexOf('en-us') === 0) score = 800;
+      else if (/(^|[\\s(-])daniel($|[\\s)-])/.test(n) && vl.indexOf('en-gb') === 0) score = 500;
+      else score = 600;
+      if (rank !== -1 && vl.indexOf('en-us') !== 0) score += 10;
+      if (/natural|neural|online|network/.test(n)) score += 40;
+      if (/enhanced|premium/.test(n)) score += 20;
+      if (score > bestScore) { bestScore = score; best = v; }
+    }
+    return best;
+  }
   function pickVoice(presetKey) {
-    var preset = VOICE_PRESETS[presetKey] || VOICE_PRESETS.british_concierge;
     if (presetKey === 'text_only') return null;
     var voices = listVoices();
     if (!voices.length) return null;
-    var i, j, name;
-    var lang = String(preset.lang || 'en').toLowerCase();
-    var male = pickMaleEnglishVoice(voices, presetKey === 'warm_guide' ? '' : lang);
-    // A preset's own named voice wins only when it is male (or nothing male exists).
-    for (i = 0; i < preset.names.length; i++) {
-      var want = preset.names[i].toLowerCase();
-      for (j = 0; j < voices.length; j++) {
-        name = voiceHaystack(voices[j]);
-        if (name === want || name.indexOf(want) !== -1) {
-          if (!isFemaleVoice(voices[j])) return voices[j];
-          if (male) return male;
-        }
-      }
-    }
+    var male = pickLockedMaleVoice(voices);
     if (male) return male;
-    // Never fall back to a known female voice if any non-female English voice exists.
-    for (j = 0; j < voices.length; j++) {
-      if (String(voices[j].lang || '').toLowerCase().replace('_', '-').indexOf(lang) === 0 && !isFemaleVoice(voices[j])) return voices[j];
+    // No recognized male voice: a gender-neutral English voice (e.g. "Google US
+    // English") is acceptable, preferring en-US. Known female voices never are.
+    var neutral = null;
+    for (var j = 0; j < voices.length; j++) {
+      var vl = voiceLang(voices[j]);
+      if (vl.indexOf('en') !== 0 || isFemaleVoice(voices[j])) continue;
+      if (!neutral || (vl.indexOf('en-us') === 0 && voiceLang(neutral).indexOf('en-us') !== 0)) neutral = voices[j];
     }
-    for (j = 0; j < voices.length; j++) {
-      if (String(voices[j].lang || '').toLowerCase().indexOf('en') === 0 && !isFemaleVoice(voices[j])) return voices[j];
-    }
-    for (j = 0; j < voices.length; j++) {
-      if (String(voices[j].lang || '').toLowerCase().replace('_', '-').indexOf(lang) === 0) return voices[j];
-    }
-    for (j = 0; j < voices.length; j++) {
-      if (String(voices[j].lang || '').toLowerCase().indexOf('en') === 0) return voices[j];
-    }
-    return null; // browser default voice
+    return neutral; // null → browser default, utterance lang forced to en-US
   }
   try {
     if (root.speechSynthesis) {
@@ -1267,12 +1286,23 @@
     { key: 'publicworks', re: /\b(concrete|public works|construction bids?)\b/ },
     { key: 'ideas', re: /\b(my idea|ideas? from (citizens|people|workers)|citizen(-| )submitted ideas?|reward(ing)? ideas)\b/ }
   ];
+  var SG_SITE_HOWTO = /\b(set(ting)?( up)? (my |your |our |their )?(first |own )?stances?|my stances|stances? on (my |your )?profile|my profile|your profile|personaldex|compare (my |two |the |some )?(reps?|representatives?|politicians?|candidates)|use (this |the )?(site|website|app|politidex)|politidex work|find (my |your )?(reps?|representatives?|districts?|ballot|senators?|congress\w*)|who represents me|sign (in|up)|log ?in|create an account|save (my |your )?stances|navigate|where (is|are|do i find) (the |my )?(page|tab|button|stances?|reps?|ballot|bills?)|(four|4) tabs)\b/;
+  var SG_SITE_CONTEXT = /\b(politidex|this (site|website|app|page)|your (site|website|app)|profile|stances?|reps?|representatives?|ballot|tabs?|account)\b/;
+  var SG_HOWTO_PERSONAL = /\bhow (do|can|could|should|would) (i|you)\b/;
+  function isSiteHowToQuestion(text) {
+    var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+    if (!t) return false;
+    if (SG_SITE_HOWTO.test(t)) return true;
+    return SG_HOWTO_PERSONAL.test(t) && SG_SITE_CONTEXT.test(t) &&
+      !/\b(fix|solve|stop|end|change|reform|clean up|hold .* accountable)\b/.test(t);
+  }
   function detectSunlightSolutionIntent(text) {
     var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
     if (!t) return null;
     var topic = null;
     for (var i = 0; i < SG_TOPICS.length; i++) { if (SG_TOPICS[i].re.test(t)) { topic = SG_TOPICS[i].key; break; } }
     if (/\bsunlight( governance| ledger)?\b/.test(t)) return { intent: 'sunlight', topic: topic };
+    if (isSiteHowToQuestion(t)) return null;
     if (SG_SOLUTION_CUE.test(t)) return { intent: 'solution', topic: topic };
     if (topic && /\b(prices?|pricing|costs?|greed|gouging|overcharg\w*|too expensive|too high|so high|rip(ping)? off)\b/.test(t) && /\?|\b(why|what|how)\b/.test(t)) {
       return { intent: 'solution', topic: topic };
@@ -1305,6 +1335,21 @@
       'cost-anchored fair pricing (never overcharging people for essential services), broad wealth-sharing (sharing the gains across everyone an organization touches), ' +
       'and impact-scaled idea rewards, paired with recognizing genuine effort, showing up and helping the team, not raw output alone.';
     return [opener, pillars, sunlightTopicLine(hit.topic), 'Which part of this would you like to look at more closely?'].join(' ');
+  }
+
+  var SET_STANCES_HOWTO = /\bhow (do|can|could|should|would) (i|we|you)\b[^.?!]*\b(set|add|pick|choose|record|save|enter|lock in|create)\b[^.?!]*\bstances?\b|\bwhere (do|can) i (set|add|pick|choose|save|record)\b[^.?!]*\bstances?\b/;
+  var SET_STANCES_HOWTO_REPLY =
+    'To set your stances, open [Join the People](/me), your PersonalDex profile, and pick where you stand on the issues you care about. ' +
+    'You can also manage them on [Your Stances](/my-stances). Once your stances are saved, PolitiDex can compare them with your reps\' records, ' +
+    'and [Alignment](/align) shows who lines up with you. Nothing is saved until you tap Confirm & Save yourself.';
+  function buildSetStancesHowToReply(text) {
+    var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+    if (!t || /\bsunlight\b/.test(t)) return null;
+    return SET_STANCES_HOWTO.test(t) ? SET_STANCES_HOWTO_REPLY : null;
+  }
+  // Offline / fallback reply: site how-to first, then the Sunlight solution answer.
+  function buildLocalCompassReply(text) {
+    return buildSetStancesHowToReply(text) || buildSunlightSolutionReply(text);
   }
 
   /* ── PolitiDex site map for full-site navigation ─────────────────────────
@@ -1592,7 +1637,7 @@
     var navIntent = detectClientNavigationIntent(text);
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
     setState('thinking');
-    var sgReply = buildSunlightSolutionReply(text);
+    var sgReply = buildLocalCompassReply(text);
     ensureController().then(function (c) {
       if (!c) { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); return; }
       return c.sendTurn(text).then(function (res) {
@@ -1789,7 +1834,7 @@
     if (navIntent) { executeClientNavigation(navIntent, true); return; }
     setState('thinking');
     setMicUi(voiceLoop ? 'busy' : 'idle');
-    var sgReply = buildSunlightSolutionReply(text);
+    var sgReply = buildLocalCompassReply(text);
     ensureController().then(function (c) {
       if (!c) { handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); return; }
       return c.sendTurn(text).then(function (res) {
@@ -4644,8 +4689,9 @@
      four Welcome tiles in turn, narrating with the matching clip and a
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
+  var CLIP_VERSION = '?v=andrew-2'; // cache-bust so phones never replay a stale cached clip
   var CLIP_TEXT = {
-    'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap 'Show me the four tabs' and I'll walk you through the four places to start, or ask me anything.",
+    'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
     'tour-ballot': "Ballot and Location. Want to know who represents you? Click here to pull up your exact ballot and compare your reps side by side.",
     'tour-people': "Over here is Join the People. Set your own stances on the issues that matter — the more stances you add, the clearer it becomes which reps actually align with your views and have your best interest.",
@@ -4653,7 +4699,7 @@
     'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything.",
     'handoff': "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready."
   };
-  var CLIP_SECONDS = { 'intro': 8.9, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
+  var CLIP_SECONDS = { 'intro': 9.5, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
   var compassPaused = false;
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;
@@ -4681,7 +4727,7 @@
       Object.keys(CLIP_TEXT).forEach(function (k) {
         var a = new root.Audio();
         a.preload = 'auto';
-        a.src = CLIP_BASE + k + '.mp3';
+        a.src = CLIP_BASE + k + '.mp3' + CLIP_VERSION;
         try { a.load(); } catch (e) {}
       });
     } catch (e) {}
@@ -4765,7 +4811,7 @@
     clipActive = entry;
     var retried = false;
     try {
-      a.src = CLIP_BASE + key + '.mp3';
+      a.src = CLIP_BASE + key + '.mp3' + CLIP_VERSION;
       a.muted = false;
       a.volume = 1;
       try { a.currentTime = 0; } catch (e) {}
@@ -4974,6 +5020,12 @@
     var avoid = tourCurrentRect();
     var bw = karaokeEl.offsetWidth || 240, bh = karaokeEl.offsetHeight || 60;
     var bar = tourBarRect();
+    // End of tour: caption sits directly under the top options + controls bar.
+    if (tourBarEl && tourBarEl.getAttribute('data-complete') === 'true' && bar) {
+      karaokeEl.style.left = Math.round(Math.max(8, Math.min(vw - bw - 8, (vw - bw) / 2))) + 'px';
+      karaokeEl.style.top = Math.round(Math.min(vh - bh - 8, bar.bottom + 8)) + 'px';
+      return;
+    }
     var best = computeTourCalloutPosition(avoid, anchor, bw, bh, vw, vh, bar);
     karaokeEl.style.left = Math.round(best.left) + 'px';
     karaokeEl.style.top = Math.round(best.top) + 'px';
@@ -5376,6 +5428,8 @@
     var where = 'bottom';
     if (bottom + 8 > y) { y = 8; where = 'top'; }
     if (where === 'top' && top < bh + 16) { y = vh - bh - 10; where = 'bottom'; }
+    // End of tour: the 4 starting options sit in one row across the top.
+    if (tourEnding || tourBarEl.getAttribute('data-complete') === 'true') { y = 8; where = 'top'; }
     tourBarEl.style.top = Math.round(y) + 'px';
     tourBarEl.setAttribute('data-edge', where);
   }
@@ -5534,6 +5588,7 @@
       tourPaintPills(-1, true);
       tourBarEl.setAttribute('data-complete', 'true');
       tourBarEl.querySelector('[data-tour="next"]').textContent = 'Done';
+      placeTourBar(); // end of tour: move the full-width options row to the top
     }
     returnEmblemHome();
     tourSpeak('tour-outro', seq, '');
@@ -5838,6 +5893,8 @@
     SUNLIGHT_ROUTES: SUNLIGHT_ROUTES,
     detectSunlightSolutionIntent: detectSunlightSolutionIntent,
     buildSunlightSolutionReply: buildSunlightSolutionReply,
+    buildSetStancesHowToReply: buildSetStancesHowToReply,
+    isSiteHowToQuestion: isSiteHowToQuestion,
     readGuidedFlow: readGuided,
     stopCompassGuide: stopCompassGuide,
     QUESTION: QUESTION,
