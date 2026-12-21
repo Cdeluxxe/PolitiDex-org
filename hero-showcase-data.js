@@ -39,7 +39,7 @@
       },
       "_attention": {
         "rank": 1,
-        "views": 6871194
+        "views": 6841711
       }
     },
     {
@@ -51,13 +51,13 @@
         "color": "#f87171"
       },
       "_coverage": {
-        "scorable": 41,
-        "word": 57,
+        "scorable": 100,
+        "word": 117,
         "actionIssues": 0
       },
       "_attention": {
         "rank": 3,
-        "views": 3305619
+        "views": 3282784
       }
     },
     {
@@ -75,7 +75,7 @@
       },
       "_attention": {
         "rank": 2,
-        "views": 4140329
+        "views": 4075354
       }
     },
     {
@@ -92,8 +92,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 9,
-        "views": 1540077
+        "rank": 11,
+        "views": 1501946
       }
     },
     {
@@ -111,7 +111,7 @@
       },
       "_attention": {
         "rank": 4,
-        "views": 2952950
+        "views": 2921562
       }
     },
     {
@@ -128,8 +128,8 @@
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 12,
-        "views": 1425478
+        "rank": 14,
+        "views": 1409287
       }
     },
     {
@@ -147,7 +147,7 @@
       },
       "_attention": {
         "rank": 6,
-        "views": 1817580
+        "views": 1827272
       }
     },
     {
@@ -159,13 +159,13 @@
         "color": "#f87171"
       },
       "_coverage": {
-        "scorable": 10,
-        "word": 11,
+        "scorable": 78,
+        "word": 79,
         "actionIssues": 0
       },
       "_attention": {
         "rank": 18,
-        "views": 1111612
+        "views": 1100282
       }
     },
     {
@@ -183,43 +183,7 @@
       },
       "_attention": {
         "rank": 7,
-        "views": 1683226
-      }
-    },
-    {
-      "pid": "mcconnell",
-      "name": "Mitch McConnell",
-      "office": "U.S. Senator · Kentucky",
-      "party": {
-        "label": "R",
-        "color": "#f87171"
-      },
-      "_coverage": {
-        "scorable": 6,
-        "word": 9,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 20,
-        "views": 1061778
-      }
-    },
-    {
-      "pid": "aoc",
-      "name": "Alexandria Ocasio-Cortez",
-      "office": "U.S. Representative · NY-14 · New York",
-      "party": {
-        "label": "D",
-        "color": "#60a5fa"
-      },
-      "_coverage": {
-        "scorable": 9,
-        "word": 14,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 14,
-        "views": 1404751
+        "views": 1658932
       }
     },
     {
@@ -236,26 +200,26 @@
         "actionIssues": 1
       },
       "_attention": {
-        "rank": 25,
-        "views": 962296
+        "rank": 22,
+        "views": 956497
       }
     },
     {
-      "pid": "jeffries",
-      "name": "Hakeem Jeffries",
-      "office": "U.S. House Minority Leader · NY-8 · New York",
+      "pid": "aoc",
+      "name": "Alexandria Ocasio-Cortez",
+      "office": "U.S. Representative · NY-14 · New York",
       "party": {
         "label": "D",
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 7,
-        "word": 10,
+        "scorable": 40,
+        "word": 43,
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 15,
-        "views": 1170746
+        "rank": 13,
+        "views": 1410519
       }
     },
     {
@@ -267,13 +231,85 @@
         "color": "#f87171"
       },
       "_coverage": {
-        "scorable": 8,
-        "word": 11,
+        "scorable": 23,
+        "word": 26,
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 29,
-        "views": 880579
+        "rank": 25,
+        "views": 919788
+      }
+    },
+    {
+      "pid": "jeffries",
+      "name": "Hakeem Jeffries",
+      "office": "U.S. House Minority Leader · NY-8 · New York",
+      "party": {
+        "label": "D",
+        "color": "#60a5fa"
+      },
+      "_coverage": {
+        "scorable": 38,
+        "word": 41,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 15,
+        "views": 1179886
+      }
+    },
+    {
+      "pid": "kennedy_john",
+      "name": "John Kennedy",
+      "office": "U.S. Senator · Louisiana",
+      "party": {
+        "label": "R",
+        "color": "#f87171"
+      },
+      "_coverage": {
+        "scorable": 6,
+        "word": 9,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 28,
+        "views": 890284
+      }
+    },
+    {
+      "pid": "schumer",
+      "name": "Chuck Schumer",
+      "office": "U.S. Senate Minority Leader · New York",
+      "party": {
+        "label": "D",
+        "color": "#60a5fa"
+      },
+      "_coverage": {
+        "scorable": 39,
+        "word": 44,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 16,
+        "views": 1172955
+      }
+    },
+    {
+      "pid": "mcconnell",
+      "name": "Mitch McConnell",
+      "office": "U.S. Senator · Kentucky",
+      "party": {
+        "label": "R",
+        "color": "#f87171"
+      },
+      "_coverage": {
+        "scorable": 6,
+        "word": 9,
+        "actionIssues": 0
+      },
+      "_attention": {
+        "rank": 30,
+        "views": 818564
       }
     },
     {
@@ -285,13 +321,13 @@
         "color": "#60a5fa"
       },
       "_coverage": {
-        "scorable": 6,
-        "word": 8,
+        "scorable": 7,
+        "word": 9,
         "actionIssues": 0
       },
       "_attention": {
-        "rank": 24,
-        "views": 973115
+        "rank": 21,
+        "views": 977716
       }
     },
     {
@@ -303,44 +339,12 @@
         "color": "#f87171"
       },
       "_coverage": {
-        "scorable": 28,
-        "word": 44,
+        "scorable": 91,
+        "word": 106,
         "actionIssues": 2
-      }
-    },
-    {
-      "pid": "gavin_newsom",
-      "name": "Gavin Newsom",
-      "office": "Governor · California",
-      "party": {
-        "label": "D",
-        "color": "#60a5fa"
-      },
-      "_coverage": {
-        "scorable": 7,
-        "word": 11,
-        "actionIssues": 0
-      },
-      "_attention": {
-        "rank": 26,
-        "views": 933312
-      }
-    },
-    {
-      "pid": "lee",
-      "name": "Mike Lee",
-      "office": "U.S. Senator · Utah",
-      "party": {
-        "label": "R",
-        "color": "#f87171"
-      },
-      "_coverage": {
-        "scorable": 15,
-        "word": 22,
-        "actionIssues": 1
       }
     }
   ];
   // Where "Most talked about" comes from (scripts/gen-most-talked-about.mjs).
-  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20260915","end":"20261213"};
+  window.PDX_HERO_ATTENTION = {"label":"Wikipedia pageviews, 90 days","start":"20260921","end":"20261219"};
 })();
