@@ -30,7 +30,10 @@ const activeKy = Object.entries(cmpSb.window.CMP_DATA || {}).filter(
     /^(Kentucky State Senator|Kentucky State Representative|State Senate President|State House Speaker)$/i.test(v.office || "")
 );
 const ACTIVE_KY_IDS = new Set(activeKy.map(([id]) => id));
-const PROFILED = ["gerald_neal", "max_wise", "robert_stivers"];
+// Full sitting Kentucky General Assembly roster: 38 Senate + 100 House.
+const PROFILED = [...ACTIVE_KY_IDS].sort();
+const ROLL_KEY_OF = {"howell_ky": "S:Howell", "carroll_ky": "S:Carroll", "richardson_ky": "S:Richardson", "mills_ky": "S:Mills", "steve_meredith_ky": "S:Meredith", "tichenor_ky": "S:Tichenor", "reed_ky": "S:Reed", "boswell_ky": "S:Boswell", "givens_ky": "S:Givens", "deneen_ky": "S:Deneen", "rawlings_ky": "S:Rawlings", "bledsoe_ky": "S:Mays Bledsoe", "reggie_thomas_ky": "S:Thomas", "higdon_ky": "S:Higdon", "girdler_ky": "S:Girdler", "max_wise": "S:Wise", "nunn_ky": "S:Nunn", "webb_ky": "S:Webb", "armstrong_ky": "S:ChambersArmstrong", "gex_williams_ky": "S:Williams", "storm_ky": "S:Storm", "douglas_ky": "S:Douglas", "mcdaniel_ky": "S:McDaniel", "frommeyer_ky": "S:Funke Frommeyer", "robert_stivers": "S:Stivers", "berg_ky": "S:Berg", "west_ky": "S:West", "elkins_ky": "S:Elkins", "madon_ky": "S:Madon", "brandon_smith_ky": "S:Smith", "wheeler_ky": "S:Wheeler", "mike_wilson_ky": "S:Wilson", "gerald_neal": "S:Neal", "carpenter_ky": "S:Carpenter", "herron_ky": "S:Herron", "adams_ky": "S:Raque Adams", "clemons_ky": "S:Clemons", "mike_nemes_ky": "S:Nemes", "rudy_ky": "H:Rudy", "holloway_ky": "H:Holloway", "bridges_ky": "H:Bridges", "wade_williams_ky": "H:Williams", "imes_ky": "H:Imes", "freeland_ky": "H:Freeland", "miles_ky": "H:Miles", "walker_thomas_ky": "H:Thomas", "dossett_ky": "H:Dossett", "calloway_ky": "H:Calloway", "payne_ky": "H:Payne", "gooch_ky": "H:Gooch", "johnson_ky": "H:Johnson", "scott_lewis_ky": "H:Lewis S", "raymer_ky": "H:Raymer", "petrie_ky": "H:Petrie", "duvall_ky": "H:Duvall", "heavrin_ky": "H:Heavrin", "michael_meredith_ky": "H:Meredith", "jackson_ky": "H:Jackson", "neighbors_ky": "H:Neighbors", "mcpherson_ky": "H:McPherson", "riley_ky": "H:Riley", "bivens_ky": "H:Bivens", "bratcher_ky": "H:Bratcher S.", "griffee_ky": "H:Griffee", "tate_ky": "H:Tate", "bauman_ky": "H:Bauman", "chris_lewis_ky": "H:Lewis C", "grossberg_ky": "H:Grossberg", "witten_ky": "H:Witten", "bojanowski_ky": "H:Bojanowski", "jason_nemes_ky": "H:Nemes", "stalker_ky": "H:Stalker", "willner_ky": "H:Willner", "hodgson_ky": "H:Hodgson", "callaway_ky": "H:Callaway", "roarx_ky": "H:Roarx", "lockett_ky": "H:Lockett", "kulkarni_ky": "H:Kulkarni", "marzian_ky": "H:Marzian", "watkins_ky": "H:Watkins", "stevenson_ky": "H:Stevenson P", "chesterburton_ky": "H:Chester-Burton", "moore_ky": "H:Moore", "gentry_ky": "H:Gentry", "rabourn_ky": "H:Rabourn", "fleming_ky": "H:Fleming", "huff_ky": "H:Huff T", "massaroni_ky": "H:Massaroni", "pollock_ky": "H:Pollock", "upchurch_ky": "H:Upchurch", "tipton_ky": "H:Tipton", "elliott_ky": "H:Elliott", "king_ky": "H:King", "fister_ky": "H:Fister", "hancock_ky": "H:Hancock", "decker_ky": "H:Decker", "osborne_ky": "H:Osborne", "proctor_ky": "H:Proctor", "maddox_ky": "H:Maddox", "hampton_ky": "H:Hampton", "banta_ky": "H:Banta", "moser_ky": "H:Moser", "dietz_ky": "H:Dietz", "roberts_ky": "H:Roberts", "lehman_ky": "H:Lehman", "clines_ky": "H:Clines", "doan_ky": "H:Doan", "william_lawrence_ky": "H:Lawrence", "bray_ky": "H:Bray", "koch_ky": "H:Koch", "dotson_ky": "H:Dotson", "hale_ky": "H:Hale", "burke_ky": "H:Burke", "donworth_ky": "H:Donworth", "brown_ky": "H:Brown", "hart_ky": "H:Hart", "aull_ky": "H:Aull", "meade_ky": "H:Meade", "gordon_ky": "H:Gordon", "nick_wilson_ky": "H:Wilson", "branscum_ky": "H:Branscum", "fugate_ky": "H:Fugate", "baker_ky": "H:Baker", "tom_smith_ky": "H:Smith", "bowling_ky": "H:Bowling", "grossl_ky": "H:Grossl", "truett_ky": "H:Truett", "derek_lewis_ky": "H:Lewis D", "wesley_ky": "H:Wesley", "blanton_ky": "H:Blanton", "camuel_ky": "H:Camuel", "whitaker_ky": "H:Whitaker", "laferty_ky": "H:Tackett Laferty", "flannery_ky": "H:Flannery", "mccool_ky": "H:McCool", "thompson_ky": "H:Thompson", "white_ky": "H:White", "sharp_ky": "H:Sharp"};
+const ORIGINAL_PROFILED = ["gerald_neal", "max_wise", "robert_stivers"];
 const BILL_URL = /^https:\/\/apps\.legislature\.ky\.gov\/record\/2[56]rs\/[hs]b\d+\.html$/;
 const VOTE_URL = /^https:\/\/apps\.legislature\.ky\.gov\/record\/2[56]rs\/[hs]b\d+\/vote_history\.pdf$/;
 const ACTS_URL = /^https:\/\/apps\.legislature\.ky\.gov\/law\/acts\/2[56]RS\/documents\/\d{4}\.pdf$/;
@@ -63,7 +66,8 @@ test("vr-kentucky-bills.json has 20 curated enacted 2025-2026 Kentucky Acts with
   assert.equal(kyBills.legislature, "Kentucky General Assembly");
   assert.equal(kyBills.session, SESSION_LABEL);
   assert.equal(kyBills.bills.length, 20);
-  assert.equal(ACTIVE_KY_IDS.size, 3);
+  assert.equal(ACTIVE_KY_IDS.size, 138);
+  assert.ok(ORIGINAL_PROFILED.every((id) => ACTIVE_KY_IDS.has(id)), "the 3 originally profiled Kentucky senators stay on the roster");
   assert.deepEqual([...ACTIVE_KY_IDS].sort(), PROFILED);
 
   const forbidden = new Set(["weight", "weightLevel", "isPrimary", "primary"]);
@@ -127,7 +131,7 @@ test("kyLopsided enforces strict 10% minority threshold", () => {
   assert.equal(kyMod.kyLopsided([0, 0, 0]), true);
 });
 
-test("ky-legislature-audit.json verifies the 3 active profiled Kentucky senators, official Acts chapters, enactment notes, and allTalliesVerified", () => {
+test("ky-legislature-audit.json verifies the 138 active profiled Kentucky legislators, official Acts chapters, enactment notes, and allTalliesVerified", () => {
   assert.equal(kyAudit.state, "KY");
   assert.equal(kyAudit.allTalliesVerified, true);
   assert.deepEqual(kyAudit.unrecognizedNames, []);
@@ -144,17 +148,17 @@ test("ky-legislature-audit.json verifies the 3 active profiled Kentucky senators
   assert.equal(c.lopsidedRollsSkipped, 0);
   assert.equal(c.totalChamberVoteRows, 2760);
   assert.equal(c.memberRowsStored, 2760);
-  assert.equal(c.matchedActiveVoteRows, 60);
-  assert.equal(c.activeSenateRoster, 3);
-  assert.equal(c.matchedActiveSenators, 3);
-  assert.equal(c.activeHouseRoster, 0);
-  assert.equal(c.matchedActiveHouse, 0);
-  assert.equal(c.activeProfiledLegislators, 3);
-  assert.equal(c.matchedActiveProfiledLegislators, 3);
+  assert.equal(c.matchedActiveVoteRows, 2750);
+  assert.equal(c.activeSenateRoster, 38);
+  assert.equal(c.matchedActiveSenators, 38);
+  assert.equal(c.activeHouseRoster, 100);
+  assert.equal(c.matchedActiveHouse, 100);
+  assert.equal(c.activeProfiledLegislators, 138);
+  assert.equal(c.matchedActiveProfiledLegislators, 138);
   const nonRoster = [...kyAudit.nonRosterVoters.senate, ...kyAudit.nonRosterVoters.house];
   const nonRosterRows = nonRoster.reduce((a, x) => a + x.votes, 0);
   assert.equal(c.totalChamberVoteRows, c.matchedActiveVoteRows + nonRosterRows);
-  assert.ok(!nonRoster.some((x) => /^(Stivers|Wise|Neal)$/.test(x.name)), "profiled Kentucky senators must not be logged as unprofiled");
+  assert.deepEqual(nonRoster.map((x) => x.memberKey), ["S:Yates"], "only former SD 37 Senator Yates (2025 rolls) is left unmatched");
   assert.deepEqual(kyAudit.unmatchedActiveRoster.senate, []);
   assert.deepEqual(kyAudit.unmatchedActiveRoster.house, []);
   assert.deepEqual(Object.keys(kyAudit.profiledLegislators).sort(), PROFILED);
@@ -239,9 +243,9 @@ test("selected roll calls are each chamber's final binding enactment vote and ke
     assert.ok(keys.every((n) => n.startsWith(r.c + ":") && kyVotes.memberNames[n]), "member key without printed name");
     for (const [pid, code] of Object.entries(r.v)) {
       assert.ok(ACTIVE_KY_IDS.has(pid), "non-active KY voter ID in roll: " + pid);
-      assert.equal(r.c, "S");
-      const printed = kyAudit.profiledLegislators[pid].matchedRollCallName;
-      assert.equal(r.members["S:" + printed], code, pid + " v matches members");
+      const key = ROLL_KEY_OF[pid];
+      assert.ok(key && key.startsWith(r.c + ":"), pid + " matched in the wrong chamber " + r.c);
+      assert.equal(r.members[key], code, pid + " v matches members");
     }
   }
   assert.equal(stored, 2760);
@@ -263,10 +267,10 @@ test("kyCountingRolls returns all 40 counting floor roll calls, all contested, a
   }
   const voters = new Set(kyVotes.rolls.flatMap((r) => Object.keys(r.v)));
   assert.deepEqual([...voters].sort(), PROFILED);
-  assert.equal(kyVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 60);
+  assert.equal(kyVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 2750);
 });
 
-test("kyStateRecordFrom builds accurate State records for all 3 profiled Kentucky senators and nothing for others", () => {
+test("kyStateRecordFrom builds accurate State records for the profiled Kentucky legislators and nothing for others", () => {
   for (const [pid, total] of [["robert_stivers", 19], ["max_wise", 20], ["gerald_neal", 20]]) {
     const rec = kyMod.kyStateRecordFrom(kyVotes, kyBills, pid);
     assert.ok(rec && rec.total === total, pid + " expected " + total + " Yes/No votes, got " + (rec && rec.total));
@@ -283,6 +287,23 @@ test("kyStateRecordFrom builds accurate State records for all 3 profiled Kentuck
   assert.equal(kyMod.kyStateRecordFrom(kyVotes, kyBills, "andy_beshear"), null);
   assert.equal(kyMod.kyStateRecordFrom(kyVotes, kyBills, "ty_masterson"), null);
   assert.equal(kyMod.kyStateRecordFrom(kyVotes, kyBills, "chris_welch"), null);
+});
+
+test("every active profiled Kentucky legislator has a State record, and every v entry is that member's stored chamber row", () => {
+  const rm = {"S": {"Howell": "howell_ky", "Carroll": "carroll_ky", "Richardson": "richardson_ky", "Mills": "mills_ky", "Meredith": "steve_meredith_ky", "Tichenor": "tichenor_ky", "Reed": "reed_ky", "Boswell": "boswell_ky", "Givens": "givens_ky", "Deneen": "deneen_ky", "Rawlings": "rawlings_ky", "Mays Bledsoe": "bledsoe_ky", "Thomas": "reggie_thomas_ky", "Higdon": "higdon_ky", "Girdler": "girdler_ky", "Wise": "max_wise", "Nunn": "nunn_ky", "Webb": "webb_ky", "ChambersArmstrong": "armstrong_ky", "Williams": "gex_williams_ky", "Storm": "storm_ky", "Douglas": "douglas_ky", "McDaniel": "mcdaniel_ky", "Funke Frommeyer": "frommeyer_ky", "Stivers": "robert_stivers", "Berg": "berg_ky", "West": "west_ky", "Elkins": "elkins_ky", "Madon": "madon_ky", "Smith": "brandon_smith_ky", "Wheeler": "wheeler_ky", "Wilson": "mike_wilson_ky", "Neal": "gerald_neal", "Carpenter": "carpenter_ky", "Herron": "herron_ky", "Raque Adams": "adams_ky", "Clemons": "clemons_ky", "Nemes": "mike_nemes_ky"}, "H": {"Rudy": "rudy_ky", "Holloway": "holloway_ky", "Bridges": "bridges_ky", "Williams": "wade_williams_ky", "Imes": "imes_ky", "Freeland": "freeland_ky", "Miles": "miles_ky", "Thomas": "walker_thomas_ky", "Dossett": "dossett_ky", "Calloway": "calloway_ky", "Payne": "payne_ky", "Gooch": "gooch_ky", "Johnson": "johnson_ky", "Lewis S": "scott_lewis_ky", "Raymer": "raymer_ky", "Petrie": "petrie_ky", "Duvall": "duvall_ky", "Heavrin": "heavrin_ky", "Meredith": "michael_meredith_ky", "Jackson": "jackson_ky", "Neighbors": "neighbors_ky", "McPherson": "mcpherson_ky", "Riley": "riley_ky", "Bivens": "bivens_ky", "Bratcher S.": "bratcher_ky", "Griffee": "griffee_ky", "Tate": "tate_ky", "Bauman": "bauman_ky", "Lewis C": "chris_lewis_ky", "Grossberg": "grossberg_ky", "Witten": "witten_ky", "Bojanowski": "bojanowski_ky", "Nemes": "jason_nemes_ky", "Stalker": "stalker_ky", "Willner": "willner_ky", "Hodgson": "hodgson_ky", "Callaway": "callaway_ky", "Roarx": "roarx_ky", "Lockett": "lockett_ky", "Kulkarni": "kulkarni_ky", "Marzian": "marzian_ky", "Watkins": "watkins_ky", "Stevenson P": "stevenson_ky", "Chester-Burton": "chesterburton_ky", "Moore": "moore_ky", "Gentry": "gentry_ky", "Rabourn": "rabourn_ky", "Fleming": "fleming_ky", "Huff T": "huff_ky", "Massaroni": "massaroni_ky", "Pollock": "pollock_ky", "Upchurch": "upchurch_ky", "Tipton": "tipton_ky", "Elliott": "elliott_ky", "King": "king_ky", "Fister": "fister_ky", "Hancock": "hancock_ky", "Decker": "decker_ky", "Osborne": "osborne_ky", "Proctor": "proctor_ky", "Maddox": "maddox_ky", "Hampton": "hampton_ky", "Banta": "banta_ky", "Moser": "moser_ky", "Dietz": "dietz_ky", "Roberts": "roberts_ky", "Lehman": "lehman_ky", "Clines": "clines_ky", "Doan": "doan_ky", "Lawrence": "william_lawrence_ky", "Bray": "bray_ky", "Koch": "koch_ky", "Dotson": "dotson_ky", "Hale": "hale_ky", "Burke": "burke_ky", "Donworth": "donworth_ky", "Brown": "brown_ky", "Hart": "hart_ky", "Aull": "aull_ky", "Meade": "meade_ky", "Gordon": "gordon_ky", "Wilson": "nick_wilson_ky", "Branscum": "branscum_ky", "Fugate": "fugate_ky", "Baker": "baker_ky", "Smith": "tom_smith_ky", "Bowling": "bowling_ky", "Grossl": "grossl_ky", "Truett": "truett_ky", "Lewis D": "derek_lewis_ky", "Wesley": "wesley_ky", "Blanton": "blanton_ky", "Camuel": "camuel_ky", "Whitaker": "whitaker_ky", "Tackett Laferty": "laferty_ky", "Flannery": "flannery_ky", "McCool": "mccool_ky", "Thompson": "thompson_ky", "White": "white_ky", "Sharp": "sharp_ky"}};
+  const keyOf = {};
+  for (const ch of ["S", "H"]) for (const [n, id] of Object.entries(rm[ch])) keyOf[id] = ch + ":" + n;
+  assert.equal(Object.keys(keyOf).length, 138);
+  for (const id of PROFILED) {
+    const rec = kyMod.kyStateRecordFrom(kyVotes, kyBills, id);
+    const rows = kyVotes.rolls.filter((r) => Object.prototype.hasOwnProperty.call(r.v, id));
+    const yn = rows.filter((r) => r.v[id] === "Y" || r.v[id] === "N").length;
+    assert.ok(rows.length > 0, id + " has no matched rows");
+    if (yn > 0) assert.ok(rec && rec.total === yn, id + " expected " + yn + " Yes/No votes, got " + (rec && rec.total));
+    for (const r of rows) assert.equal(r.v[id], r.members[keyOf[id]], id + " vote differs from stored member row " + r.vk);
+  }
+  assert.equal(kyVotes.rolls.filter((r) => r.v.clemons_ky).length, 10);
+  assert.equal(kyVotes.rolls.filter((r) => r.c === "H" && r.v.chris_lewis_ky).length, 20);
 });
 
 test("kyAttachStateRecordFrom builds full StateVotesPage for Kentucky senators and leaves non-KY untouched", () => {

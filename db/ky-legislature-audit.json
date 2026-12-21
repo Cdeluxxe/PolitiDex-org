@@ -18,15 +18,15 @@
   "lopsidedRollsSkipped": 0,
   "totalChamberVoteRows": 2760,
   "memberRowsStored": 2760,
-  "matchedActiveVoteRows": 60,
-  "activeSenateRoster": 3,
-  "matchedActiveSenators": 3,
-  "activeHouseRoster": 0,
-  "matchedActiveHouse": 0,
-  "activeProfiledLegislators": 3,
-  "matchedActiveProfiledLegislators": 3,
-  "nonRosterSenateVoters": 36,
-  "nonRosterHouseVoters": 100
+  "matchedActiveVoteRows": 2750,
+  "activeSenateRoster": 38,
+  "matchedActiveSenators": 38,
+  "activeHouseRoster": 100,
+  "matchedActiveHouse": 100,
+  "activeProfiledLegislators": 138,
+  "matchedActiveProfiledLegislators": 138,
+  "nonRosterSenateVoters": 1,
+  "nonRosterHouseVoters": 0
  },
  "unmatchedActiveRoster": {
   "senate": [],
@@ -58,6 +58,1221 @@
    "rollCalls": 20,
    "yes": 0,
    "no": 20,
+   "notVoting": 0
+  },
+  "howell_ky": {
+   "name": "Jason Howell",
+   "office": "SD 1",
+   "matchedRollCallName": "Howell",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 1,
+   "notVoting": 2
+  },
+  "carroll_ky": {
+   "name": "Danny Carroll",
+   "office": "SD 2",
+   "matchedRollCallName": "Carroll",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "richardson_ky": {
+   "name": "Craig Richardson",
+   "office": "SD 3",
+   "matchedRollCallName": "Richardson",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mills_ky": {
+   "name": "Robby Mills",
+   "office": "SD 4",
+   "matchedRollCallName": "Mills",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "steve_meredith_ky": {
+   "name": "Steve Meredith",
+   "office": "SD 5",
+   "matchedRollCallName": "Meredith",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "tichenor_ky": {
+   "name": "Lindsey Tichenor",
+   "office": "SD 6",
+   "matchedRollCallName": "Tichenor",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "reed_ky": {
+   "name": "Aaron Reed",
+   "office": "SD 7",
+   "matchedRollCallName": "Reed",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "boswell_ky": {
+   "name": "Gary Boswell",
+   "office": "SD 8",
+   "matchedRollCallName": "Boswell",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "givens_ky": {
+   "name": "David Givens",
+   "office": "SD 9",
+   "matchedRollCallName": "Givens",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "deneen_ky": {
+   "name": "Matt Deneen",
+   "office": "SD 10",
+   "matchedRollCallName": "Deneen",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "rawlings_ky": {
+   "name": "Steve Rawlings",
+   "office": "SD 11",
+   "matchedRollCallName": "Rawlings",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "bledsoe_ky": {
+   "name": "Amanda Bledsoe",
+   "office": "SD 12",
+   "matchedRollCallName": "Mays Bledsoe",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "reggie_thomas_ky": {
+   "name": "Reggie Thomas",
+   "office": "SD 13",
+   "matchedRollCallName": "Thomas",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "higdon_ky": {
+   "name": "Jimmy Higdon",
+   "office": "SD 14",
+   "matchedRollCallName": "Higdon",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "girdler_ky": {
+   "name": "Rick Girdler",
+   "office": "SD 15",
+   "matchedRollCallName": "Girdler",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "nunn_ky": {
+   "name": "Matt Nunn",
+   "office": "SD 17",
+   "matchedRollCallName": "Nunn",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "webb_ky": {
+   "name": "Robin Webb",
+   "office": "SD 18",
+   "matchedRollCallName": "Webb",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 2,
+   "notVoting": 1
+  },
+  "armstrong_ky": {
+   "name": "Cassie Armstrong",
+   "office": "SD 19",
+   "matchedRollCallName": "ChambersArmstrong",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "gex_williams_ky": {
+   "name": "Gex Williams",
+   "office": "SD 20",
+   "matchedRollCallName": "Williams",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "storm_ky": {
+   "name": "Brandon Storm",
+   "office": "SD 21",
+   "matchedRollCallName": "Storm",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "douglas_ky": {
+   "name": "Don Douglas",
+   "office": "SD 22",
+   "matchedRollCallName": "Douglas",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mcdaniel_ky": {
+   "name": "Chris McDaniel",
+   "office": "SD 23",
+   "matchedRollCallName": "McDaniel",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "frommeyer_ky": {
+   "name": "Shelley Frommeyer",
+   "office": "SD 24",
+   "matchedRollCallName": "Funke Frommeyer",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "berg_ky": {
+   "name": "Karen Berg",
+   "office": "SD 26",
+   "matchedRollCallName": "Berg",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "west_ky": {
+   "name": "Steve West",
+   "office": "SD 27",
+   "matchedRollCallName": "West",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "elkins_ky": {
+   "name": "Greg Elkins",
+   "office": "SD 28",
+   "matchedRollCallName": "Elkins",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "madon_ky": {
+   "name": "Scott Madon",
+   "office": "SD 29",
+   "matchedRollCallName": "Madon",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "brandon_smith_ky": {
+   "name": "Brandon Smith",
+   "office": "SD 30",
+   "matchedRollCallName": "Smith",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 1,
+   "notVoting": 3
+  },
+  "wheeler_ky": {
+   "name": "Phillip Wheeler",
+   "office": "SD 31",
+   "matchedRollCallName": "Wheeler",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "mike_wilson_ky": {
+   "name": "Mike Wilson",
+   "office": "SD 32",
+   "matchedRollCallName": "Wilson",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "carpenter_ky": {
+   "name": "Jared Carpenter",
+   "office": "SD 34",
+   "matchedRollCallName": "Carpenter",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "herron_ky": {
+   "name": "Keturah Herron",
+   "office": "SD 35",
+   "matchedRollCallName": "Herron",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "adams_ky": {
+   "name": "Julie Adams",
+   "office": "SD 36",
+   "matchedRollCallName": "Raque Adams",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 0,
+   "notVoting": 5
+  },
+  "clemons_ky": {
+   "name": "Gary Clemons",
+   "office": "SD 37",
+   "matchedRollCallName": "Clemons",
+   "rollCalls": 10,
+   "yes": 0,
+   "no": 10,
+   "notVoting": 0
+  },
+  "mike_nemes_ky": {
+   "name": "Mike Nemes",
+   "office": "SD 38",
+   "matchedRollCallName": "Nemes",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "rudy_ky": {
+   "name": "Steven Rudy",
+   "office": "HD 1",
+   "matchedRollCallName": "Rudy",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "holloway_ky": {
+   "name": "Kim Holloway",
+   "office": "HD 2",
+   "matchedRollCallName": "Holloway",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 2,
+   "notVoting": 2
+  },
+  "bridges_ky": {
+   "name": "Randy Bridges",
+   "office": "HD 3",
+   "matchedRollCallName": "Bridges",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "wade_williams_ky": {
+   "name": "Wade Williams",
+   "office": "HD 4",
+   "matchedRollCallName": "Williams",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "imes_ky": {
+   "name": "Mary Beth Imes",
+   "office": "HD 5",
+   "matchedRollCallName": "Imes",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "freeland_ky": {
+   "name": "Chris Freeland",
+   "office": "HD 6",
+   "matchedRollCallName": "Freeland",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "miles_ky": {
+   "name": "Suzanne Miles",
+   "office": "HD 7",
+   "matchedRollCallName": "Miles",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "walker_thomas_ky": {
+   "name": "Walker Thomas",
+   "office": "HD 8",
+   "matchedRollCallName": "Thomas",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "dossett_ky": {
+   "name": "Myron Dossett",
+   "office": "HD 9",
+   "matchedRollCallName": "Dossett",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "calloway_ky": {
+   "name": "Josh Calloway",
+   "office": "HD 10",
+   "matchedRollCallName": "Calloway",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "payne_ky": {
+   "name": "J.T. Payne",
+   "office": "HD 11",
+   "matchedRollCallName": "Payne",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "gooch_ky": {
+   "name": "Jim Gooch",
+   "office": "HD 12",
+   "matchedRollCallName": "Gooch",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "johnson_ky": {
+   "name": "DJ Johnson",
+   "office": "HD 13",
+   "matchedRollCallName": "Johnson",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "scott_lewis_ky": {
+   "name": "Scott Lewis",
+   "office": "HD 14",
+   "matchedRollCallName": "Lewis S",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 1,
+   "notVoting": 2
+  },
+  "raymer_ky": {
+   "name": "Rebecca Raymer",
+   "office": "HD 15",
+   "matchedRollCallName": "Raymer",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "petrie_ky": {
+   "name": "Jason Petrie",
+   "office": "HD 16",
+   "matchedRollCallName": "Petrie",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "duvall_ky": {
+   "name": "Robert Duvall",
+   "office": "HD 17",
+   "matchedRollCallName": "Duvall",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "heavrin_ky": {
+   "name": "Samara Heavrin",
+   "office": "HD 18",
+   "matchedRollCallName": "Heavrin",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "michael_meredith_ky": {
+   "name": "Michael Meredith",
+   "office": "HD 19",
+   "matchedRollCallName": "Meredith",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 3
+  },
+  "jackson_ky": {
+   "name": "Kevin Jackson",
+   "office": "HD 20",
+   "matchedRollCallName": "Jackson",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "neighbors_ky": {
+   "name": "Amy Neighbors",
+   "office": "HD 21",
+   "matchedRollCallName": "Neighbors",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "mcpherson_ky": {
+   "name": "Shawn McPherson",
+   "office": "HD 22",
+   "matchedRollCallName": "McPherson",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "riley_ky": {
+   "name": "Steve Riley",
+   "office": "HD 23",
+   "matchedRollCallName": "Riley",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 3
+  },
+  "bivens_ky": {
+   "name": "Ryan Bivens",
+   "office": "HD 24",
+   "matchedRollCallName": "Bivens",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bratcher_ky": {
+   "name": "Steve Bratcher",
+   "office": "HD 25",
+   "matchedRollCallName": "Bratcher S.",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "griffee_ky": {
+   "name": "Peyton Griffee",
+   "office": "HD 26",
+   "matchedRollCallName": "Griffee",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "tate_ky": {
+   "name": "Nancy Tate",
+   "office": "HD 27",
+   "matchedRollCallName": "Tate",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "bauman_ky": {
+   "name": "Jared Bauman",
+   "office": "HD 28",
+   "matchedRollCallName": "Bauman",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "chris_lewis_ky": {
+   "name": "Chris Lewis",
+   "office": "HD 29",
+   "matchedRollCallName": "Lewis C / Lewis",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "grossberg_ky": {
+   "name": "Daniel Grossberg",
+   "office": "HD 30",
+   "matchedRollCallName": "Grossberg",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 18,
+   "notVoting": 0
+  },
+  "witten_ky": {
+   "name": "Susan Witten",
+   "office": "HD 31",
+   "matchedRollCallName": "Witten",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "bojanowski_ky": {
+   "name": "Tina Bojanowski",
+   "office": "HD 32",
+   "matchedRollCallName": "Bojanowski",
+   "rollCalls": 20,
+   "yes": 2,
+   "no": 16,
+   "notVoting": 2
+  },
+  "jason_nemes_ky": {
+   "name": "Jason Nemes",
+   "office": "HD 33",
+   "matchedRollCallName": "Nemes",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "stalker_ky": {
+   "name": "Sarah Stalker",
+   "office": "HD 34",
+   "matchedRollCallName": "Stalker",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 20,
+   "notVoting": 0
+  },
+  "willner_ky": {
+   "name": "Lisa Willner",
+   "office": "HD 35",
+   "matchedRollCallName": "Willner",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 18,
+   "notVoting": 2
+  },
+  "hodgson_ky": {
+   "name": "John Hodgson",
+   "office": "HD 36",
+   "matchedRollCallName": "Hodgson",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "callaway_ky": {
+   "name": "Emily Callaway",
+   "office": "HD 37",
+   "matchedRollCallName": "Callaway",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "roarx_ky": {
+   "name": "Rachel Roarx",
+   "office": "HD 38",
+   "matchedRollCallName": "Roarx",
+   "rollCalls": 20,
+   "yes": 3,
+   "no": 17,
+   "notVoting": 0
+  },
+  "lockett_ky": {
+   "name": "Matt Lockett",
+   "office": "HD 39",
+   "matchedRollCallName": "Lockett",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "kulkarni_ky": {
+   "name": "Nima Kulkarni",
+   "office": "HD 40",
+   "matchedRollCallName": "Kulkarni",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 18,
+   "notVoting": 1
+  },
+  "marzian_ky": {
+   "name": "Mary Lou Marzian",
+   "office": "HD 41",
+   "matchedRollCallName": "Marzian",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 14,
+   "notVoting": 6
+  },
+  "watkins_ky": {
+   "name": "Joshua Watkins",
+   "office": "HD 42",
+   "matchedRollCallName": "Watkins",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 17,
+   "notVoting": 3
+  },
+  "stevenson_ky": {
+   "name": "Pamela Stevenson",
+   "office": "HD 43",
+   "matchedRollCallName": "Stevenson P",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 15,
+   "notVoting": 5
+  },
+  "chesterburton_ky": {
+   "name": "Beverly Chester-Burton",
+   "office": "HD 44",
+   "matchedRollCallName": "Chester-Burton",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 14,
+   "notVoting": 5
+  },
+  "moore_ky": {
+   "name": "Adam Moore",
+   "office": "HD 45",
+   "matchedRollCallName": "Moore",
+   "rollCalls": 20,
+   "yes": 4,
+   "no": 12,
+   "notVoting": 4
+  },
+  "gentry_ky": {
+   "name": "Al Gentry",
+   "office": "HD 46",
+   "matchedRollCallName": "Gentry",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 16,
+   "notVoting": 3
+  },
+  "rabourn_ky": {
+   "name": "Felicia Rabourn",
+   "office": "HD 47",
+   "matchedRollCallName": "Rabourn",
+   "rollCalls": 20,
+   "yes": 15,
+   "no": 2,
+   "notVoting": 3
+  },
+  "fleming_ky": {
+   "name": "Ken Fleming",
+   "office": "HD 48",
+   "matchedRollCallName": "Fleming",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "huff_ky": {
+   "name": "Thomas Huff",
+   "office": "HD 49",
+   "matchedRollCallName": "Huff T",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "massaroni_ky": {
+   "name": "Candy Massaroni",
+   "office": "HD 50",
+   "matchedRollCallName": "Massaroni",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "pollock_ky": {
+   "name": "Sarge Pollock",
+   "office": "HD 51",
+   "matchedRollCallName": "Pollock",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "upchurch_ky": {
+   "name": "Ken Upchurch",
+   "office": "HD 52",
+   "matchedRollCallName": "Upchurch",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "tipton_ky": {
+   "name": "James Tipton",
+   "office": "HD 53",
+   "matchedRollCallName": "Tipton",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "elliott_ky": {
+   "name": "Daniel Elliott",
+   "office": "HD 54",
+   "matchedRollCallName": "Elliott",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 0,
+   "notVoting": 4
+  },
+  "king_ky": {
+   "name": "Kim King",
+   "office": "HD 55",
+   "matchedRollCallName": "King",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "fister_ky": {
+   "name": "Dan Fister",
+   "office": "HD 56",
+   "matchedRollCallName": "Fister",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "hancock_ky": {
+   "name": "Erika Hancock",
+   "office": "HD 57",
+   "matchedRollCallName": "Hancock",
+   "rollCalls": 20,
+   "yes": 4,
+   "no": 15,
+   "notVoting": 1
+  },
+  "decker_ky": {
+   "name": "Jennifer Decker",
+   "office": "HD 58",
+   "matchedRollCallName": "Decker",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "osborne_ky": {
+   "name": "David Osborne",
+   "office": "HD 59",
+   "matchedRollCallName": "Osborne",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "proctor_ky": {
+   "name": "Marianne Proctor",
+   "office": "HD 60",
+   "matchedRollCallName": "Proctor",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "maddox_ky": {
+   "name": "Savannah Maddox",
+   "office": "HD 61",
+   "matchedRollCallName": "Maddox",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 2,
+   "notVoting": 2
+  },
+  "hampton_ky": {
+   "name": "Tony Hampton",
+   "office": "HD 62",
+   "matchedRollCallName": "Hampton",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "banta_ky": {
+   "name": "Kim Banta",
+   "office": "HD 63",
+   "matchedRollCallName": "Banta",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 2,
+   "notVoting": 1
+  },
+  "moser_ky": {
+   "name": "Kim Moser",
+   "office": "HD 64",
+   "matchedRollCallName": "Moser",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "dietz_ky": {
+   "name": "Stephanie Dietz",
+   "office": "HD 65",
+   "matchedRollCallName": "Dietz",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "roberts_ky": {
+   "name": "T.J. Roberts",
+   "office": "HD 66",
+   "matchedRollCallName": "Roberts",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 2,
+   "notVoting": 0
+  },
+  "lehman_ky": {
+   "name": "Matt Lehman",
+   "office": "HD 67",
+   "matchedRollCallName": "Lehman",
+   "rollCalls": 20,
+   "yes": 3,
+   "no": 15,
+   "notVoting": 2
+  },
+  "clines_ky": {
+   "name": "Mike Clines",
+   "office": "HD 68",
+   "matchedRollCallName": "Clines",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 1,
+   "notVoting": 1
+  },
+  "doan_ky": {
+   "name": "Steven Doan",
+   "office": "HD 69",
+   "matchedRollCallName": "Doan",
+   "rollCalls": 20,
+   "yes": 16,
+   "no": 2,
+   "notVoting": 2
+  },
+  "william_lawrence_ky": {
+   "name": "William Lawrence",
+   "office": "HD 70",
+   "matchedRollCallName": "Lawrence",
+   "rollCalls": 20,
+   "yes": 14,
+   "no": 0,
+   "notVoting": 6
+  },
+  "bray_ky": {
+   "name": "Josh Bray",
+   "office": "HD 71",
+   "matchedRollCallName": "Bray",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "koch_ky": {
+   "name": "Matt Koch",
+   "office": "HD 72",
+   "matchedRollCallName": "Koch",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "dotson_ky": {
+   "name": "Ryan Dotson",
+   "office": "HD 73",
+   "matchedRollCallName": "Dotson",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "hale_ky": {
+   "name": "David Hale",
+   "office": "HD 74",
+   "matchedRollCallName": "Hale",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "burke_ky": {
+   "name": "Lindsey Burke",
+   "office": "HD 75",
+   "matchedRollCallName": "Burke",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "donworth_ky": {
+   "name": "Anne Donworth",
+   "office": "HD 76",
+   "matchedRollCallName": "Donworth",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "brown_ky": {
+   "name": "George Brown",
+   "office": "HD 77",
+   "matchedRollCallName": "Brown",
+   "rollCalls": 20,
+   "yes": 1,
+   "no": 19,
+   "notVoting": 0
+  },
+  "hart_ky": {
+   "name": "Mark Hart",
+   "office": "HD 78",
+   "matchedRollCallName": "Hart",
+   "rollCalls": 20,
+   "yes": 13,
+   "no": 0,
+   "notVoting": 7
+  },
+  "aull_ky": {
+   "name": "Chad Aull",
+   "office": "HD 79",
+   "matchedRollCallName": "Aull",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 18,
+   "notVoting": 2
+  },
+  "meade_ky": {
+   "name": "David Meade",
+   "office": "HD 80",
+   "matchedRollCallName": "Meade",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "gordon_ky": {
+   "name": "Deanna Gordon",
+   "office": "HD 81",
+   "matchedRollCallName": "Gordon",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "nick_wilson_ky": {
+   "name": "Nick Wilson",
+   "office": "HD 82",
+   "matchedRollCallName": "Wilson",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "branscum_ky": {
+   "name": "Josh Branscum",
+   "office": "HD 83",
+   "matchedRollCallName": "Branscum",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "fugate_ky": {
+   "name": "Chris Fugate",
+   "office": "HD 84",
+   "matchedRollCallName": "Fugate",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "baker_ky": {
+   "name": "Shane Baker",
+   "office": "HD 85",
+   "matchedRollCallName": "Baker",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "tom_smith_ky": {
+   "name": "Tom Smith",
+   "office": "HD 86",
+   "matchedRollCallName": "Smith",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "bowling_ky": {
+   "name": "Adam Bowling",
+   "office": "HD 87",
+   "matchedRollCallName": "Bowling",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "grossl_ky": {
+   "name": "Vanessa Grossl",
+   "office": "HD 88",
+   "matchedRollCallName": "Grossl",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "truett_ky": {
+   "name": "Timmy Truett",
+   "office": "HD 89",
+   "matchedRollCallName": "Truett",
+   "rollCalls": 20,
+   "yes": 18,
+   "no": 0,
+   "notVoting": 2
+  },
+  "derek_lewis_ky": {
+   "name": "Derek Lewis",
+   "office": "HD 90",
+   "matchedRollCallName": "Lewis D",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 0,
+   "notVoting": 1
+  },
+  "wesley_ky": {
+   "name": "Bill Wesley",
+   "office": "HD 91",
+   "matchedRollCallName": "Wesley",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "blanton_ky": {
+   "name": "John Blanton",
+   "office": "HD 92",
+   "matchedRollCallName": "Blanton",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "camuel_ky": {
+   "name": "Adrielle Camuel",
+   "office": "HD 93",
+   "matchedRollCallName": "Camuel",
+   "rollCalls": 20,
+   "yes": 0,
+   "no": 19,
+   "notVoting": 1
+  },
+  "whitaker_ky": {
+   "name": "Mitch Whitaker",
+   "office": "HD 94",
+   "matchedRollCallName": "Whitaker",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "laferty_ky": {
+   "name": "Ashley Laferty",
+   "office": "HD 95",
+   "matchedRollCallName": "Tackett Laferty",
+   "rollCalls": 20,
+   "yes": 6,
+   "no": 9,
+   "notVoting": 5
+  },
+  "flannery_ky": {
+   "name": "Patrick Flannery",
+   "office": "HD 96",
+   "matchedRollCallName": "Flannery",
+   "rollCalls": 20,
+   "yes": 19,
+   "no": 1,
+   "notVoting": 0
+  },
+  "mccool_ky": {
+   "name": "Bobby McCool",
+   "office": "HD 97",
+   "matchedRollCallName": "McCool",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
+   "notVoting": 0
+  },
+  "thompson_ky": {
+   "name": "Aaron Thompson",
+   "office": "HD 98",
+   "matchedRollCallName": "Thompson",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 1,
+   "notVoting": 2
+  },
+  "white_ky": {
+   "name": "Richard White",
+   "office": "HD 99",
+   "matchedRollCallName": "White",
+   "rollCalls": 20,
+   "yes": 17,
+   "no": 0,
+   "notVoting": 3
+  },
+  "sharp_ky": {
+   "name": "Scott Sharp",
+   "office": "HD 100",
+   "matchedRollCallName": "Sharp",
+   "rollCalls": 20,
+   "yes": 20,
+   "no": 0,
    "notVoting": 0
   }
  },
@@ -392,218 +1607,8 @@
  },
  "candidateProfilesOnRollCalls": [],
  "nonRosterVoters": {
-  "note": "Voters on the selected counting floor roll calls who are not active profiled Kentucky legislators in cmp-data.js. Only Senate President Robert Stivers, Sen. Max Wise and Sen. Gerald Neal are profiled as Kentucky state legislators, so every other voter is logged here.",
+  "note": "Voters on the selected counting floor roll calls who are not active profiled Kentucky legislators in cmp-data.js. Every sitting Kentucky state legislator is profiled, so the only voter logged here is former SD 37 Senator Yates (2025 rolls only).",
   "senate": [
-   {
-    "name": "Berg",
-    "memberKey": "S:Berg",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Boswell",
-    "memberKey": "S:Boswell",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Carpenter",
-    "memberKey": "S:Carpenter",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Carroll",
-    "memberKey": "S:Carroll",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "ChambersArmstrong",
-    "memberKey": "S:ChambersArmstrong",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Clemons",
-    "memberKey": "S:Clemons",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 10
-   },
-   {
-    "name": "Deneen",
-    "memberKey": "S:Deneen",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Douglas",
-    "memberKey": "S:Douglas",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Elkins",
-    "memberKey": "S:Elkins",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Funke Frommeyer",
-    "memberKey": "S:Funke Frommeyer",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Girdler",
-    "memberKey": "S:Girdler",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Givens",
-    "memberKey": "S:Givens",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Herron",
-    "memberKey": "S:Herron",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Higdon",
-    "memberKey": "S:Higdon",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Howell",
-    "memberKey": "S:Howell",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Madon",
-    "memberKey": "S:Madon",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Mays Bledsoe",
-    "memberKey": "S:Mays Bledsoe",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "McDaniel",
-    "memberKey": "S:McDaniel",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Meredith",
-    "memberKey": "S:Meredith",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Mills",
-    "memberKey": "S:Mills",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Nemes",
-    "memberKey": "S:Nemes",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Nunn",
-    "memberKey": "S:Nunn",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Raque Adams",
-    "memberKey": "S:Raque Adams",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rawlings",
-    "memberKey": "S:Rawlings",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Reed",
-    "memberKey": "S:Reed",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Richardson",
-    "memberKey": "S:Richardson",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Smith",
-    "memberKey": "S:Smith",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Storm",
-    "memberKey": "S:Storm",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Thomas",
-    "memberKey": "S:Thomas",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Tichenor",
-    "memberKey": "S:Tichenor",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Webb",
-    "memberKey": "S:Webb",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "West",
-    "memberKey": "S:West",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wheeler",
-    "memberKey": "S:Wheeler",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Williams",
-    "memberKey": "S:Williams",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wilson",
-    "memberKey": "S:Wilson",
-    "kind": "unprofiled sitting senator (not in cmp-data.js)",
-    "votes": 20
-   },
    {
     "name": "Yates",
     "memberKey": "S:Yates",
@@ -611,608 +1616,7 @@
     "votes": 10
    }
   ],
-  "house": [
-   {
-    "name": "Aull",
-    "memberKey": "H:Aull",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Baker",
-    "memberKey": "H:Baker",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Banta",
-    "memberKey": "H:Banta",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bauman",
-    "memberKey": "H:Bauman",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bivens",
-    "memberKey": "H:Bivens",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Blanton",
-    "memberKey": "H:Blanton",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bojanowski",
-    "memberKey": "H:Bojanowski",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bowling",
-    "memberKey": "H:Bowling",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Branscum",
-    "memberKey": "H:Branscum",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bratcher S.",
-    "memberKey": "H:Bratcher S.",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bray",
-    "memberKey": "H:Bray",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Bridges",
-    "memberKey": "H:Bridges",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Brown",
-    "memberKey": "H:Brown",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Burke",
-    "memberKey": "H:Burke",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Callaway",
-    "memberKey": "H:Callaway",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Calloway",
-    "memberKey": "H:Calloway",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Camuel",
-    "memberKey": "H:Camuel",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Chester-Burton",
-    "memberKey": "H:Chester-Burton",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Clines",
-    "memberKey": "H:Clines",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Decker",
-    "memberKey": "H:Decker",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Dietz",
-    "memberKey": "H:Dietz",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Doan",
-    "memberKey": "H:Doan",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Donworth",
-    "memberKey": "H:Donworth",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Dossett",
-    "memberKey": "H:Dossett",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Dotson",
-    "memberKey": "H:Dotson",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Duvall",
-    "memberKey": "H:Duvall",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Elliott",
-    "memberKey": "H:Elliott",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Fister",
-    "memberKey": "H:Fister",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Flannery",
-    "memberKey": "H:Flannery",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Fleming",
-    "memberKey": "H:Fleming",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Freeland",
-    "memberKey": "H:Freeland",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Fugate",
-    "memberKey": "H:Fugate",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gentry",
-    "memberKey": "H:Gentry",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gooch",
-    "memberKey": "H:Gooch",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Gordon",
-    "memberKey": "H:Gordon",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Griffee",
-    "memberKey": "H:Griffee",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Grossberg",
-    "memberKey": "H:Grossberg",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Grossl",
-    "memberKey": "H:Grossl",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hale",
-    "memberKey": "H:Hale",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hampton",
-    "memberKey": "H:Hampton",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hancock",
-    "memberKey": "H:Hancock",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hart",
-    "memberKey": "H:Hart",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Heavrin",
-    "memberKey": "H:Heavrin",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Hodgson",
-    "memberKey": "H:Hodgson",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Holloway",
-    "memberKey": "H:Holloway",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Huff T",
-    "memberKey": "H:Huff T",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Imes",
-    "memberKey": "H:Imes",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Jackson",
-    "memberKey": "H:Jackson",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Johnson",
-    "memberKey": "H:Johnson",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "King",
-    "memberKey": "H:King",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Koch",
-    "memberKey": "H:Koch",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Kulkarni",
-    "memberKey": "H:Kulkarni",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lawrence",
-    "memberKey": "H:Lawrence",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lehman",
-    "memberKey": "H:Lehman",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lewis",
-    "memberKey": "H:Lewis C",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lewis D",
-    "memberKey": "H:Lewis D",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lewis S",
-    "memberKey": "H:Lewis S",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Lockett",
-    "memberKey": "H:Lockett",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Maddox",
-    "memberKey": "H:Maddox",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Marzian",
-    "memberKey": "H:Marzian",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Massaroni",
-    "memberKey": "H:Massaroni",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "McCool",
-    "memberKey": "H:McCool",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "McPherson",
-    "memberKey": "H:McPherson",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Meade",
-    "memberKey": "H:Meade",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Meredith",
-    "memberKey": "H:Meredith",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Miles",
-    "memberKey": "H:Miles",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Moore",
-    "memberKey": "H:Moore",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Moser",
-    "memberKey": "H:Moser",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Neighbors",
-    "memberKey": "H:Neighbors",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Nemes",
-    "memberKey": "H:Nemes",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Osborne",
-    "memberKey": "H:Osborne",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Payne",
-    "memberKey": "H:Payne",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Petrie",
-    "memberKey": "H:Petrie",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Pollock",
-    "memberKey": "H:Pollock",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Proctor",
-    "memberKey": "H:Proctor",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rabourn",
-    "memberKey": "H:Rabourn",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Raymer",
-    "memberKey": "H:Raymer",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Riley",
-    "memberKey": "H:Riley",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Roarx",
-    "memberKey": "H:Roarx",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Roberts",
-    "memberKey": "H:Roberts",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Rudy",
-    "memberKey": "H:Rudy",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Sharp",
-    "memberKey": "H:Sharp",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Smith",
-    "memberKey": "H:Smith",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Stalker",
-    "memberKey": "H:Stalker",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Stevenson P",
-    "memberKey": "H:Stevenson P",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Tackett Laferty",
-    "memberKey": "H:Tackett Laferty",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Tate",
-    "memberKey": "H:Tate",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Thomas",
-    "memberKey": "H:Thomas",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Thompson",
-    "memberKey": "H:Thompson",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Tipton",
-    "memberKey": "H:Tipton",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Truett",
-    "memberKey": "H:Truett",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Upchurch",
-    "memberKey": "H:Upchurch",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Watkins",
-    "memberKey": "H:Watkins",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wesley",
-    "memberKey": "H:Wesley",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Whitaker",
-    "memberKey": "H:Whitaker",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "White",
-    "memberKey": "H:White",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Williams",
-    "memberKey": "H:Williams",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Willner",
-    "memberKey": "H:Willner",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Wilson",
-    "memberKey": "H:Wilson",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   },
-   {
-    "name": "Witten",
-    "memberKey": "H:Witten",
-    "kind": "unprofiled sitting representative (not in cmp-data.js)",
-    "votes": 20
-   }
-  ]
+  "house": []
  },
  "rollSelectionNotes": [
   "For bills the Governor vetoed and the General Assembly enacted by override, each chamber's successful veto override roll call is the final binding enactment vote and is selected. In 2026 the House override roll calls are labeled 'Veto Override'; in 2025 the House override roll calls are labeled 'Final Passage' and are identified by the 'veto overridden' date in the bill history. Senate override roll calls are labeled 'Override Veto Final Passage'.",
