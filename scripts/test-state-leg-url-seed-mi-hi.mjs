@@ -206,10 +206,10 @@ t("earlier seed files and the Open States file are unchanged (byte-identical to 
   }
 });
 
-t("merge order: the Michigan + Hawaii seed is spread last, right after the roster-cleanup seed, under the same kill switch", () => {
+t("merge order: the Michigan + Hawaii seed is spread right after the roster-cleanup seed, before the Maine 133rd seed, under the same kill switch", () => {
   const core = rd("netlify/lib/raw-ingest-core.mjs");
   assert.ok(core.includes('import STATE_LEG_URL_SEED_MI_HI from "../../db/raw-ingest-state-leg-url-seed-mi-hi.json"'), "mi-hi imported");
-  assert.ok(core.includes("...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}) } }"), "mi-hi spread right after the roster-cleanup seed");
+  assert.ok(core.includes("...(STATE_LEG_URL_SEED_BATCH4.politicians || {}), ...(STATE_LEG_URL_SEED_ROSTER_CLEANUP.politicians || {}), ...(STATE_LEG_URL_SEED_MI_HI.politicians || {}), ...(STATE_LEG_URL_SEED_MAINE_133RD.politicians || {}) } }"), "mi-hi spread right after the roster-cleanup seed, before the Maine 133rd seed");
   assert.ok(core.includes("STATE_LEG_URL_SEED_APPLIED\n  ? { ...OPENSTATES_MEMBER_PAGES"), "behind the shared kill switch");
   assert.ok(core.includes("process.env?.PDX_STATE_LEG_URL_SEED_DISABLED"), "kill switch env read");
 });
@@ -226,6 +226,7 @@ const on = coreOut({});
 const off = coreOut({ PDX_STATE_LEG_URL_SEED_DISABLED: "1" });
 const seedIds = new Set(Object.keys(seed.politicians));
 const earlierIds = new Set(earlier.flatMap((s) => Object.keys(s.politicians)));
+const meIds = new Set(Object.keys(JSON.parse(rd("db/raw-ingest-state-leg-url-seed-maine-133rd.json")).politicians)); // Maine 133rd seed, spread last, after the Michigan + Hawaii seed
 
 const STATE_NAME = { "New Hampshire": "NH", "West Virginia": "WV", Arizona: "AZ", "New Jersey": "NJ", "New York": "NY", Utah: "UT", Alaska: "AK", Colorado: "CO", Delaware: "DE", Hawaii: "HI", Idaho: "ID", Indiana: "IN", Maine: "ME", Michigan: "MI", Minnesota: "MN", Missouri: "MO", Mississippi: "MS", Montana: "MT", "North Dakota": "ND", Nebraska: "NE", "New Mexico": "NM", Nevada: "NV", Oklahoma: "OK", "Rhode Island": "RI", "South Dakota": "SD", Texas: "TX", Wyoming: "WY" };
 const sittingAny = (pid) => {
@@ -263,7 +264,7 @@ t("every row the Michigan + Hawaii seed does not seed is unchanged; no row loses
   let changedOutside = 0, lost = 0;
   for (const r of on.rows) {
     const o = b.get(r.pid);
-    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && r.json !== o.json) changedOutside++;
+    if (!seedIds.has(r.pid) && !earlierIds.has(r.pid) && !meIds.has(r.pid) && r.json !== o.json) changedOutside++;
     if (o.urls.length && !r.urls.length) lost++;
   }
   assert.equal(changedOutside, 0);
@@ -310,19 +311,19 @@ t("kill switch: PDX_STATE_LEG_URL_SEED_DISABLED=1 turns every seed batch off (no
   assert.ok(g.total > 167, "all seed batches off");
   assert.equal(g.per.MI, 60);
   assert.equal(g.per.HI, 40);
-  assert.equal(g.per.ME, 65);
+  assert.equal(g.per.ME, 14, "ME 65 before the Maine 133rd cleanup marked 65 departed Maine gap rows Former");
 });
 
-t("net coverage: sitting tier-3 gap 167 -> 69 (MI 60 -> 0, HI 40 -> 2, ME 65, howell_mt + zamora_nm)", () => {
+t("net coverage: sitting tier-3 gap 102 -> 4 (MI 60 -> 0, HI 40 -> 2, ME 0 after the Maine 133rd cleanup and seed; 167 -> 69 before that cleanup, ME 65) , howell_mt + zamora_nm", () => {
   const before = gapsBefore(on), after = gapsOf(on);
   console.log("    gap before -> after:", before.total, "->", after.total, JSON.stringify(after.per));
-  assert.equal(before.total, 167);
-  assert.equal(after.total, 69);
+  assert.equal(before.total, 102);
+  assert.equal(after.total, 4);
   assert.equal(before.per.MI, 60);
   assert.equal(after.per.MI || 0, 0);
   assert.equal(before.per.HI, 40);
   assert.equal(after.per.HI, 2);
-  assert.equal(after.per.ME, 65);
+  assert.equal(after.per.ME || 0, 0);
   assert.deepEqual(after.ids.filter((p) => sittingAny(p) === "HI").sort(), DEPARTED_HI);
   assert.deepEqual(after.ids.filter((p) => !["_me"].some((s) => p.endsWith(s)) && sittingAny(p) !== "HI").sort(), ["howell_mt", "zamora_nm"]);
 });

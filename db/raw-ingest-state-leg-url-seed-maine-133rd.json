@@ -1,0 +1,315 @@
+{
+ "_note": "State-legislator URL seed for the Maine 133rd Legislature roster cleanup (stacked on the roster-cleanup seed): the 15 sitting Maine legislators who moved chamber (11 House -> Senate, 4 Senate -> House), plus cleared stale 132nd Senate /DistrictN entries for 6 departed senators whose district page now belongs to a new senator. Same record shape as db/raw-ingest-openstates-member-pages-2026-12.json and db/raw-ingest-state-leg-url-seed-batch1/2/3/4/roster-cleanup.json, all left byte-for-byte unchanged; netlify/lib/raw-ingest-core.mjs merges these rows AFTER the roster-cleanup seed, batch 4, batch 3, batch 2, batch 1 and the Open States file before step 6 runs. A cleared row carries \"url\": null, so step 6 neither attaches nor counts its old URL. Every seeded URL passes page-ownership.mjs as the legislator's own page (legislature_member_page). Zero Tavily calls.",
+ "version": "state-leg-url-seed-maine-133rd-v1",
+ "batch": "maine-133rd",
+ "states": [
+  "ME"
+ ],
+ "source": "https://legislature.maine.gov/house/house/MemberProfiles/ListAlpha (133rd); https://legislature.maine.gov/District<N> (133rd Senate district pages); https://data.openstates.org/people/current/me.csv (fetched 2026-12-20)",
+ "fetched_on": "2026-12-20",
+ "summary": {
+  "seeded": 15,
+  "cleared": 6,
+  "by_state_chamber": {
+   "ME senate": 11,
+   "ME house": 4
+  }
+ },
+ "politicians": {
+  "daigle_me": {
+   "url": "https://legislature.maine.gov/District1",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "1",
+   "openstates_id": "ocd-person/1f33e4be-1228-4c31-9b0f-c79012be9d07",
+   "openstates_name": "Lucien Daigle",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 1 (moved from Maine State Representative, HD 1) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Lucien Daigle in the Senate, District 1",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District1",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "perkins_me": {
+   "url": "https://legislature.maine.gov/District4",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "4",
+   "openstates_id": "ocd-person/1793f579-da58-422f-bc22-36da20ce246c",
+   "openstates_name": "Chad Perkins",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 4 (moved from Maine State Representative, HD 31) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Chad Perkins in the Senate, District 4",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District4",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "caruso_me": {
+   "url": "https://legislature.maine.gov/District5",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "5",
+   "openstates_id": "ocd-person/12fc57e0-db0e-4112-a7c0-226b952a11b8",
+   "openstates_name": "Liz Caruso",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 5 (moved from Maine State Representative, HD 72) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Liz Caruso in the Senate, District 5",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District5",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "faulkingham_me": {
+   "url": "https://legislature.maine.gov/District6",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "6",
+   "openstates_id": "ocd-person/43c2650b-6248-46f9-a553-8c2bd0bab294",
+   "openstates_name": "Billy Bob Faulkingham",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 6 (moved from Maine State Representative, HD 12) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Billy Bob Faulkingham in the Senate, District 6",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District6",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "roeder_me": {
+   "url": "https://legislature.maine.gov/District9",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "9",
+   "openstates_id": "ocd-person/42c79801-802e-4f3d-8917-f3f956766e50",
+   "openstates_name": "Amy Roeder",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 9 (moved from Maine State Representative, HD 23) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Amy Roeder in the Senate, District 9",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District9",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "matlack_me": {
+   "url": "https://legislature.maine.gov/District12",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "12",
+   "openstates_id": "ocd-person/187c138c-d84d-4813-884e-553b8a9354f1",
+   "openstates_name": "Ann Matlack",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 12 (moved from Maine State Representative, HD 43) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Ann Matlack in the Senate, District 12",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District12",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "mason_me": {
+   "url": "https://legislature.maine.gov/District17",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "17",
+   "openstates_id": "ocd-person/6c313875-2dc9-4ef5-b869-c3cc0b7d5c97",
+   "openstates_name": "Rick Mason",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 17 (moved from Maine State Representative, HD 97) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Rick Mason in the Senate, District 17",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District17",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "pomerleau_me": {
+   "url": "https://legislature.maine.gov/District22",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "22",
+   "openstates_id": "ocd-person/410a9d92-cdb2-4927-b589-72e32d525883",
+   "openstates_name": "Kim Pomerleau",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 22 (moved from Maine State Representative, HD 85) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Kim Pomerleau in the Senate, District 22",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District22",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "warren_me": {
+   "url": "https://legislature.maine.gov/District30",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "30",
+   "openstates_id": "ocd-person/140459ab-ba63-410a-819c-aec28c2f2f66",
+   "openstates_name": "Sophie Warren",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 30 (moved from Maine State Representative, HD 124) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Sophie Warren in the Senate, District 30",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District30",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "sayre_me": {
+   "url": "https://legislature.maine.gov/District34",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "34",
+   "openstates_id": "ocd-person/f9010476-1b1e-4407-b672-b81cd0ee8ae6",
+   "openstates_name": "Dan Sayre",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 34 (moved from Maine State Representative, HD 135) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Dan Sayre in the Senate, District 34",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District34",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "meyer_me": {
+   "url": "https://legislature.maine.gov/District35",
+   "state": "ME",
+   "chamber": "senate",
+   "district": "35",
+   "openstates_id": "ocd-person/e26fdc8a-3099-4ea4-ad2d-1ccdc45ce1e6",
+   "openstates_name": "Michele Meyer",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Senator, SD 35 (moved from Maine State Representative, HD 150) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Michele Meyer in the Senate, District 35",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/District35",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "bernard_me": {
+   "url": "https://legislature.maine.gov/house/MemberProfiles/Details/1445",
+   "state": "ME",
+   "chamber": "house",
+   "district": "3",
+   "openstates_id": "ocd-person/2c0651f3-bbea-49c8-9da3-a713953ff4d8",
+   "openstates_name": "Sue Bernard",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Representative, HD 3 (moved from Maine State Senator, SD 1) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Sue Bernard in the House, District 3",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/house/MemberProfiles/Details/1445",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "guerin_me": {
+   "url": "https://legislature.maine.gov/house/MemberProfiles/Details/76",
+   "state": "ME",
+   "chamber": "house",
+   "district": "34",
+   "openstates_id": "ocd-person/3439fe0c-fb43-4977-ac8c-1dd1f8f10e96",
+   "openstates_name": "Stacey Guerin",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Representative, HD 34 (moved from Maine State Senator, SD 4) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Stacey Guerin in the House, District 34",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/house/MemberProfiles/Details/76",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "black_me": {
+   "url": "https://legislature.maine.gov/house/MemberProfiles/Details/22",
+   "state": "ME",
+   "chamber": "house",
+   "district": "74",
+   "openstates_id": "ocd-person/fa3e8ae3-757e-44fb-9451-6bf381d748ce",
+   "openstates_name": "Russell Black",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Representative, HD 74 (moved from Maine State Senator, SD 5) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Russell Black in the House, District 74",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/house/MemberProfiles/Details/22",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)"
+   ]
+  },
+  "timberlake_me": {
+   "url": "https://legislature.maine.gov/house/MemberProfiles/Details/52",
+   "state": "ME",
+   "chamber": "house",
+   "district": "91",
+   "openstates_id": "ocd-person/3ef077c6-482d-4dc2-92ef-69ac2a09bf06",
+   "openstates_name": "Jeff Timberlake",
+   "accepted_because": [
+    "sitting Maine legislator whose roster row now reads Maine State Representative, HD 91 (moved from Maine State Senator, SD 17) in the 133rd Maine Legislature",
+    "the official 133rd Maine Legislature roster lists Jeff Timberlake in the House, District 91",
+    "the official legislature.maine.gov member page for that 133rd seat is https://legislature.maine.gov/house/MemberProfiles/Details/52",
+    "page-ownership.mjs reads it as their own page (legislature_member_page)",
+    "replaces his stale 132nd Senate District 17 entry (https://legislature.maine.gov/District17), which now belongs to mason_me"
+   ]
+  },
+  "baldacci_me": {
+   "url": null,
+   "state": "ME",
+   "chamber": "senate",
+   "district": "9",
+   "openstates_id": "ocd-person/34231d57-22e2-4f2f-be41-d2734fa6211f",
+   "openstates_name": "Joe Baldacci",
+   "cleared_url": "https://legislature.maine.gov/District9",
+   "accepted_because": [
+    "departed 132nd Maine State Senator; the 133rd Senate District 9 page https://legislature.maine.gov/District9 now belongs to roeder_me",
+    "cleared so step 6 does not count https://legislature.maine.gov/District9 as listed for more than one row and reject roeder_me's seeded page",
+    "no URL is seeded for this row"
+   ]
+  },
+  "jim_libby_me": {
+   "url": null,
+   "state": "ME",
+   "chamber": "senate",
+   "district": "22",
+   "openstates_id": "ocd-person/32c9dbd7-beb7-481e-b0f4-22f3eaa00e50",
+   "openstates_name": "Jim Libby",
+   "cleared_url": "https://legislature.maine.gov/District22",
+   "accepted_because": [
+    "departed 132nd Maine State Senator; the 133rd Senate District 22 page https://legislature.maine.gov/District22 now belongs to pomerleau_me",
+    "cleared so step 6 does not count https://legislature.maine.gov/District22 as listed for more than one row and reject pomerleau_me's seeded page",
+    "no URL is seeded for this row"
+   ]
+  },
+  "brenner_me": {
+   "url": null,
+   "state": "ME",
+   "chamber": "senate",
+   "district": "30",
+   "openstates_id": "ocd-person/b060c143-2734-491d-b28f-f6e4e2c77cb8",
+   "openstates_name": "Stacy Brenner",
+   "cleared_url": "https://legislature.maine.gov/District30",
+   "accepted_because": [
+    "departed 132nd Maine State Senator; the 133rd Senate District 30 page https://legislature.maine.gov/District30 now belongs to warren_me",
+    "cleared so step 6 does not count https://legislature.maine.gov/District30 as listed for more than one row and reject warren_me's seeded page",
+    "no URL is seeded for this row"
+   ]
+  },
+  "rafferty_me": {
+   "url": null,
+   "state": "ME",
+   "chamber": "senate",
+   "district": "34",
+   "openstates_id": "ocd-person/8c2c2996-5a72-4c9a-a0d9-958099f3a304",
+   "openstates_name": "Joe Rafferty",
+   "cleared_url": "https://legislature.maine.gov/District34",
+   "accepted_because": [
+    "departed 132nd Maine State Senator; the 133rd Senate District 34 page https://legislature.maine.gov/District34 now belongs to sayre_me",
+    "cleared so step 6 does not count https://legislature.maine.gov/District34 as listed for more than one row and reject sayre_me's seeded page",
+    "no URL is seeded for this row"
+   ]
+  },
+  "lawrence_me": {
+   "url": null,
+   "state": "ME",
+   "chamber": "senate",
+   "district": "35",
+   "openstates_id": "ocd-person/ce4a4a85-e41d-410f-bfba-07f7f5b9dee0",
+   "openstates_name": "Mark Lawrence",
+   "cleared_url": "https://legislature.maine.gov/District35",
+   "accepted_because": [
+    "departed 132nd Maine State Senator; the 133rd Senate District 35 page https://legislature.maine.gov/District35 now belongs to meyer_me",
+    "cleared so step 6 does not count https://legislature.maine.gov/District35 as listed for more than one row and reject meyer_me's seeded page",
+    "no URL is seeded for this row"
+   ]
+  },
+  "beebe_center_me": {
+   "url": null,
+   "state": "ME",
+   "chamber": "senate",
+   "district": "12",
+   "openstates_id": "ocd-person/db11e611-94a4-4451-8486-f941a532789d",
+   "openstates_name": "Pinny Beebe-Center",
+   "cleared_url": "https://legislature.maine.gov/District12",
+   "accepted_because": [
+    "departed 132nd Maine State Senator; the 133rd Senate District 12 page https://legislature.maine.gov/District12 now belongs to matlack_me",
+    "cleared so step 6 does not count https://legislature.maine.gov/District12 as listed for more than one row and reject matlack_me's seeded page",
+    "no URL is seeded for this row"
+   ]
+  }
+ }
+}
