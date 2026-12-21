@@ -145,8 +145,9 @@ const earlierIds = new Set([...Object.keys(b1.politicians), ...Object.keys(b2.po
 // Batch 4 (spread after batch 3) touches its own rows too; they are not "rows batch 3 does not seed".
 const b4 = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-batch4.json"));
 const rc = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-roster-cleanup.json")); // roster-cleanup seed, spread after batch 4
-const b4Ids = new Set([...Object.keys(b4.politicians), ...Object.keys(rc.politicians)]);
-const b4Urls = new Map([...Object.entries(b4.politicians), ...Object.entries(rc.politicians)].map(([p, v]) => [p, v.url]));
+const mh = JSON.parse(rd("db/raw-ingest-state-leg-url-seed-mi-hi.json")); // Michigan + Hawaii seed, spread after the roster-cleanup seed
+const b4Ids = new Set([...Object.keys(b4.politicians), ...Object.keys(rc.politicians), ...Object.keys(mh.politicians)]);
+const b4Urls = new Map([...Object.entries(b4.politicians), ...Object.entries(rc.politicians), ...Object.entries(mh.politicians)].map(([p, v]) => [p, v.url]));
 
 const STATE_NAME = { "New Hampshire": "NH", "West Virginia": "WV", Arizona: "AZ", "New Jersey": "NJ", "New York": "NY", Utah: "UT", Alaska: "AK", Colorado: "CO", Delaware: "DE", Hawaii: "HI", Idaho: "ID", Indiana: "IN", Maine: "ME", Michigan: "MI", Minnesota: "MN", Missouri: "MO", Mississippi: "MS", Montana: "MT", "North Dakota": "ND", Nebraska: "NE", "New Mexico": "NM", Nevada: "NV", Oklahoma: "OK", "Rhode Island": "RI", "South Dakota": "SD", Texas: "TX", Wyoming: "WY" };
 const sittingAny = (pid) => {
