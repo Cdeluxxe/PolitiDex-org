@@ -1397,6 +1397,23 @@
     '/home': '/'
   };
   var COMPASS_DETAIL_ROUTE_RE = /^\/(?:p|b|i|issue|d)\/[a-z0-9_-]{1,80}$/i;
+  // Real bill files: /b/<sitting>/<number>, e.g. /b/118/H.R.%208035. Keeps exact
+  // case, dots and %20 (and %2D / %E2%80%94); rejects other escapes and "..".
+  var BILL_SITTING_RE = /^(?:1\d{2}|20\d{2}GS)$/;
+  function canonicalCompassBillFileRoute(path) {
+    var m = /^\/(?:b|bill)\/([^\/?#]+)\/([^\/?#]+)\/?$/i.exec(String(path || ''));
+    if (!m) return '';
+    var sitting = m[1], num = m[2];
+    if (!BILL_SITTING_RE.test(sitting) || !/^[A-Za-z0-9.%\-]+$/.test(num)) return '';
+    // Percent escapes are validated by decoding below: any escape whose decoded
+    // text is a safe bill character (incl. multi-byte UTF-8 like %E2%80%94) is
+    // accepted; encoded slash / backslash / dot, control bytes, ".." and
+    // double-encoded escapes decode to text the checks below reject.
+    var decoded;
+    try { decoded = decodeURIComponent(num); } catch (e) { return ''; }
+    if (!/^[A-Za-z0-9][A-Za-z0-9.\- \u2014]{0,79}$/.test(decoded) || decoded.indexOf('..') !== -1 || decoded !== decoded.trim()) return '';
+    return '/b/' + sitting + '/' + num;
+  }
   var COMPASS_BALLOT_SUBPAGES = ['az', 'ca', 'co', 'fl', 'fl-amendment-3', 'ga', 'il', 'mi', 'mn', 'nc', 'nv', 'ny', 'oh', 'pa', 'tx', 'ut-amendment-a', 'ut-amendment-b', 'wa', 'wi'].map(function (x) { return '/ballot/' + x; });
 
   function splitCompassRoute(route) {
@@ -1421,6 +1438,8 @@
     if (query && !/^\?[a-z0-9_=&%.,+-]*$/i.test(query)) return '';
     if (hash && !/^#[a-z0-9_-]{1,80}$/i.test(hash)) return '';
     if (path.indexOf('//') !== -1 || path.indexOf('..') !== -1 || /%2f|%5c|%2e/i.test(path)) return '';
+    var billFile = canonicalCompassBillFileRoute(path);
+    if (billFile) return billFile + query + hash;
     var p = path.toLowerCase();
     if (p.length > 1) p = p.replace(/\/+$/, '') || '/';
     if (/\.html$/.test(p) && p !== '/compass.html' && p !== '/index.html') {
@@ -1460,7 +1479,7 @@
     if (!resolved) return '';
     var base = resolved.split('#')[0].split('?')[0];
     if (base.charAt(0) !== '/' || base.charAt(1) === '/') return '';
-    if (base !== '/' && !SAFE_HREF_RE.test(base)) return '';
+    if (base !== '/' && !SAFE_HREF_RE.test(base) && !canonicalCompassBillFileRoute(base)) return '';
     try {
       var u = new URL(resolved, root.location && root.location.href ? root.location.href : 'https://politidex.fyi/');
       if (root.location && root.location.origin && root.location.origin !== 'null' && u.origin !== root.location.origin) return '';

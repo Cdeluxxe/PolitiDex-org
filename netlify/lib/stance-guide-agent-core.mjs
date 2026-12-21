@@ -22,6 +22,12 @@ import {
   compassSiteMapLabel,
   compassSiteMapPromptLines,
 } from "./compass-site-map.mjs";
+import {
+  buildCompassEntityIndex,
+  defaultCompassEntityIndex,
+  resolveCompassEntityNavigation,
+  verifyCompassDetailRoute,
+} from "./compass-entity-resolver.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -134,7 +140,11 @@ function sanitizeStageTarget(val) {
  * Validate optional AI-directed spatial stage_directions into a safe, bounded object.
  * Returns null if no valid directions are present.
  */
-export function validateStageDirections(raw) {
+// Politician/bill jumps: the entity index (roster + committed bill pages, plus
+// generated bill pages the function looked up at runtime). Model-proposed /p/
+// and /b/<sitting>/<number> routes must exist in it, so Compass never navigates
+// to an invented slug that opens an empty page.
+export function validateStageDirections(raw, entityIndex = null) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const out = {};
 
@@ -173,9 +183,11 @@ export function validateStageDirections(raw) {
     // real page). Off-origin, scheme, protocol-relative and unknown paths are
     // dropped. Bare on-page target IDs (tabs/buttons) keep the old behavior.
     const siteRoute = route.startsWith("/") ? resolveCompassSiteRoute(route) : null;
-    if (siteRoute) {
-      const navLabel = label || compassSiteMapLabel(route);
-      out.navigate = navLabel ? { route: siteRoute, label: navLabel } : { route: siteRoute };
+    const verifiedRoute = siteRoute ? verifyCompassDetailRoute(siteRoute, entityIndex || defaultCompassEntityIndex()) : null;
+    if (siteRoute && verifiedRoute) {
+      const siteRoute2 = verifiedRoute;
+      const navLabel = label || compassSiteMapLabel(siteRoute2);
+      out.navigate = navLabel ? { route: siteRoute2, label: navLabel } : { route: siteRoute2 };
     } else if (route && !route.startsWith("/") && SAFE_STAGE_TARGET_RE.test(route)) {
       out.navigate = label ? { route, label } : { route };
     }
@@ -562,7 +574,7 @@ export function salvageModelTurn(rawText) {
  * Parse and validate raw model JSON into a safe client payload.
  * Returns null if the model output is malformed so callers fall back to manual mode.
  */
-export function parseModelTurnOutput(rawText, userWords, validIssueKeys) {
+export function parseModelTurnOutput(rawText, userWords, validIssueKeys, entityIndex = null) {
   if (typeof rawText !== "string" || !rawText.trim()) return null;
   const keySet = validIssueKeys instanceof Set ? validIssueKeys : new Set(validIssueKeys || []);
   let cleaned = rawText.trim();
@@ -624,7 +636,7 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys) {
     activeTopicKey
   );
 
-  const stageDirections = validateStageDirections(parsed.stage_directions);
+  const stageDirections = validateStageDirections(parsed.stage_directions, entityIndex);
 
   return {
     mode: "frontier",
@@ -687,6 +699,37 @@ export function buildInterruptResponse(command, switchToManual = false) {
 /**
  * Main handler core (dependency-injected so unit tests run completely offline).
  */
+// Entity index for politician/bill jumps. deps.loadExtraBillRows (optional) lets
+// the function add bill pages the scheduled bill job generated after the
+// committed index; any failure falls back to the committed index.
+async function loadEntityIndex(deps) {
+  if (deps && typeof deps.loadExtraBillRows === "function") {
+    try {
+      const extra = await deps.loadExtraBillRows();
+      if (Array.isArray(extra) && extra.length) return buildCompassEntityIndex({ extraBillRows: extra });
+    } catch {
+      /* committed index only */
+    }
+  }
+  return defaultCompassEntityIndex();
+}
+
+async function resolveEntityJumpTurn(text, transcript, budgetEval, deps) {
+  if (typeof text !== "string" || !text.trim()) return null;
+  try {
+    const intentTurn = resolveCompassEntityNavigation(text, defaultCompassEntityIndex());
+    if (!intentTurn) return null;
+    let turn = intentTurn;
+    if (turn.entity_jump && turn.entity_jump.status === "not_found" && deps && typeof deps.loadExtraBillRows === "function") {
+      const idx = await loadEntityIndex(deps);
+      turn = resolveCompassEntityNavigation(text, idx) || turn;
+    }
+    return { ...turn, transcript, budget: budgetEval };
+  } catch {
+    return null;
+  }
+}
+
 export async function handleAgentRequest(body, deps) {
   const {
     issueKeys = [],
@@ -738,6 +781,14 @@ export async function handleAgentRequest(body, deps) {
   if (mode !== "voice" && typeof body?.message === "string" && detectSunlightSolutionIntent(body.message)) {
     const sunlightTurn = buildSunlightSolutionTurn(body.message, null, budgetEval);
     if (sunlightTurn) return sunlightTurn;
+  }
+
+  // Politician / bill jumps (typed): "take me to Bernie Sanders", "go to H.R. 8035".
+  // Resolved deterministically against the roster and bill index, no model call
+  // and no budget spend, so it also works when the monthly allowance is used up.
+  if (mode !== "voice" && typeof body?.message === "string") {
+    const entityTurn = await resolveEntityJumpTurn(body.message, null, budgetEval, deps);
+    if (entityTurn) return entityTurn;
   }
 
   if (!budgetEval.allowed) {
@@ -802,6 +853,12 @@ export async function handleAgentRequest(body, deps) {
     };
   }
 
+  // Politician / bill jumps (spoken), checked on the transcript.
+  if (mode === "voice") {
+    const entityTurn = await resolveEntityJumpTurn(userText, transcript, budgetEval, deps);
+    if (entityTurn) return entityTurn;
+  }
+
   if (typeof callThinkingModel !== "function") {
     return buildManualFallback("thinking_gateway_unavailable", transcript, budgetEval);
   }
@@ -825,11 +882,12 @@ export async function handleAgentRequest(body, deps) {
       activeTopicKey: body?.activeTopicKey || null,
     };
     let raw = await callThinkingModel(callArgs);
-    let validated = parseModelTurnOutput(raw, userText, validIssueKeys);
+    const entityIndex = await loadEntityIndex(deps);
+    let validated = parseModelTurnOutput(raw, userText, validIssueKeys, entityIndex);
     if (!validated) {
       // One quiet retry before giving up: malformed JSON replies are intermittent.
       raw = await callThinkingModel(callArgs);
-      validated = parseModelTurnOutput(raw, userText, validIssueKeys);
+      validated = parseModelTurnOutput(raw, userText, validIssueKeys, entityIndex);
     }
     if (!validated) {
       return buildManualFallback("invalid_model_json", transcript, budgetEval);
