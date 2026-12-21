@@ -1,0 +1,384 @@
+{
+ "state": "KY",
+ "stateName": "Kentucky",
+ "legislature": "Kentucky General Assembly",
+ "session": "2025 Regular Session and 2026 Regular Session",
+ "source": "Kentucky General Assembly official bill record pages with legislative history (apps.legislature.ky.gov/record), official Acts chapter PDFs (apps.legislature.ky.gov/law/acts), and official bill vote history PDFs for the 2025 and 2026 Regular Sessions: enacted Acts, including veto overrides and Acts that became law without the Governor's signature, and official Senate and House floor roll-call votes",
+ "bills": [
+  {
+   "bill": "HB 4",
+   "billNumber": 4,
+   "year": 2025,
+   "session": "2025",
+   "title": "Ban on diversity, equity, and inclusion programs at public universities",
+   "officialTitle": "AN ACT relating to initiatives regarding diversity, equity, and inclusion.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 27, 2025; 2025 Acts Chapter 120)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/hb4.html",
+   "issues": [
+    {
+     "issueKey": "end_dei",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits Kentucky public postsecondary institutions from spending resources on diversity, equity, and inclusion or from giving differential treatment on the basis of religion, race, sex, color, or national origin."
+    }
+   ]
+  },
+  {
+   "bill": "HB 2",
+   "billNumber": 2,
+   "year": 2025,
+   "session": "2025",
+   "title": "Enforcement of the sales and use tax exemption for currency and bullion",
+   "officialTitle": "AN ACT relating to the taxation of currency and bullion currency and declaring an emergency.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 27, 2025; 2025 Acts Chapter 100)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/hb2.html",
+   "issues": [
+    {
+     "issueKey": "sound_money",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lets taxpayers sue for refunds, damages, and fees when state officials direct that sales and use tax still be collected on currency or bullion currency, with claims retroactive to August 1, 2024."
+    },
+    {
+     "issueKey": "lower_taxes",
+     "supportMeaning": "yea_supports",
+     "rationale": "Backs the sales and use tax exemption for currency and bullion currency by penalizing officials who instruct taxpayers to keep collecting that tax."
+    }
+   ]
+  },
+  {
+   "bill": "HB 684",
+   "billNumber": 684,
+   "year": 2025,
+   "session": "2025",
+   "title": "Election administration changes, including removing credit and debit cards as voter ID",
+   "officialTitle": "AN ACT relating to elections.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 27, 2025; 2025 Acts Chapter 125)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/hb684.html",
+   "issues": [
+    {
+     "issueKey": "voter_id",
+     "supportMeaning": "yea_supports",
+     "rationale": "Removes a credit or debit card as a secondary form of identification used to confirm a voter's identity."
+    },
+    {
+     "issueKey": "election_integrity",
+     "supportMeaning": "yea_supports",
+     "rationale": "Tightens election administration rules, including removing credit and debit cards as secondary voter identification and requiring voters who ask for permanent voting assistance to swear or affirm that they need it."
+    }
+   ]
+  },
+  {
+   "bill": "HB 398",
+   "billNumber": 398,
+   "year": 2025,
+   "session": "2025",
+   "title": "Limit on state occupational safety rules stricter than federal OSHA rules",
+   "officialTitle": "AN ACT relating to occupational safety and health.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 27, 2025; 2025 Acts Chapter 105)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/hb398.html",
+   "issues": [
+    {
+     "issueKey": "gov_regulation",
+     "supportMeaning": "yea_supports",
+     "rationale": "Bars Kentucky occupational safety and health officials from adopting or enforcing any regulation that federal OSHA has not adopted or that is more stringent than the federal rule."
+    }
+   ]
+  },
+  {
+   "bill": "HB 137",
+   "billNumber": 137,
+   "year": 2025,
+   "session": "2025",
+   "title": "Air quality monitoring data standards for enforcement",
+   "officialTitle": "AN ACT relating to air quality monitoring.",
+   "outcome": "Enacted (became law without Governor's signature March 25, 2025; 2025 Acts Chapter 79)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/hb137.html",
+   "issues": [
+    {
+     "issueKey": "air_quality",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Bars air pollution enforcement from relying on monitoring data unless it comes from current EPA approved methods or another method that produces defensible, quality assured data accepted by the EPA, making noncompliant data inadmissible in enforcement proceedings."
+    }
+   ]
+  },
+  {
+   "bill": "SB 84",
+   "billNumber": 84,
+   "year": 2025,
+   "session": "2025",
+   "title": "No court deference to state agency interpretations",
+   "officialTitle": "AN ACT relating to judicial review of state agency action.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 27, 2025; 2025 Acts Chapter 112)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/sb84.html",
+   "issues": [
+    {
+     "issueKey": "checks_balances",
+     "supportMeaning": "yea_supports",
+     "rationale": "Establishes that a reviewing court owes no deference to a state administrative body's interpretation of a statute or regulation, and sets the legal standard for judicial review of agency action."
+    }
+   ]
+  },
+  {
+   "bill": "SB 2",
+   "billNumber": 2,
+   "year": 2025,
+   "session": "2025",
+   "title": "Ban on gender reassignment hormone treatment or surgery for prisoners",
+   "officialTitle": "AN ACT relating to correctional facilities.",
+   "outcome": "Enacted (became law without Governor's signature March 27, 2025; 2025 Acts Chapter 99)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/sb2.html",
+   "issues": [
+    {
+     "issueKey": "lgbtq_rights",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Prohibits hormone treatment or elective surgery for gender reassignment for prisoners in Kentucky correctional facilities."
+    }
+   ]
+  },
+  {
+   "bill": "HB 520",
+   "billNumber": 520,
+   "year": 2025,
+   "session": "2025",
+   "title": "Open records exemption for law enforcement investigative records",
+   "officialTitle": "AN ACT relating to law enforcement records.",
+   "outcome": "Enacted (became law without Governor's signature March 27, 2025; 2025 Acts Chapter 97)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/hb520.html",
+   "issues": [
+    {
+     "issueKey": "back_police",
+     "supportMeaning": "yea_supports",
+     "rationale": "Exempts law enforcement investigative records from public inspection when disclosure could pose an articulable risk of harm by revealing the identity of informants or witnesses."
+    },
+    {
+     "issueKey": "gov_transparency",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Widens the open records exemption for law enforcement investigative records, keeping more of those records closed to public inspection."
+    }
+   ]
+  },
+  {
+   "bill": "HB 45",
+   "billNumber": 45,
+   "year": 2025,
+   "session": "2025",
+   "title": "Campaign finance reporting for issue committees and ban on foreign national contributions",
+   "officialTitle": "AN ACT relating to campaign finance.",
+   "outcome": "Enacted (signed by Governor March 24, 2025; 2025 Acts Chapter 57)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/hb45.html",
+   "issues": [
+    {
+     "issueKey": "campaign_finance",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets reporting and record retention rules for political issue committees and independent expenditures, and prohibits foreign nationals from donating, contributing, or spending to influence a ballot measure."
+    },
+    {
+     "issueKey": "foreign_election_interference",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits foreign nationals from making, soliciting, or taking part in decisions about donations, contributions, or expenditures to influence a Kentucky ballot measure."
+    }
+   ]
+  },
+  {
+   "bill": "SB 183",
+   "billNumber": 183,
+   "year": 2025,
+   "session": "2025",
+   "title": "Economic analysis requirement for proxy advisers to state retirement systems",
+   "officialTitle": "AN ACT relating to the fiduciary duties owed to the state-administered retirement systems.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 27, 2025; 2025 Acts Chapter 115)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/25rs/sb183.html",
+   "issues": [
+    {
+     "issueKey": "retirement_savings",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires a proxy adviser under contract with a state-administered retirement system to conduct and document an economic analysis before voting on or recommending a vote on a shareholder proposal that conflicts with the board's recommendation."
+    }
+   ]
+  },
+  {
+   "bill": "HB 1",
+   "billNumber": 1,
+   "year": 2026,
+   "session": "2026",
+   "title": "Kentucky participation in the federal education scholarship tax credit",
+   "officialTitle": "AN ACT implementing the federal education opportunity program in Kentucky.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 17, 2026; 2026 Acts Chapter 4)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/hb1.html",
+   "issues": [
+    {
+     "issueKey": "school_choice",
+     "supportMeaning": "yea_supports",
+     "rationale": "Elects for Kentucky to participate in the federal tax credit for contributions to scholarship granting organizations that fund elementary and secondary education scholarships."
+    }
+   ]
+  },
+  {
+   "bill": "HB 139",
+   "billNumber": 139,
+   "year": 2026,
+   "session": "2026",
+   "title": "Voter roll data sharing and ban on barcode or QR code vote tabulation",
+   "officialTitle": "AN ACT relating to elections and declaring an emergency.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly April 14, 2026; 2026 Acts Chapter 175)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/hb139.html",
+   "issues": [
+    {
+     "issueKey": "election_integrity",
+     "supportMeaning": "yea_supports",
+     "rationale": "Lets the State Board of Elections share data with other agencies to remove ineligible voters and bars buying voting systems that use barcodes, QR codes, or other nonhuman readable codes to tabulate votes."
+    },
+    {
+     "issueKey": "election_security",
+     "supportMeaning": "yea_supports",
+     "rationale": "Prohibits the purchase of voting equipment or systems that use barcodes, QR codes, or other encrypted markings to represent or tabulate a voter's choices."
+    }
+   ]
+  },
+  {
+   "bill": "HB 78",
+   "billNumber": 78,
+   "year": 2026,
+   "session": "2026",
+   "title": "Liability protections for firearm and ammunition makers and sellers",
+   "officialTitle": "AN ACT relating to firearms liability protections and declaring an emergency.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly April 14, 2026; 2026 Acts Chapter 177)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/hb78.html",
+   "issues": [
+    {
+     "issueKey": "gun_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Shields manufacturers and sellers of firearms and ammunition and trade associations from specified lawsuits arising from criminal or unlawful use of firearms, and preempts local laws imposing such liability."
+    }
+   ]
+  },
+  {
+   "bill": "HB 312",
+   "billNumber": 312,
+   "year": 2026,
+   "session": "2026",
+   "title": "Provisional concealed carry licenses for 18 to 20 year olds",
+   "officialTitle": "AN ACT relating to concealed firearms and deadly weapons.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly April 14, 2026; 2026 Acts Chapter 173)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/hb312.html",
+   "issues": [
+    {
+     "issueKey": "gun_rights",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires Kentucky State Police to issue provisional licenses to carry concealed firearms and other deadly weapons to people ages 18 to 20 who meet specified criteria."
+    }
+   ]
+  },
+  {
+   "bill": "SB 199",
+   "billNumber": 199,
+   "year": 2026,
+   "session": "2026",
+   "title": "EPA pesticide label treated as sufficient warning in duty-to-warn lawsuits",
+   "officialTitle": "AN ACT relating to pesticide labeling.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly April 1, 2026; 2026 Acts Chapter 11)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/sb199.html",
+   "issues": [
+    {
+     "issueKey": "public_health_vs_chemical_liability",
+     "supportMeaning": "yea_supports",
+     "rationale": "Deems a pesticide registered with the EPA that displays an EPA approved master label to carry a sufficient warning for civil duty-to-warn claims."
+    },
+    {
+     "issueKey": "pesticide_rules",
+     "supportMeaning": "yea_opposes",
+     "rationale": "Treats the EPA approved pesticide label as a sufficient warning in civil duty-to-warn actions, limiting failure-to-warn claims against pesticide makers."
+    }
+   ]
+  },
+  {
+   "bill": "SB 183",
+   "billNumber": 183,
+   "year": 2026,
+   "session": "2026",
+   "title": "Disclosure rules for proxy advisory services",
+   "officialTitle": "AN ACT relating to the regulation of proxy advisory services.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly March 31, 2026; 2026 Acts Chapter 10)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/sb183.html",
+   "issues": [
+    {
+     "issueKey": "econ_corp_account",
+     "supportMeaning": "yea_supports",
+     "rationale": "Requires proxy advisers to notify and disclose information to shareholders and companies doing business in Kentucky when the adviser is not acting solely in shareholders' interest, and treats failure to disclose as an unfair or misleading practice."
+    }
+   ]
+  },
+  {
+   "bill": "SB 100",
+   "billNumber": 100,
+   "year": 2026,
+   "session": "2026",
+   "title": "Energy Planning and Inventory Commission authority and coal viability study",
+   "officialTitle": "AN ACT relating to the Energy Planning and Inventory Commission and declaring an emergency.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly April 14, 2026; 2026 Acts Chapter 157)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/sb100.html",
+   "issues": [
+    {
+     "issueKey": "energy_production",
+     "supportMeaning": "yea_supports",
+     "rationale": "Gives the Energy Planning and Inventory Commission more independence, lets its executive director weigh in when a utility proposes retiring a fossil fuel-fired power plant, and directs a study of coal resource viability in eastern Kentucky."
+    },
+    {
+     "issueKey": "enviro_energy",
+     "supportMeaning": "yea_supports",
+     "rationale": "Strengthens the state Energy Planning and Inventory Commission and directs it to assess coal resource viability and energy affordability in eastern Kentucky."
+    }
+   ]
+  },
+  {
+   "bill": "HB 398",
+   "billNumber": 398,
+   "year": 2026,
+   "session": "2026",
+   "title": "Recovery of electric generating unit decommissioning costs through rates",
+   "officialTitle": "AN ACT relating to decommissioning costs for electric generating units.",
+   "outcome": "Enacted (became law without Governor's signature April 12, 2026; 2026 Acts Chapter 95)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/hb398.html",
+   "issues": [
+    {
+     "issueKey": "energy_production",
+     "supportMeaning": "yea_supports",
+     "rationale": "Keeps the Public Service Commission's authority to let a utility recover an electric generating unit's decommissioning, removal, and salvage costs through rates."
+    }
+   ]
+  },
+  {
+   "bill": "SB 1",
+   "billNumber": 1,
+   "year": 2026,
+   "session": "2026",
+   "title": "School board oversight of superintendents in large districts",
+   "officialTitle": "AN ACT relating to education.",
+   "outcome": "Enacted (Governor's veto overridden by the General Assembly April 14, 2026; 2026 Acts Chapter 153)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/sb1.html",
+   "issues": [
+    {
+     "issueKey": "public_schools",
+     "supportMeaning": "yea_supports",
+     "rationale": "Tightens local school board oversight in the largest districts by limiting superintendent transfers without board approval to $250,000 per quarter and requiring the superintendent to report purchases and transfers to the board."
+    }
+   ]
+  },
+  {
+   "bill": "SB 8",
+   "billNumber": 8,
+   "year": 2026,
+   "session": "2026",
+   "title": "Public Service Commission membership and independence",
+   "officialTitle": "AN ACT relating to public utilities and declaring an emergency.",
+   "outcome": "Enacted (became law without Governor's signature April 15, 2026; 2026 Acts Chapter 185)",
+   "sourceUrl": "https://apps.legislature.ky.gov/record/26rs/sb8.html",
+   "issues": [
+    {
+     "issueKey": "checks_balances",
+     "supportMeaning": "yea_supports",
+     "rationale": "Sets the membership, qualifications, and term limits of the Public Service Commission, makes it an independent department of state government, and bars it from being reorganized by the executive branch."
+    }
+   ]
+  }
+ ]
+}
