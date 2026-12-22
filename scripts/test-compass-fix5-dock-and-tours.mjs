@@ -571,6 +571,31 @@ try {
     await ctx.close();
   }
 
+  // 8. Welcome card ("COMPASS · BOUND BY TRUTH") fits mobile widths and carries the faint Compass emblem watermark
+  for (const [W, pg] of [[360, "/p/jon-ossoff"], [390, "/p/jon-ossoff"], [412, "/p/jon-ossoff"]]) {
+    const ctx = await browser.newContext({ viewport: { width: W, height: 860 }, isMobile: true, hasTouch: true });
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + pg, { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(3200);
+    const w = await p.evaluate(() => {
+      const vw = document.documentElement.clientWidth;
+      const c = document.querySelector("#pdx-compass-overlay .pdx-co-welcome");
+      if (!c || c.hidden) return { vw, missing: true };
+      const r = c.getBoundingClientRect();
+      const clipped = [];
+      c.querySelectorAll("button, a").forEach((b) => { const q = b.getBoundingClientRect(); if (q.width && (q.right > vw + 0.5 || q.right > r.right + 0.5 || q.left < -0.5)) clipped.push(b.textContent.trim().slice(0, 14)); });
+      const wm = c.querySelector(":scope > .pdx-co-welcome-watermark");
+      const wcs = wm ? getComputedStyle(wm) : null;
+      return { vw, left: Math.round(r.left), right: Math.round(r.right), clipped, scrollW: document.documentElement.scrollWidth, wm: !!wm, wmImg: !!(wm && wm.querySelector("img")), wmOpacity: wcs ? +wcs.opacity : null, wmPE: wcs ? wcs.pointerEvents : null, box: getComputedStyle(c).boxSizing };
+    });
+    check(`Fix #7 modal: ${W}px Compass welcome card on ${pg.startsWith("/b/") ? "bill page" : "profile"} fits with no right-edge clipping`,
+      !w.missing && w.left >= 0 && w.right <= w.vw - 8 && w.clipped.length === 0 && w.scrollW <= w.vw && w.box === "border-box", JSON.stringify(w));
+    check(`Fix #7 modal: ${W}px welcome card has the faint translucent Compass emblem watermark behind crisp text`,
+      w.wm && w.wmImg && w.wmOpacity > 0 && w.wmOpacity <= 0.16 && w.wmPE === "none", JSON.stringify(w));
+    await ctx.close();
+  }
+
 } finally {
   await browser.close();
   srv.close();

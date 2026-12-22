@@ -2332,3 +2332,34 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
 #pdx-compass-overlay .pdx-co-chat-pause .pdx-co-conn-ico { display: inline-flex; }
 #pdx-compass-overlay .pdx-co-chat-pause .pdx-co-conn-ico svg { width: 16px; height: 16px; display: block; }
 .pdx-co-dockbtn[data-dock="pause"].is-active { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+
+/* ══ Compass welcome card: mobile fit + faint Compass emblem watermark ══ */
+#pdx-compass-overlay .pdx-co-welcome.pdx-co-card {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  position: relative;
+  overflow: hidden;
+}
+#pdx-compass-overlay .pdx-co-welcome > .pdx-co-welcome-watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92%, 19rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: 0;
+}
+#pdx-compass-overlay .pdx-co-welcome > .pdx-co-welcome-watermark .pdx-tn-watermark-wrap,
+#pdx-compass-overlay .pdx-co-welcome > .pdx-co-welcome-watermark .pdx-tn-art,
+#pdx-compass-overlay .pdx-co-welcome > .pdx-co-welcome-watermark img { width: 100%; height: 100%; display: block; }
+#pdx-compass-overlay .pdx-co-welcome > *:not(.pdx-co-welcome-watermark) { position: relative; z-index: 1; }
+@media (max-width: 520px) {
+  #pdx-compass-overlay .pdx-co-welcome.pdx-co-card {
+    width: min(22.5rem, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+  }
+  #pdx-compass-overlay .pdx-co-welcome .pdx-co-actions { flex-wrap: wrap; }
+}

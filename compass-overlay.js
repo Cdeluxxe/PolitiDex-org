@@ -652,6 +652,7 @@
     el.setAttribute('data-mode', 'idle');
     el.innerHTML =
       '<section class="pdx-co-card pdx-co-welcome" role="dialog" aria-modal="false" aria-labelledby="pdx-co-hello" aria-describedby="pdx-co-question" hidden>' +
+        '<span class="pdx-co-head-watermark pdx-co-welcome-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
         '<div class="pdx-co-card-head"><span class="pdx-co-badge">Compass &middot; Bound by Truth</span>' +
           '<button type="button" class="pdx-co-x" data-co="browse" aria-label="Dismiss welcome">&times;</button></div>' +
         '<p class="pdx-co-hello" id="pdx-co-hello"></p>' +
