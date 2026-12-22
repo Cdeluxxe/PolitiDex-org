@@ -829,10 +829,8 @@
   /* Speech-only text cleanup: visible text is never changed by this.
      - [Name](/p/slug) → Name; bare (/p/slug) or /p/slug routes are dropped so TTS
        never reads a URL slug aloud.
-     - "PolitiDex" is spoken as "poll it E dex", the pronunciation Colt picked
-       from the voice samples (Option 4, Dec 21): "POHL-lit-ee-dex", first
-       syllable like "pole". The literal "PolitiDex" is read "Polit-EE-dex"
-       (long E) and "Politidex" stresses the second syllable. Visible text
+     - "PolitiDex" is spoken as "Po-lit-e-Dex", the pronunciation Colt
+       approved from the voice samples (Dec 21). Visible text
        stays "PolitiDex". */
   function formatForSpeech(text) {
     var t = String(text == null ? '' : text);
@@ -841,7 +839,7 @@
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
     t = t.replace(/\(\s*\/sunlight[A-Za-z0-9_\/.%-]*(?:#[A-Za-z0-9_-]+)?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/sunlight(?:[\/-][A-Za-z0-9_.%-]+)*\/?(?:#[A-Za-z0-9_-]+)?/g, '$1');
-    t = t.replace(/\bpoliti\s*dex\b/gi, 'puh lit ih dex');
+    t = t.replace(/\bpoliti\s*dex\b/gi, 'Po-lit-e-Dex');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
 
@@ -5745,7 +5743,7 @@
      four Welcome tiles in turn, narrating with the matching clip and a
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
-  var CLIP_VERSION = '?v=andrew-6'; // cache-bust so phones never replay a stale cached clip (andrew-6: clean lowercase "puh lit ih dex" intro + handoff)
+  var CLIP_VERSION = '?v=andrew-7'; // cache-bust so phones never replay a stale cached clip (andrew-7: Colt-approved "Po-lit-e-Dex" intro + handoff)
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
@@ -5755,7 +5753,7 @@
     'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything.",
     'handoff': "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready."
   };
-  var CLIP_SECONDS = { 'intro': 10.1, 'handoff': 6.2, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
+  var CLIP_SECONDS = { 'intro': 9.4, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
   var compassPaused = false;
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;
