@@ -959,6 +959,34 @@ function billGlanceStrip(d: BillDoc): string {
     `</div>`;
 }
 
+// COMPACT ISSUES SUMMARY, right under the title card and above Origin / Sponsors.
+// How many topics this bill touches and, where the file has a ledger, how many
+// mapped provision rows and how many rows each topic carries. One link down to
+// "Every topic this bill touches" (#pdx-bill-topics), the same way the vote pills
+// jump to the Voting Record. Only a bill with mapped topics gets one. Chips keep
+// the topics section's own order and carry data-pdx-bill-tag so the page tints
+// them with the site's issue colours.
+function billIssueSummary(d: BillDoc): string {
+  const keyed = uniqueTopicItems(d.issues.filter((x) => x.key && /^[A-Za-z0-9_]+$/.test(x.key)));
+  if (!keyed.length) return "";
+  const rows = d.ledger && d.ledger.rows ? d.ledger.rows : [];
+  const per = new Map<string, number>();
+  for (const r of rows) per.set(r.key, (per.get(r.key) || 0) + 1);
+  const n = keyed.length;
+  const head = `Touches ${n} issue${n === 1 ? "" : "s"}` +
+    (rows.length ? ` · ${rows.length} mapped provision${rows.length === 1 ? "" : "s"}` : "");
+  return (
+    `<a class="pdx-bill-isum" data-pdx-bill-issue-summary href="#pdx-bill-topics" aria-label="${attr(head)} — jump to every topic this bill touches">` +
+    `<span class="pdx-bill-isum-h"><span class="pdx-bill-isum-k">${text(head)}</span><span class="pdx-bill-isum-go" aria-hidden="true">See every topic ↓</span></span>` +
+    `<span class="pdx-bill-isum-chips">` +
+    keyed.map((x) => {
+      const c = per.get(x.key) || 0;
+      return `<span class="pdx-bill-tag pdx-bill-isum-chip" data-pdx-bill-tag="${attr(x.key)}"><span>${text(x.issue)}</span>${c > 0 ? `<span class="pdx-bill-isum-n" title="${c} mapped provision${c === 1 ? "" : "s"}">×${c}</span>` : ""}</span>`;
+    }).join("") +
+    `</span></a>`
+  );
+}
+
 // Compact Origin + Sponsor metadata strip right under the masthead.
 function billMetaStrip(d: BillDoc): string {
   const origin = billOriginLine(d);
@@ -1053,6 +1081,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     billShortNames(d) +
     billGlanceStrip(d) +
     `</header>` +
+    billIssueSummary(d) +
     billMetaStrip(d) +
     BILL_COVERAGE_NOTE +
     billCrsBlock(d) +
