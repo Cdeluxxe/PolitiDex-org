@@ -18,6 +18,7 @@
 
 import fs from "node:fs";
 import {
+  COMMON_WORD_SURNAMES,
   defaultCompassEntityIndex,
   resolveCompassPerson,
   resolveCompassTopic,
@@ -138,6 +139,11 @@ const STOP = new Set(
     "senator sen representative rep congressman congresswoman president governor mr mrs ms dr").split(/\s+/)
 );
 
+const EXPLICIT_TITLES = new Set([
+  "sen", "senator", "rep", "representative", "congressman", "congresswoman",
+  "gov", "governor", "pres", "president", "mr", "mrs", "ms", "dr"
+]);
+
 function personCandidates(text) {
   const words = normalizeEntityText(text).split(" ").filter(Boolean);
   const out = [];
@@ -145,9 +151,16 @@ function personCandidates(text) {
     for (let i = 0; i + len <= words.length; i++) {
       const span = words.slice(i, i + len);
       if (span.every((w) => STOP.has(w))) continue;
-      if (len === 1 && (STOP.has(span[0]) || span[0].length < 3)) continue;
-      if (len > 1 && (STOP.has(span[0]) || STOP.has(span[len - 1]))) continue;
-      out.push({ phrase: span.join(" "), len });
+      if (len === 1) {
+        if (STOP.has(span[0]) || span[0].length < 3) continue;
+        const prev = i > 0 ? words[i - 1] : "";
+        const hasTitle = EXPLICIT_TITLES.has(prev);
+        if (COMMON_WORD_SURNAMES.has(span[0]) && !hasTitle) continue;
+        out.push({ phrase: hasTitle ? prev + " " + span[0] : span[0], len, hasTitle });
+        continue;
+      }
+      if (STOP.has(span[0]) || STOP.has(span[len - 1])) continue;
+      out.push({ phrase: span.join(" "), len, hasTitle: false });
     }
   }
   return out;
@@ -165,7 +178,7 @@ function findPerson(text, index) {
   const best = hits[0];
   const pids = new Set(hits.filter((h) => h.len === best.len).map((h) => h.person.pid));
   if (pids.size > 1) return { many: true };
-  return { person: best.person, phrase: best.phrase };
+  return { person: best.person, phrase: best.phrase, len: best.len, hasTitle: !!best.hasTitle };
 }
 
 let _personRecordsCache = null;
@@ -237,8 +250,16 @@ export function resolveCompassPoliticianIssueNavigation(text, index = defaultCom
   // Yes/no stance questions ("Does Aaron Bean support cannabis reform?") are
   // answered by the grounded Q&A, not turned into a page jump.
   if (/^(does|do|did|is|are|was|were|has|have|had|will|would|should|can|could)\b/.test(t)) return null;
+  // Ranking / discovery questions ("what politician supports public land the best",
+  // "which politician aligns best with...", "who supports public land") go to the
+  // AI/topic lookup unless an explicit full name (2+ tokens) is present.
+  const isRankingDiscovery =
+    /\b(what|which|who)\s+(politicians?|lawmakers?|legislators?|officials?|representatives?|senators?|candidates?|members?|congress(man|woman|member|people))\b/.test(t) ||
+    /\bwho\s+(supports?|opposes?|aligns?|backs?|favors?|votes?|voted|stands?)\b/.test(t) ||
+    /\b(best|most|top|highest|strongest)\s+(politicians?|lawmakers?|officials?|supporters?)\b/.test(t);
   const found = findPerson(raw, index);
   if (!found || found.many || !found.person) return null;
+  if (isRankingDiscovery && found.len < 2) return null;
   const pid = found.person.pid;
   if (!/^[a-z0-9_]{1,80}$/.test(pid)) return null;
   const name = found.person.name || found.phrase;
