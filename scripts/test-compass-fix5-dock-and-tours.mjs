@@ -364,16 +364,18 @@ try {
     const paused = await snap();
     await p.waitForTimeout(700);
     const pausedLater = await snap();
-    check("Fix #7: dock Pause pauses Andrew's playback and leaves the mic unmuted and listening", on.muted === false && on.loop === true && speaking.audioPaused === false && paused.paused === true && paused.audioPaused === true && pausedLater.t === paused.t && paused.muted === false && paused.loop === true, JSON.stringify({ on, speaking, paused, pausedLater }));
+    const disc1 = await p.evaluate(() => { const b = document.querySelector('#pdx-compass-dockctl [data-dock="pause"]'); return { label: b.getAttribute("aria-label"), svg: b.innerHTML, text: b.textContent.trim(), disconnected: window.PDXCompassOverlay.isCompassDisconnected() }; });
+    check("Fix #7 modal: dock Disconnect (link icon) stops Compass speaking and listening, and leaves the mic setting unmuted", on.muted === false && on.loop === true && speaking.audioPaused === false && paused.audioPaused === true && pausedLater.t === paused.t && paused.muted === false && paused.loop === false && disc1.disconnected === true && disc1.label === "Connect Compass" && /svg/.test(disc1.svg) && disc1.text === "", JSON.stringify({ on, speaking, paused, pausedLater, disc1 }));
     await p.click('#pdx-compass-dockctl [data-dock="pause"]');
     await p.waitForTimeout(600);
     const resumed = await snap();
-    check("Fix #7: tapping dock Pause again resumes Andrew's playback and leaves the mic unmuted and listening", resumed.paused === false && resumed.audioPaused === false && resumed.t > paused.t && resumed.muted === false && resumed.loop === true, JSON.stringify({ paused, resumed }));
+    const conn1 = await p.evaluate(() => { const b = document.querySelector('#pdx-compass-dockctl [data-dock="pause"]'); return { label: b.getAttribute("aria-label"), disconnected: window.PDXCompassOverlay.isCompassDisconnected() }; });
+    check("Fix #7 modal: tapping dock Connect again reconnects Compass and resumes listening because the mic is unmuted", resumed.muted === false && resumed.loop === true && conn1.disconnected === false && conn1.label === "Disconnect Compass", JSON.stringify({ resumed, conn1 }));
     await p.waitForTimeout(12000);
     await p.click('#pdx-compass-dockctl [data-dock="pause"]');
     await p.waitForTimeout(400);
     const idle = await snap();
-    check("Fix #7: dock Pause while idle/listening does not mute the mic or stop the voice loop", idle.muted === false && idle.loop === true, JSON.stringify(idle));
+    check("Fix #7 modal: dock Disconnect while idle/listening stops the voice loop but never changes the mic mute setting", idle.muted === false && idle.loop === false, JSON.stringify(idle));
     await ctx.close();
   }
 
@@ -461,6 +463,114 @@ try {
       speaking.live && speaking.kw >= 10 && speaking.audioPlaying && speaking.recogStartsWhileSpeaking === 0, JSON.stringify(speaking));
     await ctx.close();
   }
+  // 7. Fix #7 modal refinements: mobile fit, Write only, Connect/Disconnect + Mic Mute on both surfaces, removed clutter, minimized dock persists
+  for (const W of [360, 390, 412]) {
+    const ctx = await browser.newContext({ viewport: { width: W, height: 860 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + "/p/jon-ossoff", { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2200);
+    await p.click('[data-co-bar="ask"]', { force: true });
+    await p.waitForTimeout(1200);
+    const m = await p.evaluate(() => {
+      const vw = document.documentElement.clientWidth;
+      const chat = document.querySelector("#pdx-compass-overlay .pdx-co-chat");
+      const cr = chat.getBoundingClientRect();
+      const clipped = [];
+      chat.querySelectorAll("button, a, textarea").forEach((b) => {
+        const r = b.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const label = b.getAttribute("data-co") || b.textContent.trim().slice(0, 18);
+        if (r.right > vw + 0.5 || r.left < -0.5 || r.right > cr.right + 0.5) clipped.push(label + " L" + Math.round(r.left) + " R" + Math.round(r.right));
+      });
+      const txt = (sel) => { const e = chat.querySelector(sel); return e ? e.textContent.trim() : null; };
+      const conn = chat.querySelector('[data-co="pause"]');
+      return {
+        vw, chatRight: Math.round(cr.right), chatLeft: Math.round(cr.left), clipped,
+        scrollW: document.documentElement.scrollWidth,
+        writeOnly: txt('[data-co="voice-mute"]'),
+        muteVoiceAnywhere: /mute voice/i.test(chat.textContent),
+        sunlightChips: chat.querySelectorAll(".pdx-co-sunlight, .pdx-co-sunlight-chip, .pdx-co-sunlight-ask").length,
+        sitBack: Array.from(chat.querySelectorAll("button")).some((b) => /sit back/i.test(b.textContent)),
+        stopCompass: !!chat.querySelector('[data-co="stop-compass"]'),
+        minimize: !!chat.querySelector('[data-co="dock-side"]'),
+        micLabel: txt(".pdx-co-chat-mic .pdx-co-mic-label"),
+        talkLabel: Array.from(chat.querySelectorAll("button")).some((b) => b.textContent.trim() === "Talk"),
+        connLabel: conn ? (conn.querySelector(".pdx-co-conn-label") || {}).textContent : null,
+        connSvg: conn ? conn.querySelectorAll("svg").length : 0,
+        connAria: conn ? conn.getAttribute("aria-label") : null
+      };
+    });
+    check(`Fix #7 modal: ${W}px opened Compass modal fits the phone with no right-edge clipping or horizontal scroll`,
+      m.chatLeft >= 0 && m.chatRight <= m.vw && m.clipped.length === 0 && m.scrollW <= m.vw, JSON.stringify(m));
+    if (W === 390) {
+      check("Fix #7 modal: 'Mute voice' replaced by 'Write only' toggle at the top of the modal",
+        /^\W*Write only$/.test(m.writeOnly || "") && !m.muteVoiceAnywhere, JSON.stringify(m));
+      check("Fix #7 modal: Sunlight chips, 'Sit back / Quiet', 'Stop Compass' and 'Talk' are gone; Minimize stays",
+        m.sunlightChips === 0 && !m.sitBack && !m.stopCompass && m.minimize && !m.talkLabel, JSON.stringify(m));
+      check("Fix #7 modal: opened modal shows Connect / Disconnect (icon + label) and Mic Mute / Unmute",
+        m.connLabel === "Disconnect" && m.connSvg === 1 && m.connAria === "Disconnect Compass" && /mic$/i.test(m.micLabel || ""), JSON.stringify(m));
+
+      // Write only stops speaking but replies are still written
+      await p.click('#pdx-compass-overlay [data-co="voice-mute"]', { force: true });
+      await p.waitForTimeout(200);
+      const wo = await p.evaluate(() => ({ label: document.querySelector('#pdx-compass-overlay [data-co="voice-mute"]').textContent.trim(), pressed: document.querySelector('#pdx-compass-overlay [data-co="voice-mute"]').getAttribute("aria-pressed") }));
+      await p.evaluate(() => window.PDXCompassOverlay.speak("Write only keeps this reply written on screen without speaking it aloud."));
+      await p.waitForTimeout(1500);
+      const woAudio = await p.evaluate(() => (window.__audios || []).filter((a) => a.src && a.src.startsWith("blob:") && !a.paused && !a.ended).length);
+      check("Fix #7 modal: 'Write only: On' stops Compass speaking", /Write only: On/.test(wo.label) && wo.pressed === "true" && woAudio === 0, JSON.stringify({ wo, woAudio }));
+      await p.click('#pdx-compass-overlay [data-co="voice-mute"]', { force: true });
+
+      // Modal mic mute does not disrupt Compass speaking; modal disconnect stops it
+      await p.click('#pdx-compass-dockctl [data-dock="mic"]').catch(() => {});
+      await p.evaluate(() => window.PDXCompassOverlay.speak("Andrew keeps speaking this longer reply while the visitor mutes the microphone from the opened Compass modal."));
+      await p.waitForTimeout(1400);
+      const before = await p.evaluate(() => ({ muted: window.PDXCompassOverlay.micMuted(), playing: (window.__audios || []).some((a) => a.src && a.src.startsWith("blob:") && !a.paused && !a.ended) }));
+      await p.evaluate(() => document.querySelector('#pdx-compass-overlay .pdx-co-chat-mic').click());
+      await p.waitForTimeout(500);
+      const afterMic = await p.evaluate(() => ({ muted: window.PDXCompassOverlay.micMuted(), playing: (window.__audios || []).some((a) => a.src && a.src.startsWith("blob:") && !a.paused && !a.ended), disconnected: window.PDXCompassOverlay.isCompassDisconnected(), label: document.querySelector('#pdx-compass-overlay .pdx-co-mic-label').textContent }));
+      check("Fix #7 modal: modal Mic Mute mutes the mic without interrupting Andrew or disconnecting Compass",
+        before.playing && afterMic.muted !== before.muted && afterMic.playing && !afterMic.disconnected, JSON.stringify({ before, afterMic }));
+      await p.evaluate(() => document.querySelector('#pdx-compass-overlay [data-co="pause"]').click());
+      await p.waitForTimeout(400);
+      const afterDisc = await p.evaluate(() => { const b = document.querySelector('#pdx-compass-overlay [data-co="pause"]'); return { disconnected: window.PDXCompassOverlay.isCompassDisconnected(), playing: (window.__audios || []).some((a) => a.src && a.src.startsWith("blob:") && !a.paused && !a.ended), label: b.querySelector(".pdx-co-conn-label").textContent, aria: b.getAttribute("aria-label"), muted: window.PDXCompassOverlay.micMuted(), dockAria: document.querySelector('#pdx-compass-dockctl [data-dock="pause"]').getAttribute("aria-label") }; });
+      check("Fix #7 modal: modal Disconnect stops Compass, shows 'Connect', syncs the dock icon label, and leaves the mic setting alone",
+        afterDisc.disconnected && !afterDisc.playing && afterDisc.label === "Connect" && afterDisc.aria === "Connect Compass" && afterDisc.dockAria === "Connect Compass" && afterDisc.muted === afterMic.muted, JSON.stringify({ afterMic, afterDisc }));
+      await p.screenshot({ path: "/tmp/compass-modal-390.png" });
+    }
+    await ctx.close();
+  }
+
+  // 7b. Minimized dock persists across navigation to a politician profile
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + "/", { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2200);
+    await p.click('[data-co-bar="ask"]', { force: true });
+    await p.waitForTimeout(1000);
+    await p.click('#pdx-compass-overlay [data-co="dock-side"]', { force: true });
+    await p.waitForTimeout(900);
+    const dockState = () => p.evaluate(() => {
+      const d = document.getElementById("pdx-compass-dockctl");
+      const chat = document.querySelector("#pdx-compass-overlay .pdx-co-chat");
+      const r = d ? d.getBoundingClientRect() : null;
+      return { path: location.pathname, dockVisible: !!(d && !d.hidden && r.width > 0 && getComputedStyle(d).display !== "none"), btns: d ? Array.from(d.querySelectorAll("button")).map((b) => b.getAttribute("data-dock")) : [], chatOpen: !!(chat && !chat.hidden) };
+    });
+    const homeMin = await dockState();
+    await p.goto(base + "/p/jon-ossoff", { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(3200);
+    const profMin = await dockState();
+    check("Fix #7 modal: minimized Compass shows the 3-button dock (mic, connect/disconnect, tuck) on the homepage after Minimize",
+      homeMin.dockVisible && !homeMin.chatOpen && JSON.stringify(homeMin.btns) === JSON.stringify(["mic", "pause", "tuck"]), JSON.stringify(homeMin));
+    check("Fix #7 modal: minimized dock persists after navigating to a politician profile (chat stays minimized)",
+      profMin.dockVisible && !profMin.chatOpen && JSON.stringify(profMin.btns) === JSON.stringify(["mic", "pause", "tuck"]), JSON.stringify(profMin));
+    await ctx.close();
+  }
+
 } finally {
   await browser.close();
   srv.close();
