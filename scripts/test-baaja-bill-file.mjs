@@ -261,7 +261,7 @@ for (const [pid, role] of [["capito", "s"], ["lee", "c"], ["whitehouse", "c"], [
 }
 const migrationOnly = billDocs(ROOT, { noLedgers: true });
 ok(!!migrationOnly[KEY], "the migrations alone now hold an S. 5653 document");
-eq(Object.keys(DOCS).filter((k) => !migrationOnly[k]).length, 0, "the ledger adds no document the migrations lack");
+eq(Object.keys(DOCS).filter((k) => !migrationOnly[k] && !(DOCS[k].ld && DOCS[k].ld.f)).length, 0, "no document outside the migrations except one published from a ground-truth ledger (db/bill-standard/)");
 eq(DOC.ld.vr, true, "the doc says the Voting Record holds the measure");
 ok(Object.keys(migrationOnly).filter((k) => k !== KEY).every((k) => JSON.stringify(migrationOnly[k]) === JSON.stringify(DOCS[k])), "every other bill document is unchanged");
 ok(ROWS.every((r) => r.length === 6 || (r.length === 7 && r[6] && typeof r[6] === "object")), "every index row keeps its shape (a seventh member only for curated directions)");

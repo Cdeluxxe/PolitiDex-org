@@ -94927,6 +94927,81 @@
     }
    ]
   },
+  "119|S. 6088": {
+   "src": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+   "ch": "senate",
+   "in": "2026-12-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "C001095",
+     "n": "Sen. Cotton, Tom [R-AR]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000618",
+     "n": "Sen. Ricketts, Pete [R-NE]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001299",
+     "n": "Sen. Banks, Jim [R-IN]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000393",
+     "n": "Sen. Kennedy, John [R-LA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001243",
+     "n": "Sen. McCormick, David [R-PA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S000148",
+     "n": "Sen. Schumer, Charles E. [D-NY]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "W000817",
+     "n": "Sen. Warren, Elizabeth [D-MA]",
+     "h": "S"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000394",
+     "n": "Sen. Kim, Andy [D-NJ]",
+     "h": "S"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-12-20",
+     "s": "introduced",
+     "c": "senate",
+     "x": "Introduced in Senate"
+    },
+    {
+     "d": "2026-12-20",
+     "s": "passed",
+     "c": "senate",
+     "x": "Passed Senate: Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-21",
+     "s": "passed",
+     "c": "house",
+     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 331 - 0 (Roll no. 382)."
+    }
+   ]
+  },
   "119|S.Amdt. 8": {
    "src": "https://www.congress.gov/amendment/119th-congress/senate-amendment/8",
    "ch": "senate",

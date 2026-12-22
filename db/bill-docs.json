@@ -72633,6 +72633,449 @@
     "v": "Introduced in Senate",
     "d": "2025-09-18"
    }
+  },
+  "119|S. 6088": {
+   "s": "119",
+   "n": "S. 6088",
+   "c": "senate",
+   "t": "Export Controls Modernization Act of 2026",
+   "m": [
+    {
+     "i": "Congressional Oversight",
+     "k": "congress_oversight",
+     "l": "Requires at least 15 days' notice to Congress before approving a license for covered chips to a country of concern.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(b)"
+    },
+    {
+     "i": "Countering China",
+     "k": "china_policy",
+     "l": "Requires a Commerce license to export advanced AI chips to entities in or owned from a country of concern such as China.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Targets model extraction attacks on closed U.S. AI models with a public attackers list and possible Entity List review.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%206.",
+     "r": "Sec. 6(a)"
+    },
+    {
+     "i": "Innovation & Light Rules",
+     "k": "tech_innovation",
+     "l": "Bars requiring security mechanisms, such as kill switches, that hinder the capability of covered chips.",
+     "b": 1,
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "l": "Reviews which chokepoint chipmaking equipment warrants export controls to safeguard U.S. national security.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Privacy & Big-Tech Accountability",
+     "k": "privacy_rights",
+     "l": "Requires Commerce to prioritize confidentiality and cybersecurity risk when setting security rules for exported chips.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%204.",
+     "r": "Sec. 4(d)"
+    },
+    {
+     "i": "Protect American Jobs",
+     "k": "econ_trade",
+     "l": "Caps shipments of covered chips to China and Macau at 50 percent of shipments to customers for end use in the United States.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Sanctions on Russia",
+     "k": "russia_sanctions",
+     "l": "Names illegal diversion of advanced chips to China and Russia as a growing threat to U.S. export controls.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Stop Fentanyl & Cartels",
+     "k": "immig_fentanyl",
+     "l": "Extends the Fentanyl Sanctions Act, which authorizes sanctions on foreign opioid traffickers, through December 31, 2033.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%207.",
+     "r": "Sec. 7"
+    },
+    {
+     "i": "Strategic Engagement",
+     "k": "foreign_balance",
+     "l": "Directs Commerce and State to seek agreements with allied supplier countries to match U.S. chipmaking equipment controls.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%203.",
+     "r": "Sec. 3(a)"
+    },
+    {
+     "i": "Tough on Crime",
+     "k": "tough_on_crime",
+     "l": "Sets a 10-year limit for civil and criminal enforcement of export control violations.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%205.",
+     "r": "Sec. 5(a)"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Requires Commerce to publish the AI Model Extraction Attackers List on a public website.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm#:~:text=SEC.%205.",
+     "r": "Sec. 5(b)"
+    }
+   ],
+   "st": "passed_both",
+   "sl": "Passed both chambers — not yet law",
+   "o": {
+    "c": "senate",
+    "d": "2026-12-20"
+   },
+   "sp": {
+    "s": [
+     "cotton"
+    ],
+    "c": [
+     "ricketts",
+     "banks",
+     "kennedy_john",
+     "mccormick",
+     "schumer",
+     "warren",
+     "andy_kim"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-20",
+     "a": "Introduced",
+     "x": "Introduced in Senate",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
+     "vl": "Engrossed in Senate (S. 6088 as passed by the Senate)"
+    },
+    {
+     "d": "2026-12-20",
+     "a": "Passed the Senate",
+     "x": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent."
+    },
+    {
+     "d": "2026-12-21",
+     "a": "Floor action",
+     "x": "Received in the House."
+    },
+    {
+     "d": "2026-12-21",
+     "a": "Floor action",
+     "x": "Held at the desk."
+    },
+    {
+     "d": "2026-12-21",
+     "a": "Floor action",
+     "x": "Mr. Mast moved to suspend the rules and pass the bill."
+    },
+    {
+     "d": "2026-12-21",
+     "a": "Floor action",
+     "x": "Considered under suspension of the rules."
+    },
+    {
+     "d": "2026-12-21",
+     "a": "Passed the House",
+     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 331 - 0 (Roll no. 382)."
+    },
+    {
+     "d": "2026-12-21",
+     "a": "Floor action",
+     "x": "Motion to reconsider laid on the table Agreed to without objection."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+   "ct": {
+    "v": "enr",
+    "l": "Enrolled Bill (as passed by the Senate and the House)",
+    "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+   },
+   "ld": {
+    "rows": [
+     {
+      "k": "china_policy",
+      "i": "Countering China",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 2(a)",
+       "Sec. 2(a)(2)",
+       "Sec. 2(b)",
+       "Sec. 2(b)(4)(D)",
+       "Sec. 2(c)",
+       "Sec. 2(d)",
+       "Sec. 2(e)",
+       "Sec. 2(f)",
+       "Sec. 3(a)",
+       "Sec. 3(b)",
+       "Sec. 3(c)",
+       "Sec. 4(a)",
+       "Sec. 4(d)",
+       "Sec. 4(e)(1)",
+       "Sec. 5(a)",
+       "Sec. 5(c)",
+       "Sec. 5(e)",
+       "Sec. 6(a)",
+       "Sec. 6(b)",
+       "Sec. 6(c)",
+       "Sec. 6(d)"
+      ],
+      "qr": "Sec. 2(a)",
+      "q": "shall require a license for the export, reexport, or in-country transfer of a covered integrated circuit or a restricted integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern.",
+      "w": "Scope: U.S. policy toward China other than tariffs, including export controls. Sections 2 to 6 tighten export controls on advanced AI chips and chipmaking equipment going to countries of concern, a group that includes China, Hong Kong and Macau, cap China and Macau shipments, target diversion to China, and act against model extraction by persons of concern. Advanced = tighter limits on China's access to U.S. technology.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "strong_defense",
+      "i": "Peace Through Strength",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 2(a)",
+       "Sec. 2(c)",
+       "Sec. 2(d)",
+       "Sec. 2(f)",
+       "Sec. 3(a)",
+       "Sec. 3(b)",
+       "Sec. 3(c)",
+       "Sec. 4(a)",
+       "Sec. 4(d)",
+       "Sec. 4(e)(1)",
+       "Sec. 4(c)",
+       "Sec. 5(a)",
+       "Sec. 5(c)",
+       "Sec. 5(d)"
+      ],
+      "qr": "Sec. 3(a)",
+      "q": "shall conduct a review to identify all key chokepoint semiconductor manufacturing equipment and all covered facilities located in countries of concern that warrant export controls to safeguard the national security of the United States and its allies and partners.",
+      "w": "Scope names supply-chain and industrial-base measures and secure semiconductor supply chains. Sections 2 to 5 license and restrict advanced AI chips and chokepoint chipmaking tools, require diversion-detection mechanisms on exported chips, quadruple civil penalties, add overseas enforcement officers and extend the statute of limitations. Advanced = securing the semiconductor supply chain for national security.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "congress_oversight",
+      "i": "Congressional Oversight",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 2(b)",
+       "Sec. 2(c)",
+       "Sec. 3(a)",
+       "Sec. 3(d)",
+       "Sec. 4(e)(4)",
+       "Sec. 5(b)",
+       "Sec. 5(e)",
+       "Sec. 6(b)"
+      ],
+      "qr": "Sec. 2(b)",
+      "q": "Not fewer than 15 days prior to approving any license for the export, reexport, or in-country transfer of a covered integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern,",
+      "w": "Scope includes notification requirements from the executive branch to Congress. The bill requires 15 days' notice to Congress before a covered-chip license to a country of concern is approved, 30 days' notice before a chip security waiver, and reports to congressional committees on the AI strategy, allied alignment, license processing, chip controls toward China and model extraction attacks. Advanced = more notice and reporting to Congress.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "cybersecurity",
+      "i": "Cybersecurity",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 6(a)",
+       "Sec. 6(b)",
+       "Sec. 6(c)",
+       "Sec. 6(d)"
+      ],
+      "qr": "Sec. 6(b)",
+      "q": "maintain a list, to be known as the ``AI Model Extraction Attackers List'', that displays information about--",
+      "w": "Scope: defending computer networks, including information-sharing. Section 6 targets model extraction attacks that circumvent technical access controls on closed U.S. AI models, sets up voluntary information sharing with Commerce, publishes best practices to detect, prevent and respond to such attacks, and allows Entity List review and asset-freeze sanctions. Advanced = stronger defenses against attacks on U.S. AI systems.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "immig_fentanyl",
+      "i": "Stop Fentanyl & Cartels",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 7"
+      ],
+      "qr": "Sec. 7",
+      "q": "Section 7234 of the Fentanyl Sanctions Act (21 U.S.C. 2334) is amended by striking ``the date that is 7 years after the date of the enactment of this Act'' and inserting ``December 31, 2033''.",
+      "w": "Scope: sanctions against opioid traffickers. Section 7 keeps the Fentanyl Sanctions Act in force through December 31, 2033. Advanced = keeping sanctions against fentanyl trafficking.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "econ_trade",
+      "i": "Protect American Jobs",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 2(a)",
+       "Sec. 2(a)(2)",
+       "Sec. 2(b)",
+       "Sec. 2(b)(4)(D)",
+       "Sec. 2(d)",
+       "Sec. 2(e)",
+       "Sec. 2(f)",
+       "Sec. 3(a)",
+       "Sec. 3(b)",
+       "Sec. 3(c)",
+       "Sec. 4(e)(4)",
+       "Sec. 5(e)"
+      ],
+      "qr": "Sec. 2(b)(4)(D)",
+      "q": "the aggregate shipments of the covered integrated circuit to the People's Republic of China and Macau will be not more than 50 percent of the total covered integrated circuits shipped to customers for end use in the United States of that covered integrated circuit;",
+      "w": "Scope: tariffs and trade rules used to defend American industry and supply chains. Sections 2 and 3 set export control rules on advanced AI chips and chokepoint chipmaking equipment, Sec. 2(b) requires certification that U.S. customers face no order delays and that China and Macau shipments stay at or below 50 percent of shipments for U.S. end use, and Sec. 4(e)(4) allows a waiver when chip security rules unduly burden U.S. competitiveness. Advanced = trade rules that protect U.S. supply and industry.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "tech_innovation",
+      "i": "Innovation & Light Rules",
+      "d": "yea_opposes",
+      "r": [
+       "Sec. 2(a)",
+       "Sec. 2(a)(2)",
+       "Sec. 2(d)",
+       "Sec. 2(e)",
+       "Sec. 2(f)",
+       "Sec. 3(c)",
+       "Sec. 4(e)(1)"
+      ],
+      "qr": "Sec. 2(a)(2)",
+      "q": "``(2) General license prohibited.--The Under Secretary may not issue a general license for the purpose of fulfilling the license requirement in paragraph (1).",
+      "w": "Polarity: support = let American tech and AI innovate with minimal red tape. These sections add new federal license requirements for advanced AI chips, bar general licenses, deny or presume denial of licenses, license remote and cloud access, extend U.S. controls to allied chipmaking equipment, and require diversion-detection mechanisms on exported chips. Yea opposes = more export rules on U.S. chip and AI technology.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "tech_innovation",
+      "i": "Innovation & Light Rules",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 4(c)",
+       "Sec. 4(e)(4)",
+       "Sec. 5(b)"
+      ],
+      "qr": "Sec. 4(c)",
+      "q": "to require any chip security mechanisms that-- (A) may hinder the capability or functionality of a covered integrated circuit product, such as a kill switch or geofencing mechanism; or (B) meaningfully undermine the cybersecurity of the covered integrated circuit product;",
+      "w": "Polarity: support = let American tech and AI innovate with minimal red tape. Sec. 4(c) bars chip security mechanisms such as kill switches or geofencing that hinder a chip's capability, Sec. 4(e)(4) lets Commerce waive chip security rules that unduly burden U.S. competitiveness, and Sec. 5(b) sets a 90-day target for license decisions. Yea supports = limits on rules that would slow or burden U.S. chip and AI companies.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "privacy_rights",
+      "i": "Privacy & Big-Tech Accountability",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 4(d)",
+       "Sec. 4(e)(1)"
+      ],
+      "qr": "Sec. 4(e)(1)",
+      "q": "In assessing and developing requirements for enhanced chip security mechanisms under this paragraph, the Under Secretary shall prioritize mitigation of confidentiality and cybersecurity risk.",
+      "w": "Scope IN: collection, retention, transfer and use of data, and privacy duties. Sec. 4(e) tells Commerce, when setting chip security rules such as location verification, to prioritize mitigation of confidentiality and cybersecurity risk, to issue guidance for nations with data localization or data privacy laws, and to protect confidential intellectual property; location pings report where an exported chip is. Advanced = safeguards on data gathered by chip security mechanisms.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "gov_transparency",
+      "i": "Transparency & Anti-Corruption",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 5(b)",
+       "Sec. 5(e)",
+       "Sec. 6(b)"
+      ],
+      "qr": "Sec. 6(b)",
+      "q": "publish the list on a publicly available website of the Department of Commerce.",
+      "w": "Scope includes public release and agency publication. Sec. 6(b) requires Commerce to publish the AI Model Extraction Attackers List on a public website and the President to publish best practices publicly, Sec. 5(e) requires the China export control effectiveness report to be posted on the Department's website, and Sec. 5(b) requires the GAO license audit to be posted publicly. Advanced = more public disclosure.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "tough_on_crime",
+      "i": "Tough on Crime",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 5(a)",
+       "Sec. 5(d)"
+      ],
+      "qr": "Sec. 5(d)",
+      "q": "No person shall be prosecuted, tried, or punished for any offense under subsection (a) unless the indictment is found or the information is instituted within 10 years after the latest date of the violation upon which the indictment or information is based.",
+      "w": "Scope IN: how long a case stays in the formal system. Sec. 5(d) gives prosecutors 10 years to bring a criminal export control case, and Sec. 5(a) quadruples the maximum civil penalty for export control violations. Advanced = more exposure to punishment for export control violations.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "russia_sanctions",
+      "i": "Sanctions on Russia",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 2(a)",
+       "Sec. 2(d)",
+       "Sec. 2(e)",
+       "Sec. 2(f)",
+       "Sec. 4(a)",
+       "Sec. 6(a)",
+       "Sec. 6(b)",
+       "Sec. 6(c)",
+       "Sec. 6(d)"
+      ],
+      "qr": "Sec. 4(a)",
+      "q": "illegal diversion of advanced integrated circuits and computing hardware, particularly illegal diversion to the People's Republic of China and the Russian Federation, is a significant and growing issue that undermines the United States' export controls and threatens the United States' national security;",
+      "w": "Scope includes export controls aimed at Russia. Section 2's license requirement, denial and presumption of denial apply to countries of concern, defined as Country Group D:5 or arms-embargoed countries, which includes Russia; Sec. 4(a) names illegal diversion to Russia; and Sec. 6 defines country of concern to include the Russian Federation for the model extraction measures. Advanced = tighter export controls that reach Russia.",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     },
+     {
+      "k": "foreign_balance",
+      "i": "Strategic Engagement",
+      "d": "yea_supports",
+      "r": [
+       "Sec. 3(a)",
+       "Sec. 3(b)",
+       "Sec. 3(d)",
+       "Sec. 4(a)"
+      ],
+      "qr": "Sec. 3(b)",
+      "q": "shall jointly seek to secure agreements with the governments of allied supplier countries to adopt--",
+      "w": "Chip: lead through allied diplomacy. Sec. 3 has Commerce and State seek agreements with allied supplier countries to match U.S. controls on chokepoint chipmaking equipment and report yearly on that diplomacy, and Sec. 4(a) says providing allies and partners with advanced computing supports relationships. Advanced = working through allies. (Sec. 3(c) also lets the U.S. extend its own jurisdiction to allies that do not align.)",
+      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+     }
+    ],
+    "cn": "12 keys mapped in 13 rows, 11 considered and declined. Mapped to every issue the enrolled text touches: china_policy (Secs. 2-6), strong_defense (Secs. 2-5), congress_oversight (notice and reports to Congress in Secs. 2-6), cybersecurity (Sec. 6), immig_fentanyl (Sec. 7), econ_trade (export control rules, U.S. customer supply and the 50 percent China and Macau cap), tech_innovation (new license rules, and the kill-switch bar, competitiveness waiver and faster license decisions, split by direction), privacy_rights (Sec. 4 confidentiality and data privacy safeguards), gov_transparency (public attackers list, public China report and public GAO audit), tough_on_crime (Sec. 5 penalties and 10-year criminal statute of limitations), russia_sanctions (controls reaching Russia as a country of concern) and foreign_balance (Sec. 3 allied alignment).",
+    "eq": "Every mapping row is equal. Rows carry no weight, no primary label and no rank, and their order is not a ranking. Each row records a key, a direction, the sections it rests on, a quote and a rationale.",
+    "a": [],
+    "f": "db/bill-standard/119-s-6088.json",
+    "pv": {
+     "china_policy": [
+      "Requires a Commerce license to export advanced AI chips to entities in or owned from a country of concern such as China."
+     ],
+     "strong_defense": [
+      "Reviews which chokepoint chipmaking equipment warrants export controls to safeguard U.S. national security."
+     ],
+     "econ_trade": [
+      "Caps shipments of covered chips to China and Macau at 50 percent of shipments to customers for end use in the United States."
+     ],
+     "tech_innovation": [
+      "Bars requiring security mechanisms, such as kill switches, that hinder the capability of covered chips.",
+      "Requires a Commerce license to export advanced AI chips to entities in or owned from a country of concern such as China."
+     ],
+     "russia_sanctions": [
+      "Names illegal diversion of advanced chips to China and Russia as a growing threat to U.S. export controls."
+     ],
+     "congress_oversight": [
+      "Requires at least 15 days' notice to Congress before approving a license for covered chips to a country of concern."
+     ],
+     "foreign_balance": [
+      "Directs Commerce and State to seek agreements with allied supplier countries to match U.S. chipmaking equipment controls."
+     ],
+     "privacy_rights": [
+      "Requires Commerce to prioritize confidentiality and cybersecurity risk when setting security rules for exported chips."
+     ],
+     "tough_on_crime": [
+      "Sets a 10-year limit for civil and criminal enforcement of export control violations."
+     ],
+     "gov_transparency": [
+      "Requires Commerce to publish the AI Model Extraction Attackers List on a public website."
+     ],
+     "cybersecurity": [
+      "Targets model extraction attacks on closed U.S. AI models with a public attackers list and possible Entity List review."
+     ],
+     "immig_fentanyl": [
+      "Extends the Fentanyl Sanctions Act, which authorizes sanctions on foreign opioid traffickers, through December 31, 2033."
+     ]
+    }
+   }
   }
  }
 }

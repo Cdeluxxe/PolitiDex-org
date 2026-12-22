@@ -646,6 +646,7 @@ window.PDX_BILL_SEARCH = [
   ["119","S. 5700","Medicare at 50 Act","pending","senate",["healthcare","medicare"],{"healthcare":"s","medicare":"s"}],
   ["119","S. 5747","Protecting America from Seasonal and Pandemic Influenza Act of 2026","pending","senate",["pandemic_preparedness"],{"pandemic_preparedness":"s"}],
   ["119","S. 6019","James T. Woods Act","passed_both","senate",["tough_on_crime"],{"tough_on_crime":"s"}],
+  ["119","S. 6088","Export Controls Modernization Act of 2026","passed_both","senate",["congress_oversight","china_policy","cybersecurity","tech_innovation","strong_defense","privacy_rights","econ_trade","russia_sanctions","immig_fentanyl","foreign_balance","tough_on_crime","gov_transparency"],{"china_policy":"s","strong_defense":"s","congress_oversight":"s","cybersecurity":"s","immig_fentanyl":"s","econ_trade":"s","tech_innovation":"o","privacy_rights":"s","gov_transparency":"s","tough_on_crime":"s","russia_sanctions":"s","foreign_balance":"s"}],
   ["119","S.Amdt. 8","Ernst amendment adding crimes causing death or serious bodily injury to the mandatory-detention list (S.Amdt. 8)","adopted","senate",["deportations","tough_on_crime"],{"deportations":"s","tough_on_crime":"s"}],
   ["119","S.Amdt. 14","Cornyn amendment expanding the offences that trigger mandatory detention (S.Amdt. 14)","adopted","senate",["deportations","tough_on_crime"],{"deportations":"s","tough_on_crime":"s"}],
   ["119","S.Amdt. 23","Coons amendment striking the State attorney general cause of action (S.Amdt. 23)","failed","senate",["state_standing"]],

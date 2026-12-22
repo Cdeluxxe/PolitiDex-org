@@ -1,0 +1,3647 @@
+{
+ "standardVersion": "bill-gt-v1",
+ "verifiedOn": "2026-12-22",
+ "verifiedBy": "agent pass (read-only); needs human review before any migration",
+ "key": "119|S. 6088",
+ "identity": {
+  "congress": 119,
+  "session": 2,
+  "number": "S. 6088",
+  "billType": "s",
+  "chamber": "senate",
+  "shortTitle": "Export Controls Modernization Act of 2026",
+  "officialTitle": "A bill to require the Under Secretary of Commerce for Industry and Security to require a license for the export, reexport, or in-country transfer of certain integrated circuits, and for other purposes.",
+  "policyArea": "Foreign Trade and International Finance",
+  "congressGovUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+  "billStatusUrl": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml",
+  "textVersionsRead": [
+   {
+    "version": "es",
+    "label": "Engrossed in Senate (passed Senate 2026-12-20)",
+    "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
+    "why": "The text the Senate passed by unanimous consent on 2026-12-20.",
+    "current": false
+   },
+   {
+    "version": "enr",
+    "label": "Enrolled Bill (as passed by the Senate and the House)",
+    "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+    "why": "The House passed S. 6088 without amendment on 2026-12-21, so the enrolled text is the final text passed by both chambers.",
+    "current": true
+   }
+  ],
+  "companions": {
+   "relatedBillsOnRecord": [],
+   "note": "Congress.gov BILLSTATUS lists no related bills for S. 6088 (read 2026-12-22)."
+  },
+  "sponsor": {
+   "politicianId": "cotton",
+   "bioguideId": "C001095",
+   "recordName": "Sen. Cotton, Tom [R-AR]"
+  },
+  "currentText": {
+   "version": "enr",
+   "label": "Enrolled Bill (as passed by the Senate and the House)",
+   "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  }
+ },
+ "status": {
+  "statusWords": "introduced · in_committee · reported · passed_house · passed_senate · passed_both · resolving_differences · to_president · enacted · vetoed · veto_overridden · failed",
+  "statusAsOf": "2026-12-22",
+  "S6088": {
+   "status": "passed_both",
+   "lastAction": {
+    "date": "2026-12-21",
+    "text": "Motion to reconsider laid on the table Agreed to without objection.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   "statusNote": "S. 6088 passed the Senate without amendment by unanimous consent on 2026-12-20, the day it was introduced, and passed the House under suspension of the rules 331-0 (roll 382) on 2026-12-21. As of 2026-12-22 the record shows no presentation to the President, so it has passed both chambers and is not yet law."
+  },
+  "timeline": [
+   {
+    "date": "2026-12-20",
+    "measure": "S. 6088",
+    "stage": "introduced",
+    "text": "Introduced in Senate",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions",
+    "textUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088es/html/BILLS-119s6088es.htm",
+    "textLabel": "Engrossed in Senate (S. 6088 as passed by the Senate)"
+   },
+   {
+    "date": "2026-12-20",
+    "measure": "S. 6088",
+    "stage": "passed_senate",
+    "text": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   {
+    "date": "2026-12-21",
+    "measure": "S. 6088",
+    "stage": "other",
+    "text": "Received in the House.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   {
+    "date": "2026-12-21",
+    "measure": "S. 6088",
+    "stage": "other",
+    "text": "Held at the desk.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   {
+    "date": "2026-12-21",
+    "measure": "S. 6088",
+    "stage": "other",
+    "text": "Mr. Mast moved to suspend the rules and pass the bill.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   {
+    "date": "2026-12-21",
+    "measure": "S. 6088",
+    "stage": "other",
+    "text": "Considered under suspension of the rules.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   {
+    "date": "2026-12-21",
+    "measure": "S. 6088",
+    "stage": "passed_house",
+    "text": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 331 - 0 (Roll no. 382).",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   {
+    "date": "2026-12-21",
+    "measure": "S. 6088",
+    "stage": "other",
+    "text": "Motion to reconsider laid on the table Agreed to without objection.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   }
+  ],
+  "timelineNote": "\"other\" marks a House floor step that is not one of the status stages. The Senate passed the bill by unanimous consent, so there is no Senate roll call. As of 2026-12-22 the record shows no presentation to the President."
+ },
+ "overview": {
+  "plainSummary": "This bill tightens U.S. export controls on advanced AI chips and the machines that make them. Commerce must license advanced data-center AI chips sent to countries of concern such as China, deny the most powerful chips to those countries, and require licenses for remote or cloud access. It pushes allied countries to match U.S. controls on key chipmaking equipment, requires exported advanced chips to carry a way to detect diversion, and raises penalties for export control violations while setting faster license decisions. It also targets foreign theft of capabilities from closed U.S. AI models through model extraction attacks, with a public attackers list and possible sanctions, and extends the Fentanyl Sanctions Act through 2033. The Senate passed it by unanimous consent on December 20, 2026, and the House passed it 331 to 0 on December 21, 2026. It is not yet law.",
+  "wordCount": 142,
+  "summarySources": [
+   {
+    "label": "Enrolled text, S. 6088 (Export Controls Modernization Act of 2026)",
+    "url": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+   },
+   {
+    "label": "Congress.gov actions, S. 6088",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   },
+   {
+    "label": "House roll call 382",
+    "url": "https://clerk.house.gov/evs/2026/roll382.xml"
+   }
+  ],
+  "valueWordCheck": "No value words (sweeping, historic, radical, landmark, gutting) used."
+ },
+ "provisions": [
+  {
+   "ref": "Sec. 1",
+   "label": "Short title",
+   "plain": "Names the bill the Export Controls Modernization Act of 2026.",
+   "textQuote": "This Act may be cited as the ``Export Controls Modernization Act of 2026''.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [],
+   "presentIn": [
+    "S. 6088"
+   ],
+   "whyUnmapped": "Short title only; it sets no policy."
+  },
+  {
+   "ref": "Sec. 2(a)",
+   "label": "Licenses for advanced AI chips to countries of concern",
+   "plain": "Requires a Commerce license to export, reexport or transfer advanced data-center AI chips (covered or restricted integrated circuits) to an entity in, or owned from, a country of concern such as China, and bars blanket general licenses.",
+   "textQuote": "shall require a license for the export, reexport, or in-country transfer of a covered integrated circuit or a restricted integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "strong_defense",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 2(a)(2)",
+   "label": "No general license",
+   "plain": "Bars Commerce from meeting the new license requirement with a general (blanket) license.",
+   "textQuote": "``(2) General license prohibited.--The Under Secretary may not issue a general license for the purpose of fulfilling the license requirement in paragraph (1).",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "econ_trade",
+    "tech_innovation"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 2(b)",
+   "label": "15-day notice to Congress before approving a license",
+   "plain": "At least 15 days before approving a license for covered chips to a country of concern, Commerce must send Congress the application and proposed license, with certifications that U.S. customers will not face delays and that shipments to China and Macau stay at or below 50 percent of shipments for U.S. end use.",
+   "textQuote": "Not fewer than 15 days prior to approving any license for the export, reexport, or in-country transfer of a covered integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern,",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "congress_oversight",
+    "china_policy",
+    "econ_trade"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 2(b)(4)(D)",
+   "label": "China and Macau shipments capped at 50 percent of U.S. shipments",
+   "plain": "A license certification must show that total shipments of the chip to China and Macau will be no more than 50 percent of the shipments of that chip to customers for end use in the United States.",
+   "textQuote": "the aggregate shipments of the covered integrated circuit to the People's Republic of China and Macau will be not more than 50 percent of the total covered integrated circuits shipped to customers for end use in the United States of that covered integrated circuit;",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "econ_trade"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 2(c)",
+   "label": "American Artificial Intelligence Victory Strategy",
+   "plain": "Within 180 days, Commerce must send Congress an American Artificial Intelligence Victory Strategy on winning the AI race against China, including China's chip production for fiscal years 2027 to 2029.",
+   "textQuote": "shall submit to the appropriate congressional committees an American Artificial Intelligence Victory Strategy, that details--",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "strong_defense",
+    "congress_oversight"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 2(d)",
+   "label": "Top-tier restricted chips denied to countries of concern",
+   "plain": "Commerce must deny all licenses for the most powerful restricted integrated circuits to entities in a country of concern, and to entities outside one that are tied to a listed Chinese military company.",
+   "textQuote": "shall deny all licenses for the export, reexport, or in-country transfer of a restricted integrated circuit to--",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "strong_defense",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 2(e)",
+   "label": "Presumption of denial for China-headquartered buyers abroad",
+   "plain": "License applications for restricted or covered chips going to entities outside a country of concern that are headquartered in, or owned from, a country of concern are reviewed under a presumption of denial.",
+   "textQuote": "shall review under a presumption of denial any application for a license for the export, reexport, or in-country transfer of--",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 2(f)",
+   "label": "Remote and cloud access to advanced chips licensed",
+   "plain": "Within 60 days, Commerce must publish final rules requiring a license when a person in or owned from a country of concern gets access to covered or restricted chips, including remote access over the internet or a cloud computing service.",
+   "textQuote": "access includes access through a network connection, such as through the internet or a cloud computing service, from a location other than where the covered integrated circuit or restricted integrated circuit is specifically located.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "strong_defense",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 3(a)",
+   "label": "Yearly review of chokepoint chipmaking equipment",
+   "plain": "Within 90 days and yearly for five years, Commerce and State, consulting allies, review which chokepoint semiconductor manufacturing equipment (including deep ultraviolet immersion lithography machines) and which facilities in countries of concern warrant export controls.",
+   "textQuote": "shall conduct a review to identify all key chokepoint semiconductor manufacturing equipment and all covered facilities located in countries of concern that warrant export controls to safeguard the national security of the United States and its allies and partners.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "china_policy",
+    "congress_oversight",
+    "econ_trade",
+    "foreign_balance"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 3(b)",
+   "label": "Allies asked to match U.S. chipmaking equipment controls",
+   "plain": "Commerce and State seek agreements with allied supplier countries to adopt countrywide controls on chokepoint chipmaking equipment and license requirements for equipment going to or servicing covered facilities in countries of concern.",
+   "textQuote": "shall jointly seek to secure agreements with the governments of allied supplier countries to adopt--",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "strong_defense",
+    "econ_trade",
+    "foreign_balance"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 3(c)",
+   "label": "U.S. controls, and extension to allies that do not align",
+   "plain": "Within 150 days, Commerce applies U.S. countrywide controls to chokepoint chipmaking equipment made by U.S. companies, and extends U.S. jurisdiction to such equipment from an allied supplier country that has not harmonized its controls.",
+   "textQuote": "establish United States jurisdiction over key chokepoint semiconductor manufacturing equipment, as well as applicable items destined for a covered facility, exported, reexported, or in-country transferred from, or produced in, such country;",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "china_policy",
+    "econ_trade",
+    "tech_innovation"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 3(d)",
+   "label": "Yearly diplomatic alignment report",
+   "plain": "Within 120 days and yearly for five years, Commerce and State report to Congress on diplomatic efforts to get allied supplier countries to adopt matching controls.",
+   "textQuote": "Not later than 120 days after the date of the enactment of this Act, and annually thereafter for five years, the Under Secretary of Commerce for Industry and Security and the Secretary of State shall jointly submit to the appropriate congressional committees a report that--",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "congress_oversight",
+    "foreign_balance"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 3(j)",
+   "label": "Five-year sunset",
+   "plain": "Section 3 stops having effect five years after enactment.",
+   "textQuote": "This section shall cease to have effect beginning on the date that is five years after the date of the enactment of this Act.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [],
+   "presentIn": [
+    "S. 6088"
+   ],
+   "whyUnmapped": "A sunset clause that ends Section 3 after five years; it adds no policy of its own beyond the section it limits."
+  },
+  {
+   "ref": "Sec. 4(a)",
+   "label": "Sense of Congress on chip diversion",
+   "plain": "States that exported advanced chips must be protected from diversion and theft, and names illegal diversion to China and Russia as a growing threat to U.S. export controls.",
+   "textQuote": "illegal diversion of advanced integrated circuits and computing hardware, particularly illegal diversion to the People's Republic of China and the Russian Federation, is a significant and growing issue that undermines the United States' export controls and threatens the United States' national security;",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "strong_defense",
+    "russia_sanctions",
+    "foreign_balance"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 4(d)",
+   "label": "Assessment of chip security mechanisms",
+   "plain": "Commerce, with NIST, State, Defense and Energy and public input, assesses chip security mechanisms that can verify whether an exported chip was diverted.",
+   "textQuote": "to identify potential chip security mechanisms to enable reliable verification of whether a covered integrated circuit product has been illegally diverted or accessed;",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "china_policy",
+    "privacy_rights"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 4(e)(1)",
+   "label": "Diversion-detection mechanism on exported advanced chips",
+   "plain": "Within one year, advanced data-center chips exported abroad must carry a chip security mechanism, such as audits, attestations or location pings, that can verify whether the chip was illegally diverted.",
+   "textQuote": "shall require any covered integrated circuit product that is exported, reexported, or in-country transferred to or within a foreign country to be secured by a chip security mechanism that enables reliable verification of whether the product has been illegally diverted to destinations of concern",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "china_policy",
+    "tech_innovation",
+    "privacy_rights"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 4(c)",
+   "label": "No kill switches or performance-limiting geofencing",
+   "plain": "Bars Commerce from requiring chip security mechanisms, such as a kill switch or geofencing, that hinder a chip's capability, or that undermine its cybersecurity.",
+   "textQuote": "to require any chip security mechanisms that-- (A) may hinder the capability or functionality of a covered integrated circuit product, such as a kill switch or geofencing mechanism; or (B) meaningfully undermine the cybersecurity of the covered integrated circuit product;",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "tech_innovation"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 4(e)(4)",
+   "label": "Competitiveness waiver",
+   "plain": "Commerce may waive the chip security requirements if they unduly burden U.S. competitiveness and conflict with national security, after 30 days' written notice to Congress.",
+   "textQuote": "may waive any requirements of this section if the Under Secretary, in consultation with such Secretaries, determines that the implementation of chip security mechanisms poses an undue burden on United States competitiveness,",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "congress_oversight",
+    "econ_trade",
+    "tech_innovation"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 5(a)",
+   "label": "Civil penalties quadrupled",
+   "plain": "Raises the maximum civil penalty for export control violations from $300,000 to $1,200,000, or from twice to four times the value of the transaction.",
+   "textQuote": "(A) by striking ``$300,000'' and inserting ``$1,200,000''; and (B) by striking ``twice the value of the transaction'' and inserting ``four times the value of the transaction''.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "china_policy",
+    "tough_on_crime"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 5(b)",
+   "label": "Faster license decisions and quarterly reports",
+   "plain": "Sets a 90-day target for Commerce license decisions, requires a status notice after 120 days, adds quarterly license-processing reports to Congress, and orders a GAO audit of the license review process.",
+   "textQuote": "Not later than 90 days after the date on which an application for a license under this section is submitted, the Secretary should make a licensing decision and notify the applicant of such decision.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "congress_oversight",
+    "tech_innovation",
+    "gov_transparency"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 5(c)",
+   "label": "Export Control Officer Program",
+   "plain": "Creates a 5-year program stationing at least 30 export control officers at U.S. diplomatic posts abroad to run end-use checks and work with foreign governments on enforcement.",
+   "textQuote": "shall establish for a period of 5 years an Export Control Officer Program (hereinafter the ``Program'') to station not less than 30 export control officers at United States diplomatic or consular posts.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "china_policy"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 5(d)",
+   "label": "10-year statute of limitations",
+   "plain": "Sets a 10-year limit for civil and criminal enforcement of export control violations.",
+   "textQuote": "No person shall be prosecuted, tried, or punished for any offense under subsection (a) unless the indictment is found or the information is instituted within 10 years after the latest date of the violation upon which the indictment or information is based.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "strong_defense",
+    "tough_on_crime"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 5(e)",
+   "label": "Report on chip export controls toward China",
+   "plain": "Within 360 days, Commerce reports to Congress, and posts publicly, on how well U.S. semiconductor and advanced computing export controls have constrained China.",
+   "textQuote": "shall submit to the appropriate congressional committees a report on the impact and effectiveness of United States semiconductor export controls on the PRC.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "congress_oversight",
+    "econ_trade",
+    "gov_transparency"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 6(a)",
+   "label": "Sense of Congress on AI model extraction",
+   "plain": "States that model extraction attacks on closed U.S. AI models by persons of concern threaten national security and the intellectual property of U.S. companies.",
+   "textQuote": "by persons of concern through model extraction attacks represents a threat to the national security and foreign policy interests of the United States, as well as the intellectual property rights and economic competitiveness of United States entities;",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "cybersecurity",
+    "china_policy",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 6(b)",
+   "label": "Assessment and public list of model extraction attackers",
+   "plain": "The President assesses who is stealing capabilities from closed U.S. AI models and which fraudulent account networks help them; Commerce publishes an AI Model Extraction Attackers List and best practices for detecting and stopping these attacks.",
+   "textQuote": "maintain a list, to be known as the ``AI Model Extraction Attackers List'', that displays information about--",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "cybersecurity",
+    "china_policy",
+    "congress_oversight",
+    "gov_transparency",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 6(c)",
+   "label": "Entity List review for attackers",
+   "plain": "Commerce and the End-User Review Committee decide whether each identified attacker or fraudulent account network provider should be added to the Entity List.",
+   "textQuote": "shall make a determination, by majority vote of the Committee, with respect to whether each entity described in paragraph (2) should be added to the Entity List maintained by the Bureau of Industry and Security",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "cybersecurity",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 6(d)",
+   "label": "Asset-freeze sanctions on fraudulent account networks",
+   "plain": "Lets the President freeze U.S. assets of foreign fraudulent account network providers that knowingly help a model extraction attack, with humanitarian exceptions; the authority ends after five years.",
+   "textQuote": "to the extent necessary to block and prohibit all transactions in property and interests in property of a foreign person described in paragraph (1) if such property and interests in property are in the United States,",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "china_policy",
+    "cybersecurity",
+    "russia_sanctions"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  },
+  {
+   "ref": "Sec. 7",
+   "label": "Fentanyl Sanctions Act extended through 2033",
+   "plain": "Extends the Fentanyl Sanctions Act, which authorizes sanctions on foreign opioid traffickers, through December 31, 2033.",
+   "textQuote": "Section 7234 of the Fentanyl Sanctions Act (21 U.S.C. 2334) is amended by striking ``the date that is 7 years after the date of the enactment of this Act'' and inserting ``December 31, 2033''.",
+   "quoteFrom": "S. 6088 (enr)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
+   "issueKeys": [
+    "immig_fentanyl"
+   ],
+   "presentIn": [
+    "S. 6088"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "issueKey": "china_policy",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(a)(2)",
+    "Sec. 2(b)",
+    "Sec. 2(b)(4)(D)",
+    "Sec. 2(c)",
+    "Sec. 2(d)",
+    "Sec. 2(e)",
+    "Sec. 2(f)",
+    "Sec. 3(a)",
+    "Sec. 3(b)",
+    "Sec. 3(c)",
+    "Sec. 4(a)",
+    "Sec. 4(d)",
+    "Sec. 4(e)(1)",
+    "Sec. 5(a)",
+    "Sec. 5(c)",
+    "Sec. 5(e)",
+    "Sec. 6(a)",
+    "Sec. 6(b)",
+    "Sec. 6(c)",
+    "Sec. 6(d)"
+   ],
+   "quote": "shall require a license for the export, reexport, or in-country transfer of a covered integrated circuit or a restricted integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern.",
+   "quoteRef": "Sec. 2(a)",
+   "rationale": "Scope: U.S. policy toward China other than tariffs, including export controls. Sections 2 to 6 tighten export controls on advanced AI chips and chipmaking equipment going to countries of concern, a group that includes China, Hong Kong and Macau, cap China and Macau shipments, target diversion to China, and act against model extraction by persons of concern. Advanced = tighter limits on China's access to U.S. technology.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "strong_defense",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(c)",
+    "Sec. 2(d)",
+    "Sec. 2(f)",
+    "Sec. 3(a)",
+    "Sec. 3(b)",
+    "Sec. 3(c)",
+    "Sec. 4(a)",
+    "Sec. 4(d)",
+    "Sec. 4(e)(1)",
+    "Sec. 4(c)",
+    "Sec. 5(a)",
+    "Sec. 5(c)",
+    "Sec. 5(d)"
+   ],
+   "quote": "shall conduct a review to identify all key chokepoint semiconductor manufacturing equipment and all covered facilities located in countries of concern that warrant export controls to safeguard the national security of the United States and its allies and partners.",
+   "quoteRef": "Sec. 3(a)",
+   "rationale": "Scope names supply-chain and industrial-base measures and secure semiconductor supply chains. Sections 2 to 5 license and restrict advanced AI chips and chokepoint chipmaking tools, require diversion-detection mechanisms on exported chips, quadruple civil penalties, add overseas enforcement officers and extend the statute of limitations. Advanced = securing the semiconductor supply chain for national security.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "congress_oversight",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 2(b)",
+    "Sec. 2(c)",
+    "Sec. 3(a)",
+    "Sec. 3(d)",
+    "Sec. 4(e)(4)",
+    "Sec. 5(b)",
+    "Sec. 5(e)",
+    "Sec. 6(b)"
+   ],
+   "quote": "Not fewer than 15 days prior to approving any license for the export, reexport, or in-country transfer of a covered integrated circuit to an entity that is located or headquartered in, or the ultimate parent company of which is headquartered in, a country of concern,",
+   "quoteRef": "Sec. 2(b)",
+   "rationale": "Scope includes notification requirements from the executive branch to Congress. The bill requires 15 days' notice to Congress before a covered-chip license to a country of concern is approved, 30 days' notice before a chip security waiver, and reports to congressional committees on the AI strategy, allied alignment, license processing, chip controls toward China and model extraction attacks. Advanced = more notice and reporting to Congress.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "cybersecurity",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 6(a)",
+    "Sec. 6(b)",
+    "Sec. 6(c)",
+    "Sec. 6(d)"
+   ],
+   "quote": "maintain a list, to be known as the ``AI Model Extraction Attackers List'', that displays information about--",
+   "quoteRef": "Sec. 6(b)",
+   "rationale": "Scope: defending computer networks, including information-sharing. Section 6 targets model extraction attacks that circumvent technical access controls on closed U.S. AI models, sets up voluntary information sharing with Commerce, publishes best practices to detect, prevent and respond to such attacks, and allows Entity List review and asset-freeze sanctions. Advanced = stronger defenses against attacks on U.S. AI systems.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "immig_fentanyl",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 7"
+   ],
+   "quote": "Section 7234 of the Fentanyl Sanctions Act (21 U.S.C. 2334) is amended by striking ``the date that is 7 years after the date of the enactment of this Act'' and inserting ``December 31, 2033''.",
+   "quoteRef": "Sec. 7",
+   "rationale": "Scope: sanctions against opioid traffickers. Section 7 keeps the Fentanyl Sanctions Act in force through December 31, 2033. Advanced = keeping sanctions against fentanyl trafficking.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "econ_trade",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(a)(2)",
+    "Sec. 2(b)",
+    "Sec. 2(b)(4)(D)",
+    "Sec. 2(d)",
+    "Sec. 2(e)",
+    "Sec. 2(f)",
+    "Sec. 3(a)",
+    "Sec. 3(b)",
+    "Sec. 3(c)",
+    "Sec. 4(e)(4)",
+    "Sec. 5(e)"
+   ],
+   "quote": "the aggregate shipments of the covered integrated circuit to the People's Republic of China and Macau will be not more than 50 percent of the total covered integrated circuits shipped to customers for end use in the United States of that covered integrated circuit;",
+   "quoteRef": "Sec. 2(b)(4)(D)",
+   "rationale": "Scope: tariffs and trade rules used to defend American industry and supply chains. Sections 2 and 3 set export control rules on advanced AI chips and chokepoint chipmaking equipment, Sec. 2(b) requires certification that U.S. customers face no order delays and that China and Macau shipments stay at or below 50 percent of shipments for U.S. end use, and Sec. 4(e)(4) allows a waiver when chip security rules unduly burden U.S. competitiveness. Advanced = trade rules that protect U.S. supply and industry.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "tech_innovation",
+   "supportMeaning": "yea_opposes",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(a)(2)",
+    "Sec. 2(d)",
+    "Sec. 2(e)",
+    "Sec. 2(f)",
+    "Sec. 3(c)",
+    "Sec. 4(e)(1)"
+   ],
+   "quote": "``(2) General license prohibited.--The Under Secretary may not issue a general license for the purpose of fulfilling the license requirement in paragraph (1).",
+   "quoteRef": "Sec. 2(a)(2)",
+   "rationale": "Polarity: support = let American tech and AI innovate with minimal red tape. These sections add new federal license requirements for advanced AI chips, bar general licenses, deny or presume denial of licenses, license remote and cloud access, extend U.S. controls to allied chipmaking equipment, and require diversion-detection mechanisms on exported chips. Yea opposes = more export rules on U.S. chip and AI technology.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "tech_innovation",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 4(c)",
+    "Sec. 4(e)(4)",
+    "Sec. 5(b)"
+   ],
+   "quote": "to require any chip security mechanisms that-- (A) may hinder the capability or functionality of a covered integrated circuit product, such as a kill switch or geofencing mechanism; or (B) meaningfully undermine the cybersecurity of the covered integrated circuit product;",
+   "quoteRef": "Sec. 4(c)",
+   "rationale": "Polarity: support = let American tech and AI innovate with minimal red tape. Sec. 4(c) bars chip security mechanisms such as kill switches or geofencing that hinder a chip's capability, Sec. 4(e)(4) lets Commerce waive chip security rules that unduly burden U.S. competitiveness, and Sec. 5(b) sets a 90-day target for license decisions. Yea supports = limits on rules that would slow or burden U.S. chip and AI companies.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "privacy_rights",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 4(d)",
+    "Sec. 4(e)(1)"
+   ],
+   "quote": "In assessing and developing requirements for enhanced chip security mechanisms under this paragraph, the Under Secretary shall prioritize mitigation of confidentiality and cybersecurity risk.",
+   "quoteRef": "Sec. 4(e)(1)",
+   "rationale": "Scope IN: collection, retention, transfer and use of data, and privacy duties. Sec. 4(e) tells Commerce, when setting chip security rules such as location verification, to prioritize mitigation of confidentiality and cybersecurity risk, to issue guidance for nations with data localization or data privacy laws, and to protect confidential intellectual property; location pings report where an exported chip is. Advanced = safeguards on data gathered by chip security mechanisms.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "gov_transparency",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 5(b)",
+    "Sec. 5(e)",
+    "Sec. 6(b)"
+   ],
+   "quote": "publish the list on a publicly available website of the Department of Commerce.",
+   "quoteRef": "Sec. 6(b)",
+   "rationale": "Scope includes public release and agency publication. Sec. 6(b) requires Commerce to publish the AI Model Extraction Attackers List on a public website and the President to publish best practices publicly, Sec. 5(e) requires the China export control effectiveness report to be posted on the Department's website, and Sec. 5(b) requires the GAO license audit to be posted publicly. Advanced = more public disclosure.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "tough_on_crime",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 5(a)",
+    "Sec. 5(d)"
+   ],
+   "quote": "No person shall be prosecuted, tried, or punished for any offense under subsection (a) unless the indictment is found or the information is instituted within 10 years after the latest date of the violation upon which the indictment or information is based.",
+   "quoteRef": "Sec. 5(d)",
+   "rationale": "Scope IN: how long a case stays in the formal system. Sec. 5(d) gives prosecutors 10 years to bring a criminal export control case, and Sec. 5(a) quadruples the maximum civil penalty for export control violations. Advanced = more exposure to punishment for export control violations.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "russia_sanctions",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(d)",
+    "Sec. 2(e)",
+    "Sec. 2(f)",
+    "Sec. 4(a)",
+    "Sec. 6(a)",
+    "Sec. 6(b)",
+    "Sec. 6(c)",
+    "Sec. 6(d)"
+   ],
+   "quote": "illegal diversion of advanced integrated circuits and computing hardware, particularly illegal diversion to the People's Republic of China and the Russian Federation, is a significant and growing issue that undermines the United States' export controls and threatens the United States' national security;",
+   "quoteRef": "Sec. 4(a)",
+   "rationale": "Scope includes export controls aimed at Russia. Section 2's license requirement, denial and presumption of denial apply to countries of concern, defined as Country Group D:5 or arms-embargoed countries, which includes Russia; Sec. 4(a) names illegal diversion to Russia; and Sec. 6 defines country of concern to include the Russian Federation for the model extraction measures. Advanced = tighter export controls that reach Russia.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "foreign_balance",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 3(a)",
+    "Sec. 3(b)",
+    "Sec. 3(d)",
+    "Sec. 4(a)"
+   ],
+   "quote": "shall jointly seek to secure agreements with the governments of allied supplier countries to adopt--",
+   "quoteRef": "Sec. 3(b)",
+   "rationale": "Chip: lead through allied diplomacy. Sec. 3 has Commerce and State seek agreements with allied supplier countries to match U.S. controls on chokepoint chipmaking equipment and report yearly on that diplomacy, and Sec. 4(a) says providing allies and partners with advanced computing supports relationships. Advanced = working through allies. (Sec. 3(c) also lets the U.S. extend its own jurisdiction to allies that do not align.)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  }
+ ],
+ "splitMappingRule": "When a bill's text supports an issue key in some sections and opposes it in others, record one mapping row per direction for that key (yea_supports and yea_opposes), each citing its own sections with a short quote; do not collapse conflicting effects into one direction.",
+ "considered": [
+  {
+   "issueKey": "chips_manufacturing",
+   "whyNot": "Scope is CHIPS Act grants, loans and tax credits for chip plants. The bill controls exports of chips and chipmaking tools and offers no manufacturing incentive."
+  },
+  {
+   "issueKey": "tariffs_china",
+   "whyNot": "The bill imposes no tariff on Chinese goods."
+  },
+  {
+   "issueKey": "ai_regulation",
+   "whyNot": "Scope is safety, testing and disclosure rules on how AI systems are built and used. Section 6 targets theft of model capabilities by foreign persons of concern, not AI safety rules."
+  },
+  {
+   "issueKey": "iran_policy",
+   "whyNot": "Iran appears only in a list of countries whose remote end users a license applicant must disclose (Sec. 2(b)(4)(G)). No measure names Iran as its subject."
+  },
+  {
+   "issueKey": "north_korea_policy",
+   "whyNot": "North Korea appears only in the same remote end-user disclosure list (Sec. 2(b)(4)(G))."
+  },
+  {
+   "issueKey": "taiwan_support",
+   "whyNot": "The bill does not mention Taiwan or aid, arms or ties with Taiwan."
+  },
+  {
+   "issueKey": "opioid_crisis",
+   "whyNot": "Treatment and overdose response as a health question are out of scope for fentanyl sanctions; Sec. 7 is filed on immig_fentanyl."
+  },
+  {
+   "issueKey": "border_security",
+   "whyNot": "Sec. 7 extends sanctions authority and adds no border staffing, barriers or inspection capacity."
+  },
+  {
+   "issueKey": "datacenter_growth",
+   "whyNot": "The bill regulates exports of data-center chips; it offers no incentive for data-center investment."
+  },
+  {
+   "issueKey": "military_cyber_ai",
+   "whyNot": "No provision concerns the military's own cyber forces or military AI adoption."
+  },
+  {
+   "issueKey": "gov_regulation",
+   "whyNot": "Scope sends sector rules to the sector's key. The new export license rules are read on tech_innovation, econ_trade and china_policy rather than as a claim about federal rulemaking as such."
+  }
+ ],
+ "mappingEqualityNote": "Every mapping row is equal. Rows carry no weight, no primary label and no rank, and their order is not a ranking. Each row records a key, a direction, the sections it rests on, a quote and a rationale.",
+ "sponsors": [
+  {
+   "politicianId": "cotton",
+   "bioguideId": "C001095",
+   "recordName": "Sen. Cotton, Tom [R-AR]",
+   "role": "sponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/cotton"
+  },
+  {
+   "politicianId": "ricketts",
+   "bioguideId": "R000618",
+   "recordName": "Sen. Ricketts, Pete [R-NE]",
+   "role": "cosponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/ricketts"
+  },
+  {
+   "politicianId": "banks",
+   "bioguideId": "B001299",
+   "recordName": "Sen. Banks, Jim [R-IN]",
+   "role": "cosponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/banks"
+  },
+  {
+   "politicianId": "kennedy_john",
+   "bioguideId": "K000393",
+   "recordName": "Sen. Kennedy, John [R-LA]",
+   "role": "cosponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/kennedy_john"
+  },
+  {
+   "politicianId": "mccormick",
+   "bioguideId": "M001243",
+   "recordName": "Sen. McCormick, David [R-PA]",
+   "role": "cosponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/mccormick"
+  },
+  {
+   "politicianId": "schumer",
+   "bioguideId": "S000148",
+   "recordName": "Sen. Schumer, Charles E. [D-NY]",
+   "role": "cosponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/schumer"
+  },
+  {
+   "politicianId": "warren",
+   "bioguideId": "W000817",
+   "recordName": "Sen. Warren, Elizabeth [D-MA]",
+   "role": "cosponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/warren"
+  },
+  {
+   "politicianId": "andy_kim",
+   "bioguideId": "K000394",
+   "recordName": "Sen. Kim, Andy [D-NJ]",
+   "role": "cosponsor",
+   "original": true,
+   "joinedOn": "2026-12-20",
+   "profile": "/p/andy_kim"
+  }
+ ],
+ "sponsorNote": "Congress.gov BILLSTATUS lists 1 sponsor (Sen. Cotton) and 7 original cosponsors, none withdrawn (read 2026-12-22). All eight are on the PolitiDex roster.",
+ "statedOnBill": [],
+ "statedCheck": {
+  "checkedOn": "2026-12-22",
+  "method": "Sponsor and cosponsor statements were not collected in this pass; none are recorded.",
+  "counts": {},
+  "lockerQualityNotes": []
+ },
+ "votes": {
+  "onS6088Itself": "The Senate passed S. 6088 by unanimous consent on 2026-12-20, so there is no Senate roll call. The House passed it on roll 382.",
+  "rollcalls": [
+   {
+    "chamber": "house",
+    "congress": 119,
+    "session": 2,
+    "roll": 382,
+    "date": "2026-12-21",
+    "measure": "S. 6088",
+    "question": "On Motion to Suspend the Rules and Pass",
+    "actionType": "passage",
+    "procedural": false,
+    "result": "Passed (331-0)",
+    "requiredMajority": "2/3",
+    "totals": {
+     "yea": 331,
+     "nay": 0,
+     "notVoting": 101
+    },
+    "byParty": {
+     "R": {
+      "Yea": 166,
+      "Not Voting": 52
+     },
+     "D": {
+      "Yea": 165,
+      "Not Voting": 48
+     },
+     "I": {
+      "Not Voting": 1
+     }
+    },
+    "sourceUrl": "https://clerk.house.gov/evs/2026/roll382.xml",
+    "rosterLinked": "431 of 432",
+    "members": [
+     {
+      "politicianId": "alma_adams",
+      "bioguideId": "A000370",
+      "name": "Adams (D-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_aderholt",
+      "bioguideId": "A000055",
+      "name": "Aderholt (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "aguilar",
+      "bioguideId": "A000371",
+      "name": "Aguilar (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_alford",
+      "bioguideId": "A000379",
+      "name": "Alford (R-MO)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "rick_allen",
+      "bioguideId": "A000372",
+      "name": "Allen (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gabe_amo",
+      "bioguideId": "A000380",
+      "name": "Amo (D-RI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_amodei",
+      "bioguideId": "A000369",
+      "name": "Amodei (NV) (R-NV)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "yassamin_ansari",
+      "bioguideId": "A000381",
+      "name": "Ansari (D-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "arrington",
+      "bioguideId": "A000375",
+      "name": "Arrington (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jake_auchincloss",
+      "bioguideId": "A000148",
+      "name": "Auchincloss (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brian_babin",
+      "bioguideId": "B001291",
+      "name": "Babin (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "don_bacon",
+      "bioguideId": "B001298",
+      "name": "Bacon (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "james_baird",
+      "bioguideId": "B001307",
+      "name": "Baird (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "troy_balderson",
+      "bioguideId": "B001306",
+      "name": "Balderson (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "becca_balint",
+      "bioguideId": "B001318",
+      "name": "Balint (D-VT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andy_barr",
+      "bioguideId": "B001282",
+      "name": "Barr (R-KY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "nanette_barragan",
+      "bioguideId": "B001300",
+      "name": "Barragán (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tom_barrett",
+      "bioguideId": "B001321",
+      "name": "Barrett (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_baumgartner",
+      "bioguideId": "B001322",
+      "name": "Baumgartner (R-WA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "aaron_bean",
+      "bioguideId": "B001314",
+      "name": "Bean (FL) (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joyce_beatty",
+      "bioguideId": "B001281",
+      "name": "Beatty (D-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nicholas_begich",
+      "bioguideId": "B001323",
+      "name": "Begich (R-AK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "wesley_bell",
+      "bioguideId": "B001324",
+      "name": "Bell (D-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cliff_bentz",
+      "bioguideId": "B000668",
+      "name": "Bentz (R-OR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ami_bera",
+      "bioguideId": "B001287",
+      "name": "Bera (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jack_bergman",
+      "bioguideId": "B001301",
+      "name": "Bergman (R-MI)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "donald_beyer",
+      "bioguideId": "B001292",
+      "name": "Beyer (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "stephanie_bice",
+      "bioguideId": "B000740",
+      "name": "Bice (R-OK)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "andy_biggs",
+      "bioguideId": "B001302",
+      "name": "Biggs (AZ) (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sheri_biggs",
+      "bioguideId": "B001325",
+      "name": "Biggs (SC) (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gus_bilirakis",
+      "bioguideId": "B001257",
+      "name": "Bilirakis (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sanford_bishop",
+      "bioguideId": "B000490",
+      "name": "Bishop (D-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": null,
+      "bioguideId": "B001328",
+      "name": "Blair (D-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "boebert",
+      "bioguideId": "B000825",
+      "name": "Boebert (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "suzanne_bonamici",
+      "bioguideId": "B001278",
+      "name": "Bonamici (D-OR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_bost",
+      "bioguideId": "B001295",
+      "name": "Bost (R-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brendan_boyle",
+      "bioguideId": "B001296",
+      "name": "Boyle (PA) (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "josh_brecheen",
+      "bioguideId": "B001317",
+      "name": "Brecheen (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rob_bresnahan",
+      "bioguideId": "B001327",
+      "name": "Bresnahan (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "shontel_brown",
+      "bioguideId": "B001313",
+      "name": "Brown (D-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "julia_brownley",
+      "bioguideId": "B001285",
+      "name": "Brownley (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "vern_buchanan",
+      "bioguideId": "B001260",
+      "name": "Buchanan (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "nicole_nikki_budzinski",
+      "bioguideId": "B001315",
+      "name": "Budzinski (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tim_burchett",
+      "bioguideId": "B001309",
+      "name": "Burchett (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "eric_burlison",
+      "bioguideId": "B001316",
+      "name": "Burlison (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "janelle_bynum",
+      "bioguideId": "B001326",
+      "name": "Bynum (D-OR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ken_calvert",
+      "bioguideId": "C000059",
+      "name": "Calvert (R-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "kat_cammack",
+      "bioguideId": "C001039",
+      "name": "Cammack (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "salud_carbajal",
+      "bioguideId": "C001112",
+      "name": "Carbajal (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_carey",
+      "bioguideId": "C001126",
+      "name": "Carey (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andre_carson",
+      "bioguideId": "C001072",
+      "name": "Carson (D-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "buddy_carter",
+      "bioguideId": "C001103",
+      "name": "Carter (GA) (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "troy_carter",
+      "bioguideId": "C001125",
+      "name": "Carter (LA) (D-LA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_carter",
+      "bioguideId": "C001051",
+      "name": "Carter (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "casar",
+      "bioguideId": "C001131",
+      "name": "Casar (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ed_case",
+      "bioguideId": "C001055",
+      "name": "Case (D-HI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sean_casten",
+      "bioguideId": "C001117",
+      "name": "Casten (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kathy_castor",
+      "bioguideId": "C001066",
+      "name": "Castor (FL) (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joaquin_castro",
+      "bioguideId": "C001091",
+      "name": "Castro (TX) (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "judy_chu",
+      "bioguideId": "C001080",
+      "name": "Chu (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "juan_ciscomani",
+      "bioguideId": "C001133",
+      "name": "Ciscomani (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gilbert_cisneros",
+      "bioguideId": "C001123",
+      "name": "Cisneros (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kclark",
+      "bioguideId": "C001101",
+      "name": "Clark (MA) (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "yvette_clarke",
+      "bioguideId": "C001067",
+      "name": "Clarke (NY) (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "emanuel_cleaver",
+      "bioguideId": "C001061",
+      "name": "Cleaver (D-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ben_cline",
+      "bioguideId": "C001118",
+      "name": "Cline (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_cloud",
+      "bioguideId": "C001115",
+      "name": "Cloud (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "clyburn",
+      "bioguideId": "C000537",
+      "name": "Clyburn (D-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andrew_clyde",
+      "bioguideId": "C001116",
+      "name": "Clyde (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "steve_cohen",
+      "bioguideId": "C001068",
+      "name": "Cohen (D-TN)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "tom_cole",
+      "bioguideId": "C001053",
+      "name": "Cole (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_collins",
+      "bioguideId": "C001129",
+      "name": "Collins (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "comer",
+      "bioguideId": "C001108",
+      "name": "Comer (R-KY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "herbert_conaway",
+      "bioguideId": "C001136",
+      "name": "Conaway (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "j_correa",
+      "bioguideId": "C001110",
+      "name": "Correa (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "jim_costa",
+      "bioguideId": "C001059",
+      "name": "Costa (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "joe_courtney",
+      "bioguideId": "C001069",
+      "name": "Courtney (D-CT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "angie_craig",
+      "bioguideId": "C001119",
+      "name": "Craig (D-MN)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "eli_crane",
+      "bioguideId": "C001132",
+      "name": "Crane (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jeff_crank",
+      "bioguideId": "C001137",
+      "name": "Crank (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rick_crawford",
+      "bioguideId": "C001087",
+      "name": "Crawford (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dan_crenshaw",
+      "bioguideId": "C001120",
+      "name": "Crenshaw (R-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "crockett",
+      "bioguideId": "C001130",
+      "name": "Crockett (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jason_crow",
+      "bioguideId": "C001121",
+      "name": "Crow (D-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "henry_cuellar",
+      "bioguideId": "C001063",
+      "name": "Cuellar (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sharice_davids",
+      "bioguideId": "D000629",
+      "name": "Davids (KS) (D-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "warren_davidson",
+      "bioguideId": "D000626",
+      "name": "Davidson (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "danny_davis",
+      "bioguideId": "D000096",
+      "name": "Davis (IL) (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "don_davis",
+      "bioguideId": "D000230",
+      "name": "Davis (NC) (D-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "monica_de_la_cruz",
+      "bioguideId": "D000594",
+      "name": "De La Cruz (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "madeleine_dean",
+      "bioguideId": "D000631",
+      "name": "Dean (PA) (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "diana_degette",
+      "bioguideId": "D000197",
+      "name": "DeGette (D-CO)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "delauro",
+      "bioguideId": "D000216",
+      "name": "DeLauro (D-CT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "delbene",
+      "bioguideId": "D000617",
+      "name": "DelBene (D-WA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "chris_deluzio",
+      "bioguideId": "D000530",
+      "name": "Deluzio (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_desaulnier",
+      "bioguideId": "D000623",
+      "name": "DeSaulnier (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "scott_desjarlais",
+      "bioguideId": "D000616",
+      "name": "DesJarlais (R-TN)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "maxine_dexter",
+      "bioguideId": "D000635",
+      "name": "Dexter (D-OR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mario_diaz_balart",
+      "bioguideId": "D000600",
+      "name": "Diaz-Balart (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "debbie_dingell",
+      "bioguideId": "D000624",
+      "name": "Dingell (D-MI)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "lloyd_doggett",
+      "bioguideId": "D000399",
+      "name": "Doggett (D-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "donalds",
+      "bioguideId": "D000032",
+      "name": "Donalds (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "troy_downing",
+      "bioguideId": "D000634",
+      "name": "Downing (R-MT)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "neal_dunn",
+      "bioguideId": "D000628",
+      "name": "Dunn (FL) (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "charles_chuck_edwards",
+      "bioguideId": "E000246",
+      "name": "Edwards (R-NC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "sarah_elfreth",
+      "bioguideId": "E000301",
+      "name": "Elfreth (D-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jake_ellzey",
+      "bioguideId": "E000071",
+      "name": "Ellzey (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "emmer",
+      "bioguideId": "E000294",
+      "name": "Emmer (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "veronica_escobar",
+      "bioguideId": "E000299",
+      "name": "Escobar (D-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "adriano_espaillat",
+      "bioguideId": "E000297",
+      "name": "Espaillat (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ron_estes",
+      "bioguideId": "E000298",
+      "name": "Estes (R-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gabe_evans",
+      "bioguideId": "E000300",
+      "name": "Evans (CO) (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dwight_evans",
+      "bioguideId": "E000296",
+      "name": "Evans (PA) (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_ezell",
+      "bioguideId": "E000235",
+      "name": "Ezell (R-MS)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "pat_fallon",
+      "bioguideId": "F000246",
+      "name": "Fallon (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "julie_fedorchak",
+      "bioguideId": "F000482",
+      "name": "Fedorchak (R-ND)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "randy_feenstra",
+      "bioguideId": "F000446",
+      "name": "Feenstra (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cleo_fields",
+      "bioguideId": "F000110",
+      "name": "Fields (D-LA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "shomari_figures",
+      "bioguideId": "F000481",
+      "name": "Figures (D-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rfine",
+      "bioguideId": "F000484",
+      "name": "Fine (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brad_finstad",
+      "bioguideId": "F000475",
+      "name": "Finstad (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michelle_fischbach",
+      "bioguideId": "F000470",
+      "name": "Fischbach (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "scott_fitzgerald",
+      "bioguideId": "F000471",
+      "name": "Fitzgerald (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "fitzpatrick",
+      "bioguideId": "F000466",
+      "name": "Fitzpatrick (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chuck_fleischmann",
+      "bioguideId": "F000459",
+      "name": "Fleischmann (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lizzie_fletcher",
+      "bioguideId": "F000468",
+      "name": "Fletcher (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_flood",
+      "bioguideId": "F000474",
+      "name": "Flood (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "vince_fong",
+      "bioguideId": "F000480",
+      "name": "Fong (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bill_foster",
+      "bioguideId": "F000454",
+      "name": "Foster (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "valerie_foushee",
+      "bioguideId": "F000477",
+      "name": "Foushee (D-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "foxx",
+      "bioguideId": "F000450",
+      "name": "Foxx (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lois_frankel",
+      "bioguideId": "F000462",
+      "name": "Frankel, Lois (D-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "c_franklin",
+      "bioguideId": "F000472",
+      "name": "Franklin, Scott (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "laura_friedman",
+      "bioguideId": "F000483",
+      "name": "Friedman (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maxwell_frost",
+      "bioguideId": "F000476",
+      "name": "Frost (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "russell_fry",
+      "bioguideId": "F000478",
+      "name": "Fry (R-SC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "russ_fulcher",
+      "bioguideId": "F000469",
+      "name": "Fulcher (R-ID)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "clay_fuller",
+      "bioguideId": "F000485",
+      "name": "Fuller (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "james_gallagher",
+      "bioguideId": "G000607",
+      "name": "Gallagher (R-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "john_garamendi",
+      "bioguideId": "G000559",
+      "name": "Garamendi (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "garbarino",
+      "bioguideId": "G000597",
+      "name": "Garbarino (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_garcia",
+      "bioguideId": "G000598",
+      "name": "Garcia (CA) (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "chuy_garcia",
+      "bioguideId": "G000586",
+      "name": "García (IL) (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sylvia_garcia",
+      "bioguideId": "G000587",
+      "name": "Garcia (TX) (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brandon_gill",
+      "bioguideId": "G000603",
+      "name": "Gill (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "laura_gillen",
+      "bioguideId": "G000602",
+      "name": "Gillen (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "carlos_gimenez",
+      "bioguideId": "G000593",
+      "name": "Gimenez (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jared_golden",
+      "bioguideId": "G000592",
+      "name": "Golden (ME) (D-ME)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dan_goldman",
+      "bioguideId": "G000599",
+      "name": "Goldman (NY) (D-NY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "craig_goldman",
+      "bioguideId": "G000601",
+      "name": "Goldman (TX) (R-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "vicente_gonzalez",
+      "bioguideId": "G000581",
+      "name": "Gonzalez, V. (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lance_gooden",
+      "bioguideId": "G000589",
+      "name": "Gooden (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maggie_goodlander",
+      "bioguideId": "G000604",
+      "name": "Goodlander (D-NH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "paul_gosar",
+      "bioguideId": "G000565",
+      "name": "Gosar (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "josh_gottheimer",
+      "bioguideId": "G000583",
+      "name": "Gottheimer (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sam_graves",
+      "bioguideId": "G000546",
+      "name": "Graves (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "adam_gray",
+      "bioguideId": "G000605",
+      "name": "Gray (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "al_green",
+      "bioguideId": "G000553",
+      "name": "Green, Al (TX) (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "h_griffith",
+      "bioguideId": "G000568",
+      "name": "Griffith (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "adelita_grijalva",
+      "bioguideId": "G000606",
+      "name": "Grijalva (D-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "glenn_grothman",
+      "bioguideId": "G000576",
+      "name": "Grothman (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_guest",
+      "bioguideId": "G000591",
+      "name": "Guest (R-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "guthrie",
+      "bioguideId": "G000558",
+      "name": "Guthrie (R-KY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "harriet_hageman",
+      "bioguideId": "H001096",
+      "name": "Hageman (R-WY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "abraham_hamadeh",
+      "bioguideId": "H001098",
+      "name": "Hamadeh (AZ) (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "josh_harder",
+      "bioguideId": "H001090",
+      "name": "Harder (CA) (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_haridopolos",
+      "bioguideId": "H001099",
+      "name": "Haridopolos (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pat_harrigan",
+      "bioguideId": "H001101",
+      "name": "Harrigan (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andy_harris",
+      "bioguideId": "H001052",
+      "name": "Harris (MD) (R-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_harris",
+      "bioguideId": "H001102",
+      "name": "Harris (NC) (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "diana_harshbarger",
+      "bioguideId": "H001086",
+      "name": "Harshbarger (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jahana_hayes",
+      "bioguideId": "H001081",
+      "name": "Hayes (D-CT)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "clay_higgins",
+      "bioguideId": "H001077",
+      "name": "Higgins (LA) (R-LA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "french_hill",
+      "bioguideId": "H001072",
+      "name": "Hill (AR) (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jim_himes",
+      "bioguideId": "H001047",
+      "name": "Himes (D-CT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ashley_hinson",
+      "bioguideId": "H001091",
+      "name": "Hinson (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "steven_horsford",
+      "bioguideId": "H001066",
+      "name": "Horsford (D-NV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "erin_houchin",
+      "bioguideId": "H001093",
+      "name": "Houchin (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chrissy_houlahan",
+      "bioguideId": "H001085",
+      "name": "Houlahan (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "steny_hoyer",
+      "bioguideId": "H000874",
+      "name": "Hoyer (D-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "valerie_hoyle",
+      "bioguideId": "H001094",
+      "name": "Hoyle (OR) (D-OR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hudson",
+      "bioguideId": "H001067",
+      "name": "Hudson (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jared_huffman",
+      "bioguideId": "H001068",
+      "name": "Huffman (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "bill_huizenga",
+      "bioguideId": "H001058",
+      "name": "Huizenga (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "wesley_hunt",
+      "bioguideId": "H001095",
+      "name": "Hunt (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jeff_hurd",
+      "bioguideId": "H001100",
+      "name": "Hurd (CO) (R-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "darrell_issa",
+      "bioguideId": "I000056",
+      "name": "Issa (R-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "glenn_ivey",
+      "bioguideId": "I000058",
+      "name": "Ivey (D-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brian_jack",
+      "bioguideId": "J000311",
+      "name": "Jack (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jonathan_jackson",
+      "bioguideId": "J000309",
+      "name": "Jackson (IL) (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ronny_jackson",
+      "bioguideId": "J000304",
+      "name": "Jackson (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sara_jacobs",
+      "bioguideId": "J000305",
+      "name": "Jacobs (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "john_james",
+      "bioguideId": "J000307",
+      "name": "James (R-MI)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "jayapal",
+      "bioguideId": "J000298",
+      "name": "Jayapal (D-WA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "jeffries",
+      "bioguideId": "J000294",
+      "name": "Jeffries (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hank_johnson",
+      "bioguideId": "J000288",
+      "name": "Johnson (GA) (D-GA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "mike_johnson",
+      "bioguideId": "J000299",
+      "name": "Johnson (LA) (R-LA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dusty_johnson",
+      "bioguideId": "J000301",
+      "name": "Johnson (SD) (R-SD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "julie_johnson",
+      "bioguideId": "J000310",
+      "name": "Johnson (TX) (D-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "jim_jordan",
+      "bioguideId": "J000289",
+      "name": "Jordan (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "david_joyce",
+      "bioguideId": "J000295",
+      "name": "Joyce (OH) (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_joyce",
+      "bioguideId": "J000302",
+      "name": "Joyce (PA) (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sydney_kamlager_dove",
+      "bioguideId": "K000400",
+      "name": "Kamlager-Dove (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "marcy_kaptur",
+      "bioguideId": "K000009",
+      "name": "Kaptur (D-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "thomas_kean",
+      "bioguideId": "K000398",
+      "name": "Kean (R-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "william_keating",
+      "bioguideId": "K000375",
+      "name": "Keating (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robin_kelly",
+      "bioguideId": "K000385",
+      "name": "Kelly (IL) (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "trent_kelly",
+      "bioguideId": "K000388",
+      "name": "Kelly (MS) (R-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_kelly",
+      "bioguideId": "K000376",
+      "name": "Kelly (PA) (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "timothy_kennedy",
+      "bioguideId": "K000402",
+      "name": "Kennedy (NY) (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kennedy",
+      "bioguideId": "K000403",
+      "name": "Kennedy (UT) (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "khanna",
+      "bioguideId": "K000389",
+      "name": "Khanna (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "jennifer_kiggans",
+      "bioguideId": "K000399",
+      "name": "Kiggans (VA) (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kevin_kiley",
+      "bioguideId": "K000401",
+      "name": "Kiley (CA) (I-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "young_kim",
+      "bioguideId": "K000397",
+      "name": "Kim (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brad_knott",
+      "bioguideId": "K000405",
+      "name": "Knott (R-NC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "raja_krishnamoorthi",
+      "bioguideId": "K000391",
+      "name": "Krishnamoorthi (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "david_kustoff",
+      "bioguideId": "K000392",
+      "name": "Kustoff (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "darin_lahood",
+      "bioguideId": "L000585",
+      "name": "LaHood (R-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nicolas_lalota",
+      "bioguideId": "L000598",
+      "name": "LaLota (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "greg_landsman",
+      "bioguideId": "L000601",
+      "name": "Landsman (D-OH)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "nicholas_langworthy",
+      "bioguideId": "L000600",
+      "name": "Langworthy (R-NY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "rick_larsen",
+      "bioguideId": "L000560",
+      "name": "Larsen (WA) (D-WA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_larson",
+      "bioguideId": "L000557",
+      "name": "Larson (CT) (D-CT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "george_latimer",
+      "bioguideId": "L000606",
+      "name": "Latimer (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_latta",
+      "bioguideId": "L000566",
+      "name": "Latta (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_lawler",
+      "bioguideId": "L000599",
+      "name": "Lawler (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "laurel_lee",
+      "bioguideId": "L000597",
+      "name": "Lee (FL) (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "susie_lee",
+      "bioguideId": "L000590",
+      "name": "Lee (NV) (D-NV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "summer_lee",
+      "bioguideId": "L000602",
+      "name": "Lee (PA) (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "teresa_leger_fernandez",
+      "bioguideId": "L000273",
+      "name": "Leger Fernandez (D-NM)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "julia_letlow",
+      "bioguideId": "L000595",
+      "name": "Letlow (R-LA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_levin",
+      "bioguideId": "L000593",
+      "name": "Levin (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sam_liccardo",
+      "bioguideId": "L000607",
+      "name": "Liccardo (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ted_lieu",
+      "bioguideId": "L000582",
+      "name": "Lieu (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "zoe_lofgren",
+      "bioguideId": "L000397",
+      "name": "Lofgren (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "barry_loudermilk",
+      "bioguideId": "L000583",
+      "name": "Loudermilk (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "frank_lucas",
+      "bioguideId": "L000491",
+      "name": "Lucas (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "luna",
+      "bioguideId": "L000596",
+      "name": "Luna (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "morgan_luttrell",
+      "bioguideId": "L000603",
+      "name": "Luttrell (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "stephen_lynch",
+      "bioguideId": "L000562",
+      "name": "Lynch (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nancy_mace",
+      "bioguideId": "M000194",
+      "name": "Mace (R-SC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "ryan_mackenzie",
+      "bioguideId": "M001230",
+      "name": "Mackenzie (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "seth_magaziner",
+      "bioguideId": "M001223",
+      "name": "Magaziner (D-RI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nicole_malliotakis",
+      "bioguideId": "M000317",
+      "name": "Malliotakis (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maloy",
+      "bioguideId": "M001228",
+      "name": "Maloy (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tracey_mann",
+      "bioguideId": "M000871",
+      "name": "Mann (R-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_mannion",
+      "bioguideId": "M001231",
+      "name": "Mannion (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "massie",
+      "bioguideId": "M001184",
+      "name": "Massie (R-KY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "brian_mast",
+      "bioguideId": "M001199",
+      "name": "Mast (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "doris_matsui",
+      "bioguideId": "M001163",
+      "name": "Matsui (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "lucy_mcbath",
+      "bioguideId": "M001208",
+      "name": "McBath (D-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "sarah_mcbride",
+      "bioguideId": "M001238",
+      "name": "McBride (D-DE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_mccaul",
+      "bioguideId": "M001157",
+      "name": "McCaul (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mcclain",
+      "bioguideId": "M001136",
+      "name": "McClain (R-MI)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "april_mcclain_delaney",
+      "bioguideId": "M001232",
+      "name": "McClain Delaney (D-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jennifer_mcclellan",
+      "bioguideId": "M001227",
+      "name": "McClellan (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tom_mcclintock",
+      "bioguideId": "M001177",
+      "name": "McClintock (R-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "betty_mccollum",
+      "bioguideId": "M001143",
+      "name": "McCollum (D-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rich_mccormick",
+      "bioguideId": "M001218",
+      "name": "McCormick (R-GA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "kristen_mcdonald_rivet",
+      "bioguideId": "M001237",
+      "name": "McDonald Rivet (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "addison_mcdowell",
+      "bioguideId": "M001240",
+      "name": "McDowell (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "morgan_mcgarvey",
+      "bioguideId": "M001220",
+      "name": "McGarvey (D-KY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jim_mcgovern",
+      "bioguideId": "M000312",
+      "name": "McGovern (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_mcguire",
+      "bioguideId": "M001239",
+      "name": "McGuire (R-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lamonica_mciver",
+      "bioguideId": "M001229",
+      "name": "McIver (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "meeks",
+      "bioguideId": "M001137",
+      "name": "Meeks (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "analilia_mejia",
+      "bioguideId": "M001246",
+      "name": "Mejia (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "christian_menefee",
+      "bioguideId": "M001245",
+      "name": "Menefee (D-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_menendez",
+      "bioguideId": "M001226",
+      "name": "Menendez (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "grace_meng",
+      "bioguideId": "M001188",
+      "name": "Meng (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_messmer",
+      "bioguideId": "M001233",
+      "name": "Messmer (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "daniel_meuser",
+      "bioguideId": "M001204",
+      "name": "Meuser (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kweisi_mfume",
+      "bioguideId": "M000687",
+      "name": "Mfume (D-MD)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "mary_miller",
+      "bioguideId": "M001211",
+      "name": "Miller (IL) (R-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "max_miller",
+      "bioguideId": "M001222",
+      "name": "Miller (OH) (R-OH)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "carol_miller",
+      "bioguideId": "M001205",
+      "name": "Miller (WV) (R-WV)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "mariannette_miller_meeks",
+      "bioguideId": "M001215",
+      "name": "Miller-Meeks (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "cory_mills",
+      "bioguideId": "M001216",
+      "name": "Mills (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dave_min",
+      "bioguideId": "M001241",
+      "name": "Min (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_moolenaar",
+      "bioguideId": "M001194",
+      "name": "Moolenaar (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "barry_moore",
+      "bioguideId": "M001212",
+      "name": "Moore (AL) (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tim_moore",
+      "bioguideId": "M001236",
+      "name": "Moore (NC) (R-NC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "bmoore",
+      "bioguideId": "M001213",
+      "name": "Moore (UT) (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gwen_moore",
+      "bioguideId": "M001160",
+      "name": "Moore (WI) (D-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "riley_moore",
+      "bioguideId": "M001235",
+      "name": "Moore (WV) (R-WV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nathaniel_moran",
+      "bioguideId": "M001224",
+      "name": "Moran (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joseph_morelle",
+      "bioguideId": "M001206",
+      "name": "Morelle (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kelly_morrison",
+      "bioguideId": "M001234",
+      "name": "Morrison (D-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jared_moskowitz",
+      "bioguideId": "M001217",
+      "name": "Moskowitz (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "seth_moulton",
+      "bioguideId": "M001196",
+      "name": "Moulton (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "frank_mrvan",
+      "bioguideId": "M001214",
+      "name": "Mrvan (D-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kevin_mullin",
+      "bioguideId": "M001225",
+      "name": "Mullin (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "gregory_murphy",
+      "bioguideId": "M001210",
+      "name": "Murphy (R-NC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "nadler",
+      "bioguideId": "N000002",
+      "name": "Nadler (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "neal",
+      "bioguideId": "N000015",
+      "name": "Neal (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "neguse",
+      "bioguideId": "N000191",
+      "name": "Neguse (D-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "troy_nehls",
+      "bioguideId": "N000026",
+      "name": "Nehls (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "dan_newhouse",
+      "bioguideId": "N000189",
+      "name": "Newhouse (R-WA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "donald_norcross",
+      "bioguideId": "N000188",
+      "name": "Norcross (D-NJ)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "ralph_norman",
+      "bioguideId": "N000190",
+      "name": "Norman (R-SC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "zach_nunn",
+      "bioguideId": "N000193",
+      "name": "Nunn (IA) (R-IA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jay_obernolte",
+      "bioguideId": "O000019",
+      "name": "Obernolte (R-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "aoc",
+      "bioguideId": "O000172",
+      "name": "Ocasio-Cortez (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "andrew_ogles",
+      "bioguideId": "O000175",
+      "name": "Ogles (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "johnny_olszewski",
+      "bioguideId": "O000176",
+      "name": "Olszewski (D-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "omar",
+      "bioguideId": "O000173",
+      "name": "Omar (D-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_onder",
+      "bioguideId": "O000177",
+      "name": "Onder (R-MO)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "owens",
+      "bioguideId": "O000086",
+      "name": "Owens (R-UT)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pallone",
+      "bioguideId": "P000034",
+      "name": "Pallone (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "gary_palmer",
+      "bioguideId": "P000609",
+      "name": "Palmer (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jimmy_panetta",
+      "bioguideId": "P000613",
+      "name": "Panetta (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chris_pappas",
+      "bioguideId": "P000614",
+      "name": "Pappas (D-NH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jimmy_patronis",
+      "bioguideId": "P000622",
+      "name": "Patronis (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nancy_pelosi",
+      "bioguideId": "P000197",
+      "name": "Pelosi (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "marie_gluesenkamp_perez",
+      "bioguideId": "G000600",
+      "name": "Perez (D-WA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "scott_perry",
+      "bioguideId": "P000605",
+      "name": "Perry (R-PA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "scott_peters",
+      "bioguideId": "P000608",
+      "name": "Peters (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brittany_pettersen",
+      "bioguideId": "P000620",
+      "name": "Pettersen (D-CO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pfluger",
+      "bioguideId": "P000048",
+      "name": "Pfluger (R-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "chellie_pingree",
+      "bioguideId": "P000597",
+      "name": "Pingree (D-ME)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_pocan",
+      "bioguideId": "P000607",
+      "name": "Pocan (D-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "nellie_pou",
+      "bioguideId": "P000621",
+      "name": "Pou (D-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ayanna_pressley",
+      "bioguideId": "P000617",
+      "name": "Pressley (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_quigley",
+      "bioguideId": "Q000023",
+      "name": "Quigley (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "delia_ramirez",
+      "bioguideId": "R000617",
+      "name": "Ramirez (D-IL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "emily_randall",
+      "bioguideId": "R000621",
+      "name": "Randall (D-WA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "raskin",
+      "bioguideId": "R000606",
+      "name": "Raskin (D-MD)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "guy_reschenthaler",
+      "bioguideId": "R000610",
+      "name": "Reschenthaler (R-PA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "josh_riley",
+      "bioguideId": "R000622",
+      "name": "Riley (NY) (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "luz_rivas",
+      "bioguideId": "R000620",
+      "name": "Rivas (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_rogers_al",
+      "bioguideId": "R000575",
+      "name": "Rogers (AL) (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hal_rogers",
+      "bioguideId": "R000395",
+      "name": "Rogers (KY) (R-KY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "john_rose",
+      "bioguideId": "R000612",
+      "name": "Rose (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "deborah_ross",
+      "bioguideId": "R000305",
+      "name": "Ross (D-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "david_rouzer",
+      "bioguideId": "R000603",
+      "name": "Rouzer (R-NC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chip_roy",
+      "bioguideId": "R000614",
+      "name": "Roy (R-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "raul_ruiz",
+      "bioguideId": "R000599",
+      "name": "Ruiz (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "michael_rulli",
+      "bioguideId": "R000619",
+      "name": "Rulli (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "john_rutherford",
+      "bioguideId": "R000609",
+      "name": "Rutherford (R-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "patrick_ryan",
+      "bioguideId": "R000579",
+      "name": "Ryan (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maria_salazar",
+      "bioguideId": "S000168",
+      "name": "Salazar (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "andrea_salinas",
+      "bioguideId": "S001226",
+      "name": "Salinas (D-OR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "linda_sanchez",
+      "bioguideId": "S001156",
+      "name": "Sánchez (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "scalise",
+      "bioguideId": "S001176",
+      "name": "Scalise (R-LA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mary_scanlon",
+      "bioguideId": "S001205",
+      "name": "Scanlon (D-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jan_schakowsky",
+      "bioguideId": "S001145",
+      "name": "Schakowsky (D-IL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "derek_schmidt",
+      "bioguideId": "S001228",
+      "name": "Schmidt (R-KS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "brad_schneider",
+      "bioguideId": "S001190",
+      "name": "Schneider (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "hillary_scholten",
+      "bioguideId": "S001221",
+      "name": "Scholten (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "kim_schrier",
+      "bioguideId": "S001216",
+      "name": "Schrier (D-WA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "david_schweikert",
+      "bioguideId": "S001183",
+      "name": "Schweikert (R-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bobby_scott",
+      "bioguideId": "S000185",
+      "name": "Scott (VA) (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "austin_scott",
+      "bioguideId": "S001189",
+      "name": "Scott, Austin (R-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "keith_self",
+      "bioguideId": "S001224",
+      "name": "Self (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pete_sessions",
+      "bioguideId": "S000250",
+      "name": "Sessions (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "terri_sewell",
+      "bioguideId": "S001185",
+      "name": "Sewell (D-AL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "brad_sherman",
+      "bioguideId": "S000344",
+      "name": "Sherman (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jefferson_shreve",
+      "bioguideId": "S001229",
+      "name": "Shreve (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lateefah_simon",
+      "bioguideId": "S001231",
+      "name": "Simon (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_simpson",
+      "bioguideId": "S001148",
+      "name": "Simpson (R-ID)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jason_smith",
+      "bioguideId": "S001195",
+      "name": "Smith (MO) (R-MO)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "adrian_smith",
+      "bioguideId": "S001172",
+      "name": "Smith (NE) (R-NE)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "chris_smith",
+      "bioguideId": "S000522",
+      "name": "Smith (NJ) (R-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "adam_smith",
+      "bioguideId": "S000510",
+      "name": "Smith (WA) (D-WA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "lloyd_smucker",
+      "bioguideId": "S001199",
+      "name": "Smucker (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "eric_sorensen",
+      "bioguideId": "S001225",
+      "name": "Sorensen (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "darren_soto",
+      "bioguideId": "S001200",
+      "name": "Soto (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "victoria_spartz",
+      "bioguideId": "S000929",
+      "name": "Spartz (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "melanie_stansbury",
+      "bioguideId": "S001218",
+      "name": "Stansbury (D-NM)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "greg_stanton",
+      "bioguideId": "S001211",
+      "name": "Stanton (D-AZ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "pete_stauber",
+      "bioguideId": "S001212",
+      "name": "Stauber (R-MN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "stefanik",
+      "bioguideId": "S001196",
+      "name": "Stefanik (R-NY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "bryan_steil",
+      "bioguideId": "S001213",
+      "name": "Steil (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "w_steube",
+      "bioguideId": "S001214",
+      "name": "Steube (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "haley_stevens",
+      "bioguideId": "S001215",
+      "name": "Stevens (D-MI)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "marilyn_strickland",
+      "bioguideId": "S001159",
+      "name": "Strickland (D-WA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "dale_strong",
+      "bioguideId": "S001220",
+      "name": "Strong (R-AL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "marlin_stutzman",
+      "bioguideId": "S001188",
+      "name": "Stutzman (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "suhas_subramanyam",
+      "bioguideId": "S001230",
+      "name": "Subramanyam (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tom_suozzi",
+      "bioguideId": "S001201",
+      "name": "Suozzi (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "emilia_sykes",
+      "bioguideId": "S001223",
+      "name": "Sykes (D-OH)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "takano",
+      "bioguideId": "T000472",
+      "name": "Takano (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "david_taylor",
+      "bioguideId": "T000490",
+      "name": "Taylor (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mark_tedford",
+      "bioguideId": "T000493",
+      "name": "Tedford (R-OK)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "claudia_tenney",
+      "bioguideId": "T000478",
+      "name": "Tenney (R-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "shri_thanedar",
+      "bioguideId": "T000488",
+      "name": "Thanedar (D-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "mike_thompson",
+      "bioguideId": "T000460",
+      "name": "Thompson (CA) (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "bennie_thompson",
+      "bioguideId": "T000193",
+      "name": "Thompson (MS) (D-MS)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "glenn_thompson",
+      "bioguideId": "T000467",
+      "name": "Thompson (PA) (R-PA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "thomas_tiffany",
+      "bioguideId": "T000165",
+      "name": "Tiffany (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "william_timmons",
+      "bioguideId": "T000480",
+      "name": "Timmons (R-SC)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "dina_titus",
+      "bioguideId": "T000468",
+      "name": "Titus (D-NV)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tlaib",
+      "bioguideId": "T000481",
+      "name": "Tlaib (D-MI)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "jill_tokuda",
+      "bioguideId": "T000487",
+      "name": "Tokuda (D-HI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "paul_tonko",
+      "bioguideId": "T000469",
+      "name": "Tonko (D-NY)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "norma_torres",
+      "bioguideId": "T000474",
+      "name": "Torres (CA) (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "torres",
+      "bioguideId": "T000486",
+      "name": "Torres (NY) (D-NY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "lori_trahan",
+      "bioguideId": "T000482",
+      "name": "Trahan (D-MA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "derek_tran",
+      "bioguideId": "T000491",
+      "name": "Tran (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "michael_turner",
+      "bioguideId": "T000463",
+      "name": "Turner (OH) (R-OH)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "lauren_underwood",
+      "bioguideId": "U000040",
+      "name": "Underwood (D-IL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "david_valadao",
+      "bioguideId": "V000129",
+      "name": "Valadao (R-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "jefferson_van_drew",
+      "bioguideId": "V000133",
+      "name": "Van Drew (R-NJ)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "beth_van_duyne",
+      "bioguideId": "V000134",
+      "name": "Van Duyne (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "matt_van_epps",
+      "bioguideId": "V000139",
+      "name": "Van Epps (R-TN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "derrick_van_orden",
+      "bioguideId": "V000135",
+      "name": "Van Orden (R-WI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "juan_vargas",
+      "bioguideId": "V000130",
+      "name": "Vargas (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "gabe_vasquez",
+      "bioguideId": "V000136",
+      "name": "Vasquez (D-NM)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "marc_veasey",
+      "bioguideId": "V000131",
+      "name": "Veasey (D-TX)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "nydia_velazquez",
+      "bioguideId": "V000081",
+      "name": "Velázquez (D-NY)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "eugene_vindman",
+      "bioguideId": "V000138",
+      "name": "Vindman (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ann_wagner",
+      "bioguideId": "W000812",
+      "name": "Wagner (R-MO)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "aisha_wahab",
+      "bioguideId": "W000832",
+      "name": "Wahab (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "walberg",
+      "bioguideId": "W000798",
+      "name": "Walberg (R-MI)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "james_walkinshaw",
+      "bioguideId": "W000831",
+      "name": "Walkinshaw (D-VA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "debbie_wasserman_schultz",
+      "bioguideId": "W000797",
+      "name": "Wasserman Schultz (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "maxine_waters",
+      "bioguideId": "W000187",
+      "name": "Waters (D-CA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "bonnie_watson_coleman",
+      "bioguideId": "W000822",
+      "name": "Watson Coleman (D-NJ)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "randy_weber",
+      "bioguideId": "W000814",
+      "name": "Weber (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "daniel_webster",
+      "bioguideId": "W000806",
+      "name": "Webster (FL) (R-FL)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "bruce_westerman",
+      "bioguideId": "W000821",
+      "name": "Westerman (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "george_whitesides",
+      "bioguideId": "W000830",
+      "name": "Whitesides (D-CA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "tony_wied",
+      "bioguideId": "W000829",
+      "name": "Wied (R-WI)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "nikema_williams",
+      "bioguideId": "W000788",
+      "name": "Williams (GA) (D-GA)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "roger_williams",
+      "bioguideId": "W000816",
+      "name": "Williams (TX) (R-TX)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "frederica_wilson",
+      "bioguideId": "W000808",
+      "name": "Wilson (FL) (D-FL)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "joe_wilson",
+      "bioguideId": "W000795",
+      "name": "Wilson (SC) (R-SC)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "robert_wittman",
+      "bioguideId": "W000804",
+      "name": "Wittman (R-VA)",
+      "vote": "Not Voting"
+     },
+     {
+      "politicianId": "steve_womack",
+      "bioguideId": "W000809",
+      "name": "Womack (R-AR)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "rudy_yakym",
+      "bioguideId": "Y000067",
+      "name": "Yakym (R-IN)",
+      "vote": "Yea"
+     },
+     {
+      "politicianId": "ryan_zinke",
+      "bioguideId": "Z000018",
+      "name": "Zinke (R-MT)",
+      "vote": "Not Voting"
+     }
+    ]
+   }
+  ],
+  "substantiveVote": "House roll 382 (motion to suspend the rules and pass S. 6088, 331-0, 101 not voting) is the recorded vote on the bill's text. The Senate passed it by unanimous consent.",
+  "sponsorVotes": "The sponsor and all seven cosponsors are senators. The Senate passed S. 6088 by unanimous consent, so no senator has a recorded vote on it, and none of them is in the House.",
+  "noRecordedVote": [
+   {
+    "date": "2026-12-20",
+    "item": "Senate passage of S. 6088",
+    "outcome": "Passed without amendment by unanimous consent; no roll call.",
+    "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+   }
+  ],
+  "rosterLinking": "House members were linked by bioguide id through db/vr-member-map.json. 431 of 432 are linked; Rep. Everton Blair (D-GA, B001328, voted Yea) has no roster row, so his vote is kept with politicianId null."
+ },
+ "claims": [],
+ "scorekeepers": [],
+ "secondarySources": [],
+ "completeness": {
+  "A_identity": {
+   "mark": "present",
+   "note": "Engrossed and enrolled texts identified; the enrolled text is current. No related bills on record."
+  },
+  "B_status": {
+   "mark": "present",
+   "note": "Official record only; every timeline row is dated. Passed both chambers; not yet presented to the President as of 2026-12-22."
+  },
+  "C_overview": {
+   "mark": "present",
+   "note": "142 words."
+  },
+  "D_provisions": {
+   "mark": "present",
+   "note": "All 7 sections read from the enrolled text, with subsections recorded separately for Sections 2 to 6."
+  },
+  "E_issue_mapping": {
+   "mark": "present",
+   "note": "12 keys mapped in 13 rows, 11 considered and declined. Mapped to every issue the enrolled text touches: china_policy (Secs. 2-6), strong_defense (Secs. 2-5), congress_oversight (notice and reports to Congress in Secs. 2-6), cybersecurity (Sec. 6), immig_fentanyl (Sec. 7), econ_trade (export control rules, U.S. customer supply and the 50 percent China and Macau cap), tech_innovation (new license rules, and the kill-switch bar, competitiveness waiver and faster license decisions, split by direction), privacy_rights (Sec. 4 confidentiality and data privacy safeguards), gov_transparency (public attackers list, public China report and public GAO audit), tough_on_crime (Sec. 5 penalties and 10-year criminal statute of limitations), russia_sanctions (controls reaching Russia as a country of concern) and foreign_balance (Sec. 3 allied alignment)."
+  },
+  "F_positions": {
+   "mark": "partial",
+   "note": "Sponsor and cosponsor statements were not collected in this pass."
+  },
+  "G_votes": {
+   "mark": "present",
+   "note": "1 House roll call (382, passage, 331-0); 431 of 432 House voters linked (B001328 has no roster row). Senate passage was by unanimous consent."
+  },
+  "H_contested_claims": {
+   "mark": "partial",
+   "note": "Contested claims were not researched in this pass; the bill passed both chambers with no recorded opposition."
+  },
+  "I_citations": {
+   "mark": "present",
+   "note": "Every quote and citation is from the official record: GovInfo bill text, Congress.gov BILLSTATUS and the House Clerk roll call."
+  }
+ },
+ "doesNotDo": "No live page, data row, migration or service worker is changed by this file. No vote, position or mapping is written to the database."
+}
