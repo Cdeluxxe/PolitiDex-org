@@ -32,7 +32,7 @@ check("tour completion/skip (finishTourReturn) leaves no handoff bubble behind",
 check("the handoff bubble is never re-shown while a tour is active", /kind === 'handoff' && tourActive/.test(body("setGlimpse")));
 check("handoff still shows its caption (showHandoffCaption unchanged)", /setGlimpse\(HERO_READY_HANDOFF, 'handoff'\);/.test(body("showHandoffCaption")));
 check("CSS guard hides the handoff bubble while the tour is active", /html\[data-pdx-compass-tour="active"\] \.pdx-co-glimpse\[data-kind="handoff"\] \{ display: none !important; \}/.test(css));
-check("pronunciation untouched (poll it E dex speech mapping still present)", /poll it E dex/.test(js));
+check("pronunciation untouched (puh lit ih dex speech mapping still present)", /puh lit ih dex/.test(js));
 
 let chromium = null;
 for (const p of ["playwright-core", "/tmp/pw/node_modules/playwright-core", "playwright"]) {

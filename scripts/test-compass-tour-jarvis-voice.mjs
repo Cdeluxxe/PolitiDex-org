@@ -48,10 +48,10 @@ check("Pause/Resume helpers exist and are exported", /function toggleCompassPaus
   vm.createContext(win);
   vm.runInContext(js, win);
   const f = win.PDXCompassOverlay.formatForSpeech;
-  check("pronunciation: 'Welcome to PolitiDex.' is spoken as 'Welcome to poll it E dex.'", f("Welcome to PolitiDex.") === "Welcome to poll it E dex.", f("Welcome to PolitiDex."));
-  check("pronunciation: handoff line is spoken as poll it E dex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for poll it E dex — now you can unmute your mic anytime to talk with me whenever you're ready.");
-  check("pronunciation: every variant is spoken as Colt's pick 'poll it E dex'", !/Polla tuh|Politi dex|Politidex/.test(f("PolitiDex and Politidex and Politi Dex")) && f("PolitiDex and Politidex and Politi Dex") === "poll it E dex and poll it E dex and poll it E dex", f("PolitiDex and Politidex and Politi Dex"));
-  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on poll it E dex");
+  check("pronunciation: 'Welcome to PolitiDex.' is spoken as 'Welcome to puh lit ih dex.'", f("Welcome to PolitiDex.") === "Welcome to puh lit ih dex.", f("Welcome to PolitiDex."));
+  check("pronunciation: handoff line is spoken as puh lit ih dex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for puh lit ih dex — now you can unmute your mic anytime to talk with me whenever you're ready.");
+  check("pronunciation: every variant is spoken as Colt's pick 'puh lit ih dex'", !/Polla tuh|Politi dex|Politidex/.test(f("PolitiDex and Politidex and Politi Dex")) && f("PolitiDex and Politidex and Politi Dex") === "puh lit ih dex and puh lit ih dex and puh lit ih dex", f("PolitiDex and Politidex and Politi Dex"));
+  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on puh lit ih dex");
   const male = win.PDXCompassOverlay.pickVoice;
   win.speechSynthesis = { getVoices: () => [{ name: "Google UK English Female", lang: "en-GB" }, { name: "Microsoft Andrew Online (Natural) - English (United States)", lang: "en-US" }] };
   check("voice fallback: Andrew (Jarvis-style US male) beats Google UK English Female", /Andrew/.test((male("british_concierge") || {}).name || ""));

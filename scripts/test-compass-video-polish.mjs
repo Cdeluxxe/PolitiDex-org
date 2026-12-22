@@ -86,7 +86,7 @@ check("7: Word vs. Action mini-stats use cmp-data.js score/kept/broken", /functi
   const f = win.PDXCompassOverlay.formatForSpeech;
   check("2: formatForSpeech exported", typeof f === "function");
   if (typeof f === "function") {
-    check("2: PolitiDex is spoken as Colt's pick 'poll it E dex'", f("Welcome to PolitiDex.") === "Welcome to poll it E dex." && f("Politidex tracks votes") === "poll it E dex tracks votes");
+    check("2: PolitiDex is spoken as Colt's pick 'puh lit ih dex'", f("Welcome to PolitiDex.") === "Welcome to puh lit ih dex." && f("Politidex tracks votes") === "puh lit ih dex tracks votes");
     check("2: bare (/p/bmoore) stripped", f("See Blake Moore (/p/bmoore) for details.") === "See Blake Moore for details.", f("See Blake Moore (/p/bmoore) for details."));
     check("2: markdown [Name](/p/slug) → Name", f("Your rep is [John Curtis](/p/curtis).") === "Your rep is John Curtis.", f("Your rep is [John Curtis](/p/curtis)."));
     check("2: (/p/curtis) stripped", !/\/p\//.test(f("Open the record (/p/curtis)")));

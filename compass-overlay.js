@@ -841,7 +841,7 @@
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
     t = t.replace(/\(\s*\/sunlight[A-Za-z0-9_\/.%-]*(?:#[A-Za-z0-9_-]+)?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/sunlight(?:[\/-][A-Za-z0-9_.%-]+)*\/?(?:#[A-Za-z0-9_-]+)?/g, '$1');
-    t = t.replace(/\bpoliti\s*dex\b/gi, 'poll it E dex');
+    t = t.replace(/\bpoliti\s*dex\b/gi, 'puh lit ih dex');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
 
@@ -1023,11 +1023,20 @@
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
+  function cancelActiveTourForQuery() {
+    if (typeof tourActive !== 'undefined' && tourActive) {
+      try { finishTourReturn(); } catch (e) {}
+    }
+    try { clearTourAdvance(); } catch (e) {}
+    try { cancelIntro(true); } catch (e) {}
+    try { stopClip(); } catch (e) {}
+  }
+
   function showChat(opts) {
     if (!ui) return;
     opts = opts || {};
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
-    cancelIntro(true);
+    cancelActiveTourForQuery();
     markWelcomed(true);
     ui.welcome.hidden = true;
     ui.chat.hidden = false;
@@ -1055,18 +1064,27 @@
     if (!ui) return;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
-    stopMic(true);
-    stopVoiceLoop();
-    stopSpeaking();
     clearHighlight();
     ui.welcome.hidden = true;
     ui.chat.hidden = true;
     ui.root.setAttribute('data-mode', 'idle');
     ui.orb.setAttribute('aria-expanded', 'false');
-    setState('idle');
     markWelcomed(true);
+    var keepListening = !micMuted() && !firstIntroLocked && !micButtonLocked();
+    if (keepListening) {
+      inPlaceVoice = true;
+      if (!voiceLoop) startInPlaceListening();
+      else if (state !== 'speaking' && state !== 'thinking') setState('listening');
+    } else {
+      stopMic(true);
+      stopVoiceLoop();
+      stopSpeaking();
+      setState('idle');
+    }
+    try { ensureDockControls(); syncDockControls(); } catch (e) {}
     syncDrawerToViewport();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    try { placeDockControls(); } catch (e) {}
   }
 
   var speakSeq = 0;
@@ -1242,6 +1260,7 @@
   function stopSpeaking() {
     speakSeq++;
     stopAndrew();
+    try { stopClip(); } catch (e) {}
     activeUtterance = null;
     if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
     if (speakResumeTimer) { clearTimeout(speakResumeTimer); speakResumeTimer = null; }
@@ -1977,6 +1996,7 @@
       if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
       return;
     }
+    cancelActiveTourForQuery();
     appendMessage('user', text);
     if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
     rememberGuidedTurn(text, null);
@@ -2180,6 +2200,7 @@
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) return;
+    cancelActiveTourForQuery();
     if (inPlaceVoice && ui && ui.chat.hidden) setGlimpse('You: "' + text + '"', 'thinking');
     appendMessage('user', text);
     rememberGuidedTurn(text, null);
@@ -3512,6 +3533,7 @@
     var out = { kind: kind };
     if (raw.scroll === 'stances' || raw.scroll === 'topic') out.scroll = raw.scroll;
     if (typeof raw.topic === 'string' && /^[a-z0-9_]{1,80}$/.test(raw.topic)) out.topic = raw.topic;
+    if (typeof raw.filter === 'string' && /^(aligns|cuts_against|mixed|pattern|onfile|nofile|all)$/.test(raw.filter)) out.filter = raw.filter;
     if (raw.focus === 'zip') out.focus = 'zip';
     if (raw.collapse) out.collapse = true;
     if (raw.chip && typeof raw.chip === 'object' && typeof raw.chip.route === 'string') {
@@ -3529,8 +3551,14 @@
     var p = pageNavPath(d.path);
     if (/^\/p\/[a-z0-9_]+$/i.test(p)) {
       var tm = /[?&]topic=([a-z0-9_]+)/i.exec(d.query || '');
+      var fm = /[?&]filter=(aligns|cuts_against|mixed|pattern|onfile|nofile|all)\b/i.exec(d.query || '');
+      var flt = fm ? fm[1].toLowerCase() : null;
       if (tm) return { kind: 'person', scroll: 'topic', topic: tm[1].toLowerCase(), collapse: true };
-      if (d.hash === '#stances') return { kind: 'person', scroll: 'stances', collapse: true };
+      if (d.hash === '#stances' || flt) {
+        var res = { kind: 'person', scroll: 'stances', collapse: true };
+        if (flt) res.filter = flt;
+        return res;
+      }
       return { kind: 'person', collapse: true };
     }
     if (p === '/find') return { kind: 'reps', focus: 'zip', collapse: true };
@@ -3650,7 +3678,25 @@
             }
           } else {
             var sec = firstVisibleById(['pdxsec-stancetree', 'pdxsec-stances', 'pdxsec-stated']);
-            if (sec) { pageNavScrollTo(sec); done = true; }
+            if (sec) {
+              if (pn.filter) {
+                var fbtn = doc.querySelector('button[data-pdxtree-filter="' + pn.filter + '"]');
+                if (fbtn) {
+                  if (fbtn.getAttribute('aria-pressed') !== 'true') {
+                    try { fbtn.click(); } catch (e) {}
+                  }
+                  pageNavScrollTo(sec);
+                  highlightPageNavTarget(fbtn);
+                  done = true;
+                } else if (tries >= 20) {
+                  pageNavScrollTo(sec);
+                  done = true;
+                }
+              } else {
+                pageNavScrollTo(sec);
+                done = true;
+              }
+            }
           }
         } else {
           done = true;
@@ -4944,12 +4990,18 @@
     ui.root.addEventListener('click', function (ev) {
       var sgOpen = ev.target.closest && ev.target.closest('[data-co-sunlight="open"]');
       if (sgOpen) {
-        // Sunlight Governance chip: always navigate, even if the default link
-        // activation is swallowed on mobile (tap highlight / collapsed panel).
+        // Sunlight Governance chip: cancel any pending nav/tour, clear open-chat
+        // session state so /sunlight lands cleanly without reopening the old chat,
+        // and navigate directly to /sunlight.
         var sgHref = safeCompassNavHref(sgOpen.getAttribute('href') || '/sunlight') || '/sunlight';
         if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
         ev.preventDefault();
         try { unlockAndrewAudio(); } catch (e) {}
+        cancelPendingPageNavigation();
+        cancelActiveTourForQuery();
+        markChatSessionOpen(false);
+        writeCompassPageNavHandoff({ kind: 'sunlight', collapse: true }, sgHref);
+        collapseCompassPanelForPageNav();
         if (compassNavIsCurrent(sgHref)) return;
         lastSpokenReply = arrivalLineFor(sgHref, 'Sunlight Governance');
         carrySpeechAcrossNavigation(lastSpokenReply);
@@ -5693,7 +5745,7 @@
      four Welcome tiles in turn, narrating with the matching clip and a
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
-  var CLIP_VERSION = '?v=andrew-5'; // cache-bust so phones never replay a stale cached clip (andrew-5: Colt's "poll it E dex" intro + handoff)
+  var CLIP_VERSION = '?v=andrew-6'; // cache-bust so phones never replay a stale cached clip (andrew-6: clean lowercase "puh lit ih dex" intro + handoff)
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
@@ -5703,7 +5755,7 @@
     'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything.",
     'handoff': "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready."
   };
-  var CLIP_SECONDS = { 'intro': 9.7, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
+  var CLIP_SECONDS = { 'intro': 10.1, 'handoff': 6.2, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
   var compassPaused = false;
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;
@@ -6538,7 +6590,7 @@
   }
 
   function tourGo(i) {
-    if (!tourActive) return;
+    if (!tourActive || (ui && ui.chat && !ui.chat.hidden)) return;
     dismissHandoffGlimpse();
     clearTourAdvance();
     tourSeq++;
@@ -6569,6 +6621,7 @@
   }
 
   function tourSpeak(key, seq, stepLabel) {
+    if (!tourActive || (ui && ui.chat && !ui.chat.hidden)) return;
     tourClipKey = key;
     karaokeShow(key, stepLabel || (tourEnding ? 'Tour' : ''));
     var after = tourAfterClip = function () {
@@ -6761,7 +6814,7 @@
   }
 
   function isCompassActiveSurface() {
-    if (heroActive || tourActive || walkthroughActive || introActive || followupEl) return true;
+    if (heroActive || tourActive || walkthroughActive || introActive || followupEl || inPlaceVoice) return true;
     if (welcomeOpen()) return true;
     if (ui && ui.root) {
       if (ui.root.getAttribute('data-docked') === 'true') return true;
