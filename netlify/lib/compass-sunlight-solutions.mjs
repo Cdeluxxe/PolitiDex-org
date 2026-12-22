@@ -192,10 +192,12 @@ export function isSetStancesHowTo(text) {
   return SET_STANCES_HOWTO.test(t);
 }
 
+// Compass fix #6: plain text (no raw [label](/path) markdown) and a real
+// navigation to Your Stances (/my-stances).
 export const SET_STANCES_HOWTO_REPLY =
-  "To set your stances, open [Join the People](/me), your PersonalDex profile, and pick where you stand on the issues you care about. " +
-  "You can also manage them on [Your Stances](/my-stances). Once your stances are saved, PolitiDex can compare them with your reps' records, " +
-  "and [Alignment](/align) shows who lines up with you. Nothing is saved until you tap Confirm & Save yourself.";
+  "Taking you to Your Stances, where you can add and pick where you stand on the issues you care about in your PersonalDex profile. " +
+  "Once your stances are saved, PolitiDex can compare them with your reps' records, " +
+  "and Alignment shows who lines up with you. Nothing is saved until you tap Confirm & Save yourself.";
 
 export function buildSetStancesHowToTurn(text, transcript = null, budget = null) {
   if (!isSetStancesHowTo(text)) return null;
@@ -208,7 +210,10 @@ export function buildSetStancesHowToTurn(text, transcript = null, budget = null)
     proposed_stance: null,
     suggested_topics: [],
     actions: [],
-    stage_directions: null,
+    stage_directions: {
+      navigate: { route: "/my-stances", label: "Your Stances" },
+      page_nav: { kind: "stances", collapse: true },
+    },
     saved: false,
     site_howto: "set_stances",
     transcript,

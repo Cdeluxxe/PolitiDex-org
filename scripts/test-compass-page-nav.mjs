@@ -69,6 +69,25 @@ for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
 }
 check("Direct full name 'What are Russell Best\'s stances?' still resolves to Russell Best", /^\/p\/.*best/i.test(nav(pn.resolveCompassPoliticianIssueNavigation("What are Russell Best's stances?"))), J(pn.resolveCompassPoliticianIssueNavigation("What are Russell Best's stances?")?.stage_directions));
 
+// ── Compass fix #6: specific topic → /i/<key>, honest "opened" claims, stances how-to ──
+console.log("Server: Compass fix #6");
+let t6;
+for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
+  for (const q of ["What bills touch the topic of ban stock trading", "band stock trading"]) {
+    t6 = await run(q);
+    check("fix6 " + label + ": " + JSON.stringify(q) + " → /i/stock_trading_ban", nav(t6) === "/i/stock_trading_ban" && pnav(t6)?.kind === "issue", J(t6.stage_directions));
+  }
+  t6 = await run("How do I add different stances to my profile");
+  check("fix6 " + label + ": stances how-to → /my-stances with no raw [label](/path) markdown",
+    nav(t6) === "/my-stances" && !/\[[^\]\n]*\]\([^)]*\)/.test(String(t6.reply)), J({ nav: nav(t6), reply: t6.reply }));
+}
+{
+  const falseClaim = pn.stripFalseCompassOpenedClaim({ reply: "I've opened the topic for you.", stage_directions: null });
+  check("fix6: stripFalseCompassOpenedClaim rewrites false 'I've opened the topic' when nothing navigates", !/opened/i.test(falseClaim.reply) && /topic/.test(falseClaim.reply), J(falseClaim));
+  const realNav = pn.stripFalseCompassOpenedClaim({ reply: "I've opened the topic for you.", stage_directions: { navigate: { route: "/i/stock_trading_ban" } } });
+  check("fix6: stripFalseCompassOpenedClaim keeps 'I've opened' when a real navigation is present", realNav.reply === "I've opened the topic for you.", J(realNav));
+}
+
 console.log("Client: static wiring");
 const js = read("compass-overlay.js");
 const body = (name) => (js.match(new RegExp("function " + name + "\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}\\n")) || [""])[0];
@@ -84,6 +103,13 @@ check("Sunlight chip rendered under the reply", /finishCompassPageNavTurn\(res\)
 check("typed + spoken client fallback for my reps / Sunlight", (js.match(/detectClientPageNavFallback\(text\)/g) || []).length >= 2);
 check("find.html loads compass-overlay.js", /<script defer src="\/compass-overlay\.js"><\/script>/.test(read("find.html")));
 check("pronunciation untouched (Po-lit-e-Dex mapping still present)", /Po-lit-e-Dex/.test(js));
+// Compass fix #6: 2.0s silence debounce, live Andrew karaoke in the top strip, markdown-free captions.
+check("fix6: VOICE_SILENCE_DEBOUNCE_MS === 2000", /var VOICE_SILENCE_DEBOUNCE_MS = 2000;/.test(js) && !/VOICE_SILENCE_DEBOUNCE_MS = 1300/.test(js));
+check("fix6: playAndrew drives top-strip karaoke highlight", /andrewKaraokeStart\(seq, spokenText\)/.test(body("playAndrew")) && /a\.ontimeupdate = function \(\) \{ if \(seq === andrewSeq\) andrewKaraokeFromAudio\(\)/.test(body("playAndrew"))
+  && /pdx-compass-topstrip-text/.test(body("karaokeShowText")) && /setAttribute\('data-karaoke', 'live'\)/.test(body("karaokeShowText"))
+  && /data-karaoke'\) === 'live'/.test(body("karaokePaint")) && /andrewKaraokeStop\(\)/.test(body("stopAndrew")));
+check("fix6: top caption strip strips raw [label](/path) markdown", /stripCompassMarkdownLinks\(text\)/.test(body("setTopStripLine")));
+check("fix6: offline client fallback routes stances how-to → /my-stances and band stock trading → /i/stock_trading_ban", /detectClientStancesHowToNav/.test(js) && /detectClientIssueFileNav/.test(js));
 
 // Sandbox: client fallback detection.
 {

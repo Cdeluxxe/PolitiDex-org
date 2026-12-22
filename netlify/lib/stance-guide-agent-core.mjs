@@ -32,7 +32,7 @@ import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
-import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, annotateCompassPageNav } from "./compass-page-nav.mjs";
+import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, annotateCompassPageNav, resolveCompassIssueFileNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
 
@@ -795,6 +795,19 @@ function pageNavTurn(text, transcript, budgetEval, deps) {
 // Politician + issue questions ("What issue does Trump most align with?") run
 // AFTER the existing entity routers, so voting-record / tab / topic jumps keep
 // their own routes, and only when those routers left the question unanswered.
+// Compass fix #6: a specific topic ask ("ban stock trading", "what bills touch
+// the topic of band stock trading") opens that topic's Issue File (/i/<key>).
+function issueFileNavTurn(text, transcript, budgetEval) {
+  if (typeof text !== "string" || !text.trim()) return null;
+  try {
+    const turn = resolveCompassIssueFileNavigation(text);
+    if (!turn) return null;
+    return { ...turn, transcript, budget: budgetEval };
+  } catch {
+    return null;
+  }
+}
+
 function politicianIssueNavTurn(text, transcript, budgetEval) {
   if (typeof text !== "string" || !text.trim()) return null;
   try {
@@ -869,6 +882,8 @@ export async function handleAgentRequest(body, deps) {
     if (entityTurn) return entityTurn;
     const piTurn = politicianIssueNavTurn(body.message, null, budgetEval);
     if (piTurn) return piTurn;
+    const ifTurn = issueFileNavTurn(body.message, null, budgetEval);
+    if (ifTurn) return ifTurn;
   }
 
 
@@ -947,6 +962,8 @@ export async function handleAgentRequest(body, deps) {
   if (mode === "voice") {
     const piTurn = politicianIssueNavTurn(userText, transcript, budgetEval);
     if (piTurn) return piTurn;
+    const ifTurn = issueFileNavTurn(userText, transcript, budgetEval);
+    if (ifTurn) return ifTurn;
   }
 
   if (typeof callThinkingModel !== "function") {
@@ -1033,12 +1050,12 @@ export async function handleAgentRequest(body, deps) {
             disclosure: siteKnowledge.disclosure || null,
           }
         : null;
-    return {
+    return stripFalseCompassOpenedClaim({
       ...validated,
       ...(knowledgeMeta ? { site_knowledge: knowledgeMeta } : {}),
       transcript,
       budget: updatedBudget,
-    };
+    });
   } catch (err) {
     return buildManualFallback(`thinking_error:${err?.message || "failed"}`, transcript, budgetEval);
   }

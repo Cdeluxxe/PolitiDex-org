@@ -1149,6 +1149,7 @@
     return !!(andrewActive && andrewEl && !andrewEl.paused && !andrewEl.ended);
   }
   function stopAndrew() {
+    try { if (typeof andrewKaraokeStop === 'function') andrewKaraokeStop(); } catch (e) {}
     andrewSeq++;
     andrewActive = false;
     if (andrewEl) {
@@ -1185,6 +1186,7 @@
         if (seq !== andrewSeq || ended) return;
         ended = true;
         andrewActive = false;
+        andrewKaraokeStop();
         if (state === 'speaking') setState('idle');
         if (cb.onEnd) cb.onEnd();
       };
@@ -1192,6 +1194,7 @@
         if (seq !== andrewSeq || ended) return;
         ended = true;
         andrewActive = false;
+        andrewKaraokeStop();
         if (cb.onFail) cb.onFail('error');
       };
       var tryPlay = function () {
@@ -1202,6 +1205,7 @@
             if (seq !== andrewSeq) return;
             andrewUnlocked = true;
             setState('speaking');
+            andrewKaraokeStart(seq, spokenText);
             if (cb.onStart) cb.onStart();
           }).catch(function () {
             if (seq !== andrewSeq || ended) return;
@@ -1212,8 +1216,10 @@
           });
         } else {
           setState('speaking');
+          andrewKaraokeStart(seq, spokenText);
         }
       };
+      a.ontimeupdate = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
       tryPlay();
     }).catch(function (e) {
       if (seq !== andrewSeq) return;
@@ -1615,7 +1621,10 @@
       appendMessage('compass', "I can't reach my AI side right now, but the full Compass page has every topic ready to browse.");
       renderBudget({ mode: 'manual' });
       setState('idle');
-      if (voiceLoop) stopVoiceLoop('Compass AI is resting — voice conversation paused.');
+      // Compass fix #6: an error / resting reply never mutes a mic the visitor
+      // left on; keep the voice conversation listening until they tap mute.
+      if (voiceLoop && micMuted()) stopVoiceLoop('Compass AI is resting — voice conversation paused.');
+      else if (voiceLoop) { try { syncDockControls(); } catch (e) {} afterSpokenReply(); }
       return;
     }
     if (res.visitor_location && res.visitor_location.zip) {
@@ -1631,6 +1640,8 @@
     } else {
       setState('idle');
     }
+    if (res.client_stage && res.stage_directions) { try { executeStageDirections(res.stage_directions); } catch (e) {} }
+    stripFalseOpenedClaimInLog(res);
     renderParked(res.suggested_topics);
     if (keepCompact && ui && ui.chat.hidden === false) {
       // A spoken reply while docked / minimized never reopens the full chat.
@@ -1719,9 +1730,9 @@
 
   var SET_STANCES_HOWTO = /\bhow (do|can|could|should|would) (i|we|you)\b[^.?!]*\b(set|add|pick|choose|record|save|enter|lock in|create)\b[^.?!]*\bstances?\b|\bwhere (do|can) i (set|add|pick|choose|save|record)\b[^.?!]*\bstances?\b/;
   var SET_STANCES_HOWTO_REPLY =
-    'To set your stances, open [Join the People](/me), your PersonalDex profile, and pick where you stand on the issues you care about. ' +
-    'You can also manage them on [Your Stances](/my-stances). Once your stances are saved, PolitiDex can compare them with your reps\' records, ' +
-    'and [Alignment](/align) shows who lines up with you. Nothing is saved until you tap Confirm & Save yourself.';
+    'Taking you to Your Stances, where you can add and pick where you stand on the issues you care about in your PersonalDex profile. ' +
+    'Once your stances are saved, PolitiDex can compare them with your reps\' records, ' +
+    'and Alignment shows who lines up with you. Nothing is saved until you tap Confirm & Save yourself.';
   function buildSetStancesHowToReply(text) {
     var t = String(text || '').toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
     if (!t || /\bsunlight\b/.test(t)) return null;
@@ -2179,7 +2190,13 @@
   }
 
   function sunlightLocalResult(reply) {
-    return { mode: 'frontier', fallback_to_manual: false, reply: reply, suggested_topics: [], actions: [], sunlight_solution: true };
+    var out = { mode: 'frontier', fallback_to_manual: false, reply: reply, suggested_topics: [], actions: [], sunlight_solution: true };
+    if (reply && reply === SET_STANCES_HOWTO_REPLY) {
+      out.stage_directions = { navigate: { route: '/my-stances', label: 'Your Stances' }, page_nav: { kind: 'stances', collapse: true } };
+      out.site_howto = 'set_stances';
+      out.client_stage = true;
+    }
+    return out;
   }
 
   function blobToBase64(blob) {
@@ -2210,7 +2227,7 @@
      Tap Talk → Compass listens (browser SpeechRecognition when available, so the
      words go to the AI as text — the same reliable path as typing). After the
      reply is spoken, listening restarts automatically until Stop / close / typing. */
-  var VOICE_SILENCE_DEBOUNCE_MS = 1300;
+  var VOICE_SILENCE_DEBOUNCE_MS = 2000;
   var voiceLoop = false;
   var inPlaceVoice = false; // conversation running while the chat drawer stays closed
   var firstIntroLocked = false; // Fix 7: true while the first welcome intro + handoff plays
@@ -3711,7 +3728,7 @@
   function sanitizeCompassPageNav(raw) {
     if (!raw || typeof raw !== 'object') return null;
     var kind = String(raw.kind || '');
-    if (['person', 'reps', 'sunlight'].indexOf(kind) === -1) return null;
+    if (['person', 'reps', 'sunlight', 'issue', 'stances'].indexOf(kind) === -1) return null;
     var out = { kind: kind };
     if (raw.scroll === 'stances' || raw.scroll === 'topic') out.scroll = raw.scroll;
     if (typeof raw.topic === 'string' && /^[a-z0-9_]{1,80}$/.test(raw.topic)) out.topic = raw.topic;
@@ -4006,6 +4023,62 @@
     }
     return null;
   }
+  // Compass fix #6: offline / resting AI fallbacks.
+  var CLIENT_ISSUE_ALIASES = [
+    [/\b(ban|band|banned|banning|bands)\s+(congressional\s+|congress\s+|member\s+)?stock\s+trad(ing|e)\b|\bstock\s+trad(ing|e)\s+ban\b|\bcongressional\s+stock\s+trad(ing|e)\b|\binsider\s+trad(ing|e)\b|\bstock\s+trading\b/, 'stock_trading_ban']
+  ];
+  function detectClientIssueFileNav(text) {
+    var t = pageNavNorm(text);
+    if (!t || t.length > 240) return null;
+    if (/\b(compare|versus|vs|side by side|sunlight)\b/.test(t)) return null;
+    if (/\bhow (do|can|could|should|would) (i|we|you)\b/.test(t)) return null;
+    if (/\b(where|what) (does|do|did)\b.*\b(stand|think|believe)\b/.test(t)) return null;
+    if (/\b(trump|biden|sanders|lee|curtis|cruz|paul|newsom|desantis|schumer|thune|jeffries)\b/.test(t)) return null;
+    for (var i = 0; i < CLIENT_ISSUE_ALIASES.length; i++) {
+      if (CLIENT_ISSUE_ALIASES[i][0].test(t)) {
+        var key = CLIENT_ISSUE_ALIASES[i][1];
+        return { reply: 'Opening the Ban Congressional Stock Trading issue page, where you can see the bills and votes on this topic.',
+          stage_directions: { navigate: { route: '/i/' + key, label: 'Ban Congressional Stock Trading · Issue File' }, page_nav: { kind: 'issue', topic: key, collapse: true } } };
+      }
+    }
+    return null;
+  }
+  function detectClientStancesHowToNav(text) {
+    var reply = buildSetStancesHowToReply(text);
+    if (!reply) return null;
+    return { reply: reply, stage_directions: { navigate: { route: '/my-stances', label: 'Your Stances' }, page_nav: { kind: 'stances', collapse: true } } };
+  }
+  var detectClientPageNavFallbackBase = detectClientPageNavFallback;
+  detectClientPageNavFallback = function (text) {
+    return detectClientPageNavFallbackBase(text) || detectClientStancesHowToNav(text) || detectClientIssueFileNav(text);
+  };
+
+  function resultHasNavigation(res) {
+    var sd = res && res.stage_directions;
+    if (!sd || typeof sd !== 'object') return false;
+    return !!(sd.navigate || sd.open_tab || (sd.page_nav && sd.page_nav.chip));
+  }
+  function stripFalseOpenedClaimInLog(res) {
+    try {
+      if (!res || typeof res.reply !== 'string' || resultHasNavigation(res)) return;
+      if (!/\b(opened|opening)\b/i.test(res.reply) || !/\b(topic|issue|page)\b/i.test(res.reply)) return;
+      if (!/\b(i(?:'ve| have)?(?: just)? opened|i(?:'m| am) opening|opening)\b/i.test(res.reply)) return;
+      var fixed = res.reply
+        .replace(/\bI've opened\b/gi, 'Here is')
+        .replace(/\bI have opened\b/gi, 'Here is')
+        .replace(/\bI opened\b/gi, 'Here is')
+        .replace(/\bI'm opening\b/gi, 'Here is')
+        .replace(/\bI am opening\b/gi, 'Here is')
+        .replace(/\bOpening\b/g, 'Here is')
+        .replace(/\bopening\b/g, 'here is');
+      if (fixed === res.reply || !ui || !ui.log) return;
+      var msgs = ui.log.querySelectorAll('.pdx-co-msg-compass');
+      var last = msgs[msgs.length - 1];
+      if (last && last.textContent === res.reply) { last.textContent = ''; appendLinkedText(last, fixed); }
+      if (getTopStripLine() === res.reply || stripCompassMarkdownLinks(res.reply).replace(/\s+/g, ' ').trim().indexOf(getTopStripLine().slice(0, 40)) === 0) setTopStripLine(fixed);
+    } catch (e) {}
+  }
+
   function runClientPageNavFallback(fb, spoken) {
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
     appendMessage('compass', fb.reply);
@@ -5451,7 +5524,7 @@
     { key: 'taxes', re: /\b(tax|taxes|tax cuts?|irs)\b/i },
     { key: 'housing', re: /\b(housing|rent|mortgage|home prices?|affordable housing)\b/i },
     { key: 'term_limits', re: /\b(term limits?)\b/i },
-    { key: 'congressional_stock_trading', re: /\b(stock trading|insider trading|congress.*stocks?)\b/i },
+    { key: 'stock_trading_ban', re: /\b(stock trading|insider trading|congress.*stocks?)\b/i },
     { key: 'campaign_finance', re: /\b(campaign finance|lobbying|dark money|pac|super pac|citizens united)\b/i },
     { key: 'social_security', re: /\b(social security|medicare|retirement)\b/i },
     { key: 'foreign_policy', re: /\b(foreign policy|ukraine|israel|gaza|nato|china|taiwan|iran|war)\b/i },
@@ -6176,6 +6249,10 @@
   function karaokePaint(idx) {
     if (!karaokeEl) return;
     var spans = karaokeEl.querySelectorAll('.pdx-co-kw');
+    var topEl = doc.getElementById('pdx-compass-topstrip-text');
+    if (topEl && topEl.getAttribute('data-karaoke') === 'live') {
+      spans = Array.prototype.slice.call(spans).concat(Array.prototype.slice.call(topEl.querySelectorAll('.pdx-co-kw')));
+    }
     for (var i = 0; i < spans.length; i++) {
       spans[i].classList.toggle('is-said', i < idx);
       spans[i].classList.toggle('is-now', i === idx);
@@ -6194,6 +6271,70 @@
     }
     karaokePaint(frac >= 1 ? karaokeWords.length : idx);
   }
+  // Compass fix #6: live Andrew replies (/api/compass-tts) get the same
+  // word-by-word karaoke highlight, shown in the top caption strip.
+  var andrewKaraoke = null;
+  var andrewKaraokeRaf = 0;
+  function karaokeShowText(text) {
+    var el = ensureKaraoke();
+    var clean = stripCompassMarkdownLinks(formatForSpeech(text)).replace(/\s+/g, ' ').trim();
+    karaokeWords = clean.split(/\s+/).filter(Boolean);
+    var html = '<span class="pdx-co-karaoke-words">' + karaokeWords.map(function (w, i) {
+      return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+    }).join(' ') + '</span>';
+    el.innerHTML = html;
+    // The top strip is the caption for live replies; without it, use the bubble.
+    el.hidden = !!doc.getElementById('pdx-compass-topstrip-text');
+    if (!el.hidden) placeKaraoke();
+    el.setAttribute('data-clip', 'andrew-live');
+    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    if (txtEl && karaokeWords.length) {
+      txtEl.innerHTML = karaokeWords.map(function (w, i) {
+        return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+      }).join(' ');
+      txtEl.setAttribute('data-karaoke', 'live');
+    } else if (clean) {
+      setTopStripLine(clean);
+    }
+    karaokePaint(-1);
+  }
+  function andrewKaraokeStop() {
+    if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} andrewKaraokeRaf = 0; }
+    if (!andrewKaraoke) return;
+    andrewKaraoke = null;
+    karaokeProgress(1);
+    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    if (txtEl && txtEl.getAttribute('data-karaoke') === 'live') {
+      txtEl.removeAttribute('data-karaoke');
+      var plain = karaokeWords.join(' ');
+      if (plain.length > 220) plain = plain.slice(0, 217).trimEnd() + '\u2026';
+      txtEl.textContent = plain;
+    }
+    if (karaokeEl && karaokeEl.getAttribute('data-clip') === 'andrew-live') karaokeEl.hidden = true;
+  }
+  function andrewKaraokeFromAudio() {
+    if (!andrewKaraoke || !andrewEl) return;
+    var d = andrewEl.duration;
+    if (!d || !isFinite(d)) d = Math.max(2, karaokeWords.length * 0.36);
+    karaokeProgress(andrewEl.currentTime / d);
+  }
+  function andrewKaraokeTick() {
+    if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} }
+    var step = function () {
+      if (!andrewKaraoke) { andrewKaraokeRaf = 0; return; }
+      andrewKaraokeFromAudio();
+      andrewKaraokeRaf = requestAnimationFrame(step);
+    };
+    andrewKaraokeRaf = requestAnimationFrame(step);
+  }
+  function andrewKaraokeStart(seq, text) {
+    if (seq !== andrewSeq || tourActive) return;
+    try { stopClip(); } catch (e) {}
+    andrewKaraoke = { seq: seq };
+    karaokeShowText(text);
+    andrewKaraokeTick();
+  }
+
   function karaokeFromAudio(entry) {
     if (!clipEl || !entry || clipActive !== entry) return;
     var d = clipEl.duration;
@@ -7223,8 +7364,16 @@
     }
   }
 
+  // Compass fix #6: raw Markdown links ([Your Stances](/my-stances)) never show
+  // in the top caption bar or the karaoke captions.
+  function stripCompassMarkdownLinks(text) {
+    return String(text == null ? '' : text)
+      .replace(/!?\[([^\]\n]*)\]\(\s*[^)\s]*\s*\)/g, '$1')
+      .replace(/\*\*([^*\n]+)\*\*/g, '$1');
+  }
+
   function setTopStripLine(text) {
-    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    var clean = stripCompassMarkdownLinks(text).replace(/\s+/g, ' ').trim();
     if (!clean) return;
     if (clean.length > 220) clean = clean.slice(0, 217).trimEnd() + '…';
     lastTopStripLine = clean;

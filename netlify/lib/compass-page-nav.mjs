@@ -24,6 +24,8 @@ import {
   resolveCompassTopic,
   normalizeEntityText,
 } from "./compass-entity-resolver.mjs";
+import ISSUE_KEYS_FIX6 from "../../db/issue-keys.json" with { type: "json" };
+import SHARE_INDEX_FIX6 from "../../db/share-index.json" with { type: "json" };
 
 export const COMPASS_PAGE_NAV_FIND = "/find";
 export const COMPASS_PAGE_NAV_SUNLIGHT = "/sunlight";
@@ -322,4 +324,137 @@ export function annotateCompassPageNav(turn) {
 // Single entry: returns a deterministic "show, don't tell" turn or null.
 export function resolveCompassPageNavTurn(text, index = defaultCompassEntityIndex()) {
   return buildCompassMyRepsTurn(text) || buildCompassSunlightPageTurn(text) || resolveCompassPoliticianIssueNavigation(text, index);
+}
+
+// ── Compass fix #6: specific topic → that topic's Issue File (/i/<key>) ─────
+// Colt's Dec 21 test: "ban stock trading" should open the specific issue page
+// (/i/stock_trading_ban), not the all-topics list, and Compass must never say it
+// "opened the topic" unless a real navigation is returned.
+
+const ISSUE_FILE_KEYS = new Set((ISSUE_KEYS_FIX6.keys || []).filter((k) => /^[a-z0-9_]{1,80}$/.test(k)));
+
+// Spoken / ASR variants → canonical Issue File key.
+const ISSUE_FILE_ALIASES = [
+  [/\b(ban|band|banned|banning|bands)\s+(congressional\s+|congress\s+|member\s+)?stock\s+trad(ing|e)\b|\bstock\s+trad(ing|e)\s+ban\b|\bcongressional\s+stock\s+trad(ing|e)\b|\binsider\s+trad(ing|e)\b|\bcongress\w*\s+(trading\s+)?stocks?\b|\bstock\s+act\b/, "stock_trading_ban"],
+];
+
+const TOPIC_CUE_RE =
+  /\b(topics?|issues?|bills?|legislation)\b/;
+const TOPIC_LEAD_RE =
+  /^(?:(?:please|hey|ok|okay|compass|so|um|uh)\s+)*(?:(?:can|could|would|will)\s+you\s+)?(?:(?:take|bring|send|get)\s+me\s+(?:to\s+)?|(?:go|jump|head|navigate)\s+to\s+|open(?:\s+up)?\s+|show\s+me\s+|pull\s+up\s+|tell\s+me\s+about\s+|what\s+about\s+|let'?s\s+(?:look\s+at|see)\s+)?(?:the\s+)?/;
+
+function issueFileNorm(text) {
+  return String(text || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[\u2019\u2018\x60]/g, "'")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9'\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function compassIssueFileLabel(key) {
+  const labels = (SHARE_INDEX_FIX6 && SHARE_INDEX_FIX6.issues) || {};
+  const lab = String(labels[key] || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+  return lab || String(key || "").replace(/_/g, " ");
+}
+
+function topicPhraseFromQuery(t) {
+  let m = /\b(?:topics?|issues?)\s+(?:of|about|on|called|for)\s+(?:the\s+)?(.+)$/.exec(t);
+  if (m) return { phrase: m[1], explicit: true };
+  m = /\b(?:bills?|legislation)\s+(?:that\s+)?(?:touch(?:es)?|mention|involve|deal\s+with|relate\s+to|are\s+about|on|about)\s+(?:the\s+)?(.+)$/.exec(t);
+  if (m) return { phrase: m[1].replace(/^(?:topic|issue)\s+(?:of\s+)?/, ""), explicit: true };
+  m = /\b(?:issue|topic)\s+(?:page|file)\s+(?:for|on|about)\s+(?:the\s+)?(.+)$/.exec(t);
+  if (m) return { phrase: m[1], explicit: true };
+  const stripped = t.replace(TOPIC_LEAD_RE, "").replace(/\s+(?:issue|topic)(?:\s+(?:page|file))?$/, "").trim();
+  return { phrase: stripped, explicit: false };
+}
+
+function resolveIssueFileKey(phrase) {
+  const p = issueFileNorm(phrase).replace(/^(?:the|a|an)\s+/, "").trim();
+  if (!p) return null;
+  for (const [re, key] of ISSUE_FILE_ALIASES) if (re.test(p) && ISSUE_FILE_KEYS.has(key)) return key;
+  for (const cand of [p, p.replace(/\bband\b/g, "ban")]) {
+    const r = resolveCompassTopic(cand);
+    if (r && r.status === "one" && ISSUE_FILE_KEYS.has(r.key)) return r.key;
+  }
+  const kws = ISSUE_KEYS_FIX6.keywords || {};
+  let best = null;
+  for (const key of Object.keys(kws)) {
+    if (!ISSUE_FILE_KEYS.has(key)) continue;
+    for (const w of kws[key] || []) {
+      const kw = issueFileNorm(w);
+      if (!kw || kw.split(" ").length < 2) continue;
+      if (new RegExp("\\b" + kw.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&") + "\\b").test(p)) {
+        if (!best || kw.length > best.len) best = { key, len: kw.length };
+      }
+    }
+  }
+  return best ? best.key : null;
+}
+
+export function resolveCompassIssueFileNavigation(text) {
+  const raw = String(text || "").trim();
+  if (!raw || raw.length > 240) return null;
+  const t = issueFileNorm(raw);
+  if (!t) return null;
+  if (/\b(compare|versus|vs|side by side)\b/.test(t)) return null;
+  if (/\b(my|your|our) (stances?|profile|reps?|representatives?|ballot)\b/.test(t)) return null;
+  if (/\bsunlight\b/.test(t)) return null;
+  if (/\bhow (do|can|could|should|would) (i|we|you)\b/.test(t)) return null;
+  if (/\b(h r|s)\s?\d+\b/.test(t)) return null;
+  if (/\b(where|what) (does|do|did)\b.*\b(stand|think|believe)\b/.test(t)) return null;
+  if (/\b(senator|sen|rep|representative|congressman|congresswoman|governor|president)\b/.test(t)) return null;
+  const { phrase, explicit } = topicPhraseFromQuery(t);
+  if (!explicit) {
+    const words = phrase.split(" ").filter(Boolean);
+    if (!TOPIC_CUE_RE.test(t) && words.length > 6) return null;
+    if (/\b(why|when|who|explain)\b/.test(t) && !TOPIC_CUE_RE.test(t)) return null;
+  }
+  const key = resolveIssueFileKey(phrase);
+  if (!key) return null;
+  try {
+    const idx = defaultCompassEntityIndex();
+    const words = t.split(" ");
+    for (let len = 2; len <= 3; len++) {
+      for (let i = 0; i + len <= words.length; i++) {
+        const span = words.slice(i, i + len).join(" ");
+        const pr = resolveCompassPerson(span, idx);
+        if (pr && pr.status === "one" && pr.person) return null;
+      }
+    }
+  } catch {}
+  const route = "/i/" + key;
+  const label = compassIssueFileLabel(key);
+  return {
+    ...baseTurn("Opening the " + label + " issue page, where you can see the bills and votes on this topic.", {
+      navigate: { route, label: label + " · Issue File" },
+      page_nav: { kind: "issue", topic: key, collapse: true },
+    }),
+    active_topic_key: key,
+    entity_jump: { status: "match", kind: "issue_file", topic: key, route },
+    page_nav: { kind: "issue", topic: key },
+  };
+}
+
+// Never claim a topic/page was opened unless the turn really navigates.
+export function stripFalseCompassOpenedClaim(turn) {
+  if (!turn || typeof turn !== "object" || typeof turn.reply !== "string") return turn;
+  const sd = turn.stage_directions;
+  const nav = sd && typeof sd === "object" ? (sd.navigate || sd.open_tab) : null;
+  const chip = sd && sd.page_nav && sd.page_nav.chip;
+  if (nav || chip) return turn;
+  if (!/\b(opened|opening)\b/i.test(turn.reply) || !/\b(topic|issue|page)\b/i.test(turn.reply)) return turn;
+  if (!/\b(i(?:'ve| have)?(?: just)? opened|i(?:'m| am) opening|opening)\b/i.test(turn.reply)) return turn;
+  const reply = turn.reply
+    .replace(/\bI've opened\b/gi, "Here is")
+    .replace(/\bI have opened\b/gi, "Here is")
+    .replace(/\bI opened\b/gi, "Here is")
+    .replace(/\bI'm opening\b/gi, "Here is")
+    .replace(/\bI am opening\b/gi, "Here is")
+    .replace(/\bOpening\b/g, "Here is")
+    .replace(/\bopening\b/g, "here is");
+  return { ...turn, reply };
 }
