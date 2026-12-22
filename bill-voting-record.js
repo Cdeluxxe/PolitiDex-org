@@ -2,7 +2,7 @@
    bill-voting-record.js — "Voting Record" on a /b/ bill page
    ────────────────────────────────────────────────────────────────────────────
    A per-member roll-call breakdown on the bill page (/b/<congress>/<number>),
-   placed right after the History section, plus clickable House / Senate tally
+   placed below the bill's topics and mapped provisions, plus clickable House / Senate tally
    pills in the header card that jump to it.
 
    WHERE THE VOTES COME FROM (nothing is made up):
@@ -307,6 +307,9 @@
     '.pdx-vr-pm{flex:none;font-size:.74rem;color:#9fb4d4;font-weight:700}',
     '.pdx-vr-note{margin:.3rem 0 0;font-size:.78rem;color:#9fb4d4;line-height:1.4}',
     '.pdx-vr-src{margin:.5rem 0 0;font-size:.8rem}.pdx-vr-src a{color:#f5c842}',
+    '.pdx-vr-toggle{display:inline-flex;align-items:center;gap:.3rem;margin:.1rem 0 .6rem;padding:.4rem .85rem;border-radius:999px;border:1px solid rgba(245,200,66,.45);background:rgba(245,200,66,.08);color:#f5c842;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}',
+    '.pdx-vr-toggle[hidden]{display:none}.pdx-vr-toggle:hover,.pdx-vr-toggle:focus-visible{background:rgba(245,200,66,.18)}',
+    '.pdx-vr-names[hidden]{display:none}',
     '#' + ID + '.pdx-vr-flash{box-shadow:0 0 0 3px rgba(245,200,66,.45)}'
   ].join('\n');
 
@@ -319,7 +322,7 @@
   }
 
   // ── state ──
-  var state = { rolls: [], chamber: '', rollKey: '', filter: {}, query: '', recordUrl: '', built: false, pending: null };
+  var state = { rolls: [], chamber: '', rollKey: '', filter: {}, query: '', recordUrl: '', built: false, pending: null, namesOpen: false };
 
   function chambers() {
     var out = [];
@@ -341,6 +344,7 @@
     state.rollKey = rollId(r);
     state.filter[state.rollKey] = defaultFilter(r);
     state.query = '';
+    state.namesOpen = false;
     return true;
   }
   function parseTally(text) {
@@ -393,6 +397,13 @@
     h += '<input type="search" class="pdx-vr-search" data-pdx-vr-search placeholder="Search members by name or state" aria-label="Search members" value="' + esc(state.query) + '">';
     var q = state.query.trim().toLowerCase();
     var shown = 0, unlistedShown = 0;
+    var listed = 0;
+    GROUPS.forEach(function (g) { if (f === 'all' || f === g.v) listed += r.members.filter(function (m) { return m.vote === g.v; }).length; });
+    // The member-name list is collapsed by default; typing a search reveals the matches.
+    var collapsed = !state.namesOpen && !q;
+    h += '<button type="button" class="pdx-vr-toggle" data-pdx-vr-toggle aria-expanded="' + (!collapsed) + '"' + (q ? ' hidden' : '') + '>' +
+      (collapsed ? 'Show all ' + listed + ' name' + (listed === 1 ? '' : 's') + ' ↓' : 'Hide list ↑') + '</button>';
+    h += '<div class="pdx-vr-names" data-pdx-vr-names' + (collapsed ? ' hidden' : '') + '>'
     h += GROUPS.filter(function (g) { return f === 'all' || f === g.v; }).map(function (g) {
       var all = r.members.filter(function (m) { return m.vote === g.v; });
       var ms = all.filter(function (m) { return matches(m, q); }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
@@ -406,6 +417,7 @@
         '</div>';
     }).join('');
     if (q && !shown) h += '<p class="pdx-vr-note">No member matches “' + esc(state.query.trim()) + '”.</p>';
+    h += '</div>';
     var src = r.sourceUrl;
     h += '<p class="pdx-vr-src">' + (src ? '<a href="' + esc(src) + '" target="_blank" rel="noopener">Official ' + esc(chamberName(r.chamber)) + ' roll call</a>' : '') +
       (src && state.recordUrl ? ' · ' : '') + (state.recordUrl ? '<a href="' + esc(state.recordUrl) + '" target="_blank" rel="noopener">Congress.gov</a>' : '') + '</p>';
@@ -427,6 +439,22 @@
     }
   }
 
+  // The Voting Record goes BELOW the substance of the bill: the last of "Every
+  // topic this bill touches", "What this bill does" and "Every mapped provision".
+  // Only a page with none of those falls back to after History, then the header.
+  function substanceEnd(main) {
+    var last = null;
+    ['[data-pdx-bill-issues]', '[data-pdx-bill-provisions]', '[data-pdx-bill-ledger]'].forEach(function (sel) {
+      var els = main.querySelectorAll(sel);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.parentNode !== main) continue;
+        if (!last || (last.compareDocumentPosition(el) & 4)) last = el;
+      }
+    });
+    return last || main.querySelector('[data-pdx-bill-history]') || main.querySelector('[data-pdx-bill-head]');
+  }
+
   function place(doc) {
     var main = doc.getElementById('pdx-bill-doc');
     if (!main) return null;
@@ -438,8 +466,7 @@
       sec.setAttribute('data-pdx-bill-voting-record', '');
       sec.setAttribute('aria-label', 'Voting Record');
     }
-    var hist = main.querySelector('[data-pdx-bill-history]');
-    var anchor = hist || main.querySelector('[data-pdx-bill-head]');
+    var anchor = substanceEnd(main);
     if (anchor && anchor.parentNode) {
       if (anchor.nextSibling !== sec) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
     } else if (sec.parentNode !== main) main.appendChild(sec);
@@ -487,9 +514,17 @@
   function onClick(e) {
     var b = e.target && e.target.closest ? e.target.closest('#' + ID + ' button') : null;
     if (!b) return;
+    if (b.hasAttribute('data-pdx-vr-toggle')) {
+      state.namesOpen = !state.namesOpen;
+      render(document);
+      var tb = document.querySelector('#' + ID + ' [data-pdx-vr-toggle]');
+      if (tb) { try { tb.focus({ preventScroll: true }); } catch (e) {} }
+      return;
+    }
     if (b.hasAttribute('data-pdx-vr-chamber')) { selectChamber(b.getAttribute('data-pdx-vr-chamber')); render(document); return; }
     if (b.hasAttribute('data-pdx-vr-roll')) {
       state.rollKey = b.getAttribute('data-pdx-vr-roll');
+      state.namesOpen = false;
       var r = currentRoll();
       if (r && !state.filter[state.rollKey]) state.filter[state.rollKey] = defaultFilter(r);
       state.query = '';
@@ -504,6 +539,7 @@
   function onInput(e) {
     if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-pdx-vr-rollpick')) {
       state.rollKey = e.target.value;
+      state.namesOpen = false;
       var rp = currentRoll();
       if (rp && !state.filter[state.rollKey]) state.filter[state.rollKey] = defaultFilter(rp);
       state.query = '';
@@ -570,8 +606,7 @@
             var m = doc.getElementById('pdx-bill-doc');
             if (!m) return;
             var sec = doc.getElementById(ID);
-            var hist = m.querySelector('[data-pdx-bill-history]');
-            var anchor = hist || m.querySelector('[data-pdx-bill-head]');
+            var anchor = substanceEnd(m);
             if (!sec || (anchor && anchor.nextSibling !== sec)) { place(doc); if (!sec || !sec.firstChild) render(doc); }
             wirePills(doc);
           }).observe(doc.body, { childList: true, subtree: true });
