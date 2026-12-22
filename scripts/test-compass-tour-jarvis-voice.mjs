@@ -255,8 +255,9 @@ async function browserChecks() {
       await new Promise((r) => setTimeout(r, 150));
       window.__recogs.length = 0;
       window.__rapidFailMode = true;
-      if (api.micMuted()) api.toggleMicMuted();
-      // Start voice loop in expanded chat
+      // Fix #5/#6 single-tap flow: one mic tap unmutes AND starts listening.
+      // (The old setup unmuted first and then tapped again, which now stops it.)
+      if (!api.micMuted() && api.voiceLoopActive()) api.toggleMicMuted();
       document.querySelector('[data-co="mic"]')?.click();
     });
     await p2.waitForTimeout(3800);
@@ -279,7 +280,7 @@ async function browserChecks() {
       const r = window.__recogs[window.__recogs.length - 1];
       r.emitFinal("Take me to where I can set my stances");
     });
-    await p2.waitForTimeout(2100);
+    await p2.waitForTimeout(3400);
     const b5 = await p2.evaluate(() => ({
       navigated: window.__navigated.slice(),
       logText: document.querySelector(".pdx-co-log")?.textContent || ""
