@@ -173,6 +173,29 @@ for (const p of ["lee", "khanna"]) {
   ok((src.match(/statedOnly \+ ' untested/g) || []).length === 4, "Math line, aria-label and WORD tile all say untested");
 }
 
+
+console.log("\n── 5 · PR #1932 follow-ups: ACTION total, collapsible callout, All Actions headline");
+{
+  const src = R("compact-wva-v3.js");
+  const css = R("wva-lens.css");
+  // 1. Blue ACTION tile shows the total (tested + action only), mirroring the WORD tile.
+  ok(src.includes("var actionTotal = tested + voteOnly;"), "ACTION tile total = tested + action only");
+  ok((src.match(/'<span class="big">' \+ actionTotal \+ '<\/span>'/g) || []).length === 2, "exec and legislative ACTION tiles show the total as the big number");
+  ok(src.includes("'<span class=\"sm\">Executive<br>Actions</span>'") && src.includes("'<span class=\"sm\">Voting<br>Record</span>'"), "ACTION tiles keep Executive Actions / Voting Record under the total");
+  ok((src.match(/voteOnly \+ ' without stance/g) || []).length >= 2, "ACTION tile sub-label reads N without stance");
+  ok(!/voteOnly \+ ' (action|vote) only<\/span>/.test(src), "ACTION tile no longer reads N action only / N vote only");
+  // 2. Multi-Topic / Omnibus callout collapses to one toggle line by default.
+  ok(/var omnibusCalloutOpen = false;/.test(src), "callout is collapsed by default (module-level state)");
+  ok(src.includes('data-pdxv3-omnibus-toggle="1"') && src.includes("aria-expanded="), "callout header is a toggle button with aria-expanded");
+  ok(src.includes("'<div class=\"pdxv3-oc-body\" hidden>'"), "callout body is hidden while collapsed");
+  ok(/omnibusCalloutOpen = !omnibusCalloutOpen;/.test(src), "tapping the callout toggles it and re-renders the header");
+  ok(/\.pdxv3-oc-body\[hidden\] \{ display: none; \}/.test(css), "CSS hides the collapsed callout body");
+  // 3. Headline score per lens comes from the lens snapshot, not the stale guide tile.
+  const hf = src.slice(src.indexOf("function headerFigure"), src.indexOf("function verdictTone"));
+  ok(!/pdx-onpage-v/.test(hf), "headerFigure no longer reads the guide tile for the All lens");
+  ok(/BF\.lensScores\(pid\)/.test(hf) && /ls && ls\[key\]/.test(hf), "headerFigure reads PDXBranchFair.lensScores(pid)[lens] for every lens");
+}
+
 console.log("");
 if (failures.length) { console.error("✗ exec action wording: " + failures.length + " failure(s), " + pass + " passed"); process.exit(1); }
 console.log("✓ exec action wording: " + pass + " assertions passed");

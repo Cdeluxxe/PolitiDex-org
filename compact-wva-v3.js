@@ -120,6 +120,7 @@
     '</div>';
   }
   var lensExplainOpen = false;
+  var omnibusCalloutOpen = false;
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
@@ -202,17 +203,21 @@
 
   function headerFigure(pid, lens) {
     var out = { pct: null, word: '' };
-    if (!lens || lens === 'all') {
-      var stage = document.querySelector('.pdx-gm-stage[data-pdx-guide="pdxsec-wordaction"] .pdx-onpage-v') ||
-        document.querySelector('.pdx-gm-stage .pdx-onpage-v');
-      if (stage) {
-        var t = (stage.textContent || '').trim();
-        var m = /(\d{1,3}(?:\.\d+)?)%/.exec(t);
-        if (m) out.pct = parseFloat(m[1]);
-        var parts = t.split('·');
-        if (parts.length > 1) out.word = parts.slice(1).join('·').trim();
+    var key = lens || 'all';
+    // Every lens (All Actions / Focused / Multi-Topic) reads its own score from
+    // the same lens snapshot the deck cards use, so switching tabs never leaves
+    // the headline stuck on another lens's score.
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.lensScores === 'function') {
+        var ls = BF.lensScores(pid);
+        var e = ls && ls[key];
+        if (e && typeof e.pct === 'number') {
+          out.pct = e.pct;
+          out.word = e.word || '';
+        }
       }
-    }
+    } catch (e2) {}
     if (out.pct === null) {
       try {
         var WA = window.PDXWordAction;
@@ -420,14 +425,22 @@
       }
       billsHtml = '<div class="pdxv3-drop-bills" data-pdxv3-drop-bills="1">' + chips + '</div>';
     }
-    return '<div class="pdxv3-omnibus-callout" data-pdxv3-omnibus-callout="1" role="note">' +
-      '<div class="pdxv3-oc-h">' + (ex ? 'Multi-Topic Action Callout' : 'Omnibus Packaging Callout') + '</div>' +
+    var nItems = (drop && drop.bills && drop.bills.length) ? drop.bills.length : 0;
+    var ocTitle = (ex ? 'Multi-Topic Action Callout' : 'Omnibus Packaging Callout');
+    var ocCount = nItems ? (' · ' + nItems + (ex ? (nItems === 1 ? ' action' : ' actions') : (nItems === 1 ? ' bill' : ' bills'))) : '';
+    var ocOpen = !!omnibusCalloutOpen;
+    return '<div class="pdxv3-omnibus-callout' + (ocOpen ? ' is-open' : ' is-collapsed') + '" data-pdxv3-omnibus-callout="1" role="note">' +
+      '<button type="button" class="pdxv3-oc-h pdxv3-oc-toggle" data-pdxv3-omnibus-toggle="1" aria-expanded="' + (ocOpen ? 'true' : 'false') + '">' +
+        '<span>' + ocTitle + esc(ocCount) + '</span><span class="pdxv3-oc-caret" aria-hidden="true">' + (ocOpen ? '▾' : '▸') + '</span>' +
+      '</button>' +
+      (ocOpen ? '<div class="pdxv3-oc-body">' : '<div class="pdxv3-oc-body" hidden>') +
       (ex
         ? '<p>' + lead + 'Broad executive orders can cover several unrelated issues at once, and multi-topic bills reach a president or governor as one package to sign or veto as a whole. ' +
           'PolitiDex separates Focused 1–2 topic actions from Multi-Topic actions so voters can see each clearly.</p>'
         : '<p>' + lead + 'Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote across competing issues. ' +
           'PolitiDex separates Focused bills from Omnibus packages so voters can see the practice clearly.</p>') +
       billsHtml +
+      '</div>' +
     '</div>';
   }
 
@@ -521,6 +534,7 @@
     if (!tracked) return '';
     var statedOnly = Math.max(0, stated - tested);
     var voteOnly = Math.max(0, tracked - stated);
+    var actionTotal = tested + voteOnly;
     var counts = null;
     try {
       var r = window.PDXWordAction && window.PDXWordAction.read ? window.PDXWordAction.read(pid) : null;
@@ -576,16 +590,18 @@
           '<span class="l">Tested</span>' + chips +
         '</button>' +
         (exH
-        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: executive actions, ' + voteOnly + ' action only — open all actions">' +
+        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' executive actions, ' + voteOnly + ' without stance — open all actions">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Action</span>' +
-          '<span class="big two">Executive<br>Actions</span>' +
-          '<span class="sm">' + voteOnly + ' action only</span>' +
+          '<span class="big">' + actionTotal + '</span>' +
+          '<span class="sm">Executive<br>Actions</span>' +
+          '<span class="sm">' + voteOnly + ' without stance</span>' +
           '<span class="btn">✒️ All Actions</span>' +
         '</button>'
-        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: voting record, ' + voteOnly + ' vote only — open all votes">' +
+        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' votes, ' + voteOnly + ' without stance — open all votes">' +
           '<span class="hd"><span class="ci" aria-hidden="true">🗳️</span>Action</span>' +
-          '<span class="big two">Voting<br>Record</span>' +
-          '<span class="sm">' + voteOnly + ' vote only</span>' +
+          '<span class="big">' + actionTotal + '</span>' +
+          '<span class="sm">Voting<br>Record</span>' +
+          '<span class="sm">' + voteOnly + ' without stance</span>' +
           '<span class="btn">🏛 All Votes</span>' +
         '</button>') +
       '</div>' +
@@ -950,6 +966,17 @@
       try {
         var again = document.querySelector('[data-pdxv3-lens-info]');
         if (again && again.focus) again.focus({ preventScroll: true });
+      } catch (e) {}
+      return;
+    }
+    var oc = t.closest('[data-pdxv3-omnibus-toggle]');
+    if (oc) {
+      ev.preventDefault();
+      omnibusCalloutOpen = !omnibusCalloutOpen;
+      try { mountHeader(); } catch (e) {}
+      try {
+        var ocAgain = document.querySelector('[data-pdxv3-omnibus-toggle]');
+        if (ocAgain && ocAgain.focus) ocAgain.focus({ preventScroll: true });
       } catch (e) {}
       return;
     }

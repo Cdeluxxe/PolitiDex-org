@@ -896,3 +896,22 @@
     align-self: center;
   }
 }
+
+/* Collapsible one-line Multi-Topic / Omnibus callout (collapsed by default) */
+.pdxv3-omnibus-callout.is-collapsed { padding: 6px 10px; }
+.pdxv3-oc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.pdxv3-oc-caret { color: #fcd66b; font-size: 12px; line-height: 1; }
+.pdxv3-omnibus-callout.is-open .pdxv3-oc-body { margin-top: 4px; }
+.pdxv3-oc-body[hidden] { display: none; }
