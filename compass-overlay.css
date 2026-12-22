@@ -9,6 +9,7 @@
   position: fixed;
   right: max(1rem, env(safe-area-inset-right, 0px));
   bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+  max-width: calc(100vw - 16px);
   z-index: 9400;
   display: flex;
   flex-direction: column;
@@ -521,8 +522,9 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
 /* Compact resting orb on mobile so it stays clear of right-aligned card badges */
 @media (max-width: 640px) {
   #pdx-compass-overlay {
-    right: max(0.3rem, env(safe-area-inset-right, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
     bottom: calc(max(0.45rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+    max-width: calc(100vw - 20px);
   }
   #pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem; height: 2.7rem; }
   #pdx-compass-overlay[data-mode="idle"] .pdx-co-rose { width: 2.15rem; height: 2.15rem; }
@@ -1602,11 +1604,15 @@ body > .pdx-co-hear[hidden] { display: none !important; }
   position: fixed;
   z-index: 2147483006;
   display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
   gap: 3px;
-  padding: 2px;
+  padding: 2px 3px;
+  max-width: calc(100vw - 20px);
+  box-sizing: border-box;
   border-radius: 999px;
-  background: rgba(11, 22, 40, 0.92);
-  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(11, 22, 40, 0.94);
+  border: 1px solid rgba(212, 175, 55, 0.58);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 .pdx-co-dockctl[hidden] { display: none !important; }
@@ -2067,7 +2073,64 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   font: 700 0.78rem/1 "Barlow", system-ui, sans-serif;
 }
 .pdx-co-docktalk.is-live { background: rgba(52, 211, 153, 0.22) !important; border-color: #34d399 !important; color: #a7f3d0; }
-.pdx-co-dockbtn[data-dock="mic"], .pdx-co-dockbtn[data-dock="voice"] { width: 32px; height: 32px; min-width: 32px; }
+.pdx-co-dockbtn[data-dock="mic"],
+.pdx-co-dockbtn[data-dock="voice"],
+.pdx-co-dockbtn[data-dock="pause"],
+.pdx-co-dockbtn[data-dock="tuck"] { width: 32px; height: 32px; min-width: 32px; }
+.pdx-co-dockbtn[data-dock="pause"].is-active { background: rgba(245, 197, 66, 0.16); color: #fde68a; }
+@media (max-width: 420px) {
+  .pdx-co-dockctl { gap: 2px; padding: 2px 3px; max-width: calc(100vw - 20px); }
+  .pdx-co-dockbtn[data-dock="mic"],
+  .pdx-co-dockbtn[data-dock="voice"],
+  .pdx-co-dockbtn[data-dock="pause"],
+  .pdx-co-dockbtn[data-dock="tuck"] { width: 30px; height: 30px; min-width: 30px; padding: 4px; }
+  .pdx-co-dockbtn svg { width: 16px; height: 16px; }
+}
+
+/* "Minimize more" tucked-away corner tab: tiny unobtrusive pill on the screen edge */
+#pdx-compass-overlay.is-tucked { display: none !important; }
+.pdx-co-tuck-tab {
+  position: fixed;
+  right: max(6px, env(safe-area-inset-right, 0px));
+  bottom: calc(max(12px, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+  z-index: 2147483006;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 66, 0.7);
+  background: rgba(11, 22, 40, 0.94);
+  color: #f5c542;
+  font: 700 0.72rem/1 "Barlow", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
+  cursor: pointer;
+  touch-action: manipulation;
+  max-width: calc(100vw - 16px);
+}
+.pdx-co-tuck-tab[hidden] { display: none !important; }
+.pdx-co-tuck-tab svg { width: 14px; height: 14px; flex: none; display: block; }
+.pdx-co-tuck-tab:hover,
+.pdx-co-tuck-tab:focus-visible { border-color: #fde68a; background: rgba(19, 35, 63, 0.98); outline: none; }
+
+/* Arrival mini page-tour spotlight ring */
+.pdx-co-minitour-spot {
+  position: relative;
+  outline: 2px solid rgba(245, 197, 66, 0.92) !important;
+  outline-offset: 3px;
+  border-radius: 10px;
+  animation: pdxCoMiniTourGlow 1.5s ease-in-out infinite;
+}
+@keyframes pdxCoMiniTourGlow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.35), 0 0 18px 4px rgba(245, 197, 66, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(245, 197, 66, 0.14), 0 0 26px 8px rgba(245, 197, 66, 0.65); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-minitour-spot { animation: none !important; }
+}
 .pdx-co-bar-talk {
   width: auto !important;
   min-width: 58px;

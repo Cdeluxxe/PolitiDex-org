@@ -120,7 +120,7 @@ async function browserChecks() {
     check("handoff is NOT spoken by browser speechSynthesis", !st.spoken.some((t) => /AI guide for/.test(t)), JSON.stringify(st.spoken));
     check("no browser speechSynthesis voice is used anywhere in intro → handoff → tour", st.spoken.length === 0, JSON.stringify(st.spoken));
     check("four-tab tour follows the handoff with the male neural tour clips", iRec > iHand && ["tour-ballot.mp3", "tour-people.mp3", "tour-district.mp3"].every((c) => st.clips.includes(c)), JSON.stringify(seq));
-    check("compact dock pop-up has exactly 2 buttons (mic + voice/pause), no duplicate talk button", st.dockBtns.length === 2 && st.dockBtns[0] === "mic" && st.dockBtns[1] === "voice", JSON.stringify(st.dockBtns));
+    check("compact dock pop-up has 4 controls (mic + voice + pause + tuck), no duplicate talk button", st.dockBtns.length === 4 && st.dockBtns[0] === "mic" && st.dockBtns[1] === "voice" && st.dockBtns[2] === "pause" && st.dockBtns[3] === "tuck", JSON.stringify(st.dockBtns));
     const visible = await p.evaluate(() => document.body.innerText);
     check("visible UI text never shows phonetic respelling", !/Polla tuh|Polituh/i.test(visible));
     await ctx.close();
