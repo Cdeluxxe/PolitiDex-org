@@ -211,5 +211,83 @@
     "line": "Treats prescribed fires, including Tribal cultural burning, as \"exceptional events\" that EPA may leave out of air-quality compliance data (Senate substitute)."
    }
   ]
+ },
+ "119|S. 6088": {
+  "congress_oversight": [
+   {
+    "ref": "Sec. 2(b)",
+    "line": "Requires at least 15 days' notice to Congress before approving a license for covered chips to a country of concern."
+   }
+  ],
+  "china_policy": [
+   {
+    "ref": "Sec. 2(a)",
+    "line": "Requires a Commerce license to export advanced AI chips to entities in or owned from a country of concern such as China."
+   }
+  ],
+  "cybersecurity": [
+   {
+    "ref": "Sec. 6(b)",
+    "line": "Targets model extraction attacks on closed U.S. AI models with a public attackers list and possible Entity List review."
+   }
+  ],
+  "strong_defense": [
+   {
+    "ref": "Sec. 3(a)",
+    "line": "Reviews which chokepoint chipmaking equipment warrants export controls to safeguard U.S. national security."
+   }
+  ],
+  "immig_fentanyl": [
+   {
+    "ref": "Sec. 7",
+    "line": "Extends the Fentanyl Sanctions Act, which authorizes sanctions on foreign opioid traffickers, through December 31, 2033."
+   }
+  ],
+  "econ_trade": [
+   {
+    "ref": "Sec. 2(b)(4)(D)",
+    "line": "Caps shipments of covered chips to China and Macau at 50 percent of shipments to customers for end use in the United States."
+   }
+  ],
+  "tech_innovation": [
+   {
+    "ref": "Sec. 4(c)",
+    "line": "Bars requiring security mechanisms, such as kill switches, that hinder the capability of covered chips."
+   },
+   {
+    "ref": "Sec. 2(a)",
+    "line": "Requires a Commerce license to export advanced AI chips to entities in or owned from a country of concern such as China."
+   }
+  ],
+  "privacy_rights": [
+   {
+    "ref": "Sec. 4(e)(1)",
+    "line": "Requires Commerce to prioritize confidentiality and cybersecurity risk when setting security rules for exported chips."
+   }
+  ],
+  "gov_transparency": [
+   {
+    "ref": "Sec. 6(b)",
+    "line": "Requires Commerce to publish the AI Model Extraction Attackers List on a public website."
+   }
+  ],
+  "tough_on_crime": [
+   {
+    "ref": "Sec. 5(d)",
+    "line": "Sets a 10-year limit for civil and criminal enforcement of export control violations."
+   }
+  ],
+  "russia_sanctions": [
+   {
+    "ref": "Sec. 4(a)",
+    "line": "Names illegal diversion of advanced chips to China and Russia as a growing threat to U.S. export controls."
+   }
+  ],
+  "foreign_balance": [
+   {
+    "ref": "Sec. 3(b)",
+    "line": "Directs Commerce and State to seek agreements with allied supplier countries to match U.S. chipmaking equipment controls."
+   }
+  ]
  }
 }

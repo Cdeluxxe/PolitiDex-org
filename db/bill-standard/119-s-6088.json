@@ -161,7 +161,10 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "strong_defense"
+    "strong_defense",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -175,7 +178,9 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "china_policy"
+    "china_policy",
+    "econ_trade",
+    "tech_innovation"
    ],
    "presentIn": [
     "S. 6088"
@@ -190,7 +195,8 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "congress_oversight",
-    "china_policy"
+    "china_policy",
+    "econ_trade"
    ],
    "presentIn": [
     "S. 6088"
@@ -204,7 +210,8 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "china_policy"
+    "china_policy",
+    "econ_trade"
    ],
    "presentIn": [
     "S. 6088"
@@ -235,7 +242,10 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "strong_defense"
+    "strong_defense",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -249,7 +259,10 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "china_policy"
+    "china_policy",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -264,7 +277,10 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "strong_defense"
+    "strong_defense",
+    "econ_trade",
+    "tech_innovation",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -280,7 +296,9 @@
    "issueKeys": [
     "strong_defense",
     "china_policy",
-    "congress_oversight"
+    "congress_oversight",
+    "econ_trade",
+    "foreign_balance"
    ],
    "presentIn": [
     "S. 6088"
@@ -295,7 +313,9 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "strong_defense"
+    "strong_defense",
+    "econ_trade",
+    "foreign_balance"
    ],
    "presentIn": [
     "S. 6088"
@@ -310,7 +330,9 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "strong_defense",
-    "china_policy"
+    "china_policy",
+    "econ_trade",
+    "tech_innovation"
    ],
    "presentIn": [
     "S. 6088"
@@ -324,7 +346,8 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "congress_oversight"
+    "congress_oversight",
+    "foreign_balance"
    ],
    "presentIn": [
     "S. 6088"
@@ -352,7 +375,9 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "strong_defense"
+    "strong_defense",
+    "russia_sanctions",
+    "foreign_balance"
    ],
    "presentIn": [
     "S. 6088"
@@ -367,7 +392,8 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "strong_defense",
-    "china_policy"
+    "china_policy",
+    "privacy_rights"
    ],
    "presentIn": [
     "S. 6088"
@@ -382,7 +408,9 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "strong_defense",
-    "china_policy"
+    "china_policy",
+    "tech_innovation",
+    "privacy_rights"
    ],
    "presentIn": [
     "S. 6088"
@@ -396,7 +424,8 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "strong_defense"
+    "strong_defense",
+    "tech_innovation"
    ],
    "presentIn": [
     "S. 6088"
@@ -410,7 +439,9 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "congress_oversight"
+    "congress_oversight",
+    "econ_trade",
+    "tech_innovation"
    ],
    "presentIn": [
     "S. 6088"
@@ -425,7 +456,8 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "strong_defense",
-    "china_policy"
+    "china_policy",
+    "tough_on_crime"
    ],
    "presentIn": [
     "S. 6088"
@@ -439,7 +471,9 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "congress_oversight"
+    "congress_oversight",
+    "tech_innovation",
+    "gov_transparency"
    ],
    "presentIn": [
     "S. 6088"
@@ -468,7 +502,8 @@
    "quoteFrom": "S. 6088 (enr)",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
-    "strong_defense"
+    "strong_defense",
+    "tough_on_crime"
    ],
    "presentIn": [
     "S. 6088"
@@ -483,7 +518,9 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "congress_oversight"
+    "congress_oversight",
+    "econ_trade",
+    "gov_transparency"
    ],
    "presentIn": [
     "S. 6088"
@@ -498,7 +535,8 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "cybersecurity",
-    "china_policy"
+    "china_policy",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -514,7 +552,9 @@
    "issueKeys": [
     "cybersecurity",
     "china_policy",
-    "congress_oversight"
+    "congress_oversight",
+    "gov_transparency",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -529,7 +569,8 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "cybersecurity"
+    "cybersecurity",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -544,7 +585,8 @@
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm",
    "issueKeys": [
     "china_policy",
-    "cybersecurity"
+    "cybersecurity",
+    "russia_sanctions"
    ],
    "presentIn": [
     "S. 6088"
@@ -663,6 +705,128 @@
    "quoteRef": "Sec. 7",
    "rationale": "Scope: sanctions against opioid traffickers. Section 7 keeps the Fentanyl Sanctions Act in force through December 31, 2033. Advanced = keeping sanctions against fentanyl trafficking.",
    "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "econ_trade",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(a)(2)",
+    "Sec. 2(b)",
+    "Sec. 2(b)(4)(D)",
+    "Sec. 2(d)",
+    "Sec. 2(e)",
+    "Sec. 2(f)",
+    "Sec. 3(a)",
+    "Sec. 3(b)",
+    "Sec. 3(c)",
+    "Sec. 4(e)(4)",
+    "Sec. 5(e)"
+   ],
+   "quote": "the aggregate shipments of the covered integrated circuit to the People's Republic of China and Macau will be not more than 50 percent of the total covered integrated circuits shipped to customers for end use in the United States of that covered integrated circuit;",
+   "quoteRef": "Sec. 2(b)(4)(D)",
+   "rationale": "Scope: tariffs and trade rules used to defend American industry and supply chains. Sections 2 and 3 set export control rules on advanced AI chips and chokepoint chipmaking equipment, Sec. 2(b) requires certification that U.S. customers face no order delays and that China and Macau shipments stay at or below 50 percent of shipments for U.S. end use, and Sec. 4(e)(4) allows a waiver when chip security rules unduly burden U.S. competitiveness. Advanced = trade rules that protect U.S. supply and industry.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "tech_innovation",
+   "supportMeaning": "yea_opposes",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(a)(2)",
+    "Sec. 2(d)",
+    "Sec. 2(e)",
+    "Sec. 2(f)",
+    "Sec. 3(c)",
+    "Sec. 4(e)(1)"
+   ],
+   "quote": "``(2) General license prohibited.--The Under Secretary may not issue a general license for the purpose of fulfilling the license requirement in paragraph (1).",
+   "quoteRef": "Sec. 2(a)(2)",
+   "rationale": "Polarity: support = let American tech and AI innovate with minimal red tape. These sections add new federal license requirements for advanced AI chips, bar general licenses, deny or presume denial of licenses, license remote and cloud access, extend U.S. controls to allied chipmaking equipment, and require diversion-detection mechanisms on exported chips. Yea opposes = more export rules on U.S. chip and AI technology.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "tech_innovation",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 4(c)",
+    "Sec. 4(e)(4)",
+    "Sec. 5(b)"
+   ],
+   "quote": "to require any chip security mechanisms that-- (A) may hinder the capability or functionality of a covered integrated circuit product, such as a kill switch or geofencing mechanism; or (B) meaningfully undermine the cybersecurity of the covered integrated circuit product;",
+   "quoteRef": "Sec. 4(c)",
+   "rationale": "Polarity: support = let American tech and AI innovate with minimal red tape. Sec. 4(c) bars chip security mechanisms such as kill switches or geofencing that hinder a chip's capability, Sec. 4(e)(4) lets Commerce waive chip security rules that unduly burden U.S. competitiveness, and Sec. 5(b) sets a 90-day target for license decisions. Yea supports = limits on rules that would slow or burden U.S. chip and AI companies.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "privacy_rights",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 4(d)",
+    "Sec. 4(e)(1)"
+   ],
+   "quote": "In assessing and developing requirements for enhanced chip security mechanisms under this paragraph, the Under Secretary shall prioritize mitigation of confidentiality and cybersecurity risk.",
+   "quoteRef": "Sec. 4(e)(1)",
+   "rationale": "Scope IN: collection, retention, transfer and use of data, and privacy duties. Sec. 4(e) tells Commerce, when setting chip security rules such as location verification, to prioritize mitigation of confidentiality and cybersecurity risk, to issue guidance for nations with data localization or data privacy laws, and to protect confidential intellectual property; location pings report where an exported chip is. Advanced = safeguards on data gathered by chip security mechanisms.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "gov_transparency",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 5(b)",
+    "Sec. 5(e)",
+    "Sec. 6(b)"
+   ],
+   "quote": "publish the list on a publicly available website of the Department of Commerce.",
+   "quoteRef": "Sec. 6(b)",
+   "rationale": "Scope includes public release and agency publication. Sec. 6(b) requires Commerce to publish the AI Model Extraction Attackers List on a public website and the President to publish best practices publicly, Sec. 5(e) requires the China export control effectiveness report to be posted on the Department's website, and Sec. 5(b) requires the GAO license audit to be posted publicly. Advanced = more public disclosure.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "tough_on_crime",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 5(a)",
+    "Sec. 5(d)"
+   ],
+   "quote": "No person shall be prosecuted, tried, or punished for any offense under subsection (a) unless the indictment is found or the information is instituted within 10 years after the latest date of the violation upon which the indictment or information is based.",
+   "quoteRef": "Sec. 5(d)",
+   "rationale": "Scope IN: how long a case stays in the formal system. Sec. 5(d) gives prosecutors 10 years to bring a criminal export control case, and Sec. 5(a) quadruples the maximum civil penalty for export control violations. Advanced = more exposure to punishment for export control violations.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "russia_sanctions",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 2(a)",
+    "Sec. 2(d)",
+    "Sec. 2(e)",
+    "Sec. 2(f)",
+    "Sec. 4(a)",
+    "Sec. 6(a)",
+    "Sec. 6(b)",
+    "Sec. 6(c)",
+    "Sec. 6(d)"
+   ],
+   "quote": "illegal diversion of advanced integrated circuits and computing hardware, particularly illegal diversion to the People's Republic of China and the Russian Federation, is a significant and growing issue that undermines the United States' export controls and threatens the United States' national security;",
+   "quoteRef": "Sec. 4(a)",
+   "rationale": "Scope includes export controls aimed at Russia. Section 2's license requirement, denial and presumption of denial apply to countries of concern, defined as Country Group D:5 or arms-embargoed countries, which includes Russia; Sec. 4(a) names illegal diversion to Russia; and Sec. 6 defines country of concern to include the Russian Federation for the model extraction measures. Advanced = tighter export controls that reach Russia.",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
+  },
+  {
+   "issueKey": "foreign_balance",
+   "supportMeaning": "yea_supports",
+   "provisionRefs": [
+    "Sec. 3(a)",
+    "Sec. 3(b)",
+    "Sec. 3(d)",
+    "Sec. 4(a)"
+   ],
+   "quote": "shall jointly seek to secure agreements with the governments of allied supplier countries to adopt--",
+   "quoteRef": "Sec. 3(b)",
+   "rationale": "Chip: lead through allied diplomacy. Sec. 3 has Commerce and State seek agreements with allied supplier countries to match U.S. controls on chokepoint chipmaking equipment and report yearly on that diplomacy, and Sec. 4(a) says providing allies and partners with advanced computing supports relationships. Advanced = working through allies. (Sec. 3(c) also lets the U.S. extend its own jurisdiction to allies that do not align.)",
+   "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm"
   }
  ],
  "splitMappingRule": "When a bill's text supports an issue key in some sections and opposes it in others, record one mapping row per direction for that key (yea_supports and yea_opposes), each citing its own sections with a short quote; do not collapse conflicting effects into one direction.",
@@ -672,24 +836,12 @@
    "whyNot": "Scope is CHIPS Act grants, loans and tax credits for chip plants. The bill controls exports of chips and chipmaking tools and offers no manufacturing incentive."
   },
   {
-   "issueKey": "econ_trade",
-   "whyNot": "Chip: use tariffs and trade rules to defend American manufacturing. Export controls on chips are held by china_policy, whose written scope names export controls; the bill sets no tariff."
-  },
-  {
    "issueKey": "tariffs_china",
    "whyNot": "The bill imposes no tariff on Chinese goods."
   },
   {
    "issueKey": "ai_regulation",
    "whyNot": "Scope is safety, testing and disclosure rules on how AI systems are built and used. Section 6 targets theft of model capabilities by foreign persons of concern, not AI safety rules."
-  },
-  {
-   "issueKey": "tech_innovation",
-   "whyNot": "Chip: let American tech and AI innovate with minimal red tape. The bill adds export license rules for national security while protecting U.S. supply and competitiveness, so it does not read cleanly as either direction."
-  },
-  {
-   "issueKey": "russia_sanctions",
-   "whyNot": "Russia is named only as one destination of diverted chips (Sec. 4(a)) and one country of concern (Sec. 6). No section adds or keeps sanctions aimed at Russia's government, banks or oil trade."
   },
   {
    "issueKey": "iran_policy",
@@ -702,18 +854,6 @@
   {
    "issueKey": "taiwan_support",
    "whyNot": "The bill does not mention Taiwan or aid, arms or ties with Taiwan."
-  },
-  {
-   "issueKey": "privacy_rights",
-   "whyNot": "Location pings in Sec. 4 track exported chip products, not data about a person; Sec. 4 tells Commerce to account for data privacy laws abroad."
-  },
-  {
-   "issueKey": "gov_transparency",
-   "whyNot": "The public AI Model Extraction Attackers List and the posted China effectiveness report inform the public about foreign actors, not about officeholders or the basis of government decisions."
-  },
-  {
-   "issueKey": "tough_on_crime",
-   "whyNot": "Sec. 5 raises civil penalties and sets a 10-year statute of limitations for export control violations; it changes no offense level, minimum or sentencing rule."
   },
   {
    "issueKey": "opioid_crisis",
@@ -730,6 +870,10 @@
   {
    "issueKey": "military_cyber_ai",
    "whyNot": "No provision concerns the military's own cyber forces or military AI adoption."
+  },
+  {
+   "issueKey": "gov_regulation",
+   "whyNot": "Scope sends sector rules to the sector's key. The new export license rules are read on tech_innovation, econ_trade and china_policy rather than as a claim about federal rulemaking as such."
   }
  ],
  "mappingEqualityNote": "Every mapping row is equal. Rows carry no weight, no primary label and no rank, and their order is not a ranking. Each row records a key, a direction, the sections it rests on, a quote and a rationale.",
@@ -3480,7 +3624,7 @@
   },
   "E_issue_mapping": {
    "mark": "present",
-   "note": "5 keys mapped, 16 considered and declined. Mapped after the owner asked for every substantive section to be keyed: china_policy (Secs. 2-6), strong_defense (Secs. 2-5, secure semiconductor supply chains), congress_oversight (notification and reports to Congress in Secs. 2-6), cybersecurity (Sec. 6 model extraction attacks) and immig_fentanyl (Sec. 7)."
+   "note": "12 keys mapped in 13 rows, 11 considered and declined. Mapped to every issue the enrolled text touches: china_policy (Secs. 2-6), strong_defense (Secs. 2-5), congress_oversight (notice and reports to Congress in Secs. 2-6), cybersecurity (Sec. 6), immig_fentanyl (Sec. 7), econ_trade (export control rules, U.S. customer supply and the 50 percent China and Macau cap), tech_innovation (new license rules, and the kill-switch bar, competitiveness waiver and faster license decisions, split by direction), privacy_rights (Sec. 4 confidentiality and data privacy safeguards), gov_transparency (public attackers list, public China report and public GAO audit), tough_on_crime (Sec. 5 penalties and 10-year criminal statute of limitations), russia_sanctions (controls reaching Russia as a country of concern) and foreign_balance (Sec. 3 allied alignment)."
   },
   "F_positions": {
    "mark": "partial",

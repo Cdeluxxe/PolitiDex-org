@@ -657,6 +657,16 @@ export function ledgerDocs(root) {
     }
     const m = [...new Map(rows.filter((x) => x.i).map((x) => [x.k, { i: x.i, k: x.k }])).values()]
       .sort((p, q) => p.i.localeCompare(q.i));
+    // S. 6088's topic cards print the hand-picked plain-English line from
+    // db/bill-topic-lines.json as the card's effect line (l). Scoped to this
+    // bill so S. 5653's generated documents stay exactly as they are.
+    if (hand && sitting === "119" && number === "S. 6088") {
+      for (const x of m) {
+        const list = Array.isArray(hand[x.k]) ? hand[x.k] : [];
+        const line = String((list[0] && list[0].line) || "").replace(/\s+/g, " ").trim();
+        if (line) x.l = line;
+      }
+    }
     const sp = {};
     for (const x of L.sponsors || []) {
       if (!ctx.people.has(x.politicianId)) continue;
