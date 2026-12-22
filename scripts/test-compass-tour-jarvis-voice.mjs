@@ -48,10 +48,10 @@ check("Pause/Resume helpers exist and are exported", /function toggleCompassPaus
   vm.createContext(win);
   vm.runInContext(js, win);
   const f = win.PDXCompassOverlay.formatForSpeech;
-  check("pronunciation: 'Welcome to PolitiDex.' is spoken as 'Welcome to Pol-lit-e-dex.'", f("Welcome to PolitiDex.") === "Welcome to Pol-lit-e-dex.", f("Welcome to PolitiDex."));
-  check("pronunciation: handoff line is spoken as Pol-lit-e-dex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for Pol-lit-e-dex — now you can unmute your mic anytime to talk with me whenever you're ready.");
-  check("pronunciation: every variant is spoken as Colt's pick 'Pol-lit-e-dex'", !/Polla tuh|Politi dex|Politidex/.test(f("PolitiDex and Politidex and Politi Dex")) && f("PolitiDex and Politidex and Politi Dex") === "Pol-lit-e-dex and Pol-lit-e-dex and Pol-lit-e-dex", f("PolitiDex and Politidex and Politi Dex"));
-  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on Pol-lit-e-dex");
+  check("pronunciation: 'Welcome to PolitiDex.' is spoken as 'Welcome to poll it E dex.'", f("Welcome to PolitiDex.") === "Welcome to poll it E dex.", f("Welcome to PolitiDex."));
+  check("pronunciation: handoff line is spoken as poll it E dex", f("I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.") === "I'm your AI guide for poll it E dex — now you can unmute your mic anytime to talk with me whenever you're ready.");
+  check("pronunciation: every variant is spoken as Colt's pick 'poll it E dex'", !/Polla tuh|Politi dex|Politidex/.test(f("PolitiDex and Politidex and Politi Dex")) && f("PolitiDex and Politidex and Politi Dex") === "poll it E dex and poll it E dex and poll it E dex", f("PolitiDex and Politidex and Politi Dex"));
+  check("pronunciation: links still stripped", f("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on poll it E dex");
   const male = win.PDXCompassOverlay.pickVoice;
   win.speechSynthesis = { getVoices: () => [{ name: "Google UK English Female", lang: "en-GB" }, { name: "Microsoft Andrew Online (Natural) - English (United States)", lang: "en-US" }] };
   check("voice fallback: Andrew (Jarvis-style US male) beats Google UK English Female", /Andrew/.test((male("british_concierge") || {}).name || ""));
@@ -130,6 +130,9 @@ async function browserChecks() {
     await ctx2.addInitScript(() => {
       window.__recogs = [];
       window.__ttsCalls = [];
+      window.__andrewPlays = [];
+      const origPlay = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () { if (/^blob:/.test(this.src || "")) { window.__andrewPlays.push(this.src); window.__andrewEl = this; } return origPlay.apply(this, arguments); };
       window.__ttsResumes = 0;
       window.__ttsCancels = 0;
       window.__ttsPauses = 0;
@@ -182,11 +185,17 @@ async function browserChecks() {
     });
     const p2 = await ctx2.newPage();
     const longTrumpReply = "Donald Trump isn't a member of Congress, so he doesn't cast floor votes like a senator or House representative. Instead, PolitiDex tracks his executive actions, bill signings, vetoes, and public policy stances on government transparency.";
-    await p2.route("**/api/**", (r) => r.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ reply: longTrumpReply, mode: "frontier" })
-    }));
+    const andrewTtsCalls = [];
+    const andrewMp3 = fs.readFileSync(path.join(ROOT, "assets/compass-audio/handoff.mp3"));
+    await p2.route("**/api/**", (r) => {
+      // Compass fix #4: live replies are fetched from /api/compass-tts (Andrew neural voice).
+      if (/compass-tts/.test(r.request().url())) { andrewTtsCalls.push(decodeURIComponent(r.request().url().split("text=")[1] || "")); return r.fulfill({ status: 200, contentType: "audio/mpeg", body: andrewMp3 }); }
+      return r.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ reply: longTrumpReply, mode: "frontier" })
+      });
+    });
     await p2.goto(base + "/", { waitUntil: "domcontentloaded" });
     await p2.waitForSelector('[data-hero="dismiss"]', { timeout: 15000 });
     await p2.evaluate(() => document.querySelector('[data-hero="dismiss"]').click());
@@ -202,10 +211,11 @@ async function browserChecks() {
     await p2.waitForTimeout(1500);
     const b3 = await p2.evaluate(() => ({
       ttsCalls: window.__ttsCalls.slice(),
+      andrewAudio: window.__andrewPlays.slice(),
       resumes: window.__ttsResumes,
       glimpse: document.getElementById("pdx-compass-glimpse")?.textContent || ""
     }));
-    check("Bug 3: post-mic AI reply speaks via speechSynthesis (and resumes paused synth)", b3.ttsCalls.some((c) => /Donald Trump isn't a member of Congress/.test(c.text) && c.pausedAtSpeak === false) && b3.resumes >= 1, JSON.stringify(b3));
+    check("Bug 3: post-mic AI reply speaks out loud in Andrew's neural voice via /api/compass-tts", andrewTtsCalls.some((t) => /Donald Trump isn't a member of Congress/.test(t)) && b3.andrewAudio.length >= 1 && b3.ttsCalls.length === 0, JSON.stringify({ andrewTtsCalls, b3 }));
     check("Bug 3: compact reply glimpse is readable (>180 chars, not chopped at 2 lines)", b3.glimpse.length > 180 && /vetoes/.test(b3.glimpse), b3.glimpse);
 
     // Mute vs Pause spec: muting mic while Compass is speaking MUST NOT stop/cancel Compass; Pause MUST pause it
@@ -217,18 +227,19 @@ async function browserChecks() {
       if (api.micMuted()) api.toggleMicMuted();
       api.speak("Compass is speaking a full explanation about government transparency and voting records.");
       await new Promise((r) => setTimeout(r, 180));
+      const andrewSpeaking = () => Array.from([]).length === 0 && window.__andrewEl ? (!window.__andrewEl.paused && !window.__andrewEl.ended) : false;
       const stateBeforeMute = api.getState();
-      const speakingBeforeMute = window.speechSynthesis.speaking;
+      const speakingBeforeMute = window.speechSynthesis.speaking || andrewSpeaking(); // fix #4: replies play Andrew audio
       // Mute the user's mic while Compass is speaking!
       api.toggleMicMuted();
       const micMutedAfter = api.micMuted();
       const stateAfterMute = api.getState();
-      const speakingAfterMute = window.speechSynthesis.speaking;
+      const speakingAfterMute = window.speechSynthesis.speaking || andrewSpeaking();
       const cancelsAfterMute = window.__ttsCancels;
       // Now tap Pause!
       api.toggleCompassPause();
       const pausedAfterPause = api.isCompassPaused();
-      const pausesAfterPause = window.__ttsPauses;
+      const pausesAfterPause = window.__ttsPauses + (window.__andrewEl && window.__andrewEl.paused ? 1 : 0);
       api.toggleCompassPause(); // resume
       return { stateBeforeMute, speakingBeforeMute, micMutedAfter, stateAfterMute, speakingAfterMute, cancelsAfterMute, pausedAfterPause, pausesAfterPause };
     });

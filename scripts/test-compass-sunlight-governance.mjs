@@ -138,7 +138,7 @@ for (const q of ["I support term limits", "who are my reps"]) if (!!api.detectSu
 check("client fallback answers match the server answers", parity);
 const spoken = api.formatForSpeech(buildSunlightSolutionReply("How do we fix drug prices?") + " See (/sunlight-pharma) or /sunlight/rocky-mountain-power.");
 check("formatForSpeech strips Sunlight markdown links, keeps labels", !/\/sunlight/.test(spoken) && !/\]\(/.test(spoken) && spoken.includes("Sunlight Pharma & Drug Pricing") && spoken.includes("Sunlight Governance"), spoken);
-check("formatForSpeech speaks Pol-lit-e-dex and strips /p/ links", api.formatForSpeech("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on Pol-lit-e-dex");
+check("formatForSpeech speaks poll it E dex and strips /p/ links", api.formatForSpeech("See [Mike Lee](/p/lee) on PolitiDex") === "See Mike Lee on poll it E dex");
 
 // Browser render check
 let chromium = null;
