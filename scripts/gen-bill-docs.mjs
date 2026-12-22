@@ -692,7 +692,8 @@ export function ledgerDocs(root) {
       rows,
       cn: L.completeness.E_issue_mapping.note,
       eq: L.mappingEqualityNote,
-      a: [id.acronym, "American Affordability"].filter(Boolean),
+      // "American Affordability" is S. 5653's (BAAJA) short name only; other ledger bills carry just their own acronym.
+      a: [id.acronym, ...(id.congress === 119 && number === "S. 5653" ? ["American Affordability"] : [])].filter(Boolean),
       f: `${LEDGER_DIR}/${f}`,
       ...(Object.keys(pv).length ? { pv } : {}),
     };
