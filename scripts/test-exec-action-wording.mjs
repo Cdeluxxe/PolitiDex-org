@@ -164,6 +164,15 @@ for (const p of ["lee", "khanna"]) {
   ok(line.endsWith("formal voting record on PolitiDex"), "/p/" + p + " crawl line keeps formal voting record (" + line + ")");
 }
 
+// The purple WORD tile's sub-label and the Math line agree: stated stances with no
+// formal action yet read "untested" (not a second "stated" count).
+{
+  const src = R("compact-wva-v3.js");
+  ok(!/stated only/.test(src), "compact-wva-v3.js no longer says \"stated only\"");
+  ok(src.includes("'<span class=\"sm\">' + statedOnly + ' untested</span>'"), "WORD tile sub-label reads N untested");
+  ok((src.match(/statedOnly \+ ' untested/g) || []).length === 4, "Math line, aria-label and WORD tile all say untested");
+}
+
 console.log("");
 if (failures.length) { console.error("✗ exec action wording: " + failures.length + " failure(s), " + pass + " passed"); process.exit(1); }
 console.log("✓ exec action wording: " + pass + " assertions passed");

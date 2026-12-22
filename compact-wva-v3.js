@@ -538,8 +538,8 @@
     var pctTxt = fig.pct === null ? '—' : (Math.round(fig.pct * 10) / 10) + '%';
     var word = fig.word || (fig.pct === null ? 'Building' : '');
     var exM = execOnly(pid);
-    var math = tracked + ' tracked = ' + tested + ' tested + ' + statedOnly + ' stated only + ' + voteOnly + (exM ? ' action only. ' : ' vote only. ') +
-      stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' stated only.';
+    var math = tracked + ' tracked = ' + tested + ' tested + ' + statedOnly + ' untested + ' + voteOnly + (exM ? ' action only. ' : ' vote only. ') +
+      stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' untested.';
     var snap = readLensSnapshot(pid);
     var exH = execOnly(pid);
     var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
@@ -564,11 +564,11 @@
         '<path class="mid" d="M175 7 V25"/><path class="mid" d="M170 12 L175 6 L180 12"/><path class="mid" d="M170 20 L175 26 L180 20"/>' +
       '</svg>' +
       '<div class="pdxv3-bottom">' +
-        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated, ' + statedOnly + ' stated only — open Evidence and sources">' +
+        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated, ' + statedOnly + ' untested — open Evidence and sources">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
           '<span class="big">' + stated + '</span>' +
           '<span class="sm">Stated</span>' +
-          '<span class="sm">' + statedOnly + ' stated only</span>' +
+          '<span class="sm">' + statedOnly + ' untested</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
         '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="' + tested + ' of ' + scorable + ' tested — open the Word vs Action section">' +
