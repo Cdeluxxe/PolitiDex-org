@@ -3341,9 +3341,9 @@
         var counts = (typeof window._pdxRecordMappedDisplayCounts === 'function')
           ? window._pdxRecordMappedDisplayCounts(pid) : window._pdxRecordMappedCounts(pid);
         if (counts && counts.votes) {
-          txt = window._pdxMappedSummaryText(counts) || '';
+          txt = window._pdxMappedSummaryText(counts, pid) || '';
           if (txt && typeof window._pdxMappedSummaryTip === 'function') {
-            tip = window._pdxMappedSummaryTip(counts) || '';
+            tip = window._pdxMappedSummaryTip(counts, pid) || '';
           }
         }
       }

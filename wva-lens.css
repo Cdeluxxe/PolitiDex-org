@@ -850,3 +850,49 @@
   .pdxv3-lens-note { margin-top: 3px; font-size: 10.5px; line-height: 1.25; }
   .pdxv3-hm { padding-top: 7px; }
 }
+
+/* ── Executive-only filter cards on phones ─────────────────────────────────
+   On phones each card lays its label beside its percentage, which left too
+   little room for "64%": the % dropped onto a second line, and the sub-labels
+   were clipped at the card edges. Executive cards stack label, percentage,
+   scope and count so every part gets the card's full width. Scoped to
+   [data-pdxv3-deck-exec], so legislative cards keep their layout. */
+@media (max-width: 759px) {
+  .pdxv3-lens-bar.pdxv3-deck[data-pdxv3-deck-exec="1"] button.pdxv3-lens-btn[data-pdxv3-deck-card] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 5px 2px;
+    min-height: 60px;
+  }
+  .pdxv3-deck[data-pdxv3-deck-exec="1"] button[data-pdxv3-deck-card] .lb,
+  .pdxv3-deck[data-pdxv3-deck-exec="1"] button[data-pdxv3-deck-card][data-pdxv3-lens="bundled"] .lb {
+    font-size: 11.5px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.1;
+    align-self: center;
+  }
+  .pdxv3-deck[data-pdxv3-deck-exec="1"] button[data-pdxv3-deck-card] .pdxv3-deck-pct,
+  .pdxv3-deck[data-pdxv3-deck-exec="1"] button[data-pdxv3-deck-card][data-deck-slot="left"] .pdxv3-deck-pct,
+  .pdxv3-deck[data-pdxv3-deck-exec="1"] button[data-pdxv3-deck-card][data-deck-slot="right"] .pdxv3-deck-pct {
+    white-space: nowrap;
+    font-size: 20px;
+    line-height: 1;
+    align-self: center;
+  }
+  .pdxv3-deck[data-pdxv3-deck-exec="1"] button[data-pdxv3-deck-card] .sb,
+  .pdxv3-deck[data-pdxv3-deck-exec="1"] button[data-pdxv3-deck-card] .ct {
+    white-space: nowrap;
+    font-size: 8.5px;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow: visible;
+    text-overflow: clip;
+    align-self: center;
+  }
+}

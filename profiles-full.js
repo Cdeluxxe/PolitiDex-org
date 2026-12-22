@@ -4429,7 +4429,10 @@
        Positions chip prints; otherwise the note says what the number is without
        numbers of its own, so no two figures on the page can disagree. */
     function _pdxTopicsNote(id, trN) {
-      var plain = 'stated positions plus issues known only from votes and actions, grouped by topic';
+      var rwEx = false;
+      try { rwEx = typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(id) === 'exec'; } catch (eR) { rwEx = false; }
+      var rwOnly = rwEx ? 'known only from executive actions' : 'known only from votes and actions';
+      var plain = 'stated positions plus issues ' + rwOnly + ', grouped by topic';
       try {
         var TR2 = window.PDXStanceTree;
         if (!TR2 || typeof TR2.leaves !== 'function') return plain;
@@ -4439,10 +4442,10 @@
         if (!sp || sp.total !== trN || sp.stated + sp.recordOnly !== sp.total) return plain;
         if (counts && typeof counts.stated === 'number' && counts.stated !== sp.stated) return plain;
         if (sp.stated > 0 && sp.recordOnly > 0) {
-          return sp.stated + ' stated + ' + sp.recordOnly + ' known only from votes and actions';
+          return sp.stated + ' stated + ' + sp.recordOnly + ' ' + rwOnly;
         }
         if (sp.stated > 0) return 'all ' + sp.stated + ' with a stated position';
-        if (sp.recordOnly > 0) return 'all ' + sp.recordOnly + ' known only from votes and actions, none stated';
+        if (sp.recordOnly > 0) return 'all ' + sp.recordOnly + ' ' + rwOnly + ', none stated';
       } catch (e) {}
       return plain;
     }

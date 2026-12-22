@@ -111,6 +111,34 @@ for (const page of ["index.html", "person.html"]) {
   ok(a > 0 && b > 0, page + " loads profiles-full.js and voting-record.js");
 }
 
+console.log("\n── 3b · executive action scope: Filter by action scope / Multi-Topic / callout / consistency");
+for (const s of ["(ex ? 'Filter by action scope' : 'Filter by bill type')", "label: ex ? 'Multi-Topic' : 'Omnibus Bills'", "sub: ex ? '1\\u20132 topics' : 'non-omnibus'", "(ex ? 'Multi-Topic Action Callout' : 'Omnibus Packaging Callout')", "data-pdxv3-deck-exec", "execOnly(pid) ? 'Multi-topic score drop' : 'Omnibus score drop'", "(exH ? 'Multi-Topic Score' : 'Omnibus Score')"]) {
+  ok(v3.includes(s), "compact-wva-v3.js carries " + s);
+}
+ok(/Broad executive orders can cover several unrelated issues at once, and multi-topic bills reach a president or governor/.test(v3), "executive callout copy is tailored to the executive branch");
+ok(/Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote/.test(v3), "legislators keep the Omnibus Packaging callout copy");
+ok(/: '<b>Omnibus Bills:<\/b> 3\+ topic packages bundled into a single yes-or-no vote\.'/.test(v3), "legislators keep the Omnibus Bills note");
+ok(/'<b>Focused:<\/b> Non-omnibus bills — narrow 1–2 topic votes/.test(v3), "legislators keep the non-omnibus Focused note");
+const lensCss = R("wva-lens.css");
+ok(/\.pdxv3-deck\[data-pdxv3-deck-exec="1"\] button\[data-pdxv3-deck-card\] \.pdxv3-deck-pct,[\s\S]{0,300}white-space: nowrap/.test(lensCss), "executive phone cards keep the percentage on one line");
+ok(!/^\.pdxv3-deck button\[data-pdxv3-deck-card\]/m.test(lensCss.slice(lensCss.indexOf('Executive-only filter cards'))), "phone card fit rules stay scoped to executive decks");
+const cs = R("consistency.js");
+ok(/function _rwExecOnly\(pid\)/.test(cs) && /window\.PDXRecordWording\(pid\) === 'exec'/.test(cs), "consistency.js guards PDXRecordWording for executive-only");
+for (const s of ["_rwExecOnly(pid) ? 'action' : 'vote'", "'No stated stance \\u00b7 executive actions only'", "'Multi-issue measure — one action, '"]) {
+  ok(cs.includes(s), "consistency.js carries " + s);
+}
+ok(/_rwExecOnly\(pid\) \? 'executive record' : 'voting record'/.test(cs), "consistency.js mapped-summary tooltip says executive record");
+ok(/return 'Multi-issue bill — one vote, ' \+ ctx\.count \+ ' issues\.' \+ tail;/.test(cs), "legislators keep 'Multi-issue bill — one vote'");
+ok(pf.includes("'known only from executive actions'"), "profiles-full.js topics note says known only from executive actions");
+ok(pf.includes("'known only from votes and actions'"), "profiles-full.js keeps 'known only from votes and actions' for legislators");
+const st = R("stance-tree.js");
+ok(/replace\('a pattern in the votes on file', 'a pattern in the actions on file'\)/.test(st), "stance-tree.js filter tooltip says actions on executive-only profiles");
+const wa = R("word-action.js");
+ok(/window\._pdxMappedSummaryText\(counts, pid\)/.test(wa), "word-action.js passes pid to the mapped summary");
+// The 📋 ledger chip count follows the row's lane noun, so executive rows read "· N actions".
+ok(/count: total \? \(total \+ ' ' \+ \(total === 1 \? n\.one : n\.many\)\) : ''/.test(cs) && /return \(ov && ov\.lane === 'exec'\) \? _LANE_NOUN\.exec : _LANE_NOUN\.record;/.test(cs), "📋 On record · not in Direction Match count uses the lane noun (actions on the executive lane)");
+ok(/exec: \{ one: 'action', many: 'actions'/.test(cs), "executive lane noun is action/actions");
+
 console.log("\n── 4 · crawl block (share-preview.ts)");
 const out = join(mkdtempSync(join(tmpdir(), "exec-wording-")), "share-preview.mjs");
 execFileSync(join(ROOT, "node_modules/.bin/esbuild"), [join(ROOT, "netlify/edge-functions/share-preview.ts"), "--bundle", "--platform=node", "--format=esm", "--outfile=" + out], { stdio: ["ignore", "ignore", "inherit"] });

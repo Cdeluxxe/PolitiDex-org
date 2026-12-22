@@ -106,8 +106,14 @@
     }
     deckPrevLens = lens;
   }
-  function deckTipHtml() {
+  function deckTipHtml(ex) {
     if (isFirstTipSeen()) return '';
+    if (ex) {
+      return '<div class="pdxv3-first-tip pdxv3-deck-tip" data-pdxv3-first-tip="1" role="note">' +
+        '<b>Why are these numbers different?</b> Each card scores a different set of executive actions — narrow 1–2 topic actions versus broad 3+ topic executive orders and multi-topic bills signed or vetoed. ' +
+        'Tap a card to switch the score.' +
+      '</div>';
+    }
     return '<div class="pdxv3-first-tip pdxv3-deck-tip" data-pdxv3-first-tip="1" role="note">' +
       '<b>Why are these numbers different?</b> Each card scores a different set of bills — Congress often packs unrelated riders into omnibus bills. ' +
       'Tap a bill type to switch the score.' +
@@ -121,8 +127,8 @@
     var ex = execOnly(pid);
     var pills = [
       { id: 'all',     label: ex ? 'All Actions' : 'All Votes', sub: 'combined', n: lc.all },
-      { id: 'focused', label: 'Focused',       sub: 'non-omnibus', n: lc.focused },
-      { id: 'bundled', label: 'Omnibus Bills', sub: '3+ topics',   n: lc.bundled }
+      { id: 'focused', label: 'Focused',       sub: ex ? '1\u20132 topics' : 'non-omnibus', n: lc.focused },
+      { id: 'bundled', label: ex ? 'Multi-Topic' : 'Omnibus Bills', sub: '3+ topics', n: lc.bundled }
     ];
     var btns = '';
     // 3-card rotating deck. Ring order All Votes -> Focused -> Omnibus Bills:
@@ -162,29 +168,29 @@
     }
     deckFromSlots = null;
     var note = lens === 'focused'
-      ? (ex ? '<b>Focused:</b> Non-omnibus measures — narrow 1–2 topic actions that show this executive&#39;s true position without bundled add-ons.'
+      ? (ex ? '<b>Focused:</b> Narrow 1–2 topic executive actions that show this executive&#39;s true position without broad multi-topic packages.'
             : '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.')
       : lens === 'bundled'
-      ? (ex ? '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single measure.'
+      ? (ex ? '<b>Multi-Topic:</b> Broad 3+ topic executive orders and multi-topic bills signed or vetoed as a whole.'
             : '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote.')
-      : (ex ? '<b>All Actions:</b> The combined average of every mapped action — narrow measures and omnibus packages together.'
+      : (ex ? '<b>All Actions:</b> The combined average of every mapped action — narrow 1–2 topic actions and broad 3+ topic actions together.'
             : '<b>All Votes:</b> The combined average of every mapped vote — narrow bills and omnibus packages together.');
     var open = !!lensExplainOpen;
     return '<div class="pdxv3-lens-wrap">' +
       '<div class="pdxv3-lens-top">' +
-        '<span class="pdxv3-lens-k">Filter by bill type</span>' +
+        '<span class="pdxv3-lens-k">' + (ex ? 'Filter by action scope' : 'Filter by bill type') + '</span>' +
         '<button type="button" class="pdxv3-lens-info' + (open ? ' is-open' : '') + '" data-pdxv3-lens-info' +
           ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="pdxv3-lens-explain">' +
           '<span aria-hidden="true">ⓘ</span> What&#39;s the difference?</button>' +
       '</div>' +
-      '<div class="pdxv3-lens-bar pdxv3-deck" role="group" aria-label="Filter Word vs Action by bill type — use left and right arrow keys to rotate">' + btns + '</div>' +
-      (deckTipHtml()) +
+      '<div class="pdxv3-lens-bar pdxv3-deck"' + (ex ? ' data-pdxv3-deck-exec="1"' : '') + ' role="group" aria-label="Filter Word vs Action by ' + (ex ? 'action scope' : 'bill type') + ' — use left and right arrow keys to rotate">' + btns + '</div>' +
+      (deckTipHtml(ex)) +
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
             (ex
-            ? '<p><b>Why three views?</b> Big bills often bundle many unrelated issues into one measure that a president or governor signs or vetoes as a whole. ' +
-              '<b>All Actions</b> is the combined average of every mapped action. <b>Focused</b> shows only non-omnibus measures (narrow 1–2 topic actions), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one measure. ' +
-              'Compare them to see if the score changes when omnibus bills are separated out. Every action still counts equally.</p>'
+            ? '<p><b>Why three views?</b> A president or governor acts through narrow 1–2 topic executive actions, and also through broad 3+ topic executive orders and multi-topic bills they sign or veto as a whole. ' +
+              '<b>All Actions</b> is the combined average of every mapped action. <b>Focused</b> shows only narrow 1–2 topic executive actions, and <b>Multi-Topic</b> shows only broad 3+ topic executive orders and multi-topic bills signed or vetoed. ' +
+              'Compare them to see if the score changes when broad multi-topic actions are separated out. Every action still counts equally.</p>'
             : '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
               '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote. ' +
               'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>') +
@@ -394,8 +400,11 @@
       if (BF && typeof BF.bundledDropBills === 'function') drop = BF.bundledDropBills(pid);
     } catch (e) { drop = null; }
     var dropDelta = snap && typeof snap.dropDelta === 'number' && snap.dropDelta > 0 ? snap.dropDelta : null;
+    var ex = execOnly(pid);
     var lead = dropDelta
-      ? ('Omnibus packaging accounts for a <b>' + dropDelta + '-point</b> shift from Focused bills. ')
+      ? (ex
+        ? ('Broad multi-topic actions account for a <b>' + dropDelta + '-point</b> shift from Focused actions. ')
+        : ('Omnibus packaging accounts for a <b>' + dropDelta + '-point</b> shift from Focused bills. '))
       : '';
     var billsHtml = '';
     if (drop && drop.bills && drop.bills.length) {
@@ -406,15 +415,18 @@
         var lbl = b.number ? (b.number + (b.title ? ' — ' + b.title : '')) : b.title;
         if (lbl.length > 64) lbl = lbl.slice(0, 61) + '…';
         chips += '<span class="pdxv3-drop-bill-chip" data-pdxv3-drop-bill="' + esc(b.measureKey || b.number) + '">' +
-          '<span class="bdg">Score-drop omnibus</span> ' + esc(lbl) + ' <small>(' + b.topicCount + ' topics)</small>' +
+          '<span class="bdg">' + (ex ? 'Score-drop multi-topic' : 'Score-drop omnibus') + '</span> ' + esc(lbl) + ' <small>(' + b.topicCount + ' topics)</small>' +
         '</span>';
       }
       billsHtml = '<div class="pdxv3-drop-bills" data-pdxv3-drop-bills="1">' + chips + '</div>';
     }
     return '<div class="pdxv3-omnibus-callout" data-pdxv3-omnibus-callout="1" role="note">' +
-      '<div class="pdxv3-oc-h">Omnibus Packaging Callout</div>' +
-      '<p>' + lead + 'Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote across competing issues. ' +
-      'PolitiDex separates Focused bills from Omnibus packages so voters can see the practice clearly.</p>' +
+      '<div class="pdxv3-oc-h">' + (ex ? 'Multi-Topic Action Callout' : 'Omnibus Packaging Callout') + '</div>' +
+      (ex
+        ? '<p>' + lead + 'Broad executive orders can cover several unrelated issues at once, and multi-topic bills reach a president or governor as one package to sign or veto as a whole. ' +
+          'PolitiDex separates Focused 1–2 topic actions from Multi-Topic actions so voters can see each clearly.</p>'
+        : '<p>' + lead + 'Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote across competing issues. ' +
+          'PolitiDex separates Focused bills from Omnibus packages so voters can see the practice clearly.</p>') +
       billsHtml +
     '</div>';
   }
@@ -459,7 +471,7 @@
           if (!lf.querySelector('.pdxv3-drop-badge-injected') && document.createElement) {
             var bdg = document.createElement('span');
             bdg.className = 'pdxv3-drop-badge pdxv3-drop-badge-injected';
-            bdg.textContent = 'Omnibus score drop';
+            bdg.textContent = execOnly(pid) ? 'Multi-topic score drop' : 'Omnibus score drop';
             lf.appendChild(bdg);
           }
           if (!firstTarget) firstTarget = lf;
@@ -530,7 +542,7 @@
       stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' stated only.';
     var snap = readLensSnapshot(pid);
     var exH = execOnly(pid);
-    var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? 'Omnibus Score' : (exH ? 'All Actions Score' : 'All Votes Score'));
+    var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
