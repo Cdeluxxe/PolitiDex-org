@@ -1474,10 +1474,10 @@ html.pdx-co-reduced-motion .pdx-co-pointer.is-tapping .pdx-co-pointer-ripple { a
   transform: translate(0, -12px) scale(0.7);
   transform-origin: 50% 40%;
   transition: transform 760ms cubic-bezier(.2,.8,.2,1), opacity 520ms ease;
-  pointer-events: auto;
+  pointer-events: none;
 }
-.pdx-co-hero.is-in { opacity: 1; transform: translate(0, 0) scale(1); }
-.pdx-co-hero.is-docking { opacity: 0; transition: transform 740ms cubic-bezier(.5,0,.3,1), opacity 700ms ease 80ms; }
+.pdx-co-hero.is-in:not(.is-docking) { opacity: 1; transform: translate(0, 0) scale(1); pointer-events: auto; }
+.pdx-co-hero.is-docking, .pdx-co-hero[hidden] { opacity: 0; pointer-events: none !important; transition: transform 740ms cubic-bezier(.5,0,.3,1), opacity 700ms ease 80ms; }
 .pdx-co-hero-emblem {
   width: 7.2rem;
   height: 7.2rem;
@@ -2169,7 +2169,14 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
 .pdx-co-glimpse-dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: #f5c542; }
 .pdx-co-glimpse[data-kind="listening"] .pdx-co-glimpse-dot { background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25); }
 .pdx-co-glimpse[data-kind="muted"] .pdx-co-glimpse-dot { background: #f87171; }
-.pdx-co-glimpse[data-kind="reply"] { pointer-events: auto; cursor: pointer; }
+/* Keep glimpse visual-only so it never intercepts taps on page cards or carousel arrows below. */
+.pdx-co-glimpse[data-kind="reply"] { pointer-events: none; }
+#pdx-compass-overlay[data-mode="idle"] .pdx-co-card,
+#pdx-compass-overlay .pdx-co-card[hidden],
+.pdx-co-glimpse[hidden],
+.pdx-co-tourbar[hidden],
+.pdx-co-guide-prompt[hidden],
+.pdx-co-hear[hidden] { pointer-events: none !important; }
 .pdx-co-glimpse-text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ══ First welcome: mic muted + locked, then unlock cue ══ */

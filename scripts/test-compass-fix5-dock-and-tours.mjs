@@ -23,6 +23,7 @@ const srv = await new Promise((resolve) => {
   const s = http.createServer((rq, rs) => {
     let p = decodeURIComponent((rq.url || "/").split("?")[0]);
     if (p === "/") p = "/index.html";
+    else if (p.startsWith("/p/")) p = "/person.html";
     let f = path.join(ROOT, p);
     if (!fs.existsSync(f) && fs.existsSync(f + ".html")) f = f + ".html";
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.writeHead(404); rs.end("nope"); return; }
@@ -373,6 +374,91 @@ try {
     await p.waitForTimeout(400);
     const idle = await snap();
     check("Fix #7: dock Pause while idle/listening does not mute the mic or stop the voice loop", idle.muted === false && idle.loop === true, JSON.stringify(idle));
+    await ctx.close();
+  }
+
+  // 6. Fix #7 phone-test patch: no dead taps, /p/* caption strip + no Andrew mid-sentence cut-off, clear button labels
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + "/", { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2200);
+    const labels = await p.evaluate(() => {
+      const ask = document.querySelector('#pdx-eye .pdx-co-bar-ask');
+      const talk = document.querySelector('#pdx-eye [data-co-bar="talk"]');
+      const mic = document.querySelector('#pdx-eye [data-co-bar="mic"]');
+      const voice = document.querySelector('#pdx-eye [data-co-bar="voice"]');
+      return { askText: ask ? ask.textContent.trim() : null, hasTalk: !!talk, hasMic: !!mic, hasVoice: !!voice };
+    });
+    check("Fix #7 patch: homepage top bar says 'Full screen' (not 'Ask') and removes duplicate Talk mic button",
+      labels.askText === "Full screen" && !labels.hasTalk && labels.hasMic && labels.hasVoice, JSON.stringify(labels));
+
+    // Dead-tap check: even when a reply glimpse is visible, pointer-events stays none and underlying carousel/page taps land
+    await p.evaluate(() => {
+      window.PDXCompassOverlay.speak("Checking that underlying page controls stay tappable while Compass is minimized.");
+    });
+    await p.waitForTimeout(400);
+    const tapCheck = await p.evaluate(() => {
+      const g = document.getElementById("pdx-compass-glimpse");
+      const gPe = g ? getComputedStyle(g).pointerEvents : "none";
+      const hero = document.getElementById("pdx-compass-hero");
+      const heroPe = hero ? getComputedStyle(hero).pointerEvents : "none";
+      const card = document.querySelector(".pdx-hs-card, .pdx-hs-stage, main a, main button");
+      let inside = false, hitTag = null;
+      if (card) {
+        card.scrollIntoView({ block: "center" });
+        const r = card.getBoundingClientRect();
+        const tx = r.left + r.width / 2;
+        const ty = Math.max(180, Math.min(r.top + Math.min(60, r.height / 2), window.innerHeight - 160));
+        const el = document.elementFromPoint(tx, ty);
+        inside = !!(el && (card === el || card.contains(el)) && !el.closest("#pdx-compass-overlay, #pdx-compass-glimpse, #pdx-compass-hero"));
+        hitTag = el ? (el.tagName + "#" + el.id) : null;
+      }
+      return { gPe, heroPe, inside, hitTag };
+    });
+    check("Fix #7 patch: minimized Compass overlays never intercept taps on underlying page cards",
+      tapCheck.gPe === "none" && tapCheck.heroPe === "none" && tapCheck.inside, JSON.stringify(tapCheck));
+    await ctx.close();
+  }
+
+  // 6b. Politician profile (/p/jon-ossoff): standalone top caption strip renders live karaoke & Andrew is not cut off by SpeechRecognition or minimize
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + "/p/jon-ossoff", { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2200);
+    const strip = await p.evaluate(() => {
+      const w = document.getElementById("pdx-compass-standalone-strip");
+      const t = document.getElementById("pdx-compass-topstrip");
+      const fsBtn = t ? Array.from(t.querySelectorAll('[data-co-bar="ask"]')).find((b) => /Full screen/i.test(b.textContent || "")) : null;
+      const r = t ? t.getBoundingClientRect() : null;
+      return { standalone: !!w, visible: !!(t && !t.hidden && r && r.height > 0), hasFullScreen: !!fsBtn };
+    });
+    check("Fix #7 patch: politician profile (/p/jon-ossoff) gets the slim top caption strip with 'Full screen' button",
+      strip.standalone && strip.visible && strip.hasFullScreen, JSON.stringify(strip));
+
+    await p.evaluate(() => {
+      window.__starts = 0;
+      window.PDXCompassOverlay.speak("I believe you mean the Epstein Files Transparency Act, HR 4405, and here is what the public record shows.");
+    });
+    await p.waitForTimeout(1400);
+    const speaking = await p.evaluate(() => {
+      const t = document.getElementById("pdx-compass-topstrip-text");
+      const playing = (window.__audios || []).filter((a) => a.src && a.src.startsWith("blob:") && !a.ended);
+      const a = playing[playing.length - 1];
+      return {
+        live: !!(t && t.getAttribute("data-karaoke") === "live"),
+        kw: t ? t.querySelectorAll(".pdx-co-kw").length : 0,
+        audioPlaying: !!(a && !a.paused && !a.ended),
+        recogStartsWhileSpeaking: window.__starts || 0
+      };
+    });
+    check("Fix #7 patch: live reply on /p/jon-ossoff renders karaoke caption strip and keeps Andrew playing without mic self-interruption",
+      speaking.live && speaking.kw >= 10 && speaking.audioPlaying && speaking.recogStartsWhileSpeaking === 0, JSON.stringify(speaking));
     await ctx.close();
   }
 } finally {
