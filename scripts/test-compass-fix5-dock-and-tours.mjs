@@ -264,6 +264,117 @@ try {
   const idleAfter = await micSnap(p5);
   check("Tapping the mic while idle (listening, no pending speech) mutes it and shows OFF", idleBefore.loop === true && idleAfter.muted === true && !idleAfter.loop && /is-off/.test(idleAfter.cls), JSON.stringify({ idleBefore, idleAfter }));
   await ctx5.close();
+
+  // 5. Compass Fix #7: popup removal, standalone top strip on /find /ballot /reps, karaoke per surface, dock Pause leaves mic alone
+  const init7 = () => {
+    try { localStorage.setItem("pdx_compass_welcomed_v1", "1"); localStorage.setItem("pdx_compass_intro_seen_v1", "1"); sessionStorage.setItem("pdx_coach_visit", "1"); } catch {}
+    window.__audios = [];
+    const OA = window.Audio;
+    window.Audio = function (...a) { const x = new OA(...a); window.__audios.push(x); return x; };
+    window.Audio.prototype = OA.prototype;
+    window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__starts = (window.__starts || 0) + 1; } stop() { if (this.onend) this.onend(); } abort() { if (this.onend) this.onend(); } };
+  };
+  const route7 = async (p) => {
+    await p.route("**/api/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
+    await p.route("**/api/compass-tts**", (r) => r.fulfill({ status: 200, contentType: "audio/mpeg", body: fs.readFileSync(path.join(ROOT, "assets/compass-audio/tour-people.mp3")) }));
+  };
+
+  // 5a. Redundant black "Compass is still with you" popup is gone on arrival with an active guided flow
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    await ctx.addInitScript(() => { try { sessionStorage.setItem("pdx_compass_guided_flow_v1", JSON.stringify({ active: true, step: "reps", at: Date.now() })); } catch {} });
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + "/me", { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2500);
+    const pop = await p.evaluate(() => { const g = document.getElementById("pdx-compass-guide-prompt"); return { visible: !!(g && !g.hidden), stillWithYou: /still with you/i.test(document.body.innerText), guided: !!sessionStorage.getItem("pdx_compass_guided_flow_v1") }; });
+    check("Fix #7: redundant black 'Compass is still with you' popup no longer appears on guided arrival", !pop.visible && !pop.stillWithYou, JSON.stringify(pop));
+    await ctx.close();
+  }
+
+  // 5b. Slim standalone top caption strip on pages without the homepage Eye bar
+  for (const pg of ["/find", "/ballot", "/reps"]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + pg, { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2200);
+    const s = await p.evaluate(() => {
+      const w = document.getElementById("pdx-compass-standalone-strip");
+      const t = document.getElementById("pdx-compass-topstrip");
+      const r = t ? t.getBoundingClientRect() : null;
+      return { standalone: !!w, wrapHidden: w ? w.hidden : null, strip: !!t, text: !!document.getElementById("pdx-compass-topstrip-text"), visible: !!(t && !t.hidden && r.height > 0 && r.width > 0), inView: !!(r && r.top >= 0 && r.top < 200), count: document.querySelectorAll("#pdx-compass-topstrip").length };
+    });
+    check("Fix #7: slim Compass top caption strip is injected and visible on " + pg, s.standalone && !s.wrapHidden && s.strip && s.text && s.visible && s.inView && s.count === 1, JSON.stringify(s));
+    await ctx.close();
+  }
+
+  // 5c. Karaoke paints the top strip's own word spans by index, with normal and missing/infinite audio duration
+  const kSnap = (p) => p.evaluate(() => {
+    const t = document.getElementById("pdx-compass-topstrip-text");
+    const sp = t ? Array.from(t.querySelectorAll(".pdx-co-kw")) : [];
+    const kb = document.getElementById("pdx-compass-karaoke");
+    return { live: !!t && t.getAttribute("data-karaoke") === "live", kw: sp.length, said: sp.filter((s) => s.classList.contains("is-said")).length, now: sp.findIndex((s) => s.classList.contains("is-now")), bSaid: kb ? kb.querySelectorAll(".pdx-co-kw.is-said").length : -1, bNow: kb ? Array.from(kb.querySelectorAll(".pdx-co-kw")).findIndex((s) => s.classList.contains("is-now")) : -1 };
+  });
+  for (const inf of [false, true]) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    if (inf) await ctx.addInitScript(() => { Object.defineProperty(HTMLMediaElement.prototype, "duration", { configurable: true, get() { return Infinity; } }); });
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + "/find", { waitUntil: "domcontentloaded" });
+    await p.waitForTimeout(2000);
+    await p.evaluate(() => window.PDXCompassOverlay.speak("Andrew is explaining how the top caption strip highlights each word while he talks, one word at a time."));
+    const samples = [];
+    for (let i = 0; i < 7; i++) { await p.waitForTimeout(650); samples.push(await kSnap(p)); }
+    const live = samples.filter((s) => s.live && s.kw > 0);
+    const advanced = live.some((s) => s.said >= 2 && s.now >= 2);
+    const moved = live.length >= 2 && live[live.length - 1].now > live[0].now;
+    const aligned = live.every((s) => s.bSaid === s.said && (s.bNow === s.now || s.bNow === -1));
+    check("Fix #7: top caption strip highlights Andrew's words one by one on /find" + (inf ? " even when audio duration is Infinity/missing" : ""), advanced && moved && aligned, JSON.stringify(samples));
+    await ctx.close();
+  }
+
+  // 5d. Dock Pause only pauses/resumes Andrew playback and never mutes the mic
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(init7);
+    const p = await ctx.newPage();
+    await route7(p);
+    await p.goto(base + "/find", { waitUntil: "domcontentloaded" });
+    await p.waitForSelector("#pdx-compass-dockctl", { timeout: 10000 });
+    await p.waitForTimeout(800);
+    const snap = () => p.evaluate(() => {
+      const A = window.PDXCompassOverlay;
+      const playing = (window.__audios || []).filter((a) => a.src && a.src.startsWith("blob:") && !a.ended);
+      const a = playing[playing.length - 1];
+      return { muted: A.micMuted(), loop: A.voiceLoopActive(), paused: A.isCompassPaused(), audioPaused: a ? a.paused : null, t: a ? +a.currentTime.toFixed(2) : null };
+    });
+    await p.click('#pdx-compass-dockctl [data-dock="mic"]');
+    await p.waitForTimeout(400);
+    const on = await snap();
+    await p.evaluate(() => window.PDXCompassOverlay.speak("Andrew is speaking a long sentence here so that we have plenty of time to pause him midway through the playback and then resume."));
+    await p.waitForTimeout(1500);
+    const speaking = await snap();
+    await p.click('#pdx-compass-dockctl [data-dock="pause"]');
+    await p.waitForTimeout(500);
+    const paused = await snap();
+    await p.waitForTimeout(700);
+    const pausedLater = await snap();
+    check("Fix #7: dock Pause pauses Andrew's playback and leaves the mic unmuted and listening", on.muted === false && on.loop === true && speaking.audioPaused === false && paused.paused === true && paused.audioPaused === true && pausedLater.t === paused.t && paused.muted === false && paused.loop === true, JSON.stringify({ on, speaking, paused, pausedLater }));
+    await p.click('#pdx-compass-dockctl [data-dock="pause"]');
+    await p.waitForTimeout(600);
+    const resumed = await snap();
+    check("Fix #7: tapping dock Pause again resumes Andrew's playback and leaves the mic unmuted and listening", resumed.paused === false && resumed.audioPaused === false && resumed.t > paused.t && resumed.muted === false && resumed.loop === true, JSON.stringify({ paused, resumed }));
+    await p.waitForTimeout(12000);
+    await p.click('#pdx-compass-dockctl [data-dock="pause"]');
+    await p.waitForTimeout(400);
+    const idle = await snap();
+    check("Fix #7: dock Pause while idle/listening does not mute the mic or stop the voice loop", idle.muted === false && idle.loop === true, JSON.stringify(idle));
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   srv.close();

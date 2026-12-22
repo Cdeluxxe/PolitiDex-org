@@ -5745,7 +5745,9 @@
         return;
       }
     }
-    if (g && !onFind) showGuidePrompt('Compass is still with you — ask anything, or tap Stop Compass to end.');
+    // Compass fix #7: the redundant "Compass is still with you" popup is gone.
+    // The top caption strip + dock already show Compass is with the visitor.
+    if (g && !onFind) hideGuidePrompt();
     // Conversation left open on the previous page → reopen it with full history.
     if (!g && chatSessionOpen() && hasSavedChat() && ui.root.getAttribute('data-mode') !== 'chat' && !welcomeOpen() &&
         !(pageNavArrived || compassPageNavWantsCollapsed() || readCompassPageNavHandoff(false))) {
@@ -6131,12 +6133,25 @@
     return toggleVoiceMuted();
   }
 
+  // Compass fix #7: the dock Pause/Resume button ONLY pauses/resumes Andrew's
+  // (or a clip's) spoken playback. It never mutes, stops, or restarts the mic,
+  // It still skips an arrival mini tour's highlight, as in Fix #5.
   function toggleCompassPauseOnly() {
-    if (compassPaused) return resumeCompassPlayback();
-    var stoppedTour = miniTourActive ? stopMiniPageTour(true) : false;
-    if (isCompassTalkingOrPaused()) return pauseCompassPlayback();
-    if (stoppedTour) { syncDockControls(); return true; }
-    return false;
+    var micWasMuted = micMuted();
+    var loopWasOn = !!voiceLoop;
+    var res;
+    if (compassPaused) res = resumeCompassPlayback();
+    else {
+      // Keep Fix #5 behavior: Pause also skips an arrival mini page-tour highlight.
+      var stoppedTour = miniTourActive ? stopMiniPageTour(true) : false;
+      if (andrewIsPlaying() || clipIsPlaying() || (root.speechSynthesis && root.speechSynthesis.speaking) || tourActive) res = pauseCompassPlayback();
+      else res = !!stoppedTour;
+    }
+    // Defensive: playback pause must never change the visitor's mic state.
+    if (micMuted() !== micWasMuted) setMicMuted(micWasMuted);
+    if (loopWasOn && !voiceLoop) { try { voiceLoop = true; } catch (e) {} }
+    syncDockControls();
+    return res;
   }
 
   /* Play an instant pre-baked Andrew acknowledgment clip ("Got it, pulling that up.")
@@ -6248,14 +6263,20 @@
   }
   function karaokePaint(idx) {
     if (!karaokeEl) return;
-    var spans = karaokeEl.querySelectorAll('.pdx-co-kw');
+    // Compass fix #7: paint each caption surface by its own word index (data-w).
+    // Previously the bubble spans and the top-strip spans were concatenated, so the
+    // top strip's words sat at offsets >= word count and never got highlighted.
     var topEl = doc.getElementById('pdx-compass-topstrip-text');
-    if (topEl && topEl.getAttribute('data-karaoke') === 'live') {
-      spans = Array.prototype.slice.call(spans).concat(Array.prototype.slice.call(topEl.querySelectorAll('.pdx-co-kw')));
-    }
-    for (var i = 0; i < spans.length; i++) {
-      spans[i].classList.toggle('is-said', i < idx);
-      spans[i].classList.toggle('is-now', i === idx);
+    var lists = [karaokeEl.querySelectorAll('.pdx-co-kw')];
+    if (topEl && topEl.getAttribute('data-karaoke') === 'live') lists.push(topEl.querySelectorAll('.pdx-co-kw'));
+    for (var L = 0; L < lists.length; L++) {
+      var spans = lists[L];
+      for (var i = 0; i < spans.length; i++) {
+        var wi = parseInt(spans[i].getAttribute('data-w'), 10);
+        if (isNaN(wi)) wi = i;
+        spans[i].classList.toggle('is-said', wi < idx);
+        spans[i].classList.toggle('is-now', wi === idx);
+      }
     }
   }
   function karaokeProgress(frac) {
@@ -6312,11 +6333,16 @@
     }
     if (karaokeEl && karaokeEl.getAttribute('data-clip') === 'andrew-live') karaokeEl.hidden = true;
   }
+  // Streamed / chunked MP3s can report duration NaN or Infinity until fully
+  // buffered; fall back to a spoken-rate estimate (~165 wpm) so the highlight runs.
+  function andrewKaraokeDuration() {
+    var d = andrewEl ? andrewEl.duration : NaN;
+    if (d && isFinite(d) && d > 0) return d;
+    return Math.max(2, karaokeWords.length * 0.36);
+  }
   function andrewKaraokeFromAudio() {
     if (!andrewKaraoke || !andrewEl) return;
-    var d = andrewEl.duration;
-    if (!d || !isFinite(d)) d = Math.max(2, karaokeWords.length * 0.36);
-    karaokeProgress(andrewEl.currentTime / d);
+    karaokeProgress(andrewEl.currentTime / andrewKaraokeDuration());
   }
   function andrewKaraokeTick() {
     if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} }
@@ -6332,6 +6358,18 @@
     try { stopClip(); } catch (e) {}
     andrewKaraoke = { seq: seq };
     karaokeShowText(text);
+    try {
+      andrewEl.onloadedmetadata = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
+      andrewEl.ondurationchange = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
+      andrewEl.onplay = function () {
+        if (seq !== andrewSeq || !andrewKaraoke || andrewKaraokeRaf) return;
+        andrewKaraokeTick();
+      };
+      andrewEl.onpause = function () {
+        if (seq !== andrewSeq) return;
+        if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} andrewKaraokeRaf = 0; }
+      };
+    } catch (e) {}
     andrewKaraokeTick();
   }
 
@@ -7379,7 +7417,16 @@
     lastTopStripLine = clean;
     try { if (ss()) ss().setItem(TOP_LINE_KEY, clean); } catch (e) {}
     var txtEl = doc.getElementById('pdx-compass-topstrip-text');
-    if (txtEl) txtEl.textContent = clean;
+    // Compass fix #7: while a live Andrew reply is karaoke-highlighted, a repeat of
+    // the same line (log append, arrival sync) must not flatten the word spans.
+    var liveSame = !!(txtEl && txtEl.getAttribute('data-karaoke') === 'live' && andrewKaraoke &&
+      txtEl.querySelector('.pdx-co-kw') &&
+      (txtEl.textContent.replace(/\s+/g, ' ').trim() === clean ||
+       karaokeWords.join(' ').slice(0, 220).indexOf(clean.replace(/…$/, '').trim()) === 0));
+    if (txtEl && !liveSame) {
+      if (txtEl.getAttribute('data-karaoke') === 'live') txtEl.removeAttribute('data-karaoke');
+      txtEl.textContent = clean;
+    }
     var lineBtn = doc.querySelector('#pdx-compass-topstrip .pdx-co-topstrip-line');
     if (lineBtn) lineBtn.title = clean;
   }
@@ -7427,9 +7474,57 @@
     return surface;
   }
 
+  // Compass fix #7: pages without the homepage All-Seeing Eye bar (Find Your
+  // Districts /find, Ballot & Location) get their own slim Compass caption strip
+  // pinned under the page header, so Compass stays visible and captions (with the
+  // live karaoke highlight) keep showing after Compass navigates there.
+  function ensureStandaloneTopStrip() {
+    if (doc.getElementById('pdx-compass-topstrip')) return doc.getElementById('pdx-compass-topstrip');
+    if (doc.getElementById('pdx-eye')) return null;
+    if (!doc.body || pageKind() !== 'public') return null;
+    var path = currentPath();
+    if (!(path === '/find' || path === '/ballot' || path === '/reps')) return null;
+    if (!doc.getElementById('pdx-co-standalone-strip-css')) {
+      var st = doc.createElement('style');
+      st.id = 'pdx-co-standalone-strip-css';
+      st.textContent =
+        '#pdx-compass-standalone-strip{position:sticky;top:0;z-index:2147482000;display:flex;justify-content:center;padding:4px 8px;background:rgba(7,14,28,0.92);border-bottom:1px solid rgba(245,200,66,0.22);}' +
+        '#pdx-compass-standalone-strip[hidden]{display:none !important;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip{display:flex;align-items:center;gap:0.42rem;width:100%;max-width:720px;padding:0.2rem 0.5rem 0.2rem 0.62rem;min-height:26px;border-radius:9999px;background:rgba(11,22,40,0.82);border:1px solid rgba(245,200,66,0.28);overflow:hidden;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip[hidden]{display:none !important;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-dot{flex-shrink:0;width:6px;height:6px;border-radius:9999px;background:#f5c842;box-shadow:0 0 6px rgba(245,200,66,0.7);}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip[data-state="listening"] .pdx-co-topstrip-dot{background:#38bdf8;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-who{flex-shrink:0;font:700 0.66rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#f5c842;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-line{flex:1;min-width:0;appearance:none;border:0;background:transparent;padding:0;margin:0;text-align:left;color:#e7eefb;font:400 0.76rem/1.25 "Barlow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-tour{flex-shrink:0;appearance:none;border:1px solid rgba(148,163,184,0.3);background:rgba(19,35,63,0.82);color:#dbe7ff;border-radius:9999px;padding:0 0.5rem;height:18px;font:700 0.62rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}';
+      (doc.head || doc.documentElement).appendChild(st);
+    }
+    var wrap = doc.createElement('div');
+    wrap.id = 'pdx-compass-standalone-strip';
+    wrap.className = 'pdx-co-standalone-strip';
+    wrap.setAttribute('data-standalone', 'true');
+    wrap.innerHTML =
+      '<div id="pdx-compass-topstrip" class="pdx-co-topstrip" data-state="idle" role="status" aria-live="polite">' +
+        '<span class="pdx-co-topstrip-dot" aria-hidden="true"></span>' +
+        '<span class="pdx-co-topstrip-who">Compass</span>' +
+        '<button type="button" class="pdx-co-topstrip-line" data-co-bar="ask" title="Open Compass"><span id="pdx-compass-topstrip-text"></span></button>' +
+        '<button type="button" class="pdx-co-topstrip-tour" data-co-bar="tour" aria-label="Guided tour of PolitiDex" title="Take a guided tour">Tour</button>' +
+      '</div>';
+    var hdr = doc.querySelector('header.pdx-sh-bar, body > header');
+    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(wrap, hdr.nextSibling);
+    else doc.body.insertBefore(wrap, doc.body.firstChild);
+    var txt = doc.getElementById('pdx-compass-topstrip-text');
+    var line = lastTopStripLine || DEFAULT_TOP_LINE;
+    try { var saved = ss() && ss().getItem(TOP_LINE_KEY); if (saved) line = saved; } catch (e) {}
+    if (txt) txt.textContent = stripCompassMarkdownLinks(line);
+    wrap.hidden = !readSettings().floating;
+    return doc.getElementById('pdx-compass-topstrip');
+  }
+
   function bindUnifiedTopStrip() {
     if (topStripBound) return;
-    var eye = doc.getElementById('pdx-eye');
+    try { ensureStandaloneTopStrip(); } catch (e) {}
+    var eye = doc.getElementById('pdx-eye') || doc.getElementById('pdx-compass-standalone-strip');
     if (!eye) return;
     topStripBound = true;
     try {
