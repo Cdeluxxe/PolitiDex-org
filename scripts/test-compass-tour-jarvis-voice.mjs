@@ -120,7 +120,7 @@ async function browserChecks() {
     check("handoff is NOT spoken by browser speechSynthesis", !st.spoken.some((t) => /AI guide for/.test(t)), JSON.stringify(st.spoken));
     check("no browser speechSynthesis voice is used anywhere in intro → handoff → tour", st.spoken.length === 0, JSON.stringify(st.spoken));
     check("four-tab tour follows the handoff with the male neural tour clips", iRec > iHand && ["tour-ballot.mp3", "tour-people.mp3", "tour-district.mp3"].every((c) => st.clips.includes(c)), JSON.stringify(seq));
-    check("compact dock pop-up has 4 controls (mic + voice + pause + tuck), no duplicate talk button", st.dockBtns.length === 4 && st.dockBtns[0] === "mic" && st.dockBtns[1] === "voice" && st.dockBtns[2] === "pause" && st.dockBtns[3] === "tuck", JSON.stringify(st.dockBtns));
+    check("compact dock pop-up has 3 clean controls (mic + pause + tuck), no redundant voice mute or duplicate talk button", st.dockBtns.length === 3 && st.dockBtns[0] === "mic" && st.dockBtns[1] === "pause" && st.dockBtns[2] === "tuck", JSON.stringify(st.dockBtns));
     const visible = await p.evaluate(() => document.body.innerText);
     check("visible UI text never shows phonetic respelling", !/Polla tuh|Polituh/i.test(visible));
     await ctx.close();
@@ -208,7 +208,7 @@ async function browserChecks() {
       const r = window.__recogs[window.__recogs.length - 1];
       r.emitFinal("I want to know how often Donald Trump votes on government transparency");
     });
-    await p2.waitForTimeout(1500);
+    await p2.waitForTimeout(2100);
     const b3 = await p2.evaluate(() => ({
       ttsCalls: window.__ttsCalls.slice(),
       andrewAudio: window.__andrewPlays.slice(),
@@ -279,7 +279,7 @@ async function browserChecks() {
       const r = window.__recogs[window.__recogs.length - 1];
       r.emitFinal("Take me to where I can set my stances");
     });
-    await p2.waitForTimeout(1200);
+    await p2.waitForTimeout(2100);
     const b5 = await p2.evaluate(() => ({
       navigated: window.__navigated.slice(),
       logText: document.querySelector(".pdx-co-log")?.textContent || ""

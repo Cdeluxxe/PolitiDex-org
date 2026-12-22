@@ -460,6 +460,23 @@ function dedupePeople(list) {
   return list.filter((p) => (seen.has(p.pid) ? false : (seen.add(p.pid), true)));
 }
 
+// Common English words that also happen to be politician surnames (e.g. "best" -> Russell Best).
+// Never match a politician by a single bare last name from this list unless a first name or explicit title/state is present.
+export const COMMON_WORD_SURNAMES = new Set([
+  "best", "most", "long", "green", "young", "white", "black", "brown",
+  "good", "strong", "rich", "price", "page", "hill", "king", "hall",
+  "bell", "cook", "reed", "case", "love", "cash", "wild", "house",
+  "bill", "banks", "brooks", "burns", "cross", "day", "fields", "flowers",
+  "ford", "fox", "french", "frost", "grant", "gray", "hart", "hunt",
+  "joyce", "lane", "law", "lee", "little", "lynch", "mann", "marsh",
+  "may", "miller", "moody", "moon", "moore", "moss", "murphy", "neal",
+  "newman", "noble", "north", "parks", "payne", "peters", "pierce", "pope",
+  "porter", "powers", "rice", "rivers", "rose", "ross", "roy", "ryan",
+  "savage", "scott", "sharp", "shaw", "short", "smith", "snow", "sparks",
+  "steele", "stone", "summers", "swift", "tate", "taylor", "ward", "waters",
+  "webb", "wells", "west", "wise", "wolf", "wood", "woods", "wright",
+]);
+
 export function resolveCompassPerson(target, index = defaultCompassEntityIndex()) {
   const { q, rest } = extractQualifiers(normalizeEntityText(target));
   const tokens = nameTokens(rest);
@@ -485,6 +502,11 @@ export function resolveCompassPerson(target, index = defaultCompassEntityIndex()
     how = "prefix";
   }
   if (!cands.length && tokens.length === 1 && tokens[0].length >= 3) {
+    // Never match a single bare English word surname (e.g. "best" -> Russell Best)
+    // unless the query also supplied an explicit title (Sen./Rep./etc.) or state.
+    if (!q.title && !q.state && COMMON_WORD_SURNAMES.has(tokens[0])) {
+      return { status: "none", how: "common_word_surname" };
+    }
     cands = index.people.filter((p) => p.last === tokens[0]);
     how = "last";
   }

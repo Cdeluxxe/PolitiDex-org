@@ -2162,6 +2162,7 @@
     if (navIntent) { executeClientNavigation(navIntent, false); return; }
     var pnFallback = detectClientPageNavFallback(text);
     setState('thinking');
+    playAckClip();
     var sgReply = buildLocalCompassReply(text);
     var pnOffline = function () {
       if (pnFallback) { runClientPageNavFallback(pnFallback, false); return true; }
@@ -2209,7 +2210,7 @@
      Tap Talk → Compass listens (browser SpeechRecognition when available, so the
      words go to the AI as text — the same reliable path as typing). After the
      reply is spoken, listening restarts automatically until Stop / close / typing. */
-  var VOICE_SILENCE_DEBOUNCE_MS = 1650;
+  var VOICE_SILENCE_DEBOUNCE_MS = 1300;
   var voiceLoop = false;
   var inPlaceVoice = false; // conversation running while the chat drawer stays closed
   var firstIntroLocked = false; // Fix 7: true while the first welcome intro + handoff plays
@@ -2277,6 +2278,11 @@
       },
       hasPending: function () { return !committed && !!combined(); },
       hasFinal: function () { return !committed && finalParts.length > 0; },
+      commitInterim: function () {
+        if (committed) return;
+        var im = String(interimText || '').trim();
+        if (im) { finalParts.push(im); interimText = ''; }
+      },
       text: combined,
       flushNow: flush,
       cancel: function () {
@@ -2367,6 +2373,7 @@
     var pnFallback = detectClientPageNavFallback(text);
     setState('thinking');
     setMicUi(voiceLoop ? 'busy' : 'idle');
+    playAckClip();
     var sgReply = buildLocalCompassReply(text);
     var pnOffline = function () {
       if (pnFallback) { runClientPageNavFallback(pnFallback, true); return true; }
@@ -2452,20 +2459,12 @@
         stopVoiceLoop('No microphone was found — you can type right here anytime.');
         syncDockControls();
       } else if (err === 'no-speech') {
-        // Benign silence timeout: never mute the mic; submit any captured speech
-        // and otherwise let onend gently resume listening.
-        if (buf === voiceTurnBuf && buf.hasPending()) {
-          buf.flushNow();
-        }
+        // Benign silence timeout: never mute the mic; keep any pending debounce
+        // timer running and let onend smoothly restart listening.
       } else if (err === 'aborted' || err === 'network') {
-        // Flush any captured speech before handling a transient abort/network hiccup,
-        // and never flip micMuted = true.
-        if (buf === voiceTurnBuf && buf.hasPending()) {
-          buf.flushNow();
-          return;
-        }
+        // Transient hiccup: never flip micMuted = true; let onend restart cleanly.
         recogRapidEnds++;
-        if (recogRapidEnds >= 5) {
+        if (recogRapidEnds >= 5 && !(buf === voiceTurnBuf && buf.hasPending())) {
           failed = true;
           stopVoiceLoop('Mic paused — tap Talk when you are ready to speak.');
           syncDockControls();
@@ -2477,13 +2476,24 @@
       recog = null;
       if (failed || !voiceLoop || micMuted()) return;
       var elapsed = Date.now() - recogStartedAt;
-      // If ANY non-empty transcript was captured before recognition ended (final
-      // OR interim on mobile Chrome), auto-submit it right away instead of dropping it.
-      if (buf === voiceTurnBuf && buf.hasPending()) {
-        if (buf.flushNow()) return;
+      // If a transcript is pending, do NOT cut the user off mid-sentence!
+      // Promote any interim text into finalParts and restart recognition with
+      // keepBuffer=true so continued speech appends and resets the 1.3s silence
+      // debounce timer; if the user is done talking, the debounce timer commits.
+      var hasPendingSpeech = (buf === voiceTurnBuf && buf.hasPending());
+      if (hasPendingSpeech) {
+        buf.commitInterim();
+        recogRapidEnds = 0;
+        voiceRestartTimer = setTimeout(function () {
+          voiceRestartTimer = null;
+          if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && state !== 'thinking' && state !== 'speaking') {
+            startRecognitionTurn(buf === voiceTurnBuf && buf.hasPending());
+          }
+        }, 120);
+        return;
       }
-      // Rapid empty-end circuit breaker: tolerate benign mobile Chrome restarts
-      // and never flip micMuted = true.
+      // Rapid empty-end circuit breaker: only trips on broken instant-fail loops
+      // (<700ms with zero speech), and NEVER flips micMuted = true.
       if (!recogGotSpeech && elapsed < 700) {
         recogRapidEnds++;
         if (recogRapidEnds >= 3) {
@@ -2491,7 +2501,7 @@
           syncDockControls();
           return;
         }
-      } else if (elapsed >= 2000) {
+      } else if (elapsed >= 700 || recogGotSpeech) {
         recogRapidEnds = 0;
       }
       var delay = Math.min(2000, 350 * Math.pow(2, Math.min(recogRapidEnds, 3)));
@@ -5917,6 +5927,8 @@
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
   var CLIP_VERSION = '?v=andrew-7'; // cache-bust so phones never replay a stale cached clip (andrew-7: Colt-approved "Po-lit-e-Dex" intro + handoff)
+  var ACK_CLIPS = ['ack-1', 'ack-2'];
+  var ackClipIdx = 0;
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
@@ -5951,7 +5963,7 @@
     if (preloadedClips) return;
     preloadedClips = true;
     try {
-      Object.keys(CLIP_TEXT).forEach(function (k) {
+      Object.keys(CLIP_TEXT).concat(ACK_CLIPS).forEach(function (k) {
         var a = new root.Audio();
         a.preload = 'auto';
         a.src = CLIP_BASE + k + '.mp3' + CLIP_VERSION;
@@ -6041,6 +6053,19 @@
     if (isCompassTalkingOrPaused()) return pauseCompassPlayback();
     if (stoppedTour) { syncDockControls(); return true; }
     return false;
+  }
+
+  /* Play an instant pre-baked Andrew acknowledgment clip ("Got it, pulling that up.")
+     the moment a query submits so there is zero dead air while /api/compass loads. */
+  function playAckClip() {
+    try {
+      var s = readSettings();
+      if (compassPaused || voiceMuted() || !s.voiceAutoSpeak || s.voicePreset === 'text_only') return false;
+      var key = ACK_CLIPS[ackClipIdx % ACK_CLIPS.length];
+      ackClipIdx = (ackClipIdx + 1) % ACK_CLIPS.length;
+      playClip(key, {});
+      return key;
+    } catch (e) { return false; }
   }
 
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
@@ -6337,10 +6362,9 @@
     el.className = 'pdx-co-dockctl';
     el.id = 'pdx-compass-dockctl';
     el.setAttribute('role', 'group');
-    el.setAttribute('aria-label', 'Compass mic, voice, pause, and tuck controls');
+    el.setAttribute('aria-label', 'Compass mic, pause, and tuck controls');
     el.innerHTML =
       '<button type="button" class="pdx-co-dockbtn" data-dock="mic" aria-pressed="false"></button>' +
-      '<button type="button" class="pdx-co-dockbtn" data-dock="voice" aria-pressed="false"></button>' +
       '<button type="button" class="pdx-co-dockbtn" data-dock="pause" aria-pressed="false"></button>' +
       '<button type="button" class="pdx-co-dockbtn" data-dock="tuck" aria-pressed="false"></button>';
     ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(function (type) {
@@ -6399,12 +6423,14 @@
     m.classList.toggle('is-mic-cue', !micLocked && firstIntroMicCue && mm);
     if (!micLocked && firstIntroMicCue && mm) m.title = 'Unmute mic to talk with Compass whenever you are ready';
     m.classList.toggle('is-off', mm);
-    /* Dedicated Voice mute/unmute button */
-    v.innerHTML = vm ? ICON_SPK_OFF : ICON_SPK;
-    v.setAttribute('aria-pressed', vm ? 'true' : 'false');
-    v.setAttribute('aria-label', vm ? 'Unmute voice — turn Compass spoken audio back on' : 'Mute voice — turn Compass spoken audio off');
-    v.title = vm ? 'Unmute voice (audio on)' : 'Mute voice (audio off)';
-    v.classList.toggle('is-off', vm);
+    /* Dedicated Voice mute/unmute button (removed from dock; guarded if present) */
+    if (v) {
+      v.innerHTML = vm ? ICON_SPK_OFF : ICON_SPK;
+      v.setAttribute('aria-pressed', vm ? 'true' : 'false');
+      v.setAttribute('aria-label', vm ? 'Unmute voice — turn Compass spoken audio back on' : 'Mute voice — turn Compass spoken audio off');
+      v.title = vm ? 'Unmute voice (audio on)' : 'Mute voice (audio off)';
+      v.classList.toggle('is-off', vm);
+    }
     /* Dedicated Pause/Resume button */
     if (p) {
       var talkingNow = isCompassTalkingOrPaused();
@@ -6649,7 +6675,7 @@
     var away = tourActive || ui.root.getAttribute('data-docked') === 'true' || heroActive;
     var r;
     try { r = ui.orb.getBoundingClientRect(); } catch (e) { return; }
-    var w = Math.min(dockCtlEl.offsetWidth || 136, Math.max(80, vw - pad * 2));
+    var w = Math.min(dockCtlEl.offsetWidth || 104, Math.max(80, vw - pad * 2));
     var h = dockCtlEl.offsetHeight || 36;
     if (away) {
       // Orb is busy elsewhere (hero intro, tour, roaming): keep the controls parked by the corner home spot.

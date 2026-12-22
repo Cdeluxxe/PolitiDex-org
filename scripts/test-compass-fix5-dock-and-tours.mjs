@@ -55,7 +55,7 @@ try {
     const vw = document.documentElement.clientWidth;
     return { btns, dr: { left: dr.left, right: dr.right, width: dr.width }, or: { left: or.left, right: or.right }, vw, hidden: dock.hidden };
   });
-  check("360px /me PersonalDex: 4 dock buttons present (mic, voice, pause, tuck)", JSON.stringify(dockGeom.btns) === JSON.stringify(["mic", "voice", "pause", "tuck"]), JSON.stringify(dockGeom.btns));
+  check("360px /me PersonalDex: 3 clean dock buttons present (mic, pause, tuck; no redundant voice mute)", JSON.stringify(dockGeom.btns) === JSON.stringify(["mic", "pause", "tuck"]), JSON.stringify(dockGeom.btns));
   check("360px /me PersonalDex: dock strictly inside viewport (no right-edge clipping)", !dockGeom.hidden && dockGeom.dr.left >= 4 && dockGeom.dr.right <= dockGeom.vw - 4, JSON.stringify(dockGeom));
   check("360px /me PersonalDex: orb strictly inside viewport", dockGeom.or.left >= 0 && dockGeom.or.right <= dockGeom.vw, JSON.stringify(dockGeom));
 
@@ -131,19 +131,23 @@ try {
   });
   check("Mic stays unmuted after benign no-speech and aborted events", !micStayUnmuted.mutedAfterNoSpeech && !micStayUnmuted.mutedAfterAborted, JSON.stringify(micStayUnmuted));
 
-  // Test interim transcript captured before onend auto-submits instead of being dropped
+  // Test mid-sentence onend does NOT cut off early, combines continued speech across restart, and submits after ~1.3s silence debounce
   const interimSubmitted = await p2.evaluate(async () => {
     const api = window.PDXCompassOverlay;
     if (api.micMuted()) api.toggleMicMuted();
     api.startInPlaceListening();
     await new Promise((r) => setTimeout(r, 50));
-    const r = window.__recogs[window.__recogs.length - 1];
-    r.emitInterimAndEnd("Where do I go to set my stances");
+    const r1 = window.__recogs[window.__recogs.length - 1];
+    r1.emitInterimAndEnd("Where do I go");
     await new Promise((r) => setTimeout(r, 350));
+    const earlyLog = document.querySelector(".pdx-co-log")?.textContent || "";
+    const r2 = window.__recogs[window.__recogs.length - 1];
+    r2.emitInterimAndEnd("to set my stances");
+    await new Promise((r) => setTimeout(r, 1550));
     const logText = document.querySelector(".pdx-co-log")?.textContent || "";
-    return { logText, micMuted: api.micMuted() };
+    return { earlyLog, logText, micMuted: api.micMuted() };
   });
-  check("Interim transcript captured before onend auto-submits instead of dropping", /Where do I go to set my stances/i.test(interimSubmitted.logText) && !interimSubmitted.micMuted, JSON.stringify(interimSubmitted));
+  check("Mid-sentence onend waits for 1.3s silence debounce, combines full sentence, and keeps mic unmuted", !/Where do I go/i.test(interimSubmitted.earlyLog) && /Where do I go to set my stances/i.test(interimSubmitted.logText) && !interimSubmitted.micMuted, JSON.stringify(interimSubmitted));
   await ctx2.close();
 
   // 3. Fix 4: Arrival mini page-tours on /sunlight & /find highlight target, call Andrew TTS, and stop on Pause/Tuck

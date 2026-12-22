@@ -57,7 +57,17 @@ for (const [label, run] of [["typed", typed], ["spoken", spoken]]) {
   check(label + ": existing politician jump keeps its route and gains collapse hint", nav(t) === "/p/sanders" && pnav(t)?.collapse === true, J(t.stage_directions));
   t = await run("Where does Bernie Sanders stand on healthcare?");
   check(label + ": existing politician + topic jump gains topic scroll hint", /topic=healthcare/.test(nav(t)) && pnav(t)?.scroll === "topic", J(t.stage_directions));
+  // Common English word surnames ("best" != Russell Best) & ranking/discovery questions
+  for (const q of [
+    "I want to dig into what politician supports public land the best",
+    "What politician aligns best with protecting public land?",
+    "Who supports public land the most?",
+  ]) {
+    t = await run(q);
+    check(label + ": " + JSON.stringify(q) + " does NOT false-match Russell Best or jump to /p/", !/^\/p\//.test(nav(t)) && !pn.resolveCompassPoliticianIssueNavigation(q), J({ nav: nav(t), pn: pn.resolveCompassPoliticianIssueNavigation(q) }));
+  }
 }
+check("Direct full name 'What are Russell Best\'s stances?' still resolves to Russell Best", /^\/p\/.*best/i.test(nav(pn.resolveCompassPoliticianIssueNavigation("What are Russell Best's stances?"))), J(pn.resolveCompassPoliticianIssueNavigation("What are Russell Best's stances?")?.stage_directions));
 
 console.log("Client: static wiring");
 const js = read("compass-overlay.js");
