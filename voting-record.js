@@ -1099,6 +1099,75 @@
   };
   window.PDXVotingRecord = PDXVotingRecord;
 
+  // ── EXECUTIVE-ONLY RECORDS SPEAK IN ACTIONS, NOT VOTES ─────────────────────
+  // A president's or governor's formal record is made of signatures, vetoes,
+  // executive orders and directives — nobody cast a roll call on an executive
+  // order. Surfaces that frame that record as a "Voting Record" or ask "how they
+  // voted" misdescribe the office (GovTrack's Josh Tauberer, Dec 2026). This one
+  // classifier answers, for a person, which vocabulary their record should use:
+  //   'exec' — formal actions only, no roll-call ballot anywhere on file
+  //   'both' — roll-call votes AND executive actions (served in both kinds of office)
+  //   'vote' — a legislative record (the default, and the answer whenever unsure)
+  // The rows decide when they are loaded; before they land, the office decides, so
+  // a cold open on a president or governor does not flash vote wording.
+  var RW_BALLOTS = { yea: 1, nay: 1, aye: 1, no: 1, yes: 1, present: 1,
+    not_voting: 1, notvoting: 1, 'not voting': 1, abstain: 1, absent: 1, excused: 1 };
+  var RW_EXEC_POS = { signed: 1, issued: 1, vetoed: 1, gov_signed: 1, gov_vetoed: 1,
+    revoked: 1, rescinded: 1, signed_law: 1, vetoed_law: 1, line_item_vetoed: 1 };
+  var RW_EXEC_MT = { executive_order: 1, proclamation: 1, memorandum: 1,
+    presidential_memorandum: 1, veto: 1, executive: 1, signing: 1, directive: 1 };
+  function rwIsBallot(it) {
+    if (!it || it.kind === 'position') return false;
+    return it.kind === 'vote' || RW_BALLOTS[String(it.position || '').toLowerCase()] === 1;
+  }
+  function rwIsExecItem(it) {
+    if (!it || rwIsBallot(it)) return false;
+    var ch = String(it.chamber || '').toLowerCase().trim();
+    var mt = String(it.measureType || '').toLowerCase();
+    var pos = String(it.position || '').toLowerCase();
+    var at = String(it.actionType || it.action || '').toLowerCase();
+    return ch === 'executive' || RW_EXEC_MT[mt] === 1 || RW_EXEC_POS[pos] === 1 || RW_EXEC_POS[at] === 1;
+  }
+  function rwOffice(pid, p) {
+    try {
+      p = p || (window.CMP_DATA && window.CMP_DATA[pid]) || null;
+      return p ? String(p.office || p.title || '') : '';
+    } catch (e) { return ''; }
+  }
+  // President or governor — never a vice president, lieutenant governor, or a
+  // legislative "president" (Senate President / President of the Senate).
+  function rwExecOffice(office) {
+    var o = String(office || '').toLowerCase();
+    if (!o) return false;
+    if (/vice[ -]president|lieutenant|lt\.? governor|president of the senate|senate president|president pro/.test(o)) return false;
+    return /\bpresident\b|\bgovernor\b/.test(o);
+  }
+  function rwEligible(pid) {
+    try {
+      var E = window.PDXExecRecord;
+      return !!(E && typeof E.eligible === 'function' && E.eligible(pid));
+    } catch (e) { return false; }
+  }
+  function recordWording(pid, items, p) {
+    var recs = items;
+    if (!recs) {
+      try { recs = PDXVotingRecord.memberRecords(pid); } catch (e) { recs = null; }
+    }
+    var ballot = false, exec = false;
+    for (var i = 0; recs && i < recs.length; i++) {
+      if (rwIsBallot(recs[i])) ballot = true;
+      else if (rwIsExecItem(recs[i])) exec = true;
+    }
+    var officeExec = rwEligible(pid) || rwExecOffice(rwOffice(pid, p));
+    if (ballot && (exec || officeExec)) return 'both';
+    if (ballot) return 'vote';
+    if (exec || officeExec) return 'exec';
+    return 'vote';
+  }
+  PDXVotingRecord.recordWording = recordWording;
+  PDXVotingRecord.isExecItem = rwIsExecItem;
+  window.PDXRecordWording = recordWording;
+
   // ── Small formatting helpers ──────────────────────────────────────────────────
   function issueLabel(key) {
     var m = (window.ISSUE_MAP && window.ISSUE_MAP[key]) || null;
@@ -1276,6 +1345,18 @@
     'into one measure, so a member gets a single yes-or-no on all of it. Each issue is ' +
     'scored on its own: the same vote can advance one and cut against another.';
 
+  // The wording lane of the record currently open in the section ('exec' | 'both' | 'vote').
+  function rwOpenLane() {
+    try {
+      if (!_state || !_state.id) return 'vote';
+      return recordWording(_state.id, _state.data && _state.data.items ? null : null, _state.p);
+    } catch (e) { return 'vote'; }
+  }
+  // One card's own lane: an executive action is never "this vote".
+  function rwItemIsExec(item) {
+    try { return rwOpenLane() === 'exec' || rwIsExecItem(item); } catch (e) { return false; }
+  }
+
   function componentBreakdownHtml(item, positionMap) {
     if (typeof window._measureComponentBreakdown !== 'function') return '';
     var brk = window._measureComponentBreakdown(item, positionMap || {}, { labelFn: issueLabel });
@@ -1303,10 +1384,11 @@
     }).join('<span class="vr-omni-sep" aria-hidden="true"> · </span>');
 
     // Layer 2 — what this vote did to each of them, in the same order.
+    var ex = rwItemIsExec(item);
     var rows = comps.map(function (c) {
       var eff = '';
-      if (c.effect === 'advances') eff = '<span class="vr-omni-eff vr-omni-eff-adv">this vote advances it</span>';
-      else if (c.effect === 'opposes') eff = '<span class="vr-omni-eff vr-omni-eff-opp">this vote cuts against it</span>';
+      if (c.effect === 'advances') eff = '<span class="vr-omni-eff vr-omni-eff-adv">' + (ex ? 'this action advances it' : 'this vote advances it') + '</span>';
+      else if (c.effect === 'opposes') eff = '<span class="vr-omni-eff vr-omni-eff-opp">' + (ex ? 'this action cuts against it' : 'this vote cuts against it') + '</span>';
       var v = c.hasStance && _OMNI_VERDICT[c.verdict]
         ? '<span class="vr-omni-v ' + _OMNI_VERDICT[c.verdict].cls + '">' + esc(_OMNI_VERDICT[c.verdict].label) + '</span>'
         : '';
@@ -1318,12 +1400,12 @@
     // The lead now carries the same spread the badge summarises, so the two never
     // disagree — both read from _multiIssueSpread over these very components.
     var sp = (typeof window._multiIssueSpread === 'function') ? window._multiIssueSpread(brk) : null;
-    var lead = sp ? ('Multi-issue bill · ' + esc(sp.label)) : ('Multi-issue bill · one vote, ' + brk.count + ' issues');
+    var lead = sp ? ('Multi-issue bill · ' + esc(sp.label)) : ('Multi-issue bill · one ' + (ex ? 'action' : 'vote') + ', ' + brk.count + ' issues');
 
     return '<div class="vr-omni">' +
       '<div class="vr-omni-lead">' + lead + '</div>' +
       '<div class="vr-omni-rows">' +
-        '<div class="vr-omni-cap">What this one vote did for each:</div>' +
+        '<div class="vr-omni-cap">What this one ' + (ex ? 'action' : 'vote') + ' did for each:</div>' +
         rows +
       '</div>' +
     '</div>';
@@ -1365,21 +1447,22 @@
     // The scope line names the instrument first, so the badge can never be read as
     // a career pattern on the topic it happens to be about.
     var scope = '';
+    var exS = rwItemIsExec(item);
     var scopedIssue = (item.issues && item.issues[0]) || null;
     if (verdictHtml && scopedIssue) {
-      scope = '<span class="vr-verdict-scope">on this vote — stated stance on ' +
-        esc(issueLabel(scopedIssue.issueKey)) + ' vs this one roll call' +
+      scope = '<span class="vr-verdict-scope">on this ' + (exS ? 'action' : 'vote') + ' — stated stance on ' +
+        esc(issueLabel(scopedIssue.issueKey)) + (exS ? ' vs this one executive action' : ' vs this one roll call') +
         ' <span class="vr-verdict-scope-q">· all ' + sp.count + ' topics are judged below</span></span>';
     }
 
     var tip = sp.stanceBased
-      ? 'This one vote is judged separately on each of the ' + sp.count + ' issues it touched: ' +
+      ? 'This one ' + (exS ? 'action' : 'vote') + ' is judged separately on each of the ' + sp.count + ' issues it touched: ' +
         sp.detail.replace(/ · /g, ', ') + '.'
-      : 'This one vote touched ' + sp.count + ' issues. No stated stance is on file for them, so ' +
+      : 'This one ' + (exS ? 'action' : 'vote') + ' touched ' + sp.count + ' issues. No stated stance is on file for them, so ' +
         'what it did is shown instead: ' + sp.detail.replace(/ · /g, ', ') + '.';
     // The split is a property of the VOTE, not of the stances, so it is disclosed
     // either way — a member with no stance on file still cast one vote two ways.
-    if (sp.splits) tip += ' The same vote pushed one issue forward and another back.';
+    if (sp.splits) tip += ' The same ' + (exS ? 'action' : 'vote') + ' pushed one issue forward and another back.';
     var token = '<span class="vr-spread vr-spread-' + sp.tone + '" title="' + escAttr(tip) + '">' +
       '<span aria-hidden="true">🧩</span> ' + esc(sp.label) + '</span>';
 
@@ -1536,11 +1619,17 @@
     // thing it is not: it is the issue the badge happened to be built from, and the
     // other topics are the same vote, decided at the same moment, by the same member.
     var scopedIssue = (item.issues && item.issues[0]) || null;
+    var exT = rwItemIsExec(item);
     var vbTitle = (vb && isOmnibusItem(item) && scopedIssue)
-      ? ' title="' + escAttr('On this act: this badge compares the member’s stated stance on ' +
-          issueLabel(scopedIssue.issueKey) + ' with how they voted here. It is one roll call, ' +
-          'not their record on ' + issueLabel(scopedIssue.issueKey) + '. The same vote is judged ' +
-          'separately on every issue it touched — the full split is below.') + '"'
+      ? ' title="' + escAttr(exT
+          ? 'On this act: this badge compares their stated stance on ' +
+            issueLabel(scopedIssue.issueKey) + ' with how they acted here. It is one official executive action, ' +
+            'not their record on ' + issueLabel(scopedIssue.issueKey) + '. The same action is judged ' +
+            'separately on every issue it touched — the full split is below.'
+          : 'On this act: this badge compares the member’s stated stance on ' +
+            issueLabel(scopedIssue.issueKey) + ' with how they voted here. It is one roll call, ' +
+            'not their record on ' + issueLabel(scopedIssue.issueKey) + '. The same vote is judged ' +
+            'separately on every issue it touched — the full split is below.') + '"'
       : '';
     var verdictHtml = vb ? '<span class="vr-verdict ' + vb.cls + '"' + vbTitle + '>' + esc(vb.label) + '</span>' : '';
     // On a multi-issue card, wrap the badge with the always-visible scope + spread
@@ -1914,10 +2003,28 @@
   }
 
   // Render the body (summary + filters + list + load-more) into the section.
+  function rwRetitleSection() {
+    try {
+      var sec = document.getElementById('pdx-voting-record');
+      if (!sec || !_state || !_state.id) return;
+      var lane = recordWording(_state.id, null, _state.p);
+      var t = sec.querySelector('.modal-section-title');
+      var sub = sec.querySelector('.vr-sub');
+      if (lane === 'exec') {
+        if (t) t.innerHTML = '✒️ Executive Actions';
+        if (sub) sub.innerHTML = 'What they actually did — bills signed or vetoed and other official executive actions, ' +
+          'each checked against what they say. Filter by issue, chamber, action, or date.';
+      } else if (lane === 'both') {
+        if (t) t.innerHTML = '🗳️ Voting Record &amp; Executive Actions';
+      }
+    } catch (e) {}
+  }
+
   function renderBody() {
     var data = _state.data, pm = _state.positionMap;
     var root = document.getElementById('pdx-vr-body');
     if (!root) return;
+    rwRetitleSection();
 
     // sort === '' means "group by issue" (client-side grouping). Any real sort
     // value means the server already sorted; render a flat list in that order.
@@ -2237,18 +2344,32 @@
     injectStyles();
     // Register the pending hydrate job; _pdxInitVotingRecord picks it up post-render.
     window.__pdxVotingPending = { id: id, p: p };
+    // A governor's record is signed and vetoed bills, not roll calls: the shell
+    // says so from the first paint (renderBody re-checks once the rows land).
+    var rwShell = 'vote';
+    try { rwShell = recordWording(id, null, p); } catch (e) { rwShell = 'vote'; }
+    var rwHead = rwShell === 'exec'
+      ? '<div class="modal-section-title">✒️ Executive Actions</div>' +
+        '<p class="vr-sub">What they actually did — bills signed or vetoed and other official executive actions, ' +
+          'each checked against what they say. Filter by issue, chamber, action, or date.</p>'
+      : rwShell === 'both'
+      ? '<div class="modal-section-title">🗳️ Voting Record &amp; Executive Actions</div>' +
+        '<p class="vr-sub">What they actually did — ' + LT('rollcall', 'roll-call votes') +
+          ' and official executive actions, each checked against what they say. ' +
+          'Filter by issue, chamber, action, or date.</p>'
+      : '<div class="modal-section-title">🗳️ Voting Record</div>' +
+        '<p class="vr-sub">What they actually did — ' + LT('rollcall', 'roll-call votes') +
+          ' and official actions, each checked against what they say. ' +
+          'Filter by issue, chamber, action, or date.</p>';
     return '' +
       '<span id="pdxsec-voting" class="pdx-nav-anchor" aria-hidden="true"></span>' +
       '<section id="pdx-voting-record" class="modal-section" style="display:none;">' +
-        '<div class="modal-section-title">🗳️ Voting Record</div>' +
-        '<p class="vr-sub">What they actually did — ' + LT('rollcall', 'roll-call votes') +
-          ' and official actions, each checked against what they say. ' +
-          'Filter by issue, chamber, action, or date.</p>' +
+        rwHead +
         // One calm, optional entry point for anyone who does not already know how
         // to read a voting record. Renders as nothing if the education layer is
         // absent, so the section is unchanged without it.
         (LHOWTO('voting-record') ? '<div class="vr-howto-row">' + LHOWTO('voting-record') + '</div>' : '') +
-        '<div id="pdx-vr-body"><div class="vr-loading">Loading voting record…</div></div>' +
+        '<div id="pdx-vr-body"><div class="vr-loading">' + (rwShell === 'exec' ? 'Loading executive actions…' : 'Loading voting record…') + '</div></div>' +
       '</section>';
   };
 
@@ -2286,16 +2407,19 @@
       var track = document.querySelector('#pdx-profile-nav .pdx-pnav-track');
       if (!track || track.querySelector('[data-target="pdxsec-voting"]')) return;
       var n = navPillCount(count, pid);
+      var rwNav = 'vote';
+      try { rwNav = recordWording(pid); } catch (e) { rwNav = 'vote'; }
+      var navName = rwNav === 'exec' ? 'Executive Actions' : rwNav === 'both' ? 'Voting Record & Executive Actions' : 'Voting Record';
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'pdx-pnav-pill';
       btn.setAttribute('data-target', 'pdxsec-voting');
       btn.setAttribute('aria-label', n === null
-        ? 'Voting Record'
-        : 'Voting Record: ' + n + ' record' + (n === 1 ? '' : 's'));
+        ? navName
+        : navName + ': ' + n + ' record' + (n === 1 ? '' : 's'));
       btn.onclick = function () { if (window._pdxNavJump) window._pdxNavJump('pdxsec-voting', btn); };
       btn.innerHTML = '<span class="pdx-pnav-ico" aria-hidden="true">🗳️</span>' +
-        '<span class="pdx-pnav-txt"><span class="pdx-pnav-label">Votes</span>' +
+        '<span class="pdx-pnav-txt"><span class="pdx-pnav-label">' + (rwNav === 'exec' ? 'Actions' : 'Votes') + '</span>' +
         (n === null ? ''
           : '<span class="pdx-pnav-val" style="color:#7fb4ff;">' + n + ' Record' + (n === 1 ? '' : 's') + '</span>') +
         '</span>';

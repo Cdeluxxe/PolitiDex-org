@@ -35,6 +35,14 @@
     if (leaf) return leaf.getAttribute('data-pdxtree-pid') || leaf.getAttribute('data-pdxst-pid') || '';
     return pidFromPath();
   }
+  // Executive-only profiles (a president or governor whose formal record holds no
+  // roll calls) speak in actions, never votes. PDXRecordWording lives in
+  // voting-record.js; without it the legislative wording stays exactly as it was.
+  function execOnly(pid) {
+    try {
+      return typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec';
+    } catch (e) { return false; }
+  }
   function jump(target) {
     try {
       if (window._pdxNavJump) { window._pdxNavJump(target); return; }
@@ -110,8 +118,9 @@
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
     if (!lc || !lc.all) return '';
+    var ex = execOnly(pid);
     var pills = [
-      { id: 'all',     label: 'All Votes',     sub: 'combined',    n: lc.all },
+      { id: 'all',     label: ex ? 'All Actions' : 'All Votes', sub: 'combined', n: lc.all },
       { id: 'focused', label: 'Focused',       sub: 'non-omnibus', n: lc.focused },
       { id: 'bundled', label: 'Omnibus Bills', sub: '3+ topics',   n: lc.bundled }
     ];
@@ -133,7 +142,7 @@
       var p = pills[i];
       var isAct = lens === p.id;
       var empty = p.id !== 'all' && !p.n;
-      var sub = p.n + ' ' + (p.n === 1 ? 'vote' : 'votes');
+      var sub = p.n + ' ' + (ex ? (p.n === 1 ? 'action' : 'actions') : (p.n === 1 ? 'vote' : 'votes'));
       var slot = isAct ? 'front' : (p.id === leftId ? 'left' : 'right');
       var sc = snap && snap[p.id] ? snap[p.id] : null;
       var pctStr = (!empty && sc && typeof sc.pct === 'number') ? (Math.round(sc.pct * 10) / 10) + '%' : '\u2014';
@@ -153,10 +162,13 @@
     }
     deckFromSlots = null;
     var note = lens === 'focused'
-      ? '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.'
+      ? (ex ? '<b>Focused:</b> Non-omnibus measures — narrow 1–2 topic actions that show this executive&#39;s true position without bundled add-ons.'
+            : '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.')
       : lens === 'bundled'
-      ? '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote.'
-      : '<b>All Votes:</b> The combined average of every mapped vote — narrow bills and omnibus packages together.';
+      ? (ex ? '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single measure.'
+            : '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote.')
+      : (ex ? '<b>All Actions:</b> The combined average of every mapped action — narrow measures and omnibus packages together.'
+            : '<b>All Votes:</b> The combined average of every mapped vote — narrow bills and omnibus packages together.');
     var open = !!lensExplainOpen;
     return '<div class="pdxv3-lens-wrap">' +
       '<div class="pdxv3-lens-top">' +
@@ -169,9 +181,13 @@
       (deckTipHtml()) +
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
-            '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
-            '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote. ' +
-            'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>' +
+            (ex
+            ? '<p><b>Why three views?</b> Big bills often bundle many unrelated issues into one measure that a president or governor signs or vetoes as a whole. ' +
+              '<b>All Actions</b> is the combined average of every mapped action. <b>Focused</b> shows only non-omnibus measures (narrow 1–2 topic actions), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one measure. ' +
+              'Compare them to see if the score changes when omnibus bills are separated out. Every action still counts equally.</p>'
+            : '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
+              '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote. ' +
+              'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>') +
           '</div>'
         : '') +
       '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> ' + note + '</p>' +
@@ -293,8 +309,9 @@
   function ghostScoresHtml(pid, lens, snap) {
     var lc = lensCounts(pid);
     if (!lc || !lc.all) return '';
+    var exG = execOnly(pid);
     var cols = [
-      { id: 'all',     label: 'All Votes', n: lc.all },
+      { id: 'all',     label: exG ? 'All Actions' : 'All Votes', n: lc.all },
       { id: 'focused', label: 'Focused',   n: lc.focused },
       { id: 'bundled', label: 'Omnibus',   n: lc.bundled }
     ];
@@ -313,7 +330,7 @@
           '<span class="cur" aria-hidden="true">current</span></span>';
       } else if (empty) {
         items += '<span class="pdxv3-ghost-cell pdxv3-ghost-btn is-empty" data-pdxv3-score-col="' + c.id + '" aria-disabled="true"' +
-          ' title="' + esc('No ' + c.label + ' votes mapped for this member') + '">' + body + '</span>';
+          ' title="' + esc('No ' + c.label + (exG ? ' actions' : ' votes') + ' mapped for this member') + '">' + body + '</span>';
       } else {
         var hint = (c.id === 'all' || c.id === 'bundled')
           ? 'Switch to ' + c.label + ' (' + pctStr + ') and highlight bills causing the score drop'
@@ -508,10 +525,12 @@
     }
     var pctTxt = fig.pct === null ? '—' : (Math.round(fig.pct * 10) / 10) + '%';
     var word = fig.word || (fig.pct === null ? 'Building' : '');
-    var math = tracked + ' tracked = ' + tested + ' tested + ' + statedOnly + ' stated only + ' + voteOnly + ' vote only. ' +
+    var exM = execOnly(pid);
+    var math = tracked + ' tracked = ' + tested + ' tested + ' + statedOnly + ' stated only + ' + voteOnly + (exM ? ' action only. ' : ' vote only. ') +
       stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' stated only.';
     var snap = readLensSnapshot(pid);
-    var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? 'Omnibus Score' : 'All Votes Score');
+    var exH = execOnly(pid);
+    var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? 'Omnibus Score' : (exH ? 'All Actions Score' : 'All Votes Score'));
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
@@ -544,12 +563,19 @@
           '<span class="n">' + tested + ' <small>of ' + scorable + '</small></span>' +
           '<span class="l">Tested</span>' + chips +
         '</button>' +
-        '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: voting record, ' + voteOnly + ' vote only — open all votes">' +
+        (exH
+        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: executive actions, ' + voteOnly + ' action only — open all actions">' +
+          '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Action</span>' +
+          '<span class="big two">Executive<br>Actions</span>' +
+          '<span class="sm">' + voteOnly + ' action only</span>' +
+          '<span class="btn">✒️ All Actions</span>' +
+        '</button>'
+        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: voting record, ' + voteOnly + ' vote only — open all votes">' +
           '<span class="hd"><span class="ci" aria-hidden="true">🗳️</span>Action</span>' +
           '<span class="big two">Voting<br>Record</span>' +
           '<span class="sm">' + voteOnly + ' vote only</span>' +
           '<span class="btn">🏛 All Votes</span>' +
-        '</button>' +
+        '</button>') +
       '</div>' +
       '<p class="pdxv3-math"><b>Math:</b> ' + esc(math) + '</p>';
   }
@@ -702,8 +728,9 @@
     var CS = window.PDXConsistency;
     var items = [];
     try { items = (CS && typeof CS.dossierItems === 'function' ? CS.dossierItems(pid, key) : []) || []; } catch (e) { items = []; }
-    var html = '<div class="pdxv3-gh">Mapped votes' + (items.length ? ' · ' + items.length : '') + '</div>';
-    if (!items.length) return html + '<div class="pdxv3-empty">' + (activeLens() !== 'all' ? 'No mapped votes in this lens.' : 'No mapped votes or formal actions on file yet.') + '</div>';
+    var exV = execOnly(pid);
+    var html = '<div class="pdxv3-gh">' + (exV ? 'Mapped actions' : 'Mapped votes') + (items.length ? ' · ' + items.length : '') + '</div>';
+    if (!items.length) return html + '<div class="pdxv3-empty">' + (activeLens() !== 'all' ? (exV ? 'No mapped actions in this lens.' : 'No mapped votes in this lens.') : (exV ? 'No mapped executive actions on file yet.' : 'No mapped votes or formal actions on file yet.')) + '</div>';
     items.forEach(function (d) {
       var v = { word: '', cls: 'o' };
       try { v = CS.dossierActVote(d) || v; } catch (e) {}
@@ -720,10 +747,11 @@
 
   function toggleLabel(open, tail) {
     return '<span class="cv" aria-hidden="true">' + (open ? '▾' : '▸') + '</span> ' +
-      (open ? 'Hide sources &amp; votes' : 'Sources &amp; votes') + (tail ? ' · ' + esc(tail) : '');
+      (open ? 'Hide sources &amp; ' + (execOnly(profilePid()) ? 'actions' : 'votes') : 'Sources &amp; ' + (execOnly(profilePid()) ? 'actions' : 'votes')) + (tail ? ' · ' + esc(tail) : '');
   }
 
   function cardHtml(leaf, pid, key, lf) {
+    var exC = execOnly(pid);
     var said = lf.said || {};
     var stated = !!said.stated;
     var saidLabel = lf.baseline ? (lf.baseline.word || 'From the record') : (stated ? (said.label || '') : 'Nothing stated');
@@ -747,12 +775,12 @@
           '<div class="pdxv3-srcs" data-pdxv3-srcs="1"></div>' +
         '</div>' +
         '<div class="pdxv3-col r">' +
-          '<div class="pdxv3-lab">🗳️ What the votes did</div>' +
+          '<div class="pdxv3-lab">' + (exC ? '✒️ What the actions did' : '🗳️ What the votes did') + '</div>' +
           '<div><span class="pdxv3-sp ' + rs.cls + '">' + esc(rs.label) + '</span></div>' +
           (depth ? '<div class="pdxv3-vs"><b>' + esc(depth) + '</b></div>' : '<div class="pdxv3-vs">' + esc(rec && rec.onRecord ? 'On file' : 'No formal record yet') + '</div>') +
           '<button type="button" class="pdxv3-proof pdxv3-votesbtn" data-pdxv3-toggle="votes" aria-expanded="' + ex + '"' +
-            ' aria-label="See votes: ' + esc((rec && rec.counts) || depth || 'mapped votes') + '">' +
-            '<span class="vl">See votes</span>' +
+            ' aria-label="' + (exC ? 'See actions: ' : 'See votes: ') + esc((rec && rec.counts) || depth || (exC ? 'mapped actions' : 'mapped votes')) + '">' +
+            '<span class="vl">' + (exC ? 'See actions' : 'See votes') + '</span>' +
                         ((rec && rec.counts) ? '<span class="src">' + esc(rec.counts) + '</span>' : (depth ? '<span class="src">' + esc(depth) + '</span>' : '')) +
           '</button>' +
           '<div class="pdxv3-votes" data-pdxv3-votes="1"></div>' +

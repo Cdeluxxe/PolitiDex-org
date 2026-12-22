@@ -220,7 +220,7 @@
     }
     return '<h2 class="pdx-loop-title">What\u2019s next</h2>' +
       '<ol class="pdx-loop-steps">' +
-        step(1, 'See the record', 'What they said, and how they voted.', ctx.recordHtml || here('You are here')) +
+        step(1, 'See the record', ctx.kind === 'person' && ctx.execOnly ? 'What they said, and what they did.' : 'What they said, and how they voted.', ctx.recordHtml || here('You are here')) +
         step(2, 'See proposed reforms', sub2, r2) +
         step(3, 'Contact your rep', 'Find who represents you and write to them. You send it yourself.', r3) +
       '</ol>' + rooms;
@@ -291,8 +291,12 @@
     var rec = null;
     try { rec = pid && window.CMP_DATA ? window.CMP_DATA[pid] : null; } catch (e) {}
     var canWrite = sitting(rec) && !!window.PDXActions;
+    // A president or governor acts; they do not vote on their own orders.
+    var execOnly = false;
+    try { execOnly = typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid, null, rec) === 'exec'; } catch (e) { execOnly = false; }
     paint(body, {
       kind: 'person',
+      execOnly: execOnly,
       reforms: reformsForKeys(personKeys(pid, rec)),
       contact: canWrite ? { pid: pid, name: rec.name || pid.replace(/_/g, ' ') } : null,
       rooms: true
