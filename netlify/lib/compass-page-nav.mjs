@@ -16,6 +16,7 @@
 // Routes are only ever built from the roster (db/share-index.json) and the
 // canonical issue keys, through the existing entity resolver.
 
+import fs from "node:fs";
 import {
   defaultCompassEntityIndex,
   resolveCompassPerson,
@@ -167,6 +168,50 @@ function findPerson(text, index) {
   return { person: best.person, phrase: best.phrase };
 }
 
+let _personRecordsCache = null;
+function getPersonRecords() {
+  if (_personRecordsCache) return _personRecordsCache;
+  try {
+    const raw = fs.readFileSync(new URL("../../db/share-index.json", import.meta.url), "utf8");
+    const parsed = JSON.parse(raw);
+    _personRecordsCache = (parsed && parsed.personRecord && typeof parsed.personRecord === "object") ? parsed.personRecord : {};
+  } catch {
+    _personRecordsCache = {};
+  }
+  return _personRecordsCache;
+}
+
+const ALIGN_QUERY_RE = /\b(most(ly)?\s+align(s|ed)?|align(s|ed)?\s+most|top\s+align|align(s|ed)?\s+(with|on)|alignment)\b/i;
+
+function stripLeadingEmoji(s) {
+  return String(s || "").replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, "").trim();
+}
+
+function topAlignedTopicsForPerson(pid, maxCount = 3) {
+  const rows = getPersonRecords()[pid];
+  if (!Array.isArray(rows) || !rows.length) return [];
+  const out = [];
+  const seen = new Set();
+  for (const r of rows) {
+    if (!r || !r.i || !r.p) continue;
+    if (/\b(split|mixed|unclear|none)\b/i.test(String(r.p))) continue;
+    if (!/\b(support|oppos)/i.test(String(r.p))) continue;
+    const label = stripLeadingEmoji(r.i);
+    if (!label || seen.has(label.toLowerCase())) continue;
+    seen.add(label.toLowerCase());
+    out.push(label);
+    if (out.length >= maxCount) break;
+  }
+  return out;
+}
+
+function formatTopicList(list) {
+  if (!list.length) return "";
+  if (list.length === 1) return list[0];
+  if (list.length === 2) return list[0] + " and " + list[1];
+  return list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+}
+
 const TOPIC_AFTER_RE = /\b(?:on|about|regarding|toward|towards|over)\s+(?:the\s+)?(.+?)[?.!]*$/i;
 
 function topicFromText(text, pid) {
@@ -203,17 +248,33 @@ export function resolveCompassPoliticianIssueNavigation(text, index = defaultCom
   const topic = topicFromText(raw, pid);
   if (topicPhrase && !topic && topicPhrase[1].replace(/\b(issues?|policy|policies)\b/gi, " ").trim()) return null;
 
+  const wantsAlignsFilter = !topic && ALIGN_QUERY_RE.test(t);
+  const topAligned = wantsAlignsFilter ? topAlignedTopicsForPerson(pid, 3) : [];
   const route = topic ? "/p/" + pid + "?topic=" + topic.key + "#stances" : "/p/" + pid + "#stances";
-  const reply = topic
-    ? "Opening " + possessive(name) + " page at " + topic.phrase + " in All Issues by Topic."
-    : "Opening " + possessive(name) + " page at All Issues by Topic so you can see where they stand.";
+  let reply;
+  if (topic) {
+    reply = "Opening " + possessive(name) + " page at " + topic.phrase + " in All Issues by Topic.";
+  } else if (wantsAlignsFilter && topAligned.length) {
+    reply = possessive(name) + " record most aligns on " + formatTopicList(topAligned) + ". Opening All Issues by Topic filtered to Aligns.";
+  } else if (wantsAlignsFilter) {
+    reply = "Opening " + possessive(name) + " page at All Issues by Topic filtered to Aligns so you can see where their record lines up.";
+  } else {
+    reply = "Opening " + possessive(name) + " page at All Issues by Topic so you can see where they stand.";
+  }
+  const pageNavObj = {
+    kind: "person",
+    scroll: topic ? "topic" : "stances",
+    ...(topic ? { topic: topic.key } : {}),
+    ...(wantsAlignsFilter ? { filter: "aligns" } : {}),
+    collapse: true,
+  };
   return {
     ...baseTurn(reply, {
       navigate: { route, label: name + (topic ? " on " + topic.phrase : " · All Issues by Topic") },
-      page_nav: { kind: "person", scroll: topic ? "topic" : "stances", ...(topic ? { topic: topic.key } : {}), collapse: true },
+      page_nav: pageNavObj,
     }),
     entity_jump: { status: "match", kind: topic ? "person_topic" : "person_issues", ...(topic ? { topic: topic.key } : {}), route },
-    page_nav: { kind: "person" },
+    page_nav: { kind: "person", ...(wantsAlignsFilter ? { filter: "aligns" } : {}) },
   };
 }
 

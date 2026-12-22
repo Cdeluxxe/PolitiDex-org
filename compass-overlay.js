@@ -829,10 +829,8 @@
   /* Speech-only text cleanup: visible text is never changed by this.
      - [Name](/p/slug) → Name; bare (/p/slug) or /p/slug routes are dropped so TTS
        never reads a URL slug aloud.
-     - "PolitiDex" is spoken as "Pol-lit-e-dex", the pronunciation Colt picked
-       from the voice samples (Option 4, Dec 21): "POHL-lit-ee-dex", first
-       syllable like "pole". The literal "PolitiDex" is read "Polit-EE-dex"
-       (long E) and "Politidex" stresses the second syllable. Visible text
+     - "PolitiDex" is spoken as "Po-lit-e-Dex", the pronunciation Colt
+       approved from the voice samples (Dec 21). Visible text
        stays "PolitiDex". */
   function formatForSpeech(text) {
     var t = String(text == null ? '' : text);
@@ -841,7 +839,7 @@
     t = t.replace(/(^|[\s(\[{"'])\/(?:p|b|bill)\/[A-Za-z0-9_.%-]+\/?/g, '$1');
     t = t.replace(/\(\s*\/sunlight[A-Za-z0-9_\/.%-]*(?:#[A-Za-z0-9_-]+)?\s*\)/g, '');
     t = t.replace(/(^|[\s(\[{"'])\/sunlight(?:[\/-][A-Za-z0-9_.%-]+)*\/?(?:#[A-Za-z0-9_-]+)?/g, '$1');
-    t = t.replace(/\bpoliti\s*dex\b/gi, 'Pol-lit-e-dex');
+    t = t.replace(/\bpoliti\s*dex\b/gi, 'Po-lit-e-Dex');
     return t.replace(/[ \t]{2,}/g, ' ').replace(/\s+([.,;:!?])/g, '$1').trim();
   }
 
@@ -1023,11 +1021,20 @@
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
   }
 
+  function cancelActiveTourForQuery() {
+    if (typeof tourActive !== 'undefined' && tourActive) {
+      try { finishTourReturn(); } catch (e) {}
+    }
+    try { clearTourAdvance(); } catch (e) {}
+    try { cancelIntro(true); } catch (e) {}
+    try { stopClip(); } catch (e) {}
+  }
+
   function showChat(opts) {
     if (!ui) return;
     opts = opts || {};
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
-    cancelIntro(true);
+    cancelActiveTourForQuery();
     markWelcomed(true);
     ui.welcome.hidden = true;
     ui.chat.hidden = false;
@@ -1055,18 +1062,27 @@
     if (!ui) return;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
-    stopMic(true);
-    stopVoiceLoop();
-    stopSpeaking();
     clearHighlight();
     ui.welcome.hidden = true;
     ui.chat.hidden = true;
     ui.root.setAttribute('data-mode', 'idle');
     ui.orb.setAttribute('aria-expanded', 'false');
-    setState('idle');
     markWelcomed(true);
+    var keepListening = !micMuted() && !firstIntroLocked && !micButtonLocked();
+    if (keepListening) {
+      inPlaceVoice = true;
+      if (!voiceLoop) startInPlaceListening();
+      else if (state !== 'speaking' && state !== 'thinking') setState('listening');
+    } else {
+      stopMic(true);
+      stopVoiceLoop();
+      stopSpeaking();
+      setState('idle');
+    }
+    try { ensureDockControls(); syncDockControls(); } catch (e) {}
     syncDrawerToViewport();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    try { placeDockControls(); } catch (e) {}
   }
 
   var speakSeq = 0;
@@ -1074,12 +1090,194 @@
   var speakDelayTimer = null;
   var speakResumeTimer = null;
 
+
+  /* ══ Live chat replies in the intro's Andrew voice (Compass fix #4) ═══════
+     Colt's Dec 21 phone test: the welcome intro (pre-rendered
+     en-US-AndrewNeural clip) played, then every later reply was silent, both
+     on the same page and after Compass navigated. Root cause: live replies
+     were spoken with the browser's speechSynthesis, and (a) typed turns never
+     called speak() at all (handleResult/executeClientNavigation only spoke
+     when the question came from the mic), (b) on phones speechSynthesis that
+     starts after the async reply lands is refused or stuck paused, and (c) a
+     full page navigation kills any in-flight speech, while the destination
+     page never spoke the carried-over reply. speechSynthesis also picks a
+     system voice, which is female on many phones.
+     Fix: replies are fetched from /api/compass-tts (same en-US-AndrewNeural
+     voice as the intro clips) and played through one HTMLAudioElement that is
+     unlocked on the visitor's first tap (Send / Talk / orb). Every reply is
+     spoken unless voice is muted. When Compass navigates, the reply (or a
+     short arrival line) is carried in sessionStorage and spoken on arrival. */
+  var ANDREW_TTS_URL = '/api/compass-tts?text=';
+  var andrewEl = null;
+  var andrewUnlocked = false;
+  var andrewSeq = 0;
+  var andrewActive = false;
+  var andrewUrl = null;
+  var andrewGestureAt = 0;
+  var andrewPendingGesture = null;
+  var SPEAK_CARRY_KEY = 'pdx_compass_speak_next';
+
+  function ensureAndrewEl() {
+    if (andrewEl || typeof root.Audio !== 'function') return andrewEl;
+    try {
+      andrewEl = new root.Audio();
+      andrewEl.preload = 'auto';
+      andrewEl.setAttribute('playsinline', '');
+    } catch (e) { andrewEl = null; }
+    return andrewEl;
+  }
+  // Call inside a user gesture: unlock the reply audio element for later plays.
+  function unlockAndrewAudio() {
+    andrewGestureAt = Date.now();
+    if (andrewPendingGesture) {
+      var pend = andrewPendingGesture;
+      andrewPendingGesture = null;
+      try { pend(); } catch (e) {}
+    }
+    if (andrewUnlocked) return;
+    var a = ensureAndrewEl();
+    if (!a) return;
+    try {
+      if (!a.src) a.src = SILENT_WAV;
+      var pr = a.play();
+      if (pr && pr.then) pr.then(function () { andrewUnlocked = true; try { a.pause(); } catch (e) {} }).catch(function () {});
+      else andrewUnlocked = true;
+    } catch (e) {}
+  }
+  function andrewIsPlaying() {
+    return !!(andrewActive && andrewEl && !andrewEl.paused && !andrewEl.ended);
+  }
+  function stopAndrew() {
+    andrewSeq++;
+    andrewActive = false;
+    if (andrewEl) {
+      try { andrewEl.onended = null; andrewEl.onerror = null; andrewEl.pause(); } catch (e) {}
+    }
+    if (andrewUrl) { try { URL.revokeObjectURL(andrewUrl); } catch (e) {} andrewUrl = null; }
+  }
+  function pauseRecognitionForSpeechSafe() {
+    try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
+  }
+
+  // Play text in Andrew's voice. Resolves via cb.onEnd / cb.onFail.
+  function playAndrew(text, cb) {
+    cb = cb || {};
+    var a = ensureAndrewEl();
+    if (!a || typeof root.fetch !== 'function') { if (cb.onFail) cb.onFail('no-audio'); return; }
+    stopAndrew();
+    var seq = andrewSeq;
+    andrewActive = true;
+    var spokenText = formatForSpeech(text).slice(0, 900);
+    root.fetch(ANDREW_TTS_URL + encodeURIComponent(spokenText), { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('tts ' + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      if (seq !== andrewSeq) return;
+      if (!blob || !blob.size) throw new Error('empty');
+      var url = URL.createObjectURL(blob);
+      andrewUrl = url;
+      a.src = url;
+      a.muted = false;
+      a.volume = 1;
+      var ended = false;
+      a.onended = function () {
+        if (seq !== andrewSeq || ended) return;
+        ended = true;
+        andrewActive = false;
+        if (state === 'speaking') setState('idle');
+        if (cb.onEnd) cb.onEnd();
+      };
+      a.onerror = function () {
+        if (seq !== andrewSeq || ended) return;
+        ended = true;
+        andrewActive = false;
+        if (cb.onFail) cb.onFail('error');
+      };
+      var tryPlay = function () {
+        var pr;
+        try { pr = a.play(); } catch (e) { pr = null; }
+        if (pr && pr.then) {
+          pr.then(function () {
+            if (seq !== andrewSeq) return;
+            andrewUnlocked = true;
+            setState('speaking');
+            if (cb.onStart) cb.onStart();
+          }).catch(function () {
+            if (seq !== andrewSeq || ended) return;
+            // Autoplay refused (e.g. arrival on a new page with no gesture yet):
+            // play on the visitor's next tap instead of dropping the reply.
+            andrewPendingGesture = function () { if (seq === andrewSeq) tryPlay(); };
+            if (cb.onBlocked) cb.onBlocked();
+          });
+        } else {
+          setState('speaking');
+        }
+      };
+      tryPlay();
+    }).catch(function (e) {
+      if (seq !== andrewSeq) return;
+      andrewActive = false;
+      if (cb.onFail) cb.onFail(String(e && e.message || e));
+    });
+  }
+
+  function carrySpeechAcrossNavigation(text) {
+    try {
+      var st = ss();
+      if (!st || !text) return;
+      st.setItem(SPEAK_CARRY_KEY, JSON.stringify({ text: String(text).slice(0, 600), at: Date.now() }));
+    } catch (e) {}
+  }
+  function arrivalLineFor(href, label) {
+    var l = String(label || '').replace(/\s*\u2192\s*$/, '').replace(/^Open\s+/i, '').trim();
+    if (!l) {
+      var h = String(href || '');
+      if (/^\/p\//.test(h)) l = /#stances/.test(h) ? 'All Issues by Topic' : 'this profile';
+      else if (/^\/find/.test(h)) l = 'Ballot & Location';
+      else if (/^\/sunlight/.test(h)) l = 'Sunlight Governance';
+      else l = 'the page';
+    }
+    return "You're here: " + l + '.';
+  }
+  function speakCarriedReplyOnArrival() {
+    var o = null;
+    try {
+      var st = ss();
+      var raw = st && st.getItem(SPEAK_CARRY_KEY);
+      if (raw) { st.removeItem(SPEAK_CARRY_KEY); o = JSON.parse(raw); }
+    } catch (e) { o = null; }
+    if (!o || !o.text || Date.now() - Number(o.at || 0) > 60000) return;
+    var s = readSettings();
+    if (!s.voiceAutoSpeak || s.voicePreset === 'text_only' || voiceMuted()) return;
+    setTimeout(function () {
+      if (voiceMuted()) return;
+      speakAndrewOnly(o.text);
+    }, 450);
+  }
+
   function stopSpeaking() {
     speakSeq++;
+    stopAndrew();
+    try { stopClip(); } catch (e) {}
     activeUtterance = null;
     if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
     if (speakResumeTimer) { clearTimeout(speakResumeTimer); speakResumeTimer = null; }
-    try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
+    // Only cancel when synth is actually active/queued (same Android rule as below).
+    try { var sy = root.speechSynthesis; if (sy && sy.cancel && (sy.speaking || sy.pending)) sy.cancel(); } catch (e) {}
+  }
+
+  function speakAndrewOnly(text, onDone) {
+    var finished = false;
+    function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
+    stopSpeaking();
+    pauseRecognitionForSpeechSafe();
+    setState('speaking');
+    playAndrew(text, {
+      onEnd: done,
+      onBlocked: function () { setState('idle'); },
+      onFail: function () { speakSynthFallback(text, done); }
+    });
+    if (typeof onDone === 'function') setTimeout(done, Math.min(45000, 4000 + String(text).length * 90));
   }
 
   function speak(text, onDone) {
@@ -1088,6 +1286,26 @@
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
     if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
     if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
+    if (typeof root.fetch === 'function' && typeof root.Audio === 'function' && typeof root.URL === 'function' && root.URL.createObjectURL) {
+      lastSpokenReply = String(text);
+      speakAndrewOnly(text, onDone);
+      return;
+    }
+    speakSynthFallback(text, onDone);
+  }
+
+  var lastSpokenReply = '';
+  // Browser speechSynthesis only if the Andrew endpoint is unreachable, and
+  // only with a recognized male voice (never a female system voice).
+  function speakSynthFallback(text, onDone) {
+    var s = readSettings();
+    var finished = false;
+    function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
+    if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
+    try {
+      var mv = pickLockedMaleVoice(listVoices() || []);
+      if (!mv) { setState('idle'); done(); return; }
+    } catch (e) { setState('idle'); done(); return; }
     stopClip();
     if (typeof compassPaused !== 'undefined') compassPaused = false;
     try {
@@ -1165,6 +1383,7 @@
      first tap of Talk / Send / the orb / the hear cue. */
   var speechPrimed = false;
   function unlockSpeech() {
+    try { unlockAndrewAudio(); } catch (e) {}
     if (speechPrimed) return;
     try {
       if (!root.speechSynthesis || typeof root.SpeechSynthesisUtterance !== 'function') return;
@@ -1250,7 +1469,8 @@
       appendMessage('compass', res.reply);
       if (keepCompact) setGlimpse('Compass: ' + res.reply, 'reply');
       try { blinkEye(); } catch (e) {}
-      if (spoken) speak(res.reply, afterSpokenReply); else { setState('idle'); afterSpokenReply(); }
+      speak(res.reply, spoken ? afterSpokenReply : null);
+      if (!spoken) afterSpokenReply();
     } else {
       setState('idle');
     }
@@ -1647,6 +1867,7 @@
       if (spoken && speaking && Date.now() - started < 12000) { nav.timer = setTimeout(tick, 250); return; }
       pendingPageNav = null;
       if (compassNavIsCurrent(href)) return;
+      carrySpeechAcrossNavigation(lastSpokenReply || arrivalLineFor(href, ''));
       goToCompassHref(href);
     }
     nav.timer = setTimeout(tick, spoken ? 700 : 900);
@@ -1746,18 +1967,19 @@
     var curPath = (root.location && root.location.pathname) || '/';
     var shouldNavigate = !!targetHref && targetHref.indexOf('/#') !== 0 && !compassNavIsCurrent(targetHref);
     if (targetHref && targetHref.indexOf('/#') === 0 && curPath !== '/' && curPath !== '/index.html') shouldNavigate = true;
-    if (spoken) {
-      speak(nav.reply, function () {
-        if (shouldNavigate) {
-          goToCompassHref(targetHref);
-        } else {
-          afterSpokenReply();
-        }
-      });
-    } else {
+    speak(nav.reply, spoken ? function () {
+      if (shouldNavigate) {
+        carrySpeechAcrossNavigation(arrivalLineFor(targetHref, nav.label));
+        goToCompassHref(targetHref);
+      } else {
+        afterSpokenReply();
+      }
+    } : null);
+    if (!spoken) {
       setState('idle');
       if (shouldNavigate) {
         setTimeout(function () {
+          carrySpeechAcrossNavigation(arrivalLineFor(targetHref, nav.label));
           goToCompassHref(targetHref);
         }, 450);
       }
@@ -1772,6 +1994,7 @@
       if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
       return;
     }
+    cancelActiveTourForQuery();
     appendMessage('user', text);
     if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
     rememberGuidedTurn(text, null);
@@ -1975,6 +2198,7 @@
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) return;
+    cancelActiveTourForQuery();
     if (inPlaceVoice && ui && ui.chat.hidden) setGlimpse('You: "' + text + '"', 'thinking');
     appendMessage('user', text);
     rememberGuidedTurn(text, null);
@@ -3307,6 +3531,7 @@
     var out = { kind: kind };
     if (raw.scroll === 'stances' || raw.scroll === 'topic') out.scroll = raw.scroll;
     if (typeof raw.topic === 'string' && /^[a-z0-9_]{1,80}$/.test(raw.topic)) out.topic = raw.topic;
+    if (typeof raw.filter === 'string' && /^(aligns|cuts_against|mixed|pattern|onfile|nofile|all)$/.test(raw.filter)) out.filter = raw.filter;
     if (raw.focus === 'zip') out.focus = 'zip';
     if (raw.collapse) out.collapse = true;
     if (raw.chip && typeof raw.chip === 'object' && typeof raw.chip.route === 'string') {
@@ -3324,8 +3549,14 @@
     var p = pageNavPath(d.path);
     if (/^\/p\/[a-z0-9_]+$/i.test(p)) {
       var tm = /[?&]topic=([a-z0-9_]+)/i.exec(d.query || '');
+      var fm = /[?&]filter=(aligns|cuts_against|mixed|pattern|onfile|nofile|all)\b/i.exec(d.query || '');
+      var flt = fm ? fm[1].toLowerCase() : null;
       if (tm) return { kind: 'person', scroll: 'topic', topic: tm[1].toLowerCase(), collapse: true };
-      if (d.hash === '#stances') return { kind: 'person', scroll: 'stances', collapse: true };
+      if (d.hash === '#stances' || flt) {
+        var res = { kind: 'person', scroll: 'stances', collapse: true };
+        if (flt) res.filter = flt;
+        return res;
+      }
       return { kind: 'person', collapse: true };
     }
     if (p === '/find') return { kind: 'reps', focus: 'zip', collapse: true };
@@ -3445,7 +3676,25 @@
             }
           } else {
             var sec = firstVisibleById(['pdxsec-stancetree', 'pdxsec-stances', 'pdxsec-stated']);
-            if (sec) { pageNavScrollTo(sec); done = true; }
+            if (sec) {
+              if (pn.filter) {
+                var fbtn = doc.querySelector('button[data-pdxtree-filter="' + pn.filter + '"]');
+                if (fbtn) {
+                  if (fbtn.getAttribute('aria-pressed') !== 'true') {
+                    try { fbtn.click(); } catch (e) {}
+                  }
+                  pageNavScrollTo(sec);
+                  highlightPageNavTarget(fbtn);
+                  done = true;
+                } else if (tries >= 20) {
+                  pageNavScrollTo(sec);
+                  done = true;
+                }
+              } else {
+                pageNavScrollTo(sec);
+                done = true;
+              }
+            }
           }
         } else {
           done = true;
@@ -3473,6 +3722,7 @@
       collapseCompassPanelForPageNav();
       writeCompassPageNavHandoff(pn, href);
       if (compassNavIsCurrent(href)) { resumeCompassPageNav(); return; }
+      lastSpokenReply = arrivalLineFor(href, chip.label || '');
       scheduleCompassPageNavigation(href, { spoken: !!lastInputWasVoice });
     });
     row.appendChild(a);
@@ -3578,7 +3828,8 @@
     if (keepCompact) setGlimpse('Compass: ' + fb.reply, 'reply');
     executeStageDirections(fb.stage_directions);
     finishCompassPageNavTurn(fb);
-    if (spoken) speak(fb.reply, afterSpokenReply); else setState('idle');
+    speak(fb.reply, spoken ? afterSpokenReply : null);
+    if (!spoken) setState('idle');
   }
 
   function executeStageDirections(dirs) {
@@ -4085,7 +4336,7 @@
      the same call stack. */
   var unlockAudioEl = null;
   var unlockCtx = null;
-  var SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVBFJIQAAAAAAABAAEAAAABAAEABAABkYXRhAAAAAAA=';
+  var SILENT_WAV = 'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'; // fix #4: valid silent WAV (the old one was malformed, so the audio unlock never played)
   function unlockAudioSync() {
     try { if (root.speechSynthesis && root.speechSynthesis.paused && root.speechSynthesis.resume) root.speechSynthesis.resume(); } catch (e) {}
     try {
@@ -4735,6 +4986,26 @@
 
   function wireOverlayEvents() {
     ui.root.addEventListener('click', function (ev) {
+      var sgOpen = ev.target.closest && ev.target.closest('[data-co-sunlight="open"]');
+      if (sgOpen) {
+        // Sunlight Governance chip: cancel any pending nav/tour, clear open-chat
+        // session state so /sunlight lands cleanly without reopening the old chat,
+        // and navigate directly to /sunlight.
+        var sgHref = safeCompassNavHref(sgOpen.getAttribute('href') || '/sunlight') || '/sunlight';
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault();
+        try { unlockAndrewAudio(); } catch (e) {}
+        cancelPendingPageNavigation();
+        cancelActiveTourForQuery();
+        markChatSessionOpen(false);
+        writeCompassPageNavHandoff({ kind: 'sunlight', collapse: true }, sgHref);
+        collapseCompassPanelForPageNav();
+        if (compassNavIsCurrent(sgHref)) return;
+        lastSpokenReply = arrivalLineFor(sgHref, 'Sunlight Governance');
+        carrySpeechAcrossNavigation(lastSpokenReply);
+        goToCompassHref(sgHref);
+        return;
+      }
       var sgAsk = ev.target.closest && ev.target.closest('[data-co-sunlight="ask"]');
       if (sgAsk) {
         ev.preventDefault();
@@ -4941,6 +5212,7 @@
     setTimeout(resumeAcrossPages, 400);
     setTimeout(resumeCompassInpageAction, 450);
     setTimeout(resumeCompassPageNav, 350);
+    setTimeout(speakCarriedReplyOnArrival, 500);
     watchWelcomeExtras();
     return ui.root;
   }
@@ -5471,7 +5743,7 @@
      four Welcome tiles in turn, narrating with the matching clip and a
      karaoke-style caption bubble. */
   var CLIP_BASE = '/assets/compass-audio/';
-  var CLIP_VERSION = '?v=andrew-4'; // cache-bust so phones never replay a stale cached clip (andrew-4: Colt's pick "Pol-lit-e-dex" intro + handoff)
+  var CLIP_VERSION = '?v=andrew-7'; // cache-bust so phones never replay a stale cached clip (andrew-7: Colt-approved "Po-lit-e-Dex" intro + handoff)
   var CLIP_TEXT = {
     'intro': "Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.",
     'tour-record': "Explore the Record. Dive into the politicians who represent you, brush up on the bills, and see the legislation and laws that actually govern you.",
@@ -5481,7 +5753,7 @@
     'tour-outro': "That's the tour. Pick any of the four to get started, or ask me anything.",
     'handoff': "I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready."
   };
-  var CLIP_SECONDS = { 'intro': 9.6, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
+  var CLIP_SECONDS = { 'intro': 9.4, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
   var compassPaused = false;
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;
@@ -5539,6 +5811,10 @@
       clearTourAdvance();
       didPause = true;
     }
+    if (andrewIsPlaying()) {
+      try { andrewEl.pause(); } catch (e) {}
+      didPause = true;
+    }
     if (root.speechSynthesis && root.speechSynthesis.speaking) {
       try {
         if (typeof root.speechSynthesis.pause === 'function') root.speechSynthesis.pause();
@@ -5564,6 +5840,9 @@
       karaokeTick(clipActive);
     } else if (tourActive && tourClipKey && !tourEnding) {
       tourSpeak(tourClipKey, tourSeq);
+    }
+    if (andrewActive && andrewEl && andrewEl.paused && !andrewEl.ended && andrewEl.src && !/^data:/.test(andrewEl.src)) {
+      try { var ap = andrewEl.play(); if (ap && ap.catch) ap.catch(function () {}); setState('speaking'); } catch (e) {}
     }
     if (root.speechSynthesis && root.speechSynthesis.paused && typeof root.speechSynthesis.resume === 'function') {
       try { root.speechSynthesis.resume(); } catch (e) {}
@@ -6309,7 +6588,7 @@
   }
 
   function tourGo(i) {
-    if (!tourActive) return;
+    if (!tourActive || (ui && ui.chat && !ui.chat.hidden)) return;
     dismissHandoffGlimpse();
     clearTourAdvance();
     tourSeq++;
@@ -6340,6 +6619,7 @@
   }
 
   function tourSpeak(key, seq, stepLabel) {
+    if (!tourActive || (ui && ui.chat && !ui.chat.hidden)) return;
     tourClipKey = key;
     karaokeShow(key, stepLabel || (tourEnding ? 'Tour' : ''));
     var after = tourAfterClip = function () {
@@ -6532,7 +6812,7 @@
   }
 
   function isCompassActiveSurface() {
-    if (heroActive || tourActive || walkthroughActive || introActive || followupEl) return true;
+    if (heroActive || tourActive || walkthroughActive || introActive || followupEl || inPlaceVoice) return true;
     if (welcomeOpen()) return true;
     if (ui && ui.root) {
       if (ui.root.getAttribute('data-docked') === 'true') return true;

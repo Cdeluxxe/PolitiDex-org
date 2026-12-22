@@ -8,12 +8,12 @@
  *
  * Checks:
  *  1. Every speechSynthesis utterance in compass-overlay.js goes through
- *     formatForSpeech, which respells PolitiDex -> "Pol-lit-e-dex" (Colt's Option 4 pick).
+ *     formatForSpeech, which respells PolitiDex -> "Po-lit-e-Dex" (Colt's approved pick).
  *  2. Visible text sources (CLIP_TEXT captions, HERO_SPEECH, HERO_READY_HANDOFF)
  *     still say "PolitiDex"; karaoke captions are built from CLIP_TEXT.
  *  3. intro.mp3 + handoff.mp3 were regenerated (sizes differ from the long-E
  *     clips), keep the shared 24 kHz mono 48 kbps format, and CLIP_SECONDS
- *     matches their durations; clip URLs carry the new ?v=andrew-4 cache key.
+ *     matches their durations; clip URLs carry the new ?v=andrew-7 cache key.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -41,23 +41,23 @@ vm.runInContext(js, win);
 const api = win.PDXCompassOverlay;
 const f = api.formatForSpeech;
 const cases = [
-  ["Welcome to PolitiDex.", "Welcome to Pol-lit-e-dex."],
-  ["Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.", "Hey, I'm Compass — welcome to Pol-lit-e-dex. Tap to let Compass introduce Pol-lit-e-dex and I'll walk you through the four places to start, or ask me anything."],
-  ["I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.", "I'm your AI guide for Pol-lit-e-dex — now you can unmute your mic anytime to talk with me whenever you're ready."],
-  ["Hello, I'm Compass. I'm here to help you find true north on PolitiDex.", "Hello, I'm Compass. I'm here to help you find true north on Pol-lit-e-dex."],
-  ["PolitiDex's voting records", "Pol-lit-e-dex's voting records"],
-  ["politidex and POLITIDEX and Politidex", "Pol-lit-e-dex and Pol-lit-e-dex and Pol-lit-e-dex"],
-  ["Politi Dex and Politi dex", "Pol-lit-e-dex and Pol-lit-e-dex"],
-  ["See [Mike Lee](/p/lee) on PolitiDex", "See Mike Lee on Pol-lit-e-dex"],
+  ["Welcome to PolitiDex.", "Welcome to Po-lit-e-Dex."],
+  ["Hey, I'm Compass — welcome to PolitiDex. Tap to let Compass introduce PolitiDex and I'll walk you through the four places to start, or ask me anything.", "Hey, I'm Compass — welcome to Po-lit-e-Dex. Tap to let Compass introduce Po-lit-e-Dex and I'll walk you through the four places to start, or ask me anything."],
+  ["I'm your AI guide for PolitiDex — now you can unmute your mic anytime to talk with me whenever you're ready.", "I'm your AI guide for Po-lit-e-Dex — now you can unmute your mic anytime to talk with me whenever you're ready."],
+  ["Hello, I'm Compass. I'm here to help you find true north on PolitiDex.", "Hello, I'm Compass. I'm here to help you find true north on Po-lit-e-Dex."],
+  ["PolitiDex's voting records", "Po-lit-e-Dex's voting records"],
+  ["politidex and POLITIDEX and Politidex", "Po-lit-e-Dex and Po-lit-e-Dex and Po-lit-e-Dex"],
+  ["Politi Dex and Politi dex", "Po-lit-e-Dex and Po-lit-e-Dex"],
+  ["See [Mike Lee](/p/lee) on PolitiDex", "See Mike Lee on Po-lit-e-Dex"],
 ];
-for (const [inp, want] of cases) check("formatForSpeech: " + JSON.stringify(inp.slice(0, 60)) + " -> Pol-lit-e-dex", f(inp) === want, f(inp));
-check("formatForSpeech never emits the old respellings", !/Polla|Politi dex|Politidex/i.test(f("PolitiDex Politi Dex")) && f("PolitiDex Politi Dex") === "Pol-lit-e-dex Pol-lit-e-dex", f("PolitiDex Politi Dex"));
+for (const [inp, want] of cases) check("formatForSpeech: " + JSON.stringify(inp.slice(0, 60)) + " -> Po-lit-e-Dex", f(inp) === want, f(inp));
+check("formatForSpeech never emits the old respellings", !/Polla|Politi dex|Politidex/i.test(f("PolitiDex Politi Dex")) && f("PolitiDex Politi Dex") === "Po-lit-e-Dex Po-lit-e-Dex", f("PolitiDex Politi Dex"));
 check("formatForSpeech leaves other words alone", f("Politics and dexterity") === "Politics and dexterity");
 
 // 2. visible text unchanged
 const ct = api.CLIP_TEXT || {};
-check("intro caption still shows 'PolitiDex' (twice)", (String(ct.intro || "").match(/PolitiDex/g) || []).length === 2 && !/Pol-lit-e-dex|Politidex/.test(ct.intro || ""), ct.intro);
-check("handoff caption still shows 'PolitiDex'", /PolitiDex/.test(ct.handoff || "") && !/Pol-lit-e-dex|Politidex/.test(ct.handoff || ""), ct.handoff);
+check("intro caption still shows 'PolitiDex' (twice)", (String(ct.intro || "").match(/PolitiDex/g) || []).length === 2 && !/Po-lit-e-Dex|Politidex/.test(ct.intro || ""), ct.intro);
+check("handoff caption still shows 'PolitiDex'", /PolitiDex/.test(ct.handoff || "") && !/Po-lit-e-Dex|Politidex/.test(ct.handoff || ""), ct.handoff);
 check("karaoke captions are built from CLIP_TEXT (visible spelling)", /var text = CLIP_TEXT\[key\] \|\| ''/.test(js) && /karaokeWords = text\.split/.test(js));
 check("intro button/caption wording unchanged", js.includes("Tap to let Compass introduce PolitiDex"));
 check("HERO_SPEECH and HERO_READY_HANDOFF constants keep visible 'PolitiDex'", /var HERO_SPEECH = "[^"]*PolitiDex/.test(js) && /var HERO_READY_HANDOFF = "[^"]*PolitiDex/.test(js));
@@ -79,7 +79,7 @@ for (const k of ["intro", "handoff"]) {
     check("CLIP_SECONDS." + k + " matches " + k + ".mp3 duration", Math.abs(dur - secs) < 0.15, dur + " vs " + secs);
   }
 }
-check("clip URLs cache-busted with ?v=andrew-4", /var CLIP_VERSION = '\?v=andrew-4'/.test(js));
+check("clip URLs cache-busted with ?v=andrew-7", /var CLIP_VERSION = '\?v=andrew-7'/.test(js));
 
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

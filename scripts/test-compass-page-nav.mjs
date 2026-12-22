@@ -73,7 +73,7 @@ check("focuses the /find ZIP box", /pdx-map-search-input/.test(body("landCompass
 check("Sunlight chip rendered under the reply", /finishCompassPageNavTurn\(res\);/.test(body("handleResult")) && /renderCompassPageNavChip/.test(js));
 check("typed + spoken client fallback for my reps / Sunlight", (js.match(/detectClientPageNavFallback\(text\)/g) || []).length >= 2);
 check("find.html loads compass-overlay.js", /<script defer src="\/compass-overlay\.js"><\/script>/.test(read("find.html")));
-check("pronunciation untouched (Pol-lit-e-dex mapping still present)", /Pol-lit-e-dex/.test(js));
+check("pronunciation untouched (Po-lit-e-Dex mapping still present)", /Po-lit-e-Dex/.test(js));
 
 // Sandbox: client fallback detection.
 {

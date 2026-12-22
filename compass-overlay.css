@@ -1817,10 +1817,15 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
-  margin: 0;
+  margin: 0 0 0.35rem;
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
 }
 .pdx-co-sunlight-chip,
 .pdx-co-sunlight-ask {
+  touch-action: manipulation;
+  min-height: 32px;
   appearance: none;
   cursor: pointer;
   display: inline-flex;
