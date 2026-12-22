@@ -180,6 +180,88 @@ try {
   const afterPause = await p3.evaluate(() => ({ spotCount: document.querySelectorAll(".pdx-co-minitour-spot").length }));
   check("Tapping Pause stops/skips the arrival mini page-tour immediately", afterPause.spotCount === 0, JSON.stringify(afterPause));
   await ctx3.close();
+  // 4. Mic-button fixes from Colt's phone test: honest initial OFF state + tapping mic while speaking submits
+  const fakeSR = () => {
+    window.__recogs = [];
+    class FakeSR {
+      constructor() { window.__recogs.push(this); }
+      start() { window.__starts = (window.__starts || 0) + 1; }
+      stop() { if (this.onend) this.onend(); }
+      abort() { if (this.onend) this.onend(); }
+    }
+    window.SpeechRecognition = FakeSR;
+    window.webkitSpeechRecognition = FakeSR;
+  };
+  const micSnap = (p) => p.evaluate(() => {
+    const A = window.PDXCompassOverlay;
+    const dock = document.getElementById("pdx-compass-dockctl");
+    const m = (dock && !dock.hidden && dock.querySelector('[data-dock="mic"]')) || document.querySelector('#pdx-eye [data-co-bar="mic"]');
+    return { cls: m ? m.className : "", label: m ? m.getAttribute("aria-label") : "", muted: A.micMuted(), loop: A.voiceLoopActive(), starts: window.__starts || 0, btnLocked: A.micButtonLocked(), introLocked: A.firstIntroLocked(), glimpse: document.getElementById("pdx-compass-glimpse")?.textContent || "", log: document.querySelector(".pdx-co-log")?.textContent || "" };
+  });
+
+  // 4a. First visit: mic starts OFF and the first tap after unlock starts listening, even during the handoff
+  const ctx4 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx4.addInitScript(fakeSR);
+  const p4 = await ctx4.newPage();
+  await p4.route("**/api/compass-tts**", (r) => r.fulfill({ status: 200, contentType: "audio/mpeg", body: fs.readFileSync(path.join(ROOT, "assets/compass-audio/handoff.mp3")) }));
+  await p4.route("**/api/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ reply: "Testing reply." }) }));
+  await p4.goto(base + "/", { waitUntil: "domcontentloaded" });
+  await p4.waitForTimeout(2500);
+  const fresh0 = await micSnap(p4);
+  check("First load: mic button starts OFF/muted (no fake-active mic before the user taps)", fresh0.muted === true && /is-off/.test(fresh0.cls) && fresh0.starts === 0, JSON.stringify(fresh0));
+  const startBtn = await p4.$('[data-hero="start"]');
+  if (startBtn) await startBtn.click().catch(() => {});
+  let unlocked4 = null;
+  for (let i = 0; i < 40; i++) {
+    await p4.waitForTimeout(500);
+    unlocked4 = await micSnap(p4);
+    if (!unlocked4.btnLocked) break;
+  }
+  check("First welcome: after the intro clip, mic unlocks but still reads OFF and is not listening", unlocked4 && !unlocked4.btnLocked && unlocked4.muted === true && /is-off/.test(unlocked4.cls) && !unlocked4.loop && unlocked4.starts === 0, JSON.stringify(unlocked4));
+  const micSel4 = await p4.evaluate(() => { const d = document.getElementById("pdx-compass-dockctl"); return d && !d.hidden ? '#pdx-compass-dockctl [data-dock="mic"]' : '#pdx-eye [data-co-bar="mic"]'; });
+  await p4.click(micSel4, { force: true });
+  await p4.waitForTimeout(400);
+  const tap1 = await micSnap(p4);
+  check("First mic tap unmutes and immediately starts listening (never turns the mic red/muted)", tap1.muted === false && tap1.loop === true && tap1.starts >= 1 && !/is-off/.test(tap1.cls), JSON.stringify(tap1));
+  await ctx4.close();
+
+  // 4b. Returning visit: mic starts OFF; tap starts listening; tap while speech buffered submits instead of discarding/muting; idle tap mutes
+  const ctx5 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await ctx5.addInitScript(() => {
+    try { localStorage.setItem("pdx_compass_intro_seen_v1", "1"); sessionStorage.setItem("pdx_coach_visit", "1"); localStorage.removeItem("pdx_compass_mic_muted_v1"); } catch {}
+  });
+  await ctx5.addInitScript(fakeSR);
+  const p5 = await ctx5.newPage();
+  const sentTurns = [];
+  await p5.route("**/api/compass-tts**", (r) => r.fulfill({ status: 200, contentType: "audio/mpeg", body: fs.readFileSync(path.join(ROOT, "assets/compass-audio/handoff.mp3")) }));
+  await p5.route("**/api/**", (r) => { sentTurns.push(r.request().postData() || ""); return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ reply: "Testing reply." }) }); });
+  await p5.goto(base + "/me", { waitUntil: "domcontentloaded" });
+  await p5.waitForSelector("#pdx-compass-dockctl", { timeout: 10000 });
+  await p5.waitForTimeout(500);
+  const ret0 = await micSnap(p5);
+  check("Returning visit: mic button starts OFF/muted before any tap (stored unmuted flag does not fake an active mic)", ret0.muted === true && /is-off/.test(ret0.cls) && !ret0.loop && /Unmute mic/.test(ret0.label), JSON.stringify(ret0));
+  await p5.click('#pdx-compass-dockctl [data-dock="mic"]');
+  await p5.waitForTimeout(300);
+  const ret1 = await micSnap(p5);
+  check("Returning visit: first mic tap unmutes and starts listening", ret1.muted === false && ret1.loop === true && ret1.starts >= 1 && !/is-off/.test(ret1.cls), JSON.stringify(ret1));
+  await p5.evaluate(() => {
+    const r = window.__recogs[window.__recogs.length - 1];
+    r.onresult({ resultIndex: 0, results: [{ isFinal: false, 0: { transcript: "so if I asked you something" } }] });
+  });
+  await p5.waitForTimeout(200);
+  await p5.click('#pdx-compass-dockctl [data-dock="mic"]');
+  await p5.waitForTimeout(600);
+  const ret2 = await micSnap(p5);
+  const submitted = sentTurns.some((b) => /so if I asked you something/.test(b));
+  check("Tapping the mic while speech is buffered submits that transcript to Compass instead of discarding it", submitted && /so if I asked you something/.test(ret2.log), JSON.stringify({ submitted, ret2 }));
+  check("Tapping the mic while speech is buffered does NOT mute the mic or stop the voice loop", ret2.muted === false && ret2.loop === true && !/is-off/.test(ret2.cls), JSON.stringify(ret2));
+  await p5.waitForTimeout(3500);
+  const idleBefore = await micSnap(p5);
+  await p5.click('#pdx-compass-dockctl [data-dock="mic"]');
+  await p5.waitForTimeout(300);
+  const idleAfter = await micSnap(p5);
+  check("Tapping the mic while idle (listening, no pending speech) mutes it and shows OFF", idleBefore.loop === true && idleAfter.muted === true && !idleAfter.loop && /is-off/.test(idleAfter.cls), JSON.stringify({ idleBefore, idleAfter }));
+  await ctx5.close();
 } finally {
   await browser.close();
   srv.close();

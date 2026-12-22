@@ -2340,6 +2340,7 @@
     setMicUi('idle');
     if (state === 'listening') setState('idle');
     if (noteText) appendMessage('system', noteText);
+    try { if (typeof syncDockControls === 'function') syncDockControls(); } catch (e) {}
   }
 
   // Listening may continue while the chat drawer is closed (docked / minimized /
@@ -2511,6 +2512,7 @@
       }, delay);
     };
     try { r.start(); } catch (e) { recog = null; return false; }
+    try { if (typeof syncDockControls === 'function') syncDockControls(); } catch (e) {}
     setMicUi('listening');
     setState('listening');
     return true;
@@ -5947,8 +5949,17 @@
   var clipUnlocked = false;
   var preloadedClips = false;
 
-  function micMuted() { try { return !!(ls() && ls().getItem(MIC_MUTED_KEY) === '1'); } catch (e) { return false; } }
-  function setMicMuted(v) { try { var s = ls(); if (!s) return; if (v) s.setItem(MIC_MUTED_KEY, '1'); else s.removeItem(MIC_MUTED_KEY); } catch (e) {} }
+  // Honest initial mic state: every fresh page load starts with the mic OFF until
+  // the visitor explicitly taps the mic (or Talk) to unmute and start listening.
+  // Previously an unset/cleared stored flag rendered the mic as "on" (gold) even
+  // though SpeechRecognition had never started and no mic permission was asked.
+  var micSessionUnmuted = false;
+  try { if (ls() && ls().getItem(MIC_MUTED_KEY) !== '1') ls().setItem(MIC_MUTED_KEY, '1'); } catch (e) {}
+  function micMuted() {
+    if (!micSessionUnmuted) return true;
+    try { return !!(ls() && ls().getItem(MIC_MUTED_KEY) === '1'); } catch (e) { return false; }
+  }
+  function setMicMuted(v) { if (!v) micSessionUnmuted = true; try { var s = ls(); if (!s) return; if (v) s.setItem(MIC_MUTED_KEY, '1'); else s.removeItem(MIC_MUTED_KEY); } catch (e) {} }
 
   function ensureClipEl() {
     if (clipEl || typeof root.Audio !== 'function') return clipEl;
@@ -6408,7 +6419,7 @@
     var v = dockCtlEl.querySelector('[data-dock="voice"]');
     var p = dockCtlEl.querySelector('[data-dock="pause"]');
     var t = dockCtlEl.querySelector('[data-dock="tuck"]');
-    var mm = micMuted(), vm = voiceMuted();
+    var mm = micMuted() || !voiceLoop, vm = voiceMuted();
     m.innerHTML = mm ? ICON_MIC_OFF : ICON_MIC;
     m.setAttribute('aria-pressed', mm ? 'true' : 'false');
     m.setAttribute('aria-label', mm ? 'Unmute mic — start listening' : 'Mute mic — stop listening');
@@ -6474,6 +6485,29 @@
   function toggleMicMuted() {
     if (micButtonLocked()) { syncDockControls(); return; } // locked muted during the first welcome intro
     clearFirstIntroMicCue();
+    // Tapping the mic while the visitor's speech is being transcribed submits that
+    // speech to Compass right away instead of discarding it and muting.
+    if (!micMuted() && voiceLoop && voiceTurnBuf && voiceTurnBuf.hasPending()) {
+      try { voiceTurnBuf.flushNow(); } catch (e) {}
+      syncDockControls();
+      return;
+    }
+    // Mic shows OFF whenever it is not actually listening: a tap turns it ON and
+    // starts listening (never flips an idle mic into "muted").
+    if (micMuted() || !voiceLoop) {
+      if (firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
+      setMicMuted(false);
+      if (ui && !ui.chat.hidden) {
+        if (!voiceLoop) { micTapStartsListening = true; try { toggleMic(); } finally { micTapStartsListening = false; } }
+      } else {
+        micTapStartsListening = true;
+        try { startInPlaceListening(); } finally { micTapStartsListening = false; }
+      }
+      // If listening could not start, stay honestly OFF.
+      if (!voiceLoop) setMicMuted(true);
+      syncDockControls();
+      return;
+    }
     var v = !micMuted();
     if (!v && firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
     setMicMuted(v);
@@ -6559,12 +6593,16 @@
       ui.orb.setAttribute('aria-expanded', 'false');
     }
   }
+  var micTapStartsListening = false;
   function startInPlaceListening() {
     if (!ui) return false;
     if (micButtonLocked()) { setGlimpse('Mic unlocks after welcome.', 'waiting', 2500); return false; }
     clearFirstIntroMicCue();
     if (firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
-    if (firstIntroLocked) { setGlimpse('Compass is finishing the welcome intro — ready to listen in a moment.', 'waiting', 3000); return false; }
+    // Explicit mic tap after the mic unlocks: start listening right away even if
+    // the AI-guide handoff is still finishing (speech during the lock is ignored
+    // by the turn buffer, and the intro audio is never interrupted).
+    if (firstIntroLocked && !micTapStartsListening) { setGlimpse('Compass is finishing the welcome intro — ready to listen in a moment.', 'waiting', 3000); return false; }
     if (micMuted()) setMicMuted(false);
     unlockSpeech();
     if (!ui.chat.hidden) { if (!voiceLoop) toggleMic(); return true; }
@@ -7149,6 +7187,7 @@
   }
 
   function syncTopBarMuteButtons(mm, vm) {
+    mm = !!mm || !voiceLoop; // honest: mic reads OFF until it is actually listening
     var eye = doc.getElementById('pdx-eye');
     if (!eye) return;
     var m = eye.querySelector('[data-co-bar="mic"]');
