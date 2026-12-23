@@ -70,6 +70,27 @@ const P = (pid) => win.CMP_DATA[pid];
 // The formula, written out here independently of the module's copy of it.
 const expected = (b, c, m) => (b + c + m ? Math.round((100 * (b + m / 2)) / (b + c + m)) : null);
 const len = (bk, k) => (bk && bk.buckets && bk.buckets[k] ? bk.buckets[k].length : 0);
+// The exact per-topic average, written out here independently of word-action.js:
+// each tested issue contributes its own 0-100 score (or its tier's 100/50/0 when
+// it has no numeric score), and every tested issue counts equally.
+const exact = (tested) => {
+  let sum = 0, n = 0;
+  for (const it of Array.isArray(tested) ? tested : []) {
+    if (!it) continue;
+    const t = it.test || it;
+    let sc = typeof t.score === "number" && Number.isFinite(t.score) ? t.score : null;
+    if (sc === null) {
+      const tk = String(t.token || "");
+      if (tk === "consistent") sc = 100;
+      else if (tk === "mixed") sc = 50;
+      else if (tk === "contradicts") sc = 0;
+    }
+    if (sc === null) continue;
+    sum += Math.max(0, Math.min(100, sc));
+    n++;
+  }
+  return n ? Math.round(sum / n) : null;
+};
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("1. the formula, on the reported /p/trump counts");
@@ -83,7 +104,7 @@ section("1. the formula, on the reported /p/trump counts");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2. every published %, all-time and current-term, equals the formula over its buckets");
+section("2. every published %, all-time and current-term, equals the exact per-topic average");
 {
   let pub = 0, cur = 0;
   const bad = [];
@@ -97,7 +118,7 @@ section("2. every published %, all-time and current-term, equals the formula ove
       const bk = WA.outcomeBuckets(pid, P(pid));
       const B = len(bk, "consistent"), C = len(bk, "contradicts"), M = len(bk, "mixed");
       if (B + C + M !== r.coverage.tested) bad.push(`${pid}: buckets sum ${B + C + M} ≠ ${r.coverage.tested} tested`);
-      if (expected(B, C, M) !== r.pct) bad.push(`${pid}: ${r.pct}% printed, buckets ${B}/${C}/${M} give ${expected(B, C, M)}%`);
+      if (exact(r.tested) !== r.pct) bad.push(`${pid}: ${r.pct}% printed, exact per-topic average gives ${exact(r.tested)}%`);
       if (r.counts.consistent !== B || r.counts.contradicts !== C || r.counts.mixed !== M) bad.push(`${pid}: read counts ≠ buckets`);
     }
     const c = sr && sr.current;
@@ -105,12 +126,12 @@ section("2. every published %, all-time and current-term, equals the formula ove
       cur++;
       const k = c.counts;
       if (k.consistent + k.contradicts + k.mixed !== c.coverage.tested) bad.push(`${pid} (current term): counts ≠ tested`);
-      if (expected(k.consistent, k.contradicts, k.mixed) !== c.pct) bad.push(`${pid} (current term): ${c.pct}% ≠ formula`);
+      if (exact(c.tested) !== c.pct) bad.push(`${pid} (current term): ${c.pct}% ≠ exact per-topic average ${exact(c.tested)}%`);
     }
   }
   ok(pub > 100, `enough published figures to sweep (${pub})`);
   ok(cur >= 1, `at least one current-term slice to check (${cur})`);
-  ok(bad.length === 0, `every figure is its own buckets' sum:\n      ${bad.slice(0, 10).join("\n      ")}`);
+  ok(bad.length === 0, `every figure is its own exact per-topic average:\n      ${bad.slice(0, 10).join("\n      ")}`);
   console.log(`      ${pub} all-time figures, ${cur} current-term slices`);
 }
 
@@ -126,7 +147,7 @@ section("3. the painted surfaces print that number, and the slice prints its cou
     const k = sr.current.counts;
     const want = `${k.consistent} backed up, ${k.contradicts} contradicted, ${k.mixed} mixed`;
     ok(html.includes(want), `the current-term strip prints its own counts ("${want}")`);
-    eq(sr.current.pct, expected(k.consistent, k.contradicts, k.mixed), "…and its % is their sum");
+    eq(sr.current.pct, exact(sr.current.tested), "…and its % is the exact per-topic average");
     ok(html.includes(`${sr.current.pct}%`), "…and that %");
   } else ok(true, "no current-term slice painted for trump here");
 }
@@ -137,14 +158,14 @@ section("4. issue verdicts were not touched");
   const SRC = R("word-action.js");
   ok(/var TOKEN_SCORE = \{ consistent: 100, contradicts: 0, mixed: 50 \};/.test(SRC), "row scores unchanged");
   ok(/outcomeToken = _mixedGate\(consW, contraW,/.test(SRC), "the overall verdict word still goes through the shared Mixed gate on weight");
-  ok(/tested\.length >= MIN_TESTED_ITEMS && wN >= MIN_TESTED_WEIGHT/.test(SRC), "both publishing floors unchanged");
+  ok(/tested\.length >= FULL_READ_ITEMS && wN >= FULL_READ_WEIGHT/.test(SRC), "both publishing floors unchanged");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
 section("5. the method copy says how it is worked out");
 {
   const SRC = R("word-action.js");
-  ok(/issues Backed up count in full, Mixed count half/.test(SRC), "method line states the formula");
+  ok(/average of each tested issue&#39;s own alignment score, with every tested issue counting equally/.test(SRC), "method line states the formula");
   ok(!/weighted share of tested word/.test(SRC), "the old 'weighted share' sentence is gone");
 }
 

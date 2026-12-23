@@ -899,6 +899,32 @@
 
   // The one formula, exported so every face and every test asks the same thing.
   // `counts` is read()'s tally by verdict token; `n` is the tested set's size.
+  // EXACT PER-TOPIC PERCENTAGE. The headline averages each tested topic's own
+  // underlying alignment score (test.score, 0–100) directly, one tested topic =
+  // one equal slot. Backed up / Mixed / Contradicted stay display tiers only and
+  // no longer snap a topic to 100 / 50 / 0 before averaging. A tested item with
+  // no numeric score falls back to its tier's value so it still counts once.
+  function exactTopicPct(tested) {
+    var list = Array.isArray(tested) ? tested : [];
+    var sum = 0, n = 0;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it) continue;
+      var t = it.test || it;
+      var sc = (typeof t.score === 'number' && isFinite(t.score)) ? t.score : null;
+      if (sc === null) {
+        var tk = String(t.token || '');
+        if (tk === 'consistent') sc = 100;
+        else if (tk === 'mixed') sc = 50;
+        else if (tk === 'contradicts') sc = 0;
+      }
+      if (sc === null) continue;
+      sum += Math.max(0, Math.min(100, sc));
+      n++;
+    }
+    return n ? Math.round(sum / n) : null;
+  }
+
   function directionPct(counts, n) {
     if (!n) return null;
     var c = (counts && counts.consistent) || 0, m = (counts && counts.mixed) || 0;
@@ -1052,7 +1078,7 @@
     // are not tested and sit outside it. Weight still decides whether a number
     // exists (the floor above) and which way the verdict word reads (the Mixed
     // gate), never what the number is.
-    var pct = publishable ? directionPct(counts, tested.length) : null;
+    var pct = publishable ? exactTopicPct(tested) : null;
     // A LIMITED RECORD IS NOT A PUBLISHED READ. Same tested set, same formula —
     // directionPct over the same counts — but `pct` and `publishable` above stay
     // exactly what the floors made them, so a surface that was never taught about
@@ -1061,7 +1087,7 @@
     // at least one item was tested, and the record is not still loading. Nothing
     // tested means nothing to show.
     var limited = (!publishable && !laneEmpty && !laneUntested && !warming && tested.length >= 1)
-      ? { pct: directionPct(counts, tested.length), n: tested.length, weight: wN, label: limitedLabel(tested.length) }
+      ? { pct: exactTopicPct(tested), n: tested.length, weight: wN, label: limitedLabel(tested.length) }
       : null;
     // THE VERDICT WORD FOLLOWS THE PRINTED FIGURE. ≥95% Backed up, 65% to <95%
     // Mixed, <65% Contradicted — so a published read can never print "Backs it
@@ -1668,8 +1694,8 @@
                 : '“Voted no on H.R. 8”, cited to the House Clerk. Scoring that against the same roll call would return 100% for ') +
             'everyone and mean nothing, so those items are listed as positions and left out of the number. Only word with ' +
             'something of their own in it — a quotation, a stated view, a platform or campaign claim — is tested.</p>' +
-          '<p><b>The percentage</b> is worked out from the counts shown: issues Backed up count in full, Mixed count half, ' +
-            'Contradicted count zero, divided by the issues tested. Not enough on file and Record only are not tested and are left out. ' +
+          '<p><b>The percentage</b> is the average of each tested issue&#39;s own alignment score, with every tested issue counting equally. ' +
+            'Backed up, Mixed and Contradicted are display tiers for those scores. Not enough on file and Record only are not tested and are left out. ' +
             'How much each item counts decides whether the read counts as a full read, not what the number is. A full read needs at least ' +
             FULL_READ_ITEMS + ' tested items. A full read that rests on only 2 or 3 tested items says so: “Based on only N tested items.”' +
             ' With fewer than ' + FULL_READ_ITEMS + ' tested items, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +

@@ -544,6 +544,20 @@
     return out;
   }
 
+  // Sitewide canonical issue count: the live ISSUE_MAP register (issue-map.js on
+  // /p/ pages, alignment-tool.js on the homepage), never a hardcoded number.
+  // Falls back to the profile's own tracked count only if the register is absent.
+  function sitewideIssueCount(fallback) {
+    try {
+      var m = window.ISSUE_MAP;
+      if (m && typeof m === 'object') {
+        var n = Object.keys(m).length;
+        if (n > 0) return n;
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
   function headerHtml(pid) {
     var lens = ensureValidLens(pid);
     var lr = headerLensRead(pid, lens);
@@ -596,16 +610,16 @@
       statedOnly + ' stated with no ' + (exM ? 'action' : 'vote') + ' yet + ' + voteOnly + (exM ? ' with action but no stance. ' : ' with vote but no stance. ') +
       actionTotal + (exM ? ' topics with actions = ' : ' topics with votes = ') + tested + ' tested + ' + voteOnly + ' without stance.';
     var snap = readLensSnapshot(pid);
+    var siteN = sitewideIssueCount(tracked);
     var exH = execOnly(pid);
     var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
-      omnibusCalloutHtml(pid, lens, snap) +
       '<div class="pdxv3-hm-top">' +
-        '<div class="pdxv3-hm-site"><span class="ico" aria-hidden="true">🌳</span>PolitiDex tracks <b>' + tracked + '</b> issues</div>' +
-        '<button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="PolitiDex tracks ' + tracked + ' issues; ' + tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested for this profile — open All Issues by Topic">' +
-        '<b>' + tested + '</b><span class="t">' + (tested === 1 ? 'Stance' : 'Stances') + ' Tested<br>for this profile</span></button>' +
+        '<div class="pdxv3-hm-site"><span class="ico" aria-hidden="true">🌳</span>PolitiDex tracks <b>' + siteN + '</b> issues</div>' +
+        '<button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="PolitiDex tracks ' + siteN + ' issues; ' + tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested, ' + tracked + ' on file for this profile — open All Issues by Topic">' +
+        '<b>' + tested + '</b><span class="t">' + (tested === 1 ? 'Stance' : 'Stances') + ' Tested<br>' + tracked + ' on file for this profile</span></button>' +
       '</div>' +
       '<svg class="pdxv3-down" viewBox="0 0 350 16" aria-hidden="true"><path d="M175 0 V10"/><path d="M170 6 L175 12 L180 6"/></svg>' +
       '<div class="pdxv3-stage" style="--v3-vc:' + tone.c + ';--v3-vc2:' + tone.c2 + ';--v3-vbg:' + tone.bg + ';">' +
@@ -622,11 +636,11 @@
         '<path class="mid" d="M175 7 V25"/><path class="mid" d="M170 12 L175 6 L180 12"/><path class="mid" d="M170 20 L175 26 L180 20"/>' +
       '</svg>' +
       '<div class="pdxv3-bottom">' +
-        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + tested + ' stated ' + (tested === 1 ? 'stance' : 'stances') + ' tested, of ' + stated + ' stated — open Evidence and sources">' +
+        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested — open Evidence and sources">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
-          '<span class="big">' + tested + '</span>' +
-          '<span class="sm">Stated ' + (tested === 1 ? 'Stance' : 'Stances') + '<br>Tested</span>' +
-          '<span class="sm">of ' + stated + ' stated</span>' +
+          '<span class="big">' + stated + '</span>' +
+          '<span class="sm">Stated ' + (stated === 1 ? 'Stance' : 'Stances') + '</span>' +
+          '<span class="sm">' + tested + ' tested</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
         '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action equation: ' + tested + ' stances tested across ' + lensActionN + (exM ? ' actions' : ' votes') + ' — open the Word vs Action section">' +
@@ -651,7 +665,10 @@
           '<span class="btn">🏛 All Votes</span>' +
         '</button>') +
       '</div>' +
-      '<p class="pdxv3-math"><b>Math:</b> ' + esc(math) + '</p>';
+      '<p class="pdxv3-math"><b>Math:</b> ' + esc(math) + '</p>' +
+      // The Omnibus / Multi-Topic callout sits BELOW the scoreboard so switching
+      // lenses never pushes the scale and the Word / Action boxes down.
+      omnibusCalloutHtml(pid, lens, snap);
   }
 
   function mountHeader() {

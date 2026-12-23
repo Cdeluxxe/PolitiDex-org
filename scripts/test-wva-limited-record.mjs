@@ -25,6 +25,26 @@ import { makeSandbox } from "./gen-hero-showcase.mjs";
 import { buildCorpus } from "./vr-record-corpus.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// The exact per-topic average, written out independently of word-action.js.
+const exact = (tested) => {
+  let sum = 0, n = 0;
+  for (const it of Array.isArray(tested) ? tested : []) {
+    if (!it) continue;
+    const t = it.test || it;
+    let sc = typeof t.score === "number" && Number.isFinite(t.score) ? t.score : null;
+    if (sc === null) {
+      const tk = String(t.token || "");
+      if (tk === "consistent") sc = 100;
+      else if (tk === "mixed") sc = 50;
+      else if (tk === "contradicts") sc = 0;
+    }
+    if (sc === null) continue;
+    sum += Math.max(0, Math.min(100, sc));
+    n++;
+  }
+  return n ? Math.round(sum / n) : null;
+};
 const FILES = ["cmp-data.js", "politician-stances-core.js", "politician-stances-ext.js",
   "state-senate-stances.js", "stance-helpers.js", "alignment-tool.js", "acct-spotlight-data.js",
   "say-vs-do.js", "exec-action-data.js", "exec-record.js", "exec-record-ui.js", "consistency.js",
@@ -72,7 +92,7 @@ for (const pid of ROSTER) {
   if (t === 1) one++; if (t === 2) two++;
   ok(t >= 1, `${pid}: limited record with nothing tested`);
   eq(L.n, t, `${pid}: the count is not the tested set`);
-  eq(L.pct, WA.directionPct(r.counts, t), `${pid}: limited pct is not the same arithmetic`);
+  eq(L.pct, exact(r.tested), `${pid}: limited pct is not the same arithmetic`);
   eq(r.publishable, false, `${pid}: limited read marked publishable`);
   eq(L.label, `Limited record: based on ${t} item${t === 1 ? "" : "s"}`, `${pid}: label`);
   // faces
