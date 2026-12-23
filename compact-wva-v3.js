@@ -520,11 +520,33 @@
     } catch (e) {}
   }
 
+  // Read the header's topic counts (and the Backed up / Mixed / Contradicted
+  // chips) INSIDE the lens the header is showing, so the WORD / Tested / ACTION
+  // boxes always describe the same lens as the tab and the headline score,
+  // whatever the engine's global lens happens to be at paint time.
+  function headerLensRead(pid, lens) {
+    var out = { counts: null, chips: null };
+    var run = function () {
+      var CS = window.PDXConsistency;
+      try { out.counts = CS && typeof CS.profileCounts === 'function' ? CS.profileCounts(pid) : null; } catch (e) { out.counts = null; }
+      try {
+        var r = window.PDXWordAction && window.PDXWordAction.read ? window.PDXWordAction.read(pid) : null;
+        out.chips = r && r.counts ? r.counts : null;
+      } catch (e2) { out.chips = null; }
+    };
+    var VR = window.PDXVotingRecord;
+    if (lens && VR && typeof VR.withBillFocusLens === 'function') {
+      try { VR.withBillFocusLens(lens, run); } catch (e3) { run(); }
+    } else {
+      run();
+    }
+    return out;
+  }
+
   function headerHtml(pid) {
     var lens = ensureValidLens(pid);
-    var CS = window.PDXConsistency;
-    var c = null;
-    try { c = CS && typeof CS.profileCounts === 'function' ? CS.profileCounts(pid) : null; } catch (e) { c = null; }
+    var lr = headerLensRead(pid, lens);
+    var c = lr.counts;
     if (!c) return '';
     var fig = headerFigure(pid, lens);
     var tracked = +c.shown || +c.total || 0;
@@ -535,11 +557,7 @@
     var statedOnly = Math.max(0, stated - tested);
     var voteOnly = Math.max(0, tracked - stated);
     var actionTotal = tested + voteOnly;
-    var counts = null;
-    try {
-      var r = window.PDXWordAction && window.PDXWordAction.read ? window.PDXWordAction.read(pid) : null;
-      counts = r && r.counts ? r.counts : null;
-    } catch (e) { counts = null; }
+    var counts = lr.chips;
     var tone = TONE[verdictTone(fig.pct, fig.word)];
     var chips = '';
     if (counts) {
@@ -552,8 +570,11 @@
     var pctTxt = fig.pct === null ? '—' : (Math.round(fig.pct * 10) / 10) + '%';
     var word = fig.word || (fig.pct === null ? 'Building' : '');
     var exM = execOnly(pid);
-    var math = tracked + ' tracked = ' + tested + ' tested + ' + statedOnly + ' untested + ' + voteOnly + (exM ? ' action only. ' : ' vote only. ') +
-      stated + ' stated = ' + tested + ' tested + ' + statedOnly + ' untested.';
+    // Math line speaks in topics: tested stated stances + stated stances with no
+    // action yet + topics with an action but no stated stance = tracked topics.
+    var math = tracked + ' tracked topics = ' + tested + ' stated ' + (tested === 1 ? 'stance' : 'stances') + ' tested + ' +
+      statedOnly + ' stated with no ' + (exM ? 'action' : 'vote') + ' yet + ' + voteOnly + (exM ? ' with action but no stance. ' : ' with vote but no stance. ') +
+      actionTotal + (exM ? ' topics with actions = ' : ' topics with votes = ') + tested + ' tested + ' + voteOnly + ' without stance.';
     var snap = readLensSnapshot(pid);
     var exH = execOnly(pid);
     var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
@@ -578,11 +599,11 @@
         '<path class="mid" d="M175 7 V25"/><path class="mid" d="M170 12 L175 6 L180 12"/><path class="mid" d="M170 20 L175 26 L180 20"/>' +
       '</svg>' +
       '<div class="pdxv3-bottom">' +
-        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated, ' + statedOnly + ' untested — open Evidence and sources">' +
+        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + tested + ' stated ' + (tested === 1 ? 'stance' : 'stances') + ' tested, of ' + stated + ' stated — open Evidence and sources">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
-          '<span class="big">' + stated + '</span>' +
-          '<span class="sm">Stated</span>' +
-          '<span class="sm">' + statedOnly + ' untested</span>' +
+          '<span class="big">' + tested + '</span>' +
+          '<span class="sm">Stated ' + (tested === 1 ? 'Stance' : 'Stances') + '<br>Tested</span>' +
+          '<span class="sm">of ' + stated + ' stated</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
         '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="' + tested + ' of ' + scorable + ' tested — open the Word vs Action section">' +
@@ -590,17 +611,17 @@
           '<span class="l">Tested</span>' + chips +
         '</button>' +
         (exH
-        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' executive actions, ' + voteOnly + ' without stance — open all actions">' +
+        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' topics with executive actions, ' + voteOnly + ' without stance — open all actions">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Action</span>' +
           '<span class="big">' + actionTotal + '</span>' +
-          '<span class="sm">Executive<br>Actions</span>' +
+          '<span class="sm">Topics w/<br>Actions</span>' +
           '<span class="sm">' + voteOnly + ' without stance</span>' +
           '<span class="btn">✒️ All Actions</span>' +
         '</button>'
-        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' votes, ' + voteOnly + ' without stance — open all votes">' +
+        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' topics with votes, ' + voteOnly + ' without stance — open all votes">' +
           '<span class="hd"><span class="ci" aria-hidden="true">🗳️</span>Action</span>' +
           '<span class="big">' + actionTotal + '</span>' +
-          '<span class="sm">Voting<br>Record</span>' +
+          '<span class="sm">Topics w/<br>Votes</span>' +
           '<span class="sm">' + voteOnly + ' without stance</span>' +
           '<span class="btn">🏛 All Votes</span>' +
         '</button>') +

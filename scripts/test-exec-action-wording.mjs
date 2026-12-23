@@ -89,7 +89,7 @@ ok(/rwNav === 'exec' \? 'Actions' : 'Votes'/.test(vr), "nav pill says Actions fo
 console.log("\n── 3 · Word vs Action cards, profile drawers, guide, loop");
 const v3 = R("compact-wva-v3.js");
 ok(/typeof window\.PDXRecordWording === 'function'/.test(v3), "compact-wva-v3.js guards PDXRecordWording");
-for (const s of ["✒️ What the actions did", "'See actions'", "'Mapped actions'", "'All Actions'", "Executive<br>Actions", "' action only. '"]) {
+for (const s of ["✒️ What the actions did", "'See actions'", "'Mapped actions'", "'All Actions'", "Topics w/<br>Actions"]) {
   ok(v3.includes(s), "compact-wva-v3.js carries " + s);
 }
 ok(v3.includes("execOnly(profilePid()) ? 'actions' : 'votes'"), "compact-wva-v3.js Sources & actions for executive-only");
@@ -164,13 +164,21 @@ for (const p of ["lee", "khanna"]) {
   ok(line.endsWith("formal voting record on PolitiDex"), "/p/" + p + " crawl line keeps formal voting record (" + line + ")");
 }
 
-// The purple WORD tile's sub-label and the Math line agree: stated stances with no
-// formal action yet read "untested" (not a second "stated" count).
+// The purple WORD tile leads with the stated stances being weighed (tested), and
+// shows the total stated count only as context ("of N stated"), so the two
+// "stated" numbers no longer compete. The Math line speaks in topics.
 {
   const src = R("compact-wva-v3.js");
   ok(!/stated only/.test(src), "compact-wva-v3.js no longer says \"stated only\"");
-  ok(src.includes("'<span class=\"sm\">' + statedOnly + ' untested</span>'"), "WORD tile sub-label reads N untested");
-  ok((src.match(/statedOnly \+ ' untested/g) || []).length === 4, "Math line, aria-label and WORD tile all say untested");
+  ok(src.includes("'<span class=\"big\">' + tested + '</span>'"), "WORD tile big number is the tested stated stances");
+  ok(!src.includes("'<span class=\"big\">' + stated + '</span>'"), "WORD tile big number is no longer the total stated count");
+  ok(src.includes("Stated ' + (tested === 1 ? 'Stance' : 'Stances') + '<br>Tested"), "WORD tile label reads Stated Stances Tested");
+  ok(src.includes("'<span class=\"sm\">of ' + stated + ' stated</span>'"), "WORD tile sub-label reads of N stated");
+  ok(!/statedOnly \+ ' untested/.test(src), "WORD tile and Math line no longer show a separate N untested count");
+  ok(src.includes("Word: ' + tested + ' stated ' + (tested === 1 ? 'stance' : 'stances') + ' tested, of ' + stated + ' stated"), "WORD tile aria-label reads tested stated stances, of N stated");
+  ok(src.includes("tracked + ' tracked topics = ' + tested + ' stated '"), "Math line starts with N tracked topics = N stated stances tested");
+  ok(src.includes("statedOnly + ' stated with no ' + (exM ? 'action' : 'vote') + ' yet + '"), "Math line names stated stances with no action/vote yet");
+  ok(src.includes("actionTotal + (exM ? ' topics with actions = ' : ' topics with votes = ') + tested + ' tested + ' + voteOnly + ' without stance.'"), "Math line ties the ACTION total to tested + without stance");
 }
 
 
@@ -181,7 +189,9 @@ console.log("\n── 5 · PR #1932 follow-ups: ACTION total, collapsible callou
   // 1. Blue ACTION tile shows the total (tested + action only), mirroring the WORD tile.
   ok(src.includes("var actionTotal = tested + voteOnly;"), "ACTION tile total = tested + action only");
   ok((src.match(/'<span class="big">' \+ actionTotal \+ '<\/span>'/g) || []).length === 2, "exec and legislative ACTION tiles show the total as the big number");
-  ok(src.includes("'<span class=\"sm\">Executive<br>Actions</span>'") && src.includes("'<span class=\"sm\">Voting<br>Record</span>'"), "ACTION tiles keep Executive Actions / Voting Record under the total");
+  ok(src.includes("'<span class=\"sm\">Topics w/<br>Actions</span>'") && src.includes("'<span class=\"sm\">Topics w/<br>Votes</span>'"), "ACTION tiles read Topics w/ Actions / Topics w/ Votes under the total");
+  ok(!/Executive<br>Actions|Voting<br>Record/.test(src), "ACTION tiles no longer say Executive Actions / Voting Record (which clashed with the action-count tabs)");
+  ok(src.includes("Action: ' + actionTotal + ' topics with executive actions, '") && src.includes("Action: ' + actionTotal + ' topics with votes, '"), "ACTION tile aria-labels speak in topics");
   ok((src.match(/voteOnly \+ ' without stance/g) || []).length >= 2, "ACTION tile sub-label reads N without stance");
   ok(!/voteOnly \+ ' (action|vote) only<\/span>/.test(src), "ACTION tile no longer reads N action only / N vote only");
   // 2. Multi-Topic / Omnibus callout collapses to one toggle line by default.
@@ -199,3 +209,17 @@ console.log("\n── 5 · PR #1932 follow-ups: ACTION total, collapsible callou
 console.log("");
 if (failures.length) { console.error("✗ exec action wording: " + failures.length + " failure(s), " + pass + " passed"); process.exit(1); }
 console.log("✓ exec action wording: " + pass + " assertions passed");
+
+console.log("\n── 6 · scoreboard counts read inside the lens the header shows");
+{
+  const src = R("compact-wva-v3.js");
+  const hl = src.slice(src.indexOf("function headerLensRead"), src.indexOf("function headerHtml"));
+  ok(hl.length > 0, "headerLensRead helper exists");
+  ok(/VR\.withBillFocusLens\(lens, run\)/.test(hl), "headerLensRead reads inside PDXVotingRecord.withBillFocusLens(lens, …)");
+  ok(/CS\.profileCounts\(pid\)/.test(hl) && /PDXWordAction\.read\(pid\)/.test(hl), "headerLensRead reads topic counts and the Backed up / Mixed / Contradicted chips");
+  const hh = src.slice(src.indexOf("function headerHtml"));
+  const head = hh.slice(0, 1500);
+  ok(/var lens = ensureValidLens\(pid\);\s*\n\s*var lr = headerLensRead\(pid, lens\);\s*\n\s*var c = lr\.counts;/.test(head), "headerHtml takes its counts from headerLensRead for the active lens");
+  ok(/var counts = lr\.chips;/.test(head), "headerHtml takes its chips from the same lens read");
+}
+
