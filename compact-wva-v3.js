@@ -71,7 +71,8 @@
   // 'focused' as the landing lens, once per member, and only while the visitor
   // has not tapped a pill themselves. A member with mapped votes but 0 Focused
   // (1–2) votes lands on 'all' so no profile opens on an empty view.
-  var PROFILE_DEFAULT_LENS = 'focused';
+  // Dec 22, 2026: profiles now land on 'all' (All Actions / All Votes combined).
+  var PROFILE_DEFAULT_LENS = 'all';
   var lensChosenByUser = false;
   var defaultAppliedFor = null;
   function applyProfileDefaultLens(pid) {
@@ -601,8 +602,11 @@
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
       omnibusCalloutHtml(pid, lens, snap) +
-      '<div class="pdxv3-hm-top"><button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="' + tracked + ' tracked issues — open All Issues by Topic">' +
-        '<span class="ico" aria-hidden="true">🌳</span><b>' + tracked + '</b><span class="t">Tracked Issues</span></button></div>' +
+      '<div class="pdxv3-hm-top">' +
+        '<div class="pdxv3-hm-site"><span class="ico" aria-hidden="true">🌳</span>PolitiDex tracks <b>' + tracked + '</b> issues</div>' +
+        '<button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="PolitiDex tracks ' + tracked + ' issues; ' + tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested for this profile — open All Issues by Topic">' +
+        '<b>' + tested + '</b><span class="t">' + (tested === 1 ? 'Stance' : 'Stances') + ' Tested<br>for this profile</span></button>' +
+      '</div>' +
       '<svg class="pdxv3-down" viewBox="0 0 350 16" aria-hidden="true"><path d="M175 0 V10"/><path d="M170 6 L175 12 L180 6"/></svg>' +
       '<div class="pdxv3-stage" style="--v3-vc:' + tone.c + ';--v3-vc2:' + tone.c2 + ';--v3-vbg:' + tone.bg + ';">' +
         scaleSvg(fig.pct) +
@@ -625,9 +629,9 @@
           '<span class="sm">of ' + stated + ' stated</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
-        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action equation: ' + tested + ' stances tested across ' + lensActionN + (exM ? ' actions' : ' votes') + ', ' + tested + ' of ' + scorable + ' tested — open the Word vs Action section">' +
+        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action equation: ' + tested + ' stances tested across ' + lensActionN + (exM ? ' actions' : ' votes') + ' — open the Word vs Action section">' +
           '<span class="l">Word vs Action</span>' +
-          '<span class="n">' + tested + ' <small>of ' + scorable + '</small></span>' +
+          '<span class="n">' + tested + '</span>' +
           '<span class="l">stances tested across ' + lensActionN + (exM ? (lensActionN === 1 ? ' action' : ' actions') : (lensActionN === 1 ? ' vote' : ' votes')) + '</span>' +
           chips +
         '</button>' +
@@ -1131,6 +1135,47 @@
     var n = 0;
     var iv = setInterval(function () { schedule(); if (++n > 40) clearInterval(iv); }, 750);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  // ── BACK TO TOP ──────────────────────────────────────────────────────────
+  // A small floating "↑ Top" on profile pages once the reader scrolls down
+  // (> 400px). Bottom-left so it never covers the Compass dock (bottom-right).
+  var BACK_TOP_AT = 400;
+  function isProfilePage() {
+    try {
+      if (/^\/p\//.test(location.pathname)) return true;
+      return !!document.querySelector('.profile-hero');
+    } catch (e) { return false; }
+  }
+  function setupBackToTop() {
+    try {
+      if (!document.body || document.getElementById('pdx-back-top') || !isProfilePage()) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'pdx-back-top';
+      btn.className = 'pdx-back-top';
+      btn.setAttribute('aria-label', 'Back to top');
+      btn.innerHTML = '<span aria-hidden="true">↑</span> Top';
+      btn.hidden = true;
+      btn.addEventListener('click', function () {
+        var reduce = false;
+        try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+        try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      });
+      document.body.appendChild(btn);
+      var ticking = false;
+      function sync() {
+        ticking = false;
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        btn.hidden = y <= BACK_TOP_AT;
+      }
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        (window.requestAnimationFrame || function (f) { setTimeout(f, 50); })(sync);
+      }, { passive: true });
+      sync();
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { start(); setupBackToTop(); });
+  else { start(); setupBackToTop(); }
 })();
