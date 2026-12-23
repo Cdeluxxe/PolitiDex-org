@@ -19,7 +19,13 @@
   text-transform: uppercase; font-size: 12px; color: #e2c477;
 }
 .pdxv3-hm-by { font-size: 11.5px; color: #9fb4d4; }
-.pdxv3-hm-top { display: flex; justify-content: center; }
+.pdxv3-hm-top { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.pdxv3-hm-site {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .04em;
+  font-size: 14px; color: #9fb4d4; text-transform: uppercase;
+}
+.pdxv3-hm-site .ico { margin-right: 4px; }
+.pdxv3-hm-site b { color: #cfe0f8; font-size: 16px; }
 .pdxv3-hm-tot {
   display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
   border: 1.5px solid rgba(143, 224, 168, .7); background: rgba(143, 224, 168, .09);
@@ -406,3 +412,16 @@
   border-color: color-mix(in srgb, var(--pdx-ic) 55%, transparent);
   background: color-mix(in srgb, var(--pdx-ic) 12%, rgba(20, 30, 55, .55));
 }
+
+/* Floating Back to Top (profile pages), bottom-left, clear of the Compass dock. */
+.pdx-back-top {
+  position: fixed; left: max(14px, env(safe-area-inset-left, 0px));
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 4px);
+  z-index: 9300; display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid rgba(226, 196, 119, .75); background: rgba(11, 22, 40, .92); color: #F5C542;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .06em;
+  text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+}
+.pdx-back-top[hidden] { display: none !important; }
+.pdx-back-top:focus-visible { outline: 2px solid #F5C542; outline-offset: 2px; }

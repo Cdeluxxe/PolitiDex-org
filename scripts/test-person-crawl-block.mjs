@@ -630,13 +630,34 @@ section("6 · the copy walls the block ships under");
     if (line.includes("…")) offenders.push(`${pid}: clipped place text (${line})`);
     const opens = (line.match(/\(/g) || []).length, closes = (line.match(/\)/g) || []).length;
     if (opens !== closes) offenders.push(`${pid}: unbalanced parenthesis (${line})`);
-    if (!line.endsWith("formal voting record on PolitiDex")) offenders.push(`${pid}: meta line does not end on the formal line`);
+    // Presidents and governors are described by their executive record, never a voting record.
+    const formalEnd = /(formal voting record|formal executive record) on PolitiDex$$/;
+    if (!formalEnd.test(line)) offenders.push(`${pid}: meta line does not end on the formal line`);
+    const officeHead = line.split(" · ")[0] || "";
+    const isExecOffice = /(president|governor)/i.test(officeHead) && !/vice[ -]president|lieutenant/i.test(officeHead);
+    if (isExecOffice && !line.endsWith("formal executive record on PolitiDex")) offenders.push(`${pid}: executive office still says voting record (${line})`);
+    if (!isExecOffice && line.endsWith("formal executive record on PolitiDex")) offenders.push(`${pid}: legislator says executive record (${line})`);
   }
   ok(checked > 50, `the sample is real (${checked} people served a block)`);
   eq(offenders.slice(0, 8), [], "every sampled person's block keeps the copy walls");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
+// ── Executive offices: "formal executive record", never "formal voting record" ──
+for (const ep of ["trump", "cox", "biden"]) {
+  const r = await serve(`/p/${ep}`);
+  if (!r) { ok(false, `/p/${ep} served no document`); continue; }
+  const b = blockOf(r.html);
+  const line = (b.match(/<p>([^<]*)<\/p>/) || [])[1] || "";
+  ok(line.endsWith("formal executive record on PolitiDex"), `/p/${ep} meta line names the executive record (${line})`);
+  ok(!/formal voting record/.test(b), `/p/${ep} block never says "formal voting record"`);
+}
+{
+  const r = await serve("/p/lee");
+  const b = r ? blockOf(r.html) : "";
+  ok(/formal voting record on PolitiDex/.test(b), '/p/lee (legislator) keeps "formal voting record"');
+}
+
 section("7 · the record lines are the profile brief's own rows");
 // ═════════════════════════════════════════════════════════════════════════════
 // THE FAILURE THIS SECTION EXISTS TO CATCH. The record lines are baked into

@@ -1452,7 +1452,9 @@
     });
     return out.length > 1 ? out : [];
   }
-  function filtersHtml(all, active) {
+  function filtersHtml(all, active, pid) {
+    var rwEx = false;
+    try { rwEx = !!pid && typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec'; } catch (eR) { rwEx = false; }
     var chips = chipsFor(all, active);
     if (!chips.length) return '';
     return '<div class="pdxtree-filters" role="group" aria-label="Filter these issues">' +
@@ -1461,7 +1463,7 @@
         return '<button type="button" class="pdxtree-fchip' + (on ? ' is-on' : '') + '"' +
           ' data-pdxtree-filter="' + escAttr(f.key) + '"' +
           ' aria-pressed="' + (on ? 'true' : 'false') + '"' +
-          ' title="' + escAttr(f.title) + '">' + esc(f.label) + '</button>';
+          ' title="' + escAttr(rwEx ? String(f.title || '').replace('a pattern in the votes on file', 'a pattern in the actions on file') : f.title) + '">' + esc(f.label) + '</button>';
       }).join('') + '</div>';
   }
   // The order bar. One control, two states, drawn beside the filters rather than
@@ -1531,7 +1533,7 @@
       ' data-pdxtree-q="' + escAttr(query) + '"' +
       ' data-pdxtree-mode="' + escAttr(shown.length ? mode : 'empty') + '">' +
       tallyHtml(pid, shown.length, active, query) +
-      filtersHtml(all, active) +
+      filtersHtml(all, active, pid) +
       sortHtml(shown.length, order, byCount);
     var body;
     if (!shown.length) {

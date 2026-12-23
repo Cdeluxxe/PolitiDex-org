@@ -318,12 +318,23 @@ const CRAWL_STYLE =
   `#pdx-crawl-person li{margin:0 0 2px;}` +
   `#pdx-crawl-person[hidden]{display:none !important;}</style>`;
 
+// A president or governor is judged on executive actions — signed and vetoed
+// bills, executive orders, directives — not on votes they never cast. Vice
+// presidents and lieutenant governors keep the legislative line.
+function crawlRecordNoun(office: string | null | undefined): string {
+  const o = String(office || "").toLowerCase();
+  const exec = !!o &&
+    !/vice[ -]president|lieutenant|lt\.? governor|president of the senate|senate president|president pro/.test(o) &&
+    (/\bpresident\b/.test(o) || /\bgovernor\b/.test(o));
+  return exec ? "formal executive record on PolitiDex" : "formal voting record on PolitiDex";
+}
+
 function personCrawlBlock(r: Resolved, canonical: string, forPath: string): string {
   const who = r.person;
   if (!who || !who.name) return "";
   // office · state · what this page is. Built from the parts that are actually
   // present, so a record with no state does not print a stray separator.
-  const line = [stripPartyTag(who.office), placeText(who.state), "formal voting record on PolitiDex"]
+  const line = [stripPartyTag(who.office), placeText(who.state), crawlRecordNoun(who.office)]
     .filter(Boolean)
     .map(text)
     .join(" · ");

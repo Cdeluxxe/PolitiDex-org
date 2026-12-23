@@ -97,6 +97,16 @@ const sansPortrait = (o, pid) => {
   return JSON.stringify(c);
 };
 
+// The headline percentage moved by design (Dec 22, 2026): read().pct is now the
+// exact per-topic average of each tested issue's own score, and the verdict word
+// follows that printed figure. Everything else in the read is still held to HEAD.
+const sansHeadline = (r) => {
+  if (!r || typeof r !== "object") return JSON.stringify(r);
+  const c = JSON.parse(JSON.stringify(r));
+  delete c.pct; delete c.token; delete c.outcomeToken; delete c.verdict;
+  if (c.limited && typeof c.limited === "object") delete c.limited.pct;
+  return JSON.stringify(c);
+};
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
 const HEAD = (f) => {
@@ -413,7 +423,7 @@ section("7 · twin boot — the pair list and the DM ledger never saw this");
       // while HEAD predates it, the read itself is not held to HEAD's bytes. The
       // Direction Match overall and the formal tiers below still are.
       if (!testedSetPassAtHead() &&
-          JSON.stringify(A.PDXWordAction.read(pid)) !== JSON.stringify(B.PDXWordAction.read(pid))) {
+          sansHeadline(A.PDXWordAction.read(pid)) !== sansHeadline(B.PDXWordAction.read(pid))) {
         drift.push(`${pid}/ledger`);
       }
       const sc = A.CMP_DATA[pid];

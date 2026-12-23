@@ -5480,6 +5480,8 @@
     var tail = parts.length
       ? ' The same vote also ' + parts.join(' and ') + '.'
       : (ctx.otherLabels.length ? ' It also covered ' + names(ctx.others) + '.' : '');
+    var rwPid = (item && (item.pid || item.politicianId)) || _rwPagePid();
+    if (_rwExecOnly(rwPid)) return 'Multi-issue measure — one action, ' + ctx.count + ' issues.' + tail;
     return 'Multi-issue bill — one vote, ' + ctx.count + ' issues.' + tail;
   }
   // The SAME disclosure for the ✒️ lane, in this lane's nouns. A reconciliation bill
@@ -5651,10 +5653,27 @@
   // cache the rows do, and counts only records that carry an issue mapping. Empty
   // string when nothing is warm or nothing is mapped, so a member with no record shows
   // no claim about one.
-  function _orMappedSummaryText(counts) {
+  // Executive-only profiles (a president or governor whose formal record holds no
+  // roll call) speak in actions. Guarded: without the shared classifier, or for a
+  // person with both kinds of record, the legislative wording stays as it was.
+  function _rwExecOnly(pid) {
+    try {
+      return !!pid && typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec';
+    } catch (e) { return false; }
+  }
+  function _rwPagePid() {
+    try {
+      var m = String(location.pathname || '').match(/\/p\/([^\/?#]+)/);
+      if (m) return decodeURIComponent(m[1]);
+      var q = new URLSearchParams(location.search || '');
+      return q.get('pid') || q.get('p') || q.get('id') || '';
+    } catch (e) { return ''; }
+  }
+  function _orMappedSummaryText(counts, pid) {
     if (!counts || !counts.votes) return '';
     var v = counts.votes, i = counts.issues;
-    var txt = v + ' mapped vote' + (v === 1 ? '' : 's') +
+    var rwNoun = _rwExecOnly(pid) ? 'action' : 'vote';
+    var txt = v + ' mapped ' + rwNoun + (v === 1 ? '' : 's') +
       (i === 1 ? ' on 1 issue' : ' across ' + i + ' issues');
     // One or two votes cannot carry a pattern. Saying so keeps the count from reading
     // as depth it does not have — the same honesty the row-level "Limited" chip owes.
@@ -5665,8 +5684,8 @@
     if (v <= 2) txt += ' so far — not enough mapped yet to read a pattern';
     return txt;
   }
-  function _orMappedSummaryTip(counts) {
-    var tip = 'Counted from the voting record loaded for this member: records carrying at ' +
+  function _orMappedSummaryTip(counts, pid) {
+    var tip = 'Counted from the ' + (_rwExecOnly(pid) ? 'executive record' : 'voting record') + ' loaded for this member: records carrying at ' +
       'least one issue mapping, which are the ones a stated position can be checked against.';
     var un = (counts.total || 0) - counts.votes;
     if (un > 0) {
@@ -5704,9 +5723,9 @@
       if (typeof window._pdxRecordMappedDisplayCounts === 'function') counts = window._pdxRecordMappedDisplayCounts(pid);
       else if (typeof window._pdxRecordMappedCounts === 'function') counts = window._pdxRecordMappedCounts(pid);
     } catch (e) { counts = null; }
-    var txt = _orMappedSummaryText(counts);
+    var txt = _orMappedSummaryText(counts, pid);
     if (!txt) return '';
-    var tip = _orMappedSummaryTip(counts);
+    var tip = _orMappedSummaryTip(counts, pid);
     var body = '<span class="pdxor-mapsum-ico" aria-hidden="true">🗂️</span>' +
       '<span class="pdxor-mapsum-txt">' + esc(txt) + '</span>';
     // No Voting Record section on the page → keep the count, drop the promise. A line
@@ -5930,7 +5949,12 @@
     if (s && _OR_STANCE[s.side]) return mk(COVERAGE.stated, s.side);
     var b = null;
     try { b = baselineFor(pid, issueKey); } catch (e2) { b = null; }
-    if (b && _OR_STANCE[b.stance]) return mk(COVERAGE.pattern, b.stance);
+    if (b && _OR_STANCE[b.stance]) {
+      if (_rwExecOnly(pid)) {
+        return mk({ kind: 'pattern', lead: 'Executive actions:', label: 'No stated stance \u00b7 executive actions only' }, b.stance);
+      }
+      return mk(COVERAGE.pattern, b.stance);
+    }
     return mk(COVERAGE.none, null);
   }
   // The chip and the coverage line, as markup. The chip is '' on 'none'.
@@ -5940,7 +5964,9 @@
     return '<span class="pdxor-stance pdx-cov-chip" data-pdx-cov-chip="' + escAttr(c.kind) + '"' +
       ' style="--c:' + (c.kind === 'stated' ? m.c : '#9fb4d4') + '"' +
       ' title="' + escAttr(c.kind === 'stated' ? 'Their stated position'
-        : 'No stated position on file — this is the direction of their voting record, not something they said, and it is not scored in Word vs Action') + '">' +
+        : (c.lead === 'Executive actions:'
+          ? 'No stated position on file — this is the direction of their executive actions, not something they said, and it is not scored in Word vs Action'
+          : 'No stated position on file — this is the direction of their voting record, not something they said, and it is not scored in Word vs Action')) + '">' +
       (c.kind === 'stated' ? m.ico : '\uD83C\uDFDB') + ' ' + esc(c.chip) + '</span>';
   }
   function stanceCoverageLineHtml(c, cls) {
@@ -17878,13 +17904,14 @@
     var t = null;
     try { t = _dosTally(pid, issueKey); } catch (e) { t = null; }
     if (!t || !t.acts) return '';
-    var actNoun = (t.exec && t.exec === t.acts)
+    var actNoun = _rwExecOnly(pid) ? (t.acts === 1 ? 'action' : 'actions') : (t.exec && t.exec === t.acts)
       ? (t.acts === 1 ? 'action' : 'actions')
       : ((t.bill !== false && !t.exec)
         ? (t.acts === 1 ? 'vote' : 'votes')
         : (t.acts === 1 ? 'formal act' : 'formal acts'));
     if (!t.bills) return t.acts + ' ' + actNoun;
-    var meas = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var meas = _rwExecOnly(pid) ? (t.bills === 1 ? 'measure' : 'measures')
+      : t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
     return t.acts + ' ' + actNoun + ' on ' + t.bills + ' ' + meas;
   }
   function _countLabel(pid, key, fallback) {

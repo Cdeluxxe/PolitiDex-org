@@ -33,6 +33,26 @@ import vm from "node:vm";
 import { makeSandbox } from "./gen-hero-showcase.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// The exact per-topic average, written out independently of word-action.js.
+const exact = (tested) => {
+  let sum = 0, n = 0;
+  for (const it of Array.isArray(tested) ? tested : []) {
+    if (!it) continue;
+    const t = it.test || it;
+    let sc = typeof t.score === "number" && Number.isFinite(t.score) ? t.score : null;
+    if (sc === null) {
+      const tk = String(t.token || "");
+      if (tk === "consistent") sc = 100;
+      else if (tk === "mixed") sc = 50;
+      else if (tk === "contradicts") sc = 0;
+    }
+    if (sc === null) continue;
+    sum += Math.max(0, Math.min(100, sc));
+    n++;
+  }
+  return n ? Math.round(sum / n) : null;
+};
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
 let passed = 0;
 const failures = [];
@@ -122,7 +142,7 @@ section("2 · the header pill is the buckets' own arithmetic");
   const wa = WA.read(PID, P);
   ok(wa.publishable && typeof wa.pct === "number", "the read publishes a figure");
   eq(wa.coverage.tested, judged, "the read is taken over the issues in the three result buckets");
-  eq(wa.pct, Math.round(100 * (n("consistent") + 0.5 * n("mixed")) / judged), "the percentage is (Backed up + ½ Mixed) ÷ tested");
+  eq(wa.pct, exact(wa.tested), "the percentage is the exact per-topic average of the tested issues");
   const chip = W._pdxNavChips(PID, null).wordaction;
   const band = wa.pct >= 95 ? "Backed up" : wa.pct >= 65 ? "Mixed" : "Contradicted";
   eq(chip && chip.value, `${wa.pct}% · ${band}`, "the header pill prints that percentage and its 95 / 65 word");

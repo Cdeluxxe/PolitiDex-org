@@ -35,6 +35,26 @@ import { makeSandbox } from "./gen-hero-showcase.mjs";
 import { buildCorpus } from "./vr-record-corpus.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// The exact per-topic average, written out independently of word-action.js.
+const exact = (tested) => {
+  let sum = 0, n = 0;
+  for (const it of Array.isArray(tested) ? tested : []) {
+    if (!it) continue;
+    const t = it.test || it;
+    let sc = typeof t.score === "number" && Number.isFinite(t.score) ? t.score : null;
+    if (sc === null) {
+      const tk = String(t.token || "");
+      if (tk === "consistent") sc = 100;
+      else if (tk === "mixed") sc = 50;
+      else if (tk === "contradicts") sc = 0;
+    }
+    if (sc === null) continue;
+    sum += Math.max(0, Math.min(100, sc));
+    n++;
+  }
+  return n ? Math.round(sum / n) : null;
+};
 const R = (f) => readFileSync(join(ROOT, f), "utf8");
 
 let passed = 0;
@@ -134,9 +154,7 @@ function check(w, pid, out) {
   // full, Mixed half, Contradicted zero, over the tested issues — the buckets'
   // own sum (see test-wva-pct-matches-buckets.mjs).
   if (r.pct !== null) {
-    let s = 0;
-    r.tested.forEach((it) => { s += it.test.token === "consistent" ? 1 : it.test.token === "mixed" ? 0.5 : 0; });
-    eq(r.pct, Math.round((100 * s) / r.tested.length), `${pid}: the percentage is not the buckets' sum over the tested issues`);
+    eq(r.pct, exact(r.tested), `${pid}: the percentage is not the exact per-topic average over the tested issues`);
   }
 
   // The rendered surfaces.

@@ -3644,7 +3644,11 @@
       try { on = !!(hit || (g.to && has(g.to))); } catch (e) { on = false; }
       if (!on) return;
       var val = hit && hit.val ? String(hit.val) : '';
-      out.push({ to: g.to, ico: g.ico, name: g.name, what: (hit && hit.what) || g.what, val: val,
+      var gName = g.name, gWhat = (hit && hit.what) || g.what, gIco = g.ico;
+      if (g.to === 'pdxsec-voting' && (function (id, p) { try { return typeof window.PDXRecordWording === 'function' ? window.PDXRecordWording(id, null, p) : 'vote'; } catch (e) { return 'vote'; } })(window._pdxCurrentProfileId) === 'exec') {
+        gName = 'All executive actions'; gWhat = 'every formal action on file'; gIco = '✒️';
+      }
+      out.push({ to: g.to, ico: gIco, name: gName, what: gWhat, val: val,
         color: (hit && hit.color) || '', src: (hit && hit.src) || null, pending: !!(hit && hit.pending) });
     });
     return out;
@@ -3950,6 +3954,9 @@
       var mem = G.members.map(function (k) { return idx[k]; }).filter(function (i) { return i != null && !used[i]; });
       if (mem.length < 2) return;
       mem.forEach(function (i) { used[i] = 1; });
+      if (G.title === 'Voting record' && (function (id, p) { try { return typeof window.PDXRecordWording === 'function' ? window.PDXRecordWording(id, null, p) : 'vote'; } catch (e) { return 'vote'; } })(window._pdxCurrentProfileId) === 'exec') {
+        G = Object.assign({}, G, { title: 'Executive actions' });
+      }
       bigs.push({ G: G, mem: mem, at: mem[0] });
     });
     bigs.sort(function (a, b) { return a.at - b.at; });
@@ -4422,7 +4429,10 @@
        Positions chip prints; otherwise the note says what the number is without
        numbers of its own, so no two figures on the page can disagree. */
     function _pdxTopicsNote(id, trN) {
-      var plain = 'stated positions plus issues known only from votes and actions, grouped by topic';
+      var rwEx = false;
+      try { rwEx = typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(id) === 'exec'; } catch (eR) { rwEx = false; }
+      var rwOnly = rwEx ? 'known only from executive actions' : 'known only from votes and actions';
+      var plain = 'stated positions plus issues ' + rwOnly + ', grouped by topic';
       try {
         var TR2 = window.PDXStanceTree;
         if (!TR2 || typeof TR2.leaves !== 'function') return plain;
@@ -4432,10 +4442,10 @@
         if (!sp || sp.total !== trN || sp.stated + sp.recordOnly !== sp.total) return plain;
         if (counts && typeof counts.stated === 'number' && counts.stated !== sp.stated) return plain;
         if (sp.stated > 0 && sp.recordOnly > 0) {
-          return sp.stated + ' stated + ' + sp.recordOnly + ' known only from votes and actions';
+          return sp.stated + ' stated + ' + sp.recordOnly + ' ' + rwOnly;
         }
         if (sp.stated > 0) return 'all ' + sp.stated + ' with a stated position';
-        if (sp.recordOnly > 0) return 'all ' + sp.recordOnly + ' known only from votes and actions, none stated';
+        if (sp.recordOnly > 0) return 'all ' + sp.recordOnly + ' ' + rwOnly + ', none stated';
       } catch (e) {}
       return plain;
     }
@@ -7769,6 +7779,17 @@
           // retired.
           ? { kept:'✓ Backs it up', broken:'⚠ Contradicts', partial:'◑ Cuts both ways' }
           : { kept:'✓ Kept', broken:'✗ Broken', partial:'~ Partial' };
+        // The badge counts the formal actions actually on file (window.EXEC_ACTIONS,
+        // the same pool behind the Word vs Action lens tabs), not the short curated
+        // annotated selection below, so "Full Record of Formal Actions" agrees with
+        // the action count up top. Curated length remains the fallback.
+        var _vrOnFileN = vr.length;
+        if (_vrActionLane) {
+          try {
+            var _vrEA = window.EXEC_ACTIONS && window.EXEC_ACTIONS[id];
+            if (_vrEA && _vrEA.length) _vrOnFileN = _vrEA.length;
+          } catch (e) {}
+        }
         const vrRows = vr.map(function(v) {
           return '<div class="vr-row">' +
             '<div style="display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:0.35rem;">' +
@@ -7850,8 +7871,8 @@
               '<span style="font-family:\'Bebas Neue\',sans-serif;font-size:0.85rem;letter-spacing:0.1em;color:#60a5fa;">' +
                 (_vrActionLane ? 'EXECUTIVE ACTIONS' : 'LEGISLATIVE ACTIONS') + '</span>' +
               '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.25);color:#60a5fa;padding:0.1rem 0.4rem;border-radius:999px;">' +
-                vr.length + (_vrActionLane
-                  ? ' action' + (vr.length === 1 ? '' : 's') + ' on file'
+                _vrOnFileN + (_vrActionLane
+                  ? ' action' + (_vrOnFileN === 1 ? '' : 's') + ' on file'
                   : ' vote' + (vr.length === 1 ? '' : 's') + ' tracked') + '</span>' +
             '</div>' +
             vrRows +
@@ -8448,7 +8469,9 @@
               defer: true,
               meta: (function(){ try { var n = (typeof window._resolveStanceList === 'function') ? (window._resolveStanceList(id, p) || []).length : 0; return n ? n + ' on file' : ''; } catch (e) { return ''; } })(),
               sub: 'Each position with its own evidence and sources. Stance at a Glance above is the index into exactly this material.' },
-            { id: 'votes', stage: 'drawers', ico: '🗳️', title: 'Full voting record',
+            { id: 'votes', stage: 'drawers', ico: (function (id, p) { try { return typeof window.PDXRecordWording === 'function' ? window.PDXRecordWording(id, null, p) : 'vote'; } catch (e) { return 'vote'; } })(id, p) === 'exec' ? '✒️' : '🗳️',
+              title: (function (id, p) { try { return typeof window.PDXRecordWording === 'function' ? window.PDXRecordWording(id, null, p) : 'vote'; } catch (e) { return 'vote'; } })(id, p) === 'exec' ? 'Full executive record'
+                : (function (id, p) { try { return typeof window.PDXRecordWording === 'function' ? window.PDXRecordWording(id, null, p) : 'vote'; } catch (e) { return 'vote'; } })(id, p) === 'both' ? 'Full voting record & executive actions' : 'Full voting record',
               // Deferred, and this one required a change in voting-record.js to be
               // safe: _pdxInitVotingRecord used to demand #pdx-voting-record in
               // the DOM before it would even fetch, which would have silently
@@ -8457,7 +8480,9 @@
               // mounts this drawer at all and a member with one mounts it off the
               // opening frame instead of on it.
               defer: true,
-              sub: 'Every tracked vote and formal action, with why it matters. The highlights above are drawn from this list.' },
+              sub: (function (id, p) { try { return typeof window.PDXRecordWording === 'function' ? window.PDXRecordWording(id, null, p) : 'vote'; } catch (e) { return 'vote'; } })(id, p) === 'exec'
+                ? 'Every tracked executive action — bills signed or vetoed, executive orders and directives — with why it matters.'
+                : 'Every tracked vote and formal action, with why it matters. The highlights above are drawn from this list.' },
             // NO MONEY DRAWER. It held exactly two chunks — the wealth-over-time
             // chart and the financial transparency report — and both were
             // deleted, so the lid would advertise a full financial record and
