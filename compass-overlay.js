@@ -652,6 +652,7 @@
     el.setAttribute('data-mode', 'idle');
     el.innerHTML =
       '<section class="pdx-co-card pdx-co-welcome" role="dialog" aria-modal="false" aria-labelledby="pdx-co-hello" aria-describedby="pdx-co-question" hidden>' +
+        '<span class="pdx-co-head-watermark pdx-co-welcome-watermark" aria-hidden="true">' + compassWatermarkSvg() + '</span>' +
         '<div class="pdx-co-card-head"><span class="pdx-co-badge">Compass &middot; Bound by Truth</span>' +
           '<button type="button" class="pdx-co-x" data-co="browse" aria-label="Dismiss welcome">&times;</button></div>' +
         '<p class="pdx-co-hello" id="pdx-co-hello"></p>' +
@@ -670,30 +671,25 @@
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-mute" data-co="voice-mute" aria-pressed="false" aria-label="Mute voice — turn Compass spoken audio off" title="Mute voice (audio off)">&#128266; Mute voice</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-mute pdx-co-write-only" data-co="voice-mute" aria-pressed="false" aria-label="Write only — Compass writes replies and does not speak" title="Write only (Compass writes, no speaking)">&#9997;&#65039; Write only</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
             '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
           '</div>' +
         '</div>' +
         '<div class="pdx-co-chat-body">' +
-          '<div class="pdx-co-sunlight" aria-label="Sunlight Governance solutions">' +
-            '<a class="pdx-co-sunlight-chip" href="/sunlight" data-co-sunlight="open" title="Open Sunlight Governance, PolitiDex&#8217;s open-ledger solution pages"><span aria-hidden="true">&#9728;&#65039;</span> Sunlight Governance</a>' +
-            '<button type="button" class="pdx-co-sunlight-ask" data-co-sunlight="ask" title="Ask Compass how Sunlight Governance approaches solutions">How do we fix it?</button>' +
-          '</div>' +
           '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
           '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
           '<form class="pdx-co-form">' +
             '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
             '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="A bill, an issue, someone in office…"></textarea>' +
             '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="mic" aria-pressed="false"><span aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Talk</span></button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Mic mute / unmute (never interrupts Compass)"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
           '</form>' +
           '<div class="pdx-co-livebar">' +
             '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="dock-side" title="Minimize Compass — park it quietly on the side edge until clicked" aria-label="Minimize Compass">Minimize</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="quiet">Sit back / Quiet</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-stop-compass" data-co="stop-compass" hidden>&#9632; Stop Compass</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="Disconnect Compass" title="Disconnect Compass"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">Disconnect</span></button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
             '<span class="pdx-co-budget" hidden></span>' +
           '</div>' +
@@ -1050,6 +1046,7 @@
       appendMessage('compass', HELLO + ' ' + QUESTION);
     }
     markChatSessionOpen(true);
+    markCompassMinimized(false);
     ensureController();
     if (opts.focus) { try { ui.input.focus({ preventScroll: true }); } catch (e) { try { ui.input.focus(); } catch (e2) {} } }
     if (opts.mic) toggleMic();
@@ -1062,6 +1059,7 @@
     if (!ui) return;
     if (handoffTimer) { clearTimeout(handoffTimer); handoffTimer = null; }
     cancelIntro(true);
+    if (heroActive || heroEl) dockHero(true);
     stopMiniPageTour(false);
     clearHighlight();
     ui.welcome.hidden = true;
@@ -1077,8 +1075,7 @@
     } else {
       stopMic(true);
       stopVoiceLoop();
-      stopSpeaking();
-      setState('idle');
+      if (!andrewActive && !andrewIsPlaying() && !clipIsPlaying()) setState('idle');
     }
     try { ensureDockControls(); syncDockControls(); } catch (e) {}
     syncDrawerToViewport();
@@ -1148,7 +1145,12 @@
   function andrewIsPlaying() {
     return !!(andrewActive && andrewEl && !andrewEl.paused && !andrewEl.ended);
   }
+  var andrewDoneTimer = null;
+  function clearAndrewDoneTimer() {
+    if (andrewDoneTimer) { clearTimeout(andrewDoneTimer); andrewDoneTimer = null; }
+  }
   function stopAndrew() {
+    clearAndrewDoneTimer();
     try { if (typeof andrewKaraokeStop === 'function') andrewKaraokeStop(); } catch (e) {}
     andrewSeq++;
     andrewActive = false;
@@ -1164,9 +1166,12 @@
   // Play text in Andrew's voice. Resolves via cb.onEnd / cb.onFail.
   function playAndrew(text, cb) {
     cb = cb || {};
+    if (compassDisconnected) { if (cb.onFail) cb.onFail('disconnected'); return; }
     var a = ensureAndrewEl();
     if (!a || typeof root.fetch !== 'function') { if (cb.onFail) cb.onFail('no-audio'); return; }
     stopAndrew();
+    // Echo gate: stop listening before Andrew's voice plays.
+    try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
     var seq = andrewSeq;
     andrewActive = true;
     var spokenText = formatForSpeech(text).slice(0, 900);
@@ -1189,6 +1194,7 @@
         andrewKaraokeStop();
         if (state === 'speaking') setState('idle');
         if (cb.onEnd) cb.onEnd();
+        resumeListeningAfterCompassAudio();
       };
       a.onerror = function () {
         if (seq !== andrewSeq || ended) return;
@@ -1430,17 +1436,37 @@
   }
 
   function speakAndrewOnly(text, onDone) {
+    if (compassDisconnected) {
+      if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
+      if (typeof onDone === 'function') { try { onDone(); } catch (e) {} }
+      return;
+    }
     var finished = false;
-    function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
+    function done() {
+      if (finished) return;
+      finished = true;
+      clearAndrewDoneTimer();
+      if (typeof onDone === 'function') { try { onDone(); } catch (e) {} }
+    }
     stopSpeaking();
     pauseRecognitionForSpeechSafe();
     setState('speaking');
+    var mySeq = andrewSeq + 1;
     playAndrew(text, {
+      onStart: function () {
+        if (typeof onDone === 'function' && !finished) {
+          clearAndrewDoneTimer();
+          var estMs = Math.max(15000, Math.round((andrewKaraokeDuration() + 8) * 1000));
+          andrewDoneTimer = setTimeout(function () {
+            andrewDoneTimer = null;
+            if (andrewSeq === mySeq && !andrewIsPlaying()) done();
+          }, Math.min(60000, estMs));
+        }
+      },
       onEnd: done,
-      onBlocked: function () { setState('idle'); },
-      onFail: function () { speakSynthFallback(text, done); }
+      onBlocked: function () { clearAndrewDoneTimer(); setState('idle'); },
+      onFail: function () { clearAndrewDoneTimer(); speakSynthFallback(text, done); }
     });
-    if (typeof onDone === 'function') setTimeout(done, Math.min(45000, 4000 + String(text).length * 90));
   }
 
   function speak(text, onDone) {
@@ -1448,7 +1474,7 @@
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
     if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
-    if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
+    if (compassDisconnected || !s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
     if (typeof root.fetch === 'function' && typeof root.Audio === 'function' && typeof root.URL === 'function' && root.URL.createObjectURL) {
       lastSpokenReply = String(text);
       speakAndrewOnly(text, onDone);
@@ -2030,9 +2056,10 @@
     pendingPageNav = nav;
     function tick() {
       if (pendingPageNav !== nav) return;
-      var speaking = false;
-      try { speaking = !!(root.speechSynthesis && (root.speechSynthesis.speaking || root.speechSynthesis.pending)); } catch (e) {}
-      if (spoken && speaking && Date.now() - started < 12000) { nav.timer = setTimeout(tick, 250); return; }
+      var synthSpeaking = false;
+      try { synthSpeaking = !!(root.speechSynthesis && (root.speechSynthesis.speaking || root.speechSynthesis.pending)); } catch (e) {}
+      var andrewWaiting = !!(andrewActive || andrewIsPlaying());
+      if (spoken && ((synthSpeaking && Date.now() - started < 12000) || (andrewWaiting && Date.now() - started < 1100))) { nav.timer = setTimeout(tick, 250); return; }
       pendingPageNav = null;
       if (compassNavIsCurrent(href)) return;
       carrySpeechAcrossNavigation(lastSpokenReply || arrivalLineFor(href, ''), href);
@@ -2219,7 +2246,7 @@
     }
     if (recStream) { try { recStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} recStream = null; }
     recorder = null;
-    if (ui && ui.mic) { ui.mic.setAttribute('aria-pressed', 'false'); if (ui.micLabel) ui.micLabel.textContent = 'Talk'; }
+    if (ui && ui.mic) { ui.mic.setAttribute('aria-pressed', 'false'); if (ui.micLabel) ui.micLabel.textContent = 'Unmute mic'; }
     if (state === 'listening') setState('idle');
   }
 
@@ -2228,6 +2255,14 @@
      words go to the AI as text — the same reliable path as typing). After the
      reply is spoken, listening restarts automatically until Stop / close / typing. */
   var VOICE_SILENCE_DEBOUNCE_MS = 2000;
+  // Fix 7 echo/7s: when the mic is open and Compass is not guiding a tour or
+  // direction, give the visitor 7 seconds of silence to think and speak.
+  var VOICE_LISTEN_WINDOW_MS = 7000;
+  // Fix 7 echo gate: never listen while Compass audio is playing, during gaps
+  // between tour clips, or within this cooldown after Compass stops speaking.
+  var ECHO_COOLDOWN_MS = 400;
+  var compassAudioQuietSince = 0;
+  var compassAudioWasActive = false;
   var voiceLoop = false;
   var inPlaceVoice = false; // conversation running while the chat drawer stays closed
   var firstIntroLocked = false; // Fix 7: true while the first welcome intro + handoff plays
@@ -2278,7 +2313,11 @@
     }
     function schedule() {
       clearTimer();
-      timer = setTimeout(function () { flush(); }, debounceMs);
+      // The 7s listening window is the time a visitor gets to think and start
+      // speaking. Once they have spoken, keep the established ~2s end-of-
+      // utterance silence so a finished sentence is not held for 7s.
+      var wait = debounceMs > VOICE_SILENCE_DEBOUNCE_MS ? VOICE_SILENCE_DEBOUNCE_MS : debounceMs;
+      timer = setTimeout(function () { flush(); }, wait);
     }
     return {
       push: function (finalSeg, interimSeg) {
@@ -2331,7 +2370,10 @@
     ui.mic.setAttribute('aria-pressed', mode === 'idle' ? 'false' : 'true');
     ui.mic.classList.toggle('is-live-listening', mode === 'listening');
     ui.mic.classList.toggle('is-live-speaking', mode === 'speaking');
-    if (ui.micLabel) {
+    if (ui.micLabel && ui.mic && ui.mic.classList.contains('pdx-co-chat-mic')) {
+      var cmmNow = micMuted();
+      ui.micLabel.textContent = cmmNow ? 'Unmute mic' : 'Mute mic';
+    } else if (ui.micLabel) {
       if (mode === 'idle') ui.micLabel.textContent = 'Talk';
       else if (mode === 'recorder') ui.micLabel.textContent = 'Done';
       else if (mode === 'speaking') ui.micLabel.textContent = 'Interrupt';
@@ -2369,10 +2411,11 @@
   }
   function afterSpokenReply() {
     if (!voiceLoop || !ui || !listeningSurfaceOpen() || micMuted() || recogInputFocused) return;
+    if (andrewActive || andrewIsPlaying() || clipIsPlaying() || state === 'speaking' || state === 'thinking') return;
     if (voiceRestartTimer) clearTimeout(voiceRestartTimer);
     voiceRestartTimer = setTimeout(function () {
       voiceRestartTimer = null;
-      if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && state !== 'thinking' && state !== 'speaking') startRecognitionTurn();
+      if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && !andrewActive && !andrewIsPlaying() && !clipIsPlaying() && state !== 'thinking' && state !== 'speaking') startRecognitionTurn();
     }, 350);
   }
 
@@ -2407,10 +2450,120 @@
     }).catch(function () { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); });
   }
 
+
+  function compassAudioPlayingNow() {
+    try {
+      if (state === 'speaking') return true;
+      if (heroSpeechState === 'speaking' || heroSpeechState === 'starting') return true;
+      if (andrewIsPlaying()) return true;
+      if (clipIsPlaying()) return true;
+      if (typeof clipActive !== 'undefined' && clipActive && !(typeof compassPaused !== 'undefined' && compassPaused)) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  // True while Compass itself is producing (or about to produce) speaker audio,
+  // or is actively guiding a tour / direction (including gaps between clips).
+  function compassOutputActive() {
+    try {
+      if (typeof tourActive !== 'undefined' && tourActive) return true;
+      if (typeof miniTourActive !== 'undefined' && miniTourActive) return true;
+      if (typeof walkthroughActive !== 'undefined' && walkthroughActive) return true;
+      // introActive / firstIntroLocked stay listed for the echo gate, but they
+      // also cover silent phases (the visual Truth bloom, the gap after the
+      // handoff clip). Only real Compass audio closes the gate, and every
+      // audible intro / handoff / tour clip is caught by the audio checks below.
+      if (typeof introActive !== 'undefined' && introActive && compassAudioPlayingNow()) return true;
+      if (firstIntroLocked && compassAudioPlayingNow()) return true;
+      if (typeof heroActive !== 'undefined' && heroActive &&
+          (heroSpeechState === 'speaking' || heroSpeechState === 'starting')) return true;
+      if (heroSpeechState === 'speaking' || heroSpeechState === 'starting') return true;
+      if (state === 'speaking') return true;
+      if (typeof andrewActive !== 'undefined' && andrewActive) return true;
+      if (andrewIsPlaying()) return true;
+      // A clip that is loaded but not yet playing is about to speak.
+      if (typeof clipActive !== 'undefined' && clipActive && !(typeof compassPaused !== 'undefined' && compassPaused)) return true;
+      if (clipIsPlaying()) return true;
+      // NOTE: deliberately NOT checking root.speechSynthesis.speaking here — the
+      // silent mic-unlock utterance (volume 0) sets it and would delay listening.
+      // Real Compass synth speech always sets state === 'speaking' (checked above).
+    } catch (e) {}
+    return false;
+  }
+
+  function echoGateClosed() {
+    var now = Date.now();
+    if (compassOutputActive()) {
+      compassAudioWasActive = true;
+      compassAudioQuietSince = 0;
+      return true;
+    }
+    if (compassAudioWasActive) {
+      compassAudioWasActive = false;
+      compassAudioQuietSince = now;
+    }
+    return !!(compassAudioQuietSince && now - compassAudioQuietSince < ECHO_COOLDOWN_MS);
+  }
+
+  function compassGuidingDirection() {
+    try {
+      return !!((typeof tourActive !== 'undefined' && tourActive) ||
+        (typeof miniTourActive !== 'undefined' && miniTourActive) ||
+        (typeof walkthroughActive !== 'undefined' && walkthroughActive) ||
+        (typeof introActive !== 'undefined' && introActive) ||
+        firstIntroLocked ||
+        (typeof heroActive !== 'undefined' && heroActive));
+    } catch (e) { return false; }
+  }
+
+  function voiceSilenceDebounceMs() {
+    if (!micMuted() && !compassGuidingDirection()) return VOICE_LISTEN_WINDOW_MS;
+    return VOICE_SILENCE_DEBOUNCE_MS;
+  }
+
+  // Listening is deferred (not failed) while the echo gate is closed: keep the
+  // voice loop alive and retry once Compass has been quiet for the cooldown.
+  function deferRecognitionUntilQuiet(keepBuffer) {
+    if (voiceRestartTimer) clearTimeout(voiceRestartTimer);
+    voiceRestartTimer = setTimeout(function () {
+      voiceRestartTimer = null;
+      if (!voiceLoop || recog || micMuted() || recogInputFocused || !ui || !listeningSurfaceOpen()) return;
+      startRecognitionTurn(!!keepBuffer && !!voiceTurnBuf && voiceTurnBuf.hasPending());
+    }, 150);
+  }
+
+  // After a Compass clip / Andrew reply / tour finishes, resume listening if the
+  // visitor left the mic open (the echo gate still holds it for the cooldown).
+  function resumeListeningAfterCompassAudio() {
+    try {
+      if (!voiceLoop || recog || micMuted() || recogInputFocused || !ui || !listeningSurfaceOpen()) return;
+      if (voiceRestartTimer) return; // a restart / deferred retry is already pending
+      voiceRestartTimer = setTimeout(function () {
+        voiceRestartTimer = null;
+        if (!voiceLoop || recog || micMuted() || recogInputFocused || !ui || !listeningSurfaceOpen()) return;
+        if (state === 'thinking') return;
+        startRecognitionTurn(false);
+      }, ECHO_COOLDOWN_MS + 50);
+    } catch (e) {}
+  }
+
   function startRecognitionTurn(keepBuffer) {
+    if (compassDisconnected) return false;
     if (micMuted() || recogInputFocused) return false;
     var Ctor = SR();
     if (!Ctor) return false;
+    var explicitIntroTap = micTapStartsListening && firstIntroLocked;
+    if (echoGateClosed()) {
+      // Never open the mic while Compass is speaking, between tour clips, or
+      // during the post-speech cooldown (prevents hearing its own audio).
+      // Exception: an explicit mic tap during the first welcome handoff opens
+      // recognition right away (existing Fix 7 behavior); anything heard while
+      // Compass audio plays is still dropped by onresult / the commit guard.
+      if (!explicitIntroTap) {
+        if (voiceLoop) deferRecognitionUntilQuiet(keepBuffer);
+        return true;
+      }
+    }
     var r;
     try { r = new Ctor(); } catch (e) { return false; }
     recog = r;
@@ -2420,7 +2573,7 @@
     if (!keepBuffer || !voiceTurnBuf) {
       if (voiceTurnBuf) voiceTurnBuf.cancel();
       voiceTurnBuf = createVoiceTurnBuffer({
-        debounceMs: VOICE_SILENCE_DEBOUNCE_MS,
+        debounceMs: voiceSilenceDebounceMs(),
         onInterim: function (cur) {
           if (ui && ui.status && voiceLoop) {
             var preview = cur.length > 54 ? '…' + cur.slice(-51) : cur;
@@ -2437,6 +2590,7 @@
             try { activeR.onend = null; activeR.onresult = null; activeR.onerror = null; activeR.stop(); } catch (e) {}
           }
           if (!voiceLoop) return;
+          if (micMuted() || echoGateClosed()) { afterSpokenReply(); return; }
           if (firstIntroLocked) { afterSpokenReply(); return; } // Fix 7: ignore speech during the first welcome intro
           setMicUi('busy');
           sendVoiceTranscript(finalText);
@@ -2449,6 +2603,8 @@
     r.continuous = true;
     r.maxAlternatives = 1;
     r.onresult = function (ev) {
+      // Drop anything heard while muted or while Compass audio could leak in.
+      if (recog !== r || micMuted() || echoGateClosed()) return;
       try {
         var finals = '';
         var interims = '';
@@ -2504,7 +2660,7 @@
         recogRapidEnds = 0;
         voiceRestartTimer = setTimeout(function () {
           voiceRestartTimer = null;
-          if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && state !== 'thinking' && state !== 'speaking') {
+          if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && !andrewActive && !andrewIsPlaying() && !clipIsPlaying() && state !== 'thinking' && state !== 'speaking') {
             startRecognitionTurn(buf === voiceTurnBuf && buf.hasPending());
           }
         }, 120);
@@ -2525,7 +2681,7 @@
       var delay = Math.min(2000, 350 * Math.pow(2, Math.min(recogRapidEnds, 3)));
       voiceRestartTimer = setTimeout(function () {
         voiceRestartTimer = null;
-        if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && state !== 'thinking' && state !== 'speaking') startRecognitionTurn(false);
+        if (voiceLoop && !recog && !micMuted() && !recogInputFocused && ui && listeningSurfaceOpen() && !andrewActive && !andrewIsPlaying() && !clipIsPlaying() && state !== 'thinking' && state !== 'speaking') startRecognitionTurn(false);
       }, delay);
     };
     try { r.start(); } catch (e) { recog = null; return false; }
@@ -2549,6 +2705,7 @@
   }
 
   function toggleMic() {
+    if (compassDisconnected) { syncDockControls(); return; }
     if (micButtonLocked()) return; // locked muted during the first welcome intro
     clearFirstIntroMicCue();
     if (micMuted() && firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
@@ -2598,7 +2755,7 @@
         var type = rec.mimeType || 'audio/webm';
         if (recStream) { try { recStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} recStream = null; }
         recorder = null;
-        if (ui && ui.mic) { ui.mic.setAttribute('aria-pressed', 'false'); if (ui.micLabel) ui.micLabel.textContent = 'Talk'; }
+        if (ui && ui.mic) { ui.mic.setAttribute('aria-pressed', 'false'); if (ui.micLabel) ui.micLabel.textContent = 'Unmute mic'; }
         if (!chunks.length) { setState('idle'); return; }
         var blob = new Blob(chunks, { type: type });
         lastInputWasVoice = true;
@@ -3791,6 +3948,7 @@
 
   // Close the homepage welcome modal / first-visit popup that can block the page.
   function dismissBlockingWelcomeForPageNav() {
+    try { if (heroActive || heroEl) dockHero(true); } catch (e) {}
     try {
       var coach = doc.getElementById('pdx-first-visit-coach');
       if (coach && isShown(coach)) {
@@ -3814,6 +3972,7 @@
   function collapseCompassPanelForPageNav() {
     if (!ui) return;
     try {
+      if (heroActive || heroEl) dockHero(true);
       if (ui.welcome) ui.welcome.hidden = true;
       if (ui.chat) ui.chat.hidden = true;
       ui.root.setAttribute('data-mode', 'idle');
@@ -5085,6 +5244,7 @@
       var to = ui.orb.getBoundingClientRect();
       var dx = (to.left + to.width / 2) - (from.left + from.width / 2);
       var dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+      el.style.pointerEvents = 'none';
       el.classList.add('is-docking');
       el.style.transform = 'translate(' + Math.round(dx) + 'px,' + Math.round(dy) + 'px) scale(0.18)';
       el.style.opacity = '0';
@@ -5295,7 +5455,13 @@
       else if (act === 'browse' && handoffPending && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
       else if (act === 'browse' || act === 'quiet') { markChatSessionOpen(false); sitBack(); }
       else if (act === 'stop-compass') stopCompassGuide();
+      else if (act === 'pause') toggleCompassPauseOnly();
       else if (act === 'mic') {
+        // Compass fix #7 modal: the composer mic button is Mic Mute / Unmute.
+        // It only mutes/unmutes the visitor's mic and never interrupts Compass.
+        toggleMicMuted();
+      }
+      else if (act === 'mic-legacy') {
         var chatWasOpen = !!(ui.chat && !ui.chat.hidden);
         var coachWasOpen = welcomeOpen();
         toggleMic();
@@ -5315,7 +5481,7 @@
         setDrawerView(curView === 'profile' ? 'chat' : 'profile');
       }
       else if (act === 'chat-view') setDrawerView('chat');
-      else if (act === 'dock-side') setRoamingMode('dock', { closeDrawer: true });
+      else if (act === 'dock-side') { markCompassMinimized(true); setRoamingMode('dock', { closeDrawer: true }); }
       else if (act === 'preview-voice') {
         unlockSpeech();
         speak("Hello, I'm Compass. I'm here to help you find true north on PolitiDex.");
@@ -5494,6 +5660,11 @@
   function writeGuided(o) { try { var st = ss(); if (st) st.setItem(GUIDED_KEY, JSON.stringify(o)); } catch (e) {} }
   function clearGuided() { try { var st = ss(); if (st) st.removeItem(GUIDED_KEY); } catch (e) {} }
   function markChatSessionOpen(v) { try { var st = ss(); if (!st) return; if (v) st.setItem(CHAT_OPEN_KEY, '1'); else st.removeItem(CHAT_OPEN_KEY); } catch (e) {} }
+  // Compass fix #7 modal: remember that the visitor minimized Compass, so the
+  // next page keeps the minimized dock instead of reopening the full chat.
+  var MINIMIZED_KEY = 'pdx_compass_minimized_v1';
+  function markCompassMinimized(v) { try { var st = ss(); if (!st) return; if (v) st.setItem(MINIMIZED_KEY, '1'); else st.removeItem(MINIMIZED_KEY); } catch (e) {} }
+  function compassMinimized() { try { return !!(ss() && ss().getItem(MINIMIZED_KEY) === '1'); } catch (e) { return false; } }
   function chatSessionOpen() { try { return !!(ss() && ss().getItem(CHAT_OPEN_KEY) === '1'); } catch (e) { return false; } }
   function hasSavedChat() { try { var raw = ls() && ls().getItem(CHAT_KEY); var a = raw ? JSON.parse(raw) : null; return Array.isArray(a) && a.length > 0; } catch (e) { return false; } }
   function currentPath() { return String((root.location && root.location.pathname) || '/').toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
@@ -5745,11 +5916,17 @@
         return;
       }
     }
-    if (g && !onFind) showGuidePrompt('Compass is still with you — ask anything, or tap Stop Compass to end.');
+    // Compass fix #7: the redundant "Compass is still with you" popup is gone.
+    // The top caption strip + dock already show Compass is with the visitor.
+    if (g && !onFind) hideGuidePrompt();
     // Conversation left open on the previous page → reopen it with full history.
     if (!g && chatSessionOpen() && hasSavedChat() && ui.root.getAttribute('data-mode') !== 'chat' && !welcomeOpen() &&
+        !compassMinimized() &&
         !(pageNavArrived || compassPageNavWantsCollapsed() || readCompassPageNavHandoff(false))) {
       showChat({ focus: false });
+    }
+    if (compassMinimized()) {
+      try { ensureDockControls(); placeDockControls(); } catch (e) {}
     }
     syncStopButton();
   }
@@ -6015,6 +6192,12 @@
   };
   var CLIP_SECONDS = { 'intro': 9.4, 'handoff': 5.8, 'tour-record': 8.6, 'tour-ballot': 7.4, 'tour-people': 10.4, 'tour-district': 7.0, 'tour-outro': 4.4 };
   var compassPaused = false;
+  // Compass fix #7 modal: Connect / Disconnect is the Compass voice session on/off.
+  // Disconnected = Compass is not doing anything (no speaking, no listening).
+  // The visitor's mic mute flag is never changed by Connect / Disconnect.
+  var compassDisconnected = false;
+  var disconnectedLoopWasOn = false;
+  function compassSessionDisconnected() { return !!compassDisconnected; }
   var MIC_MUTED_KEY = 'pdx_compass_mic_muted_v1';
   var clipEl = null;
   var clipSeq = 0;
@@ -6131,12 +6314,44 @@
     return toggleVoiceMuted();
   }
 
+  // Compass fix #7: the dock Pause/Resume button ONLY pauses/resumes Andrew's
+  // (or a clip's) spoken playback. It never mutes, stops, or restarts the mic,
+  // It still skips an arrival mini tour's highlight, as in Fix #5.
+  // Compass fix #7 modal: the dock + modal Connect / Disconnect button turns the
+  // Compass voice session off or on. Disconnect stops Compass speaking and
+  // listening (Compass is not doing anything). Connect brings the session back
+  // and resumes listening only if the visitor's mic is not muted. Neither ever
+  // changes the visitor's mic mute setting. Disconnect also skips an arrival
+  // mini page-tour highlight, as Pause did in Fix #5.
   function toggleCompassPauseOnly() {
-    if (compassPaused) return resumeCompassPlayback();
-    var stoppedTour = miniTourActive ? stopMiniPageTour(true) : false;
-    if (isCompassTalkingOrPaused()) return pauseCompassPlayback();
-    if (stoppedTour) { syncDockControls(); return true; }
-    return false;
+    return toggleCompassConnection();
+  }
+  function toggleCompassConnection() {
+    var micWasMuted = micMuted();
+    if (!compassDisconnected) {
+      disconnectedLoopWasOn = !!voiceLoop;
+      if (miniTourActive) { try { stopMiniPageTour(true); } catch (e) {} }
+      compassDisconnected = true;
+      try { stopClip(); } catch (e) {}
+      try { stopAndrew(); } catch (e) {}
+      try { if (root.speechSynthesis && root.speechSynthesis.cancel) root.speechSynthesis.cancel(); } catch (e) {}
+      compassPaused = false;
+      try { stopVoiceLoop(); } catch (e) {}
+      if (state === 'speaking') setState('idle');
+    } else {
+      compassDisconnected = false;
+      if (!micWasMuted && (disconnectedLoopWasOn || (ui && ui.chat && !ui.chat.hidden))) {
+        try {
+          if (ui && ui.chat && !ui.chat.hidden) { if (!voiceLoop) toggleMic(); }
+          else startInPlaceListening();
+        } catch (e) {}
+      }
+      disconnectedLoopWasOn = false;
+    }
+    // Connect / Disconnect never changes the visitor's own mic mute setting.
+    if (micMuted() !== micWasMuted) setMicMuted(micWasMuted);
+    syncDockControls();
+    return !compassDisconnected;
   }
 
   /* Play an instant pre-baked Andrew acknowledgment clip ("Got it, pulling that up.")
@@ -6144,7 +6359,7 @@
   function playAckClip() {
     try {
       var s = readSettings();
-      if (compassPaused || voiceMuted() || !s.voiceAutoSpeak || s.voicePreset === 'text_only') return false;
+      if (compassDisconnected || compassPaused || voiceMuted() || !s.voiceAutoSpeak || s.voicePreset === 'text_only') return false;
       var key = ACK_CLIPS[ackClipIdx % ACK_CLIPS.length];
       ackClipIdx = (ackClipIdx + 1) % ACK_CLIPS.length;
       playClip(key, {});
@@ -6155,6 +6370,8 @@
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
   function playClip(key, cb) {
     cb = cb || {};
+    // Echo gate: stop listening before any Compass clip (intro / tour) plays.
+    try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
     stopClip();
     var seq = clipSeq;
     var a = ensureClipEl();
@@ -6183,6 +6400,7 @@
       compassPaused = false;
       if (typeof syncDockControls === 'function') syncDockControls();
       if (cb.onEnd) cb.onEnd('ended');
+      resumeListeningAfterCompassAudio();
     };
     a.onerror = function () {
       if (seq !== clipSeq || entry.started) return;
@@ -6248,14 +6466,20 @@
   }
   function karaokePaint(idx) {
     if (!karaokeEl) return;
-    var spans = karaokeEl.querySelectorAll('.pdx-co-kw');
+    // Compass fix #7: paint each caption surface by its own word index (data-w).
+    // Previously the bubble spans and the top-strip spans were concatenated, so the
+    // top strip's words sat at offsets >= word count and never got highlighted.
     var topEl = doc.getElementById('pdx-compass-topstrip-text');
-    if (topEl && topEl.getAttribute('data-karaoke') === 'live') {
-      spans = Array.prototype.slice.call(spans).concat(Array.prototype.slice.call(topEl.querySelectorAll('.pdx-co-kw')));
-    }
-    for (var i = 0; i < spans.length; i++) {
-      spans[i].classList.toggle('is-said', i < idx);
-      spans[i].classList.toggle('is-now', i === idx);
+    var lists = [karaokeEl.querySelectorAll('.pdx-co-kw')];
+    if (topEl && topEl.getAttribute('data-karaoke') === 'live') lists.push(topEl.querySelectorAll('.pdx-co-kw'));
+    for (var L = 0; L < lists.length; L++) {
+      var spans = lists[L];
+      for (var i = 0; i < spans.length; i++) {
+        var wi = parseInt(spans[i].getAttribute('data-w'), 10);
+        if (isNaN(wi)) wi = i;
+        spans[i].classList.toggle('is-said', wi < idx);
+        spans[i].classList.toggle('is-now', wi === idx);
+      }
     }
   }
   function karaokeProgress(frac) {
@@ -6276,6 +6500,13 @@
   var andrewKaraoke = null;
   var andrewKaraokeRaf = 0;
   function karaokeShowText(text) {
+    try { if (typeof ensureStandaloneTopStrip === 'function') ensureStandaloneTopStrip(); } catch (e) {}
+    var sWrap = doc.getElementById('pdx-compass-standalone-strip');
+    var sStrip = doc.getElementById('pdx-compass-topstrip');
+    if (readSettings().floating) {
+      if (sWrap) sWrap.hidden = false;
+      if (sStrip) sStrip.hidden = false;
+    }
     var el = ensureKaraoke();
     var clean = stripCompassMarkdownLinks(formatForSpeech(text)).replace(/\s+/g, ' ').trim();
     karaokeWords = clean.split(/\s+/).filter(Boolean);
@@ -6312,11 +6543,16 @@
     }
     if (karaokeEl && karaokeEl.getAttribute('data-clip') === 'andrew-live') karaokeEl.hidden = true;
   }
+  // Streamed / chunked MP3s can report duration NaN or Infinity until fully
+  // buffered; fall back to a spoken-rate estimate (~165 wpm) so the highlight runs.
+  function andrewKaraokeDuration() {
+    var d = andrewEl ? andrewEl.duration : NaN;
+    if (d && isFinite(d) && d > 0) return d;
+    return Math.max(2, karaokeWords.length * 0.36);
+  }
   function andrewKaraokeFromAudio() {
     if (!andrewKaraoke || !andrewEl) return;
-    var d = andrewEl.duration;
-    if (!d || !isFinite(d)) d = Math.max(2, karaokeWords.length * 0.36);
-    karaokeProgress(andrewEl.currentTime / d);
+    karaokeProgress(andrewEl.currentTime / andrewKaraokeDuration());
   }
   function andrewKaraokeTick() {
     if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} }
@@ -6332,6 +6568,18 @@
     try { stopClip(); } catch (e) {}
     andrewKaraoke = { seq: seq };
     karaokeShowText(text);
+    try {
+      andrewEl.onloadedmetadata = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
+      andrewEl.ondurationchange = function () { if (seq === andrewSeq) andrewKaraokeFromAudio(); };
+      andrewEl.onplay = function () {
+        if (seq !== andrewSeq || !andrewKaraoke || andrewKaraokeRaf) return;
+        andrewKaraokeTick();
+      };
+      andrewEl.onpause = function () {
+        if (seq !== andrewSeq) return;
+        if (andrewKaraokeRaf) { try { cancelAnimationFrame(andrewKaraokeRaf); } catch (e) {} andrewKaraokeRaf = 0; }
+      };
+    } catch (e) {}
     andrewKaraokeTick();
   }
 
@@ -6553,6 +6801,8 @@
   var ICON_SPK_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" opacity=".55"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
   var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></svg>';
+  var ICON_LINK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5l5-5M8 12l-2.2 2.2a3.4 3.4 0 0 0 4.8 4.8L12.8 17M16 12l2.2-2.2a3.4 3.4 0 0 0-4.8-4.8L11.2 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_LINK_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l-2.2 2.2a3.4 3.4 0 0 0 4.8 4.8L12.8 17M16 12l2.2-2.2a3.4 3.4 0 0 0-4.8-4.8L11.2 7M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_TUCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l6 6-6 6M17 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function syncDockControls() {
     if (!dockCtlEl) return;
@@ -6560,7 +6810,7 @@
     var v = dockCtlEl.querySelector('[data-dock="voice"]');
     var p = dockCtlEl.querySelector('[data-dock="pause"]');
     var t = dockCtlEl.querySelector('[data-dock="tuck"]');
-    var mm = micMuted() || !voiceLoop, vm = voiceMuted();
+    var mm = micMuted() || (!voiceLoop && !compassDisconnected), vm = voiceMuted();
     m.innerHTML = mm ? ICON_MIC_OFF : ICON_MIC;
     m.setAttribute('aria-pressed', mm ? 'true' : 'false');
     m.setAttribute('aria-label', mm ? 'Unmute mic — start listening' : 'Mute mic — stop listening');
@@ -6583,23 +6833,22 @@
       v.title = vm ? 'Unmute voice (audio on)' : 'Mute voice (audio off)';
       v.classList.toggle('is-off', vm);
     }
-    /* Dedicated Pause/Resume button */
+    /* Connect / Disconnect button (session on/off), icon only on the dock */
     if (p) {
-      var talkingNow = isCompassTalkingOrPaused();
-      if (compassPaused) {
-        p.innerHTML = ICON_PLAY;
+      if (compassDisconnected) {
+        p.innerHTML = ICON_LINK_OFF;
         p.setAttribute('aria-pressed', 'true');
-        p.setAttribute('aria-label', 'Resume Compass — continue talking');
-        p.title = 'Resume Compass';
+        p.setAttribute('aria-label', 'Connect Compass');
+        p.title = 'Connect Compass';
         p.classList.add('is-off');
         p.classList.remove('is-active');
       } else {
-        p.innerHTML = ICON_PAUSE;
+        p.innerHTML = ICON_LINK;
         p.setAttribute('aria-pressed', 'false');
-        p.setAttribute('aria-label', 'Pause Compass — pause audio playback');
-        p.title = 'Pause Compass';
+        p.setAttribute('aria-label', 'Disconnect Compass');
+        p.title = 'Disconnect Compass';
         p.classList.remove('is-off');
-        p.classList.toggle('is-active', talkingNow && !vm);
+        p.classList.add('is-active');
       }
     }
     /* Minimize-more (tuck away) button */
@@ -6615,16 +6864,49 @@
       var chatVm = ui.root.querySelector('[data-co="voice-mute"]');
       if (chatVm) {
         chatVm.setAttribute('aria-pressed', vm ? 'true' : 'false');
-        chatVm.setAttribute('aria-label', vm ? 'Unmute voice — turn Compass spoken audio back on' : 'Mute voice — turn Compass spoken audio off');
-        chatVm.title = vm ? 'Unmute voice (audio on)' : 'Mute voice (audio off)';
+        chatVm.setAttribute('aria-label', vm ? 'Write only is on — tap to let Compass speak again' : 'Write only — Compass writes replies and does not speak');
+        chatVm.title = vm ? 'Write only: On (tap to turn speaking back on)' : 'Write only (Compass writes, no speaking)';
         chatVm.classList.toggle('is-muted', vm);
-        chatVm.innerHTML = vm ? '&#128263; Unmute voice' : '&#128266; Mute voice';
+        chatVm.innerHTML = vm ? '&#9997;&#65039; Write only: On' : '&#9997;&#65039; Write only';
+      }
+    }
+    if (ui && ui.root) {
+      // Modal composer Mic Mute / Unmute button
+      var cm = ui.root.querySelector('.pdx-co-chat-mic');
+      if (cm) {
+        var cmm = micMuted();
+        cm.setAttribute('aria-pressed', cmm ? 'true' : 'false');
+        cm.setAttribute('aria-label', cmm ? 'Unmute mic — start listening' : 'Mute mic — stop listening');
+        cm.title = cmm ? 'Unmute mic (Compass keeps going)' : 'Mute mic (Compass keeps going)';
+        cm.classList.toggle('is-off', cmm);
+        var ci = cm.querySelector('.pdx-co-chat-mic-ico');
+        if (ci) ci.innerHTML = cmm ? '&#127908;&#10060;' : '&#127908;';
+        if (ui.micLabel) ui.micLabel.textContent = cmm ? 'Unmute mic' : 'Mute mic';
+      }
+      // Modal Connect / Disconnect button (same session on/off as the minimized dock)
+      var cp = ui.root.querySelector('.pdx-co-chat-pause');
+      if (cp) {
+        var ico = cp.querySelector('.pdx-co-conn-ico');
+        var lab = cp.querySelector('.pdx-co-conn-label');
+        if (ico) ico.innerHTML = compassDisconnected ? ICON_LINK_OFF : ICON_LINK;
+        if (lab) lab.textContent = compassDisconnected ? 'Connect' : 'Disconnect';
+        cp.setAttribute('aria-pressed', compassDisconnected ? 'true' : 'false');
+        cp.setAttribute('aria-label', compassDisconnected ? 'Connect Compass' : 'Disconnect Compass');
+        cp.title = compassDisconnected ? 'Connect Compass' : 'Disconnect Compass';
+        cp.classList.toggle('is-paused', !!compassDisconnected);
       }
     }
     if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
   }
   function toggleMicMuted() {
     if (micButtonLocked()) { syncDockControls(); return; } // locked muted during the first welcome intro
+    if (compassDisconnected) {
+      // While Compass is disconnected, the mic button only flips the visitor's
+      // mic mute setting. It never reconnects or restarts Compass.
+      setMicMuted(!micMuted());
+      syncDockControls();
+      return;
+    }
     clearFirstIntroMicCue();
     // Tapping the mic while the visitor's speech is being transcribed submits that
     // speech to Compass right away instead of discarding it and muting.
@@ -6737,6 +7019,7 @@
   var micTapStartsListening = false;
   function startInPlaceListening() {
     if (!ui) return false;
+    if (compassDisconnected) return false;
     if (micButtonLocked()) { setGlimpse('Mic unlocks after welcome.', 'waiting', 2500); return false; }
     clearFirstIntroMicCue();
     if (firstIntroHandoffStarted) firstIntroUserUnmutedMic = true;
@@ -6844,7 +7127,7 @@
       return;
     }
     if (tuckTabEl) tuckTabEl.hidden = true;
-    var inTopStrip = typeof hasUnifiedEyeBar === 'function' && hasUnifiedEyeBar() && typeof isCompassActiveSurface === 'function' && !isCompassActiveSurface();
+    var inTopStrip = typeof hasUnifiedEyeBar === 'function' && hasUnifiedEyeBar() && typeof isCompassActiveSurface === 'function' && !isCompassActiveSurface() && !compassMinimized();
     var show = readSettings().floating && ui.root && !ui.root.hidden && !inTopStrip;
     dockCtlEl.hidden = !show;
     if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
@@ -7197,6 +7480,7 @@
     karaokeHide();
     if (tourBarEl) tourBarEl.hidden = true;
     dismissHandoffGlimpse();
+    resumeListeningAfterCompassAudio();
     ui.root.removeAttribute('data-compass-tour');
     doc.documentElement.removeAttribute('data-pdx-compass-tour');
     returnEmblemHome();
@@ -7379,7 +7663,16 @@
     lastTopStripLine = clean;
     try { if (ss()) ss().setItem(TOP_LINE_KEY, clean); } catch (e) {}
     var txtEl = doc.getElementById('pdx-compass-topstrip-text');
-    if (txtEl) txtEl.textContent = clean;
+    // Compass fix #7: while a live Andrew reply is karaoke-highlighted, a repeat of
+    // the same line (log append, arrival sync) must not flatten the word spans.
+    var liveSame = !!(txtEl && txtEl.getAttribute('data-karaoke') === 'live' && andrewKaraoke &&
+      txtEl.querySelector('.pdx-co-kw') &&
+      (txtEl.textContent.replace(/\s+/g, ' ').trim() === clean ||
+       karaokeWords.join(' ').slice(0, 220).indexOf(clean.replace(/…$/, '').trim()) === 0));
+    if (txtEl && !liveSame) {
+      if (txtEl.getAttribute('data-karaoke') === 'live') txtEl.removeAttribute('data-karaoke');
+      txtEl.textContent = clean;
+    }
     var lineBtn = doc.querySelector('#pdx-compass-topstrip .pdx-co-topstrip-line');
     if (lineBtn) lineBtn.title = clean;
   }
@@ -7427,9 +7720,58 @@
     return surface;
   }
 
+  // Compass fix #7: pages without the homepage All-Seeing Eye bar (Find Your
+  // Districts /find, Ballot & Location) get their own slim Compass caption strip
+  // pinned under the page header, so Compass stays visible and captions (with the
+  // live karaoke highlight) keep showing after Compass navigates there.
+  function ensureStandaloneTopStrip() {
+    if (doc.getElementById('pdx-compass-topstrip')) return doc.getElementById('pdx-compass-topstrip');
+    if (doc.getElementById('pdx-eye')) return null;
+    if (!doc.body || pageKind() !== 'public') return null;
+    var path = currentPath();
+    if (path === '/stance-guide' || path === '/compass') return null;
+    if (!doc.getElementById('pdx-co-standalone-strip-css')) {
+      var st = doc.createElement('style');
+      st.id = 'pdx-co-standalone-strip-css';
+      st.textContent =
+        '#pdx-compass-standalone-strip{position:sticky;top:0;z-index:2147482000;display:flex;justify-content:center;padding:4px 8px;background:rgba(7,14,28,0.92);border-bottom:1px solid rgba(245,200,66,0.22);}' +
+        '#pdx-compass-standalone-strip[hidden]{display:none !important;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip{display:flex;align-items:center;gap:0.42rem;width:100%;max-width:720px;padding:0.2rem 0.5rem 0.2rem 0.62rem;min-height:26px;border-radius:9999px;background:rgba(11,22,40,0.82);border:1px solid rgba(245,200,66,0.28);overflow:hidden;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip[hidden]{display:none !important;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-dot{flex-shrink:0;width:6px;height:6px;border-radius:9999px;background:#f5c842;box-shadow:0 0 6px rgba(245,200,66,0.7);}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip[data-state="listening"] .pdx-co-topstrip-dot{background:#38bdf8;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-who{flex-shrink:0;font:700 0.66rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#f5c842;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-line{flex:1;min-width:0;appearance:none;border:0;background:transparent;padding:0;margin:0;text-align:left;color:#e7eefb;font:400 0.76rem/1.25 "Barlow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}' +
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-tour{flex-shrink:0;appearance:none;border:1px solid rgba(148,163,184,0.3);background:rgba(19,35,63,0.82);color:#dbe7ff;border-radius:9999px;padding:0 0.5rem;height:18px;font:700 0.62rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}';
+      (doc.head || doc.documentElement).appendChild(st);
+    }
+    var wrap = doc.createElement('div');
+    wrap.id = 'pdx-compass-standalone-strip';
+    wrap.className = 'pdx-co-standalone-strip';
+    wrap.setAttribute('data-standalone', 'true');
+    wrap.innerHTML =
+      '<div id="pdx-compass-topstrip" class="pdx-co-topstrip" data-state="idle" role="status" aria-live="polite">' +
+        '<span class="pdx-co-topstrip-dot" aria-hidden="true"></span>' +
+        '<span class="pdx-co-topstrip-who">Compass</span>' +
+        '<button type="button" class="pdx-co-topstrip-line" data-co-bar="ask" title="Open Compass full screen"><span id="pdx-compass-topstrip-text"></span></button>' +
+        '<button type="button" class="pdx-co-topstrip-tour" data-co-bar="ask" aria-label="Open Compass full screen" title="Open Compass full screen">Full screen</button>' +
+        '<button type="button" class="pdx-co-topstrip-tour" data-co-bar="tour" aria-label="Guided tour of PolitiDex" title="Take a guided tour">Tour</button>' +
+      '</div>';
+    var hdr = doc.querySelector('header.pdx-sh-bar, body > header');
+    if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(wrap, hdr.nextSibling);
+    else doc.body.insertBefore(wrap, doc.body.firstChild);
+    var txt = doc.getElementById('pdx-compass-topstrip-text');
+    var line = lastTopStripLine || DEFAULT_TOP_LINE;
+    try { var saved = ss() && ss().getItem(TOP_LINE_KEY); if (saved) line = saved; } catch (e) {}
+    if (txt) txt.textContent = stripCompassMarkdownLinks(line);
+    wrap.hidden = !readSettings().floating;
+    return doc.getElementById('pdx-compass-topstrip');
+  }
+
   function bindUnifiedTopStrip() {
     if (topStripBound) return;
-    var eye = doc.getElementById('pdx-eye');
+    try { ensureStandaloneTopStrip(); } catch (e) {}
+    var eye = doc.getElementById('pdx-eye') || doc.getElementById('pdx-compass-standalone-strip');
     if (!eye) return;
     topStripBound = true;
     try {
@@ -7462,6 +7804,7 @@
       }
     });
     doc.addEventListener('pdx:coach-dismissed', function () {
+      if ((heroActive || heroEl) && !tourActive && heroSpeechState !== 'speaking') dockHero(true);
       setTimeout(syncUnifiedSurface, 20);
     });
     syncTopBarMuteButtons(micMuted(), voiceMuted());
@@ -7529,6 +7872,11 @@
     launchGuidedTour: launchGuidedTour,
     computeTourCalloutPosition: computeTourCalloutPosition,
     VOICE_SILENCE_DEBOUNCE_MS: VOICE_SILENCE_DEBOUNCE_MS,
+    VOICE_LISTEN_WINDOW_MS: VOICE_LISTEN_WINDOW_MS,
+    ECHO_COOLDOWN_MS: ECHO_COOLDOWN_MS,
+    voiceSilenceDebounceMs: voiceSilenceDebounceMs,
+    echoGateClosed: echoGateClosed,
+    compassOutputActive: compassOutputActive,
     createVoiceTurnBuffer: createVoiceTurnBuffer,
     isNoiseFragment: isNoiseFragment,
     bargeInSpeech: bargeInSpeech,
@@ -7557,6 +7905,7 @@
     stopMiniPageTour: stopMiniPageTour,
     MINI_PAGE_TOURS: MINI_PAGE_TOURS,
     isCompassPaused: function () { return !!compassPaused; },
+    isCompassDisconnected: function () { return !!compassDisconnected; },
     detectClientNavigationIntent: detectClientNavigationIntent,
     COMPASS_SITE_MAP: COMPASS_SITE_MAP,
     COMPASS_ROUTE_ALIASES: COMPASS_ROUTE_ALIASES,
