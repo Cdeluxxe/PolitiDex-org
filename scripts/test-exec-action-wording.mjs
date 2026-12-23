@@ -89,7 +89,7 @@ ok(/rwNav === 'exec' \? 'Actions' : 'Votes'/.test(vr), "nav pill says Actions fo
 console.log("\n── 3 · Word vs Action cards, profile drawers, guide, loop");
 const v3 = R("compact-wva-v3.js");
 ok(/typeof window\.PDXRecordWording === 'function'/.test(v3), "compact-wva-v3.js guards PDXRecordWording");
-for (const s of ["✒️ What the actions did", "'See actions'", "'Mapped actions'", "'All Actions'", "Topics w/<br>Actions"]) {
+for (const s of ["✒️ What the actions did", "'See actions'", "'Mapped actions'", "'All Actions'"]) {
   ok(v3.includes(s), "compact-wva-v3.js carries " + s);
 }
 ok(v3.includes("execOnly(profilePid()) ? 'actions' : 'votes'"), "compact-wva-v3.js Sources & actions for executive-only");
@@ -187,12 +187,13 @@ console.log("\n── 5 · PR #1932 follow-ups: ACTION total, collapsible callou
   const src = R("compact-wva-v3.js");
   const css = R("wva-lens.css");
   // 1. Blue ACTION tile shows the total (tested + action only), mirroring the WORD tile.
-  ok(src.includes("var actionTotal = tested + voteOnly;"), "ACTION tile total = tested + action only");
-  ok((src.match(/'<span class="big">' \+ actionTotal \+ '<\/span>'/g) || []).length === 2, "exec and legislative ACTION tiles show the total as the big number");
-  ok(src.includes("'<span class=\"sm\">Topics w/<br>Actions</span>'") && src.includes("'<span class=\"sm\">Topics w/<br>Votes</span>'"), "ACTION tiles read Topics w/ Actions / Topics w/ Votes under the total");
-  ok(!/Executive<br>Actions|Voting<br>Record/.test(src), "ACTION tiles no longer say Executive Actions / Voting Record (which clashed with the action-count tabs)");
-  ok(src.includes("Action: ' + actionTotal + ' topics with executive actions, '") && src.includes("Action: ' + actionTotal + ' topics with votes, '"), "ACTION tile aria-labels speak in topics");
-  ok((src.match(/voteOnly \+ ' without stance/g) || []).length >= 2, "ACTION tile sub-label reads N without stance");
+  ok(src.includes("var actionTotal = tested + voteOnly;"), "topics touched by actions = tested + action only");
+  ok(/lensActionN = lcA\[lkA\]/.test(src), "ACTION tile headline reads the active lens's action / vote count (same source as the tabs)");
+  ok((src.match(/'<span class="big">' \+ lensActionN \+ '<\/span>'/g) || []).length === 2, "exec and legislative ACTION tiles lead with the lens action / vote count");
+  ok(src.includes("(lensActionN === 1 ? 'Action' : 'Actions')") && src.includes("(lensActionN === 1 ? 'Vote' : 'Votes')"), "ACTION tiles label the headline Actions / Votes");
+  ok((src.match(/across ' \+ actionTotal \+ topicWordA/g) || []).length >= 2, "ACTION tile subline reads across N topics");
+  ok(!/without stance<\/span>/.test(src), "ACTION tile no longer leads with the topic count");
+  ok(src.includes("stances tested across ' + lensActionN"), "middle equation box reads N stances tested across M actions / votes");
   ok(!/voteOnly \+ ' (action|vote) only<\/span>/.test(src), "ACTION tile no longer reads N action only / N vote only");
   // 2. Multi-Topic / Omnibus callout collapses to one toggle line by default.
   ok(/var omnibusCalloutOpen = false;/.test(src), "callout is collapsed by default (module-level state)");
@@ -206,11 +207,16 @@ console.log("\n── 5 · PR #1932 follow-ups: ACTION total, collapsible callou
   ok(/BF\.lensScores\(pid\)/.test(hf) && /ls && ls\[key\]/.test(hf), "headerFigure reads PDXBranchFair.lensScores(pid)[lens] for every lens");
 }
 
-console.log("");
-if (failures.length) { console.error("✗ exec action wording: " + failures.length + " failure(s), " + pass + " passed"); process.exit(1); }
-console.log("✓ exec action wording: " + pass + " assertions passed");
 
-console.log("\n── 6 · scoreboard counts read inside the lens the header shows");
+console.log("\n── 6 · Full Record of Formal Actions badge counts the actions on file");
+{
+  const pf2 = R("profiles-full.js");
+  ok(/_vrEA = window\.EXEC_ACTIONS && window\.EXEC_ACTIONS\[id\]/.test(pf2), "formal-actions badge reads window.EXEC_ACTIONS for the profile");
+  ok(pf2.includes("_vrOnFileN + (_vrActionLane"), "formal-actions badge prints the on-file count, not the curated selection length");
+}
+
+
+console.log("\n── 7 · scoreboard counts read inside the lens the header shows");
 {
   const src = R("compact-wva-v3.js");
   const hl = src.slice(src.indexOf("function headerLensRead"), src.indexOf("function headerHtml"));
@@ -223,3 +229,6 @@ console.log("\n── 6 · scoreboard counts read inside the lens the header sho
   ok(/var counts = lr\.chips;/.test(head), "headerHtml takes its chips from the same lens read");
 }
 
+console.log("");
+if (failures.length) { console.error("✗ exec action wording: " + failures.length + " failure(s), " + pass + " passed"); process.exit(1); }
+console.log("✓ exec action wording: " + pass + " assertions passed");

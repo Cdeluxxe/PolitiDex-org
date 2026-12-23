@@ -7779,6 +7779,17 @@
           // retired.
           ? { kept:'✓ Backs it up', broken:'⚠ Contradicts', partial:'◑ Cuts both ways' }
           : { kept:'✓ Kept', broken:'✗ Broken', partial:'~ Partial' };
+        // The badge counts the formal actions actually on file (window.EXEC_ACTIONS,
+        // the same pool behind the Word vs Action lens tabs), not the short curated
+        // annotated selection below, so "Full Record of Formal Actions" agrees with
+        // the action count up top. Curated length remains the fallback.
+        var _vrOnFileN = vr.length;
+        if (_vrActionLane) {
+          try {
+            var _vrEA = window.EXEC_ACTIONS && window.EXEC_ACTIONS[id];
+            if (_vrEA && _vrEA.length) _vrOnFileN = _vrEA.length;
+          } catch (e) {}
+        }
         const vrRows = vr.map(function(v) {
           return '<div class="vr-row">' +
             '<div style="display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:0.35rem;">' +
@@ -7860,8 +7871,8 @@
               '<span style="font-family:\'Bebas Neue\',sans-serif;font-size:0.85rem;letter-spacing:0.1em;color:#60a5fa;">' +
                 (_vrActionLane ? 'EXECUTIVE ACTIONS' : 'LEGISLATIVE ACTIONS') + '</span>' +
               '<span style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:rgba(96,165,250,0.12);border:1px solid rgba(96,165,250,0.25);color:#60a5fa;padding:0.1rem 0.4rem;border-radius:999px;">' +
-                vr.length + (_vrActionLane
-                  ? ' action' + (vr.length === 1 ? '' : 's') + ' on file'
+                _vrOnFileN + (_vrActionLane
+                  ? ' action' + (_vrOnFileN === 1 ? '' : 's') + ' on file'
                   : ' vote' + (vr.length === 1 ? '' : 's') + ' tracked') + '</span>' +
             '</div>' +
             vrRows +

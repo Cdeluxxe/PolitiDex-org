@@ -557,6 +557,25 @@
     var statedOnly = Math.max(0, stated - tested);
     var voteOnly = Math.max(0, tracked - stated);
     var actionTotal = tested + voteOnly;
+    // ACTION tile headline = the actual action / vote count for the active lens,
+    // the same number the lens tab up top prints (All / Focused / Multi-Topic).
+    // actionTotal stays the count of topics those actions touch ("across N topics").
+    var lensActionN = null;
+    try {
+      var lcA = lensCounts(pid);
+      if (lcA) {
+        var lkA = (lens === 'focused' || lens === 'bundled') ? lens : 'all';
+        if (typeof lcA[lkA] === 'number') lensActionN = lcA[lkA];
+      }
+    } catch (e) { lensActionN = null; }
+    if (lensActionN === null) {
+      try {
+        var eaA = window.EXEC_ACTIONS && window.EXEC_ACTIONS[pid];
+        if (execOnly(pid) && (!lens || lens === 'all') && eaA && eaA.length) lensActionN = eaA.length;
+      } catch (e) {}
+    }
+    if (lensActionN === null) lensActionN = actionTotal;
+    var topicWordA = actionTotal === 1 ? ' topic' : ' topics';
     var counts = lr.chips;
     var tone = TONE[verdictTone(fig.pct, fig.word)];
     var chips = '';
@@ -606,23 +625,25 @@
           '<span class="sm">of ' + stated + ' stated</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
-        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="' + tested + ' of ' + scorable + ' tested — open the Word vs Action section">' +
+        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action equation: ' + tested + ' stances tested across ' + lensActionN + (exM ? ' actions' : ' votes') + ', ' + tested + ' of ' + scorable + ' tested — open the Word vs Action section">' +
+          '<span class="l">Word vs Action</span>' +
           '<span class="n">' + tested + ' <small>of ' + scorable + '</small></span>' +
-          '<span class="l">Tested</span>' + chips +
+          '<span class="l">stances tested across ' + lensActionN + (exM ? (lensActionN === 1 ? ' action' : ' actions') : (lensActionN === 1 ? ' vote' : ' votes')) + '</span>' +
+          chips +
         '</button>' +
         (exH
-        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' topics with executive actions, ' + voteOnly + ' without stance — open all actions">' +
+        ? '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + lensActionN + ' executive actions across ' + actionTotal + topicWordA + ' — open all actions">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Action</span>' +
-          '<span class="big">' + actionTotal + '</span>' +
-          '<span class="sm">Topics w/<br>Actions</span>' +
-          '<span class="sm">' + voteOnly + ' without stance</span>' +
+          '<span class="big">' + lensActionN + '</span>' +
+          '<span class="sm">' + (lensActionN === 1 ? 'Action' : 'Actions') + '</span>' +
+          '<span class="sm">across ' + actionTotal + topicWordA + '</span>' +
           '<span class="btn">✒️ All Actions</span>' +
         '</button>'
-        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + actionTotal + ' topics with votes, ' + voteOnly + ' without stance — open all votes">' +
+        : '<button type="button" class="pdxv3-tile pdxv3-action" data-pdxv3-jump="pdxsec-voting" aria-label="Action: ' + lensActionN + ' votes across ' + actionTotal + topicWordA + ' — open all votes">' +
           '<span class="hd"><span class="ci" aria-hidden="true">🗳️</span>Action</span>' +
-          '<span class="big">' + actionTotal + '</span>' +
-          '<span class="sm">Topics w/<br>Votes</span>' +
-          '<span class="sm">' + voteOnly + ' without stance</span>' +
+          '<span class="big">' + lensActionN + '</span>' +
+          '<span class="sm">' + (lensActionN === 1 ? 'Vote' : 'Votes') + '</span>' +
+          '<span class="sm">across ' + actionTotal + topicWordA + '</span>' +
           '<span class="btn">🏛 All Votes</span>' +
         '</button>') +
       '</div>' +
