@@ -1170,6 +1170,8 @@
     var a = ensureAndrewEl();
     if (!a || typeof root.fetch !== 'function') { if (cb.onFail) cb.onFail('no-audio'); return; }
     stopAndrew();
+    // Echo gate: stop listening before Andrew's voice plays.
+    try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
     var seq = andrewSeq;
     andrewActive = true;
     var spokenText = formatForSpeech(text).slice(0, 900);
@@ -1192,6 +1194,7 @@
         andrewKaraokeStop();
         if (state === 'speaking') setState('idle');
         if (cb.onEnd) cb.onEnd();
+        resumeListeningAfterCompassAudio();
       };
       a.onerror = function () {
         if (seq !== andrewSeq || ended) return;
@@ -2252,6 +2255,14 @@
      words go to the AI as text — the same reliable path as typing). After the
      reply is spoken, listening restarts automatically until Stop / close / typing. */
   var VOICE_SILENCE_DEBOUNCE_MS = 2000;
+  // Fix 7 echo/7s: when the mic is open and Compass is not guiding a tour or
+  // direction, give the visitor 7 seconds of silence to think and speak.
+  var VOICE_LISTEN_WINDOW_MS = 7000;
+  // Fix 7 echo gate: never listen while Compass audio is playing, during gaps
+  // between tour clips, or within this cooldown after Compass stops speaking.
+  var ECHO_COOLDOWN_MS = 400;
+  var compassAudioQuietSince = 0;
+  var compassAudioWasActive = false;
   var voiceLoop = false;
   var inPlaceVoice = false; // conversation running while the chat drawer stays closed
   var firstIntroLocked = false; // Fix 7: true while the first welcome intro + handoff plays
@@ -2302,7 +2313,11 @@
     }
     function schedule() {
       clearTimer();
-      timer = setTimeout(function () { flush(); }, debounceMs);
+      // The 7s listening window is the time a visitor gets to think and start
+      // speaking. Once they have spoken, keep the established ~2s end-of-
+      // utterance silence so a finished sentence is not held for 7s.
+      var wait = debounceMs > VOICE_SILENCE_DEBOUNCE_MS ? VOICE_SILENCE_DEBOUNCE_MS : debounceMs;
+      timer = setTimeout(function () { flush(); }, wait);
     }
     return {
       push: function (finalSeg, interimSeg) {
@@ -2435,11 +2450,120 @@
     }).catch(function () { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); });
   }
 
+
+  function compassAudioPlayingNow() {
+    try {
+      if (state === 'speaking') return true;
+      if (heroSpeechState === 'speaking' || heroSpeechState === 'starting') return true;
+      if (andrewIsPlaying()) return true;
+      if (clipIsPlaying()) return true;
+      if (typeof clipActive !== 'undefined' && clipActive && !(typeof compassPaused !== 'undefined' && compassPaused)) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  // True while Compass itself is producing (or about to produce) speaker audio,
+  // or is actively guiding a tour / direction (including gaps between clips).
+  function compassOutputActive() {
+    try {
+      if (typeof tourActive !== 'undefined' && tourActive) return true;
+      if (typeof miniTourActive !== 'undefined' && miniTourActive) return true;
+      if (typeof walkthroughActive !== 'undefined' && walkthroughActive) return true;
+      // introActive / firstIntroLocked stay listed for the echo gate, but they
+      // also cover silent phases (the visual Truth bloom, the gap after the
+      // handoff clip). Only real Compass audio closes the gate, and every
+      // audible intro / handoff / tour clip is caught by the audio checks below.
+      if (typeof introActive !== 'undefined' && introActive && compassAudioPlayingNow()) return true;
+      if (firstIntroLocked && compassAudioPlayingNow()) return true;
+      if (typeof heroActive !== 'undefined' && heroActive &&
+          (heroSpeechState === 'speaking' || heroSpeechState === 'starting')) return true;
+      if (heroSpeechState === 'speaking' || heroSpeechState === 'starting') return true;
+      if (state === 'speaking') return true;
+      if (typeof andrewActive !== 'undefined' && andrewActive) return true;
+      if (andrewIsPlaying()) return true;
+      // A clip that is loaded but not yet playing is about to speak.
+      if (typeof clipActive !== 'undefined' && clipActive && !(typeof compassPaused !== 'undefined' && compassPaused)) return true;
+      if (clipIsPlaying()) return true;
+      // NOTE: deliberately NOT checking root.speechSynthesis.speaking here — the
+      // silent mic-unlock utterance (volume 0) sets it and would delay listening.
+      // Real Compass synth speech always sets state === 'speaking' (checked above).
+    } catch (e) {}
+    return false;
+  }
+
+  function echoGateClosed() {
+    var now = Date.now();
+    if (compassOutputActive()) {
+      compassAudioWasActive = true;
+      compassAudioQuietSince = 0;
+      return true;
+    }
+    if (compassAudioWasActive) {
+      compassAudioWasActive = false;
+      compassAudioQuietSince = now;
+    }
+    return !!(compassAudioQuietSince && now - compassAudioQuietSince < ECHO_COOLDOWN_MS);
+  }
+
+  function compassGuidingDirection() {
+    try {
+      return !!((typeof tourActive !== 'undefined' && tourActive) ||
+        (typeof miniTourActive !== 'undefined' && miniTourActive) ||
+        (typeof walkthroughActive !== 'undefined' && walkthroughActive) ||
+        (typeof introActive !== 'undefined' && introActive) ||
+        firstIntroLocked ||
+        (typeof heroActive !== 'undefined' && heroActive));
+    } catch (e) { return false; }
+  }
+
+  function voiceSilenceDebounceMs() {
+    if (!micMuted() && !compassGuidingDirection()) return VOICE_LISTEN_WINDOW_MS;
+    return VOICE_SILENCE_DEBOUNCE_MS;
+  }
+
+  // Listening is deferred (not failed) while the echo gate is closed: keep the
+  // voice loop alive and retry once Compass has been quiet for the cooldown.
+  function deferRecognitionUntilQuiet(keepBuffer) {
+    if (voiceRestartTimer) clearTimeout(voiceRestartTimer);
+    voiceRestartTimer = setTimeout(function () {
+      voiceRestartTimer = null;
+      if (!voiceLoop || recog || micMuted() || recogInputFocused || !ui || !listeningSurfaceOpen()) return;
+      startRecognitionTurn(!!keepBuffer && !!voiceTurnBuf && voiceTurnBuf.hasPending());
+    }, 150);
+  }
+
+  // After a Compass clip / Andrew reply / tour finishes, resume listening if the
+  // visitor left the mic open (the echo gate still holds it for the cooldown).
+  function resumeListeningAfterCompassAudio() {
+    try {
+      if (!voiceLoop || recog || micMuted() || recogInputFocused || !ui || !listeningSurfaceOpen()) return;
+      if (voiceRestartTimer) return; // a restart / deferred retry is already pending
+      voiceRestartTimer = setTimeout(function () {
+        voiceRestartTimer = null;
+        if (!voiceLoop || recog || micMuted() || recogInputFocused || !ui || !listeningSurfaceOpen()) return;
+        if (state === 'thinking') return;
+        startRecognitionTurn(false);
+      }, ECHO_COOLDOWN_MS + 50);
+    } catch (e) {}
+  }
+
   function startRecognitionTurn(keepBuffer) {
     if (compassDisconnected) return false;
     if (micMuted() || recogInputFocused) return false;
     var Ctor = SR();
     if (!Ctor) return false;
+    var explicitIntroTap = micTapStartsListening && firstIntroLocked;
+    if (echoGateClosed()) {
+      // Never open the mic while Compass is speaking, between tour clips, or
+      // during the post-speech cooldown (prevents hearing its own audio).
+      // Exception: an explicit mic tap during the first welcome handoff opens
+      // recognition right away (existing Fix 7 behavior); anything heard while
+      // Compass audio plays is still dropped by onresult / the commit guard.
+      if (!explicitIntroTap) {
+        if (voiceLoop) deferRecognitionUntilQuiet(keepBuffer);
+        return true;
+      }
+    }
     var r;
     try { r = new Ctor(); } catch (e) { return false; }
     recog = r;
@@ -2449,7 +2573,7 @@
     if (!keepBuffer || !voiceTurnBuf) {
       if (voiceTurnBuf) voiceTurnBuf.cancel();
       voiceTurnBuf = createVoiceTurnBuffer({
-        debounceMs: VOICE_SILENCE_DEBOUNCE_MS,
+        debounceMs: voiceSilenceDebounceMs(),
         onInterim: function (cur) {
           if (ui && ui.status && voiceLoop) {
             var preview = cur.length > 54 ? '…' + cur.slice(-51) : cur;
@@ -2466,6 +2590,7 @@
             try { activeR.onend = null; activeR.onresult = null; activeR.onerror = null; activeR.stop(); } catch (e) {}
           }
           if (!voiceLoop) return;
+          if (micMuted() || echoGateClosed()) { afterSpokenReply(); return; }
           if (firstIntroLocked) { afterSpokenReply(); return; } // Fix 7: ignore speech during the first welcome intro
           setMicUi('busy');
           sendVoiceTranscript(finalText);
@@ -2478,6 +2603,8 @@
     r.continuous = true;
     r.maxAlternatives = 1;
     r.onresult = function (ev) {
+      // Drop anything heard while muted or while Compass audio could leak in.
+      if (recog !== r || micMuted() || echoGateClosed()) return;
       try {
         var finals = '';
         var interims = '';
@@ -6243,6 +6370,8 @@
   /* Play a scripted clip. cb: { onStart, onEnd(reason), onBlocked, onProgress(frac) } */
   function playClip(key, cb) {
     cb = cb || {};
+    // Echo gate: stop listening before any Compass clip (intro / tour) plays.
+    try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
     stopClip();
     var seq = clipSeq;
     var a = ensureClipEl();
@@ -6271,6 +6400,7 @@
       compassPaused = false;
       if (typeof syncDockControls === 'function') syncDockControls();
       if (cb.onEnd) cb.onEnd('ended');
+      resumeListeningAfterCompassAudio();
     };
     a.onerror = function () {
       if (seq !== clipSeq || entry.started) return;
@@ -7350,6 +7480,7 @@
     karaokeHide();
     if (tourBarEl) tourBarEl.hidden = true;
     dismissHandoffGlimpse();
+    resumeListeningAfterCompassAudio();
     ui.root.removeAttribute('data-compass-tour');
     doc.documentElement.removeAttribute('data-pdx-compass-tour');
     returnEmblemHome();
@@ -7741,6 +7872,11 @@
     launchGuidedTour: launchGuidedTour,
     computeTourCalloutPosition: computeTourCalloutPosition,
     VOICE_SILENCE_DEBOUNCE_MS: VOICE_SILENCE_DEBOUNCE_MS,
+    VOICE_LISTEN_WINDOW_MS: VOICE_LISTEN_WINDOW_MS,
+    ECHO_COOLDOWN_MS: ECHO_COOLDOWN_MS,
+    voiceSilenceDebounceMs: voiceSilenceDebounceMs,
+    echoGateClosed: echoGateClosed,
+    compassOutputActive: compassOutputActive,
     createVoiceTurnBuffer: createVoiceTurnBuffer,
     isNoiseFragment: isNoiseFragment,
     bargeInSpeech: bargeInSpeech,
