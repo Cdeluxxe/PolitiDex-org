@@ -1064,7 +1064,7 @@
     markChatSessionOpen(true);
     markCompassMinimized(false);
     ensureController();
-    if (opts.focus) { try { ui.input.focus({ preventScroll: true }); } catch (e) { try { ui.input.focus(); } catch (e2) {} } }
+    if (opts.focus && !isMobileLayout()) { try { ui.input.focus({ preventScroll: true }); } catch (e) { try { ui.input.focus(); } catch (e2) {} } }
     if (opts.mic) toggleMic();
     autoGrowInput();
     syncDrawerToViewport();
@@ -1179,10 +1179,20 @@
     try { if (typeof pauseRecognitionForSpeech === 'function') pauseRecognitionForSpeech(); } catch (e) {}
   }
 
+  function isCompassMinimizedState() {
+    try {
+      if (compassMinimized()) return true;
+      var s = readSettings();
+      if (s && s.roamingMode === 'dock') return true;
+      if (ui && ui.root && ui.root.getAttribute('data-roam-mode') === 'dock') return true;
+    } catch (e) {}
+    return false;
+  }
+
   // Play text in Andrew's voice. Resolves via cb.onEnd / cb.onFail.
   function playAndrew(text, cb) {
     cb = cb || {};
-    if (compassDisconnected) { if (cb.onFail) cb.onFail('disconnected'); return; }
+    if (compassDisconnected || isCompassMinimizedState()) { if (cb.onEnd) cb.onEnd(); return; }
     var a = ensureAndrewEl();
     if (!a || typeof root.fetch !== 'function') { if (cb.onFail) cb.onFail('no-audio'); return; }
     stopAndrew();
@@ -1195,7 +1205,7 @@
       if (!r.ok) throw new Error('tts ' + r.status);
       return r.blob();
     }).then(function (blob) {
-      if (seq !== andrewSeq) return;
+      if (seq !== andrewSeq || isCompassMinimizedState()) { andrewActive = false; return; }
       if (!blob || !blob.size) throw new Error('empty');
       var url = URL.createObjectURL(blob);
       andrewUrl = url;
@@ -1452,8 +1462,9 @@
   }
 
   function speakAndrewOnly(text, onDone) {
-    if (compassDisconnected) {
+    if (compassDisconnected || isCompassMinimizedState()) {
       if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
+      setState('idle');
       if (typeof onDone === 'function') { try { onDone(); } catch (e) {} }
       return;
     }
@@ -1490,7 +1501,7 @@
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
     if (text && typeof setTopStripLine === 'function') setTopStripLine(text);
-    if (compassDisconnected || !s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
+    if (compassDisconnected || isCompassMinimizedState() || !s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
     if (typeof root.fetch === 'function' && typeof root.Audio === 'function' && typeof root.URL === 'function' && root.URL.createObjectURL) {
       lastSpokenReply = String(text);
       speakAndrewOnly(text, onDone);
@@ -1506,7 +1517,7 @@
     var s = readSettings();
     var finished = false;
     function done() { if (finished) return; finished = true; if (typeof onDone === 'function') { try { onDone(); } catch (e) {} } }
-    if (!s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
+    if (isCompassMinimizedState() || !s.voiceAutoSpeak || !text || s.voicePreset === 'text_only' || voiceMuted()) { setState('idle'); done(); return; }
     try {
       var mv = pickLockedMaleVoice(listVoices() || []);
       if (!mv) { setState('idle'); done(); return; }
@@ -4028,6 +4039,8 @@
     var nextMode = mode === 'dock' ? 'dock' : 'roam';
     writeSettings({ roamingMode: nextMode });
     if (nextMode === 'dock') {
+      stopSpeaking();
+      cancelIntro(true);
       cancelWalkthrough();
       clearFocusEasing();
       undock();
@@ -6059,7 +6072,7 @@
     var keyboardOpen = gap > 80;
     var chrome = keyboardOpen ? 0 : bottomChromeHeight();
     var nextBottom = Math.round(gap + chrome + 8);
-    var nextMax = Math.round(vv.height - chrome - 16);
+    var nextMax = Math.max(220, Math.round(vv.height - chrome - 16));
     ui.root.classList.add('pdx-co-vv');
     if (lastVvBottom === null || Math.abs(nextBottom - lastVvBottom) >= 2) {
       lastVvBottom = nextBottom;
@@ -6131,9 +6144,27 @@
       }
       var topic = b.getAttribute('data-co-topic');
       if (topic) {
+        ev.preventDefault();
         if (controller) controller.selectParkedTopic(topic);
-        guideTo(topic, null, 'topic');
-        renderParked(controller ? controller.getState().parkedTopics : []);
+        var topicHref = safeCompassNavHref('/i/' + encodeURIComponent(topic));
+        var onPageEl = findTopicElement(topic);
+        if (onPageEl && (!topicHref || compassNavIsCurrent(topicHref))) {
+          guideTo(topic, null, 'topic');
+          renderParked(controller ? controller.getState().parkedTopics : []);
+          if (isMobileLayout()) sitBack();
+          return;
+        }
+        if (topicHref && !compassNavIsCurrent(topicHref)) {
+          collapseCompassPanelForPageNav();
+          goToCompassHref(topicHref);
+          return;
+        }
+        if (guideTo(topic, null, 'topic')) {
+          renderParked(controller ? controller.getState().parkedTopics : []);
+          if (isMobileLayout()) sitBack();
+          return;
+        }
+        sendText('Tell me about ' + topicLabel(topic));
         return;
       }
       var act = b.getAttribute('data-co');
@@ -6364,7 +6395,10 @@
   // Compass fix #7 modal: remember that the visitor minimized Compass, so the
   // next page keeps the minimized dock instead of reopening the full chat.
   var MINIMIZED_KEY = 'pdx_compass_minimized_v1';
-  function markCompassMinimized(v) { try { var st = ss(); if (!st) return; if (v) st.setItem(MINIMIZED_KEY, '1'); else st.removeItem(MINIMIZED_KEY); } catch (e) {} }
+  function markCompassMinimized(v) {
+    if (v) { try { stopSpeaking(); cancelIntro(true); } catch (e) {} }
+    try { var st = ss(); if (!st) return; if (v) st.setItem(MINIMIZED_KEY, '1'); else st.removeItem(MINIMIZED_KEY); } catch (e) {}
+  }
   function compassMinimized() { try { return !!(ss() && ss().getItem(MINIMIZED_KEY) === '1'); } catch (e) { return false; } }
   function chatSessionOpen() { try { return !!(ss() && ss().getItem(CHAT_OPEN_KEY) === '1'); } catch (e) { return false; } }
   function hasSavedChat() { try { var raw = ls() && ls().getItem(CHAT_KEY); var a = raw ? JSON.parse(raw) : null; return Array.isArray(a) && a.length > 0; } catch (e) { return false; } }

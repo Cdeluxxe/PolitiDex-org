@@ -250,7 +250,7 @@ export function findBillCitation(text) {
 
 // ── Intent detection ────────────────────────────────────────────────────────
 const NAV_LEAD_RE =
-  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|now)\s+)*(?:please\s+)?(take me to|take me|go to|bring me to|bring me|navigate to|navigate me to|navigate|head to|head over to|jump to|send me to|send me|get me to|open up|open|show me|pull up|visit|view|load)\b\s*(.*)$/;
+  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|we want to|we wanna|lets|let us|now)\s+)*(?:please\s+)?(take (?:me|us) to|take (?:me|us)|go to|bring (?:me|us) to|bring (?:me|us)|navigate (?:me|us) to|navigate to|navigate|head to|head over to|jump to|send (?:me|us) to|send (?:me|us)|get (?:me|us) to|open up|open|show (?:me|us)|pull up|let (?:me|us) see|find (?:me|us)|visit|view|load)\b\s*(.*)$/;
 
 const QUESTION_RE = /\b(where|what|whats|why|how|who|whom|when|which|did|does|do|is|are|was|were|has|have|had|stand|stands|stance|stances|position|positions|vote|votes|voted|voting|record|support|supports|supported|oppose|opposes|opposed|believe|believes|think|thinks|say|says|said|explain|tell|compare|versus|vs|sponsor|sponsored|cosponsor|passed|fail|failed)\b/;
 
@@ -284,7 +284,25 @@ function bareCitationOnly(norm, c) {
   return words.join("").replace(/\s/g, "") === citeWords.join("");
 }
 
+const BILL_NICKNAMES = {
+  "big beautiful": { sitting: "119", number: "H.R. 1" },
+  "big beautiful bill": { sitting: "119", number: "H.R. 1" },
+  "one big beautiful bill": { sitting: "119", number: "H.R. 1" },
+  "one big beautiful bill act": { sitting: "119", number: "H.R. 1" },
+  "obbb": { sitting: "119", number: "H.R. 1" },
+  "obbba": { sitting: "119", number: "H.R. 1" },
+};
+
+function resolveBillNickname(want, index) {
+  const nick = BILL_NICKNAMES[want];
+  if (!nick) return null;
+  const hit = index.bills.find((b) => String(b.sitting) === nick.sitting && String(b.number) === nick.number);
+  return hit ? { status: "one", bill: hit } : null;
+}
+
 function bareTitleOnly(norm) {
+  const cleaned = norm.replace(/^(?:the|a|an)\s+/, "").trim();
+  if (Object.prototype.hasOwnProperty.call(BILL_NICKNAMES, cleaned)) return true;
   if (!/\b(act|resolution|bill)$/.test(norm)) return false;
   const words = norm.split(" ").filter(Boolean);
   if (words.length < 2 || words.length > 14) return false;
@@ -310,7 +328,7 @@ export function detectCompassEntityNavIntent(text) {
     verb = lead[1];
     target = lead[2];
   } else {
-    const prof = /^(?:(?:show|open|see|view)\s+)?(?:me\s+)?([a-z0-9'\s]+?)(?:'s|s')?\s+(?:profile|bill file|bill page)(?:\s+page)?$/.exec(norm);
+    const prof = /^(?:(?:show|open|see|view)\s+)?(?:(?:me|us)\s+)?([a-z0-9'\s]+?)(?:'s|s')?\s+(?:profile|bill file|bill page)(?:\s+page)?$/.exec(norm);
     if (prof && /profile|bill/.test(norm)) { target = prof[1]; verb = "profile"; }
     else {
       // Bare "Sen. Mike Lee" / "Bernie Sanders profile": only a title + name or
@@ -378,7 +396,7 @@ export function detectCompassEntityNavIntent(text) {
 
   // Questions about a politician or bill stay with Q&A.
   if (QUESTION_RE.test(target) || (!lead && QUESTION_RE.test(norm))) return null;
-  if (lead && /^(show me|open|view)$/.test(verb) && QUESTION_RE.test(norm)) return null;
+  if (lead && /^(show (?:me|us)|open|view)$/.test(verb) && QUESTION_RE.test(norm)) return null;
   if (bareEntity) explicit = true;
 
   // Site sections are handled by the site map.
@@ -543,7 +561,12 @@ export function resolveCompassBillCitation(c, index = defaultCompassEntityIndex(
 }
 
 export function resolveCompassBillTitle(target, index = defaultCompassEntityIndex()) {
-  const want = titleCore(normalizeEntityText(target).replace(/\b(bill|act)\b$/, (m) => m));
+  const rawNorm = normalizeEntityText(target).replace(/^(?:the|a|an)\s+/, "").trim();
+  const nickDirect = resolveBillNickname(rawNorm, index);
+  if (nickDirect) return nickDirect;
+  const want = titleCore(rawNorm.replace(/\b(bill|act)\b$/, (m) => m));
+  const nickCore = resolveBillNickname(want, index);
+  if (nickCore) return nickCore;
   if (!want || want.length < 4) return { status: "none" };
   const pool = index.bills.filter((b) => !b.amendment);
   let hits = pool.filter((b) => b.titleNorm === want || b.titleCore === want);
