@@ -672,11 +672,25 @@
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-mute pdx-co-write-only" data-co="voice-mute" aria-pressed="false" aria-label="Write only — Compass writes replies and does not speak" title="Write only (Compass writes, no speaking)">&#9997;&#65039; Write only</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-wt-toggle" data-co="walkthroughs" aria-expanded="false" title="Guided Walkthroughs">Walkthroughs</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
             '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
           '</div>' +
         '</div>' +
         '<div class="pdx-co-chat-body">' +
+          '<div class="pdx-co-wt-picker" hidden role="region" aria-label="Guided Walkthroughs">' +
+            '<div class="pdx-co-wt-picker-head">' +
+              '<span class="pdx-co-wt-picker-title">&#129517; Guided Walkthroughs</span>' +
+              '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="education-hub" title="Open Voter Academy Education Hub">&#127891; Education Hub</button>' +
+            '</div>' +
+            '<div class="pdx-co-wt-picker-grid">' +
+              '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="who-reps-me"><strong>Who Reps Me</strong><span>Find your exact federal &amp; state reps</span></button>' +
+              '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="word-vs-action"><strong>Word vs Action</strong><span>Compare public stances against real votes</span></button>' +
+              '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="read-a-bill"><strong>Read a Bill</strong><span>Decode a bill timeline &amp; roll-call votes</span></button>' +
+              '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="compare-and-align"><strong>Compare &amp; Align</strong><span>Set your stances &amp; view saved work</span></button>' +
+              '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="grab-a-share-card"><strong>Grab a Share Card</strong><span>Create a verifiable receipt to share</span></button>' +
+            '</div>' +
+          '</div>' +
           '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
           '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
           '<form class="pdx-co-form">' +
@@ -780,6 +794,8 @@
       chatBody: el.querySelector('.pdx-co-chat-body'),
       profile: el.querySelector('.pdx-co-profile'),
       profileToggle: el.querySelector('.pdx-co-profile-toggle'),
+      wtPicker: el.querySelector('.pdx-co-wt-picker'),
+      wtToggle: el.querySelector('[data-co="walkthroughs"]'),
       profileQuotaTxt: el.querySelector('.pdx-co-profile-quota-txt'),
       profileQuotaFill: el.querySelector('.pdx-co-profile-quota-fill'),
       profileStatus: el.querySelector('.pdx-co-profile-status')
@@ -3174,6 +3190,386 @@
     return true;
   }
 
+
+  /* ══ Compass Phase 3: 5 Multi-Step Guided Walkthroughs ════════════════════ */
+  var WALKTHROUGH_STATE_KEY = 'pdx_compass_walkthrough_v1';
+  var WALKTHROUGH_TTL_MS = 30 * 60 * 1000;
+  var GUIDED_WALKTHROUGHS = [
+    {
+      id: 'who-reps-me',
+      title: 'Who Reps Me',
+      summary: 'Find your exact federal and state representatives.',
+      steps: [
+        {
+          route: '/find',
+          matchPathRe: /^\/find(?:\.html)?\/?$/i,
+          target: 'who-reps-me-search',
+          fallbackSelector: '#pdx-map-search-input',
+          tip: 'Type your full street address here — ZIP codes can split districts, so a street address gives your exact federal and state reps.',
+          allowAutoClick: false
+        },
+        {
+          route: '/find',
+          matchPathRe: /^\/find(?:\.html)?\/?$/i,
+          target: 'who-reps-me-search',
+          fallbackSelector: '#pdx-map-search-input',
+          tip: 'Once your districts load, tap any federal or state rep card to open their full PolitiDex profile and verified voting record.',
+          allowAutoClick: false
+        }
+      ]
+    },
+    {
+      id: 'word-vs-action',
+      title: 'Word vs Action',
+      summary: 'Compare what a politician says against how they vote.',
+      steps: [
+        {
+          route: '/p/lee',
+          matchPathRe: /^\/p\/[^/]+/i,
+          target: 'profile-word-vs-action',
+          tip: 'Start at the Word vs Action scoreboard — it compares what this politician has publicly said against their verified votes and actions.',
+          allowAutoClick: false
+        },
+        {
+          route: '/p/lee',
+          matchPathRe: /^\/p\/[^/]+/i,
+          target: 'profile-issues-tree',
+          tip: 'Expand any branch in the Issues Tree to explore every policy stance on their record.',
+          allowAutoClick: false
+        },
+        {
+          route: '/p/lee',
+          matchPathRe: /^\/p\/[^/]+/i,
+          target: 'profile-evidence',
+          tip: 'Open Proof & Evidence on a stance card to inspect primary-source quotes, roll-call votes, and timestamps.',
+          allowAutoClick: true
+        }
+      ]
+    },
+    {
+      id: 'read-a-bill',
+      title: 'Read a Bill',
+      summary: 'Decode a bill timeline and roll-call vote breakdown.',
+      steps: [
+        {
+          route: '/b/119/H.R.%201',
+          matchPathRe: /^\/b\/.+/i,
+          target: 'bill-timeline',
+          tip: 'Follow the Bill Timeline from introduction through House and Senate actions to see exactly where this bill stands.',
+          allowAutoClick: false
+        },
+        {
+          route: '/b/119/H.R.%201',
+          matchPathRe: /^\/b\/.+/i,
+          target: 'bill-votes',
+          tip: 'Check the Roll-Call Votes section to see how each chamber and lawmaker actually voted — no spin, just the record.',
+          allowAutoClick: false
+        }
+      ]
+    },
+    {
+      id: 'compare-and-align',
+      title: 'Compare & Align',
+      summary: 'Set your own stances and review your saved work.',
+      steps: [
+        {
+          route: '/align.html',
+          matchPathRe: /^\/align(?:\.html)?\/?$/i,
+          target: 'align-stance-buttons',
+          fallbackSelector: '.ap-pos-row, .ap-pos',
+          tip: 'Tap Support, Oppose, or Mixed to set your own stance on each issue and compare yourself directly against lawmakers.',
+          allowAutoClick: false
+        },
+        {
+          route: '/me.html',
+          matchPathRe: /^\/me(?:\.html)?\/?$/i,
+          target: 'me-saved-work',
+          tip: 'Your saved stances, tracked reps, and ballot notes stay organized right here in your PersonalDex.',
+          allowAutoClick: false
+        }
+      ]
+    },
+    {
+      id: 'grab-a-share-card',
+      title: 'Grab a Share Card',
+      summary: 'Generate a clean, source-backed PolitiDex receipt to share.',
+      steps: [
+        {
+          route: '/p/lee',
+          matchPathRe: /^\/p\/[^/]+/i,
+          target: 'profile-share',
+          tip: 'Tap Share Card to grab a verifiable, source-backed PolitiDex receipt you can download or post anywhere.',
+          allowAutoClick: true
+        }
+      ]
+    }
+  ];
+
+  var activeWalkthrough = null;
+  var walkthroughRetryTimer = null;
+  var walkthroughAdvanceTimer = null;
+
+  function getGuidedWalkthrough(id) {
+    var clean = String(id || '').trim().toLowerCase();
+    for (var i = 0; i < GUIDED_WALKTHROUGHS.length; i++) {
+      if (GUIDED_WALKTHROUGHS[i].id === clean) return GUIDED_WALKTHROUGHS[i];
+    }
+    return null;
+  }
+
+  function readGuidedWalkthroughState() {
+    try {
+      var st = ss();
+      if (!st) return null;
+      var raw = st.getItem(WALKTHROUGH_STATE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      var wt = getGuidedWalkthrough(parsed.id);
+      if (!wt) return null;
+      var startedAt = Number(parsed.startedAt || 0);
+      if (!startedAt || (Date.now() - startedAt) > WALKTHROUGH_TTL_MS) {
+        st.removeItem(WALKTHROUGH_STATE_KEY);
+        return null;
+      }
+      var idx = Math.max(0, Math.min(wt.steps.length - 1, Math.floor(Number(parsed.stepIndex) || 0)));
+      return { id: wt.id, stepIndex: idx, startedAt: startedAt };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeGuidedWalkthroughState(stateObj) {
+    try {
+      var st = ss();
+      if (!st) return;
+      st.setItem(WALKTHROUGH_STATE_KEY, JSON.stringify({
+        id: stateObj.id,
+        stepIndex: stateObj.stepIndex,
+        startedAt: stateObj.startedAt || Date.now()
+      }));
+    } catch (e) {}
+  }
+
+  function clearGuidedWalkthroughState() {
+    try {
+      var st = ss();
+      if (st) st.removeItem(WALKTHROUGH_STATE_KEY);
+    } catch (e) {}
+  }
+
+  function removeWalkthroughBar() {
+    var bar = doc.getElementById('pdx-co-wt-bar');
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    if (activeWalkthrough && activeWalkthrough.onTargetClick && activeWalkthrough.targetEl) {
+      try { activeWalkthrough.targetEl.removeEventListener('click', activeWalkthrough.onTargetClick); } catch (e) {}
+    }
+    if (activeWalkthrough && activeWalkthrough.onKeyDown) {
+      try { doc.removeEventListener('keydown', activeWalkthrough.onKeyDown); } catch (e) {}
+    }
+  }
+
+  function stopGuidedWalkthrough() {
+    if (walkthroughRetryTimer) { clearTimeout(walkthroughRetryTimer); walkthroughRetryTimer = null; }
+    if (walkthroughAdvanceTimer) { clearTimeout(walkthroughAdvanceTimer); walkthroughAdvanceTimer = null; }
+    removeWalkthroughBar();
+    activeWalkthrough = null;
+    clearGuidedWalkthroughState();
+    clearPointAndTeach();
+  }
+
+  function walkthroughStepMatchesCurrentPage(step) {
+    var p = currentPath();
+    if (step.matchPathRe && step.matchPathRe.test(p)) return true;
+    var targetPath = String(step.route || '').split('?')[0].split('#')[0];
+    return p === targetPath || p === targetPath.replace(/\.html$/i, '');
+  }
+
+  function resolveWalkthroughStepElement(step) {
+    var el = resolveCompassTarget(step.target);
+    if (el) return el;
+    if (step.fallbackSelector) {
+      try { el = doc.querySelector(step.fallbackSelector); } catch (e) { el = null; }
+      if (el) return el;
+    }
+    return null;
+  }
+
+  function mountWalkthroughBar(wt, stepIndex, step, targetEl) {
+    removeWalkthroughBar();
+    var bar = doc.createElement('div');
+    bar.id = 'pdx-co-wt-bar';
+    bar.className = 'pdx-co-wt-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', wt.title + ' walkthrough');
+
+    var meta = doc.createElement('div');
+    meta.className = 'pdx-co-wt-bar-meta';
+    var badge = doc.createElement('span');
+    badge.className = 'pdx-co-wt-badge';
+    badge.textContent = wt.title;
+    var count = doc.createElement('span');
+    count.className = 'pdx-co-wt-count';
+    count.textContent = 'Step ' + (stepIndex + 1) + ' of ' + wt.steps.length;
+    meta.appendChild(badge);
+    meta.appendChild(count);
+    bar.appendChild(meta);
+
+    var tip = doc.createElement('span');
+    tip.className = 'pdx-co-wt-step-tip';
+    tip.textContent = step.tip;
+    bar.appendChild(tip);
+
+    var actions = doc.createElement('div');
+    actions.className = 'pdx-co-wt-bar-actions';
+
+    var backBtn = doc.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'pdx-co-wt-btn';
+    backBtn.textContent = 'Back';
+    backBtn.disabled = stepIndex <= 0;
+    backBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      advanceGuidedWalkthrough(-1);
+    });
+    actions.appendChild(backBtn);
+
+    if (step.allowAutoClick && targetEl) {
+      var doBtn = doc.createElement('button');
+      doBtn.type = 'button';
+      doBtn.className = 'pdx-co-wt-btn pdx-co-wt-btn-gold';
+      doBtn.textContent = 'Do it for me';
+      doBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        try { if (typeof targetEl.click === 'function') targetEl.click(); } catch (e) {}
+        advanceGuidedWalkthrough(1);
+      });
+      actions.appendChild(doBtn);
+    }
+
+    var isLast = stepIndex >= wt.steps.length - 1;
+    var nextBtn = doc.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'pdx-co-wt-btn pdx-co-wt-btn-gold';
+    nextBtn.textContent = isLast ? 'Finish' : 'Next';
+    nextBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (isLast) stopGuidedWalkthrough();
+      else advanceGuidedWalkthrough(1);
+    });
+    actions.appendChild(nextBtn);
+
+    var exitBtn = doc.createElement('button');
+    exitBtn.type = 'button';
+    exitBtn.className = 'pdx-co-wt-btn';
+    exitBtn.textContent = 'Exit';
+    exitBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      stopGuidedWalkthrough();
+    });
+    actions.appendChild(exitBtn);
+
+    bar.appendChild(actions);
+    doc.body.appendChild(bar);
+
+    var onTargetClick = null;
+    if (targetEl) {
+      onTargetClick = function () {
+        if (walkthroughAdvanceTimer) clearTimeout(walkthroughAdvanceTimer);
+        walkthroughAdvanceTimer = setTimeout(function () {
+          if (!activeWalkthrough || activeWalkthrough.id !== wt.id || activeWalkthrough.stepIndex !== stepIndex) return;
+          if (stepIndex < wt.steps.length - 1) advanceGuidedWalkthrough(1);
+          else stopGuidedWalkthrough();
+        }, 280);
+      };
+      try { targetEl.addEventListener('click', onTargetClick, { once: true }); } catch (e) {}
+    }
+
+    var onKeyDown = function (ev) {
+      if (ev && ev.key === 'Escape') stopGuidedWalkthrough();
+    };
+    try { doc.addEventListener('keydown', onKeyDown); } catch (e) {}
+
+    activeWalkthrough = {
+      id: wt.id,
+      stepIndex: stepIndex,
+      startedAt: (activeWalkthrough && activeWalkthrough.startedAt) || Date.now(),
+      targetEl: targetEl || null,
+      onTargetClick: onTargetClick,
+      onKeyDown: onKeyDown
+    };
+  }
+
+  function runGuidedWalkthroughStep(id, stepIndex, startedAt, attempt) {
+    var wt = getGuidedWalkthrough(id);
+    if (!wt) return false;
+    var idx = Math.max(0, Math.min(wt.steps.length - 1, Math.floor(Number(stepIndex) || 0)));
+    var step = wt.steps[idx];
+    var ts = startedAt || Date.now();
+    writeGuidedWalkthroughState({ id: wt.id, stepIndex: idx, startedAt: ts });
+
+    if (!walkthroughStepMatchesCurrentPage(step)) {
+      var href = safeCompassNavHref(step.route) || step.route;
+      if (href) {
+        collapseCompassPanelForPageNav();
+        goToCompassHref(href);
+        return true;
+      }
+    }
+
+    var el = resolveWalkthroughStepElement(step);
+    var tries = attempt || 0;
+    if (!el && tries < 16) {
+      if (walkthroughRetryTimer) clearTimeout(walkthroughRetryTimer);
+      walkthroughRetryTimer = setTimeout(function () {
+        runGuidedWalkthroughStep(wt.id, idx, ts, tries + 1);
+      }, 250);
+      return true;
+    }
+
+    if (el) {
+      pointAndTeach({
+        target: step.target,
+        tip: step.tip,
+        allowAutoClick: !!step.allowAutoClick
+      });
+    } else {
+      clearPointAndTeach();
+    }
+    activeWalkthrough = { id: wt.id, stepIndex: idx, startedAt: ts };
+    mountWalkthroughBar(wt, idx, step, el);
+    return true;
+  }
+
+  function startGuidedWalkthrough(id, startStepIndex) {
+    var wt = getGuidedWalkthrough(id);
+    if (!wt) return false;
+    if (ui && ui.wtPicker) ui.wtPicker.hidden = true;
+    if (ui && ui.wtToggle) ui.wtToggle.setAttribute('aria-expanded', 'false');
+    if (ui && ui.root && ui.root.getAttribute('data-mode') === 'chat') sitBack();
+    return runGuidedWalkthroughStep(wt.id, startStepIndex || 0, Date.now(), 0);
+  }
+
+  function advanceGuidedWalkthrough(delta) {
+    var st = activeWalkthrough || readGuidedWalkthroughState();
+    if (!st) return false;
+    var wt = getGuidedWalkthrough(st.id);
+    if (!wt) { stopGuidedWalkthrough(); return false; }
+    var nextIdx = st.stepIndex + (Number(delta) || 1);
+    if (nextIdx < 0) nextIdx = 0;
+    if (nextIdx >= wt.steps.length) {
+      stopGuidedWalkthrough();
+      return true;
+    }
+    return runGuidedWalkthroughStep(wt.id, nextIdx, st.startedAt, 0);
+  }
+
+  function resumeGuidedWalkthrough() {
+    var st = readGuidedWalkthroughState();
+    if (!st) return false;
+    return runGuidedWalkthroughStep(st.id, st.stepIndex, st.startedAt, 0);
+  }
+
   function clearHighlight() {
     clearPointAndTeach();
     undock();
@@ -4464,6 +4860,16 @@
       }
     }
 
+    if (dirs.start_walkthrough && s.screenGuide) {
+      var swId = typeof dirs.start_walkthrough === 'string'
+        ? dirs.start_walkthrough
+        : (dirs.start_walkthrough && typeof dirs.start_walkthrough.id === 'string' ? dirs.start_walkthrough.id : '');
+      if (swId && startGuidedWalkthrough(swId)) {
+        acted = true;
+        return true;
+      }
+    }
+
     if (dirs.point_and_teach && s.screenGuide) {
       if (pointAndTeach(dirs.point_and_teach)) acted = true;
     }
@@ -5617,6 +6023,13 @@
         sendText('What is Sunlight Governance, and how does it help fix things?');
         return;
       }
+      var wtPick = ev.target.closest && ev.target.closest('[data-co-walkthrough]');
+      if (wtPick) {
+        ev.preventDefault();
+        var pickId = wtPick.getAttribute('data-co-walkthrough') || '';
+        if (pickId) startGuidedWalkthrough(pickId);
+        return;
+      }
       var b = ev.target.closest && ev.target.closest('[data-co], .pdx-co-orb, [data-co-topic]');
       if (!b) return;
       if (b.classList.contains('pdx-co-orb')) {
@@ -5664,6 +6077,18 @@
       }
       else if (act === 'voice-mute') toggleVoiceMuted();
       else if (act === 'voice-stop') stopVoiceLoop();
+      else if (act === 'walkthroughs') {
+        if (ui.wtPicker) {
+          var nextHidden = !ui.wtPicker.hidden;
+          ui.wtPicker.hidden = nextHidden;
+          if (ui.wtToggle) ui.wtToggle.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+        }
+      }
+      else if (act === 'education-hub') {
+        var edHref = safeCompassNavHref('/academy') || '/academy';
+        collapseCompassPanelForPageNav();
+        goToCompassHref(edHref);
+      }
       else if (act === 'profile') {
         var curView = ui.chat.getAttribute('data-view');
         setDrawerView(curView === 'profile' ? 'chat' : 'profile');
@@ -5824,6 +6249,7 @@
     setTimeout(resumeAcrossPages, 400);
     setTimeout(resumeCompassInpageAction, 450);
     setTimeout(resumeCompassPageNav, 350);
+    setTimeout(resumeGuidedWalkthrough, 480);
     setTimeout(speakCarriedReplyOnArrival, 500);
     watchWelcomeExtras();
     return ui.root;
@@ -8041,6 +8467,13 @@
     clearHighlight: clearHighlight,
     pointAndTeach: pointAndTeach,
     clearPointAndTeach: clearPointAndTeach,
+    GUIDED_WALKTHROUGHS: GUIDED_WALKTHROUGHS,
+    WALKTHROUGH_STATE_KEY: WALKTHROUGH_STATE_KEY,
+    startGuidedWalkthrough: startGuidedWalkthrough,
+    stopGuidedWalkthrough: stopGuidedWalkthrough,
+    advanceGuidedWalkthrough: advanceGuidedWalkthrough,
+    resumeGuidedWalkthrough: resumeGuidedWalkthrough,
+    readGuidedWalkthroughState: readGuidedWalkthroughState,
     collectPageManifest: collectPageManifest,
     resolveCompassTarget: resolveCompassTarget,
     executeStageDirections: executeStageDirections,
