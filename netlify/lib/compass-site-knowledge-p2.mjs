@@ -499,6 +499,36 @@ function loadStateVotes(stateCode, repoRoot) {
   return packed;
 }
 
+// Identity keys for one roll call, used to dedupe live DB rows against the saved
+// static archives (db/<st>-legislature-votes.json, federal seed files) so a vote
+// present in both is listed once. A member can cast several votes on one bill on
+// one day (rule, recommit, passage), so bill + date alone is not an identity.
+function voteChamberKey(c) {
+  const s = String(c || "").trim().toLowerCase();
+  if (s === "s" || s === "senate" || s === "upper") return "senate";
+  if (s === "h" || s === "house" || s === "lower" || s === "assembly") return "house";
+  return s;
+}
+function voteTextKey(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function voteIdentityKeys(v) {
+  const keys = [];
+  const route = String(v.route || "");
+  if (/^\/vote\/\d+\/(house|senate)\/[12]\/\d+$/.test(route)) keys.push("route:" + route);
+  const bill = normalizeBillNum(v.billNumber || "").replace(/\s+/g, "");
+  const day = String(v.voteDate || "").slice(0, 10);
+  const ch = voteChamberKey(v.chamber);
+  if (bill && day) {
+    const motion = voteTextKey(v.question || v.motion);
+    if (motion) keys.push("bdcm:" + bill + "|" + day + "|" + ch + "|" + motion);
+    if (v.rollNumber != null && v.rollNumber !== "") keys.push("bdcr:" + bill + "|" + day + "|" + ch + "|" + String(v.rollNumber));
+  }
+  const src = String(v.sourceUrl || "").trim();
+  if (src) keys.push("src:" + src + "|" + bill);
+  return keys;
+}
+
 // ── Capability 1: Federal & State Voting Records Lookup ──────────────────────
 export async function lookupVotingRecord(pidOrPerson, opts = {}) {
   const root = resolveRepoRoot(opts.repoRoot);
@@ -533,12 +563,23 @@ export async function lookupVotingRecord(pidOrPerson, opts = {}) {
   const stateCode = stateNameToCode(person.s);
   const isStateOffice = /state\s+(senat|house|rep|assemb|legis)|governor|delegate|assemblymember/i.test(person.o || "");
 
+  const liveKeys = new Set();
+  const liveSeen = new Set();
   if (typeof opts.loadLiveVotingRecord === "function") {
     try {
       const liveRows = await opts.loadLiveVotingRecord(pid);
       if (Array.isArray(liveRows)) {
         for (const r of liveRows) {
+          if (!r || typeof r !== "object") continue;
           const bNum = normalizeBillNum(r.billNumber || r.measureNumber || r.number || "");
+          const ids = voteIdentityKeys({ ...r, billNumber: bNum, route: r.route || "" });
+          // The same roll call can arrive twice from the live loader (e.g. vr_*
+          // rows plus the state mirror); keep the first copy only.
+          if (ids.length && ids.some((k) => liveSeen.has(k))) continue;
+          for (const k of ids) {
+            liveSeen.add(k);
+            liveKeys.add(k);
+          }
           votes.push({
             jurisdiction: r.jurisdiction || (isStateOffice ? "state" : "federal"),
             state: r.state || (isStateOffice ? person.s : null),
@@ -583,6 +624,17 @@ export async function lookupVotingRecord(pidOrPerson, opts = {}) {
         const tally = Array.isArray(r.t) && r.t.length >= 2
           ? { yea: Number(r.t[0] || 0), nay: Number(r.t[1] || 0), present: 0, notVoting: Number(r.t[2] || 0) }
           : null;
+        if (liveKeys.size) {
+          const staticIds = voteIdentityKeys({
+            billNumber: bNum,
+            voteDate: String(r.d || "").slice(0, 10),
+            chamber: ch,
+            motion: String(r.m || "").trim(),
+            rollNumber: null,
+            sourceUrl: r.u || bMeta.sourceUrl || null,
+          });
+          if (staticIds.some((k) => liveKeys.has(k))) continue; // already listed from the live record
+        }
         votes.push({
           jurisdiction: "state",
           state: stData.stateName || person.s,
@@ -608,6 +660,7 @@ export async function lookupVotingRecord(pidOrPerson, opts = {}) {
   const fed = loadFederalCache(root);
   const fedVotes = fed.byPid.get(pid) || [];
   for (const fv of fedVotes) {
+    if (liveKeys.size && voteIdentityKeys(fv).some((k) => liveKeys.has(k))) continue; // already listed from the live record
     if (!votes.some((x) => x.route === fv.route && x.billNumber === fv.billNumber)) {
       votes.push(fv);
     }

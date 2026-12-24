@@ -69,7 +69,10 @@ for (const [t, zip] of [
 }
 for (const t of ["check zip 8410", "look up zip code 841015", "find my reps for zip 9021"]) {
   const r = resolver.resolveCompassEntityNavigation(t);
-  check('invalid ZIP rejected: "' + t + '"', r && r.stage_directions === null && r.entity_jump && r.entity_jump.status === "invalid", J(r && { sd: r.stage_directions, ej: r.entity_jump }));
+  // Who Reps Me handoff: an invalid ZIP no longer asks for a 5-digit ZIP in chat;
+  // it opens Who Reps Me (/find) and points to the full street address lookup.
+  const sdBad = r && r.stage_directions;
+  check('invalid ZIP handed to Who Reps Me without asking for a 5-digit ZIP: "' + t + '"', r && sdBad && sdBad.navigate && sdBad.navigate.route === "/find" && !sdBad.action && r.entity_jump && r.entity_jump.status === "invalid" && !/5-digit ZIP/i.test(r.reply) && /full street address/.test(r.reply), J(r && { reply: r.reply, sd: r.stage_directions, ej: r.entity_jump }));
 }
 for (const t of ["what is my zip code", "where does Mike Lee stand on healthcare?", "take me to H.R. 8035"]) {
   const r = inpage.resolveCompassZipLookup(t);

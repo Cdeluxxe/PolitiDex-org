@@ -20,14 +20,20 @@ import {
   DEFAULT_VOICE_MODEL,
   buildManualFallback,
   currentMonthKey,
-  detectZipCode,
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
-import { lookupZipReps } from "../lib/compass-zip-lookup.mjs";
 import { getStore } from "@netlify/blobs";
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, ne, notInArray } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { pdxStatedPositions } from "../../db/schema.js";
+import {
+  pdxStatedPositions,
+  pdxVoteActions,
+  vrMeasureIssues,
+  vrMeasures,
+  vrMemberVotes,
+  vrRollcalls,
+} from "../../db/schema.js";
+import { NON_VERDICT_STATUSES } from "../lib/vr-review-status.js";
 // Politician / bill jumps: explicit "take me to <politician>" / "go to <bill>"
 // requests are resolved in stance-guide-agent-core.mjs against db/share-index.json
 // and the committed bill pages (netlify/lib/compass-entity-bills.mjs). Bill pages
@@ -182,31 +188,21 @@ export default async (req: Request) => {
 
   const mergedBudget = mergeIpBudget(ip, body?.budget);
 
-  // ZIP → reps: if this message (or an earlier visitor turn) names a 5-digit
-  // ZIP, resolve city/state, congressional district, and the sitting senators
-  // + House member, and hand that to Compass as VISITOR LOCATION context.
-  let visitorLocation: any = null;
-  try {
-    let zip = detectZipCode(body?.message);
-    if (!zip && Array.isArray(body?.history)) {
-      for (let i = body.history.length - 1; i >= 0 && !zip; i--) {
-        const h = body.history[i];
-        if (h && h.role === "user") zip = detectZipCode(h.content);
-      }
-    }
-    if (zip) visitorLocation = await lookupZipReps(zip);
-  } catch {
-    visitorLocation = null;
-  }
+  // Who Reps Me handoff (Colt, Dec 23 2026): Compass never runs its own ZIP-only
+  // rep lookup and never asks for a ZIP in chat. "My reps" questions, a ZIP, or a
+  // street address are handed to Who Reps Me (/find, #pdx-map-search-input) by the
+  // deterministic resolvers in stance-guide-agent-core.mjs, and the visitor's exact
+  // federal + state reps come from that page's own address lookup.
 
   const result = await handleAgentRequest(
-    { ...body, budget: mergedBudget, ...(visitorLocation ? { visitorLocation } : {}) },
+    { ...body, budget: mergedBudget },
     {
       issueKeys: ISSUE_KEYS,
       callThinkingModel,
       callVoiceModel,
       loadExtraBillRows,
       loadLiveStances,
+      loadLiveVotingRecord,
       env: {
         STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
         STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
@@ -218,9 +214,7 @@ export default async (req: Request) => {
     recordIpBudget(ip, result.budget);
   }
 
-  const payload = visitorLocation && result && typeof result === "object" ? { ...result, visitor_location: visitorLocation } : result;
-
-  return Response.json(payload, {
+  return Response.json(result, {
     status: 200,
     headers: { "Cache-Control": "no-store" },
   });
@@ -267,6 +261,189 @@ async function loadLiveStances(pid: string): Promise<any[]> {
   if (liveStancesCache.size > 500) {
     const first = liveStancesCache.keys().next().value;
     if (first) liveStancesCache.delete(first);
+  }
+  return rows;
+}
+
+// Live voting record for Compass (vr_member_votes → vr_rollcalls → vr_measures +
+// verdict-bearing vr_measure_issues, plus state rows in pdx_vote_actions), cached
+// 5 min per politician per warm instance. Returns PER-VOTE rows:
+//   { billNumber, title, chamber, congress, session, rollNumber, voteDate, question,
+//     actionType, position, result, totals, issueKeys, issueEffects: [{ issueKey,
+//     supportMeaning }], jurisdiction: "federal" | "state", state, route, sourceUrl }
+// compass-site-knowledge-p2.mjs lists them; compass-site-knowledge.mjs aggregates
+// them per issue (advanced / against) for Word vs Action.
+// Gracefully returns [] when no DB URL is configured or the DB is unreachable.
+const liveVotingRecordCache = new Map<string, { at: number; rows: any[] }>();
+const LIVE_VOTING_RECORD_CAP = 2000;
+
+function isoDay(v: unknown): string {
+  if (!v) return "";
+  const d = v instanceof Date ? v : new Date(String(v));
+  return Number.isNaN(d.getTime()) ? String(v).slice(0, 10) : d.toISOString().slice(0, 10);
+}
+
+function isFederalChamber(chamber: unknown): boolean {
+  const c = String(chamber || "").toLowerCase();
+  return c === "house" || c === "senate";
+}
+
+async function loadLiveVotingRecord(pid: string): Promise<any[]> {
+  if (!pid || (!process.env.NETLIFY_DATABASE_URL && !process.env.DATABASE_URL)) return [];
+  const cached = liveVotingRecordCache.get(pid);
+  if (cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.rows;
+  let rows: any[] = [];
+  let ok = true;
+  try {
+    const votes = await db
+      .select({
+        measureId: vrMeasures.id,
+        number: vrMeasures.number,
+        title: vrMeasures.title,
+        externalIds: vrMeasures.externalIds,
+        chamber: vrRollcalls.chamber,
+        congress: vrRollcalls.congress,
+        session: vrRollcalls.session,
+        rollNumber: vrRollcalls.rollNumber,
+        voteDate: vrRollcalls.voteDate,
+        question: vrRollcalls.question,
+        actionType: vrRollcalls.actionType,
+        result: vrRollcalls.result,
+        totals: vrRollcalls.totals,
+        sourceUrl: vrRollcalls.sourceUrl,
+        position: vrMemberVotes.position,
+      })
+      .from(vrMemberVotes)
+      .innerJoin(vrRollcalls, eq(vrMemberVotes.rollcallId, vrRollcalls.id))
+      .innerJoin(vrMeasures, eq(vrRollcalls.measureId, vrMeasures.id))
+      .where(eq(vrMemberVotes.politicianId, pid))
+      .orderBy(desc(vrRollcalls.voteDate))
+      .limit(LIVE_VOTING_RECORD_CAP);
+
+    const measureIds = [...new Set(votes.map((v: any) => Number(v.measureId)).filter((n) => Number.isFinite(n)))];
+    const issuesByMeasure = new Map<number, { issueKey: string; supportMeaning: string }[]>();
+    for (let i = 0; i < measureIds.length; i += 500) {
+      const chunk = measureIds.slice(i, i + 500);
+      const maps = await db
+        .select({
+          measureId: vrMeasureIssues.measureId,
+          issueKey: vrMeasureIssues.issueKey,
+          supportMeaning: vrMeasureIssues.supportMeaning,
+        })
+        .from(vrMeasureIssues)
+        .where(and(inArray(vrMeasureIssues.measureId, chunk), notInArray(vrMeasureIssues.reviewStatus, NON_VERDICT_STATUSES)));
+      for (const m of maps) {
+        const key = String(m.issueKey || "").trim().toLowerCase();
+        if (!key) continue;
+        const meaning = String(m.supportMeaning || "yea_supports");
+        const list = issuesByMeasure.get(Number(m.measureId)) || [];
+        if (!list.some((e) => e.issueKey === key && e.supportMeaning === meaning)) {
+          list.push({ issueKey: key, supportMeaning: meaning });
+        }
+        issuesByMeasure.set(Number(m.measureId), list);
+      }
+    }
+
+    const seen = new Set<string>();
+    for (const v of votes as any[]) {
+      const federal = v.congress != null && isFederalChamber(v.chamber);
+      const ext = v.externalIds && typeof v.externalIds === "object" ? v.externalIds : {};
+      const effects = issuesByMeasure.get(Number(v.measureId)) || [];
+      const ch = String(v.chamber || "").toLowerCase();
+      const route =
+        federal && v.session != null && v.rollNumber != null
+          ? "/vote/" + v.congress + "/" + ch + "/" + v.session + "/" + v.rollNumber
+          : null;
+      rows.push({
+        billNumber: v.number ? String(v.number) : "",
+        title: String(v.title || ""),
+        chamber: String(v.chamber || ""),
+        congress: v.congress ?? null,
+        session: v.session != null ? String(v.session) : String(ext.utahSession || ""),
+        rollNumber: v.rollNumber ?? null,
+        voteDate: isoDay(v.voteDate),
+        question: String(v.question || ""),
+        actionType: String(v.actionType || ""),
+        position: String(v.position || ""),
+        result: String(v.result || ""),
+        totals: v.totals && typeof v.totals === "object" ? v.totals : null,
+        issueKeys: [...new Set(effects.map((e) => e.issueKey))],
+        issueEffects: effects,
+        jurisdiction: federal ? "federal" : "state",
+        state: null,
+        route,
+        sourceUrl: v.sourceUrl ? String(v.sourceUrl) : null,
+      });
+      seen.add(String(v.number || "").replace(/\s+/g, "").toUpperCase() + "|" + isoDay(v.voteDate));
+    }
+
+    // State legislature rows mirrored in pdx_vote_actions (jurisdiction <> 'us').
+    try {
+      const stateRows = await db
+        .select({
+          jurisdiction: pdxVoteActions.jurisdiction,
+          chamber: pdxVoteActions.chamber,
+          session: pdxVoteActions.session,
+          rollNumber: pdxVoteActions.rollNumber,
+          voteDate: pdxVoteActions.voteDate,
+          billKey: pdxVoteActions.billKey,
+          measureNumber: pdxVoteActions.measureNumber,
+          state: pdxVoteActions.state,
+          vote: pdxVoteActions.vote,
+          question: pdxVoteActions.question,
+          voteKind: pdxVoteActions.voteKind,
+          result: pdxVoteActions.result,
+          topicTags: pdxVoteActions.topicTags,
+          sourceUrl: pdxVoteActions.sourceUrl,
+        })
+        .from(pdxVoteActions)
+        .where(and(eq(pdxVoteActions.politicianId, pid), ne(pdxVoteActions.jurisdiction, "us")))
+        .orderBy(desc(pdxVoteActions.voteDate))
+        .limit(LIVE_VOTING_RECORD_CAP);
+      for (const r of stateRows as any[]) {
+        const num = String(r.measureNumber || r.billKey || "");
+        const day = isoDay(r.voteDate);
+        if (seen.has(num.replace(/\s+/g, "").toUpperCase() + "|" + day)) continue;
+        const keys = [
+          ...new Set<string>(
+            Array.isArray(r.topicTags) ? r.topicTags.map((k: any) => String(k).trim().toLowerCase()).filter(Boolean) : []
+          ),
+        ];
+        rows.push({
+          billNumber: num,
+          title: "",
+          chamber: String(r.chamber || ""),
+          congress: null,
+          session: r.session != null ? String(r.session) : "",
+          rollNumber: r.rollNumber ?? null,
+          voteDate: day,
+          question: String(r.question || ""),
+          actionType: String(r.voteKind || ""),
+          position: String(r.vote || ""),
+          result: String(r.result || ""),
+          totals: null,
+          issueKeys: keys,
+          issueEffects: keys.map((k) => ({ issueKey: k, supportMeaning: "yea_supports" })),
+          jurisdiction: "state",
+          state: r.state ? String(r.state) : String(r.jurisdiction || "").toUpperCase() || null,
+          route: null,
+          sourceUrl: r.sourceUrl ? String(r.sourceUrl) : null,
+        });
+      }
+    } catch {
+      // State mirror unavailable: keep the vr_* rows.
+    }
+  } catch {
+    rows = [];
+    ok = false;
+  }
+  // Cache successes (including a genuine empty record); never cache a DB failure.
+  if (ok) {
+    liveVotingRecordCache.set(pid, { at: Date.now(), rows });
+    if (liveVotingRecordCache.size > 500) {
+      const first = liveVotingRecordCache.keys().next().value;
+      if (first) liveVotingRecordCache.delete(first);
+    }
   }
   return rows;
 }
