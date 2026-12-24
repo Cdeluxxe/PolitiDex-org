@@ -21960,6 +21960,56 @@
       "Requires states to use data-driven plans to recruit foster and adoptive families and boost kinship placements; cleared Congress 382-42.",
     'S. 6019|119|tough_on_crime':
       "Makes threats directed at a minor a federal crime; cleared Congress 423-0.",
+    'H.B. 307|2023GS|enviro_balance':
+      "Created Utah Water Ways, a public-private nonprofit coordinating statewide water-conservation education and collaboration.",
+    'H.B. 491|2023GS|water':
+      "Enacted the Great Salt Lake Commissioner Act to coordinate strategic lake-level recovery and water conservation across agencies.",
+    'H.B. 491|2023GS|lands_preserve':
+      "Directed coordinated stewardship and strategic planning for the Great Salt Lake ecosystem and sovereign lakebed resources.",
+    'H.B. 491|2023GS|enviro_balance':
+      "Paired statutory lake-recovery authority with cross-agency coordination involving water users, agriculture, and communities.",
+    'H.B. 349|2023GS|water':
+      "Prohibited approving water reuse projects that diminish flows to the Great Salt Lake unless narrow statutory exceptions are met.",
+    'H.B. 349|2023GS|water_storage':
+      "Set Division of Water Quality approval standards and rulemaking governing municipal water-reuse infrastructure projects.",
+    'H.B. 349|2023GS|enviro_balance':
+      "Balanced municipal water-reuse project approvals against downstream watershed impacts on the Great Salt Lake.",
+    'H.B. 220|2023GS|air_quality':
+      "Required the Division of Air Quality to inventory halogen emissions, complete a reduction plan, and recommend emission limits.",
+    'H.B. 220|2023GS|enviro_balance':
+      "Targeted industrial halogen air pollution along the Great Salt Lake airshed through state-level inventory and reduction planning.",
+    'H.B. 220|2023GS|gov_transparency':
+      "Mandated public publication of the halogen emissions inventory, reduction plan, and recommended standards on the state website.",
+    'H.B. 453|2024GS|water':
+      "Enacted the Great Salt Lake Preservation Act, tightening water distribution, mineral water-use limits, and shepherding of saved water.",
+    'H.B. 453|2024GS|lands_preserve':
+      "Restricted mineral-extraction impacts on sovereign Great Salt Lake lands and provided for forfeiture of unused extraction rights.",
+    'H.B. 453|2024GS|lands_energy':
+      "Set production limits, mineral-lease terms, and royalty-agreement rules for Great Salt Lake mineral and element extraction.",
+    'H.B. 453|2024GS|corporate_tax_rate':
+      "Modified severance-tax rules on Great Salt Lake mineral and element extraction, projected to add about $10.14M in ongoing revenue.",
+    'H.B. 453|2024GS|enviro_balance':
+      "Tied royalty discounts and lease flexibility to conservation-compliant mineral extraction practices on the Great Salt Lake.",
+    'H.B. 446|2025GS|water':
+      "Updated adaptive-management berm rules, feasibility assessments, and Great Salt Lake Commissioner powers over lake levels and salinity.",
+    'H.B. 446|2025GS|lands_preserve':
+      "Modified division management duties and feasibility assessments for activities affecting the Great Salt Lake sovereign bed.",
+    'H.B. 446|2025GS|lands_energy':
+      "Clarified metalliferous-compound taxable value rules for mineral-extraction severance-tax administration on the Great Salt Lake.",
+    'H.B. 446|2025GS|enviro_balance':
+      "Refined procurement exceptions and operational tools for the Great Salt Lake Commissioner to execute lake-recovery projects.",
+    'H.B. 285|2025GS|water_storage':
+      "Consolidated water-loan funds into the Water Infrastructure Fund, allowing transfers among state water accounts.",
+    'H.B. 285|2025GS|water':
+      "Required capital asset management and reserve funding analyses for public water systems seeking state water financing.",
+    'H.B. 285|2025GS|infrastructure':
+      "Established unified ranking and prioritization rules for major public water-infrastructure capital projects statewide.",
+    'H.B. 392|2026GS|judicial_check':
+      "Allowed state officials to convene a three-judge district court panel bypassing venue rules, with direct Supreme Court appeal.",
+    'H.B. 392|2026GS|water':
+      "Created the three-judge panel reassignment mechanism invoked by Utah to seek transfer of the Great Salt Lake public-trust lawsuit.",
+    'H.B. 392|2026GS|gov_transparency':
+      "Granted the attorney general an unconditional right to intervene in civil actions challenging the constitutionality of state statutes.",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
