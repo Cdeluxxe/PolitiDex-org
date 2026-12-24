@@ -1703,7 +1703,7 @@
             'the evidence it came from.');
     }
 
-    return '<section class="me-region me-sec me-sec--saved" id="me-saved" aria-labelledby="me-saved-t">' +
+    return '<section class="me-region me-sec me-sec--saved" id="me-saved" data-compass-target="me-saved-work" aria-labelledby="me-saved-t">' +
       '<div class="me-rhead">' +
         '<h2 class="me-rtitle" id="me-saved-t">Saved work</h2>' +
         (total ? '<span class="me-rcount">' + esc(plural(total, 'saved', 'saved')) + '</span>' : '') +
@@ -1934,7 +1934,7 @@
     saved:     'Loading your saved work\u2026'
   };
   function loadingRegion(id, title, line, theme) {
-    return '<section class="me-region me-sec me-sec--' + theme + ' is-loading" id="' + id + '" aria-labelledby="' + id + '-t" aria-busy="true">' +
+    return '<section class="me-region me-sec me-sec--' + theme + ' is-loading" id="' + id + '"' + (id === 'me-saved' ? ' data-compass-target="me-saved-work"' : '') + ' aria-labelledby="' + id + '-t" aria-busy="true">' +
       '<div class="me-rhead"><h2 class="me-rtitle" id="' + id + '-t">' + esc(title) + '</h2></div>' +
       '<p class="me-empty me-loading" role="status">' + esc(line) + '</p>' +
     '</section>';

@@ -2363,3 +2363,80 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
   }
   #pdx-compass-overlay .pdx-co-welcome .pdx-co-actions { flex-wrap: wrap; }
 }
+
+/* ══ Compass Phase 2: Button-Level Point & Teach Tooltip ══ */
+.pdx-co-teach-tip {
+  position: fixed;
+  z-index: 100002;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(30rem, calc(100vw - 24px));
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(15, 29, 54, 0.97), rgba(10, 19, 36, 0.97));
+  border: 1.5px solid rgba(245, 197, 66, 0.85);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(245, 197, 66, 0.16);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  box-sizing: border-box;
+}
+.pdx-co-teach-dot {
+  color: #F5C542;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+.pdx-co-teach-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #f1f5f9;
+  font-weight: 500;
+}
+.pdx-co-teach-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.pdx-co-teach-auto {
+  appearance: none;
+  border: 1px solid rgba(245, 197, 66, 0.9);
+  background: #F5C542;
+  color: #0b1628;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pdx-co-teach-auto:hover { background: #fbd463; }
+.pdx-co-teach-auto:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.pdx-co-teach-dismiss {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pdx-co-teach-dismiss:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+.pdx-co-teach-dismiss:focus-visible { outline: 2px solid #F5C542; outline-offset: 2px; }
+@media (max-width: 520px) {
+  .pdx-co-teach-tip {
+    border-radius: 14px;
+    flex-wrap: wrap;
+    padding: 0.5rem 0.65rem;
+  }
+  .pdx-co-teach-text {
+    white-space: normal;
+    flex: 1 1 auto;
+  }
+}

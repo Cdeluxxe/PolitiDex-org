@@ -3009,7 +3009,173 @@
     pillEl.style.left = left + 'px';
   }
 
+  var teachState = null;
+
+  function placeTeachTip() {
+    if (!teachState || !teachState.tipEl || !teachState.el) return;
+    var r = teachState.el.getBoundingClientRect();
+    var vw = root.innerWidth || (doc.documentElement && doc.documentElement.clientWidth) || 1024;
+    var vh = root.innerHeight || (doc.documentElement && doc.documentElement.clientHeight) || 768;
+    var tip = teachState.tipEl;
+    var tw = Math.min(tip.offsetWidth || 320, vw - 24);
+    var th = tip.offsetHeight || 44;
+    var margin = 12;
+    var left = r.left + (r.width / 2) - (tw / 2);
+    left = Math.max(margin, Math.min(vw - tw - margin, left));
+    var top = r.top - th - 12;
+    var placement = 'above';
+    if (top < 12) {
+      top = r.bottom + 12;
+      placement = 'below';
+    }
+    if (top + th > vh - 12) {
+      top = Math.max(12, vh - th - 12);
+    }
+    tip.setAttribute('data-placement', placement);
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
+  }
+
+  function clearPointAndTeach() {
+    if (!teachState) return;
+    var st = teachState;
+    teachState = null;
+    if (st.el) {
+      try { st.el.classList.remove('pdx-co-spotlight'); } catch (e) {}
+      if (st.onTargetClick) {
+        try { st.el.removeEventListener('click', st.onTargetClick); } catch (e) {}
+      }
+    }
+    if (st.onScroll) {
+      try { root.removeEventListener('scroll', st.onScroll, true); } catch (e) {}
+    }
+    if (st.onResize) {
+      try { root.removeEventListener('resize', st.onResize); } catch (e) {}
+    }
+    if (st.onKeyDown) {
+      try { doc.removeEventListener('keydown', st.onKeyDown); } catch (e) {}
+    }
+    if (st.tipEl && st.tipEl.parentNode) {
+      try { st.tipEl.parentNode.removeChild(st.tipEl); } catch (e) {}
+    }
+  }
+
+  function pointAndTeach(cfg) {
+    if (!cfg) return false;
+    var targetRef = typeof cfg === 'string' ? cfg : cfg.target;
+    var el = resolveCompassTarget(targetRef);
+    if (!el) return false;
+    clearHighlight();
+    clearPointAndTeach();
+
+    var tipText = (typeof cfg === 'object' && cfg.tip) ? String(cfg.tip).replace(/[\r\n]+/g, ' ').trim().slice(0, 220) : '';
+    if (!tipText) tipText = 'Click here: ' + describeTarget(el);
+    var allowAutoClick = Boolean(typeof cfg === 'object' && cfg.allowAutoClick);
+
+    programmaticScrollUntil = Date.now() + 900;
+    try {
+      el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+    } catch (e) {
+      try { el.scrollIntoView(); } catch (e2) {}
+    }
+
+    el.classList.add('pdx-co-spotlight');
+    try { lookAtElement(el); aimNeedleAt(el); blinkEye(); } catch (e) {}
+    var isDocked = readSettings().roamingMode === 'dock';
+    if (!isDocked) {
+      dockBeside(el);
+    }
+
+    var tipEl = doc.createElement('div');
+    tipEl.className = 'pdx-co-teach-tip';
+    tipEl.setAttribute('role', 'status');
+    tipEl.setAttribute('aria-live', 'polite');
+
+    var dot = doc.createElement('span');
+    dot.className = 'pdx-co-teach-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.textContent = '✦';
+    tipEl.appendChild(dot);
+
+    var textEl = doc.createElement('span');
+    textEl.className = 'pdx-co-teach-text';
+    textEl.textContent = tipText;
+    tipEl.appendChild(textEl);
+
+    var actionsEl = doc.createElement('span');
+    actionsEl.className = 'pdx-co-teach-actions';
+
+    if (allowAutoClick) {
+      var autoBtn = doc.createElement('button');
+      autoBtn.type = 'button';
+      autoBtn.className = 'pdx-co-teach-auto';
+      autoBtn.textContent = 'Do it for me';
+      autoBtn.addEventListener('click', function (ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        var targetEl = el;
+        clearPointAndTeach();
+        programmaticClickUntil = Date.now() + 600;
+        try {
+          if (targetEl.tagName === 'INPUT' || targetEl.tagName === 'TEXTAREA' || targetEl.tagName === 'SELECT') {
+            if (typeof targetEl.focus === 'function') targetEl.focus();
+          }
+          if (typeof targetEl.click === 'function') targetEl.click();
+        } catch (e) {}
+      });
+      actionsEl.appendChild(autoBtn);
+    }
+
+    var dismissBtn = doc.createElement('button');
+    dismissBtn.type = 'button';
+    dismissBtn.className = 'pdx-co-teach-dismiss';
+    dismissBtn.setAttribute('aria-label', 'Dismiss tip');
+    dismissBtn.textContent = 'Dismiss';
+    dismissBtn.addEventListener('click', function (ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      clearPointAndTeach();
+    });
+    actionsEl.appendChild(dismissBtn);
+    tipEl.appendChild(actionsEl);
+
+    doc.body.appendChild(tipEl);
+
+    var onTargetClick = function () {
+      clearPointAndTeach();
+    };
+    var onScroll = function () { placeTeachTip(); };
+    var onResize = function () { placeTeachTip(); };
+    var onKeyDown = function (ev) {
+      if (ev && ev.key === 'Escape') clearPointAndTeach();
+    };
+
+    try { el.addEventListener('click', onTargetClick, { once: true }); } catch (e) {}
+    try { root.addEventListener('scroll', onScroll, true); } catch (e) {}
+    try { root.addEventListener('resize', onResize); } catch (e) {}
+    try { doc.addEventListener('keydown', onKeyDown); } catch (e) {}
+
+    teachState = {
+      el: el,
+      tipEl: tipEl,
+      onTargetClick: onTargetClick,
+      onScroll: onScroll,
+      onResize: onResize,
+      onKeyDown: onKeyDown
+    };
+
+    placeTeachTip();
+    setTimeout(function () {
+      if (teachState && teachState.el === el) {
+        if (readSettings().roamingMode !== 'dock') dockBeside(el);
+        try { aimNeedleAt(el); } catch (e) {}
+        placeTeachTip();
+      }
+    }, prefersReducedMotion() ? 0 : 420);
+    setTimeout(placeTeachTip, 850);
+    return true;
+  }
+
   function clearHighlight() {
+    clearPointAndTeach();
     undock();
     if (highlightEl) { highlightEl.classList.remove('pdx-co-highlight'); highlightEl.classList.remove('pdx-co-spotlight'); highlightEl = null; }
     if (pillEl && pillEl.parentNode) pillEl.parentNode.removeChild(pillEl);
@@ -3458,7 +3624,8 @@
       if (!el || !el.getBoundingClientRect) return;
       if (ui && ui.root && ui.root.contains(el)) return;
       if (!visible(el)) return;
-      var id = el.getAttribute('data-compass-target') || el.id || '';
+      var explicitTarget = el.getAttribute('data-compass-target') || '';
+      var id = explicitTarget || el.id || '';
       if (!id) return;
       id = String(id).trim().slice(0, 80);
       if (!id || seen[id]) return;
@@ -3472,6 +3639,7 @@
       var tag = (el.tagName || '').toLowerCase();
       var kind = el.getAttribute('role') === 'tab' ? 'tab'
         : tag === 'button' ? 'button'
+        : tag === 'input' || tag === 'textarea' || tag === 'select' ? 'input'
         : tag === 'a' ? 'link'
         : tag === 'section' || tag === 'nav' ? 'section'
         : 'card';
@@ -3479,6 +3647,7 @@
         id: id,
         label: label,
         kind: kind,
+        teachable: Boolean(explicitTarget),
         visible: vis,
         rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }
       });
@@ -3488,6 +3657,7 @@
       for (var j = 0; j < list.length; j++) addEl(list[j]);
     }
     targets.sort(function (a, b) {
+      if (a.teachable !== b.teachable) return a.teachable ? -1 : 1;
       if (a.visible !== b.visible) return a.visible ? -1 : 1;
       return a.rect.y - b.rect.y;
     });
@@ -3495,7 +3665,7 @@
       path: (root.location && root.location.pathname) ? root.location.pathname : '/',
       title: (doc.title || '').slice(0, 96),
       viewport: { w: vw, h: vh },
-      targets: targets.slice(0, 20)
+      targets: targets.slice(0, 24)
     };
   }
 
@@ -4292,6 +4462,10 @@
         spotEl.classList.add('pdx-co-spotlight');
         acted = true;
       }
+    }
+
+    if (dirs.point_and_teach && s.screenGuide) {
+      if (pointAndTeach(dirs.point_and_teach)) acted = true;
     }
 
     if (dirs.glide_to && !isDocked) {
@@ -7865,6 +8039,8 @@
     replayIntro: function () { markWelcomed(false); if (ui) playIntro(); },
     guideTo: guideTo,
     clearHighlight: clearHighlight,
+    pointAndTeach: pointAndTeach,
+    clearPointAndTeach: clearPointAndTeach,
     collectPageManifest: collectPageManifest,
     resolveCompassTarget: resolveCompassTarget,
     executeStageDirections: executeStageDirections,
