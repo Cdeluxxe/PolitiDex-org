@@ -8,7 +8,7 @@
         show_evidence, open_confirm_card, park_topic, clear_highlight, revert_screen)
      3. Parked adjacent topics queue from debate/Q&A multi-topic weaving
      4. Pre-turn checkpoint stack + instant Stop-and-Revert interrupt
-     5. 25% monthly refill budget tracking ($5/yr = ~$0.42/mo) + automatic
+     5. 25% monthly refill budget tracking ($4/yr = ~$0.33/mo) + automatic
         default-to-manual fallback on cap hit, network/gateway error, or toggle
    HARD SUNLIGHT RULE: this controller NEVER saves a stance to storage.
    ════════════════════════════════════════════════════════════════════════════ */
@@ -41,8 +41,8 @@
       tierLabel: isFree ? 'Free' : (t === 'basic' ? 'Basic Membership' : 'Premium Compass'),
       monthKey: currentMonthKey(),
       spentUsd: 0,
-      budgetUsd: isFree ? 0.08 : 0.4167,
-      remainingUsd: isFree ? 0.08 : 0.4167,
+      budgetUsd: isFree ? 0.08 : 0.3333,
+      remainingUsd: isFree ? 0.08 : 0.3333,
       turnsUsed: 0,
       turnCap: isFree ? 20 : 120,
       percentUsed: 0
@@ -436,7 +436,7 @@
         // Phase 4: a guest-taste cap is not an AI outage. Hand it back as-is so
         // the overlay can show the Join the People card, and keep AI mode on so
         // the next turn (after reset or sign-in) reaches the server again.
-        if (data && (data.guest_capped || (data.capped && data.scope === 'guest'))) {
+        if (data && (data.guest_capped || data.account_capped || (data.capped && (data.scope === 'guest' || data.scope === 'account')))) {
           state.status = 'idle';
           notify();
           return data;

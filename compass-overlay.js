@@ -326,7 +326,7 @@
 
   /* ═══════════════ Settings panel (/compass.html#settings) ═══════════════ */
   function budgetStats() {
-    var spent = 0, turns = 0, cap = 0.42;
+    var spent = 0, turns = 0, cap = 0.33;
     try {
       var raw = ls() && ls().getItem(BUDGET_KEY);
       if (raw) {
@@ -338,7 +338,7 @@
         }
       }
     } catch (e) {}
-    var pct = Math.max(0, Math.min(100, Math.round((spent / (cap || 0.42)) * 100)));
+    var pct = Math.max(0, Math.min(100, Math.round((spent / (cap || 0.33)) * 100)));
     return { spent: spent, turns: turns, cap: cap, pct: pct };
   }
 
@@ -348,8 +348,8 @@
       var b = raw ? JSON.parse(raw) : null;
       var d = new Date();
       var mk = d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
-      if (!b || b.monthKey !== mk) return 'Monthly AI allowance: $0.00 of $0.42 used this month (0 turns).';
-      return 'Monthly AI allowance: $' + Number(b.spentUsd || 0).toFixed(2) + ' of $' + Number(b.budgetUsd || 0.4167).toFixed(2) +
+      if (!b || b.monthKey !== mk) return 'Monthly AI allowance: $0.00 of $0.33 used this month (0 turns).';
+      return 'Monthly AI allowance: $' + Number(b.spentUsd || 0).toFixed(2) + ' of $' + Number(b.budgetUsd || 0.3333).toFixed(2) +
         ' used this month (' + (b.turnsUsed || 0) + ' turns).';
     } catch (e) { return 'Monthly AI allowance: unavailable on this device.'; }
   }
@@ -722,7 +722,7 @@
           '<div class="pdx-co-profile-card">' +
             '<div class="pdx-co-profile-row-head"><span>Monthly AI Allowance</span><span class="pdx-co-profile-quota-txt"></span></div>' +
             '<div class="pdx-co-quota-track" aria-hidden="true"><div class="pdx-co-quota-fill pdx-co-profile-quota-fill"></div></div>' +
-            '<p class="pdx-co-profile-hint">25% baseline (~$0.42/mo). If reached, manual browsing stays 100% open.</p>' +
+            '<p class="pdx-co-profile-hint">Member allowance: $4/yr (~$0.33/mo). If reached, manual browsing stays 100% open.</p>' +
           '</div>' +
           '<div class="pdx-co-profile-card">' +
             '<span class="pdx-co-profile-label">Movement &amp; Presence</span>' +
@@ -1646,7 +1646,7 @@
     }
     if (!b) return;
     ui.budget.hidden = false;
-    ui.budget.textContent = 'Monthly AI Refill: $' + Number(b.spentUsd || 0).toFixed(2) + ' / $' + Number(b.budgetUsd || 0.4167).toFixed(2);
+    ui.budget.textContent = 'Monthly AI Refill: $' + Number(b.spentUsd || 0).toFixed(2) + ' / $' + Number(b.budgetUsd || 0.3333).toFixed(2);
   }
 
   /* ══ Phase 4: guest taste → Join the People cap card ═══════════════════════
@@ -1657,8 +1657,11 @@
   var GUEST_CAP_CTA_URL = '/me.html#pdx-me-membership';
   var GUEST_CAP_CTA_LABEL = 'Join the People';
 
+  // 3-tier caps: also recognizes a free Join the People account that used up
+  // its 8/day, 30/month allowance (account_capped, scope 'account').
   function isGuestCapResult(res) {
-    return !!(res && (res.guest_capped === true || (res.capped === true && res.scope === 'guest')));
+    return !!(res && (res.guest_capped === true || res.account_capped === true ||
+      (res.capped === true && (res.scope === 'guest' || res.scope === 'account'))));
   }
 
   function safeGuestCapUrl(u) {
@@ -1676,7 +1679,9 @@
 
   function renderGuestCapCard(res) {
     if (!ui || !ui.log) return null;
-    var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap : (res || {});
+    var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap
+      : (res && res.account_cap && typeof res.account_cap === 'object') ? res.account_cap : (res || {});
+    var isAccount = !!res && (res.scope === 'account' || res.account_capped === true || meta.scope === 'account');
     var old = ui.log.querySelector('[data-guest-cap]');
     if (old && old.parentNode) old.parentNode.removeChild(old);
     var card = doc.createElement('div');
@@ -1685,22 +1690,24 @@
     card.setAttribute('role', 'note');
     var title = doc.createElement('p');
     title.className = 'pdx-co-guest-cap-title';
-    title.textContent = 'Enjoying Compass? Join the People';
+    title.textContent = isAccount ? 'Want more Compass? See Membership' : 'Enjoying Compass? Join the People';
     var body = doc.createElement('p');
     body.className = 'pdx-co-guest-cap-body';
     var period = meta.period === 'monthly' ? 'monthly' : 'daily';
     var limit = Number(meta.limit);
     var usedLine = Number.isFinite(limit) && limit > 0
-      ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s' : 'today\'s') + ' guest taste (' + limit + ' AI ' + (limit === 1 ? 'reply' : 'replies') + '). '
+      ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s' : 'today\'s') + (isAccount ? ' free account allowance (' : ' guest taste (') + limit + ' AI ' + (limit === 1 ? 'reply' : 'replies') + '). '
       : '';
-    body.textContent = usedLine + 'PolitiDex is free to browse, always. Joining the People is free too, and it unlocks a bigger daily and monthly Compass allowance.';
+    body.textContent = isAccount
+      ? usedLine + 'PolitiDex is free to browse, always. Membership gives you the full Compass AI allowance.'
+      : usedLine + 'PolitiDex is free to browse, always. Joining the People is free too, and it unlocks a bigger daily and monthly Compass allowance.';
     card.appendChild(title);
     card.appendChild(body);
     var reset = guestCapResetText(meta.resetAt);
     if (reset) {
       var r = doc.createElement('p');
       r.className = 'pdx-co-guest-cap-reset';
-      r.textContent = 'Your guest taste opens up again ' + reset + '.';
+      r.textContent = (isAccount ? 'Your free allowance opens up again ' : 'Your guest taste opens up again ') + reset + '.';
       card.appendChild(r);
     }
     var row = doc.createElement('div');
@@ -1708,7 +1715,7 @@
     var a = doc.createElement('a');
     a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm pdx-co-guest-cap-cta';
     a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl);
-    a.textContent = String(meta.ctaLabel || res.ctaLabel || GUEST_CAP_CTA_LABEL);
+    a.textContent = String(meta.ctaLabel || res.ctaLabel || (isAccount ? 'See Membership' : GUEST_CAP_CTA_LABEL));
     row.appendChild(a);
     var dismiss = doc.createElement('button');
     dismiss.type = 'button';

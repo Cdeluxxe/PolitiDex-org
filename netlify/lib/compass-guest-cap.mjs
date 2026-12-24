@@ -4,8 +4,15 @@
 // Visitors who are not signed in ("cookie guests") get a real taste of Compass:
 // a small daily and monthly allowance of AI replies. When that taste is used up,
 // the server answers with a structured, warm cap payload that points to
-// Join the People. Signed-in accounts are never subject to the guest cap; they
-// keep the existing monthly refill flow untouched.
+// Join the People.
+//
+// 3-tier Compass usage caps (Colt, Dec 24 2026):
+//   Tier 1  Guest (signed out)              5 AI replies/day, 15/month  -> Join the People CTA
+//   Tier 2  Join the People (free account)  8 AI replies/day, 30/month  -> Membership CTA
+//   Tier 3  Paid member                     $4/yr Compass AI price cap (monthly refill,
+//                                           see COMPASS_ANNUAL_AI_BUDGET_USD)
+// Tiers 1 and 2 share the daily/monthly counting below; Tier 2 is counted per
+// hashed account uid instead of hashed IP.
 //
 // Days and months roll over at midnight Mountain time (America/Denver), the same
 // clock the District Voice daily caps use (netlify/lib/membership-core.mjs).
@@ -23,6 +30,23 @@ export const GUEST_CAP_TZ = "America/Denver";
 export const GUEST_CAP_CTA_URL = "/me.html#pdx-me-membership";
 export const GUEST_CAP_CTA_LABEL = "Join the People";
 export const GUEST_USAGE_STORE = "compass-guest-taste";
+
+// Tier 2: free signed-in "Join the People" accounts get a modest step up.
+export const FREE_ACCOUNT_DAILY_TURNS = 8;
+export const FREE_ACCOUNT_MONTHLY_TURNS = 30;
+export const ACCOUNT_CAP_CTA_URL = "/me.html#pdx-me-membership";
+export const ACCOUNT_CAP_CTA_LABEL = "See Membership";
+
+export const COMPASS_USAGE_TIERS = Object.freeze({
+  guest: Object.freeze({
+    scope: "guest", daily: GUEST_TASTE_DAILY_TURNS, monthly: GUEST_TASTE_MONTHLY_TURNS,
+    ctaUrl: GUEST_CAP_CTA_URL, ctaLabel: GUEST_CAP_CTA_LABEL,
+  }),
+  account: Object.freeze({
+    scope: "account", daily: FREE_ACCOUNT_DAILY_TURNS, monthly: FREE_ACCOUNT_MONTHLY_TURNS,
+    ctaUrl: ACCOUNT_CAP_CTA_URL, ctaLabel: ACCOUNT_CAP_CTA_LABEL,
+  }),
+});
 
 function partsIn(now, tz) {
   const fmt = new Intl.DateTimeFormat("en-US", {
@@ -71,6 +95,11 @@ export function nextMonthReset(now = new Date(), tz = GUEST_CAP_TZ) {
   return zonedMidnight(y, m, 1, tz);
 }
 
+/** Storage key for a free signed-in account: hashed uid, never the raw uid. */
+export function accountUsageKey(uid) {
+  return "acct-" + crypto.createHash("sha256").update("compass-account:" + String(uid || "unknown")).digest("hex").slice(0, 40);
+}
+
 /** Storage key for a guest: hashed IP, never the raw address. */
 export function guestUsageKey(ip) {
   return "ip-" + crypto.createHash("sha256").update("compass-guest:" + String(ip || "unknown")).digest("hex").slice(0, 40);
@@ -91,8 +120,10 @@ export function normalizeGuestUsage(raw, now = new Date()) {
  * daily reset, so its reset time is the honest one to show).
  */
 export function evaluateGuestTaste(raw, now = new Date(), caps = {}) {
-  const dailyLimit = Number.isFinite(caps.daily) ? caps.daily : GUEST_TASTE_DAILY_TURNS;
-  const monthlyLimit = Number.isFinite(caps.monthly) ? caps.monthly : GUEST_TASTE_MONTHLY_TURNS;
+  const scope = caps.scope === "account" ? "account" : "guest";
+  const tier = COMPASS_USAGE_TIERS[scope];
+  const dailyLimit = Number.isFinite(caps.daily) ? caps.daily : tier.daily;
+  const monthlyLimit = Number.isFinite(caps.monthly) ? caps.monthly : tier.monthly;
   const u = normalizeGuestUsage(raw, now);
   const monthlyHit = u.monthUsed >= monthlyLimit;
   const dailyHit = u.dayUsed >= dailyLimit;
@@ -100,7 +131,7 @@ export function evaluateGuestTaste(raw, now = new Date(), caps = {}) {
   return {
     allowed: !period,
     capped: Boolean(period),
-    scope: "guest",
+    scope,
     period,
     limit: monthlyHit ? monthlyLimit : dailyLimit,
     used: monthlyHit ? u.monthUsed : u.dayUsed,
@@ -127,7 +158,16 @@ function resetWords(iso) {
   }
 }
 
+export function accountCapReply(ev) {
+  const when = ev.period === "monthly" ? "this month's" : "today's";
+  return "That's " + when + " Compass AI allowance for your free Join the People account used up. " +
+    "Everything on PolitiDex stays free to browse, and Compass can still take you to pages, bills, and profiles. " +
+    "Membership gives you the full Compass AI allowance. Your free allowance opens up again " +
+    resetWords(ev.resetAt) + ".";
+}
+
 export function guestCapReply(ev) {
+  if (ev && ev.scope === "account") return accountCapReply(ev);
   const when = ev.period === "monthly" ? "this month's" : "today's";
   return "That's " + when + " guest taste of Compass AI used up. Thanks for trying it out! " +
     "Everything on PolitiDex stays free to browse, and Compass can still take you to pages, bills, and profiles. " +
@@ -135,34 +175,37 @@ export function guestCapReply(ev) {
     resetWords(ev.resetAt) + ".";
 }
 
-/** Structured cap payload the overlay turns into the Join the People card. */
+/** Structured cap payload the overlay turns into the Join the People / Membership card. */
 export function buildGuestCapResponse(ev, transcript = null, budget = null) {
+  const account = ev.scope === "account";
+  const tier = account ? COMPASS_USAGE_TIERS.account : COMPASS_USAGE_TIERS.guest;
   const meta = {
     capped: true,
-    scope: "guest",
+    scope: tier.scope,
     period: ev.period,
     limit: ev.limit,
     used: ev.used,
     daily: ev.daily,
     monthly: ev.monthly,
     resetAt: ev.resetAt,
-    ctaUrl: GUEST_CAP_CTA_URL,
-    ctaLabel: GUEST_CAP_CTA_LABEL,
+    ctaUrl: tier.ctaUrl,
+    ctaLabel: tier.ctaLabel,
   };
   return {
     mode: "frontier",
     interrupted: false,
     fallback_to_manual: false,
-    guest_capped: true,
+    guest_capped: !account,
+    ...(account ? { account_capped: true } : {}),
     capped: true,
-    scope: "guest",
+    scope: tier.scope,
     period: ev.period,
     limit: ev.limit,
     used: ev.used,
     resetAt: ev.resetAt,
-    ctaUrl: GUEST_CAP_CTA_URL,
-    ctaLabel: GUEST_CAP_CTA_LABEL,
-    guest_cap: meta,
+    ctaUrl: tier.ctaUrl,
+    ctaLabel: tier.ctaLabel,
+    ...(account ? { account_cap: meta } : { guest_cap: meta }),
     transcript: transcript ? String(transcript) : null,
     reply: guestCapReply(ev),
     active_topic_key: null,
@@ -176,12 +219,13 @@ export function buildGuestCapResponse(ev, transcript = null, budget = null) {
 
 /** Remaining-taste metadata attached to normal guest replies. */
 export function guestTasteMeta(ev) {
+  const tier = ev && ev.scope === "account" ? COMPASS_USAGE_TIERS.account : COMPASS_USAGE_TIERS.guest;
   return {
     capped: false,
-    scope: "guest",
+    scope: tier.scope,
     daily: ev.daily,
     monthly: ev.monthly,
-    ctaUrl: GUEST_CAP_CTA_URL,
-    ctaLabel: GUEST_CAP_CTA_LABEL,
+    ctaUrl: tier.ctaUrl,
+    ctaLabel: tier.ctaLabel,
   };
 }

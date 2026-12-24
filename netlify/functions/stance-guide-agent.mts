@@ -8,7 +8,7 @@
 // Every response returns validated screen-control actions, parked adjacent
 // topics, and a draft stance proposal that requires an explicit client-side
 // "Confirm & Save" click. Enforces Colt's locked 25% monthly AI budget
-// baseline ($5/yr = ~$0.42/mo) with graceful downgrade to manual mode.
+// member price cap ($4/yr = ~$0.33/mo) with graceful downgrade to manual mode.
 
 import type { Config } from "@netlify/functions";
 import Anthropic from "@anthropic-ai/sdk";
@@ -29,7 +29,10 @@ import {
   guestUsageKey,
   normalizeGuestUsage,
   recordGuestTasteTurn,
+  accountUsageKey,
 } from "../lib/compass-guest-cap.mjs";
+import { accountHash, isMember } from "../lib/membership-core.mjs";
+import { voiceMembership } from "../../db/schema.js";
 import { and, desc, eq, inArray, ne, notInArray } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import {
@@ -168,20 +171,37 @@ async function callVoiceModel(opts: { audioBase64: string; mimeType: string; mod
   return { transcript: (res.text || "").trim() };
 }
 
-// ── Phase 4: guest taste → Join the People daily/monthly cap ────────────────
+// ── 3-tier Compass usage caps (Colt, Dec 24 2026) ────────────────────────────
+// Tier 1  Guest (signed out):              5 AI replies/day, 15/month → Join the People
+// Tier 2  Join the People (free account):  8 AI replies/day, 30/month → Membership
+// Tier 3  Paid member:                     $4/yr Compass AI price cap (monthly refill)
 // A request is "signed in" only when it carries a Firebase ID token that
-// verifies server-side for a non-anonymous account. Signed-in accounts keep the
-// existing monthly refill flow untouched. Everyone else is a guest, and the
-// guest taste is counted server-side per hashed IP in Netlify Blobs (strong
-// consistency), with a warm-instance memory fallback if Blobs is unavailable.
+// verifies server-side for a non-anonymous account. A signed-in account is a
+// paid member only when its voice_membership row (keyed by the same account
+// hash the membership endpoint uses) is active; a lookup error fails closed to
+// the free-account tier. Guests are counted per hashed IP and free accounts per
+// hashed uid, server-side in Netlify Blobs (strong consistency), with a
+// warm-instance memory fallback if Blobs is unavailable.
 const guestUsageMemory = new Map<string, any>();
 
-async function callerIsSignedIn(req: Request): Promise<boolean> {
+async function callerAccount(req: Request): Promise<{ uid: string } | null> {
   const header = req.headers.get("authorization") || "";
-  if (!header.startsWith("Bearer ")) return false;
+  if (!header.startsWith("Bearer ")) return null;
   try {
     const user = await verifyUser(req);
-    return !!(user && user.uid && !user.isAnonymous);
+    return user && user.uid && !user.isAnonymous ? { uid: String(user.uid) } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function callerIsPaidMember(uid: string): Promise<boolean> {
+  try {
+    const [row] = await db
+      .select({ status: voiceMembership.status, currentPeriodEnd: voiceMembership.currentPeriodEnd })
+      .from(voiceMembership)
+      .where(eq(voiceMembership.accountHash, accountHash(uid)));
+    return isMember(row || null);
   } catch {
     return false;
   }
@@ -220,11 +240,13 @@ async function saveGuestUsage(key: string, value: any) {
   }
 }
 
-async function buildGuestGate(ip: string) {
-  const key = guestUsageKey(ip);
+async function buildGuestGate(ip: string, accountUid: string | null = null) {
+  const key = accountUid ? accountUsageKey(accountUid) : guestUsageKey(ip);
+  const scope = accountUid ? "account" : "guest";
   const now = new Date();
   let current = normalizeGuestUsage(await loadGuestUsage(key), now);
   return {
+    scope,
     get usage() { return current; },
     usageAfter() { return current; },
     async recordTurn() {
@@ -269,10 +291,14 @@ export default async (req: Request) => {
 
   const mergedBudget = mergeIpBudget(ip, body?.budget);
 
-  // Phase 4: guests (no verified sign-in) get the guest taste; signed-in
-  // accounts skip the guest gate entirely.
-  const signedIn = await callerIsSignedIn(req);
-  const guestGate = signedIn ? null : await buildGuestGate(ip);
+  // 3-tier caps: guests get the 5/15 taste, free signed-in accounts get the
+  // 8/30 allowance, paid members skip the daily/monthly gate and keep the
+  // $4/yr monthly refill budget.
+  const account = await callerAccount(req);
+  const signedIn = !!account;
+  const paidMember = account ? await callerIsPaidMember(account.uid) : false;
+  const viewerTier: "guest" | "account" | "member" = !account ? "guest" : paidMember ? "member" : "account";
+  const guestGate = viewerTier === "member" ? null : await buildGuestGate(ip, viewerTier === "account" ? account!.uid : null);
 
   // Who Reps Me handoff (Colt, Dec 23 2026): Compass never runs its own ZIP-only
   // rep lookup and never asks for a ZIP in chat. "My reps" questions, a ZIP, or a
@@ -290,6 +316,7 @@ export default async (req: Request) => {
       loadLiveStances,
       loadLiveVotingRecord,
       guestGate,
+      viewerTier,
       env: {
         STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
         STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
@@ -302,7 +329,7 @@ export default async (req: Request) => {
   }
 
   if (result && typeof result === "object") {
-    (result as any).viewer = { signedIn, scope: signedIn ? "account" : "guest" };
+    (result as any).viewer = { signedIn, scope: viewerTier, member: paidMember };
   }
 
   return Response.json(result, {

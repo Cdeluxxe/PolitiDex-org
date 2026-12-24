@@ -7,7 +7,7 @@
 //   - Every model reply is validated into a strict JSON schema.
 //   - Stop-and-revert interrupts are detected deterministically before any LLM call.
 //   - Adjacent topics raised during debate/Q&A are parked as one-click prompts.
-//   - 25% monthly AI budget guardrail ($5/yr = ~$0.42/mo per member) downgrades
+//   - monthly AI budget guardrail ($4/yr = ~$0.33/mo per paid member) downgrades
 //     gracefully to manual mode with zero lockout of stance data.
 //   - Any gateway error, timeout, or invalid output falls back cleanly to manual mode.
 
@@ -29,7 +29,7 @@ import {
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
-import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta } from "./compass-guest-cap.mjs";
+import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
@@ -274,16 +274,16 @@ export function validateStageDirections(raw, entityIndex = null) {
 }
 
 // ── Locked Baseline Pricing & Monthly Refill Guardrail (Dec 19, 2026) ────────
-// 25% of $20/yr Compass membership = $5.00/yr (~$0.42/month) AI budget per member.
-// Remaining 75% ($15.00/yr) funds platform ops and subsidizes Free tier access.
+// Tier 3 (paid members), Colt Dec 24 2026: Compass AI price cap of $4.00/yr
+// (400 cents) per member, refilled monthly ($4.00 / 12 = ~$0.33/month).
+// Previously 25% of the $20/yr membership = $5.00/yr (~$0.42/month).
 export const COMPASS_MEMBERSHIP_ANNUAL_USD = 20;
-export const COMPASS_AI_BUDGET_SHARE = 0.25;
-export const COMPASS_ANNUAL_AI_BUDGET_USD = Number(
-  (COMPASS_MEMBERSHIP_ANNUAL_USD * COMPASS_AI_BUDGET_SHARE).toFixed(2)
-); // 5.00
+export const COMPASS_AI_BUDGET_SHARE = 0.2;
+export const COMPASS_ANNUAL_AI_BUDGET_USD = 4; // $4.00/yr
+export const COMPASS_ANNUAL_AI_BUDGET_CENTS = 400;
 export const COMPASS_MONTHLY_AI_BUDGET_USD = Number(
   (COMPASS_ANNUAL_AI_BUDGET_USD / 12).toFixed(4)
-); // 0.4167 (~$0.42/mo)
+); // 0.3333 (~$0.33/mo)
 
 export const ESTIMATED_TURN_COST_USD = Object.freeze({
   frontier_text: 0.0035,  // ~$0.035 per 10-turn conversation ($0.02-$0.05 range)
@@ -329,7 +329,7 @@ export function estimateTurnCostUsd(mode) {
 
 /**
  * Evaluate per-member / session monthly Compass AI budget against the locked
- * 25% baseline ($5/yr = ~$0.42/month). Never locks out stance data: when the
+ * member price cap ($4/yr = ~$0.33/month). Never locks out stance data: when the
  * monthly refill cap is reached, Compass gracefully hands off to manual mode.
  */
 export function evaluateMonthlyBudget(rawBudget, opts = {}) {
@@ -715,7 +715,7 @@ export function buildManualFallback(reason, transcript = null, budget = null) {
   const isBudgetCap =
     reason === "monthly_budget_cap_reached" || reason === "monthly_turn_cap_reached";
   const reply = isBudgetCap
-    ? "You've reached this month's Compass AI refill cap (25% baseline · ~$0.42/mo). Switching smoothly to manual mode — every topic and every saved stance stays 100% open, and your AI allowance refills next month."
+    ? "You've reached this month's Compass AI refill cap (~$0.33/mo of the $4/yr member allowance). Switching smoothly to manual mode — every topic and every saved stance stays 100% open, and your AI allowance refills next month."
     : "Switching to manual mode so you can keep going without interruption — pick a topic or type your stance below, and nothing is saved until you click Confirm & Save.";
 
   return {
@@ -870,7 +870,17 @@ export async function handleAgentRequest(body, deps) {
     monthKey,
     // Phase 4: { usage } for an unauthenticated visitor, null/undefined when signed in.
     guestGate = null,
+    // 3-tier caps: "guest" | "account" (free Join the People) | "member" (paid).
+    // When omitted, a passed guestGate means guest and no gate means the legacy
+    // member-style monthly refill flow.
+    viewerTier = null,
   } = deps || {};
+
+  // The usage gate (daily/monthly AI reply caps) applies to guests and free
+  // signed-in accounts. Paid members use the $4/yr monthly refill budget only.
+  const gateScope = guestGate ? (guestGate.scope === "account" || viewerTier === "account" ? "account" : "guest") : null;
+  const gateCaps = gateScope ? { ...COMPASS_USAGE_TIERS[gateScope] } : null;
+  const evalGate = (usage) => evaluateGuestTaste(usage, new Date(), gateCaps || {});
 
   const validIssueKeys = new Set(issueKeys);
   const mode = String(body?.mode || "turn").toLowerCase();
@@ -882,11 +892,17 @@ export async function handleAgentRequest(body, deps) {
 
   // Evaluate 25% monthly refill budget BEFORE any paid model call.
   // Never locks out stance data: gracefully hands off to manual mode.
-  const budgetEval = evaluateMonthlyBudget(body?.budget, {
-    mode,
-    tier: body?.tier || body?.budget?.tier || "premium",
-    monthKey,
-  });
+  // Guests and free accounts are governed by their daily/monthly reply caps, so
+  // the per-IP monthly refill budget (shared by everyone on that IP, and sized
+  // for paid members) must not lock them out early. The tier comes from the
+  // server (viewerTier), never from the client.
+  const budgetEval = gateScope
+    ? { ...evaluateMonthlyBudget({ monthKey }, { mode, tier: "premium", monthKey }), uncappedByTier: gateScope }
+    : evaluateMonthlyBudget(viewerTier === "member" ? { ...(body?.budget || {}), tier: "premium" } : body?.budget, {
+        mode,
+        tier: viewerTier === "member" ? "premium" : body?.tier || body?.budget?.tier || "premium",
+        monthKey,
+      });
 
   // Still allow deterministic typed interrupts even if monthly cap is reached.
   if (mode !== "voice") {
@@ -950,7 +966,7 @@ export async function handleAgentRequest(body, deps) {
     }
     // Phase 4: a guest who used up the taste never spends a paid voice call.
     if (guestGate) {
-      const gEv = evaluateGuestTaste(guestGate.usage);
+      const gEv = evalGate(guestGate.usage);
       if (gEv.capped) return buildGuestCapResponse(gEv, null, budgetEval);
     }
     if (typeof callVoiceModel !== "function") {
@@ -1015,12 +1031,12 @@ export async function handleAgentRequest(body, deps) {
     if (ifTurn) return ifTurn;
   }
 
-  // Phase 4 guest taste: checked only here, right before the paid thinking
-  // call, so every deterministic (free) Compass turn above still works for a
-  // capped guest. Signed-in accounts never pass guestGate.
+  // Phase 4 guest taste / Tier 2 free-account allowance: checked only here,
+  // right before the paid thinking call, so every deterministic (free) Compass
+  // turn above still works for a capped visitor. Paid members never pass guestGate.
   let guestEval = null;
   if (guestGate) {
-    guestEval = evaluateGuestTaste(guestGate.usage);
+    guestEval = evalGate(guestGate.usage);
     if (guestEval.capped) return buildGuestCapResponse(guestEval, transcript, budgetEval);
   }
 
@@ -1115,12 +1131,12 @@ export async function handleAgentRequest(body, deps) {
       if (typeof guestGate.recordTurn === "function") {
         try { await guestGate.recordTurn(); } catch { /* taste accounting never breaks a reply */ }
       }
-      guestMeta = guestTasteMeta(evaluateGuestTaste(guestGate.usageAfter ? guestGate.usageAfter() : guestGate.usage));
+      guestMeta = guestTasteMeta(evalGate(guestGate.usageAfter ? guestGate.usageAfter() : guestGate.usage));
     }
     return stripFalseCompassOpenedClaim({
       ...validated,
       ...(knowledgeMeta ? { site_knowledge: knowledgeMeta } : {}),
-      ...(guestMeta ? { guest_taste: guestMeta } : {}),
+      ...(guestMeta ? (guestMeta.scope === "account" ? { account_taste: guestMeta } : { guest_taste: guestMeta }) : {}),
       transcript,
       budget: updatedBudget,
     });
