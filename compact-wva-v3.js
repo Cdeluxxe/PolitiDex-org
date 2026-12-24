@@ -861,7 +861,7 @@
           '<div class="pdxv3-lab">✒️ What they say</div>' +
           '<div><span class="pdxv3-sp ' + saidCls + '">' + esc(saidLabel) + '</span></div>' +
           '<div class="pdxv3-q">' + esc(lf.baseline ? 'Baseline from the record' : stated ? (lf.promoted ? 'Stated in the Evidence Locker.' : 'Stated position on file.') : 'No stated position on file.') + '</div>' +
-          '<button type="button" class="pdxv3-proof" data-pdxv3-toggle="sources" aria-expanded="' + ex + '">See proof' +
+          '<button type="button" class="pdxv3-proof" data-compass-target="profile-evidence" data-pdxv3-toggle="sources" aria-expanded="' + ex + '">See proof' +
             (srcN ? '<span class="src">' + srcN + ' source' + (srcN === 1 ? '' : 's') + '</span>' : '') + '</button>' +
           '<div class="pdxv3-srcs" data-pdxv3-srcs="1"></div>' +
         '</div>' +

@@ -4420,7 +4420,7 @@
         if (!stub) return '';
         return '' +
           '<span id="pdxsec-wordaction" class="pdx-nav-anchor" aria-hidden="true"></span>' +
-          '<div class="modal-section pdxwa pdxwa-nowork" data-pdxwa="' +
+          '<div class="modal-section pdxwa pdxwa-nowork" data-compass-target="profile-word-vs-action" data-pdxwa="' +
             (String(pid) + '-' + (++_seq)).replace(/[^A-Za-z0-9_-]/g, '') +
             '" data-pdxwa-pid="' + esc(String(pid)) + '">' +
             '<div class="modal-section-title">' + FRAME.icon + ' ' + esc(FRAME.label) +
@@ -4532,7 +4532,7 @@
 
       return '' +
         '<span id="pdxsec-wordaction" class="pdx-nav-anchor" aria-hidden="true"></span>' +
-        '<div class="modal-section pdxwa" data-pdxwa="' + uid + '" data-pdxwa-pid="' + esc(String(pid)) + '">' +
+        '<div class="modal-section pdxwa" data-compass-target="profile-word-vs-action" data-pdxwa="' + uid + '" data-pdxwa-pid="' + esc(String(pid)) + '">' +
           '<div class="modal-section-title">' + FRAME.icon + ' ' + esc(FRAME.label) +
             '<span class="pdxwa-q">' + esc(FRAME.question) + '</span></div>' +
           '<div class="pdxwa-body" data-pdxwa-body>' + body + '</div>' +

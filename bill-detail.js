@@ -689,10 +689,10 @@
             '<span class="bd-roll-sum-n">' + esc(rollPromise(votes)) + '</span>' +
           '</summary>' +
           '<div class="bd-rollbody">' + rollFilter(votes) +
-            '<div class="bd-votes" data-bd-roll-view="all">' + rows + '</div>' +
+            '<div class="bd-votes" data-compass-target="bill-votes" data-bd-roll-view="all">' + rows + '</div>' +
           '</div>' +
         '</details>'
-      : '<div class="bd-votes">' + rows + '</div>';
+      : '<div class="bd-votes" data-compass-target="bill-votes">' + rows + '</div>';
     return '<div class="bd-rc"' + (rc.id != null ? ' data-bd-rc="' + escAttr(String(rc.id)) + '"' : '') + '>' +
       head + list + src + '</div>';
   }
@@ -1419,7 +1419,7 @@
     if (out && embed) out.embedded = true;
     return '<section class="bd-sec" data-bd-tl' + (embed ? ' data-bd-anchor="rolls"' : '') + '><h3 class="bd-h">\ud83d\udd52 How it moved</h3>' +
       (early ? '<ul class="bd-tl" data-bd-tl-early>' + early + '</ul>' : '') +
-      '<ul class="bd-tl">' + main + '</ul>' +
+      '<ul class="bd-tl" data-compass-target="bill-timeline">' + main + '</ul>' +
       (more ? '<details class="bd-tl-all" data-bd-tl-all><summary>' + esc(tlLabel(events.length, embed ? rcs.length : 0)) + '</summary></details>' : '') +
       '</section>';
   }

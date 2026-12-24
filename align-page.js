@@ -289,7 +289,7 @@
       return '<button type="button" class="ap-pos ap-pos-' + pos + (on ? ' is-on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
         ' onclick="PDXAlignPage.setPos(\'' + jsq(k) + '\',\'' + pos + '\')">' + lab + '</button>';
     };
-    return '<div class="ap-pos-row" role="group" aria-label="Your position">' + b('support', 'Support') + b('oppose', 'Oppose') + b('mixed', 'Mixed') + '</div>';
+    return '<div class="ap-pos-row" data-compass-target="align-stance-buttons" role="group" aria-label="Your position">' + b('support', 'Support') + b('oppose', 'Oppose') + b('mixed', 'Mixed') + '</div>';
   }
 
   // ── Sections 3–5: matches, least aligned, signals ────────────────────────

@@ -1664,7 +1664,7 @@
       '<span id="pdxsec-stated" class="pdx-nav-anchor" aria-hidden="true"></span>' +
       '<span id="pdxsec-glance" class="pdx-nav-anchor" aria-hidden="true"></span>' +
       '<span id="pdxsec-stances" class="pdx-nav-anchor" aria-hidden="true"></span>' +
-      '<section class="modal-block pdxtree-sec" data-pdxtree-host="' + escAttr(host) + '">' +
+      '<section class="modal-block pdxtree-sec" data-compass-target="profile-issues-tree" data-pdxtree-host="' + escAttr(host) + '">' +
         '<h3 class="pdxtree-h">🌳 All Issues by Topic</h3>' +
         '<p class="pdxtree-sub">Every issue we track for them, filed under the core national ' +
           'issues. Open a topic to see the issues under it — what they <b>said</b> beside what ' +

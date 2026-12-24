@@ -88,6 +88,7 @@ export function sanitizePageManifest(raw) {
     const label = String(t.label || id).replace(/[\r\n]+/g, " ").trim().slice(0, 100);
     const kind = String(t.kind || "landmark").replace(/[^a-z0-9_-]/gi, "").slice(0, 24) || "landmark";
     const visible = Boolean(t.visible);
+    const teachable = Boolean(t.teachable);
     const r = t.rect && typeof t.rect === "object" ? t.rect : null;
     const rect = r
       ? {
@@ -97,7 +98,7 @@ export function sanitizePageManifest(raw) {
           h: Math.max(0, Math.round(Number(r.h) || 0)),
         }
       : null;
-    targets.push({ id, label, kind, visible, ...(rect ? { rect } : {}) });
+    targets.push({ id, label, kind, teachable, visible, ...(rect ? { rect } : {}) });
   }
   if (!targets.length) return null;
   const path = String(raw.path || "/").replace(/[^a-zA-Z0-9/_?#=&.-]/g, "").slice(0, 120) || "/";
@@ -116,7 +117,8 @@ export function pageManifestBlock(manifest) {
   const lines = [
     "SPATIAL STAGE DIRECTIONS (OPTIONAL):",
     '- You may include an optional "stage_directions" object in your JSON reply to glide beside, gaze toward, spotlight, or scroll to a visible landmark on the page (or politely open a tab/section when the visitor asks you to show them).',
-    '- Schema: "stage_directions": { "glide_to": "target_id_or_anchor", "gaze_at": "target_id", "spotlight": "target_id", "scroll_to": "target_id", "scale": "compact|normal|engaged", "navigate": { "route": "/reps", "label": "Who Represents Me" }, "walkthrough": [{ "target": "target_id", "label": "1. Tap Your Ballot", "action": "tap|hover", "waitMs": 950 }] }',
+    '- Schema: "stage_directions": { "glide_to": "target_id_or_anchor", "gaze_at": "target_id", "spotlight": "target_id", "scroll_to": "target_id", "scale": "compact|normal|engaged", "point_and_teach": { "target": "target_id", "tip": "One short plain-English line telling them what this button does", "allowAutoClick": false }, "navigate": { "route": "/reps", "label": "Who Represents Me" }, "walkthrough": [{ "target": "target_id", "label": "1. Tap Your Ballot", "action": "tap|hover", "waitMs": 950 }] }',
+    '- Use "point_and_teach" when showing a visitor where a specific button or control is on the current page: pick a teachable target from VISIBLE PAGE MANIFEST, write one short plain-English tip (under 220 chars), and set allowAutoClick: true only if a one-tap "Do it for me" shortcut would genuinely help.',
     '- Use "walkthrough" (alias "tap_sequence") with 1-8 steps when teaching a multi-step navigation flow on the page so the visible Compass Guided Pointer travels and taps through each target in sequence.',
     "- Only use target IDs listed in VISIBLE PAGE MANIFEST below, viewport anchors (top-left, top-right, bottom-left, bottom-right, center-left, center-right), or safe PolitiDex routes (/reps, /ballot, /library, /voice, /stances, /education, /#say-vs-do). Omit stage_directions when not helpful.",
     "",
@@ -124,8 +126,9 @@ export function pageManifestBlock(manifest) {
   ];
   for (const t of manifest.targets) {
     const vis = t.visible ? "visible" : "offscreen";
+    const teach = t.teachable ? ", teachable" : "";
     const pos = t.rect ? ` @(${t.rect.x},${t.rect.y} ${t.rect.w}x${t.rect.h})` : "";
-    lines.push(`- [${t.id}] (${t.kind}, ${vis}${pos}): ${t.label}`);
+    lines.push(`- [${t.id}] (${t.kind}${teach}, ${vis}${pos}): ${t.label}`);
   }
   return lines.join("\n");
 }
@@ -175,6 +178,17 @@ export function validateStageDirections(raw, entityIndex = null) {
   if (raw.scale) {
     const sc = String(raw.scale).trim().toLowerCase();
     if (ALLOWED_STAGE_SCALES.has(sc)) out.scale = sc;
+  }
+
+  if (raw.point_and_teach && typeof raw.point_and_teach === "object" && !Array.isArray(raw.point_and_teach)) {
+    const ptTargetRaw = typeof raw.point_and_teach.target === "string" ? raw.point_and_teach.target.trim() : "";
+    if (ptTargetRaw && SAFE_STAGE_TARGET_RE.test(ptTargetRaw) && !ALLOWED_VIEWPORT_ANCHORS.has(ptTargetRaw)) {
+      const tip = typeof raw.point_and_teach.tip === "string"
+        ? raw.point_and_teach.tip.replace(/[\r\n]+/g, " ").trim().slice(0, 220)
+        : "";
+      const allowAutoClick = Boolean(raw.point_and_teach.allowAutoClick);
+      out.point_and_teach = { target: ptTargetRaw, tip, allowAutoClick };
+    }
   }
 
   const navRaw = raw.navigate || raw.open_tab;
