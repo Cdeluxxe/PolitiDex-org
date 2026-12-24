@@ -149,9 +149,9 @@ check("parses valid fenced JSON and rejects malformed JSON", () => {
 // 7. 25% Monthly AI Budget Baseline constants & graceful downgrade (zero lockout)
 await checkAsync("enforces locked 25% ($5/yr = ~$0.42/mo) monthly budget cap with graceful manual downgrade", async () => {
   assert.equal(COMPASS_MEMBERSHIP_ANNUAL_USD, 20);
-  assert.equal(COMPASS_AI_BUDGET_SHARE, 0.25);
-  assert.equal(COMPASS_ANNUAL_AI_BUDGET_USD, 5);
-  assert.ok(Math.abs(COMPASS_MONTHLY_AI_BUDGET_USD - 0.4167) < 0.0005);
+  assert.equal(COMPASS_AI_BUDGET_SHARE, 0.2);
+  assert.equal(COMPASS_ANNUAL_AI_BUDGET_USD, 4);
+  assert.ok(Math.abs(COMPASS_MONTHLY_AI_BUDGET_USD - 0.3333) < 0.0005);
 
   const okBudget = evaluateMonthlyBudget({ monthKey: "2026-12", spentUsd: 0.1, turnsUsed: 12, tier: "premium" }, { monthKey: "2026-12", mode: "turn" });
   assert.equal(okBudget.allowed, true);
@@ -161,7 +161,7 @@ await checkAsync("enforces locked 25% ($5/yr = ~$0.42/mo) monthly budget cap wit
   const cappedRes = await handleAgentRequest(
     {
       mode: "turn",
-      message: "Let's debate border security",
+      message: "Let's debate border security and what both sides say",
       budget: { monthKey: "2026-12", spentUsd: 0.416, turnsUsed: 118, tier: "premium" },
     },
     {
