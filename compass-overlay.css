@@ -2604,3 +2604,20 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
     border-radius: 14px;
   }
 }
+
+/* ── Phase 4: guest taste → Join the People cap card ─────────────────────── */
+.pdx-co-guest-cap {
+  align-self: stretch;
+  margin: 0.35rem 0 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: linear-gradient(180deg, rgba(20, 34, 66, 0.96), rgba(12, 22, 46, 0.96));
+  color: #e8eefb;
+  font-style: normal;
+}
+.pdx-co-guest-cap-title { margin: 0 0 0.3rem; font-weight: 700; color: #f1d27a; }
+.pdx-co-guest-cap-body { margin: 0 0 0.35rem; font-size: 0.9rem; line-height: 1.4; }
+.pdx-co-guest-cap-reset { margin: 0 0 0.45rem; font-size: 0.8rem; color: #b9c9e6; }
+.pdx-co-guest-cap-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.pdx-co-guest-cap-cta { text-decoration: none; }

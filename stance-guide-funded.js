@@ -8,7 +8,7 @@
         show_evidence, open_confirm_card, park_topic, clear_highlight, revert_screen)
      3. Parked adjacent topics queue from debate/Q&A multi-topic weaving
      4. Pre-turn checkpoint stack + instant Stop-and-Revert interrupt
-     5. 25% monthly refill budget tracking ($5/yr = ~$0.42/mo) + automatic
+     5. 25% monthly refill budget tracking ($4/yr = ~$0.33/mo) + automatic
         default-to-manual fallback on cap hit, network/gateway error, or toggle
    HARD SUNLIGHT RULE: this controller NEVER saves a stance to storage.
    ════════════════════════════════════════════════════════════════════════════ */
@@ -41,8 +41,8 @@
       tierLabel: isFree ? 'Free' : (t === 'basic' ? 'Basic Membership' : 'Premium Compass'),
       monthKey: currentMonthKey(),
       spentUsd: 0,
-      budgetUsd: isFree ? 0.08 : 0.4167,
-      remainingUsd: isFree ? 0.08 : 0.4167,
+      budgetUsd: isFree ? 0.08 : 0.3333,
+      remainingUsd: isFree ? 0.08 : 0.3333,
       turnsUsed: 0,
       turnCap: isFree ? 20 : 120,
       percentUsed: 0
@@ -85,6 +85,114 @@
       lastError: s.lastError,
       history: s.history.slice()
     };
+  }
+
+  // ── Phase 4: prove sign-in to the server so signed-in accounts are never
+  // treated as guests. Many Compass pages do not load the Firebase SDK, so the
+  // token is read from Firebase's own local persistence (IndexedDB
+  // firebaseLocalStorageDb, or localStorage) and refreshed with the public web
+  // API key when it has expired. Guests resolve null and send no header.
+  var FIREBASE_WEB_API_KEY = root.__FIREBASE_API_KEY__ || 'AIzaSyDNkLuB8wmLuz38dfL8ZP6rvnv-efZvnyU';
+
+  function sdkUser() {
+    try {
+      var fb = root.firebase;
+      var cu = fb && fb.auth && typeof fb.auth === 'function' ? fb.auth().currentUser : null;
+      if (cu && !cu.isAnonymous && typeof cu.getIdToken === 'function') return cu;
+    } catch (e) {}
+    try {
+      var pu = root.PDXAuth && root.PDXAuth.state === 'in' ? root.PDXAuth.user : null;
+      if (pu && !pu.isAnonymous && typeof pu.getIdToken === 'function') return pu;
+    } catch (e) {}
+    return null;
+  }
+
+  function persistedFromLocalStorage() {
+    try {
+      var ls = root.localStorage;
+      if (!ls) return null;
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i);
+        if (k && k.indexOf('firebase:authUser:') === 0) {
+          var v = JSON.parse(ls.getItem(k) || 'null');
+          if (v && v.uid && !v.isAnonymous && v.stsTokenManager) return v;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function persistedFromIndexedDb() {
+    return new Promise(function (resolve) {
+      var done = false;
+      function fin(v) { if (!done) { done = true; resolve(v || null); } }
+      try {
+        if (!root.indexedDB || typeof root.indexedDB.open !== 'function') return fin(null);
+        var open = root.indexedDB.open('firebaseLocalStorageDb');
+        open.onerror = function () { fin(null); };
+        open.onblocked = function () { fin(null); };
+        open.onupgradeneeded = function () {
+          // Database did not exist: nobody is persisted. Abort creation.
+          try { open.transaction.abort(); } catch (e) {}
+          fin(null);
+        };
+        open.onsuccess = function () {
+          var db = open.result;
+          try {
+            if (!db.objectStoreNames.contains('firebaseLocalStorage')) { db.close(); return fin(null); }
+            var req = db.transaction('firebaseLocalStorage', 'readonly').objectStore('firebaseLocalStorage').getAll();
+            req.onsuccess = function () {
+              var rows = req.result || [];
+              var found = null;
+              for (var i = 0; i < rows.length; i++) {
+                var row = rows[i];
+                var key = row && row.fbase_key ? String(row.fbase_key) : '';
+                var val = row && row.value ? row.value : null;
+                if (key.indexOf('firebase:authUser:') === 0 && val && val.uid && !val.isAnonymous && val.stsTokenManager) { found = val; break; }
+              }
+              try { db.close(); } catch (e) {}
+              fin(found);
+            };
+            req.onerror = function () { try { db.close(); } catch (e) {} fin(null); };
+          } catch (e) { try { db.close(); } catch (e2) {} fin(null); }
+        };
+        setTimeout(function () { fin(null); }, 1500);
+      } catch (e) { fin(null); }
+    });
+  }
+
+  function refreshPersistedToken(refreshToken) {
+    if (!refreshToken || typeof fetch !== 'function') return Promise.resolve(null);
+    try {
+      return fetch('https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(FIREBASE_WEB_API_KEY), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(refreshToken)
+      }).then(function (r) { return r && r.ok ? r.json() : null; })
+        .then(function (j) { return j && (j.id_token || j.access_token) ? (j.id_token || j.access_token) : null; })
+        .catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  function getSignedInIdToken() {
+    var u = sdkUser();
+    if (u) {
+      try { return Promise.resolve(u.getIdToken()).then(function (t) { return t || null; }, function () { return persistedToken(); }); }
+      catch (e) { return persistedToken(); }
+    }
+    return persistedToken();
+  }
+
+  function persistedToken() {
+    return persistedFromIndexedDb().then(function (v) {
+      v = v || persistedFromLocalStorage();
+      if (!v || !v.stsTokenManager) return null;
+      var m = v.stsTokenManager;
+      var exp = Number(m.expirationTime || 0);
+      if (m.accessToken && exp && exp - Date.now() > 60000) return m.accessToken;
+      if (m.refreshToken) return refreshPersistedToken(m.refreshToken);
+      return m.accessToken || null;
+    }).catch(function () { return null; });
   }
 
   function createFundedController(opts) {
@@ -291,9 +399,14 @@
 
       inflightAbort = typeof AbortController !== 'undefined' ? new AbortController() : null;
       try {
+        var reqHeaders = { 'Content-Type': 'application/json' };
+        try {
+          var idToken = await getSignedInIdToken();
+          if (idToken) reqHeaders.Authorization = 'Bearer ' + idToken;
+        } catch (e) {}
         var res = await fetchImpl(ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: reqHeaders,
           body: JSON.stringify(reqBody),
           signal: inflightAbort ? inflightAbort.signal : undefined
         });
@@ -316,6 +429,15 @@
           state.status = data.fallback_to_manual ? 'manual' : 'interrupted';
           if (data.fallback_to_manual) state.fallbackReason = 'voice_manual_command';
           onScreenAction({ type: 'revert_screen' });
+          notify();
+          return data;
+        }
+
+        // Phase 4: a guest-taste cap is not an AI outage. Hand it back as-is so
+        // the overlay can show the Join the People card, and keep AI mode on so
+        // the next turn (after reset or sign-in) reaches the server again.
+        if (data && (data.guest_capped || data.account_capped || (data.capped && (data.scope === 'guest' || data.scope === 'account')))) {
+          state.status = 'idle';
           notify();
           return data;
         }
@@ -421,6 +543,7 @@
   root.PDXStanceGuideFunded = {
     ENDPOINT: ENDPOINT,
     ALLOWED_ACTIONS: ALLOWED_ACTIONS,
-    createFundedController: createFundedController
+    createFundedController: createFundedController,
+    getSignedInIdToken: getSignedInIdToken
   };
 })(typeof window !== 'undefined' ? window : globalThis);

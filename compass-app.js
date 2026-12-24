@@ -134,6 +134,29 @@
       chatLogEl.scrollTop = chatLogEl.scrollHeight;
     }
 
+    // Phase 4: guest taste used up → warm Join the People link (never a paywall).
+    function appendGuestCapLink(res) {
+      if (!chatLogEl || !res || !(res.guest_capped === true || res.account_capped === true || (res.capped === true && (res.scope === 'guest' || res.scope === 'account')))) return;
+      var isAccount = res.scope === 'account' || res.account_capped === true;
+      var meta = res.guest_cap && typeof res.guest_cap === 'object' ? res.guest_cap
+        : res.account_cap && typeof res.account_cap === 'object' ? res.account_cap : res;
+      var url = String(meta.ctaUrl || res.ctaUrl || '/me.html#pdx-me-membership');
+      if (!/^\/[a-z0-9\-._~\/]*(#[a-z0-9\-_]+)?$/i.test(url)) url = '/me.html#pdx-me-membership';
+      var div = doc.createElement('div');
+      div.className = 'cp-msg cp-msg-system cp-guest-cap';
+      div.setAttribute('data-guest-cap', '1');
+      var a = doc.createElement('a');
+      a.href = url;
+      a.className = 'cp-guest-cap-cta';
+      a.textContent = String(meta.ctaLabel || res.ctaLabel || (isAccount ? 'See Membership' : 'Join the People')) + ' \u2192';
+      div.appendChild(doc.createTextNode(isAccount
+        ? 'PolitiDex is free to browse, always. Membership gives you the full Compass AI allowance. '
+        : 'PolitiDex is free to browse. Joining is free too and unlocks a bigger daily and monthly Compass allowance. '));
+      div.appendChild(a);
+      chatLogEl.appendChild(div);
+      chatLogEl.scrollTop = chatLogEl.scrollHeight;
+    }
+
     function setConfirmDirection(dir) {
       selectedConfirmDirection = dir || 'unclear';
       dirButtons.forEach(function (btn) {
@@ -144,9 +167,9 @@
     function renderBudget(b) {
       if (!b || !budgetTextEl || !budgetFillEl) return;
       var spent = Number(b.spentUsd || 0).toFixed(2);
-      var cap = Number(b.budgetUsd || 0.4167).toFixed(2);
+      var cap = Number(b.budgetUsd || 0.3333).toFixed(2);
       var pct = Math.min(100, Math.max(0, Number(b.percentUsed || 0)));
-      budgetTextEl.textContent = '25% Monthly AI Refill: $' + spent + ' / $' + cap + ' (' + (b.turnsUsed || 0) + ' turns)';
+      budgetTextEl.textContent = 'Monthly AI Refill: $' + spent + ' / $' + cap + ' (' + (b.turnsUsed || 0) + ' turns)';
       budgetFillEl.style.width = pct + '%';
     }
 
@@ -339,6 +362,7 @@
       var res = await controller.sendTurn(text);
       if (res && res.reply) {
         appendMessage('compass', res.reply);
+        appendGuestCapLink(res);
       } else if (res && res.fallback_to_manual) {
         appendMessage('system', 'Switched smoothly to Manual Mode (' + (res.fallback_reason || 'offline') + '). All topics and stances stay 100% available.');
       }
@@ -378,6 +402,7 @@
           var res = await controller.sendVoiceAudio(b64, blob.type || 'audio/webm');
           if (res && res.transcript) appendMessage('user', res.transcript);
           if (res && res.reply) appendMessage('compass', res.reply);
+          appendGuestCapLink(res);
         };
 
         activeRecorder.start();

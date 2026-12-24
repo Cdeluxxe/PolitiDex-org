@@ -8,7 +8,7 @@
 // Every response returns validated screen-control actions, parked adjacent
 // topics, and a draft stance proposal that requires an explicit client-side
 // "Confirm & Save" click. Enforces Colt's locked 25% monthly AI budget
-// baseline ($5/yr = ~$0.42/mo) with graceful downgrade to manual mode.
+// member price cap ($4/yr = ~$0.33/mo) with graceful downgrade to manual mode.
 
 import type { Config } from "@netlify/functions";
 import Anthropic from "@anthropic-ai/sdk";
@@ -23,6 +23,16 @@ import {
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
 import { getStore } from "@netlify/blobs";
+import { verifyUser } from "../../db/firebase-auth.js";
+import {
+  GUEST_USAGE_STORE,
+  guestUsageKey,
+  normalizeGuestUsage,
+  recordGuestTasteTurn,
+  accountUsageKey,
+} from "../lib/compass-guest-cap.mjs";
+import { accountHash, isMember } from "../lib/membership-core.mjs";
+import { voiceMembership } from "../../db/schema.js";
 import { and, desc, eq, inArray, ne, notInArray } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import {
@@ -161,6 +171,99 @@ async function callVoiceModel(opts: { audioBase64: string; mimeType: string; mod
   return { transcript: (res.text || "").trim() };
 }
 
+// ── 3-tier Compass usage caps (Colt, Dec 24 2026) ────────────────────────────
+// Tier 1  Guest (signed out):              5 AI replies/day, 15/month → Join the People
+// Tier 2  Join the People (free account):  8 AI replies/day, 30/month → Membership
+// Tier 3  Paid member:                     $4/yr Compass AI price cap (monthly refill)
+// A request is "signed in" only when it carries a Firebase ID token that
+// verifies server-side for a non-anonymous account. A signed-in account is a
+// paid member only when its voice_membership row (keyed by the same account
+// hash the membership endpoint uses) is active; a lookup error fails closed to
+// the free-account tier. Guests are counted per hashed IP and free accounts per
+// hashed uid, server-side in Netlify Blobs (strong consistency), with a
+// warm-instance memory fallback if Blobs is unavailable.
+const guestUsageMemory = new Map<string, any>();
+
+async function callerAccount(req: Request): Promise<{ uid: string } | null> {
+  const header = req.headers.get("authorization") || "";
+  if (!header.startsWith("Bearer ")) return null;
+  try {
+    const user = await verifyUser(req);
+    return user && user.uid && !user.isAnonymous ? { uid: String(user.uid) } : null;
+  } catch {
+    return null;
+  }
+}
+
+async function callerIsPaidMember(uid: string): Promise<boolean> {
+  try {
+    const [row] = await db
+      .select({ status: voiceMembership.status, currentPeriodEnd: voiceMembership.currentPeriodEnd })
+      .from(voiceMembership)
+      .where(eq(voiceMembership.accountHash, accountHash(uid)));
+    return isMember(row || null);
+  } catch {
+    return false;
+  }
+}
+
+function guestStore(): any {
+  try {
+    return getStore({ name: GUEST_USAGE_STORE, consistency: "strong" });
+  } catch {
+    return null;
+  }
+}
+
+async function loadGuestUsage(key: string) {
+  const store = guestStore();
+  if (store) {
+    try {
+      const v = await store.get(key, { type: "json" });
+      if (v) return v;
+    } catch {
+      /* fall through to memory */
+    }
+  }
+  return guestUsageMemory.get(key) || null;
+}
+
+async function saveGuestUsage(key: string, value: any) {
+  guestUsageMemory.set(key, value);
+  if (guestUsageMemory.size > 5000) {
+    const first = guestUsageMemory.keys().next().value;
+    if (first) guestUsageMemory.delete(first);
+  }
+  const store = guestStore();
+  if (store) {
+    try { await store.setJSON(key, value); } catch { /* memory copy still counts on this instance */ }
+  }
+}
+
+async function buildGuestGate(ip: string, accountUid: string | null = null) {
+  const key = accountUid ? accountUsageKey(accountUid) : guestUsageKey(ip);
+  const scope = accountUid ? "account" : "guest";
+  const now = new Date();
+  let current = normalizeGuestUsage(await loadGuestUsage(key), now);
+  return {
+    scope,
+    get usage() { return current; },
+    usageAfter() { return current; },
+    async recordTurn() {
+      // Re-read so parallel turns from the same guest are less likely to be lost.
+      const latest = normalizeGuestUsage(await loadGuestUsage(key), new Date());
+      const base = {
+        dayKey: current.dayKey,
+        monthKey: current.monthKey,
+        dayUsed: Math.max(latest.dayUsed, current.dayUsed),
+        monthUsed: Math.max(latest.monthUsed, current.monthUsed),
+      };
+      current = recordGuestTasteTurn(base, new Date());
+      await saveGuestUsage(key, current);
+    },
+  };
+}
+
 export default async (req: Request) => {
   if (req.method !== "POST") {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
@@ -188,6 +291,15 @@ export default async (req: Request) => {
 
   const mergedBudget = mergeIpBudget(ip, body?.budget);
 
+  // 3-tier caps: guests get the 5/15 taste, free signed-in accounts get the
+  // 8/30 allowance, paid members skip the daily/monthly gate and keep the
+  // $4/yr monthly refill budget.
+  const account = await callerAccount(req);
+  const signedIn = !!account;
+  const paidMember = account ? await callerIsPaidMember(account.uid) : false;
+  const viewerTier: "guest" | "account" | "member" = !account ? "guest" : paidMember ? "member" : "account";
+  const guestGate = viewerTier === "member" ? null : await buildGuestGate(ip, viewerTier === "account" ? account!.uid : null);
+
   // Who Reps Me handoff (Colt, Dec 23 2026): Compass never runs its own ZIP-only
   // rep lookup and never asks for a ZIP in chat. "My reps" questions, a ZIP, or a
   // street address are handed to Who Reps Me (/find, #pdx-map-search-input) by the
@@ -203,6 +315,8 @@ export default async (req: Request) => {
       loadExtraBillRows,
       loadLiveStances,
       loadLiveVotingRecord,
+      guestGate,
+      viewerTier,
       env: {
         STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
         STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
@@ -212,6 +326,10 @@ export default async (req: Request) => {
 
   if (result?.mode === "frontier" && result?.budget) {
     recordIpBudget(ip, result.budget);
+  }
+
+  if (result && typeof result === "object") {
+    (result as any).viewer = { signedIn, scope: viewerTier, member: paidMember };
   }
 
   return Response.json(result, {
