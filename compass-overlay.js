@@ -695,7 +695,7 @@
           '<div class="pdx-co-chips" hidden aria-label="Topics you also touched on"></div>' +
           '<form class="pdx-co-form">' +
             '<label class="sr-only" for="pdx-co-input" style="position:absolute;left:-9999px">Your question for Compass</label>' +
-            '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="A bill, an issue, someone in office…"></textarea>' +
+            '<textarea id="pdx-co-input" class="pdx-co-input" rows="3" inputmode="text" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" autocorrect="on" spellcheck="true" placeholder="What\'s on your mind — a bill, an issue, someone in office?"></textarea>' +
             '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Mic mute / unmute (never interrupts Compass)"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
           '</form>' +
@@ -1649,6 +1649,79 @@
     ui.budget.textContent = 'Monthly AI Refill: $' + Number(b.spentUsd || 0).toFixed(2) + ' / $' + Number(b.budgetUsd || 0.4167).toFixed(2);
   }
 
+  /* ══ Phase 4: guest taste → Join the People cap card ═══════════════════════
+     When the server says a signed-out visitor used up the guest taste
+     ({ guest_capped: true, scope: 'guest', ... , ctaUrl, ctaLabel }), show the
+     warm reply plus a calm Join the People card. PolitiDex stays free to
+     browse; joining unlocks a bigger daily and monthly Compass allowance. */
+  var GUEST_CAP_CTA_URL = '/me.html#pdx-me-membership';
+  var GUEST_CAP_CTA_LABEL = 'Join the People';
+
+  function isGuestCapResult(res) {
+    return !!(res && (res.guest_capped === true || (res.capped === true && res.scope === 'guest')));
+  }
+
+  function safeGuestCapUrl(u) {
+    u = String(u || '');
+    return /^\/[a-z0-9\-._~\/]*(#[a-z0-9\-_]+)?$/i.test(u) ? u : GUEST_CAP_CTA_URL;
+  }
+
+  function guestCapResetText(iso) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleString('en-US', { timeZone: 'America/Denver', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' MT';
+    } catch (e) { return ''; }
+  }
+
+  function renderGuestCapCard(res) {
+    if (!ui || !ui.log) return null;
+    var meta = (res && res.guest_cap && typeof res.guest_cap === 'object') ? res.guest_cap : (res || {});
+    var old = ui.log.querySelector('[data-guest-cap]');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var card = doc.createElement('div');
+    card.className = 'pdx-co-msg pdx-co-guest-cap';
+    card.setAttribute('data-guest-cap', '1');
+    card.setAttribute('role', 'note');
+    var title = doc.createElement('p');
+    title.className = 'pdx-co-guest-cap-title';
+    title.textContent = 'Enjoying Compass? Join the People';
+    var body = doc.createElement('p');
+    body.className = 'pdx-co-guest-cap-body';
+    var period = meta.period === 'monthly' ? 'monthly' : 'daily';
+    var limit = Number(meta.limit);
+    var usedLine = Number.isFinite(limit) && limit > 0
+      ? 'You\'ve used ' + (period === 'monthly' ? 'this month\'s' : 'today\'s') + ' guest taste (' + limit + ' AI ' + (limit === 1 ? 'reply' : 'replies') + '). '
+      : '';
+    body.textContent = usedLine + 'PolitiDex is free to browse, always. Joining the People is free too, and it unlocks a bigger daily and monthly Compass allowance.';
+    card.appendChild(title);
+    card.appendChild(body);
+    var reset = guestCapResetText(meta.resetAt);
+    if (reset) {
+      var r = doc.createElement('p');
+      r.className = 'pdx-co-guest-cap-reset';
+      r.textContent = 'Your guest taste opens up again ' + reset + '.';
+      card.appendChild(r);
+    }
+    var row = doc.createElement('div');
+    row.className = 'pdx-co-guest-cap-actions';
+    var a = doc.createElement('a');
+    a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm pdx-co-guest-cap-cta';
+    a.href = safeGuestCapUrl(meta.ctaUrl || res.ctaUrl);
+    a.textContent = String(meta.ctaLabel || res.ctaLabel || GUEST_CAP_CTA_LABEL);
+    row.appendChild(a);
+    var dismiss = doc.createElement('button');
+    dismiss.type = 'button';
+    dismiss.className = 'pdx-co-btn pdx-co-btn-sm pdx-co-btn-quiet pdx-co-guest-cap-dismiss';
+    dismiss.textContent = 'Keep browsing';
+    dismiss.addEventListener('click', function () { if (card.parentNode) card.parentNode.removeChild(card); });
+    row.appendChild(dismiss);
+    card.appendChild(row);
+    ui.log.appendChild(card);
+    ui.log.scrollTop = ui.log.scrollHeight;
+    return card;
+  }
+
   function handleResult(res, spoken) {
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
     if (!res) { setState('idle'); return; }
@@ -1657,6 +1730,13 @@
       appendMessage('system', 'Stopped and reverted.');
       clearHighlight();
       setState('idle');
+      return;
+    }
+    if (isGuestCapResult(res)) {
+      if (res.reply) appendMessage('compass', res.reply);
+      renderGuestCapCard(res);
+      setState('idle');
+      if (voiceLoop && !micMuted()) { try { syncDockControls(); } catch (e) {} }
       return;
     }
     if (res.fallback_to_manual || res.mode === 'manual') {
@@ -8443,6 +8523,8 @@
     readGuidedFlow: readGuided,
     stopCompassGuide: stopCompassGuide,
     QUESTION: QUESTION,
+    isGuestCapResult: isGuestCapResult,
+    renderGuestCapCard: renderGuestCapCard,
     INTRO_TOTAL_MS: INTRO_TOTAL_MS,
     ROSE_SVG: ROSE_SVG,
     CHAT_KEY: CHAT_KEY,

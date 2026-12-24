@@ -29,6 +29,7 @@ import {
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
+import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
@@ -867,6 +868,8 @@ export async function handleAgentRequest(body, deps) {
     callVoiceModel,
     env = {},
     monthKey,
+    // Phase 4: { usage } for an unauthenticated visitor, null/undefined when signed in.
+    guestGate = null,
   } = deps || {};
 
   const validIssueKeys = new Set(issueKeys);
@@ -945,6 +948,11 @@ export async function handleAgentRequest(body, deps) {
     if (audioBase64.length > MAX_AUDIO_BASE64_BYTES) {
       return buildManualFallback("audio_too_large", null, budgetEval);
     }
+    // Phase 4: a guest who used up the taste never spends a paid voice call.
+    if (guestGate) {
+      const gEv = evaluateGuestTaste(guestGate.usage);
+      if (gEv.capped) return buildGuestCapResponse(gEv, null, budgetEval);
+    }
     if (typeof callVoiceModel !== "function") {
       return buildManualFallback("voice_gateway_unavailable", null, budgetEval);
     }
@@ -1005,6 +1013,15 @@ export async function handleAgentRequest(body, deps) {
     if (piTurn) return piTurn;
     const ifTurn = issueFileNavTurn(userText, transcript, budgetEval);
     if (ifTurn) return ifTurn;
+  }
+
+  // Phase 4 guest taste: checked only here, right before the paid thinking
+  // call, so every deterministic (free) Compass turn above still works for a
+  // capped guest. Signed-in accounts never pass guestGate.
+  let guestEval = null;
+  if (guestGate) {
+    guestEval = evaluateGuestTaste(guestGate.usage);
+    if (guestEval.capped) return buildGuestCapResponse(guestEval, transcript, budgetEval);
   }
 
   if (typeof callThinkingModel !== "function") {
@@ -1091,9 +1108,19 @@ export async function handleAgentRequest(body, deps) {
             disclosure: siteKnowledge.disclosure || null,
           }
         : null;
+    // Phase 4: count this paid AI reply against the guest taste (the endpoint
+    // persists it) and tell the guest how much taste is left.
+    let guestMeta = null;
+    if (guestGate && guestEval) {
+      if (typeof guestGate.recordTurn === "function") {
+        try { await guestGate.recordTurn(); } catch { /* taste accounting never breaks a reply */ }
+      }
+      guestMeta = guestTasteMeta(evaluateGuestTaste(guestGate.usageAfter ? guestGate.usageAfter() : guestGate.usage));
+    }
     return stripFalseCompassOpenedClaim({
       ...validated,
       ...(knowledgeMeta ? { site_knowledge: knowledgeMeta } : {}),
+      ...(guestMeta ? { guest_taste: guestMeta } : {}),
       transcript,
       budget: updatedBudget,
     });

@@ -134,6 +134,25 @@
       chatLogEl.scrollTop = chatLogEl.scrollHeight;
     }
 
+    // Phase 4: guest taste used up → warm Join the People link (never a paywall).
+    function appendGuestCapLink(res) {
+      if (!chatLogEl || !res || !(res.guest_capped === true || (res.capped === true && res.scope === 'guest'))) return;
+      var meta = res.guest_cap && typeof res.guest_cap === 'object' ? res.guest_cap : res;
+      var url = String(meta.ctaUrl || res.ctaUrl || '/me.html#pdx-me-membership');
+      if (!/^\/[a-z0-9\-._~\/]*(#[a-z0-9\-_]+)?$/i.test(url)) url = '/me.html#pdx-me-membership';
+      var div = doc.createElement('div');
+      div.className = 'cp-msg cp-msg-system cp-guest-cap';
+      div.setAttribute('data-guest-cap', '1');
+      var a = doc.createElement('a');
+      a.href = url;
+      a.className = 'cp-guest-cap-cta';
+      a.textContent = String(meta.ctaLabel || res.ctaLabel || 'Join the People') + ' \u2192';
+      div.appendChild(doc.createTextNode('PolitiDex is free to browse. Joining is free too and unlocks a bigger daily and monthly Compass allowance. '));
+      div.appendChild(a);
+      chatLogEl.appendChild(div);
+      chatLogEl.scrollTop = chatLogEl.scrollHeight;
+    }
+
     function setConfirmDirection(dir) {
       selectedConfirmDirection = dir || 'unclear';
       dirButtons.forEach(function (btn) {
@@ -339,6 +358,7 @@
       var res = await controller.sendTurn(text);
       if (res && res.reply) {
         appendMessage('compass', res.reply);
+        appendGuestCapLink(res);
       } else if (res && res.fallback_to_manual) {
         appendMessage('system', 'Switched smoothly to Manual Mode (' + (res.fallback_reason || 'offline') + '). All topics and stances stay 100% available.');
       }
@@ -378,6 +398,7 @@
           var res = await controller.sendVoiceAudio(b64, blob.type || 'audio/webm');
           if (res && res.transcript) appendMessage('user', res.transcript);
           if (res && res.reply) appendMessage('compass', res.reply);
+          appendGuestCapLink(res);
         };
 
         activeRecorder.start();

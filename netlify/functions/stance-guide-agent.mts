@@ -23,6 +23,13 @@ import {
   handleAgentRequest,
 } from "../lib/stance-guide-agent-core.mjs";
 import { getStore } from "@netlify/blobs";
+import { verifyUser } from "../../db/firebase-auth.js";
+import {
+  GUEST_USAGE_STORE,
+  guestUsageKey,
+  normalizeGuestUsage,
+  recordGuestTasteTurn,
+} from "../lib/compass-guest-cap.mjs";
 import { and, desc, eq, inArray, ne, notInArray } from "drizzle-orm";
 import { db } from "../../db/index.js";
 import {
@@ -161,6 +168,80 @@ async function callVoiceModel(opts: { audioBase64: string; mimeType: string; mod
   return { transcript: (res.text || "").trim() };
 }
 
+// ── Phase 4: guest taste → Join the People daily/monthly cap ────────────────
+// A request is "signed in" only when it carries a Firebase ID token that
+// verifies server-side for a non-anonymous account. Signed-in accounts keep the
+// existing monthly refill flow untouched. Everyone else is a guest, and the
+// guest taste is counted server-side per hashed IP in Netlify Blobs (strong
+// consistency), with a warm-instance memory fallback if Blobs is unavailable.
+const guestUsageMemory = new Map<string, any>();
+
+async function callerIsSignedIn(req: Request): Promise<boolean> {
+  const header = req.headers.get("authorization") || "";
+  if (!header.startsWith("Bearer ")) return false;
+  try {
+    const user = await verifyUser(req);
+    return !!(user && user.uid && !user.isAnonymous);
+  } catch {
+    return false;
+  }
+}
+
+function guestStore(): any {
+  try {
+    return getStore({ name: GUEST_USAGE_STORE, consistency: "strong" });
+  } catch {
+    return null;
+  }
+}
+
+async function loadGuestUsage(key: string) {
+  const store = guestStore();
+  if (store) {
+    try {
+      const v = await store.get(key, { type: "json" });
+      if (v) return v;
+    } catch {
+      /* fall through to memory */
+    }
+  }
+  return guestUsageMemory.get(key) || null;
+}
+
+async function saveGuestUsage(key: string, value: any) {
+  guestUsageMemory.set(key, value);
+  if (guestUsageMemory.size > 5000) {
+    const first = guestUsageMemory.keys().next().value;
+    if (first) guestUsageMemory.delete(first);
+  }
+  const store = guestStore();
+  if (store) {
+    try { await store.setJSON(key, value); } catch { /* memory copy still counts on this instance */ }
+  }
+}
+
+async function buildGuestGate(ip: string) {
+  const key = guestUsageKey(ip);
+  const now = new Date();
+  let current = normalizeGuestUsage(await loadGuestUsage(key), now);
+  return {
+    get usage() { return current; },
+    usageAfter() { return current; },
+    async recordTurn() {
+      // Re-read so parallel turns from the same guest are less likely to be lost.
+      const latest = normalizeGuestUsage(await loadGuestUsage(key), new Date());
+      const base = {
+        dayKey: current.dayKey,
+        monthKey: current.monthKey,
+        dayUsed: Math.max(latest.dayUsed, current.dayUsed),
+        monthUsed: Math.max(latest.monthUsed, current.monthUsed),
+      };
+      current = recordGuestTasteTurn(base, new Date());
+      await saveGuestUsage(key, current);
+    },
+  };
+}
+
 export default async (req: Request) => {
   if (req.method !== "POST") {
     return Response.json({ error: "Method not allowed" }, { status: 405 });
@@ -188,6 +269,11 @@ export default async (req: Request) => {
 
   const mergedBudget = mergeIpBudget(ip, body?.budget);
 
+  // Phase 4: guests (no verified sign-in) get the guest taste; signed-in
+  // accounts skip the guest gate entirely.
+  const signedIn = await callerIsSignedIn(req);
+  const guestGate = signedIn ? null : await buildGuestGate(ip);
+
   // Who Reps Me handoff (Colt, Dec 23 2026): Compass never runs its own ZIP-only
   // rep lookup and never asks for a ZIP in chat. "My reps" questions, a ZIP, or a
   // street address are handed to Who Reps Me (/find, #pdx-map-search-input) by the
@@ -203,6 +289,7 @@ export default async (req: Request) => {
       loadExtraBillRows,
       loadLiveStances,
       loadLiveVotingRecord,
+      guestGate,
       env: {
         STANCE_GUIDE_THINK_MODEL: process.env.STANCE_GUIDE_THINK_MODEL || DEFAULT_THINK_MODEL,
         STANCE_GUIDE_VOICE_MODEL: process.env.STANCE_GUIDE_VOICE_MODEL || DEFAULT_VOICE_MODEL,
@@ -212,6 +299,10 @@ export default async (req: Request) => {
 
   if (result?.mode === "frontier" && result?.budget) {
     recordIpBudget(ip, result.budget);
+  }
+
+  if (result && typeof result === "object") {
+    (result as any).viewer = { signedIn, scope: signedIn ? "account" : "guest" };
   }
 
   return Response.json(result, {
