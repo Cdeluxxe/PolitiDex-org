@@ -169,6 +169,22 @@ function canonState(v) {
  * Validate a proposed action { id, value } (or a bare id string).
  * Returns { id, page, value? } or null.
  */
+/**
+ * A full street address safe to type into Who Reps Me's lookup box:
+ * 6-120 chars, starts with a house number, contains a street word, and only
+ * plain address characters (letters, digits, spaces, . , # ' -). No URLs,
+ * markup, selectors or scripts.
+ */
+export function isCompassStreetAddress(v) {
+  const s = String(v == null ? "" : v).trim();
+  if (s.length < 6 || s.length > 120) return false;
+  if (!/^[0-9][0-9A-Za-z .,'#-]*$/.test(s)) return false;
+  if (!/^\d{1,6}[A-Za-z]?\s+\S/.test(s)) return false;
+  if (!/[A-Za-z]{2}/.test(s)) return false;
+  if (/https?:|javascript:|www\./i.test(s)) return false;
+  return true;
+}
+
 export function validateCompassInpageAction(raw) {
   let obj = raw;
   if (typeof raw === "string") obj = { id: raw };
@@ -185,8 +201,10 @@ export function validateCompassInpageAction(raw) {
   if (obj.page !== undefined && obj.page !== spec.page) return null;
   let v = obj.value !== undefined ? obj.value : obj.zip;
   if (spec.kind === "zip") {
-    v = typeof v === "number" && Number.isInteger(v) ? String(v) : String(v == null ? "" : v).trim();
-    if (!COMPASS_ZIP_RE.test(v)) return null;
+    v = typeof v === "number" && Number.isInteger(v) ? String(v) : String(v == null ? "" : v).trim().replace(/\s+/g, " ");
+    // Who Reps Me handoff: a 5-digit ZIP or a full street address, entered into
+    // /find's #pdx-map-search-input (which accepts either).
+    if (!COMPASS_ZIP_RE.test(v) && !isCompassStreetAddress(v)) return null;
     out.value = v;
     return out;
   }
@@ -291,38 +309,79 @@ function normText(s) {
 const ZIP_VERB_RE =
   /\b(look ?up|lookup|find|check|search|show|see|locate|pull up|reps?|representatives?|districts?|who represents|who are|who is|who's|whos)\b/;
 
+const SPLIT_ZIP_NOTE =
+  "A ZIP code can span more than one district, so for your exact federal and state reps, enter your full street address there.";
+
+// Street address inside a message: a house number followed (within a few words)
+// by a street suffix. The address runs from the house number to the end of the
+// clause (city, state and ZIP included), trimmed of trailing chatter.
+const STREET_START_RE =
+  /\b(\d{1,6}[a-z]?(?:\s+[a-z0-9.'#-]+){1,5}?\s+(?:street|st|avenue|ave|road|rd|boulevard|blvd|drive|dr|lane|ln|way|court|ct|circle|cir|place|pl|parkway|pkwy|highway|hwy|terrace|ter|trail|trl|loop|square|sq))\b\.?/i;
+
+/** Pull a street address out of the visitor's message, or null. */
+export function extractCompassStreetAddress(text) {
+  const raw = String(text || "").replace(/\s+/g, " ").trim();
+  const m = STREET_START_RE.exec(raw);
+  if (!m) return null;
+  let addr = raw.slice(m.index);
+  // Stop at sentence end or a new clause.
+  addr = addr.split(/[?!;]|\.\s|\.$/)[0];
+  addr = addr.replace(/\s+(please|thanks|thank you|thx)\b.*$/i, "");
+  addr = addr.replace(/[^0-9A-Za-z .,'#-]+/g, " ").replace(/\s+/g, " ").replace(/[\s,.'-]+$/, "").trim();
+  return isCompassStreetAddress(addr) ? addr : null;
+}
+
 /**
- * "look up my reps for 84095", "find my districts in ZIP 90210",
- * "check ZIP 84101 on reps" → /find?zip=XXXXX (+ zip_lookup action).
+ * Who Reps Me handoff (Colt, Dec 23 2026). Compass never looks reps up itself
+ * and never asks for a ZIP in chat:
+ *   "my address is 123 Main St, Layton UT 84041" → /find + zip_lookup(address)
+ *   "look up my reps for 84095", "84041" → /find?zip=XXXXX + zip_lookup,
+ *     with a note that a ZIP can span districts and a street address is exact.
  */
 export function resolveCompassZipLookup(text) {
   const raw = String(text || "").trim();
   if (!raw || raw.length > 200) return null;
   const t = normText(raw);
+  const mentionsZip = /\bzip(\s*code)?\b/.test(t);
+  const mentionsAddress = /\b(address|street|live at|i live|located at)\b/.test(t);
+
+  // Full street address → hand the whole address to Who Reps Me.
+  if (!/\b(h\.? ?r\.?|s\.|bill|roll call)\s*\d/.test(t)) {
+    const addr = extractCompassStreetAddress(raw);
+    if (addr && (mentionsAddress || mentionsZip || ZIP_VERB_RE.test(t) || /^\d/.test(t))) {
+      return turn(
+        "Taking you to Who Reps Me and putting " + addr + " in the lookup box so you can see your exact federal and state reps.",
+        { route: "/find", label: "Who Reps Me" },
+        { id: "zip_lookup", page: "/find", value: addr },
+        { status: "match", kind: "address", route: "/find", address: addr }
+      );
+    }
+  }
+
+  const bareZip = /^(\d{5})(?:-\d{4})?$/.exec(t);
   const m = /(?:^|[^\d\w-])(\d[\d-]{2,10}\d)(?![\d\w-])/.exec(t);
   if (!m) return null;
   const tok = m[1];
-  const mentionsZip = /\bzip(\s*code)?\b/.test(t);
-  if (!mentionsZip && !ZIP_VERB_RE.test(t)) return null;
+  if (!bareZip && !mentionsZip && !ZIP_VERB_RE.test(t)) return null;
   // Bill citations ("H.R. 12345") and years are not ZIPs.
   if (/\b(h\.? ?r\.?|s\.|h\.? ?j\.? ?res\.?|bill|roll call)\s*\d/.test(t)) return null;
   if (/\b(bill|act|roll call|congress|election|year|born|budget)\b/.test(t) && !mentionsZip) return null;
   const zip5 = /^(\d{5})(?:-\d{4})?$/.exec(tok);
   if (!zip5) {
-    // Only complain about a malformed ZIP when the visitor said "zip".
+    // Only respond about a malformed ZIP when the visitor said "zip".
     if (!mentionsZip || !/^\d{3,6}$|^\d{7,9}$/.test(tok)) return null;
     return turn(
-      "US ZIP codes are 5 digits, and \"" + tok + "\" isn't one. Could you tell me your 5-digit ZIP code?",
+      "\"" + tok + "\" isn't a full ZIP code. I'm opening Who Reps Me: enter your full street address in the lookup box there to see your exact federal and state reps.",
+      { route: "/find", label: "Who Reps Me" },
       null,
-      null,
-      { status: "invalid", kind: "zip" }
+      { status: "invalid", kind: "zip", route: "/find" }
     );
   }
   const zip = zip5[1];
   const route = "/find?zip=" + zip;
   return turn(
-    "Looking up ZIP " + zip + " on Find My Districts. Confirm your spot on the map and your reps will show on Who Represents Me.",
-    { route, label: "Find My Districts (ZIP " + zip + ")" },
+    "Taking you to Who Reps Me and putting ZIP " + zip + " in the lookup box. " + SPLIT_ZIP_NOTE,
+    { route, label: "Who Reps Me (ZIP " + zip + ")" },
     { id: "zip_lookup", page: "/find", value: zip },
     { status: "match", kind: "zip", route, zip }
   );
@@ -508,11 +567,11 @@ export function resolveCompassInpageNavigation(text) {
 export function compassInpageActionPromptLines() {
   return [
     "SAFE IN-PAGE ACTIONS (Mission 2):",
-    '- ZIP lookup: when the visitor gives a 5-digit US ZIP to find their reps or districts ("look up my reps for 84095"), use "stage_directions": { "navigate": { "route": "/find?zip=84095" }, "action": { "id": "zip_lookup", "value": "84095" } }. Only exactly 5 digits are valid.',
+    '- Who Reps Me handoff: never ask the visitor for a ZIP code and never look up reps yourself. When the visitor gives a 5-digit US ZIP or a full street address to find their reps or districts ("look up my reps for 84095", "my address is 123 Main St, Layton UT"), take them to Who Reps Me: "stage_directions": { "navigate": { "route": "/find?zip=84095" }, "action": { "id": "zip_lookup", "value": "84095" } }, or for an address "navigate": { "route": "/find" } with "action": { "id": "zip_lookup", "value": "123 Main St, Layton UT" }. When they only give a ZIP, note that a ZIP can span more than one district and a full street address gives their exact federal and state reps.',
     '- Compare 3 or 4 politicians: "/tracker?compare=<pid1>,<pid2>,<pid3>" (2 to 4 roster ids, never more than 4).',
     '- Rooms and seats: /voice?room=usa | forum | leads | proposals (My District is /voice); District Voice seat boards are /district/<slug>; ballot seat views are /ballot?seat=senate | house | governor | statesenate | statehouse | local; /me?tab=positions | stars | ballot | saved.',
     '- To change a safe filter, tab, sort or mode on the page, add "action": { "id": "<action id>", "value": "<allowed value>" } inside stage_directions (plus "navigate" to that page if the visitor is elsewhere). Allowed action ids:',
-    "  zip_lookup (/find, 5-digit ZIP); tracker_party (/tracker: R, D, I or empty); tracker_office (/tracker: president, senator, representative, governor, state, local, candidate, cabinet); tracker_status (/tracker: office, candidate); tracker_state (/tracker: full state name or National); tracker_reset (/tracker);",
+    "  zip_lookup (/find, 5-digit ZIP or full street address); tracker_party (/tracker: R, D, I or empty); tracker_office (/tracker: president, senator, representative, governor, state, local, candidate, cabinet); tracker_status (/tracker: office, candidate); tracker_state (/tracker: full state name or National); tracker_reset (/tracker);",
     "  library_mode (/library: legislation, library); library_phase (/library: all, active, upcoming, enacted, followed); library_topic (/library: " + COMPASS_LIBRARY_TOPICS.join(", ") + "); library_chamber (/library: house, senate); library_status (/library: " + COMPASS_LIBRARY_STATUSES.join(", ") + ");",
     "  align_scope (/align: ballot, all); mandate_sort (/mandate: top, new); mandate_team (/mandate); me_tab (/me: positions, stars, ballot, saved — section jumps only); sunlight_section (/sunlight: " + Object.keys(COMPASS_SUNLIGHT_SECTIONS).join(", ") + ").",
     "- Never send a CSS selector, element id, script, URL or any action id that is not listed. Never save, confirm, submit, delete, sign in or sign out for the visitor.",

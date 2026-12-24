@@ -3594,6 +3594,17 @@
     return null;
   }
 
+  // Mirrors isCompassStreetAddress() in netlify/lib/compass-inpage-actions.mjs.
+  function isCompassStreetAddress(v) {
+    var s = String(v == null ? '' : v).trim();
+    if (s.length < 6 || s.length > 120) return false;
+    if (!/^[0-9][0-9A-Za-z .,'#-]*$/.test(s)) return false;
+    if (!/^\d{1,6}[A-Za-z]?\s+\S/.test(s)) return false;
+    if (!/[A-Za-z]{2}/.test(s)) return false;
+    if (/https?:|javascript:|www\./i.test(s)) return false;
+    return true;
+  }
+
   function validateCompassInpageAction(raw) {
     var obj = raw;
     if (typeof raw === 'string') obj = { id: raw };
@@ -3607,8 +3618,9 @@
     if (obj.page !== undefined && obj.page !== spec.page) return null;
     var v = obj.value !== undefined ? obj.value : obj.zip;
     if (spec.kind === 'zip') {
-      v = (typeof v === 'number' && Math.floor(v) === v) ? String(v) : String(v == null ? '' : v).trim();
-      if (!/^\d{5}$/.test(v)) return null;
+      v = (typeof v === 'number' && Math.floor(v) === v) ? String(v) : String(v == null ? '' : v).trim().replace(/\s+/g, ' ');
+      // Who Reps Me handoff: a 5-digit ZIP or a full street address.
+      if (!/^\d{5}$/.test(v) && !isCompassStreetAddress(v)) return null;
       out.value = v;
       return out;
     }
@@ -3818,7 +3830,9 @@
       var np = splitCompassRoute(safeNav).path.toLowerCase().replace(/\.html$/, '').replace(/\/+$/, '') || '/';
       if (np === a.page) return safeNav;
     }
-    if (a.id === 'zip_lookup') return '/find?zip=' + a.value;
+    // A street address can't ride in ?zip= (that only accepts 5 digits); it is
+    // carried to /find in the sessionStorage action handoff and typed into the box.
+    if (a.id === 'zip_lookup') return /^\d{5}$/.test(a.value) ? '/find?zip=' + a.value : '/find';
     if (a.id === 'me_tab') return '/me?tab=' + a.value;
     if (a.id === 'sunlight_section') return '/sunlight#' + a.value;
     if (a.id === 'library_mode') return '/library?mode=' + a.value;

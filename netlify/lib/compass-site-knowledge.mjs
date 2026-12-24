@@ -232,6 +232,95 @@ export function classifyWvaScore(consistent, contradicts) {
   return { score, token: "contradicted", label: "Contradicted" };
 }
 
+// A YEA normally advances the measure. A yea on a motion to RECOMMIT / to COMMIT
+// sends the bill back to committee and a yea on a motion to TABLE kills it, so
+// those roll calls invert the vote→measure read. Mirrors yeaBlocksMeasure() in
+// netlify/functions/voting-record.mts and netlify/lib/vr-pack.ts.
+export function compassYeaBlocksMeasure(question) {
+  const q = String(question || "").toLowerCase();
+  return q.indexOf("recommit") !== -1 || q.indexOf("to commit") !== -1 || q.indexOf("to table") !== -1;
+}
+
+function livePositionAdvances(position) {
+  const s = String(position || "").trim().toLowerCase().replace(/\s+/g, "_");
+  if (["yea", "aye", "yes", "y", "for"].includes(s)) return true;
+  if (["nay", "no", "n"].includes(s)) return false;
+  return null; // present / not voting / unknown: no position
+}
+
+function isPerVoteLiveRow(r) {
+  if (!r || typeof r !== "object") return false;
+  if (r.advanced != null || r.against != null) return false;
+  return r.position != null || Array.isArray(r.issueEffects) || Array.isArray(r.issueKeys) || r.billNumber != null;
+}
+
+/**
+ * Aggregate per-vote live rows (from loadLiveVotingRecord in
+ * stance-guide-agent.mts) into [{ issueKey, advanced, against }] per issue.
+ * Per vote × issue mapping, same convention as the profile engine:
+ *   vote→measure: yea advances, nay blocks; flip on recommit / commit / table.
+ *   measure→issue: 'yea_opposes' flips; 'both_sides' carries no direction.
+ * Present / not-voting rows are skipped. Duplicate roll calls are counted once.
+ * Rows already aggregated ({ issueKey, advanced, against }) pass through.
+ */
+export function aggregateLiveVotingRecordRows(rows) {
+  if (!Array.isArray(rows)) return [];
+  const out = [];
+  const byKey = new Map();
+  const seen = new Set();
+  for (const r of rows) {
+    if (!r || typeof r !== "object") continue;
+    if (!isPerVoteLiveRow(r)) {
+      out.push(r);
+      continue;
+    }
+    const vid = [
+      String(r.route || ""),
+      String(r.jurisdiction || ""),
+      String(r.congress ?? ""),
+      String(r.chamber || "").toLowerCase(),
+      String(r.session ?? ""),
+      String(r.rollNumber ?? ""),
+      String(r.billNumber || "").replace(/\s+/g, "").toUpperCase(),
+      String(r.voteDate || "").slice(0, 10),
+      String(r.question || "").toLowerCase(),
+    ].join("|");
+    if (seen.has(vid)) continue;
+    seen.add(vid);
+    let advances = livePositionAdvances(r.position);
+    if (advances === null) continue;
+    if (compassYeaBlocksMeasure(r.question || r.motion)) advances = !advances;
+    const effects =
+      Array.isArray(r.issueEffects) && r.issueEffects.length
+        ? r.issueEffects
+        : Array.isArray(r.issueKeys)
+          ? r.issueKeys.map((k) => ({ issueKey: k, supportMeaning: "yea_supports" }))
+          : [];
+    const meanings = new Map();
+    for (const e of effects) {
+      const ik = String((e && typeof e === "object" ? e.issueKey : e) || "").trim().toLowerCase();
+      if (!ik) continue;
+      const m = String((e && typeof e === "object" && e.supportMeaning) || "yea_supports");
+      if (!meanings.has(ik)) meanings.set(ik, new Set());
+      meanings.get(ik).add(m);
+    }
+    for (const [ik, ms] of meanings) {
+      // Both directions mapped on one key for one bill: no direction on that key.
+      if (ms.has("both_sides") || (ms.has("yea_opposes") && ms.has("yea_supports"))) continue;
+      const supports = ms.has("yea_opposes") ? !advances : advances;
+      let agg = byKey.get(ik);
+      if (!agg) {
+        agg = { issueKey: ik, advanced: 0, against: 0 };
+        byKey.set(ik, agg);
+        out.push(agg);
+      }
+      if (supports) agg.advanced += 1;
+      else agg.against += 1;
+    }
+  }
+  return out;
+}
+
 /**
  * Compute a politician's grounded Word vs Action (WvA) summary by pairing
  * verified stated positions with verified formal legislative records.
@@ -265,7 +354,7 @@ export async function lookupPoliticianWvaSummary(pid, opts = {}) {
   // 1. Optional live voting-record loader (preferred when present)
   if (typeof opts.loadLiveVotingRecord === "function") {
     try {
-      const liveRec = await opts.loadLiveVotingRecord(id);
+      const liveRec = aggregateLiveVotingRecordRows(await opts.loadLiveVotingRecord(id));
       if (Array.isArray(liveRec)) {
         for (const r of liveRec) {
           const ik = String(r?.issueKey || "").trim().toLowerCase();
