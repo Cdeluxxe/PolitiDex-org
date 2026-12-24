@@ -257,6 +257,9 @@
       #voter-academy .va-links{display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:1.1rem;}
       #voter-academy .va-links a{display:inline-flex;align-items:center;gap:0.4rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.45rem 0.85rem;border-radius:0.55rem;text-decoration:none;background:var(--va-soft,rgba(96,165,250,0.08));border:1px solid var(--va-glow,rgba(96,165,250,0.3));color:var(--va-color,#60a5fa);transition:transform .15s ease,filter .15s ease;}
       #voter-academy .va-links a:hover{transform:translateY(-1px);filter:brightness(1.2);}
+#voter-academy .va-compass-handoff{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0b1628;background:linear-gradient(135deg,#f5c842,#fbd86c);border:1px solid rgba(245,200,66,0.9);cursor:pointer;transition:transform 0.16s ease,box-shadow 0.16s ease,filter 0.16s ease;box-shadow:0 4px 14px rgba(245,200,66,0.22);}
+#voter-academy .va-compass-handoff:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 6px 18px rgba(245,200,66,0.34);}
+#voter-academy .va-compass-handoff:focus-visible{outline:2px solid #ffffff;outline-offset:2px;}
       #voter-academy .va-foot{margin-top:2.5rem;text-align:center;}
       /* ── Academy meta bar (lesson stats) ─────────────────── */
       #voter-academy .va-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0.55rem;margin:1.6rem auto 0;max-width:48rem;}
@@ -443,6 +446,7 @@
             </div>
             <div class="va-callout"><span class="va-co-ico">📍</span><span><strong>Reality check:</strong> Many things that shape daily life — schools, policing, zoning, local roads — are decided at the <strong>state and local</strong> level, not in Washington.</span></div>
             <div class="va-links">
+              <button type="button" class="va-compass-handoff" data-compass-walkthrough="who-reps-me">🧭 Walk me through Who Reps Me →</button>
               <a href="https://www.usa.gov/elected-officials" target="_blank" rel="noopener noreferrer">🔎 Find Your Officials</a>
               <a href="/ballot">🗺️ Open Your Power Map</a>
             </div>
@@ -475,6 +479,7 @@
             </ol>
             <div class="va-callout"><span class="va-co-ico">💡</span><span><strong>Why it matters:</strong> A politician "introducing" or "fighting for" a bill is <strong>not</strong> the same as that bill becoming law. Watch where it actually died.</span></div>
             <div class="va-links">
+              <button type="button" class="va-compass-handoff" data-compass-walkthrough="read-a-bill">🧭 Walk me through Reading a Bill →</button>
               <a href="https://www.congress.gov/legislative-process" target="_blank" rel="noopener noreferrer">📜 Congress.gov: The Process</a>
               <a href="https://www.congress.gov/" target="_blank" rel="noopener noreferrer">🔎 Track Live Bills</a>
             </div>
@@ -517,6 +522,7 @@
             <div class="va-callout"><span class="va-co-ico">🪤</span><span><strong>Watch for riders &amp; "poison pills":</strong> unrelated provisions slipped into a must-pass bill so they ride through without a vote of their own.</span></div>
             <div class="va-takeaway"><span class="va-co-ico">📊</span><span><strong>Pro move:</strong> never trust the summary alone — read the <strong>CBO score</strong> for the true cost, then skim the sections that actually change the law.</span></div>
             <div class="va-links">
+              <button type="button" class="va-compass-handoff" data-compass-walkthrough="read-a-bill">🧭 Show me live on a real bill →</button>
               <a href="https://www.congress.gov/" target="_blank" rel="noopener noreferrer">📑 Read Bill Text</a>
               <a href="https://www.congress.gov/help/legislative-glossary" target="_blank" rel="noopener noreferrer">📖 Legislative Glossary</a>
               <a href="https://www.cbo.gov/" target="_blank" rel="noopener noreferrer">💵 CBO Cost Estimates</a>
@@ -549,6 +555,7 @@
             <div class="va-callout"><span class="va-co-ico">✅</span><span><strong>Put it to work:</strong> PolitiDex checks every claim against the record — one <strong>Word vs Action</strong> read with the receipts behind it — check it yourself instead of taking anyone's word.</span></div>
             <div class="va-takeaway"><span class="va-co-ico">🧾</span><span><strong>One-line test:</strong> "Did they vote for it, fund it, and sign it?" If you can't answer all three, the promise isn't kept — it's just a soundbite.</span></div>
             <div class="va-links">
+              <button type="button" class="va-compass-handoff" data-compass-walkthrough="word-vs-action">🧭 Show me Word vs Action live →</button>
               <a href="/tracker">📊 Open the Politician Tracker</a>
               <a href="https://www.politifact.com/" target="_blank" rel="noopener noreferrer">🔎 PolitiFact</a>
             </div>
@@ -580,6 +587,7 @@
             <div class="va-callout"><span class="va-co-ico">🧭</span><span><strong>Outrage is the business model:</strong> content engineered to make you angry keeps you scrolling. Pause before you share.</span></div>
             <div class="va-takeaway"><span class="va-co-ico">🔗</span><span><strong>The fix:</strong> trace it to the <strong>primary source</strong> — the actual bill, study, or transcript — and read across several outlets before you decide.</span></div>
             <div class="va-links">
+              <button type="button" class="va-compass-handoff" data-compass-walkthrough="grab-a-share-card">🧭 Show me how to grab a Share Card →</button>
               <a href="https://www.allsides.com/unbiased-balanced-news" target="_blank" rel="noopener noreferrer">⚖️ AllSides Bias Ratings</a>
               <a href="https://www.factcheck.org/" target="_blank" rel="noopener noreferrer">✅ FactCheck.org</a>
               <a href="https://mediabiasfactcheck.com/" target="_blank" rel="noopener noreferrer">📰 Media Bias Check</a>
@@ -727,6 +735,7 @@
             <div class="va-callout"><span class="va-co-ico">⚠️</span><span><strong>Turned away or name missing?</strong> Ask for a <strong>provisional ballot</strong> — never just leave. Then call the nonpartisan Election Protection hotline at <strong>866-OUR-VOTE</strong>.</span></div>
             <div class="va-takeaway"><span class="va-co-ico">📅</span><span><strong>Deadlines win elections:</strong> registration cutoffs, mail-ballot request dates, and drop-off times all vary. Confirm yours early — don't get caught out.</span></div>
             <div class="va-links">
+              <button type="button" class="va-compass-handoff" data-compass-walkthrough="compare-and-align">🧭 Walk me through Compare &amp; Align →</button>
               <a href="https://www.vote.org/am-i-registered-to-vote/" target="_blank" rel="noopener noreferrer">✅ Am I Registered?</a>
               <a href="https://www.vote.org/polling-place-locator/" target="_blank" rel="noopener noreferrer">📍 Find Polling Place</a>
               <a href="https://www.usa.gov/voter-rights" target="_blank" rel="noopener noreferrer">🗳️ Know Your Rights</a>
@@ -768,6 +777,28 @@
         items.forEach(function(d){ d.open=!!open; });
         update();
       };
+      var HANDOFF_ROUTES={
+        'who-reps-me':'/find',
+        'word-vs-action':'/p/lee',
+        'read-a-bill':'/b/119/H.R.%201',
+        'compare-and-align':'/align.html',
+        'grab-a-share-card':'/p/lee'
+      };
+      sec.addEventListener('click',function(ev){
+        var btn=ev.target&&ev.target.closest?ev.target.closest('[data-compass-walkthrough]'):null;
+        if(!btn) return;
+        var wtId=btn.getAttribute('data-compass-walkthrough')||'';
+        if(!Object.prototype.hasOwnProperty.call(HANDOFF_ROUTES,wtId)) return;
+        ev.preventDefault();
+        if(window.PDXCompassOverlay&&typeof window.PDXCompassOverlay.startGuidedWalkthrough==='function'){
+          window.PDXCompassOverlay.startGuidedWalkthrough(wtId);
+          return;
+        }
+        try{
+          window.sessionStorage.setItem('pdx_compass_walkthrough_v1',JSON.stringify({id:wtId,stepIndex:0,startedAt:Date.now()}));
+        }catch(e){}
+        window.location.assign(HANDOFF_ROUTES[wtId]);
+      });
       update();
     })();
     </script>

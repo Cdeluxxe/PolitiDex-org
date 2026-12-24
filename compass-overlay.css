@@ -2440,3 +2440,167 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
     flex: 1 1 auto;
   }
 }
+
+/* ══ Compass Phase 3: Multi-Step Guided Walkthroughs & Picker ══ */
+.pdx-co-wt-picker {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid rgba(245, 197, 66, 0.22);
+  background: linear-gradient(180deg, rgba(15, 29, 54, 0.96), rgba(10, 19, 36, 0.94));
+}
+.pdx-co-wt-picker[hidden] { display: none; }
+.pdx-co-wt-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.pdx-co-wt-picker-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F5C542;
+}
+.pdx-co-wt-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.pdx-co-wt-pick-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  text-align: left;
+  padding: 0.42rem 0.55rem;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 197, 66, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+.pdx-co-wt-pick-btn:hover {
+  background: rgba(245, 197, 66, 0.14);
+  border-color: rgba(245, 197, 66, 0.72);
+  transform: translateY(-1px);
+}
+.pdx-co-wt-pick-btn:focus-visible {
+  outline: 2px solid #F5C542;
+  outline-offset: 2px;
+}
+.pdx-co-wt-pick-btn strong {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.pdx-co-wt-pick-btn span {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  line-height: 1.25;
+}
+.pdx-co-wt-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 100003;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  max-width: min(44rem, calc(100vw - 24px));
+  padding: 0.55rem 0.75rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(13, 25, 48, 0.98), rgba(8, 16, 32, 0.98));
+  border: 1.5px solid rgba(245, 197, 66, 0.88);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(245, 197, 66, 0.18);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  box-sizing: border-box;
+}
+.pdx-co-wt-bar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.pdx-co-wt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(245, 197, 66, 0.18);
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  color: #F5C542;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pdx-co-wt-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+.pdx-co-wt-step-tip {
+  flex: 1 1 14rem;
+  color: #f1f5f9;
+  font-size: 0.8rem;
+  line-height: 1.32;
+}
+.pdx-co-wt-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.pdx-co-wt-btn {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pdx-co-wt-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.pdx-co-wt-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pdx-co-wt-btn-gold {
+  border-color: rgba(245, 197, 66, 0.92);
+  background: #F5C542;
+  color: #0b1628;
+  font-weight: 700;
+}
+.pdx-co-wt-btn-gold:hover:not(:disabled) {
+  background: #fbd463;
+  color: #0b1628;
+}
+.pdx-co-wt-btn:focus-visible {
+  outline: 2px solid #F5C542;
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .pdx-co-wt-picker-grid { grid-template-columns: 1fr; }
+  .pdx-co-wt-bar {
+    bottom: 12px;
+    padding: 0.5rem 0.65rem;
+    border-radius: 14px;
+  }
+}
