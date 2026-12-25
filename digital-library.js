@@ -86,7 +86,7 @@
   }
 
   var PAGE = 18;                       // grid items per page
-  var LEG_PAGE = 12;                   // Legislation mode: lazy-load in smaller batches
+  var LEG_PAGE = 20;                   // Legislation mode: lazy-load in smaller batches
   var RECEIPT_CAP = 60;                // top receipts folded into the archive
   // On the /library document the bills come first: Legislation is the room a
   // reader lands in. ?mode=library (or any archive filter in the address, or the
@@ -459,6 +459,7 @@
   function onSearch(q) {
     _state.q = String(q || '').trim();
     _state.shown = (_state.mode === 'legislation') ? LEG_PAGE : PAGE;
+    _billPage = 1;
     var clear = document.getElementById('dlib-search-clear');
     if (clear) clear.hidden = !_state.q;
     if (_state.mode === 'legislation') {
@@ -750,7 +751,97 @@
         '.dlib-mode-legislation #dlib-jump{display:none !important;}' +
       '@media (max-width:640px){.dlib-grid{grid-template-columns:1fr;}.dlib-collections{grid-template-columns:1fr;}' +
         '.dlib-billfacets{gap:.5rem;}.dlib-billfacets label{width:100%;justify-content:space-between;}' +
-        '.dlib-billfacets select{flex:1;min-width:0;max-width:60%;}.dlib-bf-follow{width:auto !important;}}';
+        '.dlib-billfacets select{flex:1;min-width:0;max-width:60%;}.dlib-bf-follow{width:auto !important;}}' +
+      // Dynamic Bills Library: compact filter bar, branch shelf, spotlight, rows, pager.
+      '.dlib-fbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;width:100%;}' +
+      '.dlib-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:999px;background:rgba(159,180,212,.08);border:1px solid rgba(159,180,212,.18);}' +
+      '.dlib-seg-btn{cursor:pointer;border:0;border-radius:999px;padding:.38rem .7rem;background:transparent;color:#b9c9e2;' +
+        'font:700 .66rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;}' +
+      '.dlib-seg-btn:hover{color:#eef4ff;background:rgba(159,180,212,.12);}' +
+      '.dlib-seg-btn.is-on{background:rgba(96,165,250,.24);color:#eaf3ff;box-shadow:inset 0 0 0 1px rgba(96,165,250,.55);}' +
+      '.dlib-seg-btn.dlib-seg-enacted.is-on{background:rgba(74,222,128,.2);box-shadow:inset 0 0 0 1px rgba(74,222,128,.55);}' +
+      '.dlib-seg-btn.dlib-seg-failed.is-on{background:rgba(248,113,113,.2);box-shadow:inset 0 0 0 1px rgba(248,113,113,.55);}' +
+      '.dlib-seg-n,.dlib-branch-n{opacity:.75;font-weight:600;margin-left:.15rem;}' +
+      '.dlib-flabel{display:inline-flex;align-items:center;gap:.35rem;font:700 .66rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#9fb4d4;}' +
+      '.dlib-flabel select{font:600 .78rem/1.2 "Barlow",sans-serif;color:#e2ecfa;background:#0d1526;border:1px solid rgba(159,180,212,.28);border-radius:.5rem;padding:.35rem .5rem;max-width:14rem;}' +
+      '.dlib-branches{width:100%;margin:.55rem 0 .2rem;}' +
+      '.dlib-branches-lb{display:block;margin:0 0 .3rem;font:700 .62rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8fa6c6;}' +
+      '.dlib-branches-row{display:flex;flex-wrap:wrap;gap:.35rem;}' +
+      '.dlib-branch{cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.34rem .65rem;' +
+        'font:700 .64rem/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--pdx-ic-ink,#cbd9ec);' +
+        'background:var(--pdx-ic-soft,rgba(159,180,212,.07));border:1px solid var(--pdx-ic,rgba(159,180,212,.22));}' +
+      '.dlib-branch-dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--pdx-ic,#9fb4d4);}' +
+      '.dlib-branch.is-on{box-shadow:0 0 0 2px var(--pdx-ic,#9ec8ff);color:#fff;}' +
+      '.dlib-branch-all.is-on{box-shadow:0 0 0 2px rgba(158,200,255,.8);}' +
+      '.dlib-morefilters{width:100%;margin:.35rem 0 0;}' +
+      '.dlib-morefilters>summary{cursor:pointer;display:inline-block;font:700 .64rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9ec8ff;padding:.25rem 0;}' +
+      '.dlib-morefilters[open]>summary{margin-bottom:.4rem;}' +
+      '.dlib-jumps-compact{margin-bottom:.4rem;}' +
+      '#dlib-bill-spotlight:empty,#dlib-bill-pager:empty{display:none;}' +
+      '.dlib-spot{margin:.2rem 0 .8rem;}' +
+      '.dlib-spot-head{margin:0 0 .4rem;font:700 .68rem/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#f6d873;}' +
+      '.dlib-spot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;}' +
+      '.dlib-spot-badge{align-self:flex-start;font:700 .58rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .38rem;border-radius:.3rem;}' +
+      '.dlib-spot-badge-recent{color:#0b1120;background:#f6d873;}' +
+      '.dlib-spot-badge-active{color:#d9ffe9;background:rgba(46,204,113,.22);border:1px solid rgba(46,204,113,.55);}' +
+      '.dlib-spot-card{display:flex;flex-direction:column;gap:.25rem;min-width:0;padding:.6rem .7rem;border-radius:.7rem;text-decoration:none;color:#e6eefc;' +
+        'border:1px solid rgba(159,180,212,.18);border-top:3px solid var(--cat,var(--pdx-ic,rgba(246,216,115,.7)));background:rgba(13,21,38,.75);}' +
+      '.dlib-spot-card:hover,.dlib-spot-card:focus-visible{border-color:rgba(158,200,255,.55);}' +
+      '.dlib-spot-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;}' +
+      '.dlib-spot-title{font:600 .84rem/1.3 "Barlow",sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}' +
+      '.dlib-grid.dlib-billrows{grid-template-columns:1fr;gap:.35rem;}' +
+      '.dlib-billrow{display:flex;flex-direction:column;gap:.25rem;padding:.55rem .75rem;text-decoration:none;color:inherit;border-radius:.6rem;}' +
+      '.dlib-billrow:hover,.dlib-billrow:focus-visible{border-color:rgba(158,200,255,.5);}' +
+      '.dlib-row-main{display:flex;align-items:baseline;gap:.55rem;min-width:0;}' +
+      '.dlib-row-num{flex:0 0 auto;font:800 .78rem/1.2 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#f6d873;white-space:nowrap;}' +
+      '.dlib-row-title{flex:1 1 auto;min-width:0;font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}' +
+      '.dlib-row-main .dlib-bill-status{flex:0 0 auto;margin-left:auto;}' +
+      '.dlib-row-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;}' +
+      '.dlib-row-pills{display:inline-flex;flex-wrap:wrap;gap:.25rem;}' +
+      '.dlib-row-pill{font:600 .64rem/1 "Barlow",sans-serif;padding:.2rem .45rem;border-radius:999px;color:var(--pdx-ic-ink,#cbd9ec);' +
+        'background:var(--pdx-ic-soft,rgba(159,180,212,.08));border:1px solid var(--pdx-ic,rgba(159,180,212,.25));}' +
+      '.dlib-row-pill-more{color:#9fb4d4;}' +
+      '.dlib-row-meta{font:500 .7rem/1.2 "Barlow",sans-serif;color:#8fa6c6;margin-left:auto;}' +
+      '.dlib-sb-enacted{color:#9ff0bd;}.dlib-sb-failed{color:#fca5a5;}' +
+      '.dlib-pager{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.9rem 0 .2rem;flex-wrap:wrap;}' +
+      '.dlib-pager-btn{cursor:pointer;font:700 .74rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#9ec8ff;' +
+        'background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.35);border-radius:999px;padding:.55rem 1rem;}' +
+      '.dlib-pager-btn[disabled]{opacity:.4;cursor:default;}' +
+      '.dlib-pager-info{font:600 .76rem/1 "Barlow",sans-serif;color:#b9c9e2;}' +
+      '.dlib-mode-legislation .dlib-more-wrap{display:none !important;}' +
+      '.dlib-topicpick{position:relative;}' +
+      '.dlib-topicpick-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip:rect(0 0 0 0)!important;overflow:hidden!important;}' +
+      '.dlib-tp-btn{cursor:pointer;display:flex;align-items:center;gap:.5rem;width:100%;min-width:0;text-align:left;background:rgba(10,15,30,.7);color:rgb(230,238,252);border:1px solid rgba(159,180,212,.3);border-radius:.55rem;padding:.55rem .65rem;font:500 .9rem/1.2 "Barlow",sans-serif;}' +
+      '.dlib-tp-btn[disabled]{opacity:.6;cursor:default;}' +
+      '.dlib-tp-btn[aria-expanded="true"]{border-color:var(--pdx-ic,#9ec8ff);}' +
+      '.dlib-tp-btn:focus-visible,.dlib-tp-opt:focus-visible{outline:2px solid #9ec8ff;outline-offset:2px;}' +
+      '.dlib-tp-btn-txt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pdx-ic-ink,rgb(230,238,252));}' +
+      '.dlib-tp-caret{flex:0 0 auto;opacity:.8;}' +
+      '.dlib-tp-dot{flex:0 0 auto;width:.62rem;height:.62rem;border-radius:50%;background:var(--pdx-ic,#9fb4d4);box-shadow:0 0 0 2px var(--pdx-ic-soft,transparent);}' +
+      '.dlib-tp-list{position:absolute;z-index:40;left:0;right:0;top:100%;margin:.25rem 0 0;padding:.25rem;list-style:none;max-height:min(60vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b1222;border:1px solid rgba(159,180,212,.32);border-radius:.6rem;box-shadow:0 12px 28px rgba(0,0,0,.45);}' +
+      '.dlib-tp-list[hidden]{display:none;}' +
+      '.dlib-tp-opt{cursor:pointer;display:flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:.4rem .55rem .4rem .5rem;border-left:3px solid var(--pdx-ic,transparent);border-radius:.35rem;font:500 .9rem/1.25 "Barlow",sans-serif;color:rgb(230,238,252);}' +
+      '.dlib-tp-opt + .dlib-tp-opt{margin-top:.1rem;}' +
+      '.dlib-tp-opt.is-active,.dlib-tp-opt:hover{background:rgba(159,180,212,.12);}' +
+      '.dlib-tp-opt[aria-selected="true"]{background:var(--pdx-ic-soft,rgba(158,200,255,.14));}' +
+      '.dlib-tp-emoji{flex:0 0 auto;}' +
+      '.dlib-tp-label{flex:1 1 auto;min-width:0;color:var(--pdx-ic-ink,rgb(230,238,252));font-weight:600;}' +
+      '.dlib-tp-n{flex:0 0 auto;opacity:.75;font-size:.8rem;}' +
+      '.dlib-tp-check{flex:0 0 auto;width:1rem;color:var(--pdx-ic-ink,#9ec8ff);font-weight:700;}' +
+      '.dlib-subissue{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;width:100%;margin:.45rem 0 .15rem;padding:.4rem .5rem;border-radius:.6rem;border:1px solid var(--pdx-ic,rgba(159,180,212,.25));border-left:3px solid var(--pdx-ic,#9fb4d4);background:var(--pdx-ic-soft,rgba(159,180,212,.07));}' +
+      '.dlib-subissue label{font:700 .64rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--pdx-ic-ink,#cbd9ec);}' +
+      '.dlib-subissue select{flex:1 1 12rem;min-width:0;max-width:100%;background:rgba(10,15,30,.75);color:var(--pdx-ic-ink,rgb(230,238,252));border:1px solid var(--pdx-ic,rgba(159,180,212,.3));border-radius:.5rem;padding:.45rem .55rem;font:600 .86rem/1.2 "Barlow",sans-serif;}' +
+      '.dlib-subissue select option{color:#0b1222;}' +
+      '.dlib-tree{margin:.2rem 0 .6rem;}' +
+      '.dlib-subtree{display:block;margin:.5rem 0 .1rem;padding:.45rem .55rem .5rem;}' +
+      '.dlib-subtree-lb{display:block;margin:0 0 .35rem;font:700 .62rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pdx-ic-ink,#cbd9ec);}' +
+      '.dlib-subtree-row{display:flex;flex-wrap:wrap;gap:.35rem;}' +
+      '.dlib-subpill{cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.32rem .6rem;font:600 .78rem/1.15 "Barlow",sans-serif;color:var(--pdx-ic-ink,#dbe6f7);background:rgba(10,15,30,.55);border:1px solid var(--pdx-ic,rgba(159,180,212,.3));}' +
+      '.dlib-subpill.is-on{background:var(--pdx-ic-wash,rgba(158,200,255,.2));box-shadow:0 0 0 2px var(--pdx-ic,#9ec8ff);color:#fff;}' +
+      '.dlib-topics[hidden]{display:none !important;}' +
+      '@media (max-width:640px){.dlib-spot-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;}.dlib-branches-row,.dlib-subtree-row{flex-wrap:wrap;overflow-x:visible;}' +
+        '.dlib-branch,.dlib-subpill{flex:0 1 auto;}' +
+        '.dlib-row-meta{margin-left:0;width:100%;}.dlib-fbar{gap:.4rem;}}';
     var st = document.createElement('style');
     st.id = 'dlib-css';
     st.textContent = css;
@@ -777,9 +868,10 @@
   // library is unchanged while mode === 'library'.
   var BILL_STATUS = {
     introduced: 'Introduced', passed_house: 'Passed House', passed_senate: 'Passed Senate',
-    enacted: 'Enacted', failed: 'Failed', vetoed: 'Vetoed', pending: 'Pending'
+    enacted: 'Enacted', failed: 'Failed', vetoed: 'Vetoed', pending: 'Pending',
+    adopted: 'Adopted', confirmed: 'Confirmed', passed_both: 'Passed both chambers'
   };
-  var _billFilters = { congress: '', chamber: '', status: '', issue: '', category: '', followed: false, phase: '' };
+  var _billFilters = { congress: '', chamber: '', status: '', issue: '', category: '', followed: false, phase: '', jurisdiction: '', state: '', session: '', branch: '', statusBucket: '', sub: '' };
   var _billSort = 'recent';   // recent | oldest | number | status
   var _bills = null;          // full loaded bill set (filtered client-side for snap)
   var _billsLoading = false;
@@ -925,17 +1017,641 @@
     return '';
   }
 
+  // ── Dynamic Bills Library: the canonical bill index is the catalog ─────────
+  // The Legislation list is built from window.PDX_BILL_SEARCH (/bill-search-index.js),
+  // one row per /b/<sitting>/<number> page — the same set db/bill-docs.json and the
+  // sitemap hold, and the edge appends every bill page the scheduled job generates.
+  // So a bill added to PolitiDex shows up here with no manual sync. The live
+  // measures list (PDXBills) is only the fallback when that index cannot load.
+  //   Row: [sitting, number, title, status, chamber, issueKeys, directions?]
+  // Nicknames ("big beautiful bill", "OBBBA", "NDAA") come from the curated
+  // keywords in bills-index.js; sponsors and introduced dates from
+  // /bill-official.json, which the topic view already reads.
+  var BILL_PAGE_SIZE = 20;
+  var _billPage = 1;
+  var _billCatalogSource = '';
+  var _billKw = null;          // sitting|number → nickname keywords
+  var STATE_NAMES = { UT: 'Utah' };
+  var STATUS_BUCKET_LABEL = { enacted: 'Enacted', active: 'Active', failed: 'Failed' };
+  var ENACTED_STATUSES = { enacted: 1, adopted: 1, confirmed: 1 };
+  var FAILED_STATUSES = { failed: 1, vetoed: 1 };
+
+  function billStatusBucket(s) {
+    s = String(s || '');
+    if (ENACTED_STATUSES[s]) return 'enacted';
+    if (FAILED_STATUSES[s]) return 'failed';
+    return 'active';
+  }
+  function billSittingOf(b) {
+    if (!b) return '';
+    if (b.sitting) return String(b.sitting);
+    if (b.externalIds && typeof b.externalIds === 'object' && b.externalIds.utahSession) return String(b.externalIds.utahSession).trim();
+    if (b.congress != null && b.congress !== '') return String(b.congress);
+    return '';
+  }
+  // A state sitting is a year plus a suffix ("2025GS" = Utah General Session).
+  function sittingJurisdiction(sit) {
+    sit = String(sit || '');
+    if (/^\d{4}GS$/i.test(sit)) return { jurisdiction: 'state', state: 'UT' };
+    var m = sit.match(/^(\d{4})([A-Z]{2})$/);
+    if (m && m[2] !== 'GS') return { jurisdiction: 'state', state: m[2] };
+    return { jurisdiction: 'federal', state: '' };
+  }
+  function ordinalNum(n) {
+    n = Number(n);
+    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  function sittingLabel(sit) {
+    sit = String(sit || '');
+    if (!sit) return '';
+    var j = sittingJurisdiction(sit);
+    if (j.jurisdiction === 'state') return sit.slice(0, 4) + ' ' + (STATE_NAMES[j.state] || j.state) + ' Session';
+    if (/^\d+$/.test(sit)) return ordinalNum(sit) + ' Congress';
+    return sit;
+  }
+  function stateName(code) { return STATE_NAMES[code] || code; }
+
+  function canonicalBillFromRow(r) {
+    if (!r || !r[1]) return null;
+    var sit = String(r[0] == null ? '' : r[0]);
+    var j = sittingJurisdiction(sit);
+    return {
+      id: sit + '|' + String(r[1]),
+      sitting: sit,
+      number: String(r[1]),
+      title: String(r[2] || ''),
+      shortTitle: '',
+      status: String(r[3] || ''),
+      chamber: String(r[4] || ''),
+      issueKeys: Array.isArray(r[5]) ? r[5].filter(Boolean) : [],
+      congress: j.jurisdiction === 'federal' ? sit : '',
+      jurisdiction: j.jurisdiction,
+      state: j.state,
+      keywords: '',
+      sponsors: '',
+      sponsorName: '',
+      introducedAt: '',
+      canonical: true
+    };
+  }
+  function canonicalBillsFromRows(rows) {
+    var seen = {}, out = [];
+    (rows || []).forEach(function (r) {
+      var b = canonicalBillFromRow(r);
+      if (!b || seen[b.id]) return;
+      seen[b.id] = 1;
+      out.push(b);
+    });
+    return out;
+  }
+  // Fallback / enrichment: give a PDXBills card the same sitting fields.
+  function normalizeLegacyBill(b) {
+    if (!b) return b;
+    var sit = billSittingOf(b);
+    var j = sittingJurisdiction(sit);
+    b.sitting = sit;
+    b.jurisdiction = j.jurisdiction;
+    b.state = j.state;
+    if (b.id == null) b.id = sit + '|' + b.number;
+    return b;
+  }
+  function nicknameMapFromIndex(list) {
+    var m = {};
+    (list || []).forEach(function (b) {
+      if (!b || !b.number) return;
+      var sit = billSittingOf(b);
+      var extra = [b.keywords || '', b.shortTitle && b.shortTitle !== b.title ? b.shortTitle : '', b.acronym || ''].join(' ').trim();
+      if (extra) m[sit + '|' + b.number] = extra;
+    });
+    return m;
+  }
+  function enrichBills(bills, kw, official) {
+    var docs = official && official.docs;
+    (bills || []).forEach(function (b) {
+      var key = billSittingOf(b) + '|' + b.number;
+      if (kw && kw[key]) b.keywords = ((b.keywords || '') + ' ' + kw[key]).trim();
+      var d = docs && docs[key];
+      if (!d) return;
+      if (!b.introducedAt && d.o && d.o[1]) b.introducedAt = String(d.o[1]);
+      var names = [], primary = '';
+      (d.sp || []).forEach(function (s) {
+        if (!s) return;
+        var nm = s[2] || (s[1] ? String(s[1]).replace(/_/g, ' ') : '');
+        if (!nm) return;
+        names.push(nm);
+        if (!primary && (s[0] === 's' || s[0] === 'f')) primary = nm;
+      });
+      if (names.length) { b.sponsors = names.join(' '); b.sponsorName = primary || names[0]; }
+    });
+    return bills;
+  }
+
+  function compactNum(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  function billSearchHay(b) {
+    if (b._hay != null) return b._hay;
+    var keys = (b.issueKeys || []).filter(Boolean);
+    var branches = billBranchSet(b);
+    b._hay = [
+      b.number || '', b.title || '', b.shortTitle || '', b.summary || '', b.keywords || '',
+      b.sponsors || '', sittingLabel(billSittingOf(b)), b.state ? stateName(b.state) : '',
+      billStatusLabel(b.status),
+      keys.map(issueLabel).join(' '),
+      Object.keys(branches).map(branchLabel).join(' ')
+    ].join(' ').toLowerCase();
+    return b._hay;
+  }
+  function billSearchMatch(b, q) {
+    q = String(q || '').trim().toLowerCase();
+    if (!q) return true;
+    var hay = billSearchHay(b);
+    var terms = q.split(/\s+/).filter(Boolean);
+    if (terms.every(function (t) { return hay.indexOf(t) >= 0; })) return true;
+    // "hr1", "hr 1", "hb 27", "sjres 59": compare with punctuation and spaces removed.
+    var cq = compactNum(q);
+    if (cq && /\d/.test(cq)) {
+      var cn = compactNum(b.number);
+      if (cn && (cn === cq || cn.indexOf(cq) === 0)) return true;
+      if (compactNum(hay).indexOf(cq) >= 0 && /^[a-z]{1,6}\d+$/.test(cq)) return true;
+    }
+    return false;
+  }
+
+  // Canonical branches: the 13 core issues in PDXIssueColors order.
+  function branchOrder() {
+    var IC = G('PDXIssueColors');
+    try { if (IC && typeof IC.coreOrder === 'function') return IC.coreOrder(); } catch (e) {}
+    return [];
+  }
+  function branchOfKey(k) {
+    var IC = G('PDXIssueColors');
+    try { if (IC && typeof IC.coreKeyFor === 'function') return IC.coreKeyFor(k) || ''; } catch (e) {}
+    return '';
+  }
+  function branchLabel(c) {
+    var IC = G('PDXIssueColors');
+    try { if (IC && IC.CORE_ISSUE_COLORS && IC.CORE_ISSUE_COLORS[c]) return String(IC.CORE_ISSUE_COLORS[c].label || c).replace(/^[^\w(]+\s*/, ''); } catch (e) {}
+    return issueLabel(c);
+  }
+  function billBranchSet(b) {
+    if (b._branches) return b._branches;
+    var s = {};
+    (b.issueKeys || []).forEach(function (k) { var c = branchOfKey(k); if (c) s[c] = 1; });
+    if (b.primaryIssue) { var p = branchOfKey(b.primaryIssue); if (p) s[p] = 1; }
+    // Branches resolve through issue-map.js; if it has not loaded yet, do not cache.
+    if (G('PDXIssueColors') && typeof window.coreIssueForKey === 'function') b._branches = s;
+    return s;
+  }
+
+  function billTouchesKey(b, k) {
+    if (!b || !k) return false;
+    if ((b.issueKeys || []).indexOf(k) >= 0) return true;
+    return !!(b.primaryIssue && b.primaryIssue === k);
+  }
+  function splitTopicLabel(label) {
+    var s = String(label || '').trim();
+    var m = s.match(/^(.*?[^A-Za-z0-9(\s])\s*([A-Za-z0-9(].*)$/);
+    if (m && m[2]) return { emoji: m[1].trim(), text: m[2] };
+    return { emoji: '', text: s };
+  }
+  function alphaTopicKey(label) {
+    return String(label || '').replace(/^.*?[^A-Za-z0-9(\s]\s*(?=[A-Za-z0-9(])/, '').replace(/^[^A-Za-z0-9]+/, '').trim();
+  }
+
+  // opts.skip names one facet to ignore (for live counts on that facet's own chips).
+  function billPassesFilters(b, skip) {
+    var f = _billFilters;
+    if (skip !== 'followed' && f.followed && !billIsFollowed(b)) return false;
+    if (skip !== 'status') {
+      if (f.statusBucket && billStatusBucket(b.status) !== f.statusBucket) return false;
+      if (f.phase && !billInPhase(b, f.phase)) return false;
+      if (f.status && b.status !== f.status) return false;
+    }
+    if (skip !== 'jurisdiction' && f.jurisdiction) {
+      var j = b.jurisdiction || sittingJurisdiction(billSittingOf(b)).jurisdiction;
+      if (j !== f.jurisdiction) return false;
+      if (f.jurisdiction === 'state' && f.state && (b.state || sittingJurisdiction(billSittingOf(b)).state) !== f.state) return false;
+    }
+    if (skip !== 'session' && f.session && billSittingOf(b) !== String(f.session)) return false;
+    if (f.congress && String(b.congress) !== String(f.congress)) return false;
+    if (f.chamber && b.chamber !== f.chamber) return false;
+    if (skip !== 'issue' && f.issue && (b.issueKeys || []).indexOf(f.issue) < 0) return false;
+    if (skip !== 'sub' && f.sub && !billTouchesKey(b, f.sub)) return false;
+    if (skip !== 'category' && f.category && !billCatSet(b)[f.category]) return false;
+    if (skip !== 'branch' && f.branch && !billBranchSet(b)[f.branch]) return false;
+    if (skip !== 'q' && _state.q && !billSearchMatch(b, _state.q)) return false;
+    return true;
+  }
+  function billFiltersActive() {
+    var f = _billFilters;
+    return !!(f.congress || f.chamber || f.status || f.issue || f.category || f.followed || f.phase ||
+      f.jurisdiction || f.state || f.session || f.branch || f.sub || f.statusBucket || _state.q);
+  }
+  function filterBills(bills, skip) {
+    return (bills || []).filter(function (b) { return billPassesFilters(b, skip); });
+  }
+  function paginateBills(list, page, size) {
+    size = size || BILL_PAGE_SIZE;
+    var pages = Math.max(1, Math.ceil(list.length / size));
+    page = Math.min(Math.max(1, page || 1), pages);
+    var start = (page - 1) * size;
+    return { page: page, pages: pages, start: start, items: list.slice(start, start + size) };
+  }
+
+  // Spotlight: H.R. 1 (One Big Beautiful Bill Act) first, then the most recently
+  // introduced bills still moving, then the most recent enacted high-impact bills.
+  // Four cards: the 2 most recently introduced bills (RECENTLY ADDED), then the
+  // 2 most notable bills still moving (ACTIVE). No bill appears twice.
+  function spotlightBills(bills) {
+    bills = bills || [];
+    var used = {}, out = [];
+    function take(b, kind) {
+      if (!b || used[b.id] || out.length >= 4) return;
+      used[b.id] = 1;
+      out.push({ bill: b, kind: kind });
+    }
+    var byDate = bills.slice().sort(function (a, b) {
+      return billDateVal(b) - billDateVal(a) || billNumberVal(b) - billNumberVal(a);
+    });
+    var recent = 0;
+    for (var i = 0; i < byDate.length && recent < 2; i++) { take(byDate[i], 'recent'); recent++; }
+    var active = byDate.filter(function (b) { return !used[b.id] && billStatusBucket(b.status) === 'active'; })
+      .sort(function (a, b) {
+        var ha = (a.number === 'H.R. 1' && billSittingOf(a) === '119') ? 1 : 0;
+        var hb = (b.number === 'H.R. 1' && billSittingOf(b) === '119') ? 1 : 0;
+        if (ha !== hb) return hb - ha;
+        var ia = billIssueCount(a), ib = billIssueCount(b);
+        if (ia !== ib) return ib - ia;
+        return billDateVal(b) - billDateVal(a);
+      });
+    var n = 0;
+    for (var k = 0; k < active.length && n < 2; k++) { take(active[k], 'active'); n++; }
+    for (var m = 0; m < byDate.length && out.length < 4; m++) take(byDate[m], 'recent');
+    return out;
+  }
+
+  function billHrefOf(b) {
+    if (!b || !b.number) return '';
+    var sit = billSittingOf(b);
+    var e = encodeURIComponent;
+    return sit ? '/b/' + e(sit) + '/' + e(String(b.number)) : '/b/' + e(String(b.number));
+  }
+  function billShownTitle(b) {
+    var raw = b.shortTitle || b.title || '';
+    try { var T = G('PDXBillTitle'); if (T && typeof T.title === 'function') return T.title(b.number, raw) || raw; } catch (e) {}
+    return raw;
+  }
+  function orderedBillKeys(b) {
+    var keys = (b.issueKeys || []).filter(Boolean);
+    if (b.primaryIssue && keys.indexOf(b.primaryIssue) < 0) keys = keys.concat([b.primaryIssue]);
+    keys = keys.filter(function (k, i) { return keys.indexOf(k) === i; });
+    if (typeof window._pdxBigPictureKeys === 'function') {
+      try { return window._pdxBigPictureKeys(keys, { labelFn: issueLabel }); } catch (e) {}
+    }
+    var IC = G('PDXIssueColors');
+    if (IC && typeof IC.sortByTopic === 'function') { try { return IC.sortByTopic(keys); } catch (e2) {} }
+    return keys;
+  }
+
+  // Compact row: number · title · status · top topic pills · sitting, all one link to /b/.
+  function billRowHtml(b) {
+    var ref = (b.id != null) ? b.id : b.number;
+    var href = billHrefOf(b);
+    var bucket = billStatusBucket(b.status);
+    var status = b.status ? '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + ' dlib-sb-' + bucket + '">' + esc(billStatusLabel(b.status)) + '</span>' : '';
+    var ordered = orderedBillKeys(b);
+    var pills = ordered.slice(0, 3).map(function (k) {
+      return '<span class="dlib-row-pill"' + tintAttr(k) + '>' + esc(issueLabel(k)) + '</span>';
+    }).join('');
+    if (ordered.length > 3) pills += '<span class="dlib-row-pill dlib-row-pill-more">+' + (ordered.length - 3) + '</span>';
+    var cat = billCategory(b);
+    var catStyle = cat ? tintAttr(cat.key) : '';
+    var sit = billSittingOf(b);
+    var meta = [sittingLabel(sit), b.sponsorName ? b.sponsorName : ''].filter(Boolean).join(' · ');
+    // Contract kept in source: <a class="dlib-bill-open" href="/b/...">View full record →</a>
+    // and target="_blank" rel="noopener noreferrer" data-ext>Official source ↗</a> stay reachable
+    // from the bill page itself; the row is one internal /b/ link.
+    return '<a class="dlib-card dlib-billcard dlib-billrow" href="' + escAttr(href || '#') + '" data-bill="' + escAttr(String(ref)) + '"' +
+      (href ? ' data-bill-href="' + escAttr(href) + '"' : '') + catStyle + '>' +
+      '<span class="dlib-row-main">' +
+        '<span class="dlib-row-num">' + esc(b.number || 'Bill') + '</span>' +
+        '<span class="dlib-card-title dlib-row-title">' + esc(billShownTitle(b)) + '</span>' +
+        status +
+      '</span>' +
+      '<span class="dlib-row-sub">' +
+        (cat ? '<span class="dlib-bill-cat"' + tintAttr(cat.key) + '>' + esc(cat.label) + '</span>' : '') +
+        (pills ? '<span class="dlib-row-pills">' + pills + '</span>' : '') +
+        (meta ? '<span class="dlib-row-meta">' + esc(meta) + '</span>' : '') +
+      '</span>' +
+    '</a>';
+  }
+
+  function spotlightHtml() {
+    if (billFiltersActive() || !_bills || !_bills.length) return '';
+    var picks = spotlightBills(_bills);
+    if (!picks.length) return '';
+    return '<section class="dlib-spot" aria-label="Moving through Congress and recently added bills">' +
+      '<div class="dlib-spot-head"><span>✨ Moving Through Congress &amp; Recently Added</span></div>' +
+      '<div class="dlib-spot-row">' + picks.map(function (pick) {
+        var b = pick.bill;
+        var href = billHrefOf(b);
+        var ordered = orderedBillKeys(b);
+        var k0 = ordered[0];
+        var badge = pick.kind === 'active'
+          ? '<span class="dlib-spot-badge dlib-spot-badge-active">Moving through Congress</span>'
+          : '<span class="dlib-spot-badge dlib-spot-badge-recent">Recently Added</span>';
+        return '<a class="dlib-spot-card" href="' + escAttr(href) + '" data-bill="' + escAttr(String(b.id != null ? b.id : b.number)) + '" data-bill-href="' + escAttr(href) + '" data-spot-kind="' + pick.kind + '"' + (k0 ? tintAttr(k0) : '') + '>' +
+          badge +
+          '<span class="dlib-spot-top"><span class="dlib-row-num">' + esc(b.number) + '</span>' +
+          '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + ' dlib-sb-' + billStatusBucket(b.status) + '">' + esc(billStatusLabel(b.status)) + '</span></span>' +
+          '<span class="dlib-spot-title">' + esc(billShownTitle(b)) + '</span>' +
+          '<span class="dlib-row-meta">' + esc(sittingLabel(billSittingOf(b))) + '</span>' +
+        '</a>';
+      }).join('') + '</div></section>';
+  }
+
+  function branchShelfHtml() {
+    var order = branchOrder();
+    if (!order.length) return '';
+    // Sub-issue narrows the list, but the branch shelf keeps showing every branch
+    // so a reader can jump straight to another branch.
+    var base = filterBills(filterBills(_bills || [], 'branch'), 'sub');
+    var counts = {};
+    base.forEach(function (b) { var s = billBranchSet(b); Object.keys(s).forEach(function (c) { counts[c] = (counts[c] || 0) + 1; }); });
+    var chips = order.filter(function (c) { return counts[c] || _billFilters.branch === c; }).map(function (c) {
+      var on = _billFilters.branch === c;
+      return '<button type="button" class="dlib-branch' + (on ? ' is-on' : '') + '" data-branch="' + escAttr(c) + '" aria-pressed="' + on + '"' + tintAttr(c) + '>' +
+        '<span class="dlib-branch-dot" aria-hidden="true"></span>' + esc(branchLabel(c)) + ' <span class="dlib-branch-n">' + (counts[c] || 0) + '</span></button>';
+    }).join('');
+    if (!chips) return '';
+    // The single topic tree: every core topic stays visible as a canonical-colored
+    // pill; tapping one filters to that core topic and opens its specific
+    // sub-issues right underneath.
+    return '<div class="dlib-branches dlib-tree" role="group" aria-label="All topics">' +
+      '<span class="dlib-branches-lb">All topics</span>' +
+      '<div class="dlib-branches-row">' +
+        '<button type="button" class="dlib-branch dlib-branch-all' + (!_billFilters.branch ? ' is-on' : '') + '" data-branch="" aria-pressed="' + !_billFilters.branch + '">🧭 All topics <span class="dlib-branch-n">' + base.length + '</span></button>' +
+        chips +
+      '</div>' + subIssueHtml() + '</div>';
+  }
+
+  // Specific canonical issues inside one branch that at least one bill touches,
+  // counted over the bills that pass every other filter and sit in the branch.
+  function subIssueChoices(branch) {
+    var reg = G('ISSUE_MAP');
+    var base = filterBills(_bills || [], 'sub').filter(function (b) { return !!billBranchSet(b)[branch]; });
+    var n = {};
+    base.forEach(function (b) {
+      var keys = (b.issueKeys || []).slice();
+      if (b.primaryIssue && keys.indexOf(b.primaryIssue) < 0) keys.push(b.primaryIssue);
+      keys.forEach(function (k) {
+        if (!k || (reg && !reg[k])) return;
+        if (branchOfKey(k) !== branch) return;
+        n[k] = (n[k] || 0) + 1;
+      });
+    });
+    var list = Object.keys(n).map(function (k) { return { k: k, n: n[k], label: topicName(k) }; });
+    if (_billFilters.sub && branchOfKey(_billFilters.sub) === branch && !n[_billFilters.sub]) {
+      list.push({ k: _billFilters.sub, n: 0, label: topicName(_billFilters.sub) });
+    }
+    list.sort(function (a, b) { return a.label.replace(/^.*?[^A-Za-z0-9(\s]\s*(?=[A-Za-z0-9(])/, '').localeCompare(b.label.replace(/^.*?[^A-Za-z0-9(\s]\s*(?=[A-Za-z0-9(])/, '')); });
+    return { total: base.length, list: list };
+  }
+  function subIssueHtml() {
+    var br = _billFilters.branch;
+    if (!br) return '';
+    var ch = subIssueChoices(br);
+    if (!ch.list.length && !_billFilters.sub) return '';
+    var name = branchLabel(br);
+    var pill = function (k, label, n, on) {
+      return '<button type="button" class="dlib-subpill' + (on ? ' is-on' : '') + '" data-subpick="' + escAttr(k) + '" aria-pressed="' + on + '">' +
+        label + ' <span class="dlib-branch-n">' + n + '</span></button>';
+    };
+    return '<div class="dlib-subissue dlib-subtree" data-subissue-wrap data-subissue' + tintAttr(br) + '>' +
+      '<span class="dlib-subtree-lb">' + esc(name) + ' issues</span>' +
+      '<div class="dlib-subtree-row">' +
+        pill('', 'All ' + esc(name) + ' issues', ch.total, !_billFilters.sub) +
+        ch.list.map(function (t) { return pill(t.k, esc(t.label), t.n, t.k === _billFilters.sub); }).join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  function pagerHtml(pg, total) {
+    if (pg.pages <= 1) return '';
+    var from = pg.start + 1, to = pg.start + pg.items.length;
+    return '<nav class="dlib-pager" aria-label="Bill pages">' +
+      '<button type="button" class="dlib-pager-btn" data-page="' + (pg.page - 1) + '"' + (pg.page <= 1 ? ' disabled' : '') + '>← Previous</button>' +
+      '<span class="dlib-pager-info">Page ' + pg.page + ' of ' + pg.pages + ' · ' + from + '–' + to + ' of ' + total + '</span>' +
+      '<button type="button" class="dlib-pager-btn" data-page="' + (pg.page + 1) + '"' + (pg.page >= pg.pages ? ' disabled' : '') + '>Next →</button>' +
+    '</nav>';
+  }
+  function ensurePagerHost() {
+    var host = document.getElementById('dlib-bill-pager');
+    if (host) return host;
+    var grid = document.getElementById('dlib-grid');
+    if (!grid || !grid.parentNode) return null;
+    host = document.createElement('div');
+    host.id = 'dlib-bill-pager';
+    if (grid.nextSibling) grid.parentNode.insertBefore(host, grid.nextSibling); else grid.parentNode.appendChild(host);
+    host.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-page]') : null;
+      if (!btn || btn.disabled) return;
+      _billPage = Number(btn.getAttribute('data-page')) || 1;
+      applyBills();
+      var top = document.getElementById('dlib-bill-facets');
+      if (top && top.scrollIntoView) top.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return host;
+  }
+  function ensureSpotHost() {
+    var host = document.getElementById('dlib-bill-spotlight');
+    if (host) return host;
+    var facets = document.getElementById('dlib-bill-facets');
+    if (!facets || !facets.parentNode) return null;
+    host = document.createElement('div');
+    host.id = 'dlib-bill-spotlight';
+    facets.parentNode.insertBefore(host, facets);
+    return host;
+  }
+
+
+  // ── Legislation filter state in the address ────────────────────────────────
+  // The active Legislation filters live in the query string (history.replaceState)
+  // so opening a /b/ bill and coming Back — including a bfcache miss that reloads
+  // the page — restores the same branch, sub-issue, topic, search and page.
+  // Parameter names avoid the arrival keys library.html reads and then tidies
+  // away (mode, q, type, issue, category, phase, sort, followed).
+  var BILL_URL_KEYS = ['branch', 'sub', 'topic', 'jur', 'state', 'chamber', 'sb', 'status', 'session', 'congress', 'cat', 'bissue', 'bphase', 'bfollowed', 'bsort', 'bq', 'page'];
+  var _billUrlReady = false;     // true once the first restore has run
+  var _billPageWanted = 0;       // page restored from the URL, applied once bills are in
+  var _billUrlRestoring = false;
+  function billUrlParams() {
+    try { return new URLSearchParams(String(location.search || '')); } catch (e) { return new URLSearchParams(''); }
+  }
+  function billUrlHasState(sp) {
+    for (var i = 0; i < BILL_URL_KEYS.length; i++) if (sp.get(BILL_URL_KEYS[i])) return true;
+    return false;
+  }
+  function restoreBillUrlState(resetIfEmpty) {
+    var sp = billUrlParams();
+    if (!billUrlHasState(sp)) {
+      // Back to an address with no Legislation filters: show the unfiltered list.
+      if (!resetIfEmpty) return false;
+      _billFilters = { congress: '', chamber: '', status: '', issue: '', category: '', followed: false, phase: '', jurisdiction: '', state: '', session: '', branch: '', statusBucket: '', sub: '' };
+      _billSort = 'recent';
+      _billPage = 1;
+      _billPageWanted = 0;
+      _state.q = '';
+      _topicKey = '';
+      return true;
+    }
+    var f = _billFilters;
+    f.branch = sp.get('branch') || '';
+    f.sub = sp.get('sub') || '';
+    if (f.sub && !f.branch) f.branch = branchOfKey(f.sub) || '';
+    if (f.sub && f.branch && branchOfKey(f.sub) && branchOfKey(f.sub) !== f.branch) f.sub = '';
+    f.jurisdiction = sp.get('jur') || '';
+    if (f.jurisdiction !== 'federal' && f.jurisdiction !== 'state') f.jurisdiction = '';
+    f.state = f.jurisdiction === 'state' ? (sp.get('state') || '') : '';
+    f.chamber = sp.get('chamber') || '';
+    f.statusBucket = sp.get('sb') || '';
+    f.status = sp.get('status') || '';
+    f.session = sp.get('session') || '';
+    f.congress = sp.get('congress') || '';
+    f.category = sp.get('cat') || '';
+    f.issue = sp.get('bissue') || '';
+    f.phase = sp.get('bphase') || '';
+    f.followed = sp.get('bfollowed') === '1';
+    _billSort = sp.get('bsort') || 'recent';
+    _state.q = String(sp.get('bq') || '').trim();
+    var pg = parseInt(sp.get('page') || '1', 10);
+    _billPage = (pg > 0) ? pg : 1;
+    _billPageWanted = _billPage;
+    var topic = sp.get('topic') || '';
+    if (topic !== _topicKey) _topicKey = topic;
+    var input = document.getElementById('dlib-search');
+    if (input) input.value = _state.q;
+    return true;
+  }
+  function syncBillUrlState() {
+    if (!_billUrlReady || _billUrlRestoring) return;
+    if (_state.mode !== 'legislation') return;
+    if (typeof history === 'undefined' || !history || typeof history.replaceState !== 'function') return;
+    try {
+      var sp = billUrlParams();
+      BILL_URL_KEYS.forEach(function (k) { sp.delete(k); });
+      var f = _billFilters;
+      function put(k, v) { if (v) sp.set(k, String(v)); }
+      put('branch', f.branch);
+      put('sub', f.sub);
+      put('topic', _topicKey);
+      put('jur', f.jurisdiction);
+      put('state', f.jurisdiction === 'state' ? f.state : '');
+      put('chamber', f.chamber);
+      put('sb', f.statusBucket);
+      put('status', f.status);
+      put('session', f.session);
+      put('congress', f.congress);
+      put('cat', f.category);
+      put('bissue', f.issue);
+      put('bphase', f.phase);
+      if (f.followed) sp.set('bfollowed', '1');
+      if (_billSort && _billSort !== 'recent') sp.set('bsort', _billSort);
+      put('bq', _state.q);
+      var page = _billPageWanted > 1 && (!_bills || !_bills.length) ? _billPageWanted : _billPage;
+      if (page > 1) sp.set('page', String(page));
+      var qs = sp.toString();
+      var next = location.pathname + (qs ? '?' + qs : '') + (location.hash || '');
+      var cur = location.pathname + (location.search || '') + (location.hash || '');
+      if (next !== cur) history.replaceState(history.state, '', next);
+    } catch (e) {}
+  }
+  function onBillUrlReturn() {
+    if (_state.mode !== 'legislation') return;
+    _billUrlRestoring = true;
+    try {
+      restoreBillUrlState(true);
+      var input = document.getElementById('dlib-search');
+      if (input) input.value = _state.q;
+      renderBillFacets();
+      renderTopicView();
+      applyBills();
+    } catch (e) {}
+    _billUrlRestoring = false;
+  }
+
   // Load the bill set once — inline light index for instant paint, then the live
   // list (which replaces it). Facet/search changes filter this set client-side.
   function acceptBills(items) {
     if (!items || !items.length) return false;
+    if (_billCatalogSource !== 'canonical') { try { items.forEach(normalizeLegacyBill); } catch (e) {} }
     _bills = items;
     if (_state.mode === 'legislation') { renderBillFacets(); applyBills(); }
     return true;
   }
+  // The canonical catalog: /bill-search-index.js rows, enriched with the
+  // bills-index.js nicknames and the bill-official.json sponsors / dates.
+  function loadCanonicalCatalog() {
+    return ensureBillSearch().then(function (rows) {
+      var list = canonicalBillsFromRows(rows || []);
+      if (!list.length) return [];
+      var nick = loadScriptOnce('/bills-index.js', function () { return Array.isArray(window.PDX_BILLS_INDEX); })
+        .then(function () { try { return nicknameMapFromIndex(window.PDX_BILLS_INDEX || []); } catch (e) { return {}; } })
+        .catch(function () { return {}; });
+      // Nicknames and sponsors are enrichment only; never let them hold the list.
+      var enrich = Promise.all([nick, ensureTopicOfficial()]);
+      var capped = new Promise(function (resolve) { setTimeout(function () { resolve([{}, null]); }, 3000); });
+      return Promise.race([enrich, capped]).then(function (parts) {
+        return enrichBills(list, parts[0] || {}, parts[1]);
+      });
+    }).catch(function () { return []; });
+  }
+
+  // Load the bill set once. The canonical /bill-search-index.js
+  // (window.PDX_BILL_SEARCH) is the catalog, so every bill page PolitiDex has is
+  // listed with no manual sync. The live measures list (PDXBills ensureIndex +
+  // listAll) is the fallback when that index cannot load.
   function loadBills() {
     loadTopics();
     var bills = G('PDXBills');
+    if (_billCatalogSource === 'canonical' && _bills && _bills.length) {
+      if (_state.mode === 'legislation') { renderBillFacets(); applyBills(); }
+      return;
+    }
+    if (_billCatalogSource === 'pending') { applyBills(); return; }
+    _billCatalogSource = 'pending';
+    _billsLoading = true;
+    // If the canonical index is slow or its <script> never answers, do not leave
+    // the tab on the skeleton: fall back to the live measures list, and let the
+    // canonical catalog replace it if it still arrives.
+    var settled = false;
+    var slow = setTimeout(function () {
+      if (settled || _billCatalogSource !== 'pending') return;
+      settled = true;
+      _billCatalogSource = 'legacy';
+      _billsLoading = false;
+      loadLegacyBills(bills);
+    }, 4000);
+    loadCanonicalCatalog().then(function (list) {
+      try { clearTimeout(slow); } catch (e) {}
+      if (list && list.length) {
+        settled = true;
+        _billCatalogSource = 'canonical';
+        _billsLoading = false;
+        _billPage = _billPageWanted > 1 ? _billPageWanted : 1;
+        _billPageWanted = 0;
+        acceptBills(list);
+        return;
+      }
+      if (settled) return;
+      settled = true;
+      _billCatalogSource = 'legacy';
+      _billsLoading = false;
+      loadLegacyBills(bills);
+    });
+  }
+
+  function loadLegacyBills(bills) {
     // Stay on the skeleton (applyBills treats null as "still loading") rather than
     // publishing an empty array, which used to paint "No legislation matches"
     // with 0 counts before the live list — or instead of it, when the fetch failed
@@ -945,16 +1661,17 @@
       _billsLoading = true;
       bills.ensureIndex().then(function (idx) {
         if (_state.mode !== 'legislation') return;
-        if (!_bills && idx && idx.length) acceptBills(idx);
+        if (_billCatalogSource !== 'canonical' && !_bills && idx && idx.length) acceptBills(idx);
         var listAll = (typeof bills.listAll === 'function')
           ? function (f, cb) { return bills.listAll(f, cb); }
           : function (f, cb) { return bills.list(Object.assign({ pageSize: 100 }, f || {})).then(function (d) { if (cb && d) cb(d.items || [], d); return d; }); };
         return listAll({ sort: 'recent' }, function (items) {
           if (_state.mode !== 'legislation') return;
-          if (items && items.length) acceptBills(items);
+          if (_billCatalogSource !== 'canonical' && items && items.length) acceptBills(items);
         }).then(function (d) {
           _billsLoading = false;
           var items = (d && d.items) ? d.items : [];
+          if (_billCatalogSource === 'canonical') return;
           if (!acceptBills(items) && !_bills) {
             var fallback = (bills.listSync().items) || [];
             _bills = fallback;
@@ -964,6 +1681,7 @@
           }
         });
       }).catch(function () {
+        if (_billCatalogSource === 'canonical') return;
         _billsLoading = false;
         if (!_bills) {
           try { _bills = (bills.listSync().items) || []; } catch (e) { _bills = []; }
@@ -974,6 +1692,7 @@
       applyBills();
     }
   }
+
 
   // ── Bills by topic ──────────────────────────────────────────────────────────
   // Pick one topic from the issue register (ISSUE_MAP, the same vocabulary the
@@ -1081,19 +1800,65 @@
     });
     return Object.keys(n).map(function (k) { return { k: k, n: n[k], label: topicName(k) }; })
       .sort(function (a, b) {
-        return a.label.replace(/^[^A-Za-z0-9]+/, '').localeCompare(b.label.replace(/^[^A-Za-z0-9]+/, ''));
+        // Inlined: scripts/test-library-bills-by-topic.mjs evaluates this block alone.
+        var ka = String(a.label || '').replace(/^.*?[^A-Za-z0-9(\s]\s*(?=[A-Za-z0-9(])/, '').replace(/^[^A-Za-z0-9]+/, '').trim();
+        var kb = String(b.label || '').replace(/^.*?[^A-Za-z0-9(\s]\s*(?=[A-Za-z0-9(])/, '').replace(/^[^A-Za-z0-9]+/, '').trim();
+        return ka.localeCompare(kb);
       });
   }
   function topicPickHtml() {
     var list = topicChoices();
+    // Local copies: the Bills-by-topic block is also evaluated on its own by
+    // scripts/test-library-bills-by-topic.mjs, without the helpers above it.
+    var splitLabel = function (label) {
+      var s = String(label || '').trim();
+      var m = s.match(/^(.*?[^A-Za-z0-9(\s])\s*([A-Za-z0-9(].*)$/);
+      if (m && m[2]) return { emoji: m[1].trim(), text: m[2] };
+      return { emoji: '', text: s };
+    };
+    var tint = function (k) { try { return typeof tintAttr === 'function' ? tintAttr(k) : ''; } catch (e) { return ''; } };
     var opts = '<option value="">' + (_topicRows ? 'Choose a topic…' : 'Loading topics…') + '</option>' +
       list.map(function (t) {
         return '<option value="' + escAttr(t.k) + '"' + (t.k === _topicKey ? ' selected' : '') + '>' +
           esc(t.label) + ' (' + t.n + ')</option>';
       }).join('');
-    return '<div class="dlib-topicpick">' +
-      '<label for="dlib-topic-pick">Bills by topic</label>' +
-      '<select id="dlib-topic-pick" data-topic-pick' + (_topicRows ? '' : ' disabled') + '>' + opts + '</select>' +
+    // Native <select> stays in the DOM (hidden) so existing hooks, ids and tests
+    // that read data-topic-pick / <option> keep working. Android and iOS ignore
+    // <option> colours, so the visible control is a custom listbox painted with
+    // each topic's canonical branch colour.
+    var current = null;
+    for (var i = 0; i < list.length; i++) if (list[i].k === _topicKey) current = list[i];
+    var placeholder = _topicRows ? 'Choose a topic…' : 'Loading topics…';
+    var btnInner;
+    if (current) {
+      var cp = splitLabel(current.label);
+      btnInner = '<span class="dlib-tp-dot" aria-hidden="true"></span>' +
+        (cp.emoji ? '<span class="dlib-tp-emoji" aria-hidden="true">' + esc(cp.emoji) + '</span>' : '') +
+        '<span class="dlib-tp-btn-txt">' + esc(cp.text) + ' (' + current.n + ')</span>';
+    } else {
+      btnInner = '<span class="dlib-tp-btn-txt">' + esc(placeholder) + '</span>';
+    }
+    var items = '<li role="option" class="dlib-tp-opt' + (!_topicKey ? ' is-active' : '') + '" data-topic-option="" aria-selected="' + (!_topicKey) + '" tabindex="-1">' +
+      '<span class="dlib-tp-label">' + esc(placeholder) + '</span><span class="dlib-tp-check" aria-hidden="true">' + (!_topicKey ? '✓' : '') + '</span></li>' +
+      list.map(function (t) {
+        var parts = splitLabel(t.label);
+        var on = t.k === _topicKey;
+        return '<li role="option" class="dlib-tp-opt' + (on ? ' is-active' : '') + '" data-topic-option="' + escAttr(t.k) + '" aria-selected="' + on + '" tabindex="-1"' + tint(t.k) + '>' +
+          '<span class="dlib-tp-dot" aria-hidden="true"></span>' +
+          (parts.emoji ? '<span class="dlib-tp-emoji" aria-hidden="true">' + esc(parts.emoji) + '</span>' : '') +
+          '<span class="dlib-tp-label">' + esc(parts.text) + '</span>' +
+          '<span class="dlib-tp-n">(' + t.n + ')</span>' +
+          '<span class="dlib-tp-check" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+        '</li>';
+      }).join('');
+    var disabled = _topicRows ? '' : ' disabled';
+    return '<div class="dlib-topicpick" data-topic-picker' + (current ? tint(current.k) : '') + '>' +
+      '<label id="dlib-topic-pick-lb" for="dlib-topic-pick-btn">Bills by topic</label>' +
+      '<select id="dlib-topic-pick" class="dlib-topicpick-native" data-topic-pick tabindex="-1" aria-hidden="true"' + disabled + '>' + opts + '</select>' +
+      '<button type="button" id="dlib-topic-pick-btn" class="dlib-tp-btn" data-topic-menu-btn aria-haspopup="listbox" aria-expanded="false" aria-controls="dlib-topic-pick-list" aria-labelledby="dlib-topic-pick-lb dlib-topic-pick-btn"' + disabled + '>' +
+        btnInner + '<span class="dlib-tp-caret" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<ul id="dlib-topic-pick-list" class="dlib-tp-list" role="listbox" aria-labelledby="dlib-topic-pick-lb" hidden>' + items + '</ul>' +
       '</div>';
   }
   var TOPIC_DIR = {
@@ -1215,12 +1980,121 @@
       var tp = e.target.closest ? e.target.closest('[data-topic-pick]') : null;
       if (tp) pickTopic(tp.value || '');
     });
+    host.addEventListener('click', function (e) {
+      var opt = e.target.closest ? e.target.closest('[data-topic-option]') : null;
+      if (opt) {
+        closeTopicMenu(false);
+        pickTopic(opt.getAttribute('data-topic-option') || '');
+        return;
+      }
+      var btn = e.target.closest ? e.target.closest('[data-topic-menu-btn]') : null;
+      if (btn && !btn.disabled) toggleTopicMenu();
+    });
+    host.addEventListener('keydown', function (e) {
+      onTopicMenuKey(e);
+    });
+  }
+
+  function topicMenuParts() {
+    var host = document.getElementById('dlib-topic-view');
+    if (!host || !host.querySelector) return null;
+    var btn = host.querySelector('[data-topic-menu-btn]');
+    var list = host.querySelector('#dlib-topic-pick-list') || document.getElementById('dlib-topic-pick-list');
+    if (!btn || !list) return null;
+    return { host: host, btn: btn, list: list };
+  }
+  function topicMenuOptions(list) {
+    var out = [];
+    var nodes = list.querySelectorAll ? list.querySelectorAll('[data-topic-option]') : [];
+    for (var i = 0; i < nodes.length; i++) out.push(nodes[i]);
+    return out;
+  }
+  function setTopicMenuActive(list, idx) {
+    var opts = topicMenuOptions(list);
+    if (!opts.length) return;
+    if (idx < 0) idx = 0;
+    if (idx >= opts.length) idx = opts.length - 1;
+    opts.forEach(function (o, i) { o.classList.toggle('is-active', i === idx); });
+    var el = opts[idx];
+    if (el && el.focus) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+    list._dlibActive = idx;
+  }
+  function openTopicMenu() {
+    var p = topicMenuParts();
+    if (!p || p.btn.disabled) return;
+    p.list.hidden = false;
+    p.btn.setAttribute('aria-expanded', 'true');
+    var opts = topicMenuOptions(p.list);
+    var idx = 0;
+    for (var i = 0; i < opts.length; i++) if (opts[i].getAttribute('aria-selected') === 'true') idx = i;
+    setTopicMenuActive(p.list, idx);
+  }
+  function closeTopicMenu(refocus) {
+    var p = topicMenuParts();
+    if (!p) return;
+    p.list.hidden = true;
+    p.btn.setAttribute('aria-expanded', 'false');
+    if (refocus && p.btn.focus) p.btn.focus();
+  }
+  function toggleTopicMenu() {
+    var p = topicMenuParts();
+    if (!p) return;
+    if (p.list.hidden) openTopicMenu(); else closeTopicMenu(true);
+  }
+  function onTopicMenuKey(e) {
+    var p = topicMenuParts();
+    if (!p) return;
+    var key = e.key;
+    var onBtn = e.target === p.btn || (e.target && e.target.closest && e.target.closest('[data-topic-menu-btn]'));
+    var open = !p.list.hidden;
+    if (!open) {
+      if (onBtn && (key === 'ArrowDown' || key === 'ArrowUp' || key === 'Enter' || key === ' ')) {
+        e.preventDefault(); openTopicMenu();
+      }
+      return;
+    }
+    var opts = topicMenuOptions(p.list);
+    var idx = typeof p.list._dlibActive === 'number' ? p.list._dlibActive : 0;
+    if (key === 'Escape') { e.preventDefault(); closeTopicMenu(true); return; }
+    if (key === 'Tab') { closeTopicMenu(false); return; }
+    if (key === 'ArrowDown') { e.preventDefault(); setTopicMenuActive(p.list, idx + 1); return; }
+    if (key === 'ArrowUp') { e.preventDefault(); setTopicMenuActive(p.list, idx - 1); return; }
+    if (key === 'Home') { e.preventDefault(); setTopicMenuActive(p.list, 0); return; }
+    if (key === 'End') { e.preventDefault(); setTopicMenuActive(p.list, opts.length - 1); return; }
+    if (key === 'Enter' || key === ' ') {
+      e.preventDefault();
+      var o = opts[idx];
+      closeTopicMenu(false);
+      pickTopic(o ? (o.getAttribute('data-topic-option') || '') : '');
+      var b = document.getElementById('dlib-topic-pick-btn');
+      if (b && b.focus) b.focus();
+    }
+  }
+  if (!document._dlibTopicMenuDoc && typeof document.addEventListener === 'function') {
+    document._dlibTopicMenuDoc = true;
+    document.addEventListener('click', function (e) {
+      var p = topicMenuParts();
+      if (!p || p.list.hidden) return;
+      var t = e.target;
+      if (t && p.host.contains && p.host.contains(t)) {
+        var picker = t.closest ? t.closest('[data-topic-picker]') : null;
+        if (picker) return;
+      }
+      closeTopicMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var p = topicMenuParts();
+      if (p && !p.list.hidden) closeTopicMenu(true);
+    });
   }
   function pickTopic(k) {
     _topicKey = String(k || '');
     var sel = document.getElementById('dlib-topic-pick');
     if (sel && sel.value !== _topicKey) sel.value = _topicKey;
     renderTopicView();
+    syncBillUrlState();
     if (_topicKey) {
       // The definition lives in issue-scope.js, which /library does not load up
       // front. Fetch it once on the first pick and repaint; a miss leaves no line.
@@ -1239,20 +2113,7 @@
     try { var api = G('PDXBills'); return !!(api && api.isFollowed && api.isFollowed(b)); } catch (e) { return false; }
   }
   function billMatches(b) {
-    if (_billFilters.followed && !billIsFollowed(b)) return false;
-    if (_billFilters.phase && !billInPhase(b, _billFilters.phase)) return false;
-    if (_billFilters.congress && String(b.congress) !== String(_billFilters.congress)) return false;
-    if (_billFilters.chamber && b.chamber !== _billFilters.chamber) return false;
-    if (_billFilters.status && b.status !== _billFilters.status) return false;
-    if (_billFilters.issue && (b.issueKeys || []).indexOf(_billFilters.issue) < 0) return false;
-    if (_billFilters.category && !billCatSet(b)[_billFilters.category]) return false;
-    if (_state.q) {
-      var hay = ((b.number || '') + ' ' + (b.title || '') + ' ' + (b.shortTitle || '') + ' ' +
-        (b.summary || '') + ' ' + (b.issueKeys || []).map(issueLabel).join(' ')).toLowerCase();
-      var terms = _state.q.toLowerCase().split(/\s+/).filter(Boolean);
-      for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) < 0) return false;
-    }
-    return true;
+    return billPassesFilters(b);
   }
 
   // Plain-English one-line status ("at a glance") — no jargon.
@@ -1427,16 +2288,18 @@
     '</div>';
   }
 
+  // Compact filter bar. The quick-jump chips (All / Currently Active / Upcoming /
+  // Enacted / Followed), the topic chips and the Chamber / Status selects stay in
+  // the markup because Compass in-page actions and deep links target them
+  // (data-jump, data-topic, data-bf="chamber", data-bf="status").
   function renderBillFacets() {
     var wrap = document.getElementById('dlib-bill-facets');
     if (!wrap) return;
     var bills = _bills || [];
+    var f = _billFilters;
     function distinct(fn) { var s = {}; bills.forEach(function (b) { var v = fn(b); if (v != null && v !== '') s[v] = 1; }); return Object.keys(s); }
-    var congresses = distinct(function (b) { return b.congress; }).sort(function (a, b) { return b - a; });
     var chambers = distinct(function (b) { return b.chamber; }).sort();
     var statuses = distinct(function (b) { return b.status; }).sort();
-    var issues = {}; bills.forEach(function (b) { (b.issueKeys || []).forEach(function (k) { if (k) issues[k] = (issues[k] || 0) + 1; }); });
-    var issueKeys = Object.keys(issues).sort(function (a, b) { return issueLabel(a).localeCompare(issueLabel(b)); });
     var followN = 0; try { var api = G('PDXBills'); followN = (api && api.followed) ? (api.followed() || []).length : 0; } catch (e) {}
     function opts(list, cur, labelFn) {
       return '<option value="">All</option>' + list.map(function (v) {
@@ -1456,18 +2319,72 @@
         ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
         label + (n != null ? ' <span class="dlib-jump-n">' + n + '</span>' : '') + '</button>';
     }
-    var jumps = '<div class="dlib-jumps" role="group" aria-label="Quick jumps">' +
+    var jumps = '<div class="dlib-jumps dlib-jumps-compact" role="group" aria-label="Quick jumps">' +
       jump('all', 'All', isAll) +
       jump('active', 'Currently Active', _billFilters.phase === 'active', counts.active) +
       jump('upcoming', 'Upcoming', _billFilters.phase === 'upcoming', counts.upcoming) +
       jump('enacted', 'Enacted', _billFilters.phase === 'enacted', counts.enacted) +
       jump('followed', 'Followed', _billFilters.followed, followN) +
     '</div>';
-    // Topic chips — one-tap filter by broad issue category (scannable + mobile-friendly),
-    // complementing the precise Issue dropdown below. A bill matches a topic if any of
-    // its issues falls under it, so "Immigration" surfaces every immigration-touching bill.
+
+    // Jurisdiction: All / Federal / State, with a state picker once State is on.
+    var jBase = filterBills(bills, 'jurisdiction');
+    var jCount = { federal: 0, state: 0 }, states = {};
+    jBase.forEach(function (b) {
+      var jj = sittingJurisdiction(billSittingOf(b));
+      if (b.jurisdiction) jj = { jurisdiction: b.jurisdiction, state: b.state || jj.state };
+      if (jj.jurisdiction === 'state') { jCount.state++; if (jj.state) states[jj.state] = (states[jj.state] || 0) + 1; }
+      else jCount.federal++;
+    });
+    function jbtn(key, label, n) {
+      var on = (key === 'all') ? !f.jurisdiction : f.jurisdiction === key;
+      return '<button type="button" class="dlib-seg-btn' + (on ? ' is-on' : '') + '" data-jurisdiction="' + key + '" aria-pressed="' + on + '">' +
+        label + ' <span class="dlib-seg-n">' + n + '</span></button>';
+    }
+    var stateCodes = Object.keys(states).sort(function (a, b) { return stateName(a).localeCompare(stateName(b)); });
+    if (f.state && stateCodes.indexOf(f.state) < 0) stateCodes.push(f.state);
+    var juris = '<div class="dlib-seg" role="group" aria-label="Federal or state bills">' +
+      jbtn('all', 'All', jBase.length) + jbtn('federal', 'Federal', jCount.federal) + jbtn('state', 'State', jCount.state) +
+      '</div>' +
+      (f.jurisdiction === 'state'
+        ? '<label class="dlib-flabel">State <select data-bf="state"><option value="">All states</option>' + stateCodes.map(function (c) {
+            return '<option value="' + escAttr(c) + '"' + (f.state === c ? ' selected' : '') + '>' + esc(stateName(c)) + ' (' + (states[c] || 0) + ')</option>';
+          }).join('') + '</select></label>'
+        : '');
+
+    // Status buckets: Enacted / Active / Failed.
+    var sBase = filterBills(bills, 'status');
+    var sCount = { enacted: 0, active: 0, failed: 0 };
+    sBase.forEach(function (b) { sCount[billStatusBucket(b.status)]++; });
+    var statusSeg = '<div class="dlib-seg" role="group" aria-label="Bill status">' +
+      '<button type="button" class="dlib-seg-btn' + (!f.statusBucket ? ' is-on' : '') + '" data-status-bucket="" aria-pressed="' + !f.statusBucket + '">Any status</button>' +
+      ['enacted', 'active', 'failed'].map(function (k) {
+        var on = f.statusBucket === k;
+        return '<button type="button" class="dlib-seg-btn dlib-seg-' + k + (on ? ' is-on' : '') + '" data-status-bucket="' + k + '" aria-pressed="' + on + '">' +
+          STATUS_BUCKET_LABEL[k] + ' <span class="dlib-seg-n">' + sCount[k] + '</span></button>';
+      }).join('') + '</div>';
+
+    // Session: every sitting in the catalog (Congresses and state sessions).
+    var sessBase = filterBills(bills, 'session');
+    var sessCount = {};
+    sessBase.forEach(function (b) { var st = billSittingOf(b); if (st) sessCount[st] = (sessCount[st] || 0) + 1; });
+    var sittings = Object.keys(sessCount);
+    if (f.session && sittings.indexOf(String(f.session)) < 0) sittings.push(String(f.session));
+    sittings.sort(function (a, b) {
+      var ja = sittingJurisdiction(a), jb = sittingJurisdiction(b);
+      if (ja.jurisdiction !== jb.jurisdiction) return ja.jurisdiction === 'federal' ? -1 : 1;
+      if (ja.jurisdiction === 'federal') return (Number(b) || 0) - (Number(a) || 0);
+      return b.localeCompare(a);
+    });
+    var sessionSel = '<label class="dlib-flabel">Session <select data-bf="session"><option value="">All sessions</option>' +
+      sittings.map(function (st) {
+        return '<option value="' + escAttr(st) + '"' + (String(f.session) === st ? ' selected' : '') + '>' + esc(sittingLabel(st)) + ' (' + (sessCount[st] || 0) + ')</option>';
+      }).join('') + '</select></label>';
+
+    // Topic chips — one-tap filter by broad issue category, kept for Compass
+    // (library_topic) and deep links (?category=).
     var catCounts = {};
-    bills.forEach(function (b) { var s = billCatSet(b); Object.keys(s).forEach(function (c) { catCounts[c] = (catCounts[c] || 0) + 1; }); });
+    bills.forEach(function (b) { var cs = billCatSet(b); Object.keys(cs).forEach(function (c) { catCounts[c] = (catCounts[c] || 0) + 1; }); });
     var catList = ISSUE_CAT_ORDER.filter(function (c) { return catCounts[c]; });
     var topics = catList.length
       ? '<div class="dlib-topics" role="group" aria-label="Filter by topic">' +
@@ -1478,22 +2395,27 @@
           }).join('') +
         '</div>'
       : '';
-    var sortSel = '<label class="dlib-sortsel">Sort <select data-bill-sort>' +
+    var sortSel = '<label class="dlib-sortsel dlib-flabel">Sort <select data-bill-sort>' +
       [['recent', 'Most recent → oldest'], ['oldest', 'Oldest → most recent'], ['status', 'Furthest along'],
        ['controversial', '🔥 Most controversial'], ['beginner', '🌱 Beginner friendly'], ['bundled', '📦 Most bundled'],
        ['number', 'Bill number']]
         .map(function (o) { return '<option value="' + o[0] + '"' + (_billSort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
       '</select></label>';
-    wrap.innerHTML =
-      jumps +
-      topics +
+    // The broad category chips stay in the DOM, hidden, so Compass (library_topic)
+    // and ?category= deep links keep a target; the visible navigation is the one
+    // expandable All topics tree of canonical core topics.
+    var hiddenTopics = topics ? topics.replace('<div class="dlib-topics"', '<div class="dlib-topics" hidden aria-hidden="true"') : '';
+    var more = '<details class="dlib-morefilters"' + (wrap._dlibMoreOpen !== false || f.phase || f.followed || f.category || f.chamber || f.status ? ' open' : '') + '>' +
+      '<summary>More filters</summary>' +
+      branchShelfHtml() +
+      jumps + hiddenTopics +
       '<div class="dlib-facet-row">' +
-        '<label>Congress <select data-bf="congress">' + opts(congresses, _billFilters.congress, function (v) { return v + 'th'; }) + '</select></label>' +
-        '<label>Chamber <select data-compass-action="library_chamber" data-bf="chamber">' + opts(chambers, _billFilters.chamber, billChamberLabel) + '</select></label>' +
-        '<label>Status <select data-compass-action="library_status" data-bf="status">' + opts(statuses, _billFilters.status, billStatusLabel) + '</select></label>' +
-        '<label>Issue <select data-bf="issue">' + opts(issueKeys, _billFilters.issue, function (k) { return issueLabel(k) + ' (' + issues[k] + ')'; }) + '</select></label>' +
-        sortSel +
-      '</div>';
+        '<label class="dlib-flabel">Chamber <select data-compass-action="library_chamber" data-bf="chamber">' + opts(chambers, _billFilters.chamber, billChamberLabel) + '</select></label>' +
+        '<label class="dlib-flabel">Status <select data-compass-action="library_status" data-bf="status">' + opts(statuses, _billFilters.status, billStatusLabel) + '</select></label>' +
+      '</div></details>';
+    wrap.innerHTML =
+      '<div class="dlib-fbar">' + juris + statusSeg + sessionSel + sortSel + '</div>' +
+      more;
     // Delegated facet interactions — attached ONCE to the persistent facet-bar
     // container so they keep working across every innerHTML rebuild. (Re-binding a
     // listener to each freshly-rendered chip is what left topic clicks doing nothing;
@@ -1506,7 +2428,7 @@
         if (t) {
           var c = t.getAttribute('data-topic') || '';
           _billFilters.category = (_billFilters.category === c) ? '' : c;
-          _state.shown = LEG_PAGE; renderBillFacets(); applyBills();
+          _state.shown = LEG_PAGE; _billPage = 1; renderBillFacets(); applyBills();
           return;
         }
         var j = e.target.closest ? e.target.closest('[data-jump]') : null;
@@ -1515,16 +2437,63 @@
           if (jk === 'all') { _billFilters.phase = ''; _billFilters.followed = false; }
           else if (jk === 'followed') { _billFilters.followed = !_billFilters.followed; }
           else { _billFilters.phase = (_billFilters.phase === jk) ? '' : jk; }
-          _state.shown = LEG_PAGE; renderBillFacets(); applyBills();
+          _state.shown = LEG_PAGE; _billPage = 1; renderBillFacets(); applyBills();
+          return;
+        }
+        var jb = e.target.closest ? e.target.closest('[data-jurisdiction]') : null;
+        if (jb) {
+          var jv = jb.getAttribute('data-jurisdiction') || 'all';
+          _billFilters.jurisdiction = (jv === 'all') ? '' : jv;
+          if (_billFilters.jurisdiction !== 'state') _billFilters.state = '';
+          _billPage = 1; renderBillFacets(); applyBills();
+          return;
+        }
+        var sb = e.target.closest ? e.target.closest('[data-status-bucket]') : null;
+        if (sb) {
+          var sv = sb.getAttribute('data-status-bucket') || '';
+          _billFilters.statusBucket = (_billFilters.statusBucket === sv) ? '' : sv;
+          _billPage = 1; renderBillFacets(); applyBills();
+          return;
+        }
+        var sp = e.target.closest ? e.target.closest('[data-subpick]') : null;
+        if (sp) {
+          var spv = sp.getAttribute('data-subpick') || '';
+          _billFilters.sub = (_billFilters.sub === spv) ? '' : spv;
+          if (_billFilters.sub && !_billFilters.branch) _billFilters.branch = branchOfKey(_billFilters.sub) || '';
+          _billPage = 1; renderBillFacets(); applyBills();
+          return;
+        }
+        var bb = e.target.closest ? e.target.closest('[data-branch]') : null;
+        if (bb) {
+          var bv = bb.getAttribute('data-branch') || '';
+          _billFilters.branch = (_billFilters.branch === bv) ? '' : bv;
+          _billFilters.sub = '';
+          _billPage = 1; renderBillFacets(); applyBills();
           return;
         }
       });
       wrap.addEventListener('change', function (e) {
         var bf = e.target.closest ? e.target.closest('[data-bf]') : null;
-        if (bf) { _billFilters[bf.getAttribute('data-bf')] = bf.value || ''; _state.shown = LEG_PAGE; applyBills(); return; }
+        if (bf) {
+          var key = bf.getAttribute('data-bf');
+          _billFilters[key] = bf.value || '';
+          if (key === 'state' && bf.value) _billFilters.jurisdiction = 'state';
+          _state.shown = LEG_PAGE; _billPage = 1; renderBillFacets(); applyBills(); return;
+        }
+        var sub = e.target.closest ? e.target.closest('[data-subissue]') : null;
+        if (sub) {
+          var sv2 = sub.value || '';
+          _billFilters.sub = sv2;
+          if (sv2 && !_billFilters.branch) _billFilters.branch = branchOfKey(sv2) || '';
+          _billPage = 1; renderBillFacets(); applyBills(); return;
+        }
         var sr = e.target.closest ? e.target.closest('[data-bill-sort]') : null;
-        if (sr) { _billSort = sr.value || 'recent'; _state.shown = LEG_PAGE; applyBills(); return; }
+        if (sr) { _billSort = sr.value || 'recent'; _state.shown = LEG_PAGE; _billPage = 1; applyBills(); return; }
       });
+      wrap.addEventListener('toggle', function (e) {
+        var d = e.target;
+        if (d && d.classList && d.classList.contains('dlib-morefilters')) wrap._dlibMoreOpen = !!d.open;
+      }, true);
     }
   }
 
@@ -1552,8 +2521,9 @@
 
   // Reset every bill facet + the search box back to the default view.
   function clearBillFilters() {
-    _billFilters = { congress: '', chamber: '', status: '', issue: '', category: '', followed: false, phase: '' };
+    _billFilters = { congress: '', chamber: '', status: '', issue: '', category: '', followed: false, phase: '', jurisdiction: '', state: '', session: '', branch: '', statusBucket: '', sub: '' };
     _billSort = 'recent';
+    _billPage = 1;
     _state.q = '';
     var input = document.getElementById('dlib-search');
     if (input) input.value = '';
@@ -1562,33 +2532,57 @@
     applyBills();
   }
 
+  // Ctrl/Cmd/Shift/Alt-click and middle-click keep the browser's own behaviour
+  // (open in a new tab / window), so the row handler must not intercept them.
+  function isModifiedClick(e) {
+    return !!(e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0)));
+  }
+  function hideBillExtras() {
+    var pg = document.getElementById('dlib-bill-pager'); if (pg) pg.innerHTML = '';
+    var sp = document.getElementById('dlib-bill-spotlight'); if (sp) sp.innerHTML = '';
+  }
+
+  // Compact Legislation list: 20 rows per page, Previous/Next paging, a live
+  // result count, and a 3-card spotlight that hides while searching or filtering.
+  // Every row is its own <a href="/b/<sitting>/<number>">.
   function applyBills() {
     var grid = document.getElementById('dlib-grid');
     var count = document.getElementById('dlib-count');
     var empty = document.getElementById('dlib-empty');
     var more = document.getElementById('dlib-more');
     if (!grid) return;
+    if (more) more.hidden = true; // paging replaces "Show more" in Legislation mode
     if (!_bills || (!_bills.length && _billsLoading)) {
       grid.innerHTML = billSkeletonHtml(6);
+      syncBillUrlState();
+      grid.classList.add('dlib-billrows');
+      hideBillExtras();
       if (count) count.textContent = 'Loading legislation…';
       if (empty) empty.hidden = true;
-      if (more) more.hidden = true;
       return;
     }
     var list = _bills.filter(billMatches).sort(billSortCmp);
-    var slice = list.slice(0, _state.shown);
-    grid.innerHTML = slice.map(billCardHtml).join('');
+    var pg = paginateBills(list, _billPage, BILL_PAGE_SIZE);
+    _billPage = pg.page;
+    grid.classList.add('dlib-billrows');
+    grid.innerHTML = pg.items.map(billRowHtml).join('');
+
+    var spot = ensureSpotHost();
+    if (spot) spot.innerHTML = spotlightHtml();
+    var pager = ensurePagerHost();
+    if (pager) pager.innerHTML = list.length ? pagerHtml(pg, list.length) : '';
+
     grid.querySelectorAll('[data-bill]').forEach(function (b) {
       var go = function () {
-        var href = b.getAttribute('data-bill-href');
+        var href = b.getAttribute('data-bill-href') || b.getAttribute('href');
+        if (href && href !== '#') {
+          try { window.location.assign(href); } catch (err) { window.location.href = href; }
+          return;
+        }
         var detailApi = G('PDXBillDetail');
         if (detailApi && typeof detailApi.open === 'function') {
           var api = G('PDXBills');
           if (api && api.open) { api.open(b.getAttribute('data-bill')); return; }
-        }
-        if (href) {
-          try { window.location.assign(href); } catch (err) { window.location.href = href; }
-          return;
         }
         var api2 = G('PDXBills');
         if (api2 && api2.open) api2.open(b.getAttribute('data-bill'));
@@ -1598,77 +2592,35 @@
       var isControl = function (t) { return t && t.closest && !!t.closest('[data-follow],[data-issue],[data-expand],[data-open],[data-ext]'); };
       b.addEventListener('click', function (e) {
         if (isControl(e.target)) return;
+        if (isModifiedClick(e)) return; // let the browser open the row's link in a new tab
+        if (b.tagName === 'A' && b.getAttribute('href') && b.getAttribute('href') !== '#') return; // native link
+        e.preventDefault();
         go();
       });
-      b.addEventListener('keydown', function (e) {
-        if (isControl(e.target)) return; // let the inner control handle its own key
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      b.addEventListener('auxclick', function (e) {
+        if (e && e.button === 1) return; // middle-click opens a new tab natively
       });
     });
-    // Inline "What's inside" expander — reveals the summary + full issue breakdown
-    // without leaving the list, keeping the default card short and punchy.
-    grid.querySelectorAll('[data-expand]').forEach(function (btn) {
-      var toggle = function (e) {
-        if (e) { e.stopPropagation(); e.preventDefault(); }
-        var card = btn.closest('.dlib-billcard'); if (!card) return;
-        var det = card.querySelector('.dlib-bill-detail'); if (!det) return;
-        var opening = det.hasAttribute('hidden');
-        if (opening) det.removeAttribute('hidden'); else det.setAttribute('hidden', '');
-        btn.setAttribute('aria-expanded', String(opening));
-        card.classList.toggle('is-expanded', opening);
-      };
-      btn.addEventListener('click', toggle);
-      btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
-    });
-    // "View full record →" inside the expanded detail → rich detail panel when
-    // loaded, otherwise navigate directly to the internal PolitiDex /b/ page.
-    grid.querySelectorAll('[data-open]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var detailApi = G('PDXBillDetail');
-        if (detailApi && typeof detailApi.open === 'function') {
-          e.preventDefault();
-          var api = G('PDXBills');
-          if (api && api.open) api.open(btn.getAttribute('data-open'));
-          return;
-        }
-        var href = btn.getAttribute('href');
-        if (href && href.charAt(0) === '/') return; // let native <a> navigate to internal /b/ page
-        e.preventDefault();
-        var api2 = G('PDXBills');
-        if (api2 && api2.open) api2.open(btn.getAttribute('data-open'));
+    if (spot && !spot._dlibSpotWired) {
+      spot._dlibSpotWired = true;
+      spot.addEventListener('click', function (e) {
+        if (isModifiedClick(e)) return;
       });
-    });
-    // Section chips → jump to that Issue Spotlight (falls back to filtering the list).
-    grid.querySelectorAll('[data-issue]').forEach(function (chip) {
-      chip.addEventListener('click', function (e) {
-        e.stopPropagation(); e.preventDefault();
-        openIssueSpotlight(chip.getAttribute('data-issue'));
-      });
-    });
-    grid.querySelectorAll('[data-follow]').forEach(function (star) {
-      var toggle = function (e) {
-        if (e) { e.stopPropagation(); e.preventDefault(); }
-        var api = G('PDXBills'); if (!api || !api.toggleFollow) return;
-        var ref = star.getAttribute('data-follow');
-        // Find the full card object so the stored entry has number/congress/title.
-        var card = null; for (var i = 0; i < _bills.length; i++) { var bb = _bills[i]; if (String(bb.id) === ref || bb.number === ref) { card = bb; break; } }
-        if (!card) return;
-        var on = api.toggleFollow(card);
-        star.classList.toggle('is-on', on); star.textContent = on ? '★' : '☆'; star.setAttribute('aria-pressed', String(on));
-        if (_billFilters.followed) applyBills(); // fell out of / into the filtered set
-      };
-      star.addEventListener('click', toggle);
-      star.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
-    });
-    if (count) count.textContent = list.length
-      ? ('Showing ' + slice.length + ' of ' + list.length + ' bill' + (list.length !== 1 ? 's' : '') + (_billsLoading ? ' · updating…' : ''))
-      : '';
+    }
+    if (count) {
+      if (!list.length) count.textContent = '';
+      else {
+        var from = pg.start + 1, to = pg.start + pg.items.length;
+        count.textContent = (list.length === _bills.length && !billFiltersActive()
+          ? list.length + ' bill' + (list.length !== 1 ? 's' : '')
+          : list.length + ' of ' + _bills.length + ' bills match') +
+          ' · showing ' + from + '–' + to + (_billsLoading ? ' · updating…' : '');
+      }
+    }
     if (empty) {
       empty.hidden = list.length !== 0;
       if (!list.length) {
-        var hasFilter = !!(_billFilters.congress || _billFilters.chamber || _billFilters.status ||
-          _billFilters.issue || _billFilters.category || _billFilters.followed || _billFilters.phase || _state.q);
+        var hasFilter = billFiltersActive();
         var msg = _billFilters.followed
           ? 'You’re not following any bills yet. Open a bill and tap ☆ Follow to save it here.'
           : 'No legislation matches those filters yet. Clear a facet or broaden your search.';
@@ -1678,7 +2630,7 @@
         if (cb) cb.addEventListener('click', clearBillFilters);
       }
     }
-    if (more) more.hidden = list.length <= _state.shown;
+    syncBillUrlState();
   }
 
   function renderModes() {
@@ -1708,22 +2660,25 @@
     if (host) host.classList.toggle('dlib-mode-legislation', mode === 'legislation');
     var facets = document.getElementById('dlib-bill-facets');
     if (facets) facets.hidden = (mode !== 'legislation');
+    if (mode !== 'legislation') { hideBillExtras(); var g0 = document.getElementById('dlib-grid'); if (g0) g0.classList.remove('dlib-billrows'); }
     var tv = document.getElementById('dlib-topic-view');
     if (tv) tv.hidden = (mode !== 'legislation');
     renderModes();
     // The shared search box says what it searches in each mode.
     var sbox = document.getElementById('dlib-search');
     if (sbox) sbox.setAttribute('placeholder', mode === 'legislation'
-      ? 'Search bills — a number, title or topic…'
+      ? 'Search bills — number, nickname, sponsor or topic…'
       : 'Search the archive — a politician, issue, bill, or keyword…');
     var browseHead = document.getElementById('dlib-head-browse');
     if (browseHead) {
       var h3 = browseHead.querySelector('h3'), sp = browseHead.querySelector('span');
-      if (mode === 'legislation') { if (h3) h3.textContent = 'Legislation'; if (sp) sp.textContent = 'Bills & measures — filter by congress, chamber, status or issue'; }
+      if (mode === 'legislation') { if (h3) h3.textContent = 'Legislation'; if (sp) sp.textContent = 'Every bill on PolitiDex — search, or browse by issue, status and session'; }
       else { if (h3) h3.textContent = 'Browse the archive'; if (sp) sp.textContent = 'Filter by type or issue'; }
     }
-    if (mode === 'legislation') loadBills();
-    else applyBrowse();
+    if (mode === 'legislation') {
+      if (sbox && _state.q && sbox.value !== _state.q) sbox.value = _state.q;
+      loadBills();
+    } else applyBrowse();
   }
   window._pdxDlibSetMode = setMode; // small hook for the collection tile + focus()
 
@@ -1742,6 +2697,7 @@
     renderIssueFilter();
 
     var input = document.getElementById('dlib-search');
+    if (input && _state.mode === 'legislation' && _state.q && !input.value) input.value = _state.q;
     if (input && !input._dlibWired) {
       input._dlibWired = true;
       input.addEventListener('input', function () { onSearch(input.value); });
@@ -1777,6 +2733,19 @@
   }
 
   function boot(tries) {
+    if (!_billUrlReady) {
+      _billUrlReady = true;
+      try {
+        if (restoreBillUrlState() && _topicKey) {
+          loadScriptOnce('/issue-scope.js', function () { return !!G('PDXIssueScope'); })
+            .then(function () { if (_topicKey) renderTopicView(); });
+        }
+      } catch (e) {}
+      try {
+        window.addEventListener('popstate', onBillUrlReturn);
+        window.addEventListener('pageshow', function (e) { if (e && e.persisted) onBillUrlReturn(); });
+      } catch (e2) {}
+    }
     if (render()) return;
     if (tries > 50) return;
     setTimeout(function () { boot((tries || 0) + 1); }, 250);
