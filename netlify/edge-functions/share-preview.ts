@@ -970,13 +970,15 @@ function billGlanceStrip(d: BillDoc): string {
     `</div>`;
 }
 
-// COMPACT ISSUES SUMMARY, right under the title card and above Origin / Sponsors.
-// How many topics this bill touches and, where the file has a ledger, how many
-// mapped provision rows and how many rows each topic carries. One link down to
-// "Every topic this bill touches" (#pdx-bill-topics), the same way the vote pills
-// jump to the Voting Record. Only a bill with mapped topics gets one. Chips keep
-// the topics section's own order and carry data-pdx-bill-tag so the page tints
-// them with the site's issue colours.
+// TOPICS THIS BILL TOUCHES, right under the title card and above Origin / Sponsors.
+// Every mapped topic is printed inline as its own pill, in a wrapped grid with no
+// cap and no "See every topic" jump: the reader sees the bill's whole topic
+// footprint at a glance. Header reads "Topics this bill touches (N)". Only a bill
+// with mapped topics gets one. Each pill is a link to that topic's page (/i/<key>),
+// the same door the chips in "Every topic this bill touches" use, and carries
+// data-pdx-bill-tag so the page tints it with the site's issue colours and sorts
+// the pills into canonical topic order. Where the file has a ledger, a pill also
+// shows how many mapped provision rows that topic carries.
 function billIssueSummary(d: BillDoc): string {
   const keyed = uniqueTopicItems(d.issues.filter((x) => x.key && /^[A-Za-z0-9_]+$/.test(x.key)));
   if (!keyed.length) return "";
@@ -984,17 +986,16 @@ function billIssueSummary(d: BillDoc): string {
   const per = new Map<string, number>();
   for (const r of rows) per.set(r.key, (per.get(r.key) || 0) + 1);
   const n = keyed.length;
-  const head = `Touches ${n} issue${n === 1 ? "" : "s"}` +
-    (rows.length ? ` · ${rows.length} mapped provision${rows.length === 1 ? "" : "s"}` : "");
+  const head = `Topics this bill touches (${n})`;
   return (
-    `<a class="pdx-bill-isum" data-pdx-bill-issue-summary href="#pdx-bill-topics" aria-label="${attr(head)} — jump to every topic this bill touches">` +
-    `<span class="pdx-bill-isum-h"><span class="pdx-bill-isum-k">${text(head)}</span><span class="pdx-bill-isum-go" aria-hidden="true">See every topic ↓</span></span>` +
+    `<section class="pdx-bill-isum" data-pdx-bill-issue-summary aria-label="${attr(head)}">` +
+    `<p class="pdx-bill-isum-h"><span class="pdx-bill-isum-k">${text(head)}</span></p>` +
     `<span class="pdx-bill-isum-chips">` +
     keyed.map((x) => {
       const c = per.get(x.key) || 0;
-      return `<span class="pdx-bill-tag pdx-bill-isum-chip" data-pdx-bill-tag="${attr(x.key)}"><span>${text(x.issue)}</span>${c > 0 ? `<span class="pdx-bill-isum-n" title="${c} mapped provision${c === 1 ? "" : "s"}">×${c}</span>` : ""}</span>`;
+      return `<a class="pdx-bill-tag pdx-bill-isum-chip" href="/i/${attr(encodeURIComponent(x.key))}" data-pdx-bill-tag="${attr(x.key)}"><span>${text(x.issue)}</span>${c > 0 ? `<span class="pdx-bill-isum-n" title="${c} mapped provision${c === 1 ? "" : "s"}">×${c}</span>` : ""}</a>`;
     }).join("") +
-    `</span></a>`
+    `</span></section>`
   );
 }
 

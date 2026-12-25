@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // test-bill-page-layout.mjs — bill page layout: compact issues summary, Voting Record below the
 // topics and mapped provisions, and the member-name list collapsed by default.
-//   1. Rendered /b/ pages carry the compact issues summary right under the title card, above
-//      Origin / Sponsors, linking to #pdx-bill-topics on "Every topic this bill touches".
+//   1. Rendered /b/ pages carry "Topics this bill touches (N)" right under the title card, above
+//      Origin / Sponsors, listing EVERY mapped topic inline as a link to /i/<key> (no cap, no
+//      "See every topic" jump).
 //      Bills with no mapped topics get no summary. S. 6088 counts its 12 issues / 29 rows.
-//   2. Headless Chrome: the summary is compact on a phone (390px) and on desktop, tapping it
-//      scrolls down to the topics section, the Voting Record sits below the topics and the
+//   2. Headless Chrome: every topic pill in the summary is visible (not clipped) on a phone (390px)
+//      and on desktop, the pills are in canonical topic order and tinted, the Voting Record sits below the topics and the
 //      ledger, the name list is collapsed behind "Show all N names", the toggle opens and
 //      hides it, typing in the member search reveals matches, and the top vote pill still
 //      jumps to the Voting Record.
@@ -49,18 +50,27 @@ for (const [label, path] of [["S. 5653", "/b/119/S.%205653"], ["H.R. 185", "/b/1
   if (iSum < 0) { ok(false, label + ": has the compact issues summary"); continue; }
   ok(iHead >= 0 && iHead < iSum, label + ": summary comes after the title card");
   ok(iMeta < 0 || iSum < iMeta, label + ": summary comes before Origin / Sponsors");
-  ok(/<a class="pdx-bill-isum" data-pdx-bill-issue-summary href="#pdx-bill-topics"/.test(b), label + ": summary links to #pdx-bill-topics");
+  ok(/<section class="pdx-bill-isum" data-pdx-bill-issue-summary/.test(b), label + ": topics block is a plain section (no jump link)");
+  ok(!/See every topic/.test(b) && !/href="#pdx-bill-topics"/.test(b), label + ': no "See every topic" jump trigger');
+  const sumHtml = (b.slice(iSum).match(/^[\s\S]*?<\/section>/) || [""])[0];
+  const pillLinks = [...sumHtml.matchAll(/<a class="pdx-bill-tag pdx-bill-isum-chip" href="\/i\/([^"]+)" data-pdx-bill-tag="([^"]+)"/g)];
+  ok(pillLinks.length > 0 && pillLinks.every((m) => decodeURIComponent(m[1]) === m[2]), label + ": every summary pill is a link to its own topic page /i/<key> (" + pillLinks.length + ")");
+  const secChips = [...new Set([...(b.match(/<section class="pdx-bill-issues pdx-bill-topics-one"[\s\S]*?<\/section>/) || [""])[0].matchAll(/<a class="pdx-bill-tag" href="\/i\/[^"]+" data-pdx-bill-tag="([^"]+)"/g)].map((m) => m[1]))];
+  const sumKeys = pillLinks.map((m) => m[2]);
+  ok(secChips.length === sumKeys.length && secChips.every((k) => sumKeys.includes(k)), label + ": summary lists every topic the topics section lists (" + sumKeys.length + " of " + secChips.length + ")");
   ok(/<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues[^>]*><h2>Every topic this bill touches<\/h2>/.test(b), label + ": \"Every topic this bill touches\" keeps its exact markup (the jump target is set at click time)");
   const head = (b.match(/<span class="pdx-bill-isum-k">([^<]*)<\/span>/) || [])[1] || "";
-  const chips = (b.slice(iSum).match(/pdx-bill-isum-chip/g) || []).length;
+  const chips = (sumHtml.match(/pdx-bill-isum-chip[ "]/g) || []).length;
   console.log("     " + label + ": " + head + " · " + chips + " chips");
   if (label === "S. 6088") (() => { const lh = (rendered["S. 6088"].body.match(/Every mapped provision · (\d+) rows/) || [])[1];
-  ok(/^Touches 12 issues · /.test(head) && !!lh && head.includes(lh + " mapped provision"), "S. 6088 summary reads 12 issues and the same mapped-provision row count as its ledger heading (" + lh + ") (got " + head + ")"); })();
-  if (label === "S. 5653") ok(/mapped provisions$/.test(head) && /pdx-bill-isum-n/.test(b), "S. 5653 summary shows mapped provision counts");
+  ok(head === "Topics this bill touches (12)" && chips === 12, 'S. 6088 summary reads "Topics this bill touches (12)" with all 12 pills inline (got ' + head + ', ' + chips + ' chips)'); })();
+  if (label === "S. 5653") ok(/^Topics this bill touches \(\d+\)$/.test(head) && /pdx-bill-isum-n/.test(b), "S. 5653 summary shows its topic count and mapped provision counts (" + head + ")");
+  if (label !== "S. 6088") ok(head === "Topics this bill touches (" + chips + ")", label + ": header count matches the pills shown (" + head + ", " + chips + " chips)");
   ok(chips > 0, label + ": summary lists topic chips");
 }
-ok(/\.pdx-bill-isum-chips \{[^}]*max-height/.test(BILL_HTML), "bill.html caps the summary chips so the card stays compact");
-ok(BILL_HTML.includes("[data-pdx-bill-issue-summary]"), "bill.html wires the summary jump");
+ok(!/\.pdx-bill-isum-chips \{[^}]*(max-height|overflow:\s*hidden)/.test(BILL_HTML), "bill.html does not cap or clip the summary pills");
+ok(!/data-pdx-isum-more|isumMore/.test(BILL_HTML), 'bill.html has no "+N more" truncation marker');
+ok(!/closest\('\[data-pdx-bill-issue-summary\]'\)/.test(BILL_HTML), "bill.html no longer wires a summary jump");
 
 console.log("\n   ── 2 · headless Chrome behaviour");
 const chrome = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find((c) => { try { readFileSync(c); return true; } catch { return false; } });
@@ -87,6 +97,13 @@ else {
       "var iVR=ix('#pdx-bill-voting-record'), iT=ix('[data-pdx-bill-issues]'), iL=ix('[data-pdx-bill-ledger]'), iP=ix('[data-pdx-bill-provisions]');" +
       "out.vr=iVR; out.vrAfterTopics=iVR>iT&&iT>=0; out.vrAfterLedger=iL<0||iVR>iL; out.vrAfterProv=iP<0||iVR>iP;" +
       "var sum=document.querySelector('[data-pdx-bill-issue-summary]'); out.sumH=sum?Math.round(sum.getBoundingClientRect().height):-1;" +
+      "var sb=sum?sum.querySelector('.pdx-bill-isum-chips'):null; var sc=sb?[].slice.call(sb.querySelectorAll('.pdx-bill-isum-chip')):[]; out.sumChips=sc.length;" +
+      "out.sumVisible=sb?sc.filter(function(c){var r=c.getBoundingClientRect(), b=sb.getBoundingClientRect(); return r.height>0&&r.width>0&&r.top>=b.top-1&&r.bottom<=b.bottom+1&&getComputedStyle(c).visibility!=='hidden';}).length:-1;" +
+      "out.sumMore=sb?sb.getAttribute('data-pdx-isum-more'):null; out.sumLinks=sc.filter(function(c){return c.tagName==='A'&&(c.getAttribute('href')||'')==='/i/'+encodeURIComponent(c.getAttribute('data-pdx-bill-tag')||'');}).length;" +
+      "out.sumTinted=sc.filter(function(c){return c.getAttribute('data-ic')==='on';}).length;" +
+      "out.sumKeys=sc.map(function(c){return c.getAttribute('data-pdx-bill-tag')||'';});" +
+      "try{var IC=window.PDXIssueColors; out.canon=IC&&IC.groupByFamily?[].concat.apply([],IC.groupByFamily(out.sumKeys).map(function(g){return g.keys;})):null;}catch(e){out.canon=null;}" +
+      "out.sumHead=sum?(sum.querySelector('.pdx-bill-isum-k')||{}).textContent:''; out.sumGo=!!(sum&&sum.querySelector('.pdx-bill-isum-go')); out.sumTag=sum?sum.tagName:'';" +
       "out.vw=window.innerWidth;" +
       "var vr=document.getElementById('pdx-bill-voting-record');" +
       "var names=vr&&vr.querySelector('[data-pdx-vr-names]'), tog=vr&&vr.querySelector('[data-pdx-vr-toggle]');" +
@@ -105,8 +122,7 @@ else {
       "var pill=document.querySelector('.pdx-bill-glance-item[data-pdx-vr-jump]'); out.pill=!!pill;" +
       "var y0=window.scrollY; if(pill){pill.click();} await sleep(2500); out.pillScrolled=window.scrollY>y0+200;" +
       "var vrTop=vr.getBoundingClientRect().top; out.pillLanded=Math.abs(vrTop)<320;" +
-      "window.scrollTo(0,0); await sleep(300); y0=window.scrollY; sum.click(); await sleep(2500);" +
-      "var tTop=document.getElementById('pdx-bill-topics').getBoundingClientRect().top; out.sumScrolled=window.scrollY>y0+200; out.siv=siv; out.dbg=[y0, window.scrollY, document.documentElement.scrollHeight, !!sum]; out.sumLanded=tTop>-5&&tTop<320; out.sumTop=Math.round(tTop);" +
+      "out.siv=siv;" +
       "document.title='RESULT'+JSON.stringify(out);})();<\/script>";
     html = html.replace("</body>", probe + "</body>");
     const server = createServer((req, res) => {
@@ -130,7 +146,13 @@ else {
       if (!m) continue;
       const o = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">"));
       console.log("     " + tag + ": summary " + o.sumH + "px · order " + o.order);
-      ok(o.sumH > 0 && o.sumH <= 180, tag + ": top issues summary is compact (" + o.sumH + "px)");
+      ok(o.sumChips > 0 && o.sumVisible === o.sumChips, tag + ": every topic pill is visible inline, none clipped (" + o.sumVisible + " of " + o.sumChips + ")");
+      ok(!o.sumMore, tag + ": no '+N more' truncation marker");
+      ok(o.sumLinks === o.sumChips, tag + ": every topic pill links to its topic page (" + o.sumLinks + " of " + o.sumChips + ")");
+      ok(o.sumTinted === o.sumChips, tag + ": every topic pill carries its canonical branch colour (" + o.sumTinted + " of " + o.sumChips + ")");
+      ok(Array.isArray(o.canon) && JSON.stringify(o.canon) === JSON.stringify(o.sumKeys), tag + ": pills follow canonical topic order (" + (o.sumKeys || []).join(", ") + ")");
+      ok(o.sumHead === "Topics this bill touches (" + o.sumChips + ")" && !o.sumGo && o.sumTag === "SECTION", tag + ': header reads "Topics this bill touches (N)" with no "See every topic" trigger (' + o.sumHead + ")");
+      if (label === "S. 6088") ok(o.sumChips === 12, tag + ": S. 6088 shows all 12 topics inline (" + o.sumChips + ")");
       ok(o.vrAfterTopics && o.vrAfterLedger && o.vrAfterProv, tag + ": Voting Record sits below the topics and mapped provisions");
       ok(o.hasNames && o.collapsed && o.visibleMembers0 === 0, tag + ": member-name list is collapsed by default");
       ok(/^Show all \d+ names?/.test(o.toggleText), tag + ": collapsed toggle reads \"Show all N names\" (" + o.toggleText + ")");
@@ -140,7 +162,6 @@ else {
       ok(o.searchRevealed && o.searchMatches.length > 0 && o.searchMatches.some((x) => x.includes(sampleName)), tag + ": typing a name reveals the matching members (" + o.searchMatches.join(", ") + ")");
       ok(o.collapsedAfterClear, tag + ": clearing the search collapses the list again");
       ok(o.pill && (o.siv||[]).some((x) => /^pdx-bill-voting-record:/.test(x)), tag + ": top vote pill still jumps to the Voting Record");
-      ok((o.siv||[]).some((x) => /^pdx-bill-topics:/.test(x)), tag + ': tapping the summary jumps to Every topic this bill touches');
     }
   }
 }
