@@ -238,7 +238,7 @@ const disagrees = (win, pid, html) => chipN(win, pid) > 0 && String(html).includ
 // The head prefetch box, published exactly as index.html publishes it — same URL
 // shape, same fields — so _adoptPrefetch's full-URL match is the real one.
 function publishPrefetch(win, pid) {
-  const url = "/api/voting-record/member/" + encodeURIComponent(pid) + "?pageSize=100";
+  const url = "/api/voting-record/member/" + encodeURIComponent(pid) + "?pageSize=1000";
   const box = { pid: pid, url: url, promise: null, session: false, abandon() {} };
   box.promise = win.fetch(url).then((r) => r.json());
   box.promise.catch(() => {});
@@ -299,7 +299,7 @@ section("2 · the prefetch is first-parse, and nothing resolves relative to /p/"
   has(head, "'/api/voting-record/member/'", "…at the absolute member URL");
   ok(head.indexOf("window.__pdxVRPrefetch") < HTML.indexOf("<body"),
     "…and it is armed at first parse, not at DOMContentLoaded");
-  has(head, "'?pageSize=100'", "…with the same query the live client sends");
+  has(head, "'?pageSize=1000'", "…with the same query the live client sends");
 
   // The same URL string on both sides of the hand-over, or _adoptPrefetch's
   // full-URL match silently declines and a second request goes out.

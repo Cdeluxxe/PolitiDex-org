@@ -3504,7 +3504,7 @@
     if (_warmed[pid]) return _warmed[pid];
     var VR = window.PDXVotingRecord;
     if (!VR || typeof VR.fetchMember !== 'function') return Promise.resolve(null);
-    _warmed[pid] = VR.fetchMember(pid, { pageSize: 100 }).then(function (data) {
+    _warmed[pid] = VR.fetchMember(pid, { pageSize: 1000 }).then(function (data) {
       if (data && data.items && data.items.length && typeof VR.noteMember === 'function') {
         VR.noteMember(pid, data.items);
       }

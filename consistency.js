@@ -1705,7 +1705,7 @@
       }, WARM_DEADLINE_MS);
     } catch (e) { deadline = null; }
     try {
-      window.PDXVotingRecord.fetchMember(pid, { pageSize: 100 }).then(function (data) {
+      window.PDXVotingRecord.fetchMember(pid, { pageSize: 1000 }).then(function (data) {
         var late = settled;
         if (data && data.items && data.items.length && typeof window.PDXVotingRecord.noteMember === 'function') {
           window.PDXVotingRecord.noteMember(pid, data.items);
@@ -3560,6 +3560,10 @@
       '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:10;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
       '.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp))>.pdxgap-sig{grid-column:1 / -1;}' +
       '.pdxgap-sheet .pdxgap-qp-h{color:#e6cf86;}' +
+      '.pdxlg-bill-link{display:inline-flex;align-items:center;gap:0.2rem;margin-left:0.35rem;font-size:0.72rem;font-weight:600;color:#93c5fd;text-decoration:none;padding:0.08rem 0.4rem;border-radius:999px;border:1px solid rgba(147,197,253,0.3);background:rgba(96,165,250,0.09);white-space:nowrap;}' +
+      '.pdxlg-bill-link:hover{background:rgba(96,165,250,0.2);color:#e0f2fe;}' +
+      '.pdxlg-reason{font-size:0.76rem;line-height:1.4;color:#bfd1ea;padding:0.12rem 0.35rem 0.38rem 0.65rem;border-left:2px solid rgba(147,197,253,0.35);}' +
+      '.pdxdos-rec-reason{display:block;font-size:0.76rem;line-height:1.38;color:#bfd1ea;margin-top:0.2rem;}' +
       // 3 · formal record, latest measures and the vote table
       '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="record"]{order:20;margin-top:0.8rem;color:#e6cf86;border-bottom:1px solid rgba(212,175,55,0.25);padding-bottom:0.25rem;}' +
       // 4 · gold share call to action
@@ -14995,6 +14999,29 @@
     } catch (e) { return ''; }
   }
 
+  // Direct in-site bill link for Formal Record rows that are not already carrying
+  // a static PDX_BILL_PAGES .pdxbill-page anchor (e.g. state bills or dynamic /b/ pages).
+  function _dosDirectBillLink(d) {
+    if (!d || d.docUrl) return '';
+    var num = String(d.billNum || d.ident || '').trim();
+    if (!num) return '';
+    var sit = String(d.billSit || d.session || d.congress || '').trim();
+    var href = sit
+      ? '/b/' + encodeURIComponent(sit) + '/' + encodeURIComponent(num)
+      : '/library?q=' + encodeURIComponent(num);
+    return '<a class="pdxlg-bill-link" href="' + escAttr(href) + '" data-pdxlg-bill-link="1"' +
+      ' title="' + escAttr('Open ' + num + ' in the Dynamic Bills Library') + '">View bill →</a>';
+  }
+  function _dosOneLineReason(d, issueKey, voteWord, kindWord, dir) {
+    var lbl = _issueLabel(issueKey) || issueKey || 'this issue';
+    var act = String(voteWord || (d && d.actWord) || 'Recorded action').trim();
+    var kind = String(kindWord || '').trim();
+    var prefix = kind && kind.toLowerCase() !== act.toLowerCase() ? act + ' (' + kind + ')' : act;
+    if (dir === 'advances') return prefix + ' — counts FOR advancing ' + lbl + ' on the formal record.';
+    if (dir === 'opposes') return prefix + ' — counts AGAINST ' + lbl + ' on the formal record.';
+    return prefix + ' — recorded on ' + lbl + ' on the formal record.';
+  }
+
   function _dosRowHtml(d, i, pid, issueKey, teach, led) {
     var v = d.held ? null : (VERDICTS[d.verdict] || VERDICTS.limited);
     // THREE STANDINGS, NOT TWO. A row is scored, or it is held back for a stated
@@ -15049,7 +15076,7 @@
       // the list finds the absence before the bill.
       (nos ? '<span class="pdxdos-rec-nosl">' + esc(nos) + '</span>' : '') +
       _dosDoor('pdxdos-rec-id', d, esc(d.ident)) +
-      (d.docUrl ? '' : _billPageDoor(d.billNum, d.billSit, d.ident)) +
+      (d.docUrl ? '' : (_billPageDoor(d.billNum, d.billSit, d.ident) || _dosDirectBillLink(d))) +
       (d.session || d.congress
         ? '<span class="pdxdos-rec-st">' + esc(d.session || d.congress) + '</span>' : '') +
       (_kw && _kw !== d.ident ? '<span class="pdxdos-rec-kind">' + esc(_kw) + '</span>' : '') +
@@ -15058,7 +15085,8 @@
         : (dir ? '<span class="pdxdos-rec-dir" data-pdxdos-cut="' + dir + '">' + esc(_ledDirShort(dir)) + '</span>' : '')) +
       (d.date ? '<span class="pdxdos-rec-st">' + esc(_dosDay(d.date)) + '</span>' : '') +
       '</span>' +
-      (_eff ? '<span class="pdxdos-rec-eff' + (d.effLine ? '' : ' pdxdos-rec-ptr') + '">' + esc(_eff) + '</span>' : '');
+      (_eff ? '<span class="pdxdos-rec-eff' + (d.effLine ? '' : ' pdxdos-rec-ptr') + '">' + esc(_eff) + '</span>' : '') +
+      '<span class="pdxdos-rec-reason" data-pdxdos-reason="1">' + esc(_dosOneLineReason(d, issueKey, _vw, _kw, dir)) + '</span>';
     // A held item answers a different second question — not "why does this count"
     // but "why is it NOT being counted" — so it keeps the hold reason in that slot.
     // It still gets a "What it did" line: a document on file with its mechanism
@@ -17926,7 +17954,7 @@
     for (j = 0; j < rows.length; j++) {
       var p = rows[j], d = p.d;
       var num = _dosDoor('pdxlg-num', d, esc(d.ident || d.billNum || 'Measure'));
-      if (!d.docUrl) num += _billPageDoor(d.billNum, d.billSit, d.ident);
+      if (!d.docUrl) num += (_billPageDoor(d.billNum, d.billSit, d.ident) || _dosDirectBillLink(d));
       out += '<tr data-pdxlg-row="' + p.i + '"' + sub + '>' +
           '<td class="pdxlg-d">' + esc(_dosDay(d.date) || '') + '</td>' +
           '<td>' + num + '</td>' +
@@ -17941,6 +17969,9 @@
         '</tr>';
       out += _xlRowHtml(pid, d, p.i);
       var eff = d.effLine || '';
+      var rsn = _dosOneLineReason(d, issueKey, p.vote && p.vote.word, p.kind && p.kind.word, p.dir);
+      out += '<tr class="pdxlg-reasonr" data-pdxlg-reasonr="' + p.i + '">' +
+        '<td colspan="5" class="pdxlg-reason" data-pdxlg-reason="1">' + esc(rsn) + '</td></tr>';
       if (eff) {
         out += '<tr class="pdxlg-effr" data-pdxlg-effr="' + p.i + '">' +
           '<td colspan="5" class="pdxlg-eff" data-pdxlg-eff="1">' + esc(eff) + '</td></tr>';
@@ -17949,6 +17980,7 @@
         out += '<tr class="pdxlg-ptrr" data-pdxlg-ptrr="' + p.i + '">' +
           '<td colspan="5" class="pdxlg-ptr" data-pdxlg-ptr="1">' + esc(d.ptrLine) + '</td></tr>';
       }
+
       out += '<tr class="pdxlg-morer" data-pdxlg-morer="' + p.i + '" hidden>' +
         '<td colspan="5" class="pdxlg-more" data-pdxlg-more="1"></td></tr>';
     }
@@ -17959,7 +17991,7 @@
     var d0 = rows[0].d;
     var ident = d0.ident || d0.billNum || 'Measure';
     var num = _dosDoor('pdxlg-num', d0, esc(ident));
-    if (!d0.docUrl) num += _billPageDoor(d0.billNum, d0.billSit, d0.ident);
+    if (!d0.docUrl) num += (_billPageDoor(d0.billNum, d0.billSit, d0.ident) || _dosDirectBillLink(d0));
     var kinds = _dosKindMix(rows, voteNoun);
     var votes = _dosVoteMix(rows);
     var n = rows.length;

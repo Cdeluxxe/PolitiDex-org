@@ -1445,7 +1445,7 @@
     try { if (fn(VR.memberRecords) && VR.memberRecords(pid)) return; } catch (e) {}
     _warmed[pid] = 1;
     try {
-      VR.fetchMember(pid, { pageSize: 100 }).then(function (data) {
+      VR.fetchMember(pid, { pageSize: 1000 }).then(function (data) {
         try {
           if (data && data.items && fn(VR.noteMember)) {
             VR.noteMember(pid, data.items);
@@ -2306,7 +2306,137 @@
     window.addEventListener('load', function () { setTimeout(boot, 0); });
   })();
 
+  // ── Jump-and-return navigation (Back button + floating return pill) ────────
+  // When a visitor taps Stated Stances, Votes, Bills, or any top stat box and
+  // the profile auto-scrolls down, push a lightweight history entry so browser
+  // Back returns them to the top card (Word vs Action) instead of leaving the
+  // page, and show a crisp "↑ Back to Word vs Action" button.
+  (function initJumpAndReturn() {
+    if (typeof window === 'undefined' || window._pdxJumpReturnWired) return;
+    window._pdxJumpReturnWired = true;
+    window._pdxJumpOrigin = null;
+
+    function injectJumpReturnStyle() {
+      if (typeof document === 'undefined' || document.getElementById('pdx-jump-return-css')) return;
+      var st = document.createElement('style');
+      st.id = 'pdx-jump-return-css';
+      st.textContent =
+        '.pdx-jump-return{position:fixed;right:1rem;bottom:4.5rem;z-index:60;display:inline-flex;align-items:center;gap:.35rem;' +
+        'padding:.48rem .85rem;border-radius:999px;border:1px solid rgba(245,200,66,.55);background:rgba(10,18,38,.94);color:#f5c842;' +
+        'font-family:"Barlow Condensed",sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;' +
+        'box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;backdrop-filter:blur(8px);}' +
+        '.pdx-jump-return:hover,.pdx-jump-return:focus-visible{background:rgba(20,34,68,.98);color:#fef08a;border-color:#f5c842;outline:2px solid rgba(245,200,66,.55);outline-offset:2px;}' +
+        '.pdx-jump-return[hidden]{display:none!important;}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    function ensureBtn() {
+      if (typeof document === 'undefined') return null;
+      injectJumpReturnStyle();
+      var el = document.getElementById('pdx-jump-return');
+      if (el) return el;
+      el = document.createElement('button');
+      el.type = 'button';
+      el.id = 'pdx-jump-return';
+      el.className = 'pdx-jump-return';
+      el.hidden = true;
+      el.setAttribute('aria-label', 'Return to Word vs Action top card');
+      el.innerHTML = '<span aria-hidden="true">↑</span> Back to Word vs Action';
+      el.addEventListener('click', function () {
+        if (typeof window._pdxBackToTopCard === 'function') window._pdxBackToTopCard(false);
+      });
+      var host = document.getElementById('modal-panel') || document.body;
+      if (host && host.appendChild) host.appendChild(el);
+      return el;
+    }
+
+    function setVisible(show) {
+      try {
+        var el = show ? ensureBtn() : (typeof document !== 'undefined' && document.getElementById('pdx-jump-return'));
+        if (el) el.hidden = !show;
+      } catch (e) {}
+    }
+
+    window._pdxBackToTopCard = function (fromPopstate) {
+      var origin = window._pdxJumpOrigin;
+      window._pdxJumpOrigin = null;
+      setVisible(false);
+      var body = typeof document !== 'undefined' ? document.getElementById('modal-body') : null;
+      var topCard = typeof document !== 'undefined' ? document.getElementById('pdxsec-wordaction') : null;
+      var targetScroll = 0;
+      if (origin && typeof origin.scrollTop === 'number' && origin.scrollTop >= 0) {
+        targetScroll = origin.scrollTop;
+      } else if (body && topCard && body.getBoundingClientRect && topCard.getBoundingClientRect) {
+        var navH = typeof window._pdxNavStickyH === 'function' ? window._pdxNavStickyH() : 0;
+        targetScroll = Math.max(0, (body.scrollTop || 0) + topCard.getBoundingClientRect().top - body.getBoundingClientRect().top - navH - 12);
+      }
+      if (body) {
+        try { body.scrollTo({ top: targetScroll, behavior: 'smooth' }); }
+        catch (e) { body.scrollTop = targetScroll; }
+      }
+      if (!fromPopstate) {
+        try {
+          if (window.history && window.history.state && window.history.state.pdxProfileJump) {
+            window._pdxSuppressNextJumpPop = true;
+            window.history.back();
+          }
+        } catch (e2) {}
+      }
+      return true;
+    };
+
+    function wrapNavJump() {
+      var orig = window._pdxNavJump;
+      if (typeof orig !== 'function' || orig.__pdxJumpReturnWrapped) return;
+      var wrapped = function (targetId, btn, opts) {
+        var body = typeof document !== 'undefined' ? document.getElementById('modal-body') : null;
+        var prevScroll = body ? (body.scrollTop || 0) : 0;
+        var res = orig.call(this, targetId, btn);
+        var isDownJump = !!(targetId && targetId !== 'pdxsec-wordaction' && targetId !== 'pdx-top');
+        if (isDownJump && !(opts && opts.fromPopstate)) {
+          window._pdxJumpOrigin = { targetId: targetId, scrollTop: prevScroll };
+          setVisible(true);
+          try {
+            if (window.history && typeof window.history.pushState === 'function') {
+              var curState = window.history.state || {};
+              if (curState.pdxProfileJump !== targetId) {
+                var base = (location.pathname || '') + (location.search || '');
+                window.history.pushState({ pdxProfileJump: targetId, pdxReturnScroll: prevScroll }, '', base + '#jump-' + encodeURIComponent(targetId));
+              }
+            }
+          } catch (eJump) {}
+          if (body && !body.__pdxJumpScrollBound && typeof body.addEventListener === 'function') {
+            body.__pdxJumpScrollBound = true;
+            body.addEventListener('scroll', function () {
+              if (window._pdxJumpOrigin && (body.scrollTop || 0) < 120) {
+                setVisible(false);
+              }
+            }, { passive: true });
+          }
+        } else if (targetId === 'pdxsec-wordaction') {
+          setVisible(false);
+        }
+        return res;
+      };
+      wrapped.__pdxJumpReturnWrapped = true;
+      window._pdxNavJump = wrapped;
+    }
+
+    wrapNavJump();
+    if (typeof document !== 'undefined' && document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', wrapNavJump);
+    }
+    window.addEventListener('load', wrapNavJump);
+  })();
+
   window.addEventListener('popstate', function () {
+    try {
+      if (window._pdxSuppressNextJumpPop) { window._pdxSuppressNextJumpPop = false; return; }
+      if (window._pdxJumpOrigin && typeof window._pdxBackToTopCard === 'function') {
+        window._pdxBackToTopCard(true);
+        return;
+      }
+    } catch (eJumpPop) {}
     try {
       var raw = fromPath();
       // A sentinel popped into the bar names nobody — not a bad link, an absent

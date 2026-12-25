@@ -235,7 +235,7 @@ section("3 · the prefetched URL is the query fetchMember memoises");
     `(function(){ var o = { ${qm[0].replace(/,$/, "")} }; return o._query; })()`,
     { URLSearchParams }
   );
-  const baseline = query({ pageSize: 100 });
+  const baseline = query({ pageSize: 1000 });
 
   const qsm = BLOCK.match(/var qs = '([^']*)';/);
   must(qsm, "the inline block no longer builds a query string");
@@ -249,7 +249,7 @@ section("3 · the prefetched URL is the query fetchMember memoises");
 
   // { pageSize: 100 } is the query every warming caller already uses; a
   // different one here would warm a key nobody reads.
-  has(PF, "VR.fetchMember(pid, { pageSize: 100 })", "person-file's warm still asks for the baseline page");
+  has(PF, "VR.fetchMember(pid, { pageSize: 1000 })", "person-file's warm asks for the lifted baseline page");
   const ssBase = VR.match(/_ssBaselineQs:\s*'([^']*)'/);
   must(ssBase, "_ssBaselineQs is gone from voting-record.js");
   eq(ssBase[1], baseline, "the session copy is stored under the baseline query only");

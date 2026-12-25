@@ -352,7 +352,7 @@
       '<div class="modal-section-title">\u{1F4DC} Bills sponsored and co-sponsored</div>' +
       tallyHtml(rows) +
       '</div>' +
-      '<p class="modal-section-sub">The bills on file that name this person as a sponsor or co-sponsor on the official record, by what happened to them. Each opens the bill’s page, which links back here.</p>' +
+      '<p class="modal-section-sub">The bills on file that name this person as a sponsor or co-sponsor on the official record, by what happened to them. Each opens the bill’s page, which links back here. <a class="pdx-spb-lib" href="/library" data-pdx-library-link="1">Browse all bills in the Dynamic Bills Library →</a></p>' +
       parts.join('') +
       (extra ? '<button type="button" class="pdx-spb-more" data-pdx-spb-more onclick="window.PDXPersonBills&&window.PDXPersonBills.more(this)">Show ' + extra + ' more bill' + (extra === 1 ? '' : 's') + '</button>' : '');
   }
@@ -374,6 +374,8 @@
       '#pdx-sponsored li a{color:#9fdbff;font-weight:700;text-decoration:none;}' +
       '#pdx-sponsored .pdx-spb-note{margin:0.3rem 0 0;font-size:0.8rem;line-height:1.4;color:#c4d3ea;}' +
       '#pdx-sponsored .pdx-spb-note a{font-weight:600;text-decoration:underline;}' +
+      '#pdx-sponsored .pdx-spb-lib{display:inline-block;margin-left:0.25rem;color:#f5c842;font-weight:700;text-decoration:none;}' +
+      '#pdx-sponsored .pdx-spb-lib:hover{text-decoration:underline;color:#fef08a;}' +
       '#pdx-sponsored li a:hover,#pdx-sponsored li a:focus-visible{text-decoration:underline;}' +
       // The row's first line, and its two labels: small capsules a reader can
       // pick out down the column without reading the row.
