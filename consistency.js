@@ -2257,6 +2257,8 @@
       '.pdxgap-qp-dir{display:inline-block;font-size:0.62rem;font-weight:700;border-radius:999px;padding:0.02rem 0.4rem;margin-left:0.2rem;border:1px solid rgba(159,180,212,0.3);color:#c9d6ea;}' +
       '.pdxgap-qp-dir-a{color:#86efac;border-color:rgba(134,239,172,0.4);}' +
       '.pdxgap-qp-dir-o{color:#fca5a5;border-color:rgba(252,165,165,0.4);}' +
+      '.pdxgap-qp-count{font-weight:600;letter-spacing:0.02em;text-transform:none;color:#9fb4d4;}' +
+      '.pdxgap-latest{margin:0.55rem 0 0.2rem;padding:0.45rem 0.6rem;border:1px solid rgba(212,175,55,0.22);border-radius:0.6rem;background:rgba(10,17,36,0.45);}' +
       '.pdxgap-qp-foot{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.3rem;}' +
       '.pdxgap-qp-more{font:inherit;font-size:0.7rem;font-weight:700;color:#9fdbff;background:transparent;border:1px solid rgba(127,180,255,0.35);border-radius:999px;padding:0.18rem 0.6rem;cursor:pointer;}' +
       '.pdxgap-qp-more:hover,.pdxgap-qp-more:focus-visible{background:rgba(127,180,255,0.12);}' +
@@ -3570,7 +3572,7 @@
         'box-shadow:0 6px 18px rgba(212,175,55,0.28),inset 0 1px 0 rgba(255,255,255,0.45);cursor:pointer;}' +
       '.pdxgap-sheet .pdxsa-share-btn.pdxgap-sharecta:hover,.pdxgap-sheet .pdxsa-share-btn.pdxgap-sharecta:focus-visible{color:#0a0f1e;filter:brightness(1.06);outline:2px solid #f6efd9;outline-offset:2px;}' +
       '.pdxgap-sheet .pdxgap-sharecta .pdxsa-ico{font-size:1.05rem;}' +
-      '@media (max-width:339px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
+      '@media (max-width:640px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
         '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body>.pdxgap-sig,.pdxgap-sheet .pdxgap-body>.pdxgap-qp{grid-column:1 / -1;grid-row:auto;}' +
         '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:13;}}' +
       '}';
@@ -3890,8 +3892,14 @@
         try {
           var qsh = (qpTo.closest && qpTo.closest('.pdxgap-sheet')) || null;
           var qbody = (qsh && qsh.querySelector) ? (qsh.querySelector('.pdxgap-body') || qsh) : null;
-          var qsel = qpTo.getAttribute('data-pdxgap-qp-to') === 'evidence' ? '[data-pdxgap-sec="evidence"]' : '[data-pdxgap-record]';
-          if (qbody) _gapFocusSel(qsh, qbody, qsel);
+          var qEv = qpTo.getAttribute('data-pdxgap-qp-to') === 'evidence';
+          var qsel = qEv ? '[data-pdxgap-sec="evidence"]' : '[data-pdxgap-record]';
+          var qHit = qbody ? _gapFocusSel(qsh, qbody, qsel) : false;
+          var qFb = qEv ? (qpTo.getAttribute('data-pdxgap-qp-fallback') || '') : '';
+          if (!qHit && qFb) {
+            if (qpTo.closest && qpTo.closest('#pdxc-gap-back')) { _gapOpen = null; closeGap(); }
+            try { if (typeof window._pdxJumpEvidence === 'function') window._pdxJumpEvidence(qFb); } catch (e7) {}
+          }
         } catch (e9) {}
         return;
       }
@@ -17236,15 +17244,8 @@
     out.push('<div class="pdxlg-more-doors">' + door + '</div>');
     var chips = _dosActChips(d, issueKey);
     if (chips) out.push('<div class="pdxlg-more-also"><span class="pdxlg-more-k">Also on</span> ' + chips + '</div>');
-    // The same teach and standing the record list hands its rows, so the open
-    // ledger row and the open record row print the same coding sentences.
-    var led = false, teach = null;
-    try {
-      var ov = officialIssue(pid, issueKey);
-      led = _ledUnscored(ov);
-      teach = _dosTeach(pid, issueKey, issueRow(pid, issueKey), _dosCoverage(pid, issueKey, ov, items));
-    } catch (e2) { teach = null; }
-    out.push(_dosCodedHtml(_dosMechanism(d, issueKey, teach, led && !d.held), d, true));
+    // No "Technical detail · how this row was coded" block here: the opened row keeps
+    // the measure, what it did, the plain-English reading for this topic and the bill link.
     return out.join('');
   }
   // Open or close one ledger row; fill it the first time.
@@ -17935,7 +17936,7 @@
           '<td class="pdxlg-c">' + _dosCutChip(p, issueKey) +
             '<button type="button" class="pdxlg-tog" data-pdxlg-tog="' + p.i + '" aria-expanded="false"' +
               ' aria-label="' + escAttr('Details for ' + (d.ident || d.billNum || 'this measure') +
-                ': what it did, full title, the bill, other issues and how this row was coded') + '">Details' +
+                ': what it did, the full title, the bill and other issues') + '">Details' +
               '<span aria-hidden="true"> ▾</span></button>' +
           '</td>' +
         '</tr>';
@@ -21960,6 +21961,56 @@
       "Requires states to use data-driven plans to recruit foster and adoptive families and boost kinship placements; cleared Congress 382-42.",
     'S. 6019|119|tough_on_crime':
       "Makes threats directed at a minor a federal crime; cleared Congress 423-0.",
+    'H.B. 307|2023GS|enviro_balance':
+      "Created Utah Water Ways, a public-private nonprofit coordinating statewide water-conservation education and collaboration.",
+    'H.B. 491|2023GS|water':
+      "Enacted the Great Salt Lake Commissioner Act to coordinate strategic lake-level recovery and water conservation across agencies.",
+    'H.B. 491|2023GS|lands_preserve':
+      "Directed coordinated stewardship and strategic planning for the Great Salt Lake ecosystem and sovereign lakebed resources.",
+    'H.B. 491|2023GS|enviro_balance':
+      "Paired statutory lake-recovery authority with cross-agency coordination involving water users, agriculture, and communities.",
+    'H.B. 349|2023GS|water':
+      "Prohibited approving water reuse projects that diminish flows to the Great Salt Lake unless narrow statutory exceptions are met.",
+    'H.B. 349|2023GS|water_storage':
+      "Set Division of Water Quality approval standards and rulemaking governing municipal water-reuse infrastructure projects.",
+    'H.B. 349|2023GS|enviro_balance':
+      "Balanced municipal water-reuse project approvals against downstream watershed impacts on the Great Salt Lake.",
+    'H.B. 220|2023GS|air_quality':
+      "Required the Division of Air Quality to inventory halogen emissions, complete a reduction plan, and recommend emission limits.",
+    'H.B. 220|2023GS|enviro_balance':
+      "Targeted industrial halogen air pollution along the Great Salt Lake airshed through state-level inventory and reduction planning.",
+    'H.B. 220|2023GS|gov_transparency':
+      "Mandated public publication of the halogen emissions inventory, reduction plan, and recommended standards on the state website.",
+    'H.B. 453|2024GS|water':
+      "Enacted the Great Salt Lake Preservation Act, tightening water distribution, mineral water-use limits, and shepherding of saved water.",
+    'H.B. 453|2024GS|lands_preserve':
+      "Restricted mineral-extraction impacts on sovereign Great Salt Lake lands and provided for forfeiture of unused extraction rights.",
+    'H.B. 453|2024GS|lands_energy':
+      "Set production limits, mineral-lease terms, and royalty-agreement rules for Great Salt Lake mineral and element extraction.",
+    'H.B. 453|2024GS|corporate_tax_rate':
+      "Modified severance-tax rules on Great Salt Lake mineral and element extraction, projected to add about $10.14M in ongoing revenue.",
+    'H.B. 453|2024GS|enviro_balance':
+      "Tied royalty discounts and lease flexibility to conservation-compliant mineral extraction practices on the Great Salt Lake.",
+    'H.B. 446|2025GS|water':
+      "Updated adaptive-management berm rules, feasibility assessments, and Great Salt Lake Commissioner powers over lake levels and salinity.",
+    'H.B. 446|2025GS|lands_preserve':
+      "Modified division management duties and feasibility assessments for activities affecting the Great Salt Lake sovereign bed.",
+    'H.B. 446|2025GS|lands_energy':
+      "Clarified metalliferous-compound taxable value rules for mineral-extraction severance-tax administration on the Great Salt Lake.",
+    'H.B. 446|2025GS|enviro_balance':
+      "Refined procurement exceptions and operational tools for the Great Salt Lake Commissioner to execute lake-recovery projects.",
+    'H.B. 285|2025GS|water_storage':
+      "Consolidated water-loan funds into the Water Infrastructure Fund, allowing transfers among state water accounts.",
+    'H.B. 285|2025GS|water':
+      "Required capital asset management and reserve funding analyses for public water systems seeking state water financing.",
+    'H.B. 285|2025GS|infrastructure':
+      "Established unified ranking and prioritization rules for major public water-infrastructure capital projects statewide.",
+    'H.B. 392|2026GS|judicial_check':
+      "Allowed state officials to convene a three-judge district court panel bypassing venue rules, with direct Supreme Court appeal.",
+    'H.B. 392|2026GS|water':
+      "Created the three-judge panel reassignment mechanism invoked by Utah to seek transfer of the Great Salt Lake public-trust lawsuit.",
+    'H.B. 392|2026GS|gov_transparency':
+      "Granted the attorney general an unconditional right to intervene in civil actions challenging the constitutionality of state statutes.",
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is
@@ -22950,6 +23001,19 @@
     items.sort(function (a, b) { return a.last < b.last ? 1 : a.last > b.last ? -1 : 0; });
     return items.slice(0, _GAP_QP_VOTES);
   }
+  // LATEST MEASURES, UNDER THE FORMAL RECORD. The same short plain-text lines Quick
+  // proof used to carry above the Formal record head; they now follow the vote table.
+  function _gapLatestMeasuresHtml(t) {
+    var acts = (t && t.acts) || 0;
+    var vl = acts ? _gapQpVoteLines(t) : [];
+    if (!vl.length) return '';
+    return '<section class="pdxgap-latest" data-pdxgap-latest="1" data-pdxgap-qp-votes-n="' + vl.length + '">' +
+        '<div class="pdxgap-qp-gh">Latest measures</div>' +
+        '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
+          return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
+        }).join('') + '</ul>' +
+      '</section>';
+  }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
     try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
@@ -22960,10 +23024,17 @@
     // Every non-vote item the Evidence section lists, in the same order. With no
     // stated stance the group is the official statements ON THIS TOPIC, said so;
     // with none at all, one plain line says the votes are all there is.
+    // SOURCE COUNT. Quick proof lists every source the Evidence section lists, so
+    // the count reads "N sources"; if the list is ever capped it reads "Showing X of Y".
+    var evShown = ev.length, evTotal = ev.length;
+    var evCount = !evTotal ? '' : (evShown < evTotal
+      ? 'Showing ' + evShown + ' of ' + evTotal
+      : evTotal + (evTotal === 1 ? ' source' : ' sources'));
     var evHtml = ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
-          '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') + '</div>' +
-          '<ul class="pdxgap-qp-list">' + ev.map(function (x) {
+          '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
+            ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
+          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
                 (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
               (x.summary ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(x.summary)) + '</span> ' : '') +
@@ -22973,30 +23044,30 @@
           }).join('') + '</ul>' +
         '</div>'
       : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>');
+    // LATEST MEASURES now sit under the Formal record table (see _gapLatestMeasuresHtml),
+    // not inside Quick proof above it.
     var vl = acts ? _gapQpVoteLines(t) : [];
-    var voteHtml = vl.length
-      ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="votes">' +
-          '<div class="pdxgap-qp-gh">Latest measures</div>' +
-          '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
-            return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
-          }).join('') + '</ul></div>'
-      : '';
     var more = [];
-    if (acts) {
-      more.push('<button type="button" class="pdxgap-qp-more" data-pdxgap-qp-to="record">' +
-        (t.exec && t.exec === t.acts ? 'Formal acts' : 'Votes') + ': all ' + acts + ' in the table' +
-        ' <span aria-hidden="true">↓</span></button>');
-    }
+    // No "Votes: all N in the table" door: the table is right below and the tap did nothing useful.
+    // ALL EVIDENCE FOR THIS TOPIC. Stays in the drawer and scrolls to this topic's own
+    // Evidence section, which lists every source for this topic only. Only when that
+    // section is not on the sheet does it fall back to the page's evidence card for
+    // this issue.
     var jump = _gapEvJumpId(pid, issueKey);
-    if (jump) {
+    if (ev.length) {
+      more.push('<button type="button" class="pdxgap-qp-more" data-pdxgap-qp-to="evidence" data-pdxgap-qp-topic="' + escAttr(issueKey) + '"' +
+        (jump ? ' data-pdxgap-qp-fallback="' + escAttr(jump) + '"' : '') +
+        ' aria-label="' + escAttr('See all evidence for ' + _issueLabel(issueKey)) + '">' +
+        'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
+    } else if (jump) {
       more.push('<button type="button" class="pdxgap-qp-more" data-pdxev-jump="' + escAttr(jump) + '"' +
         ' aria-label="' + escAttr('Close the drawer and open ' + _issueLabel(issueKey) + ' in the Evidence section') + '">' +
-        'Full evidence on the page <span aria-hidden="true">↓</span></button>');
+        'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
     }
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
-        evHtml + voteHtml +
+        evHtml +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
   }
@@ -23491,7 +23562,10 @@
       // The table carries the landing hook the "see the votes" tap scrolls to, and
       // the door into the full voting record sits at its foot.
       (_lgOn ? '<div class="pdxgap-list" data-pdxgap-record="ledger">' + _dosLedgerHtml(pid, issueKey, _dosRow, _lgT) +
-          _dosVrLinkHtml(pid, issueKey, off) + '</div>' + _dosSameTextHtml(pid, issueKey) + _dosSaidHtml(_dosRow) + _gapUnder : '') +
+          _dosVrLinkHtml(pid, issueKey, off) + '</div>' +
+          // LATEST MEASURES, underneath the Formal record table.
+          _gapLatestMeasuresHtml(_lgT) +
+          _dosSameTextHtml(pid, issueKey) + _dosSaidHtml(_dosRow) + _gapUnder : '') +
       (_lgOn
         ? '<details class="pdxgap-how" data-pdxgap-how="1">' +
             '<summary><span aria-hidden="true">⚖️</span> How this is scored</summary>' +
