@@ -242,21 +242,42 @@
       _mergeCache[mk] = { c: curated, v: v };
       return v;
     }
+    // SETTLED = the one fetch has finished, one way or the other (cards, an
+    // empty body, a non-OK response, a network failure, or no fetch at all).
+    // The profile scoreboard holds its figure until this is true, so it is set
+    // on EVERY completion path — including the ones that gained nothing, which
+    // used to finish silently and would otherwise hold the figure until the
+    // scoreboard's own fallback deadline.
+    var _pipeSettled = false;
+    function _settlePipeline(gained) {
+      if (_pipeSettled) return;
+      _pipeSettled = true;
+      var detail = { pids: gained || [], settled: true };
+      try { document.dispatchEvent(new CustomEvent('pdx-stated-positions', { detail: detail })); } catch (e) {}
+      // The hero listens on window (HERO_REPAINT in word-action.js); a document
+      // event does not travel up to window, so it is announced there too.
+      try { window.dispatchEvent(new CustomEvent('pdx-stated-positions', { detail: detail })); } catch (e) {}
+    }
     function _loadPipeline() {
       if (_pipeLoading) return _pipeLoading;
-      if (typeof fetch !== 'function') return (_pipeLoading = Promise.resolve([]));
+      if (typeof fetch !== 'function') {
+        _pipeLoading = Promise.resolve([]);
+        _settlePipeline([]);
+        return _pipeLoading;
+      }
       _pipeLoading = fetch(PIPELINE_ENDPOINT, { headers: { accept: 'application/json' } })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (body) {
           var gained = (body && body.count) ? _ingestPipeline(body) : [];
           if (gained.length) _onPipeline(gained);
+          _settlePipeline(gained);
           return gained;
         })
-        .catch(function () { return []; });
+        .catch(function () { _settlePipeline([]); return []; });
       return _pipeLoading;
     }
     function _onPipeline(gained) {
-      try { document.dispatchEvent(new CustomEvent('pdx-stated-positions', { detail: { pids: gained } })); } catch (e) {}
+      // Announced by _settlePipeline once the fetch has finished, gained or not.
       // Repaint the open profile in place when it gained a card (the same
       // in-place repaint the Evidence Locker fold uses).
       try {
@@ -273,12 +294,21 @@
       } catch (e) {}
     }
     var _pipeArmed = false;
+    // A person file (/p/<pid>) is opened to read that person's score, and the
+    // score counts promoted pipeline cards. Deferring the fetch to idle time
+    // (up to 4s) let the scoreboard paint a figure from the curated cards alone
+    // and then jump when the pipeline cards landed, so on a person file the
+    // fetch starts at once, beside the record request rather than after it.
+    function _isPersonFile() {
+      try { return /^\/p\/[A-Za-z0-9_]+\/?$/.test(String(window.location && window.location.pathname || '')); } catch (e) { return false; }
+    }
     function _armPipeline() {
       if (_pipeArmed) return;
       _pipeArmed = true;
-      // Idle time, never the arrival: the profile's own record request goes
-      // first, and the pipeline cards repaint in place when they land.
       try {
+        if (_isPersonFile()) { _loadPipeline(); return; }
+        // Idle time, never the arrival: the profile's own record request goes
+        // first, and the pipeline cards repaint in place when they land.
         if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(function () { _loadPipeline(); }, { timeout: 4000 });
         else if (typeof setTimeout === 'function') setTimeout(_loadPipeline, 1500);
       } catch (e) {}
@@ -286,6 +316,7 @@
     window.PDXPipelineStances = {
       endpoint: PIPELINE_ENDPOINT,
       load: _loadPipeline,
+      settled: function () { return _pipeSettled; },
       ingest: _ingestPipeline,
       isPipeline: function (c) { return !!(c && c.provenance === 'pipeline'); },
       cards: function (id, p) { return (_pipelineFor(id, p) || []).slice(); },

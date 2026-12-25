@@ -403,10 +403,10 @@ section("4 · the arrival: brett_garner, payload at t=2s, real mount");
   const win = arrival({
     pid: GARNER,
     header: fakeHeader(GARNER, ROWS),
-    fetch: () => {
-      started++;
+    fetch: (u) => {
+      if (String(u).indexOf("/api/stated-positions") === -1) started++;
       return new Promise((res) => setTimeout(() => {
-        landed++;
+        if (String(u).indexOf("/api/stated-positions") === -1) landed++;
         res({ ok: true, status: 200, json: () => Promise.resolve({ items: items, counts: { votes: items.length } }) });
       }, DELAY));
     },
@@ -494,8 +494,8 @@ section("5 · the same arrival with the prefetch already resolved");
   const win = arrival({
     pid: STENQUIST,
     header: fakeHeader(STENQUIST, ROWS),
-    fetch: () => {
-      started++;
+    fetch: (u) => {
+      if (String(u).indexOf("/api/stated-positions") === -1) started++;
       return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ items: items }) });
     },
   });
@@ -509,8 +509,11 @@ section("5 · the same arrival with the prefetch already resolved");
 
   const m = mountHero(win, STENQUIST);
   hasnt(m.frames[0], EMPTY, "the first mounted frame is not the empty letterhead");
-  hasnt(m.frames[0], "still loading", "…and not a wait for a record that is already here");
-  has(m.frames[0], "issues on the formal record", "…it is the engine's own brief on the first frame");
+  // Pipeline stance cards are fetched at once on a person file and the score is held until they land,
+  // so the first frame may be that short hold; check once they have landed.
+  await sleep(40);
+  hasnt(m.host.innerHTML, "still loading", "…and not a wait for a record that is already here");
+  has(m.host.innerHTML, "issues on the formal record", "…it is the engine's own brief once the stance cards land");
   await sleep(40);
   eq(m.frames.filter((h) => h.includes(EMPTY)).length, 0, "no frame called the file empty");
   eq(m.frames.filter((h) => disagrees(win, STENQUIST, h)).length, 0, "no frame disagreed with the chip");
@@ -530,8 +533,8 @@ section("6 · jknotts is empty first and last");
   const win = arrival({
     pid: JKNOTTS,
     header: fakeHeader(JKNOTTS, []),
-    fetch: () => {
-      started++;
+    fetch: (u) => {
+      if (String(u).indexOf("/api/stated-positions") === -1) started++;
       return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ items: [] }) });
     },
   });
@@ -568,10 +571,10 @@ section("7 · lee loads, then goes deep");
   const win = arrival({
     pid: LEE,
     header: fakeHeader(LEE, ROWS),
-    fetch: () => {
-      started++;
+    fetch: (u) => {
+      if (String(u).indexOf("/api/stated-positions") === -1) started++;
       return new Promise((res) => setTimeout(() => {
-        landed++;
+        if (String(u).indexOf("/api/stated-positions") === -1) landed++;
         res({ ok: true, status: 200, json: () => Promise.resolve({ items: items }) });
       }, 800));
     },
