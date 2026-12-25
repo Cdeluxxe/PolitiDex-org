@@ -698,7 +698,7 @@
       '.dlib-stat{font:600 .6rem/1.1 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#a9bbd6;' +
         'background:rgba(159,180,212,.07);border:1px solid rgba(159,180,212,.16);border-radius:999px;padding:.2rem .5rem;white-space:nowrap;}' +
       '.dlib-bill-detail .dlib-sec{display:flex;flex-direction:column;gap:.15rem;}' +
-      '.dlib-bill-open{align-self:flex-start;cursor:pointer;margin-top:.1rem;font:800 .64rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;' +
+      '.dlib-bill-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px}.dlib-bill-ext{font:600 11px/1.2 "Barlow",system-ui,sans-serif;color:#93a9c8;text-decoration:none;border-bottom:1px dotted rgba(147,169,200,.45);padding-bottom:1px}.dlib-bill-ext:hover{color:#e2ecfa;border-bottom-color:#e2ecfa}.dlib-bill-open{display:inline-flex;align-items:center;text-decoration:none;align-self:flex-start;cursor:pointer;margin-top:.1rem;font:800 .64rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;' +
         'text-transform:uppercase;color:#9ff0bd;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);' +
         'border-radius:999px;padding:.42rem .9rem;transition:background .15s,border-color .15s;}' +
       '.dlib-bill-open:hover{background:rgba(74,222,128,.22);border-color:rgba(74,222,128,.7);color:#c9ffdd;}' +
@@ -1301,8 +1301,21 @@
       escAttr(nodes.map(function (n) { return n[0]; }).join(' then ')) + '">' + html + '</span>';
   }
 
+  function billCardHref(b) {
+    if (!b || !b.number) return '';
+    var sit = '';
+    if (b.externalIds && typeof b.externalIds === 'object' && b.externalIds.utahSession) {
+      sit = String(b.externalIds.utahSession).trim();
+    } else if (b.congress != null && b.congress !== '') {
+      sit = String(b.congress);
+    }
+    var e = encodeURIComponent;
+    return sit ? '/b/' + e(sit) + '/' + e(String(b.number)) : '/b/' + e(String(b.number));
+  }
+
   function billCardHtml(b) {
     var ref = (b.id != null) ? b.id : b.number;
+    var internalHref = billCardHref(b);
     var followed = billIsFollowed(b);
     var star = '<span class="dlib-bill-follow' + (followed ? ' is-on' : '') + '" data-follow="' + escAttr(String(ref)) + '" role="button" tabindex="0" ' +
       'aria-pressed="' + followed + '" aria-label="' + (followed ? 'Unfollow' : 'Follow') + ' this bill" title="' + (followed ? 'Following — click to unfollow' : 'Follow this bill') + '">' + (followed ? '★' : '☆') + '</span>';
@@ -1380,9 +1393,16 @@
           '<span class="dlib-sec-chips">' + chips + '</span>' +
         '</div>'
       : '';
+    var openControl = internalHref
+      ? '<a class="dlib-bill-open" href="' + escAttr(internalHref) + '" data-open="' + escAttr(String(ref)) + '">View full record →</a>'
+      : '<button type="button" class="dlib-bill-open" data-open="' + escAttr(String(ref)) + '">View full record →</button>';
+    var extUrl = (b.source && b.source.url && /^https?:\/\//i.test(b.source.url)) ? b.source.url : '';
+    var extControl = extUrl
+      ? '<a class="dlib-bill-ext" href="' + escAttr(extUrl) + '" target="_blank" rel="noopener noreferrer" data-ext>Official source ↗</a>'
+      : '';
     var detail =
       '<div class="dlib-bill-detail" hidden>' + why + summaryFull + breakdown +
-        '<button type="button" class="dlib-bill-open" data-open="' + escAttr(String(ref)) + '">View full record →</button>' +
+        '<div class="dlib-bill-actions">' + openControl + extControl + '</div>' +
       '</div>';
     var expander =
       '<button type="button" class="dlib-bill-expand" data-expand aria-expanded="false" aria-label="Show what’s inside this bill">' +
@@ -1395,7 +1415,7 @@
       try { var T = G('PDXBillTitle'); if (T && typeof T.title === 'function') return T.title(b.number, raw) || raw; } catch (e) {}
       return raw;
     }());
-    return '<div class="dlib-card dlib-billcard' + (tier ? ' dlib-billcard--' + tier : '') + '" data-bill="' + escAttr(String(ref)) + '"' + catStyle + ' role="button" tabindex="0" aria-label="Open bill: ' + escAttr(shownTitle || b.title) + '">' +
+    return '<div class="dlib-card dlib-billcard' + (tier ? ' dlib-billcard--' + tier : '') + '" data-bill="' + escAttr(String(ref)) + '"' + (internalHref ? ' data-bill-href="' + escAttr(internalHref) + '"' : '') + catStyle + ' role="button" tabindex="0" aria-label="Open bill: ' + escAttr(shownTitle || b.title) + '">' +
       '<span class="dlib-card-top"><span class="dlib-badge dlib-b-bill">🏛️ ' + esc(b.number || 'Bill') + '</span>' + status + star + '</span>' +
       tagrow +
       '<span class="dlib-card-title">' + esc(shownTitle) + '</span>' +
@@ -1559,10 +1579,23 @@
     var slice = list.slice(0, _state.shown);
     grid.innerHTML = slice.map(billCardHtml).join('');
     grid.querySelectorAll('[data-bill]').forEach(function (b) {
-      var go = function () { var api = G('PDXBills'); if (api && api.open) api.open(b.getAttribute('data-bill')); };
+      var go = function () {
+        var href = b.getAttribute('data-bill-href');
+        var detailApi = G('PDXBillDetail');
+        if (detailApi && typeof detailApi.open === 'function') {
+          var api = G('PDXBills');
+          if (api && api.open) { api.open(b.getAttribute('data-bill')); return; }
+        }
+        if (href) {
+          try { window.location.assign(href); } catch (err) { window.location.href = href; }
+          return;
+        }
+        var api2 = G('PDXBills');
+        if (api2 && api2.open) api2.open(b.getAttribute('data-bill'));
+      };
       // Controls that live inside the card handle their own clicks; a click on any of
       // them must not also open the bill.
-      var isControl = function (t) { return t && t.closest && !!t.closest('[data-follow],[data-issue],[data-expand],[data-open]'); };
+      var isControl = function (t) { return t && t.closest && !!t.closest('[data-follow],[data-issue],[data-expand],[data-open],[data-ext]'); };
       b.addEventListener('click', function (e) {
         if (isControl(e.target)) return;
         go();
@@ -1587,11 +1620,23 @@
       btn.addEventListener('click', toggle);
       btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
     });
-    // "View full record →" inside the expanded detail → the rich bill detail panel.
+    // "View full record →" inside the expanded detail → rich detail panel when
+    // loaded, otherwise navigate directly to the internal PolitiDex /b/ page.
     grid.querySelectorAll('[data-open]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
-        e.stopPropagation(); e.preventDefault();
-        var api = G('PDXBills'); if (api && api.open) api.open(btn.getAttribute('data-open'));
+        e.stopPropagation();
+        var detailApi = G('PDXBillDetail');
+        if (detailApi && typeof detailApi.open === 'function') {
+          e.preventDefault();
+          var api = G('PDXBills');
+          if (api && api.open) api.open(btn.getAttribute('data-open'));
+          return;
+        }
+        var href = btn.getAttribute('href');
+        if (href && href.charAt(0) === '/') return; // let native <a> navigate to internal /b/ page
+        e.preventDefault();
+        var api2 = G('PDXBills');
+        if (api2 && api2.open) api2.open(btn.getAttribute('data-open'));
       });
     });
     // Section chips → jump to that Issue Spotlight (falls back to filtering the list).

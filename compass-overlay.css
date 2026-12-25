@@ -215,9 +215,22 @@
 .pdx-co-btn-sm { min-height: 2.2rem; padding: 0.35rem 0.7rem; font-size: 0.88rem; min-width: 0; }
 
 /* Conversation */
+.pdx-co-chat-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.pdx-co-chat-body[hidden] { display: none !important; }
 .pdx-co-log {
+  flex: 1 1 auto;
+  min-height: 0;
   max-height: min(42vh, 18rem);
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -504,15 +517,31 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
     border-radius: 16px;
   }
   #pdx-compass-overlay.pdx-co-vv .pdx-co-card[hidden] { display: none !important; }
+  #pdx-compass-overlay .pdx-co-chat,
   #pdx-compass-overlay.pdx-co-vv .pdx-co-chat {
+    display: flex;
+    flex-direction: column;
     height: auto;
     max-height: min(76dvh, var(--pdx-co-vv-max, 76dvh));
+    overflow: hidden;
   }
-  #pdx-compass-overlay.pdx-co-vv .pdx-co-chat .pdx-co-chat-body { flex: 0 1 auto; }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-chat-body,
+  #pdx-compass-overlay.pdx-co-vv .pdx-co-chat .pdx-co-chat-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #pdx-compass-overlay .pdx-co-log,
   #pdx-compass-overlay.pdx-co-vv .pdx-co-log {
-    flex: 0 1 auto;
+    flex: 1 1 auto;
     min-height: 0;
     max-height: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
   #pdx-compass-overlay.pdx-co-vv .pdx-co-form,
   #pdx-compass-overlay.pdx-co-vv .pdx-co-livebar,

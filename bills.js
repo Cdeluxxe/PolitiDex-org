@@ -155,9 +155,18 @@
     return null;
   }
 
-  // Open a bill. Phase 2: prefer the rich in-app detail panel (PDXBillDetail) when
-  // it's loaded; fall back to the Phase-1 behavior (open the canonical source in a
-  // new tab) when it isn't. Always emits pdx:bill:open for any other listener.
+  // Build the canonical internal PolitiDex bill page URL (/b/<sitting>/<number>).
+  function billPageUrl(card, sitting) {
+    if (!card || !card.number) return '';
+    var sit = sitting || sittingOfCard(card);
+    var e = encodeURIComponent;
+    return sit ? '/b/' + e(sit) + '/' + e(String(card.number)) : '/b/' + e(String(card.number));
+  }
+
+  // Open a bill: prefer the rich in-app detail panel (PDXBillDetail) when it is
+  // loaded; otherwise navigate to the internal PolitiDex bill page (/b/...) so
+  // Library cards stay on PolitiDex instead of kicking visitors to Congress.gov.
+  // Only fall back to the external source URL when no internal bill route exists.
   function open(ref, sitting) {
     var card = findCard(ref);
     try { document.dispatchEvent(new CustomEvent('pdx:bill:open', { detail: { ref: ref, card: card } })); } catch (e) {}
@@ -168,11 +177,26 @@
       var sit = sitting || sittingOfCard(card);
       return window.PDXBillDetail.open(ref, sit);
     }
-    if (card && card.source && card.source.url) { window.open(card.source.url, '_blank', 'noopener'); return true; }
+    var internalUrl = billPageUrl(card, sitting);
+    if (!internalUrl && ref && !/^\d+$/.test(String(ref))) {
+      var e = encodeURIComponent;
+      internalUrl = sitting ? '/b/' + e(String(sitting)) + '/' + e(String(ref)) : '/b/' + e(String(ref));
+    }
+    if (internalUrl) {
+      try { window.location.assign(internalUrl); } catch (err) { window.location.href = internalUrl; }
+      return true;
+    }
+    if (card && card.source && card.source.url) { window.open(card.source.url, '_blank', 'noopener,noreferrer'); return true; }
     if (/^\d+$/.test(String(ref))) {
       get(ref).then(function (d) {
-        var url = d && d.measure && d.measure.source && d.measure.source.url;
-        if (url) window.open(url, '_blank', 'noopener');
+        var m = d && d.measure;
+        var nextInternal = billPageUrl(m, sitting);
+        if (nextInternal) {
+          try { window.location.assign(nextInternal); } catch (err) { window.location.href = nextInternal; }
+          return;
+        }
+        var url = m && m.source && m.source.url;
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
       });
       return true;
     }
@@ -249,6 +273,7 @@
     listAll: listAll,
     get: get,
     open: open,
+    billUrl: billPageUrl,
     ensureIndex: ensureIndex,
     // follow
     followed: followed,
