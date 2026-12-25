@@ -277,7 +277,7 @@ BEGIN
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'water') THEN
     INSERT INTO vr_measure_issues (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'water', 65, false, 'yea_opposes',
+    VALUES (m_id, 'water', 65, false, 'yea_supports',
       'Section 11 enacts Utah Code 73-10g-502.5 requiring capital asset management and reserve funding analysis for public water systems.',
       'https://le.utah.gov/~2025/bills/static/HB0285.html');
   END IF;

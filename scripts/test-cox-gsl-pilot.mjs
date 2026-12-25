@@ -196,9 +196,9 @@ ok(!!idxDir && idxDir.water === "o" && idxDir.water_storage === "s" && idxDir.in
 const mig1057 = fs.readFileSync(path.join(ROOT, "netlify/database/migrations/20270101001057_vr_utah_cox_gsl_pilot.sql"), "utf8");
 const hb285Block = mig1057.slice(mig1057.indexOf("-- 2025GS H.B. 285"), mig1057.indexOf("-- 2026GS H.B. 392"));
 const waterInsert = hb285Block.slice(hb285Block.indexOf("issue_key = 'water'"), hb285Block.indexOf("issue_key = 'infrastructure'"));
-ok(waterInsert.includes("'yea_opposes'") && !waterInsert.includes("'yea_supports'"),
-  "20270101001057 maps 2025GS H.B. 285 water as yea_opposes");
-ok(hb285Block.includes("issue_key = 'water_storage'") && hb285Block.includes("issue_key = 'infrastructure'") && (hb285Block.match(/'yea_supports'/g) || []).length === 2,
+ok(waterInsert.includes("'yea_supports'"),
+  "20270101001057 stays as applied and still inserts 2025GS H.B. 285 water as yea_supports; 20270101001058 flips it");
+ok(hb285Block.includes("issue_key = 'water_storage'") && hb285Block.includes("issue_key = 'infrastructure'") && (hb285Block.match(/'yea_supports'/g) || []).length === 3,
   "20270101001057 keeps 2025GS H.B. 285 water_storage and infrastructure as yea_supports");
 
 const mig1058Path = path.join(ROOT, "netlify/database/migrations/20270101001058_fix_hb285_water_direction.sql");
