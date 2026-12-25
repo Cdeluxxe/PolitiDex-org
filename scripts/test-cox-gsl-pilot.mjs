@@ -87,6 +87,10 @@ const loadScript = (rel) => {
 for (const f of [
   "cmp-data.js",
   "politician-stances-core.js",
+  // stance-helpers.js defines window._polPositionMap, which the live page loads
+  // before consistency.js. Without it statedStance() cannot see curated cards
+  // and returns null, so the issue drawer would list no evidence.
+  "stance-helpers.js",
   "formal-index.js",
   "acct-spotlight-data.js",
   "say-vs-do.js",
@@ -127,6 +131,45 @@ ok(!!ivWater && ivWater.hasStance === true && ivWater.curated && ivWater.curated
 const sd = svdCox && svdCox.saydoScore;
 ok(!!sd && sd.enough === true && sd.thin === false && sd.pct > 0 && sd.pct < 100,
   "PDXConsistency.sayVsDo('cox') produces non-thin balanced Say-vs-Do score: " + sd?.pct + "% (" + sd?.supporting + "/" + sd?.judged + ")");
+
+// 6b. Verify Cox cards carry the strongest timestamped video receipts, and the
+// water card names both the actions that support and the actions that cut against saving the lake
+const yt = (s) => (s && Array.isArray(s.sources) ? s.sources : []).filter(x => /youtube\.com\/watch/.test(x.link || "")).map(x => x.link);
+const expectYt = {
+  water: ["Zlyy6lEdwyI&t=826s", "SIkXDA3DrvA&t=63s", "39Tm5Zqb7rM&t=240s"],
+  datacenter_water: ["ATUxfN_lEVo&t=160s", "IfVsB0-GsXw&t=98s"],
+  datacenter_growth: ["ajz47dZhLqM&t=16s", "EASExFD5uLg&t=33s", "ATUxfN_lEVo&t=80s"],
+  datacenter_power: ["ATUxfN_lEVo&t=181s"],
+  water_storage: ["wGiJHigwdMk&t=192s"],
+  enviro_energy: ["FuE8BTUd51I&t=19s"],
+};
+for (const [key, ids] of Object.entries(expectYt)) {
+  const card = (coxStances || []).find(s => s.issueKey === key);
+  const links = yt(card);
+  ok(!!card && ids.every(id => links.some(l => l.includes("v=" + id))) && links.length === ids.length && links.every(l => /[?&]t=\d+s/.test(l)),
+    "Cox " + key + " card carries its " + ids.length + " timestamped YouTube receipt(s) (got " + links.length + ")");
+  ok(!!card && ids.every(id => String(card.evidence || "").length > 0) && /video/i.test(card.evidence || ""),
+    "Cox " + key + " card shows its video proof on the card's Record line");
+}
+ok(!!coxWater && /Actions that support saving the lake:/.test(coxWater.detail || "") && /Actions that cut against saving the lake:/.test(coxWater.detail || ""),
+  "Cox water card detail shows actions that support and actions that cut against saving the Great Salt Lake");
+ok(!!coxWater && /saving the Great Salt Lake is not optional/.test(coxWater.evidence || ""), "Cox water card quotes the PBS Utah 'not optional' video line");
+const CS2 = sandbox.window.PDXConsistency;
+if (CS2 && typeof CS2.statedStanceSources === "function" && typeof CS2.statedStance === "function") {
+  const st = CS2.statedStance("cox", "water");
+  const evs = st ? (CS2.statedStanceSources("cox", "water", st) || []) : [];
+  const vids = evs.filter(x => x.video && /youtube/.test(x.video.url || ""));
+  ok(!!st && vids.length >= 3, "Issue drawer evidence for Cox water lists the timestamped video receipts (got " + vids.length + " of " + evs.length + ")");
+  // The assembled drawer sheet itself (the HTML openGap paints) must link each receipt.
+  let sheet = "";
+  try { sheet = String(CS2.gapViewHtml("cox", "water") || ""); } catch (e) { sheet = ""; }
+  const evHtml = (sheet.match(/<section class="pdxgap-ev"[\s\S]*?<\/section>/) || [""])[0];
+  const sheetVids = expectYt.water.filter(id => evHtml.includes("youtube.com/watch?v=" + id.replace("&", "&amp;")) || evHtml.includes("youtube.com/watch?v=" + id));
+  ok(sheetVids.length === expectYt.water.length && (evHtml.match(/data-pdxgap-ev-video="1"/g) || []).length >= 3,
+    "Rendered issue drawer for Cox water links all " + expectYt.water.length + " timestamped video receipts (got " + sheetVids.length + ")");
+} else {
+  ok(false, "PDXConsistency.statedStanceSources available");
+}
 
 // 7. Verify formal-index.js still carries Cox's 140 formal gubernatorial acts
 const fi = sandbox.window.PDXFormalIndex || sandbox.window.PDX_FORMAL_INDEX || sandbox.window.FORMAL_INDEX;
