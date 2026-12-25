@@ -577,7 +577,14 @@
       var L = window.PDXDigitalLibrary;
       if (L && typeof L.focus === 'function') {
         try { L.focus(want); } catch (e) {}
-        try { history.replaceState(null, '', location.pathname); } catch (e2) {}
+        // Tidy only the arrival keys. Legislation filter state (branch, sub,
+        // topic, page, bq, …) stays in the address so Back from a bill restores it.
+        try {
+          var keep = new URLSearchParams(String(location.search || ''));
+          KEYS.forEach(function (k) { keep.delete(k); });
+          var qs = keep.toString();
+          history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || ''));
+        } catch (e2) {}
         return;
       }
       if (tries >= 20) return;                       // ~3s, then it stops asking

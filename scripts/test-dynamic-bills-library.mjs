@@ -33,9 +33,10 @@ const FILES = {
   "/bills-index.js": "bills-index.js",
 };
 
-function boot() {
+function boot(o = {}) {
   const nodes = {};
   const listeners = {};
+  const winL = {};
   const stub = (id) => {
     const e = {
       id, innerHTML: "", textContent: "", hidden: false, value: "", style: {}, tagName: "DIV", _cls: new Set(), _l: {},
@@ -85,10 +86,19 @@ function boot() {
       addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
       dispatchEvent: () => true, head, body: stub("body"), documentElement: stub("html"),
     },
-    location: { href: "https://x/library", pathname: "/library", search: "", hash: "", origin: "https://x", assign() {} },
+    location: { href: "https://x/library" + (o.search || "") + (o.hash || ""), pathname: "/library", search: o.search || "", hash: o.hash || "", origin: "https://x", assign() {} },
+    history: {
+      state: null, calls: [],
+      replaceState(st, _t, url) {
+        this.state = st; this.calls.push(String(url));
+        const u = new URL(String(url), "https://x");
+        ctx.location.pathname = u.pathname; ctx.location.search = u.search; ctx.location.hash = u.hash;
+        ctx.location.href = u.href;
+      },
+    },
     navigator: { userAgent: "node" },
     matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }),
-    addEventListener() {}, removeEventListener() {}, dispatchEvent: () => true,
+    addEventListener(type, fn) { (winL[type] = winL[type] || []).push(fn); }, removeEventListener() {}, dispatchEvent: () => true,
     CustomEvent: class { constructor(t, o) { this.type = t; Object.assign(this, o || {}); } },
     IntersectionObserver: class { observe() {} unobserve() {} disconnect() {} },
     fetch: async (url) => {
@@ -103,7 +113,7 @@ function boot() {
   vm.runInContext(R("issue-map.js"), ctx, { filename: "issue-map.js" });
   vm.runInContext(R("issue-colors.js"), ctx, { filename: "issue-colors.js" });
   vm.runInContext(R("digital-library.js"), ctx, { filename: "digital-library.js" });
-  return { ctx, nodes, injected };
+  return { ctx, nodes, injected, winL };
 }
 
 // A click whose target answers closest() with the control carrying `attr`.
@@ -294,9 +304,237 @@ section("3 · Federal / State, Status and Issue Branch filters");
   ok(rows(grid()).length <= 20, "a filtered page shows more than 20 bills");
 }
 
+
+// ── 6 · alphabetical, branch-colored custom "Bills by topic" picker ──────────
+section("6 · Bills by topic: custom picker, alphabetical, canonical branch colors");
+const topicView = () => String(nodes["dlib-topic-view"] ? nodes["dlib-topic-view"].innerHTML : "");
+const dec = (t) => String(t).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+const sortKey = (label) => dec(label).trim().replace(/^[0-9#*]\uFE0F?\u20E3\s*/u, "").replace(/^[^\p{L}\p{N}(]+/u, "").trim();
+{
+  const tv = topicView();
+  ok(/<button[^>]*id="dlib-topic-pick-btn"[^>]*aria-haspopup="listbox"/.test(tv), "the custom topic picker button is missing");
+  ok(/<ul[^>]*id="dlib-topic-pick-list"[^>]*role="listbox"/.test(tv), "the custom topic listbox is missing");
+  ok(/data-topic-pick/.test(tv) && /id="dlib-topic-pick"/.test(tv), "the native topic select hook (id / data-topic-pick) was dropped");
+  ok(/class="dlib-topicpick-native"/.test(tv), "the native topic select is not hidden behind the custom picker");
+  const opts = [...tv.matchAll(/<li role="option"[^>]*data-topic-option="([^"]+)"([^>]*)>([\s\S]*?)<\/li>/g)]
+    .map((m) => ({ k: m[1], attrs: m[2], body: m[3] })).filter((o) => o.k);
+  ok(opts.length > 20, `the custom picker lists too few topics (${opts.length})`);
+  const labels = opts.map((o) => {
+    const m = /<span class="dlib-tp-label">([\s\S]*?)<\/span>/.exec(o.body);
+    return m ? m[1] : "";
+  });
+  const keys = labels.map(sortKey);
+  eq(keys.join("|"), keys.slice().sort((a, b) => a.localeCompare(b)).join("|"), "the custom topic picker is not alphabetical");
+  ok(keys.some((k) => /^One Subject/i.test(k)), "the keycap-emoji topic (One Subject Per Bill) is missing from the picker");
+  const IC = ctx.PDXIssueColors;
+  const colorOf = (o) => ((/--pdx-ic:(#[0-9A-Fa-f]{3,8})/.exec(o.attrs) || [])[1] || "").toLowerCase();
+  const wrongColor = opts.filter((o) => colorOf(o) !== String(IC.getIssueColor(o.k).color).toLowerCase());
+  eq(wrongColor.length, 0, `topic options without their canonical branch color: ${wrongColor.slice(0, 4).map((o) => o.k).join(", ")}`);
+  ok(new Set(opts.map(colorOf)).size >= 5, "topic options do not show a range of branch colors");
+  eq(opts.filter((o) => !/class="dlib-tp-dot"/.test(o.body)).length, 0, "topic options are missing the canonical-color dot");
+  const withEmoji = opts.filter((o) => /class="dlib-tp-emoji"/.test(o.body));
+  ok(withEmoji.length >= opts.length * 0.9, `most topic options should show their emoji (${withEmoji.length} of ${opts.length})`);
+  const nativeCounts = new Map([...tv.matchAll(/<option value="([^"]+)"[^>]*>[\s\S]*?\((\d+)\)<\/option>/g)].map((m) => [m[1], Number(m[2])]));
+  const badCount = opts.filter((o) => {
+    const m = /<span class="dlib-tp-n">\((\d+)\)<\/span>/.exec(o.body);
+    return !m || Number(m[1]) !== nativeCounts.get(o.k);
+  });
+  eq(badCount.length, 0, `topic options with a missing or wrong bill count: ${badCount.slice(0, 4).map((o) => o.k).join(", ")}`);
+  ok(/\.dlib-tp-label\{[^}]*var\(--pdx-ic-ink/.test(R("digital-library.js")), "topic labels are not painted with the canonical branch ink color");
+
+  const pick = opts.find((o) => o.k === "housing_support") || opts[0];
+  const tvNode = nodes["dlib-topic-view"];
+  const target = { closest(sel) { return sel === "[data-topic-option]" ? { getAttribute: () => pick.k } : null; } };
+  (tvNode._l.click || []).forEach((fn) => fn({ target, preventDefault() {} }));
+  await settle(6);
+  const after = topicView();
+  ok(new RegExp('data-topic-option="' + pick.k + '"[^>]*aria-selected="true"').test(after), "clicking a custom topic option did not select it");
+  ok(/data-topic-clear/.test(after), "picking a topic from the custom list did not open that topic's bills");
+  ok(new RegExp("(^|[?&])topic=" + pick.k + "(&|$)").test(ctx.location.search), `the picked topic is not saved in the URL (${ctx.location.search})`);
+  const clearT = { closest(sel) { return sel === "[data-topic-clear]" ? { getAttribute: () => "" } : null; } };
+  (tvNode._l.click || []).forEach((fn) => fn({ target: clearT, preventDefault() {} }));
+  await settle(4);
+  ok(!/(^|[?&])topic=/.test(ctx.location.search), "clearing the topic left it in the URL");
+}
+
+
+// ── 7 · branch sub-issue dropdown ────────────────────────────────────────────
+section("7 · Browse by issue: branch sub-issue dropdown");
+function change(el, attr, value) {
+  const target = { value, closest(sel) { return sel === "[" + attr + "]" ? target : null; } };
+  (el._l.change || []).forEach((fn) => fn({ target }));
+}
+const branchOn = (f) => (/class="dlib-branch is-on" data-branch="([a-z_]+)"/.exec(f) || [])[1] || "";
+const subSelect = (f) => (/<select id="dlib-subissue"[\s\S]*?<\/select>/.exec(f) || [""])[0];
+const subOpts = (f) => [...subSelect(f).matchAll(/<option value="([^"]+)"([^>]*)>([\s\S]*?) \((\d+)\)<\/option>/g)].map((m) => ({ k: m[1], sel: /selected/.test(m[2]), label: m[3], n: Number(m[4]) }));
+const touches = (r, k) => (Array.isArray(r[5]) ? r[5] : []).includes(k);
+const branchOf = (k) => ctx.PDXIssueColors.coreKeyFor(k) || "";
+const branchHit = (r, br) => (Array.isArray(r[5]) ? r[5] : []).some((k) => branchOf(k) === br);
+{
+  const on0 = branchOn(facets());
+  if (on0) click(nodes["dlib-bill-facets"], "data-branch", on0);
+  if (/data-jurisdiction="(federal|state)"[^>]*aria-pressed="true"/.test(facets())) click(nodes["dlib-bill-facets"], "data-jurisdiction", "all");
+  const sbOn = /data-status-bucket="(enacted|active|failed)"[^>]*aria-pressed="true"/.exec(facets());
+  if (sbOn) click(nodes["dlib-bill-facets"], "data-status-bucket", sbOn[1]);
+  eq((await collectAll()).length, canonIds.size, "could not get back to the unfiltered catalog before the sub-issue checks");
+  ok(!/data-subissue/.test(facets()), "the sub-issue dropdown shows before any branch is picked");
+  const branches = [...facets().matchAll(/data-branch="([a-z_]+)"/g)].map((m) => m[1]);
+  const br = branches.includes("spending_debt_waste") ? "spending_debt_waste" : branches[0];
+  const other = branches.find((b) => b !== br);
+  click(nodes["dlib-bill-facets"], "data-branch", br);
+  const f = facets();
+  ok(/data-subissue/.test(f), "clicking a branch pill did not reveal the sub-issue dropdown");
+  ok(f.indexOf("dlib-branches-row") < f.indexOf("data-subissue"), "the sub-issue dropdown is not underneath the branch pills");
+  const wrap = /<div class="dlib-subissue"[^>]*>/.exec(f);
+  const wantColor = String(ctx.PDXIssueColors.getIssueColor(br).color).toLowerCase();
+  ok(wrap && wrap[0].toLowerCase().includes("--pdx-ic:" + wantColor), "the sub-issue dropdown is not styled in the branch's canonical color");
+  const allOpt = /<option value="">(All [^<]*?)\((\d+)\)<\/option>/.exec(subSelect(f));
+  ok(allOpt && /^All .+ issues $/.test(allOpt[1]), `the sub-issue dropdown does not default to "All <Branch> issues (N)" (${allOpt && allOpt[1]})`);
+  const branchTotal = (await collectAll()).length;
+  eq(branchTotal, canon.filter((r) => branchHit(r, br)).length, "the branch itself lists the wrong bills");
+  eq(allOpt && Number(allOpt[2]), branchTotal, "the All <Branch> issues count is not the branch's bill count");
+  const subs = subOpts(f);
+  ok(subs.length >= 2, `the sub-issue dropdown lists too few issues (${subs.length})`);
+  ok(subs.every((s) => branchOf(s.k) === br), "the sub-issue dropdown lists an issue from another branch");
+  const subKeys = subs.map((s) => sortKey(s.label));
+  eq(subKeys.join("|"), subKeys.slice().sort((a, b) => a.localeCompare(b)).join("|"), "sub-issues are not alphabetical");
+  ok(subs.every((s) => /^[^A-Za-z0-9(]|[0-9#*]\uFE0F?\u20E3/.test(dec(s.label))), "a sub-issue option is missing its emoji");
+  for (const s of subs) eq(s.n, canon.filter((r) => touches(r, s.k)).length, `sub-issue ${s.k} count is wrong`);
+  const expectKeys = new Set();
+  canon.filter((r) => branchHit(r, br)).forEach((r) => (r[5] || []).forEach((k) => { if (branchOf(k) === br && ctx.ISSUE_MAP[k]) expectKeys.add(k); }));
+  eq(subs.map((s) => s.k).sort().join(","), [...expectKeys].sort().join(","), "the sub-issue dropdown does not list every specific issue in the branch that has bills");
+
+  const sub = subs.slice().sort((a, b) => b.n - a.n)[0];
+  change(nodes["dlib-bill-facets"], "data-subissue", sub.k);
+  let got = await collectAll();
+  eq(got.length, canon.filter((r) => touches(r, sub.k)).length, `picking sub-issue ${sub.k} did not narrow to the bills touching it`);
+  ok(got.every((r) => touches(byId.get(r.id), sub.k)), "the sub-issue filter let through a bill that does not touch it");
+  eq(branchOn(facets()), br, "picking a sub-issue did not keep the parent branch active");
+  ok(subOpts(facets()).some((s) => s.k === sub.k && s.sel), "the picked sub-issue is not shown as selected");
+  ok(new RegExp("(^|[?&])sub=" + sub.k + "(&|$)").test(ctx.location.search) && new RegExp("(^|[?&])branch=" + br + "(&|$)").test(ctx.location.search),
+    `branch + sub-issue are not saved in the URL (${ctx.location.search})`);
+
+  change(nodes["dlib-bill-facets"], "data-subissue", "");
+  eq((await collectAll()).length, branchTotal, "choosing All <Branch> issues did not return to the broad branch");
+  eq(branchOn(facets()), br, "choosing All <Branch> issues dropped the parent branch");
+
+  change(nodes["dlib-bill-facets"], "data-subissue", sub.k);
+  click(nodes["dlib-bill-facets"], "data-branch", other);
+  eq(branchOn(facets()), other, "switching branch did not activate the other branch");
+  const subs2 = subOpts(facets());
+  ok(!subs2.some((s) => s.sel), "switching branch did not clear the sub-issue");
+  ok(!/(^|[?&])sub=/.test(ctx.location.search), "switching branch left the old sub-issue in the URL");
+  ok(subs2.length > 0 && subs2.every((s) => branchOf(s.k) === other), "the sub-issue dropdown did not switch to the new branch's issues");
+  eq((await collectAll()).length, canon.filter((r) => branchHit(r, other)).length, "after switching branch the list is not the new branch's bills");
+
+  change(nodes["dlib-bill-facets"], "data-subissue", subs2[0].k);
+  ok((await collectAll()).every((r) => touches(byId.get(r.id), subs2[0].k)), "the second branch's sub-issue did not narrow correctly");
+  click(nodes["dlib-bill-facets"], "data-branch", other);
+  ok(!/data-subissue/.test(facets()), "clearing the branch left the sub-issue dropdown on screen");
+  eq((await collectAll()).length, canonIds.size, "clearing the branch did not restore the full catalog");
+  ok(!/(^|[?&])(branch|sub)=/.test(ctx.location.search), `clearing the branch left branch/sub in the URL (${ctx.location.search})`);
+}
+
+
+// ── 8 · Back-button URL persistence ──────────────────────────────────────────
+section("8 · filter state in the URL, restored on load / popstate / pageshow");
+{
+  ok(ctx.history.calls.length > 0, "filter changes never called history.replaceState");
+  const brs = [...facets().matchAll(/data-branch="([a-z_]+)"/g)].map((m) => m[1]);
+  const br = brs.includes("spending_debt_waste") ? "spending_debt_waste" : brs[0];
+  click(nodes["dlib-bill-facets"], "data-branch", br);
+  const branchTotal = canon.filter((r) => branchHit(r, br)).length;
+  const paged = branchTotal > 20;
+  if (paged) click(nodes["dlib-bill-pager"], "data-page", "2");
+  const live = ctx.location.search;
+  ok(new RegExp("(^|[?&])branch=" + br + "(&|$)").test(live), `branch missing from URL (${live})`);
+  if (paged) ok(/(^|[?&])page=2(&|$)/.test(live), `page 2 missing from URL (${live})`);
+  click(nodes["dlib-bill-facets"], "data-jurisdiction", "federal");
+  ok(/(^|[?&])jur=federal(&|$)/.test(ctx.location.search), `jurisdiction missing from URL (${ctx.location.search})`);
+  ok(!/(^|[?&])page=/.test(ctx.location.search), "changing a filter did not reset the saved page to 1");
+  click(nodes["dlib-bill-facets"], "data-jurisdiction", "all");
+
+  // Fresh load of a saved address (what Back does when the page reloads).
+  const saved = "?branch=" + br + (paged ? "&page=2" : "");
+  const b2 = boot({ search: saved, hash: "#legislation" });
+  b2.ctx.PDXDigitalLibrary.focus({ mode: "legislation" });
+  await settle(16);
+  const f2 = () => String(b2.nodes["dlib-bill-facets"].innerHTML);
+  const g2 = () => String(b2.nodes["dlib-grid"].innerHTML);
+  const p2 = () => String(b2.nodes["dlib-bill-pager"] ? b2.nodes["dlib-bill-pager"].innerHTML : "");
+  eq(branchOn(f2()), br, "loading a saved URL did not restore the branch");
+  eq(totalOf(p2()) ?? rows(g2()).length, branchTotal, "the restored branch lists the wrong bills");
+  if (paged) eq(pageInfo(p2()) && pageInfo(p2()).page, 2, "loading a saved URL did not restore page 2");
+  ok(b2.ctx.location.search.includes("branch=" + br), `restoring rewrote the saved URL (${b2.ctx.location.search})`);
+  if (paged) ok(/page=2/.test(b2.ctx.location.search), `restoring dropped the page from the URL (${b2.ctx.location.search})`);
+  eq(b2.ctx.location.hash, "#legislation", "restoring dropped the #legislation hash");
+  ok((b2.winL.popstate || []).length > 0 && (b2.winL.pageshow || []).length > 0, "popstate / pageshow listeners are not registered");
+
+  // Saved sub-issue + search.
+  const sub = subOpts(f2()).slice().sort((a, b) => b.n - a.n)[0];
+  const b3 = boot({ search: "?branch=" + br + "&sub=" + sub.k + "&bq=act" });
+  b3.ctx.PDXDigitalLibrary.focus({ mode: "legislation" });
+  await settle(16);
+  const f3 = String(b3.nodes["dlib-bill-facets"].innerHTML);
+  eq(branchOn(f3), br, "loading a saved URL did not restore the branch alongside a sub-issue");
+  ok(subOpts(f3).some((s) => s.k === sub.k && s.sel), "loading a saved URL did not restore the sub-issue");
+  eq(b3.nodes["dlib-search"].value, "act", "loading a saved URL did not restore the search box text");
+  const subIds = [];
+  {
+    const pg = pageInfo(String(b3.nodes["dlib-bill-pager"] ? b3.nodes["dlib-bill-pager"].innerHTML : ""));
+    const pages = pg ? pg.pages : 1;
+    for (let p = 1; p <= pages; p++) {
+      if (p > 1) click(b3.nodes["dlib-bill-pager"], "data-page", String(p));
+      subIds.push(...rows(String(b3.nodes["dlib-grid"].innerHTML)));
+    }
+  }
+  ok(subIds.length > 0 && subIds.every((r) => touches(byId.get(r.id), sub.k)), "the restored sub-issue + search view includes a bill outside the sub-issue");
+  ok(subIds.length < canon.filter((r) => touches(r, sub.k)).length || subIds.length === canon.filter((r) => touches(r, sub.k)).length, "restored sub-issue count is impossible");
+
+  // Saved topic (Bills by topic picker).
+  const b4 = boot({ search: "?topic=housing_support" });
+  b4.ctx.PDXDigitalLibrary.focus({ mode: "legislation" });
+  await settle(16);
+  ok(/data-topic-option="housing_support"[^>]*aria-selected="true"/.test(String(b4.nodes["dlib-topic-view"].innerHTML)), "loading a saved URL did not restore the Bills by topic pick");
+
+  // popstate to a different saved address.
+  b2.ctx.location.search = "?jur=state";
+  (b2.winL.popstate || []).forEach((fn) => fn({}));
+  await settle(4);
+  ok(/data-jurisdiction="state"[^>]*aria-pressed="true"/.test(f2()), "popstate did not restore the State jurisdiction");
+  eq(branchOn(f2()), "", "popstate to a URL without a branch kept the old branch");
+  eq(totalOf(p2()) ?? rows(g2()).length, canon.filter((r) => isState(String(r[0]))).length, "popstate restore of State lists the wrong bills");
+
+  // popstate back to the bare address clears filters.
+  b2.ctx.location.search = "";
+  (b2.winL.popstate || []).forEach((fn) => fn({}));
+  await settle(4);
+  eq(totalOf(p2()) ?? rows(g2()).length, canonIds.size, "popstate to the bare URL did not clear the filters");
+
+  // pageshow from bfcache re-reads the address.
+  b2.ctx.location.search = "?branch=" + br + "&sb=enacted";
+  (b2.winL.pageshow || []).forEach((fn) => fn({ persisted: true }));
+  await settle(4);
+  eq(branchOn(f2()), br, "pageshow (bfcache) did not restore the branch from the URL");
+  eq(totalOf(p2()) ?? rows(g2()).length, canon.filter((r) => branchHit(r, br) && bucket(String(r[3])) === "enacted").length, "pageshow restore of branch + Enacted lists the wrong bills");
+
+  // Session + chamber + status are carried too.
+  const b5 = boot({ search: "?session=119&chamber=senate" });
+  b5.ctx.PDXDigitalLibrary.focus({ mode: "legislation" });
+  await settle(16);
+  const p5 = String(b5.nodes["dlib-bill-pager"] ? b5.nodes["dlib-bill-pager"].innerHTML : "");
+  const want5 = canon.filter((r) => String(r[0]) === "119" && String(r[4]) === "senate").length;
+  ok(want5 > 0, "no 119th Senate bills to check session/chamber restore");
+  eq(totalOf(p5) ?? rows(String(b5.nodes["dlib-grid"].innerHTML)).length, want5, "loading a saved URL did not restore session + chamber");
+
+  const lib = R("library.html");
+  ok(!/history\.replaceState\(null, '', location\.pathname\);/.test(lib), "library.html still strips the whole query string after arrival");
+  ok(/KEYS\.forEach\(function \(k\) \{ keep\.delete\(k\); \}\)/.test(lib), "library.html does not keep non-arrival query params");
+}
+
 if (failures.length) {
   console.error(`\n✗ dynamic bills library: ${failures.length} failure(s), ${passed} passed`);
   for (const f of failures.slice(0, 40)) console.error("   · " + f);
   process.exit(1);
 }
-console.log(`\n✓ dynamic bills library: canonical catalog, nickname search, filters, 20-per-page paging and /b/ links — ${passed} checks passed`);
+console.log(`\n✓ dynamic bills library: canonical catalog, nickname search, filters, 20-per-page paging, /b/ links, colored topic picker, branch sub-issues and URL restore — ${passed} checks passed`);
