@@ -3475,6 +3475,15 @@
         // off the line — the row already wraps, and a chip that cannot break forces
         // the issue name onto a line of its own.
         '.pdxst-pat{white-space:normal;font-size:0.66rem;}' +
+        // MOBILE: #modal-body sets overflow-wrap:anywhere under 768px, which lets a
+        // flex child shrink below its longest word, so the status word itself broke
+        // mid-word ("Spli" / "t") on Formal Record rows. The status label never
+        // shrinks or breaks; the chip wraps between its parts instead, and the
+        // counts take the spare line.
+        '.pdxst-pat{flex-wrap:wrap;row-gap:0.1rem;}' +
+        '.pdxst-pat-lb{white-space:nowrap;flex:0 0 auto;overflow-wrap:normal;word-break:normal;}' +
+        '.pdxst-pat-lane{flex-shrink:0;white-space:nowrap;}' +
+        '.pdxst-pat-n{min-width:0;overflow-wrap:normal;word-break:normal;}' +
         '.pdxst-pat-n{font-size:0.63rem;}' +
         '.pdxst-pct{font-size:1.15rem;}' +
         '.pdxst-vd{font-size:0.74rem;}' +
