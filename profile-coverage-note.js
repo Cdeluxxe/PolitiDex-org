@@ -138,7 +138,7 @@
   // so it costs no request. If it fails, the record in hand is all there is (the
   // offline pack is the whole record) and is counted as it stands.
   var TOT = {};
-  var BASE_OPTS = { pageSize: 100 };
+  var BASE_OPTS = { pageSize: 1000 };
   function announce(pid) {
     try {
       if (typeof window.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {

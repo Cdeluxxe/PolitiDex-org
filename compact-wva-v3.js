@@ -202,8 +202,19 @@
     '</div>';
   }
 
+  // Same hold as the profile hero: no headline figure until the promoted
+  // pipeline stance cards and the live voting record have both settled, so the
+  // panel never paints a partial score that jumps seconds later.
+  function scoreStillSettling(pid) {
+    try {
+      var WA = window.PDXWordAction;
+      if (WA && typeof WA.scoreHold === 'function') return !!WA.scoreHold(pid);
+    } catch (e) {}
+    return false;
+  }
   function headerFigure(pid, lens) {
     var out = { pct: null, word: '' };
+    if (scoreStillSettling(pid)) { out.word = 'Loading'; return out; }
     var key = lens || 'all';
     // Every lens (All Actions / Focused / Multi-Topic) reads its own score from
     // the same lens snapshot the deck cards use, so switching tabs never leaves
@@ -1149,6 +1160,13 @@
   function start() {
     schedule();
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    try {
+      var resched = function () { try { schedule(); } catch (e) {} };
+      window.addEventListener('pdx-stated-positions', resched);
+      window.addEventListener('pdx-pipeline-timeout', resched);
+      window.addEventListener('pdx-brief-timeout', resched);
+      document.addEventListener('pdx-stated-positions', resched);
+    } catch (e) {}
     var n = 0;
     var iv = setInterval(function () { schedule(); if (++n > 40) clearInterval(iv); }, 750);
   }

@@ -167,7 +167,19 @@
       '.vr-group-title{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:.98rem;letter-spacing:.02em;color:#eef4ff;}',
       '.vr-group-n{font-size:.68rem;color:#7596c0;background:rgba(255,255,255,.06);border-radius:999px;padding:.06rem .45rem;}',
       '.vr-group-omni{font-size:.68rem;color:#c4b5fd;background:rgba(124,58,237,.14);border:1px solid rgba(124,58,237,.3);border-radius:999px;padding:.06rem .45rem;}',
-      '.vr-card{background:rgba(10,15,30,.5);border:1px solid rgba(255,255,255,.07);border-radius:.75rem;padding:.65rem .75rem;margin-bottom:.5rem;}',
+      '.vr-card{background:rgba(10,15,30,.55);border:1px solid rgba(255,255,255,.08);border-radius:.65rem;padding:.5rem .65rem;margin-bottom:.38rem;transition:border-color .15s;}',
+      '.vr-card:hover{border-color:rgba(147,197,253,.28);}',
+      '.vr-reason{font-size:.76rem;line-height:1.4;color:#cbd9ec;margin:.28rem 0 .22rem;padding-left:.5rem;border-left:2px solid rgba(147,197,253,.4);}',
+      '.vr-reason-consistent{border-left-color:#4ade80;}',
+      '.vr-reason-contradicts{border-left-color:#f87171;}',
+      '.vr-reason-mixed{border-left-color:#60a5fa;}',
+      '.vr-row-links{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .65rem;margin-top:.3rem;}',
+      '.vr-bill-link{display:inline-flex;align-items:center;gap:.25rem;font-size:.73rem;font-weight:600;color:#93c5fd;text-decoration:none;padding:.14rem .46rem;border-radius:999px;border:1px solid rgba(147,197,253,.32);background:rgba(96,165,250,.1);}',
+      '.vr-bill-link:hover{background:rgba(96,165,250,.2);color:#e0f2fe;}',
+      '.vr-group-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.35rem;vertical-align:middle;}',
+      '.vr-group-omni{font-size:.72rem;font-weight:600;border-radius:999px;padding:.1rem .5rem;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd9ec;}',
+      '.vr-lib-cta{display:inline-flex;align-items:center;gap:.35rem;margin-top:.55rem;font-size:.78rem;font-weight:600;color:#f5c842;text-decoration:none;padding:.32rem .68rem;border-radius:.55rem;border:1px solid rgba(245,200,66,.35);background:rgba(245,200,66,.08);}',
+      '.vr-lib-cta:hover{background:rgba(245,200,66,.16);color:#fef08a;}',
       // The card a proof-line deep link landed on. The ring persists (it is what
       // answers "which one did I click?"); it clears on the next paint, because the
       // markup is rebuilt. The flash is the only motion, and it is opt-out.
@@ -455,7 +467,8 @@
     _ssKey: function (id, qs) { return 'pdxvr1:' + canonPid(id) + qs; },
     _ssTtlMs: 300000,
     _ssMax: 4,
-    _ssBaselineQs: '?pageSize=100',
+    PROFILE_PAGE_SIZE: 1000,
+    _ssBaselineQs: '?pageSize=1000',
 
     _ssWrite: function (id, qs, data) {
       if (qs !== this._ssBaselineQs) return false;
@@ -1271,6 +1284,130 @@
     }
   }
 
+  // Canonical branch hex color for an issue key via PDXIssueColors (never plain white).
+  function vrIssueHex(key) {
+    if (!key || key === '_none') return '';
+    try {
+      var IC = window.PDXIssueColors;
+      if (!IC) return '';
+      if (typeof IC.getIssueColor === 'function') {
+        var c = IC.getIssueColor(key);
+        if (c && c.color) return c.color;
+      }
+      if (typeof IC.colorFor === 'function') {
+        var c2 = IC.colorFor(key);
+        if (c2) return c2;
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  // Evaluate a record's alignment token ('consistent' | 'contradicts' | 'mixed' | '')
+  // against positionMap, honoring an active issue filter on multi-issue bills.
+  function itemAlignmentToken(item, positionMap, scopedIssueKey) {
+    if (!item || !positionMap) return '';
+    var issues = item.issues || [];
+    var target = null;
+    if (scopedIssueKey) {
+      for (var i = 0; i < issues.length; i++) {
+        if (issues[i] && issues[i].issueKey === scopedIssueKey) { target = issues[i]; break; }
+      }
+      // Scoped to one issue: a record that does not touch it has no alignment on it.
+      if (!target) return '';
+    }
+    if (!target) {
+      for (var j = 0; j < issues.length; j++) {
+        if (issues[j] && issues[j].issueKey && positionMap[issues[j].issueKey] && positionMap[issues[j].issueKey].stance) {
+          target = issues[j]; break;
+        }
+      }
+    }
+    if (!target) target = issues[0] || null;
+    if (!target) return '';
+    var pm = positionMap[target.issueKey];
+    var stance = pm ? pm.stance : null;
+    if (!stance) return '';
+    var eff = window._voteEffectiveSupport
+      ? window._voteEffectiveSupport(item, target.supportMeaning)
+      : null;
+    var verdict = window._stanceVoteVerdict
+      ? window._stanceVoteVerdict(stance, eff)
+      : null;
+    if (verdict === 'consistent' || verdict === 'contradicts' || verdict === 'mixed') return verdict;
+    return '';
+  }
+  window._vrItemAlignment = itemAlignmentToken;
+
+  function filterItemsByAlignment(items, alignment, positionMap, scopedIssueKey) {
+    if (!alignment) return items || [];
+    return (items || []).filter(function (it) {
+      return itemAlignmentToken(it, positionMap, scopedIssueKey) === alignment;
+    });
+  }
+  window._vrFilterByAlignment = filterItemsByAlignment;
+
+  // Direct link to a bill's page in the Dynamic Bills Library (/b/<sitting>/<number> or /library?q=...).
+  function vrBillPageHref(item) {
+    if (!item) return '';
+    var num = String(item.number || '').trim();
+    var sit = String(item.congress || item.session || '').trim();
+    if (num && sit) {
+      return '/b/' + encodeURIComponent(sit) + '/' + encodeURIComponent(num);
+    }
+    if (num) return '/library?q=' + encodeURIComponent(num);
+    if (item.title) return '/library?q=' + encodeURIComponent(String(item.title).slice(0, 80));
+    return '';
+  }
+  window._vrBillPageHref = vrBillPageHref;
+
+  // Crisp one-line reason explaining why this vote/action counts for or against the politician.
+  function vrOneLineReason(item, positionMap, scopedIssueKey) {
+    if (!item) return '';
+    var issues = item.issues || [];
+    var target = null;
+    if (scopedIssueKey) {
+      for (var i = 0; i < issues.length; i++) {
+        if (issues[i] && issues[i].issueKey === scopedIssueKey) { target = issues[i]; break; }
+      }
+    }
+    if (!target) {
+      for (var j = 0; j < issues.length; j++) {
+        if (issues[j] && issues[j].issueKey && positionMap && positionMap[issues[j].issueKey] && positionMap[issues[j].issueKey].stance) {
+          target = issues[j]; break;
+        }
+      }
+    }
+    if (!target) target = issues[0] || null;
+    var actWord = item.kind === 'position'
+      ? (titleCase(item.position || item.action || 'Action'))
+      : (item.position === 'yea' ? 'Voted Yea' : item.position === 'nay' ? 'Voted Nay' : item.position === 'present' ? 'Voted Present' : item.position === 'not_voting' ? 'Did not vote' : titleCase(item.position || 'Voted'));
+    if (!target) {
+      return actWord + (item.action ? ' (' + item.action + ')' : '') + ' — recorded on the official ledger.';
+    }
+    var lbl = issueLabel(target.issueKey);
+    var pm = positionMap && positionMap[target.issueKey];
+    var stance = pm ? pm.stance : null;
+    var eff = window._voteEffectiveSupport
+      ? window._voteEffectiveSupport(item, target.supportMeaning)
+      : null;
+    var verdict = (stance && window._stanceVoteVerdict)
+      ? window._stanceVoteVerdict(stance, eff)
+      : null;
+    var tail = verdict === 'consistent' ? 'counts FOR them (backs up stated stance on ' + lbl + ')'
+      : verdict === 'contradicts' ? 'counts AGAINST them (runs against stated stance on ' + lbl + ')'
+      : verdict === 'mixed' ? 'counts as MIXED against their stated stance on ' + lbl
+      : (eff === 'support' ? 'counts as advancing ' + lbl + ' on the formal record'
+        : eff === 'oppose' ? 'counts as cutting against ' + lbl + ' on the formal record'
+        : 'recorded on ' + lbl);
+    var rawWhy = String(target.rationale || target.why || target.effect || '').trim();
+    if (rawWhy) {
+      if (rawWhy.length > 120) rawWhy = rawWhy.slice(0, 117).replace(/\s+\S*$/, '') + '…';
+      return actWord + ' — ' + rawWhy + ' (' + tail + ').';
+    }
+    return actWord + ' on a measure mapped to ' + lbl + ' — ' + tail + '.';
+  }
+  window._vrOneLineReason = vrOneLineReason;
+
   // ── Omnibus component breakdown for one record ─────────────────────────────
   // When a single measure maps to two or more issues (an omnibus / multi-issue
   // bill), one vote is really a verdict on each bundled policy. This renders that
@@ -1702,16 +1839,30 @@
         parts.join('<span class="vr-omni-sep" aria-hidden="true"> · </span>') + '</div>';
     }
 
+    var activeIssue = (_state && _state.filters && _state.filters.issue) || '';
+    var alignTok = itemAlignmentToken(item, positionMap, activeIssue);
+    var reasonTxt = vrOneLineReason(item, positionMap, activeIssue);
+    var reasonHtml = reasonTxt
+      ? '<div class="vr-reason' + (alignTok ? ' vr-reason-' + alignTok : '') + '">' + esc(reasonTxt) + '</div>'
+      : '';
+    var billHref = vrBillPageHref(item);
+    var billLinkHtml = billHref
+      ? '<a class="vr-bill-link" href="' + escAttr(billHref) + '" data-vr-bill-link="1">📜 View bill page →</a>'
+      : '';
     var src = (item.source && item.source.url)
       ? '<a class="vr-src" href="' + escAttr(item.source.url) + '" target="_blank" rel="noopener">🔗 ' +
           esc(item.source.label || 'View the official record') + '</a>'
       : '';
+    var rowLinks = (billLinkHtml || src)
+      ? '<div class="vr-row-links">' + billLinkHtml + src + voteShareBtn(item) + billShareBtn(item) + '</div>'
+      : (voteShareBtn(item) + billShareBtn(item));
 
-    return '<div class="vr-card" data-vr-key="' + escAttr(window._pdxRecordKey(item)) + '">' +
-      '<div class="vr-card-top"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">' + num + date + '</div>' + verdictHtml + '</div>' +
+    return '<div class="vr-card" data-vr-key="' + escAttr(window._pdxRecordKey(item)) + '"' + (alignTok ? ' data-vr-align="' + alignTok + '"' : '') + '>' +
+      '<div class="vr-card-top"><div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;">' + num + date + '</div>' + verdictHtml + '</div>' +
       (item.title ? '<div class="vr-card-title">' + esc(item.title) + '</div>' : '') +
+      reasonHtml +
       '<div class="vr-meta">' + meta.join('') + '</div>' +
-      note + componentBreakdownHtml(item, positionMap) + src + voteShareBtn(item) + billShareBtn(item) +
+      note + componentBreakdownHtml(item, positionMap) + rowLinks +
       '</div>';
   }
   // Exported for the same reason _vrTeachHtml is: a pure item → HTML function that a
@@ -1728,7 +1879,7 @@
   function hasActiveFilters() {
     if (!_state) return false;
     var f = _state.filters;
-    return !!(f.issue || f.chamber || f.actionType || f.position || f.from || f.to || f.hideProcedural);
+    return !!(f.issue || f.alignment || f.chamber || f.actionType || f.position || f.from || f.to || f.hideProcedural);
   }
 
   // "No records match these filters" — with a Clear filters affordance when the
@@ -1752,7 +1903,7 @@
   function clearFilters() {
     if (!_state) return;
     var f = _state.filters;
-    f.issue = ''; f.chamber = ''; f.actionType = '';
+    f.issue = ''; f.alignment = ''; f.chamber = ''; f.actionType = '';
     f.position = ''; f.from = ''; f.to = ''; f.hideProcedural = false;
     savePrefs({ hideProcedural: false });
     applyFilters();
@@ -1831,7 +1982,11 @@
           var alsoTxt = os.otherLabels.length
             ? ' Those bills also covered: ' + os.otherLabels.join(', ') + '.'
             : '';
-          omniHead = '<span class="vr-group-omni" title="' + escAttr(
+          var icHex = vrIssueHex(key);
+          var icStyle = icHex
+            ? ' style="color:' + escAttr(icHex) + ';border-color:' + escAttr(icHex) + '55;background:' + escAttr(icHex) + '1a;" data-vr-issue-color="' + escAttr(icHex) + '"'
+            : '';
+          omniHead = '<span class="vr-group-omni"' + vrIcAttr(key) + icStyle + ' title="' + escAttr(
               'A multi-issue bill is judged separately on each issue it touched, so the same vote can ' +
               'appear here and under another issue with the opposite verdict.' + alsoTxt) + '">🧩 ' +
             os.omnibus + ' of ' + os.total + ' from multi-issue bills</span>';
@@ -1868,8 +2023,10 @@
             esc(list.length === 1 ? 'on 1 record' : 'on 1 measure') + '</span>';
         }
       }
+      var gHex = vrIssueHex(key);
+      var gDot = gHex ? '<span class="vr-group-dot" style="background:' + escAttr(gHex) + ';" aria-hidden="true"></span>' : '';
       var head = '<div class="vr-group-head">' +
-        '<span class="vr-group-title">' + esc(key === '_none' ? '📄 Other records' : issueLabel(key)) + '</span>' +
+        '<span class="vr-group-title"' + (gHex ? ' style="color:' + escAttr(gHex) + ';"' : '') + '>' + gDot + esc(key === '_none' ? '📄 Other records' : issueLabel(key)) + '</span>' +
         '<span class="vr-group-n">' + list.length + ' record' + (list.length === 1 ? '' : 's') + '</span>' +
         omniHead +
         (summary && summary.hasStance && summary.label
@@ -1975,6 +2132,11 @@
     var opt = function (val, label, sel) {
       return '<option value="' + escAttr(val) + '"' + (sel === val ? ' selected' : '') + '>' + esc(label) + '</option>';
     };
+    var alignSel = '<select class="vr-select" data-vr-filter="alignment" aria-label="Alignment">' +
+      opt('', 'Any alignment', f.alignment) +
+      opt('consistent', 'Backed it up', f.alignment) +
+      opt('contradicts', 'Contradicted', f.alignment) +
+      opt('mixed', 'Mixed', f.alignment) + '</select>';
     var chamberSel = '<select class="vr-select" data-vr-filter="chamber" aria-label="Chamber">' +
       opt('', 'Any chamber', f.chamber) +
       facets.chambers.map(function (c) { return opt(c, titleCase(c), f.chamber); }).join('') + '</select>';
@@ -1998,7 +2160,7 @@
 
     return '<div class="vr-filters">' +
       '<div class="vr-chips">' + issueChips + '</div>' +
-      '<div class="vr-controls">' + chamberSel + actionSel + posSel + sortSel + dateInputs + procToggle + '</div>' +
+      '<div class="vr-controls">' + alignSel + chamberSel + actionSel + posSel + sortSel + dateInputs + procToggle + '</div>' +
       '</div>';
   }
 
@@ -2026,20 +2188,37 @@
     if (!root) return;
     rwRetitleSection();
 
+    var filteredItems = filterItemsByAlignment(_state.items, _state.filters.alignment, pm, _state.filters.issue);
+    var uiLimit = _state.uiLimit || 20;
+    var shownItems = filteredItems.slice(0, uiLimit);
+
     // sort === '' means "group by issue" (client-side grouping). Any real sort
     // value means the server already sorted; render a flat list in that order.
     var listHtml;
     if (!_state.filters.sort) {
-      listHtml = renderGroups(_state.items, pm);
+      listHtml = renderGroups(shownItems, pm);
     } else {
-      listHtml = _state.items.length
-        ? _state.items.map(function (it) { return cardHtml(it, pm); }).join('')
+      listHtml = shownItems.length
+        ? shownItems.map(function (it) { return cardHtml(it, pm); }).join('')
         : noMatchHtml();
     }
 
-    var more = (data && data.hasMore)
-      ? '<button type="button" class="vr-more" data-vr-more>Load more records</button>'
-      : '';
+    var more = '';
+    if (filteredItems.length > shownItems.length) {
+      var rem = filteredItems.length - shownItems.length;
+      var step = Math.min(20, rem);
+      more = '<button type="button" class="vr-more" data-vr-ui-more>Showing ' + shownItems.length +
+        ' of ' + filteredItems.length + ' · Show ' + step + ' more</button>';
+    } else if (data && data.hasMore) {
+      more = '<button type="button" class="vr-more" data-vr-more>Load more records</button>';
+    }
+    var libHref = _state.filters.issue
+      ? '/library?issue=' + encodeURIComponent(_state.filters.issue)
+      : '/library';
+    var libLabel = _state.filters.issue
+      ? 'Browse all ' + issueLabel(_state.filters.issue) + ' bills in the Dynamic Bills Library →'
+      : 'Browse broader legislation in the Dynamic Bills Library →';
+    var libCta = '<div><a class="vr-lib-cta" href="' + escAttr(libHref) + '" data-vr-library-link="1">🏛️ ' + esc(libLabel) + '</a></div>';
 
     var offlineNote = _state.offline
       ? '<div class="vr-offline">📡 Showing a saved copy — reconnect for the latest and to filter the full record.</div>'
@@ -2053,6 +2232,7 @@
       teachHtml(_state.items) +
       '<div id="pdx-vr-list">' + listHtml + '</div>' +
       more +
+      libCta +
       '<p class="vr-note">Every record links to the official ' + LT('rollcall', 'roll call') +
       ' or filing. Stance comparisons weigh a stated position against the actual vote — ' +
       'see the source to judge for yourself.' +
@@ -2149,7 +2329,7 @@
       return n;
     };
     var bs = b.data.summary || {};
-    var pageSize = opts.pageSize || 100;
+    var pageSize = opts.pageSize || 1000;
     var total = items.length;
     return {
       politicianId: b.data.politicianId,
@@ -2178,6 +2358,7 @@
   function applyFilters() {
     var id = _state.id, token = _openToken;
     _state.page = 1;
+    _state.uiLimit = 20;
     // Remember the durable view preferences (sort + hide-procedural) across visits.
     savePrefs({ sort: _state.filters.sort || '', hideProcedural: !!_state.filters.hideProcedural });
     var opts = buildOpts(1);
@@ -2213,7 +2394,7 @@
       issue: f.issue, chamber: f.chamber, actionType: f.actionType,
       position: f.position, from: f.from, to: f.to,
       sort: f.sort || '', hideProcedural: f.hideProcedural,
-      page: page, pageSize: 100
+      page: page, pageSize: 1000
     };
   }
 
@@ -2316,6 +2497,7 @@
       }
       var chip = e.target.closest('[data-vr-issue]');
       if (chip) { _state.filters.issue = chip.getAttribute('data-vr-issue') || ''; applyFilters(); return; }
+      if (e.target.closest('[data-vr-ui-more]')) { _state.uiLimit = (_state.uiLimit || 20) + 20; renderBody(); return; }
       if (e.target.closest('[data-vr-more]')) { loadMore(); return; }
     });
 
@@ -2325,6 +2507,7 @@
       var name = el.getAttribute('data-vr-filter');
       if (name === 'hideProcedural') _state.filters.hideProcedural = el.checked;
       else _state.filters[name] = el.value;
+      if (name === 'alignment') { _state.uiLimit = 20; renderBody(); return; }
       applyFilters();
     });
   }
@@ -2484,8 +2667,9 @@
     var prefs = loadPrefs();
     _state = {
       id: job.id, p: job.p, positionMap: positionMap,
+      uiLimit: 20,
       filters: {
-        issue: '', chamber: '', actionType: '', position: '', from: '', to: '',
+        issue: '', alignment: '', chamber: '', actionType: '', position: '', from: '', to: '',
         sort: (prefs.sort || ''), hideProcedural: !!prefs.hideProcedural
       },
       facets: { issues: [], chambers: [], actionTypes: [] },
@@ -2511,7 +2695,7 @@
     // fallback below re-uses this same memoised promise and the seed happens
     // explicitly at noteMember, further down, where the pack IS the answer.)
     PDXVotingRecord.fetchPack(job.id);
-    var initOpts = { pageSize: 100 };
+    var initOpts = { pageSize: 1000 };
     if (_state.filters.sort) initOpts.sort = _state.filters.sort;
     if (_state.filters.hideProcedural) initOpts.hideProcedural = true;
     PDXVotingRecord.fetchMember(job.id, initOpts).then(function (data) {

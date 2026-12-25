@@ -6466,7 +6466,26 @@
         <span class="pdx-hdr-mark profile-hero-mark"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="26" height="26" decoding="async"></span>
         <div class="profile-hero-face">
         <div class="profile-hero-photo">
-          ${(function(){ var _hp = ((typeof window.pdxPortrait === 'function') ? window.pdxPortrait(id) : '') || ((typeof window._getPhotoUrl === 'function') ? window._getPhotoUrl(id) : '') || (p.photo || ''); return _hp ? `<img loading="eager" decoding="async" src="${_hp}" alt="${p.name}" onerror="this.parentElement.innerHTML='<div class=&quot;ph-fallback&quot;>${p.icon}</div>'">` : `<div class="ph-fallback">${p.icon}</div>`; })()}
+          ${(function(){ var _hp = ((typeof window.pdxPortrait === 'function') ? window.pdxPortrait(id) : '') || ((typeof window._getPhotoUrl === 'function') ? window._getPhotoUrl(id) : '') || (p.photo || ''); if (!_hp) return `<div class="ph-fallback">${p.icon}</div>`;
+            // Same-origin first: remote portraits load through the Netlify Image
+            // CDN (/.netlify/images), as profile-card.js and hero-showcase.js do,
+            // so a mobile browser that blocks or drops the third-party host
+            // (DuckDuckGo) still gets the face. If the proxy fails, retry the
+            // original direct URL; only if that fails too paint the icon.
+            var _esc = function (u) { return String(u).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+            var _raw = String(_hp).trim();
+            if (/^\/\//.test(_raw)) _raw = 'https:' + _raw;
+            var _src = _raw, _orig = '';
+            if (/^https?:/i.test(_raw) && _raw.indexOf('/.netlify/images') === -1) {
+              _src = '/.netlify/images?url=' + encodeURIComponent(_raw);
+              _orig = _raw;
+            }
+            var _icon = String(p.icon || '').replace(/['"<>&\\]/g, '');
+            var _fb = "this.parentElement.innerHTML='<div class=&quot;ph-fallback&quot;>" + _icon + "</div>'";
+            var _err = _orig
+              ? "if(!this.getAttribute('data-pdx-retried')){this.setAttribute('data-pdx-retried','1');this.src=this.getAttribute('data-pdx-orig');}else{" + _fb + "}"
+              : _fb;
+            return `<img loading="eager" decoding="async" src="${_esc(_src)}"${_orig ? ` data-pdx-orig="${_esc(_orig)}"` : ''} alt="${_esc(p.name)}" onerror="${_err}">`; })()}
         </div>
           ${(function(){ var _hn = (typeof window.pdxPortraitDisclosure === 'function') ? window.pdxPortraitDisclosure(id) : ''; return _hn ? '<p class="profile-hero-photo-note">' + _hn + '</p>' : ''; })()}
         </div>
@@ -9167,3 +9186,69 @@
   }, { threshold: 0.25 });
   document.querySelectorAll('.card-holo').forEach(el => barObserver.observe(el));
   
+
+// ── MOBILE: KEEP THE PROFILE CLEAR OF THE FLOATING COMPASS STRIP ──────────
+// On a phone the standalone Compass strip (#pdx-compass-standalone-strip) is
+// painted above the person file and reaches down to about 129px, while the
+// profile's scroll area (#modal-body) starts at the bottom of the modal's top
+// bar (about 90px). The top of the hero — the portrait and the name — can sit
+// under the strip. On mobile, while that strip is visible, pad the scroll area
+// so its content starts at or below the strip's bottom edge. The pad is the
+// measured overlap, so it is zero when nothing overlaps and goes away when the
+// strip is hidden or the viewport is wider than a phone.
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  var raf = 0;
+  function visible(el) {
+    if (!el || el.hidden) return false;
+    var cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
+    if (cs && (cs.display === 'none' || cs.visibility === 'hidden')) return false;
+    var r = el.getBoundingClientRect();
+    return r.height > 0 && r.width > 0;
+  }
+  function clear() {
+    raf = 0;
+    try {
+      var body = document.getElementById('modal-body');
+      if (!body) return;
+      var mobile = window.matchMedia ? window.matchMedia('(max-width: 768px)').matches : (window.innerWidth <= 768);
+      var strip = document.getElementById('pdx-compass-standalone-strip');
+      var applied = parseFloat(body.getAttribute('data-pdx-compass-pad') || '0') || 0;
+      var want = 0;
+      if (mobile && visible(strip)) {
+        var content = document.getElementById('modal-content') || body;
+        var first = content.firstElementChild || content;
+        // Natural top = current top with any pad we already applied removed,
+        // and independent of how far the reader has scrolled the body.
+        var natural = first.getBoundingClientRect().top + (body.scrollTop || 0) - applied;
+        var overlap = strip.getBoundingClientRect().bottom - natural;
+        if (overlap > 0) want = Math.ceil(overlap);
+      }
+      if (want === applied) return;
+      var base = (parseFloat(body.style.paddingTop) || 0) - applied;
+      if (want > 0) {
+        body.style.paddingTop = (base + want) + 'px';
+        body.setAttribute('data-pdx-compass-pad', String(want));
+      } else {
+        if (base > 0) body.style.paddingTop = base + 'px'; else body.style.removeProperty('padding-top');
+        body.removeAttribute('data-pdx-compass-pad');
+      }
+    } catch (e) {}
+  }
+  function schedule() {
+    if (raf) return;
+    raf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(clear);
+  }
+  window._pdxClearCompassStrip = clear;
+  function boot() {
+    schedule();
+    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'] }); } catch (e) {}
+    window.addEventListener('resize', schedule);
+    window.addEventListener('orientationchange', schedule);
+    window.addEventListener('load', schedule);
+    // The strip and the profile both arrive asynchronously; re-check for a while.
+    var n = 0, iv = setInterval(function () { schedule(); if (++n > 30) clearInterval(iv); }, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

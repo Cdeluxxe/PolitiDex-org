@@ -495,6 +495,11 @@ section("5 · the empty file is still empty");
     win.PDXVotingRecord.noteMember(pid, lane.get(pid) || []);
   }
 
+  // The brief holds while the promoted pipeline stance cards (/api/stated-positions)
+  // are still out, and this sandbox's fetch rejects on a microtask. "After settle"
+  // here includes that fetch finishing, so start it and let it settle first.
+  brief(win, HONESTLY_EMPTY);
+  await new Promise((r) => setImmediate(r));
   const jk = brief(win, HONESTLY_EMPTY);
   eq(win.PDXFormalIndex.acts(HONESTLY_EMPTY), 0, `${HONESTLY_EMPTY}: the index counts no acts`);
   eq(win.PDXWordAction.formalKnown(HONESTLY_EMPTY), "empty", `${HONESTLY_EMPTY}: formalKnown() says empty, not absent`);
@@ -539,6 +544,10 @@ section("6 · Direction Match and the floors did not move");
   } else {
     const A = boot({ src: { "word-action.js": headWA } });
     const B = boot({});
+    // Same hold: a bare boot's first brief starts the pipeline fetch and waits on
+    // it. Let that fetch settle so the comparison is of the settled briefs.
+    try { if (typeof B.PDXWordAction.pipelineHold === "function") B.PDXWordAction.pipelineHold(); } catch (e) {}
+    await new Promise((r) => setImmediate(r));
     const pids = Object.keys(B.CMP_DATA);
     ok(pids.length > 700, `both twins booted the roster (${pids.length} ids)`);
 

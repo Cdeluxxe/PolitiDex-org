@@ -352,6 +352,13 @@
   // tie to an issue key. They stay visible as coverage. Rule 4 is enforced on the
   // SCORED set: at most one scored item per issue.
   function wordLedger(pid, p) {
+    // A CALLER WITH ONLY A PID GETS THE SAME LEDGER. Without the person record
+    // the tracked pledges (and the signature issues) on the roster row never
+    // join the ledger, so read(pid) and read(pid, personRecord) could count
+    // different tested sets — the 47-vs-48 flip between two surfaces on one
+    // profile. briefPerson() is a hoisted declaration below: use what the
+    // caller handed in, else the roster row.
+    p = briefPerson(pid, p);
     var out = [], scoredIssue = {}, n = 0;
 
     // 1. Tracked pledges — the itemized ledger. Top tier by definition: the
@@ -5104,6 +5111,45 @@
   // The markup is emitted here rather than in the profile builder so the first
   // paint and the post-warm re-render are the same code path — the ring could
   // otherwise drift from the section it is a summary of.
+  // Is the promoted-stance fetch still out? Only when stance-helpers.js exposes
+  // the settled() flag, so a page without the pipeline loader never holds. A
+  // fetch that never finishes is released by PIPELINE_HOLD_MS, which repaints
+  // the hero through 'pdx-pipeline-timeout'.
+  var PIPELINE_HOLD_MS = 6000;
+  var _pipeHoldGaveUp = false, _pipeHoldTimer = null;
+  function pipelineHold() {
+    try {
+      var P = window.PDXPipelineStances;
+      if (!P || typeof P.settled !== 'function') return false;
+      if (P.settled() || _pipeHoldGaveUp) return false;
+      // On a surface that has not armed the loader yet, start it now rather
+      // than waiting for idle time.
+      if (typeof P.load === 'function') { try { P.load(); } catch (e) {} }
+      if (P.settled()) return false;
+      if (!_pipeHoldTimer) {
+        _pipeHoldTimer = setTimeout(function () {
+          _pipeHoldTimer = null;
+          _pipeHoldGaveUp = true;
+          try { window.dispatchEvent(new CustomEvent('pdx-pipeline-timeout')); } catch (e) {}
+        }, PIPELINE_HOLD_MS);
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  // The whole hold a score surface waits on: pipeline cards still out, or the
+  // live voting record still warming (released by the brief's own deadline).
+  function scoreHold(pid) {
+    if (pipelineHold()) return true;
+    try {
+      var r = _read(pid, briefPerson(pid, null), null);
+      if (r && r.coverage && r.coverage.warming && !briefGaveUp(String(pid))) {
+        try { armBriefDeadline(pid, briefPerson(pid, null)); } catch (e) {}
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function heroRead(pid, p) {
     try {
       if (!pid || !p) return null;
@@ -5125,14 +5171,20 @@
       // closed to its own waiting mark if that ever stops being true, instead of
       // publishing the profile's biggest number over nothing.
       var fig = figure(pid, p, sr);
-      var hasPct = fig.shows;
+      // HOLD THE FIGURE UNTIL BOTH HALVES HAVE LANDED. The promoted pipeline
+      // stance cards (/api/stated-positions) and the live voting record each
+      // change the tested set, so a figure painted before either has settled is
+      // a partial score that jumps a few seconds later (98% over 5 tested, then
+      // 70% over 47). Until both have settled the hero shows its waiting mark.
+      var hold = pipelineHold() || (!!c.warming && !briefGaveUp(String(pid)));
+      var hasPct = fig.shows && !hold;
       var sub;
       if (hasPct) sub = fig.fraction;
       // One phrase for this wait, shared with the Voting Record Highlights
       // placeholder in profiles-full.js. Both are waiting on the same roll-call
       // fetch and can be on screen together on a cold open, so two wordings read
       // as two different jobs in progress.
-      else if (c.warming) sub = 'Loading the record…';
+      else if (c.warming || hold) sub = 'Loading the record…';
       else if (!c.word) sub = '';
       // An empty formal lane before the floor phrasings, because those phrasings
       // are false here: the pledge ledger can carry nine tested items past a
@@ -5147,7 +5199,7 @@
       else sub = c.tested + ' of ' + FULL_READ_ITEMS + ' tested needed';
       // A LIMITED RECORD SHOWS ITS RESULT, WITH ITS COUNT, AFTER every named gap
       // above has been ruled out (those branches carry their own words).
-      var lim = (!hasPct && !c.warming && r.limited) ? r.limited : null;
+      var lim = (!hasPct && !c.warming && !hold && r.limited) ? r.limited : null;
       if (lim) sub = lim.label;
       // THE ONE PLACE THE HERO SAYS WHICH RECORD. There is room for two short
       // lines under the ring and no more, so the scope is appended to the count
@@ -5169,12 +5221,12 @@
         // Fail closed in the hero too: below the floors there is a dash or a
         // waiting mark, never a number borrowed from a narrower lane. A limited
         // record shows its own result, in the neutral colour, with its count.
-        text: hasPct ? (r.pct + '%') : (lim ? (lim.pct + '%') : (c.warming ? '⏳' : '—')),
+        text: hasPct ? (r.pct + '%') : (lim ? (lim.pct + '%') : ((c.warming || hold) ? '⏳' : '—')),
         color: hasPct ? ((v && v.color) || '#9fb4d4') : '#9fb4d4',
         caption: FRAME.caption,
         scopeLabel: (sr.lane === 'exec' && sr.scope) ? sr.scope.label : '',
         verdict: v, token: r.token, publishable: r.publishable,
-        tested: c.tested, scorable: c.scorable, warming: c.warming,
+        tested: c.tested, scorable: c.scorable, warming: c.warming || hold,
         sub: sub
       };
       if (lim) out.limited = true;
@@ -5336,7 +5388,9 @@
     };
     if (!h) return gap('Direction Match is not available on this profile.');
     var c = h.read.coverage;
-    if (c.warming) {
+    // h.warming is the hero's own hold: the roll-call record OR the promoted
+    // pipeline stance cards are still arriving (see heroRead).
+    if (c.warming || h.warming) {
       var known = formalKnown(pid);
       if (known === 'empty') return gap('There is no formal record on file to test their words against.');
       // `formalHasRecord`, NOT `known === 'deep'`: formalKnown gained a fourth
@@ -7896,7 +7950,8 @@
   // listens for it. Anything that puts rows in memory repaints the brief; nothing
   // has to remember to warm a queue first.
   var HERO_REPAINT = ['pdx-consistency-warm', 'pdx-voting-warm', 'pdx-brief-timeout',
-    'pdx-record-noted', 'pdx-locker-verified'];
+    'pdx-record-noted', 'pdx-locker-verified', 'pdx-stated-positions',
+    'pdx-pipeline-timeout'];
 
   // Does an event about SOME member concern the one this hero is drawing? Both
   // ids travel on 'pdx-record-noted' (the caller's and the canonical one the rows
@@ -8097,6 +8152,10 @@
     // Pure reads — no DOM, no fetch, safe to call from anywhere.
     wordLedger: wordLedger,
     read: read,
+    // True while the promoted pipeline stance cards are still being fetched
+    // (released by a 6s fallback). Score surfaces hold their figure on it.
+    pipelineHold: pipelineHold,
+    scoreHold: scoreHold,
     // Both scopes in one call: the all-time read every headline prints, plus the
     // current-term slice for a figure who is serving. See scopedRead().
     scopedRead: scopedRead,

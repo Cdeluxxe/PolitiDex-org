@@ -180,7 +180,7 @@ window.__PDX_PERSON_DOC = true;
   };
   var pid = PROFILE_ALIASES[m[1]] || m[1];
   pid = ALIASES[pid] || pid;
-  var qs = '?pageSize=100';
+  var qs = '?pageSize=1000';
   var url = '/api/voting-record/member/' + encodeURIComponent(pid) + qs;
   // Key format + TTL are owned by voting-record.js (PDXVotingRecord._ssKey /
   // _ssTtlMs) and asserted identical to these two lines by the perf test.

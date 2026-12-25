@@ -167,7 +167,7 @@ const ISSUE_KEYS = new Set<string>((issueKeyData as { keys: string[] }).keys);
 const ID_MAX = 128; // politician id / issue key length cap
 const Q_MAX = 120; // free-text search cap
 const PAGE_SIZE_DEFAULT = 50;
-const PAGE_SIZE_MAX = 100;
+const PAGE_SIZE_MAX = 2000;
 // Upper bound on how many raw rows one member/issue query pulls before merge +
 // pagination. A member rarely exceeds a few hundred votes in a two-year term, so
 // this comfortably covers a full record while capping worst-case memory. (A future
@@ -1142,7 +1142,7 @@ async function assembleMemberPayload(politicianId: string, f: Filters) {
       // the overlay could not be read at all (the migration has not landed yet).
       correctionsAvailable: !overlay.unavailable,
       // The whole record's counts, for display lines only (see vr-mapped-counts.mjs):
-      // a profile loads one page of 100, so it cannot count past that on its own.
+      // a profile loads up to 1000+ acts per page (PAGE_SIZE_MAX = 2000), and fullRecordCounts still reports the complete total.
       ...fullRecordCounts(all),
     },
     ...paged,
