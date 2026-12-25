@@ -216,5 +216,73 @@ ok(mediaRule.startsWith("@media (max-width:640px)") && mediaRule.includes("pdxga
 ok(!cssSrc.includes("@media (max-width:339px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}"),
   "Issue drawer no longer waits until 339px before stacking .pdxgap-body");
 
+
+// 9. Issue drawer cleanups on Cox water: Quick proof source count + topic evidence
+// link, Latest measures under the Formal record table, no "Votes: all N in the
+// table" door, and no "Technical detail" block in an opened ledger row.
+{
+  const load2 = (rel) => { try { vm.runInContext(fs.readFileSync(path.join(ROOT, rel), "utf8"), ctx, { filename: rel }); } catch (e) { /* optional surface */ } };
+  for (const f of ["politician-stances-ext.js", "state-senate-stances.js", "alignment-tool.js", "exec-action-data.js", "exec-record.js", "exec-record-ui.js", "voting-record.js", "word-action.js", "profile-spine.js", "profiles-full.js"]) load2(f);
+  const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8"));
+  const shipped = new Map();
+  for (const [ses, f] of [["2025GS", "db/vr-utah-bills.json"], ["2024GS", "db/vr-utah-bills-2024GS.json"], ["2023GS", "db/vr-utah-bills-2023GS.json"], ["2025GS", "db/vr-utah-committee-bills-2025GS.json"], ["2024GS", "db/vr-utah-committee-bills-2024GS.json"], ["2023GS", "db/vr-utah-committee-bills-2023GS.json"], ["2025GS", "db/vr-utah-exec-bills.json"]]) {
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
+    for (const b of (J(f).bills || [])) { const k = ses + "|" + b.bill; if (!shipped.has(k)) shipped.set(k, b.issues || []); }
+  }
+  let mid = 800000;
+  const acts = J("db/vr-utah-exec-seed.json").acts.map((a) => {
+    const iss = (shipped.get(a.session + "|" + a.bill) || []).map((i) => ({ issueKey: i.issueKey, supportMeaning: i.supportMeaning || "yea_supports", rationale: i.rationale || "" }));
+    const d = billDocs[a.session + "|" + a.bill];
+    if (d && Array.isArray(d.m)) for (const m of d.m) if (!iss.some((x) => x.issueKey === m.k)) iss.push({ issueKey: m.k, supportMeaning: m.d === "o" ? "yea_opposes" : "yea_supports", rationale: "" });
+    return { kind: "position", measureId: ++mid, measureType: "bill", number: a.number, title: a.title, chamber: a.chamber, status: null, date: a.actedAt + "T00:00:00.000Z", action: a.actionType, actionType: a.actionType, position: a.actionType, result: null, isParty: null, supports: a.supports, isProcedural: false, advanceInverted: false, isAmendment: false, parentMeasureId: null, rollcallId: null, congress: null, session: a.session, rollNumber: null, issues: iss, source: { url: a.sourceUrl, label: "Utah bill status" } };
+  });
+  try { sandbox.window.PDXVotingRecord.noteMember("cox", acts); } catch (e) { ok(false, "voting record accepts Cox acts: " + e.message); }
+  const CS3 = sandbox.window.PDXConsistency;
+  let sheet = "";
+  try { sheet = String(CS3.gapViewHtml("cox", "water") || ""); } catch (e) { sheet = ""; }
+  const qp = (sheet.match(/<section class="pdxgap-qp"[\s\S]*?<!--\/pdxgap-qp-->/) || [""])[0];
+  const ledgerAt = sheet.indexOf('data-pdxgap-record="ledger"');
+  ok(ledgerAt > 0, "Cox water drawer renders the Formal record ledger table");
+
+  // 1. Quick proof count + link to all evidence for this topic
+  const cnt = qp.match(/data-pdxgap-qp-count="(\d+)" data-pdxgap-qp-total="(\d+)">· ([^<]+)</);
+  const qpItems = (qp.match(/<li class="pdxgap-qp-ev"/g) || []).length;
+  const evSec = (sheet.match(/<section class="pdxgap-ev"[\s\S]*?<\/section>/) || [""])[0];
+  const evItems = (evSec.match(/<li class="pdxgap-ev-item"/g) || []).length;
+  ok(!!cnt && Number(cnt[1]) === qpItems && Number(cnt[2]) === evItems && evItems > 0 &&
+    (Number(cnt[1]) < Number(cnt[2]) ? cnt[3] === "Showing " + cnt[1] + " of " + cnt[2] : cnt[3] === evItems + (evItems === 1 ? " source" : " sources")),
+    "Quick proof shows its source count against the topic's Evidence section (got " + (cnt ? cnt[3] : "none") + "; quick proof " + qpItems + ", evidence " + evItems + ")");
+  ok(/data-pdxgap-qp-to="evidence"[^>]*data-pdxgap-qp-topic="water"/.test(qp) && /See all evidence for this topic/.test(qp) && evSec.length > 0,
+    "Quick proof links to all evidence for this topic, inside the drawer");
+  ok(!/Full evidence on the page/.test(sheet), "The old 'Full evidence on the page' jump is gone from the drawer");
+
+  // 2. Latest measures underneath the Formal record table
+  const latestAt = sheet.indexOf('data-pdxgap-latest="1"');
+  const ledgerEnd = ledgerAt > 0 ? sheet.indexOf("</table>", ledgerAt) : -1;
+  ok(latestAt > 0 && ledgerEnd > 0 && latestAt > ledgerEnd && /Latest measures/.test(sheet.slice(latestAt, latestAt + 300)),
+    "Latest measures sits underneath the Formal record table");
+  ok(!/Latest measures/.test(qp) && !/data-pdxgap-qp-vote=/.test(qp), "Latest measures no longer sits inside Quick proof");
+
+  // 3. Redundant votes door removed
+  ok(!/in the table/.test(qp) && !/data-pdxgap-qp-to="record"/.test(sheet), "The redundant 'Votes: all N in the table' button is removed");
+  const src = fs.readFileSync(path.join(ROOT, "consistency.js"), "utf8");
+  ok(/data-pdxgap-qp-to'\) === 'evidence'/.test(src) && /\[data-pdxgap-sec="evidence"\]/.test(src),
+    "The topic evidence link scrolls to the drawer's own Evidence section for this topic");
+
+  // 4. Opened ledger rows: plain-English reading + bill door, no technical coding block
+  let rows = 0, coded = 0, plain = 0, doors = 0;
+  for (let i = 0; i < 12; i++) {
+    let mh = "";
+    try { mh = String(CS3.dossierLedgerMoreHtml("cox", "water", i) || ""); } catch (e) { mh = ""; }
+    if (!mh) continue;
+    rows++;
+    if (/data-pdxdos-coded|Technical detail|how this row was coded/.test(mh)) coded++;
+    if (/data-pdxlg-plain="1"/.test(mh) && /Why this (counts as|is not counted)/.test(mh)) plain++;
+    if (/pdxlg-more-door/.test(mh)) doors++;
+  }
+  ok(rows > 0 && coded === 0, "Opened Formal record rows no longer show the 'Technical detail · how this row was coded' block (" + coded + " of " + rows + ")");
+  ok(rows > 0 && plain === rows && doors === rows, "Opened Formal record rows keep the plain-English reading and the bill link (" + plain + "/" + doors + " of " + rows + ")");
+}
+
 console.log("\nResult: " + pass + " passed, " + fail + " failed");
 if (fail > 0) process.exit(1);

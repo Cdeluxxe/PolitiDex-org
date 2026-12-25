@@ -2257,6 +2257,8 @@
       '.pdxgap-qp-dir{display:inline-block;font-size:0.62rem;font-weight:700;border-radius:999px;padding:0.02rem 0.4rem;margin-left:0.2rem;border:1px solid rgba(159,180,212,0.3);color:#c9d6ea;}' +
       '.pdxgap-qp-dir-a{color:#86efac;border-color:rgba(134,239,172,0.4);}' +
       '.pdxgap-qp-dir-o{color:#fca5a5;border-color:rgba(252,165,165,0.4);}' +
+      '.pdxgap-qp-count{font-weight:600;letter-spacing:0.02em;text-transform:none;color:#9fb4d4;}' +
+      '.pdxgap-latest{margin:0.55rem 0 0.2rem;padding:0.45rem 0.6rem;border:1px solid rgba(212,175,55,0.22);border-radius:0.6rem;background:rgba(10,17,36,0.45);}' +
       '.pdxgap-qp-foot{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.3rem;}' +
       '.pdxgap-qp-more{font:inherit;font-size:0.7rem;font-weight:700;color:#9fdbff;background:transparent;border:1px solid rgba(127,180,255,0.35);border-radius:999px;padding:0.18rem 0.6rem;cursor:pointer;}' +
       '.pdxgap-qp-more:hover,.pdxgap-qp-more:focus-visible{background:rgba(127,180,255,0.12);}' +
@@ -3890,8 +3892,14 @@
         try {
           var qsh = (qpTo.closest && qpTo.closest('.pdxgap-sheet')) || null;
           var qbody = (qsh && qsh.querySelector) ? (qsh.querySelector('.pdxgap-body') || qsh) : null;
-          var qsel = qpTo.getAttribute('data-pdxgap-qp-to') === 'evidence' ? '[data-pdxgap-sec="evidence"]' : '[data-pdxgap-record]';
-          if (qbody) _gapFocusSel(qsh, qbody, qsel);
+          var qEv = qpTo.getAttribute('data-pdxgap-qp-to') === 'evidence';
+          var qsel = qEv ? '[data-pdxgap-sec="evidence"]' : '[data-pdxgap-record]';
+          var qHit = qbody ? _gapFocusSel(qsh, qbody, qsel) : false;
+          var qFb = qEv ? (qpTo.getAttribute('data-pdxgap-qp-fallback') || '') : '';
+          if (!qHit && qFb) {
+            if (qpTo.closest && qpTo.closest('#pdxc-gap-back')) { _gapOpen = null; closeGap(); }
+            try { if (typeof window._pdxJumpEvidence === 'function') window._pdxJumpEvidence(qFb); } catch (e7) {}
+          }
         } catch (e9) {}
         return;
       }
@@ -17236,15 +17244,8 @@
     out.push('<div class="pdxlg-more-doors">' + door + '</div>');
     var chips = _dosActChips(d, issueKey);
     if (chips) out.push('<div class="pdxlg-more-also"><span class="pdxlg-more-k">Also on</span> ' + chips + '</div>');
-    // The same teach and standing the record list hands its rows, so the open
-    // ledger row and the open record row print the same coding sentences.
-    var led = false, teach = null;
-    try {
-      var ov = officialIssue(pid, issueKey);
-      led = _ledUnscored(ov);
-      teach = _dosTeach(pid, issueKey, issueRow(pid, issueKey), _dosCoverage(pid, issueKey, ov, items));
-    } catch (e2) { teach = null; }
-    out.push(_dosCodedHtml(_dosMechanism(d, issueKey, teach, led && !d.held), d, true));
+    // No "Technical detail · how this row was coded" block here: the opened row keeps
+    // the measure, what it did, the plain-English reading for this topic and the bill link.
     return out.join('');
   }
   // Open or close one ledger row; fill it the first time.
@@ -17935,7 +17936,7 @@
           '<td class="pdxlg-c">' + _dosCutChip(p, issueKey) +
             '<button type="button" class="pdxlg-tog" data-pdxlg-tog="' + p.i + '" aria-expanded="false"' +
               ' aria-label="' + escAttr('Details for ' + (d.ident || d.billNum || 'this measure') +
-                ': what it did, full title, the bill, other issues and how this row was coded') + '">Details' +
+                ': what it did, the full title, the bill and other issues') + '">Details' +
               '<span aria-hidden="true"> ▾</span></button>' +
           '</td>' +
         '</tr>';
@@ -23000,6 +23001,19 @@
     items.sort(function (a, b) { return a.last < b.last ? 1 : a.last > b.last ? -1 : 0; });
     return items.slice(0, _GAP_QP_VOTES);
   }
+  // LATEST MEASURES, UNDER THE FORMAL RECORD. The same short plain-text lines Quick
+  // proof used to carry above the Formal record head; they now follow the vote table.
+  function _gapLatestMeasuresHtml(t) {
+    var acts = (t && t.acts) || 0;
+    var vl = acts ? _gapQpVoteLines(t) : [];
+    if (!vl.length) return '';
+    return '<section class="pdxgap-latest" data-pdxgap-latest="1" data-pdxgap-qp-votes-n="' + vl.length + '">' +
+        '<div class="pdxgap-qp-gh">Latest measures</div>' +
+        '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
+          return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
+        }).join('') + '</ul>' +
+      '</section>';
+  }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
     try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
@@ -23010,10 +23024,17 @@
     // Every non-vote item the Evidence section lists, in the same order. With no
     // stated stance the group is the official statements ON THIS TOPIC, said so;
     // with none at all, one plain line says the votes are all there is.
+    // SOURCE COUNT. Quick proof lists every source the Evidence section lists, so
+    // the count reads "N sources"; if the list is ever capped it reads "Showing X of Y".
+    var evShown = ev.length, evTotal = ev.length;
+    var evCount = !evTotal ? '' : (evShown < evTotal
+      ? 'Showing ' + evShown + ' of ' + evTotal
+      : evTotal + (evTotal === 1 ? ' source' : ' sources'));
     var evHtml = ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
-          '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') + '</div>' +
-          '<ul class="pdxgap-qp-list">' + ev.map(function (x) {
+          '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
+            ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
+          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
                 (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
               (x.summary ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(x.summary)) + '</span> ' : '') +
@@ -23023,30 +23044,30 @@
           }).join('') + '</ul>' +
         '</div>'
       : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>');
+    // LATEST MEASURES now sit under the Formal record table (see _gapLatestMeasuresHtml),
+    // not inside Quick proof above it.
     var vl = acts ? _gapQpVoteLines(t) : [];
-    var voteHtml = vl.length
-      ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="votes">' +
-          '<div class="pdxgap-qp-gh">Latest measures</div>' +
-          '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
-            return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
-          }).join('') + '</ul></div>'
-      : '';
     var more = [];
-    if (acts) {
-      more.push('<button type="button" class="pdxgap-qp-more" data-pdxgap-qp-to="record">' +
-        (t.exec && t.exec === t.acts ? 'Formal acts' : 'Votes') + ': all ' + acts + ' in the table' +
-        ' <span aria-hidden="true">↓</span></button>');
-    }
+    // No "Votes: all N in the table" door: the table is right below and the tap did nothing useful.
+    // ALL EVIDENCE FOR THIS TOPIC. Stays in the drawer and scrolls to this topic's own
+    // Evidence section, which lists every source for this topic only. Only when that
+    // section is not on the sheet does it fall back to the page's evidence card for
+    // this issue.
     var jump = _gapEvJumpId(pid, issueKey);
-    if (jump) {
+    if (ev.length) {
+      more.push('<button type="button" class="pdxgap-qp-more" data-pdxgap-qp-to="evidence" data-pdxgap-qp-topic="' + escAttr(issueKey) + '"' +
+        (jump ? ' data-pdxgap-qp-fallback="' + escAttr(jump) + '"' : '') +
+        ' aria-label="' + escAttr('See all evidence for ' + _issueLabel(issueKey)) + '">' +
+        'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
+    } else if (jump) {
       more.push('<button type="button" class="pdxgap-qp-more" data-pdxev-jump="' + escAttr(jump) + '"' +
         ' aria-label="' + escAttr('Close the drawer and open ' + _issueLabel(issueKey) + ' in the Evidence section') + '">' +
-        'Full evidence on the page <span aria-hidden="true">↓</span></button>');
+        'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
     }
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
-        evHtml + voteHtml +
+        evHtml +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
   }
@@ -23541,7 +23562,10 @@
       // The table carries the landing hook the "see the votes" tap scrolls to, and
       // the door into the full voting record sits at its foot.
       (_lgOn ? '<div class="pdxgap-list" data-pdxgap-record="ledger">' + _dosLedgerHtml(pid, issueKey, _dosRow, _lgT) +
-          _dosVrLinkHtml(pid, issueKey, off) + '</div>' + _dosSameTextHtml(pid, issueKey) + _dosSaidHtml(_dosRow) + _gapUnder : '') +
+          _dosVrLinkHtml(pid, issueKey, off) + '</div>' +
+          // LATEST MEASURES, underneath the Formal record table.
+          _gapLatestMeasuresHtml(_lgT) +
+          _dosSameTextHtml(pid, issueKey) + _dosSaidHtml(_dosRow) + _gapUnder : '') +
       (_lgOn
         ? '<details class="pdxgap-how" data-pdxgap-how="1">' +
             '<summary><span aria-hidden="true">⚖️</span> How this is scored</summary>' +
