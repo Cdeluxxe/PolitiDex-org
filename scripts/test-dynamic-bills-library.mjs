@@ -546,6 +546,53 @@ section("8 · filter state in the URL, restored on load / popstate / pageshow");
   ok(/KEYS\.forEach\(function \(k\) \{ keep\.delete\(k\); \}\)/.test(lib), "library.html does not keep non-arrival query params");
 }
 
+
+// ── 9 · polish: brighter hero + engraved title, wrapped pills, 4-card spotlight ─
+section("9 · hero header, wrapped topic pills, 4-card spotlight");
+{
+  const lib = R("library.html");
+  ok(/Cinzel\+Decorative/.test(lib), "the Cinzel Decorative display font is not loaded");
+  ok(/h1\.dlib-title\.dlib-title-engraved \{[^}]*Cinzel Decorative/.test(lib), "THE LIBRARY heading is not set in the engraved display font");
+  ok(/<h1 class="dlib-title dlib-title-engraved">/.test(lib), "the heading markup does not use the engraved style");
+  ok(/library-hero\.webp/.test(lib), "the law-library hero image is missing");
+  const scrim = /\.dlib-head::before \{([\s\S]*?)\n    \}/.exec(lib);
+  const alphas = scrim ? [...scrim[1].matchAll(/rgba\(11,17,32,([0-9.]+)\)/g)].map((m) => Number(m[1])) : [];
+  ok(alphas.length > 0 && alphas[0] <= 0.4, `the hero scrim is still too dark at the top (${alphas[0]})`);
+
+  const src = R("digital-library.js");
+  ok(!/\.dlib-branches-row\{flex-wrap:nowrap/.test(src), "the core topic pills still scroll sideways on mobile");
+  ok(!/overflow-x:auto/.test((/@media \(max-width:640px\)\{[^']*/.exec(src) || [""])[0]), "a mobile rule still scrolls the topic pills sideways");
+  ok(/\.dlib-branches-row,\.dlib-subtree-row\{flex-wrap:wrap/.test(src), "the mobile rule does not wrap core and sub-issue pills");
+  ok(/\.dlib-branches-row\{display:flex;flex-wrap:wrap/.test(src), "the core topic pill row is not a wrapping layout");
+  ok(/\.dlib-subtree-row\{display:flex;flex-wrap:wrap/.test(src), "the sub-issue pill row is not a wrapping layout");
+
+  // Fresh boot: earlier sections leave filters on, and the spotlight hides while filtering.
+  const fresh = boot();
+  fresh.ctx.PDXDigitalLibrary.focus({ mode: "legislation" });
+  await settle(16);
+  const spot = String(fresh.nodes["dlib-bill-spotlight"] ? fresh.nodes["dlib-bill-spotlight"].innerHTML : "");
+  const cards = [...spot.matchAll(/data-bill="([^"]*)" data-bill-href="[^"]*" data-spot-kind="(recent|active)"/g)].map((m) => ({ id: m[1].replace(/&amp;/g, "&"), kind: m[2] }));
+  eq(cards.length, 4, "the spotlight does not show exactly 4 cards");
+  eq(cards.filter((c) => c.kind === "recent").length, 2, "the spotlight does not have exactly 2 Recently Added cards");
+  eq(cards.filter((c) => c.kind === "active").length, 2, "the spotlight does not have exactly 2 Active cards");
+  eq(new Set(cards.map((c) => c.id)).size, cards.length, "a bill appears twice in the spotlight");
+  eq(cards.map((c) => c.kind).join(","), "recent,recent,active,active", "the spotlight is not 2 Recently Added followed by 2 Active");
+  eq((spot.match(/dlib-spot-badge-recent">Recently Added</g) || []).length, 2, "the Recently Added badges are missing");
+  eq((spot.match(/dlib-spot-badge-active">Active</g) || []).length, 2, "the Active badges are missing");
+  // Recently Added = the 2 newest by introduction date, read independently.
+  const official = JSON.parse(R("bill-official.json"));
+  const dateOf = (id) => { const d = official.docs && official.docs[id]; return d && d.o && d.o[1] ? Date.parse(d.o[1]) : NaN; };
+  const dated = [...canonIds].map((id) => ({ id, t: dateOf(id) })).filter((x) => !isNaN(x.t)).sort((a, b) => b.t - a.t);
+  const newestDate = dated.length ? dated[0].t : NaN;
+  const recentIds = cards.filter((c) => c.kind === "recent").map((c) => c.id);
+  ok(recentIds.every((id) => !isNaN(dateOf(id))), "a Recently Added card has no introduction date");
+  const secondDate = dated.length > 1 ? dated[1].t : newestDate;
+  ok(recentIds.every((id) => dateOf(id) >= secondDate), `Recently Added cards are not the newest bills (${recentIds.map((id) => id + " " + new Date(dateOf(id)).toISOString().slice(0, 10)).join(", ")})`);
+  for (const c of cards.filter((c) => c.kind === "active")) {
+    eq(bucket(String(byId.get(c.id)[3])), "active", `Active spotlight card ${c.id} is not an active bill`);
+  }
+}
+
 if (failures.length) {
   console.error(`\n✗ dynamic bills library: ${failures.length} failure(s), ${passed} passed`);
   for (const f of failures.slice(0, 40)) console.error("   · " + f);

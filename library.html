@@ -258,6 +258,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" onload="this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+  <!-- Cinzel Decorative: the engraved display face for "The Library" heading. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet" /></noscript>
 
   <!-- THE ONE SAME-ORIGIN SHEET ON THIS DOCUMENT: the bar and the account chip.
        Everything else the room draws comes from digital-library.js's own
@@ -318,6 +321,16 @@
       font: 800 clamp(1.9rem, 5vw, 3rem)/1 'Bebas Neue', 'Barlow Condensed', sans-serif;
       letter-spacing: 0.03em; color: #fff; margin: 0 0 0.4rem;
     }
+    /* Official engraved display face for the room's name, in gold with an
+       embossed shadow. Falls back to Georgia / serif if the web font is late. */
+    h1.dlib-title.dlib-title-engraved {
+      font-family: 'Cinzel Decorative', 'Cinzel', Georgia, 'Times New Roman', serif;
+      font-weight: 700; letter-spacing: 0.08em; line-height: 1.1;
+      font-size: clamp(1.8rem, 6vw, 3.1rem);
+      background: linear-gradient(180deg, #fff4c2 0%, #f1cf6a 42%, #c9972f 78%, #f6dc8a 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 14px rgba(0,0,0,0.55));
+    }
 
     /* The only thing a reader sees if JavaScript never runs. It claims what this
        address is, which is true, rather than leaving them with an empty grid. */
@@ -338,8 +351,8 @@
     .dlib-head::before {
       content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(11,17,32,0.62) 0%, rgba(11,17,32,0.78) 55%, #0b1120 100%),
-        radial-gradient(ellipse at 50% 40%, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0.15) 70%);
+        linear-gradient(180deg, rgba(11,17,32,0.12) 0%, rgba(11,17,32,0.18) 45%, rgba(11,17,32,0.80) 86%, #0b1120 100%),
+        radial-gradient(ellipse at 50% 45%, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0.30) 45%, rgba(11,17,32,0) 78%);
     }
     .dlib-head::after {
       content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 1px; pointer-events: none;
@@ -704,7 +717,7 @@
     <div class="dlib-shell">
       <div class="dlib-head">
         <div class="dlib-eyebrow"><span aria-hidden="true">📜</span> Bills &amp; Legislation</div>
-        <h1 class="dlib-title">The Library</h1>
+        <h1 class="dlib-title dlib-title-engraved">The Library</h1>
         <p class="dlib-sub">Every bill PolitiDex tracks, federal and state, in one compact list. Search by number, nickname, sponsor or topic, browse by issue, or narrow by status, session and federal vs. state. Pick a topic to see which bills support it and which oppose it. The Explore tab searches everything else PolitiDex tracks.</p>
       </div>
       <div class="dlib-searchbar">

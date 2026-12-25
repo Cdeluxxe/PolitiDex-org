@@ -780,7 +780,10 @@
       '#dlib-bill-spotlight:empty,#dlib-bill-pager:empty{display:none;}' +
       '.dlib-spot{margin:.2rem 0 .8rem;}' +
       '.dlib-spot-head{margin:0 0 .4rem;font:700 .68rem/1 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#f6d873;}' +
-      '.dlib-spot-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}' +
+      '.dlib-spot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;}' +
+      '.dlib-spot-badge{align-self:flex-start;font:700 .58rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .38rem;border-radius:.3rem;}' +
+      '.dlib-spot-badge-recent{color:#0b1120;background:#f6d873;}' +
+      '.dlib-spot-badge-active{color:#d9ffe9;background:rgba(46,204,113,.22);border:1px solid rgba(46,204,113,.55);}' +
       '.dlib-spot-card{display:flex;flex-direction:column;gap:.25rem;min-width:0;padding:.6rem .7rem;border-radius:.7rem;text-decoration:none;color:#e6eefc;' +
         'border:1px solid rgba(159,180,212,.18);border-top:3px solid var(--cat,var(--pdx-ic,rgba(246,216,115,.7)));background:rgba(13,21,38,.75);}' +
       '.dlib-spot-card:hover,.dlib-spot-card:focus-visible{border-color:rgba(158,200,255,.55);}' +
@@ -836,8 +839,9 @@
       '.dlib-subpill{cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.32rem .6rem;font:600 .78rem/1.15 "Barlow",sans-serif;color:var(--pdx-ic-ink,#dbe6f7);background:rgba(10,15,30,.55);border:1px solid var(--pdx-ic,rgba(159,180,212,.3));}' +
       '.dlib-subpill.is-on{background:var(--pdx-ic-wash,rgba(158,200,255,.2));box-shadow:0 0 0 2px var(--pdx-ic,#9ec8ff);color:#fff;}' +
       '.dlib-topics[hidden]{display:none !important;}' +
-      '@media (max-width:640px){.dlib-spot-row{grid-template-columns:1fr;gap:.4rem;}.dlib-branches-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem;-webkit-overflow-scrolling:touch;}' +
-        '.dlib-branch{flex:0 0 auto;}.dlib-row-meta{margin-left:0;width:100%;}.dlib-fbar{gap:.4rem;}}';
+      '@media (max-width:640px){.dlib-spot-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;}.dlib-branches-row,.dlib-subtree-row{flex-wrap:wrap;overflow-x:visible;}' +
+        '.dlib-branch,.dlib-subpill{flex:0 1 auto;}' +
+        '.dlib-row-meta{margin-left:0;width:100%;}.dlib-fbar{gap:.4rem;}}';
     var st = document.createElement('style');
     st.id = 'dlib-css';
     st.textContent = css;
@@ -1256,29 +1260,34 @@
 
   // Spotlight: H.R. 1 (One Big Beautiful Bill Act) first, then the most recently
   // introduced bills still moving, then the most recent enacted high-impact bills.
+  // Four cards: the 2 most recently introduced bills (RECENTLY ADDED), then the
+  // 2 most notable bills still moving (ACTIVE). No bill appears twice.
   function spotlightBills(bills) {
     bills = bills || [];
-    var out = [], used = {};
-    function take(b) { if (b && !used[b.id]) { used[b.id] = 1; out.push(b); } }
-    var hr1 = null;
-    bills.forEach(function (b) {
-      if (b.number === 'H.R. 1' && billSittingOf(b) === '119') hr1 = b;
-    });
-    take(hr1);
-    var byDate = bills.slice().sort(function (a, b) { return billDateVal(b) - billDateVal(a); });
-    for (var i = 0; i < byDate.length && out.length < 2; i++) {
-      if (billStatusBucket(byDate[i].status) === 'active' && byDate[i].jurisdiction !== 'state') take(byDate[i]);
+    var used = {}, out = [];
+    function take(b, kind) {
+      if (!b || used[b.id] || out.length >= 4) return;
+      used[b.id] = 1;
+      out.push({ bill: b, kind: kind });
     }
-    var impact = byDate.filter(function (b) { return billStatusBucket(b.status) === 'enacted'; })
+    var byDate = bills.slice().sort(function (a, b) {
+      return billDateVal(b) - billDateVal(a) || billNumberVal(b) - billNumberVal(a);
+    });
+    var recent = 0;
+    for (var i = 0; i < byDate.length && recent < 2; i++) { take(byDate[i], 'recent'); recent++; }
+    var active = byDate.filter(function (b) { return !used[b.id] && billStatusBucket(b.status) === 'active'; })
       .sort(function (a, b) {
-        var da = String(a.introducedAt || ''), db = String(b.introducedAt || '');
-        // recent first, and among bills close in time prefer the ones touching more issues
-        if (da.slice(0, 7) !== db.slice(0, 7)) return db.localeCompare(da);
-        return billIssueCount(b) - billIssueCount(a);
+        var ha = (a.number === 'H.R. 1' && billSittingOf(a) === '119') ? 1 : 0;
+        var hb = (b.number === 'H.R. 1' && billSittingOf(b) === '119') ? 1 : 0;
+        if (ha !== hb) return hb - ha;
+        var ia = billIssueCount(a), ib = billIssueCount(b);
+        if (ia !== ib) return ib - ia;
+        return billDateVal(b) - billDateVal(a);
       });
-    for (var k = 0; k < impact.length && out.length < 3; k++) take(impact[k]);
-    for (var m = 0; m < byDate.length && out.length < 3; m++) take(byDate[m]);
-    return out.slice(0, 3);
+    var n = 0;
+    for (var k = 0; k < active.length && n < 2; k++) { take(active[k], 'active'); n++; }
+    for (var m = 0; m < byDate.length && out.length < 4; m++) take(byDate[m], 'recent');
+    return out;
   }
 
   function billHrefOf(b) {
@@ -1343,11 +1352,16 @@
     if (!picks.length) return '';
     return '<section class="dlib-spot" aria-label="Active and recently added bills">' +
       '<div class="dlib-spot-head"><span>✨ Active &amp; Recently Added</span></div>' +
-      '<div class="dlib-spot-row">' + picks.map(function (b) {
+      '<div class="dlib-spot-row">' + picks.map(function (pick) {
+        var b = pick.bill;
         var href = billHrefOf(b);
         var ordered = orderedBillKeys(b);
         var k0 = ordered[0];
-        return '<a class="dlib-spot-card" href="' + escAttr(href) + '" data-bill="' + escAttr(String(b.id != null ? b.id : b.number)) + '" data-bill-href="' + escAttr(href) + '"' + (k0 ? tintAttr(k0) : '') + '>' +
+        var badge = pick.kind === 'active'
+          ? '<span class="dlib-spot-badge dlib-spot-badge-active">Active</span>'
+          : '<span class="dlib-spot-badge dlib-spot-badge-recent">Recently Added</span>';
+        return '<a class="dlib-spot-card" href="' + escAttr(href) + '" data-bill="' + escAttr(String(b.id != null ? b.id : b.number)) + '" data-bill-href="' + escAttr(href) + '" data-spot-kind="' + pick.kind + '"' + (k0 ? tintAttr(k0) : '') + '>' +
+          badge +
           '<span class="dlib-spot-top"><span class="dlib-row-num">' + esc(b.number) + '</span>' +
           '<span class="dlib-bill-status dlib-bs-' + esc(b.status) + ' dlib-sb-' + billStatusBucket(b.status) + '">' + esc(billStatusLabel(b.status)) + '</span></span>' +
           '<span class="dlib-spot-title">' + esc(billShownTitle(b)) + '</span>' +
