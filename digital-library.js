@@ -1350,15 +1350,15 @@
     if (billFiltersActive() || !_bills || !_bills.length) return '';
     var picks = spotlightBills(_bills);
     if (!picks.length) return '';
-    return '<section class="dlib-spot" aria-label="Active and recently added bills">' +
-      '<div class="dlib-spot-head"><span>✨ Active &amp; Recently Added</span></div>' +
+    return '<section class="dlib-spot" aria-label="Moving through Congress and recently added bills">' +
+      '<div class="dlib-spot-head"><span>✨ Moving Through Congress &amp; Recently Added</span></div>' +
       '<div class="dlib-spot-row">' + picks.map(function (pick) {
         var b = pick.bill;
         var href = billHrefOf(b);
         var ordered = orderedBillKeys(b);
         var k0 = ordered[0];
         var badge = pick.kind === 'active'
-          ? '<span class="dlib-spot-badge dlib-spot-badge-active">Active</span>'
+          ? '<span class="dlib-spot-badge dlib-spot-badge-active">Moving through Congress</span>'
           : '<span class="dlib-spot-badge dlib-spot-badge-recent">Recently Added</span>';
         return '<a class="dlib-spot-card" href="' + escAttr(href) + '" data-bill="' + escAttr(String(b.id != null ? b.id : b.number)) + '" data-bill-href="' + escAttr(href) + '" data-spot-kind="' + pick.kind + '"' + (k0 ? tintAttr(k0) : '') + '>' +
           badge +

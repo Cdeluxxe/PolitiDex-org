@@ -550,6 +550,11 @@ section("8 · filter state in the URL, restored on load / popstate / pageshow");
 // ── 9 · polish: brighter hero + engraved title, wrapped pills, 4-card spotlight ─
 section("9 · hero header, wrapped topic pills, 4-card spotlight");
 {
+  const src = R("digital-library.js");
+  ok(/<span>✨ Moving Through Congress &amp; Recently Added<\/span>/.test(src), "the spotlight heading is not 'Moving Through Congress & Recently Added'");
+  ok(!/Active &amp; Recently Added/.test(src), "the old 'Active & Recently Added' heading is still present");
+}
+{
   const lib = R("library.html");
   ok(/Cinzel\+Decorative/.test(lib), "the Cinzel Decorative display font is not loaded");
   ok(/h1\.dlib-title\.dlib-title-engraved \{[^}]*Cinzel Decorative/.test(lib), "THE LIBRARY heading is not set in the engraved display font");
@@ -578,7 +583,7 @@ section("9 · hero header, wrapped topic pills, 4-card spotlight");
   eq(new Set(cards.map((c) => c.id)).size, cards.length, "a bill appears twice in the spotlight");
   eq(cards.map((c) => c.kind).join(","), "recent,recent,active,active", "the spotlight is not 2 Recently Added followed by 2 Active");
   eq((spot.match(/dlib-spot-badge-recent">Recently Added</g) || []).length, 2, "the Recently Added badges are missing");
-  eq((spot.match(/dlib-spot-badge-active">Active</g) || []).length, 2, "the Active badges are missing");
+  eq((spot.match(/dlib-spot-badge-active">Moving through Congress</g) || []).length, 2, "the Moving through Congress badges are missing");
   // Recently Added = the 2 newest by introduction date, read independently.
   const official = JSON.parse(R("bill-official.json"));
   const dateOf = (id) => { const d = official.docs && official.docs[id]; return d && d.o && d.o[1] ? Date.parse(d.o[1]) : NaN; };
