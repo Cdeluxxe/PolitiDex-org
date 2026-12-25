@@ -751,7 +751,7 @@
         '.dlib-mode-legislation #dlib-jump{display:none !important;}' +
       '@media (max-width:640px){.dlib-grid{grid-template-columns:1fr;}.dlib-collections{grid-template-columns:1fr;}' +
         '.dlib-billfacets{gap:.5rem;}.dlib-billfacets label{width:100%;justify-content:space-between;}' +
-        '.dlib-billfacets select{flex:1;min-width:0;max-width:60%;}.dlib-bf-follow{width:auto !important;}' +
+        '.dlib-billfacets select{flex:1;min-width:0;max-width:60%;}.dlib-bf-follow{width:auto !important;}}' +
       // Dynamic Bills Library: compact filter bar, branch shelf, spotlight, rows, pager.
       '.dlib-fbar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;width:100%;}' +
       '.dlib-seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:999px;background:rgba(159,180,212,.08);border:1px solid rgba(159,180,212,.18);}' +

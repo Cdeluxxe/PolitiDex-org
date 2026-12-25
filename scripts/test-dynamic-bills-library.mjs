@@ -571,6 +571,18 @@ section("9 · hero header, wrapped topic pills, 4-card spotlight");
   ok(/\.dlib-branches-row\{display:flex;flex-wrap:wrap/.test(src), "the core topic pill row is not a wrapping layout");
   ok(/\.dlib-subtree-row\{display:flex;flex-wrap:wrap/.test(src), "the sub-issue pill row is not a wrapping layout");
 
+  // The injected stylesheet must close every block, or later rules (spotlight cards,
+  // hidden native topic select, custom picker) only apply inside an open media query.
+  const cssStart = src.indexOf("var css =");
+  const cssEnd = src.indexOf("var st = document.createElement", cssStart);
+  const cssSrc = cssStart >= 0 && cssEnd > cssStart ? src.slice(cssStart, cssEnd) : "";
+  let cssText = "";
+  try { cssText = cssSrc ? Function(cssSrc + "\nreturn css;")() : ""; } catch (e) { cssText = ""; }
+  ok(cssText.includes(".dlib-spot-card{"), "could not read the injected library stylesheet");
+  eq((cssText.match(/\{/g) || []).length, (cssText.match(/\}/g) || []).length, "the injected library stylesheet leaves a block unclosed");
+  ok((lib.match(/class="dlib-filigree dlib-filigree-(tl|tr|bl|br)"/g) || []).length === 4, "the hero is missing its four gold filigree corners");
+  ok(/<h1 class="dlib-title dlib-title-engraved"><span class="dlib-title-row">[\s\S]*?The <span class="dlib-dropcap">L<\/span>egal <span class="dlib-dropcap">L<\/span>ibrary/.test(lib), "the heading is not The Legal Library with both matching L drop caps");
+
   // Fresh boot: earlier sections leave filters on, and the spotlight hides while filtering.
   const fresh = boot();
   fresh.ctx.PDXDigitalLibrary.focus({ mode: "legislation" });
