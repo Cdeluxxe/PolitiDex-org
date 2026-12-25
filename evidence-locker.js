@@ -2345,6 +2345,129 @@
       return b;
     }
 
+    // ── Results grouped by politician ────────────────────────────────────────
+    // The All Evidence results list shows one condensed, expandable row per
+    // politician instead of a long stack of fully expanded receipts. Groups keep
+    // the order of the sorted result list (a politician sits where their first
+    // receipt lands), so the Sort control still decides the order. Each group's
+    // receipts are rendered inside it (hidden while collapsed) so every receipt
+    // stays reachable and still opens the detail modal on tap.
+    var _elOpenGroups = Object.create(null);   // pid -> true/false once the reader toggles it
+    var _elGroupSig = '';
+    var _elGroupTotal = 0;
+    function _polResultGroups(items) {
+      var map = Object.create(null), order = [];
+      (items || []).forEach(function (it) {
+        var id = it.id || ('name:' + (it.name || ''));
+        var g = map[id];
+        if (!g) {
+          g = map[id] = { id: id, name: it.name || id, office: it.office || '', district: it.district || '',
+            items: [], cats: Object.create(null), issues: Object.create(null), issueOrder: [] };
+          order.push(id);
+        }
+        g.items.push(it);
+        var ck = '';
+        try { ck = _catKeyOf(it) || ''; } catch (e) { ck = it.category || ''; }
+        if (ck) g.cats[ck] = (g.cats[ck] || 0) + 1;
+        if (it.issueKey && !g.issues[it.issueKey]) {
+          g.issues[it.issueKey] = it.issueLabel || it.issueKey;
+          g.issueOrder.push(it.issueKey);
+        }
+      });
+      return order.map(function (id) { return map[id]; });
+    }
+    function _polGroupIsOpen(g) {
+      if (Object.prototype.hasOwnProperty.call(_elOpenGroups, g.id)) return !!_elOpenGroups[g.id];
+      // Auto-expand when the filter is narrowed to one politician, or when the
+      // current results only contain one politician, so their receipts show at once.
+      if (_state.pol && _state.pol === g.id) return true;
+      if (_elGroupTotal === 1) return true;
+      return false;
+    }
+    function _polGroupParty(id) {
+      var p = null;
+      try { p = _polCtxProfile(id); } catch (e) { p = null; }
+      var raw = p && p.party ? String(p.party).trim() : '';
+      if (!raw) return null;
+      var u = raw.toUpperCase();
+      if (u === 'R' || u === 'REPUBLICAN') return { label: 'R', color: '#f87171' };
+      if (u === 'D' || u === 'DEMOCRAT' || u === 'DEMOCRATIC') return { label: 'D', color: '#60a5fa' };
+      if (u === 'I' || u === 'INDEPENDENT') return { label: 'I', color: '#a78bfa' };
+      return { label: raw, color: '#a78bfa' };
+    }
+    function _polGroupTopicsHtml(g) {
+      var C = window.PDXIssueColors;
+      var keys = g.issueOrder.slice();
+      if (C && typeof C.sortByTopic === 'function') {
+        try { keys = C.sortByTopic(keys, function (k) { return k; }); } catch (e) {}
+      }
+      var chips = [];
+      keys.slice(0, 3).forEach(function (k) {
+        var sk = '';
+        try { if (C && typeof C.skin === 'function') sk = C.skin(k).attr || ''; } catch (e2) { sk = ''; }
+        chips.push('<span class="el-pg-topic"' + sk + '>' + _esc(g.issues[k]) + '</span>');
+      });
+      var extra = keys.length - 3;
+      if (!keys.length) {
+        // No issue-tagged receipts: fall back to the evidence categories, which
+        // carry their own canonical category colours via el-cat-c-<key>.
+        var cats = Object.keys(g.cats).sort(function (a, b) { return g.cats[b] - g.cats[a]; });
+        cats.slice(0, 3).forEach(function (ck) {
+          var d = null;
+          try { d = (typeof window._pdxEvidenceCategory === 'function') ? window._pdxEvidenceCategory(ck) : null; } catch (e3) { d = null; }
+          chips.push('<span class="el-pg-topic el-cat-c-' + _esc(ck) + '">' + _esc(d && d.label ? d.label : ck) + '</span>');
+        });
+        extra = cats.length - 3;
+      }
+      if (extra > 0) chips.push('<span class="el-pg-topic is-more">+' + extra + '</span>');
+      return chips.length ? '<span class="el-pg-topics">' + chips.join('') + '</span>' : '';
+    }
+    function _polResultGroupHtml(g, idx) {
+      var open = _polGroupIsOpen(g);
+      var domCat = Object.keys(g.cats).sort(function (a, b) { return g.cats[b] - g.cats[a]; })[0] || '';
+      var prof = null;
+      try { prof = _polCtxProfile(g.id); } catch (e) { prof = null; }
+      var photo = '';
+      try { photo = (typeof window._getPhotoUrl === 'function') ? (window._getPhotoUrl(g.id) || '') : ((prof && prof.photo) || ''); } catch (e2) { photo = ''; }
+      var icon = (prof && prof.icon) || '🏛';
+      var avatar = photo
+        ? '<img loading="lazy" decoding="async" src="' + _esc(photo) + '" alt="" onerror="this.style.display=\'none\';this.parentNode.textContent=\'' + _esc(icon) + '\';">'
+        : _esc(icon);
+      var party = _polGroupParty(g.id);
+      var office = [g.office, g.district && String(g.district).indexOf(g.office) === -1 ? g.district : ''].filter(Boolean).join(' · ');
+      var n = g.items.length;
+      var bodyId = 'el-pg-body-' + idx;
+      return '<section class="el-pg' + (open ? ' is-open' : '') + (domCat ? ' el-cat-c-' + _esc(domCat) : '') + '" data-pg-id="' + _esc(g.id) + '">' +
+        '<button type="button" class="el-pg-row" data-pg-toggle="' + _esc(g.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + bodyId + '">' +
+          '<span class="el-pg-ava" aria-hidden="true">' + avatar + '</span>' +
+          '<span class="el-pg-main">' +
+            '<span class="el-pg-name">' + _esc(g.name) +
+              (party ? '<span class="el-pg-party" style="color:' + party.color + '">' + _esc(party.label) + '</span>' : '') +
+            '</span>' +
+            (office ? '<span class="el-pg-office">' + _esc(office) + '</span>' : '') +
+            _polGroupTopicsHtml(g) +
+          '</span>' +
+          '<span class="el-pg-count"><b>' + n + '</b><small>receipt' + (n === 1 ? '' : 's') + '</small></span>' +
+          '<span class="el-pg-chev" aria-hidden="true">▸</span>' +
+        '</button>' +
+        '<div class="el-pg-body" id="' + bodyId + '"' + (open ? '' : ' hidden') + '>' +
+          '<div class="el-pg-grid">' + g.items.map(function (it) { return _cardHtml(it); }).join('') + '</div>' +
+        '</div>' +
+      '</section>';
+    }
+    function _togglePolGroup(btn) {
+      var sec = btn.closest('.el-pg');
+      if (!sec) return;
+      var id = btn.getAttribute('data-pg-toggle') || '';
+      var body = sec.querySelector('.el-pg-body');
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      _elOpenGroups[id] = open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      sec.classList.toggle('is-open', open);
+      if (body) body.hidden = !open;
+    }
+
+
     function _render() {
       var results = document.getElementById('el-results');
       var empty = document.getElementById('el-empty');
@@ -2360,6 +2483,8 @@
       if (sig !== _elViewSig) { _elViewSig = sig; _elShowN = EL_PAGE; }
       var more = _moreBtn();
       var painted = shown.length;
+      var paintedGroups = 0;
+      var groupInfo = null;
       // Single-politician focus: render that politician's evidence file — a
       // contextual header over receipts grouped by issue. Only when the view is
       // narrowed to exactly one politician; the unfiltered / multi-issue library
@@ -2381,12 +2506,26 @@
       } else {
         if (polCtx) { polCtx.style.display = 'none'; polCtx.innerHTML = ''; }
         results.classList.remove('el-results-grouped');
-        painted = Math.min(shown.length, _elShowN);
-        results.innerHTML = shown.slice(0, painted).map(_cardHtml).join('');
+        // Grouped by politician: condensed rows, each expanding in place to its
+        // receipts. Paged by politician group (EL_PAGE groups at a time).
+        var groups = _polResultGroups(shown);
+        if (sig !== _elGroupSig) { _elGroupSig = sig; _elOpenGroups = Object.create(null); }
+        _elGroupTotal = groups.length;
+        paintedGroups = Math.min(groups.length, _elShowN);
+        painted = 0;
+        for (var gi = 0; gi < paintedGroups; gi++) painted += groups[gi].items.length;
+        results.classList.add('el-results-bypol');
+        results.innerHTML = groups.slice(0, paintedGroups).map(_polResultGroupHtml).join('');
+        groupInfo = { shown: paintedGroups, total: groups.length };
       }
+      if (_state.pol || !groupInfo) results.classList.remove('el-results-bypol');
       if (more) {
         var left = shown.length - painted;
         more.hidden = left <= 0;
+        if (groupInfo) {
+          left = groupInfo.total - groupInfo.shown;
+          more.hidden = left <= 0;
+        }
         more.textContent = left > 0 ? 'Show more (' + Math.min(EL_PAGE, left) + ' of ' + left + ' left)' : '';
       }
       if (empty) empty.style.display = shown.length ? 'none' : 'block';
@@ -2396,6 +2535,11 @@
             _items.length + ' evidence item' + (_items.length === 1 ? '' : 's') + ' on file'
           : '<strong>' + shown.length + '</strong> of ' + _items.length +
             ' evidence item' + (_items.length === 1 ? '' : 's') + ' shown';
+        if (groupInfo) {
+          count.innerHTML += ' · ' + (groupInfo.shown < groupInfo.total
+            ? groupInfo.shown + ' of ' + groupInfo.total + ' politicians'
+            : groupInfo.total + ' politician' + (groupInfo.total === 1 ? '' : 's')) + ', grouped by politician';
+        }
       }
       // Per-reform filter banner — visible and removable, so a visitor who jumped
       // here from a People's Mandate reform card can see why the library is
@@ -2480,6 +2624,7 @@
       // Keep the quick-jump bar's live counts + gating in sync with every render
       // (search, filter, sort, sync merges all funnel through here).
       if (window.rebuildEvidenceNav) window.rebuildEvidenceNav();
+      _syncPolTypeahead(false);
     }
 
     // ── Discovery layer (Explore by Category · Featured · Recently Added) ────
@@ -2829,6 +2974,8 @@
       // their own behavior (don't hijack a real <a>/<button> click).
       if (results) {
         results.addEventListener('click', function (e) {
+          var pgBtn = e.target.closest('[data-pg-toggle]');
+          if (pgBtn) { _togglePolGroup(pgBtn); return; }
           if (e.target.closest('a, button')) return;
           var card = e.target.closest('.el-card');
           if (card && card.getAttribute('data-uid')) _openModal(card.getAttribute('data-uid'));
@@ -3175,6 +3322,226 @@
       pump();
     }
 
+    // ── Politician typeahead (Search & Filter) ───────────────────────────────
+    // Replaces the long alphabetical politician <select> with a searchable
+    // combobox. The native #el-f-pol select stays in the DOM as the value
+    // holder: picking a name sets its value and fires its change event, so the
+    // existing filter wiring (_state.pol, the By-Politician bridge, renders)
+    // runs exactly as it did for the dropdown.
+    var _poltaActive = -1;
+    var _poltaWired = false;
+    function _poltaEls() {
+      return {
+        wrap: document.getElementById('el-polta'),
+        input: document.getElementById('el-f-pol-q'),
+        list: document.getElementById('el-polta-list'),
+        clear: document.getElementById('el-polta-clear'),
+        sel: document.getElementById('el-f-pol')
+      };
+    }
+    function _poltaOptions() {
+      var sel = document.getElementById('el-f-pol');
+      var out = [];
+      if (!sel) return out;
+      for (var i = 0; i < sel.options.length; i++) {
+        var o = sel.options[i];
+        if (!o.value) continue;
+        out.push({ id: o.value, name: o.textContent || o.value });
+      }
+      return out;
+    }
+    function _poltaNorm(s) {
+      s = String(s || '').toLowerCase();
+      try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+      return s.replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function _poltaMatches(q) {
+      var all = _poltaOptions();
+      var nq = _poltaNorm(q);
+      if (!nq) return all;
+      var starts = [], contains = [];
+      all.forEach(function (p) {
+        var n = _poltaNorm(p.name);
+        if (n.indexOf(nq) === 0 || n.split(' ').some(function (w) { return w.indexOf(nq) === 0; })) starts.push(p);
+        else if (n.indexOf(nq) !== -1 || _poltaNorm(p.id).indexOf(nq) !== -1) contains.push(p);
+      });
+      return starts.concat(contains);
+    }
+    function _poltaSelectedName() {
+      var sel = document.getElementById('el-f-pol');
+      if (!sel || !sel.value) return '';
+      var o = sel.options[sel.selectedIndex];
+      if (o && o.value === sel.value) return o.textContent || sel.value;
+      try { return _polName(sel.value) || sel.value; } catch (e) { return sel.value; }
+    }
+    // Reflect the current politician filter in the visible input + clear button.
+    // Skipped while the reader is typing in the box.
+    function _syncPolTypeahead(force) {
+      var e = _poltaEls();
+      if (!e.input || !e.sel) return;
+      if (!force && document.activeElement === e.input && e.list && !e.list.hidden) return;
+      var name = e.sel.value ? _poltaSelectedName() : '';
+      if (e.input.value !== name) e.input.value = name;
+      if (e.clear) e.clear.hidden = !e.sel.value && !e.input.value;
+      if (e.wrap) e.wrap.classList.toggle('is-filtered', !!e.sel.value);
+    }
+    function _poltaRenderList(q) {
+      var e = _poltaEls();
+      if (!e.list) return;
+      var matches = _poltaMatches(q);
+      var cur = e.sel ? e.sel.value : '';
+      var html = '<button type="button" class="el-polta-opt is-all" role="option" data-polta-id="" aria-selected="' + (!cur ? 'true' : 'false') + '">All legislators</button>';
+      if (!matches.length) {
+        html += '<div class="el-polta-empty">No politician with evidence matches “' + _esc(q) + '”.</div>';
+      } else {
+        html += matches.map(function (p, i) {
+          return '<button type="button" class="el-polta-opt" role="option" id="el-polta-opt-' + i + '" data-polta-id="' + _esc(p.id) + '" aria-selected="' + (p.id === cur ? 'true' : 'false') + '">' +
+            '<span>' + _esc(p.name) + '</span></button>';
+        }).join('');
+      }
+      e.list.innerHTML = html;
+      _poltaActive = -1;
+    }
+    function _poltaOpen(q) {
+      var e = _poltaEls();
+      if (!e.list || !e.input) return;
+      _poltaRenderList(q);
+      e.list.hidden = false;
+      e.input.setAttribute('aria-expanded', 'true');
+    }
+    function _poltaClose(restore) {
+      var e = _poltaEls();
+      if (!e.list || !e.input) return;
+      e.list.hidden = true;
+      e.input.setAttribute('aria-expanded', 'false');
+      e.input.removeAttribute('aria-activedescendant');
+      _poltaActive = -1;
+      if (restore) _syncPolTypeahead(true);
+    }
+    function _poltaHighlight(dir) {
+      var e = _poltaEls();
+      if (!e.list) return;
+      var opts = e.list.querySelectorAll('.el-polta-opt');
+      if (!opts.length) return;
+      // ArrowDown from no highlight while the reader has typed a name lands on
+      // the first matching politician, not on the "All legislators" reset row.
+      if (_poltaActive === -1 && dir === 1 && e.input.value.trim() && e.input.value !== _poltaSelectedName() && opts.length > 1) _poltaActive = 0;
+      _poltaActive = (_poltaActive + dir + opts.length) % opts.length;
+      for (var i = 0; i < opts.length; i++) opts[i].classList.toggle('is-active', i === _poltaActive);
+      var a = opts[_poltaActive];
+      if (a.id) e.input.setAttribute('aria-activedescendant', a.id);
+      if (a.scrollIntoView) a.scrollIntoView({ block: 'nearest' });
+    }
+    function _poltaChoose(id) {
+      var e = _poltaEls();
+      if (!e.sel) return;
+      id = id || '';
+      var changed = e.sel.value !== id;
+      e.sel.value = id;
+      // A deep-linked politician missing from the rebuilt list: keep state honest.
+      if (id && e.sel.value !== id) { e.sel.value = ''; }
+      _poltaClose(false);
+      if (changed) {
+        var ev;
+        try { ev = new Event('change', { bubbles: true }); } catch (err) { ev = document.createEvent('Event'); ev.initEvent('change', true, false); }
+        e.sel.dispatchEvent(ev);
+      }
+      _syncPolTypeahead(true);
+    }
+    // The combobox markup is built here rather than in evidence.html, whose
+    // gzipped size is fenced by scripts/test-evidence-shell.mjs. The native
+    // select is wrapped and kept (hidden) as the value holder.
+    function _buildPolTypeahead() {
+      var sel = document.getElementById('el-f-pol');
+      if (!sel || document.getElementById('el-f-pol-q')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'el-polta';
+      wrap.id = 'el-polta';
+      wrap.innerHTML =
+        '<div class="el-polta-box"><span class="el-polta-ico" aria-hidden="true">👤</span>' +
+        '<input type="text" id="el-f-pol-q" class="el-polta-input" role="combobox" aria-expanded="false" aria-controls="el-polta-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="All legislators · type a name" aria-label="Filter by politician: type a name to search">' +
+        '<button type="button" class="el-polta-clear" id="el-polta-clear" aria-label="Clear politician filter and show all legislators" hidden>×</button></div>' +
+        '<div class="el-polta-list" id="el-polta-list" role="listbox" aria-label="Matching politicians" hidden></div>';
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+      sel.classList.add('el-polta-native');
+      sel.setAttribute('tabindex', '-1');
+      sel.setAttribute('aria-hidden', 'true');
+      var lab = document.querySelector('label[for="el-f-pol"]');
+      if (lab) lab.setAttribute('for', 'el-f-pol-q');
+    }
+    function _wirePolTypeahead() {
+      if (_poltaWired) return;
+      try { _buildPolTypeahead(); } catch (e0) {}
+      var e = _poltaEls();
+      if (!e.input || !e.list || !e.sel) return;
+      _poltaWired = true;
+      e.input.addEventListener('focus', function () {
+        // Show the whole list on focus; select the text so typing replaces the current name.
+        _poltaOpen('');
+        try { e.input.select(); } catch (err) {}
+      });
+      e.input.addEventListener('click', function () {
+        if (e.list.hidden) _poltaOpen('');
+      });
+      e.input.addEventListener('input', function () {
+        _poltaOpen(e.input.value);
+        if (e.clear) e.clear.hidden = !e.input.value && !e.sel.value;
+        // Clearing the text by hand (backspace to empty) resets to all legislators.
+        if (!e.input.value && e.sel.value) {
+          var ev;
+          e.sel.value = '';
+          try { ev = new Event('change', { bubbles: true }); } catch (err) { ev = document.createEvent('Event'); ev.initEvent('change', true, false); }
+          e.sel.dispatchEvent(ev);
+          if (e.wrap) e.wrap.classList.remove('is-filtered');
+        }
+      });
+      e.input.addEventListener('keydown', function (ev) {
+        var k = ev.key;
+        if (k === 'ArrowDown') { ev.preventDefault(); if (e.list.hidden) _poltaOpen(e.input.value === _poltaSelectedName() ? '' : e.input.value); _poltaHighlight(1); }
+        else if (k === 'ArrowUp') { ev.preventDefault(); if (e.list.hidden) _poltaOpen(''); _poltaHighlight(-1); }
+        else if (k === 'Enter') {
+          if (e.list.hidden) return;
+          ev.preventDefault();
+          var opts = e.list.querySelectorAll('.el-polta-opt');
+          var pick = _poltaActive >= 0 ? opts[_poltaActive] : null;
+          if (!pick) {
+            // Enter with no highlight picks the top name match (skipping "All legislators" when typing).
+            pick = e.input.value.trim() && opts.length > 1 ? opts[1] : opts[0];
+          }
+          if (pick) _poltaChoose(pick.getAttribute('data-polta-id') || '');
+        } else if (k === 'Escape') {
+          if (!e.list.hidden) { ev.preventDefault(); _poltaClose(true); }
+        } else if (k === 'Tab') {
+          _poltaClose(true);
+        }
+      });
+      e.input.addEventListener('blur', function () {
+        setTimeout(function () {
+          var a = document.activeElement;
+          if (a === e.input || (e.list.contains && e.list.contains(a)) || a === e.clear) return;
+          _poltaClose(true);
+        }, 150);
+      });
+      // pointerdown keeps focus in the input on desktop; click covers touch taps.
+      e.list.addEventListener('pointerdown', function (ev) { if (ev.target.closest('.el-polta-opt')) ev.preventDefault(); });
+      e.list.addEventListener('mousedown', function (ev) { if (ev.target.closest('.el-polta-opt')) ev.preventDefault(); });
+      e.list.addEventListener('click', function (ev) {
+        var opt = ev.target.closest('.el-polta-opt');
+        if (!opt) return;
+        ev.preventDefault();
+        _poltaChoose(opt.getAttribute('data-polta-id') || '');
+      });
+      if (e.clear) e.clear.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        e.input.value = '';
+        _poltaChoose('');
+        _poltaOpen('');
+        try { e.input.focus(); } catch (err) {}
+      });
+      _syncPolTypeahead(true);
+    }
+
     function _wire() {
       var s = document.getElementById('el-f-search');
       var clear = document.getElementById('el-search-clear');
@@ -3203,6 +3570,7 @@
       if (cat) cat.addEventListener('change', function () { _state.category = cat.value; _state.compare = null; _render(); });
       if (iss) iss.addEventListener('change', function () { _state.issue = iss.value; _state.compare = null; _render(); });
       if (pol) pol.addEventListener('change', function () { _state.pol = pol.value; _state.compare = null; _updatePolBridge(); _render(); });
+      _wirePolTypeahead();
       // Bill number. Typed, not picked from a list: the numbers in the library are
       // whatever the receipts happen to name, and a dropdown of every one of them
       // would be a worse tool than a box you type "hb461" into.

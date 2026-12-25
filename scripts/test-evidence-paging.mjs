@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// test-evidence-paging.mjs — the Evidence Locker's flat grid is paged ("Show
-// more", 24 at a time) instead of painting every receipt, the category chips
+// test-evidence-paging.mjs — the Evidence Locker's results (grouped by
+// politician) are paged ("Show more", 24 at a time) instead of painting every receipt, the category chips
 // still lead the room, and nothing about matching or order moved.
 //   node scripts/test-evidence-paging.mjs
 import { readFileSync } from "node:fs";
@@ -15,9 +15,34 @@ const render = EL.slice(EL.indexOf("    function _render() {"), EL.indexOf("    
 
 ok(/var EL_PAGE = 24;/.test(EL), "the page size is not 24");
 ok(/if \(sig !== _elViewSig\) \{ _elViewSig = sig; _elShowN = EL_PAGE; \}/.test(render), "a new filter/search/sort does not start over at the first page");
-ok(/painted = Math\.min\(shown\.length, _elShowN\);\s*results\.innerHTML = shown\.slice\(0, painted\)\.map\(_cardHtml\)\.join\(''\);/.test(render),
-  "the flat grid does not paint only the first page of the sorted list");
-ok(!/results\.innerHTML = shown\.map\(_cardHtml\)\.join\(''\)/.test(render), "the flat grid still paints every card");
+// The results are now grouped by politician: one condensed, expandable row per
+// politician, paged EL_PAGE groups at a time. Each painted group carries its own
+// receipts (hidden until the row is expanded).
+ok(/paintedGroups = Math\.min\(groups\.length, _elShowN\);/.test(render) &&
+   /results\.innerHTML = groups\.slice\(0, paintedGroups\)\.map\(_polResultGroupHtml\)\.join\(''\);/.test(render),
+  "the grouped results do not paint only the first page of politician groups");
+ok(/var groups = _polResultGroups\(shown\);/.test(render), "the results are not grouped from the sorted, filtered list");
+ok(!/results\.innerHTML = shown\.map\(_cardHtml\)\.join\(''\)/.test(render), "the results still paint every card flat");
+ok(/left = groupInfo\.total - groupInfo\.shown;/.test(render), "Show more does not count the remaining politician groups");
+ok(/if \(sig !== _elGroupSig\) \{ _elGroupSig = sig; _elOpenGroups = Object\.create\(null\); \}/.test(render),
+  "a new filter/search/sort does not reset which politician groups are expanded");
+// Grouping helpers: rows carry name, office, party, topic accents and a receipt
+// count; receipts live inside each group; a lone / selected politician opens.
+ok(/function _polResultGroups\(items\)/.test(EL) && /function _polResultGroupHtml\(g, idx\)/.test(EL), "the politician grouping helpers are missing");
+ok(/class="el-pg-row" data-pg-toggle=/.test(EL) && /aria-expanded=/.test(EL), "politician rows are not expandable buttons");
+ok(/g\.items\.map\(function \(it\) \{ return _cardHtml\(it\); \}\)/.test(EL), "a politician group does not render its own receipt cards");
+ok(/<div class="el-pg-body" id="' \+ bodyId \+ '"' \+ \(open \? '' : ' hidden'\)/.test(EL), "collapsed groups do not hide their receipts");
+ok(/if \(_state\.pol && _state\.pol === g\.id\) return true;/.test(EL) && /if \(_elGroupTotal === 1\) return true;/.test(EL),
+  "a single selected politician's group is not auto-expanded");
+ok(/PDXIssueColors/.test(EL.slice(EL.indexOf("function _polGroupTopicsHtml"), EL.indexOf("function _polResultGroupHtml"))), "group topic accents do not use the canonical PDXIssueColors");
+ok(/\[data-pg-toggle\]/.test(EL) && /_togglePolGroup\(pgBtn\)/.test(EL), "tapping a politician row does not toggle its group");
+// Politician typeahead replaces the long dropdown while keeping #el-f-pol as the value holder.
+ok(/id="el-f-pol"/.test(HTML), "the politician value holder #el-f-pol is missing");
+ok(/function _buildPolTypeahead\(\)/.test(EL) && /id="el-f-pol-q"/.test(EL), "the politician typeahead is not built");
+ok(/e\.sel\.dispatchEvent\(ev\)/.test(EL), "choosing a politician in the typeahead does not drive the existing filter");
+ok(/_syncPolTypeahead\(false\);/.test(render), "the typeahead does not re-sync after Reset filters or deep links");
+ok(/data-polta-id=""[^>]*>All legislators/.test(EL), "the typeahead has no All legislators reset option");
+ok(/evidence-locker-hero\.webp/.test(R("app-2.css")) && /class="el-hero /.test(HTML), "the vault hero background is not wired");
 ok(/var shown = _sortItems\(_items\.filter\(_matches\)\);/.test(render), "matching or sorting changed — paging must only slice the same list");
 ok(/results\.innerHTML = _polGroupedHtml\(shown, _state\.pol\);/.test(render), "the single-politician file is paged too — it should stay whole");
 ok(/b\.addEventListener\('click', function \(\) \{ _elShowN \+= EL_PAGE; _render\(\); \}\);/.test(EL), "Show more does not add one page");
