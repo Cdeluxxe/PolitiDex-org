@@ -829,6 +829,13 @@
       '.dlib-subissue label{font:700 .64rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--pdx-ic-ink,#cbd9ec);}' +
       '.dlib-subissue select{flex:1 1 12rem;min-width:0;max-width:100%;background:rgba(10,15,30,.75);color:var(--pdx-ic-ink,rgb(230,238,252));border:1px solid var(--pdx-ic,rgba(159,180,212,.3));border-radius:.5rem;padding:.45rem .55rem;font:600 .86rem/1.2 "Barlow",sans-serif;}' +
       '.dlib-subissue select option{color:#0b1222;}' +
+      '.dlib-tree{margin:.2rem 0 .6rem;}' +
+      '.dlib-subtree{display:block;margin:.5rem 0 .1rem;padding:.45rem .55rem .5rem;}' +
+      '.dlib-subtree-lb{display:block;margin:0 0 .35rem;font:700 .62rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pdx-ic-ink,#cbd9ec);}' +
+      '.dlib-subtree-row{display:flex;flex-wrap:wrap;gap:.35rem;}' +
+      '.dlib-subpill{cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.32rem .6rem;font:600 .78rem/1.15 "Barlow",sans-serif;color:var(--pdx-ic-ink,#dbe6f7);background:rgba(10,15,30,.55);border:1px solid var(--pdx-ic,rgba(159,180,212,.3));}' +
+      '.dlib-subpill.is-on{background:var(--pdx-ic-wash,rgba(158,200,255,.2));box-shadow:0 0 0 2px var(--pdx-ic,#9ec8ff);color:#fff;}' +
+      '.dlib-topics[hidden]{display:none !important;}' +
       '@media (max-width:640px){.dlib-spot-row{grid-template-columns:1fr;gap:.4rem;}.dlib-branches-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem;-webkit-overflow-scrolling:touch;}' +
         '.dlib-branch{flex:0 0 auto;}.dlib-row-meta{margin-left:0;width:100%;}.dlib-fbar{gap:.4rem;}}';
     var st = document.createElement('style');
@@ -1363,10 +1370,13 @@
         '<span class="dlib-branch-dot" aria-hidden="true"></span>' + esc(branchLabel(c)) + ' <span class="dlib-branch-n">' + (counts[c] || 0) + '</span></button>';
     }).join('');
     if (!chips) return '';
-    return '<div class="dlib-branches" role="group" aria-label="Browse by issue branch">' +
-      '<span class="dlib-branches-lb">Browse by issue</span>' +
+    // The single topic tree: every core topic stays visible as a canonical-colored
+    // pill; tapping one filters to that core topic and opens its specific
+    // sub-issues right underneath.
+    return '<div class="dlib-branches dlib-tree" role="group" aria-label="All topics">' +
+      '<span class="dlib-branches-lb">All topics</span>' +
       '<div class="dlib-branches-row">' +
-        '<button type="button" class="dlib-branch dlib-branch-all' + (!_billFilters.branch ? ' is-on' : '') + '" data-branch="" aria-pressed="' + !_billFilters.branch + '">All issues <span class="dlib-branch-n">' + base.length + '</span></button>' +
+        '<button type="button" class="dlib-branch dlib-branch-all' + (!_billFilters.branch ? ' is-on' : '') + '" data-branch="" aria-pressed="' + !_billFilters.branch + '">🧭 All topics <span class="dlib-branch-n">' + base.length + '</span></button>' +
         chips +
       '</div>' + subIssueHtml() + '</div>';
   }
@@ -1399,15 +1409,16 @@
     var ch = subIssueChoices(br);
     if (!ch.list.length && !_billFilters.sub) return '';
     var name = branchLabel(br);
-    var id = 'dlib-subissue';
-    var opts = '<option value="">All ' + esc(name) + ' issues (' + ch.total + ')</option>' +
-      ch.list.map(function (t) {
-        return '<option value="' + escAttr(t.k) + '"' + (t.k === _billFilters.sub ? ' selected' : '') + '>' +
-          esc(t.label) + ' (' + t.n + ')</option>';
-      }).join('');
-    return '<div class="dlib-subissue" data-subissue-wrap' + tintAttr(br) + '>' +
-      '<label for="' + id + '">' + esc(name) + ' issues</label>' +
-      '<select id="' + id + '" data-subissue aria-label="Narrow ' + escAttr(name) + ' to one issue">' + opts + '</select>' +
+    var pill = function (k, label, n, on) {
+      return '<button type="button" class="dlib-subpill' + (on ? ' is-on' : '') + '" data-subpick="' + escAttr(k) + '" aria-pressed="' + on + '">' +
+        label + ' <span class="dlib-branch-n">' + n + '</span></button>';
+    };
+    return '<div class="dlib-subissue dlib-subtree" data-subissue-wrap data-subissue' + tintAttr(br) + '>' +
+      '<span class="dlib-subtree-lb">' + esc(name) + ' issues</span>' +
+      '<div class="dlib-subtree-row">' +
+        pill('', 'All ' + esc(name) + ' issues', ch.total, !_billFilters.sub) +
+        ch.list.map(function (t) { return pill(t.k, esc(t.label), t.n, t.k === _billFilters.sub); }).join('') +
+      '</div>' +
     '</div>';
   }
 
@@ -2376,16 +2387,20 @@
        ['number', 'Bill number']]
         .map(function (o) { return '<option value="' + o[0] + '"' + (_billSort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
       '</select></label>';
+    // The broad category chips stay in the DOM, hidden, so Compass (library_topic)
+    // and ?category= deep links keep a target; the visible navigation is the one
+    // expandable All topics tree of canonical core topics.
+    var hiddenTopics = topics ? topics.replace('<div class="dlib-topics"', '<div class="dlib-topics" hidden aria-hidden="true"') : '';
     var more = '<details class="dlib-morefilters"' + (wrap._dlibMoreOpen !== false || f.phase || f.followed || f.category || f.chamber || f.status ? ' open' : '') + '>' +
       '<summary>More filters</summary>' +
-      jumps + topics +
+      branchShelfHtml() +
+      jumps + hiddenTopics +
       '<div class="dlib-facet-row">' +
         '<label class="dlib-flabel">Chamber <select data-compass-action="library_chamber" data-bf="chamber">' + opts(chambers, _billFilters.chamber, billChamberLabel) + '</select></label>' +
         '<label class="dlib-flabel">Status <select data-compass-action="library_status" data-bf="status">' + opts(statuses, _billFilters.status, billStatusLabel) + '</select></label>' +
       '</div></details>';
     wrap.innerHTML =
       '<div class="dlib-fbar">' + juris + statusSeg + sessionSel + sortSel + '</div>' +
-      branchShelfHtml() +
       more;
     // Delegated facet interactions — attached ONCE to the persistent facet-bar
     // container so they keep working across every innerHTML rebuild. (Re-binding a
@@ -2423,6 +2438,14 @@
         if (sb) {
           var sv = sb.getAttribute('data-status-bucket') || '';
           _billFilters.statusBucket = (_billFilters.statusBucket === sv) ? '' : sv;
+          _billPage = 1; renderBillFacets(); applyBills();
+          return;
+        }
+        var sp = e.target.closest ? e.target.closest('[data-subpick]') : null;
+        if (sp) {
+          var spv = sp.getAttribute('data-subpick') || '';
+          _billFilters.sub = (_billFilters.sub === spv) ? '' : spv;
+          if (_billFilters.sub && !_billFilters.branch) _billFilters.branch = branchOfKey(_billFilters.sub) || '';
           _billPage = 1; renderBillFacets(); applyBills();
           return;
         }

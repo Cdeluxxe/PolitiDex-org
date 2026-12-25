@@ -327,8 +327,33 @@
     }
     .pdx-sh-note a { color: #9ec8ff; }
 
-    /* Small doors to the Evidence Locker and Voter Academy, under the heading. */
+    /* Law Library hero behind the heading: bound statute volumes fading into the
+       dark navy page, with a scrim so the title and subtitle stay crisp. */
+    .dlib-head {
+      position: relative; isolation: isolate; overflow: hidden;
+      margin: -1rem -1rem 1.1rem; padding: 2.6rem 1.1rem 1.6rem;
+      border-radius: 0 0 1.1rem 1.1rem;
+      background: #0b1120 url('/assets/library-hero.webp') center top / cover no-repeat;
+    }
+    .dlib-head::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11,17,32,0.62) 0%, rgba(11,17,32,0.78) 55%, #0b1120 100%),
+        radial-gradient(ellipse at 50% 40%, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0.15) 70%);
+    }
+    .dlib-head::after {
+      content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.75), transparent);
+    }
+    .dlib-head .dlib-title { text-shadow: 0 2px 14px rgba(0,0,0,0.75); }
+    .dlib-head .dlib-sub { color: #d6e2f5; text-shadow: 0 1px 8px rgba(0,0,0,0.8); }
+    @media (min-width: 768px) { .dlib-head { padding: 3.6rem 1.5rem 2.2rem; } }
+
+    /* Compact bottom navigation strip to the Evidence Locker and Voter Academy. */
     .dlib-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; max-width: 40rem; margin: 0 auto 1.2rem; }
+    .dlib-doors-bottom { margin: 2.2rem auto 0; padding-top: 1.1rem; border-top: 1px solid rgba(212,175,55,0.22); }
+    .dlib-doors-lb { grid-column: 1 / -1; font: 700 0.66rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #c9b26a; text-align: center; }
+    .dlib-doors-bottom .dlib-door { padding: 0.5rem 0.7rem; }
     .dlib-door { display: block; padding: 0.65rem 0.8rem; border-radius: 0.75rem; border: 1px solid rgba(159,180,212,0.22); background: rgba(127,180,255,0.05); color: #e7eefb; text-decoration: none; text-align: left; }
     .dlib-door b { display: block; font: 700 0.9rem/1.2 'Barlow', sans-serif; }
     .dlib-door span { display: block; margin-top: 0.2rem; font-size: 0.78rem; line-height: 1.35; color: #9fb4d4; }
@@ -682,12 +707,6 @@
         <h1 class="dlib-title">The Library</h1>
         <p class="dlib-sub">Every bill PolitiDex tracks, federal and state, in one compact list. Search by number, nickname, sponsor or topic, browse by issue, or narrow by status, session and federal vs. state. Pick a topic to see which bills support it and which oppose it. The Explore tab searches everything else PolitiDex tracks.</p>
       </div>
-      <!-- The two rooms that used to share this page's name. The Evidence Locker
-           has always been its own document; Voter Academy moved to /academy. -->
-      <nav class="dlib-doors" aria-label="Other rooms">
-        <a class="dlib-door" href="/evidence"><b>📂 Evidence Locker</b><span>Sourced receipts: quotes, votes and posts.</span></a>
-        <a class="dlib-door" href="/academy"><b>🎓 Voter Academy</b><span>Ten short lessons on how the system works.</span></a>
-      </nav>
       <div class="dlib-searchbar">
         <span class="dlib-search-ico" aria-hidden="true">🔍</span>
         <input id="dlib-search" type="search" autocomplete="off" placeholder="Search bills — number, nickname, sponsor or topic…" aria-label="Search the Library">
@@ -730,6 +749,15 @@
           <a href="/money">the money</a> directly.
         </p>
       </noscript>
+
+      <!-- Bottom navigation strip: the Evidence Locker and Voter Academy doors,
+           moved down from under the heading so the top of the page is only the
+           Library itself. -->
+      <nav class="dlib-doors dlib-doors-bottom" aria-label="More PolitiDex rooms">
+        <span class="dlib-doors-lb">More from PolitiDex</span>
+        <a class="dlib-door" href="/evidence"><b>📂 Evidence Locker</b><span>Sourced receipts: quotes, votes and posts.</span></a>
+        <a class="dlib-door" href="/academy"><b>🎓 Voter Academy</b><span>Ten short lessons on how the system works.</span></a>
+      </nav>
     </div>
   </section>
 

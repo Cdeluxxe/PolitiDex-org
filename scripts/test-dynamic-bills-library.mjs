@@ -358,15 +358,15 @@ const sortKey = (label) => dec(label).trim().replace(/^[0-9#*]\uFE0F?\u20E3\s*/u
 }
 
 
-// ── 7 · branch sub-issue dropdown ────────────────────────────────────────────
-section("7 · Browse by issue: branch sub-issue dropdown");
+// ── 7 · branch sub-issue list ────────────────────────────────────────────
+section("7 · All topics tree: core topic expands its sub-issues");
 function change(el, attr, value) {
   const target = { value, closest(sel) { return sel === "[" + attr + "]" ? target : null; } };
   (el._l.change || []).forEach((fn) => fn({ target }));
 }
 const branchOn = (f) => (/class="dlib-branch is-on" data-branch="([a-z_]+)"/.exec(f) || [])[1] || "";
-const subSelect = (f) => (/<select id="dlib-subissue"[\s\S]*?<\/select>/.exec(f) || [""])[0];
-const subOpts = (f) => [...subSelect(f).matchAll(/<option value="([^"]+)"([^>]*)>([\s\S]*?) \((\d+)\)<\/option>/g)].map((m) => ({ k: m[1], sel: /selected/.test(m[2]), label: m[3], n: Number(m[4]) }));
+const subSelect = (f) => (/<div class="dlib-subissue dlib-subtree"[\s\S]*?<\/div>\s*<\/div>/.exec(f) || [""])[0];
+const subOpts = (f) => [...subSelect(f).matchAll(/<button type="button" class="dlib-subpill([^"]*)" data-subpick="([^"]+)"[^>]*>([\s\S]*?) <span class="dlib-branch-n">(\d+)<\/span><\/button>/g)].map((m) => ({ k: m[2], sel: /is-on/.test(m[1]), label: m[3], n: Number(m[4]) })).filter((o) => o.k);
 const touches = (r, k) => (Array.isArray(r[5]) ? r[5] : []).includes(k);
 const branchOf = (k) => ctx.PDXIssueColors.coreKeyFor(k) || "";
 const branchHit = (r, br) => (Array.isArray(r[5]) ? r[5] : []).some((k) => branchOf(k) === br);
@@ -377,35 +377,49 @@ const branchHit = (r, br) => (Array.isArray(r[5]) ? r[5] : []).some((k) => branc
   const sbOn = /data-status-bucket="(enacted|active|failed)"[^>]*aria-pressed="true"/.exec(facets());
   if (sbOn) click(nodes["dlib-bill-facets"], "data-status-bucket", sbOn[1]);
   eq((await collectAll()).length, canonIds.size, "could not get back to the unfiltered catalog before the sub-issue checks");
-  ok(!/data-subissue/.test(facets()), "the sub-issue dropdown shows before any branch is picked");
+  ok(!/data-subissue/.test(facets()), "the sub-issue list shows before any core topic is picked");
+  ok(!/Browse by issue/.test(facets()), "the duplicate Browse by issue shelf is still rendered");
+  eq((facets().match(/class="dlib-branches[ "]/g) || []).length, 1, "there is not exactly one topic tree of core topic pills");
+  ok(/<span class="dlib-branches-lb">All topics<\/span>/.test(facets()), "the topic tree is not labeled All topics");
+  ok(facets().indexOf("dlib-fbar") < facets().indexOf("dlib-tree"), "the All topics tree is not below the filter bar");
+  {
+    const core = [...facets().matchAll(/<button type="button" class="dlib-branch" data-branch="([a-z_]+)"[^>]*style="([^"]*)"/g)];
+    ok(core.length >= 10, `the All topics tree shows too few core topics (${core.length})`);
+    const bad = core.filter((m) => {
+      const c = (/--pdx-ic:(#[0-9A-Fa-f]{3,8})/.exec(m[2]) || [])[1] || "";
+      return c.toLowerCase() !== String(ctx.PDXIssueColors.getIssueColor(m[1]).color).toLowerCase();
+    });
+    eq(bad.length, 0, "a core topic pill is missing its canonical branch color");
+  }
   const branches = [...facets().matchAll(/data-branch="([a-z_]+)"/g)].map((m) => m[1]);
   const br = branches.includes("spending_debt_waste") ? "spending_debt_waste" : branches[0];
   const other = branches.find((b) => b !== br);
   click(nodes["dlib-bill-facets"], "data-branch", br);
   const f = facets();
-  ok(/data-subissue/.test(f), "clicking a branch pill did not reveal the sub-issue dropdown");
-  ok(f.indexOf("dlib-branches-row") < f.indexOf("data-subissue"), "the sub-issue dropdown is not underneath the branch pills");
-  const wrap = /<div class="dlib-subissue"[^>]*>/.exec(f);
+  ok(/data-subissue/.test(f), "clicking a branch pill did not reveal the sub-issue list");
+  ok(f.indexOf("dlib-branches-row") < f.indexOf("data-subissue"), "the sub-issue list is not underneath the branch pills");
+  const wrap = /<div class="dlib-subissue[^"]*"[^>]*>/.exec(f);
   const wantColor = String(ctx.PDXIssueColors.getIssueColor(br).color).toLowerCase();
-  ok(wrap && wrap[0].toLowerCase().includes("--pdx-ic:" + wantColor), "the sub-issue dropdown is not styled in the branch's canonical color");
-  const allOpt = /<option value="">(All [^<]*?)\((\d+)\)<\/option>/.exec(subSelect(f));
-  ok(allOpt && /^All .+ issues $/.test(allOpt[1]), `the sub-issue dropdown does not default to "All <Branch> issues (N)" (${allOpt && allOpt[1]})`);
+  ok(wrap && wrap[0].toLowerCase().includes("--pdx-ic:" + wantColor), "the sub-issue list is not styled in the branch's canonical color");
+  const allOpt = /<button type="button" class="dlib-subpill([^"]*)" data-subpick=""[^>]*>(All [^<]*?) <span class="dlib-branch-n">(\d+)<\/span>/.exec(subSelect(f));
+  ok(allOpt && /^All .+ issues$/.test(dec(allOpt[2])), `the sub-issue list does not start with "All <Branch> issues (N)" (${allOpt && allOpt[2]})`);
+  ok(allOpt && /is-on/.test(allOpt[1]), "All <Branch> issues is not the active choice when the core topic opens");
   const branchTotal = (await collectAll()).length;
   eq(branchTotal, canon.filter((r) => branchHit(r, br)).length, "the branch itself lists the wrong bills");
-  eq(allOpt && Number(allOpt[2]), branchTotal, "the All <Branch> issues count is not the branch's bill count");
+  eq(allOpt && Number(allOpt[3]), branchTotal, "the All <Branch> issues count is not the branch's bill count");
   const subs = subOpts(f);
-  ok(subs.length >= 2, `the sub-issue dropdown lists too few issues (${subs.length})`);
-  ok(subs.every((s) => branchOf(s.k) === br), "the sub-issue dropdown lists an issue from another branch");
+  ok(subs.length >= 2, `the sub-issue list lists too few issues (${subs.length})`);
+  ok(subs.every((s) => branchOf(s.k) === br), "the sub-issue list lists an issue from another branch");
   const subKeys = subs.map((s) => sortKey(s.label));
   eq(subKeys.join("|"), subKeys.slice().sort((a, b) => a.localeCompare(b)).join("|"), "sub-issues are not alphabetical");
   ok(subs.every((s) => /^[^A-Za-z0-9(]|[0-9#*]\uFE0F?\u20E3/.test(dec(s.label))), "a sub-issue option is missing its emoji");
   for (const s of subs) eq(s.n, canon.filter((r) => touches(r, s.k)).length, `sub-issue ${s.k} count is wrong`);
   const expectKeys = new Set();
   canon.filter((r) => branchHit(r, br)).forEach((r) => (r[5] || []).forEach((k) => { if (branchOf(k) === br && ctx.ISSUE_MAP[k]) expectKeys.add(k); }));
-  eq(subs.map((s) => s.k).sort().join(","), [...expectKeys].sort().join(","), "the sub-issue dropdown does not list every specific issue in the branch that has bills");
+  eq(subs.map((s) => s.k).sort().join(","), [...expectKeys].sort().join(","), "the sub-issue list does not list every specific issue in the branch that has bills");
 
   const sub = subs.slice().sort((a, b) => b.n - a.n)[0];
-  change(nodes["dlib-bill-facets"], "data-subissue", sub.k);
+  click(nodes["dlib-bill-facets"], "data-subpick", sub.k);
   let got = await collectAll();
   eq(got.length, canon.filter((r) => touches(r, sub.k)).length, `picking sub-issue ${sub.k} did not narrow to the bills touching it`);
   ok(got.every((r) => touches(byId.get(r.id), sub.k)), "the sub-issue filter let through a bill that does not touch it");
@@ -414,23 +428,23 @@ const branchHit = (r, br) => (Array.isArray(r[5]) ? r[5] : []).some((k) => branc
   ok(new RegExp("(^|[?&])sub=" + sub.k + "(&|$)").test(ctx.location.search) && new RegExp("(^|[?&])branch=" + br + "(&|$)").test(ctx.location.search),
     `branch + sub-issue are not saved in the URL (${ctx.location.search})`);
 
-  change(nodes["dlib-bill-facets"], "data-subissue", "");
+  click(nodes["dlib-bill-facets"], "data-subpick", "");
   eq((await collectAll()).length, branchTotal, "choosing All <Branch> issues did not return to the broad branch");
   eq(branchOn(facets()), br, "choosing All <Branch> issues dropped the parent branch");
 
-  change(nodes["dlib-bill-facets"], "data-subissue", sub.k);
+  click(nodes["dlib-bill-facets"], "data-subpick", sub.k);
   click(nodes["dlib-bill-facets"], "data-branch", other);
   eq(branchOn(facets()), other, "switching branch did not activate the other branch");
   const subs2 = subOpts(facets());
   ok(!subs2.some((s) => s.sel), "switching branch did not clear the sub-issue");
   ok(!/(^|[?&])sub=/.test(ctx.location.search), "switching branch left the old sub-issue in the URL");
-  ok(subs2.length > 0 && subs2.every((s) => branchOf(s.k) === other), "the sub-issue dropdown did not switch to the new branch's issues");
+  ok(subs2.length > 0 && subs2.every((s) => branchOf(s.k) === other), "the sub-issue list did not switch to the new branch's issues");
   eq((await collectAll()).length, canon.filter((r) => branchHit(r, other)).length, "after switching branch the list is not the new branch's bills");
 
-  change(nodes["dlib-bill-facets"], "data-subissue", subs2[0].k);
+  click(nodes["dlib-bill-facets"], "data-subpick", subs2[0].k);
   ok((await collectAll()).every((r) => touches(byId.get(r.id), subs2[0].k)), "the second branch's sub-issue did not narrow correctly");
   click(nodes["dlib-bill-facets"], "data-branch", other);
-  ok(!/data-subissue/.test(facets()), "clearing the branch left the sub-issue dropdown on screen");
+  ok(!/data-subissue/.test(facets()), "clearing the branch left the sub-issue list on screen");
   eq((await collectAll()).length, canonIds.size, "clearing the branch did not restore the full catalog");
   ok(!/(^|[?&])(branch|sub)=/.test(ctx.location.search), `clearing the branch left branch/sub in the URL (${ctx.location.search})`);
 }
