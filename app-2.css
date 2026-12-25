@@ -1595,3 +1595,127 @@
       .stance-ev-cue { flex-wrap: wrap; }
     }
   
+
+/* ═══ Evidence Locker upgrade · vault hero, politician typeahead, grouped-by-politician rows ═══ */
+    /* Vault hero: a steel evidence-locker / bank-vault room behind the heading,
+       in the same elevated treatment as The Legal Library hero — translucent
+       image, navy scrim so the title stays crisp, gold hairline frame. */
+    .el-hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      margin: -0.5rem -0.75rem 1.6rem; padding: 2.8rem 1.1rem 2rem;
+      border-radius: 1.1rem;
+      background: #0b1120 url('/assets/evidence-locker-hero.webp') center 42% / cover no-repeat;
+      border: 1px solid rgba(241,207,106,0.62);
+      box-shadow: inset 0 0 0 3px rgba(11,17,32,0.5), inset 0 0 0 4px rgba(241,207,106,0.28), 0 14px 40px rgba(0,0,0,0.45);
+    }
+    .el-hero::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(11,17,32,0.30) 0%, rgba(11,17,32,0.40) 45%, rgba(11,17,32,0.86) 90%, #0b1120 100%),
+        radial-gradient(ellipse at 50% 48%, rgba(11,17,32,0.62) 0%, rgba(11,17,32,0.40) 50%, rgba(11,17,32,0.10) 85%);
+    }
+    .el-hero::after {
+      content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.75), transparent);
+    }
+    .el-hero > * { position: relative; z-index: 1; }
+    .el-hero .section-title {
+      font-size: clamp(3.1rem, 11vw, 6.2rem) !important;
+      line-height: 0.95; letter-spacing: 0.06em;
+      text-shadow: 0 3px 18px rgba(0,0,0,0.85), 0 0 34px rgba(245,200,66,0.18);
+    }
+    .el-hero .el-lib-sub { text-shadow: 0 1px 8px rgba(0,0,0,0.85); }
+    .el-hero p { color: #d6e2f5; text-shadow: 0 1px 8px rgba(0,0,0,0.85); }
+    .el-hero .inline-flex { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(10,20,45,0.62); }
+    @media (min-width: 768px) { .el-hero { padding: 4rem 1.5rem 2.8rem; margin-left: 0; margin-right: 0; } }
+
+    /* Politician typeahead */
+    .el-polta { position: relative; }
+    .el-polta-native { position: absolute !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; clip: rect(0 0 0 0); }
+    .el-polta-box { position: relative; display: flex; align-items: center; }
+    .el-polta-ico { position: absolute; left: 0.6rem; font-size: 0.85rem; pointer-events: none; opacity: 0.85; }
+    .el-polta-input {
+      width: 100%; min-height: 44px; padding: 0.5rem 2.3rem 0.5rem 2rem;
+      border-radius: 0.6rem; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(10,15,30,0.75); color: #fff; font: 500 0.88rem 'Barlow', sans-serif;
+    }
+    .el-polta-input::placeholder { color: #8ea3c4; }
+    .el-polta-input:focus { outline: none; border-color: rgba(245,200,66,0.6); box-shadow: 0 0 0 3px rgba(245,200,66,0.15); }
+    .el-polta.is-filtered .el-polta-input { border-color: rgba(245,200,66,0.55); color: #f5d77a; font-weight: 600; }
+    .el-polta-clear {
+      position: absolute; right: 0.3rem; width: 36px; height: 36px; border-radius: 999px;
+      border: 0; background: transparent; color: #f5c842; font-size: 1.25rem; line-height: 1; cursor: pointer;
+    }
+    .el-polta-clear[hidden] { display: none; }
+    .el-polta-clear:hover { background: rgba(245,200,66,0.12); }
+    .el-polta-list {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 60;
+      max-height: 17rem; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      border-radius: 0.7rem; border: 1px solid rgba(245,200,66,0.35);
+      background: linear-gradient(180deg, rgba(13,21,38,0.99), rgba(10,15,30,0.99));
+      box-shadow: 0 16px 40px rgba(0,0,0,0.6); padding: 0.3rem;
+    }
+    .el-polta-list[hidden] { display: none; }
+    .el-polta-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      width: 100%; min-height: 42px; padding: 0.4rem 0.65rem; border: 0; border-radius: 0.5rem;
+      background: transparent; color: #e2e8f0; text-align: left; cursor: pointer; font: 500 0.88rem 'Barlow', sans-serif;
+    }
+    .el-polta-opt small { color: #8ea3c4; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
+    .el-polta-opt.is-active, .el-polta-opt:hover { background: rgba(245,200,66,0.14); color: #fff; }
+    .el-polta-opt[aria-selected="true"] { color: #f5c842; font-weight: 700; }
+    .el-polta-opt.is-all { color: #f5d77a; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.08); border-radius: 0.5rem 0.5rem 0 0; }
+    .el-polta-empty { padding: 0.7rem; color: #9fb4d4; font: 500 0.82rem 'Barlow', sans-serif; }
+
+    /* Grouped-by-politician results */
+    #el-results.el-results-bypol { display: flex; flex-direction: column; gap: 0.55rem; }
+    .el-pg {
+      border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid var(--elc, rgba(245,200,66,0.55));
+      border-radius: 0.8rem; background: linear-gradient(180deg, rgba(17,26,46,0.85), rgba(10,15,30,0.85));
+      overflow: hidden;
+    }
+    .el-pg.is-open { border-color: rgba(245,200,66,0.35); border-left-color: var(--elc, rgba(245,200,66,0.8)); }
+    .el-pg-row {
+      display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 58px;
+      padding: 0.6rem 0.85rem; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer;
+    }
+    .el-pg-row:hover { background: rgba(245,200,66,0.05); }
+    .el-pg-row:focus-visible { outline: 2px solid #f5c842; outline-offset: -2px; }
+    .el-pg-ava {
+      flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 999px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(245,200,66,0.28);
+    }
+    .el-pg-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .el-pg-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.22rem; }
+    .el-pg-name { font: 700 1.02rem/1.15 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; color: #fff; }
+    .el-pg-party { font-weight: 700; font-size: 0.78rem; margin-left: 0.3rem; padding: 0 0.35rem; border-radius: 0.3rem; background: rgba(255,255,255,0.07); }
+    .el-pg-office { font: 500 0.76rem/1.2 'Barlow', sans-serif; color: #9fb4d4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .el-pg-topics { display: flex; flex-wrap: wrap; gap: 0.28rem; margin-top: 0.1rem; }
+    .el-pg-topic {
+      font: 700 0.62rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.2rem 0.45rem; border-radius: 999px;
+      color: var(--elc, #cbd5e1); background: var(--elc-tint, rgba(255,255,255,0.05)); border: 1px solid var(--elc-border, rgba(255,255,255,0.12));
+    }
+    .el-pg-topic[data-ic="on"] { color: var(--pdx-ic, #cbd5e1); border-color: var(--pdx-ic, rgba(255,255,255,0.2)); background: rgba(255,255,255,0.04); }
+    .el-pg-topic.is-more { color: #9fb4d4; }
+    .el-pg-count {
+      flex: 0 0 auto; text-align: center; min-width: 3.4rem; padding: 0.3rem 0.5rem; border-radius: 0.6rem;
+      background: rgba(245,200,66,0.10); border: 1px solid rgba(245,200,66,0.3); color: #f5c842;
+      font: 700 1rem/1 'Barlow Condensed', sans-serif;
+    }
+    .el-pg-count small { display: block; font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.15rem; color: #d9c27a; }
+    .el-pg-chev { flex: 0 0 auto; color: #f5c842; transition: transform 0.18s ease; font-size: 0.9rem; }
+    .el-pg.is-open .el-pg-chev { transform: rotate(90deg); }
+    .el-pg-body { padding: 0.2rem 0.75rem 0.85rem; }
+    .el-pg-body[hidden] { display: none; }
+    .el-pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+    #el-results.is-compact .el-pg-grid { grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 0.6rem; }
+    @media (max-width: 640px) {
+      .el-pg-grid { grid-template-columns: 1fr; }
+      .el-pg-row { gap: 0.55rem; padding: 0.55rem 0.65rem; }
+      .el-pg-ava { width: 2.2rem; height: 2.2rem; }
+      .el-hero { padding: 2.4rem 0.9rem 1.7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .el-pg-chev { transition: none; } }
+  
