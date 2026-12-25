@@ -208,34 +208,28 @@
       background: rgba(19, 28, 52, 0.45);
       color: #b9cae3; font-size: 0.88rem; line-height: 1.45;
     }
-    /* Compact issues summary under the title card: one jump down to "Every topic this bill touches".
-       Mini pills in the topics' family colours, capped at two rows so a bill with many topics
-       stays a short card; the full list is one tap down. */
+    /* Topics this bill touches, under the title card: every topic the bill maps to,
+       inline, as a wrapped grid of pills in each topic's canonical branch colour.
+       No cap, no fold, no jump: each pill links to its topic page (/i/<key>). */
     .pdx-bill-isum {
-      display: block; margin: -0.55rem 0 0.85rem; padding: 0.45rem 0.75rem 0.5rem;
+      display: block; margin: -0.55rem 0 0.85rem; padding: 0.45rem 0.75rem 0.55rem;
       border: 1px solid rgba(245, 200, 66, 0.3); border-radius: 10px;
-      background: rgba(19, 28, 52, 0.55); color: #eef4ff; text-decoration: none; cursor: pointer;
+      background: rgba(19, 28, 52, 0.55); color: #eef4ff;
     }
-    .pdx-bill-isum:hover, .pdx-bill-isum:focus-visible { border-color: rgba(245, 200, 66, 0.7); }
-    .pdx-bill-isum-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.1rem 0.8rem; }
+    .pdx-bill-isum-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; margin: 0; }
     .pdx-bill-isum-k { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.04em; color: #f5c842; }
-    .pdx-bill-isum-go { font-size: 0.76rem; color: #9fb4d4; white-space: nowrap; }
     .pdx-bill-isum-chips {
-      position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px;
-      margin-top: 0.35rem; max-height: 46px; overflow: hidden;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px 5px;
+      margin-top: 0.35rem;
     }
     .pdx-bill-isum .pdx-bill-isum-chip {
       display: inline-flex; align-items: center; gap: 0.22rem; flex: 0 1 auto; min-width: 0; max-width: 100%;
-      min-height: 21px; height: 21px; padding: 0 0.45rem; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 600; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      border-left-width: 3px;
+      min-height: 24px; padding: 2px 0.5rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; line-height: 1.15; white-space: normal;
+      border-left-width: 3px; text-decoration: none; cursor: pointer;
     }
+    .pdx-bill-isum .pdx-bill-isum-chip:hover, .pdx-bill-isum .pdx-bill-isum-chip:focus-visible { filter: brightness(1.2); outline: 1px solid rgba(245, 200, 66, 0.6); outline-offset: 1px; }
     .pdx-bill-isum-n { flex: none; font-size: 0.66rem; font-weight: 700; opacity: 0.85; }
-    .pdx-bill-isum-chips[data-pdx-isum-more]::after {
-      content: attr(data-pdx-isum-more); position: absolute; right: 0; bottom: 0; height: 21px;
-      display: inline-flex; align-items: center; padding: 0 0.4rem 0 1.2rem; font-size: 0.7rem; font-weight: 700; color: #f5c842;
-      background: linear-gradient(90deg, rgba(15, 22, 42, 0) 0%, rgba(15, 22, 42, 0.96) 35%);
-    }
     #pdx-bill-topics { scroll-margin-top: 76px; }
     #pdx-bill-topics.pdx-flash { outline: 2px solid rgba(245, 200, 66, 0.6); outline-offset: 4px; }
     .pdx-bill-meta {
@@ -1592,8 +1586,34 @@
         host.setAttribute('data-pdx-fam-painted', '1');
       }
     }
+    // "Topics this bill touches" pills under the title card: canonical topic order
+    // (family colour order, the same order groupAlso uses), each tinted by tint().
+    function orderSummary() {
+      var boxes = document.querySelectorAll('[data-pdx-bill-issue-summary] .pdx-bill-isum-chips');
+      for (var i = 0; i < boxes.length; i++) {
+        var box = boxes[i];
+        if (box.getAttribute('data-pdx-fam-painted') === '1') continue;
+        var chips = [].slice.call(box.querySelectorAll('[data-pdx-bill-tag]'));
+        if (chips.length < 2) continue;
+        var groups = familyGroups(chips.map(function (c) { return c.getAttribute('data-pdx-bill-tag') || ''; }));
+        if (!groups || !groups.length) continue;
+        var byKey = Object.create(null);
+        chips.forEach(function (c) {
+          var k = c.getAttribute('data-pdx-bill-tag') || '';
+          if (k && !byKey[k]) byKey[k] = c;
+        });
+        var frag = document.createDocumentFragment();
+        groups.forEach(function (g) {
+          g.keys.forEach(function (k) { if (byKey[k]) frag.appendChild(byKey[k]); });
+        });
+        chips.forEach(function (c) { if (c.parentNode === box) frag.appendChild(c); });
+        box.appendChild(frag);
+        box.setAttribute('data-pdx-fam-painted', '1');
+      }
+    }
     function paintFamilies() {
       tint();
+      orderSummary();
       groupAlso();
       groupKeyedList('[data-pdx-bill-issues]', 'li[data-pdx-bill-issue-key]', 'data-pdx-bill-issue-key', 'pdx-bill-issues-fam');
       groupKeyedList('[data-pdx-bill-topics]', 'li[data-pdx-bill-topic]', 'data-pdx-bill-topic', 'pdx-bill-topics-fam');
@@ -1639,39 +1659,6 @@
         }
       }
     });
-    // The compact issues summary under the title card jumps down to "Every topic this bill touches".
-    document.addEventListener('click', function (ev) {
-      var t = ev.target && ev.target.closest ? ev.target.closest('[data-pdx-bill-issue-summary]') : null;
-      if (!t || !plainClick(ev)) return;
-      // The anchor is set on the topics section at click time, so the rendered
-      // "Every topic this bill touches" markup stays exactly as it was.
-      var sec = document.getElementById('pdx-bill-topics') || document.querySelector('#pdx-bill-doc [data-pdx-bill-issues]');
-      if (!sec) return;
-      if (!sec.id) sec.id = 'pdx-bill-topics';
-      ev.preventDefault();
-      try { sec.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { sec.scrollIntoView(); }
-      flash(sec);
-      try { sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true }); } catch (e) {}
-    });
-    // Compact issues summary: its mini pills are capped at two rows; when some are cut off,
-    // mark the row with "+N more" (the full list is one tap down in "Every topic this bill touches").
-    function isumMore() {
-      var boxes = document.querySelectorAll('.pdx-bill-isum-chips');
-      for (var i = 0; i < boxes.length; i++) {
-        var box = boxes[i];
-        var limit = box.getBoundingClientRect().bottom + 1;
-        var hidden = 0;
-        var chips = box.querySelectorAll('.pdx-bill-isum-chip');
-        for (var j = 0; j < chips.length; j++) if (chips[j].getBoundingClientRect().top >= limit) hidden++;
-        if (hidden) box.setAttribute('data-pdx-isum-more', '+' + hidden + ' more');
-        else box.removeAttribute('data-pdx-isum-more');
-      }
-    }
-    if (document.readyState === 'complete') isumMore();
-    else window.addEventListener('load', isumMore);
-    setTimeout(isumMore, 800);
-    var isumTimer = null;
-    window.addEventListener('resize', function () { clearTimeout(isumTimer); isumTimer = setTimeout(isumMore, 150); });
     // Arriving on /b/…#pdx-topic-<key> (an issue drawer's bill link): land on that row.
     function arrive() {
       var m = /^#pdx-topic-([A-Za-z0-9_]+)$/.exec(location.hash || '');
