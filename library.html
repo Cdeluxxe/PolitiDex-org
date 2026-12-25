@@ -372,7 +372,6 @@
       h1.dlib-title.dlib-title-engraved { font-size: clamp(1.45rem, 6.4vw, 1.8rem); }
       .dlib-title-orn { max-width: 2rem; }
     }
-    }
 
     /* The only thing a reader sees if JavaScript never runs. It claims what this
        address is, which is true, rather than leaving them with an empty grid. */
@@ -396,6 +395,21 @@
         linear-gradient(180deg, rgba(11,17,32,0.12) 0%, rgba(11,17,32,0.18) 45%, rgba(11,17,32,0.80) 86%, #0b1120 100%),
         radial-gradient(ellipse at 50% 45%, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0.30) 45%, rgba(11,17,32,0) 78%);
     }
+    /* Gold-tooled bookplate frame: fine double gold hairline plus inline SVG
+       filigree corner flourishes. Decorative only. */
+    .dlib-head {
+      border: 1px solid rgba(241,207,106,0.78);
+      box-shadow: inset 0 0 0 3px rgba(11,17,32,0.55), inset 0 0 0 4px rgba(241,207,106,0.42), 0 0 18px rgba(184,134,42,0.18);
+    }
+    .dlib-filigree { position: absolute; width: 3.1rem; height: 3.1rem; pointer-events: none; z-index: 0; filter: drop-shadow(0 0 4px rgba(214,160,58,0.45)); }
+    .dlib-filigree svg { display: block; width: 100%; height: 100%; }
+    .dlib-filigree-tl { top: 0.35rem; left: 0.35rem; }
+    .dlib-filigree-tr { top: 0.35rem; right: 0.35rem; transform: scaleX(-1); }
+    .dlib-filigree-bl { bottom: 0.35rem; left: 0.35rem; transform: scaleY(-1); }
+    .dlib-filigree-br { bottom: 0.35rem; right: 0.35rem; transform: scale(-1); }
+    .dlib-head .dlib-eyebrow, .dlib-head h1, .dlib-head .dlib-sub { position: relative; z-index: 1; }
+    @media (max-width: 380px) { .dlib-filigree { width: 2.4rem; height: 2.4rem; } }
+
     .dlib-head::after {
       content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 1px; pointer-events: none;
       background: linear-gradient(90deg, transparent, rgba(212,175,55,0.75), transparent);
@@ -758,6 +772,10 @@
   <section id="digital-library">
     <div class="dlib-shell">
       <div class="dlib-head">
+        <span class="dlib-filigree dlib-filigree-tl" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#f1cf6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 40 V12 Q3 3 12 3 H40"/><path d="M9 44 V17 Q9 9 17 9 H44" stroke-width="1" opacity=".8"/><path d="M14 30 C14 20 20 14 30 14" stroke-width="1.1"/><path d="M30 14 C27 9 20 10 21 15 C22 19 28 18 27 14" stroke-width="1.1"/><path d="M14 30 C9 27 10 20 15 21 C19 22 18 28 14 27" stroke-width="1.1"/><path d="M17 17 L23 23" stroke-width="1"/><circle cx="23.5" cy="23.5" r="1.6" fill="#f6dc8a" stroke="none"/><path d="M40 3 C44 3 46 6 44 8" stroke-width="1"/><path d="M3 40 C3 44 6 46 8 44" stroke-width="1"/></svg></span>
+        <span class="dlib-filigree dlib-filigree-tr" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#f1cf6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 40 V12 Q3 3 12 3 H40"/><path d="M9 44 V17 Q9 9 17 9 H44" stroke-width="1" opacity=".8"/><path d="M14 30 C14 20 20 14 30 14" stroke-width="1.1"/><path d="M30 14 C27 9 20 10 21 15 C22 19 28 18 27 14" stroke-width="1.1"/><path d="M14 30 C9 27 10 20 15 21 C19 22 18 28 14 27" stroke-width="1.1"/><path d="M17 17 L23 23" stroke-width="1"/><circle cx="23.5" cy="23.5" r="1.6" fill="#f6dc8a" stroke="none"/><path d="M40 3 C44 3 46 6 44 8" stroke-width="1"/><path d="M3 40 C3 44 6 46 8 44" stroke-width="1"/></svg></span>
+        <span class="dlib-filigree dlib-filigree-bl" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#f1cf6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 40 V12 Q3 3 12 3 H40"/><path d="M9 44 V17 Q9 9 17 9 H44" stroke-width="1" opacity=".8"/><path d="M14 30 C14 20 20 14 30 14" stroke-width="1.1"/><path d="M30 14 C27 9 20 10 21 15 C22 19 28 18 27 14" stroke-width="1.1"/><path d="M14 30 C9 27 10 20 15 21 C19 22 18 28 14 27" stroke-width="1.1"/><path d="M17 17 L23 23" stroke-width="1"/><circle cx="23.5" cy="23.5" r="1.6" fill="#f6dc8a" stroke="none"/><path d="M40 3 C44 3 46 6 44 8" stroke-width="1"/><path d="M3 40 C3 44 6 46 8 44" stroke-width="1"/></svg></span>
+        <span class="dlib-filigree dlib-filigree-br" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="#f1cf6a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 40 V12 Q3 3 12 3 H40"/><path d="M9 44 V17 Q9 9 17 9 H44" stroke-width="1" opacity=".8"/><path d="M14 30 C14 20 20 14 30 14" stroke-width="1.1"/><path d="M30 14 C27 9 20 10 21 15 C22 19 28 18 27 14" stroke-width="1.1"/><path d="M14 30 C9 27 10 20 15 21 C19 22 18 28 14 27" stroke-width="1.1"/><path d="M17 17 L23 23" stroke-width="1"/><circle cx="23.5" cy="23.5" r="1.6" fill="#f6dc8a" stroke="none"/><path d="M40 3 C44 3 46 6 44 8" stroke-width="1"/><path d="M3 40 C3 44 6 46 8 44" stroke-width="1"/></svg></span>
         <div class="dlib-eyebrow"><span aria-hidden="true">📜</span> Bills &amp; Legislation</div>
         <h1 class="dlib-title dlib-title-engraved"><span class="dlib-title-row"><span class="dlib-title-orn" aria-hidden="true"></span><span class="dlib-title-text">The <span class="dlib-dropcap">L</span>egal <span class="dlib-dropcap">L</span>ibrary</span><span class="dlib-title-orn dlib-title-orn-r" aria-hidden="true"></span></span><span class="dlib-title-rule" aria-hidden="true"></span></h1>
         <p class="dlib-sub">Every bill PolitiDex tracks, federal and state, in one compact list. Search by number, nickname, sponsor or topic, browse by issue, or narrow by status, session and federal vs. state. Pick a topic to see which bills support it and which oppose it. The Explore tab searches everything else PolitiDex tracks.</p>
