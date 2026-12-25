@@ -331,6 +331,48 @@
       -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 2px 3px rgba(0,0,0,0.85)) drop-shadow(0 0 14px rgba(0,0,0,0.55));
     }
+    /* Gold-foil title: richer metallic gradient, warm brass glow, matching
+       decorative L drop caps, and thin ornamental gold hairlines beside and
+       under the name. */
+    h1.dlib-title.dlib-title-engraved {
+      display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+      background: none; -webkit-text-fill-color: initial; color: inherit; filter: none;
+    }
+    .dlib-title-row { display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; }
+    .dlib-title-text {
+      background: linear-gradient(180deg, #fffbe6 0%, #ffe9a3 18%, #f3cf6b 38%, #c9962e 56%, #f8e29a 72%, #b8862a 88%, #f4d77f 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255,244,200,0.55)) drop-shadow(0 2px 3px rgba(0,0,0,0.9)) drop-shadow(0 0 10px rgba(214,160,58,0.55)) drop-shadow(0 0 22px rgba(184,134,42,0.35));
+      white-space: nowrap;
+    }
+    .dlib-dropcap {
+      display: inline-block; font-size: 1.28em; line-height: 0.8;
+      transform: translateY(-0.03em); margin-right: 0.01em;
+      background: linear-gradient(180deg, #fffdf0 0%, #ffe7a0 22%, #e8bb4e 46%, #b07f22 64%, #f6dc8c 82%, #c9972f 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    }
+    .dlib-title-orn {
+      flex: 1 1 1.2rem; max-width: 5rem; height: 1px; position: relative;
+      background: linear-gradient(90deg, transparent, rgba(244,215,127,0.95));
+    }
+    .dlib-title-orn-r { background: linear-gradient(90deg, rgba(244,215,127,0.95), transparent); }
+    .dlib-title-orn::after {
+      content: ''; position: absolute; top: 50%; width: 0.38rem; height: 0.38rem;
+      border: 1px solid rgba(244,215,127,0.95); transform: translateY(-50%) rotate(45deg);
+      background: rgba(11,17,32,0.6);
+    }
+    .dlib-title-orn::after { right: -0.1rem; }
+    .dlib-title-orn-r::after { right: auto; left: -0.1rem; }
+    .dlib-title-rule {
+      display: block; width: min(16rem, 70%); height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244,215,127,0.9) 30%, rgba(255,244,200,1) 50%, rgba(244,215,127,0.9) 70%, transparent);
+      box-shadow: 0 0 8px rgba(214,160,58,0.45);
+    }
+    @media (max-width: 380px) {
+      h1.dlib-title.dlib-title-engraved { font-size: clamp(1.45rem, 6.4vw, 1.8rem); }
+      .dlib-title-orn { max-width: 2rem; }
+    }
+    }
 
     /* The only thing a reader sees if JavaScript never runs. It claims what this
        address is, which is true, rather than leaving them with an empty grid. */
@@ -717,7 +759,7 @@
     <div class="dlib-shell">
       <div class="dlib-head">
         <div class="dlib-eyebrow"><span aria-hidden="true">📜</span> Bills &amp; Legislation</div>
-        <h1 class="dlib-title dlib-title-engraved">The Legal Library</h1>
+        <h1 class="dlib-title dlib-title-engraved"><span class="dlib-title-row"><span class="dlib-title-orn" aria-hidden="true"></span><span class="dlib-title-text">The <span class="dlib-dropcap">L</span>egal <span class="dlib-dropcap">L</span>ibrary</span><span class="dlib-title-orn dlib-title-orn-r" aria-hidden="true"></span></span><span class="dlib-title-rule" aria-hidden="true"></span></h1>
         <p class="dlib-sub">Every bill PolitiDex tracks, federal and state, in one compact list. Search by number, nickname, sponsor or topic, browse by issue, or narrow by status, session and federal vs. state. Pick a topic to see which bills support it and which oppose it. The Explore tab searches everything else PolitiDex tracks.</p>
       </div>
       <div class="dlib-searchbar">
