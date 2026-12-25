@@ -945,7 +945,7 @@ window.PDX_BILL_SEARCH = [
   ["2025GS","H.B. 269","Privacy Protections in Sex-designated Areas","enacted","house",["lgbtq_rights"],{"lgbtq_rights":"o"}],
   ["2025GS","H.B. 274","Water Amendments","enacted","house",["water"],{"water":"s"}],
   ["2025GS","H.B. 281","Health Curriculum and Procedures Amendments","enacted","house",["edu_parental"],{"edu_parental":"s"}],
-  ["2025GS","H.B. 285","Water Infrastructure Modifications","enacted","house",["infrastructure","water","water_storage"],{"infrastructure":"s","water":"s","water_storage":"s"}],
+  ["2025GS","H.B. 285","Water Infrastructure Modifications","enacted","house",["infrastructure","water","water_storage"],{"infrastructure":"s","water":"o","water_storage":"s"}],
   ["2025GS","H.B. 290","Bicycle Lane Safety Amendments","enacted","house",["transit"],{"transit":"s"}],
   ["2025GS","H.B. 293","Vehicle Sales Tax Amendments","failed","house",["lower_taxes"],{"lower_taxes":"s"}],
   ["2025GS","H.B. 300","Amendments to Election Law","enacted","house",["voting_access","voter_id"],{"voting_access":"o","voter_id":"s"}],

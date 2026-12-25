@@ -3570,7 +3570,7 @@
         'box-shadow:0 6px 18px rgba(212,175,55,0.28),inset 0 1px 0 rgba(255,255,255,0.45);cursor:pointer;}' +
       '.pdxgap-sheet .pdxsa-share-btn.pdxgap-sharecta:hover,.pdxgap-sheet .pdxsa-share-btn.pdxgap-sharecta:focus-visible{color:#0a0f1e;filter:brightness(1.06);outline:2px solid #f6efd9;outline-offset:2px;}' +
       '.pdxgap-sheet .pdxgap-sharecta .pdxsa-ico{font-size:1.05rem;}' +
-      '@media (max-width:339px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
+      '@media (max-width:640px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
         '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body>.pdxgap-sig,.pdxgap-sheet .pdxgap-body>.pdxgap-qp{grid-column:1 / -1;grid-row:auto;}' +
         '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:13;}}' +
       '}';

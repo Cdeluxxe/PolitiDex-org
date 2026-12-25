@@ -176,5 +176,45 @@ const fi = sandbox.window.PDXFormalIndex || sandbox.window.PDX_FORMAL_INDEX || s
 const coxFormal = fi && (fi.byId?.cox || fi.counts?.cox || fi.cox || (typeof fi.get === "function" && fi.get("cox")) || (typeof fi.forPerson === "function" && fi.forPerson("cox")) || (typeof fi.has === "function" && fi.has("cox")));
 ok(!!fi && !!coxFormal, "formal-index.js resolves Cox formal record (" + JSON.stringify(coxFormal) + ")");
 
+// 8. H.B. 285 (2025GS) cuts against water, and the issue drawer stacks on phones
+const hb285 = billDocs["2025GS|H.B. 285"];
+const hb285Water = (hb285 && hb285.m || []).find(m => m.k === "water");
+const hb285Storage = (hb285 && hb285.m || []).find(m => m.k === "water_storage");
+const hb285Infra = (hb285 && hb285.m || []).find(m => m.k === "infrastructure");
+ok(!!hb285Water && hb285Water.d === "o", "db/bill-docs.json maps 2025GS H.B. 285 water as opposes (got " + (hb285Water && hb285Water.d) + ")");
+ok(!!hb285Storage && hb285Storage.d === "s" && !!hb285Infra && hb285Infra.d === "s", "2025GS H.B. 285 keeps water_storage and infrastructure as supports");
+
+const idxSrc = fs.readFileSync(path.join(ROOT, "bill-search-index.js"), "utf8");
+const idxWin = {};
+vm.runInNewContext(idxSrc, { window: idxWin });
+const idxRows = idxWin.PDX_BILL_SEARCH || [];
+const idx285 = idxRows.find(r => r[0] === "2025GS" && r[1] === "H.B. 285");
+const idxDir = idx285 && idx285[6];
+ok(!!idxDir && idxDir.water === "o" && idxDir.water_storage === "s" && idxDir.infrastructure === "s",
+  "bill-search-index.js maps 2025GS H.B. 285 water as o and keeps water_storage/infrastructure as s (got " + JSON.stringify(idxDir) + ")");
+
+const mig1057 = fs.readFileSync(path.join(ROOT, "netlify/database/migrations/20270101001057_vr_utah_cox_gsl_pilot.sql"), "utf8");
+const hb285Block = mig1057.slice(mig1057.indexOf("-- 2025GS H.B. 285"), mig1057.indexOf("-- 2026GS H.B. 392"));
+const waterInsert = hb285Block.slice(hb285Block.indexOf("issue_key = 'water'"), hb285Block.indexOf("issue_key = 'infrastructure'"));
+ok(waterInsert.includes("'yea_opposes'") && !waterInsert.includes("'yea_supports'"),
+  "20270101001057 maps 2025GS H.B. 285 water as yea_opposes");
+ok(hb285Block.includes("issue_key = 'water_storage'") && hb285Block.includes("issue_key = 'infrastructure'") && (hb285Block.match(/'yea_supports'/g) || []).length === 2,
+  "20270101001057 keeps 2025GS H.B. 285 water_storage and infrastructure as yea_supports");
+
+const mig1058Path = path.join(ROOT, "netlify/database/migrations/20270101001058_fix_hb285_water_direction.sql");
+const mig1058 = fs.existsSync(mig1058Path) ? fs.readFileSync(mig1058Path, "utf8") : "";
+ok(/UPDATE\s+vr_measure_issues/i.test(mig1058) && mig1058.includes("support_meaning = 'yea_opposes'") && mig1058.includes("H.B. 285") && mig1058.includes("2025GS") && mig1058.includes("issue_key = 'water'"),
+  "20270101001058 updates 2025GS H.B. 285 water to yea_opposes for databases that already applied 20270101001057");
+
+const cssSrc = fs.readFileSync(path.join(ROOT, "consistency.js"), "utf8");
+const stackNeedle = ".pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}";
+const stackAt = cssSrc.indexOf(stackNeedle);
+const mediaBefore = stackAt >= 0 ? cssSrc.lastIndexOf("@media", stackAt) : -1;
+const mediaRule = mediaBefore >= 0 ? cssSrc.slice(mediaBefore, stackAt + 420) : "";
+ok(mediaRule.startsWith("@media (max-width:640px)") && mediaRule.includes("pdxgap-qp{order:13;}") && mediaRule.includes("grid-column:1 / -1"),
+  "Issue drawer .pdxgap-body stacks into one column at max-width 640px, with Quick proof under the stated summary");
+ok(!cssSrc.includes("@media (max-width:339px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}"),
+  "Issue drawer no longer waits until 339px before stacking .pdxgap-body");
+
 console.log("\nResult: " + pass + " passed, " + fail + " failed");
 if (fail > 0) process.exit(1);
