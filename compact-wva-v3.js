@@ -717,24 +717,90 @@
     try { placeTopChips(hero, box); } catch (e) {}
   }
 
-  // Money chips (FEC raised + AIPAC Tracker) and the Spotlight chip sit right
-  // under the Word vs Action breakdown. The money chips are the letterhead's own
-  // chips (moved, not copied, so their live repaints keep working); the Spotlight
-  // chip is the "In the news" Spotlight tile, moved up with its own wiring.
+  // Money chips (FEC raised + AIPAC Tracker) live in their own self-contained
+  // CAMPAIGN FINANCE console module directly below the Word vs Action card.
+  // The chips are the letterhead's own nodes (moved, not copied, so live
+  // repaints keep working). The Spotlight tile stays in the "On this page"
+  // panel below Campaign Finance (see below).
+  // Placement below the card is done by grid-row in wva-lens.css: the hero is a
+  // grid, and an auto-placed full-width item drops into the first free row
+  // (row 6, between the Bills pill and the card) whatever the DOM order.
   function placeTopChips(hero, box) {
-    var strip = box.querySelector(':scope > .pdxv3-topchips');
-    if (!strip) {
-      strip = document.createElement('div');
-      strip.className = 'pdxv3-topchips';
-      strip.setAttribute('role', 'group');
-      strip.setAttribute('aria-label', 'Money and Spotlight');
+    var fin = hero.querySelector(':scope > .pdxv3-finance-mod');
+    if (!fin) {
+      fin = document.createElement('section');
+      fin.className = 'pdxv3-finance-mod';
+      fin.setAttribute('aria-label', 'Campaign Finance');
+      fin.innerHTML =
+        '<span class="pdxv3-finance-brk" aria-hidden="true"></span>' +
+        '<div class="pdxv3-finance-hd">' +
+          '<span class="pdxv3-finance-eyebrow">Campaign Finance</span>' +
+          '<span class="pdxv3-finance-rule" aria-hidden="true"></span>' +
+        '</div>' +
+        '<div class="pdxv3-finance-chips" role="group" aria-label="Campaign finance figures"></div>' +
+        '<div class="pdxv3-finance-meter" hidden>' +
+          '<div class="pdxv3-finance-meter-lbl"><span>Accepted share of raised</span><span class="pdxv3-finance-meter-pct"></span></div>' +
+          '<div class="pdxv3-finance-meter-track" aria-hidden="true"><span class="pdxv3-finance-meter-fill"></span></div>' +
+        '</div>';
     }
-    if (strip.parentNode !== box || strip.nextElementSibling) box.appendChild(strip);
-    var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host');
-    for (var i = 0; i < money.length; i++) strip.appendChild(money[i]);
-    var spot = hero.querySelector('.pdx-onpage [data-pdx-guide="spotlight-modal-section"]');
-    if (spot) strip.appendChild(spot);
-    strip.hidden = !strip.children.length;
+    if (fin.parentNode !== hero || box.nextElementSibling !== fin) {
+      hero.insertBefore(fin, box.nextSibling);
+    }
+    var finChips = fin.querySelector('.pdxv3-finance-chips');
+    var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host, .pdxv3-topchips .pdx-mchip-host');
+    for (var i = 0; i < money.length; i++) finChips.appendChild(money[i]);
+    fin.hidden = !finChips.children.length;
+    try { paintFinanceMeter(fin, finChips); } catch (e) {}
+
+    // Spotlight: the "In the news" Spotlight tile stays in the "On this page"
+    // panel, which sits directly below the Campaign Finance module. It is not
+    // moved out: the panel's own tap handler lives on the panel, and the panel
+    // repaints rebuild its contents, so a tile moved into the Word vs Action
+    // card lost its tap and left a stale copy behind on every repaint (the
+    // duplicate "Spotlight" chips). wva-lens.css shows it there as the chip.
+    var strips = hero.querySelectorAll('.pdxv3-topchips');
+    for (var s = 0; s < strips.length; s++) {
+      var stale = strips[s].querySelectorAll('[data-pdx-guide="spotlight-modal-section"]');
+      for (var k = 0; k < stale.length; k++) stale[k].parentNode.removeChild(stale[k]);
+      if (!strips[s].children.length) strips[s].parentNode.removeChild(strips[s]);
+    }
+  }
+
+
+  // "$2.68M raised" / "$354,151 accepted" / "$1.2B" -> dollars, or null.
+  function financeAmount(txt) {
+    var m = /\$\s*([0-9][0-9,]*(?:\.[0-9]+)?)\s*([KMB])?/i.exec(String(txt || ''));
+    if (!m) return null;
+    var n = parseFloat(m[1].replace(/,/g, ''));
+    if (!isFinite(n)) return null;
+    var u = (m[2] || '').toUpperCase();
+    return n * (u === 'B' ? 1e9 : u === 'M' ? 1e6 : u === 'K' ? 1e3 : 1);
+  }
+  // Proportion bar: accepted (AIPAC / PAC tracker) as a share of FEC raised.
+  // Only drawn when both figures parse and raised is above zero.
+  function paintFinanceMeter(fin, chips) {
+    var meter = fin.querySelector('.pdxv3-finance-meter');
+    if (!meter) return;
+    var raisedEl = chips.querySelector('[data-pdx-fec-chip] .pdx-mchip-fig');
+    var accEl = chips.querySelector('[data-pdx-atk-host] .pdx-mchip-fig, [data-pdx-atk-chip] .pdx-mchip-fig');
+    var raised = raisedEl ? financeAmount(raisedEl.textContent) : null;
+    var acc = accEl ? financeAmount(accEl.textContent) : null;
+    if (!(raised > 0) || acc === null || !(acc >= 0)) {
+      meter.hidden = true;
+      fin.classList.remove('has-meter');
+      return;
+    }
+    var share = acc / raised;
+    var pct = Math.min(100, share * 100);
+    var label = share > 1 ? '>100%' : (pct < 1 && pct > 0 ? '<1%' : Math.round(pct) + '%');
+    var fill = meter.querySelector('.pdxv3-finance-meter-fill');
+    var pctEl = meter.querySelector('.pdxv3-finance-meter-pct');
+    if (fill) fill.style.width = Math.max(pct, pct > 0 ? 1.5 : 0).toFixed(2) + '%';
+    if (pctEl) pctEl.textContent = label;
+    meter.hidden = false;
+    meter.setAttribute('role', 'img');
+    meter.setAttribute('aria-label', 'Accepted amount is ' + label + ' of the amount raised');
+    fin.classList.add('has-meter');
   }
 
   // ── 2. COMPACT SIDE-BY-SIDE STANCE CARDS ─────────────────────────────────
@@ -1157,6 +1223,13 @@
       try { decorateAll(); } catch (e) {}
     }, 60);
   }
+  window.PDXCompactWva = {
+    refresh: function () {
+      if (pending) { clearTimeout(pending); pending = 0; }
+      try { mountHeader(); } catch (e) {}
+      try { decorateAll(); } catch (e) {}
+    }
+  };
   function start() {
     schedule();
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}

@@ -1634,9 +1634,12 @@
   function meansHtml(hasPct) {
     if (!hasPct) return '';
     return '' +
-      '<p class="pdxwa-means">' +
-        '<span class="pdxwa-means-k">What this measures</span>' +
-        '<span class="pdxwa-means-v">' + esc(FRAME.means) +
+      '<p class="pdxwa-means" data-pdxwa-tip-host="1">' +
+        '<button type="button" class="pdxwa-tip-btn" data-pdxwa-tip="means" aria-expanded="false">' +
+          '<span class="pdxwa-means-k">What this measures</span>' +
+          '<span class="pdxwa-tip-ico" aria-hidden="true">ⓘ</span>' +
+        '</button>' +
+        '<span class="pdxwa-means-v pdxwa-tip-pop" role="tooltip">' + esc(FRAME.means) +
           '<span class="pdxwa-means-not">' + esc(FRAME.notClaim) + '</span>' +
         '</span>' +
       '</p>';
@@ -1827,10 +1830,23 @@
       var label = 'Issues in this score · ' + w + ' issue' + (w === 1 ? '' : 's') +
         ' by result' + (fm ? ' · ' + fm + ' on the formal record only' : '') +
         ' — the full map is All Issues by Topic, below';
-      return '<div class="pdxwa-idxlid">' +
-          '<!--PDXSP:lid id="' + LID_INDEX_KEY + '" label="' + label + '" defer-->' +
-          oc +
-          '<!--PDXSP:/lid-->' +
+      var tipNote = w + ' issue' + (w === 1 ? '' : 's') + ' scored by result' +
+        (fm ? ' and ' + fm + ' on the formal record only' : '') +
+        '. The full topic map is in All Issues by Topic below.';
+      return '<div class="pdxwa-idxlid pdxwa-idxlid-compact">' +
+          '<div class="pdxwa-idxlid-bar">' +
+            '<div class="pdxwa-idxlid-lidwrap">' +
+              '<!--PDXSP:lid id="' + LID_INDEX_KEY + '" label="' + label + '" defer-->' +
+              oc +
+              '<!--PDXSP:/lid-->' +
+            '</div>' +
+            '<span class="pdxwa-tip-host pdxwa-idxlid-tip">' +
+              '<button type="button" class="pdxwa-tip-btn pdxwa-tip-btn-icon" data-pdxwa-tip="idxlid" aria-expanded="false" aria-label="About Issues in this score">' +
+                '<span class="pdxwa-tip-ico" aria-hidden="true">ⓘ</span>' +
+              '</button>' +
+              '<span class="pdxwa-tip-pop" role="tooltip">' + esc(tipNote) + '</span>' +
+            '</span>' +
+          '</div>' +
         '</div>';
     } catch (e) { return ''; }
   }
@@ -3733,13 +3749,12 @@
     var tok = fileTok || r.verdict.token;
     var o = outcomeFor(tok);
     var judged = !!JUDGED_TOKENS[tok];
-    var bits = [];
-    // The count and the lane, so the depth behind the cue is legible without
-    // opening anything. Not the strength word — that is what the Thin evidence
-    // flag says, and saying it twice on one line is how a row grows.
-    if (r.evidence.total) bits.push(r.evidence.total + ' receipt' + (r.evidence.total === 1 ? '' : 's'));
-    if (r.verdict.basis === 'public_record') bits.push('public record');
-    else if (r.evidence.actions) bits.push(_laneNoun(r, r.evidence.actions));
+    var rcptTxt = r.evidence.total
+      ? (r.evidence.total + ' receipt' + (r.evidence.total === 1 ? '' : 's'))
+      : '';
+    var actTxt = r.verdict.basis === 'public_record'
+      ? 'public record'
+      : (r.evidence.actions ? _laneNoun(r, r.evidence.actions) : '');
     // Same issue, same colour, one section down. These rows sit inside a bucket
     // whose heading already carries the outcome colour, so without this the only
     // colour on the line belonged to the bucket it happened to fall into — and
@@ -3787,23 +3802,25 @@
             '<span class="pdxwa-oc-issue">' + esc(r.label) + '</span>' +
             (said ? '<span class="pdxwa-oc-said"' + (cov ? ' data-pdx-cov-chip="' + esc(cov.kind) + '"' : '') + '>' + esc(said) + '</span>' : '') +
             (cov ? '<span class="pdxwa-oc-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' + esc(cov.label) + '</span>' : '') +
-            (bits.length ? '<span class="pdxwa-oc-meta">' + esc(bits.join(' · ')) + '</span>' : '') +
             flags +
           '</span>' +
-          // The result, on the row, in the same word the bucket switcher used. It is
-          // redundant beside its own bucket heading and deliberately kept: on a phone
-          // one bucket is on screen at a time, and a reader arriving on this row from
-          // a deep link has no heading above them at all. The figure rides with it,
-          // in one block, so the word and the number that qualifies it can never be
-          // read apart or wrap away from each other.
-          (o || pct.html
+          '<span class="pdxwa-oc-go" aria-hidden="true">›</span>' +
+          // Card footer: left side pairs the verdict cue ("Backed it up") with
+          // receipts; right side pairs votes/actions with the per-issue figure.
+          // Both stay inside .pdxwa-oc-res as one unit.
+          (o || pct.html || rcptTxt || actTxt
             ? '<span class="pdxwa-oc-res">' +
-                (o ? '<span class="pdxwa-oc-cue" style="color:' + o.col + ';border-color:' + o.col + '55;">' +
-                       esc(o.short) + '</span>' : '') +
-                pct.html +
+                '<span class="pdxwa-oc-pair pdxwa-oc-pair-l">' +
+                  (o ? '<span class="pdxwa-oc-cue" style="color:' + o.col + ';border-color:' + o.col + '55;">' +
+                         esc(o.short) + '</span>' : '') +
+                  (rcptTxt ? '<span class="pdxwa-oc-meta pdxwa-oc-meta-rcpt">' + esc(rcptTxt) + '</span>' : '') +
+                '</span>' +
+                '<span class="pdxwa-oc-pair pdxwa-oc-pair-r">' +
+                  (actTxt ? '<span class="pdxwa-oc-meta pdxwa-oc-meta-act">' + esc(actTxt) + '</span>' : '') +
+                  pct.html +
+                '</span>' +
               '</span>'
             : '') +
-          '<span class="pdxwa-oc-go" aria-hidden="true">›</span>' +
         '</button>' +
         (scored ? '' : _outcomePub(r, rid)) +
       '</li>';
@@ -8114,6 +8131,42 @@
       if (!rows.length) return '';
       return '<ul class="pdxwa-dots">' + rows.map(dotRowHtml).join('') + '</ul>';
     } catch (e) { return ''; }
+  }
+
+  // Hover/focus on desktop (CSS) + tap toggle & outside-tap/Escape dismiss on mobile
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function' && !window.__pdxWaTipWired) {
+    window.__pdxWaTipWired = true;
+    var _closeAllTips = function (except) {
+      try {
+        var open = document.querySelectorAll('[data-pdxwa-tip-host].is-tip-open, .pdxwa-tip-host.is-tip-open');
+        for (var i = 0; i < open.length; i++) {
+          if (except && open[i] === except) continue;
+          open[i].classList.remove('is-tip-open');
+          var b = open[i].querySelector('.pdxwa-tip-btn');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        }
+      } catch (e) {}
+    };
+    document.addEventListener('click', function (ev) {
+      var t = ev && ev.target;
+      if (!t || !t.closest) { _closeAllTips(); return; }
+      var btn = t.closest('.pdxwa-tip-btn[data-pdxwa-tip]');
+      if (btn) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var host = btn.closest('[data-pdxwa-tip-host], .pdxwa-tip-host');
+        if (!host) return;
+        var willOpen = !host.classList.contains('is-tip-open');
+        _closeAllTips(host);
+        host.classList.toggle('is-tip-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        return;
+      }
+      if (!t.closest('[data-pdxwa-tip-host], .pdxwa-tip-host')) _closeAllTips();
+    }, false);
+    document.addEventListener('keydown', function (ev) {
+      if (ev && ev.key === 'Escape') _closeAllTips();
+    }, false);
   }
 
   window.PDXWordAction = {
