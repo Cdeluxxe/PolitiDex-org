@@ -841,6 +841,16 @@
   }
   .pdxv3-deck button[data-pdxv3-deck-card] .lb { grid-area: lb; font-size: 12px; align-self: end; }
   .pdxv3-deck button[data-pdxv3-deck-card] .pdxv3-deck-pct { grid-area: pct; font-size: 19px; align-self: end; }
+  /* The older side-slot rule (.pdxv3-deck [data-deck-slot=left|right] .pdxv3-deck-pct, 26px)
+     outranks the 19px phone size above, so the Focused / Omnibus side cards drew 26px
+     and "72%" wrapped its % onto a second line and clipped. Match that specificity
+     here, later in the file, so phones keep 19px on one line. */
+  .pdxv3-deck [data-pdxv3-deck-card][data-deck-slot="left"] .pdxv3-deck-pct,
+  .pdxv3-deck [data-pdxv3-deck-card][data-deck-slot="right"] .pdxv3-deck-pct {
+    font-size: 19px;
+    white-space: nowrap;
+  }
+  .pdxv3-deck button[data-pdxv3-deck-card] .pdxv3-deck-pct { white-space: nowrap; }
   .pdxv3-deck button[data-pdxv3-deck-card] .sb { grid-area: sb; font-size: 8.5px; align-self: start; line-height: 1.1; }
   .pdxv3-deck button[data-pdxv3-deck-card] .ct { grid-area: ct; font-size: 9px; align-self: start; line-height: 1.1; }
   .pdxv3-deck button[data-pdxv3-deck-card][data-pdxv3-lens="bundled"] .lb { font-size: 11px; }
@@ -1270,4 +1280,23 @@ section.pdxv3-finance-mod:not(#hero) {
    was collapsed to its padding; keep them hidden so only Spotlight shows. */
 .profile-hero.pdxv3-wva-promoted .profile-hero-id > .pdx-onpage > .pdx-onpage-status {
   display: none;
+}
+
+/* Dec 25 2026: keep the Spotlight chip a clean, reachable mobile touch target
+   above its own panel siblings (the Compass welcome card is a separate
+   first-visit dialog and is dismissed on its own). */
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > [data-pdx-guide="spotlight-modal-section"],
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-subs > [data-pdx-guide="spotlight-modal-section"] {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > [data-pdx-guide="spotlight-modal-section"],
+  .profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-subs > [data-pdx-guide="spotlight-modal-section"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }

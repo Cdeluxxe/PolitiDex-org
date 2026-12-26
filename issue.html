@@ -1180,7 +1180,7 @@
     function css(quiet) {
       var mask = '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;';
       return (
-        '#pdx-boot-splash{position:fixed;inset:0;z-index:8000;display:flex;align-items:center;justify-content:center;margin:0;padding:0;background:' + BG + ';pointer-events:none;opacity:0;transition:opacity ' + FADE + 'ms ease;}' +
+        '#pdx-boot-splash{position:fixed;inset:0;z-index:8000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;margin:0;padding:0;background:' + BG + ';pointer-events:none;opacity:0;transition:opacity ' + FADE + 'ms ease;}' +
         '#pdx-boot-splash.is-on{opacity:1;}' +
         // An in-app cover sits above the menu, bottom bar and any first-visit
         // sheet it is hiding, but still under the offline banner.
@@ -1204,6 +1204,7 @@
           inkKeys('pdx-boot-ink-b', COLORS[2], 39, 66) +
           inkKeys('pdx-boot-ink-r', COLORS[0], 72, 100)
         )) +
+        '#pdx-boot-splash .pdx-boot-truth{order:-1;display:block;font-family:\"Barlow Condensed\",Barlow,system-ui,sans-serif;font-weight:700;font-size:.95rem;line-height:1;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:rgba(226,196,119,.82);}' +
         '#pdx-boot-splash .pdx-boot-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}'
       );
     }
@@ -1242,10 +1243,15 @@
           markEl.appendChild(col);
         }
       }
+      var truth = document.createElement('span');
+      truth.className = 'pdx-boot-truth';
+      truth.setAttribute('aria-hidden', 'true');
+      truth.textContent = 'TRUTH';
       var sr = document.createElement('span');
       sr.className = 'pdx-boot-sr';
       sr.textContent = 'Loading PolitiDex';
       el.appendChild(markEl);
+      el.appendChild(truth);
       el.appendChild(sr);
       // An immediate show (cover, or a holding shell) is opaque from its first
       // paint, so nothing it is covering gets a frame of its own.

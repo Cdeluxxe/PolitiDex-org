@@ -1325,7 +1325,8 @@ const voteNarration = (issueKey, extra = {}) => ({
   ok(/public record/.test(pub),
     'a row decided by the public record does not say so — the reader cannot tell which of the\n' +
     '    two inputs resolved it, which is the honesty the merge is supposed to buy');
-  ok(/3 receipts/.test(pub), 'the outcome row does not report the receipts behind it');
+  // The repeated "N receipts" count was dropped from the outcome row face (Dec 26 2026).
+  ok(!/3 receipts/.test(pub), 'the outcome row still prints the repeated receipts count');
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

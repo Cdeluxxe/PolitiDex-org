@@ -174,6 +174,7 @@ for (const p of ["lee", "khanna"]) {
   ok(src.includes("'<span class=\"sm\">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>'"), "WORD tile sub-label reads of N stated stances");
   ok(src.includes("'<span class=\"sm\">tested</span>'"), "WORD tile sub-label reads tested");
   ok(!src.includes("'<span class=\"sm\">' + tested + ' tested</span>'"), "WORD tile no longer shows the small N tested line");
+  ok(!/statedOnly \+ ' untested/.test(src), "WORD tile and Math line no longer show a separate N untested count");
   ok(src.includes("Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested"), "WORD tile aria-label reads N stated stances, N tested");
   ok(src.includes("tracked + ' tracked topics = ' + tested + ' stated '"), "Math line starts with N tracked topics = N stated stances tested");
   ok(src.includes("statedOnly + ' stated with no ' + (exM ? 'action' : 'vote') + ' yet + '"), "Math line names stated stances with no action/vote yet");
