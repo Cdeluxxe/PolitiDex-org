@@ -108,8 +108,8 @@ ok(g1.op === "ground" && g1.bill === true, "bill card: the ground is the bill re
 const primHr1 = C.getIssueColor(recHr1.issueKey);
 ok(g1.branch === primHr1.color, "bill card: the ground is tinted by the primary branch colour (" + g1.branch + ")");
 for (const hex of ["#0d1730", "#0a1124", "#070b18"]) ok(SRC.includes("'" + hex + "'"), "bill card: deep navy gradient stop " + hex);
-ok(/strokeStyle = 'rgba\(212,175,55,0\.55\)'/.test(SRC), "bill card: thin gold hairline inside the branch border");
-ok(/ctx\.fillRect\(0, 0, W, 8\)/.test(SRC), "bill card: thicker branch-coloured top edge");
+ok(/tier === 'tier2'/.test(SRC) && /tier === 'tier3'/.test(SRC) && /tier === 'superseded'/.test(SRC), "bill card: 3-tier progression borders plus superseded/stopped dashed slate");
+ok(/FRAME_T2_SVG/.test(SRC) && /FRAME_HEAVY_SVG/.test(SRC) && /CORNER_FLOURISH_SVG/.test(SRC) && /FLANK_SVG/.test(SRC), "bill card: embeds Tier 2, Tier 3 heavy frame, corner flourish, and flank SVGs");
 const voteGround = R.plan(R.normalize("bill", hr1), measure);
 ok(voteGround.ops[0].bill === true, "bill card ground flag is stable across plans");
 

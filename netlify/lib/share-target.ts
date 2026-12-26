@@ -105,6 +105,7 @@ type BillDocRec = {
   s: string; n: string; c?: string; t?: string; m?: { i: string; k?: string; l?: string; d?: string; b?: number ; u?: string; r?: string }[];
   // From the official record (db/bill-record.json via gen-bill-docs.mjs).
   st?: string; sl?: string; o?: { c?: string; d?: string };
+  sb?: { n: string; s?: string; note?: string };
   sp?: { s?: string[]; f?: string[]; c?: string[] }; su?: { s?: number; f?: number; c?: number };
   h?: { d: string; a: string; x: string; u?: string; vl?: string }[]; rs?: string;
   // Versioned bill text: the current official text { v: version, l: label, u: url } (gen-bill-docs.mjs).
@@ -157,6 +158,7 @@ export type BillDoc = {
   //   history      the key actions, oldest first, in the record's own words
   //   recordUrl    the official page all of the above was read from
   status: { key: string; label: string } | null;
+  supersededBy?: { number: string; sitting: string; note?: string } | null;
   origin: { chamber: string; date: string } | null;
   sponsors: { role: "sponsor" | "floor_sponsor" | "cosponsor"; pid: string; name: string }[];
   others: { sponsor: number; floor_sponsor: number; cosponsor: number };
@@ -328,6 +330,7 @@ function billDocOf(r: BillDocRec): BillDoc {
       ...(typeof x.r === "string" && x.r.trim() ? { ref: x.r.trim() } : {}),
     })),
     status: r.st && r.sl ? { key: r.st, label: r.sl } : null,
+    ...(r.sb && r.sb.n ? { supersededBy: { number: String(r.sb.n), sitting: String(r.sb.s || r.s || ""), ...(r.sb.note ? { note: String(r.sb.note) } : {}) } } : {}),
     origin: r.o && (r.o.c || r.o.d) ? { chamber: r.o.c || "", date: r.o.d || "" } : null,
     sponsors: sponsorsOf(r),
     others: { sponsor: (r.su && r.su.s) || 0, floor_sponsor: (r.su && r.su.f) || 0, cosponsor: (r.su && r.su.c) || 0 },

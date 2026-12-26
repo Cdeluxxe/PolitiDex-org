@@ -1,0 +1,10 @@
+{
+  "_comment": "Curated superseded bills: bills replaced by a newer measure on the same subject. Read by scripts/gen-bill-docs.mjs into db/bill-docs.json (`sb`: { n, s, note? }) and surfaced on /b/ bill pages and bill share cards.",
+  "bills": {
+    "119|H.R. 7567": {
+      "supersededBy": "H.R. 11270",
+      "sitting": "119",
+      "note": "Replaced by H.R. 11270 as the House's 2026 Farm Bill vehicle."
+    }
+  }
+}

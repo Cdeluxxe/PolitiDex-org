@@ -11115,6 +11115,102 @@
           "supportMeaning": "yea_opposes",
           "rationale": "Title X, Sec. 10005(a). Sec. 10005(a) changes hemp plan testing from delta-9 THC to total THC, counting THCA, and makes growers say whether they grow only industrial hemp, which narrows what counts as legal hemp. Same text and side as H.R. 7567 Sec. 10005(a). The House passed it December 11, 2026, 376-43 (Roll no. 355).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "child_care",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI (Rural Development) authorizes and expands USDA rural child care facility grants and loans to increase child care access in rural communities. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "health_rural",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI (Rural Development) reauthorizes distance learning and telemedicine grants and supports USDA financing and refinancing for rural hospitals and health care facilities. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "broadband",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI (Rural Development) reauthorizes and updates the ReConnect Rural Broadband Program, middle-mile broadband grants, and Community Connect grants through FY2031. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "gmo_rules",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title X (Horticulture and Biotechnology) broadens exemptions for plant-incorporated protectants and bioengineered agricultural traits from FIFRA registration and safety review. Loosening GMO safety review scores Opposes. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "permitting_reform",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VIII (Forestry) creates and expands categorical exclusions from NEPA environmental review for hazard-tree removal, fuel breaks, and utility right-of-way vegetation management on National Forest lands. A yea speeds up federal permitting. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "disaster_resilience",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VIII (Forestry) and Title I/XI reauthorize cross-boundary wildfire mitigation, watershed restoration, and agricultural disaster assistance programs through FY2031. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "climate_action",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX (Energy) and Title II (Conservation) reauthorize the Rural Energy for America Program (REAP) for renewable energy and energy efficiency improvements alongside voluntary conservation stewardship practices. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "tribal_consultation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VIII (Forestry) and Title XII (Miscellaneous) expand tribal forestry co-management, self-determination demonstration projects, and USDA government-to-government consultation on tribal lands and programs. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "china_policy",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title XII (Miscellaneous, Secs. 12401-12404) strengthens USDA foreign-adversary farmland disclosure, CFIUS information sharing, and restrictions targeting Chinese and other foreign-adversary entities in U.S. agriculture. A yea tightens limits on China. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "cut_spending",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IV (Nutrition, Sec. 4102) and budget offset provisions adjust state SNAP cost-sharing tied to payment error rates and tighten USDA program spending controls to offset farm bill reauthorization costs. A yea enacts the spending offsets. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "energy_production",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IX (Energy) and fuel provisions support year-round E15 ethanol fuel availability and domestic biofuel and biobased energy production. A yea expands domestic fuel and energy supply. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "econ_trade",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title III (Trade) reauthorizes and expands USDA agricultural export promotion programs, including the Market Access Program (MAP) and Foreign Market Development (FMD) Cooperator Program, to defend U.S. farm exports. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "lands_preserve",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II (Conservation) reauthorizes core USDA conservation programs including CRP, EQIP, CSP, and ACEP to protect working agricultural lands, wetlands, and wildlife habitat through FY2031. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "food_drug_safety",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IV (Nutrition) and Title XII reauthorize USDA nutrition assistance programs, food distribution, specialty crop food-safety initiatives, and agricultural inspection oversight. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "infrastructure",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title VI (Rural Development) reauthorizes USDA rural water, waste disposal, and wastewater facility infrastructure grants and loans through FY2031. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "water",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II (Conservation) and Title VI (Rural Development) fund watershed protection, agricultural water conservation practices, and rural water supply and wastewater treatment programs. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
         }
       ],
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270"

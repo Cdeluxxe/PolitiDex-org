@@ -588,6 +588,22 @@ function billStatusLine(d: BillDoc): string {
     `<span class="pdx-bill-status-k">Status</span> ${text(d.status.label)}${stanceWord(motion, dir)}</p>`;
 }
 
+function billSupersededBanner(d: BillDoc): string {
+  if (d.supersededBy && d.supersededBy.number) {
+    const href = billDocPath({ sitting: d.supersededBy.sitting || d.sitting, number: d.supersededBy.number });
+    const note = d.supersededBy.note ? ` <span class="pdx-bill-superseded-note">— ${text(d.supersededBy.note)}</span>` : "";
+    return `<p class="pdx-bill-superseded" data-pdx-bill-superseded="${attr(d.supersededBy.number)}">` +
+      `<span class="pdx-bill-superseded-k">Superseded</span> ` +
+      `<a href="${attr(href)}">SUPERSEDED BY ${text(d.supersededBy.number)}</a>${note}</p>`;
+  }
+  const st = d.status && d.status.key;
+  if (st === "died" || st === "filed_without_action" || st === "failed") {
+    const label = st === "failed" ? "STOPPED — FAILED VOTE" : "DIED IN COMMITTEE";
+    return `<p class="pdx-bill-stopped" data-pdx-bill-stopped="${attr(st)}"><span class="pdx-bill-stopped-k">Stopped</span> ${text(label)}</p>`;
+  }
+  return "";
+}
+
 function billOriginLine(d: BillDoc): string {
   if (!d.origin) return "";
   const ch = d.origin.chamber === "house" ? (/GS$/i.test(d.sitting) ? "Utah House" : "House")
@@ -1084,6 +1100,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     // The status pill is the document's first element (the tests and the crawler
     // read it first); the card below tucks up under it like the tab of a file.
     billStatusLine(d) +
+    billSupersededBanner(d) +
     `<header class="pdx-bill-head" data-pdx-bill-head>` +
     billDocketLine(d) +
     `<p class="pdx-bill-kicker">${kicker}</p>` +
