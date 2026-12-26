@@ -720,7 +720,8 @@
   // Money chips (FEC raised + AIPAC Tracker) live in their own self-contained
   // CAMPAIGN FINANCE console module directly below the Word vs Action card.
   // The chips are the letterhead's own nodes (moved, not copied, so live
-  // repaints keep working). The Spotlight tile stays in .pdxv3-topchips.
+  // repaints keep working). The Spotlight tile stays in the "On this page"
+  // panel below Campaign Finance (see below).
   // Placement below the card is done by grid-row in wva-lens.css: the hero is a
   // grid, and an auto-placed full-width item drops into the first free row
   // (row 6, between the Bills pill and the card) whatever the DOM order.
@@ -751,17 +752,18 @@
     fin.hidden = !finChips.children.length;
     try { paintFinanceMeter(fin, finChips); } catch (e) {}
 
-    var strip = box.querySelector(':scope > .pdxv3-topchips');
-    if (!strip) {
-      strip = document.createElement('div');
-      strip.className = 'pdxv3-topchips';
-      strip.setAttribute('role', 'group');
-      strip.setAttribute('aria-label', 'Spotlight');
+    // Spotlight: the "In the news" Spotlight tile stays in the "On this page"
+    // panel, which sits directly below the Campaign Finance module. It is not
+    // moved out: the panel's own tap handler lives on the panel, and the panel
+    // repaints rebuild its contents, so a tile moved into the Word vs Action
+    // card lost its tap and left a stale copy behind on every repaint (the
+    // duplicate "Spotlight" chips). wva-lens.css shows it there as the chip.
+    var strips = hero.querySelectorAll('.pdxv3-topchips');
+    for (var s = 0; s < strips.length; s++) {
+      var stale = strips[s].querySelectorAll('[data-pdx-guide="spotlight-modal-section"]');
+      for (var k = 0; k < stale.length; k++) stale[k].parentNode.removeChild(stale[k]);
+      if (!strips[s].children.length) strips[s].parentNode.removeChild(strips[s]);
     }
-    if (strip.parentNode !== box || strip.nextElementSibling) box.appendChild(strip);
-    var spot = hero.querySelector('.pdx-onpage [data-pdx-guide="spotlight-modal-section"]');
-    if (spot) strip.appendChild(spot);
-    strip.hidden = !strip.children.length;
   }
 
 

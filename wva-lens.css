@@ -1220,3 +1220,54 @@ section.pdxv3-finance-mod:not(#hero) {
   .pdxv3-finance-chips { grid-template-columns: minmax(0, 1fr); }
   .pdxv3-finance-chips .pdx-mchip-fig { font-size: 1.3rem; }
 }
+
+/* ── Spotlight chip: directly BELOW the Campaign Finance module ─────────────
+   The Spotlight tile ("In the news") stays in the "On this page" panel, which
+   the grid places right under Campaign Finance (row 10 while the module shows,
+   row 9 otherwise). On the promoted letterhead the panel's other tiles are
+   hidden, so show only the module that holds the Spotlight tile, styled as the
+   same yellow chip it had under the Word vs Action card. */
+.profile-hero.pdxv3-wva-promoted .pdx-gm-board > .pdx-gm-mod:has(> [data-pdx-guide="spotlight-modal-section"]),
+.profile-hero.pdxv3-wva-promoted .pdx-gm-board > .pdx-gm-mod:has(> .pdx-gm-subs > [data-pdx-guide="spotlight-modal-section"]) {
+  display: block !important;
+}
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > [data-pdx-guide="spotlight-modal-section"],
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-subs > [data-pdx-guide="spotlight-modal-section"] {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  width: auto;
+  min-height: 0;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 211, 77, 0.5);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.profile-hero.pdxv3-wva-promoted .pdx-onpage [data-pdx-guide="spotlight-modal-section"] .pdx-gm-led,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage [data-pdx-guide="spotlight-modal-section"] .pdx-onpage-w,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage [data-pdx-guide="spotlight-modal-section"] .pdx-onpage-v:empty,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage [data-pdx-guide="spotlight-modal-section"] .pdx-gm-meter {
+  display: none;
+}
+.profile-hero.pdxv3-wva-promoted .pdx-onpage [data-pdx-guide="spotlight-modal-section"] .pdx-onpage-k {
+  color: inherit;
+  font-size: inherit;
+}
+/* Inside the "In the news" group, keep the group's other rows as they were. */
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod:has(> .pdx-gm-subs > [data-pdx-guide="spotlight-modal-section"]) > .pdx-gm-mh,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > .pdx-gm-pins,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > .pdx-gm-th,
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > .pdx-gm-tv {
+  display: none;
+}
+/* The panel's status facts (the Term pill) were not visible while the panel
+   was collapsed to its padding; keep them hidden so only Spotlight shows. */
+.profile-hero.pdxv3-wva-promoted .profile-hero-id > .pdx-onpage > .pdx-onpage-status {
+  display: none;
+}
