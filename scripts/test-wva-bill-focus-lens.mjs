@@ -401,13 +401,13 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
 
   const hm = hero.querySelector(":scope > .pdxv3-hm") || root.querySelector(":scope > .pdxv3-hm");
   ok(!!hm, "compact WvA header mounted");
-  eq(activeLens, "all", "profile lands on the default lens 'all' (All Votes / All Actions combined)");
-  eq(hm.getAttribute("data-pdxv3-lens"), "all", "initial header lens is 'all'");
-  ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="all"/.test(hm.innerHTML), "All Votes (combined) pill is active on load");
-  ok(hm.innerHTML.includes("<b>All Votes:</b> The combined average of every mapped vote"),
-    "on-load SHOWING: caption is the All Votes combined plain-English caption");
-  ok(hm.innerHTML.includes("PolitiDex tracks <b>177</b> issues") && /class="pdxv3-hm-tot"[^>]*>\s*<b>61<\/b><span class="t">Stated Stances<br>40 weighed/.test(hm.innerHTML),
-    "top block reads 'PolitiDex tracks 177 issues' over the profile's '61 Stated Stances / 40 weighed' pill");
+  eq(activeLens, "focused", "lawmaker profile lands on the default lens 'focused' (Focused bills, non-omnibus)");
+  eq(hm.getAttribute("data-pdxv3-lens"), "focused", "initial header lens is 'focused'");
+  ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="focused"/.test(hm.innerHTML), "Focused (non-omnibus) pill is active on load");
+  ok(hm.innerHTML.includes("<b>Focused:</b> Non-omnibus bills"),
+    "on-load SHOWING: caption is the Focused non-omnibus plain-English caption");
+  ok(hm.innerHTML.includes("PolitiDex tracks <b>105</b> issues") && /class="pdxv3-hm-tot"[^>]*>\s*<b>61<\/b><span class="t">Stated Stances<br>29 weighed/.test(hm.innerHTML),
+    "top block reads the Focused lens counts: 'PolitiDex tracks 105 issues' over the profile's '61 Stated Stances / 29 weighed' pill");
   ok(!hm.innerHTML.includes(">Tracked Issues<"), "old bare 'Tracked Issues' pill label is gone");
   ok(!/pdxv3-mid[\s\S]*?<small>of /.test(hm.innerHTML), "middle equation box no longer prints an 'of N' denominator");
   {
@@ -423,6 +423,26 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   ok(hm.innerHTML.includes('class="pdxv3-lens-k">Filter by bill type<') && hm.innerHTML.includes("What&#39;s the difference?"),
     "FILTER BY BILL TYPE header and ⓘ What's the difference? kept with All Votes default");
 
+  // Dec 26, 2026 enhancements: "How this is scored" popover on the lawmaker header
+  ok(hm.innerHTML.includes('data-pdxv3-scorepop-btn="1"') && hm.innerHTML.includes("How this is scored"),
+    "header carries the compact 'How this is scored' popover button");
+  ok(hm.innerHTML.includes("&frac14;") && hm.innerHTML.includes("&frac12;") && hm.innerHTML.includes("&frac34;") && /<b>Full<\/b>/.test(hm.innerHTML),
+    "popover explains the 1 = 1/4, 2 = 1/2, 3 = 3/4, 4+ = Full evidence weight ramp");
+
+  // Executive officials keep their combined record (All Actions) as the landing lens
+  lensCountsByPid.trump = { total: 4, all: 4, focused: 2, bundled: 2 };
+  fakeWin.PDXRecordWording = (pid) => (pid === "trump" ? "exec" : "leg");
+  currentPid = "trump";
+  activeLens = "focused";
+  fakeWin.dispatchEvent(new fakeWin.CustomEvent("pdx-bill-focus-changed", { detail: { lens: "focused" } }));
+  eq(activeLens, "all", "executive profile lands on 'all' (All Actions combined), not Focused");
+  eq(hm.getAttribute("data-pdxv3-lens"), "all", "executive header lens is 'all'");
+  ok(!hm.innerHTML.includes("data-pdxv3-scorepop-cmp"), "executive popover has no Focused vs omnibus comparison line");
+  delete fakeWin.PDXRecordWording;
+  currentPid = "massie";
+  fakeWin.dispatchEvent(new fakeWin.CustomEvent("pdx-bill-focus-changed", { detail: { lens: "all" } }));
+  eq(activeLens, "focused", "back on the lawmaker, Focused is the landing lens again");
+
   // Member with mapped votes but 0 Focused (1–2) votes falls back to All votes on load
   lensCountsByPid.bundledonly = { total: 3, all: 3, focused: 0, bundled: 3 };
   currentPid = "bundledonly";
@@ -432,13 +452,13 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="all"/.test(hm.innerHTML), "0-focused member shows All votes pill active");
   ok(hm.innerHTML.includes('data-pdxv3-lens="focused"') && /data-pdxv3-lens="focused"[^>]*disabled|disabled[^>]*data-pdxv3-lens="focused"/.test(hm.innerHTML),
     "0-focused member has the Focused (1–2) pill disabled");
-  // Back to Massie (still before any pill tap): default All Votes returns
+  // Back to Massie (still before any pill tap): default Focused returns
   currentPid = "massie";
   fakeWin.dispatchEvent(new fakeWin.CustomEvent("pdx-bill-focus-changed", { detail: { lens: "all" } }));
-  eq(activeLens, "all", "member lands back on 'all' before any pill tap");
+  eq(activeLens, "focused", "lawmaker lands back on 'focused' before any pill tap");
   ok(hm.innerHTML.includes('lb">All Votes<') && hm.innerHTML.includes('lb">Focused<') && hm.innerHTML.includes('lb">Omnibus Bills<'),
     "3-way segmented toggle buttons rendered (All Votes | Focused | Omnibus Bills)");
-  ok(hm.innerHTML.includes("43%"), "initial All Votes headline is 43%");
+  ok(hm.innerHTML.includes("79%"), "initial Focused headline is 79%");
 
   // Simulate clicking Focused (1–2)
   const focBtn = {
