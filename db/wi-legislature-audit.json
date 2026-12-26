@@ -55,6 +55,230 @@
    "countingVotes": 20,
    "absentVotes": 0
   },
+  "andre_jacque_wi": {
+   "name": "André Jacque",
+   "chamber": "S",
+   "district": "SD 1",
+   "matchedRollCallName": "JACQUE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "eric_wimberger_wi": {
+   "name": "Eric Wimberger",
+   "chamber": "S",
+   "district": "SD 2",
+   "matchedRollCallName": "WIMBERGER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "tim_carpenter_wi": {
+   "name": "Tim Carpenter",
+   "chamber": "S",
+   "district": "SD 3",
+   "matchedRollCallName": "CARPENTER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "dora_drake_wi": {
+   "name": "Dora Drake",
+   "chamber": "S",
+   "district": "SD 4",
+   "matchedRollCallName": "DRAKE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "rob_hutton_wi": {
+   "name": "Rob Hutton",
+   "chamber": "S",
+   "district": "SD 5",
+   "matchedRollCallName": "HUTTON",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "latonya_johnson_wi": {
+   "name": "LaTonya Johnson",
+   "chamber": "S",
+   "district": "SD 6",
+   "matchedRollCallName": "JOHNSON",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "chris_larson_wi": {
+   "name": "Chris Larson",
+   "chamber": "S",
+   "district": "SD 7",
+   "matchedRollCallName": "LARSON",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jodi_habush_sinykin_wi": {
+   "name": "Jodi Habush Sinykin",
+   "chamber": "S",
+   "district": "SD 8",
+   "matchedRollCallName": "HABUSH SINYKIN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "rob_stafsholt_wi": {
+   "name": "Rob Stafsholt",
+   "chamber": "S",
+   "district": "SD 10",
+   "matchedRollCallName": "STAFSHOLT",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "steve_nass_wi": {
+   "name": "Steve Nass",
+   "chamber": "S",
+   "district": "SD 11",
+   "matchedRollCallName": "NASS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "john_jagler_wi": {
+   "name": "John Jagler",
+   "chamber": "S",
+   "district": "SD 13",
+   "matchedRollCallName": "JAGLER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "sarah_keyeski_wi": {
+   "name": "Sarah Keyeski",
+   "chamber": "S",
+   "district": "SD 14",
+   "matchedRollCallName": "KEYESKI",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "mark_spreitzer_wi": {
+   "name": "Mark Spreitzer",
+   "chamber": "S",
+   "district": "SD 15",
+   "matchedRollCallName": "SPREITZER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "melissa_ratcliff_wi": {
+   "name": "Melissa Ratcliff",
+   "chamber": "S",
+   "district": "SD 16",
+   "matchedRollCallName": "RATCLIFF",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "kristin_dassler_alfheim_wi": {
+   "name": "Kristin Dassler-Alfheim",
+   "chamber": "S",
+   "district": "SD 18",
+   "matchedRollCallName": "DASSLER-ALFHEI",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "rachael_cabral_guevara_wi": {
+   "name": "Rachael Cabral-Guevara",
+   "chamber": "S",
+   "district": "SD 19",
+   "matchedRollCallName": "CABRAL-GUEVARA",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "dan_feyen_wi": {
+   "name": "Dan Feyen",
+   "chamber": "S",
+   "district": "SD 20",
+   "matchedRollCallName": "FEYEN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "van_wanggaard_wi": {
+   "name": "Van Wanggaard",
+   "chamber": "S",
+   "district": "SD 21",
+   "matchedRollCallName": "WANGGAARD",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "robert_wirch_wi": {
+   "name": "Robert Wirch",
+   "chamber": "S",
+   "district": "SD 22",
+   "matchedRollCallName": "WIRCH",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jesse_james_wi": {
+   "name": "Jesse James",
+   "chamber": "S",
+   "district": "SD 23",
+   "matchedRollCallName": "JAMES",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "patrick_testin_wi": {
+   "name": "Patrick Testin",
+   "chamber": "S",
+   "district": "SD 24",
+   "matchedRollCallName": "TESTIN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "romaine_quinn_wi": {
+   "name": "Romaine Quinn",
+   "chamber": "S",
+   "district": "SD 25",
+   "matchedRollCallName": "QUINN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "kelda_roys_wi": {
+   "name": "Kelda Roys",
+   "chamber": "S",
+   "district": "SD 26",
+   "matchedRollCallName": "ROYS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "julian_bradley_wi": {
+   "name": "Julian Bradley",
+   "chamber": "S",
+   "district": "SD 28",
+   "matchedRollCallName": "BRADLEY",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "cory_tomczyk_wi": {
+   "name": "Cory Tomczyk",
+   "chamber": "S",
+   "district": "SD 29",
+   "matchedRollCallName": "TOMCZYK",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jamie_wall_wi": {
+   "name": "Jamie Wall",
+   "chamber": "S",
+   "district": "SD 30",
+   "matchedRollCallName": "WALL",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "brad_pfaff_wi": {
+   "name": "Brad Pfaff",
+   "chamber": "S",
+   "district": "SD 32",
+   "matchedRollCallName": "PFAFF",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "chris_kapenga_wi": {
+   "name": "Chris Kapenga",
+   "chamber": "S",
+   "district": "SD 33",
+   "matchedRollCallName": "KAPENGA",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
   "greta_neubauer": {
    "name": "Greta Neubauer",
    "chamber": "H",
@@ -158,6 +382,694 @@
    "matchedRollCallName": "DOYLE",
    "countingVotes": 16,
    "absentVotes": 4
+  },
+  "joel_kitchens_wi": {
+   "name": "Joel Kitchens",
+   "chamber": "H",
+   "district": "HD 1",
+   "matchedRollCallName": "KITCHENS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "shae_sortwell_wi": {
+   "name": "Shae Sortwell",
+   "chamber": "H",
+   "district": "HD 2",
+   "matchedRollCallName": "SORTWELL",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "ron_tusler_wi": {
+   "name": "Ron Tusler",
+   "chamber": "H",
+   "district": "HD 3",
+   "matchedRollCallName": "TUSLER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "david_steffen_wi": {
+   "name": "David Steffen",
+   "chamber": "H",
+   "district": "HD 4",
+   "matchedRollCallName": "STEFFEN",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "joy_goeben_wi": {
+   "name": "Joy Goeben",
+   "chamber": "H",
+   "district": "HD 5",
+   "matchedRollCallName": "GOEBEN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "elijah_behnke_wi": {
+   "name": "Elijah Behnke",
+   "chamber": "H",
+   "district": "HD 6",
+   "matchedRollCallName": "BEHNKE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "karen_kirsch_wi": {
+   "name": "Karen Kirsch",
+   "chamber": "H",
+   "district": "HD 7",
+   "matchedRollCallName": "KIRSCH",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "sylvia_ortiz_velez_wi": {
+   "name": "Sylvia Ortiz-Velez",
+   "chamber": "H",
+   "district": "HD 8",
+   "matchedRollCallName": "ORTIZ-VELEZ",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "priscilla_prado_wi": {
+   "name": "Priscilla Prado",
+   "chamber": "H",
+   "district": "HD 9",
+   "matchedRollCallName": "PRADO",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "darrin_madison_wi": {
+   "name": "Darrin Madison",
+   "chamber": "H",
+   "district": "HD 10",
+   "matchedRollCallName": "MADISON",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "sequanna_taylor_wi": {
+   "name": "Sequanna Taylor",
+   "chamber": "H",
+   "district": "HD 11",
+   "matchedRollCallName": "TAYLOR",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "russell_goodwin_wi": {
+   "name": "Russell Goodwin",
+   "chamber": "H",
+   "district": "HD 12",
+   "matchedRollCallName": "GOODWIN",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "robyn_vining_wi": {
+   "name": "Robyn Vining",
+   "chamber": "H",
+   "district": "HD 13",
+   "matchedRollCallName": "VINING",
+   "countingVotes": 16,
+   "absentVotes": 4
+  },
+  "angelito_tenorio_wi": {
+   "name": "Angelito Tenorio",
+   "chamber": "H",
+   "district": "HD 14",
+   "matchedRollCallName": "TENORIO",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "adam_neylon_wi": {
+   "name": "Adam Neylon",
+   "chamber": "H",
+   "district": "HD 15",
+   "matchedRollCallName": "NEYLON",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "kalan_haywood_wi": {
+   "name": "Kalan Haywood",
+   "chamber": "H",
+   "district": "HD 16",
+   "matchedRollCallName": "HAYWOOD",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "supreme_moore_omokunde_wi": {
+   "name": "Supreme Moore Omokunde",
+   "chamber": "H",
+   "district": "HD 17",
+   "matchedRollCallName": "MOORE OMOKUNDE",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "margaret_arney_wi": {
+   "name": "Margaret Arney",
+   "chamber": "H",
+   "district": "HD 18",
+   "matchedRollCallName": "ARNEY",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "ryan_clancy_wi": {
+   "name": "Ryan Clancy",
+   "chamber": "H",
+   "district": "HD 19",
+   "matchedRollCallName": "CLANCY",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "christine_sinicki_wi": {
+   "name": "Christine Sinicki",
+   "chamber": "H",
+   "district": "HD 20",
+   "matchedRollCallName": "SINICKI",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jessie_rodriguez_wi": {
+   "name": "Jessie Rodriguez",
+   "chamber": "H",
+   "district": "HD 21",
+   "matchedRollCallName": "RODRIGUEZ",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "paul_melotik_wi": {
+   "name": "Paul Melotik",
+   "chamber": "H",
+   "district": "HD 22",
+   "matchedRollCallName": "MELOTIK",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "deb_andraca_wi": {
+   "name": "Deb Andraca",
+   "chamber": "H",
+   "district": "HD 23",
+   "matchedRollCallName": "ANDRACA",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "daniel_knodl_wi": {
+   "name": "Daniel Knodl",
+   "chamber": "H",
+   "district": "HD 24",
+   "matchedRollCallName": "KNODL",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "paul_tittl_wi": {
+   "name": "Paul Tittl",
+   "chamber": "H",
+   "district": "HD 25",
+   "matchedRollCallName": "TITTL",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "lindee_brill_wi": {
+   "name": "Lindee Brill",
+   "chamber": "H",
+   "district": "HD 27",
+   "matchedRollCallName": "BRILL",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "rob_kreibich_wi": {
+   "name": "Rob Kreibich",
+   "chamber": "H",
+   "district": "HD 28",
+   "matchedRollCallName": "KREIBICH",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "treig_pronschinske_wi": {
+   "name": "Treig Pronschinske",
+   "chamber": "H",
+   "district": "HD 29",
+   "matchedRollCallName": "PRONSCHINSKE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "tyler_august_wi": {
+   "name": "Tyler August",
+   "chamber": "H",
+   "district": "HD 31",
+   "matchedRollCallName": "AUGUST",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "amanda_nedweski_wi": {
+   "name": "Amanda Nedweski",
+   "chamber": "H",
+   "district": "HD 32",
+   "matchedRollCallName": "NEDWESKI",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "rob_swearingen_wi": {
+   "name": "Rob Swearingen",
+   "chamber": "H",
+   "district": "HD 34",
+   "matchedRollCallName": "SWEARINGEN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "calvin_callahan_wi": {
+   "name": "Calvin Callahan",
+   "chamber": "H",
+   "district": "HD 35",
+   "matchedRollCallName": "CALLAHAN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jeffrey_mursau_wi": {
+   "name": "Jeffrey Mursau",
+   "chamber": "H",
+   "district": "HD 36",
+   "matchedRollCallName": "MURSAU",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "mark_born_wi": {
+   "name": "Mark Born",
+   "chamber": "H",
+   "district": "HD 37",
+   "matchedRollCallName": "BORN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "william_penterman_wi": {
+   "name": "William Penterman",
+   "chamber": "H",
+   "district": "HD 38",
+   "matchedRollCallName": "PENTERMAN",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "alex_dallman_wi": {
+   "name": "Alex Dallman",
+   "chamber": "H",
+   "district": "HD 39",
+   "matchedRollCallName": "DALLMAN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "karen_desanto_wi": {
+   "name": "Karen DeSanto",
+   "chamber": "H",
+   "district": "HD 40",
+   "matchedRollCallName": "DESANTO",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "tony_kurtz_wi": {
+   "name": "Tony Kurtz",
+   "chamber": "H",
+   "district": "HD 41",
+   "matchedRollCallName": "KURTZ",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "maureen_mccarville_wi": {
+   "name": "Maureen McCarville",
+   "chamber": "H",
+   "district": "HD 42",
+   "matchedRollCallName": "MCCARVILLE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "brienne_brown_wi": {
+   "name": "Brienne Brown",
+   "chamber": "H",
+   "district": "HD 43",
+   "matchedRollCallName": "BROWN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "ann_roe_wi": {
+   "name": "Ann Roe",
+   "chamber": "H",
+   "district": "HD 44",
+   "matchedRollCallName": "ROE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "clinton_anderson_wi": {
+   "name": "Clinton Anderson",
+   "chamber": "H",
+   "district": "HD 45",
+   "matchedRollCallName": "ANDERSON",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "joan_fitzgerald_wi": {
+   "name": "Joan Fitzgerald",
+   "chamber": "H",
+   "district": "HD 46",
+   "matchedRollCallName": "FITZGERALD",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "randy_udell_wi": {
+   "name": "Randy Udell",
+   "chamber": "H",
+   "district": "HD 47",
+   "matchedRollCallName": "UDELL",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "andrew_hysell_wi": {
+   "name": "Andrew Hysell",
+   "chamber": "H",
+   "district": "HD 48",
+   "matchedRollCallName": "HYSELL",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "travis_tranel_wi": {
+   "name": "Travis Tranel",
+   "chamber": "H",
+   "district": "HD 49",
+   "matchedRollCallName": "TRANEL",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "lee_snodgrass_wi": {
+   "name": "Lee Snodgrass",
+   "chamber": "H",
+   "district": "HD 52",
+   "matchedRollCallName": "SNODGRASS",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "dean_kaufert_wi": {
+   "name": "Dean Kaufert",
+   "chamber": "H",
+   "district": "HD 53",
+   "matchedRollCallName": "KAUFERT",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "lori_palmeri_wi": {
+   "name": "Lori Palmeri",
+   "chamber": "H",
+   "district": "HD 54",
+   "matchedRollCallName": "PALMERI",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "nate_gustafson_wi": {
+   "name": "Nate Gustafson",
+   "chamber": "H",
+   "district": "HD 55",
+   "matchedRollCallName": "GUSTAFSON",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "david_murphy_wi": {
+   "name": "David Murphy",
+   "chamber": "H",
+   "district": "HD 56",
+   "matchedRollCallName": "MURPHY",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "kevin_petersen_wi": {
+   "name": "Kevin Petersen",
+   "chamber": "H",
+   "district": "HD 57",
+   "matchedRollCallName": "PETERSEN",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "rick_gundrum_wi": {
+   "name": "Rick Gundrum",
+   "chamber": "H",
+   "district": "HD 58",
+   "matchedRollCallName": "GUNDRUM",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "robert_brooks_wi": {
+   "name": "Robert Brooks",
+   "chamber": "H",
+   "district": "HD 59",
+   "matchedRollCallName": "BROOKS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jerry_o_connor_wi": {
+   "name": "Jerry O'Connor",
+   "chamber": "H",
+   "district": "HD 60",
+   "matchedRollCallName": "O'CONNOR",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "angelina_cruz_wi": {
+   "name": "Angelina Cruz",
+   "chamber": "H",
+   "district": "HD 62",
+   "matchedRollCallName": "CRUZ",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "robert_wittke_wi": {
+   "name": "Robert Wittke",
+   "chamber": "H",
+   "district": "HD 63",
+   "matchedRollCallName": "WITTKE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "tip_mcguire_wi": {
+   "name": "Tip McGuire",
+   "chamber": "H",
+   "district": "HD 64",
+   "matchedRollCallName": "MCGUIRE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "ben_desmidt_wi": {
+   "name": "Ben DeSmidt",
+   "chamber": "H",
+   "district": "HD 65",
+   "matchedRollCallName": "DESMIDT",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "david_armstrong_wi": {
+   "name": "David Armstrong",
+   "chamber": "H",
+   "district": "HD 67",
+   "matchedRollCallName": "ARMSTRONG",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "rob_summerfield_wi": {
+   "name": "Rob Summerfield",
+   "chamber": "H",
+   "district": "HD 68",
+   "matchedRollCallName": "SUMMERFIELD",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "karen_hurd_wi": {
+   "name": "Karen Hurd",
+   "chamber": "H",
+   "district": "HD 69",
+   "matchedRollCallName": "HURD",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "nancy_vandermeer_wi": {
+   "name": "Nancy VanderMeer",
+   "chamber": "H",
+   "district": "HD 70",
+   "matchedRollCallName": "VANDERMEER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "vincent_miresse_wi": {
+   "name": "Vincent Miresse",
+   "chamber": "H",
+   "district": "HD 71",
+   "matchedRollCallName": "MIRESSE",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "scott_krug_wi": {
+   "name": "Scott Krug",
+   "chamber": "H",
+   "district": "HD 72",
+   "matchedRollCallName": "KRUG",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "angela_stroud_wi": {
+   "name": "Angela Stroud",
+   "chamber": "H",
+   "district": "HD 73",
+   "matchedRollCallName": "STROUD",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "chanz_green_wi": {
+   "name": "Chanz Green",
+   "chamber": "H",
+   "district": "HD 74",
+   "matchedRollCallName": "GREEN",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "duke_tucker_wi": {
+   "name": "Duke Tucker",
+   "chamber": "H",
+   "district": "HD 75",
+   "matchedRollCallName": "TUCKER",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "francesca_hong_wi": {
+   "name": "Francesca Hong",
+   "chamber": "H",
+   "district": "HD 76",
+   "matchedRollCallName": "HONG",
+   "countingVotes": 19,
+   "absentVotes": 1
+  },
+  "renuka_mayadev_wi": {
+   "name": "Renuka Mayadev",
+   "chamber": "H",
+   "district": "HD 77",
+   "matchedRollCallName": "MAYADEV",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "shelia_stubbs_wi": {
+   "name": "Shelia Stubbs",
+   "chamber": "H",
+   "district": "HD 78",
+   "matchedRollCallName": "STUBBS",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "lisa_subeck_wi": {
+   "name": "Lisa Subeck",
+   "chamber": "H",
+   "district": "HD 79",
+   "matchedRollCallName": "SUBECK",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "mike_bare_wi": {
+   "name": "Mike Bare",
+   "chamber": "H",
+   "district": "HD 80",
+   "matchedRollCallName": "BARE",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "alex_joers_wi": {
+   "name": "Alex Joers",
+   "chamber": "H",
+   "district": "HD 81",
+   "matchedRollCallName": "JOERS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "scott_allen_wi": {
+   "name": "Scott Allen",
+   "chamber": "H",
+   "district": "HD 82",
+   "matchedRollCallName": "ALLEN",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "dave_maxey_wi": {
+   "name": "Dave Maxey",
+   "chamber": "H",
+   "district": "HD 83",
+   "matchedRollCallName": "MAXEY",
+   "countingVotes": 18,
+   "absentVotes": 2
+  },
+  "chuck_wichgers_wi": {
+   "name": "Chuck Wichgers",
+   "chamber": "H",
+   "district": "HD 84",
+   "matchedRollCallName": "WICHGERS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "john_spiros_wi": {
+   "name": "John Spiros",
+   "chamber": "H",
+   "district": "HD 86",
+   "matchedRollCallName": "SPIROS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "brent_jacobson_wi": {
+   "name": "Brent Jacobson",
+   "chamber": "H",
+   "district": "HD 87",
+   "matchedRollCallName": "JACOBSON, B",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "amaad_rivera_wagner_wi": {
+   "name": "Amaad Rivera-Wagner",
+   "chamber": "H",
+   "district": "HD 90",
+   "matchedRollCallName": "RIVERA-WAGNER",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "christian_phelps_wi": {
+   "name": "Christian Phelps",
+   "chamber": "H",
+   "district": "HD 93",
+   "matchedRollCallName": "PHELPS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jill_billings_wi": {
+   "name": "Jill Billings",
+   "chamber": "H",
+   "district": "HD 95",
+   "matchedRollCallName": "BILLINGS",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "tara_johnson_wi": {
+   "name": "Tara Johnson",
+   "chamber": "H",
+   "district": "HD 96",
+   "matchedRollCallName": "JOHNSON",
+   "countingVotes": 17,
+   "absentVotes": 3
+  },
+  "cindi_duchow_wi": {
+   "name": "Cindi Duchow",
+   "chamber": "H",
+   "district": "HD 97",
+   "matchedRollCallName": "DUCHOW",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "jim_piwowarczyk_wi": {
+   "name": "Jim Piwowarczyk",
+   "chamber": "H",
+   "district": "HD 98",
+   "matchedRollCallName": "PIWOWARCZYK",
+   "countingVotes": 20,
+   "absentVotes": 0
+  },
+  "barbara_dittrich_wi": {
+   "name": "Barbara Dittrich",
+   "chamber": "H",
+   "district": "HD 99",
+   "matchedRollCallName": "DITTRICH",
+   "countingVotes": 20,
+   "absentVotes": 0
   }
  },
  "billVerification": [

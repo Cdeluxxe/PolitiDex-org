@@ -39,6 +39,7 @@ const ACTIVE_WI_SENATE = new Set([
   "dianne_hesselbein",
   "marklein_wi",
   "smith_wi",
+  ...activeWi.filter(([, v]) => v.office === "Wisconsin State Senator").map(([id]) => id),
 ]);
 
 const ACTIVE_WI_ASSEMBLY = new Set([
@@ -55,6 +56,7 @@ const ACTIVE_WI_ASSEMBLY = new Set([
   "emerson_wi",
   "moses_wi",
   "doyle_wi",
+  ...activeWi.filter(([, v]) => v.office === "Wisconsin State Representative").map(([id]) => id),
 ]);
 
 const tmpOut = path.join(os.tmpdir(), "wi-legislature-votes-test-" + process.pid + ".mjs");
@@ -102,9 +104,11 @@ test("1. Curated bills file has 20 valid bills with canonical issue keys and 0 w
   assert.equal(wiAudit.vetoedBills, 13);
 });
 
-test("2. Active WI roster matches 18 profiled state legislators (5 Senate + 13 Assembly)", () => {
-  assert.equal(ACTIVE_WI_IDS.size, 18);
-  assert.equal(ACTIVE_WI_SENATE.size + ACTIVE_WI_ASSEMBLY.size, 18);
+test("2. Active WI roster matches 132 profiled state legislators (33 Senate + 99 Assembly)", () => {
+  assert.equal(ACTIVE_WI_IDS.size, 132);
+  assert.equal(ACTIVE_WI_SENATE.size, 33);
+  assert.equal(ACTIVE_WI_ASSEMBLY.size, 99);
+  assert.equal(ACTIVE_WI_SENATE.size + ACTIVE_WI_ASSEMBLY.size, 132);
   for (const id of ACTIVE_WI_IDS) {
     assert.ok(ACTIVE_WI_SENATE.has(id) || ACTIVE_WI_ASSEMBLY.has(id), "unmatched active WI legislator: " + id);
   }
@@ -138,7 +142,7 @@ test("3. All 40 roll calls reconcile member-by-member across all 33 Senators & 9
   assert.equal(wiVotes.memberNames["H:SPEAKER"], "SPEAKER (Vos)");
 });
 
-test("4. All 18 profiled WI state legislators produce valid StateRecord & attached pages", () => {
+test("4. All 132 profiled WI state legislators produce valid StateRecord & attached pages", () => {
   for (const pid of ACTIVE_WI_IDS) {
     const rec = wiStateRecordFrom(wiVotes, wiBills, pid);
     assert.ok(rec, "missing record for " + pid);

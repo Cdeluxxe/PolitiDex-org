@@ -34476,6 +34476,698 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+// ── Sitting Wisconsin legislators without a profile yet (Dec 2026)
+// One identity row for each of the 114 sitting Wisconsin legislators (28 State
+// Senate, 86 State Assembly) who had no row in cmp-data.js, so every one of the
+// 132 seats in the 2025-2026 Legislature has a profile and its voting record.
+// Same shape as the sitting Wisconsin rows above: the name, the office, the
+// state and the district, read off the Legislature's own member list
+// (docs.legis.wisconsin.gov/2025/legislators), and `candidate: false` (in office).
+// The Assembly's districts are written "HD n". No party, bio, score or stances.
+ "andre_jacque_wi": {
+  "name": "André Jacque", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "eric_wimberger_wi": {
+  "name": "Eric Wimberger", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tim_carpenter_wi": {
+  "name": "Tim Carpenter", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dora_drake_wi": {
+  "name": "Dora Drake", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rob_hutton_wi": {
+  "name": "Rob Hutton", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "latonya_johnson_wi": {
+  "name": "LaTonya Johnson", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_larson_wi": {
+  "name": "Chris Larson", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jodi_habush_sinykin_wi": {
+  "name": "Jodi Habush Sinykin", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rob_stafsholt_wi": {
+  "name": "Rob Stafsholt", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "steve_nass_wi": {
+  "name": "Steve Nass", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_jagler_wi": {
+  "name": "John Jagler", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sarah_keyeski_wi": {
+  "name": "Sarah Keyeski", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mark_spreitzer_wi": {
+  "name": "Mark Spreitzer", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "melissa_ratcliff_wi": {
+  "name": "Melissa Ratcliff", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kristin_dassler_alfheim_wi": {
+  "name": "Kristin Dassler-Alfheim", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rachael_cabral_guevara_wi": {
+  "name": "Rachael Cabral-Guevara", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dan_feyen_wi": {
+  "name": "Dan Feyen", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "van_wanggaard_wi": {
+  "name": "Van Wanggaard", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "robert_wirch_wi": {
+  "name": "Robert Wirch", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jesse_james_wi": {
+  "name": "Jesse James", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "patrick_testin_wi": {
+  "name": "Patrick Testin", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "romaine_quinn_wi": {
+  "name": "Romaine Quinn", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kelda_roys_wi": {
+  "name": "Kelda Roys", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 26", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "julian_bradley_wi": {
+  "name": "Julian Bradley", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cory_tomczyk_wi": {
+  "name": "Cory Tomczyk", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jamie_wall_wi": {
+  "name": "Jamie Wall", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 30", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brad_pfaff_wi": {
+  "name": "Brad Pfaff", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chris_kapenga_wi": {
+  "name": "Chris Kapenga", "office": "Wisconsin State Senator",
+  "state": "Wisconsin", "district": "SD 33", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joel_kitchens_wi": {
+  "name": "Joel Kitchens", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 1", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shae_sortwell_wi": {
+  "name": "Shae Sortwell", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 2", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ron_tusler_wi": {
+  "name": "Ron Tusler", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 3", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_steffen_wi": {
+  "name": "David Steffen", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 4", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joy_goeben_wi": {
+  "name": "Joy Goeben", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 5", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "elijah_behnke_wi": {
+  "name": "Elijah Behnke", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 6", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karen_kirsch_wi": {
+  "name": "Karen Kirsch", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 7", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sylvia_ortiz_velez_wi": {
+  "name": "Sylvia Ortiz-Velez", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 8", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "priscilla_prado_wi": {
+  "name": "Priscilla Prado", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 9", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "darrin_madison_wi": {
+  "name": "Darrin Madison", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 10", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "sequanna_taylor_wi": {
+  "name": "Sequanna Taylor", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 11", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "russell_goodwin_wi": {
+  "name": "Russell Goodwin", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 12", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "robyn_vining_wi": {
+  "name": "Robyn Vining", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 13", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angelito_tenorio_wi": {
+  "name": "Angelito Tenorio", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 14", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "adam_neylon_wi": {
+  "name": "Adam Neylon", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 15", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kalan_haywood_wi": {
+  "name": "Kalan Haywood", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 16", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "supreme_moore_omokunde_wi": {
+  "name": "Supreme Moore Omokunde", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 17", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "margaret_arney_wi": {
+  "name": "Margaret Arney", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 18", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ryan_clancy_wi": {
+  "name": "Ryan Clancy", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 19", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "christine_sinicki_wi": {
+  "name": "Christine Sinicki", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 20", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jessie_rodriguez_wi": {
+  "name": "Jessie Rodriguez", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 21", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "paul_melotik_wi": {
+  "name": "Paul Melotik", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 22", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "deb_andraca_wi": {
+  "name": "Deb Andraca", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 23", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "daniel_knodl_wi": {
+  "name": "Daniel Knodl", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 24", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "paul_tittl_wi": {
+  "name": "Paul Tittl", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 25", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lindee_brill_wi": {
+  "name": "Lindee Brill", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 27", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rob_kreibich_wi": {
+  "name": "Rob Kreibich", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 28", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "treig_pronschinske_wi": {
+  "name": "Treig Pronschinske", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 29", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tyler_august_wi": {
+  "name": "Tyler August", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 31", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "amanda_nedweski_wi": {
+  "name": "Amanda Nedweski", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 32", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rob_swearingen_wi": {
+  "name": "Rob Swearingen", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 34", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "calvin_callahan_wi": {
+  "name": "Calvin Callahan", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 35", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jeffrey_mursau_wi": {
+  "name": "Jeffrey Mursau", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 36", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mark_born_wi": {
+  "name": "Mark Born", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 37", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "william_penterman_wi": {
+  "name": "William Penterman", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 38", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alex_dallman_wi": {
+  "name": "Alex Dallman", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 39", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karen_desanto_wi": {
+  "name": "Karen DeSanto", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 40", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tony_kurtz_wi": {
+  "name": "Tony Kurtz", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 41", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "maureen_mccarville_wi": {
+  "name": "Maureen McCarville", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 42", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brienne_brown_wi": {
+  "name": "Brienne Brown", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 43", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ann_roe_wi": {
+  "name": "Ann Roe", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 44", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "clinton_anderson_wi": {
+  "name": "Clinton Anderson", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 45", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "joan_fitzgerald_wi": {
+  "name": "Joan Fitzgerald", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 46", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "randy_udell_wi": {
+  "name": "Randy Udell", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 47", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "andrew_hysell_wi": {
+  "name": "Andrew Hysell", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 48", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "travis_tranel_wi": {
+  "name": "Travis Tranel", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 49", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lee_snodgrass_wi": {
+  "name": "Lee Snodgrass", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 52", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dean_kaufert_wi": {
+  "name": "Dean Kaufert", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 53", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lori_palmeri_wi": {
+  "name": "Lori Palmeri", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 54", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nate_gustafson_wi": {
+  "name": "Nate Gustafson", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 55", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_murphy_wi": {
+  "name": "David Murphy", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 56", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "kevin_petersen_wi": {
+  "name": "Kevin Petersen", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 57", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rick_gundrum_wi": {
+  "name": "Rick Gundrum", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 58", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "robert_brooks_wi": {
+  "name": "Robert Brooks", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 59", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jerry_o_connor_wi": {
+  "name": "Jerry O'Connor", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 60", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angelina_cruz_wi": {
+  "name": "Angelina Cruz", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 62", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "robert_wittke_wi": {
+  "name": "Robert Wittke", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 63", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tip_mcguire_wi": {
+  "name": "Tip McGuire", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 64", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "ben_desmidt_wi": {
+  "name": "Ben DeSmidt", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 65", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "david_armstrong_wi": {
+  "name": "David Armstrong", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 67", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "rob_summerfield_wi": {
+  "name": "Rob Summerfield", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 68", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "karen_hurd_wi": {
+  "name": "Karen Hurd", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 69", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "nancy_vandermeer_wi": {
+  "name": "Nancy VanderMeer", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 70", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "vincent_miresse_wi": {
+  "name": "Vincent Miresse", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 71", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_krug_wi": {
+  "name": "Scott Krug", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 72", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "angela_stroud_wi": {
+  "name": "Angela Stroud", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 73", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chanz_green_wi": {
+  "name": "Chanz Green", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 74", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "duke_tucker_wi": {
+  "name": "Duke Tucker", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 75", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "francesca_hong_wi": {
+  "name": "Francesca Hong", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 76", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "renuka_mayadev_wi": {
+  "name": "Renuka Mayadev", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 77", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "shelia_stubbs_wi": {
+  "name": "Shelia Stubbs", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 78", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "lisa_subeck_wi": {
+  "name": "Lisa Subeck", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 79", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "mike_bare_wi": {
+  "name": "Mike Bare", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 80", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "alex_joers_wi": {
+  "name": "Alex Joers", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 81", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "scott_allen_wi": {
+  "name": "Scott Allen", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 82", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "dave_maxey_wi": {
+  "name": "Dave Maxey", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 83", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "chuck_wichgers_wi": {
+  "name": "Chuck Wichgers", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 84", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "john_spiros_wi": {
+  "name": "John Spiros", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 86", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "brent_jacobson_wi": {
+  "name": "Brent Jacobson", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 87", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "amaad_rivera_wagner_wi": {
+  "name": "Amaad Rivera-Wagner", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 90", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "christian_phelps_wi": {
+  "name": "Christian Phelps", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 93", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jill_billings_wi": {
+  "name": "Jill Billings", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 95", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "tara_johnson_wi": {
+  "name": "Tara Johnson", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 96", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "cindi_duchow_wi": {
+  "name": "Cindi Duchow", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 97", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "jim_piwowarczyk_wi": {
+  "name": "Jim Piwowarczyk", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 98", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
+ "barbara_dittrich_wi": {
+  "name": "Barbara Dittrich", "office": "Wisconsin State Representative",
+  "state": "Wisconsin", "district": "HD 99", "candidate": false,
+  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "issues": []
+ },
 // ── Sitting Minnesota legislators in the contested 2026 races (mn-ballot-2026.js, Oct 2026)
 // One row for each incumbent in a contested Minnesota State Senate or State
 // House race on the November 3, 2026 ballot, and for the two challengers who
