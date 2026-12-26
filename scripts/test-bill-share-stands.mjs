@@ -106,8 +106,8 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
   const st = R.standsFromDoc(docs["119|H.R. 11270"], R.standsFromDetail(farmDetail("pending")));
   ok(st.headline === docs["119|H.R. 11270"].sl && st.headline === "Passed both chambers — not yet law" && st.group === "passed", "doc: H.R. 11270 headline is the page's own status words, passed group");
   ok(st.votes.map((v) => v.chamber + " " + v.result + " " + v.tally + " " + v.date).join(" | ") === "House Passed 376\u201343 Dec 11, 2026 | Senate Passed 88\u20139 Dec 18, 2026", "doc: House and Senate vote chips with tallies and dates");
-  ok(st.steps.map((s) => s.label + (s.tally ? " [" + s.tally + "]" : "") + " " + s.fullDate).join(" → ") === "Introduced in the House Dec 9, 2026 → Passed the House [376\u201343] Dec 11, 2026 → Passed the Senate [88\u20139] Dec 18, 2026", "doc: milestone trail uses the page's own step words, vote pills and full dates");
-  ok(st.steps.map((s) => s.tone).join(",") === "neutral,support,support", "doc: timeline dot colours follow the page (introduced = gray, passage = green)");
+  ok(st.steps.map((s) => s.label + (s.tally ? " [" + s.tally + "]" : "") + " " + s.fullDate).join(" → ") === "Introduced in the House Dec 9, 2026 → Passed the House [376\u201343] Dec 11, 2026 → Passed the Senate [88\u20139] Dec 18, 2026 → Presented to the President Dec 18, 2026", "doc: milestone trail uses the page's own step words, vote pills and full dates");
+  ok(st.steps.map((s) => s.tone).join(",") === "neutral,support,support,support", "doc: timeline dot colours follow the page (introduced = gray, passage/presented = green)");
   const stalePage = Object.assign({}, docs["119|H.R. 11270"], { st: "pending", sl: "Pending — no final action yet" });
   const st2 = R.standsFromDoc(stalePage, null);
   ok(st2.headline === "Passed both chambers — not yet law" && st2.group === "passed", "doc: a stale 'pending' page status never overrides passage recorded in its history");
@@ -129,7 +129,7 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
 // ── payloadFor: doc overlay, curated preservation ────────────────────────────────────────────
 {
   const p = await R.payloadFor({ sitting: "119", number: "H.R. 11270" }, farmDetail("pending"));
-  ok(p && !p.snapshot && p.stands && p.stands.headline === "Passed both chambers — not yet law" && p.stands.steps.length === 3, "payloadFor: provision card gets the bill page's status, votes and history");
+  ok(p && !p.snapshot && p.stands && p.stands.headline === "Passed both chambers — not yet law" && p.stands.steps.length === 4, "payloadFor: provision card gets the bill page's status, votes and history");
   const rec = R.billRecord(p, "");
   const plan = R.plan(rec, measure);
   const T = plan.texts.join(" | ");
@@ -139,7 +139,7 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
   ok(plan.ops.filter((o) => o.op === "rect" && o.fill === "#4ade80").length >= 2 && plan.ops.filter((o) => o.op === "rect" && o.fill === "#f87171").length >= 2, "card: each chamber chip carries the page's green yea / red nay split bar");
   ok(plan.texts.includes("HISTORY · FROM THE OFFICIAL RECORD") && plan.texts.includes("DEC. 9, 2026") && plan.texts.includes("Introduced in the House") && plan.texts.includes("Passed the House") && plan.texts.includes("Passed the Senate"), "card: history timeline mirrors the page (heading, full dates, step words)");
   const dots = plan.ops.filter((o) => o.op === "dot" && o.r === 8).map((o) => o.fill);
-  ok(dots.join(",") === "#7f93b3,#4ade80,#4ade80", "card: timeline step dots are gray for introduction and green for passage, like the page's step nodes");
+  ok(dots.join(",") === "#7f93b3,#4ade80,#4ade80,#4ade80", "card: timeline step dots are gray for introduction and green for passage/presented, like the page's step nodes");
   // Drawn lines may wrap right after "Sec.", so rejoin them before checking the section numbers survived.
   const joined = plan.texts.join(" ").replace(/\s+/g, " ");
   ok(!/\bSecs?\.\s*…/.test(joined), "card: no topic text is cut off at 'Sec.' or 'Secs.'");
@@ -172,7 +172,7 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
   const plan = R.plan(rec, measure);
   const mast = plan.ops.find((o) => o.op === "masthead");
   const mark = plan.ops.find((o) => o.op === "pdxmark");
-  ok(mast && mast.bw === 40, "masthead: engraved banknote frame is drawn with the page's 40px border width");
+  ok(mast && mast.tier === "tier2" && mast.bw === 44, "masthead: Tier 2 (passed) engraved frame is drawn with its 44px border width");
   ok(!plan.ops.some((o) => o.op === "seal"), "masthead: the Capitol seal is replaced by the PDX mini-logo");
   ok(mark && mast && mark.y > mast.y && mark.y + mark.size < mast.y + mast.h && Math.abs(mark.x + mark.size / 2 - 540) < 1, "masthead: PDX gold-pillar mini-logo sits centered inside the engraved frame");
   const docketOp = plan.ops.find((o) => o.op === "text" && /^119TH CONGRESS · U\.S\. HOUSE OF REPRESENTATIVES · H\.R\. 11270$/.test(o.t));
@@ -187,13 +187,13 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
   const titleIdx = plan.texts.findIndex((t) => /^Farm, Food/.test(t));
   ok(spIdx > titleIdx && titleIdx >= 0, "masthead: sponsor line is drawn under the bill title");
   const ov = p.mastOverview;
-  ok(/^Would count total THC/.test(ov) && !/\bSecs?\.$/.test(ov) && !/…/.test(ov), "overview: H.R. 11270 overview is built from the page's plain topic lines (" + ov + ")");
+  ok(/^Would expand USDA rural child care/.test(ov) && !/\bSecs?\.$/.test(ov) && !/…/.test(ov), "overview: H.R. 11270 overview is built from the page's plain topic lines (" + ov + ")");
   ok(!/House passed it/.test(ov), "overview: trailing vote tallies are stripped from topic lines");
   const ovTexts = plan.texts.filter((t) => ov.startsWith(t.slice(0, 20)) || ov.includes(t));
-  ok(plan.texts.some((t) => /^Would count total THC/.test(t)), "overview: the overview sentence is drawn inside the masthead");
+  ok(plan.texts.some((t) => /^Would expand USDA rural child care/.test(t)), "overview: the overview sentence is drawn inside the masthead");
   ok(!plan.texts.some((t) => /…$/.test(t) && /Would|renew/.test(t)), "overview: the drawn overview is not cut with an ellipsis");
   const whats = idx("WHAT'S IN IT");
-  const ovIdx = plan.texts.findIndex((t) => /^Would count total THC/.test(t));
+  const ovIdx = plan.texts.findIndex((t) => /^Would expand USDA rural child care/.test(t));
   ok(ovIdx > spIdx && ovIdx < whats, "overview: sits between the sponsor line and WHAT'S IN IT");
   ok(!plan.texts.some((t) => /^\+\d+ more topic/.test(t)), "card: H.R. 11270 still shows all six topic rows");
   ok(!plan.overflow, "card: H.R. 11270 with masthead, overview and QR has no overflow (H=" + plan.H + ")");

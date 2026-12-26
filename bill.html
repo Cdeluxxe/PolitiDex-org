@@ -304,6 +304,9 @@
        chips read, applied by the tint script at the foot of the page): a spine, a
        wash that fades out before the text, a family-coloured heading. A key the
        table does not hold keeps the plain navy row. */
+    /* Downward topic funnel: land clear of the sticky top bar. */
+    #pdx-bill-every-topic, .pdx-bill-issues .pdx-bill-also a[data-pdx-bill-tag] { scroll-margin-top: 76px; }
+    .pdx-bill-issues .pdx-bill-also a[data-pdx-bill-tag].pdx-flash { outline: 2px solid var(--pdx-ic, #9fdbff); outline-offset: 2px; }
     .pdx-bill-issues li { scroll-margin-top: 76px; transition: outline-color 0.5s ease; outline: 2px solid transparent; outline-offset: 2px; }
     .pdx-bill-issues li[data-ic="on"] {
       border-color: var(--pdx-ic-soft, rgba(159, 180, 212, 0.16)); border-left: 3px solid var(--pdx-ic);
@@ -435,6 +438,24 @@
     .pdx-bill-status[data-pdx-bill-group="failed"] { color: #fecaca !important; border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); }
     .pdx-bill-status[data-pdx-bill-group="enacted"] { color: #bbf7d0 !important; border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.1); }
     .pdx-bill-status[data-pdx-bill-group="passed"] { color: #fde68a !important; border-color: rgba(245, 200, 66, 0.45); background: rgba(245, 200, 66, 0.08); }
+    .pdx-bill-superseded {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin: 0 0 0.85rem 0.5rem; padding: 0.35rem 0.8rem; border-radius: 6px;
+      border: 1px solid rgba(245, 178, 66, 0.6); background: rgba(245, 158, 11, 0.13);
+      color: #fcd58a; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.92rem; letter-spacing: 0.05em; line-height: 1.3;
+    }
+    .pdx-bill-superseded-k { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #e9b45a; }
+    .pdx-bill-superseded a { color: #fde68a; text-decoration: underline; text-underline-offset: 2px; }
+    .pdx-bill-superseded-note { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.82rem; letter-spacing: 0; color: #e2d4b0; }
+    .pdx-bill-stopped {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      margin: 0 0 0.85rem 0.5rem; padding: 0.32rem 0.75rem; border-radius: 6px;
+      border: 1px dashed rgba(148, 163, 184, 0.5); background: rgba(100, 116, 139, 0.18);
+      color: #d3dbe7; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.88rem; letter-spacing: 0.08em; line-height: 1.3;
+    }
+    .pdx-bill-stopped-k { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9aa8bd; }
     .pdx-bill-k {
       display: inline-block; min-width: 6.5rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
       font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7596c0;
@@ -950,7 +971,112 @@
       .pdx-bill-doc > .pdx-bill-status { margin: 0 0 -17px 3.1rem; box-sizing: border-box; max-width: 17rem; }
       .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.55rem; }
     }
-</style>
+
+    /* SUPERSEDED / STOPPED BANNER CLEAR OF THE STATUS PILL. The pill tucks down
+       over the next element with a negative bottom margin (the folder-tab look on
+       the bill card). When a Superseded or Stopped banner sits between the pill
+       and the card, that tuck covered the banner's top half, so here the pill
+       keeps its normal flow and the banner starts on its own line below it. */
+    .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-superseded),
+    .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-stopped) {
+      margin-bottom: 0.6rem;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-superseded,
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-stopped {
+      display: flex; width: fit-content; max-width: 100%; box-sizing: border-box;
+      margin: 0 0 1.1rem 0;
+    }
+    @media (max-width: 30rem) {
+      .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-superseded),
+      .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-stopped) {
+        margin-bottom: 0.55rem;
+      }
+    }
+
+    /* 4 · 3-TIER LEGISLATIVE PROGRESSION BORDERS on the bill page header card,
+       matching the bill share card renderer. The edge stamps
+       data-pdx-bill-tier on .pdx-bill-head. */
+    .pdx-bill-head[data-pdx-bill-tier="tier1"],
+    .pdx-bill-head[data-pdx-bill-tier="tier2"],
+    .pdx-bill-head[data-pdx-bill-tier="superseded"],
+    .pdx-bill-head[data-pdx-bill-tier="stopped"] {
+      border-image: none !important;
+      border-radius: 4px;
+    }
+    /* Tier 1 · Introduced: clean thin slate outline. */
+    .pdx-bill-head[data-pdx-bill-tier="tier1"] {
+      border: 2px solid rgba(176, 186, 204, 0.7) !important;
+      padding: 1.1rem 1rem 1.1rem !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    /* Tier 2 · Passed a chamber / both chambers, not yet law: double antique-gold
+       border (outer rule + offset inner rule) with notched corner brackets. */
+    .pdx-bill-head[data-pdx-bill-tier="tier2"] {
+      border: 4px solid #c9a24f !important;
+      outline: 2px solid rgba(246, 223, 149, 0.85);
+      outline-offset: 4px;
+      padding: 1.25rem 1.05rem 1.2rem !important;
+      box-shadow: 0 0 0 1px rgba(122, 90, 24, 0.9), 0 0 22px rgba(201, 162, 79, 0.28), 0 12px 30px rgba(0, 0, 0, 0.4);
+      background:
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px top 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px top 7px / 4px 30px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px top 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px top 7px / 4px 30px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px bottom 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px bottom 7px / 4px 30px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px bottom 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px bottom 7px / 4px 30px no-repeat,
+        linear-gradient(#e6c878, #e6c878) left 16px top 16px / 14px 2px no-repeat,
+        linear-gradient(#e6c878, #e6c878) right 16px top 16px / 14px 2px no-repeat,
+        linear-gradient(#e6c878, #e6c878) left 16px bottom 16px / 14px 2px no-repeat,
+        linear-gradient(#e6c878, #e6c878) right 16px bottom 16px / 14px 2px no-repeat,
+        radial-gradient(120% 80% at 50% 0%, rgba(245, 200, 66, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #16203a 0%, #0c1326 100%);
+    }
+    .pdx-bill-head[data-pdx-bill-tier="tier2"]::before {
+      content: ""; position: absolute; inset: 6px; pointer-events: none;
+      border: 1.5px solid rgba(230, 200, 120, 0.7);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+    }
+    /* Tier 3 · Enacted: the heavy multi-layer official U.S. gold engraved frame
+       with corner filigree, reinforced with an outer bronze rule and glow. */
+    .pdx-bill-head[data-pdx-bill-tier="tier3"] {
+      outline: 3px solid #8a6820;
+      outline-offset: 0;
+      box-shadow: 0 0 0 2px #f6df95, 0 0 26px rgba(241, 214, 138, 0.35), 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    /* Superseded / Stopped: muted dashed slate frame, never the active gold. */
+    .pdx-bill-head[data-pdx-bill-tier="superseded"],
+    .pdx-bill-head[data-pdx-bill-tier="stopped"] {
+      border: 3px dashed rgba(176, 186, 204, 0.75) !important;
+      outline: 1px dashed rgba(148, 163, 184, 0.45);
+      outline-offset: 5px;
+      padding: 1.2rem 1rem 1.15rem !important;
+      background: linear-gradient(180deg, #141b2c 0%, #0c111d 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      filter: saturate(0.7);
+    }
+    .pdx-bill-head[data-pdx-bill-tier="superseded"] .pdx-bill-docket,
+    .pdx-bill-head[data-pdx-bill-tier="stopped"] .pdx-bill-docket {
+      color: #b8c3d6; border-bottom-color: rgba(148, 163, 184, 0.45);
+    }
+
+    /* Top "Topics this bill touches" strip: one chip per broad branch, in
+       canonical branch order and colour, with a count of the specific issues
+       that branch holds. The full list stays in "Every topic this bill touches". */
+    .pdx-bill-isum .pdx-bill-isum-branch {
+      gap: 0.4rem; min-height: 30px; padding: 3px 0.35rem 3px 0.65rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.86rem;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .pdx-bill-isum .pdx-bill-isum-branch .pdx-bill-isum-bn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 1.35rem; padding: 0.05rem 0.4rem; border-radius: 999px;
+      border: 1px solid var(--pdx-ic, rgba(159, 180, 212, 0.5));
+      background: var(--pdx-ic-wash, rgba(159, 180, 212, 0.14));
+      font-size: 0.74rem; letter-spacing: 0.02em; text-transform: none; white-space: nowrap;
+    }
+  </style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
 <body>
@@ -1593,8 +1719,8 @@
       for (var i = 0; i < boxes.length; i++) {
         var box = boxes[i];
         if (box.getAttribute('data-pdx-fam-painted') === '1') continue;
-        var chips = [].slice.call(box.querySelectorAll('[data-pdx-bill-tag]'));
-        if (chips.length < 2) continue;
+        var chips = [].slice.call(box.querySelectorAll('a[data-pdx-bill-tag]'));
+        if (!chips.length) continue;
         var groups = familyGroups(chips.map(function (c) { return c.getAttribute('data-pdx-bill-tag') || ''; }));
         if (!groups || !groups.length) continue;
         var byKey = Object.create(null);
@@ -1602,13 +1728,36 @@
           var k = c.getAttribute('data-pdx-bill-tag') || '';
           if (k && !byKey[k]) byKey[k] = c;
         });
+        // One chip per broad branch (core family), canonical branch order, with a
+        // count badge of the specific issues inside it. A tap jumps to the full
+        // "Every topic this bill touches" section (that branch's heading when the
+        // list there is grouped by family).
         var frag = document.createDocumentFragment();
         groups.forEach(function (g) {
-          g.keys.forEach(function (k) { if (byKey[k]) frag.appendChild(byKey[k]); });
+          var n = g.keys.filter(function (k) { return !!byKey[k]; }).length;
+          if (!n) return;
+          var a = document.createElement('a');
+          a.className = 'pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch';
+          a.setAttribute('href', '#pdx-bill-every-topic');
+          a.setAttribute('data-pdx-bill-branch-chip', g.core || 'other');
+          if (g.core) a.setAttribute('data-pdx-bill-tag', g.core);
+          a.setAttribute('data-pdx-bill-branch-n', String(n));
+          var lab = document.createElement('span');
+          lab.className = 'pdx-bill-isum-bl';
+          lab.textContent = g.label || 'Other';
+          var badge = document.createElement('span');
+          badge.className = 'pdx-bill-isum-bn';
+          badge.textContent = n === 1 ? '1 issue' : n + ' issues';
+          a.appendChild(lab);
+          a.appendChild(badge);
+          a.setAttribute('aria-label', (g.label || 'Other') + ': ' + (n === 1 ? '1 issue' : n + ' issues') + '. Jump to Every topic this bill touches');
+          skinOne(a, g.core || '');
+          frag.appendChild(a);
         });
-        chips.forEach(function (c) { if (c.parentNode === box) frag.appendChild(c); });
+        while (box.firstChild) box.removeChild(box.firstChild);
         box.appendChild(frag);
         box.setAttribute('data-pdx-fam-painted', '1');
+        box.setAttribute('data-pdx-branch-chips', '1');
       }
     }
     function paintFamilies() {
@@ -1640,12 +1789,92 @@
     function plainClick(ev) {
       return ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey;
     }
+    // The branch chips' href is #pdx-bill-every-topic. The heading keeps its plain
+    // server markup, so the id is set here at load (and again at click time).
+    function ensureEveryTopicId() {
+      if (document.getElementById('pdx-bill-every-topic')) return;
+      var sec = document.querySelector('[data-pdx-bill-issues]') || document.querySelector('[data-pdx-bill-topics]');
+      var h = sec ? sec.querySelector('h2') : null;
+      if (h && !h.id) h.id = 'pdx-bill-every-topic';
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureEveryTopicId);
+    else ensureEveryTopicId();
+    window.addEventListener('load', ensureEveryTopicId);
+    function scrollToEl(dest, mark) {
+      if (!dest) return;
+      try { dest.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { dest.scrollIntoView(); }
+      if (mark) flash(mark);
+    }
+    // Keys of the specific issues inside one broad branch, read from the detailed
+    // cards grouped under that branch (or from the colour table when ungrouped).
+    function branchKeys(sec, core) {
+      var keys = [];
+      var safe = String(core || '').replace(/[^A-Za-z0-9_]/g, '');
+      var fams = sec.querySelectorAll('.pdx-bill-issues-fam, .pdx-bill-topics-fam');
+      for (var i = 0; i < fams.length; i++) {
+        var f = fams[i].getAttribute('data-pdx-iss-fam') || 'other';
+        if (f !== (safe || 'other')) continue;
+        var rows = fams[i].querySelectorAll('[data-pdx-bill-issue-key], [data-pdx-bill-topic]');
+        for (var j = 0; j < rows.length; j++) keys.push(rows[j].getAttribute('data-pdx-bill-issue-key') || rows[j].getAttribute('data-pdx-bill-topic') || '');
+      }
+      if (!keys.length) {
+        var all = [].slice.call(sec.querySelectorAll('li[data-pdx-bill-issue-key]')).map(function (r) { return r.getAttribute('data-pdx-bill-issue-key') || ''; });
+        var groups = familyGroups(all) || [];
+        groups.forEach(function (g) { if ((g.core || 'other') === (safe || 'other')) keys = keys.concat(g.keys); });
+      }
+      return keys;
+    }
+    // Downward topic funnel, step 1 -> 2: a broad-branch chip at the top lands on
+    // the middle "Every topic this bill touches" list, on that branch's first
+    // specific issue pill there (or the branch group if the middle list is grouped).
+    function middleTarget(sec, core) {
+      var list = sec.querySelector('[data-pdx-bill-also]') || document.getElementById('pdx-bill-every-topic') || sec;
+      var safe = String(core || '').replace(/[^A-Za-z0-9_]/g, '');
+      if (safe && safe !== 'other') {
+        var g = list.querySelector('[data-pdx-iss-fam="' + safe + '"], [data-pdx-also-fam="' + safe + '"]');
+        if (g) return g;
+      }
+      var keys = branchKeys(sec, core);
+      var chips = list.querySelectorAll('a[data-pdx-bill-tag]');
+      for (var i = 0; i < chips.length; i++) {
+        if (keys.indexOf(chips[i].getAttribute('data-pdx-bill-tag') || '') >= 0) return chips[i];
+      }
+      return list;
+    }
+    // Step 2 -> 3: a specific issue pill in the middle list scrolls to that issue's
+    // detailed card on this bill. It never opens the issue drawer.
+    function middleChip(t) {
+      var a = t.closest('[data-pdx-bill-issues] [data-pdx-bill-also] a[data-pdx-bill-tag], [data-pdx-bill-topics] [data-pdx-bill-also] a[data-pdx-bill-tag]');
+      if (!a || a.closest('[data-pdx-bill-packed]')) return null;
+      return a;
+    }
+    function funnelClick(ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null;
+      if (!t || !plainClick(ev)) return;
+      var bc = t.closest('[data-pdx-bill-issue-summary] [data-pdx-bill-branch-chip]');
+      if (bc) {
+        var sec = document.querySelector('[data-pdx-bill-issues]') || document.querySelector('[data-pdx-bill-topics]');
+        if (!sec) return;
+        ensureEveryTopicId();
+        ev.preventDefault();
+        var dest = middleTarget(sec, bc.getAttribute('data-pdx-bill-branch-chip') || '');
+        scrollToEl(dest, dest);
+        return;
+      }
+      var mc = middleChip(t);
+      if (mc) {
+        var key = mc.getAttribute('data-pdx-bill-tag') || '';
+        var row = rowFor(key);
+        if (!row) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        scrollToEl(row, row);
+      }
+    }
+    document.addEventListener('click', funnelClick, true);
     document.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest ? ev.target : null;
       if (!t || !plainClick(ev)) return;
-      // The top "Also touches" chips ("Every topic this bill touches") are plain
-      // links to the topic's own page, /i/<key>: no scroll detour down the bill.
-      // Arriving on /b/…#pdx-topic-<key> still lands on that topic's row (arrive()).
       // "Quick look": the in-page issue drawer where this document has one, else the
       // issue address, which opens the same drawer on arrival.
       var door = t.closest('[data-pdx-open-drawer]');

@@ -588,6 +588,39 @@ function billStatusLine(d: BillDoc): string {
     `<span class="pdx-bill-status-k">Status</span> ${text(d.status.label)}${stanceWord(motion, dir)}</p>`;
 }
 
+
+// 3-tier legislative progression for the bill page header card, the same rule the
+// bill share card uses (share-record-image.js): superseded / stopped bills get the
+// muted dashed slate frame, enacted bills Tier 3, bills that passed a chamber
+// Tier 2, everything else Tier 1.
+function billTierOf(d: BillDoc): string {
+  if (d.supersededBy && d.supersededBy.number) return "superseded";
+  const st = (d.status && d.status.key) || "";
+  const g = GROUP[st] || "pending";
+  const label = (d.status && d.status.label) || "";
+  if (g === "enacted" || st === "enacted" || /\b(became law|enacted|signed into law)\b/i.test(label)) return "tier3";
+  if (g === "failed" || st === "died" || st === "failed" || st === "vetoed" || st === "filed_without_action" || /\b(died|failed|vetoed|filed without)\b/i.test(label)) return "stopped";
+  if (g === "passed" || /\b(passed|agreed|presented to the president|sent to the president)\b/i.test(label)) return "tier2";
+  return "tier1";
+}
+
+function billSupersededBanner(d: BillDoc): string {
+  if (d.supersededBy && d.supersededBy.number) {
+    const href = billDocPath({ sitting: d.supersededBy.sitting || d.sitting, number: d.supersededBy.number });
+    const note = d.supersededBy.note ? ` <span class="pdx-bill-superseded-note">— ${text(d.supersededBy.note)}</span>` : "";
+    // One "Superseded" only: the link itself says SUPERSEDED BY <bill>, so no
+    // separate SUPERSEDED badge sits beside it.
+    return `<p class="pdx-bill-superseded" data-pdx-bill-superseded="${attr(d.supersededBy.number)}">` +
+      `<a href="${attr(href)}">SUPERSEDED BY ${text(d.supersededBy.number)}</a>${note}</p>`;
+  }
+  const st = d.status && d.status.key;
+  if (st === "died" || st === "filed_without_action" || st === "failed") {
+    const label = st === "failed" ? "STOPPED — FAILED VOTE" : "DIED IN COMMITTEE";
+    return `<p class="pdx-bill-stopped" data-pdx-bill-stopped="${attr(st)}"><span class="pdx-bill-stopped-k">Stopped</span> ${text(label)}</p>`;
+  }
+  return "";
+}
+
 function billOriginLine(d: BillDoc): string {
   if (!d.origin) return "";
   const ch = d.origin.chamber === "house" ? (/GS$/i.test(d.sitting) ? "Utah House" : "House")
@@ -1084,7 +1117,8 @@ function billDocBlock(d: BillDoc, forPath: string): string {
     // The status pill is the document's first element (the tests and the crawler
     // read it first); the card below tucks up under it like the tab of a file.
     billStatusLine(d) +
-    `<header class="pdx-bill-head" data-pdx-bill-head>` +
+    billSupersededBanner(d) +
+    `<header class="pdx-bill-head" data-pdx-bill-head data-pdx-bill-tier="${billTierOf(d)}">` +
     billDocketLine(d) +
     `<p class="pdx-bill-kicker">${kicker}</p>` +
     billHeadlineName(d) +
