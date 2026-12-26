@@ -164,17 +164,16 @@ for (const p of ["lee", "khanna"]) {
   ok(line.endsWith("formal voting record on PolitiDex"), "/p/" + p + " crawl line keeps formal voting record (" + line + ")");
 }
 
-// The purple WORD tile leads with the total stated stances, and shows how many
-// of them were tested underneath ("N tested"), so the Word / tested / Action
-// boxes read as one equation. The Math line speaks in topics.
+// The purple WORD tile leads with the weighed (tested) count as the big hero
+// number, with "of N stated stances" and "tested" underneath (Dec 25 2026).
 {
   const src = R("compact-wva-v3.js");
   ok(!/stated only/.test(src), "compact-wva-v3.js no longer says \"stated only\"");
-  ok(src.includes("'<span class=\"big\">' + stated + '</span>'"), "WORD tile big number is the total stated stances");
-  ok(!src.includes("'<span class=\"big\">' + tested + '</span>'"), "WORD tile big number is no longer the tested count");
-  ok(src.includes("'<span class=\"sm\">Stated ' + (stated === 1 ? 'Stance' : 'Stances') + '</span>'"), "WORD tile label reads Stated Stances");
-  ok(src.includes("'<span class=\"sm\">' + tested + ' tested</span>'"), "WORD tile sub-label reads N tested");
-  ok(!/statedOnly \+ ' untested/.test(src), "WORD tile and Math line no longer show a separate N untested count");
+  ok(src.includes("'<span class=\"big\">' + tested + '</span>'"), "WORD tile big number is the weighed (tested) count");
+  ok(!src.includes("'<span class=\"big\">' + stated + '</span>'"), "WORD tile big number is no longer the total stated stances");
+  ok(src.includes("'<span class=\"sm\">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>'"), "WORD tile sub-label reads of N stated stances");
+  ok(src.includes("'<span class=\"sm\">tested</span>'"), "WORD tile sub-label reads tested");
+  ok(!src.includes("'<span class=\"sm\">' + tested + ' tested</span>'"), "WORD tile no longer shows the small N tested line");
   ok(src.includes("Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested"), "WORD tile aria-label reads N stated stances, N tested");
   ok(src.includes("tracked + ' tracked topics = ' + tested + ' stated '"), "Math line starts with N tracked topics = N stated stances tested");
   ok(src.includes("statedOnly + ' stated with no ' + (exM ? 'action' : 'vote') + ' yet + '"), "Math line names stated stances with no action/vote yet");

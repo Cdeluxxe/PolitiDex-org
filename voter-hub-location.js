@@ -448,6 +448,66 @@
       : ('Served ' + startTxt + ' – ' + _pdxFmtTermDate(end) + yrTxt);
     return { current: current, years: years, text: text, start: start, end: end };
   };
+
+  // ── Non-consecutive service (e.g. Trump, 45th & 47th President) ──────────
+  // A roster row may carry priorTerms: [{ start, end }, ...] for earlier,
+  // separate stretches in the SAME office. Years served then add every prior
+  // stretch to the current one, so Trump reads 2017–2021 plus 2025–present
+  // (5 years by Dec 2026) instead of "In office since 2025 · 1 year".
+  // priorTerms is read off the row, then off the bundled cmp-data.js row for
+  // the same id (a live Firestore row may not carry it).
+  function _pdxPriorTermsFor(d) {
+    if (!d) return [];
+    var list = Array.isArray(d.priorTerms) ? d.priorTerms : null;
+    if (!list) {
+      var key = String(d.id || d.pid || '').trim();
+      try {
+        var row = key && window.CMP_DATA && window.CMP_DATA[key];
+        if (row && Array.isArray(row.priorTerms)) list = row.priorTerms;
+      } catch (e) {}
+    }
+    if (!list && /45th\s*&\s*47th\s+President/i.test(String(d.office || ''))) {
+      list = [{ start: '2017-01', end: '2021-01' }];
+    }
+    return list || [];
+  }
+  function _pdxApplyPriorTerms(d, t, parseFn) {
+    if (!t || !t.start) return t;
+    var prior = _pdxPriorTermsFor(d);
+    if (!prior.length) return t;
+    var spans = [], extra = 0;
+    for (var i = 0; i < prior.length; i++) {
+      var ps = parseFn(prior[i] && (prior[i].start || prior[i].termStart));
+      var pe = parseFn(prior[i] && (prior[i].end || prior[i].termEnd));
+      if (!ps || !pe) continue;
+      var y = pe.year - ps.year;
+      if ((pe.month || 12) < (ps.month || 1)) y -= 1;
+      if (y < 0) y = 0;
+      extra += y;
+      spans.push(ps.year + '\u2013' + pe.year);
+    }
+    if (!spans.length) return t;
+    var total = (t.years || 0) + extra;
+    var yrTxt = total >= 1 ? ' \u00b7 ' + total + ' year' + (total === 1 ? '' : 's') : '';
+    var line = t.current
+      ? ('Served ' + spans.join(', ') + ' \u00b7 in office since ' + t.start.year + yrTxt)
+      : ('Served ' + spans.join(', ') + ', ' + t.start.year + '\u2013' + (t.end && t.end.year ? t.end.year : '') + yrTxt);
+    t.priorSpans = spans;
+    t.years = total;
+    t.serviceLine = line;
+    t.text = line;
+    return t;
+  }
+  var _pdxTenureBeforePriorV = window._pdxTenure;
+  if (typeof _pdxTenureBeforePriorV === 'function' && !_pdxTenureBeforePriorV._pdxPriorWrapped) {
+    var _pdxTenureWithPriorV = function (d) {
+      var t = _pdxTenureBeforePriorV(d);
+      try { if (t && !t.serviceLine) t = _pdxApplyPriorTerms(d, t, _pdxParseTermDate); } catch (e) {}
+      return t;
+    };
+    _pdxTenureWithPriorV._pdxPriorWrapped = true;
+    window._pdxTenure = _pdxTenureWithPriorV;
+  }
   // The pill HTML for a card / profile. Returns '' when there is no tenure data.
   window._pdxTenurePill = function(d, opts) {
     var t = window._pdxTenure(d);

@@ -4252,6 +4252,22 @@
     var topOffice = clean(data.topOffice || [office, district || state].filter(Boolean).join(' · '));
     var seatLine = clean(data.seatLine || [district || state, party].filter(Boolean).join(' · '));
     var goldBand = data.goldBand || profileGoldBandOf({ office: office, state: state, congress: data.congress || p.congress });
+    // Years served, the same line the profile header prints under the seat
+    // (window._pdxTenure, including non-consecutive priorTerms such as Trump's).
+    var tenureLine = clean(data.tenureLine);
+    if (!tenureLine) {
+      try {
+        var tp = p;
+        if (p && !(p.id || p.pid) && id) { tp = {}; for (var tk in p) if (Object.prototype.hasOwnProperty.call(p, tk)) tp[tk] = p[tk]; tp.id = id; }
+        var tn = (typeof window._pdxTenure === 'function') ? window._pdxTenure(tp) : null;
+        if (tn && tn.start && tn.start.year) {
+          tenureLine = tn.serviceLine ? tn.serviceLine
+            : tn.current
+              ? ('In office since ' + tn.start.year + (tn.years >= 1 ? ' \u00b7 ' + tn.years + ' year' + (tn.years === 1 ? '' : 's') : ''))
+              : ('Served ' + tn.start.year + '\u2013' + (tn.end && tn.end.year ? tn.end.year : ''));
+        }
+      } catch (e) { tenureLine = ''; }
+    }
 
     var wvaIn = data.wva || {};
     var wvaPct = (typeof wvaIn.pct === 'number' && isFinite(wvaIn.pct)) ? Math.max(0, Math.min(100, Math.round(wvaIn.pct))) : null;
@@ -4297,6 +4313,7 @@
       office: office,
       topOffice: topOffice,
       seatLine: seatLine,
+      tenureLine: clean(tenureLine),
       goldBand: goldBand,
       statedCount: typeof data.statedCount === 'number' ? data.statedCount : null,
       billsSponsored: typeof data.billsSponsored === 'number' ? data.billsSponsored : null,
@@ -4356,7 +4373,11 @@
     if (waRead) {
       var noLane = WA && typeof WA.noFormalLane === 'function' && WA.noFormalLane(pid, waRead, p);
       if (!noLane && typeof waRead.pct === 'number' && isFinite(waRead.pct)) wva.pct = Math.round(waRead.pct);
-      wva.label = clean((waRead.tier && waRead.tier.label) || waRead.verdict || '');
+      // waRead.verdict is the verdict descriptor object ({ token, label, ... }),
+      // so read its label; stringifying the object printed "[object Object]".
+      var verdictLbl = (waRead.verdict && typeof waRead.verdict === 'object') ? (waRead.verdict.label || '') : (waRead.verdict || '');
+      wva.label = clean((waRead.tier && waRead.tier.label) || verdictLbl || '');
+      if (/\[object /.test(wva.label)) wva.label = '';
       if (waRead.coverage && typeof waRead.coverage.tested === 'number' && typeof waRead.coverage.scorable === 'number') {
         wva.tested = waRead.coverage.tested;
         wva.scorable = waRead.coverage.scorable;
@@ -4485,6 +4506,10 @@
         text(ln, ix, iy + 26 + k * 34, '600 31px ' + COND, '#cbd9ec', 'left', 0.9);
       });
       iy += seatLines.lines.length * 34 + 14;
+    }
+    if (rec.tenureLine) {
+      text(rec.tenureLine, ix, iy + 22, '600 25px ' + COND, '#e8c878', 'left', 0.6);
+      iy += 40;
     }
 
     if (typeof rec.statedCount === 'number' && rec.statedCount > 0) {
