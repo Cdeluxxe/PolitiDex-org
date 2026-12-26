@@ -3748,9 +3748,16 @@
     var tok = fileTok || r.verdict.token;
     var o = outcomeFor(tok);
     var judged = !!JUDGED_TOKENS[tok];
-    var rcptTxt = r.evidence.total
-      ? (r.evidence.total + ' receipt' + (r.evidence.total === 1 ? '' : 's'))
-      : '';
+    // The "N receipts" count beside "N votes" repeated the same number on
+    // nearly every card (33 receipts / 33 votes), so the card face drops it
+    // (Dec 26 2026). The receipts stay one tap away in the dossier.
+    var rcptTxt = '';
+    // The politician's own stated stance, as the snippet the card was missing.
+    var stanceSnip = '';
+    try {
+      stanceSnip = (r.stance && r.stance.text) ? String(r.stance.text).replace(/\s+/g, ' ').trim() : '';
+    } catch (eS) { stanceSnip = ''; }
+    if (stanceSnip.length > 180) stanceSnip = stanceSnip.slice(0, 177).replace(/\s+\S*$/, '') + '…';
     var actTxt = r.verdict.basis === 'public_record'
       ? 'public record'
       : (r.evidence.actions ? _laneNoun(r, r.evidence.actions) : '');
@@ -3801,6 +3808,7 @@
             '<span class="pdxwa-oc-issue">' + esc(r.label) + '</span>' +
             (said ? '<span class="pdxwa-oc-said"' + (cov ? ' data-pdx-cov-chip="' + esc(cov.kind) + '"' : '') + '>' + esc(said) + '</span>' : '') +
             (cov ? '<span class="pdxwa-oc-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' + esc(cov.label) + '</span>' : '') +
+            (stanceSnip ? '<span class="pdxwa-oc-snip">“' + esc(stanceSnip) + '”</span>' : '') +
             flags +
           '</span>' +
           '<span class="pdxwa-oc-go" aria-hidden="true">›</span>' +
@@ -5965,6 +5973,21 @@
       return bits.length ? '<p class="pdxwa-shape-depth-note">' + esc(bits.join(' ')) + '</p>' : '';
     } catch (e) { return ''; }
   }
+  // Up to 2 supports, 2 splits, 2 opposes for the shape hero's Strongest
+  // patterns, read off the engine's full ranked lists (topsAll / splitsAll).
+  function shapeMix(sh) {
+    var all = (sh && (sh.topsAll || sh.tops)) || [];
+    var sup = [], opp = [];
+    for (var i = 0; i < all.length; i++) (briefSideOf(all[i]) === 'opp' ? opp : sup).push(all[i]);
+    var splAll = (sh && (sh.splitsAll || sh.splits)) || [];
+    var mSup = sup.slice(0, 2), mOpp = opp.slice(0, 2), mSpl = splAll.slice(0, 2);
+    var cap = (sh && sh.splits && sh.splits.length) || 3;
+    return {
+      sup: mSup, opp: mOpp, spl: mSpl,
+      rows: mSup.concat(mSpl).concat(mOpp),
+      restSplits: splAll.slice(mSpl.length, mSpl.length + cap)
+    };
+  }
   function shapeHeroHtml(pid, p) {
     try {
       var sh = shapeRead(pid);
@@ -5981,13 +6004,19 @@
         ' · <b>' + dp.acts + '</b> vote' + (dp.acts === 1 ? '' : 's') + ' and formal action' +
           (dp.acts === 1 ? '' : 's') + ' read' +
         ' · <b>' + sh.characterised + '</b> deep enough to characterize';
-      var tops = sh.tops.length
+      // BALANCED MIX (Dec 26 2026): Strongest patterns shows up to 2 record-
+      // supports, 2 ran-both-ways and 2 record-opposes, instead of the top four
+      // one-sided rows (which leaned "Strongly supports") plus splits apart.
+      var mix = shapeMix(sh);
+      var mixOneSided = mix.sup.length + mix.opp.length;
+      var moreOne = Math.max(0, sh.strongN - mixOneSided);
+      var tops = mix.rows.length
         ? '<div class="pdxwa-shape-grp">' +
             '<div class="pdxwa-shape-grp-h">Strongest patterns</div>' +
-            '<ul class="pdxwa-shape-list">' + shapeRowsHtml(sh.tops, pid, 'let') + '</ul>' +
-            (sh.strongN > sh.tops.length
-              ? '<p class="pdxwa-shape-more">' + (sh.strongN - sh.tops.length) +
-                ' more one-sided pattern' + ((sh.strongN - sh.tops.length) === 1 ? '' : 's') +
+            '<ul class="pdxwa-shape-list">' + shapeRowsHtml(mix.rows, pid, 'let') + '</ul>' +
+            (moreOne
+              ? '<p class="pdxwa-shape-more">' + moreOne +
+                ' more one-sided pattern' + (moreOne === 1 ? '' : 's') +
                 ' in the topic tree below.</p>' : '') +
           '</div>'
         // Fail closed rather than filling the slot: twelve issues of readable
@@ -5999,16 +6028,25 @@
       // NOT BURIED. The splits are the least flattering thing in the block and
       // they get the same heading treatment as the tops, immediately after them,
       // with their counts — not folded into the thin line at the bottom.
-      var splits = sh.splitN
+      // Splits already shown in the balanced Strongest patterns mix are not
+      // repeated here; this group carries the next split issues, if any.
+      var restSplits = mix.restSplits;
+      var shownSplits = mix.spl.length + restSplits.length;
+      var moreSplit = Math.max(0, sh.splitN - shownSplits);
+      var splits = restSplits.length
         ? '<div class="pdxwa-shape-grp">' +
             '<div class="pdxwa-shape-grp-h">Ran both ways</div>' +
-            '<ul class="pdxwa-shape-list">' + shapeRowsHtml(sh.splits, pid, 'let-split') + '</ul>' +
-            (sh.splitN > sh.splits.length
-              ? '<p class="pdxwa-shape-more">' + (sh.splitN - sh.splits.length) +
-                ' more split issue' + ((sh.splitN - sh.splits.length) === 1 ? '' : 's') +
+            '<ul class="pdxwa-shape-list">' + shapeRowsHtml(restSplits, pid, 'let-split') + '</ul>' +
+            (moreSplit
+              ? '<p class="pdxwa-shape-more">' + moreSplit +
+                ' more split issue' + (moreSplit === 1 ? '' : 's') +
                 ' in the topic tree below.</p>' : '') +
           '</div>'
-        : '';
+        : (mix.spl.length && moreSplit
+          ? '<p class="pdxwa-shape-more">' + moreSplit +
+            ' more split issue' + (moreSplit === 1 ? '' : 's') +
+            ' ran both ways in the topic tree below.</p>'
+          : '');
       // THE HONESTY VALVE, COUNTED OUT LOUD. Every issue the engine declined to
       // characterise is in this number, and the number is printed whatever it is
       // — including when it is most of the list.
