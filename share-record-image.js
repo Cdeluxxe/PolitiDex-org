@@ -2308,19 +2308,23 @@
         var Hc = canvas.height;
         if (tier === 'superseded' || tier === 'stopped') {
           ctx.save();
-          ctx.setLineDash([16, 12]);
-          ctx.strokeStyle = tier === 'superseded' ? 'rgba(176,186,204,0.55)' : 'rgba(150,160,176,0.45)';
-          ctx.lineWidth = 3;
-          ctx.strokeRect(8, 8, W - 16, Hc - 16);
+          ctx.setLineDash([26, 16]);
+          ctx.strokeStyle = tier === 'superseded' ? 'rgba(196,206,222,0.95)' : 'rgba(176,186,204,0.9)';
+          ctx.lineWidth = 7;
+          ctx.strokeRect(10, 10, W - 20, Hc - 20);
+          ctx.setLineDash([14, 12]);
+          ctx.strokeStyle = 'rgba(148,163,184,0.6)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(26, 26, W - 52, Hc - 52);
           ctx.restore();
         } else if (tier === 'tier2') {
           // Tier 2 (Passed Chamber / Senate): double antique-gold outer border + inner rule + corner brackets
           ctx.save();
-          ctx.strokeStyle = 'rgba(201,162,79,0.55)'; ctx.lineWidth = 3;
+          ctx.strokeStyle = '#f1d68a'; ctx.lineWidth = 4;
           ctx.strokeRect(4, 4, W - 8, Hc - 8);
-          ctx.shadowColor = 'rgba(201,162,79,0.22)'; ctx.shadowBlur = 24;
-          ctx.strokeStyle = '#c9a24f'; ctx.lineWidth = 5;
-          ctx.strokeRect(12, 12, W - 24, Hc - 24);
+          ctx.shadowColor = 'rgba(241,214,138,0.45)'; ctx.shadowBlur = 18;
+          ctx.strokeStyle = '#d9b25c'; ctx.lineWidth = 8;
+          ctx.strokeRect(13, 13, W - 26, Hc - 26);
           ctx.restore();
           ctx.strokeStyle = 'rgba(222,190,112,0.55)'; ctx.lineWidth = 2;
           ctx.strokeRect(24, 24, W - 48, Hc - 48);
@@ -2393,9 +2397,9 @@
         var mTier = o.tier || 'tier1';
         if (mTier === 'superseded' || mTier === 'stopped') {
           ctx.save();
-          ctx.setLineDash([12, 10]);
-          ctx.strokeStyle = 'rgba(159,180,212,0.34)'; ctx.lineWidth = 2;
-          ctx.strokeRect(o.x + 2, o.y + 2, o.w - 4, o.h - 4);
+          ctx.setLineDash([18, 12]);
+          ctx.strokeStyle = 'rgba(186,198,218,0.85)'; ctx.lineWidth = 4;
+          ctx.strokeRect(o.x + 3, o.y + 3, o.w - 6, o.h - 6);
           ctx.restore();
         } else if (mTier === 'tier2') {
           ctx.save();
@@ -2425,7 +2429,13 @@
             }
           }
         } else {
-          drawMastheadFrame(ctx, imgs.frame, o.x, o.y, o.w, o.h, o.bw || 30, 104, false);
+          // Tier 1 (Introduced): clean thin slate outline, no gold frame.
+          ctx.save();
+          ctx.strokeStyle = 'rgba(176,186,204,0.8)'; ctx.lineWidth = 3;
+          ctx.strokeRect(o.x + 2, o.y + 2, o.w - 4, o.h - 4);
+          ctx.strokeStyle = 'rgba(176,186,204,0.35)'; ctx.lineWidth = 1.5;
+          ctx.strokeRect(o.x + 10, o.y + 10, o.w - 20, o.h - 20);
+          ctx.restore();
         }
       } else if (o.op === 'qr') {
         // White quiet-zone pad (4 modules) around crisp square modules.
