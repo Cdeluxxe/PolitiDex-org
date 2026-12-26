@@ -647,7 +647,7 @@
         '<path class="mid" d="M175 7 V25"/><path class="mid" d="M170 12 L175 6 L180 12"/><path class="mid" d="M170 20 L175 26 L180 20"/>' +
       '</svg>' +
       '<div class="pdxv3-bottom">' +
-        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested — open Evidence and sources">' +
+        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-locker="' + esc(pid) + '" aria-label="Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested — open this profile in the Evidence Locker">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
           '<span class="big">' + tested + '</span>' +
           '<span class="sm">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>' +
@@ -1117,6 +1117,12 @@
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
+    var lk = t.closest('[data-pdxv3-locker]');
+    if (lk) {
+      // The WORD tile opens the Evidence Locker pre-filtered to this profile.
+      var lpid = lk.getAttribute('data-pdxv3-locker') || profilePid();
+      if (lpid) { location.assign('/evidence?pol=' + encodeURIComponent(lpid)); return; }
+    }
     var j = t.closest('[data-pdxv3-jump]');
     if (j) { jump(j.getAttribute('data-pdxv3-jump')); return; }
     var tg = t.closest('[data-pdxv3-toggle]');

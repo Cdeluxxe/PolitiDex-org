@@ -60,6 +60,9 @@
     var _polCoreSel = '';       // active Core National Issue filter within the lens ('' = none)
     var _polIssueSel = '';      // active specific-issue filter ('' = none, '__general' = untagged)
     var _polStancesOpen = false;// is the "Full Stances & Positions" panel expanded?
+    var _polCoreOpen = '';      // Core National Issue whose sub-issue dropdown is open ('' = none)
+    var _polSubFind = '';       // local sub-issue finder text within the footprint (lowercased)
+    var _polSubFindRaw = '';    // the same text as typed, for the input's value
     var _polActive = false;     // is the By-Politician view currently showing?
     var _issueActive = false;   // is the By-Issue (Issue Gateway) view currently showing?
     var _issueQuery = '';       // search text filtering the issue gateway cards
@@ -114,6 +117,24 @@
     // single word ("fentanyl") is solid (2 pts); a generic word from the weak
     // list counts only toward tiebreak presence (0 pts). A confident tag needs
     // at least one specific signal — generic-only matches stay untagged.
+    // Whole-word / whole-phrase keyword match. Plain indexOf let short keywords
+    // match inside unrelated words ('atf' inside "platform", 'ice' inside
+    // "service", 'fed' inside "federal"), which filed Randy Fine's anti-BDS card
+    // under Protect Gun Rights. Boundaries are checked only on the ends of the
+    // keyword that are letters/digits, so keywords like 'u.s.-israel' still match.
+    var _kwReCache = {};
+    function _kwMatches(low, kw) {
+      if (low.indexOf(kw) === -1) return false;
+      var re = _kwReCache[kw];
+      if (!re) {
+        var esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var pre = /^[a-z0-9]/.test(kw) ? '(^|[^a-z0-9])' : '';
+        var post = /[a-z0-9]$/.test(kw) ? '(?=$|[^a-z0-9])' : '';
+        re = _kwReCache[kw] = new RegExp(pre + esc + post);
+      }
+      return re.test(low);
+    }
+
     function _inferIssueFromText(text) {
       var imap = _issueMap();
       var low = ' ' + String(text || '').toLowerCase().replace(/\s+/g, ' ') + ' ';
@@ -125,7 +146,7 @@
         var score = 0, hits = 0;
         for (var i = 0; i < def.keywords.length; i++) {
           var kw = String(def.keywords[i]).toLowerCase();
-          if (!kw || low.indexOf(kw) === -1) continue;
+          if (!kw || !_kwMatches(low, kw)) continue;
           hits++;
           if (kw.indexOf(' ') !== -1) score += 3;       // specific multi-word phrase
           else if (_EL_WEAK_KW[kw]) score += 0;          // generic — needs corroboration
@@ -344,12 +365,35 @@
     // Order matters: a sitting Utah legislator is classified first (so a Utah
     // seat is never reclassified), then candidacies, then federal and statewide-
     // executive offices.
+    // Presidents, former Presidents, Vice Presidents and Cabinet / executive-
+    // branch officials. Their office titles are written many ways — "45th & 47th
+    // President", "🦅 President", "Secretary of Defense", "HHS Secretary",
+    // "Director of Nat. Intel." — so the sitting-federal predicate above missed
+    // them and they never reached the locker. Kept narrow on purpose: state
+    // "Secretary of State" officers, state Attorneys General, Senate / school-
+    // board presidents and state legislators are NOT matched, so the broadened
+    // wave does not pick up thousands of non-Utah state legislators.
+    function _isExecBranch(office) {
+      var o = String(office || '').replace(/[^\w\s.,&'\/-]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!o || /candidate/i.test(o)) return false;
+      if (/\bPresident\b/i.test(o) && !/vice|senate|house|school|board|pro temp|precinct|county|city|district|council|utah|state\s+(senate|house|rep|legis)/i.test(o)) return true;
+      if (/\bVice President\b/i.test(o) && !/senate|school|board|county|city/i.test(o)) return true;
+      if (/\bU\.S\.\s*(Cabinet\s+)?Secretary\b|\bCabinet Secretary\b/i.test(o)) return true;
+      if (/\b(HHS|Homeland Security)\b/i.test(o) && /\bSecretary\b/i.test(o)) return true;
+      if (/\bSecretary of (Defense|War|Commerce|Homeland Security|Health|the Treasury|Treasury|the Interior|Interior|Energy|Agriculture|Transportation|Labor|Veterans Affairs|Education|Housing)\b/i.test(o)) return true;
+      if (/\bU\.S\.\s*Attorney General\b/i.test(o)) return true;
+      if (/\bDirector of Nat(\.|ional)\s*Intel/i.test(o)) return true;
+      if (/\b(FBI|CIA|NIH)\b.*\bDirector\b|\bDirector,?\s*(of\s+)?(the\s+)?(OMB|National Economic Council|FBI|CIA|NIH)\b/i.test(o)) return true;
+      return false;
+    }
+
     function _polGroup(rec) {
       if (!rec) return '';
       var office = rec.office || '';
       if (_isUtahLeg(office)) return 'utah_leg';
       if (_isCandidate(rec)) return 'candidate';
       if (_isFederalOfficial(office)) return 'federal';
+      if (_isExecBranch(office)) return 'federal';
       if (_isStateExec(office)) return 'state_exec';
       return '';
     }
@@ -1006,7 +1050,7 @@
       if (def && def.keywords) {
         for (var i = 0; i < def.keywords.length; i++) {
           var kw = String(def.keywords[i]).toLowerCase();
-          if (!kw || low.indexOf(kw) === -1) continue;
+          if (!kw || !_kwMatches(low, kw)) continue;
           if (kw.indexOf(' ') !== -1) score += 3;
           else if (_EL_WEAK_KW[kw]) score += 0;
           else score += 2;
@@ -1726,7 +1770,18 @@
     }
 
     function _matches(it) {
-      if (_state.category && it.category !== _state.category) return false;
+      if (_state.category) {
+        // "core:<key>" is a Core National Issue chip in Explore by Core Topic.
+        // It keeps every receipt whose tracked issue belongs to that core, which
+        // is a different tree from the broad Category dropdown: Government
+        // Spending is its own core even though those receipts sit under Taxes &
+        // Economy in the dropdown.
+        if (_state.category.indexOf('core:') === 0) {
+          var coreWant = _state.category.slice(5);
+          var coreHit = (it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null;
+          if (!coreHit || coreHit.key !== coreWant) return false;
+        } else if (it.category !== _state.category) return false;
+      }
       // "Relevant to Me": narrow to the politicians the user actually cares about
       // (saved team + their reps + ballot). Gracefully a no-op when the set is
       // null/empty — a visitor with no team and no confirmed location keeps seeing
@@ -2674,14 +2729,28 @@
       if (!_items) return;
       var qcRow = document.getElementById('el-qc-row');
       if (qcRow) {
-        var counts = {};
-        _items.forEach(function (it) { counts[it.category] = (counts[it.category] || 0) + 1; });
-        var cats = (typeof window._pdxEvidenceCategories === 'function') ? window._pdxEvidenceCategories() : [];
-        qcRow.innerHTML = cats.filter(function (c) { return counts[c.key]; }).map(function (c) {
-          return '<button type="button" class="el-qc el-cat-c-' + _esc(c.key) + (_state.category === c.key ? ' is-active' : '') +
-            '" data-cat="' + _esc(c.key) + '">' +
-            '<span class="el-qc-ico" aria-hidden="true">' + _esc(c.icon) + '</span>' + _esc(c.label) +
-            ' <span class="el-qc-n">' + counts[c.key] + '</span></button>';
+        // Core National Issues, in canonical PDXIssueColors order, each painted
+        // with its own branch colour. The old broad-category chips folded
+        // Government Spending into Taxes & Economy, so that core never appeared.
+        var coreCounts = {};
+        _items.forEach(function (it) {
+          if (!it.issueKey || typeof window.coreIssueForKey !== 'function') return;
+          var ci = window.coreIssueForKey(it.issueKey);
+          if (ci && ci.key) coreCounts[ci.key] = (coreCounts[ci.key] || 0) + 1;
+        });
+        var cores = Array.isArray(window.CORE_NATIONAL_ISSUES) ? window.CORE_NATIONAL_ISSUES.slice() : [];
+        var Cchip = window.PDXIssueColors;
+        if (Cchip && typeof Cchip.sortByTopic === 'function') {
+          try { cores = Cchip.sortByTopic(cores, function (c) { return c.key; }); } catch (e) {}
+        }
+        qcRow.innerHTML = cores.filter(function (c) { return c && coreCounts[c.key]; }).map(function (c) {
+          var sk = '';
+          try { if (Cchip && typeof Cchip.skin === 'function') sk = Cchip.skin(c.key).attr || ''; } catch (e2) { sk = ''; }
+          var val = 'core:' + c.key;
+          return '<button type="button" class="el-qc' + (_state.category === val ? ' is-active' : '') + '"' + sk +
+            ' data-cat="' + _esc(val) + '">' +
+            _esc(c.label) +
+            ' <span class="el-qc-n">' + coreCounts[c.key] + '</span></button>';
         }).join('');
       }
       var fg = document.getElementById('el-feat-grid');
@@ -2724,26 +2793,53 @@
       var box = document.getElementById('el-topics');
       if (!box) return;
       if (!_items || !_state.category) { box.hidden = true; box.innerHTML = ''; return; }
+      var coreSel = _state.category.indexOf('core:') === 0 ? _state.category.slice(5) : '';
       var counts = {}, labels = {}, total = 0;
       _items.forEach(function (it) {
-        if (it.category !== _state.category) return;
+        if (coreSel) {
+          var ci = (it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null;
+          if (!ci || ci.key !== coreSel) return;
+        } else if (it.category !== _state.category) return;
         total++;
         var k = it.issueKey || '';
         counts[k] = (counts[k] || 0) + 1;
         labels[k] = it.issueLabel || 'General';
       });
-      var keys = Object.keys(counts).filter(function (k) { return k; })
-        .sort(function (a, b) { return (counts[b] - counts[a]) || labels[a].localeCompare(labels[b]); });
+      var keys = Object.keys(counts).filter(function (k) { return k; });
+      var coreDef = null;
+      if (coreSel && Array.isArray(window.CORE_NATIONAL_ISSUES)) {
+        window.CORE_NATIONAL_ISSUES.forEach(function (c) { if (c && c.key === coreSel) coreDef = c; });
+      }
+      if (coreDef && coreDef.keys) {
+        // Canonical child order declared by the parent core, not popularity.
+        keys.sort(function (a, b) {
+          var ia = coreDef.keys.indexOf(a), ib = coreDef.keys.indexOf(b);
+          if (ia < 0) ia = 9999; if (ib < 0) ib = 9999;
+          return (ia - ib) || labels[a].localeCompare(labels[b]);
+        });
+      } else {
+        keys.sort(function (a, b) { return (counts[b] - counts[a]) || labels[a].localeCompare(labels[b]); });
+      }
       if (!keys.length) { box.hidden = true; box.innerHTML = ''; return; }
       var catLabel = _state.category;
-      try {
-        (window._pdxEvidenceCategories ? window._pdxEvidenceCategories() : []).forEach(function (c) { if (c.key === _state.category) catLabel = c.label; });
-      } catch (e) {}
+      if (coreDef) catLabel = coreDef.label;
+      else {
+        try {
+          (window._pdxEvidenceCategories ? window._pdxEvidenceCategories() : []).forEach(function (c) { if (c.key === _state.category) catLabel = c.label; });
+        } catch (e) {}
+      }
       var C = window.PDXIssueColors;
+      // Every subtopic pill inherits the PARENT core's branch colour, so an
+      // expanded core reads as one colour instead of each leaf's own tint.
+      var parentSkin = '';
+      try {
+        if (coreSel && C && typeof C.skin === 'function') parentSkin = C.skin(coreSel).attr || '';
+      } catch (e3) { parentSkin = ''; }
       box.innerHTML = '<p class="el-topics-h">Narrow ' + _esc(catLabel) + ' by topic</p><div class="el-topics-row">' +
-        '<button type="button" class="el-topic el-topic--all' + (!_state.issue ? ' is-active' : '') + '" data-topic="">All in category <span class="el-topic-n">' + total + '</span></button>' +
+        '<button type="button" class="el-topic el-topic--all' + (!_state.issue ? ' is-active' : '') + '"' + parentSkin + ' data-topic="">All in ' + (coreSel ? 'this core topic' : 'category') + ' <span class="el-topic-n">' + total + '</span></button>' +
         keys.map(function (k) {
-          var sk = ''; try { if (C && C.skin) sk = C.skin(k).attr || ''; } catch (e2) {}
+          var sk = parentSkin;
+          if (!coreSel) { try { if (C && C.skin) sk = C.skin(k).attr || ''; } catch (e2) {} }
           return '<button type="button" class="el-topic' + (_state.issue === k ? ' is-active' : '') + '"' + sk +
             ' data-topic="' + _esc(k) + '">' + _esc(labels[k]) + ' <span class="el-topic-n">' + counts[k] + '</span></button>';
         }).join('') + '</div>';
@@ -2933,6 +3029,62 @@
         profBtn;
     }
 
+    // Native phone Back closes the detail modal instead of leaving the page.
+    // Opening pushes one history entry; Back (popstate) closes the modal and
+    // leaves scroll position + selected topic untouched. Closing via the
+    // Back/Close buttons pops that entry so history stays balanced.
+    var _modalHistPushed = false;
+    // Chrome restores the previous history entry's saved scroll position when
+    // Back pops the modal entry, which threw the reader back to where the page
+    // first loaded (the top of the locker). Remember the scroll offset at open
+    // and put it back after the close, once that restoration has run.
+    var _modalScrollY = null;
+    var _modalScrollX = 0;
+    function _restoreModalScroll() {
+      if (_modalScrollY == null) return;
+      var y = _modalScrollY, x = _modalScrollX;
+      var fix = function () {
+        var overlay = document.getElementById('el-modal-overlay');
+        if (overlay && overlay.classList.contains('is-open')) return; // reopened meanwhile
+        var cur = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (Math.abs(cur - y) > 1) { try { window.scrollTo(x, y); } catch (e) {} }
+      };
+      fix();
+      if (window.requestAnimationFrame) window.requestAnimationFrame(function () { fix(); window.requestAnimationFrame(fix); });
+      setTimeout(fix, 0);
+      setTimeout(fix, 60);
+      setTimeout(fix, 160);
+      setTimeout(function () { fix(); _modalScrollY = null; }, 320);
+    }
+    function _modalPushHistory() {
+      if (_modalHistPushed) return;
+      _modalScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      _modalScrollX = window.pageXOffset || document.documentElement.scrollLeft || 0;
+      try {
+        var st = history.state;
+        var ns = {};
+        if (st && typeof st === 'object') { for (var k in st) ns[k] = st[k]; }
+        ns.elModalOpen = true;
+        history.pushState(ns, '');
+        _modalHistPushed = true;
+      } catch (e) {}
+    }
+    function _requestCloseModal() {
+      if (_modalHistPushed) {
+        _modalHistPushed = false;
+        try { history.back(); return; } catch (e) {}
+      }
+      _closeModal();
+      _restoreModalScroll();
+    }
+    window.addEventListener('popstate', function () {
+      var overlay = document.getElementById('el-modal-overlay');
+      if (!overlay || overlay.hidden || !overlay.classList.contains('is-open')) { _modalHistPushed = false; return; }
+      _modalHistPushed = false;
+      _closeModal();
+      _restoreModalScroll();
+    });
+
     function _openModal(uid) {
       _openModalItem(_itemsByUid[uid]);
     }
@@ -2947,7 +3099,9 @@
         overlay.hidden = false;
         void overlay.offsetWidth; // reflow so the transition runs
       }
+      var wasClosed = !overlay.classList.contains('is-open');
       overlay.classList.add('is-open');
+      if (wasClosed) _modalPushHistory();
       document.body.style.overflow = 'hidden';
       if (!_lastFocus) _lastFocus = document.activeElement;
       var closeBtn = document.getElementById('el-modal-close');
@@ -2960,11 +3114,33 @@
       overlay.classList.remove('is-open');
       document.body.style.overflow = '';
       setTimeout(function () { if (!overlay.classList.contains('is-open')) overlay.hidden = true; }, 220);
-      if (_lastFocus && _lastFocus.focus) { try { _lastFocus.focus(); } catch (e) {} }
+      if (_lastFocus && _lastFocus.focus) { try { _lastFocus.focus({ preventScroll: true }); } catch (e) { try { _lastFocus.focus(); } catch (e2) {} } }
       _lastFocus = null;
     }
 
+    // Build the sticky Back / Close bar around the existing x button. Done here
+    // rather than in evidence.html markup to keep that document inside its size
+    // budget. Idempotent.
+    function _ensureModalBar() {
+      var closeBtn = document.getElementById('el-modal-close');
+      if (!closeBtn || !closeBtn.parentNode) return;
+      if (closeBtn.parentNode.classList && closeBtn.parentNode.classList.contains('el-modal-bar')) return;
+      var bar = document.createElement('div');
+      bar.className = 'el-modal-bar';
+      var back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'el-modal-back';
+      back.id = 'el-modal-back';
+      back.setAttribute('aria-label', 'Back to the Evidence Locker');
+      back.textContent = '\u2190 Back';
+      closeBtn.parentNode.insertBefore(bar, closeBtn);
+      bar.appendChild(back);
+      bar.appendChild(closeBtn);
+      closeBtn.innerHTML = '<span aria-hidden="true">\u00d7</span> Close';
+    }
+
     function _wireModal() {
+      _ensureModalBar();
       var results = document.getElementById('el-results');
       var overlay = document.getElementById('el-modal-overlay');
       var closeBtn = document.getElementById('el-modal-close');
@@ -2986,9 +3162,11 @@
           if (card && card.getAttribute('data-uid')) { e.preventDefault(); _openModal(card.getAttribute('data-uid')); }
         });
       }
-      if (closeBtn) closeBtn.addEventListener('click', _closeModal);
+      if (closeBtn) closeBtn.addEventListener('click', _requestCloseModal);
+      var backBtn = document.getElementById('el-modal-back');
+      if (backBtn) backBtn.addEventListener('click', _requestCloseModal);
       if (overlay) overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) _closeModal(); // click on the dimmed backdrop
+        if (e.target === overlay) _requestCloseModal(); // click on the dimmed backdrop
       });
       // Featured + Recently Added cards open the same detail modal. Their inline
       // video thumbnail / source link / profile button keep their own behavior.
@@ -3017,9 +3195,25 @@
         // so one press peels off only the topmost layer.
         var save = document.getElementById('el-save-overlay');
         if (save && !save.hidden) return;
-        _closeModal();
+        _requestCloseModal();
       });
-      window._pdxElCloseModal = _closeModal; // let the in-modal profile button dismiss first
+      // In-modal links (profile, issue chip, community) close the modal and then
+      // act on the page, so they must not trigger an async history.back().
+      // Drop the pushed entry by replacing it in place instead.
+      window._pdxElCloseModal = function () {
+        if (_modalHistPushed) {
+          _modalHistPushed = false;
+          try {
+            var st = history.state;
+            if (st && st.elModalOpen) {
+              var ns = {};
+              for (var k in st) if (k !== 'elModalOpen') ns[k] = st[k];
+              history.replaceState(ns, '');
+            }
+          } catch (e) {}
+        }
+        _closeModal();
+      };
     }
 
     // Lazy-load full Firestore docs for the roster, with a small concurrency cap,
@@ -3250,7 +3444,7 @@
       var iss = document.getElementById('el-f-issue');
       var pol = document.getElementById('el-f-pol');
       var bil = document.getElementById('el-f-bill');
-      if (cat) cat.value = _state.category;
+      if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
       if (iss) iss.value = _state.issue;
       if (pol) pol.value = _state.pol;
       if (bil) bil.value = _state.bill;
@@ -3611,11 +3805,23 @@
         _state.category = (_state.category === k) ? '' : k;
         _state.issue = '';
         if (iss) iss.value = '';
-        if (cat) cat.value = _state.category;
+        if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
         _render();
+        // Stay on the core chip and the subtopic pills it just opened. Scrolling
+        // to the toolbar jumped past those pills down to All Types / Floor Video.
+        // When a core topic was just SELECTED, bring its sub-topics box into view
+        // (below the fixed header) so the sub-topics are right there to tap.
         if (_state.category) {
-          var tb = document.querySelector('#evidence-locker .el-toolbar');
-          if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          var tbx = document.getElementById('el-topics');
+          if (tbx && !tbx.hidden) {
+            var hdr = document.querySelector('.pdx-ev-bar');
+            var off = (hdr ? hdr.getBoundingClientRect().height : 52) + 12;
+            var top = tbx.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+            var reduce = false;
+            try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (eR) {}
+            try { window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); }
+            catch (eS) { window.scrollTo(0, Math.max(0, top)); }
+          }
         }
       });
       var topicBox = document.getElementById('el-topics');
@@ -3936,6 +4142,111 @@
     // Distinct politicians that actually have evidence in the index, each with a
     // small stat roll-up. Rebuilt from _items so it always reflects the live
     // roster (Utah first, then the federal / 2026-candidate wave) as it streams.
+    // ── Stated-position cards as footprint evidence ─────────────────────────
+    // The receipt index (_items) is built only from each member's `spotlight`
+    // array + SPOTLIGHT_DATA, so a politician's By-Politician footprint counted
+    // a handful of spotlight receipts (Trump: 10 items / 9 issues) while the
+    // stated-position record every other surface reads — curated
+    // ISSUE_STANCE_DATA plus the live pipeline cards, via _resolveStanceList —
+    // holds far more (Trump: 100+ stated stances). The By-Politician footprint
+    // now folds those stated-position cards in as evidence items, one per card,
+    // skipping a card whose source + issue is already a receipt on file and a
+    // card with no public source. They live only in the By-Politician lens: the
+    // All Evidence library, its filters and counts are untouched.
+    var _statedByPol = {};
+    var _statedGen = 0;
+    function _statedNorm(u) { return String(u || '').trim().replace(/[#?].*$/, '').replace(/\/+$/, '').toLowerCase(); }
+    function _statedTypeKey(s, url) {
+      var et = String(s.evidenceType || '');
+      if (/youtu\.?be|youtube\.com/i.test(url)) return 'youtube';
+      if (/(^|\/\/)(www\.)?(x|twitter)\.com\//i.test(url)) return 'x_post';
+      if (/facebook\.com/i.test(url)) return 'facebook';
+      if (et === 'vote' && /congress\.gov\/bill|clerk\.house\.gov|senate\.gov/i.test(url)) return 'bill';
+      return 'statement';
+    }
+    function _statedItemsFor(id) {
+      if (!id || typeof window._resolveStanceList !== 'function') return [];
+      var hit = _statedByPol[id];
+      if (hit && hit.gen === _statedGen && hit.items === _items) return hit.list;
+      var rec = (window.PROFILES && window.PROFILES[id]) ||
+                ((typeof CMP_DATA !== 'undefined') ? CMP_DATA[id] : null) || {};
+      var list = [];
+      try { list = window._resolveStanceList(id, rec) || []; } catch (e) { list = []; }
+      var receipts = (_items || []).filter(function (it) { return it.id === id; });
+      var base = receipts[0] || {};
+      var have = Object.create(null);
+      receipts.forEach(function (it) {
+        var u = _statedNorm(it.url || it.sourceUrl);
+        if (u && it.issueKey) have[u + '|' + it.issueKey] = 1;
+      });
+      var imap = _issueMap();
+      var out = [], seen = Object.create(null), n = 0;
+      list.forEach(function (s) {
+        if (!s || !s.issueKey) return;
+        var srcs = [];
+        if (s.source && s.source.url) srcs.push(s.source);
+        if (Array.isArray(s.sources)) s.sources.forEach(function (x) { if (x && x.url) srcs.push(x); });
+        if (!srcs.length) return;            // a receipt points at a public source
+        var url = String(srcs[0].url || '');
+        var dk = _statedNorm(url) + '|' + s.issueKey;
+        if (have[dk]) return;                // already on file as a spotlight receipt
+        var topic = String(s.topic || (imap[s.issueKey] && imap[s.issueKey].label) || s.issueKey);
+        var tk2 = topic.toLowerCase().replace(/\s+/g, ' ').trim() + '|' + s.issueKey;
+        if (seen[tk2]) return; seen[tk2] = 1;
+        var ev = String(s.evidence || '');
+        var dateSrc = ev + ' ' + String(srcs[0].label || '');
+        var typeKey = _statedTypeKey(s, url);
+        var catKey = (typeof window._pdxCategoryOf === 'function') ? window._pdxCategoryOf(s.issueKey) : 'other';
+        var catDesc = (typeof window._pdxEvidenceCategory === 'function') ? window._pdxEvidenceCategory(catKey) : null;
+        var stance = String(s.issueStance || s.pos || '').toLowerCase();
+        var item = {
+          uid: 'st-' + id + '-' + (n++),
+          id: id, name: base.name || rec.name || id, office: base.office || rec.office || '',
+          district: base.district || rec.district || rec.state || '',
+          headline: topic,
+          facts: String(s.text || ev || ''),
+          date: (dateSrc.match(/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+20\d{2}\b/i) || dateSrc.match(/\b20\d{2}\b/) || [''])[0],
+          issueKey: s.issueKey,
+          issueLabel: (imap[s.issueKey] && imap[s.issueKey].label) ? imap[s.issueKey].label : topic,
+          category: catKey, tagConf: 'author', stanceGuess: '',
+          categoryLabel: catDesc ? catDesc.label : 'Other / General',
+          categoryIcon: catDesc ? catDesc.icon : '🎯',
+          typeKey: typeKey, typeLabel: (EL_TYPES[typeKey] || {}).label || '',
+          url: url, sourceUrl: url, timestamp: '', interview: null,
+          sourceLabel: String(srcs[0].label || ''),
+          bills: _billRefs(topic + ' . ' + String(s.text || '') + ' . ' + ev),
+          stated: true,
+          statedStance: (stance === 'support' || stance === 'oppose' || stance === 'mixed') ? stance : '',
+          statedEvidence: ev,
+          provenance: s.provenance === 'pipeline' ? 'pipeline' : 'curated'
+        };
+        item.dateRank = _dateRank(item.date);
+        item.strength = _strength(item);
+        item.powerTie = null;
+        item.key = 'stated|' + id + '|' + s.issueKey + '|' + tk2;
+        _itemsByUid[item.uid] = item;
+        _itemsByKey[item.key] = item;
+        out.push(item);
+      });
+      _statedByPol[id] = { gen: _statedGen, items: _items, list: out };
+      return out;
+    }
+    // Receipts for the selected politicians plus their stated-position cards.
+    function _polFootprintItems(ids) {
+      if (!_items) return [];
+      var out = _items.filter(function (it) { return ids.indexOf(it.id) !== -1; });
+      ids.forEach(function (id) { out = out.concat(_statedItemsFor(id)); });
+      return out;
+    }
+    try {
+      var _statedRepaint = function () {
+        _statedGen++;
+        if (_polActive && _items) { try { _renderPolView(); } catch (e) {} }
+      };
+      document.addEventListener('pdx-stated-positions', _statedRepaint);
+      window.addEventListener('pdx-stated-positions', _statedRepaint);
+    } catch (e) {}
+
     function _polRoster() {
       var map = Object.create(null);
       if (!_items) return map;
@@ -3951,13 +4262,23 @@
         if (it.issueKey) r.issues[it.issueKey] = 1;
         if (it.dateRank > r.latest) r.latest = it.dateRank;
       });
+      Object.keys(map).forEach(function (id) {
+        var r = map[id];
+        _statedItemsFor(id).forEach(function (it) {
+          r.count++;
+          if (it.strength && it.strength.level === 'strong') r.strong++;
+          var t = EL_TYPES[it.typeKey]; if (t && t.video) r.video++;
+          if (it.issueKey) r.issues[it.issueKey] = 1;
+          if (it.dateRank > r.latest) r.latest = it.dateRank;
+        });
+      });
       return map;
     }
     function _polName(id) { var r = _polRoster()[id]; return r ? r.name : id; }
     function _isPolSelected(id) { return _polSel.indexOf(id) !== -1; }
-    function _polAdd(id) { if (!id || _isPolSelected(id)) return; _polSel.push(id); _polCoreSel = ''; _polIssueSel = ''; _polStancesOpen = false; _renderPolView(); }
-    function _polRemove(id) { var i = _polSel.indexOf(id); if (i === -1) return; _polSel.splice(i, 1); _polCoreSel = ''; _polIssueSel = ''; _polStancesOpen = false; _renderPolView(); }
-    function _polClear() { _polSel = []; _polCoreSel = ''; _polIssueSel = ''; _polStancesOpen = false; _renderPolView(); }
+    function _polAdd(id) { if (!id || _isPolSelected(id)) return; _polSel.push(id); _polCoreSel = ''; _polIssueSel = ''; _polCoreOpen = ''; _polSubFind = ''; _polSubFindRaw = ''; _polStancesOpen = false; _renderPolView(); }
+    function _polRemove(id) { var i = _polSel.indexOf(id); if (i === -1) return; _polSel.splice(i, 1); _polCoreSel = ''; _polIssueSel = ''; _polCoreOpen = ''; _polSubFind = ''; _polSubFindRaw = ''; _polStancesOpen = false; _renderPolView(); }
+    function _polClear() { _polSel = []; _polCoreSel = ''; _polIssueSel = ''; _polCoreOpen = ''; _polSubFind = ''; _polSubFindRaw = ''; _polStancesOpen = false; _renderPolView(); }
 
     // Enter the lens focused on a specific set of politicians (used by the All
     // Evidence "see full footprint" bridge and bare politician deep-links).
@@ -3966,6 +4287,9 @@
       _polSearch = '';
       _polCoreSel = '';
       _polIssueSel = '';
+      _polCoreOpen = '';
+      _polSubFind = '';
+      _polSubFindRaw = '';
       _polStancesOpen = false;
       var add = document.getElementById('el-pol-add'); if (add) add.value = '';
       var sr = document.getElementById('el-pol-search'); if (sr) sr.value = '';
@@ -3985,6 +4309,10 @@
       if (_polIssueSel) {
         if (_polIssueSel === '__general') { if (it.issueKey) return false; }
         else if (it.issueKey !== _polIssueSel) return false;
+      }
+      if (_polSubFind) {
+        var subHay = ((it.issueLabel || '') + ' ' + (it.headline || '') + ' ' + (it.categoryLabel || '')).toLowerCase();
+        if (subHay.indexOf(_polSubFind) === -1) return false;
       }
       if (_polSearch) {
         var hay = (it.name + ' ' + it.office + ' ' + it.headline + ' ' + it.facts + ' ' +
@@ -4099,7 +4427,10 @@
     function _renderPolSuggest(roster) {
       var wrap = document.getElementById('el-pol-suggest');
       if (!wrap) return;
-      if (_polSel.length) { wrap.innerHTML = ''; return; }
+      var pick = document.getElementById('el-pol-add');
+      var typing = !!(pick && String(pick.value || '').trim());
+      if (_polSel.length || typing) { wrap.innerHTML = ''; wrap.hidden = true; return; }
+      wrap.hidden = false;
       var ids = Object.keys(roster).filter(function (id) { return !_isPolSelected(id); });
       if (!ids.length) { wrap.innerHTML = ''; return; }
       ids.sort(function (a, b) {
@@ -4116,6 +4447,24 @@
       }).join('');
     }
 
+    // Normalise a name / slug for the By Politician picker: lowercase, turn
+    // slug separators into spaces, drop punctuation, collapse whitespace.
+    function _polMenuNorm(s) {
+      return String(s || '').toLowerCase().replace(/[_\-]+/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    // Match by first name, last name, full name, office, or slug (id). Every
+    // word typed must appear somewhere in the politician's name, office or id,
+    // so "trump", "donald" and "donald trump" all find Donald Trump.
+    function _polMenuHit(id, r, q) {
+      var nq = _polMenuNorm(q);
+      if (!nq) return false;
+      r = r || {};
+      var hay = _polMenuNorm((r.name || '') + ' ' + (r.office || '') + ' ' + id + ' ' + String(id).replace(/[_\-]+/g, ''));
+      var rawHay = (String(r.name || '') + ' ' + String(r.office || '') + ' ' + id).toLowerCase();
+      if (rawHay.indexOf(String(q).toLowerCase()) !== -1) return true;
+      return nq.split(' ').every(function (tok) { return hay.indexOf(tok) !== -1; });
+    }
+
     // The type-ahead menu of addable politicians, driven by the picker input.
     function _renderPolMenu(roster) {
       var menu = document.getElementById('el-polpick-menu');
@@ -4126,12 +4475,12 @@
       var ids = Object.keys(roster).filter(function (id) {
         if (_isPolSelected(id)) return false;
         var r = roster[id];
-        return (r.name + ' ' + r.office).toLowerCase().indexOf(q) !== -1;
+        return _polMenuHit(id, r, q);
       });
       ids.sort(function (a, b) {
         var ra = roster[a], rb = roster[b];
-        var pa = ra.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
-        var pb = rb.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
+        var pa = _polMenuNorm(ra.name).indexOf(_polMenuNorm(q)) === 0 ? 0 : 1;
+        var pb = _polMenuNorm(rb.name).indexOf(_polMenuNorm(q)) === 0 ? 0 : 1;
         if (pa !== pb) return pa - pb;
         return rb.count - ra.count;
       });
@@ -4229,6 +4578,63 @@
       return rows;
     }
 
+    // Sub-issues (specific tracked issues) inside the footprint, one row per
+    // issue key with its item count. Optionally narrowed to one core issue.
+    function _polSubIssueList(items, coreKey) {
+      var map = Object.create(null), order = [];
+      (items || []).forEach(function (it) {
+        if (!it.issueKey) return;
+        if (coreKey) {
+          var ci = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null;
+          if (!ci || ci.key !== coreKey) return;
+        }
+        var b = map[it.issueKey];
+        if (!b) { b = map[it.issueKey] = { key: it.issueKey, label: it.issueLabel || it.issueKey, count: 0 }; order.push(it.issueKey); }
+        b.count++;
+      });
+      var rows = order.map(function (k) { return map[k]; });
+      var C = window.PDXIssueColors;
+      if (C && typeof C.sortByTopic === 'function') {
+        try { rows = C.sortByTopic(rows, function (r) { return r.key; }); } catch (e) {}
+      }
+      return rows;
+    }
+    function _polSubChipHtml(r) {
+      var on = (_polIssueSel === r.key);
+      var sk = '';
+      try { var C = window.PDXIssueColors; if (C && typeof C.skin === 'function') sk = C.skin(r.key).attr || ''; } catch (e) { sk = ''; }
+      return '<button type="button" class="el-pol-sub-chip' + (on ? ' active' : '') + '"' + sk +
+        ' data-pol-sub="' + _esc(r.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        _esc(r.label) + ' <span class="el-pol-sub-n">' + r.count + '</span></button>';
+    }
+    // The open core issue's dropdown: "All in <core>" plus each sub-issue on file.
+    function _polCoreDropHtml(items) {
+      if (!_polCoreOpen) return '';
+      var core = null;
+      (window.CORE_NATIONAL_ISSUES || []).forEach(function (c) { if (c && c.key === _polCoreOpen) core = c; });
+      if (!core) return '';
+      var subs = _polSubIssueList(items, core.key);
+      var allOn = (_polCoreSel === core.key && !_polIssueSel);
+      return '<div class="el-pol-core-drop" id="el-pol-core-drop">' +
+        '<div class="el-pol-core-drop-head">' +
+          '<span class="el-pol-core-drop-title">' + _esc(core.label) + ' · sub-issues</span>' +
+          '<button type="button" class="el-pol-core-drop-all' + (allOn ? ' active' : '') + '" data-core-all="' + _esc(core.key) + '">All in this issue</button>' +
+        '</div>' +
+        '<div class="el-pol-core-drop-list">' +
+          (subs.length ? subs.map(_polSubChipHtml).join('') : '<span class="el-pol-core-drop-title">No sub-issues on file.</span>') +
+        '</div>' +
+      '</div>';
+    }
+    // Local sub-issue finder results: sub-issues whose label matches the typed text.
+    function _polSubFindHitsHtml(items) {
+      if (!_polSubFind) return '';
+      var hits = _polSubIssueList(items, '').filter(function (r) {
+        return String(r.label || '').toLowerCase().indexOf(_polSubFind) !== -1 || String(r.key).toLowerCase().indexOf(_polSubFind) !== -1;
+      });
+      if (!hits.length) return '<span class="el-pol-core-drop-title">No sub-issue matches “' + _esc(_polSubFindRaw) + '”.</span>';
+      return hits.map(_polSubChipHtml).join('');
+    }
+
     // The footprint summary band — headline counts over the whole selection
     // (independent of the within-results search, so the totals stay stable).
     function _polSummaryHtml(items, roster) {
@@ -4268,15 +4674,40 @@
         officeTxt = _polSel.map(function (id) { return (roster[id] || {}).name || id; }).join(' · ');
       }
       var range = _rankRange(minR, maxR);
+      // Canonical branch colour + canonical order (PDXIssueColors) on every core
+      // chip, and a tap opens that core's sub-issue dropdown instead of making
+      // the reader scroll the whole footprint.
+      var _C = window.PDXIssueColors;
+      if (_C && typeof _C.sortByTopic === 'function') {
+        try { coreList = _C.sortByTopic(coreList, function (c) { return c.key; }); } catch (e) {}
+      }
+      function _coreSkin(k) {
+        try { return (_C && typeof _C.skin === 'function') ? (_C.skin(k).attr || '') : ''; } catch (e) { return ''; }
+      }
       var coreChips = coreList.length
         ? '<div class="el-pol-core" title="Highest-salience national issues this footprint covers — tap to filter">' +
             '<span class="el-pol-core-lab">Core national issues</span>' +
             coreList.map(function (c) {
               var on = (_polCoreSel === c.key);
-              return '<button type="button" class="el-pol-core-chip' + (on ? ' active' : '') +
-                '" data-core="' + _esc(c.key) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + _esc(c.label) + '</button>';
+              var open = (_polCoreOpen === c.key);
+              var n = 0;
+              items.forEach(function (it) {
+                if (!it.issueKey) return;
+                var ci = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null;
+                if (ci && ci.key === c.key) n++;
+              });
+              return '<button type="button" class="el-pol-core-chip' + (on ? ' active' : '') + (open ? ' is-open' : '') +
+                '"' + _coreSkin(c.key) + ' data-core="' + _esc(c.key) + '" aria-pressed="' + (on ? 'true' : 'false') +
+                '" aria-expanded="' + (open ? 'true' : 'false') + '">' + _esc(c.label) +
+                (n ? ' <span class="el-pol-core-n">' + n + '</span>' : '') +
+                ' <span class="el-pol-core-caret" aria-hidden="true">' + (open ? '▴' : '▾') + '</span></button>';
             }).join('') +
-            (_polCoreSel ? '<button type="button" class="el-pol-core-clear" id="el-pol-core-clear">✕ Clear</button>' : '') +
+            ((_polCoreSel || _polIssueSel || _polSubFind) ? '<button type="button" class="el-pol-core-clear" id="el-pol-core-clear">✕ Clear</button>' : '') +
+            _polCoreDropHtml(items) +
+            '<label class="el-pol-subfind"><span class="el-pol-core-lab">Find a sub-issue</span>' +
+              '<input type="search" id="el-pol-subfind" placeholder="Search sub-issues in this footprint…" value="' + _esc(_polSubFindRaw) + '" autocomplete="off" aria-label="Search sub-issues in this footprint">' +
+            '</label>' +
+            '<div class="el-pol-subfind-hits" id="el-pol-subfind-hits">' + _polSubFindHitsHtml(items) + '</div>' +
           '</div>'
         : '';
       // Full Stances & Positions — the deeper, complete companion to the core
@@ -4400,10 +4831,10 @@
         return;
       }
 
-      var footprint = _items.filter(function (it) { return _polSel.indexOf(it.id) !== -1; });
+      var footprint = _polFootprintItems(_polSel);
       if (summary) { summary.style.display = ''; summary.innerHTML = _polSummaryHtml(footprint, roster); }
 
-      var shown = _items.filter(_polMatches);
+      var shown = _polFootprintItems(_polSel).filter(_polMatches);
       if (!shown.length) {
         results.innerHTML = '<div class="el-empty" style="display:block;">' +
           '<div class="el-empty-ico" aria-hidden="true">🔍</div>' +
@@ -4477,7 +4908,7 @@
       var add = document.getElementById('el-pol-add');
       var search = document.getElementById('el-pol-search');
       if (add) {
-        add.addEventListener('input', function () { _renderPolMenu(_polRoster()); });
+        add.addEventListener('input', function () { var rr = _polRoster(); _renderPolMenu(rr); _renderPolSuggest(rr); });
         add.addEventListener('focus', function () { if (add.value.trim()) _renderPolMenu(_polRoster()); });
       }
       // Close the type-ahead menu on an outside click.
@@ -4494,6 +4925,21 @@
         });
       }
       if (view) {
+        view.addEventListener('input', function (e) {
+          var inp = e.target;
+          if (!inp || inp.id !== 'el-pol-subfind') return;
+          _polSubFindRaw = String(inp.value || '');
+          _polSubFind = _polSubFindRaw.trim().toLowerCase();
+          var pos = inp.selectionStart;
+          _renderPolSummaryAndResults(_polRoster());
+          var again = document.getElementById('el-pol-subfind');
+          if (again) {
+            try { again.focus({ preventScroll: true }); } catch (e2) { again.focus(); }
+            try { if (typeof pos === 'number') again.setSelectionRange(pos, pos); } catch (e3) {}
+          }
+        });
+      }
+      if (view) {
         view.addEventListener('click', function (e) {
           var addBtn = e.target.closest('[data-pol-add]');
           if (addBtn) {
@@ -4507,12 +4953,40 @@
           if (e.target.closest('#el-pol-clear')) { _polClear(); return; }
           if (e.target.closest('#el-pol-back')) { _setView('all'); return; }
           var coreClear = e.target.closest('#el-pol-core-clear');
-          if (coreClear) { _polCoreSel = ''; _renderPolSummaryAndResults(_polRoster()); return; }
+          if (coreClear) {
+            _polCoreSel = ''; _polIssueSel = ''; _polCoreOpen = ''; _polSubFind = ''; _polSubFindRaw = '';
+            _renderPolSummaryAndResults(_polRoster());
+            return;
+          }
+          var coreAll = e.target.closest('[data-core-all]');
+          if (coreAll) {
+            _polCoreSel = coreAll.getAttribute('data-core-all') || '';
+            _polIssueSel = '';
+            _polSubFind = ''; _polSubFindRaw = '';
+            _renderPolSummaryAndResults(_polRoster());
+            return;
+          }
+          var subBtn = e.target.closest('[data-pol-sub]');
+          if (subBtn) {
+            var sk2 = subBtn.getAttribute('data-pol-sub') || '';
+            _polIssueSel = (_polIssueSel === sk2) ? '' : sk2;
+            _polCoreSel = '';            // the specific-issue filter supersedes the core grouping
+            _polSubFind = ''; _polSubFindRaw = '';
+            _renderPolSummaryAndResults(_polRoster());
+            return;
+          }
           var coreBtn = e.target.closest('[data-core]');
           if (coreBtn) {
             var ck = coreBtn.getAttribute('data-core') || '';
-            _polCoreSel = (_polCoreSel === ck) ? '' : ck;
+            if (_polCoreOpen === ck) {
+              _polCoreOpen = '';
+              _polCoreSel = '';
+            } else {
+              _polCoreOpen = ck;       // drop down this core's sub-issues
+              _polCoreSel = ck;        // and narrow the footprint to it
+            }
             _polIssueSel = '';   // the broad core filter and the specific-issue filter are mutually exclusive
+            _polSubFind = ''; _polSubFindRaw = '';
             _renderPolSummaryAndResults(_polRoster());
             return;
           }
@@ -5139,7 +5613,7 @@
       var bil = document.getElementById('el-f-bill');
       if (s) s.value = _state.search;
       if (clear) clear.hidden = !_state.search;
-      if (cat) cat.value = _state.category;
+      if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
       if (iss) iss.value = _state.issue;
       if (pol) pol.value = _state.pol;
       if (bil) bil.value = _state.bill;
