@@ -561,6 +561,9 @@ const DISTINCT_PEOPLE = {
   "mike thompson": ["mike_thompson", "mike_thompson_ks", "thompson_ms"],
   "brad barrett": ["barrett_in", "brad_barrett_ks"],
   "mike murphy": ["mike_murphy", "mike_murphy_ks"],
+  // Wisconsin full sitting roster (Dec 2026): Assembly District 37 Rep. Mark Born and an
+  // unrelated Minnesota State House candidate for District 66A share a display name.
+  "mark born": ["mark_born", "mark_born_wi"],
 };
 let nameChecked = 0;
 for (const [key, ids] of byName) {

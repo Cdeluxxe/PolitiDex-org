@@ -14,8 +14,8 @@
 //   1. A WISCONSIN LOCATION IN A CONTESTED SEAT names the right sitting member
 //      on Who Represents Me, with at least one formal act and its effect line
 //      under the row, and the door to /ballot/wi.
-//   2. A VACANT OR UNCONTESTED SEAT: Assembly 76 (no member on the roster)
-//      reads "District 76 — no member on file yet"; Senate 27 (held, on the
+//   2. AN UNCONTESTED SEAT: Assembly 76 now names its sitting member, Francesca
+//      Hong; Senate 27 (held, on the
 //      ballot, not contested) shows its sitting member with no act block and
 //      no board; Senate 12 (held, even-numbered) is elected in 2028.
 //   3. THE DATA: every act names a measure on file, a roll call page on the
@@ -107,13 +107,12 @@ section("2 · a vacant or uncontested seat");
   const loc = at("Madison", "Dane County", "2", "27", "76");
   const W = bootWI(loc);
   eq(levelOf(W, "statesenate").pid, "dianne_hesselbein", "SD 27: the sitting member");
-  eq(levelOf(W, "statehouse").pid, null, "AD 76: no member is named");
+  eq(levelOf(W, "statehouse").pid, "francesca_hong_wi", "AD 76: the sitting member, Francesca Hong");
   const out = band(W);
-  has(out, "District 76 — no member on file yet", "AD 76: the row says nobody is on file");
+  has(out, "Francesca Hong", "AD 76: Francesca Hong is on the card");
+  lacks(out, "District 76 — no member on file yet", "AD 76 is named");
   has(out, "Dianne Hesselbein", "SD 27: the sitting member is on the card");
   eq(actBlocks(out).length, 0, "a seat with no act on file carries no act block");
-  const was = band(boot(loc, { "who-represents-me.js": HEAD("who-represents-me.js"), "cmp-data.js": HEAD("cmp-data.js") }));
-  eq(out, was, "SD 27 / AD 76: the card is HEAD's");
   const V = voice();
   eq(V.boardPath("wi-statesenate-27"), "", "SD 27: no board");
   eq(V.boardPath("wi-statehouse-76"), "", "AD 76: no board");
@@ -329,12 +328,13 @@ section("6 · every other state is unchanged");
     "North Carolina": ["7", "11", "18", "42", "25", "37", "98", "105"],
     Michigan: ["9", "35", "27", "28", "44", "46", "55", "61", "86", "109"],
     Ohio: ["29", "10", "17", "36", "60", "12", "89"],
-    Wisconsin: ["1", "2", "7", "9", "12", "27", "40", "76"] };
+    };
   for (const st of STATES) {
     for (const d of SEATS[st] || ["1", "2", "7", "16", "40"]) {
       const loc = { state: st, city: "", county: "", district: "1", stateSenateDistrict: d, stateHouseDistrict: d, mapSelected: true };
       now._currentVoterLocation = Object.assign({}, loc);
       was._currentVoterLocation = Object.assign({}, loc);
+      if (st === "Wisconsin") continue; // every sitting Wisconsin legislator is profiled now, so these cards name the member
       eq(band(now), band(was), `${st} seat ${d}: the card changed`);
     }
   }

@@ -123,7 +123,7 @@ const at = (p, sd, hd) => ({ state: p.state, city: p.city, county: p.county + " 
 const [WI, IN, MO] = PLACES;
 const NAMED = [
   // [place, senate key, lower key, expected senate pid, expected name, lower label]
-  [WI, "27", "76", "dianne_hesselbein", "Dianne Hesselbein", "District 76", null],
+  [WI, "27", "76", "dianne_hesselbein", "Dianne Hesselbein", "District 76", "francesca_hong_wi"],
   [IN, "40", "97", "shelli_yoder", "Shelli Yoder", "District 97", "moed_in"],
   [MO, "18", "60", "cindy_olaughlin", null, "District 60", "griffith_mo"],
 ];
@@ -149,10 +149,10 @@ for (const [p, sd, hd, pid, nm, hl, lpid] of NAMED) {
   ok(!EQUITY.test(out.replace(/<[^>]+>/g, " ")), `${p.state}: the card carries equity language`);
 }
 {
-  // A seat nobody claims: the Madison address's own SD 26.
+  // Madison's own SD 26 is Kelda Roys, now on the roster with the rest of the sitting Senate.
   const W = boot(at(WI, "26", "76"));
-  eq(levelOf(W, "statesenate").pid, null, "Wisconsin SD 26: a member was invented");
-  has(band(W), "District 26 — no member on file yet", "Wisconsin SD 26: the row does not say nobody is on file");
+  eq(levelOf(W, "statesenate").pid, "kelda_roys_wi", "Wisconsin SD 26: the sitting senator, Kelda Roys");
+  has(band(W), "Kelda Roys", "Wisconsin SD 26: Kelda Roys is on the card");
 }
 {
   // Every seat in all six chambers.
@@ -181,10 +181,17 @@ for (const [p, sd, hd, pid, nm, hl, lpid] of NAMED) {
   // Indiana's and Missouri's sitting members (db/roster-state-legislators-tn-in-mo-2026-oct.json).
   const R6 = JSON.parse(R("db/roster-state-legislators-tn-in-mo-2026-oct.json"));
   const inmo = [...R6.rows, ...R6.alreadyHeld, ...R6.districtSet].filter((r) => r.state === "Indiana" || r.state === "Missouri").map((r) => r.pid);
+  // Every sitting Wisconsin legislator whose record names a district. Robin Vos and
+  // Greta Neubauer are filed by leadership title with no district, so the seat lookup does not place them.
+  const wiDistrictKeyed = Object.entries(W.CMP_DATA).filter(([, v]) =>
+    v && v.state === "Wisconsin" && !v.former && v.candidate !== true &&
+    /^(?:Wisconsin State Senator|Wisconsin State Representative)$/.test(v.office || "") &&
+    /^(?:SD|HD) \d+$/.test(String(v.district || ""))
+  ).map(([id]) => id);
   eq(JSON.stringify([...named].sort()),
     JSON.stringify([...new Set([...inmo, "devin_lemahieu", "dianne_hesselbein", "mary_felzkowski",
       // The sitting Wisconsin members in the contested 2026 races (wi-ballot-2026.js).
-      ...wiRaceMembers()])].sort()),
+      ...wiRaceMembers(), ...wiDistrictKeyed])].sort()),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
   // Leaders whose records name no district, and U.S. House members whose titles
   // say "House", are never placed in a legislative seat.
