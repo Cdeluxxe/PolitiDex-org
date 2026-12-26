@@ -1752,7 +1752,18 @@
     }
 
     function _matches(it) {
-      if (_state.category && it.category !== _state.category) return false;
+      if (_state.category) {
+        // "core:<key>" is a Core National Issue chip in Explore by Core Topic.
+        // It keeps every receipt whose tracked issue belongs to that core, which
+        // is a different tree from the broad Category dropdown: Government
+        // Spending is its own core even though those receipts sit under Taxes &
+        // Economy in the dropdown.
+        if (_state.category.indexOf('core:') === 0) {
+          var coreWant = _state.category.slice(5);
+          var coreHit = (it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null;
+          if (!coreHit || coreHit.key !== coreWant) return false;
+        } else if (it.category !== _state.category) return false;
+      }
       // "Relevant to Me": narrow to the politicians the user actually cares about
       // (saved team + their reps + ballot). Gracefully a no-op when the set is
       // null/empty — a visitor with no team and no confirmed location keeps seeing
@@ -2700,14 +2711,28 @@
       if (!_items) return;
       var qcRow = document.getElementById('el-qc-row');
       if (qcRow) {
-        var counts = {};
-        _items.forEach(function (it) { counts[it.category] = (counts[it.category] || 0) + 1; });
-        var cats = (typeof window._pdxEvidenceCategories === 'function') ? window._pdxEvidenceCategories() : [];
-        qcRow.innerHTML = cats.filter(function (c) { return counts[c.key]; }).map(function (c) {
-          return '<button type="button" class="el-qc el-cat-c-' + _esc(c.key) + (_state.category === c.key ? ' is-active' : '') +
-            '" data-cat="' + _esc(c.key) + '">' +
-            '<span class="el-qc-ico" aria-hidden="true">' + _esc(c.icon) + '</span>' + _esc(c.label) +
-            ' <span class="el-qc-n">' + counts[c.key] + '</span></button>';
+        // Core National Issues, in canonical PDXIssueColors order, each painted
+        // with its own branch colour. The old broad-category chips folded
+        // Government Spending into Taxes & Economy, so that core never appeared.
+        var coreCounts = {};
+        _items.forEach(function (it) {
+          if (!it.issueKey || typeof window.coreIssueForKey !== 'function') return;
+          var ci = window.coreIssueForKey(it.issueKey);
+          if (ci && ci.key) coreCounts[ci.key] = (coreCounts[ci.key] || 0) + 1;
+        });
+        var cores = Array.isArray(window.CORE_NATIONAL_ISSUES) ? window.CORE_NATIONAL_ISSUES.slice() : [];
+        var Cchip = window.PDXIssueColors;
+        if (Cchip && typeof Cchip.sortByTopic === 'function') {
+          try { cores = Cchip.sortByTopic(cores, function (c) { return c.key; }); } catch (e) {}
+        }
+        qcRow.innerHTML = cores.filter(function (c) { return c && coreCounts[c.key]; }).map(function (c) {
+          var sk = '';
+          try { if (Cchip && typeof Cchip.skin === 'function') sk = Cchip.skin(c.key).attr || ''; } catch (e2) { sk = ''; }
+          var val = 'core:' + c.key;
+          return '<button type="button" class="el-qc' + (_state.category === val ? ' is-active' : '') + '"' + sk +
+            ' data-cat="' + _esc(val) + '">' +
+            _esc(c.label) +
+            ' <span class="el-qc-n">' + coreCounts[c.key] + '</span></button>';
         }).join('');
       }
       var fg = document.getElementById('el-feat-grid');
@@ -2750,26 +2775,53 @@
       var box = document.getElementById('el-topics');
       if (!box) return;
       if (!_items || !_state.category) { box.hidden = true; box.innerHTML = ''; return; }
+      var coreSel = _state.category.indexOf('core:') === 0 ? _state.category.slice(5) : '';
       var counts = {}, labels = {}, total = 0;
       _items.forEach(function (it) {
-        if (it.category !== _state.category) return;
+        if (coreSel) {
+          var ci = (it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null;
+          if (!ci || ci.key !== coreSel) return;
+        } else if (it.category !== _state.category) return;
         total++;
         var k = it.issueKey || '';
         counts[k] = (counts[k] || 0) + 1;
         labels[k] = it.issueLabel || 'General';
       });
-      var keys = Object.keys(counts).filter(function (k) { return k; })
-        .sort(function (a, b) { return (counts[b] - counts[a]) || labels[a].localeCompare(labels[b]); });
+      var keys = Object.keys(counts).filter(function (k) { return k; });
+      var coreDef = null;
+      if (coreSel && Array.isArray(window.CORE_NATIONAL_ISSUES)) {
+        window.CORE_NATIONAL_ISSUES.forEach(function (c) { if (c && c.key === coreSel) coreDef = c; });
+      }
+      if (coreDef && coreDef.keys) {
+        // Canonical child order declared by the parent core, not popularity.
+        keys.sort(function (a, b) {
+          var ia = coreDef.keys.indexOf(a), ib = coreDef.keys.indexOf(b);
+          if (ia < 0) ia = 9999; if (ib < 0) ib = 9999;
+          return (ia - ib) || labels[a].localeCompare(labels[b]);
+        });
+      } else {
+        keys.sort(function (a, b) { return (counts[b] - counts[a]) || labels[a].localeCompare(labels[b]); });
+      }
       if (!keys.length) { box.hidden = true; box.innerHTML = ''; return; }
       var catLabel = _state.category;
-      try {
-        (window._pdxEvidenceCategories ? window._pdxEvidenceCategories() : []).forEach(function (c) { if (c.key === _state.category) catLabel = c.label; });
-      } catch (e) {}
+      if (coreDef) catLabel = coreDef.label;
+      else {
+        try {
+          (window._pdxEvidenceCategories ? window._pdxEvidenceCategories() : []).forEach(function (c) { if (c.key === _state.category) catLabel = c.label; });
+        } catch (e) {}
+      }
       var C = window.PDXIssueColors;
+      // Every subtopic pill inherits the PARENT core's branch colour, so an
+      // expanded core reads as one colour instead of each leaf's own tint.
+      var parentSkin = '';
+      try {
+        if (coreSel && C && typeof C.skin === 'function') parentSkin = C.skin(coreSel).attr || '';
+      } catch (e3) { parentSkin = ''; }
       box.innerHTML = '<p class="el-topics-h">Narrow ' + _esc(catLabel) + ' by topic</p><div class="el-topics-row">' +
-        '<button type="button" class="el-topic el-topic--all' + (!_state.issue ? ' is-active' : '') + '" data-topic="">All in category <span class="el-topic-n">' + total + '</span></button>' +
+        '<button type="button" class="el-topic el-topic--all' + (!_state.issue ? ' is-active' : '') + '"' + parentSkin + ' data-topic="">All in ' + (coreSel ? 'this core topic' : 'category') + ' <span class="el-topic-n">' + total + '</span></button>' +
         keys.map(function (k) {
-          var sk = ''; try { if (C && C.skin) sk = C.skin(k).attr || ''; } catch (e2) {}
+          var sk = parentSkin;
+          if (!coreSel) { try { if (C && C.skin) sk = C.skin(k).attr || ''; } catch (e2) {} }
           return '<button type="button" class="el-topic' + (_state.issue === k ? ' is-active' : '') + '"' + sk +
             ' data-topic="' + _esc(k) + '">' + _esc(labels[k]) + ' <span class="el-topic-n">' + counts[k] + '</span></button>';
         }).join('') + '</div>';
@@ -3276,7 +3328,7 @@
       var iss = document.getElementById('el-f-issue');
       var pol = document.getElementById('el-f-pol');
       var bil = document.getElementById('el-f-bill');
-      if (cat) cat.value = _state.category;
+      if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
       if (iss) iss.value = _state.issue;
       if (pol) pol.value = _state.pol;
       if (bil) bil.value = _state.bill;
@@ -3637,12 +3689,10 @@
         _state.category = (_state.category === k) ? '' : k;
         _state.issue = '';
         if (iss) iss.value = '';
-        if (cat) cat.value = _state.category;
+        if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
         _render();
-        if (_state.category) {
-          var tb = document.querySelector('#evidence-locker .el-toolbar');
-          if (tb && tb.scrollIntoView) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        // Stay on the core chip and the subtopic pills it just opened. Scrolling
+        // to the toolbar jumped past those pills down to All Types / Floor Video.
       });
       var topicBox = document.getElementById('el-topics');
       if (topicBox) topicBox.addEventListener('click', function (e) {
@@ -5433,7 +5483,7 @@
       var bil = document.getElementById('el-f-bill');
       if (s) s.value = _state.search;
       if (clear) clear.hidden = !_state.search;
-      if (cat) cat.value = _state.category;
+      if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
       if (iss) iss.value = _state.issue;
       if (pol) pol.value = _state.pol;
       if (bil) bil.value = _state.bill;

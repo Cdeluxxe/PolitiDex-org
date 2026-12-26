@@ -871,6 +871,17 @@
       background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0.04rem 0.42rem;
     }
     .el-qc.is-active .el-qc-n { background: rgba(10,15,30,0.22); opacity: 1; }
+    /* Core National Issue chips in Explore by Core Topic use PDXIssueColors. */
+    .el-qc[data-ic="on"] {
+      color: var(--pdx-ic-ink, var(--pdx-ic));
+      background: var(--pdx-ic-soft, var(--pdx-ic-wash));
+      border-color: var(--pdx-ic);
+    }
+    .el-qc[data-ic="on"].is-active {
+      color: #0a0f1e;
+      background: var(--pdx-ic);
+      border-color: var(--pdx-ic);
+    }
 
     /* ── Showcase wrapper (Featured + Recently Added) ─────────────────────── */
     .el-showcase { margin-bottom: 2rem; }
