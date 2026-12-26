@@ -460,6 +460,22 @@
     return out;
   }
 
+  // Per-topic evidence weight for the topic rows: issueKey -> { actionCount, ramp }
+  // for the tested topics of one lens, using the same slots the ramped score uses.
+  function topicRamps(pid, lens) {
+    var out = Object.create(null);
+    var r = null;
+    try { r = readForLens(pid, lens || 'all'); } catch (e) { r = null; }
+    if (!r) return out;
+    var te = topicEqualScore(r);
+    var slots = (te && te.slots) || [];
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      if (s && s.issueKey) out[s.issueKey] = { actionCount: s.actionCount, ramp: s.ramp };
+    }
+    return out;
+  }
+
   // ── 4. BUNDLED DROP-BILL ATTRIBUTION ─────────────────────────────────────
   function tokenRank(tk) {
     tk = String(tk || '').toLowerCase();
@@ -564,6 +580,7 @@
     branchBenchmark: branchBenchmark,
     classifyBranchForBenchmark: classifyBranchForBenchmark,
     lensScores: lensScores,
+    topicRamps: topicRamps,
     bundledDropBills: bundledDropBills
   };
 
