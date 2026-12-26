@@ -4191,12 +4191,19 @@
   function wvaToneFor(pct, label) {
     var low = clean(label).toLowerCase();
     var cBad = VERDICT.contradicts.c, cGood = VERDICT.consistent.c;
+    // Five-tier headline ladder middle tiers, checked before the coarse words
+    // ("Mostly contradicts" contains "contradict", "Mostly backs it up" does not contain "backed").
+    if (/mostly contradict/.test(low)) return { led: '#fb923c', val: '#fdba74', bar: '#fb923c', gap: '#9a5a24' };
+    if (/mostly back/.test(low)) return { led: '#86efac', val: '#bbf7d0', bar: '#86efac', gap: '#3f8f5f' };
     if (/contradict|against|broke|inconsistent/.test(low)) return { led: cBad, val: '#f89b9b', bar: '#f89b9b', gap: '#a56a6f' };
     if (/consistent|match|aligned|backed/.test(low)) return { led: cGood, val: '#8fe0a8', bar: cGood, gap: '#2e7d51' };
     if (/mixed|split/.test(low)) return { led: '#f5c842', val: '#f5c842', bar: '#f5c842', gap: '#9a7d2a' };
     if (typeof pct === 'number') {
-      if (pct >= 75) return { led: cGood, val: '#8fe0a8', bar: cGood, gap: '#2e7d51' };
-      if (pct >= 60) return { led: '#f5c842', val: '#f5c842', bar: '#f5c842', gap: '#9a7d2a' };
+      var rp = Math.round(pct);
+      if (rp >= 85) return { led: cGood, val: '#8fe0a8', bar: cGood, gap: '#2e7d51' };
+      if (rp >= 70) return { led: '#86efac', val: '#bbf7d0', bar: '#86efac', gap: '#3f8f5f' };
+      if (rp >= 50) return { led: '#f5c842', val: '#f5c842', bar: '#f5c842', gap: '#9a7d2a' };
+      if (rp >= 30) return { led: '#fb923c', val: '#fdba74', bar: '#fb923c', gap: '#9a5a24' };
       return { led: cBad, val: '#f89b9b', bar: '#f89b9b', gap: '#a56a6f' };
     }
     return { led: '#9fb4d4', val: '#cbd9ec', bar: '#9fb4d4', gap: '#526584' };

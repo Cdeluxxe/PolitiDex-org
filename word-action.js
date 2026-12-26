@@ -1122,6 +1122,14 @@
 
     var cs = C();
     var verdict = (cs && cs.VERDICTS && cs.VERDICTS[token]) || null;
+    // THE HEADLINE WORD IS THE FIVE-TIER LADDER (window._pdxHeadlineVerdict):
+    // ≥85 Backed up · 70–84 Mostly backs it up · 50–69 Mixed record ·
+    // 30–49 Mostly contradicts · <30 Says one thing, does another. Only a
+    // published read gets a verdict word; `token` stays the three-way bucket so
+    // counts and filters are unchanged, and per-issue rows keep their own words.
+    if (publishable && pct !== null && verdict && typeof window._pdxHeadlineDescriptor === 'function') {
+      verdict = window._pdxHeadlineDescriptor(verdict, pct);
+    }
 
     var out = {
       frame: FRAME,

@@ -441,11 +441,26 @@
       var pct = published;
       if (published !== null && typeof te.pct === 'number') pct = te.pct;
       var word = (r.verdict && r.verdict.label) || '';
-      // The verdict word follows the printed figure: >=95 Backs it up,
-      // 65 to <95 Mixed record, <65 Says one thing, does another.
+      // The verdict word follows the printed figure on the five-tier ladder:
+      // 85–100 Backed up, 70–84 Mostly backs it up, 50–69 Mixed record,
+      // 30–49 Mostly contradicts, 0–29 Says one thing, does another.
+      // When the printed ramped figure differs from the figure read() published
+      // (or its limited-record figure), recompute the word from the printed
+      // figure unless the lens already carries a non-verdict word.
       if (typeof pct === 'number' && published !== null && pct !== published &&
-          (!word || /backs it up|mixed record|says one thing/i.test(word))) {
-        word = pct >= 95 ? 'Backs it up' : (pct >= 65 ? 'Mixed record' : 'Says one thing, does another');
+          (!word || /backed up|backs it up|mixed record|mostly contradicts|says one thing/i.test(word))) {
+        if (typeof root._pdxHeadlineVerdict === 'function') {
+          var hvDiff = root._pdxHeadlineVerdict(pct);
+          if (hvDiff) word = hvDiff.label;
+        } else {
+          word = pct >= 95 ? 'Backs it up' : (pct >= 65 ? 'Mixed record' : 'Says one thing, does another');
+        }
+      } else if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
+          typeof root._pdxHeadlineVerdict === 'function') {
+        // A lens that prints the figure read() published gets the five-tier
+        // headline word for that figure. A limited record keeps its own word.
+        var hv = root._pdxHeadlineVerdict(pct);
+        if (hv) word = hv.label;
       }
       out[l] = {
         pct: typeof pct === 'number' ? pct : null,
