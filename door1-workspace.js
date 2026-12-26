@@ -2133,12 +2133,27 @@
         ' data-d1-lawf="' + id + '" aria-pressed="' + (id === 'all' ? 'true' : 'false') + '">' +
         esc(lb) + ' <span class="d1-led-lawtabn">' + n + '</span></button>';
     }
+    function stab(id, lb) {
+      return '<button type="button" class="d1-led-lawtab d1-led-stancetab' + (id === 'all' ? ' is-on' : '') + ' is-st-' + id + '"' +
+        ' data-d1-stancef="' + id + '" aria-pressed="' + (id === 'all' ? 'true' : 'false') + '">' +
+        esc(lb) + ' <span class="d1-led-lawtabn">0</span></button>';
+    }
     return '<div class="d1-led-lawf" role="group" aria-label="Filter bills by whether they became law">' +
       tab('all', 'All', (led.measures || []).length) +
       tab('law', 'Enacted (In Law)', law) +
       tab('not', 'Not Enacted', not) +
     '</div>' +
-    '<p class="d1-led-lawnone" data-d1-lawnone hidden>No bills in this group.</p>';
+    // STANCE FILTERS, back beside the law filter. Supported / Opposed / Neutral
+    // is the bill's curated reading on THIS topic (the Supports / Opposes /
+    // Mixed pill the unified list carries). The two filters combine: a bill
+    // shows only when it passes both.
+    '<div class="d1-led-lawf d1-led-stancef" role="group" aria-label="Filter bills by stance on this topic">' +
+      stab('all', 'All stances') +
+      stab('supported', 'Supported') +
+      stab('opposed', 'Opposed') +
+      stab('neutral', 'Neutral') +
+    '</div>' +
+    '<p class="d1-led-lawnone" data-d1-lawnone hidden>No bills match these filters.</p>';
   }
 
   // The curator's rationale, cleaned, or '' — the same read measureWhy makes.
@@ -2261,20 +2276,61 @@
     }
     applyLawFilter(sec);
   }
+  // supported = the Supports pill; opposed = the Opposes pill; neutral = Mixed
+  // or no curated reading (the same rule the old Supports / Opposes / Neutral
+  // groups used).
+  function stanceOfCard(card) {
+    var d = card.querySelector ? card.querySelector('.pdxif-dir') : null;
+    var id = d ? String(d.getAttribute('data-pdx-dir') || '') : '';
+    if (id === 'supports') return 'supported';
+    if (id === 'opposes') return 'opposed';
+    return 'neutral';
+  }
   function applyLawFilter(sec) {
     var f = sec.getAttribute('data-d1-lawon') || 'all';
+    var sf = sec.getAttribute('data-d1-stanceon') || 'all';
     var tabs = sec.querySelectorAll('[data-d1-lawf]');
     for (var t = 0; t < tabs.length; t++) {
+      if (tabs[t].hasAttribute('data-d1-stancef')) continue;
       var on = tabs[t].getAttribute('data-d1-lawf') === f;
       tabs[t].setAttribute('aria-pressed', on ? 'true' : 'false');
       tabs[t].classList.toggle('is-on', on);
     }
+    var stabs = sec.querySelectorAll('[data-d1-stancef]');
+    for (var q = 0; q < stabs.length; q++) {
+      var son = stabs[q].getAttribute('data-d1-stancef') === sf;
+      stabs[q].setAttribute('aria-pressed', son ? 'true' : 'false');
+      stabs[q].classList.toggle('is-on', son);
+    }
     var shown = 0;
     var cards = sec.querySelectorAll('li.d1-led-b');
+    // Stance counts are taken within the active law filter, and law counts
+    // within the active stance filter, so each pill's number is what tapping it
+    // would show.
+    var sc = { all: 0, supported: 0, opposed: 0, neutral: 0 };
+    var lc = { all: 0, law: 0, not: 0 };
     for (var i = 0; i < cards.length; i++) {
-      var ok = f === 'all' || cards[i].getAttribute('data-pdx-law') === f;
-      cards[i].hidden = !ok;
+      var card = cards[i];
+      var st = stanceOfCard(card);
+      card.setAttribute('data-pdx-stance', st);
+      var lawOk = f === 'all' || card.getAttribute('data-pdx-law') === f;
+      var stOk = sf === 'all' || st === sf;
+      if (lawOk) { sc.all++; sc[st]++; }
+      if (stOk) { lc.all++; if (card.getAttribute('data-pdx-law') === 'law') lc.law++; else lc.not++; }
+      var ok = lawOk && stOk;
+      card.hidden = !ok;
       if (ok) shown++;
+    }
+    for (var a = 0; a < stabs.length; a++) {
+      var sn = stabs[a].querySelector('.d1-led-lawtabn');
+      if (sn) sn.textContent = String(sc[stabs[a].getAttribute('data-d1-stancef')] || 0);
+    }
+    if (sf !== 'all') {
+      for (var b2 = 0; b2 < tabs.length; b2++) {
+        if (tabs[b2].hasAttribute('data-d1-stancef')) continue;
+        var ln = tabs[b2].querySelector('.d1-led-lawtabn');
+        if (ln) ln.textContent = String(lc[tabs[b2].getAttribute('data-d1-lawf')] || 0);
+      }
     }
     var bands = sec.querySelectorAll('.d1-led-mband');
     for (var b = 0; b < bands.length; b++) {
@@ -2396,10 +2452,17 @@
     document.addEventListener('click', function (ev) {
       var t = ev.target;
       if (!t || !t.closest) return;
+      var stab2 = t.closest('[data-d1-stancef]');
+      if (stab2) {
+        var ssec = stab2.closest('.d1-led-meas');
+        if (ssec) { ssec.setAttribute('data-d1-stanceon', stab2.getAttribute('data-d1-stancef')); recountLaw(ssec); }
+        ev.preventDefault();
+        return;
+      }
       var tab = t.closest('[data-d1-lawf]');
       if (tab) {
-        var sec = tab.closest('.d1-led-meas');
-        if (sec) { sec.setAttribute('data-d1-lawon', tab.getAttribute('data-d1-lawf')); applyLawFilter(sec); }
+        var lsec = tab.closest('.d1-led-meas');
+        if (lsec) { lsec.setAttribute('data-d1-lawon', tab.getAttribute('data-d1-lawf')); recountLaw(lsec); }
         ev.preventDefault();
         return;
       }
@@ -3720,8 +3783,70 @@
       if (window.PDXBillDetail && fn(window.PDXBillDetail.open) &&
           window.PDXBillDetail.open(num, String(sit == null ? '' : sit)) !== false) return true;
     } catch (e) {}
+    // THE PANEL IS NOT ON EVERY PAGE THAT PRINTS A BILL. /i/<key> (issue.html)
+    // loads neither bill-detail.js nor the bills client, so PDXBillDetail is
+    // undefined there and every ledger bill door — H.R. 7567 on /i/rural_ag
+    // among them — fell through to "No bill page on file", even though the
+    // bill has its own page at /b/<sitting>/<number> (and is in
+    // bill-search-index.js and bill-official.json). When the panel cannot
+    // answer, go to that page instead, the same address the bills added from
+    // the topic list already link to. The refusal is kept only for a bill that
+    // is genuinely not on file anywhere we can check.
+    var href = billPageHrefOnFile(num, sit);
+    if (href) {
+      try { window.location.assign(href); return true; } catch (e) {}
+    }
     return billDeny(el, num);
   };
+  function billNorm(n) { return String(n || '').toUpperCase().replace(/\s+/g, ' ').trim(); }
+  function billPagePath(sit, num) {
+    var e = encodeURIComponent;
+    return sit ? '/b/' + e(sit) + '/' + e(num) : '/b/' + e(num);
+  }
+  // The bill's own page address when it is on file, else ''. On file means: a
+  // row in the bill-page index (PDX_BILL_SEARCH), a card in PDX_BILLS_INDEX, or
+  // a document in bill-official.json if that file has been read. With a sitting,
+  // the match is sitting AND number, so H.R. 1 of one congress never opens
+  // another's. If no index is loaded at all, the page address is still the
+  // honest destination: the bill page itself says when nothing is on file.
+  function billPageHrefOnFile(num, sit) {
+    var want = billNorm(num), s = billNorm(sit);
+    if (!want) return '';
+    var sawIndex = false;
+    try {
+      var rows = window.PDX_BILL_SEARCH;
+      if (Array.isArray(rows)) {
+        sawIndex = true;
+        var loose = '';
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          if (!r || billNorm(r[1]) !== want) continue;
+          var rs = String(r[0] || '');
+          if (!s || billNorm(rs) === s) return billPagePath(rs || sit, String(r[1]));
+          if (!loose) loose = rs;
+        }
+      }
+    } catch (e) {}
+    try {
+      var idx = window.PDX_BILLS_INDEX;
+      if (Array.isArray(idx)) {
+        sawIndex = true;
+        for (var j = 0; j < idx.length; j++) {
+          var b = idx[j];
+          if (b && billNorm(b.number) === want && (!s || billNorm(b.congress || '') === s)) return billPagePath(sit || String(b.congress || ''), String(b.number));
+        }
+      }
+    } catch (e) {}
+    try {
+      var off = window.__pdxOfficialDocs || null;
+      if (off && off[String(sit || '') + '|' + String(num)]) return billPagePath(sit, num);
+    } catch (e) {}
+    if (!sawIndex) return billPagePath(sit, num);
+    // Sitting given but only another sitting is on file: do not open a different
+    // bill under the same number.
+    if (s) return '';
+    return '';
+  }
 
   // ── THE WHOLE ROW IS THE DOOR ─────────────────────────────────────────────
   // WHAT WAS WRONG. A measure row is three controls wide — the number, the title
