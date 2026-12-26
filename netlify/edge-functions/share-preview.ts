@@ -523,7 +523,7 @@ function billTopicBillsBlock(d: BillDoc): string {
     // Pole topics only: the generator sets a direction on no other issue, so a
     // topic with no curated side prints no split.
     const split = r.sup + r.opp > 0
-      ? `<span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
+      ? `<span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.neu}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-neu">Neutral ${r.neu}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
       : "";
     return `<li data-pdx-bill-topic="${attr(r.key)}"><a class="pdx-bill-topics-all" href="${href}">${text(label)}</a>${split}${more}</li>`;
   }).join("");
@@ -1084,7 +1084,7 @@ function billDocBlock(d: BillDoc, forPath: string): string {
             ? `<p class="pdx-bill-topic-counts" data-pdx-bill-topic="${attr(k)}" data-pdx-topic-divider>` +
               `<a class="pdx-bill-topics-all" href="/i/${attr(encodeURIComponent(k))}#pdx-issue-bills">All bills on ${text(r.issue)} (${r.count}) →</a>` +
               (r.sup + r.opp > 0
-                ? ` <span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
+                ? ` <span class="pdx-bill-topics-split" data-pdx-topic-split="${r.sup}-${r.neu}-${r.opp}"><span class="pdx-bill-topics-sup">Supports ${r.sup}</span> · <span class="pdx-bill-topics-neu">Neutral ${r.neu}</span> · <span class="pdx-bill-topics-opp">Opposes ${r.opp}</span></span>`
                 : "") +
               `</p>`
             : "";

@@ -2116,6 +2116,7 @@
     return '<section class="d1-led-meas" id="' + esc(measAnchor(led.key)) + '">' +
       '<div class="d1-led-bh"><span class="d1-led-bt">Measures on file</span>' +
         '<span class="d1-led-bn">' + led.measures.length + '</span></div>' +
+      '<p class="d1-led-msub">Formal voting-record bills mapped to this topic.</p>' +
       measureBands(led.measures).map(function (b) { return bandOf(b, led.key); }).join('') +
       // HOW TO READ THIS PAGE. The explainer that used to sit between the heading and
       // the first card now sits at the bottom, closed. Same words; the page opens on

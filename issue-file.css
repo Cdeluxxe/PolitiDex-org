@@ -214,7 +214,7 @@
   gap: 0.1rem;
   margin: 0.12rem 0 0;
   font-family: 'Oswald', 'Barlow Condensed', sans-serif;
-  font-size: 1.7rem;
+  font-size: 2rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.08;
@@ -693,7 +693,7 @@
   .pdxif-body { padding: 0.35rem 0.9rem 1.4rem; }
   .pdxif-head { padding: 0.75rem 0.8rem 0.7rem; }
   .pdxif-jump { flex: 1 1 8rem; }
-  .pdxif-title { font-size: 1.55rem; }
+  .pdxif-title { font-size: 1.65rem; }
   .pdxif-kick { font-size: 0.54rem; gap: 0.3rem; }
 }
 
@@ -880,3 +880,15 @@
 }
 .pdxif-sunlight-a:hover, .pdxif-sunlight-a:focus-visible { text-decoration: underline; text-underline-offset: 3px; color: rgb(255, 233, 168); }
 .pdxif-sunlight-n { margin: 0.25rem 0 0; font-size: 0.84rem; line-height: 1.5; color: rgb(159, 180, 212); }
+
+/* The Compass caption strip, docked inside the issue file panel right after the
+   letterhead (compass-overlay.js). In flow, so it takes its own row instead of
+   floating over the title and the bill cards while the body scrolls. */
+.pdxif-panel > #pdx-compass-standalone-strip {
+  position: relative;
+  top: auto;
+  flex: none;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+}

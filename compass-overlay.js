@@ -8500,7 +8500,39 @@
     try { var saved = ss() && ss().getItem(TOP_LINE_KEY); if (saved) line = saved; } catch (e) {}
     if (txt) txt.textContent = stripCompassMarkdownLinks(line);
     wrap.hidden = !readSettings().floating;
+    try { dockStandaloneStripInIssueFile(); } catch (e) {}
     return doc.getElementById('pdx-compass-topstrip');
+  }
+
+  // Issue File (/i/<key>): the document's own bar is fixed and <body> does not
+  // scroll (the panel's .pdxif-body does), so a sticky strip left after that bar
+  // just sat ~64px down the screen, and its z-index painted it over the fixed
+  // panel, slicing through the issue title and the bill cards. Dock it inside
+  // .pdxif-panel right after .pdxif-top, where it takes its own row in the
+  // panel's column and stays put above the scrolling body.
+  var issueFileDockWatch = null;
+  function dockStandaloneStripInIssueFile() {
+    if (!doc.querySelector('.pdx-issue-bar')) return;
+    var wrap = doc.getElementById('pdx-compass-standalone-strip');
+    if (!wrap) return;
+    var panel = doc.querySelector('#pdx-issue-file .pdxif-panel');
+    var top = panel && panel.querySelector(':scope > .pdxif-top');
+    if (panel && top) {
+      if (wrap.parentNode !== panel || top.nextSibling !== wrap) panel.insertBefore(wrap, top.nextSibling);
+      wrap.setAttribute('data-pdx-docked', 'issue-file');
+      return;
+    }
+    if (!issueFileDockWatch && typeof MutationObserver === 'function' && doc.body) {
+      issueFileDockWatch = new MutationObserver(function () {
+        if (doc.querySelector('#pdx-issue-file .pdxif-panel > .pdxif-top')) {
+          try { dockStandaloneStripInIssueFile(); } catch (e) {}
+          if (wrap.parentNode && wrap.getAttribute('data-pdx-docked') === 'issue-file') {
+            issueFileDockWatch.disconnect();
+          }
+        }
+      });
+      issueFileDockWatch.observe(doc.body, { childList: true, subtree: true });
+    }
   }
 
   function bindUnifiedTopStrip() {
