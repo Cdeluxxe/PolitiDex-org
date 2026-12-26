@@ -1449,6 +1449,46 @@
       border-color: #f5c842;
       font-weight: 600;
     }
+    /* Canonical branch colours on the Core National Issue chips (PDXIssueColors
+       sets --pdx-ic / --pdx-ic-soft / --pdx-ic-ink inline via data-ic). */
+    .el-pol-core-chip[data-ic="on"] {
+      background: var(--pdx-ic-soft);
+      border-color: var(--pdx-ic);
+      color: var(--pdx-ic-ink, var(--pdx-ic));
+    }
+    .el-pol-core-chip[data-ic="on"]:hover { border-color: var(--pdx-ic); filter: brightness(1.15); }
+    .el-pol-core-chip[data-ic="on"].active,
+    .el-pol-core-chip[data-ic="on"].is-open {
+      background: var(--pdx-ic);
+      border-color: var(--pdx-ic);
+      color: #0b1120;
+      font-weight: 700;
+    }
+    .el-pol-core-caret { font-size: 0.62rem; opacity: 0.8; }
+    .el-pol-core-n { font-size: 0.64rem; opacity: 0.8; font-weight: 700; }
+    .el-pol-core-drop {
+      flex-basis: 100%; width: 100%; margin-top: 0.35rem; padding: 0.55rem 0.6rem;
+      border: 1px solid rgba(148,163,184,0.28); border-radius: 0.7rem; background: rgba(11,17,32,0.55);
+    }
+    .el-pol-core { flex-wrap: wrap; }
+    .el-pol-core-drop-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.45rem; }
+    .el-pol-core-drop-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: #d6e2f5; }
+    .el-pol-core-drop-all, .el-pol-sub-chip {
+      display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer;
+      font-size: 0.7rem; padding: 0.22rem 0.55rem; border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35); background: rgba(255,255,255,0.04); color: #d6e2f5;
+    }
+    .el-pol-sub-chip.active, .el-pol-core-drop-all.active { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.6); color: #fff; font-weight: 700; }
+    .el-pol-sub-n { opacity: 0.75; font-weight: 700; font-size: 0.64rem; }
+    .el-pol-core-drop-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .el-pol-subfind { display: flex; align-items: center; gap: 0.4rem; flex-basis: 100%; width: 100%; margin-top: 0.3rem; }
+    .el-pol-subfind input {
+      flex: 1 1 auto; min-width: 0; font-size: 0.76rem; padding: 0.35rem 0.6rem; border-radius: 0.55rem;
+      border: 1px solid rgba(148,163,184,0.32); background: rgba(11,17,32,0.6); color: #e6eefb;
+    }
+    .el-pol-subfind-hits { display: flex; flex-wrap: wrap; gap: 0.3rem; flex-basis: 100%; width: 100%; }
+    .el-pol-subfind-hits:empty { display: none; }
+    .el-pol-stated-flag { font-size: 0.6rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.8; }
 
     /* Clear control for core chips */
     .el-pol-core-clear {
@@ -1610,9 +1650,11 @@
     }
     .el-hero::before {
       content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      /* Lighter scrim so the vault door / lock image reads clearly behind the
+         heading; the title keeps its own text-shadow for contrast. */
       background:
-        linear-gradient(180deg, rgba(11,17,32,0.30) 0%, rgba(11,17,32,0.40) 45%, rgba(11,17,32,0.86) 90%, #0b1120 100%),
-        radial-gradient(ellipse at 50% 48%, rgba(11,17,32,0.62) 0%, rgba(11,17,32,0.40) 50%, rgba(11,17,32,0.10) 85%);
+        linear-gradient(180deg, rgba(11,17,32,0.08) 0%, rgba(11,17,32,0.14) 45%, rgba(11,17,32,0.62) 92%, #0b1120 100%),
+        radial-gradient(ellipse at 50% 48%, rgba(11,17,32,0.30) 0%, rgba(11,17,32,0.16) 50%, rgba(11,17,32,0.02) 85%);
     }
     .el-hero::after {
       content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 1px; pointer-events: none;
