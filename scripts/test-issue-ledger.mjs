@@ -196,12 +196,12 @@ section("1 · the tally is always the same shape, and the grammar agrees with it
     const where = key(x);
     sampled++;
     // The two fixed lines, in the fixed words.
-    const bills = `${t.bills} ${t.bill ? (t.bills === 1 ? "bill" : "bills") : (t.bills === 1 ? "measure" : "measures")}`;
+    const bills = `${t.bills} ${t.bill ? (t.bills === 1 ? "bill" : "bills") : (t.bills === 1 ? "bill/order" : "bills & orders")}`;
     const acts = `${t.acts} formal ${t.acts === 1 ? "act" : "acts"}`;
     has(l, `On this issue: ${bills} · ${acts}`, `${where}: the tally line is not in the fixed shape`);
     // A country subject (Ukraine, Yemen) prints no for/against line at all.
-    if (NO_SIDE_KEYS.has(x.key)) ok(!/pdxlg-side|Measures: \d+ for/.test(l), `${where}: a subject drawer prints a for/against line`);
-    else has(l, `Measures: ${t.advances} for · ${t.opposes} against`, `${where}: the for/against line does not match the engine`);
+    if (NO_SIDE_KEYS.has(x.key)) ok(!/pdxlg-side|Bills & orders: \d+ for/.test(l), `${where}: a subject drawer prints a for/against line`);
+    else ok(l.includes(`Bills & orders: ${t.advances} for issue · ${t.opposes} against issue`) || l.includes(`Bills & orders: ${t.advances} for · ${t.opposes} against`), `${where}: the for/against line does not match the engine`);
     if (t.noSide > 0 && !NO_SIDE_KEYS.has(x.key)) has(l, `· ${t.noSide} took no side`, `${where}: ${t.noSide} act(s) with no side are counted nowhere`);
     // DELIBERATE CHANGE (#1414): for/against now count one weighted point per bill,
     // same as the chip, so the three buckets add up to folded bill points (`t.points`),
@@ -234,7 +234,7 @@ section("2 · Massie × voter_id — the named fixture, pinned to the archive");
   eq(t.bills, 1, "massie × voter_id: the archive no longer holds exactly one bill");
   eq(t.acts, 1, "massie × voter_id: the archive no longer holds exactly one act");
   has(l, "On this issue: 1 bill · 1 formal act", "massie × voter_id: the tally line");
-  has(l, "Measures: 1 for · 0 against", "massie × voter_id: the for/against line");
+  ok(l.includes("Bills & orders: 1 for issue · 0 against issue") || l.includes("Bills & orders: 1 for · 0 against"), "massie × voter_id: the for/against line");
   // The row: date, number, kind, vote — all four, in words.
   const tb = table(h);
   has(tb, "H.R. 22", "massie × voter_id: the row does not name the bill");
@@ -264,7 +264,7 @@ section("3 · one statute, two acts — amendment and passage, same number twice
   eq(t.acts, 2, "maloy × gov_services: not two acts");
   eq(t.ident, "H.R. 8595", "maloy × gov_services: the measure moved");
   has(l, "On this issue: 1 bill · 2 formal acts", "maloy × gov_services: the tally line");
-  has(l, "All 2 acts are the same measure — H.R. 8595.", "maloy × gov_services: the same-measure line");
+  has(l, "All 2 acts are the same bill or order — H.R. 8595.", "maloy × gov_services: the same-measure line");
   // BOTH rows name the same statute. This is the lesson, not a duplicate bug.
   eq((tb.match(/H\.R\. 8595/g) || []).length >= 2, true, "maloy × gov_services: the number does not appear on both rows");
   eq((tb.match(/data-pdxlg-row="/g) || []).length, 2, "maloy × gov_services: not two rows");
@@ -284,7 +284,7 @@ section("3 · one statute, two acts — amendment and passage, same number twice
   eq(at.bills, 1, "aguilar × voter_id: not one bill");
   eq(at.acts, 2, "aguilar × voter_id: not two acts");
   has(text(lede(ah)), "On this issue: 1 bill · 2 formal acts", "aguilar × voter_id: the tally line");
-  has(text(lede(ah)), "All 2 acts are the same measure — H.R. 22.", "aguilar × voter_id: the same-measure line");
+  has(text(lede(ah)), "All 2 acts are the same bill or order — H.R. 22.", "aguilar × voter_id: the same-measure line");
   const atb = text(table(ah));
   has(atb, "H.R. 22 Recommit Yea", "aguilar × voter_id: the recommit row");
   has(atb, "H.R. 22 Passage Nay", "aguilar × voter_id: the passage row");
@@ -317,7 +317,7 @@ section("3 · one statute, two acts — amendment and passage, same number twice
   for (const x of WITH) {
     if (!(x.t.bills === 1 && x.t.acts > 1)) continue;
     same++;
-    has(text(lede(drawer(x.pid, x.key))), `All ${x.t.acts} acts are the same measure — ${x.t.ident}.`,
+    has(text(lede(drawer(x.pid, x.key))), `All ${x.t.acts} acts are the same bill or order — ${x.t.ident}.`,
       `${key(x)}: ${x.t.acts} acts on one measure and no line saying so`);
   }
   console.log(`      ${same} drawers in the archive are one measure carrying several acts`);

@@ -156,11 +156,10 @@ console.log("\n── 3 · Peer pool: roster-wide, published only, self excluded
   eq(epa.peerCount, 2, "EPA peers = President + Secretary of State");
 }
 
-console.log("\n── 4 · Profile header shows branch peer count ──");
+console.log("\n── 4 · Profile header omits branch peer average bar ──");
 {
   const src = R("compact-wva-v3.js");
-  ok(/pdxv3-bench-n/.test(src), "compact-wva-v3.js renders the branch peer count in the benchmark bar");
-  ok(/pdxv3-bench-n/.test(R("wva-lens.css")), "wva-lens.css styles the peer count");
+  ok(!/^\s*branchBenchmarkHtml\(pid,/m.test(src), "compact-wva-v3.js omits branchBenchmarkHtml from the profile header");
 }
 
 console.log("\n── 5 · Executive Focused view: peers without a published Focused score fall back to All Votes ──");
@@ -226,7 +225,7 @@ console.log("\n── 5 · Executive Focused view: peers without a published Foc
 
   const src = R("wva-branch-fair.js");
   ok(!/\b(weightLevel|isPrimary)\b/.test(src) && !/\.(weight|primary)\b/.test(src), "fallback code adds no bill weights");
-  ok(/at All Votes/.test(R("compact-wva-v3.js")), "benchmark bar notes peers counted at All Votes");
+  ok(!/^\s*branchBenchmarkHtml\(pid,/m.test(R("compact-wva-v3.js")), "peer benchmark bar omitted from profile header");
 }
 
 console.log("\n" + pass + " passed, " + fail + " failed");

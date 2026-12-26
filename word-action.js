@@ -3758,9 +3758,12 @@
       stanceSnip = (r.stance && r.stance.text) ? String(r.stance.text).replace(/\s+/g, ' ').trim() : '';
     } catch (eS) { stanceSnip = ''; }
     if (stanceSnip.length > 180) stanceSnip = stanceSnip.slice(0, 177).replace(/\s+\S*$/, '') + '…';
+    // The action lane is always named, zeros included, so a card reads
+    // "0 executive actions" or "5 votes" instead of silently dropping an empty side.
+    var actN = +r.evidence.actions || 0;
     var actTxt = r.verdict.basis === 'public_record'
-      ? 'public record'
-      : (r.evidence.actions ? _laneNoun(r, r.evidence.actions) : '');
+      ? 'public record · ' + _laneNoun(r, actN)
+      : _laneNoun(r, actN);
     // Same issue, same colour, one section down. These rows sit inside a bucket
     // whose heading already carries the outcome colour, so without this the only
     // colour on the line belonged to the bucket it happened to fall into — and

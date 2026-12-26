@@ -72,7 +72,7 @@ for (const pid of SAMPLE) {
       if (k === "evidence") withEv++;
       ok(i > rec, `${tag}: ${k} sits above the Formal record`);
     }
-    const side = /<div class="pdxlg-side"[^>]*>Measures: (\d+) for · (\d+) against/.exec(h);
+    const side = /<div class="pdxlg-side"[^>]*>Bills &amp; orders: (\d+) for(?: issue)? · (\d+) against(?: issue)?/.exec(h);
     const bigAt = h.indexOf('<div class="pdxlg-big"');
     if (!side) { ok(bigAt < 0, `${tag}: big tally printed on an issue with no for / against line`); continue; }
     withBig++;

@@ -2673,6 +2673,24 @@
       '.pdxlg-tog{font:inherit;font-size:0.66rem;color:#9fdbff;background:transparent;border:none;cursor:pointer;' +
         'padding:0.2rem 0.1rem;min-height:28px;}' +
       '.pdxlg-t tr.pdxlg-morer td{border-top:none;padding:0 0.4rem 0.55rem 0;}' +
+      '@media (max-width:600px){' +
+        '.pdxlg-g{max-width:100%;overflow-x:hidden;}' +
+        '.pdxlg-t thead{display:none;}' +
+        '.pdxlg-t,.pdxlg-t tbody{display:block;width:100%;max-width:100%;}' +
+        '.pdxlg-t tr{display:flex;flex-wrap:wrap;align-items:center;gap:0.2rem 0.45rem;width:100%;box-sizing:border-box;padding:0.35rem 0;border-top:1px solid rgba(159,180,212,0.12);}' +
+        '.pdxlg-t tbody tr:first-child{border-top:none;}' +
+        '.pdxlg-t tr[hidden]{display:none !important;}' +
+        '.pdxlg-t tr.pdxlg-effr,.pdxlg-t tr.pdxlg-ptrr,.pdxlg-t tr.pdxlg-relr{display:none;}' +
+        '.pdxlg-t tr[data-pdxlg-open]+tr.pdxlg-effr,.pdxlg-t tr[data-pdxlg-open]+tr.pdxlg-ptrr,' +
+          '.pdxlg-t tr[data-pdxlg-open]+tr.pdxlg-effr+tr.pdxlg-relr{display:block;}' +
+        '.pdxlg-t td{display:inline-flex;align-items:center;padding:0;border-top:none;max-width:100%;min-width:0;box-sizing:border-box;}' +
+        '.pdxlg-t tr.pdxlg-reasonr,.pdxlg-t tr.pdxlg-effr,.pdxlg-t tr.pdxlg-ptrr,.pdxlg-t tr.pdxlg-relr,.pdxlg-t tr.pdxlg-morer{border-top:none;padding:0 0 0.35rem;}' +
+        '.pdxlg-t tr.pdxlg-reasonr,.pdxlg-t tr.pdxlg-morer{display:block;}' +
+        '.pdxlg-t tr.pdxlg-reasonr td,.pdxlg-t tr.pdxlg-effr td,.pdxlg-t tr.pdxlg-ptrr td,.pdxlg-t tr.pdxlg-relr td,.pdxlg-t tr.pdxlg-morer td{display:block;width:100%;padding:0;}' +
+        '.pdxlg-t tr.pdxlg-fold-h td{display:block;width:100%;}' +
+        '.pdxlg-num{white-space:normal;overflow-wrap:anywhere;}' +
+        '.pdxlg-c{white-space:normal;flex-wrap:wrap;gap:0.25rem 0.35rem;margin-left:auto;}' +
+      '}' +
       // DISPLAY ONLY: repeated votes on one bill fold into one closed row.
       // The existing act rows stay in the markup and open with the fold control.
       '.pdxlg-fold-h{cursor:pointer;}' +
@@ -4966,10 +4984,21 @@
     // than approximated: losing a row hides evidence, listing a true duplicate
     // shows a receipt twice. Only one of those is a hidden action count.
     var pushed = [];
+    var pushedCopyKeys = [];
     var push = function (item, verdict) {
       if (!item || (limit && picks.length >= limit)) return;
       if (pushed.indexOf(item) >= 0) return;
+      // A borrowed record can arrive as an identical COPY rather than the same
+      // object (Death Penalty borrows S. 331 from the broader topic, and the
+      // summary's topConsistent is a copy of the item in the list), so identity
+      // alone listed it twice. Skip a copy only when every field matches a record
+      // already listed; sibling acts that differ in any field (chamber, roll
+      // number, ballot, title) stay listed.
+      var copyKey = null;
+      try { copyKey = JSON.stringify(item); } catch (eCopy) { copyKey = null; }
+      if (copyKey !== null && pushedCopyKeys.indexOf(copyKey) >= 0) return;
       pushed.push(item);
+      if (copyKey !== null) pushedCopyKeys.push(copyKey);
       // BOTH SIDES EACH COUNT: a bill filed both ways on this issue is judged on
       // each side by the summary (stance-helpers.js), so the dossier lists it once
       // per side, each row with that side's verdict. One row would leave the count
@@ -16788,8 +16817,8 @@
   // NO SILENT CAP. Long lists are clipped at _DOS_DRV_MAX, and the line that
   // clips them says how many were dropped and where all of them are.
   var _DOS_DRV_MAX = 6;
-  var _DOS_DRV_H = 'Which measures this came from';
-  var _DOS_DRV_H1 = 'Which measure this came from';
+  var _DOS_DRV_H = 'Which bills & orders this came from';
+  var _DOS_DRV_H1 = 'Which bill or order this came from';
   function _dosDrivers(pid, issueKey, ov) {
     var out = { rows: [], docs: 0, more: 0, items: 0 };
     var items = [];
@@ -17966,8 +17995,8 @@
         ? (t.acts === 1 ? 'vote' : 'votes')
         : (t.acts === 1 ? 'formal act' : 'formal acts'));
     if (!t.bills) return t.acts + ' ' + actNoun;
-    var meas = _rwExecOnly(pid) ? (t.bills === 1 ? 'measure' : 'measures')
-      : t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var meas = _rwExecOnly(pid) ? (t.bills === 1 ? 'bill/order' : 'bills & orders')
+      : t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'bill/order' : 'bills & orders');
     return t.acts + ' ' + actNoun + ' on ' + t.bills + ' ' + meas;
   }
   function _countLabel(pid, key, fallback) {
@@ -18063,7 +18092,7 @@
     if (!t || !t.acts) return '';
     var tf = _dosTermFilter(pid, issueKey, t, opts && opts.term);
     t = tf.t;
-    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'bill/order' : 'bills & orders');
     var out = '<div class="pdxlg" data-pdxlg="1" data-pdxlg-pid="' + escAttr(pid) + '" data-pdxlg-key="' + escAttr(issueKey) + '"' +
       (tf.term ? ' data-pdxlg-term-on="' + escAttr(tf.term) + '"' : '') + '>' +
       (tf.term
@@ -18077,9 +18106,9 @@
       // so the two can never disagree; no-pole issues get neither.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
       '<div class="pdxlg-big" data-pdxlg-big="1" role="group" aria-label="' +
-        escAttr(t.advances + ' ' + (t.advances === 1 ? 'measure' : 'measures') + ' for, ' + t.opposes + ' against') + '">' +
-        '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for</span></span>' +
-        '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against</span></span>' +
+        escAttr(t.advances + ' ' + (t.advances === 1 ? 'bill/order' : 'bills & orders') + ' for issue, ' + t.opposes + ' against issue') + '">' +
+        '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for issue</span></span>' +
+        '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against issue</span></span>' +
       '</div>') +
       // FOR AND AGAINST WHAT. The issue, not the stated position — those are two
       // different questions with two different answers, and the second one lives
@@ -18091,12 +18120,12 @@
       // read two folds down refuses to print. The tally line above still counts the
       // acts; only the side line goes.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
-      '<div class="pdxlg-side" title="' + escAttr('Whether each measure pushed this issue ' +
+      '<div class="pdxlg-side" title="' + escAttr('Whether each bill or order pushed this issue ' +
         'forward or held it back. Not whether it matched their stated position — ' +
         'that comparison is in How this is scored.') + '">' +
-        'Measures: ' + t.advances + ' for · ' + t.opposes + ' against' +
+        'Bills &amp; orders: ' + t.advances + ' for issue · ' + t.opposes + ' against issue' +
         (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>' +
-      '<div class="pdxlg-once" data-pdxlg-once="1">Each measure counts once, based on all its votes.</div>');
+      '<div class="pdxlg-once" data-pdxlg-once="1">Each bill or order counts once, based on all its votes.</div>');
     out += _dosTermControlHtml(tf);
     // TWO VIEWS OF ONE LEDGER: "How often" (every vote) / "Compared to everyone"
     // (close votes only), the close-vs-lopsided bar and the lone-dissent count.
@@ -18109,7 +18138,7 @@
     // The lesson, stated rather than left to be noticed: one statute, several
     // recorded acts. Said where the repeated bill number is about to appear twice.
     if (t.same) {
-      out += '<div class="pdxlg-same">All ' + t.acts + ' acts are the same measure — ' +
+      out += '<div class="pdxlg-same">All ' + t.acts + ' acts are the same bill or order — ' +
         esc(t.ident) + '.</div>';
     }
     // NO METHOD UNDER THE VOTES. The table used to print the mapping rationale
@@ -18144,7 +18173,7 @@
       out += '<div class="pdxlg-g" data-pdxlg-g="' + g.id + '">' +
         (heads ? '<div class="pdxlg-gh">' + esc(g.h) + '</div>' : '') +
         '<table class="pdxlg-t"><thead><tr>' +
-          '<th>Date</th><th>Measure</th><th>Kind</th><th>' + (g.id === 'exec' ? 'Act' : 'Vote') + '</th><th>This issue</th>' +
+          '<th>Date</th><th>Bill / Order</th><th>Kind</th><th>' + (g.id === 'exec' ? 'Act' : 'Vote') + '</th><th>This issue</th>' +
         '</tr></thead>';
       var clusters = _dosFoldClusters(g.rows);
       var voteNoun = g.id === 'exec' ? 'act' : 'vote';
@@ -23099,7 +23128,7 @@
     var vl = acts ? _gapQpVoteLines(t) : [];
     if (!vl.length) return '';
     return '<section class="pdxgap-latest" data-pdxgap-latest="1" data-pdxgap-qp-votes-n="' + vl.length + '">' +
-        '<div class="pdxgap-qp-gh">Latest measures</div>' +
+        '<div class="pdxgap-qp-gh">Latest bills &amp; orders</div>' +
         '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
           return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
         }).join('') + '</ul>' +
@@ -23118,6 +23147,7 @@
     // SOURCE COUNT. Quick proof lists every source the Evidence section lists, so
     // the count reads "N sources"; if the list is ever capped it reads "Showing X of Y".
     var evShown = ev.length, evTotal = ev.length;
+    var qpClipped = false;
     var evCount = !evTotal ? '' : (evShown < evTotal
       ? 'Showing ' + evShown + ' of ' + evTotal
       : evTotal + (evTotal === 1 ? ' source' : ' sources'));
@@ -23126,6 +23156,7 @@
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
           '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
+            if (x.summary && _gapQpClip(x.summary) !== String(x.summary).replace(/\s+/g, ' ').trim()) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
                 (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
               (x.summary ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(x.summary)) + '</span> ' : '') +
@@ -23155,12 +23186,42 @@
         ' aria-label="' + escAttr('Close the drawer and open ' + _issueLabel(issueKey) + ' in the Evidence section') + '">' +
         'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
     }
+    // FULL DETAILS, IN PLACE. The stated quote used to repeat below the Formal
+    // record table in its own "They said" block. It now lives behind this toggle
+    // inside Quick proof, together with any evidence summary the short form
+    // clipped, so the quote is on the sheet once.
+    var saidFull = _lgOnFor(pid, issueKey) ? _dosSaidHtml(_dosRowFor(pid, issueKey)) : '';
+    var fullBody = '';
+    if (qpClipped) {
+      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.map(function (x) {
+        return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
+          (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
+          '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+            (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
+      }).join('') + '</ul>';
+    }
+    fullBody += saidFull;
+    var full = fullBody
+      ? '<details class="pdxgap-qp-full" data-pdxgap-qp-full="1">' +
+          '<summary class="pdxgap-qp-full-s">Show full details <span aria-hidden="true">▾</span></summary>' +
+          '<div class="pdxgap-qp-full-b">' + fullBody + '</div>' +
+        '</details>'
+      : '';
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
         evHtml +
+        full +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
+  }
+  // Whether the sheet prints the ledger (and so used to print the "They said"
+  // block under it), and the row the said block reads.
+  function _lgOnFor(pid, issueKey) {
+    try { return !!_dosLedgerHtml(pid, issueKey); } catch (e) { return false; }
+  }
+  function _dosRowFor(pid, issueKey) {
+    try { return issueRow(pid, issueKey); } catch (e) { return null; }
   }
   // STATE LEGISLATURE FLOOR VOTES, BY TOPIC — DISPLAY ONLY. A state legislator's
   // Open States floor votes whose bill is filed under this issue key (generated
@@ -23193,11 +23254,11 @@
   // '' when that section would itself be empty.
   function _gapHeadTallyHtml(t, issueKey) {
     if (!t || !t.acts) return '';
-    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'bill/order' : 'bills & orders');
     var spoken = t.bills + ' ' + noun + ' \u00b7 ' +
       t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts');
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
-      spoken += ' \u00b7 ' + t.advances + ' for \u00b7 ' + t.opposes + ' against';
+      spoken += ' \u00b7 ' + t.advances + ' for issue \u00b7 ' + t.opposes + ' against issue';
     }
     var html = '<button type="button" class="pdxgap-htally" data-pdxgap-htally="1"' +
       ' aria-label="' + escAttr('Jump to formal record: ' + spoken) + '"' +
@@ -23205,8 +23266,8 @@
       esc(t.bills + ' ' + noun) + ' \u00b7 ' +
       esc(t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts'));
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
-      html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for</span>' +
-        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against</span>';
+      html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for issue</span>' +
+        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against issue</span>';
     }
     return html + '</button>';
   }
@@ -23656,7 +23717,10 @@
           _dosVrLinkHtml(pid, issueKey, off) + '</div>' +
           // LATEST MEASURES, underneath the Formal record table.
           _gapLatestMeasuresHtml(_lgT) +
-          _dosSameTextHtml(pid, issueKey) + _dosSaidHtml(_dosRow) + _gapUnder : '') +
+          _dosSameTextHtml(pid, issueKey) +
+          // The stated quote moved into Quick proof's "Show full details" toggle
+          // when Quick proof is on the sheet; otherwise it stays here.
+          (_gapQuickProofHtml(pid, issueKey, _st, _lgT) ? '' : _dosSaidHtml(_dosRow)) + _gapUnder : '') +
       (_lgOn
         ? '<details class="pdxgap-how" data-pdxgap-how="1">' +
             '<summary><span aria-hidden="true">⚖️</span> How this is scored</summary>' +
