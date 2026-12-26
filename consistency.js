@@ -4966,10 +4966,21 @@
     // than approximated: losing a row hides evidence, listing a true duplicate
     // shows a receipt twice. Only one of those is a hidden action count.
     var pushed = [];
+    var pushedCopyKeys = [];
     var push = function (item, verdict) {
       if (!item || (limit && picks.length >= limit)) return;
       if (pushed.indexOf(item) >= 0) return;
+      // A borrowed record can arrive as an identical COPY rather than the same
+      // object (Death Penalty borrows S. 331 from the broader topic, and the
+      // summary's topConsistent is a copy of the item in the list), so identity
+      // alone listed it twice. Skip a copy only when every field matches a record
+      // already listed; sibling acts that differ in any field (chamber, roll
+      // number, ballot, title) stay listed.
+      var copyKey = null;
+      try { copyKey = JSON.stringify(item); } catch (eCopy) { copyKey = null; }
+      if (copyKey !== null && pushedCopyKeys.indexOf(copyKey) >= 0) return;
       pushed.push(item);
+      if (copyKey !== null) pushedCopyKeys.push(copyKey);
       // BOTH SIDES EACH COUNT: a bill filed both ways on this issue is judged on
       // each side by the summary (stance-helpers.js), so the dossier lists it once
       // per side, each row with that side's verdict. One row would leave the count
@@ -18077,9 +18088,9 @@
       // so the two can never disagree; no-pole issues get neither.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
       '<div class="pdxlg-big" data-pdxlg-big="1" role="group" aria-label="' +
-        escAttr(t.advances + ' ' + (t.advances === 1 ? 'measure' : 'measures') + ' for, ' + t.opposes + ' against') + '">' +
-        '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for</span></span>' +
-        '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against</span></span>' +
+        escAttr(t.advances + ' ' + (t.advances === 1 ? 'measure' : 'measures') + ' for issue, ' + t.opposes + ' against issue') + '">' +
+        '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for issue</span></span>' +
+        '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against issue</span></span>' +
       '</div>') +
       // FOR AND AGAINST WHAT. The issue, not the stated position — those are two
       // different questions with two different answers, and the second one lives
@@ -18094,7 +18105,7 @@
       '<div class="pdxlg-side" title="' + escAttr('Whether each measure pushed this issue ' +
         'forward or held it back. Not whether it matched their stated position — ' +
         'that comparison is in How this is scored.') + '">' +
-        'Measures: ' + t.advances + ' for · ' + t.opposes + ' against' +
+        'Measures: ' + t.advances + ' for issue · ' + t.opposes + ' against issue' +
         (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>' +
       '<div class="pdxlg-once" data-pdxlg-once="1">Each measure counts once, based on all its votes.</div>');
     out += _dosTermControlHtml(tf);
@@ -23118,6 +23129,7 @@
     // SOURCE COUNT. Quick proof lists every source the Evidence section lists, so
     // the count reads "N sources"; if the list is ever capped it reads "Showing X of Y".
     var evShown = ev.length, evTotal = ev.length;
+    var qpClipped = false;
     var evCount = !evTotal ? '' : (evShown < evTotal
       ? 'Showing ' + evShown + ' of ' + evTotal
       : evTotal + (evTotal === 1 ? ' source' : ' sources'));
@@ -23126,6 +23138,7 @@
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
           '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
+            if (x.summary && _gapQpClip(x.summary) !== String(x.summary).replace(/\s+/g, ' ').trim()) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
                 (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
               (x.summary ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(x.summary)) + '</span> ' : '') +
@@ -23155,12 +23168,42 @@
         ' aria-label="' + escAttr('Close the drawer and open ' + _issueLabel(issueKey) + ' in the Evidence section') + '">' +
         'See all evidence for this topic <span aria-hidden="true">↓</span></button>');
     }
+    // FULL DETAILS, IN PLACE. The stated quote used to repeat below the Formal
+    // record table in its own "They said" block. It now lives behind this toggle
+    // inside Quick proof, together with any evidence summary the short form
+    // clipped, so the quote is on the sheet once.
+    var saidFull = _lgOnFor(pid, issueKey) ? _dosSaidHtml(_dosRowFor(pid, issueKey)) : '';
+    var fullBody = '';
+    if (qpClipped) {
+      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.map(function (x) {
+        return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
+          (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
+          '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+            (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
+      }).join('') + '</ul>';
+    }
+    fullBody += saidFull;
+    var full = fullBody
+      ? '<details class="pdxgap-qp-full" data-pdxgap-qp-full="1">' +
+          '<summary class="pdxgap-qp-full-s">Show full details <span aria-hidden="true">▾</span></summary>' +
+          '<div class="pdxgap-qp-full-b">' + fullBody + '</div>' +
+        '</details>'
+      : '';
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
         evHtml +
+        full +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
+  }
+  // Whether the sheet prints the ledger (and so used to print the "They said"
+  // block under it), and the row the said block reads.
+  function _lgOnFor(pid, issueKey) {
+    try { return !!_dosLedgerHtml(pid, issueKey); } catch (e) { return false; }
+  }
+  function _dosRowFor(pid, issueKey) {
+    try { return issueRow(pid, issueKey); } catch (e) { return null; }
   }
   // STATE LEGISLATURE FLOOR VOTES, BY TOPIC — DISPLAY ONLY. A state legislator's
   // Open States floor votes whose bill is filed under this issue key (generated
@@ -23197,7 +23240,7 @@
     var spoken = t.bills + ' ' + noun + ' \u00b7 ' +
       t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts');
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
-      spoken += ' \u00b7 ' + t.advances + ' for \u00b7 ' + t.opposes + ' against';
+      spoken += ' \u00b7 ' + t.advances + ' for issue \u00b7 ' + t.opposes + ' against issue';
     }
     var html = '<button type="button" class="pdxgap-htally" data-pdxgap-htally="1"' +
       ' aria-label="' + escAttr('Jump to formal record: ' + spoken) + '"' +
@@ -23205,8 +23248,8 @@
       esc(t.bills + ' ' + noun) + ' \u00b7 ' +
       esc(t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts'));
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
-      html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for</span>' +
-        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against</span>';
+      html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for issue</span>' +
+        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against issue</span>';
     }
     return html + '</button>';
   }
@@ -23656,7 +23699,10 @@
           _dosVrLinkHtml(pid, issueKey, off) + '</div>' +
           // LATEST MEASURES, underneath the Formal record table.
           _gapLatestMeasuresHtml(_lgT) +
-          _dosSameTextHtml(pid, issueKey) + _dosSaidHtml(_dosRow) + _gapUnder : '') +
+          _dosSameTextHtml(pid, issueKey) +
+          // The stated quote moved into Quick proof's "Show full details" toggle
+          // when Quick proof is on the sheet; otherwise it stays here.
+          (_gapQuickProofHtml(pid, issueKey, _st, _lgT) ? '' : _dosSaidHtml(_dosRow)) + _gapUnder : '') +
       (_lgOn
         ? '<details class="pdxgap-how" data-pdxgap-how="1">' +
             '<summary><span aria-hidden="true">⚖️</span> How this is scored</summary>' +

@@ -41,7 +41,7 @@ const failures = [];
 const ok = (cond, msg) => { if (cond) passed++; else failures.push(msg); };
 const eq = (a, b, msg) => ok(a === b, `${msg}\n      got:  ${JSON.stringify(a)}\n      want: ${JSON.stringify(b)}`);
 const text = (h) => String(h || "").replace(/<span class="pdxri-ico"[^>]*>[^<]*<\/span> /g, "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const TENSION = "Where the record runs against the stated position";
+const TENSION = "Where the record is mixed or runs against the stated position";
 
 // ── light boot: the map module over fixture stances and record reads ────────
 const st = (s) => ({ stance: s, text: "fixture" });

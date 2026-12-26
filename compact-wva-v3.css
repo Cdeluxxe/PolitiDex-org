@@ -425,3 +425,32 @@
 }
 .pdx-back-top[hidden] { display: none !important; }
 .pdx-back-top:focus-visible { outline: 2px solid #F5C542; outline-offset: 2px; }
+
+/* Word vs Action counts on the scale, with the crossed-swords "vs" line and the
+   View stances jump right beneath it. */
+.pdxv3-vsline {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 8px 14px; margin: 2px 0 4px;
+}
+.pdxv3-vs-pair { display: inline-flex; align-items: center; gap: 10px; }
+.pdxv3-vs-n { display: inline-flex; align-items: baseline; gap: 4px; }
+.pdxv3-vs-n b { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; line-height: 1; }
+.pdxv3-vs-n.w b { color: #d8ccff; }
+.pdxv3-vs-n.a b { color: #cfe3ff; }
+.pdxv3-vs-n .l {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 12px;
+  letter-spacing: .1em; text-transform: uppercase; color: #9fb4d4;
+}
+.pdxv3-vs-x { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.pdxv3-vs-x svg.pdxv3-swords { width: 22px; height: 22px; display: block; }
+.pdxv3-vs-x .vs {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase; color: #e2c477;
+}
+.pdxv3-vs-jump {
+  cursor: pointer; font: inherit; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
+  color: #8fe0a8; background: rgba(74, 222, 128, .10);
+  border: 1.5px solid rgba(74, 222, 128, .65); border-radius: 999px; padding: 4px 12px;
+}
+.pdxv3-vs-jump:focus-visible { outline: 2px solid #F5C542; outline-offset: 2px; }

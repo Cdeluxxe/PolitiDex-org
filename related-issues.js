@@ -722,7 +722,9 @@
   //   3. RECORD ONLY. A row with formal acts and no stated position sits behind
   //      a closed disclosure, RECORD_ONLY_HD. Opening it shows the very same
   //      rows. The open state is the browser's own <details>, not stored.
-  var TENSION_HD = 'Where the record runs against the stated position';
+  // Mixed rows (stated position over a for-and-against tally) sit in this block too,
+  // so the heading names them rather than saying the record only runs against.
+  var TENSION_HD = 'Where the record is mixed or runs against the stated position';
   var RECORD_ONLY_HD = 'Record only';
   var OTHER_FAMILY = { id: 'other', label: 'Other', icon: '', keys: [], style: '' };
   // THE HEADERS ARE THE TOPIC TREE'S OWN TOPICS. They used to be a fifteen-group

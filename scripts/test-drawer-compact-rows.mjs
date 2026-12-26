@@ -324,7 +324,13 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
     // #1414 scoring: strength tags, for/against point counts, and the finding
     // line follow the new one-point-per-bill math and may differ from HEAD.
     .replace(/<span class="pdxst-strength"[^>]*>[\s\S]*?<\/span>/g, "")
+    // Formal record tallies now say "for issue" / "against issue" so "against"
+    // reads as against the issue, not against the stated position; set aside.
+    .replace(/ (for|against) issue\b/g, " $1")
     .replace(/(?:Acts|Measures): \d+ for · \d+ against/g, "Measures: N for · N against")
+    // The stated quote ("They said") moved from under the Formal record table into
+    // Quick proof's "Show full details" toggle; set the standalone block aside.
+    .replace(/<div class="pdxlg-said" data-pdxlg-said="1">[\s\S]*?<\/div>\s*<\/div>/g, "")
     // The one-line "Each measure counts once" note under the for / against line is new; set aside.
     .replace(/<div class="pdxlg-once"[\s\S]*?<\/div>/g, "")
     .replace(/· \d+ took no side/g, "")
@@ -346,8 +352,9 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
       const hh = hw.PDXConsistency.gapViewHtml(pid, r.key) || "", nh = nw.PDXConsistency.gapViewHtml(pid, r.key) || "";
       if (norm(hh) === norm(nh)) parityPass++;
       else parity.push(`${pid} × ${r.key}: the drawer differs from HEAD beyond the note's place and the collapsed rows`);
+      const noSaid = (x) => String(x || "").replace(/<div class="pdxlg-said" data-pdxlg-said="1">[\s\S]*?<\/div>\s*<\/div>/g, "");
       const links = (s) => (s.match(/https?:\/\/(?:www\.)?congress\.gov[^"' <]*/g) || []).slice().sort().join("\n");
-      if (links(noFold(noQp(hh))) === links(noFold(noQp(nh)))) parityPass++; else parity.push(`${pid} × ${r.key}: the Congress.gov links changed`);
+      if (links(noSaid(noFold(noQp(hh)))) === links(noSaid(noFold(noQp(nh))))) parityPass++; else parity.push(`${pid} × ${r.key}: the Congress.gov links changed`);
     }
   }
   if (!headNote) parity.push(`HEAD's ${PID} × ${KEY} drawer printed no no-side note — this suite has no subject`);

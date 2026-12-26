@@ -203,7 +203,10 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
     // The tally is the one that key's own drawer prints on its "Acts:" line.
     const own = /<div class="pdxlg-side"[^>]*>Measures: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", bare) || "");
     ok(!!own, `${bare}: its own drawer prints no Acts tally`);
-    if (own) eq(JSON.stringify(ln.filter((l) => l.startsWith(L))), JSON.stringify([`${L}: no stated position · ${own[1]}`]), `${bare}: a votes-only line shows the drawer tally`);
+    // The Formal record tally now reads "N for issue · N against issue"; the related
+    // line keeps "N for · N against". Compare the numbers, not that wording.
+    const bareTally = (x) => String(x).replace(/ (for|against) issue\b/g, " $1");
+    if (own) eq(JSON.stringify(ln.filter((l) => l.startsWith(L)).map(bareTally)), JSON.stringify([`${L}: no stated position · ${bareTally(own[1])}`]), `${bare}: a votes-only line shows the drawer tally`);
     const li = (new RegExp(`<li class="pdxri-item" data-pdxri-key="${bare}" data-pdxri-line="both"[^>]*>[\\s\\S]*?</li>`).exec(b) || [""])[0];
     ok(/class="pdxri-go"/.test(li) && /pdxri-dir s-none/.test(li) && !/class="pdxri-rec/.test(li) && /<span class="pdxri-tally">[^<]+ for · [^<]+ against/.test(li),
        `${bare}: the votes-only line is not a link with a neutral tally`);
@@ -265,7 +268,7 @@ const PART_RE = /^.+?: (supports|opposes|no stated position) · (voting record r
       ? { acts: 2, advances: 1, opposes: 1, tookNoSide: 0, noSide: false } : dt(pid, key);
   } else {
     const own = /<div class="pdxlg-side"[^>]*>Measures: ([^<]*)<\/div>/.exec(CS.gapViewHtml("lee", "tax_middle_class") || "");
-    ok(!!own && own[1] === "1 for · 1 against", `Lee's Middle-Class Tax Relief drawer tally moved: ${own && own[1]}`);
+    ok(!!own && /^(1 for · 1 against|1 for issue · 1 against issue)$/.test(own[1]), `Lee's Middle-Class Tax Relief drawer tally moved: ${own && own[1]}`);
   }
   ok(!RI.recordOf("lee", "tax_middle_class"), "Lee's Middle-Class Tax Relief record now runs one way");
   const ln = lines(CS.gapViewHtml("lee", "national_debt") || "");

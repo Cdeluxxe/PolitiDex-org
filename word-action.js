@@ -3748,12 +3748,15 @@
     var tok = fileTok || r.verdict.token;
     var o = outcomeFor(tok);
     var judged = !!JUDGED_TOKENS[tok];
-    var rcptTxt = r.evidence.total
-      ? (r.evidence.total + ' receipt' + (r.evidence.total === 1 ? '' : 's'))
-      : '';
+    // Both lanes are always named, zeros included, so a card reads
+    // "3 receipts · 0 executive actions" or "0 receipts · 5 votes" instead of
+    // silently dropping the empty side.
+    var rcptN = +r.evidence.total || 0;
+    var rcptTxt = rcptN + ' receipt' + (rcptN === 1 ? '' : 's');
+    var actN = +r.evidence.actions || 0;
     var actTxt = r.verdict.basis === 'public_record'
-      ? 'public record'
-      : (r.evidence.actions ? _laneNoun(r, r.evidence.actions) : '');
+      ? 'public record · ' + _laneNoun(r, actN)
+      : _laneNoun(r, actN);
     // Same issue, same colour, one section down. These rows sit inside a bucket
     // whose heading already carries the outcome colour, so without this the only
     // colour on the line belonged to the bucket it happened to fall into — and
