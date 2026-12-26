@@ -981,3 +981,242 @@
   min-width: 0;
   max-width: 100%;
 }
+
+/* ── Campaign Finance: sit BELOW the Word vs Action card ─────────────────────
+   The letterhead is a CSS grid. The module is a direct grid child with no
+   grid-row, and auto-placement drops a full-width item into the first free row
+   (row 6, between the Bills pill on row 5 and the card on row 8) no matter
+   where it sits in the DOM. Pin it to row 9 and move "On this page" (row 9)
+   and the formal-record score block (row 10) down one row while it shows. */
+.profile-hero.pdxv3-wva-promoted > .pdxv3-finance-mod {
+  grid-column: 1 / -1;
+  grid-row: 9;
+  margin: 0.6rem 0 0;
+}
+.profile-hero.pdxv3-wva-promoted:has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-id > .pdx-onpage,
+.profile-hero.pdxv3-wva-promoted:has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-id > .pdx-atk {
+  grid-row: 10;
+}
+.profile-hero.pdxv3-wva-promoted:has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-score:has(.pdxwa-shape),
+.profile-hero.pdxv3-wva-promoted:has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-score:has(.pdxwa-brief) {
+  grid-row: 11;
+}
+@media (max-width: 480px) {
+  .profile-hero.pdxv3-wva-promoted:has(> .pdxv3-finance-mod:not([hidden]) .pdx-mchip-host > *) .profile-hero-score {
+    grid-row: 11;
+  }
+}
+
+/* ── Campaign Finance: HUD telemetry console ────────────────────────────────
+   On screens up to 768px the generic `section:not(#hero) { padding: 3.5rem
+   !important }` page spacing inflated this <section> with ~56px empty bands
+   above and below its content (the same bug the Word vs Action card had).
+   Restore the console's own padding. */
+section.pdxv3-finance-mod:not(#hero) {
+  padding: 0.62rem 0.8rem 0.7rem !important;
+}
+.pdxv3-finance-mod {
+  --fin-emerald: #34d399;
+  --fin-gold: #f5c842;
+  padding: 0.62rem 0.8rem 0.7rem;
+  border-radius: 0.3rem;
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  background:
+    linear-gradient(180deg, rgba(16, 185, 129, 0.07), rgba(16, 185, 129, 0) 38%),
+    repeating-linear-gradient(0deg, rgba(148, 197, 255, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(8, 20, 34, 0.96), rgba(5, 11, 24, 0.98));
+  box-shadow:
+    inset 0 0 0 1px rgba(245, 200, 66, 0.08),
+    inset 0 1px 0 rgba(167, 243, 208, 0.14),
+    0 0 0 1px rgba(2, 6, 18, 0.6),
+    0 8px 22px rgba(2, 6, 18, 0.42);
+  clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px);
+}
+/* Top accent rule now lives in the header; keep the old hairline off. */
+.pdxv3-finance-mod::before { display: none; }
+/* Chamfered corner brackets: four L-shaped ticks just inside the cut corners. */
+.pdxv3-finance-brk {
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  --brk: rgba(245, 200, 66, 0.9);
+  background:
+    linear-gradient(var(--brk), var(--brk)) left 7px top 0 / 16px 2px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) left 0 top 7px / 2px 16px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) right 7px top 0 / 16px 2px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) right 0 top 7px / 2px 16px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) left 7px bottom 0 / 16px 2px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) left 0 bottom 7px / 2px 16px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) right 7px bottom 0 / 16px 2px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) right 0 bottom 7px / 2px 16px no-repeat;
+  filter: drop-shadow(0 0 3px rgba(245, 200, 66, 0.45));
+}
+.pdxv3-finance-hd {
+  gap: 0.5rem;
+  margin: 0 0.15rem 0.5rem;
+}
+.pdxv3-finance-eyebrow {
+  flex: none;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: #b7f5dc;
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.35);
+}
+.pdxv3-finance-eyebrow::before {
+  width: 0.42rem;
+  height: 0.42rem;
+  background: var(--fin-emerald, #34d399);
+  box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.18), 0 0 10px rgba(52, 211, 153, 0.9);
+}
+.pdxv3-finance-rule {
+  flex: 1 1 auto;
+  height: 2px;
+  min-width: 1.5rem;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.85), rgba(245, 200, 66, 0.75) 70%, transparent);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.25);
+}
+.pdxv3-finance-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.pdxv3-finance-chips > .pdx-mchip-host {
+  display: flex !important;
+  width: 100%;
+}
+/* The chips stay the letterhead's own nodes (same click / link handlers); only
+   their skin changes inside the console, into structured stat tiles. */
+.pdxv3-finance-chips .pdx-mchip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  gap: 0.12rem;
+  width: 100%;
+  min-height: 0;
+  padding: 0.5rem 0.62rem 0.52rem 0.7rem;
+  border-radius: 0.22rem;
+  white-space: normal;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(13, 32, 40, 0.92), rgba(6, 16, 28, 0.96));
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.1);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+.pdxv3-finance-chips .pdx-mchip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #34d399, rgba(52, 211, 153, 0.25));
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+}
+.pdxv3-finance-chips [data-pdx-atk-host] .pdx-mchip,
+.pdxv3-finance-chips .pdx-mchip[data-pdx-atk-chip] {
+  background: linear-gradient(180deg, rgba(36, 30, 14, 0.9), rgba(12, 14, 24, 0.96));
+  border-color: rgba(245, 200, 66, 0.36);
+}
+.pdxv3-finance-chips [data-pdx-atk-host] .pdx-mchip::before,
+.pdxv3-finance-chips .pdx-mchip[data-pdx-atk-chip]::before {
+  background: linear-gradient(180deg, #f5c842, rgba(245, 200, 66, 0.25));
+  box-shadow: 0 0 8px rgba(245, 200, 66, 0.5);
+}
+.pdxv3-finance-chips .pdx-mchip:hover {
+  border-color: rgba(167, 243, 208, 0.7);
+  filter: brightness(1.12);
+}
+.pdxv3-finance-chips .pdx-mchip-ico {
+  display: none;
+}
+.pdxv3-finance-chips .pdx-mchip-fig {
+  order: 1;
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 1.42rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #f3fff9;
+  text-shadow: 0 0 14px rgba(52, 211, 153, 0.28);
+}
+.pdxv3-finance-chips [data-pdx-atk-host] .pdx-mchip-fig,
+.pdxv3-finance-chips .pdx-mchip[data-pdx-atk-chip] .pdx-mchip-fig {
+  color: #fff6dc;
+  text-shadow: 0 0 14px rgba(245, 200, 66, 0.28);
+}
+.pdxv3-finance-chips .pdx-mchip-sep { display: none; }
+.pdxv3-finance-chips .pdx-mchip-hi {
+  order: 2;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  color: #8fd9bd;
+}
+.pdxv3-finance-chips [data-pdx-atk-host] .pdx-mchip-hi,
+.pdxv3-finance-chips .pdx-mchip[data-pdx-atk-chip] .pdx-mchip-hi {
+  color: #e2c477;
+}
+.pdxv3-finance-chips .pdx-mchip-hi + .pdx-mchip-hi {
+  order: 3;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  opacity: 0.78;
+}
+/* Single figure: let the one tile span the console. */
+.pdxv3-finance-chips > .pdx-mchip-host:only-child { grid-column: 1 / -1; }
+
+.pdxv3-finance-meter {
+  margin: 0.55rem 0.15rem 0;
+}
+.pdxv3-finance-meter[hidden] { display: none !important; }
+.pdxv3-finance-meter-lbl {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.26rem;
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fb4d4;
+}
+.pdxv3-finance-meter-pct {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: #f5c842;
+  font-variant-numeric: tabular-nums;
+}
+.pdxv3-finance-meter-track {
+  position: relative;
+  height: 6px;
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(5, 11, 24, 0.9) calc(10% - 1px) 10%),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0.12));
+  box-shadow: inset 0 0 0 1px rgba(148, 197, 255, 0.14);
+  overflow: hidden;
+}
+.pdxv3-finance-meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #f5c842, #fde68a);
+  box-shadow: 0 0 10px rgba(245, 200, 66, 0.65);
+  transition: width 0.4s ease;
+}
+/* Narrow phones: keep "$354,151 ACCEPTED" on one line inside its half-width tile. */
+@media (max-width: 480px) {
+  .pdxv3-finance-chips .pdx-mchip { padding-left: 0.55rem; padding-right: 0.4rem; }
+  .pdxv3-finance-chips .pdx-mchip-fig { font-size: clamp(0.98rem, 4.3vw, 1.2rem); white-space: nowrap; }
+}
+@media (max-width: 340px) {
+  .pdxv3-finance-chips { grid-template-columns: minmax(0, 1fr); }
+  .pdxv3-finance-chips .pdx-mchip-fig { font-size: 1.3rem; }
+}
