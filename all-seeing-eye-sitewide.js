@@ -123,6 +123,7 @@
           '<button type="button" class="pdx-eyesw-close" data-eyesw-close aria-label="Close search">&times;</button>' +
         '</div>' +
         '<div class="pdx-eyesw-mount"></div>' +
+        '<div class="pdx-eyesw-foot" data-eyesw-foot hidden></div>' +
         '<p class="pdx-eyesw-status" role="status" aria-live="polite"></p>' +
       '</div>';
     overlay.addEventListener('mousedown', function (ev) {
@@ -330,11 +331,13 @@
     decorating = true;
     try {
       var q = String(input.value || '').trim();
-      var oldAsk = panel.querySelector('[data-eyesw-ask]');
+      var foot = overlay && overlay.querySelector('[data-eyesw-foot]');
+      var oldAsk = (foot && foot.querySelector('[data-eyesw-ask]')) || panel.querySelector('[data-eyesw-ask]');
       var oldProf = panel.querySelector('[data-eyesw-profile]');
       var oldGlob = panel.querySelector('[data-eyesw-global-h]');
       if (!q) {
         [oldAsk, oldProf, oldGlob].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
+        if (foot) foot.hidden = true;
         return;
       }
       var pid = profilePid();
@@ -355,18 +358,21 @@
           profEl.insertAdjacentHTML('afterend', '<div class="pdx-eyesw-global-h" data-eyesw-global-h>Across PolitiDex</div>');
         }
       }
-      var ask = panel.querySelector('[data-eyesw-ask]');
+      // Pin "Ask Compass" in the dialog footer, outside the scrolling results,
+      // so it stays one tap away no matter how long the result list is.
+      var ask = (foot && foot.querySelector('[data-eyesw-ask]')) || null;
+      var stray = panel.querySelector('[data-eyesw-ask]');
+      if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
       var label = 'Ask Compass about \u2018' + q + '\u2019';
       if (!ask) {
         var btn = doc.createElement('button');
         btn.type = 'button';
         btn.className = 'pdx-eyesw-ask';
         btn.innerHTML = '<img src="/assets/compass-truth-north.png" alt="" width="22" height="22" decoding="async"><span></span>';
-        panel.appendChild(btn);
+        (foot || panel).appendChild(btn);
         ask = btn;
-      } else if (ask !== panel.lastElementChild) {
-        panel.appendChild(ask);
       }
+      if (foot) foot.hidden = false;
       ask.setAttribute('data-eyesw-ask', q);
       var sp = ask.querySelector('span');
       if (sp && sp.textContent !== label) sp.textContent = label;

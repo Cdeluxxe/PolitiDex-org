@@ -521,7 +521,7 @@
 .pdx-eyesw-trigger:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}
 .pdx-eyesw-trigger svg{width:1.15rem;height:1.15rem;display:block;}
 .pdx-eyesw-trigger--bar{margin-left:0.4rem;}
-#pdx-eyesw-overlay{position:fixed;inset:0;z-index:9600;display:flex;align-items:flex-start;justify-content:center;padding:max(0.75rem,env(safe-area-inset-top)) 0.6rem 0.6rem;background:rgba(3,7,18,0.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+#pdx-eyesw-overlay{position:fixed;inset:0;z-index:2147483100;display:flex;align-items:flex-start;justify-content:center;padding:max(0.75rem,env(safe-area-inset-top)) 0.6rem 0.6rem;background:rgba(3,7,18,0.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
 #pdx-eyesw-overlay[hidden]{display:none !important;}
 .pdx-eyesw-dialog{position:relative;width:100%;max-width:42rem;margin-top:clamp(0.25rem,6vh,3.5rem);padding:0.7rem 0.7rem 0.8rem;border-radius:1.1rem;background:linear-gradient(180deg,#0d1526,#0a0f1e);border:1px solid rgba(245,200,66,0.28);box-shadow:0 30px 80px rgba(0,0,0,0.6);}
 .pdx-eyesw-head{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin:0 0.15rem 0.55rem;}
@@ -553,4 +553,18 @@ body.pdx-eyesw #pdx-compass-overlay[data-unified-eye="true"][data-surface="topst
 .pdx-eyesw-prof-text{display:block;margin-top:0.1rem;font:400 0.78rem/1.3 'Barlow',sans-serif;color:#9fb4d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .pdx-eyesw-prof-empty{margin:0.1rem 0.2rem 0.3rem;font:400 0.8rem/1.3 'Barlow',sans-serif;color:#9fb4d4;}
 .pdx-eyesw-global-h{margin:0.55rem 0.65rem 0;font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#9fb4d4;}
-@media (max-width:480px){.pdx-eyesw-dialog{margin-top:0.25rem;padding:0.55rem;}#pdx-eyesw-overlay .pdx-eye-panel{max-height:calc(100dvh - 9.5rem);}}
+@media (max-width:480px){
+  #pdx-eyesw-overlay{overflow:hidden;}
+  .pdx-eyesw-dialog{margin-top:0.25rem;padding:0.55rem;display:flex;flex-direction:column;max-height:calc(100dvh - max(0.75rem, env(safe-area-inset-top)) - 0.85rem);overflow:hidden;}
+  .pdx-eyesw-head,.pdx-eyesw-foot,.pdx-eyesw-status{flex:0 0 auto;}
+  .pdx-eyesw-mount{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #pdx-eyesw-overlay .pdx-eye-row,#pdx-eyesw-overlay .pdx-eye-shell,#pdx-eyesw-overlay .pdx-eye-box{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  #pdx-eyesw-overlay .pdx-eye-field{flex:0 0 auto;}
+  #pdx-eyesw-overlay .pdx-eye-panel{flex:1 1 auto;min-height:0;max-height:none;}
+}
+
+/* While the sitewide Eye overlay is open, keep the Compass standalone strip from drawing over the search bar (it sits at z-index 2147482000). The overlay itself is raised above the Compass dock controls (z-index 2147483006) so they cannot cover the pinned Ask Compass footer. */
+html.pdx-eyesw-open #pdx-compass-standalone-strip{display:none !important;}
+.pdx-eyesw-foot{margin:0.15rem 0 0;}
+.pdx-eyesw-foot[hidden]{display:none !important;}
+.pdx-eyesw-foot .pdx-eyesw-ask{width:100%;margin:0.45rem 0 0;}
