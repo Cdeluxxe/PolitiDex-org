@@ -1,0 +1,556 @@
+
+      .pdx-eye-row{border-top:1px solid rgba(255,255,255,0.05);background:linear-gradient(180deg,rgba(10,15,30,0.55),rgba(10,15,30,0));}
+      .pdx-eye-shell{padding-top:0.5rem;padding-bottom:0.5rem;}
+      .pdx-eye-box{position:relative;max-width:40rem;margin:0 auto;display:block;}
+      /* ── The search field ─────────────────────────────────────────── */
+      /* min-height, not height: the field is one line at rest and grows with a
+         pasted claim (growField() in all-seeing-eye.js caps it at ~4 lines).
+         The padding it gained is exactly the padding the fixed height used to
+         supply, so one line still measures 2.5rem and the resting shape of the
+         eye is unchanged. */
+      .pdx-eye-field{display:flex;align-items:center;gap:0.55rem;min-height:2.5rem;padding:0.55rem 0.5rem 0.55rem 0.85rem;border-radius:9999px;background:rgba(13,21,38,0.72);border:1px solid rgba(148,163,184,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.04),0 2px 14px rgba(0,0,0,0.28);transition:border-color .22s ease,box-shadow .22s ease,background .22s ease;}
+      .pdx-eye-field:hover{border-color:rgba(148,163,184,0.35);}
+      .pdx-eye-box.is-focus .pdx-eye-field{background:rgba(13,21,38,0.9);border-color:rgba(245,200,66,0.55);box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 0 0 3px rgba(245,200,66,0.12),0 6px 26px rgba(0,0,0,0.4);}
+      /* A textarea styled to be indistinguishable from the old input at one line:
+         no resize grip, no scrollbar until the 4-line cap, zero padding (the
+         field owns the padding), and an explicit line-height so growField() can
+         do exact arithmetic instead of guessing at scrollHeight. */
+      .pdx-eye-input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#e7eefb;font-family:'Barlow',sans-serif;font-size:0.92rem;letter-spacing:0.01em;display:block;margin:0;padding:0;resize:none;overflow-y:hidden;line-height:1.4rem;height:1.4rem;max-height:5.6rem;}
+      .pdx-eye-input.is-multiline{overflow-y:auto;} #pdx-eye .pdx-eye-input{min-height:0 !important;} /* app.css forces 48px !important on phone textareas; that inflated this pill to 68px */
+      .pdx-eye-input::placeholder{color:#7f93b3;opacity:1;white-space:nowrap;text-overflow:ellipsis;}
+      .pdx-eye-input::-webkit-search-cancel-button{display:none;}
+      /* ── The eye glyph — its own iris that opens on focus ─────────── */
+      .pdx-eye-glyph{flex-shrink:0;width:1.4rem;height:1.4rem;color:#9fb4d4;display:flex;align-items:center;justify-content:center;transition:color .22s ease,transform .22s ease;}
+      .pdx-eye-glyph svg{width:100%;height:100%;overflow:visible;}
+      .pdx-eye-lid{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+      .pdx-eye-iris{fill:none;stroke:rgba(245,200,66,0.55);stroke-width:1.7;transition:stroke .22s ease,opacity .22s ease;transform-origin:center;}
+      .pdx-eye-pupil{fill:#9fb4d4;transition:fill .22s ease,r .22s ease;}
+      .pdx-eye-ray{stroke:rgba(245,200,66,0.0);stroke-width:1.2;stroke-linecap:round;transition:stroke .3s ease;}
+      .pdx-eye-box.is-focus .pdx-eye-glyph{color:#cdd9ec;transform:scale(1.04);}
+      .pdx-eye-box.is-focus .pdx-eye-iris{stroke:rgba(245,200,66,0.95);}
+      .pdx-eye-box.is-focus .pdx-eye-pupil{fill:#f5c842;}
+      .pdx-eye-box.is-focus .pdx-eye-ray{stroke:rgba(245,200,66,0.35);}
+      .pdx-eye-box.is-loaded .pdx-eye-glyph{animation:pdxEyeBlink 6.5s ease-in-out 1s infinite;}
+      @keyframes pdxEyeBlink{0%,94%,100%{transform:scaleY(1);}96%{transform:scaleY(0.12);}}
+      /* ── Trailing controls ────────────────────────────────────────── */
+      .pdx-eye-key{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-width:1.15rem;height:1.15rem;padding:0 0.3rem;border-radius:0.35rem;border:1px solid rgba(148,163,184,0.3);background:rgba(148,163,184,0.08);color:#8aa0c0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.72rem;line-height:1;}
+      .pdx-eye-box.is-focus .pdx-eye-key,.pdx-eye-box.has-text .pdx-eye-key{display:none;}
+      .pdx-eye-clear{flex-shrink:0;display:none;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border:none;background:none;color:#8aa0c0;font-size:1.25rem;line-height:1;cursor:pointer;border-radius:9999px;transition:color .15s ease,background .15s ease;}
+      .pdx-eye-clear:hover{color:#e7eefb;background:rgba(148,163,184,0.14);}
+      .pdx-eye-box.has-text .pdx-eye-clear{display:inline-flex;}
+      /* ── The revealing dropdown ───────────────────────────────────── */
+      .pdx-eye-panel{position:absolute;top:calc(100% + 0.5rem);left:0;right:0;z-index:60;display:none;max-height:min(70vh,32rem);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;contain:layout style paint;scroll-behavior:auto;overflow-anchor:none;border-radius:1rem;background:linear-gradient(180deg,rgba(15,23,42,0.98),rgba(10,15,30,0.98));border:1px solid rgba(148,163,184,0.2);box-shadow:0 24px 60px rgba(0,0,0,0.55),0 0 0 1px rgba(245,200,66,0.06),0 0 40px rgba(59,130,246,0.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+      .pdx-eye-box.is-open .pdx-eye-panel{display:block;animation:pdxEyeReveal .18s ease-out;}
+      @keyframes pdxEyeReveal{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+      .pdx-eye-panel::-webkit-scrollbar{width:9px;}
+      .pdx-eye-panel::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.25);border-radius:9px;border:2px solid transparent;background-clip:content-box;}
+      .pdx-eye-cat{padding:0.6rem 0.9rem 0.3rem;}
+      .pdx-eye-cat + .pdx-eye-cat{border-top:1px solid rgba(255,255,255,0.05);}
+      .pdx-eye-cat-h{display:flex;align-items:center;gap:0.45rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.16em;text-transform:uppercase;color:#8aa0c0;margin:0 0.25rem 0.35rem;}
+      .pdx-eye-cat-h .pdx-eye-cat-dot{width:0.4rem;height:0.4rem;border-radius:9999px;flex-shrink:0;}
+      .pdx-eye-cat-h .pdx-eye-cat-n{margin-left:auto;font-size:0.66rem;letter-spacing:0.08em;color:#64748b;}
+      /* THE ROW IS A FIXED BOX WHILE THE RECORD ARRIVES. A person row acquires
+         its sub line ("125 acts · 42 issues"), its Word-vs-Action chip and its
+         headshot at three different moments after the first paint, and each of
+         those used to be able to change the row's height — which restacks every
+         row under it and slides the hit somebody was reaching for out from under
+         their thumb. min-height is the two-line row's own height, so a row that
+         starts as one line already occupies the box it will end up in, and
+         contain:layout stops a late child from reflowing anything outside it.
+         Bill rows are exempt from the cap below on purpose (they wrap); the
+         floor applies to them too and costs them nothing. */
+      .pdx-eye-item{display:flex;align-items:center;gap:0.7rem;width:100%;min-height:3.35rem;text-align:left;padding:0.5rem 0.6rem;border-radius:0.7rem;background:none;border:none;cursor:pointer;transition:background .13s ease;contain:layout;}
+      /* A person result row is an anchor to /p/<pid> rather than a <button>
+         (all-seeing-eye.js rowOpen). Same box, same states — the row must not pick
+         up the document's link colour or an underline, because it is a row, not a
+         sentence with a link in it. */
+      a.pdx-eye-item{color:inherit;text-decoration:none;box-sizing:border-box;}
+      .pdx-eye-item:hover,.pdx-eye-item.is-active{background:rgba(59,130,246,0.12);}
+      .pdx-eye-item.is-active{box-shadow:inset 0 0 0 1px rgba(245,200,66,0.35);}
+      /* A HEADSHOT LANDING MAY NOT MOVE A ROW. The box is declared, not derived:
+         fixed width and height, flex:none so it is never stretched or shrunk by
+         its siblings, and the <img> fills it. Whether the photo has arrived, is
+         still on the wire, or 404'd into the emoji fallback, the row is the same
+         height. */
+      .pdx-eye-thumb{flex:0 0 auto;width:2.35rem;height:2.35rem;min-width:2.35rem;border-radius:9999px;overflow:hidden;background:linear-gradient(135deg,rgba(30,53,96,0.7),rgba(10,15,30,0.85));border:1.5px solid rgba(148,163,184,0.28);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+      .pdx-eye-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+      .pdx-eye-thumb.pdx-eye-thumb--issue{border-radius:0.6rem;border-color:rgba(251,146,60,0.4);background:linear-gradient(135deg,rgba(120,53,15,0.5),rgba(10,15,30,0.85));}
+      .pdx-eye-body{min-width:0;flex:1;}
+      /* display:block is what makes the next two lines mean anything. Both are
+         <span>s, and on an inline box margin-top does nothing, overflow does not
+         apply at all and text-overflow therefore never fires - so a long name or
+         sub line did not ellipsise, it overflowed the row and painted over the
+         tag pinned to its right. Blockifying them is the fix the two rules were
+         already written for. */
+      .pdx-eye-name{display:block;font-family:'Barlow',sans-serif;font-weight:600;font-size:0.9rem;color:#eaf1fd;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .pdx-eye-name mark{background:rgba(245,200,66,0.22);color:#ffe9a8;border-radius:0.2rem;padding:0 0.05em;}
+      .pdx-eye-sub{display:block;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.02em;color:#9fb4d4;line-height:1.25;margin-top:0.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      /* ── The bill row: wraps, never clips ─────────────────────────────────
+         A measure carries a printed number, a chamber, up to three topic labels
+         and a status badge, which is more than one line of a 30rem dropdown will
+         hold. The other row kinds ellipsise because their overflow is a long
+         proper noun and the front of it is the useful part; a status badge has no
+         useful front, so this row is allowed to grow instead. Order is fixed:
+         title, then number, then the wrapping strip of topic chips and badges. */
+      .pdx-eye-item--bill{align-items:flex-start;}
+      .pdx-eye-item--bill .pdx-eye-name{white-space:normal;overflow:visible;text-overflow:clip;}
+      .pdx-eye-item--bill .pdx-eye-sub{white-space:normal;overflow:visible;text-overflow:clip;}
+      .pdx-eye-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0.25rem;margin-top:0.25rem;}
+      /* The chip wraps its own label rather than clipping it. The longest topic in
+         the vocabulary is 42 characters ("Development Districts & Public
+         Financing"), which fits the strip on its own line at this size on a
+         desktop and needs a second line on a narrow phone - so it gets one. No
+         label in this row is ever cut: min-width:0 lets a chip narrower than its
+         text exist at all, and overflow-wrap is what it does instead of overflowing. */
+      .pdx-eye-topic{min-width:0;max-width:100%;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.62rem;letter-spacing:0.05em;line-height:1.3;text-transform:uppercase;padding:0.1rem 0.4rem;border-radius:9999px;color:#c8a8e9;background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.3);white-space:normal;overflow-wrap:anywhere;}
+      /* A TOPIC CHIP IS PAINTED BY ITS TOPIC. The flat lavender above is what a
+         chip wears when the colour table has not loaded; when it has, the chip
+         takes the same three tokens a bill letterhead chip takes for the same
+         key - soft fill, solid border, ink text - so Health Care is the same blue
+         in a search result, on the bill, and on /issue/healthcare. */
+      .pdx-eye-topic[data-ic]{color:var(--pdx-ic-ink,#c8a8e9);background:var(--pdx-ic-soft,rgba(167,139,250,0.1));border-color:var(--pdx-ic,rgba(167,139,250,0.3));}
+      /* The counter names no topic, so it inherits no topic's colour: it stays the
+         neutral "+2 of 5 topics" it was, and the [data-ic] rule cannot reach it
+         because billTopicChips() never tints it. */
+      .pdx-eye-topic--more{color:#8aa0c0;background:rgba(148,163,184,0.08);border-color:rgba(148,163,184,0.26);text-transform:none;letter-spacing:0.02em;}
+      /* The badges sit in the wrapping strip now, so they must not also try to hold
+         a pinned width off to the right. */
+      .pdx-eye-meta .pdx-eye-tag{flex-shrink:0;}
+      .pdx-eye-meta .pdx-eye-tag--src{max-width:none;}
+      .pdx-eye-tag{flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;padding:0.12rem 0.42rem;border-radius:9999px;white-space:nowrap;}
+      /* ── THE ONE FIGURE A PERSON ROW MAY PRINT ──────────────────────────
+         A Word-vs-Action percentage, in the same slot and the same geometry as
+         .pdxwa-eye-badge and .pdx-cov-badge, because all three are alternatives
+         for one slot on one row. Two rules about it, both of them the reported
+         defect's fault:
+           · IT CARRIES ITS DENOMINATOR. The number is painted with "N of M
+             tested" beside it, dimmer and smaller but not hidden and not behind
+             a hover — a percentage over an unnamed tested set is the figure
+             that read 88% at five tested and 72% at fifteen.
+           · IT IS NOT COLOURED BY ITS VERDICT. Slate, always. The row states a
+             record, not a judgment, and a green-or-red percentage on a search
+             result invites the comparison the panel is not making. The verdict
+             token rides on [data-eye-wva] for the profile to pick up, unstyled.
+         all-seeing-eye.js only emits this at all once PDXWordAction.figure()
+         reports ready, so there is nothing here for a warming state to style. */
+      .pdx-eye-wva{flex-shrink:0;display:inline-flex;align-items:baseline;gap:0.28rem;margin-left:0.4rem;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.6rem;letter-spacing:0.05em;padding:0.1rem 0.4rem;border-radius:0.35rem;white-space:nowrap;vertical-align:middle;color:#9fb4d4;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.34);}
+      .pdx-eye-wva-n{font-weight:600;font-size:0.55rem;letter-spacing:0.03em;color:#7d90ad;text-transform:none;}
+      .pdx-eye-empty{padding:1.4rem 1rem;text-align:center;color:#8aa0c0;font-family:'Barlow',sans-serif;font-size:0.88rem;}
+      .pdx-eye-empty b{color:#cdd9ec;font-weight:600;}
+      /* ── WARMING: "SEARCHING THE RECORD…", NEVER "FINDS NOTHING" ────────
+         A cold index is not an empty record. all-seeing-eye.js tracks three
+         lanes (people / bills / issues) and prints this instead of a verdict
+         while any of them is still loading — as the whole panel when nothing
+         has ranked yet, and as one row inside a lane that has not answered.
+         Same type and colour as the empty state it stands in for, because it
+         is the same sentence at an earlier moment, not an error. */
+      .pdx-eye-warm{display:flex;flex-direction:column;align-items:center;gap:0.35rem;}
+      .pdx-eye-warm-sub{font-size:0.78rem;color:#7d90ad;line-height:1.4;max-width:26rem;}
+      .pdx-eye-warmrow{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.9rem 0.65rem;font-family:'Barlow',sans-serif;font-size:0.84rem;color:#8aa0c0;}
+      .pdx-eye-warm-dot{flex-shrink:0;display:inline-block;width:0.72rem;height:0.72rem;border-radius:9999px;border:2px solid rgba(245,200,66,0.22);border-top-color:#f5c842;animation:pdxEyeWarm .75s linear infinite;}
+      @keyframes pdxEyeWarm{to{transform:rotate(360deg);}}
+      @media (prefers-reduced-motion:reduce){.pdx-eye-warm-dot{animation:none;border-top-color:rgba(245,200,66,0.5);}}
+      .pdx-eye-hint{padding:0.5rem 0.9rem;border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:0.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;letter-spacing:0.06em;color:#64748b;}
+      .pdx-eye-hint .pdx-eye-kbd{border:1px solid rgba(148,163,184,0.3);border-radius:0.3rem;padding:0 0.3rem;color:#8aa0c0;}
+      /* ── Phase 2 · deeper content + connection hints ─────────────────── */
+      /* Stance / receipt position pill (Supports / Opposes / Mixed). */
+      .pdx-eye-pos{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.58rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.04rem 0.34rem;border-radius:9999px;margin-right:0.4rem;vertical-align:0.06em;}
+      .pdx-eye-tag--src{color:#93b4d6;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.28);max-width:8.5rem;overflow:hidden;text-overflow:ellipsis;}
+      /* The "related" connection hints — small, calm cross-links beneath a row.
+         The gold connector (↳) keeps the All-Seeing Eye language: the eye is
+         tracing a line from this result to something adjacent in the data. */
+      .pdx-eye-rel{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;margin:-0.15rem 0 0.35rem 3.75rem;padding-right:0.6rem;animation:pdxEyeReveal .2s ease-out;}
+      .pdx-eye-rel-lead{color:rgba(245,200,66,0.6);font-size:0.85rem;line-height:1;margin-right:0.02rem;}
+      .pdx-eye-rel-chip{display:inline-flex;align-items:center;gap:0.28rem;max-width:100%;padding:0.14rem 0.5rem;border-radius:9999px;border:1px solid rgba(245,200,66,0.22);background:rgba(245,200,66,0.07);color:#d9c58a;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.68rem;letter-spacing:0.03em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-rel-chip:hover{background:rgba(245,200,66,0.14);border-color:rgba(245,200,66,0.45);color:#ffe9a8;}
+      /* A "related" chip that names an issue is coloured by that issue; the ones
+         that name a politician or a Spotlight keep the gold above, because gold
+         here means "somewhere else to go", not "this topic". */
+      .pdx-eye-rel-chip[data-ic]{border-color:var(--pdx-ic,rgba(245,200,66,0.22));background:var(--pdx-ic-soft,rgba(245,200,66,0.07));color:var(--pdx-ic-ink,#d9c58a);}
+      .pdx-eye-rel-chip[data-ic]:hover{background:var(--pdx-ic-wash,rgba(245,200,66,0.14));border-color:var(--pdx-ic,rgba(245,200,66,0.45));color:#fff;}
+      .pdx-eye-rel-chip .pdx-eye-rel-ico{font-size:0.72rem;opacity:0.85;}
+      /* "See more" — a subtle, dashed expander that grows a category past its cap. */
+      .pdx-eye-more{display:block;width:calc(100% - 0.5rem);margin:0.2rem 0.25rem 0.1rem;padding:0.42rem 0.6rem;border:1px dashed rgba(148,163,184,0.28);border-radius:0.6rem;background:none;color:#8aa0c0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-more:hover{background:rgba(245,200,66,0.06);border-color:rgba(245,200,66,0.4);color:#e7d9a8;}
+      /* == THE LANE TOGGLE - formal record | public & spotlights ==============
+         Two buttons and one sentence, above every result the panel prints. It is
+         not a filter chip row: there are exactly two states, one is always on,
+         and the query in the box is untouched by either - so it is a group of
+         aria-pressed buttons rather than tabs, and the sentence beside them names
+         what the OTHER lanes hold so no side can dead-end a reader. There are
+         three of them now - Formal, Public and Mandate - and the third is never
+         dropped from the control for being empty, because "no mandate on file"
+         is an answer and a missing lane is not.
+         The on state borrows the panel's gold, which everywhere else in the eye
+         means "this is where you are". The counts are the lane's own reachability
+         figure for this query, never a share of anything. */
+      .pdx-eye-lane{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;margin:0.1rem 0.25rem 0.45rem;padding:0.3rem;border:1px solid rgba(148,163,184,0.2);border-radius:0.7rem;background:rgba(15,23,42,0.45);}
+      .pdx-eye-lane-btn{display:inline-flex;align-items:center;gap:0.3rem;padding:0.32rem 0.6rem;border:1px solid rgba(148,163,184,0.24);border-radius:9999px;background:none;color:#8aa0c0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-lane-btn:hover{border-color:rgba(245,200,66,0.4);color:#e7d9a8;}
+      .pdx-eye-lane-btn.is-on{background:rgba(245,200,66,0.12);border-color:rgba(245,200,66,0.5);color:#ffe9a8;}
+      .pdx-eye-lane-ico{font-size:0.8rem;}
+      .pdx-eye-lane-n{min-width:1.1rem;padding:0 0.22rem;border-radius:9999px;background:rgba(148,163,184,0.16);color:#c3d0e0;font-size:0.62rem;line-height:1.5;text-align:center;}
+      .pdx-eye-lane-btn.is-on .pdx-eye-lane-n{background:rgba(245,200,66,0.22);color:#ffe9a8;}
+      /* A COUNT THAT IS NOT KNOWN YET IS NOT A ZERO. While a lane's own source is
+         still loading its total prints as a wait, not as a figure — "Formal 0" is
+         the denial sentence wearing a number. */
+      .pdx-eye-lane-n.is-warm{background:rgba(148,163,184,0.1);color:#8aa0c0;letter-spacing:0.04em;}
+      /* The sentence takes the whole second line on a phone, because it is a
+         sentence and not a caption. */
+      /* TYPE CHIPS inside the formal lane: one horizontally scrolling row that
+         never widens the panel. Chips do not shrink or wrap; on a very narrow
+         phone the row scrolls instead of overflowing. */
+      .pdx-eye-types{display:flex;flex-wrap:nowrap;gap:0.35rem;margin:0 0.25rem 0.45rem;padding:0.05rem 0.1rem 0.25rem;max-width:100%;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+      .pdx-eye-types::-webkit-scrollbar{display:none;}
+      .pdx-eye-type-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:0.3rem;padding:0.3rem 0.6rem;border:1px solid rgba(148,163,184,0.24);border-radius:9999px;background:none;color:#8aa0c0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-type-btn:hover{border-color:rgba(245,200,66,0.4);color:#e7d9a8;}
+      .pdx-eye-type-btn.is-on{background:rgba(245,200,66,0.12);border-color:rgba(245,200,66,0.5);color:#ffe9a8;}
+      .pdx-eye-type-btn.is-on .pdx-eye-lane-n{background:rgba(245,200,66,0.22);color:#ffe9a8;}
+      .pdx-eye-lane-say{flex:1 1 100%;padding:0 0.25rem;color:#7e93b0;font-size:0.68rem;line-height:1.45;}
+      .pdx-eye-lane-say b{color:#c3d0e0;font-weight:700;}
+      /* THE MANDATE LANE. A third lane, not a third filter: a People's Mandate
+         reform is neither a vote nor a quote, so it is not tinted like a formal
+         row (gold, the record's colour) and not like a public one (orange, the
+         reporting's). It takes the Mandate section's own violet, which is the
+         colour that reform already wears everywhere else on the site, and its
+         spine is dashed rather than solid - the visual form of "proposed", set
+         against the solid spine an issue file gets for a record that exists. */
+      .pdx-eye-item--mand{border-left:3px dashed rgba(196,181,253,0.55);}
+      .pdx-eye-item--mand .pdx-eye-thumb{background:rgba(196,181,253,0.14);}
+      /* The empty state is a sentence, not an error, and it stays legible: the
+         lane is never hidden for being empty, so this copy is load-bearing. */
+      .pdx-eye-mand-empty{border-left:3px dashed rgba(196,181,253,0.45);}
+      /* THE JUDGE LANE. A retention seat is not a party, not a score and not a
+         record, so it gets the one colour on this page that asserts nothing:
+         the neutral slate the judge file and the ballot's Door 2 band already
+         wear. Solid spine, because the seat is real and on the ballot - the
+         dashed spine above means "proposed", and a judge standing for retention
+         is not a proposal. No party tint, no ring, no badge well: there is
+         nothing here for those to be about. */
+      .pdx-eye-item--judge{border-left:3px solid rgba(148,163,184,0.5);}
+      .pdx-eye-item--judge .pdx-eye-thumb{background:rgba(148,163,184,0.14);}
+      /* A standing clarification under a group heading, for the one group whose
+         rows are counted in no lane. Sentence-sized and quiet, so it reads as
+         the ground rule it is rather than as a warning about the names below. */
+      .pdx-eye-cat-note{margin:0.1rem 0 0.4rem;padding:0 0.25rem;color:#7e93b0;font-size:0.66rem;line-height:1.45;}
+      /* An issue-file row and a family row wear the issue's own colour on their
+         spine, from the same PDXIssueColors tokens the chip inside them uses. A
+         key the colour table does not know carries no [data-ic] and no spine. */
+      .pdx-eye-item--file[data-ic],.pdx-eye-item--fam[data-ic]{box-shadow:inset 3px 0 0 0 var(--pdx-ic,rgba(148,163,184,0.4));}
+      .pdx-eye-item--file[data-ic]:hover,.pdx-eye-item--fam[data-ic]:hover{background:var(--pdx-ic-soft,rgba(59,130,246,0.12));}
+      /* ── Phase 3 · inline command actions ────────────────────────────
+         The eye doesn't just find a thing — hover or arrow onto a result and it
+         "reveals" what you can do with it. The action strip stays hidden until a
+         row is focused/hovered, so the dropdown reads exactly as before at rest
+         and only unfolds this extra layer on the row you're actually on. */
+      .pdx-eye-res{border-radius:0.7rem;}
+      .pdx-eye-res.is-active > .pdx-eye-item,.pdx-eye-item:hover{background:rgba(59,130,246,0.12);}
+      .pdx-eye-res.is-active > .pdx-eye-item{box-shadow:inset 0 0 0 1px rgba(245,200,66,0.35);}
+      .pdx-eye-actions{display:none;flex-wrap:wrap;gap:0.3rem;margin:-0.05rem 0 0.45rem 3.75rem;padding-right:0.6rem;animation:pdxEyeReveal .18s ease-out;}
+      .pdx-eye-res.is-active .pdx-eye-actions,.pdx-eye-res:hover .pdx-eye-actions{display:flex;}
+      .pdx-eye-act{display:inline-flex;align-items:center;gap:0.3rem;padding:0.2rem 0.55rem;border-radius:9999px;border:1px solid rgba(148,163,184,0.28);background:rgba(148,163,184,0.06);color:#b8c6de;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.7rem;letter-spacing:0.03em;line-height:1;cursor:pointer;white-space:nowrap;transition:background .13s ease,border-color .13s ease,color .13s ease,box-shadow .13s ease;}
+      .pdx-eye-act:hover{background:rgba(148,163,184,0.14);border-color:rgba(148,163,184,0.5);color:#eaf1fd;}
+      .pdx-eye-act .pdx-eye-act-ico{font-size:0.8rem;line-height:1;opacity:0.92;}
+      /* keyboard focus — the same gold the active row uses, so tabbing into the
+         actions feels like the eye's attention narrowing, not a new control set. */
+      .pdx-eye-act.is-focus{border-color:rgba(245,200,66,0.7);background:rgba(245,200,66,0.12);color:#ffe9a8;box-shadow:0 0 0 2px rgba(245,200,66,0.18);}
+      .pdx-eye-act--primary{border-color:rgba(245,200,66,0.4);background:rgba(245,200,66,0.1);color:#f2d78b;}
+      .pdx-eye-act--primary:hover{background:rgba(245,200,66,0.18);border-color:rgba(245,200,66,0.6);color:#ffe9a8;}
+      .pdx-eye-act.is-saved{border-color:rgba(52,211,153,0.5);background:rgba(52,211,153,0.12);color:#6ee7b7;}
+      .pdx-eye-act.is-saved:hover{border-color:rgba(52,211,153,0.7);background:rgba(52,211,153,0.18);color:#a7f3d0;}
+      .pdx-eye-act--danger:hover{border-color:rgba(248,113,113,0.55);background:rgba(248,113,113,0.12);color:#fca5a5;}
+      .pdx-eye-tag--saved{color:#c4b5fd;background:rgba(167,139,250,0.14);border:1px solid rgba(167,139,250,0.4);}
+      /* Personal-awareness badge — gold, the My Team language, for a result whose
+         politician is on the visitor's team. Distinct from the purple "Saved". */
+      .pdx-eye-tag--team{color:#f2d78b;background:rgba(245,200,66,0.14);border:1px solid rgba(245,200,66,0.42);}
+      /* ── Phase 5 · the personal map ("Your Connections") ─────────────────
+         The eye stops looking outward and looks at *your* collection: it traces
+         lines between the receipts you've saved and the team you've built, and
+         groups them into the handful of themes you actually watch. A calm,
+         collapsible constellation, shown only in the resting state and only when
+         there's a real collection to map — a normal search never sees it. */
+      .pdx-eye-conn{margin:0.55rem 0.6rem 0.15rem;border:1px solid rgba(245,200,66,0.26);border-radius:0.85rem;background:linear-gradient(180deg,rgba(245,200,66,0.06),rgba(30,41,59,0.12));overflow:hidden;}
+      .pdx-eye-conn-h{display:flex;align-items:center;gap:0.5rem;width:100%;padding:0.55rem 0.7rem;background:none;border:none;cursor:pointer;text-align:left;transition:background .13s ease;}
+      .pdx-eye-conn-h:hover{background:rgba(245,200,66,0.06);}
+      .pdx-eye-conn-h:focus-visible{outline:none;box-shadow:inset 0 0 0 2px rgba(245,200,66,0.4);}
+      .pdx-eye-conn-eye{flex-shrink:0;font-size:0.9rem;color:#f5c842;filter:drop-shadow(0 0 6px rgba(245,200,66,0.5));line-height:1;}
+      .pdx-eye-conn-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:#e9d8a6;}
+      .pdx-eye-conn-sum{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.04em;color:#9fb4d4;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .pdx-eye-conn-chev{flex-shrink:0;color:#8aa0c0;font-size:0.66rem;transition:transform .18s ease;}
+      .pdx-eye-conn.is-collapsed .pdx-eye-conn-chev{transform:rotate(-90deg);}
+      .pdx-eye-conn-body{padding:0 0.7rem 0.55rem;animation:pdxEyeReveal .18s ease-out;}
+      .pdx-eye-conn-lead{font-family:'Barlow',sans-serif;font-size:0.77rem;line-height:1.4;color:#9fb4d4;margin:0.05rem 0.1rem 0.55rem;}
+      .pdx-eye-conn-row{display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;margin-bottom:0.5rem;}
+      .pdx-eye-conn-row:last-child{margin-bottom:0.1rem;}
+      .pdx-eye-conn-theme{display:inline-flex;align-items:center;gap:0.45rem;padding:0.3rem 0.62rem;border-radius:0.6rem;border:1px solid rgba(245,200,66,0.3);background:rgba(245,200,66,0.08);cursor:pointer;transition:background .13s ease,border-color .13s ease;}
+      .pdx-eye-conn-theme:hover{background:rgba(245,200,66,0.16);border-color:rgba(245,200,66,0.55);}
+      .pdx-eye-conn-theme:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(245,200,66,0.35);}
+      .pdx-eye-conn-theme .pdx-eye-conn-ico{font-size:0.92rem;line-height:1;}
+      .pdx-eye-conn-theme b{font-family:'Barlow',sans-serif;font-weight:600;font-size:0.85rem;color:#f4e6b8;line-height:1.15;}
+      /* A cluster the visitor built themselves (one of their own tags) reads in a
+         calm personal blue, distinct from the gold of the app's own themes — so
+         "how you organize" and "what the app inferred" stay legible side by side. */
+      .pdx-eye-conn-theme--tag{border-color:rgba(129,178,248,0.34);background:rgba(129,178,248,0.1);}
+      .pdx-eye-conn-theme--tag:hover{background:rgba(129,178,248,0.2);border-color:rgba(129,178,248,0.6);}
+      .pdx-eye-conn-theme--tag:focus-visible{box-shadow:0 0 0 2px rgba(129,178,248,0.4);}
+      .pdx-eye-conn-theme--tag b{color:#d6e6ff;}
+      .pdx-eye-conn-yours{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a9c6f5;background:rgba(129,178,248,0.16);border:1px solid rgba(129,178,248,0.32);border-radius:9999px;padding:0.05rem 0.36rem;line-height:1.3;}
+      .pdx-eye-conn-meta{font-family:'Barlow Condensed',sans-serif;font-size:0.67rem;letter-spacing:0.03em;color:#c8b98a;white-space:nowrap;}
+      .pdx-eye-conn-chip{display:inline-flex;align-items:center;gap:0.26rem;padding:0.22rem 0.52rem;border-radius:9999px;border:1px solid rgba(148,163,184,0.28);background:rgba(148,163,184,0.08);color:#cbd7ea;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.7rem;letter-spacing:0.02em;cursor:pointer;white-space:nowrap;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-conn-chip:hover{background:rgba(245,200,66,0.12);border-color:rgba(245,200,66,0.45);color:#ffe9a8;}
+      .pdx-eye-conn-chip:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(245,200,66,0.35);}
+      .pdx-eye-conn-chip .pdx-eye-conn-star{color:#f5c842;font-size:0.7rem;line-height:1;}
+      .pdx-eye-conn-sib{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;margin:0.15rem 0.1rem 0;padding-top:0.4rem;border-top:1px solid rgba(255,255,255,0.05);}
+      .pdx-eye-conn-sib-lead{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;letter-spacing:0.04em;color:#8aa0c0;display:inline-flex;align-items:center;gap:0.3rem;}
+      .pdx-eye-conn-sib-lead .pdx-eye-conn-thread{color:rgba(245,200,66,0.6);font-size:0.82rem;line-height:1;}
+      /* ── Phase 5.1 · the map deepens — expandable clusters + a calm spine ──────
+         Each cluster now opens in place to reveal the receipts it holds, the
+         teammates active on it, the other clusters it overlaps and a strip of
+         quick actions. A faint vertical thread (the "spine") runs behind the
+         clusters as light visual grouping; opening one lights its node gold and
+         softly highlights the clusters it shares receipts or teammates with —
+         relationship as calm highlighting, never a busy force-directed graph. */
+      .pdx-eye-conn-map{position:relative;margin:0.15rem 0 0.1rem;padding-left:0.95rem;}
+      .pdx-eye-conn-map::before{content:"";position:absolute;left:0.3rem;top:0.5rem;bottom:0.5rem;width:1px;background:linear-gradient(180deg,rgba(245,200,66,0.3),rgba(129,178,248,0.18),rgba(148,163,184,0.06));}
+      .pdx-eye-conn-cl{position:relative;border-radius:0.7rem;padding:0.1rem 0.25rem;transition:background .16s ease,box-shadow .16s ease;}
+      .pdx-eye-conn-cl + .pdx-eye-conn-cl{margin-top:0.1rem;}
+      .pdx-eye-conn-cl .pdx-eye-conn-row{margin-bottom:0.15rem;}
+      /* the node each cluster hangs on the spine — steel at rest, gold when open,
+         personal-blue when linked to the open cluster */
+      .pdx-eye-conn-node{position:absolute;left:-0.68rem;top:0.72rem;width:0.5rem;height:0.5rem;border-radius:9999px;background:rgba(148,163,184,0.45);box-shadow:0 0 0 3px rgba(15,23,42,0.65);transition:background .16s ease,box-shadow .16s ease;}
+      .pdx-eye-conn-cl.is-open{background:linear-gradient(90deg,rgba(245,200,66,0.08),rgba(245,200,66,0) 78%);box-shadow:inset 2px 0 0 rgba(245,200,66,0.5);}
+      .pdx-eye-conn-cl.is-open .pdx-eye-conn-node{background:#f5c842;box-shadow:0 0 0 3px rgba(15,23,42,0.65),0 0 8px rgba(245,200,66,0.75);}
+      .pdx-eye-conn-cl.is-linked{background:linear-gradient(90deg,rgba(129,178,248,0.09),rgba(129,178,248,0) 72%);box-shadow:inset 2px 0 0 rgba(129,178,248,0.5);}
+      .pdx-eye-conn-cl.is-linked .pdx-eye-conn-node{background:#81b2f8;box-shadow:0 0 0 3px rgba(15,23,42,0.65),0 0 7px rgba(129,178,248,0.65);}
+      /* the expand chevron sitting at the tail of a cluster's theme button */
+      .pdx-eye-conn-xp{margin-left:0.05rem;color:#8aa0c0;font-size:0.58rem;transition:transform .18s ease,color .16s ease;}
+      .pdx-eye-conn-cl.is-open .pdx-eye-conn-xp{transform:rotate(180deg);color:#f2d78b;}
+      /* the expanded body */
+      .pdx-eye-conn-detail{animation:pdxEyeReveal .18s ease-out;padding:0.15rem 0 0.4rem 0.2rem;}
+      .pdx-eye-conn-sec{margin-top:0.45rem;}
+      .pdx-eye-conn-sec-h{display:flex;align-items:center;gap:0.32rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:#8aa0c0;margin-bottom:0.3rem;}
+      .pdx-eye-conn-sec-h .pdx-eye-conn-thread{color:rgba(245,200,66,0.6);font-size:0.8rem;line-height:1;}
+      .pdx-eye-conn-list{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;}
+      /* a saved receipt inside a cluster — a compact chip-card, teal on hover to
+         echo the "Positions & Receipts" accent used elsewhere in the eye */
+      .pdx-eye-conn-rcpt{display:inline-flex;align-items:center;gap:0.42rem;max-width:100%;padding:0.32rem 0.55rem;border-radius:0.55rem;border:1px solid rgba(148,163,184,0.22);background:rgba(148,163,184,0.06);cursor:pointer;text-align:left;transition:background .13s ease,border-color .13s ease;}
+      .pdx-eye-conn-rcpt:hover{background:rgba(94,234,212,0.1);border-color:rgba(94,234,212,0.42);}
+      .pdx-eye-conn-rcpt:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(94,234,212,0.4);}
+      .pdx-eye-conn-rcpt-ico{font-size:0.9rem;line-height:1;flex-shrink:0;}
+      .pdx-eye-conn-rcpt-tx{display:flex;flex-direction:column;min-width:0;}
+      .pdx-eye-conn-rcpt-tt{font-family:'Barlow',sans-serif;font-weight:600;font-size:0.76rem;color:#dbe6f5;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:13.5rem;}
+      .pdx-eye-conn-rcpt-sb{font-family:'Barlow Condensed',sans-serif;font-size:0.64rem;color:#8aa0c0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:13.5rem;}
+      .pdx-eye-conn-rcpt-more{font-family:'Barlow Condensed',sans-serif;font-size:0.66rem;letter-spacing:0.03em;color:#8aa0c0;padding:0 0.2rem;}
+      /* a related cluster the open one overlaps — dashed to read as a "thread", not
+         a hard target; gold for a theme, personal-blue for one of your tags */
+      .pdx-eye-conn-rel{display:inline-flex;align-items:center;gap:0.34rem;padding:0.24rem 0.55rem;border-radius:9999px;border:1px dashed rgba(129,178,248,0.42);background:rgba(129,178,248,0.07);color:#cdddff;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.7rem;letter-spacing:0.02em;cursor:pointer;white-space:nowrap;transition:background .13s ease,border-color .13s ease;}
+      .pdx-eye-conn-rel:hover{background:rgba(129,178,248,0.16);border-color:rgba(129,178,248,0.7);}
+      .pdx-eye-conn-rel:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(129,178,248,0.4);}
+      .pdx-eye-conn-rel[data-kind="issue"]{border-color:rgba(245,200,66,0.42);background:rgba(245,200,66,0.07);color:#ecd9a4;}
+      .pdx-eye-conn-rel[data-kind="issue"]:hover{background:rgba(245,200,66,0.16);border-color:rgba(245,200,66,0.65);}
+      .pdx-eye-conn-rel-share{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:0.02em;color:#8aa0c0;}
+      /* quick-action strip */
+      .pdx-eye-conn-acts{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.55rem;}
+      .pdx-eye-conn-act{display:inline-flex;align-items:center;gap:0.32rem;padding:0.28rem 0.6rem;border-radius:9999px;border:1px solid rgba(148,163,184,0.28);background:rgba(148,163,184,0.06);color:#c2d0e6;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.66rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-conn-act:hover{background:rgba(245,200,66,0.1);border-color:rgba(245,200,66,0.5);color:#ffe9a8;}
+      .pdx-eye-conn-act:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(245,200,66,0.35);}
+      .pdx-eye-conn-act--primary{border-color:rgba(245,200,66,0.42);background:rgba(245,200,66,0.1);color:#f2d78b;}
+      .pdx-eye-conn-act--primary:hover{background:rgba(245,200,66,0.2);border-color:rgba(245,200,66,0.65);color:#ffe9a8;}
+      .pdx-eye-conn-act .pdx-eye-conn-act-ico{font-size:0.78rem;line-height:1;opacity:0.92;}
+      /* ── The issue answer (issue-first findability) ─────────────────────────
+         A voter who types a QUESTION ("who actually backs housing?") gets the
+         answer above the name results: the issue we understood, the top-ranked
+         people on it, the verdict and receipt for each, and — when the data is
+         thin — a plain sentence saying so. Gold-lit like the eye's own
+         attention, because this block is the eye answering rather than listing. */
+      .pdx-eye-ans{padding:0.7rem 0.9rem 0.55rem;background:linear-gradient(180deg,rgba(245,200,66,0.07),rgba(245,200,66,0));border-bottom:1px solid rgba(245,200,66,0.16);}
+      .pdx-eye-ans-h{display:flex;align-items:flex-start;gap:0.5rem;margin:0 0.15rem 0.45rem;}
+      .pdx-eye-ans-ico{flex-shrink:0;font-size:1.15rem;line-height:1.25;}
+      .pdx-eye-ans-ht{min-width:0;}
+      .pdx-eye-ans-eyebrow{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(245,200,66,0.8);}
+      .pdx-eye-ans-title{display:block;font-family:'Barlow',sans-serif;font-weight:600;font-size:0.95rem;color:#f4f8ff;line-height:1.25;}
+      .pdx-eye-ans-lens{display:block;font-family:'Barlow Condensed',sans-serif;font-size:0.74rem;letter-spacing:0.02em;color:#9fb4d4;margin-top:0.1rem;}
+      /* THE TRACKED-ISSUE BLOCK. Same gold-lit frame as the answer above it — it
+         is the eye answering — but blue-lit at the edge, because what it leads
+         with is the formal record rather than a say-vs-do reading, and the two
+         should not be mistaken for each other at a glance. No ordinals in it:
+         there is no rank here to number. */
+      .pdx-eye-key{background:linear-gradient(180deg,rgba(96,165,250,0.09),rgba(96,165,250,0));border-bottom-color:rgba(96,165,250,0.22);}
+      .pdx-eye-key .pdx-eye-ans-eyebrow{color:rgba(147,197,253,0.9);}
+      .pdx-eye-key-say{margin:0 0.15rem 0.5rem;font-size:0.79rem;line-height:1.55;color:#b8c8de;}
+      .pdx-eye-key-say b{color:#e8eefb;}
+      .pdx-eye-ans-row{display:flex;align-items:center;gap:0.6rem;width:100%;text-align:left;padding:0.45rem 0.55rem;border-radius:0.7rem;border:1px solid rgba(148,163,184,0.16);background:rgba(10,15,30,0.5);cursor:pointer;transition:background .13s ease,border-color .13s ease,transform .13s ease;}
+      .pdx-eye-ans-row + .pdx-eye-ans-row{margin-top:0.3rem;}
+      .pdx-eye-ans-row:hover{background:rgba(59,130,246,0.13);border-color:rgba(245,200,66,0.34);}
+      .pdx-eye-ans-row:active{transform:scale(0.985);}
+      .pdx-eye-ans-row:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(245,200,66,0.4);}
+      .pdx-eye-ans-rank{flex-shrink:0;width:1.35rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;color:#64748b;text-align:right;}
+      .pdx-eye-ans-body{min-width:0;flex:1;}
+      .pdx-eye-ans-name{display:block;font-family:'Barlow',sans-serif;font-weight:600;font-size:0.88rem;color:#eaf1fd;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .pdx-eye-ans-why{display:block;font-family:'Barlow Condensed',sans-serif;font-size:0.74rem;letter-spacing:0.02em;color:#9fb4d4;line-height:1.3;margin-top:0.08rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+      .pdx-eye-ans-v{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.6rem;letter-spacing:0.06em;text-transform:uppercase;padding:0.12rem 0.42rem;border-radius:9999px;margin-bottom:0.12rem;}
+      .pdx-eye-ans-v--consistent{color:#6ee7b7;background:rgba(52,211,153,0.13);border:1px solid rgba(52,211,153,0.38);}
+      .pdx-eye-ans-v--contradiction{color:#fca5a5;background:rgba(248,113,113,0.13);border:1px solid rgba(248,113,113,0.38);}
+      .pdx-eye-ans-v--mixed{color:#fcd34d;background:rgba(251,191,36,0.13);border:1px solid rgba(251,191,36,0.38);}
+      .pdx-eye-ans-v--flag{color:#fdba74;background:rgba(251,146,60,0.13);border:1px solid rgba(251,146,60,0.38);}
+      .pdx-eye-ans-v--stated{color:#93b4d6;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.3);}
+      .pdx-eye-ans-v--voted{color:#7dd3fc;background:rgba(125,211,252,0.12);border:1px solid rgba(125,211,252,0.34);}
+      .pdx-eye-ans-go{flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.06em;text-transform:uppercase;color:#8aa0c0;white-space:nowrap;}
+      .pdx-eye-ans-row:hover .pdx-eye-ans-go{color:#f2d78b;}
+      /* Coverage honesty — never a silent thin wall. */
+      .pdx-eye-ans-cov{margin:0.15rem 0.15rem 0.45rem;padding:0.42rem 0.6rem;border-radius:0.6rem;border:1px solid rgba(148,163,184,0.22);background:rgba(148,163,184,0.07);font-family:'Barlow',sans-serif;font-size:0.78rem;line-height:1.35;color:#b8c6de;}
+      .pdx-eye-ans-cov b{color:#e7eefb;font-weight:600;}
+      .pdx-eye-ans-cov--none,.pdx-eye-ans-cov--stated-only{border-color:rgba(251,146,60,0.3);background:rgba(251,146,60,0.08);color:#f3cba4;}
+      .pdx-eye-ans-foot{display:flex;flex-wrap:wrap;gap:0.35rem;margin:0.45rem 0.15rem 0.1rem;}
+      .pdx-eye-ans-btn{display:inline-flex;align-items:center;gap:0.32rem;padding:0.34rem 0.7rem;border-radius:9999px;border:1px solid rgba(148,163,184,0.28);background:rgba(148,163,184,0.06);color:#b8c6de;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.05em;cursor:pointer;text-decoration:none;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-ans-btn:hover{background:rgba(148,163,184,0.14);border-color:rgba(148,163,184,0.5);color:#eaf1fd;}
+      .pdx-eye-ans-btn--primary{border-color:rgba(245,200,66,0.42);background:rgba(245,200,66,0.1);color:#f2d78b;}
+      .pdx-eye-ans-btn--primary:hover{background:rgba(245,200,66,0.2);border-color:rgba(245,200,66,0.65);color:#ffe9a8;}
+      .pdx-eye-ans-btn:active{transform:scale(0.97);}
+      /* Question starters in the resting state — the eye inviting a question. */
+      .pdx-eye-ask{display:flex;flex-direction:column;gap:0.3rem;margin:0 0.25rem 0.2rem;}
+      .pdx-eye-ask-chip{display:flex;align-items:center;gap:0.45rem;width:100%;text-align:left;padding:0.42rem 0.6rem;border-radius:0.6rem;border:1px dashed rgba(245,200,66,0.3);background:rgba(245,200,66,0.06);color:#e2d3a4;font-family:'Barlow',sans-serif;font-size:0.84rem;cursor:pointer;transition:background .13s ease,border-color .13s ease,color .13s ease;}
+      .pdx-eye-ask-chip:hover{background:rgba(245,200,66,0.14);border-color:rgba(245,200,66,0.55);color:#ffe9a8;}
+      .pdx-eye-ask-chip:active{transform:scale(0.985);}
+      .pdx-eye-ask-ico{font-size:0.8rem;opacity:0.8;flex-shrink:0;}
+      /* ── Touch / coarse-pointer polish (All-Seeing Eye) ────────────────────
+         Touch devices have no hover, so the inline result actions could never
+         be "revealed" — for coarse pointers they sit open at rest instead. The
+         Your-Connections clusters and teammate chips also grow into finger-
+         sized targets, and pressed states give feedback on every device. */
+      .pdx-eye-act:active{background:rgba(148,163,184,0.2);transform:scale(0.96);}
+      .pdx-eye-conn-h:active{background:rgba(245,200,66,0.1);}
+      .pdx-eye-conn-theme:active{background:rgba(245,200,66,0.22);transform:scale(0.97);}
+      .pdx-eye-conn-theme--tag:active{background:rgba(129,178,248,0.26);}
+      .pdx-eye-conn-chip:active{background:rgba(245,200,66,0.18);transform:scale(0.96);}
+      .pdx-eye-conn-rcpt:active,.pdx-eye-conn-rel:active,.pdx-eye-conn-act:active{transform:scale(0.97);}
+      @media (hover:none) and (pointer:coarse){ /* Touch: the 98%-opaque panel's blur is invisible but re-blurs the page every frame, and every row's strip sits open so its reveal would replay on each repaint — both off. */ .pdx-eye-panel{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 16px 36px rgba(0,0,0,0.55);} .pdx-eye-actions,.pdx-eye-rel{animation:none;} /* A field under 16px makes iOS zoom the page on focus (the freeze at the first tap); .pdx-eye-box raises specificity so this beats the 0.9rem phone rule below. Taps skip the double-tap wait. */ .pdx-eye-box .pdx-eye-input{font-size:16px;} .pdx-eye-box,.pdx-eye-item,.pdx-eye-act,.pdx-eye-more,.pdx-eye-clear,.pdx-eye-rel-chip,.pdx-eye-ans-row,.pdx-eye-ans-btn,.pdx-eye-panel button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;} .pdx-eye-panel{will-change:scroll-position;}
+        .pdx-eye-actions{display:flex;}
+        .pdx-eye-act{font-size:0.76rem;padding:0.42rem 0.72rem;}
+        .pdx-eye-ans-row{padding:0.55rem 0.6rem;}
+        .pdx-eye-ans-btn{font-size:0.76rem;padding:0.46rem 0.8rem;}
+        .pdx-eye-conn-h{padding:0.72rem 0.7rem;}
+        .pdx-eye-conn-row{gap:0.5rem;}
+        .pdx-eye-conn-theme{padding:0.48rem 0.8rem;gap:0.5rem;}
+        .pdx-eye-conn-theme b{font-size:0.9rem;}
+        .pdx-eye-conn-chip{font-size:0.78rem;padding:0.44rem 0.74rem;gap:0.3rem;}
+        .pdx-eye-conn-sib{gap:0.45rem;}
+        .pdx-eye-conn-rcpt{padding:0.5rem 0.62rem;}
+        .pdx-eye-conn-rcpt-tt{font-size:0.82rem;}
+        .pdx-eye-conn-rel,.pdx-eye-conn-act{font-size:0.76rem;padding:0.44rem 0.72rem;}
+      }
+      @media (max-width:640px){
+        .pdx-eye-shell{padding-left:0.75rem;padding-right:0.75rem;width:100%;max-width:none;box-sizing:border-box;}
+        .pdx-eye-box{max-width:none;width:100%;margin:0;}
+        .pdx-eye-panel,.pdx-eye-field,.pdx-eye-res,.pdx-eye-item{width:100%;max-width:100%;box-sizing:border-box;}
+        .pdx-eye-key{display:none;}
+        .pdx-eye-input{font-size:0.9rem;}
+        .pdx-eye-ans{padding:0.6rem 0.7rem 0.5rem;}
+        .pdx-eye-ans-title{font-size:0.9rem;}
+        .pdx-eye-ans-go{display:none;}
+      }
+      /* ── MOBILE SEARCH WHILE TYPING: RESULTS STAY ABOVE THE KEYBOARD ──────
+         On a phone the lane switcher wrapped onto two rows and printed a
+         two-line explanation under it, so the first result started ~265px
+         below the search field. With the on-screen keyboard up (a visible
+         viewport ~400px tall) the first result sat at or below the keyboard.
+         While the eye is focused on a touch screen, the lane switcher and the
+         type chips become one slim, swipeable row each and the explanation is
+         folded away, so the first result sits directly under the field. The
+         search row lives in the fixed top nav, which mobileSearchPin() (in
+         all-seeing-eye.js) moves with the visual viewport when the phone pans
+         it, and the panel is capped to the visible height above the keyboard. */
+      @media (hover:none) and (pointer:coarse), (max-width:640px){
+        .pdx-eye-box.is-focus .pdx-eye-lane-say{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-lane,.pdx-eye-box.is-focus .pdx-eye-types{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:0.3rem;}
+        .pdx-eye-box.is-focus .pdx-eye-lane::-webkit-scrollbar,.pdx-eye-box.is-focus .pdx-eye-types::-webkit-scrollbar{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-lane-btn,.pdx-eye-box.is-focus .pdx-eye-type-btn{flex:0 0 auto;white-space:nowrap;}
+        .pdx-eye-box.is-focus .pdx-eye-panel{overscroll-behavior:contain;}
+        /* The earlier slim-row rules above DID apply, but one swipeable row of
+           lanes plus one of type chips still cost ~110px, and the brand row
+           above the field another ~72px, so result #1 started at y~313 and
+           result #2 sat under the keyboard. While the eye is focused or holds a
+           query on a phone, the brand row folds away so the field sits at the
+           top of the screen, and the lane switcher and type chips fold away so
+           the results start directly under the field. Each result's action
+           strip (always open on touch) stays on one swipeable row instead of
+           stacking into three, so the first two results are fully above a
+           ~420px keyboard-open viewport. Clearing the field brings it all back. */
+        #pdx-topnav:has(.pdx-eye-box.is-focus) > div:first-child,
+        #pdx-topnav:has(.pdx-eye-box.has-text.is-open) > div:first-child{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-lane,.pdx-eye-box.is-focus .pdx-eye-types,
+        .pdx-eye-box.has-text.is-open .pdx-eye-lane,.pdx-eye-box.has-text.is-open .pdx-eye-types{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-actions,.pdx-eye-box.has-text.is-open .pdx-eye-actions{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-left:0.6rem;}
+        .pdx-eye-box.is-focus .pdx-eye-actions::-webkit-scrollbar,.pdx-eye-box.has-text.is-open .pdx-eye-actions::-webkit-scrollbar{display:none;}
+        .pdx-eye-box.is-focus .pdx-eye-act,.pdx-eye-box.has-text.is-open .pdx-eye-act{flex:0 0 auto;padding:0.34rem 0.55rem;font-size:0.7rem;}
+        .pdx-eye-box.is-focus .pdx-eye-cat,.pdx-eye-box.has-text.is-open .pdx-eye-cat{padding-top:0.4rem;}
+        .pdx-eye-box.is-focus .pdx-co-topstrip,.pdx-eye-box.has-text.is-open .pdx-co-topstrip{display:none;}
+        .pdx-eye-shell{padding-top:0.38rem;padding-bottom:0.38rem;}
+        .pdx-eye-field{padding:0.42rem 0.35rem 0.42rem 0.55rem;gap:0.35rem;}
+      }
+      /* ── Unified Compass + All-Seeing Eye top strip ───────────────── */
+      #pdx-eye .pdx-co-bar-emblem{appearance:none;border:1px solid rgba(245,200,66,0.48);background:rgba(11,22,40,0.92);border-radius:9999px;padding:0;width:1.85rem;height:1.85rem;min-width:1.85rem !important;min-height:1.85rem !important;cursor:pointer;overflow:hidden;box-shadow:0 0 10px rgba(245,200,66,0.18);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;}
+      #pdx-eye .pdx-co-bar-emblem:hover,#pdx-eye.is-focus .pdx-co-bar-emblem{border-color:rgba(245,200,66,0.9);box-shadow:0 0 14px rgba(245,200,66,0.36);transform:scale(1.05);}
+      #pdx-eye .pdx-co-bar-emblem:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px;}
+      #pdx-eye .pdx-co-bar-emblem picture,#pdx-eye .pdx-co-bar-emblem img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9999px;}
+      .pdx-co-bar-controls{flex-shrink:0;display:inline-flex;align-items:center;gap:0.25rem;padding-left:0.32rem;border-left:1px solid rgba(148,163,184,0.18);}
+      #pdx-eye .pdx-co-bar-ask{appearance:none;border:1px solid rgba(245,200,66,0.5);background:rgba(245,200,66,0.14);color:#f7d774;border-radius:9999px;padding:0 0.62rem;height:28px;min-height:28px !important;min-width:0 !important;display:inline-flex;align-items:center;justify-content:center;font:700 0.72rem/1 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease;}
+      #pdx-eye .pdx-co-bar-ask:hover{background:rgba(245,200,66,0.25);border-color:rgba(245,200,66,0.85);color:#fff2bd;}
+      #pdx-eye .pdx-co-bar-ask:focus-visible,#pdx-eye .pdx-co-bar-btn:focus-visible,#pdx-eye .pdx-co-topstrip-line:focus-visible,#pdx-eye .pdx-co-topstrip-tour:focus-visible{outline:2px solid #7dd3fc;outline-offset:1px;}
+      #pdx-eye .pdx-co-bar-btn{appearance:none;width:28px;height:28px;min-width:28px !important;min-height:28px !important;padding:5px;border-radius:9999px;border:1px solid rgba(148,163,184,0.22);background:rgba(15,23,42,0.6);color:#f5c542;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;transition:background .15s ease,border-color .15s ease,color .15s ease;}
+      #pdx-eye .pdx-co-bar-btn:hover{background:rgba(245,200,66,0.16);border-color:rgba(245,200,66,0.55);}
+      #pdx-eye .pdx-co-bar-btn svg{width:15px;height:15px;display:block;}
+      #pdx-eye .pdx-co-bar-btn.is-off{color:#fca5a5;border-color:rgba(248,113,113,0.45);background:rgba(248,113,113,0.16);}
+      /* Slim single-line Compass caption strip tucked cleanly under the search pill */
+      .pdx-co-topstrip{display:flex;align-items:center;gap:0.42rem;margin-top:0.26rem;padding:0.14rem 0.45rem 0.14rem 0.62rem;height:24px;min-height:24px;max-height:26px;border-radius:9999px;background:rgba(11,22,40,0.72);border:1px solid rgba(245,200,66,0.18);overflow:hidden;}
+      .pdx-co-topstrip-dot{flex-shrink:0;width:6px;height:6px;border-radius:9999px;background:#f5c842;box-shadow:0 0 6px rgba(245,200,66,0.7);opacity:0.88;}
+      .pdx-co-topstrip[data-state="speaking"] .pdx-co-topstrip-dot{animation:pdxCoTopPulse 1s ease-in-out infinite;opacity:1;}
+      .pdx-co-topstrip[data-state="listening"] .pdx-co-topstrip-dot{background:#38bdf8;box-shadow:0 0 8px rgba(56,189,248,0.85);}
+      @keyframes pdxCoTopPulse{0%,100%{transform:scale(1);opacity:0.85;}50%{transform:scale(1.45);opacity:1;}}
+      .pdx-co-topstrip-who{flex-shrink:0;font:700 0.66rem/1 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#f5c842;}
+      #pdx-eye .pdx-co-topstrip-line{flex:1;min-width:0;min-height:0 !important;height:auto;appearance:none;border:0;background:transparent;padding:0;margin:0;text-align:left;color:#cbd8ee;font:400 0.74rem/1.2 'Barlow',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 92%,transparent 100%);}
+      #pdx-eye .pdx-co-topstrip-line:hover{color:#f3f7ff;}
+      #pdx-eye .pdx-co-topstrip-tour{flex-shrink:0;appearance:none;border:1px solid rgba(148,163,184,0.3);background:rgba(19,35,63,0.82);color:#dbe7ff;border-radius:9999px;padding:0 0.5rem;height:18px;min-height:18px !important;min-width:0 !important;display:inline-flex;align-items:center;justify-content:center;font:700 0.62rem/1 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background .15s ease;}
+      .pdx-co-topstrip-tour:hover{border-color:rgba(245,200,66,0.62);color:#ffe9a8;background:rgba(245,200,66,0.14);}
+      @media (prefers-reduced-motion: reduce){.pdx-co-topstrip[data-state="speaking"] .pdx-co-topstrip-dot{animation:none;}}
+    
+
+/* ══ Sitewide All-Seeing Eye overlay (profile, issue, evidence and bill files) ══ */
+.pdx-eyesw-trigger{display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;flex-shrink:0;width:2.5rem;height:2.5rem;min-height:0;padding:0;border-radius:0.75rem;border:1px solid rgba(245,200,66,0.35);background:rgba(245,200,66,0.08);color:#f5c842;cursor:pointer;}
+.pdx-eyesw-trigger:hover{background:rgba(245,200,66,0.18);color:#ffe9a8;}
+.pdx-eyesw-trigger:focus-visible{outline:2px solid #f5c842;outline-offset:2px;}
+.pdx-eyesw-trigger svg{width:1.15rem;height:1.15rem;display:block;}
+.pdx-eyesw-trigger--bar{margin-left:0.4rem;}
+#pdx-eyesw-overlay{position:fixed;inset:0;z-index:9600;display:flex;align-items:flex-start;justify-content:center;padding:max(0.75rem,env(safe-area-inset-top)) 0.6rem 0.6rem;background:rgba(3,7,18,0.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+#pdx-eyesw-overlay[hidden]{display:none !important;}
+.pdx-eyesw-dialog{position:relative;width:100%;max-width:42rem;margin-top:clamp(0.25rem,6vh,3.5rem);padding:0.7rem 0.7rem 0.8rem;border-radius:1.1rem;background:linear-gradient(180deg,#0d1526,#0a0f1e);border:1px solid rgba(245,200,66,0.28);box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+.pdx-eyesw-head{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin:0 0.15rem 0.55rem;}
+.pdx-eyesw-title{font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;color:#f5c842;}
+.pdx-eyesw-close{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;min-height:0;border-radius:0.6rem;border:1px solid rgba(148,163,184,0.3);background:rgba(255,255,255,0.05);color:#dbe7ff;font-size:1.25rem;line-height:1;cursor:pointer;}
+.pdx-eyesw-close:hover{background:rgba(255,255,255,0.12);color:#fff;}
+.pdx-eyesw-status{margin:0.5rem 0.2rem 0;font:400 0.8rem/1.3 'Barlow',sans-serif;color:#9fb4d4;}
+.pdx-eyesw-status:empty{display:none;}
+#pdx-eyesw-overlay .pdx-eye-row{border-top:0;background:none;}
+#pdx-eyesw-overlay .pdx-eye-shell{padding:0;max-width:none;}
+#pdx-eyesw-overlay .pdx-eye-box{max-width:none;}
+#pdx-eyesw-overlay .pdx-eye-panel{position:static;display:block;margin-top:0.55rem;max-height:min(68vh,34rem);max-height:min(68dvh,34rem);animation:none;}
+#pdx-eyesw-overlay .pdx-co-bar-controls{display:none;}
+/* Keep the floating Compass orb visible on pages that already carry Compass's own standalone caption strip. */
+body.pdx-eyesw #pdx-compass-overlay[data-unified-eye="true"][data-surface="topstrip"] .pdx-co-orb-wrap{display:flex !important;}
+body.pdx-eyesw #pdx-compass-overlay[data-unified-eye="true"][data-surface="topstrip"]{pointer-events:auto;}
+.pdx-eyesw-ask{display:flex;align-items:center;gap:0.5rem;width:calc(100% - 1rem);margin:0.5rem;padding:0.55rem 0.8rem;border-radius:0.75rem;border:1px solid rgba(245,200,66,0.45);background:rgba(245,200,66,0.1);color:#ffe9a8;font:600 0.86rem/1.25 'Barlow',sans-serif;text-align:left;cursor:pointer;}
+.pdx-eyesw-ask:hover{background:rgba(245,200,66,0.2);}
+.pdx-eyesw-ask img{width:1.4rem;height:1.4rem;flex-shrink:0;}
+.pdx-eyesw-ask span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pdx-eyesw-prof{margin:0.5rem;padding:0.5rem 0.55rem 0.35rem;border-radius:0.8rem;border:1px solid rgba(125,211,252,0.28);background:rgba(14,30,52,0.7);}
+.pdx-eyesw-prof-h{display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;margin:0 0.15rem 0.35rem;font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#7dd3fc;}
+.pdx-eyesw-prof-h small{font-weight:600;letter-spacing:0.04em;text-transform:none;color:#9fb4d4;font-size:0.74rem;}
+.pdx-eyesw-prof ul{list-style:none;margin:0;padding:0;}
+.pdx-eyesw-prof li a,.pdx-eyesw-prof li button{display:block;width:100%;padding:0.42rem 0.35rem;border:0;border-radius:0.5rem;background:transparent;color:#e7eefb;text-decoration:none;text-align:left;cursor:pointer;}
+.pdx-eyesw-prof li a:hover,.pdx-eyesw-prof li button:hover{background:rgba(255,255,255,0.06);}
+.pdx-eyesw-prof-kind{display:inline-block;margin-right:0.4rem;padding:0 0.35rem;border-radius:0.35rem;border:1px solid rgba(148,163,184,0.3);font:700 0.64rem/1.3 'Barlow Condensed','Barlow',sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#cbd8ee;vertical-align:1px;}
+.pdx-eyesw-prof-label{font:600 0.86rem/1.3 'Barlow',sans-serif;}
+.pdx-eyesw-prof-text{display:block;margin-top:0.1rem;font:400 0.78rem/1.3 'Barlow',sans-serif;color:#9fb4d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pdx-eyesw-prof-empty{margin:0.1rem 0.2rem 0.3rem;font:400 0.8rem/1.3 'Barlow',sans-serif;color:#9fb4d4;}
+.pdx-eyesw-global-h{margin:0.55rem 0.65rem 0;font-family:'Barlow Condensed','Barlow',sans-serif;font-weight:700;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#9fb4d4;}
+@media (max-width:480px){.pdx-eyesw-dialog{margin-top:0.25rem;padding:0.55rem;}#pdx-eyesw-overlay .pdx-eye-panel{max-height:calc(100dvh - 9.5rem);}}
