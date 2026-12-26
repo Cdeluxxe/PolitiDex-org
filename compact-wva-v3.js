@@ -649,15 +649,13 @@
       '<div class="pdxv3-bottom">' +
         '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested — open Evidence and sources">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
-          '<span class="big">' + stated + '</span>' +
-          '<span class="sm">Stated ' + (stated === 1 ? 'Stance' : 'Stances') + '</span>' +
-          '<span class="sm">' + tested + ' tested</span>' +
+          '<span class="big">' + tested + '</span>' +
+          '<span class="sm">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>' +
+          '<span class="sm">tested</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
-        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action equation: ' + tested + ' stances tested across ' + lensActionN + (exM ? ' actions' : ' votes') + ' — open the Word vs Action section">' +
+        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action — open the Word vs Action section">' +
           '<span class="l">Word vs Action</span>' +
-          '<span class="n">' + tested + '</span>' +
-          '<span class="l">stances tested across ' + lensActionN + (exM ? (lensActionN === 1 ? ' action' : ' actions') : (lensActionN === 1 ? ' vote' : ' votes')) + '</span>' +
           chips +
         '</button>' +
         (exH

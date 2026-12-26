@@ -20968,3 +20968,10 @@ button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user
   .profile-hero.pdx-gm-hero .profile-hero-photo::before { opacity: 0.85; }
   .pdx-gm .pdx-onpage-a, .pdx-gm-posline { transition: none; }
 }
+
+/* /p/<pid> on a phone: the standalone Compass strip (sticky, painted above the
+   profile modal) sat over the top edge of the profile card. Drop the modal
+   body below the strip so the card clears it. */
+@media (max-width: 640px) {
+  body:has(> #pdx-compass-standalone-strip:not([hidden])) #modal-overlay #modal-body { padding-top: 2.75rem !important; }
+}

@@ -708,14 +708,26 @@
   var EXEC_SCOPE_DEFAULT = 'all_time';
   var _execTermScope = EXEC_SCOPE_DEFAULT;
 
-  function execTermScope() { return EXEC_TERM_SCOPES[_execTermScope] || EXEC_TERM_SCOPES[EXEC_SCOPE_DEFAULT]; }
-  function execScopeOpts() { return { allTerms: execTermScope().allTerms }; }
+  // A single earlier term is named 'term:<label>' (e.g. 'term:45'), so a
+  // multi-term executive can be read one term at a time beside All time.
+  function execTermScope() {
+    if (EXEC_TERM_SCOPES[_execTermScope]) return EXEC_TERM_SCOPES[_execTermScope];
+    var m = /^term:(.+)$/.exec(String(_execTermScope || ''));
+    if (m) return { key: _execTermScope, allTerms: false, term: m[1], label: 'Term ' + m[1] };
+    return EXEC_TERM_SCOPES[EXEC_SCOPE_DEFAULT];
+  }
+  function execScopeOpts() {
+    var sc = execTermScope();
+    var o = { allTerms: !!sc.allTerms };
+    if (sc.term) o.term = String(sc.term);
+    return o;
+  }
 
   // Run `fn` with the exec lane read at `scope`, then put the scope back. The finally
   // is the point: a read that throws must not leave the next reader on a scope they
   // never asked for.
   function withExecTermScope(scope, fn) {
-    var want = EXEC_TERM_SCOPES[scope] ? scope : EXEC_SCOPE_DEFAULT;
+    var want = (EXEC_TERM_SCOPES[scope] || /^term:.+/.test(String(scope || ''))) ? scope : EXEC_SCOPE_DEFAULT;
     var prev = _execTermScope;
     _execTermScope = want;
     try { return fn(); } finally { _execTermScope = prev; }
@@ -10426,6 +10438,8 @@
         else out.thinN++;
       });
       out.characterised = out.strongN + out.splitN;
+      out.topsAll = tops.map(_fpiShapeRow);
+      out.splitsAll = splits.map(_fpiShapeRow);
       out.tops = tops.slice(0, _FPI_TOPS_CAP).map(_fpiShapeRow);
       out.splits = splits.slice(0, _FPI_SPLITS_CAP).map(_fpiShapeRow);
       return out;
@@ -11191,8 +11205,12 @@
         else out.thinN++;
       });
       out.characterised = out.strongN + out.splitN;
-      out.tops = tops.sort(_xsByLadder).slice(0, _FPI_TOPS_CAP);
-      out.splits = splits.sort(_xsBySplit).slice(0, _FPI_SPLITS_CAP);
+      tops = tops.sort(_xsByLadder);
+      splits = splits.sort(_xsBySplit);
+      out.topsAll = tops.slice();
+      out.splitsAll = splits.slice();
+      out.tops = tops.slice(0, _FPI_TOPS_CAP);
+      out.splits = splits.slice(0, _FPI_SPLITS_CAP);
       return out;
     } catch (e) { return null; }
   }

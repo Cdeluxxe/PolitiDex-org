@@ -3016,10 +3016,9 @@
             '<span class="pdxwa-comp-sub">' + esc(bucketSub(b)) + '</span>' +
           '</div>' +
           '<p class="pdxwa-comp-hint">' +
-            esc('Tap a count — or a segment of the bar — to open that bucket’s issues below.') +
+            esc('Tap a segment of the bar to open that bucket’s issues below.') +
           '</p>' +
           '<div class="pdxwa-comp-bar" aria-hidden="true">' + bar + '</div>' +
-          '<ul class="pdxwa-comp-l">' + chips + '</ul>' +
         '</div>';
     } catch (e) { return ''; }
   }
@@ -4291,6 +4290,81 @@
   // the score above also weighs the terms before this one. A reader who reads nothing
   // else on this strip should still come away knowing which number is the record and
   // which is the slice of it.
+
+  // ── COMPACT TERM SELECTOR (multi-term executives, e.g. Trump 45 / 47) ─────
+  // One small inline pill strip: All · 45th · 47th. Default All. Replaces the
+  // standalone "Current term (47)" slice strip.
+  var TERM_PICK = {};
+  function termPickOf(pid) {
+    var k = String(pid == null ? '' : pid);
+    var v = TERM_PICK[k] || 'all';
+    if (v !== 'all' && execTermsOf(k).indexOf(v) < 0) v = 'all';
+    return v;
+  }
+  function execTermsOf(pid) {
+    var out = [], seen = {};
+    try {
+      var raw = (window.EXEC_ACTIONS || {})[String(pid)] || [];
+      for (var i = 0; i < raw.length; i++) {
+        var t = raw[i] && raw[i].term != null ? String(raw[i].term).trim() : '';
+        if (t && !seen[t]) { seen[t] = 1; out.push(t); }
+      }
+    } catch (e) {}
+    out.sort(function (a, b) { return (Number(a) || 0) - (Number(b) || 0); });
+    return out;
+  }
+  function termOrdinal(t) {
+    var n = parseInt(t, 10);
+    if (!n) return String(t);
+    var m = n % 100;
+    var suf = (m >= 11 && m <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+    return n + suf;
+  }
+  function termPctText(pid, p, scope) {
+    try {
+      var rr = read(pid, p, { termScope: scope });
+      return (rr && typeof rr.pct === 'number') ? (Math.round(rr.pct * 10) / 10) + '%' : '—';
+    } catch (e) { return '—'; }
+  }
+  function termStripHtml(pid, p, sr) {
+    try {
+      if (!sr || sr.lane !== 'exec') return '';
+      var terms = execTermsOf(pid);
+      if (terms.length < 2) return '';
+      var pick = termPickOf(pid);
+      var btn = function (val, label, scope) {
+        var on = pick === val;
+        return '<button type="button" class="pdxwa-term-b' + (on ? ' is-on' : '') + '" data-pdxwa-term="' + esc(val) + '"' +
+          ' data-pdxwa-term-pid="' + esc(String(pid)) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="pdxwa-term-l">' + esc(label) + '</span> <b>' + esc(termPctText(pid, briefPerson(pid, p), scope)) + '</b></button>';
+      };
+      var html = btn('all', 'All', 'all_time');
+      for (var i = 0; i < terms.length; i++) html += btn(terms[i], termOrdinal(terms[i]), 'term:' + terms[i]);
+      return '<div class="pdxwa-terms" role="group" aria-label="Word vs Action by term">' + html + '</div>';
+    } catch (e) { return ''; }
+  }
+  if (typeof document !== 'undefined' && document.addEventListener && !window._pdxWaTermBound) {
+    window._pdxWaTermBound = true;
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-pdxwa-term]') : null;
+      if (!b) return;
+      e.preventDefault();
+      var pid = b.getAttribute('data-pdxwa-term-pid') || '';
+      TERM_PICK[pid] = b.getAttribute('data-pdxwa-term') || 'all';
+      try {
+        var host = b.closest('[data-pdxwa]');
+        var p = briefPerson(pid, null);
+        var fresh = headlineHtml(pid, p);
+        if (!host || !fresh) return;
+        var slot = document.createElement('div');
+        slot.innerHTML = lidify(fresh);
+        var fb = slot.querySelector('[data-pdxwa-body]');
+        var lb = host.querySelector('[data-pdxwa-body]');
+        if (fb && lb) lb.innerHTML = fb.innerHTML;
+      } catch (err) {}
+    });
+  }
+
   function scopeStripHtml(sr) {
     if (!sr || !sr.applicable || !sr.current) return '';
     var c = sr.current;
@@ -4416,6 +4490,15 @@
   }
 
   function headlineHtml(pid, p) {
+    var pick = termPickOf(pid);
+    var csT = C();
+    if (pick !== 'all' && csT && csT.execActions && typeof csT.execActions.withScope === 'function') {
+      return csT.execActions.withScope('term:' + pick, function () { return headlineHtmlScoped(pid, p); });
+    }
+    return headlineHtmlScoped(pid, p);
+  }
+
+  function headlineHtmlScoped(pid, p) {
     try {
       if (!pid || !p) return '';
       // Both scopes, one call. `sr.main` is the all-time read and it is what every
@@ -4430,6 +4513,16 @@
       // trusted: same percentage, same tested count, same eligible count, same
       // token, or the harness says which surface is stale.
       var fig = figure(pid, p, sr);
+      // A picked single term: the section's own number, verdict and depth come
+      // from that term's read (scopedRead always takes the all-time main read).
+      var pickH = termPickOf(pid);
+      if (pickH !== 'all') {
+        try {
+          var rp = read(pid, p, { termScope: 'term:' + pickH });
+          if (rp) { r = rp; fig = figureOf(pid, rp, null); }
+        } catch (eP) {}
+      }
+
       // Nothing said and nothing tracked. There is no read to print — a number and
       // a verdict over zero documented word would be an empty frame implying the
       // record should be here. But "we hold no word" is itself a fact about OUR
@@ -4470,8 +4563,9 @@
       // The scope tag under the metric caption. Executive lane only: a member's
       // roll-call record is not term-scoped anywhere in this engine, so tagging it
       // "all time" would name a distinction that does not exist for them.
+      var pickT = termPickOf(pid);
       var scopeTag = sr.lane === 'exec'
-        ? '<div class="pdxwa-num-scope">' + esc(sr.scope ? sr.scope.label : 'All time') + '</div>'
+        ? '<div class="pdxwa-num-scope">' + esc(pickT !== 'all' ? (termOrdinal(pickT) + ' term only') : 'All terms') + '</div>'
         : '';
       // The denominator, in the number block, whenever there is a numerator. See
       // depthCaption(): no gate, no threshold, and read off the same `r` the
@@ -4532,7 +4626,7 @@
         // What the number means and what it does not claim, before anything else
         // has a chance to be read as a second finding.
         meansHtml(hasPct || !!lim) +
-        scopeStripHtml(sr) +
+        termStripHtml(pid, p, sr) +
         // The shape behind the average. A single mean cannot say whether it came
         // from a record that agrees with itself everywhere or one pulling apart,
         // and the composition strip is the cheapest place to make that visible.
@@ -6677,6 +6771,27 @@
   // the same fields in the same row shape and reads its tiers out of the same
   // record-direction engine. That is why no verb, no bucket and no score is
   // invented here: this function does not know which lane it is drawing.
+
+  function briefSideOf(x) {
+    if (!x) return 'sup';
+    var a = x.advances, o = x.opposes;
+    if (typeof a === 'number' && typeof o === 'number' && a !== o) return o > a ? 'opp' : 'sup';
+    var l = String(x.patLabel || '') + ' ' + String(x.sideCounts || '');
+    if (/oppos|against/i.test(String(x.patLabel || ''))) return 'opp';
+    return 'sup';
+  }
+  function briefBalance(sh) {
+    var all = (sh && (sh.topsAll || sh.tops)) || [];
+    var sup = [], opp = [];
+    for (var i = 0; i < all.length; i++) (briefSideOf(all[i]) === 'opp' ? opp : sup).push(all[i]);
+    var splAll = (sh && (sh.splitsAll || sh.splits)) || [];
+    return {
+      sup: sup.slice(0, 3), supN: sup.length,
+      opp: opp.slice(0, 2), oppN: opp.length,
+      spl: splAll.slice(0, 2)
+    };
+  }
+
   function briefBodyHtml(pid, p, sh, opts) {
     opts = opts || {};
     var head = briefHeadHtml();
@@ -6692,8 +6807,12 @@
             ? '<p class="pdxwa-shape-more">' + (of - shown) + ' more in the topic tree below.</p>' : '') +
         '</div>';
     };
-    var tops = grp('Strongest patterns', sh.tops, sh.tops.length, sh.strongN, 'brief');
-    var splits = grp('Ran both ways', sh.splits, sh.splits.length, sh.splitN, 'brief-split');
+    // Balanced spread (Dec 26 2026): up to 3 record-supports, up to 2 ran both
+    // ways, up to 2 record-opposes, instead of a one-sided strongest list.
+    var bal = briefBalance(sh);
+    var tops = grp('Strongest patterns', bal.sup, bal.sup.length, bal.supN, 'brief');
+    var splits = grp('Ran both ways', bal.spl, bal.spl.length, sh.splitN, 'brief-split');
+    var opps = grp('Record opposes', bal.opp, bal.opp.length, bal.oppN, 'brief-oppose');
     // ── thin ─────────────────────────────────────────────────────────────
     // Nothing one-sided, nothing split: the letterhead's own refusal, word for
     // word, and then the count behind it.
@@ -6727,7 +6846,7 @@
     var wall = listed ? (sh.wall || window._PDX_RD_TIER_NOTE || '') : '';
     var total = opts.total || sh.issues;
     return '<div class="pdxwa-brief' + (opts.cls || '') + (listed ? '' : ' pdxwa-brief-thin') + '">' + head +
-        (opts.census || '') + tops + splits + none + thin + sliceNoteHtml(pid, sh) +
+        (opts.census || '') + tops + splits + opps + none + thin + sliceNoteHtml(pid, sh) +
         exploreAllHtml(total) +
         dmFor(true) +
         (wall ? '<p class="pdxwa-shape-wall">' + esc(wall) + '</p>' : '') +
