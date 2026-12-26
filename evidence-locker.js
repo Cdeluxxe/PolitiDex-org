@@ -344,12 +344,35 @@
     // Order matters: a sitting Utah legislator is classified first (so a Utah
     // seat is never reclassified), then candidacies, then federal and statewide-
     // executive offices.
+    // Presidents, former Presidents, Vice Presidents and Cabinet / executive-
+    // branch officials. Their office titles are written many ways — "45th & 47th
+    // President", "🦅 President", "Secretary of Defense", "HHS Secretary",
+    // "Director of Nat. Intel." — so the sitting-federal predicate above missed
+    // them and they never reached the locker. Kept narrow on purpose: state
+    // "Secretary of State" officers, state Attorneys General, Senate / school-
+    // board presidents and state legislators are NOT matched, so the broadened
+    // wave does not pick up thousands of non-Utah state legislators.
+    function _isExecBranch(office) {
+      var o = String(office || '').replace(/[^\w\s.,&'\/-]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!o || /candidate/i.test(o)) return false;
+      if (/\bPresident\b/i.test(o) && !/vice|senate|house|school|board|pro temp|precinct|county|city|district|council|utah|state\s+(senate|house|rep|legis)/i.test(o)) return true;
+      if (/\bVice President\b/i.test(o) && !/senate|school|board|county|city/i.test(o)) return true;
+      if (/\bU\.S\.\s*(Cabinet\s+)?Secretary\b|\bCabinet Secretary\b/i.test(o)) return true;
+      if (/\b(HHS|Homeland Security)\b/i.test(o) && /\bSecretary\b/i.test(o)) return true;
+      if (/\bSecretary of (Defense|War|Commerce|Homeland Security|Health|the Treasury|Treasury|the Interior|Interior|Energy|Agriculture|Transportation|Labor|Veterans Affairs|Education|Housing)\b/i.test(o)) return true;
+      if (/\bU\.S\.\s*Attorney General\b/i.test(o)) return true;
+      if (/\bDirector of Nat(\.|ional)\s*Intel/i.test(o)) return true;
+      if (/\b(FBI|CIA|NIH)\b.*\bDirector\b|\bDirector,?\s*(of\s+)?(the\s+)?(OMB|National Economic Council|FBI|CIA|NIH)\b/i.test(o)) return true;
+      return false;
+    }
+
     function _polGroup(rec) {
       if (!rec) return '';
       var office = rec.office || '';
       if (_isUtahLeg(office)) return 'utah_leg';
       if (_isCandidate(rec)) return 'candidate';
       if (_isFederalOfficial(office)) return 'federal';
+      if (_isExecBranch(office)) return 'federal';
       if (_isStateExec(office)) return 'state_exec';
       return '';
     }
@@ -4116,6 +4139,24 @@
       }).join('');
     }
 
+    // Normalise a name / slug for the By Politician picker: lowercase, turn
+    // slug separators into spaces, drop punctuation, collapse whitespace.
+    function _polMenuNorm(s) {
+      return String(s || '').toLowerCase().replace(/[_\-]+/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    // Match by first name, last name, full name, office, or slug (id). Every
+    // word typed must appear somewhere in the politician's name, office or id,
+    // so "trump", "donald" and "donald trump" all find Donald Trump.
+    function _polMenuHit(id, r, q) {
+      var nq = _polMenuNorm(q);
+      if (!nq) return false;
+      r = r || {};
+      var hay = _polMenuNorm((r.name || '') + ' ' + (r.office || '') + ' ' + id + ' ' + String(id).replace(/[_\-]+/g, ''));
+      var rawHay = (String(r.name || '') + ' ' + String(r.office || '') + ' ' + id).toLowerCase();
+      if (rawHay.indexOf(String(q).toLowerCase()) !== -1) return true;
+      return nq.split(' ').every(function (tok) { return hay.indexOf(tok) !== -1; });
+    }
+
     // The type-ahead menu of addable politicians, driven by the picker input.
     function _renderPolMenu(roster) {
       var menu = document.getElementById('el-polpick-menu');
@@ -4126,12 +4167,12 @@
       var ids = Object.keys(roster).filter(function (id) {
         if (_isPolSelected(id)) return false;
         var r = roster[id];
-        return (r.name + ' ' + r.office).toLowerCase().indexOf(q) !== -1;
+        return _polMenuHit(id, r, q);
       });
       ids.sort(function (a, b) {
         var ra = roster[a], rb = roster[b];
-        var pa = ra.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
-        var pb = rb.name.toLowerCase().indexOf(q) === 0 ? 0 : 1;
+        var pa = _polMenuNorm(ra.name).indexOf(_polMenuNorm(q)) === 0 ? 0 : 1;
+        var pb = _polMenuNorm(rb.name).indexOf(_polMenuNorm(q)) === 0 ? 0 : 1;
         if (pa !== pb) return pa - pb;
         return rb.count - ra.count;
       });

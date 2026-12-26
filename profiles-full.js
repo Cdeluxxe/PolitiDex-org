@@ -7003,7 +7003,6 @@
            reader meets the stated positions, then every issue by topic, then the
            pairs where those positions meet their neighbours. Rendered by
            related-issues.js. -->
-      ${(function(){ try { return (window.PDXRelatedIssues && typeof window.PDXRelatedIssues.sectionHtml === 'function') ? window.PDXRelatedIssues.sectionHtml(id, p) : ''; } catch (e) { return ''; } })()}
 
       <!-- ↩️ AGAINST THEIR OWN STATED POSITION — the section above's own contradiction
            verdicts, gathered into a dated list with the receipt on each row. It mounts

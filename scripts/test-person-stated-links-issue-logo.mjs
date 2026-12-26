@@ -48,14 +48,11 @@ const ok = (cond, msg) => { if (cond) passed++; else failures.push(msg); };
   const pf = R("profiles-full.js");
   const wa = pf.indexOf("window.PDXWordAction.sectionHtml(id, p)");
   const tree = pf.indexOf("window.PDXStanceTree.sectionHtml(id)");
-  const ri = pf.indexOf("window.PDXRelatedIssues.sectionHtml(id, p)");
-  ok(wa > 0 && ri > 0 && tree > 0, "the sections are mounted by profiles-full.js");
-  ok(pf.indexOf("window.PDXRelatedIssues.sectionHtml(id, p)", ri + 1) < 0, "related issues is mounted exactly once");
+  ok(wa > 0 && tree > 0, "the sections are mounted by profiles-full.js");
   const stageOf = (i) => { const b = pf.lastIndexOf("<!--PDXSP:", i); return pf.slice(b, pf.indexOf("-->", b) + 3); };
   ok(stageOf(wa) === "<!--PDXSP:verdict-->", "Word vs Action is in the verdict stage");
-  ok(stageOf(ri) === "<!--PDXSP:explore-->" && ri > tree, "related issues is in the explore stage, after the tree");
-  const between = pf.slice(tree, ri).replace(/<!--[\s\S]*?-->/g, "");
-  ok((between.match(/\$\{/g) || []).length === 1, "no other section is mounted between the tree and related issues");
+  // The Related Issues section was removed from the profile evidence area.
+  ok(!pf.includes("window.PDXRelatedIssues.sectionHtml(id, p)"), "related issues is no longer mounted on the profile");
   const w = R("word-action.js");
   ok(/function statedListHtml\(pid\) \{\s*return '';/.test(w), "the stated-positions list is retired (statedListHtml prints nothing)");
 }
