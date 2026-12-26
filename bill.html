@@ -304,6 +304,9 @@
        chips read, applied by the tint script at the foot of the page): a spine, a
        wash that fades out before the text, a family-coloured heading. A key the
        table does not hold keeps the plain navy row. */
+    /* Downward topic funnel: land clear of the sticky top bar. */
+    #pdx-bill-every-topic, .pdx-bill-issues .pdx-bill-also a[data-pdx-bill-tag] { scroll-margin-top: 76px; }
+    .pdx-bill-issues .pdx-bill-also a[data-pdx-bill-tag].pdx-flash { outline: 2px solid var(--pdx-ic, #9fdbff); outline-offset: 2px; }
     .pdx-bill-issues li { scroll-margin-top: 76px; transition: outline-color 0.5s ease; outline: 2px solid transparent; outline-offset: 2px; }
     .pdx-bill-issues li[data-ic="on"] {
       border-color: var(--pdx-ic-soft, rgba(159, 180, 212, 0.16)); border-left: 3px solid var(--pdx-ic);
@@ -1786,27 +1789,92 @@
     function plainClick(ev) {
       return ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey;
     }
-    document.addEventListener('click', function (ev) {
+    // The branch chips' href is #pdx-bill-every-topic. The heading keeps its plain
+    // server markup, so the id is set here at load (and again at click time).
+    function ensureEveryTopicId() {
+      if (document.getElementById('pdx-bill-every-topic')) return;
+      var sec = document.querySelector('[data-pdx-bill-issues]') || document.querySelector('[data-pdx-bill-topics]');
+      var h = sec ? sec.querySelector('h2') : null;
+      if (h && !h.id) h.id = 'pdx-bill-every-topic';
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureEveryTopicId);
+    else ensureEveryTopicId();
+    window.addEventListener('load', ensureEveryTopicId);
+    function scrollToEl(dest, mark) {
+      if (!dest) return;
+      try { dest.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { dest.scrollIntoView(); }
+      if (mark) flash(mark);
+    }
+    // Keys of the specific issues inside one broad branch, read from the detailed
+    // cards grouped under that branch (or from the colour table when ungrouped).
+    function branchKeys(sec, core) {
+      var keys = [];
+      var safe = String(core || '').replace(/[^A-Za-z0-9_]/g, '');
+      var fams = sec.querySelectorAll('.pdx-bill-issues-fam, .pdx-bill-topics-fam');
+      for (var i = 0; i < fams.length; i++) {
+        var f = fams[i].getAttribute('data-pdx-iss-fam') || 'other';
+        if (f !== (safe || 'other')) continue;
+        var rows = fams[i].querySelectorAll('[data-pdx-bill-issue-key], [data-pdx-bill-topic]');
+        for (var j = 0; j < rows.length; j++) keys.push(rows[j].getAttribute('data-pdx-bill-issue-key') || rows[j].getAttribute('data-pdx-bill-topic') || '');
+      }
+      if (!keys.length) {
+        var all = [].slice.call(sec.querySelectorAll('li[data-pdx-bill-issue-key]')).map(function (r) { return r.getAttribute('data-pdx-bill-issue-key') || ''; });
+        var groups = familyGroups(all) || [];
+        groups.forEach(function (g) { if ((g.core || 'other') === (safe || 'other')) keys = keys.concat(g.keys); });
+      }
+      return keys;
+    }
+    // Downward topic funnel, step 1 -> 2: a broad-branch chip at the top lands on
+    // the middle "Every topic this bill touches" list, on that branch's first
+    // specific issue pill there (or the branch group if the middle list is grouped).
+    function middleTarget(sec, core) {
+      var list = sec.querySelector('[data-pdx-bill-also]') || document.getElementById('pdx-bill-every-topic') || sec;
+      var safe = String(core || '').replace(/[^A-Za-z0-9_]/g, '');
+      if (safe && safe !== 'other') {
+        var g = list.querySelector('[data-pdx-iss-fam="' + safe + '"], [data-pdx-also-fam="' + safe + '"]');
+        if (g) return g;
+      }
+      var keys = branchKeys(sec, core);
+      var chips = list.querySelectorAll('a[data-pdx-bill-tag]');
+      for (var i = 0; i < chips.length; i++) {
+        if (keys.indexOf(chips[i].getAttribute('data-pdx-bill-tag') || '') >= 0) return chips[i];
+      }
+      return list;
+    }
+    // Step 2 -> 3: a specific issue pill in the middle list scrolls to that issue's
+    // detailed card on this bill. It never opens the issue drawer.
+    function middleChip(t) {
+      var a = t.closest('[data-pdx-bill-issues] [data-pdx-bill-also] a[data-pdx-bill-tag], [data-pdx-bill-topics] [data-pdx-bill-also] a[data-pdx-bill-tag]');
+      if (!a || a.closest('[data-pdx-bill-packed]')) return null;
+      return a;
+    }
+    function funnelClick(ev) {
       var t = ev.target && ev.target.closest ? ev.target : null;
       if (!t || !plainClick(ev)) return;
-      // A broad-branch chip in the top "Topics this bill touches" strip jumps to
-      // the full "Every topic this bill touches" section, landing on that branch's
-      // family heading when the list there is grouped by family.
-      var bc = t.closest('[data-pdx-bill-branch-chip]');
+      var bc = t.closest('[data-pdx-bill-issue-summary] [data-pdx-bill-branch-chip]');
       if (bc) {
         var sec = document.querySelector('[data-pdx-bill-issues]') || document.querySelector('[data-pdx-bill-topics]');
         if (!sec) return;
+        ensureEveryTopicId();
         ev.preventDefault();
-        var core = bc.getAttribute('data-pdx-bill-branch-chip') || '';
-        var fam = core && core !== 'other' ? sec.querySelector('[data-pdx-iss-fam="' + core.replace(/[^A-Za-z0-9_]/g, '') + '"]') : null;
-        var dest = fam || sec;
-        try { dest.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { dest.scrollIntoView(); }
-        flash(fam || sec);
+        var dest = middleTarget(sec, bc.getAttribute('data-pdx-bill-branch-chip') || '');
+        scrollToEl(dest, dest);
         return;
       }
-      // The top "Also touches" chips ("Every topic this bill touches") are plain
-      // links to the topic's own page, /i/<key>: no scroll detour down the bill.
-      // Arriving on /b/…#pdx-topic-<key> still lands on that topic's row (arrive()).
+      var mc = middleChip(t);
+      if (mc) {
+        var key = mc.getAttribute('data-pdx-bill-tag') || '';
+        var row = rowFor(key);
+        if (!row) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        scrollToEl(row, row);
+      }
+    }
+    document.addEventListener('click', funnelClick, true);
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null;
+      if (!t || !plainClick(ev)) return;
       // "Quick look": the in-page issue drawer where this document has one, else the
       // issue address, which opens the same drawer on arrival.
       var door = t.closest('[data-pdx-open-drawer]');
