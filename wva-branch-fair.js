@@ -66,7 +66,35 @@
     return null;
   }
 
-  // ── 1. TOPIC-EQUAL SCORING (1 tested topic = 1 equal slot) ───────────────
+  // ── PER-TOPIC EVIDENCE WEIGHT RAMP (Colt, Dec 26 2026) ───────────────────
+  // A tested topic's slot grows with how many judged actions sit behind it:
+  //   1 action  -> 0.25 (quarter)
+  //   2 actions -> 0.50 (half)
+  //   3 actions -> 0.75 (three-quarters)
+  //   4+ actions -> 1.0 (full topic slot)
+  // The action count is read from test.judged, then judged, actionCount, total.
+  // An entry with none of those fields keeps a full 1.0 slot (older fixtures).
+  function actionCountFromEntry(entry) {
+    if (!entry || typeof entry !== 'object') return null;
+    var cands = [];
+    if (entry.test && typeof entry.test === 'object') cands.push(entry.test.judged);
+    cands.push(entry.judged, entry.actionCount, entry.total);
+    for (var i = 0; i < cands.length; i++) {
+      var n = cands[i];
+      if (typeof n === 'number' && isFinite(n) && n > 0) return n;
+    }
+    return null;
+  }
+
+  function topicEvidenceRamp(actionCount) {
+    if (typeof actionCount !== 'number' || !isFinite(actionCount) || actionCount <= 0) return 1;
+    if (actionCount >= 4) return 1;
+    if (actionCount >= 3) return 0.75;
+    if (actionCount >= 2) return 0.5;
+    return 0.25;
+  }
+
+  // ── 1. TOPIC-EQUAL SCORING, RAMPED BY ACTIONS ON THE TOPIC ───────────────
   function topicEqualScore(input) {
     var list = null;
     if (Array.isArray(input)) {
@@ -104,6 +132,7 @@
     var seenKeys = Object.create(null);
     var slots = [];
     var sum = 0;
+    var weightSum = 0;
     var consistent = 0, mixed = 0, contradicts = 0;
 
     for (var i = 0; i < list.length; i++) {
@@ -114,20 +143,26 @@
       var sv = slotValueFromEntry(item);
       if (!sv) continue;
       seenKeys[key] = 1;
-      sum += sv.value;
+      var actions = actionCountFromEntry(item);
+      var ramp = topicEvidenceRamp(actions);
+      sum += sv.value * ramp;
+      weightSum += ramp;
       if (sv.bucket === 'consistent') consistent++;
       else if (sv.bucket === 'mixed') mixed++;
       else contradicts++;
       slots.push({
         issueKey: item.issueKey || null,
         value: sv.value,
-        bucket: sv.bucket
+        bucket: sv.bucket,
+        actionCount: actions,
+        ramp: ramp
       });
     }
 
     var slotCount = slots.length;
     return {
-      pct: slotCount > 0 ? Math.round(100 * sum / slotCount) : null,
+      pct: weightSum > 0 ? Math.round(100 * sum / weightSum) : null,
+      weightedSlots: Math.round(weightSum * 1000) / 1000,
       slotCount: slotCount,
       consistent: consistent,
       mixed: mixed,
@@ -397,8 +432,21 @@
         continue;
       }
       var te = topicEqualScore(r);
-      var pct = typeof r.pct === 'number' ? r.pct : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : te.pct);
+      // Headline badge = the ramped topic score, so the badge and the topic
+      // breakdown are the same arithmetic. The engine's own figure is only a
+      // fallback when the topic score cannot be built. A read the engine did
+      // not publish (and that has no limited-record figure) stays unpublished.
+      var published = typeof r.pct === 'number' ? r.pct
+        : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : null);
+      var pct = published;
+      if (published !== null && typeof te.pct === 'number') pct = te.pct;
       var word = (r.verdict && r.verdict.label) || '';
+      // The verdict word follows the printed figure: >=95 Backs it up,
+      // 65 to <95 Mixed record, <65 Says one thing, does another.
+      if (typeof pct === 'number' && published !== null && pct !== published &&
+          (!word || /backs it up|mixed record|says one thing/i.test(word))) {
+        word = pct >= 95 ? 'Backs it up' : (pct >= 65 ? 'Mixed record' : 'Says one thing, does another');
+      }
       out[l] = {
         pct: typeof pct === 'number' ? pct : null,
         topicEqualPct: te.pct,
@@ -509,6 +557,8 @@
     BRANCH_META: BRANCH_META,
     BRANCH_BASELINES: BRANCH_BASELINES,
     topicEqualScore: topicEqualScore,
+    topicEvidenceRamp: topicEvidenceRamp,
+    actionCountFromEntry: actionCountFromEntry,
     classifyBranch: classifyBranch,
     computeBranchBenchmark: computeBranchBenchmark,
     branchBenchmark: branchBenchmark,

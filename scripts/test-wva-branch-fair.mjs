@@ -46,8 +46,9 @@ console.log("\n── 1 · Topic-Equal Scoring (zero bill weights) ──");
     { issueKey: "gun_rights", aligned: 12, total: 12 },
     { issueKey: "foreign_aid", aligned: 0, total: 1 },
   ]);
-  eq(twoTopics.slotCount, 2, "two tested topics = 2 equal slots");
-  eq(twoTopics.pct, 50, "12-vote topic and 1-vote topic each contribute 1 equal slot -> 50%");
+  eq(twoTopics.slotCount, 2, "two tested topics = 2 slots");
+  // Evidence ramp: 12 actions = full 1.0 slot, 1 action = quarter 0.25 slot.
+  eq(twoTopics.pct, 80, "12-action backed topic (1.0) vs 1-action contradicted topic (0.25) -> 80%");
   eq(twoTopics.formula, "topic-equal", "formula tag is 'topic-equal'");
 
   // Deduplication: duplicate issueKey never takes a second slot
@@ -62,7 +63,8 @@ console.log("\n── 1 · Topic-Equal Scoring (zero bill weights) ──");
   // Standard PDXWordAction.read() shape: 22 consistent, 2 mixed, 5 contradicts -> (22+1)/29 = 79%
   const readObj = {
     tested: [
-      ...Array.from({ length: 22 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+      ...Array.from({ length: 21 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        { issueKey: "gun_rights", test: { token: "consistent" } },
       ...Array.from({ length: 2 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
       ...Array.from({ length: 5 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
     ]
@@ -78,6 +80,48 @@ console.log("\n── 1 · Topic-Equal Scoring (zero bill weights) ──");
   const empty = BF.topicEqualScore([]);
   eq(empty.pct, null, "empty tested set returns null pct");
   eq(empty.slotCount, 0, "empty tested set returns 0 slots");
+}
+
+
+// ── 1b. Per-topic evidence weight ramp (1=0.25, 2=0.50, 3=0.75, 4+=1.0) ──
+console.log("\n── 1b · Per-topic evidence weight ramp ──");
+{
+  const ctx = { window: {}, globalThis: {} };
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInNewContext(R("wva-branch-fair.js"), ctx, { filename: "wva-branch-fair.js" });
+  const BF = ctx.PDXBranchFair;
+  eq(BF.topicEvidenceRamp(1), 0.25, "1 action -> 0.25");
+  eq(BF.topicEvidenceRamp(2), 0.5, "2 actions -> 0.50");
+  eq(BF.topicEvidenceRamp(3), 0.75, "3 actions -> 0.75");
+  eq(BF.topicEvidenceRamp(4), 1, "4 actions -> 1.0");
+  eq(BF.topicEvidenceRamp(9), 1, "9 actions -> 1.0");
+  eq(BF.topicEvidenceRamp(null), 1, "no action count -> full 1.0 slot");
+
+  const ramp = BF.topicEqualScore([
+    { issueKey: "one", test: { token: "consistent", judged: 1 } },
+    { issueKey: "two", test: { token: "contradicts", judged: 2 } },
+    { issueKey: "three", test: { token: "mixed", judged: 3 } },
+    { issueKey: "four", test: { token: "consistent", judged: 4 } },
+    { issueKey: "many", judged: 8, token: "contradicts" },
+  ]);
+  // weights 0.25 + 0.50 + 0.75 + 1.0 + 1.0 = 3.5
+  // credit  0.25 + 0    + 0.375 + 1.0 + 0   = 1.625
+  eq(ramp.weightedSlots, 3.5, "ramp weighted slots = 0.25+0.50+0.75+1+1 = 3.5");
+  eq(ramp.pct, 46, "ramped credit 1.625 / 3.5 = 46%");
+  eq(ramp.slots.map((x) => x.ramp), [0.25, 0.5, 0.75, 1, 1], "each slot records its ramp");
+
+  const viaActionCount = BF.topicEqualScore([
+    { issueKey: "a", token: "consistent", actionCount: 1 },
+    { issueKey: "b", token: "contradicts", actionCount: 4 },
+  ]);
+  eq(viaActionCount.pct, 20, "actionCount: 1-action backed (0.25) vs 4-action contradicted (1.0) -> 20%");
+
+  const noCount = BF.topicEqualScore([
+    { issueKey: "a", token: "consistent" },
+    { issueKey: "b", token: "contradicts" },
+  ]);
+  eq(noCount.pct, 50, "entries with no action count stay full 1.0 slots -> 50%");
 }
 
 // ── 2. Branch Classification & Branch Benchmark Normalization ────────────────
@@ -128,17 +172,31 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
     all: {
       pct: 43, publishable: true, verdict: { label: "Says one thing, does another" },
       counts: { consistent: 8, mixed: 18, contradicts: 14 },
-      tested: [{ issueKey: "gun_rights", test: { token: "contradicts" } }]
+      tested: [
+        ...Array.from({ length: 8 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        ...Array.from({ length: 18 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
+        ...Array.from({ length: 13 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
+        { issueKey: "gun_rights", test: { token: "contradicts" } },
+      ]
     },
     focused: {
       pct: 79, publishable: true, verdict: { label: "Mixed record" },
       counts: { consistent: 22, mixed: 2, contradicts: 5 },
-      tested: [{ issueKey: "gun_rights", test: { token: "consistent" } }]
+      tested: [
+        ...Array.from({ length: 22 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        ...Array.from({ length: 2 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
+        ...Array.from({ length: 5 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
+      ]
     },
     bundled: {
       pct: 36, publishable: true, verdict: { label: "Says one thing, does another" },
       counts: { consistent: 7, mixed: 13, contradicts: 17 },
-      tested: [{ issueKey: "gun_rights", test: { token: "contradicts" } }]
+      tested: [
+        ...Array.from({ length: 7 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        ...Array.from({ length: 13 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
+        ...Array.from({ length: 16 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
+        { issueKey: "gun_rights", test: { token: "contradicts" } },
+      ]
     },
   };
   const pcByLens = {
