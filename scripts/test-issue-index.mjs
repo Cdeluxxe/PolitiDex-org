@@ -444,7 +444,8 @@ has(IDX, '<span class="pdxwa-oc-issue">Lower Taxes</span>', "rows: the issue nam
 has(IDX, '<span class="pdxwa-oc-said" data-pdx-cov-chip="stated">Stated: Cut taxes</span>', "rows: the stated direction is not on the row");
 has(IDX, 'data-pdx-cov="stated">Stated stance on file</span>', "rows: the row does not say a stated stance is on file");
 has(IDX, 'class="pdxwa-oc-cue"', "rows: the row carries no short result cue of its own");
-has(IDX, "2 receipts", "rows: the row does not report the depth behind its result");
+// The repeated "N receipts" count beside "N votes" was dropped (Dec 26 2026).
+hasnt(IDX, "2 receipts", "rows: the repeated receipts count is back on the row face");
 hasnt(IDX, "set aside", "rows: the counter-evidence prose is back on the row — that is dossier depth, and it\n" +
   "    is what made these rows wrap to three lines");
 // The issue's own colour rides the row, and it is the colour the dossier will

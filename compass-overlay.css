@@ -1101,9 +1101,11 @@ html.pdx-co-reduced-motion .pdx-co-spotlight { animation: none !important; }
 /* Minimized Fixed Side-Dock: quiet, completely still edge tab until clicked */
 #pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] {
   right: 0 !important;
-  bottom: auto !important;
-  top: 52%;
-  transform: translateY(-50%);
+  /* Sit low on the right edge (was vertically centered at 52%, where it covered
+     card text on phones). Clear of bottom bars / safe area. */
+  top: auto !important;
+  bottom: calc(max(88px, env(safe-area-inset-bottom, 0px) + 72px)) !important;
+  transform: none;
 }
 #pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-orb-wrap {
   position: relative;

@@ -85,7 +85,7 @@
       inn: 'How many federal rules there are, what they cost to comply with, and the process by which they are written and repealed: Congressional Review Act disapprovals, REINS-style congressional approval of major rules, regulatory budgets, caps and sunset clauses, cost-benefit and paperwork requirements, and how much deference agencies get in writing rules at all.',
       out: 'What a particular rule should SAY. A claim that one sector needs tighter or looser rules belongs to that sector’s key — antitrust and consumer finance, data and platform duties, digital assets. Also out: federal environmental review of projects (Faster Permits & Reviews), personnel classification, headcount and telework, and preemption fights over whether a STATE may set its own rule where a federal one exists — that is a question about who decides, not about how heavy the rulebook is.',
       pole: 'Advanced = fewer and cheaper federal rules, and more procedural hurdles before new ones take effect. Against = defends federal rulemaking capacity and the existing stock of rules.',
-      note: 'Narrowed in August 2026. It used to absorb anything with the word “regulation” in it, and both of its directions meant two opposite things at once.'
+      note: 'Narrowed in August 2026. It used to take in anything with the word “regulation” in it, so each side of it mixed two opposite meanings.'
     },
     sound_money: {
       inn: 'What the treasury may HOLD and what the state will ACCEPT as payment — precious-metals reserves, remitting tax in gold, legal-tender and money-management statutes.',
@@ -106,81 +106,81 @@
       inn: 'How long a federal review of a PROJECT takes and who may challenge it: the scope of environmental review, statutory page and deadline limits on it, lead-agency and one-federal-decision consolidation, and the window in which a completed permit may be sued over.',
       out: 'Whether the project itself is a good idea (energy production, climate action, infrastructure); local zoning and housing approvals; occupational licensing and small-business paperwork; and the size of the federal rulebook generally (Cut Federal Red Tape).',
       pole: 'Advanced = narrower review and firm deadlines. Against = keeps the current scope of review and the ability to challenge a permit.',
-      note: 'Split out of Cut Federal Red Tape in August 2026, and it has a genuine cross-party stance coalition — the tell that it is a real axis and not a synonym.'
+      note: 'Split out of Cut Federal Red Tape in August 2026. Supporters and opponents come from both parties, a sign that it is a real issue of its own and not just another name for cutting red tape.'
     },
     america_first_fp: {
       inn: 'What the United States funds and commits to abroad: foreign aid levels and conditions, funding for a specific partner or conflict, assessed contributions to multilateral bodies, and the wind-down of an open-ended commitment.',
       out: 'Whether CONGRESS must authorise the use of force — that is a claim about who decides, and it is held by members on both sides of the aid question. Also out: whether to intervene at all (Diplomacy & Restraint), countering China and military posture toward adversaries, and aid to Israel specifically, which has carried its own key since July 2026.',
       pole: 'Advanced = cut, condition or wind down U.S. funding and commitments abroad. Against = keeps or increases them.',
-      note: 'Narrowed in August 2026. The old chip bundled three unrelated claims, so two members who hold their positions fully each read as half-contradicting them.'
+      note: 'Narrowed in August 2026. The old wording bundled three unrelated claims, so two politicians who fully held their positions could each look as if they half contradicted them.'
     },
     israel_support: {
       inn: 'U.S. support for Israel itself — security assistance, weapons transfers and co-development, sanctions on its adversaries, and floor attempts to cut, block or condition that support.',
       out: 'Domestic antisemitism measures: those are civil-rights and campus-speech questions and belong to the rights and free-speech keys.',
       pole: 'Advanced = the vote favoured continued U.S. backing for Israel. A share under this key means “this share of their judged votes favoured that backing” — not “this share agreed with a process”.',
-      note: 'Carries no party lean on purpose: both the pro-Israel coalition and its critics are cross-party, so coding it D or R would be false signal.'
+      note: 'Not tied to either party, on purpose: both supporters of Israel and their critics come from both parties, so labeling it Democratic or Republican would be misleading.'
     },
     iran_policy: {
       inn: 'Measures whose own text names Iran as the subject: hostilities and strikes against Iran, sanctions on Iran, the nuclear agreement, and war-powers resolutions directed at hostilities with Iran.',
       out: 'A war-powers resolution about another theatre, or naming none, even though it sits on the same chips (Congress and War Powers, Diplomacy & Restraint, Peace Through Strength). Also out: an Israel measure that names Iran only as an adversary, which stays on Support for Israel.',
-      note: 'Added September 2026 alongside those four keys, not in place of them: every act filed here keeps its restraint, war-powers and defense readings. The label names a country, so no side is ever read on it.'
+      note: 'Added in September 2026 alongside the restraint, war powers and defense topics, not in place of them, so every action here still counts on those topics too. The name is a country, so it does not by itself say which side a vote is on.'
     },
     ukraine_policy: {
       inn: 'Measures whose own text names Ukraine as the subject: security assistance and supplemental appropriations for Ukraine, bars on that assistance, and war-powers or executive acts directed at Ukraine.',
       out: 'A defense bill or appropriation that carries a Ukraine line among many others, and the Israel supplemental offered as the alternative to the Ukraine package. Those keep their Peace Through Strength, Strategic Engagement and Diplomacy & Restraint readings and get no Ukraine row.',
-      note: 'Added September 2026 beside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The label names a country, so no side is ever read on it.'
+      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
     },
     yemen_policy: {
       inn: 'Measures whose own text names Yemen as the subject: hostilities in Yemen and war-powers resolutions directed at them.',
       out: 'A war-powers resolution about another theatre, or naming none, even though it sits on the same chips. The Iran war-powers resolution (S.J. Res. 68) stays on Iran.',
-      note: 'Added September 2026 beside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The label names a country, so no side is ever read on it.'
+      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
     },
     venezuela_policy: {
       inn: 'Acts whose own text names Venezuela as the subject: war-powers resolutions directed at hostilities within or against Venezuela, duties on countries that import Venezuelan oil, and the custody of Venezuelan oil revenue.',
       out: 'A war-powers resolution naming no theatre, a cartel proclamation covering the whole hemisphere, and a defense or appropriations bill that carries a Venezuela line among many. Those keep their Congress and War Powers, Diplomacy & Restraint and Peace Through Strength readings and get no Venezuela row.',
-      note: 'Added October 2026 beside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength, America First and Tariffs & Trade Authority, not in place of any of them. The label names a country, so no side is ever read on it.'
+      note: 'Added in October 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength, America First and Tariffs & Trade Authority, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
     },
     election_security: {
       inn: 'Safeguards on who votes and how ballots are handled: eligibility verification (documentary proof of citizenship, ID), voter-roll maintenance, ballot chain-of-custody and handling rules, post-election audits and audit conditions on election funding, and enforcement against fraud or non-citizen voting.',
       out: 'Campaign finance, redistricting, certification of results and Electoral Count Act questions — those are not administration of the ballot.',
       pole: 'The title states the pro-safeguard direction, so advanced = the vote favoured tighter verification and ballot-handling safeguards.',
-      note: 'One of two independent facets. A record can be pro-safeguard and pro-access at once, oppose both, or split them — nothing in the scoring couples this key to Expand Voting Access.'
+      note: 'One of two separate election questions. A record can support both ballot safeguards and voting access, oppose both, or split them; nothing ties this topic to Expand Voting Access.'
     },
     voting_access: {
       inn: 'How easy it is to register and to cast a ballot — registration ease, early voting, mail ballots and drop boxes.',
       pole: 'The title states the pro-access direction, so advanced = the vote backed easier registration and more ways to cast a ballot; against = backed narrowing them.',
-      note: 'The other half of the election-administration pair, scored independently of Election Security & Ballot Safeguards.'
+      note: 'The other half of the pair of election topics, counted separately from Election Security & Ballot Safeguards.'
     },
     gun_rights: {
       inn: 'The scope of the individual right to acquire, keep and carry: concealed and constitutional carry, interstate reciprocity, carry on federal land, protections against registry, purchase-tracking and licensing burdens, and category bans on commonly-owned firearms or magazines.',
       out: 'Screening, removal and storage rules aimed at misuse, which are the other facet (Stronger Gun Safety Laws). Suppressor deregulation and ATF-rule repeal touch this key alone.',
       pole: 'The title states the pro-rights direction, so a share here means “this share of their judged votes widened, or refused to narrow, the right”.',
-      note: 'Firearms policy is two facets, not one axis, and they are scored independently — a record can advance both, oppose both, or one of each. A percentage under one says nothing about the other.'
+      note: 'Gun policy is two separate questions, not one, and they are counted separately. A record can support both, oppose both, or one of each. A percentage on one says nothing about the other.'
     },
     gun_safety: {
       inn: 'Screening, removal and storage rules aimed at misuse: background-check expansion, red-flag and extreme-risk orders, assault-style and high-capacity-magazine restrictions, safe-storage requirements, and trafficking and straw-purchase enforcement.',
       out: 'The scope of the right to acquire, keep and carry, which is the other facet (Protect Gun Rights). Trafficking-enforcement funding and safe-storage grants touch this key alone.',
       pole: 'The title states the pro-regulation direction, so a share here means “this share of their judged votes tightened rules aimed at misuse”.',
-      note: 'The two gun facets are not mirror images. Where a package genuinely does both in opposite directions — the 2022 Bipartisan Safer Communities Act, which expanded background checks while writing a no-registry guarantee into law — it is mapped to both facets rather than forced into one verdict.'
+      note: 'Gun rights and gun safety are not opposites. When a bill does both in opposite directions, like the 2022 Bipartisan Safer Communities Act, which expanded background checks while writing a no-registry guarantee into law, it counts on both topics rather than being forced into one verdict.'
     },
     gun_balance: {
       inn: 'A composite position: keep legal gun ownership but require universal background checks and red-flag laws.',
-      note: 'Not a facet, and deliberately not scored as one. It asserts a position on both gun axes at once, which is the thing the two-facet split exists to avoid, so it is a legacy middle key for the members whose stated position really is that blend. Its cards count toward neither facet’s coverage.'
+      note: 'Not one of the two gun questions, and deliberately not counted as one. It states a position on both gun rights and gun safety at once, so it is kept only for politicians whose stated position really is that blend. It does not count toward either gun topic.'
     },
     states_federal_power: {
       inn: 'The preemption question only: when federal and state authority reach the same subject, whose rule governs. State AI and privacy laws, the California vehicle waiver, a state bank charter, state insurance and hemp rules, western water, who runs the schools.',
       out: 'Whether a state may sue or enforce against the federal government (States Suing Washington) and who commands the Guard or may direct state officers (Who Commands the National Guard). Both were filed here and both are separate questions — a member can want the state’s rule to govern and still oppose giving state attorneys general a new cause of action. Also out: transferring federal LAND decisions to states and counties, which has its own key.',
-      note: 'Narrowed in August 2026 to the preemption question alone — it previously answered three different questions at once. The title is worded directionally on purpose: an even-handed “draw a clear line” wording would read as agreement with a process that both preemption hawks and federalism absolutists endorse.'
+      note: 'Narrowed in August 2026 to one question: whether federal law overrides state law. It used to answer three different questions at once. The title names a direction on purpose, because a neutral “draw a clear line” wording would read as agreement with something both sides of the question support.'
     },
     civil_service_control: {
       inn: 'One mechanism: the legal classification of executive-branch employees — which positions sit in the competitive service, which are excepted from it, and what removal and adverse-action protections attach to them. An instrument that creates, restores, expands or restricts an at-will, excepted or policy-influencing personnel CATEGORY, or changes the civil-service protections attached to one.',
       out: 'Agency reorganisations with no classification core; headcount cuts and reductions in force, which are about how many people work there rather than what protections the ones who remain hold; hiring-process reform, including probationary periods; federal-sector collective bargaining and union time, which are labour relations under a different chapter; and “drain the swamp” rhetoric with no formal mechanism behind it.',
-      note: 'The title is worded as the direction that expands presidential control — reclassifying career policy jobs out of the competitive service and its removal procedures — because the alternative wording would read as agreement with a process both sides of the question endorse.'
+      note: 'The title names the direction that expands presidential control, such as moving career policy jobs out of the competitive civil service and its removal protections, because a neutral wording would read as agreement with something both sides of the question support.'
     },
     checks_balances: {
       inn: 'The general posture only — that Congress and the courts remain a real check on executive power, whoever is president.',
       out: 'Anything with a named mechanism, which belongs to one of the five mechanism keys: war powers, court orders on the executive, the power of the purse, congressional oversight, and states suing Washington.',
-      note: 'It has no roll-call mappings and is expected to keep none: a general-posture claim cannot be settled by any single vote.'
+      note: 'No roll-call votes are counted here, and none are expected: a general position on checks and balances cannot be settled by any single vote.'
     },
     war_powers: {
       inn: 'Whether a vote of Congress is required before U.S. forces are committed to hostilities — war-powers resolutions, force authorisations, and the privileged resolutions that force the question.',
@@ -207,29 +207,29 @@
     },
     prop_tax: {
       inn: 'Property taxes as a tax-policy question — relief and caps.',
-      note: 'Property taxes are intentionally keyed in two places. This one frames them as tax policy; Lower Property Taxes (Housing) frames the same taxes as a housing-affordability question. Both feed the same cost-of-living bundle, and the two are not accidental duplicates.'
+      note: 'Property taxes appear in two places on purpose. This one treats them as tax policy; Lower Property Taxes (Housing) treats the same taxes as a housing affordability question. Both feed the same cost of living picture, and they are not accidental duplicates.'
     },
     property_tax: {
       inn: 'Property taxes as a housing-affordability question — caps that let families and seniors afford to stay in their homes.',
-      note: 'The housing-side half of a deliberate pair; Property Tax Relief frames the same taxes as tax policy.'
+      note: 'The housing side of a deliberate pair. Property Tax Relief treats the same taxes as tax policy.'
     },
     property_rights: {
       inn: 'What a government may do to a parcel its owner holds — take it, or forbid a use of it: eminent domain and condemnation, regulatory takings, the owner’s right to exclude, and local land use regulation aimed at what an owner may do with their own dwelling.',
       out: 'Whether enough housing gets built (Build More Housing) and whether it is affordable (Housing Affordability, Affordable Housing & Renters) — those keys read the same zoning bills for supply and price, not for the owner. Also out: who owns the federal estate, water rights as a farm and ranch interest, and property tax.',
       pole: 'Advanced = the vote strengthened an owner’s hand against the government. Against = it strengthened the government’s.',
-      note: 'A vote can be filed against this key rather than left out: short-term-rental licensing and delisting rules are restrictions on what an owner may do with their own dwelling, and a reader who cares about property rights is entitled to see that vote read the other way.'
+      note: 'A vote can count against this topic instead of being left out. Short-term rental licensing and delisting rules limit what an owner may do with their own home, and anyone who cares about property rights deserves to see that vote counted the other way.'
     },
     national_debt: {
       inn: 'The fiscal total — the deficit and the debt taken as a whole: budget resolutions, debt-limit measures, rescissions, and the net fiscal direction of a package.',
       out: 'Which line to cut (Cut Federal Spending & Waste is the programme-cut chip, Audit Spending & the Fed the waste-and-audit one), which tax to change, the balanced-budget framing, and what the money buys.',
       pole: 'Advanced = the vote reduced the deficit. Against = it increased it. Neither direction says anything about whether the underlying programme was worth having; that argument belongs to the programme’s own key.',
-      note: 'Read off the enacted or reported text and nothing else. Where a bill summary lists programmes without a topline figure, no slice is filed at all rather than asserting one.'
+      note: 'Judged only from the text that was enacted or reported. When a bill summary lists programs without a total dollar figure, nothing is counted here rather than guessing.'
     },
     border_security: {
       inn: 'Enforcement capacity at and behind the line — agents and support personnel, port-of-entry inspection equipment, surveillance technology, biometric entry and exit, detention, and the state and local cooperation that feeds the federal system.',
       out: 'Mandatory removal itself, which is its own chip (Mass Deportations & Border Security). A bill that does both carries a slice on each with different weights, so neither chip reads as the whole bill. Also out: drug and cartel interdiction, visas and work-based admission, earned status for the long-settled, and criminal sentencing generally.',
       pole: 'Advanced = the vote added enforcement capacity or tightened it.',
-      note: 'Enforcement severity without capacity — raising the penalty for illegal entry and reentry — is recorded as a secondary and weighted below the funding bills on purpose: it adds no barrier, no agent, no detention bed and no removal authority.'
+      note: 'Tougher penalties for illegal entry and reentry, without more enforcement capacity, count as a smaller connection and weigh less than funding bills: they add no barrier, no agent, no detention bed and no removal authority.'
     },
     immig_fentanyl: {
       inn: 'The drug itself and the organisations that move it: sanctions and anti-money-laundering measures against opioid traffickers, scheduling of fentanyl-related substances, and the narcotics-interdiction share of a border appropriation.',
@@ -245,25 +245,25 @@
       inn: 'Public money spent on schooling outside the district system, and the regulatory room a non-district provider gets: scholarship and voucher accounts spendable at a private school or provider, charter and microschool authorisation, and course-level choice funded outside the district formula.',
       out: 'What the district system is paid (Invest in Public Schools) — the two are scored independently and a record may advance both. Also out: the blended position, who decides what a child is taught (Parental Rights in Schools), and college and trade cost.',
       pole: 'Advanced = the vote created, widened or entrenched a publicly funded option outside the district system, or reduced the regulation of one.',
-      note: 'A bill that funds nothing and creates no alternative — one that only removes paperwork — is filed as a secondary to say exactly that.'
+      note: 'A bill that funds nothing and creates no alternative, and only removes paperwork, counts as a smaller connection, to say exactly that.'
     },
     public_schools: {
       inn: 'The money and staffing of the district system — funding formulas, teacher compensation and supplements, levy protection, and duties the state imposes on and resources through local education agencies.',
       out: 'Money that follows a student out of the district (School Choice & Education Freedom), the blended position, curriculum and parental consent, college cost, and school safety as a firearms question.',
       pole: 'Advanced = the vote funded, staffed or protected the district system. Against = it withdrew a funding protection.',
-      note: 'A cut is not dressed as a reform: phasing out hold harmless on voted and board levies is filed against this key, because hold harmless is what protects a district’s levy revenue when enrolment or valuation falls. Scrutiny of a programme is not coded as a cut — a review bill that reduces no funding line is filed as secondary support.'
+      note: 'A cut is not treated as a reform. Phasing out “hold harmless” on voted and board levies counts against this topic, because hold harmless is what protects a district’s levy revenue when enrollment or property values fall. Reviewing a program is not treated as a cut: a review bill that reduces no funding counts as smaller support.'
     },
     edu_parental: {
       inn: 'The parent’s decision rights over their own child’s schooling: consent and notice requirements, the right to inspect or object to instructional material, opt-out rights, and moving the decision to homeschool closer to the parent and further from state review.',
       out: 'How the district system is funded (Invest in Public Schools) and money that follows a student out of it (School Choice & Education Freedom) — a microschool facility bill is filed here only as a secondary slice, because its text is about occupancy codes rather than parental authority. Also out: what the curriculum should say as a rights or speech question.',
       pole: 'Advanced = the vote enlarged what a parent may see, consent to or refuse.',
-      note: 'A bill that only amends a curriculum list, granting no parental right and changing no consent requirement, is filed as secondary and low-weight to say exactly that.'
+      note: 'A bill that only changes a curriculum list, without granting a parental right or changing a consent requirement, counts as a smaller connection, to say exactly that.'
     },
     healthcare: {
       inn: 'Whether covered care actually reaches the patient — who is eligible, what is covered, and the plan procedures between the two: eligibility and benefit expansions, telehealth payment parity, preauthorization deadlines and disclosure, and continuity protections on an established prescription.',
       out: 'Price and household cost, the market-competition posture, the blended position, mental health and addiction, rural facilities, mandates on a person’s own care, and the safety net read as a spending question.',
       pole: 'Advanced = the vote widened eligibility or coverage, or removed a procedural barrier to covered care. Against = it contracted them.',
-      note: 'A statutory enrolment freeze and payment-rate suspension triggered by a defined Medicaid shortfall is filed against this key, because a mandatory freeze is a coverage contraction written into statute ahead of time.'
+      note: 'A freeze on enrollment and a suspension of payment rates, triggered by a defined Medicaid shortfall and written into law ahead of time, counts against this topic, because a mandatory freeze shrinks coverage.'
     },
     econ_smallbiz: {
       inn: 'The fixed cost of being small — the licence, the permit, the paperwork and the credit line: small-business regulatory budgets, channels for reporting burdensome rules, access to capital, and cheaper routes into a licensed trade.',
@@ -274,25 +274,25 @@
       inn: 'Moving people without a car, and the money that pays for it: revenue opened to transit capital and service grants, ridership and expenditure accountability, station-area and connectivity planning, transit passes, and protection for a bicycle lane.',
       out: 'Roads, bridges, water systems and the grid; housing supply and the affordability terms inside a housing and transit reinvestment zone — a transit-zone bill whose amendments are about housing terms is filed here only as a secondary slice; the district that captures the tax increment; and vehicle emission rules.',
       pole: 'Advanced = the vote funded, protected or expanded non-car mobility.',
-      note: 'A bill that funds nothing and builds nothing sits at the narrow-link floor rather than reading as a service expansion.'
+      note: 'A bill that funds nothing and builds nothing counts as only a narrow connection, not as an expansion of service.'
     },
     water: {
       inn: 'The demand side of the water problem — how much is used, by whom, and at what price: landscaping and turf rules on public property, irrigation restrictions, water-efficient landscaping incentives and grants, conservation-based and tiered retail rates, agency water-use reporting and smart controllers, conservation outreach, and a consumption fee that funds water infrastructure.',
       out: 'The supply side — reservoirs, pipelines, recycling and new storage capacity (Water Storage & Infrastructure); drinking-water and wastewater systems as public works (Rebuild Roads & Bridges); a data centre’s cooling water and agricultural water purchases, which have their own guardrail key; and farm and ranch water rights. A vote to build water supply is not a vote to use less of it, and filing one here would print it as a conservation record.',
       pole: 'Advanced = the vote reduced, priced or measured water use. Against = it removed a conservation requirement or its funding.',
-      note: 'Every instrument on file is a conservation measure and none runs the other way, so the direction is never the question — the size of the measure is. A conservation outreach or messaging bill sits at the narrow-link floor.'
+      note: 'Every measure on file here is a conservation measure and none goes the other way, so the question is how big the measure is, not which way it goes. A conservation outreach or messaging bill counts as only a narrow connection.'
     },
     climate_action: {
       inn: 'Programmes, subsidies and rules that cut emissions, and their repeal: clean-energy credits, electrification rebates, zero-emission sales mandates and the waivers behind them, international climate finance, state renewable credits and assessments, and emission-reducing equipment credits and procurement.',
       out: 'How much conventional supply there is (Expand Domestic Energy Production) and the all-of-the-above framing. Also out: water conservation, public lands, and how long a project review takes.',
       pole: 'Advanced = the vote created or funded an emissions-reducing programme. Against = it repealed, defunded or taxed one.',
-      note: 'A vehicle zero-emission waiver resolution is filed on this key and on Expand Domestic Energy Production in opposite directions on purpose: a yea removed a limit on conventional vehicle sales and rolled back a state climate rule, and both are true of the same vote.'
+      note: 'A resolution on waiving zero-emission vehicle rules counts here and on Expand Domestic Energy Production in opposite directions, on purpose. A yea removed a limit on conventional vehicle sales and rolled back a state climate rule, and both are true of the same vote.'
     },
     energy_production: {
       inn: 'How much conventional supply and firm generating capacity exists, and how hard it is to retire: leasing and reopened acreage, pipeline authorisation, emergency authorities to expedite production, dispatchable-resource state policy, cost recovery for in-state generation, and the determinations required before an existing plant may close.',
       out: 'Emissions programmes and clean-energy subsidies (Climate Action & Clean Energy), the all-of-the-above framing, who owns the land it happens on, how long the federal review takes (Faster Permits & Reviews), and a data centre’s own power and ratepayer guardrails.',
       pole: 'Advanced = the vote expanded conventional supply or kept generation online. Against = it withdrew an authority or an asset from production.',
-      note: 'The mirror is enforced: terminating an energy emergency is filed against this key for exactly the authorities the declaration itself is filed as advancing.'
+      note: 'The mirror image is kept on purpose: ending an energy emergency counts against this topic for the same powers that declaring one counts as advancing it.'
     },
     // ── lands_energy ───────────────────────────────────────────────────────
     // TRANSCRIBED FROM THE MAPPING SITE, same admission as lands_preserve above
@@ -309,7 +309,7 @@
       inn: 'Developing resources on the federal estate: leasing availability on federal acreage, acreage reopened to oil and gas leasing and exploration, royalty rates on it, hardrock mining and the ground a claimant may occupy to work a claim, and a duty on the department holding a mining permit to act on it.',
       out: 'The same acreage decision read for the protection it removes, which is the conservation key — one act, two rows, running opposite ways on purpose. Also out: nullifying an agency rule as a mechanism, which is the red-tape key’s subject wherever striking the rule is the controlling act; how much conventional supply and firm generating capacity exists, which is Expand Domestic Energy Production and takes no view on who owns the ground; and who owns and may transfer the federal estate.',
       pole: 'Advanced = a yea that opened federal acreage to extraction or widened what may be worked on it. Against = a yea that closed or withheld it.',
-      note: 'A leasing-availability decision is this key’s question in its most direct form; where the instrument acts on a protection order instead, the development gain is a consequence of striking it rather than the act itself, and the mappings say so in writing.'
+      note: 'A decision about whether land is open for leasing is this topic’s question in its most direct form. When the action instead removes a protection order, any gain for development is a side effect of that removal, not the action itself.'
     },
     // ── lands_preserve ─────────────────────────────────────────────────────
     // TRANSCRIBED FROM THE MAPPING SITE, NOT FROM A COMMENT OVER ISSUE_MAP: this
@@ -325,49 +325,49 @@
       inn: 'Federal protection kept in place over wild country, and the instruments that remove one: a conservation withdrawal holding acreage back from leasing and exploration, a public land order withdrawing forest land from mineral and geothermal leasing to protect a watershed, an Endangered Species Act listing rule.',
       out: 'The same acres read for what they are opened TO — acreage returned to mineral, geothermal or oil and gas leasing is read on the resource-development key, where the same yea runs the other way, and a reader who thinks one of the two rows must be wrong is reading a mirror pair working as intended. Also out: nullifying an agency rule as a mechanism, which is the red-tape key’s own subject wherever striking the rule is the instrument’s controlling act; emissions programmes and clean-energy subsidies, which name public lands as out of their own scope and point here; and who OWNS and may transfer or manage the federal estate — Keep Public Lands Public, the balance key and local control are three further questions about the public estate, and each keeps its own key, its own chip and its own census.',
       pole: 'Advanced = a federal land or conservation protection kept in place. Against = a yea that strips one — a withdrawal nullified, a listing rule struck.',
-      note: 'Wildlife, endangered-species, wilderness and watershed measures are all filed here, and the mappings say why in writing: the issue vocabulary carries no dedicated key for any of them.'
+      note: 'Wildlife, endangered species, wilderness and watershed measures are all counted here, because there is no separate topic for any of them.'
     },
     housing: {
       inn: 'Affordability as the whole subject — the cost of building and the cost of buying taken together, which is where a bill lands when its own general provisions name housing affordability generally as the subject: density traded for requirements, moderate income housing plans and reporting, parking-requirement limits, ownership-promotion zones, and state housing finance instruments.',
       out: 'Supply mechanics alone (Build More Housing) and subsidy and renter protection alone (Affordable Housing & Renters) — a bill that does two of the three carries a slice on each with different weights rather than one slice here. Also out: the household price basket, property tax, first purchase specifically, homelessness, the owner’s hand against government, and the district that finances a project.',
       pole: 'Advanced = the vote lowered the cost to build or to buy.',
-      note: 'A maintenance bill that keeps an existing instrument workable is weighted deliberately low, to say that keeping a zone workable is a smaller thing than creating it.'
+      note: 'A maintenance bill that keeps an existing program workable is given less weight, because keeping a zone workable is a smaller thing than creating it.'
     },
     housing_build: {
       inn: 'Supply mechanics — the regulatory and approval barriers between a parcel and a finished unit: accessory dwelling unit rules and limits on local authority to restrict them, subdivision review and approval, parking-requirement caps, and reporting penalties on a local government that stalls.',
       out: 'Subsidy, tax credits and renter protection (Affordable Housing & Renters), and affordability as a whole (Housing Affordability). Also out: federal environmental review of projects (Faster Permits & Reviews), which names local zoning and housing approvals as out of its own scope and points here; and the owner’s side of the same zoning bill (Private Property Rights).',
       pole: 'Advanced = the vote reduced what a project must satisfy before it may be built, or paid for units to be built.',
-      note: 'A bill reaching one requirement and nothing else — parking, and nothing else — is filed as a secondary to say so.'
+      note: 'A bill that deals with only one requirement, such as parking and nothing else, counts as a smaller connection, to say so.'
     },
     housing_support: {
       inn: 'Public money for below-market housing, and the renter’s position in the landlord-tenant code: low-income housing tax credits, housing loan and preservation funds, agency authority to fund income-targeted housing, and notice, termination and increase-freeze duties owed to a tenant.',
       out: 'Making it cheaper or easier to build (Build More Housing) and affordability as a whole (Housing Affordability) — a bill carrying both a subsidy provision and a construction provision is filed on each with different weights. Also out: shelter and services, first purchase, and property tax.',
       pole: 'Advanced = the vote funded below-market housing or added a renter protection.',
-      note: 'A housing clause attached as a condition on a transportation tax is a secondary, because the condition is not the programme.'
+      note: 'A housing clause attached as a condition on a transportation tax counts as a smaller connection, because the condition is not the program.'
     },
     tough_on_crime: {
       inn: 'Criminal exposure and time served — what is an offence, at what level, and how long a person or a case stays in the system: offence elements, offence levels, mandatory minimums, sentencing enhancements, and juvenile adjustment and expungement eligibility.',
       out: 'Funding and backing law enforcement itself (Back Law Enforcement), the accountability pairing, sentencing reform in the other direction (Criminal Justice Reform), cannabis, immigration detention and removal, and fentanyl trafficking sanctions.',
       pole: 'Advanced = the vote increased exposure to punishment or time in custody. Every instrument on file runs that way.',
-      note: 'A single enhancement for one class of victim sits at the narrow-link floor: the link is real, the measure is narrow.'
+      note: 'A single tougher penalty for one kind of victim is a real but narrow connection.'
     },
     religious_liberty: {
       inn: 'Room for religious exercise and conscience inside a public institution: employment conscience protections and accommodation, recognition for belief-based student organisations that require adherence to their own standards, chaplains, religiously grounded non-participation, prayer and devotional provisions, and observance in public employment.',
       out: 'Equal-treatment law and the balance position, and recognition and anti-discrimination protection (Protect LGBTQ+ Rights) — the two are scored independently and a bill touching both carries a slice on each. Also out: speech and platform censorship, diversity mandates, abortion, and parental consent as a schooling right.',
       pole: 'Advanced = the vote widened protection for religious exercise or conscience. Every instrument on file runs that way.',
-      note: 'A single clause sitting beside provisions on another subject is filed as a secondary rather than as the bill’s meaning.'
+      note: 'A single clause sitting beside provisions on another subject counts as a smaller connection, not as what the bill is mainly about.'
     },
     lgbtq_rights: {
       inn: 'Legal recognition and protection on the basis of sexual orientation and gender identity: transition-related care and coverage, custody and housing assignment, pronoun and affirmation duties, participation rules, service eligibility, and statutes that stop assuming an opposite-sex marriage.',
       out: 'Religious exercise and conscience (Religious Liberty Focus), the equal-treatment pairing, diversity mandates, and speech. Also out: parental decision rights over schooling — a parental-affirmation shield is filed here because the protected conduct is defined by refusing a transgender person’s transition, not by parental authority generally.',
       pole: 'Advanced = the vote added or preserved recognition or protection. Against = it subtracted one.',
-      note: 'The direction is read off the operative provision, whatever the bill’s stated purpose in enacting it. Most instruments on file run against this key’s direction, and the mapping records that rather than omitting them.'
+      note: 'Direction is read from what the bill actually does, whatever purpose it states. Most measures on file go against this topic, and they are included rather than left out.'
     },
     strong_defense: {
       inn: 'What the armed forces are authorised, funded and equipped to do: annual defence authorisations and their end strengths, procurement, military construction and national-security programmes; defence appropriations titles; supply-chain and industrial-base measures; servicemember pay and quality of life; and foreign intelligence collection authority sustained as a counterintelligence tool.',
       out: 'Whether Congress must authorise the use of force, which is a who-decides claim held on both sides of the funding question (Congress and War Powers). Also out: foreign aid and commitments abroad, support for Israel, the restraint and alliance postures, and surveillance seen from the other side (Privacy & Big-Tech Accountability), which carries the mirrored slice.',
       pole: 'Advanced = the vote authorised, funded or equipped the armed forces.',
-      note: 'An authorisation carrying unrelated social-policy riders is weighted below a clean one, because passage is then not a pure posture signal; an appropriations vehicle is weighted below an authorisation because it sets amounts for programmes authorised elsewhere and takes no position on force structure or posture.'
+      note: 'A defense authorization that carries unrelated social policy riders is given less weight than a clean one, because passing it is then not only a vote on defense posture. A spending bill is given less weight than an authorization, because it sets dollar amounts for programs authorized elsewhere and takes no position on force structure or posture.'
     },
     // ── restraint ──────────────────────────────────────────────────────────
     // TRANSCRIBED FROM THE MAPPING SITE. No comment over ISSUE_MAP, and the
@@ -386,19 +386,19 @@
       inn: 'Whether the United States steps back from military engagement: an order removing U.S. forces from hostilities Congress has not authorised, whether it names a theatre or reaches any of them, and the repeal of a standing authorisation for the use of military force. Read from the other direction, an appropriation that sustains a military engagement already under way.',
       out: 'Whether a vote of CONGRESS is required before forces are committed, which is a claim about who decides and is held by members on both sides of this one (Congress and War Powers) — every withdrawal resolution on file carries a row on each. Also out: what the armed forces are authorised, funded and equipped to do; foreign aid levels and commitments abroad; and support for a specific partner or conflict, which have their own keys.',
       pole: 'Advanced = a yea that ordered forces out of an unauthorised engagement, or narrowed what may be done without asking Congress again. Against = a yea that sustained or deepened one.',
-      note: 'A withdrawal order and a repealed authorisation are not the same act on this key: a repeal orders no withdrawal and reaches no engagement already under way, so it is read as one fewer basis for a future deployment rather than as a step back from one under way. A funding vote that arms an ally without committing U.S. forces to combat is read here just as narrowly, and the mapping says so on its face.'
+      note: 'An order to withdraw troops and a repeal of a war authorization are not the same thing. A repeal orders no withdrawal and does not affect a conflict already under way, so it counts as one fewer basis for a future deployment, not as a step back from one under way. A funding vote that arms an ally without sending U.S. forces into combat is read just as narrowly.'
     },
     privacy_rights: {
       inn: 'Who may collect, hold, move or act on data about a person: police use of genetic and third-party genomic data, government scoring of individuals, employer collection and device mandates, minors’ default settings and age verification, foreign-adversary limits on sequencing data, camera and tracking systems, and foreign intelligence collection authority.',
       out: 'What a rule should say about a sector as a rulebook question — Cut Federal Red Tape names this key as the holder of data and platform duties. Also out: speech and censorship, digital assets, platform competition and consumer finance, and defence authorisation as a posture question (Peace Through Strength), which carries the mirrored slice on the same collection authority.',
       pole: 'Advanced = the vote constrained collection or use. Against = it extended or mandated it.',
-      note: 'Direction is read off the operative provision: converting a discretionary student directory disclosure into a mandatory one is filed against this key whatever the purpose in sharing. A reauthorisation that also adds query approvals and audits is held below the top weight because the direction is a net extension rather than a clean one.'
+      note: 'Direction is read from what the provision actually does. Turning an optional disclosure of student directory information into a required one counts against this topic, whatever the stated reason for sharing. A renewal that also adds approval and audit requirements for searches is not given full weight, because on balance it expands data collection rather than clearly limiting it.'
     },
     gov_transparency: {
       inn: 'What the public is entitled to be told about officeholders, and about the basis on which a decision was made: release of settlement and ethics records, conflict-of-interest and divestment rules, candidate and earmark disclosure, publication of the factual material relied on in rulemaking, and performance reporting by providers paid with public money.',
       out: 'Campaign and outside money, the member stock trading ban as its own chip, auditing agencies and the Federal Reserve, term limits, the practical-reform blend, and administration of the ballot.',
       pole: 'Advanced = the vote required more disclosure. Against = it required less.',
-      note: 'A disclosure duty covering one programme’s provider reports sits at the narrow-link floor rather than reading as a transparency record.'
+      note: 'A disclosure requirement that covers only one program’s provider reports counts as a narrow connection, not as a transparency record.'
     },
     // Argued out in alignment-tool.js in September 2026 and transcribed here in the
     // same pass. It is the ordinary source — the comment block over the key — and it
@@ -408,13 +408,13 @@
       inn: 'The operating economics of farming and ranching as a business: commodity programmes, crop insurance and reference prices, the cost and legality of running a herd or repairing the equipment, working-farm and working-animal land kept in production, and farm and ranch water rights, which the private-property and water-conservation comments both send here by name.',
       out: 'Rural broadband and rural infrastructure as public works \u2014 the keyword list carries the phrase, and a keyword match is not a mapping. Also out: an emissions rule that happens to name farm equipment (Climate Action, whose written boundary is emissions, and whose own refusal says the commodity the equipment is used on is not the subject); reducing or pricing water demand (Water Conservation) and building water supply (Water Storage & Infrastructure); a data centre\u2019s agricultural water purchases (Data Centers & Water); what a government may take from a parcel (Private Property Rights); and rural health facilities.',
       pole: 'Advanced = the vote favoured the working farm or ranch \u2014 funded it, cut a cost it carries, or removed a restriction on it. Against = it ran the other way.',
-      note: 'The boundary was written down in September 2026, after two federal waves refused to use the key because it had none. Every instrument mapped to it so far runs the same way; nothing here promises the next one will.'
+      note: 'Every bill counted on this topic so far supports farmers and ranchers, but that does not guarantee the next one will.'
     },
     cut_spending: {
       inn: 'Taking money back or holding it down, line by line: rescissions of unobligated balances, instructions to find net spending reductions, account-level reduction amendments, eligibility and work-requirement tightening recorded as the reductions they are, and offsets that cancel an existing appropriation.',
       out: 'The fiscal total and whether the deficit moved (Tackle the National Debt), auditing and waste as a process question, the balanced-budget framing, tax rates, and what the money buys — a Medicaid title is filed here for the reduction and on the programme’s own key for the contraction, and the reader is shown both.',
       pole: 'Advanced = the vote cancelled, reduced or held down federal spending.',
-      note: 'Where the same act’s tax title runs the other way on the fiscal total, that is read on its own chip rather than netted out here. A reporting requirement is filed as a secondary and low-weight because it is not a cut.'
+      note: 'If the same law’s tax provisions move the overall budget the other way, that is counted on its own topic rather than canceled out here. A reporting requirement counts as a smaller connection with less weight, because it is not a cut.'
     },
     // Air quality key (Dec 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
     air_quality: {
@@ -449,9 +449,9 @@
   // once and stamped onto its members rather than retyped three times.
   var FAMILIES = [
     { keys: ['datacenter_growth', 'datacenter_water', 'datacenter_power'],
-      note: 'One of three separate data-center keys. Three flat keys let a record be pro-growth yet water- or power-skeptical at the same time — the tension is the data, not an editorial caveat.' },
+      note: 'One of three separate data center topics. Keeping them separate means a record can support data center growth while being skeptical about water or power use. That tension is part of the record, not something to smooth over.' },
     { keys: ['tariffs_growth', 'tariffs_prices', 'tariffs_authority'],
-      note: 'One of three separate tariff keys, so a record can be pro-tariff yet cost- or authority-skeptical at once — the tension is the data, not an editorial caveat.' }
+      note: 'One of three separate tariff topics, so a record can support tariffs while being skeptical about their costs or about who has the authority to impose them.' }
   ];
   FAMILIES.forEach(function (f) {
     f.keys.forEach(function (k) {

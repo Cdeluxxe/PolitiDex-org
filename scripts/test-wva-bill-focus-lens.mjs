@@ -406,8 +406,8 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="focused"/.test(hm.innerHTML), "Focused (non-omnibus) pill is active on load");
   ok(hm.innerHTML.includes("<b>Focused:</b> Non-omnibus bills"),
     "on-load SHOWING: caption is the Focused non-omnibus plain-English caption");
-  ok(hm.innerHTML.includes("PolitiDex tracks <b>105</b> issues") && /class="pdxv3-hm-tot"[^>]*>\s*<b>29<\/b><span class="t">Stances Tested/.test(hm.innerHTML),
-    "top block reads the Focused lens counts: 'PolitiDex tracks 105 issues' over the profile's '29 Stances Tested' pill");
+  ok(hm.innerHTML.includes("PolitiDex tracks <b>105</b> issues") && /class="pdxv3-hm-tot"[^>]*>\s*<b>61<\/b><span class="t">Stated Stances<br>29 weighed/.test(hm.innerHTML),
+    "top block reads the Focused lens counts: 'PolitiDex tracks 105 issues' over the profile's '61 Stated Stances / 29 weighed' pill");
   ok(!hm.innerHTML.includes(">Tracked Issues<"), "old bare 'Tracked Issues' pill label is gone");
   ok(!/pdxv3-mid[\s\S]*?<small>of /.test(hm.innerHTML), "middle equation box no longer prints an 'of N' denominator");
   {
@@ -472,6 +472,7 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   eq(hm.getAttribute("data-pdxv3-lens"), "focused", "header data-pdxv3-lens updated to 'focused'");
   ok(hm.innerHTML.includes("79%") && hm.innerHTML.includes("22 Backed up") && hm.innerHTML.includes("Mixed record"),
     "header updated live to 79% · Mixed record · 22 Backed up");
+  ok(/<b>61<\/b><span class="t">Stated Stances<br>29 weighed/.test(hm.innerHTML), "header weighed count updated live to 29 under the 61 stated stances");
   ok(!hm.innerHTML.includes('stances tested across'), "middle column drops the redundant 'N stances tested across M' line");
   ok(hm.innerHTML.includes('22 Backed up'), "middle column keeps the result pills after the lens switch");
   ok(!hm.innerHTML.includes("<small>of 48</small>"), "middle box does not print 'of 48'");

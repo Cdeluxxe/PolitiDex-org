@@ -277,8 +277,28 @@ section("the shape hero itself");
   // TOPS — ordinal tier words and counts, from the atlas's own chip renderer.
   has(QUIET_HERO, "Strongest patterns", "the shape hero has no tops group");
   const topN = (QUIET_HERO.match(/class="pdxwa-shape-row"/g) || []).length;
-  ok(topN === SHAPE.tops.length + SHAPE.splits.length,
-    `the shape hero rendered ${topN} rows for ${SHAPE.tops.length + SHAPE.splits.length} summary rows`);
+  // Balanced mix (Dec 26 2026): Strongest patterns lists up to 2 supports, 2
+  // splits and 2 opposes; "Ran both ways" then lists the next splits (up to the
+  // splits cap), never repeating one already shown above.
+  const mixSide = (x) => {
+    if (typeof x.advances === "number" && typeof x.opposes === "number" && x.advances !== x.opposes) return x.opposes > x.advances ? "opp" : "sup";
+    return /oppos|against/i.test(String(x.patLabel || "")) ? "opp" : "sup";
+  };
+  const mixAll = SHAPE.topsAll || SHAPE.tops;
+  const mixSup = mixAll.filter((x) => mixSide(x) === "sup").slice(0, 2);
+  const mixOpp = mixAll.filter((x) => mixSide(x) === "opp").slice(0, 2);
+  const mixSplAll = SHAPE.splitsAll || SHAPE.splits;
+  const mixSpl = mixSplAll.slice(0, 2);
+  const mixRest = mixSplAll.slice(2, 2 + (SHAPE.splits.length || 3));
+  const mixWant = mixSup.length + mixOpp.length + mixSpl.length + mixRest.length;
+  ok(topN === mixWant,
+    `the shape hero rendered ${topN} rows for ${mixWant} balanced-mix rows`);
+  const mixKeys = [...QUIET_HERO.matchAll(/<li class="pdxwa-shape-row" id="([^"]+)"/g)].map((m) => m[1].replace(/^.*?-(let|let-split)-/, ""));
+  ok(new Set(mixKeys).size === mixKeys.length || mixKeys.length === 0,
+    "an issue is listed twice between Strongest patterns and Ran both ways");
+  for (const row of mixSup.concat(mixOpp)) {
+    has(QUIET_HERO, `data-pdxst-dos="${row.key}"`, `the balanced Strongest patterns mix dropped ${row.key}`);
+  }
   ok(SHAPE.tops.length <= FPI.TOPS_CAP && SHAPE.tops.length >= 3,
     `the tops list is ${SHAPE.tops.length} rows — the brief asks for 3–5 strongest patterns`);
   // The chip is the shared one: lane marker, tier word, counts. Not a re-render.

@@ -401,8 +401,10 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   //     chips aim at rails rather than at self-gating section anchors.
   ctx.window.PDXShareAnywhere = { buttonHtml: (o) => "<button class='pdxsa-share-btn' data-pid='" + o.pid + "'></button>" };
   const withShare = SP.briefHtml("massie", MASSIE);
-  ok(/pdxsa-share-btn/.test(withShare) && /data-pid='massie'/.test(withShare),
-     "brief: 'what should I share next' is answered by the tier-aware share control, not by a second share path");
+  // The mid-page "Share the record" button was removed (Dec 26 2026); the top-bar
+  // Share icon is the one share entry. The inspect-next chips stay.
+  ok(!/pdxsa-share-btn/.test(withShare) && !/Share the record/.test(withShare),
+     "brief: the redundant mid-page 'Share the record' button is still rendered");
   ok(/data-pdxbr-to="pdxsp-record"/.test(withShare) && /data-pdxbr-to="pdxsp-receipts"/.test(withShare),
      "brief: inspect-next chips target the stage rails, which exist exactly when their stage has content");
   // 💰 MONEY IS THE DELIBERATE EXCEPTION, AND IT IS THE ONLY ONE.

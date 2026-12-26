@@ -908,17 +908,10 @@
   // card is on file and shares the profile link. The brief does not decide what
   // is shareable; it just puts that decision where the reader can see it.
   function nextRow(pid, p, t) {
+    // The mid-page "Share the record" button is gone (Dec 26 2026): the Share
+    // icon in the profile's top bar is the one share entry. The Official record,
+    // Evidence and Money chips below stay.
     var bits = [];
-    var SA = window.PDXShareAnywhere;
-    if (SA && typeof SA.buttonHtml === 'function') {
-      try {
-        bits.push(SA.buttonHtml({
-          pid: pid,
-          issueKey: (t && t.issueKey) ? t.issueKey : '',
-          block: true, hint: true, text: 'Share the record'
-        }));
-      } catch (e) {}
-    }
     // Targets are the stage rails, not individual section anchors. A rail exists
     // exactly when its stage has content, so a chip can be checked for a live
     // destination — see prune() — rather than silently scrolling nowhere the way
