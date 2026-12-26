@@ -650,10 +650,10 @@
               '<span class="pdxif-child">' + esc(c.childLabel) + '</span>' +
             '</p>'
           : '') +
-        '<h2 class="pdxif-title" id="' + ID_TITLE + '">' +
+        '<h1 class="pdxif-title" id="' + ID_TITLE + '">' +
           '<span class="pdxif-name">' + esc(labelOf(key)) + '</span>' +
           scopeControl(key) +
-        '</h2>' +
+        '</h1>' +
         '<a class="pdxif-bills-jump" href="#pdx-issue-bills" ' +
           'onclick="return window.PDXIssueFile.seeTopicBills()">' +
           'See all bills on this topic</a>' +

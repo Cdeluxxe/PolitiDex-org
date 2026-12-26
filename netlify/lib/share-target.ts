@@ -446,12 +446,12 @@ export type IssueBillHit = { sitting: string; number: string; title: string };
 // How many bills a Yea supports / opposes on each issue, from the same snapshot:
 // `d` on an issue entry is only ever the Voting Record's curated support_meaning
 // (gen-bill-docs.mjs), and is never set on an issue with no side to give.
-let _issueSides: Record<string, { sup: number; opp: number }> = {};
+let _issueSides: Record<string, { sup: number; opp: number; neu: number }> = {};
 let _issueBills: Record<string, IssueBillHit[]> | null = null;
 function issueBillsIndex(): Record<string, IssueBillHit[]> {
   if (_issueBills) return _issueBills;
   const out: Record<string, IssueBillHit[]> = {};
-  const sides: Record<string, { sup: number; opp: number }> = {};
+  const sides: Record<string, { sup: number; opp: number; neu: number }> = {};
   for (const r of Object.values(BILL_DOCS)) {
     if (!r || !r.s || !r.n) continue;
     const hit: IssueBillHit = { sitting: r.s, number: r.n, title: r.t || "" };
@@ -461,9 +461,12 @@ function issueBillsIndex(): Record<string, IssueBillHit[]> {
       if (!k || !/^[A-Za-z0-9_]+$/.test(k) || seen.has(k)) continue;
       seen.add(k);
       (out[k] || (out[k] = [])).push(hit);
-      if (x.d === "s" || x.d === "o") {
-        const c = sides[k] || (sides[k] = { sup: 0, opp: 0 });
-        if (x.d === "s") c.sup++; else c.opp++;
+      // Neutral is every bill on the key whose curated reading is neither
+      // supports nor opposes (unrated, or mapped both ways), the same bills the
+      // issue file groups under Neutral.
+      {
+        const c = sides[k] || (sides[k] = { sup: 0, opp: 0, neu: 0 });
+        if (x.d === "s") c.sup++; else if (x.d === "o") c.opp++; else c.neu++;
       }
     }
   }
@@ -486,8 +489,8 @@ export function billsTouchingIssue(key: string): IssueBillHit[] {
 export function topicBillsForDoc(
   d: BillDoc,
   othersLimit = 3,
-): { issue: string; key: string; count: number; others: IssueBillHit[]; sup: number; opp: number }[] {
-  const rows: { issue: string; key: string; count: number; others: IssueBillHit[]; sup: number; opp: number }[] = [];
+): { issue: string; key: string; count: number; others: IssueBillHit[]; sup: number; opp: number; neu: number }[] {
+  const rows: { issue: string; key: string; count: number; others: IssueBillHit[]; sup: number; opp: number; neu: number }[] = [];
   const seen = new Set<string>();
   for (const x of d.issues || []) {
     if (!x || !x.key || !/^[A-Za-z0-9_]+$/.test(x.key) || seen.has(x.key)) continue;
@@ -495,7 +498,7 @@ export function topicBillsForDoc(
     const all = issueBillsIndex()[x.key] || [];
     const same = (h: IssueBillHit) => h.sitting === d.sitting && h.number === d.number;
     const on = all.some(same);
-    const sd = _issueSides[x.key] || { sup: 0, opp: 0 };
+    const sd = _issueSides[x.key] || { sup: 0, opp: 0, neu: 0 };
     rows.push({
       issue: x.issue,
       key: x.key,
@@ -503,6 +506,9 @@ export function topicBillsForDoc(
       others: all.filter((h) => !same(h)).slice(0, Math.max(0, othersLimit)),
       sup: sd.sup,
       opp: sd.opp,
+      // A live-only bill missing from the snapshot is counted in `count` and has
+      // no curated reading, so it is Neutral.
+      neu: sd.neu + (on ? 0 : 1),
     });
   }
   return rows;
