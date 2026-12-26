@@ -483,7 +483,7 @@
     var raw;
     try { raw = (window.EXEC_ACTIONS || {})[norm(pid)] || []; } catch (e) { return out; }
     if (!raw || !raw.length) return out;
-    var term = opts.allTerms ? null : currentTerm(pid);
+    var term = opts.allTerms ? null : (opts.term ? String(opts.term) : currentTerm(pid));
     for (var i = 0; i < raw.length; i++) {
       var a = raw[i];
       if (!a || !EXEC_CLASSES[a.actionClass]) continue;
@@ -524,7 +524,7 @@
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_afEpoch !== ep) { _afCache = {}; _afEpoch = ep; }
     var raw = rawActions(pid);
-    var k = norm(pid) + '||' + ((opts && opts.allTerms) ? 'all' : 'term');
+    var k = norm(pid) + '||' + ((opts && opts.allTerms) ? 'all' : ('term:' + ((opts && opts.term) || 'current')));
     var hit = _afCache[k];
     if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1)) return hit.val;
     var v = actionsFor(pid, opts);

@@ -654,10 +654,8 @@
           '<span class="sm">tested</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
-        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action equation: ' + tested + ' stances tested across ' + lensActionN + (exM ? ' actions' : ' votes') + ' — open the Word vs Action section">' +
+        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action — open the Word vs Action section">' +
           '<span class="l">Word vs Action</span>' +
-          '<span class="n">' + tested + '</span>' +
-          '<span class="l">stances tested across ' + lensActionN + (exM ? (lensActionN === 1 ? ' action' : ' actions') : (lensActionN === 1 ? ' vote' : ' votes')) + '</span>' +
           chips +
         '</button>' +
         (exH

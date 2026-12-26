@@ -452,7 +452,8 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   eq(hm.getAttribute("data-pdxv3-lens"), "focused", "header data-pdxv3-lens updated to 'focused'");
   ok(hm.innerHTML.includes("79%") && hm.innerHTML.includes("22 Backed up") && hm.innerHTML.includes("Mixed record"),
     "header updated live to 79% · Mixed record · 22 Backed up");
-  ok(hm.innerHTML.includes('<span class="n">29</span>'), "header tested count updated live to 29 (no 'of N' denominator)");
+  ok(!hm.innerHTML.includes('stances tested across'), "middle column drops the redundant 'N stances tested across M' line");
+  ok(hm.innerHTML.includes('22 Backed up'), "middle column keeps the result pills after the lens switch");
   ok(!hm.innerHTML.includes("<small>of 48</small>"), "middle box does not print 'of 48'");
   ok(hm.innerHTML.includes("<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes"),
     "helper caption updated for Focused lens with plain-English description");
