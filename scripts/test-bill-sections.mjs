@@ -180,8 +180,8 @@ section("4. Repo baseline audit across all 1,012 bills");
   const hr11270 = repoReport.results.find((r) => r.key === "119|H.R. 11270");
   ok(Boolean(hr11270), "119|H.R. 11270 present in repo audit");
   eq(hr11270.pass, true, "119|H.R. 11270 passes all offline section checks");
-  eq(hr11270.citedCount, 6, "119|H.R. 11270 has 6/6 cited sections");
-  eq(hr11270.anchoredCount, 6, "119|H.R. 11270 has 6/6 deep-linked section anchors");
+  eq(hr11270.citedCount, 22, "119|H.R. 11270 has 22/22 cited sections");
+  eq(hr11270.anchoredCount, 22, "119|H.R. 11270 has 22/22 deep-linked section anchors");
 }
 
 

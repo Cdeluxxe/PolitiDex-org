@@ -33295,6 +33295,7 @@
     {
      "i": "Affordable Child Care",
      "k": "child_care",
+     "l": "Would expand USDA rural child care facility grants and loans for rural communities; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20VI",
      "r": "Title VI"
@@ -33310,6 +33311,7 @@
     {
      "i": "Climate Action & Clean Energy",
      "k": "climate_action",
+     "l": "Would renew REAP renewable energy and efficiency grants and voluntary conservation stewardship practices; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20IX",
      "r": "Title IX"
@@ -33317,6 +33319,7 @@
     {
      "i": "Countering China",
      "k": "china_policy",
+     "l": "Would expand CFIUS sharing and reporting on farmland owned or leased by China and other foreign adversaries; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=SEC.%2012401.",
      "r": "Secs. 12401–12404"
@@ -33324,6 +33327,7 @@
     {
      "i": "Cut Federal Spending & Waste",
      "k": "cut_spending",
+     "l": "Would tighten SNAP error-rate state cost-sharing and USDA spending offsets to pay for farm bill renewals; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=SEC.%204102.",
      "r": "Sec. 4102"
@@ -33331,6 +33335,7 @@
     {
      "i": "Expand Domestic Energy Production",
      "k": "energy_production",
+     "l": "Would support year-round E15 ethanol fuel availability and domestic biofuel and biobased energy production; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20IX",
      "r": "Title IX"
@@ -33354,6 +33359,7 @@
     {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
+     "l": "Would expand NEPA exclusions for hazard-tree removal and utility lines on National Forests; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20VIII",
      "r": "Title VIII"
@@ -33361,6 +33367,7 @@
     {
      "i": "Food Safety & FDA Oversight",
      "k": "food_drug_safety",
+     "l": "Would renew USDA food distribution, specialty crop food safety, and farm inspection oversight; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20IV",
      "r": "Title IV"
@@ -33376,6 +33383,7 @@
     {
      "i": "GMO Labeling & Safety Rules",
      "k": "gmo_rules",
+     "l": "Would broaden FIFRA exemptions for plant-incorporated protectants and bioengineered crop traits; the House passed it 376-43.",
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20X",
      "r": "Title X"
@@ -33391,6 +33399,7 @@
     {
      "i": "Protect American Jobs",
      "k": "econ_trade",
+     "l": "Would renew and expand USDA farm export promotion programs (MAP and FMD) to defend U.S. agricultural trade; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20III",
      "r": "Title III"
@@ -33398,6 +33407,7 @@
     {
      "i": "Protect Public Lands",
      "k": "lands_preserve",
+     "l": "Would renew core USDA conservation programs (CRP, EQIP, CSP, and ACEP) protecting working lands and wetlands; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20II",
      "r": "Title II"
@@ -33405,6 +33415,7 @@
     {
      "i": "Protect Rural Hospitals",
      "k": "health_rural",
+     "l": "Would renew USDA telemedicine grants and financing for rural hospitals and health facilities; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20VI",
      "r": "Title VI"
@@ -33412,6 +33423,7 @@
     {
      "i": "Rebuild Roads & Bridges",
      "k": "infrastructure",
+     "l": "Would renew USDA rural water, waste disposal, and wastewater facility grants and loans through 2031; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20VI",
      "r": "Title VI"
@@ -33427,6 +33439,7 @@
     {
      "i": "Tribal Consultation & Rights",
      "k": "tribal_consultation",
+     "l": "Would expand tribal forestry co-management, self-determination projects, and USDA tribal consultation; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20VIII",
      "r": "Title VIII"
@@ -33434,6 +33447,7 @@
     {
      "i": "Universal Broadband",
      "k": "broadband",
+     "l": "Would renew the ReConnect Rural Broadband, middle-mile, and Community Connect grant programs through 2031; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20VI",
      "r": "Title VI"
@@ -33441,6 +33455,7 @@
     {
      "i": "Water Conservation",
      "k": "water",
+     "l": "Would fund watershed protection, agricultural water conservation, and rural water supply programs through 2031; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20II",
      "r": "Title II"
@@ -33448,6 +33463,7 @@
     {
      "i": "Wildfire & Disaster Resilience",
      "k": "disaster_resilience",
+     "l": "Would renew cross-boundary wildfire mitigation, watershed restoration, and farm disaster aid through 2031; the House passed it 376-43.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20VIII",
      "r": "Title VIII"

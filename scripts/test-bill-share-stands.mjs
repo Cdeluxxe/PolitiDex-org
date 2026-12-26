@@ -187,13 +187,13 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
   const titleIdx = plan.texts.findIndex((t) => /^Farm, Food/.test(t));
   ok(spIdx > titleIdx && titleIdx >= 0, "masthead: sponsor line is drawn under the bill title");
   const ov = p.mastOverview;
-  ok(/^Would count total THC/.test(ov) && !/\bSecs?\.$/.test(ov) && !/…/.test(ov), "overview: H.R. 11270 overview is built from the page's plain topic lines (" + ov + ")");
+  ok(/^Would expand USDA rural child care/.test(ov) && !/\bSecs?\.$/.test(ov) && !/…/.test(ov), "overview: H.R. 11270 overview is built from the page's plain topic lines (" + ov + ")");
   ok(!/House passed it/.test(ov), "overview: trailing vote tallies are stripped from topic lines");
   const ovTexts = plan.texts.filter((t) => ov.startsWith(t.slice(0, 20)) || ov.includes(t));
-  ok(plan.texts.some((t) => /^Would count total THC/.test(t)), "overview: the overview sentence is drawn inside the masthead");
+  ok(plan.texts.some((t) => /^Would expand USDA rural child care/.test(t)), "overview: the overview sentence is drawn inside the masthead");
   ok(!plan.texts.some((t) => /…$/.test(t) && /Would|renew/.test(t)), "overview: the drawn overview is not cut with an ellipsis");
   const whats = idx("WHAT'S IN IT");
-  const ovIdx = plan.texts.findIndex((t) => /^Would count total THC/.test(t));
+  const ovIdx = plan.texts.findIndex((t) => /^Would expand USDA rural child care/.test(t));
   ok(ovIdx > spIdx && ovIdx < whats, "overview: sits between the sponsor line and WHAT'S IN IT");
   ok(!plan.texts.some((t) => /^\+\d+ more topic/.test(t)), "card: H.R. 11270 still shows all six topic rows");
   ok(!plan.overflow, "card: H.R. 11270 with masthead, overview and QR has no overflow (H=" + plan.H + ")");
