@@ -330,6 +330,11 @@
    make one hue mean both. */
 .pdxif-bar[data-ic] .pdxif-child { color: var(--pdx-ic-ink); }
 .pdxif-bar[data-ic] .pdxif-arrow { color: var(--pdx-ic); }
+/* The branch eyebrow above the title ("ECONOMY, COST OF LIVING & INFRASTRUCTURE")
+   is the visible half of the crumb, and it takes the same family ink as the
+   title so the branch reads in its canonical branch colour on every issue. */
+.pdxif-bar[data-ic] .pdxif-core,
+.pdxif-bar[data-ic] .pdxif-core:hover { color: var(--pdx-ic-ink); }
 
 .pdxif-x {
   flex: none;

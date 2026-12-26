@@ -848,6 +848,13 @@
       _warmWait--;
       if (_warmWait > 0) return;
       try { if (_live) sync(); } catch (e) {}
+      // /i/<key> paints this same ledger through PDXDoor1.issueProfile without
+      // mounting the desk, so _live is false there and the sync() above never
+      // runs. The records themselves land (every /compare batch answers 200 and
+      // noteMember files them), but nothing told the file, so it sat forever on
+      // "People rows still loading — N not fetched yet". Announce the settled
+      // field on the event the file already repaints on, once per settled field.
+      try { window.dispatchEvent(new CustomEvent('pdx-issue-votes', { detail: { warmed: true } })); } catch (e) {}
     }
   }
   function ledgerPending() { return _warmWait > 0; }
@@ -1549,6 +1556,14 @@
     var n0 = keep0(bn, 'data-pdx-n0', bn ? bn.textContent : '');
     if (bn) bn.textContent = on ? String(live) : n0;
     sec.hidden = (rows.length > 0 && !live);
+    // The band's closed drawer goes with it, and its summary count follows the
+    // band's own count while a slice is on.
+    var fold = sec.parentNode;
+    if (fold && fold.classList && fold.classList.contains('d1-led-bfold')) {
+      fold.hidden = sec.hidden;
+      var fbn = fold.querySelector('.d1-led-bfsum .d1-led-bn');
+      if (fbn && bn) fbn.textContent = bn.textContent;
+    }
   }
   // ONE PASS PER PAINT, on the tick after the mount. The builder hands back a
   // string; the string is in the DOM one turn later, whichever door mounted it.
@@ -1942,7 +1957,20 @@
             return ledgerRowHtml(r, key);
           }).join('') + '</ul></details>'
         : '');
-    return '<section class="d1-led-band is-' + esc(band.id) + '">' + head + list + '</section>';
+    // ── EACH BAND IS A CLOSED DRAWER ─────────────────────────────────────────
+    // Once the records land, three open bands print 24 people each, which on a
+    // phone is a scroll of thousands of pixels before the reader reaches the
+    // measures. Each band now arrives closed behind its own summary — the band's
+    // name and its count — and opens in place. The section inside is unchanged,
+    // so the slice, the counts and every reader of `d1-led-band` see the same
+    // markup; the rows stay in the document while closed.
+    return '<details class="d1-led-bfold"><summary class="d1-led-bfsum">' +
+        '<span class="d1-led-bt">' + esc(band.lb) + '</span>' +
+        '<span class="d1-led-bn">' + band.rows.length + '</span>' +
+        '<span class="d1-led-bfhint" aria-hidden="true"></span>' +
+      '</summary>' +
+      '<section class="d1-led-band is-' + esc(band.id) + '">' + head + list + '</section>' +
+    '</details>';
   }
 
   // The tail: thin reads and unread rows, under one control, with the census of

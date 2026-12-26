@@ -961,3 +961,20 @@
   line-height: 1.35;
   color: #9fb4d4;
 }
+
+/* Each people band is a closed drawer: its summary is the band heading (name +
+   count) with a chevron, and the rows open in place. */
+.d1-led-bfold { margin-top: 0.6rem; }
+.d1-led-bfold[hidden] { display: none !important; }
+.d1-led-bfsum {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.45rem;
+  min-height: 44px; padding: 0.5rem 0.7rem; border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.d1-led-bfsum::-webkit-details-marker { display: none; }
+.d1-led-bfsum:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.d1-led-bfhint { margin-left: auto; flex: none; color: #a3b3c9; font-size: 0.72rem; }
+.d1-led-bfhint::before { content: "Show ▾"; }
+.d1-led-bfold[open] > .d1-led-bfsum .d1-led-bfhint::before { content: "Hide ▴"; }
+.d1-led-bfold > .d1-led-band { margin-top: 0.4rem; }
+.d1-led-bfold > .d1-led-band > .d1-led-bh { display: none; }
