@@ -427,3 +427,17 @@
 }
 .pdx-back-top[hidden] { display: none !important; }
 .pdx-back-top:focus-visible { outline: 2px solid #F5C542; outline-offset: 2px; }
+
+/* Dec 25 2026 (Colt): on phones the middle Word vs Action column (~82px at
+   390px) clipped the red "17 Contradicted" chip (77px of text in a 70px box).
+   Give the middle track a floor wide enough for the chip plus its padding,
+   trim the column inset, and keep balanced chip padding. */
+@media (max-width: 640px) {
+  .pdxv3-bottom { grid-template-columns: minmax(0, 1fr) minmax(96px, 1.05fr) minmax(0, 1fr); gap: 6px; }
+  .pdxv3-mid { padding: 6px 3px; }
+  .pdxv3-mid .pdxv3-chips span { font-size: 10.5px; padding: 2px 6px; }
+}
+@media (max-width: 350px) {
+  .pdxv3-bottom { grid-template-columns: minmax(0, 1fr) minmax(90px, 1.05fr) minmax(0, 1fr); gap: 5px; }
+  .pdxv3-mid .pdxv3-chips span { font-size: 10px; padding: 2px 5px; }
+}

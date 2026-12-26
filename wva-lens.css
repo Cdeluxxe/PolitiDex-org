@@ -1281,3 +1281,22 @@ section.pdxv3-finance-mod:not(#hero) {
 .profile-hero.pdxv3-wva-promoted .profile-hero-id > .pdx-onpage > .pdx-onpage-status {
   display: none;
 }
+
+/* Dec 25 2026: keep the Spotlight chip a clean, reachable mobile touch target
+   above its own panel siblings (the Compass welcome card is a separate
+   first-visit dialog and is dismissed on its own). */
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > [data-pdx-guide="spotlight-modal-section"],
+.profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-subs > [data-pdx-guide="spotlight-modal-section"] {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-mod > [data-pdx-guide="spotlight-modal-section"],
+  .profile-hero.pdxv3-wva-promoted .pdx-onpage .pdx-gm-subs > [data-pdx-guide="spotlight-modal-section"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
