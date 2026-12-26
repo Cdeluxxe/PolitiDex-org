@@ -206,9 +206,9 @@ section("4 · How to read this page is folded at the bottom");
   ok(/<details class="d1-led-how"/.test(src) && /How to read this page/.test(src),
     "door1-workspace.js has a closed How to read this page fold");
   const howAt = src.indexOf('<details class="d1-led-how"');
-  const headAt = src.indexOf(">Measures on file<");
+  const headAt = src.indexOf(">Bills on this topic</h2>");
   const bandsAt = src.lastIndexOf("measureBands(led.measures).map", howAt);
-  ok(howAt > 0 && headAt > 0 && howAt > headAt, "the fold sits after the Measures on file heading");
+  ok(howAt > 0 && headAt > 0 && howAt > headAt, "the fold sits after the Bills on this topic heading");
   ok(bandsAt > 0 && howAt > bandsAt, "the fold sits after the measure bands, not above the first card");
   ok(/every measure above is in/.test(src), "the explainer now refers to the list above it");
   ok(!/d1-led-bnote">On-axis means[\s\S]{0,400}measureBands\(led\.measures\)/.test(src),

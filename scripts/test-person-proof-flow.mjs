@@ -92,25 +92,23 @@ const WA = win.PDXWordAction, CS = win.PDXConsistency, SPINE = win.PDXProfileSpi
     standout: BODY.indexOf("window.PDXConsistency && window.PDXConsistency.recordStandout"),
     wva: BODY.indexOf("window.PDXWordAction.sectionHtml(id, p)"),
     tree: BODY.indexOf("window.PDXStanceTree.sectionHtml(id)"),
-    related: BODY.indexOf("window.PDXRelatedIssues.sectionHtml(id, p)"),
     evidence: BODY.indexOf("window._renderEvidenceConnections(id, p) : ''}"),
     locker: BODY.indexOf("window._renderEvidenceSummary(id, p) : ''}"),
     highlights: BODY.indexOf("const _vrHighlightsSection"),
     gaps: BODY.indexOf("window.PDXGaps.sectionHtml(id, p)"),
   };
   for (const [k, v] of Object.entries(M)) ok(v > 0, `mount not found: ${k}`);
-  const ORDER = ["chips", "standout", "wva", "tree", "related", "evidence", "locker", "highlights", "gaps"];
+  const ORDER = ["chips", "standout", "wva", "tree", "evidence", "locker", "highlights", "gaps"];
   for (let i = 1; i < ORDER.length; i++) {
     ok(rank(M[ORDER[i - 1]]) < rank(M[ORDER[i]]), `order: ${ORDER[i - 1]} does not read before ${ORDER[i]}`);
   }
   ok(rank(M.chips) < rank(M.hero) || stageOf(M.hero) === "identity", "the formal-record hero is in the letterhead with the chips");
-  ok(stageOf(M.wva) === "verdict" && stageOf(M.tree) === "explore" && stageOf(M.related) === "explore",
-    "Word vs Action / tree / related issues are in the verdict / explore / explore stages");
+  ok(stageOf(M.wva) === "verdict" && stageOf(M.tree) === "explore",
+    "Word vs Action / tree are in the verdict / explore stages");
   ok(stageOf(M.evidence) === "receipts" && stageOf(M.locker) === "receipts", "Evidence and the Locker card are in the Evidence stage");
   ok(stageOf(M.highlights) === "record" && /behind$/.test(stageOf(M.gaps)), "highlights are in the record stage and gaps in the Behind the file drawer");
-  ok(BODY.split("window.PDXRelatedIssues.sectionHtml(id, p)").length === 2, "related issues is mounted exactly once");
-  const between = BODY.slice(M.tree, M.related).replace(/<!--[\s\S]*?-->/g, "");
-  ok((between.match(/\$\{/g) || []).length === 1, "nothing is mounted between the topic tree and related issues");
+  // The Related Issues section was removed from the profile evidence area.
+  ok(!BODY.includes("window.PDXRelatedIssues.sectionHtml(id, p)"), "related issues is no longer mounted on the profile");
   ok(/function statedListHtml\(pid\) \{\s*return '';/.test(R("word-action.js")), "the stated-positions list is retired: Word vs Action no longer ends with one");
   // The spine's registry agrees: gaps ride at the foot of record.
   ok(SPINE.stageOfTarget ? SPINE.stageOfTarget("pdxsec-gaps") === "behind" : /'pdxsec-gaps': 'behind'/.test(R("profile-spine.js")),

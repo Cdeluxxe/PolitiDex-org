@@ -649,8 +649,8 @@
       lensControlsHtml(pid, lens) +
       '<div class="pdxv3-hm-top">' +
         '<div class="pdxv3-hm-site"><span class="ico" aria-hidden="true">🌳</span>PolitiDex tracks <b>' + siteN + '</b> issues</div>' +
-        '<button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="PolitiDex tracks ' + siteN + ' issues; ' + tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested, ' + tracked + ' on file for this profile — open All Issues by Topic">' +
-        '<b>' + tested + '</b><span class="t">' + (tested === 1 ? 'Stance' : 'Stances') + ' Tested<br>' + tracked + ' on file for this profile</span></button>' +
+        '<button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="PolitiDex tracks ' + siteN + ' issues; ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' weighed, ' + tracked + ' on file for this profile — open All Issues by Topic">' +
+        '<b>' + stated + '</b><span class="t">Stated ' + (stated === 1 ? 'Stance' : 'Stances') + '<br>' + tested + ' weighed</span></button>' +
       '</div>' +
       '<svg class="pdxv3-down" viewBox="0 0 350 16" aria-hidden="true"><path d="M175 0 V10"/><path d="M170 6 L175 12 L180 6"/></svg>' +
       '<div class="pdxv3-stage" style="--v3-vc:' + tone.c + ';--v3-vc2:' + tone.c2 + ';--v3-vbg:' + tone.bg + ';">' +
@@ -674,7 +674,7 @@
         '<path class="mid" d="M175 7 V25"/><path class="mid" d="M170 12 L175 6 L180 12"/><path class="mid" d="M170 20 L175 26 L180 20"/>' +
       '</svg>' +
       '<div class="pdxv3-bottom">' +
-        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-jump="pdxsec-evidence" aria-label="Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested — open Evidence and sources">' +
+        '<button type="button" class="pdxv3-tile pdxv3-word" data-pdxv3-locker="' + esc(pid) + '" aria-label="Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested — open this profile in the Evidence Locker">' +
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
           '<span class="big">' + tested + '</span>' +
           '<span class="sm">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>' +
@@ -707,6 +707,73 @@
       omnibusCalloutHtml(pid, lens, snap);
   }
 
+
+  // ── HOLD THE COUNTS UNTIL THE LIVE STANCES HAVE LANDED ────────────────────
+  // The header's "N Stated Stances / N weighed" pill and the WORD tile count
+  // curated cards plus the Evidence Locker's promoted stances plus the promoted
+  // pipeline cards (/api/stated-positions). On a slow phone the curated cards
+  // alone paint first (Banks: 8 stated / 5 weighed), the Locker then lifts
+  // stated to 61, and the pipeline cards lift weighed to 48 — the counts flip
+  // two or three times while the page loads. Hold the counts behind a clean
+  // loading state until both live reads have finished, one way or the other
+  // (cards, empty, error). A read that never finishes is released by
+  // COUNTS_HOLD_MAX_MS so the header never stays on the loading state.
+  var COUNTS_HOLD_MAX_MS = 30000;
+  var _countsHoldStart = 0, _countsHoldGaveUp = false, _countsHoldTimer = null;
+  var _lockerDone = {}, _lockerAsked = {};
+  function lockerSettled(pid) {
+    var L = window.PDXProfileLocker;
+    // profile-locker.js is injected by stance-tree.js; until it is here the
+    // Locker's promoted stances cannot be on file yet.
+    if (!L || typeof L.loadFor !== 'function') {
+      // Only the person document injects profile-locker.js. When a profile is
+      // painted as a modal fallback on another document, the Locker never
+      // arrives, so there is nothing of its to wait for.
+      try { if (window.__PDX_PERSON_DOC !== true && !window.__pdxLockerLoad) return true; } catch (e) {}
+      return false;
+    }
+    var k = String(pid);
+    if (_lockerDone[k]) return true;
+    if (!_lockerAsked[k]) {
+      _lockerAsked[k] = true;
+      var done = function () { _lockerDone[k] = true; try { schedule(); } catch (e) {} };
+      try { Promise.resolve(L.loadFor(pid)).then(done, done); } catch (e) { _lockerDone[k] = true; }
+    }
+    return !!_lockerDone[k];
+  }
+  function pipelineStancesSettled() {
+    var P = window.PDXPipelineStances;
+    if (!P || typeof P.settled !== 'function') return false;
+    if (!P.settled() && typeof P.load === 'function') { try { P.load(); } catch (e) {} }
+    return !!P.settled();
+  }
+  function countsStillLoading(pid) {
+    try {
+      if (_countsHoldGaveUp) return false;
+      if (typeof fetch !== 'function') return false;
+      var l = lockerSettled(pid);
+      var p = pipelineStancesSettled();
+      if (l && p) return false;
+      if (!_countsHoldStart) _countsHoldStart = Date.now();
+      if (Date.now() - _countsHoldStart >= COUNTS_HOLD_MAX_MS) { _countsHoldGaveUp = true; return false; }
+      if (!_countsHoldTimer) {
+        _countsHoldTimer = setTimeout(function () {
+          _countsHoldTimer = null;
+          _countsHoldGaveUp = true;
+          try { schedule(); } catch (e) {}
+        }, Math.max(0, COUNTS_HOLD_MAX_MS - (Date.now() - _countsHoldStart)));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+  function loadingHeaderHtml() {
+    return '' +
+      '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
+      '<div class="pdxv3-hm-loading" role="status" aria-live="polite">' +
+        '<span class="pdxv3-hm-loading-dot" aria-hidden="true"></span>Loading stated stances and voting record…' +
+      '</div>';
+  }
+
   function mountHeader() {
     var hero = document.querySelector('.profile-hero');
     if (!hero || !hero.parentNode) return;
@@ -714,7 +781,7 @@
     if (!pid) return;
     try { applyProfileDefaultLens(pid); } catch (e) {}
     var html = '';
-    try { html = headerHtml(pid); } catch (e) { html = ''; }
+    try { html = countsStillLoading(pid) ? loadingHeaderHtml() : headerHtml(pid); } catch (e) { html = ''; }
     // The header box lives inside the letterhead grid (row 8: under the photo,
     // name, seat and the Sponsored bills quick-glance bar, above "On this page").
     var box = hero.querySelector('.pdxv3-hm') || hero.parentNode.querySelector(':scope > .pdxv3-hm');
@@ -1077,6 +1144,12 @@
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     if (!t || !t.closest) return;
+    var lk = t.closest('[data-pdxv3-locker]');
+    if (lk) {
+      // The WORD tile opens the Evidence Locker pre-filtered to this profile.
+      var lpid = lk.getAttribute('data-pdxv3-locker') || profilePid();
+      if (lpid) { location.assign('/evidence?pol=' + encodeURIComponent(lpid)); return; }
+    }
     var j = t.closest('[data-pdxv3-jump]');
     if (j) { jump(j.getAttribute('data-pdxv3-jump')); return; }
     var tg = t.closest('[data-pdxv3-toggle]');
@@ -1262,6 +1335,7 @@
       var resched = function () { try { schedule(); } catch (e) {} };
       window.addEventListener('pdx-stated-positions', resched);
       window.addEventListener('pdx-pipeline-timeout', resched);
+      document.addEventListener('pdx-locker-items', resched);
       window.addEventListener('pdx-brief-timeout', resched);
       document.addEventListener('pdx-stated-positions', resched);
     } catch (e) {}

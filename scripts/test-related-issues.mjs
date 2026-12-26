@@ -355,14 +355,8 @@ const LBL = (k) => String(IM[k].label).replace(/^[^A-Za-z0-9]+/, "").trim();
 // 6. wiring
 {
   const pf = R("profiles-full.js");
-  const i = pf.indexOf("window.PDXRelatedIssues.sectionHtml(id, p)");
-  ok(i > 0, "profiles-full.js calls the section");
-  const before = pf.lastIndexOf("<!--PDXSP:", i);
-  // v598: directly under 🌳 All Issues by Topic, in the explore stage.
-  ok(pf.slice(before, before + 20).startsWith("<!--PDXSP:explore-->"), "section sits in the explore stage");
-  const tree = pf.indexOf("window.PDXStanceTree.sectionHtml(id)");
-  ok(tree > before && tree < i, "section follows the topic tree");
-  ok(/typeof window\.PDXRelatedIssues\.sectionHtml === 'function'/.test(pf), "the call is guarded");
+  // The Related Issues section was removed from the profile evidence area.
+  ok(!pf.includes("window.PDXRelatedIssues.sectionHtml(id, p)"), "profiles-full.js no longer mounts the section");
   for (const page of ["index.html", "person.html", "ballot.html", "issue.html"]) {
     ok(R(page).includes('<script defer src="/related-issues.js"></script>'), `${page} loads related-issues.js`);
   }

@@ -857,6 +857,13 @@
     try {
       var host = el(ID_TOPIC_BILLS);
       if (!host) return;
+      // One bill list: when the topic host was folded into the ledger's list,
+      // the jump lands on that list instead of a hidden node.
+      if (host.hidden) {
+        var led = el(ID_LEDGER);
+        var meas = led && led.querySelector ? led.querySelector('section.d1-led-meas') : null;
+        if (meas) host = meas;
+      }
       var scroller = host.closest ? host.closest('.pdxif-body') : null;
       if (scroller && fn(host.getBoundingClientRect) && fn(scroller.getBoundingClientRect)) {
         var top = host.getBoundingClientRect().top - scroller.getBoundingClientRect().top + (scroller.scrollTop || 0);
@@ -1018,6 +1025,250 @@
       });
     });
   }
+  // ── ONE BILL LIST ─────────────────────────────────────────────────────────
+  // The ledger's "Bills on this topic" (formal voting-record bills, with law
+  // status and who voted) and this host's "All bills that touch this topic"
+  // (every bill page tagged with the key) were two nearly identical lists on
+  // one page. They are now one list: the ledger section keeps its header, law
+  // filter and cards, gains every bill that was only in the topic list (same
+  // card shape, linking to the bill page), carries each bill's Supports /
+  // Opposes / Mixed pill, and takes the topic list's Share image button. The
+  // topic host is then hidden, not emptied, so the share card and the helpers
+  // that read it still see the full list. If the ledger has no bill section,
+  // the topic list stays visible as before.
+  function unifyStatusIndex() {
+    var map = {};
+    try {
+      var rows = window.PDX_BILL_SEARCH;
+      if (Array.isArray(rows)) rows.forEach(function (r) {
+        if (r && r[1]) map[String(r[0] || '') + '|' + String(r[1])] = String(r[3] || '');
+      });
+    } catch (e) {}
+    return map;
+  }
+  var UNIFY_LABEL = {
+    enacted: 'Enacted', failed: 'Did not pass', vetoed: 'Vetoed',
+    passed_house: 'Passed House', passed_senate: 'Passed Senate',
+    passed_both: 'Passed House and Senate', pending: 'Pending',
+    introduced: 'Introduced', adopted: 'Adopted', confirmed: 'Confirmed'
+  };
+  function unifyStatus(id, map, official) {
+    var st = map[id] || '';
+    if (st === 'pending' && official && official.docs && official.docs[id]) {
+      var h = official.docs[id].h;
+      var last = Array.isArray(h) && h.length ? h[h.length - 1] : null;
+      if (last && /^Introduced/i.test(String(last[1] || last[2] || ''))) st = 'introduced';
+    }
+    var label = st === 'enacted' ? 'Enacted' : (!st ? 'Status not on file' : (UNIFY_LABEL[st] || 'Pending'));
+    return { group: st === 'enacted' ? 'law' : 'not', kind: st ? st.replace(/[^a-z_]/g, '') : 'unknown', label: label };
+  }
+  function unifyBillLists(key) {
+    var ledHost = el(ID_LEDGER);
+    var topicHost = el(ID_TOPIC_BILLS);
+    if (!ledHost || !topicHost) return;
+    var sec = null, topic = null;
+    try {
+      sec = ledHost.querySelector('section.d1-led-meas');
+      topic = topicHost.querySelector('.pdxif-topics');
+    } catch (e) { return; }
+    var ul = sec ? sec.querySelector('ul.d1-led-bills') : null;
+    if (!sec || !ul || !topic || !topic.querySelector('li.pdxif-bill')) {
+      try { topicHost.hidden = false; topicHost.removeAttribute('data-pdx-unified'); } catch (e) {}
+      // Even with nothing to merge, the ledger's own bills get compact rows.
+      if (sec && ul) { try { foldBillCards(sec, String(key || '')); } catch (e8) {} }
+      return;
+    }
+    var k = String(key || '');
+    var map = unifyStatusIndex();
+    var have = {};
+    var cards = sec.querySelectorAll('li.d1-led-b');
+    for (var c = 0; c < cards.length; c++) have[cards[c].getAttribute('data-pdx-bill') || ''] = cards[c];
+    var items = topic.querySelectorAll('li.pdxif-bill');
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i];
+      var how = li.querySelector('[data-pdx-bill-how]');
+      var id = how ? String(how.getAttribute('data-pdx-bill-how') || '') : '';
+      if (!id) continue;
+      var dir = li.querySelector('.pdxif-dir');
+      var card = have[id];
+      if (!card) {
+        var bar = id.indexOf('|');
+        var sit = bar >= 0 ? id.slice(0, bar) : '';
+        var num = bar >= 0 ? id.slice(bar + 1) : id;
+        var a = li.querySelector('a');
+        var text = a ? String(a.textContent || '').trim() : num;
+        var title = text;
+        if (text.indexOf(num) === 0) title = text.slice(num.length).replace(/^\s*[—:\-–]\s*/, '').trim();
+        var href = a ? a.getAttribute('href') : billDocHref({ sitting: sit, number: num });
+        var st = unifyStatus(id, map, _howOfficialData);
+        card = document.createElement('li');
+        card.className = 'd1-led-b';
+        card.setAttribute('data-pdx-bill', id);
+        card.setAttribute('data-pdx-law', st.group);
+        card.setAttribute('data-pdx-unified-extra', '1');
+        card.innerHTML =
+          '<a class="d1-bdoor is-num" href="' + esc(href) + '" aria-label="' + esc('Open the bill page for ' + num) + '"><span class="d1-led-bnum">' + esc(num) + '</span></a>' +
+          (title && title !== num
+            ? '<a class="d1-bdoor is-ttl" href="' + esc(href) + '" aria-label="' + esc('Open the bill page for ' + num) + '"><span class="d1-led-btitle">' + esc(title) + '</span></a>'
+            : '') +
+          '<span class="d1-led-law is-' + esc(st.group) + (st.kind ? ' is-' + esc(st.kind) : '') + '" data-pdx-law-pill="' + esc(id) + '">' + esc(st.label) + '</span>' +
+          '<span class="d1-led-bwhy pdxif-unified-how"></span>';
+        var slot = card.querySelector('.pdxif-unified-how');
+        var howText = how ? how.querySelector('[data-pdx-how-text]') : null;
+        if (slot && howText) slot.textContent = String(howText.textContent || '').trim();
+        else if (slot && how && String(how.textContent || '').trim()) slot.textContent = String(how.textContent || '').trim();
+        ul.appendChild(card);
+        have[id] = card;
+      }
+      if (card.getAttribute('data-pdx-unified-extra') === '1') {
+        var slot2 = card.querySelector('.pdxif-unified-how');
+        if (slot2 && !String(slot2.textContent || '').trim()) {
+          var ht = how ? how.querySelector('[data-pdx-how-text]') : null;
+          var txt = ht ? String(ht.textContent || '').trim() : (how ? String(how.textContent || '').trim() : '');
+          if (txt) slot2.textContent = txt;
+          else {
+            var lines = [];
+            try { lines = howLinesFor(_howOfficialData, window.PDXBillTopicLines || null, id, k) || []; } catch (e) { lines = []; }
+            if (lines.length) slot2.textContent = lines.join(' ');
+          }
+        }
+      }
+      if (dir && !card.querySelector('.pdxif-dir')) {
+        var pill = dir.cloneNode(true);
+        var law = card.querySelector('.d1-led-law');
+        if (law && law.nextSibling) card.insertBefore(pill, law.nextSibling);
+        else card.appendChild(pill);
+      }
+    }
+    // Header count and law-filter counts over the one combined list.
+    var all = sec.querySelectorAll('li.d1-led-b');
+    var n = sec.querySelector('.d1-led-bn');
+    if (n) n.textContent = String(all.length);
+    var lawN = 0;
+    for (var q = 0; q < all.length; q++) if (all[q].getAttribute('data-pdx-law') === 'law') lawN++;
+    var tabs = sec.querySelectorAll('[data-d1-lawf]');
+    for (var t = 0; t < tabs.length; t++) {
+      var tid = tabs[t].getAttribute('data-d1-lawf');
+      var tn = tabs[t].querySelector('.d1-led-lawtabn');
+      if (tn) tn.textContent = String(tid === 'all' ? all.length : tid === 'law' ? lawN : all.length - lawN);
+    }
+    // The topic list's Share image button moves into the one header.
+    var head = sec.querySelector('.d1-led-billsh');
+    var share = topic.querySelector('.pdxif-topics-head .pdx-shr-btn, .pdxif-topics-head button');
+    if (head && share && !head.querySelector('[data-pdx-tcard]')) head.appendChild(share);
+    try { topicHost.hidden = true; topicHost.setAttribute('data-pdx-unified', k); } catch (e) {}
+    try { foldBillCards(sec, k); } catch (e6) {}
+    // Direction pills just landed, so the stance filter counts are recounted.
+    try {
+      var stabs = sec.querySelectorAll('[data-d1-stancef]');
+      if (stabs.length) {
+        var f0 = sec.getAttribute('data-d1-stanceon') || 'all';
+        stabs[0].click();
+        var back = sec.querySelector('[data-d1-stancef="' + f0 + '"]');
+        if (f0 !== 'all' && back) back.click();
+      }
+    } catch (e7) {}
+  }
+
+  // ── COMPACT, EXPANDABLE BILL ROWS ─────────────────────────────────────────
+  // Each bill in the one "Bills on this topic" list is a compact row by
+  // default: bill number, bill name, law-status badge, stance badge and an
+  // expand chevron. Tapping the row (or the chevron) opens it to show the
+  // plain-language "Worth knowing" line, an "Open bill page" link and the
+  // "Who voted on it" breakdown. Idempotent: unify runs several times.
+  function billHrefOf(card) {
+    var id = String(card.getAttribute('data-pdx-bill') || '');
+    var bar = id.indexOf('|');
+    var sit = bar >= 0 ? id.slice(0, bar) : '';
+    var num = bar >= 0 ? id.slice(bar + 1) : id;
+    var a = card.querySelector('a.d1-bdoor[href], a[href^="/b/"]');
+    if (a) return a.getAttribute('href');
+    if (!num) return '';
+    return billDocHref({ sitting: sit, number: num });
+  }
+  function foldBillCards(sec, key) {
+    var cards = sec.querySelectorAll('li.d1-led-b');
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      if (card.getAttribute('data-pdx-fold') !== '1') {
+        card.setAttribute('data-pdx-fold', '1');
+        card.classList.add('is-folded');
+      }
+      var why = card.querySelector('.d1-led-bwhy');
+      if (why && !why.previousElementSibling?.classList?.contains('pdxif-fold-lbl')) {
+        var lbl = document.createElement('span');
+        lbl.className = 'pdxif-fold-lbl';
+        lbl.textContent = 'Worth knowing';
+        card.insertBefore(lbl, why);
+      }
+      var more = card.querySelector('.pdxif-fold-more');
+      if (!more) {
+        more = document.createElement('span');
+        more.className = 'pdxif-fold-more';
+        card.appendChild(more);
+      }
+      var href = billHrefOf(card);
+      if (href && !more.querySelector('.pdxif-fold-open')) {
+        var open = document.createElement('a');
+        open.className = 'pdxif-fold-open';
+        open.href = href;
+        open.textContent = 'Open bill page';
+        more.appendChild(open);
+      }
+      var cite = card.querySelector('.d1-cite');
+      if (cite && cite.parentNode !== more) more.appendChild(cite);
+      if (!cite && href && !more.querySelector('.pdxif-fold-who')) {
+        var who = document.createElement('a');
+        who.className = 'd1-cite pdxif-fold-who';
+        who.href = href;
+        who.textContent = 'Who voted on it';
+        more.appendChild(who);
+      }
+      if (!card.querySelector('.pdxif-fold-btn')) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pdxif-fold-btn';
+        btn.setAttribute('aria-expanded', card.classList.contains('is-open') ? 'true' : 'false');
+        btn.setAttribute('aria-label', 'Show details for this bill');
+        btn.innerHTML = '<span aria-hidden="true">&#9662;</span>';
+        card.appendChild(btn);
+      }
+    }
+  }
+  function toggleFold(card, force) {
+    var open = typeof force === 'boolean' ? force : !card.classList.contains('is-open');
+    card.classList.toggle('is-open', open);
+    card.classList.toggle('is-folded', !open);
+    var b = card.querySelector('.pdxif-fold-btn');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function bindFoldTaps() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    // Capture phase, so a tap on a compact row expands it instead of reaching
+    // the bill door (the number, the title, or door1's whole-row tap).
+    document.addEventListener('click', function (ev) {
+      try {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var card = t.closest('li.d1-led-b[data-pdx-fold="1"]');
+        if (!card) return;
+        var btn = t.closest('.pdxif-fold-btn');
+        if (btn && card.contains(btn)) {
+          ev.preventDefault(); ev.stopPropagation();
+          toggleFold(card);
+          return;
+        }
+        if (card.classList.contains('is-open')) return;
+        // Compact: any tap on the row that is not a filter expands it.
+        ev.preventDefault();
+        ev.stopPropagation();
+        toggleFold(card, true);
+      } catch (e) {}
+    }, true);
+  }
+  bindFoldTaps();
+  var _howOfficialData = null;
+
   function paintTopicBills(key) {
     var host = el(ID_TOPIC_BILLS);
     if (!host) return;
@@ -1030,7 +1281,19 @@
         if (_key && k !== _key) return;
         try { host.innerHTML = topicBillsHtml(k, rows, official); } catch (e) { return; }
         try { host.hidden = false; } catch (e2) {}
+        _howOfficialData = official || _howOfficialData;
         fillBillHow(host, k);
+        try { unifyBillLists(k); } catch (e3) {}
+        // The plain lines and the official timeline can land after this paint;
+        // run the merge again once they have, so added bills get their line.
+        if (!official) loadHowOfficial(function (o2) {
+          if (!o2 || (_key && k !== _key)) return;
+          _howOfficialData = o2;
+          setTimeout(function () { try { unifyBillLists(k); } catch (e4) {} }, 0);
+        });
+        [60, 400, 1500].forEach(function (ms) {
+          setTimeout(function () { if (!_key || k === _key) { try { unifyBillLists(k); } catch (e5) {} } }, ms);
+        });
         scrollTopicBills();
       });
     });

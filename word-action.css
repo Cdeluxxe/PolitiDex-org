@@ -3399,3 +3399,9 @@
 .pdxwa-term-b b { color: #fff; font-weight: 700; }
 .pdxwa-term-b.is-on { border-color: rgba(245,200,66,0.75); background: rgba(245,200,66,0.14); color: #f5c842; }
 .pdxwa-term-b.is-on b { color: #f5c842; }
+
+/* Stated-stance snippet on the Word vs Action outcome cards (replaces the
+   repeated "N receipts" count). Full width under the issue name and chips. */
+.pdxwa-oc-snip { flex: 1 0 100%; min-width: 0; margin-top: 0.15rem; font-size: 0.74rem; line-height: 1.35;
+  color: #c9d6ea; font-style: italic; overflow-wrap: break-word;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
