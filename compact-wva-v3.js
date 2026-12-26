@@ -629,8 +629,8 @@
       lensControlsHtml(pid, lens) +
       '<div class="pdxv3-hm-top">' +
         '<div class="pdxv3-hm-site"><span class="ico" aria-hidden="true">🌳</span>PolitiDex tracks <b>' + siteN + '</b> issues</div>' +
-        '<button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="PolitiDex tracks ' + siteN + ' issues; ' + tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested, ' + tracked + ' on file for this profile — open All Issues by Topic">' +
-        '<b>' + tested + '</b><span class="t">' + (tested === 1 ? 'Stance' : 'Stances') + ' Tested<br>' + tracked + ' on file for this profile</span></button>' +
+        '<button type="button" class="pdxv3-hm-tot" data-pdxv3-jump="pdxsec-stancetree" aria-label="PolitiDex tracks ' + siteN + ' issues; ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' weighed, ' + tracked + ' on file for this profile — open All Issues by Topic">' +
+        '<b>' + stated + '</b><span class="t">Stated ' + (stated === 1 ? 'Stance' : 'Stances') + '<br>' + tested + ' weighed</span></button>' +
       '</div>' +
       '<svg class="pdxv3-down" viewBox="0 0 350 16" aria-hidden="true"><path d="M175 0 V10"/><path d="M170 6 L175 12 L180 6"/></svg>' +
       '<div class="pdxv3-stage" style="--v3-vc:' + tone.c + ';--v3-vc2:' + tone.c2 + ';--v3-vbg:' + tone.bg + ';">' +
@@ -654,10 +654,8 @@
           '<span class="sm">' + tested + ' tested</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
-        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action equation: ' + tested + ' stances tested across ' + lensActionN + (exM ? ' actions' : ' votes') + ' — open the Word vs Action section">' +
+        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action: ' + tested + ' stated ' + (tested === 1 ? 'stance' : 'stances') + ' weighed across ' + lensActionN + (exM ? ' actions' : ' votes') + ' — open the Word vs Action section">' +
           '<span class="l">Word vs Action</span>' +
-          '<span class="n">' + tested + '</span>' +
-          '<span class="l">stances tested across ' + lensActionN + (exM ? (lensActionN === 1 ? ' action' : ' actions') : (lensActionN === 1 ? ' vote' : ' votes')) + '</span>' +
           chips +
         '</button>' +
         (exH

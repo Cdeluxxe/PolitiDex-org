@@ -193,7 +193,8 @@ console.log("\n── 5 · PR #1932 follow-ups: ACTION total, collapsible callou
   ok(src.includes("(lensActionN === 1 ? 'Action' : 'Actions')") && src.includes("(lensActionN === 1 ? 'Vote' : 'Votes')"), "ACTION tiles label the headline Actions / Votes");
   ok((src.match(/across ' \+ actionTotal \+ topicWordA/g) || []).length >= 2, "ACTION tile subline reads across N topics");
   ok(!/without stance<\/span>/.test(src), "ACTION tile no longer leads with the topic count");
-  ok(src.includes("stances tested across ' + lensActionN"), "middle equation box reads N stances tested across M actions / votes");
+  ok(!src.includes("stances tested across ' + lensActionN"), "middle Word vs Action column drops the repetitive N stances tested across M actions / votes copy");
+  ok(src.includes(`'<span class="l">Word vs Action</span>' +\n          chips +`), "middle Word vs Action column leads with its label and the Backed up / Mixed / Contradicted chips");
   ok(!/voteOnly \+ ' (action|vote) only<\/span>/.test(src), "ACTION tile no longer reads N action only / N vote only");
   // 2. Multi-Topic / Omnibus callout collapses to one toggle line by default.
   ok(/var omnibusCalloutOpen = false;/.test(src), "callout is collapsed by default (module-level state)");

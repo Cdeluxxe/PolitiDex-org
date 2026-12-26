@@ -112,7 +112,7 @@
 .pdxv3-action .sm { color: #b9d3f5; }
 .pdxv3-action .btn { border: 1px solid rgba(96, 165, 250, .6); color: #d6e8ff; background: rgba(59, 130, 246, .18); }
 .pdxv3-mid {
-  margin: 9px 0; padding: 6px 4px; border-radius: 10px;
+  margin: 4px 0; padding: 6px 4px; border-radius: 10px;
   border: 1.5px solid rgba(226, 196, 119, .8); background: rgba(226, 196, 119, .10);
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
   font: inherit; color: inherit; cursor: pointer;
@@ -123,7 +123,9 @@
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .08em;
   text-transform: uppercase; font-size: 12px; color: #f3d98f; line-height: 1;
 }
-.pdxv3-chips { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: 2px; max-width: 100%; }
+.pdxv3-chips { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 3px; max-width: 100%; }
+/* Compact middle column: the Backed up / Mixed / Contradicted chips carry it, so they read a touch larger. */
+.pdxv3-mid .pdxv3-chips span { font-size: 10.5px; padding: 2px 5px; }
 .pdxv3-chips span { font-size: 10px; font-weight: 700; border-radius: 5px; padding: 1px 4px; white-space: nowrap; max-width: 100%; }
 .pdxv3-chips .g { background: rgba(74, 222, 128, .18); color: #86efac; border: 1px solid rgba(74, 222, 128, .45); }
 .pdxv3-chips .y { background: rgba(245, 200, 66, .16); color: #fcd66b; border: 1px solid rgba(245, 200, 66, .45); }
