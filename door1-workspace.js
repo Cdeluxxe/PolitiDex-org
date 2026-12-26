@@ -1519,6 +1519,7 @@
       chips[c].setAttribute('aria-pressed', hit ? 'true' : 'false');
       if (hit) chips[c].classList.add('is-on'); else chips[c].classList.remove('is-on');
     }
+    try { applyAllBuckets(); } catch (eB) {}
     var clr = box.querySelector('.d1-led-clear');
     if (clr) clr.hidden = !on;
     var nm = box.querySelector('.d1-led-nm');
@@ -1921,7 +1922,8 @@
     // substring test and not a second normaliser.
     return '<li class="d1-led-p" id="' + esc(rowId) + '" data-pdx-led-band="' + esc(r.band) + '"' +
       ' data-pdx-led-ch="' + esc(r.ch || '') + '"' +
-      ' data-pdx-led-nm="' + esc(String(r.name || '').toLowerCase()) + '">' +
+      ' data-pdx-led-nm="' + esc(String(r.name || '').toLowerCase()) + '"' +
+      ' data-pdx-led-st="' + esc(stateOfOffice(r.office)) + '">' +
       '<span class="d1-led-hd">' +
         personLink(r.pid, r.name, 'd1-led-a') +
         (r.office ? '<span class="d1-led-o">' + esc(r.office) + '</span>' : '') +
@@ -1945,18 +1947,19 @@
     // — which is a real reading and the wrong one to inherit halfway down a band
     // filed by formal pattern. Continuing a list must not silently re-sort it, so
     // the rest of the band opens in place, in the same order, under a count.
-    var shown = band.rows.slice(0, LEDGER_CAP);
-    var rest = band.rows.slice(LEDGER_CAP);
-    var list = '<ul class="d1-led-people">' + shown.map(function (r) {
+    // ── ONE LIST, PAGED 15 ROWS AT A TIME ───────────────────────────────────
+    // Every row is printed into one list, in the band's own order. The bucket
+    // tools (search, state) and the pager below decide which of them are on
+    // screen: the first 15 matching rows, then 15 more per tap. Nothing is
+    // re-sorted and nothing is dropped from the document.
+    var list = bucketToolsHtml(band) +
+      '<ul class="d1-led-people">' + band.rows.map(function (r) {
       return ledgerRowHtml(r, key);
     }).join('') + '</ul>' +
-      (rest.length
-        ? '<details class="d1-led-more"><summary class="d1-led-msum">' + rest.length +
-          ' more in this band — same reading, same order</summary>' +
-          '<ul class="d1-led-people">' + rest.map(function (r) {
-            return ledgerRowHtml(r, key);
-          }).join('') + '</ul></details>'
-        : '');
+      '<div class="d1-led-pg" data-d1-pg hidden>' +
+        '<span class="d1-led-pgnote" data-d1-pgnote></span>' +
+        '<button type="button" class="d1-led-pgmore" data-d1-pgmore>Show 15 more</button>' +
+      '</div>';
     // ── EACH BAND IS A CLOSED DRAWER ─────────────────────────────────────────
     // Once the records land, three open bands print 24 people each, which on a
     // phone is a scroll of thousands of pixels before the reader reaches the
@@ -2036,7 +2039,6 @@
   // still the only thing that says subject-of-the-bill vs rode-inside, and the
   // row's own tap (see billRowTap) is the one way in. A second button here would
   // be a third destination on a row that already has one.
-  var WHY_BLANK = 'Mapped to this issue; rationale not written yet';
   var WHY_SENT = 2;    // sentences kept
   var WHY_CHARS = 220; // and the line budget inside them, the dossier row's own
   function whySplit(t) {
@@ -2055,12 +2057,388 @@
       var f = window._pdxReaderRationale;
       if (fn(f)) { try { t = String(f(raw) || ''); } catch (e) { t = ''; } }
     }
-    if (!t) return WHY_BLANK;
+    if (!t) return whyFallback(m);
     var sent = whySplit(t);
     if (sent.length > WHY_SENT) t = sent.slice(0, WHY_SENT).join(' ').trim();
     if (t.length > WHY_CHARS) t = t.slice(0, WHY_CHARS).replace(/\s+\S*$/, '') + '…';
-    return t || WHY_BLANK;
+    return t || whyFallback(m);
   }
+
+  // NO RATIONALE ON FILE: the card still says what the bill is, in the bill's own
+  // title, rather than announcing that a sentence was never written. The topic
+  // line from bill-official.json replaces this once it loads (see fillMeasureWhy).
+  function whyFallback(m) {
+    var t = String((m && (m.title || m.number)) || '').trim();
+    return t || 'Bill on file for this topic';
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // BILLS ON THIS TOPIC · law status, the law filter, plain-English lines
+  // ══════════════════════════════════════════════════════════════════════════
+  // The status is the bill index's own (bill-search-index.js, PDX_BILL_SEARCH,
+  // row [sitting, number, title, status, ...]), keyed by sitting AND number so
+  // H.R. 1 of the 117th (failed) is never read as H.R. 1 of the 119th (enacted).
+  // Only `enacted` is law. Everything else is not enacted, and the pill says
+  // which kind of not-enacted it is where the index knows.
+  var LAW_LABEL = {
+    enacted: 'Enacted · Law',
+    failed: 'Did not pass',
+    vetoed: 'Vetoed · not law',
+    passed_house: 'Not enacted · Pending',
+    passed_senate: 'Not enacted · Pending',
+    passed_both: 'Not enacted · Pending',
+    pending: 'Not enacted · Pending',
+    introduced: 'Not enacted · Pending',
+    adopted: 'Adopted · not law',
+    confirmed: 'Confirmed'
+  };
+  function billStatusIndex() {
+    var map = {}, rows = null;
+    try { rows = window.PDX_BILL_SEARCH; } catch (e) { rows = null; }
+    if (Array.isArray(rows)) {
+      rows.forEach(function (r) {
+        if (r && r[1]) map[String(r[0] || '') + '|' + String(r[1])] = String(r[3] || '');
+      });
+    }
+    try {
+      var idx = window.PDX_BILLS_INDEX;
+      if (Array.isArray(idx)) idx.forEach(function (b) {
+        if (!b || !b.number || !b.status) return;
+        var k = String(billSitOf(b) || b.congress || '') + '|' + String(b.number);
+        if (!map[k]) map[k] = String(b.status);
+      });
+    } catch (e) {}
+    return map;
+  }
+  function lawOf(status) {
+    var st = String(status || '');
+    if (st === 'enacted') return { group: 'law', kind: 'enacted', label: LAW_LABEL.enacted };
+    if (!st) return { group: 'not', kind: 'unknown', label: 'Not enacted' };
+    return { group: 'not', kind: st.replace(/[^a-z_]/g, ''), label: LAW_LABEL[st] || 'Not enacted' };
+  }
+  function billLawStatus(m) {
+    var map = billStatusIndex();
+    var k = String((m && m.sit) || '') + '|' + String((m && m.number) || '');
+    return lawOf(map[k] || '');
+  }
+  function lawFilterHtml(led) {
+    var law = 0, not = 0;
+    (led.measures || []).forEach(function (m) {
+      if (billLawStatus(m).group === 'law') law++; else not++;
+    });
+    function tab(id, lb, n) {
+      return '<button type="button" class="d1-led-lawtab' + (id === 'all' ? ' is-on' : '') + '"' +
+        ' data-d1-lawf="' + id + '" aria-pressed="' + (id === 'all' ? 'true' : 'false') + '">' +
+        esc(lb) + ' <span class="d1-led-lawtabn">' + n + '</span></button>';
+    }
+    return '<div class="d1-led-lawf" role="group" aria-label="Filter bills by whether they became law">' +
+      tab('all', 'All', (led.measures || []).length) +
+      tab('law', 'Enacted (In Law)', law) +
+      tab('not', 'Not Enacted', not) +
+    '</div>' +
+    '<p class="d1-led-lawnone" data-d1-lawnone hidden>No bills in this group.</p>';
+  }
+
+  // The curator's rationale, cleaned, or '' — the same read measureWhy makes.
+  function measureRationale(m) {
+    var raw = (m && m.rat) ? String(m.rat) : '';
+    if (!raw) return '';
+    var f = window._pdxReaderRationale;
+    if (!fn(f)) return '';
+    try { return String(f(raw) || ''); } catch (e) { return ''; }
+  }
+  function measureWhyIsRationale(m) { return !!measureRationale(m); }
+
+  var _officialP = null, _official = null;
+  function loadOfficial(cb) {
+    if (_official) { cb(_official); return; }
+    if (!_officialP) {
+      _officialP = (typeof fetch === 'function'
+        ? fetch('/bill-official.json', { headers: { accept: 'application/json' } })
+            .then(function (r) { return r.ok ? r.json() : null; })
+        : Promise.resolve(null)).catch(function () { return null; });
+    }
+    _officialP.then(function (d) { if (d) _official = d; cb(d); });
+  }
+  var _searchP = null;
+  function loadBillSearchIdx(cb) {
+    try { if (Array.isArray(window.PDX_BILL_SEARCH)) { cb(); return; } } catch (e) {}
+    if (!_searchP) {
+      _searchP = new Promise(function (resolve) {
+        try {
+          var sc = document.createElement('script');
+          sc.src = '/bill-search-index.js';
+          sc.onload = function () { resolve(); };
+          sc.onerror = function () { resolve(); };
+          (document.head || document.documentElement).appendChild(sc);
+        } catch (e) { resolve(); }
+      });
+    }
+    _searchP.then(function () { cb(); });
+  }
+  // Topic line for this bill on this key: ledger provision plains first, then the
+  // bill page's effect line — the same order issue-file.js's howLinesFor uses.
+  function topicLineFor(official, id, key) {
+    if (!official) return '';
+    var pl = official.plains && official.plains[id] && official.plains[id][key];
+    if (Array.isArray(pl) && pl.length) {
+      var t = pl.map(function (x) { return typeof x === 'string' ? x : (x && x.line) || ''; }).filter(Boolean).join(' ');
+      if (t.trim()) return t.trim();
+    }
+    var fx = official.effects && official.effects[id] && official.effects[id][key];
+    if (typeof fx === 'string' && fx.trim()) return fx.trim();
+    return '';
+  }
+  function anyLineFor(official, id) {
+    var fx = official && official.effects && official.effects[id];
+    if (!fx || typeof fx !== 'object') return '';
+    var ks = Object.keys(fx).sort();
+    for (var i = 0; i < ks.length; i++) {
+      if (typeof fx[ks[i]] === 'string' && fx[ks[i]].trim()) return fx[ks[i]].trim();
+    }
+    return '';
+  }
+  function clipLine(t) {
+    t = String(t || '').trim();
+    if (t.length > 260) t = t.slice(0, 260).replace(/\s+\S*$/, '') + '…';
+    return t;
+  }
+  function fillMeasureWhy(official) {
+    var slots = document.querySelectorAll('.d1-led-bwhy[data-pdx-mwhy]');
+    for (var i = 0; i < slots.length; i++) {
+      var el0 = slots[i];
+      if (el0.getAttribute('data-pdx-mwhy-rat') === '1') continue;
+      var id = el0.getAttribute('data-pdx-mwhy') || '';
+      var key = el0.getAttribute('data-pdx-mkey') || '';
+      var line = topicLineFor(official, id, key) || anyLineFor(official, id);
+      if (line) {
+        el0.textContent = clipLine(line);
+        el0.setAttribute('data-pdx-mwhy-filled', '1');
+      }
+    }
+  }
+  function refreshLawPills() {
+    var map = billStatusIndex();
+    var pills = document.querySelectorAll('[data-pdx-law-pill]');
+    for (var i = 0; i < pills.length; i++) {
+      var p = pills[i];
+      var st = lawOf(map[p.getAttribute('data-pdx-law-pill')] || '');
+      p.textContent = st.label;
+      p.className = 'd1-led-law is-' + st.group + (st.kind ? ' is-' + st.kind : '');
+      var li = p.closest ? p.closest('li.d1-led-b') : p.parentNode;
+      if (li) li.setAttribute('data-pdx-law', st.group);
+    }
+    var secs = document.querySelectorAll('.d1-led-meas');
+    for (var s = 0; s < secs.length; s++) recountLaw(secs[s]);
+  }
+  function recountLaw(sec) {
+    var cards = sec.querySelectorAll('li.d1-led-b');
+    var law = 0;
+    for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute('data-pdx-law') === 'law') law++;
+    var tabs = sec.querySelectorAll('[data-d1-lawf]');
+    for (var t = 0; t < tabs.length; t++) {
+      var id = tabs[t].getAttribute('data-d1-lawf');
+      var n = tabs[t].querySelector('.d1-led-lawtabn');
+      if (n) n.textContent = String(id === 'all' ? cards.length : id === 'law' ? law : cards.length - law);
+    }
+    applyLawFilter(sec);
+  }
+  function applyLawFilter(sec) {
+    var f = sec.getAttribute('data-d1-lawon') || 'all';
+    var tabs = sec.querySelectorAll('[data-d1-lawf]');
+    for (var t = 0; t < tabs.length; t++) {
+      var on = tabs[t].getAttribute('data-d1-lawf') === f;
+      tabs[t].setAttribute('aria-pressed', on ? 'true' : 'false');
+      tabs[t].classList.toggle('is-on', on);
+    }
+    var shown = 0;
+    var cards = sec.querySelectorAll('li.d1-led-b');
+    for (var i = 0; i < cards.length; i++) {
+      var ok = f === 'all' || cards[i].getAttribute('data-pdx-law') === f;
+      cards[i].hidden = !ok;
+      if (ok) shown++;
+    }
+    var bands = sec.querySelectorAll('.d1-led-mband');
+    for (var b = 0; b < bands.length; b++) {
+      var any = false, bc = bands[b].querySelectorAll('li.d1-led-b');
+      for (var j = 0; j < bc.length; j++) if (!bc[j].hidden) any = true;
+      bands[b].hidden = !any;
+    }
+    var none = sec.querySelector('[data-d1-lawnone]');
+    if (none) none.hidden = shown > 0;
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // POLITICIAN BUCKETS · search, state, 15 at a time
+  // ══════════════════════════════════════════════════════════════════════════
+  var US_STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware',
+    'Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine',
+    'Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada',
+    'New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma',
+    'Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah',
+    'Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming','District of Columbia',
+    'Puerto Rico','Guam','American Samoa','U.S. Virgin Islands','Northern Mariana Islands'];
+  function stateOfOffice(office) {
+    var t = ' ' + String(office || '').replace(/[·,()]/g, ' ') + ' ';
+    var best = '';
+    for (var i = 0; i < US_STATES.length; i++) {
+      var re = new RegExp('\\s' + US_STATES[i].replace(/\./g, '\\.') + '(?=[\\s\'])', 'i');
+      if (re.test(t) && US_STATES[i].length > best.length) best = US_STATES[i];
+    }
+    return best;
+  }
+  function bucketToolsHtml(band) {
+    var states = {};
+    band.rows.forEach(function (r) { var st = stateOfOffice(r.office); if (st) states[st] = 1; });
+    var names = Object.keys(states).sort();
+    var id = 'd1-bq-' + String(band.id).replace(/[^a-z0-9_-]/gi, '');
+    return '<div class="d1-led-btools" data-d1-btools>' +
+      '<label class="d1-led-bql"><span class="d1-led-btl">Search</span>' +
+        '<input type="search" class="d1-led-bq" data-d1-bq placeholder="Search by name" autocomplete="off"' +
+        ' aria-label="' + esc('Search ' + band.lb + ' by name') + '"></label>' +
+      (names.length
+        ? '<label class="d1-led-bstl"><span class="d1-led-btl">State</span>' +
+          '<select class="d1-led-bst" data-d1-bst aria-label="' + esc('Filter ' + band.lb + ' by state') + '">' +
+            '<option value="">All states</option>' +
+            names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('') +
+          '</select></label>'
+        : '') +
+    '</div>';
+  }
+  var PAGE = 15;
+  function bucketOf(node) {
+    var sec = node && node.closest ? node.closest('section.d1-led-band') : null;
+    return sec;
+  }
+  function applyBucket(sec) {
+    if (!sec) return;
+    var q = String(sec.getAttribute('data-d1-bqv') || '').trim().toLowerCase();
+    var st = String(sec.getAttribute('data-d1-bstv') || '');
+    var shown = parseInt(sec.getAttribute('data-d1-pgshown') || '', 10) || PAGE;
+    var rows = sec.querySelectorAll('li.d1-led-p');
+    var match = 0, vis = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var li = rows[i];
+      // The page-wide slice hides rows with `hidden`; those stay out.
+      if (li.hidden) { li.classList.remove('d1-pg-off'); continue; }
+      var ok = (!q || (li.getAttribute('data-pdx-led-nm') || '').indexOf(q) >= 0) &&
+        (!st || (li.getAttribute('data-pdx-led-st') || '') === st);
+      if (ok) {
+        match++;
+        if (match <= shown) { li.classList.remove('d1-pg-off'); vis++; }
+        else li.classList.add('d1-pg-off');
+      } else li.classList.add('d1-pg-off');
+    }
+    var pg = sec.querySelector('[data-d1-pg]');
+    if (!pg) return;
+    var note = pg.querySelector('[data-d1-pgnote]');
+    var more = pg.querySelector('[data-d1-pgmore]');
+    var total = 0;
+    for (var k = 0; k < rows.length; k++) if (!rows[k].hidden) total++;
+    pg.hidden = total <= PAGE && !q && !st;
+    if (note) {
+      note.textContent = match
+        ? 'Showing ' + vis + ' of ' + match + ((q || st) ? ' matching' : '')
+        : 'No politicians match.';
+    }
+    if (more) {
+      var left = match - vis;
+      more.hidden = left <= 0;
+      more.textContent = 'Show ' + Math.min(PAGE, Math.max(left, 0)) + ' more';
+    }
+  }
+  function applyAllBuckets() {
+    var secs = document.querySelectorAll('section.d1-led-band');
+    for (var i = 0; i < secs.length; i++) applyBucket(secs[i]);
+  }
+  function decorateLedgers() {
+    try { applyAllBuckets(); } catch (e) {}
+    try {
+      var secs = document.querySelectorAll('.d1-led-meas');
+      for (var i = 0; i < secs.length; i++) recountLaw(secs[i]);
+    } catch (e) {}
+    if (document.querySelector('.d1-led-bwhy[data-pdx-mwhy]')) {
+      loadOfficial(function (d) { if (d) { try { fillMeasureWhy(d); } catch (e) {} } });
+    }
+    if (document.querySelector('[data-pdx-law-pill]')) {
+      var have = false;
+      try { have = Array.isArray(window.PDX_BILL_SEARCH); } catch (e) {}
+      if (have) { try { refreshLawPills(); } catch (e) {} }
+      else loadBillSearchIdx(function () { try { refreshLawPills(); } catch (e) {} });
+    }
+  }
+  var _decSoon = 0;
+  function decorateSoon() {
+    if (_decSoon) return;
+    _decSoon = 1;
+    setTimeout(function () { _decSoon = 0; decorateLedgers(); }, 30);
+  }
+  function bindLedgerTools() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var tab = t.closest('[data-d1-lawf]');
+      if (tab) {
+        var sec = tab.closest('.d1-led-meas');
+        if (sec) { sec.setAttribute('data-d1-lawon', tab.getAttribute('data-d1-lawf')); applyLawFilter(sec); }
+        ev.preventDefault();
+        return;
+      }
+      var more = t.closest('[data-d1-pgmore]');
+      if (more) {
+        var b = bucketOf(more);
+        if (b) {
+          var cur = parseInt(b.getAttribute('data-d1-pgshown') || '', 10) || PAGE;
+          b.setAttribute('data-d1-pgshown', String(cur + PAGE));
+          applyBucket(b);
+        }
+        ev.preventDefault();
+      }
+    });
+    document.addEventListener('input', function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute || !t.hasAttribute('data-d1-bq')) return;
+      var b = bucketOf(t);
+      if (!b) return;
+      b.setAttribute('data-d1-bqv', t.value || '');
+      b.setAttribute('data-d1-pgshown', String(PAGE));
+      applyBucket(b);
+    });
+    document.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (!t || !t.hasAttribute) return;
+      if (t.hasAttribute('data-d1-bst')) {
+        var b = bucketOf(t);
+        if (!b) return;
+        b.setAttribute('data-d1-bstv', t.value || '');
+        b.setAttribute('data-d1-pgshown', String(PAGE));
+        applyBucket(b);
+      }
+    });
+    try { window.addEventListener('pdx-issue-votes', decorateSoon); } catch (e) {}
+    try {
+      var MO = window.MutationObserver;
+      if (MO) {
+        var start = function () {
+          if (!document.body) return;
+          new MO(function (muts) {
+            for (var i = 0; i < muts.length; i++) {
+              var a = muts[i].addedNodes;
+              for (var j = 0; j < a.length; j++) {
+                var n = a[j];
+                if (n.nodeType === 1 && ((n.matches && n.matches('.d1-led-meas, .d1-led-band, .d1-led-bfold')) ||
+                    (n.querySelector && n.querySelector('.d1-led-meas, .d1-led-band')))) { decorateSoon(); return; }
+              }
+            }
+          }).observe(document.body, { childList: true, subtree: true });
+        };
+        if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+      }
+    } catch (e) {}
+    [600, 1500, 3500, 7000].forEach(function (ms) { setTimeout(decorateLedgers, ms); });
+  }
+  bindLedgerTools();
 
   function measuresHtml(led) {
     if (!led.measures.length) return '';
@@ -2102,23 +2480,27 @@
           ' aria-label="' + esc('Open the bill file for ' + m.number) + '">' +
           span + '</button>';
       }
-      return '<li class="d1-led-b">' +
+      var bid = String(m.sit || '') + '|' + String(m.number || '');
+      var st = billLawStatus(m);
+      return '<li class="d1-led-b" data-pdx-bill="' + esc(bid) + '" data-pdx-law="' + esc(st.group) + '">' +
         bdoor('d1-led-bnum', 'is-num', esc(m.number || m.title || 'On file')) +
         // A record row often carries no title beyond its own number, and printing
         // the number twice reads as a title nobody wrote. Withheld when it adds
         // nothing; never substituted with a guess at what the measure was about.
         (m.title && m.title !== m.number
           ? bdoor('d1-led-btitle', 'is-ttl', esc(m.title)) : '') +
-        // FLOOR MACHINERY, MARKED ON THE CARD RATHER THAN ONLY IN A BAND. A bill
-        // that had a substantive vote AND a motion on it bands with its label and
-        // wears this pill, so the fact does not disappear when the band does not
-        // claim it.
-        (m.proc ? '<span class="d1-led-btag is-proc">procedural</span>' : '') +
+        // THE BILL'S OWN STATUS, NOT ONE VOTE'S KIND. The pill used to say
+        // "procedural" when the acts on file were floor machinery, which told a
+        // reader about one step rather than about the bill. It now says whether
+        // the bill itself became law, off the bill index's own status.
+        '<span class="d1-led-law is-' + esc(st.group) + (st.kind ? ' is-' + esc(st.kind) : '') + '"' +
+          ' data-pdx-law-pill="' + esc(bid) + '">' + esc(st.label) + '</span>' +
         // THE WHY-LINE. Under the label it qualifies and above everything the row
         // says about people, because a reader scanning this list is asking what
         // the bill is doing here before they ask who voted on it. Plain text, by
         // the rule in the note over measureWhy.
-        '<span class="d1-led-bwhy">' + esc(measureWhy(m)) + '</span>' +
+        '<span class="d1-led-bwhy" data-pdx-mwhy="' + esc(bid) + '" data-pdx-mkey="' + esc(led.key || '') + '"' +
+          (measureWhyIsRationale(m) ? ' data-pdx-mwhy-rat="1"' : '') + '>' + esc(measureWhy(m)) + '</span>' +
         (sides ? '<span class="d1-led-bwho">' + sides + '</span>' : '') +
         (m.number
           ? '<button type="button" class="d1-cite" onclick="return window.pdxDoor1Bill(\'' +
@@ -2129,22 +2511,19 @@
     function bandOf(b, key) {
       var shown = b.rows.slice(0, MEAS_CAP);
       var rest = b.rows.slice(MEAS_CAP);
+      // No band heading: the one "Bills on this topic" header above names the
+      // list, and the law filter below it is how a reader narrows it. The band
+      // keeps its id so the letterhead's "See the measures" doors still land.
       return '<section class="d1-led-mband is-' + esc(b.id) + '" id="' +
-          esc(measBandAnchor(key, b.id)) + '">' +
-        '<div class="d1-led-bh"><span class="d1-led-bt">' + esc(b.lb) + '</span>' +
-          '<span class="d1-led-bn">' + b.rows.length + '</span></div>' +
-        '<ul class="d1-led-bills">' + shown.map(card).join('') + '</ul>' +
-        (rest.length
-          ? '<details class="d1-led-bmore"><summary class="d1-led-bmsum">' + rest.length +
-            ' more measure' + (rest.length === 1 ? '' : 's') + ' — same label</summary>' +
-            '<ul class="d1-led-bills">' + rest.map(card).join('') + '</ul></details>'
-          : '') +
+          esc(measBandAnchor(key, b.id)) + '" data-d1-mband="' + esc(b.lb) + '">' +
+        '<ul class="d1-led-bills">' + b.rows.map(card).join('') + '</ul>' +
       '</section>';
     }
     return '<section class="d1-led-meas" id="' + esc(measAnchor(led.key)) + '">' +
-      '<div class="d1-led-bh"><span class="d1-led-bt">Measures on file</span>' +
+      '<div class="d1-led-bh d1-led-billsh"><h2 class="d1-led-bt d1-led-billst">Bills on this topic</h2>' +
         '<span class="d1-led-bn">' + led.measures.length + '</span></div>' +
       '<p class="d1-led-msub">Formal voting-record bills mapped to this topic.</p>' +
+      lawFilterHtml(led) +
       measureBands(led.measures).map(function (b) { return bandOf(b, led.key); }).join('') +
       // HOW TO READ THIS PAGE. The explainer that used to sit between the heading and
       // the first card now sits at the bottom, closed. Same words; the page opens on
@@ -2181,6 +2560,7 @@
   function ledgerHtml(led) {
     var key = led.key;
     var head = censusHtml(led);
+    var pplHead = '<h2 class="d1-led-pplh">All politicians who have touched this topic</h2>';
     if (!led.people) {
       // NOT AN EMPTY RECORD WHILE A READ IS OUT. Only once every person the issue
       // read discovered has a warm record may this pane say the key holds nothing.
@@ -2209,7 +2589,7 @@
     var open = led.bands.filter(function (b) { return !b.tail; })
       .map(function (b) { return bandHtml(b, key); }).join('');
     var wall = ledgerWall();
-    return head +
+    return pplHead + head +
       // The two orderings this list is NOT. Said without naming a caucus, because
       // no token of that field is allowed into this desk's markup at all — see the
       // header note. What the sentence promises is what the comparator does.
