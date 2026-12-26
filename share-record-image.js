@@ -4247,6 +4247,108 @@
       .map(function (o) { return o.r; });
   }
 
+  // ── PROFILE SHARE CARD: SCOPE (Focused by default) ─────────────────────────
+  // The profile's Word vs Action header offers All Votes / Focused / Omnibus
+  // (All Actions / Focused / Multi-Topic for executives). The share card shows
+  // the Focused score whenever a Focused score is published for the politician,
+  // unless the visitor tapped a scope pill themselves, in which case the card
+  // follows their choice. With no published Focused score (executives without
+  // narrow actions, members with no focused votes) it falls back to All Votes.
+  function profileIsExec(pid) {
+    try { return typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec'; } catch (e) { return false; }
+  }
+  function profileScopeLabel(scope, exec) {
+    if (scope === 'focused') return exec ? 'FOCUSED ACTIONS' : 'FOCUSED BILLS';
+    if (scope === 'bundled') return exec ? 'MULTI-TOPIC ACTIONS' : 'OMNIBUS BILLS';
+    return exec ? 'ALL ACTIONS' : 'ALL VOTES';
+  }
+  function profileLensEntry(pid, lens) {
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.lensScores === 'function') {
+        var ls = BF.lensScores(pid);
+        var e = ls && ls[lens];
+        if (e) return e;
+      }
+    } catch (e2) {}
+    // No lens snapshot on the page: read the engine directly at that lens.
+    try {
+      var WA = window.PDXWordAction, VR = window.PDXVotingRecord;
+      if (!WA || typeof WA.read !== 'function') return null;
+      var r = (VR && typeof VR.withBillFocusLens === 'function')
+        ? VR.withBillFocusLens(lens, function () { return WA.read(pid); })
+        : (lens === 'all' ? WA.read(pid) : null);
+      if (!r) return null;
+      var pct = typeof r.pct === 'number' ? r.pct : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : null);
+      return { pct: pct, word: (r.verdict && r.verdict.label) || '', slotCount: (r.coverage && r.coverage.tested) || 0 };
+    } catch (e3) { return null; }
+  }
+  function profileLensPublished(e) {
+    return !!(e && typeof e.pct === 'number' && isFinite(e.pct));
+  }
+  function profileShareScope(pid) {
+    var VR = window.PDXVotingRecord;
+    var counts = null;
+    try { counts = (VR && typeof VR.billFocusCounts === 'function') ? VR.billFocusCounts(pid) : null; } catch (e) { counts = null; }
+    var focusedOk = profileLensPublished(profileLensEntry(pid, 'focused')) && !(counts && counts.focused === 0);
+    var chosen = false, active = 'all';
+    try {
+      var CW = window.PDXCompactWva;
+      if (CW && typeof CW.lensChosenByUser === 'function') chosen = !!CW.lensChosenByUser(pid);
+    } catch (e) { chosen = false; }
+    if (chosen) {
+      try { active = (VR && typeof VR.billFocusLens === 'function') ? (VR.billFocusLens() || 'all') : 'all'; } catch (e) { active = 'all'; }
+      if (active === 'focused' && !focusedOk) return 'all';
+      if (active === 'bundled') {
+        if (counts && counts.bundled === 0) return focusedOk ? 'focused' : 'all';
+        if (!profileLensPublished(profileLensEntry(pid, 'bundled'))) return focusedOk ? 'focused' : 'all';
+      }
+      return active;
+    }
+    return focusedOk ? 'focused' : 'all';
+  }
+
+  // ── PROFILE SHARE CARD: BALANCED STRONGEST PATTERNS ────────────────────────
+  // Up to 2 Supports, 2 Mixed (ran both ways) and 2 Against, each bucket in the
+  // strength order the formal-record index published it in. A bucket with fewer
+  // than 2 hands its empty slots to the other buckets, strongest first.
+  function profilePatternBucket(x, fromSplits) {
+    if (!x) return 'supports';
+    if (fromSplits || x.tier === 'split' || x.split) return 'mixed';
+    var lab = String(x.patLabel || x.labelSide || (x.tier && typeof x.tier === 'object' && x.tier.label) || x.side || '');
+    if (/split|both ways|mixed/i.test(lab)) return 'mixed';
+    var a = x.advances, o = x.opposes;
+    if (typeof a === 'number' && typeof o === 'number' && a !== o) return o > a ? 'against' : 'supports';
+    if (/oppos|against/i.test(lab) || x.dir === 'oppose') return 'against';
+    return 'supports';
+  }
+  function balanceProfilePatterns(tops, splits, limit) {
+    limit = limit || 6;
+    var order = ['supports', 'mixed', 'against'];
+    var buckets = { supports: [], mixed: [], against: [] };
+    (tops || []).forEach(function (x, i) { if (x) buckets[profilePatternBucket(x, false)].push({ x: x, i: i }); });
+    (splits || []).forEach(function (x, i) { if (x) buckets.mixed.push({ x: x, i: i }); });
+    var picked = { supports: [], mixed: [], against: [] };
+    var n = 0;
+    order.forEach(function (b) {
+      picked[b] = buckets[b].slice(0, 2);
+      n += picked[b].length;
+    });
+    if (n < limit) {
+      var rest = [];
+      order.forEach(function (b, bi) {
+        buckets[b].slice(2).forEach(function (o) { rest.push({ x: o.x, i: o.i, b: b, bi: bi }); });
+      });
+      // Strongest first: position within its own strongest-first bucket, then bucket order.
+      rest.sort(function (p, q) { return p.i !== q.i ? p.i - q.i : p.bi - q.bi; });
+      for (var k = 0; k < rest.length && n < limit; k++) { picked[rest[k].b].push(rest[k]); n++; }
+      order.forEach(function (b) { picked[b].sort(function (p, q) { return p.i - q.i; }); });
+    }
+    var out = [];
+    order.forEach(function (b) { picked[b].forEach(function (o) { out.push(o.x); }); });
+    return out;
+  }
+
   function fromProfile(data, pid) {
     data = data || {};
     var id = clean(data.pid || pid);
@@ -4310,8 +4412,10 @@
     }
 
     var formalIn = data.formal || {};
-    var tops = profileTreeSort((formalIn.tops || []).map(normRow).filter(Boolean), id).slice(0, 3);
-    var splits = profileTreeSort((formalIn.splits || []).map(normRow).filter(Boolean), id).slice(0, 3);
+    // A balanced Strongest Patterns list (live profile card) carries up to 6 rows
+    // and no separate Ran both ways group; caller-built payloads keep 3 + 3.
+    var tops = profileTreeSort((formalIn.tops || []).map(normRow).filter(Boolean), id).slice(0, formalIn.balanced ? 6 : 3);
+    var splits = formalIn.balanced ? [] : profileTreeSort((formalIn.splits || []).map(normRow).filter(Boolean), id).slice(0, 3);
 
     return {
       kind: 'profile',
@@ -4325,7 +4429,8 @@
       statedCount: typeof data.statedCount === 'number' ? data.statedCount : null,
       billsSponsored: typeof data.billsSponsored === 'number' ? data.billsSponsored : null,
       billsCosponsored: typeof data.billsCosponsored === 'number' ? data.billsCosponsored : null,
-      wva: { pct: wvaPct, label: wvaLabel, headline: wvaHeadline, sub: wvaSub, tone: wvaTone },
+      wva: { pct: wvaPct, label: wvaLabel, headline: wvaHeadline, sub: wvaSub, tone: wvaTone,
+        scope: clean(wvaIn.scope), scopeLabel: clean(wvaIn.scopeLabel) },
       byTopic: data.byTopic || null,
       evidence: data.evidence || null,
       votingRecord: data.votingRecord || null,
@@ -4336,7 +4441,8 @@
         note: clean(formalIn.note),
         tops: tops,
         splits: splits,
-        tailNote: clean(formalIn.tailNote)
+        tailNote: clean(formalIn.tailNote),
+        balanced: !!formalIn.balanced
       },
       sourceNote: clean(data.sourceNote || profileSourceNote({ office: office })),
       updatedText: todayUpdatedText(data.updated || data.updatedAt),
@@ -4346,6 +4452,20 @@
 
   function profileRecord(pid) {
     pid = clean(pid);
+    var scope = profileShareScope(pid);
+    var VR0 = window.PDXVotingRecord || null;
+    if (scope !== 'all' && VR0 && typeof VR0.withBillFocusLens === 'function') {
+      // Build the whole card at the chosen scope, then put the page's own lens back.
+      try {
+        return VR0.withBillFocusLens(scope, function () { return profileRecordAt(pid, scope); });
+      } catch (e) {}
+    }
+    return profileRecordAt(pid, scope);
+  }
+
+  function profileRecordAt(pid, scope) {
+    pid = clean(pid);
+    scope = scope || 'all';
     var p = profileOf(pid) || {};
     var CS = window.PDXConsistency || null;
     var WA = window.PDXWordAction || null;
@@ -4377,6 +4497,7 @@
     } catch (e) {}
 
     var wva = {};
+    var lensEntry = profileLensEntry(pid, scope);
     if (waRead) {
       var noLane = WA && typeof WA.noFormalLane === 'function' && WA.noFormalLane(pid, waRead, p);
       if (!noLane && typeof waRead.pct === 'number' && isFinite(waRead.pct)) wva.pct = Math.round(waRead.pct);
@@ -4390,17 +4511,39 @@
         wva.scorable = waRead.coverage.scorable;
       }
     }
+    // The scope's own published figure and verdict word, as the header shows them.
+    var scopeNoLane = false;
+    try { scopeNoLane = !!(WA && typeof WA.noFormalLane === 'function' && waRead && WA.noFormalLane(pid, waRead, p)); } catch (e) { scopeNoLane = false; }
+    if (!scopeNoLane && profileLensPublished(lensEntry)) {
+      wva.pct = Math.round(lensEntry.pct);
+      if (lensEntry.word) wva.label = clean(lensEntry.word);
+    } else if (scope !== 'all' && !profileLensPublished(lensEntry)) {
+      // Scope chosen but nothing published there: do not print another scope's number under this label.
+      wva.pct = undefined;
+    }
+    wva.scope = scope;
+    wva.scopeLabel = profileScopeLabel(scope, profileIsExec(pid));
 
     function mapShapeRow(x) {
       if (!x) return null;
       var k = clean(x.key || x.issueKey);
       var lbl = clean(x.label || issueLabelOf(k));
-      var side = clean((x.tier && x.tier.label) || x.labelSide || (x.split ? 'Split' : (x.dir === 'oppose' ? 'Opposes' : 'Supports')));
+      var bucket = profilePatternBucket(x, false);
+      var side = clean(x.patLabel || (x.tier && typeof x.tier === 'object' && x.tier.label) || x.labelSide || '');
+      if (!side || (bucket === 'against' && !/oppos|against/i.test(side)) || (bucket === 'mixed' && !/split|both ways|mixed/i.test(side))) {
+        side = bucket === 'mixed' ? 'Split' : (bucket === 'against' ? 'Opposes' : 'Supports');
+      }
       var detail = '';
       if (typeof x.votes === 'number' && typeof x.bills === 'number' && x.votes > 0) {
         detail = x.votes + ' vote' + (x.votes === 1 ? '' : 's') + ' on ' + x.bills + ' bill' + (x.bills === 1 ? '' : 's');
       } else if (typeof x.acts === 'number' && x.acts > 0) {
         detail = x.acts + ' formal act' + (x.acts === 1 ? '' : 's') + (x.measures ? ' on ' + x.measures + ' measure' + (x.measures === 1 ? '' : 's') : '');
+      } else if (clean(x.sideCounts)) {
+        detail = clean(x.sideCounts);
+      } else if (clean(x.counts)) {
+        detail = clean(x.counts);
+      } else if (typeof x.judged === 'number' && x.judged > 0) {
+        detail = x.judged + ' formal act' + (x.judged === 1 ? '' : 's');
       }
       return {
         key: k,
@@ -4411,10 +4554,16 @@
       };
     }
 
-    var tops = profileTreeSort((sh && sh.tops ? sh.tops : []).map(mapShapeRow).filter(Boolean).slice(0, 3), pid);
-    var splits = profileTreeSort((sh && sh.splits ? sh.splits : []).map(mapShapeRow).filter(Boolean).slice(0, 3), pid);
+    var pickedRows = balanceProfilePatterns(
+      sh ? (sh.topsAll || sh.tops || []) : [],
+      sh ? (sh.splitsAll || sh.splits || []) : [],
+      6
+    );
+    var tops = profileTreeSort(pickedRows.map(mapShapeRow).filter(Boolean), pid);
+    var splits = [];
+    var shownSplit = pickedRows.filter(function (x) { return profilePatternBucket(x, false) === 'mixed'; }).length;
     var tailBits = [];
-    if (sh && sh.splitN > splits.length) tailBits.push((sh.splitN - splits.length) + ' more split issue' + ((sh.splitN - splits.length) === 1 ? '' : 's') + ' in the topic tree');
+    if (sh && sh.splitN > shownSplit) tailBits.push((sh.splitN - shownSplit) + ' more split issue' + ((sh.splitN - shownSplit) === 1 ? '' : 's') + ' in the topic tree');
     var tailN = sh ? (typeof sh.tailN === 'number' ? sh.tailN : (sh.thinN || 0)) : 0;
     if (tailN > 0) tailBits.push(tailN + ' more issue' + (tailN === 1 ? '' : 's') + ' ha' + (tailN === 1 ? 's' : 've') + ' a thin or unread formal file.');
 
@@ -4442,7 +4591,12 @@
         recordVal: onRecN !== null ? (onRecN + ' issues') : 'On file',
         recordSub: 'have a formal record on file' + (wva.tested !== undefined ? ' · ' + wva.tested + ' of ' + wva.scorable + ' tested by Direction Match' : ''),
         votesVal: votesAll !== null ? (votesAll + ' votes') : (actsN !== null ? actsN + ' acts' : 'On file'),
-        votesSub: 'every roll-call vote on file'
+        votesSub: scope === 'focused' ? (profileIsExec(pid) ? 'focused 1–2 topic actions on file' : 'focused non-omnibus votes on file')
+          : scope === 'bundled' ? (profileIsExec(pid) ? 'multi-topic actions on file' : 'omnibus bill votes on file')
+          : 'every roll-call vote on file',
+        votesLabel: scope === 'focused' ? (profileIsExec(pid) ? 'Focused actions' : 'Focused votes')
+          : scope === 'bundled' ? (profileIsExec(pid) ? 'Multi-topic' : 'Omnibus votes')
+          : (profileIsExec(pid) ? 'All actions' : 'All votes')
       } : null,
       formal: {
         issues: onRecN,
@@ -4451,7 +4605,8 @@
         note: formalNote,
         tops: tops,
         splits: splits,
-        tailNote: tailBits.join(' · ')
+        tailNote: tailBits.join(' · '),
+        balanced: true
       }
     }, pid);
   }
@@ -4553,6 +4708,16 @@
     ops.push({ op: 'profile_scales', x: stX + 24, y: oy + 24, w: 150 });
     var wx = stX + 200, ww = stW - 236;
     text('Word vs Action', wx, oy + 42, '700 28px ' + COND, '#e6eefb', 'left', 0.8);
+    if (rec.wva.scopeLabel) {
+      // Scope chip beside the heading so the viewer knows which score is shown.
+      var waW = measure('Word vs Action', '700 28px ' + COND) + 0.8 * 13;
+      var scTxt = rec.wva.scopeLabel;
+      var scFont = '700 20px ' + COND, scLs = 2.2;
+      var scW = Math.round(measure(scTxt, scFont) + scLs * scTxt.length + 28);
+      var scX = Math.round(wx + waW + 16);
+      ops.push({ op: 'pill', x: scX, y: oy + 18, w: scW, h: 32, fill: 'rgba(232,200,120,0.12)', line: 'rgba(232,200,120,0.55)', lw: 1.5, r: 16 });
+      text(scTxt, scX + scW / 2, oy + 41, scFont, '#e8c878', 'center', scLs);
+    }
     text(rec.wva.headline, wx, oy + 86, '700 40px ' + COND, rec.wva.tone.val);
     if (rec.wva.pct !== null) {
       ops.push({ op: 'profile_xp', x: wx, y: oy + 98, w: ww, h: 12, pct: rec.wva.pct, fill: rec.wva.tone.bar, gap: rec.wva.tone.gap });
@@ -4598,7 +4763,7 @@
       var ax = stX + 26 + subW;
       ops.push({ op: 'pill', x: ax, y: subY, w: subW, h: subH, fill: 'rgba(8,12,26,0.85)', line: 'rgba(159,180,212,0.18)', lw: 1.5, r: 12 });
       ops.push({ op: 'dot', x: ax + subW - 20, y: subY + 20, r: 5, fill: '#60a5fa' });
-      text('All votes', ax + 18, subY + 34, '700 24px ' + COND, '#e6eefb');
+      text(rec.votingRecord.votesLabel || 'All votes', ax + 18, subY + 34, '700 24px ' + COND, '#e6eefb');
       text(rec.votingRecord.votesVal, ax + 18, subY + 66, '700 29px ' + COND, '#7fb4ff');
       text(rec.votingRecord.votesSub || 'every roll-call vote on file', ax + 18, subY + 94, '500 17px ' + SANS, '#9fb4d4');
       oy += vrH + 14;
@@ -4685,18 +4850,30 @@
     text(discCta, M + 24, dy + 28, '600 20px ' + SANS, '#b9cae3');
     y += discH + 22;
 
-    // 7. Footer: politidex.fyi/p/<slug> + PDX POLITIDEX · BOUND BY TRUTH
+    // 7. Footer: QR to the profile + politidex.fyi/p/<slug> + PDX POLITIDEX · BOUND BY TRUTH
     ops.push({ op: 'line', x1: M, y1: y, x2: M + CW, y2: y, color: 'rgba(217,182,92,0.35)', lw: 1 });
-    var fy = y + 48;
-    text(rec.footUrl, M, fy, '600 28px ' + COND, '#e7ecf6', 'left', 1);
+    var footUrlTxt = rec.footUrl || '';
+    var qrTarget = /^https?:\/\//i.test(footUrlTxt) ? footUrlTxt : 'https://' + footUrlTxt;
+    var pqr = null;
+    try { pqr = footUrlTxt ? qrEncode(qrTarget) : null; } catch (e) { pqr = null; }
+    var PQR = 132, footH = pqr ? 172 : 76;
+    var ux = M;
+    if (pqr) {
+      ops.push({ op: 'qr', x: M, y: y + Math.round((footH - PQR) / 2), w: PQR, modules: pqr.modules, size: pqr.size, url: qrTarget });
+      ux = M + PQR + 28;
+    }
+    var fy = pqr ? y + Math.round(footH / 2) - 6 : y + 48;
+    text(footUrlTxt, ux, fy, '600 28px ' + COND, '#e7ecf6', 'left', 1);
+    if (pqr) text('Scan to open this profile', ux, fy + 32, '600 20px ' + COND, '#9fb4d4', 'left', 1.6);
     var brandTxt = 'POLITIDEX · BOUND BY TRUTH';
     var brandW = measure(brandTxt, '700 24px ' + COND) + 3 * brandTxt.length;
-    text(brandTxt, M + CW, fy, '700 24px ' + COND, '#e8c878', 'right', 3);
-    ops.push({ op: 'profile_emblem', x: Math.round(M + CW - brandW - 56), y: y + 19, h: 38, center: false });
+    var by = pqr ? y + Math.round(footH / 2) + 8 : fy;
+    text(brandTxt, M + CW, by, '700 24px ' + COND, '#e8c878', 'right', 3);
+    ops.push({ op: 'profile_emblem', x: Math.round(M + CW - brandW - 56), y: by - 29, h: 38, center: false });
 
-    var finalH = Math.min(PROFILE_MAX_H, y + 76);
+    var finalH = Math.min(PROFILE_MAX_H, y + footH);
     ops[0].h = finalH;
-    return { H: finalH, ops: ops, texts: texts, overflow: y + 76 > PROFILE_MAX_H };
+    return { H: finalH, ops: ops, texts: texts, overflow: y + footH > PROFILE_MAX_H };
   }
 
   function shareProfile(pid, btn) {
@@ -4734,6 +4911,9 @@
     fromTopic: fromTopic,
     fromProfile: fromProfile,
     profileRecord: profileRecord,
+    profileShareScope: profileShareScope,
+    balanceProfilePatterns: balanceProfilePatterns,
+    profilePatternBucket: profilePatternBucket,
     shareProfile: shareProfile,
     plan: plan,
     render: render,

@@ -66,7 +66,35 @@
     return null;
   }
 
-  // ── 1. TOPIC-EQUAL SCORING (1 tested topic = 1 equal slot) ───────────────
+  // ── PER-TOPIC EVIDENCE WEIGHT RAMP (Colt, Dec 26 2026) ───────────────────
+  // A tested topic's slot grows with how many judged actions sit behind it:
+  //   1 action  -> 0.25 (quarter)
+  //   2 actions -> 0.50 (half)
+  //   3 actions -> 0.75 (three-quarters)
+  //   4+ actions -> 1.0 (full topic slot)
+  // The action count is read from test.judged, then judged, actionCount, total.
+  // An entry with none of those fields keeps a full 1.0 slot (older fixtures).
+  function actionCountFromEntry(entry) {
+    if (!entry || typeof entry !== 'object') return null;
+    var cands = [];
+    if (entry.test && typeof entry.test === 'object') cands.push(entry.test.judged);
+    cands.push(entry.judged, entry.actionCount, entry.total);
+    for (var i = 0; i < cands.length; i++) {
+      var n = cands[i];
+      if (typeof n === 'number' && isFinite(n) && n > 0) return n;
+    }
+    return null;
+  }
+
+  function topicEvidenceRamp(actionCount) {
+    if (typeof actionCount !== 'number' || !isFinite(actionCount) || actionCount <= 0) return 1;
+    if (actionCount >= 4) return 1;
+    if (actionCount >= 3) return 0.75;
+    if (actionCount >= 2) return 0.5;
+    return 0.25;
+  }
+
+  // ── 1. TOPIC-EQUAL SCORING, RAMPED BY ACTIONS ON THE TOPIC ───────────────
   function topicEqualScore(input) {
     var list = null;
     if (Array.isArray(input)) {
@@ -104,6 +132,7 @@
     var seenKeys = Object.create(null);
     var slots = [];
     var sum = 0;
+    var weightSum = 0;
     var consistent = 0, mixed = 0, contradicts = 0;
 
     for (var i = 0; i < list.length; i++) {
@@ -114,20 +143,26 @@
       var sv = slotValueFromEntry(item);
       if (!sv) continue;
       seenKeys[key] = 1;
-      sum += sv.value;
+      var actions = actionCountFromEntry(item);
+      var ramp = topicEvidenceRamp(actions);
+      sum += sv.value * ramp;
+      weightSum += ramp;
       if (sv.bucket === 'consistent') consistent++;
       else if (sv.bucket === 'mixed') mixed++;
       else contradicts++;
       slots.push({
         issueKey: item.issueKey || null,
         value: sv.value,
-        bucket: sv.bucket
+        bucket: sv.bucket,
+        actionCount: actions,
+        ramp: ramp
       });
     }
 
     var slotCount = slots.length;
     return {
-      pct: slotCount > 0 ? Math.round(100 * sum / slotCount) : null,
+      pct: weightSum > 0 ? Math.round(100 * sum / weightSum) : null,
+      weightedSlots: Math.round(weightSum * 1000) / 1000,
       slotCount: slotCount,
       consistent: consistent,
       mixed: mixed,
@@ -397,13 +432,33 @@
         continue;
       }
       var te = topicEqualScore(r);
-      var pct = typeof r.pct === 'number' ? r.pct : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : te.pct);
+      // Headline badge = the ramped topic score, so the badge and the topic
+      // breakdown are the same arithmetic. The engine's own figure is only a
+      // fallback when the topic score cannot be built. A read the engine did
+      // not publish (and that has no limited-record figure) stays unpublished.
+      var published = typeof r.pct === 'number' ? r.pct
+        : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : null);
+      var pct = published;
+      if (published !== null && typeof te.pct === 'number') pct = te.pct;
       var word = (r.verdict && r.verdict.label) || '';
-      // A lens that prints a figure read() did not publish as `pct` (a limited
-      // record, or the topic-equal fallback) keeps its own word; otherwise the
-      // lens word is the five-tier headline word for the figure it prints.
-      if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
+      // The verdict word follows the printed figure on the five-tier ladder:
+      // 85–100 Backed up, 70–84 Mostly backs it up, 50–69 Mixed record,
+      // 30–49 Mostly contradicts, 0–29 Says one thing, does another.
+      // When the printed ramped figure differs from the figure read() published
+      // (or its limited-record figure), recompute the word from the printed
+      // figure unless the lens already carries a non-verdict word.
+      if (typeof pct === 'number' && published !== null && pct !== published &&
+          (!word || /backed up|backs it up|mixed record|mostly contradicts|says one thing/i.test(word))) {
+        if (typeof root._pdxHeadlineVerdict === 'function') {
+          var hvDiff = root._pdxHeadlineVerdict(pct);
+          if (hvDiff) word = hvDiff.label;
+        } else {
+          word = pct >= 95 ? 'Backs it up' : (pct >= 65 ? 'Mixed record' : 'Says one thing, does another');
+        }
+      } else if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
           typeof root._pdxHeadlineVerdict === 'function') {
+        // A lens that prints the figure read() published gets the five-tier
+        // headline word for that figure. A limited record keeps its own word.
         var hv = root._pdxHeadlineVerdict(pct);
         if (hv) word = hv.label;
       }
@@ -416,6 +471,22 @@
     }
     if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
       out.dropDelta = Math.round(out.focused.pct - out.all.pct);
+    }
+    return out;
+  }
+
+  // Per-topic evidence weight for the topic rows: issueKey -> { actionCount, ramp }
+  // for the tested topics of one lens, using the same slots the ramped score uses.
+  function topicRamps(pid, lens) {
+    var out = Object.create(null);
+    var r = null;
+    try { r = readForLens(pid, lens || 'all'); } catch (e) { r = null; }
+    if (!r) return out;
+    var te = topicEqualScore(r);
+    var slots = (te && te.slots) || [];
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i];
+      if (s && s.issueKey) out[s.issueKey] = { actionCount: s.actionCount, ramp: s.ramp };
     }
     return out;
   }
@@ -517,11 +588,14 @@
     BRANCH_META: BRANCH_META,
     BRANCH_BASELINES: BRANCH_BASELINES,
     topicEqualScore: topicEqualScore,
+    topicEvidenceRamp: topicEvidenceRamp,
+    actionCountFromEntry: actionCountFromEntry,
     classifyBranch: classifyBranch,
     computeBranchBenchmark: computeBranchBenchmark,
     branchBenchmark: branchBenchmark,
     classifyBranchForBenchmark: classifyBranchForBenchmark,
     lensScores: lensScores,
+    topicRamps: topicRamps,
     bundledDropBills: bundledDropBills
   };
 

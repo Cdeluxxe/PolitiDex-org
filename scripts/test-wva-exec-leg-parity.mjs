@@ -228,5 +228,27 @@ console.log("\n── 5 · Executive Focused view: peers without a published Foc
   ok(!/^\s*branchBenchmarkHtml\(pid,/m.test(R("compact-wva-v3.js")), "peer benchmark bar omitted from profile header");
 }
 
+
+console.log("\n── Evidence weight ramp parity ──");
+{
+  const { BF } = loadBF();
+  eq(BF.topicEvidenceRamp(1), 0.25, "ramp 1 action = 0.25");
+  eq(BF.topicEvidenceRamp(2), 0.5, "ramp 2 actions = 0.50");
+  eq(BF.topicEvidenceRamp(3), 0.75, "ramp 3 actions = 0.75");
+  eq(BF.topicEvidenceRamp(4), 1, "ramp 4+ actions = 1.0");
+  // Same action counts score the same in either branch: the ramp is by actions
+  // on the topic, never by which branch cast them.
+  const leg = BF.topicEqualScore([
+    { issueKey: "border", token: "consistent", judged: 1 },
+    { issueKey: "taxes", token: "contradicts", judged: 4 },
+  ]);
+  const exe = BF.topicEqualScore([
+    { issueKey: "border", token: "consistent", test: { token: "consistent", judged: 1 } },
+    { issueKey: "taxes", token: "contradicts", test: { token: "contradicts", judged: 6 } },
+  ]);
+  eq(leg.pct, 20, "legislative ramp: 1-action backed (0.25) + 4-action contradicted (1.0) -> 20%");
+  eq(exe.pct, leg.pct, "executive with the same action-count tiers lands on the same ramped score");
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

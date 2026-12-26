@@ -46,8 +46,9 @@ console.log("\n── 1 · Topic-Equal Scoring (zero bill weights) ──");
     { issueKey: "gun_rights", aligned: 12, total: 12 },
     { issueKey: "foreign_aid", aligned: 0, total: 1 },
   ]);
-  eq(twoTopics.slotCount, 2, "two tested topics = 2 equal slots");
-  eq(twoTopics.pct, 50, "12-vote topic and 1-vote topic each contribute 1 equal slot -> 50%");
+  eq(twoTopics.slotCount, 2, "two tested topics = 2 slots");
+  // Evidence ramp: 12 actions = full 1.0 slot, 1 action = quarter 0.25 slot.
+  eq(twoTopics.pct, 80, "12-action backed topic (1.0) vs 1-action contradicted topic (0.25) -> 80%");
   eq(twoTopics.formula, "topic-equal", "formula tag is 'topic-equal'");
 
   // Deduplication: duplicate issueKey never takes a second slot
@@ -62,7 +63,8 @@ console.log("\n── 1 · Topic-Equal Scoring (zero bill weights) ──");
   // Standard PDXWordAction.read() shape: 22 consistent, 2 mixed, 5 contradicts -> (22+1)/29 = 79%
   const readObj = {
     tested: [
-      ...Array.from({ length: 22 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+      ...Array.from({ length: 21 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        { issueKey: "gun_rights", test: { token: "consistent" } },
       ...Array.from({ length: 2 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
       ...Array.from({ length: 5 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
     ]
@@ -78,6 +80,48 @@ console.log("\n── 1 · Topic-Equal Scoring (zero bill weights) ──");
   const empty = BF.topicEqualScore([]);
   eq(empty.pct, null, "empty tested set returns null pct");
   eq(empty.slotCount, 0, "empty tested set returns 0 slots");
+}
+
+
+// ── 1b. Per-topic evidence weight ramp (1=0.25, 2=0.50, 3=0.75, 4+=1.0) ──
+console.log("\n── 1b · Per-topic evidence weight ramp ──");
+{
+  const ctx = { window: {}, globalThis: {} };
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInNewContext(R("wva-branch-fair.js"), ctx, { filename: "wva-branch-fair.js" });
+  const BF = ctx.PDXBranchFair;
+  eq(BF.topicEvidenceRamp(1), 0.25, "1 action -> 0.25");
+  eq(BF.topicEvidenceRamp(2), 0.5, "2 actions -> 0.50");
+  eq(BF.topicEvidenceRamp(3), 0.75, "3 actions -> 0.75");
+  eq(BF.topicEvidenceRamp(4), 1, "4 actions -> 1.0");
+  eq(BF.topicEvidenceRamp(9), 1, "9 actions -> 1.0");
+  eq(BF.topicEvidenceRamp(null), 1, "no action count -> full 1.0 slot");
+
+  const ramp = BF.topicEqualScore([
+    { issueKey: "one", test: { token: "consistent", judged: 1 } },
+    { issueKey: "two", test: { token: "contradicts", judged: 2 } },
+    { issueKey: "three", test: { token: "mixed", judged: 3 } },
+    { issueKey: "four", test: { token: "consistent", judged: 4 } },
+    { issueKey: "many", judged: 8, token: "contradicts" },
+  ]);
+  // weights 0.25 + 0.50 + 0.75 + 1.0 + 1.0 = 3.5
+  // credit  0.25 + 0    + 0.375 + 1.0 + 0   = 1.625
+  eq(ramp.weightedSlots, 3.5, "ramp weighted slots = 0.25+0.50+0.75+1+1 = 3.5");
+  eq(ramp.pct, 46, "ramped credit 1.625 / 3.5 = 46%");
+  eq(ramp.slots.map((x) => x.ramp), [0.25, 0.5, 0.75, 1, 1], "each slot records its ramp");
+
+  const viaActionCount = BF.topicEqualScore([
+    { issueKey: "a", token: "consistent", actionCount: 1 },
+    { issueKey: "b", token: "contradicts", actionCount: 4 },
+  ]);
+  eq(viaActionCount.pct, 20, "actionCount: 1-action backed (0.25) vs 4-action contradicted (1.0) -> 20%");
+
+  const noCount = BF.topicEqualScore([
+    { issueKey: "a", token: "consistent" },
+    { issueKey: "b", token: "contradicts" },
+  ]);
+  eq(noCount.pct, 50, "entries with no action count stay full 1.0 slots -> 50%");
 }
 
 // ── 2. Branch Classification & Branch Benchmark Normalization ────────────────
@@ -128,17 +172,31 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
     all: {
       pct: 43, publishable: true, verdict: { label: "Says one thing, does another" },
       counts: { consistent: 8, mixed: 18, contradicts: 14 },
-      tested: [{ issueKey: "gun_rights", test: { token: "contradicts" } }]
+      tested: [
+        ...Array.from({ length: 8 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        ...Array.from({ length: 18 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
+        ...Array.from({ length: 13 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
+        { issueKey: "gun_rights", test: { token: "contradicts" } },
+      ]
     },
     focused: {
       pct: 79, publishable: true, verdict: { label: "Mixed record" },
       counts: { consistent: 22, mixed: 2, contradicts: 5 },
-      tested: [{ issueKey: "gun_rights", test: { token: "consistent" } }]
+      tested: [
+        ...Array.from({ length: 22 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        ...Array.from({ length: 2 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
+        ...Array.from({ length: 5 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
+      ]
     },
     bundled: {
       pct: 36, publishable: true, verdict: { label: "Says one thing, does another" },
       counts: { consistent: 7, mixed: 13, contradicts: 17 },
-      tested: [{ issueKey: "gun_rights", test: { token: "contradicts" } }]
+      tested: [
+        ...Array.from({ length: 7 }, (_, i) => ({ issueKey: "c_" + i, test: { token: "consistent" } })),
+        ...Array.from({ length: 13 }, (_, i) => ({ issueKey: "m_" + i, test: { token: "mixed" } })),
+        ...Array.from({ length: 16 }, (_, i) => ({ issueKey: "x_" + i, test: { token: "contradicts" } })),
+        { issueKey: "gun_rights", test: { token: "contradicts" } },
+      ]
     },
   };
   const pcByLens = {
@@ -271,15 +329,15 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
 
   const hm = hero.querySelector(":scope > .pdxv3-hm") || root.querySelector(":scope > .pdxv3-hm");
   ok(!!hm, "compact header mounted");
-  eq(activeLens, "all", "profile opens on the All Votes (combined) lens by default");
-  ok(hm.innerHTML.includes("All Votes Score") && hm.innerHTML.includes(">43%<"), "All Votes score 43% is the hero headline on load");
+  eq(activeLens, "focused", "lawmaker profile opens on the Focused (non-omnibus) lens by default");
+  ok(hm.innerHTML.includes("Focused Score") && hm.innerHTML.includes(">79%<"), "Focused score 79% is the hero headline on load");
   // 3-card rotating deck: Focused front-center, All Votes peeking left, Omnibus peeking right.
   const deckCards = (h) => [...h.matchAll(/<button[^>]*data-pdxv3-deck-card="1"[^>]*>[\s\S]*?<\/button>/g)].map((m) => m[0]);
   const slotOf = (h, id) => { const c = deckCards(h).find((x) => x.includes('data-pdxv3-lens="' + id + '"')); return c ? (/data-deck-slot="(\w+)"/.exec(c) || [])[1] : null; };
   const scoreOf = (h, id) => { const c = deckCards(h).find((x) => x.includes('data-pdxv3-lens="' + id + '"')); return c ? (/data-deck-score="([^"]*)"/.exec(c) || [])[1] : null; };
   eq(deckCards(hm.innerHTML).length, 3, "deck renders 3 cards");
   ok(hm.innerHTML.includes('class="pdxv3-lens-bar pdxv3-deck"'), "lens bar is the rotating deck");
-  eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["front", "right", "left"], "All Votes default: All Votes front, Focused peeking right, Omnibus peeking left");
+  eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["left", "front", "right"], "Focused default: Focused front, All Votes peeking left, Omnibus peeking right");
   eq([scoreOf(hm.innerHTML, "all"), scoreOf(hm.innerHTML, "focused"), scoreOf(hm.innerHTML, "bundled")], ["43%", "79%", "36%"], "each deck card shows its own score (All Votes 43%, Focused 79%, Omnibus 36%)");
   ok(!hm.innerHTML.includes("pdxv3-ghost-row") && !hm.innerHTML.includes("Compare:</span>"), "no separate compare score row under the deck");
   ok(!hm.innerHTML.includes('class="pdxv3-bench"'), "Branch Benchmark peer-average bar is omitted from profile header");
@@ -298,7 +356,7 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
   ok(!hm.innerHTML.includes('data-pdxv3-first-tip="1"'), "first-visit tooltip vanishes permanently after first toggle");
   ok(hm.innerHTML.includes('data-pdxv3-omnibus-callout="1"') && hm.innerHTML.includes("Omnibus Packaging Callout"), "Bundled toggle shows Omnibus Packaging Callout");
   eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["right", "left", "front"], "Omnibus front: Focused peeking left, All Votes peeking right (deck rotated)");
-  ok(/data-deck-from="left"[^>]*data-pdxv3-lens="bundled"|data-pdxv3-lens="bundled"[^>]*data-deck-from="left"/.test(hm.innerHTML), "Omnibus card animates in from its previous left slot");
+  ok(/data-deck-from="right"[^>]*data-pdxv3-lens="bundled"|data-pdxv3-lens="bundled"[^>]*data-deck-from="right"/.test(hm.innerHTML), "Omnibus card animates in from its previous right slot");
   ok(hm.innerHTML.includes("H.R. 2882"), "Omnibus callout names the specific drop-causing bundled bill (H.R. 2882)");
   ok(leaf.classList.contains("pdxv3-drop-highlight"), "tapping ghosted score highlights affected topic leaf with .pdxv3-drop-highlight");
   ok(leaf.children.some(c => c.className.includes("pdxv3-drop-badge-injected")), "drop-highlight injects Omnibus score drop badge on leaf");

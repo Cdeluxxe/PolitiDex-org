@@ -72,7 +72,10 @@
   // has not tapped a pill themselves. A member with mapped votes but 0 Focused
   // (1–2) votes lands on 'all' so no profile opens on an empty view.
   // Dec 22, 2026: profiles now land on 'all' (All Actions / All Votes combined).
-  var PROFILE_DEFAULT_LENS = 'all';
+  // Dec 26, 2026: lawmakers land on 'focused' (Focused bills, non-omnibus) with
+  // the deck one tap away from All Votes. Executive officials keep their
+  // combined record ('all', All Actions) as the landing lens.
+  var PROFILE_DEFAULT_LENS = 'focused';
   var lensChosenByUser = false;
   var defaultAppliedFor = null;
   function applyProfileDefaultLens(pid) {
@@ -80,7 +83,7 @@
     var lc = lensCounts(pid);
     if (!lc) return; // records not loaded yet; retried on the next mount
     defaultAppliedFor = pid;
-    var want = (lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
+    var want = (!execOnly(pid) && lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
     if (activeLens() !== want) {
       try { window.PDXVotingRecord.setBillFocusLens(want); } catch (e) {}
     }
@@ -603,6 +606,92 @@
     return fallback;
   }
 
+  // ── "HOW THIS IS SCORED" POPOVER (Dec 26, 2026) ─────────────────────────
+  // A compact floating panel: hover on desktop, tap on touch, dismissed by
+  // leaving, tapping again, tapping outside or Escape. It is absolutely
+  // positioned inside its own wrapper, so it never adds a scrolling block.
+  var scorePopPinned = false;
+  function fmtPct(n) { return (Math.round(n * 10) / 10) + '%'; }
+  function scorePopoverHtml(pid, snap) {
+    var ex = execOnly(pid);
+    var cmp = '';
+    if (!ex && snap && snap.focused && snap.all &&
+        typeof snap.focused.pct === 'number' && typeof snap.all.pct === 'number') {
+      cmp = '<p class="pdxv3-scorepop-cmp" data-pdxv3-scorepop-cmp="1"><b>' + esc(fmtPct(snap.focused.pct)) + '</b> on focused bills' +
+        ' <span aria-hidden="true">&middot;</span> <b>' + esc(fmtPct(snap.all.pct)) + '</b> with omnibus packages</p>' +
+        '<p class="pdxv3-scorepop-note">Focused counts narrow non-omnibus bills. The all-bills view adds omnibus packages, where one yes-or-no vote covers many issues.</p>';
+    }
+    return '<span class="pdxv3-scorepop-wrap" data-pdxv3-scorepop-wrap="1">' +
+      '<button type="button" class="pdxv3-scorepop-btn" data-pdxv3-scorepop-btn="1" aria-expanded="false" aria-controls="pdxv3-scorepop">' +
+        '<span aria-hidden="true">&#9432;</span> How this is scored</button>' +
+      '<span class="pdxv3-scorepop" id="pdxv3-scorepop" role="tooltip" data-pdxv3-scorepop="1">' +
+        '<b class="pdxv3-scorepop-h">How this is scored</b>' +
+        '<span class="pdxv3-scorepop-sub">Each tested topic counts by how many ' + (ex ? 'actions' : 'votes') + ' sit behind it:</span>' +
+        '<span class="pdxv3-scorepop-ramp">' +
+          '<span>1 ' + (ex ? 'action' : 'vote') + '</span><b>&frac14;</b>' +
+          '<span>2 ' + (ex ? 'actions' : 'votes') + '</span><b>&frac12;</b>' +
+          '<span>3 ' + (ex ? 'actions' : 'votes') + '</span><b>&frac34;</b>' +
+          '<span>4+ ' + (ex ? 'actions' : 'votes') + '</span><b>Full</b>' +
+        '</span>' +
+        cmp +
+      '</span>' +
+    '</span>';
+  }
+
+  // ── QUIET PER-TOPIC WEIGHT TAG ───────────────────────────────────────────
+  function rampTagText(ramp) {
+    if (ramp === 0.25) return '\u00bc';
+    if (ramp === 0.5) return '\u00bd';
+    if (ramp === 0.75) return '\u00be';
+    if (ramp === 1) return 'Full';
+    return '';
+  }
+  var rampCache = { pid: null, lens: null, at: 0, map: null };
+  function rampMapFor(pid) {
+    var lens = activeLens();
+    var now = Date.now();
+    if (rampCache.map && rampCache.pid === pid && rampCache.lens === lens && now - rampCache.at < 1500) return rampCache.map;
+    var map = null;
+    try {
+      var BF = window.PDXBranchFair;
+      if (BF && typeof BF.topicRamps === 'function') map = BF.topicRamps(pid, lens);
+    } catch (e) { map = null; }
+    rampCache = { pid: pid, lens: lens, at: now, map: map };
+    return map;
+  }
+  function syncWeightTag(leaf) {
+    if (!leaf) return;
+    var pid = leaf.getAttribute('data-pdxv3-pid') || profilePid();
+    var key = leaf.getAttribute('data-pdxtree-issue') || '';
+    var map = pid ? rampMapFor(pid) : null;
+    var info = (map && key && Object.prototype.hasOwnProperty.call(map, key)) ? map[key] : null;
+    var txt = info ? rampTagText(info.ramp) : '';
+    var tag = leaf.querySelector('[data-pdxv3-weight]');
+    if (!txt) { if (tag) tag.parentNode.removeChild(tag); return; }
+    var face = leaf.querySelector('.pdxtree-face');
+    var host = face || leaf;
+    if (!tag) {
+      tag = document.createElement('span');
+      tag.className = 'pdxv3-weight';
+      tag.setAttribute('data-pdxv3-weight', '1');
+    }
+    var n = info.actionCount;
+    var ex = execOnly(pid);
+    var noun = ex ? (n === 1 ? 'action' : 'actions') : (n === 1 ? 'vote' : 'votes');
+    var label = (typeof n === 'number' && n > 0)
+      ? ('Counts as ' + txt + ' of a topic: ' + n + ' ' + noun + ' behind it')
+      : ('Counts as ' + txt + ' of a topic');
+    if (tag.textContent !== txt) tag.textContent = txt;
+    if (tag.getAttribute('title') !== label) { tag.setAttribute('title', label); tag.setAttribute('aria-label', label); }
+    tag.setAttribute('data-ramp', String(info.ramp));
+    var name = host.querySelector ? host.querySelector(':scope > .pdxtree-name') : null;
+    if (name) {
+      if (name.nextElementSibling !== tag) name.insertAdjacentElement('afterend', tag);
+    } else if (tag.parentNode !== host) {
+      host.appendChild(tag);
+    }
+  }
+
   function headerHtml(pid) {
     var lens = ensureValidLens(pid);
     var lr = headerLensRead(pid, lens);
@@ -659,7 +748,7 @@
     var exH = execOnly(pid);
     var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
     return '' +
-      '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span><span class="pdxv3-hm-by">by topic</span></div>' +
+      '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span>' + scorePopoverHtml(pid, snap) + '<span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
       '<div class="pdxv3-hm-top">' +
         '<div class="pdxv3-hm-site"><span class="ico" aria-hidden="true">🌳</span>PolitiDex tracks <b>' + siteN + '</b> issues</div>' +
@@ -820,6 +909,7 @@
       if (keepStrip) box.appendChild(keepStrip);
       box.setAttribute('data-pdxv3-sig', html);
     }
+    if (scorePopPinned) { try { setScorePop(box.querySelector('[data-pdxv3-scorepop-wrap]'), true); } catch (e) {} }
     try { placeTopChips(hero, box); } catch (e) {}
   }
 
@@ -1090,6 +1180,7 @@
     if (!leaf) return;
     if (leaf.getAttribute('data-pdxv3') === '1') {
       arrangeHeader(leaf);
+      try { syncWeightTag(leaf); } catch (e) {}
       fillDetails(leaf, leaf.getAttribute('data-pdxv3-pid') || '', leaf.getAttribute('data-pdxtree-issue') || '');
       return;
     }
@@ -1110,6 +1201,7 @@
     leaf.setAttribute('data-pdxv3', '1');
     leaf.setAttribute('data-pdxv3-pid', pid);
     arrangeHeader(leaf);
+    try { syncWeightTag(leaf); } catch (e) {}
     if (built.open) leaf.classList.add('is-open');
     fillDetails(leaf, pid, key);
   }
@@ -1204,6 +1296,7 @@
       if (!built) continue;
       oldCard.innerHTML = built.html;
       fillDetails(leaf, pid, key);
+      try { arrangeHeader(leaf); syncWeightTag(leaf); } catch (e) {}
     }
   }
 
@@ -1296,6 +1389,75 @@
     }
   }, false);
 
+  // Popover behaviour for "How this is scored".
+  function setScorePop(wrap, open) {
+    if (!wrap) return;
+    wrap.classList.toggle('is-open', !!open);
+    var b = wrap.querySelector('[data-pdxv3-scorepop-btn]');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function closeScorePops() {
+    scorePopPinned = false;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pdxv3-scorepop-wrap].is-open'), function (w) { setScorePop(w, false); });
+  }
+  function canHover() {
+    try { return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches); } catch (e) { return false; }
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var btn = t.closest('[data-pdxv3-scorepop-btn]');
+    if (btn) {
+      ev.preventDefault();
+      var wrap = btn.closest('[data-pdxv3-scorepop-wrap]');
+      // A tap or click pins the popover open, even when hover or focus already
+      // opened it (a mobile tap focuses the button first). A tap while pinned closes it.
+      var open = !scorePopPinned;
+      scorePopPinned = open;
+      setScorePop(wrap, open);
+      if (btn.removeAttribute) btn.removeAttribute('data-hover-opened');
+      return;
+    }
+    if (t.closest('[data-pdxv3-scorepop]')) return;
+    if (scorePopPinned || document.querySelector('[data-pdxv3-scorepop-wrap].is-open')) closeScorePops();
+  }, false);
+  document.addEventListener('mouseover', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || !canHover()) return;
+    var wrap = t.closest('[data-pdxv3-scorepop-wrap]');
+    if (wrap && !wrap.classList.contains('is-open')) {
+      setScorePop(wrap, true);
+      var b = wrap.querySelector('[data-pdxv3-scorepop-btn]');
+      if (b && !scorePopPinned) b.setAttribute('data-hover-opened', '1');
+    }
+  }, false);
+  document.addEventListener('mouseout', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || scorePopPinned) return;
+    var wrap = t.closest('[data-pdxv3-scorepop-wrap]');
+    if (!wrap) return;
+    var to = ev.relatedTarget;
+    if (to && wrap.contains && wrap.contains(to)) return;
+    setScorePop(wrap, false);
+    var b = wrap.querySelector('[data-pdxv3-scorepop-btn]');
+    if (b && b.removeAttribute) b.removeAttribute('data-hover-opened');
+  }, false);
+  document.addEventListener('focusin', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var wrap = t.closest('[data-pdxv3-scorepop-wrap]');
+    if (wrap) setScorePop(wrap, true);
+  }, false);
+  document.addEventListener('focusout', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest || scorePopPinned) return;
+    var wrap = t.closest('[data-pdxv3-scorepop-wrap]');
+    if (wrap && !(ev.relatedTarget && wrap.contains(ev.relatedTarget))) setScorePop(wrap, false);
+  }, false);
+  document.addEventListener('keydown', function (ev) {
+    if (ev && ev.key === 'Escape') closeScorePops();
+  }, false);
+
   document.addEventListener('keydown', function (ev) {
     if (!ev || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight')) return;
     var t = ev.target;
@@ -1336,6 +1498,11 @@
     }, 60);
   }
   window.PDXCompactWva = {
+    // True once the visitor tapped a Word vs Action scope pill on this profile.
+    // The profile share card follows that choice; otherwise it defaults to Focused.
+    lensChosenByUser: function (pid) {
+      return !!lensChosenByUser;
+    },
     refresh: function () {
       if (pending) { clearTimeout(pending); pending = 0; }
       try { mountHeader(); } catch (e) {}
