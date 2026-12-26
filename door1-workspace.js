@@ -2080,16 +2080,18 @@
   // H.R. 1 of the 117th (failed) is never read as H.R. 1 of the 119th (enacted).
   // Only `enacted` is law. Everything else is not enacted, and the pill says
   // which kind of not-enacted it is where the index knows.
+  // Each pill names the step the bill actually reached, so a reader sees
+  // "Passed House" or "Introduced" rather than one flat "Not enacted · Pending".
   var LAW_LABEL = {
-    enacted: 'Enacted · Law',
+    enacted: 'Enacted',
     failed: 'Did not pass',
-    vetoed: 'Vetoed · not law',
-    passed_house: 'Not enacted · Pending',
-    passed_senate: 'Not enacted · Pending',
-    passed_both: 'Not enacted · Pending',
-    pending: 'Not enacted · Pending',
-    introduced: 'Not enacted · Pending',
-    adopted: 'Adopted · not law',
+    vetoed: 'Vetoed',
+    passed_house: 'Passed House',
+    passed_senate: 'Passed Senate',
+    passed_both: 'Passed House and Senate',
+    pending: 'Pending',
+    introduced: 'Introduced',
+    adopted: 'Adopted',
     confirmed: 'Confirmed'
   };
   function billStatusIndex() {
@@ -2217,12 +2219,28 @@
       }
     }
   }
+  // A `pending` bill whose latest recorded action is its introduction is shown
+  // as "Introduced"; one that has moved further (reported from committee, etc.)
+  // stays "Pending". Read from bill-official.json's own timeline.
+  function pendingIsIntroduced(id) {
+    try {
+      var d = _official && _official.docs && _official.docs[id];
+      var h = d && Array.isArray(d.h) ? d.h : [];
+      if (!h.length) return false;
+      var last = h[h.length - 1];
+      return /^Introduced/i.test(String((last && (last[1] || last[2])) || ''));
+    } catch (e) { return false; }
+  }
   function refreshLawPills() {
     var map = billStatusIndex();
     var pills = document.querySelectorAll('[data-pdx-law-pill]');
     for (var i = 0; i < pills.length; i++) {
       var p = pills[i];
-      var st = lawOf(map[p.getAttribute('data-pdx-law-pill')] || '');
+      var raw = map[p.getAttribute('data-pdx-law-pill')] || '';
+      var st = lawOf(raw);
+      if (raw === 'pending' && pendingIsIntroduced(p.getAttribute('data-pdx-law-pill'))) {
+        st = { group: 'not', kind: 'introduced', label: LAW_LABEL.introduced };
+      }
       p.textContent = st.label;
       p.className = 'd1-led-law is-' + st.group + (st.kind ? ' is-' + st.kind : '');
       var li = p.closest ? p.closest('li.d1-led-b') : p.parentNode;
@@ -2358,7 +2376,7 @@
       for (var i = 0; i < secs.length; i++) recountLaw(secs[i]);
     } catch (e) {}
     if (document.querySelector('.d1-led-bwhy[data-pdx-mwhy]')) {
-      loadOfficial(function (d) { if (d) { try { fillMeasureWhy(d); } catch (e) {} } });
+      loadOfficial(function (d) { if (d) { try { fillMeasureWhy(d); } catch (e) {} try { refreshLawPills(); } catch (e) {} } });
     }
     if (document.querySelector('[data-pdx-law-pill]')) {
       var have = false;
@@ -2522,7 +2540,7 @@
     return '<section class="d1-led-meas" id="' + esc(measAnchor(led.key)) + '">' +
       '<div class="d1-led-bh d1-led-billsh"><h2 class="d1-led-bt d1-led-billst">Bills on this topic</h2>' +
         '<span class="d1-led-bn">' + led.measures.length + '</span></div>' +
-      '<p class="d1-led-msub">Formal voting-record bills mapped to this topic.</p>' +
+      '<p class="d1-led-msub">Every bill on file that touches this topic, with where each one stands.</p>' +
       lawFilterHtml(led) +
       measureBands(led.measures).map(function (b) { return bandOf(b, led.key); }).join('') +
       // HOW TO READ THIS PAGE. The explainer that used to sit between the heading and

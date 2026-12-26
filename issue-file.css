@@ -897,3 +897,13 @@
   width: 100%;
   box-sizing: border-box;
 }
+
+/* ONE BILL LIST. The topic-bills host is folded into the ledger's "Bills on
+   this topic" list and hidden; [hidden] alone would lose to display rules. */
+#pdx-issue-bills[hidden] { display: none !important; }
+.d1-led-meas .d1-led-billsh .pdx-shr-btn { margin-left: auto; }
+.d1-led-b > .pdxif-dir { margin: 0; align-self: center; }
+.d1-led-b > a.d1-bdoor { text-decoration: underline; text-decoration-style: dotted; }
+.d1-led-b > a.d1-bdoor.is-num { flex: none; }
+.d1-led-b > a.d1-bdoor.is-ttl { flex: 1 1 12rem; min-width: 0; }
+.d1-led-bwhy.pdxif-unified-how:empty { display: none; }
