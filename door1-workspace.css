@@ -978,3 +978,76 @@
 .d1-led-bfold[open] > .d1-led-bfsum .d1-led-bfhint::before { content: "Hide ▴"; }
 .d1-led-bfold > .d1-led-band { margin-top: 0.4rem; }
 .d1-led-bfold > .d1-led-band > .d1-led-bh { display: none; }
+
+/* ══ Issue File follow-up: bills status, law filter, politician buckets ══ */
+/* app.css gives every <section> 3.5rem padding on phones. The ledger's own
+   sections are not page sections, so that padding is taken back here. */
+@media (max-width: 768px) {
+  section.d1-led-meas:not(#hero), section.d1-led-mband:not(#hero), section.d1-led-band:not(#hero) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  section.d1-led-band:not(#hero) { padding-top: 0.2rem !important; }
+}
+
+/* One bigger header for the bills list. */
+.d1-led-meas > .d1-led-billsh { align-items: center; margin: 0 0 0.1rem; }
+.d1-led-meas > .d1-led-billsh .d1-led-billst {
+  margin: 0; font-size: 1.35rem; letter-spacing: 0.04em; line-height: 1.15;
+  text-transform: none; color: #f4f7fd;
+}
+.d1-led-meas > .d1-led-billsh .d1-led-bn { font-size: 0.8rem; }
+@media (max-width: 480px) {
+  .d1-led-meas > .d1-led-billsh .d1-led-billst { font-size: 1.25rem; }
+}
+
+/* Law status pill on each bill card. */
+.d1-led-law { flex: none; font-weight: 700; padding: 0.16rem 0.42rem; border-radius: 0.4rem; border: 1px solid rgba(255, 255, 255, 0.12); text-transform: none; letter-spacing: 0.03em; font-size: 0.68rem; white-space: nowrap; }
+.d1-led-law.is-law { color: #bbf7d0; background: rgba(74, 222, 128, 0.14); border-color: rgba(74, 222, 128, 0.45); }
+.d1-led-law.is-not { color: #dbe4f3; background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.38); }
+.d1-led-law.is-failed, .d1-led-law.is-vetoed { color: #fecaca; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.4); }
+
+/* All / Enacted (In Law) / Not Enacted */
+.d1-led-lawf { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0 0.2rem; }
+.d1-led-lawtab {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px;
+  padding: 0.3rem 0.75rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: 0.8rem; font-weight: 700; color: #c9d6ea;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.d1-led-lawtab.is-on { color: #0b1220; background: #f5d77a; border-color: #f5d77a; }
+.d1-led-lawtab:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+.d1-led-lawtabn { font-size: 0.72rem; opacity: 0.85; }
+.d1-led-lawnone { margin: 0.6rem 0 0; font-size: 0.8rem; color: #9fb4d4; }
+.d1-led-lawnone[hidden], li.d1-led-b[hidden], .d1-led-mband[hidden] { display: none !important; }
+.d1-led-mband { margin-top: 0.6rem; }
+
+/* Bold header over the politician list. */
+.d1-led-pplh {
+  margin: 1.4rem 0 0.2rem; padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 1.3rem; line-height: 1.2; letter-spacing: 0.02em; color: #f4f7fd;
+}
+
+/* Bucket tools */
+.d1-led-btools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.2rem; }
+.d1-led-bql, .d1-led-bstl { display: flex; flex-direction: column; gap: 0.15rem; flex: 1 1 140px; min-width: 0; }
+.d1-led-btl { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #92a6c2; }
+.d1-led-bq, .d1-led-bst {
+  width: 100%; min-height: 44px; box-sizing: border-box; padding: 0.4rem 0.65rem;
+  border-radius: 0.6rem; font: inherit; font-size: 0.9rem; color: #e8eefb;
+  background: rgba(8, 13, 26, 0.7); border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.d1-led-bq:focus-visible, .d1-led-bst:focus-visible { outline: 2px solid #9fdbff; outline-offset: 1px; }
+li.d1-led-p.d1-pg-off { display: none !important; }
+.d1-led-pg { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin: 0.6rem 0 0.2rem; }
+.d1-led-pg[hidden] { display: none !important; }
+.d1-led-pgnote { font-size: 0.76rem; color: #9fb4d4; }
+.d1-led-pgmore {
+  min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 0.6rem; cursor: pointer;
+  font: inherit; font-size: 0.82rem; font-weight: 700; color: #e8eefb;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.d1-led-pgmore[hidden] { display: none !important; }
+.d1-led-pgmore:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
