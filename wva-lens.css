@@ -915,3 +915,69 @@
 .pdxv3-oc-caret { color: #fcd66b; font-size: 12px; line-height: 1; }
 .pdxv3-omnibus-callout.is-open .pdxv3-oc-body { margin-top: 4px; }
 .pdxv3-oc-body[hidden] { display: none; }
+
+/* ── Standalone Campaign Finance console module ───────────────────────────── */
+.pdxv3-finance-mod {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.72rem 0.62rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  background: linear-gradient(180deg, rgba(10, 18, 36, 0.88), rgba(7, 13, 27, 0.94));
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.1),
+    0 6px 18px rgba(2, 6, 18, 0.34);
+  min-width: 0;
+}
+.pdxv3-finance-mod::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 200, 66, 0.5), rgba(125, 211, 252, 0.45), transparent);
+  pointer-events: none;
+}
+.pdxv3-finance-mod[hidden],
+.pdxv3-finance-mod:not(:has(.pdx-mchip-host > *)) {
+  display: none !important;
+}
+.pdxv3-finance-hd {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.42rem;
+}
+.pdxv3-finance-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8fb8e6;
+}
+.pdxv3-finance-eyebrow::before {
+  content: "";
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 999px;
+  background: #f5c842;
+  box-shadow: 0 0 8px rgba(245, 200, 66, 0.65);
+}
+.pdxv3-finance-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem 0.5rem;
+  min-width: 0;
+}
+.pdxv3-finance-chips > .pdx-mchip-host {
+  display: inline-flex !important;
+  min-width: 0;
+  max-width: 100%;
+}

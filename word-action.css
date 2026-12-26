@@ -3265,3 +3265,130 @@
 .pdxwa-stated-row .pdxwa-proof .pdxwa-proof-ev { min-height: 2.25rem; }
 
 .pdxwa-shape-depth-note { margin: 0.15rem 0 0.5rem; font-size: 0.72rem; line-height: 1.45; color: #9fb4d4; }
+
+/* ── Compact hover/tap tooltips for "What this measures" & "Issues in this score" ── */
+.pdxwa-tip-host,
+[data-pdxwa-tip-host] {
+  position: relative;
+}
+.pdxwa-means[data-pdxwa-tip-host] {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 0.42rem 0 0;
+  padding: 0;
+  border-left: 0;
+  border-radius: 999px;
+  background: transparent;
+}
+.pdxwa-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.2rem 0.52rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.65);
+  color: #93b0d8;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.2;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.pdxwa-tip-btn:hover,
+.pdxwa-tip-btn:focus-visible,
+.pdxwa-tip-host.is-tip-open > .pdxwa-tip-btn,
+[data-pdxwa-tip-host].is-tip-open > .pdxwa-tip-btn {
+  border-color: rgba(159, 219, 208, 0.55);
+  background: rgba(15, 28, 52, 0.9);
+  color: #dbeafe;
+  outline: none;
+}
+.pdxwa-tip-btn-icon {
+  padding: 0.24rem 0.42rem;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  justify-content: center;
+}
+.pdxwa-tip-ico {
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #9fdbd0;
+}
+.pdxwa-tip-pop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.38rem);
+  z-index: 40;
+  width: min(22rem, calc(100vw - 2.5rem));
+  padding: 0.58rem 0.72rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(159, 219, 208, 0.35);
+  background: rgba(9, 15, 31, 0.97);
+  box-shadow: 0 12px 28px rgba(2, 6, 18, 0.55);
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: #d6e3f5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-2px);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+.pdxwa-tip-host:hover > .pdxwa-tip-pop,
+.pdxwa-tip-host:focus-within > .pdxwa-tip-pop,
+.pdxwa-tip-host.is-tip-open > .pdxwa-tip-pop,
+[data-pdxwa-tip-host]:hover > .pdxwa-tip-pop,
+[data-pdxwa-tip-host]:focus-within > .pdxwa-tip-pop,
+[data-pdxwa-tip-host].is-tip-open > .pdxwa-tip-pop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.pdxwa-idxlid-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.38rem;
+}
+.pdxwa-idxlid-lidwrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pdxwa-idxlid-tip {
+  flex: 0 0 auto;
+  margin-top: 0.18rem;
+}
+.pdxwa-idxlid-tip > .pdxwa-tip-pop {
+  left: auto;
+  right: 0;
+}
+
+/* ── Backed It Up / Outcome card footer pairing ───────────────────────────── */
+.pdxwa-oc-res {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.32rem 0.55rem;
+  margin-top: 0.28rem;
+  padding-top: 0.26rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.pdxwa-oc-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.pdxwa-oc-pair-r {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.pdxwa-oc-res .pdxwa-oc-meta {
+  font-size: 0.66rem;
+  color: #93accf;
+  white-space: nowrap;
+}

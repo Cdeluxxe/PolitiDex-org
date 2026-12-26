@@ -717,21 +717,38 @@
     try { placeTopChips(hero, box); } catch (e) {}
   }
 
-  // Money chips (FEC raised + AIPAC Tracker) and the Spotlight chip sit right
-  // under the Word vs Action breakdown. The money chips are the letterhead's own
-  // chips (moved, not copied, so their live repaints keep working); the Spotlight
-  // chip is the "In the news" Spotlight tile, moved up with its own wiring.
+  // Money chips (FEC raised + AIPAC Tracker) live in their own self-contained
+  // CAMPAIGN FINANCE console module directly below the Word vs Action card.
+  // The chips are the letterhead's own nodes (moved, not copied, so live
+  // repaints keep working). The Spotlight tile stays in .pdxv3-topchips.
   function placeTopChips(hero, box) {
+    var fin = hero.querySelector(':scope > .pdxv3-finance-mod');
+    if (!fin) {
+      fin = document.createElement('section');
+      fin.className = 'pdxv3-finance-mod';
+      fin.setAttribute('aria-label', 'Campaign Finance');
+      fin.innerHTML =
+        '<div class="pdxv3-finance-hd">' +
+          '<span class="pdxv3-finance-eyebrow">Campaign Finance</span>' +
+        '</div>' +
+        '<div class="pdxv3-finance-chips" role="group" aria-label="Campaign finance figures"></div>';
+    }
+    if (fin.parentNode !== hero || box.nextElementSibling !== fin) {
+      hero.insertBefore(fin, box.nextSibling);
+    }
+    var finChips = fin.querySelector('.pdxv3-finance-chips');
+    var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host, .pdxv3-topchips .pdx-mchip-host');
+    for (var i = 0; i < money.length; i++) finChips.appendChild(money[i]);
+    fin.hidden = !finChips.children.length;
+
     var strip = box.querySelector(':scope > .pdxv3-topchips');
     if (!strip) {
       strip = document.createElement('div');
       strip.className = 'pdxv3-topchips';
       strip.setAttribute('role', 'group');
-      strip.setAttribute('aria-label', 'Money and Spotlight');
+      strip.setAttribute('aria-label', 'Spotlight');
     }
     if (strip.parentNode !== box || strip.nextElementSibling) box.appendChild(strip);
-    var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host');
-    for (var i = 0; i < money.length; i++) strip.appendChild(money[i]);
     var spot = hero.querySelector('.pdx-onpage [data-pdx-guide="spotlight-modal-section"]');
     if (spot) strip.appendChild(spot);
     strip.hidden = !strip.children.length;
@@ -1157,6 +1174,13 @@
       try { decorateAll(); } catch (e) {}
     }, 60);
   }
+  window.PDXCompactWva = {
+    refresh: function () {
+      if (pending) { clearTimeout(pending); pending = 0; }
+      try { mountHeader(); } catch (e) {}
+      try { decorateAll(); } catch (e) {}
+    }
+  };
   function start() {
     schedule();
     try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
