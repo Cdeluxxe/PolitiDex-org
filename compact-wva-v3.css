@@ -441,3 +441,22 @@
   .pdxv3-bottom { grid-template-columns: minmax(0, 1fr) minmax(90px, 1.05fr) minmax(0, 1fr); gap: 5px; }
   .pdxv3-mid .pdxv3-chips span { font-size: 10px; padding: 2px 5px; }
 }
+
+/* Counts hold: while the Evidence Locker and pipeline stance reads are still
+   out, the Word vs Action header shows one quiet loading line instead of
+   partial curated counts that would jump when the live stances land. */
+.pdxv3-hm-loading {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 64px; margin: 4px 0 2px; padding: 10px 8px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; font-size: 14px; color: #9fb4d4; text-align: center;
+}
+.pdxv3-hm-loading-dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #8fe0a8;
+  box-shadow: 0 0 0 0 rgba(143, 224, 168, .55); animation: pdxv3LoadingPulse 1.2s ease-out infinite;
+}
+@keyframes pdxv3LoadingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(143, 224, 168, .55); }
+  100% { box-shadow: 0 0 0 9px rgba(143, 224, 168, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .pdxv3-hm-loading-dot { animation: none; } }
