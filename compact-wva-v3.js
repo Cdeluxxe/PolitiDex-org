@@ -1295,6 +1295,11 @@
     }, 60);
   }
   window.PDXCompactWva = {
+    // True once the visitor tapped a Word vs Action scope pill on this profile.
+    // The profile share card follows that choice; otherwise it defaults to Focused.
+    lensChosenByUser: function (pid) {
+      return !!lensChosenByUser;
+    },
     refresh: function () {
       if (pending) { clearTimeout(pending); pending = 0; }
       try { mountHeader(); } catch (e) {}
