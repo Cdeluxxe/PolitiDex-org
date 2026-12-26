@@ -608,8 +608,9 @@ function billSupersededBanner(d: BillDoc): string {
   if (d.supersededBy && d.supersededBy.number) {
     const href = billDocPath({ sitting: d.supersededBy.sitting || d.sitting, number: d.supersededBy.number });
     const note = d.supersededBy.note ? ` <span class="pdx-bill-superseded-note">— ${text(d.supersededBy.note)}</span>` : "";
+    // One "Superseded" only: the link itself says SUPERSEDED BY <bill>, so no
+    // separate SUPERSEDED badge sits beside it.
     return `<p class="pdx-bill-superseded" data-pdx-bill-superseded="${attr(d.supersededBy.number)}">` +
-      `<span class="pdx-bill-superseded-k">Superseded</span> ` +
       `<a href="${attr(href)}">SUPERSEDED BY ${text(d.supersededBy.number)}</a>${note}</p>`;
   }
   const st = d.status && d.status.key;

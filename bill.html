@@ -969,6 +969,27 @@
       .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.55rem; }
     }
 
+    /* SUPERSEDED / STOPPED BANNER CLEAR OF THE STATUS PILL. The pill tucks down
+       over the next element with a negative bottom margin (the folder-tab look on
+       the bill card). When a Superseded or Stopped banner sits between the pill
+       and the card, that tuck covered the banner's top half, so here the pill
+       keeps its normal flow and the banner starts on its own line below it. */
+    .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-superseded),
+    .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-stopped) {
+      margin-bottom: 0.6rem;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-superseded,
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-stopped {
+      display: flex; width: fit-content; max-width: 100%; box-sizing: border-box;
+      margin: 0 0 1.1rem 0;
+    }
+    @media (max-width: 30rem) {
+      .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-superseded),
+      .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-stopped) {
+        margin-bottom: 0.55rem;
+      }
+    }
+
     /* 4 · 3-TIER LEGISLATIVE PROGRESSION BORDERS on the bill page header card,
        matching the bill share card renderer. The edge stamps
        data-pdx-bill-tier on .pdx-bill-head. */
