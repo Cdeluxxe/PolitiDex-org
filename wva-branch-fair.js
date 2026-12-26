@@ -399,6 +399,14 @@
       var te = topicEqualScore(r);
       var pct = typeof r.pct === 'number' ? r.pct : (r.limited && typeof r.limited.pct === 'number' ? r.limited.pct : te.pct);
       var word = (r.verdict && r.verdict.label) || '';
+      // A lens that prints a figure read() did not publish as `pct` (a limited
+      // record, or the topic-equal fallback) keeps its own word; otherwise the
+      // lens word is the five-tier headline word for the figure it prints.
+      if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
+          typeof root._pdxHeadlineVerdict === 'function') {
+        var hv = root._pdxHeadlineVerdict(pct);
+        if (hv) word = hv.label;
+      }
       out[l] = {
         pct: typeof pct === 'number' ? pct : null,
         topicEqualPct: te.pct,

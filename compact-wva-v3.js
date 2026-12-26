@@ -247,17 +247,31 @@
   }
   function verdictTone(pct, word) {
     var w = String(word || '').toLowerCase();
+    // Five-tier headline ladder: the two middle tiers get their own tones.
+    if (/mostly contradict/.test(w)) return 'badsoft';
+    if (/mostly back/.test(w)) return 'goodsoft';
     if (/contradict|says one thing/.test(w)) return 'bad';
     if (/mixed/.test(w)) return 'mid';
     if (/back|stands by|consistent|kept/.test(w)) return 'good';
+    if (/limited|too few|no tested|loading|building/.test(w)) return 'none';
     if (pct === null) return 'none';
-    return pct >= 80 ? 'good' : pct >= 65 ? 'mid' : 'bad';
+    // No verdict word: band the figure on the same five-tier headline ladder.
+    var r = Math.round(pct);
+    if (r >= 85) return 'good';
+    if (r >= 70) return 'goodsoft';
+    if (r >= 50) return 'mid';
+    if (r >= 30) return 'badsoft';
+    return 'bad';
   }
   var TONE = {
     bad:  { c: '#f87171', c2: '#fca5a5', bg: 'rgba(248,113,113,.22)', b: 'rgba(248,113,113,.85)' },
     mid:  { c: '#f5c842', c2: '#fcd66b', bg: 'rgba(245,200,66,.20)', b: 'rgba(245,200,66,.85)' },
     good: { c: '#4ade80', c2: '#86efac', bg: 'rgba(74,222,128,.20)', b: 'rgba(74,222,128,.85)' },
-    none: { c: '#9fb4d4', c2: '#c9d6ec', bg: 'rgba(150,175,215,.14)', b: 'rgba(150,175,215,.7)' }
+    none: { c: '#9fb4d4', c2: '#c9d6ec', bg: 'rgba(150,175,215,.14)', b: 'rgba(150,175,215,.7)' },
+    // Middle tiers of the five-tier headline ladder: a lighter green than Backed
+    // up, and an orange-red between Mixed gold and the full contradicted red.
+    goodsoft: { c: '#86efac', c2: '#bbf7d0', bg: 'rgba(134,239,172,.16)', b: 'rgba(134,239,172,.75)' },
+    badsoft:  { c: '#fb923c', c2: '#fdba74', bg: 'rgba(251,146,60,.20)', b: 'rgba(251,146,60,.85)' }
   };
 
   // Crossed swords between the Word and Action counts beside the scale.

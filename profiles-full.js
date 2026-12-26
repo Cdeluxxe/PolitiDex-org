@@ -4358,7 +4358,12 @@
           var waWarm = !!wa.coverage.warming;
           // The bucket word rides with the figure, on the same cutoffs the issue
           // rows use (≥95% Backed up · 65% to <95% Mixed · <65% Contradicted).
-          var waWord = { consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' }[wa.token] || '';
+          // Five-tier headline ladder off the printed figure (≥85 Backed up ·
+          // 70–84 Mostly backs it up · 50–69 Mixed · 30–49 Mostly contradicts ·
+          // <30 Contradicted); the three-way token word is only the fallback.
+          var waHv = (typeof wa.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') ? window._pdxHeadlineVerdict(wa.pct) : null;
+          var waWord = waHv ? ({ backed_up: 'Backed up', mostly_backed: 'Mostly backs it up', mixed: 'Mixed', mostly_contradicts: 'Mostly contradicts', contradicted: 'Contradicted' }[waHv.tier] || '')
+            : ({ consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' }[wa.token] || '');
           out.wordaction = {
             value: (wa.pct !== null) ? (wa.pct + '%' + (waWord ? ' · ' + waWord : ''))
               : (waWarm ? _NAV_PEND : (wa.coverage.tested ? 'Not enough on file' : 'Untested')),

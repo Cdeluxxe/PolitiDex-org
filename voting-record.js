@@ -3229,6 +3229,16 @@
   }
 
   var SR_TOKEN_WORD = { consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' };
+  // Overall state-record headline word on the five-tier ladder (≥85 Backed up ·
+  // 70–84 Mostly backs it up · 50–69 Mixed · 30–49 Mostly contradicts · <30
+  // Contradicted). Per-topic words stay SR_TOKEN_WORD.
+  function srHeadlineWord(r) {
+    if (r && typeof r.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') {
+      var hv = window._pdxHeadlineVerdict(r.pct);
+      if (hv) return { backed_up: 'Backed up', mostly_backed: 'Mostly backs it up', mixed: 'Mixed', mostly_contradicts: 'Mostly contradicts', contradicted: 'Contradicted' }[hv.tier] || '';
+    }
+    return (r && r.token && SR_TOKEN_WORD[r.token]) || '';
+  }
   // Same depth tags the Official Record uses: 1 act is an Early signal, 2–3 a Light record, 4+ none.
   function srStrength(n) {
     if (!(n >= 1)) return '';
@@ -3293,7 +3303,7 @@
     html += '<div class="pdx-sr" data-sr-state="' + escAttr(r.state) + '" aria-label="' + escAttr('State record (' + where + ')') + '">';
     if (r.publishable && r.pct !== null) {
       html += '<p class="pdx-sr-line pdx-sr-score" data-sr-pct="' + r.pct + '">State record: <b>' + r.pct + '%</b> match · ' + n + ' topic' + (n === 1 ? '' : 's') +
-        (r.token && SR_TOKEN_WORD[r.token] ? ' · ' + esc(SR_TOKEN_WORD[r.token]) : '') + ' ' + srInfoHtml(r.stateName) + '</p>';
+        (srHeadlineWord(r) ? ' · ' + esc(srHeadlineWord(r)) : '') + ' ' + srInfoHtml(r.stateName) + '</p>';
     } else if (n) {
       html += '<p class="pdx-sr-line pdx-sr-thin" data-sr-thin="1">State record: ' + n + ' topic' + (n === 1 ? '' : 's') +
         ' tested, need ' + r.minItems + ' for an overall score. ' + srInfoHtml(r.stateName) + '</p>';

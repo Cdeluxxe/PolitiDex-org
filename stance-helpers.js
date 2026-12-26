@@ -1007,6 +1007,60 @@
       return 'contradicts';
     }
     window._pdxMatchBand = _pdxMatchBand;
+    // ── THE OVERALL HEADLINE VERDICT — five tiers (Colt, Dec 26, 2026) ───────
+    // The overall Word vs Action percentage gets a finer ladder than the
+    // per-issue match cutoffs above, so a 91% record no longer reads the same
+    // "Mixed record" as a 66% one:
+    //   85–100  Backed up                  (green)
+    //   70–84   Mostly backs it up         (soft green)
+    //   50–69   Mixed record               (gold)
+    //   30–49   Mostly contradicts         (orange-red)
+    //    0–29   Says one thing, does another (red)
+    // DISPLAY ONLY, and only for the overall headline. _pdxMatchBand and the
+    // per-issue Mixed gate are untouched, so per-issue tokens, the bucket
+    // counts and the percentage arithmetic do not move. The share is rounded
+    // first, so the word agrees with the whole-number percentage beside it.
+    var _HEADLINE_TIERS = [
+      { min: 85, tier: 'backed_up',          label: 'Backed up',                   ico: '✓', tone: 'good',      color: '#6ee7a0', short: 'Their record backs up what they say.' },
+      { min: 70, tier: 'mostly_backed',      label: 'Mostly backs it up',          ico: '✓', tone: 'good-soft', color: '#bef5d0', short: 'Their record mostly backs up what they say.' },
+      { min: 50, tier: 'mixed',              label: 'Mixed record',                ico: '◑', tone: 'warn',      color: '#f5c842', short: 'Their record cuts both ways on what they say.' },
+      { min: 30, tier: 'mostly_contradicts', label: 'Mostly contradicts',          ico: '⚠', tone: 'bad-soft',  color: '#fb923c', short: 'Their record mostly runs against what they say.' },
+      { min: 0,  tier: 'contradicted',       label: 'Says one thing, does another', ico: '⚠', tone: 'bad',      color: '#f87171', short: 'Their voting record runs against what they say.' }
+    ];
+    function _pdxHeadlineVerdict(pct) {
+      if (typeof pct !== 'number' || !isFinite(pct)) return null;
+      var r = Math.round(pct);
+      for (var i = 0; i < _HEADLINE_TIERS.length; i++) {
+        if (r >= _HEADLINE_TIERS[i].min) {
+          var t = _HEADLINE_TIERS[i], o = {};
+          for (var k in t) if (Object.prototype.hasOwnProperty.call(t, k)) o[k] = t[k];
+          o.pct = r;
+          return o;
+        }
+      }
+      return null;
+    }
+    // The overall read's verdict descriptor with the five-tier headline word and
+    // colour laid over it. key / token / cls stay the three-way token, so every
+    // surface that groups or styles by token keeps working; only the word, icon,
+    // tone and colour the reader sees follow the new ladder.
+    function _pdxHeadlineDescriptor(verdict, pct) {
+      var h = _pdxHeadlineVerdict(pct);
+      if (!h || !verdict) return verdict;
+      var o = {};
+      for (var k in verdict) if (Object.prototype.hasOwnProperty.call(verdict, k)) o[k] = verdict[k];
+      o.label = h.label;
+      o.ico = h.ico;
+      o.tone = h.tone;
+      o.color = h.color;
+      // The one-clause line under the headline word follows the same tier, so a
+      // "Mostly backs it up" headline never sits over "cuts both ways".
+      if (h.short && typeof o.short === 'string') o.short = h.short;
+      o.headlineTier = h.tier;
+      return o;
+    }
+    window._pdxHeadlineVerdict = _pdxHeadlineVerdict;
+    window._pdxHeadlineDescriptor = _pdxHeadlineDescriptor;
     window._PDX_MATCH_BACKED_MIN = _MATCH_BACKED_MIN;
     window._PDX_MATCH_MIXED_MIN = _MATCH_MIXED_MIN;
     window._pdxMixedGate = _pdxMixedGate;
