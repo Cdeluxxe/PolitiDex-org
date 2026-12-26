@@ -4469,6 +4469,163 @@
         sources:[
           { type:"interview (YouTube, MS NOW Clock It)", label:"YouTube — Hakeem Jeffries | MS NOW Clock It, Dec. 3, 2026 (at 36:51)", date:"2026-12-03", link:"https://youtu.be/BG3XZuIjTpY?t=2211", excerpt:"\"We certainly need to reverse the Medicaid cuts\"" }
         ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'D.C. Self-Rule (Home Rule)', icon:'🏛️', pos:'support', issueKey:'dc_home_rule', issueStance:'support',
+        text:'Rejected the federal takeover of D.C. police, saying “We stand with the residents of the District of Columbia and reject this unjustified power grab as illegitimate.”',
+        evidence:'Statement on the federal takeover of D.C. police, Aug. 11, 2025.',
+        source:{label:'democraticleader.house.gov', url:'https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-donald-trumps-takeover-dc-police'},
+        sources:[
+          { type:"official House press release", label:"Democratic Leader — Statement on the Takeover of D.C. Police, Aug. 11, 2025", date:"2025-08-11", link:"https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-donald-trumps-takeover-dc-police", excerpt:"\"We stand with the residents of the District of Columbia and reject this unjustified power grab as illegitimate.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Gun Violence Prevention', icon:'🦺', pos:'support', issueKey:'gun_safety', issueStance:'support',
+        text:'Called for passing comprehensive gun violence prevention legislation, saying “we must pass comprehensive gun violence prevention legislation, address this epidemic decisively and allow America to be the best version of itself.”',
+        evidence:'Statement on the Protecting Our Kids Act, Jun. 8, 2022.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2022/06/08/rep-jeffries-we-must-address-the-gun-violence-epidemic-decisively-and-allow-america-to-be-the-best-version-of-itself/'},
+        sources:[
+          { type:"official House press release", label:"jeffries.house.gov — We Must Address the Gun Violence Epidemic Decisively, Jun. 8, 2022", date:"2022-06-08", link:"https://jeffries.house.gov/2022/06/08/rep-jeffries-we-must-address-the-gun-violence-epidemic-decisively-and-allow-america-to-be-the-best-version-of-itself/", excerpt:"\"we must pass comprehensive gun violence prevention legislation, address this epidemic decisively and allow America to be the best version of itself.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Countering China', icon:'🇨🇳', pos:'support', issueKey:'china_policy', issueStance:'support',
+        text:'Said House Democrats would work with the new Select Committee on strategic competition with China “in a serious, sober and strategic manner to evaluate our relationship with the Chinese government and to address the rise of authoritarianism globally.”',
+        evidence:'Statement on creation of the bipartisan Select Committee on the CCP, Jan. 10, 2023.',
+        source:{label:'democraticleader.house.gov', url:'https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-creation-bipartisan-select-committee-strategic'},
+        sources:[
+          { type:"official House press release", label:"Democratic Leader — Statement on Creation of the Bipartisan Select Committee, Jan. 10, 2023", date:"2023-01-10", link:"https://democraticleader.house.gov/media/press-releases/leader-jeffries-statement-creation-bipartisan-select-committee-strategic", excerpt:"\"House Democrats will work in a serious, sober and strategic manner to evaluate our relationship with the Chinese government and to address the rise of authoritarianism globally.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support',
+        text:'Credits the Inflation Reduction Act, which he worked to pass, with lowering energy costs, creating union jobs and boosting domestic energy production.',
+        evidence:'Official Energy and Environment issues page.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/energy-and-environment/'},
+        sources:[
+          { type:"official House issues page", label:"jeffries.house.gov — Energy and Environment issues page", date:"", link:"https://jeffries.house.gov/energy-and-environment/", excerpt:"\"This landmark law lowers home and small business energy costs, creates good-paying union jobs and education opportunities and boosts domestic energy production.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'U.S. Military Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_military_aid', issueStance:'support',
+        text:'Spoke on the House floor “in strong support of the legislative package” of national security funding, saying “Our commitment to Israel\'s security is ironclad.”',
+        evidence:'Floor speech in support of the national security funding package, Apr. 20, 2024.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2024/04/20/leader-jeffries-floor-speech-in-support-of-the-national-security-funding-package/'},
+        sources:[
+          { type:"official House floor speech", label:"jeffries.house.gov — Floor Speech in Support of the National Security Funding Package, Apr. 20, 2024", date:"2024-04-20", link:"https://jeffries.house.gov/2024/04/20/leader-jeffries-floor-speech-in-support-of-the-national-security-funding-package/", excerpt:"\"I rise today in strong support of the legislative package\" / \"Our commitment to Israel's security is ironclad.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'FISA Section 702 Surveillance', icon:'🕵️', pos:'mixed', issueKey:'fisa_surveillance', issueStance:'mixed',
+        text:'In a joint Democratic leadership statement, called Section 702 “a critical foreign intelligence authority” but said “we cannot in good conscience vote for reauthorization without significant reforms” to protect national security and Americans\' privacy rights.',
+        evidence:'Joint House Democratic leadership statement on FISA Section 702, Jun. 11, 2026.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2026/06/11/statement-from-house-democratic-leadership-and-ranking-members-himes-and-raskin-on-fisa-section-702/'},
+        sources:[
+          { type:"joint statement", label:"jeffries.house.gov — Statement on FISA Section 702, Jun. 11, 2026", date:"2026-06-11", link:"https://jeffries.house.gov/2026/06/11/statement-from-house-democratic-leadership-and-ranking-members-himes-and-raskin-on-fisa-section-702/", excerpt:"\"Section 702 is a critical foreign intelligence authority, but we cannot in good conscience vote for reauthorization without significant reforms to protect both national security and the constitutional privacy rights of Americans.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Oppose the Full-Year Spending Bill\'s Cuts', icon:'✂️', pos:'oppose', issueKey:'cut_spending', issueStance:'oppose',
+        text:'With House Democratic leadership, backed “a four-week continuing resolution that keeps the government open” and called the full-year House Republican spending bill “a complete nonstarter,” saying it would hurt everyday Americans by cutting healthcare, nutritional assistance and veterans benefits.',
+        evidence:'House Democratic leadership statement on government funding legislation, Mar. 12, 2025.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/03/12/house-democratic-leadership-statement-on-government-funding-legislation/'},
+        sources:[
+          { type:"joint statement", label:"jeffries.house.gov — House Democratic Leadership Statement on Government Funding Legislation, Mar. 12, 2025", date:"2025-03-12", link:"https://jeffries.house.gov/2025/03/12/house-democratic-leadership-statement-on-government-funding-legislation/", excerpt:"\"We strongly support a four-week continuing resolution that keeps the government open\" / \"It is a complete nonstarter.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'USAID & Foreign Aid Cuts', icon:'🌍', pos:'oppose', issueKey:'usaid_foreign_aid', issueStance:'oppose',
+        text:'Opposed the dismantling of USAID, saying “Decimating this critical agency is morally corrupt, weakens our national security and is wildly inconsistent with the United States Constitution. USAID was authorized by Congress, and only Congress has the power to close it.”',
+        evidence:'Statement on the House Democrats\' amicus brief defending USAID, Mar. 31, 2025.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/03/31/house-democrats-defend-congresss-article-i-powers-slam-unlawful-and-dangerous-shuttering-of-usaid'},
+        sources:[
+          { type:"official House press release", label:"jeffries.house.gov — House Democrats Defend Congress's Article I Powers, Slam Shuttering of USAID, Mar. 31, 2025", date:"2025-03-31", link:"https://jeffries.house.gov/2025/03/31/house-democrats-defend-congresss-article-i-powers-slam-unlawful-and-dangerous-shuttering-of-usaid", excerpt:"\"Decimating this critical agency is morally corrupt, weakens our national security and is wildly inconsistent with the United States Constitution.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Ukraine', icon:'🇺🇦', pos:'support', issueKey:'ukraine_policy', issueStance:'support', claim:'campaign',
+        text:'Said “standing by Ukraine is standing by America\'s national security interests,” and that America “cannot abandon our post” as a leader of the free world.',
+        evidence:'The View, February 21, 2024, at 12:59.',
+        detail:'Stated position, not a vote — YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 12:59)',
+        source:{label:'YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 12:59)', url:'https://youtu.be/da8PaRev_Mo?t=779'},
+        sources:[
+          { type:"interview (YouTube, The View)", label:"YouTube — Hakeem Jeffries | The View, Feb. 21, 2024 (at 12:59)", date:"2024-02-21", link:"https://youtu.be/da8PaRev_Mo?t=779", excerpt:"\"standing by Ukraine is standing by America's national security interests.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Strategic Engagement', icon:'⚖️', pos:'support', issueKey:'foreign_balance', issueStance:'support', claim:'campaign',
+        text:'Defended NATO as “the most successful military and diplomatic alliance in the history of the world” and said the next Congress should make clear “we\'re going to repair the damage that has been done” and keep protecting and strengthening the alliance.',
+        evidence:'Press briefing on NATO, April 9, 2026, at 1:56.',
+        detail:'Stated position, not a vote — YouTube — Hakeem Jeffries | Forbes Breaking News, Apr. 9, 2026 (at 1:56)',
+        source:{label:'YouTube — Hakeem Jeffries | Forbes Breaking News, Apr. 9, 2026 (at 1:56)', url:'https://youtu.be/LRbnBEzerkU?t=116'},
+        sources:[
+          { type:"press conference (YouTube, Forbes Breaking News)", label:"YouTube — Hakeem Jeffries | Forbes Breaking News, Apr. 9, 2026 (at 1:56)", date:"2026-04-09", link:"https://youtu.be/LRbnBEzerkU?t=116", excerpt:"\"NATO is the most successful military and diplomatic alliance in the history of the world.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Whose Rule Governs: State or Federal', icon:'🗺', pos:'support', issueKey:'states_federal_power', issueStance:'support', claim:'campaign',
+        text:'Argued for federally descheduling marijuana so states can decide their own policy, saying “that\'s what federalism is all about” and “let them choose.”',
+        evidence:'The Breakfast Club, July 8, 2019, at 24:15.',
+        detail:'Stated position, not a vote — YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 24:15)',
+        source:{label:'YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 24:15)', url:'https://youtu.be/O5SlL6MDc98?t=1455'},
+        sources:[
+          { type:"interview (YouTube, The Breakfast Club)", label:"YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 24:15)", date:"2019-07-08", link:"https://youtu.be/O5SlL6MDc98?t=1455", excerpt:"\"that's what federalism is all about right the notion that federal government does its thing in certain areas the states do its thing in other areas\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Cut Federal Red Tape', icon:'✂️', pos:'oppose', issueKey:'gov_regulation', issueStance:'oppose', claim:'campaign',
+        text:'Defended environmental and consumer rules against deregulation, saying of what critics “would call over-regulation,” “I\'d say clean water clean air that\'s consumer protection.”',
+        evidence:'The Breakfast Club, July 8, 2019, at 31:02.',
+        detail:'Stated position, not a vote — YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 31:02)',
+        source:{label:'YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 31:02)', url:'https://youtu.be/O5SlL6MDc98?t=1862'},
+        sources:[
+          { type:"interview (YouTube, The Breakfast Club)", label:"YouTube — Hakeem Jeffries | The Breakfast Club, Jul. 8, 2019 (at 31:02)", date:"2019-07-08", link:"https://youtu.be/O5SlL6MDc98?t=1862", excerpt:"\"will disagree on what they would call over-regulation I'd say clean water clean air that's consumer protection\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Support for Taiwan', icon:'🇹🇼', pos:'support', issueKey:'taiwan_support', issueStance:'support',
+        text:'Said on the House floor, in support of the national security funding package, “Taiwan is a democratic ally,” adding “We have a responsibility to stand with our democratic allies throughout the world.”',
+        evidence:'Floor speech in support of the national security funding package, Apr. 20, 2024.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2024/04/20/leader-jeffries-floor-speech-in-support-of-the-national-security-funding-package/'},
+        sources:[
+          { type:"official floor speech", label:"House Democratic Leader — Floor Speech in Support of the National Security Funding Package, Apr. 20, 2024", date:"2024-04-20", link:"https://jeffries.house.gov/2024/04/20/leader-jeffries-floor-speech-in-support-of-the-national-security-funding-package/", excerpt:"\"South Korea is a democratic ally. Taiwan is a democratic ally. Japan is a democratic ally. We have a responsibility to stand with our democratic allies throughout the world.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Pro-Life Protections', icon:'🕊', pos:'oppose', issueKey:'pro_life', issueStance:'oppose',
+        text:'Opposes abortion restrictions, saying House Democrats “believe in a woman’s freedom to make her own reproductive healthcare decisions. Period. Full stop,” and backs the Women\'s Health Protection Act against what he calls a march toward a nationwide abortion ban.',
+        evidence:'Press conference marking three years since the Dobbs decision, Jun. 24, 2025.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/06/24/leader-jeffries-three-years-since-the-dobbs-decision-house-democrats-believe-in-a-womans-freedom-to-make-her-own-reproductive-healthcare-decisions/'},
+        sources:[
+          { type:"official remarks", label:"House Democratic Leader — Three Years Since the Dobbs Decision, Jun. 24, 2025", date:"2025-06-24", link:"https://jeffries.house.gov/2025/06/24/leader-jeffries-three-years-since-the-dobbs-decision-house-democrats-believe-in-a-womans-freedom-to-make-her-own-reproductive-healthcare-decisions/", excerpt:"\"House Democrats are here to fight back with the Women’s Health Protection Act and other legislative measures because we believe in a woman’s freedom to make her own reproductive healthcare decisions. Period. Full stop.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Proof of Citizenship to Register', icon:'🪪', pos:'oppose', issueKey:'proof_of_citizenship', issueStance:'oppose',
+        text:'Opposes the SAVE America Act, which would require proof of citizenship to register, calling it “toxic voter suppression legislation” and saying “I will vote No on the latest MAGA effort.”',
+        evidence:'Statement on Republican voter suppression legislation, Sep. 1, 2026.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2026/09/01/leader-jeffries-statement-on-republican-voter-suppression-legislation/'},
+        sources:[
+          { type:"official press release", label:"House Democratic Leader — Statement on Republican Voter Suppression Legislation, Sep. 1, 2026", date:"2026-09-01", link:"https://jeffries.house.gov/2026/09/01/leader-jeffries-statement-on-republican-voter-suppression-legislation/", excerpt:"\"House Resolution 1490 explicitly calls for enactment of the so-called SAVE America Act, which is the top legislative priority of far-right extremists. Accordingly, I will vote No on the latest MAGA effort to rig the midterm elections.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Iran', icon:'🇮🇷', pos:'oppose', issueKey:'iran_policy', issueStance:'oppose',
+        text:'Criticized the strikes on Iran, saying President Trump “failed to seek congressional authorization for the use of military force and risks American entanglement in a potentially disastrous war in the Middle East.”',
+        evidence:'Statement on Trump\'s unilateral military action in Iran, Jun. 21, 2025.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/06/21/leader-jeffries-statement-on-trumps-unilateral-military-action-in-iran/'},
+        sources:[
+          { type:"official press release", label:"House Democratic Leader — Statement on Trump's Unilateral Military Action in Iran, Jun. 21, 2025", date:"2025-06-21", link:"https://jeffries.house.gov/2025/06/21/leader-jeffries-statement-on-trumps-unilateral-military-action-in-iran/", excerpt:"\"President Trump misled the country about his intentions, failed to seek congressional authorization for the use of military force and risks American entanglement in a potentially disastrous war in the Middle East.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Venezuela', icon:'🇻🇪', pos:'oppose', issueKey:'venezuela_policy', issueStance:'oppose',
+        text:'Objected that the administration “has not sought congressional authorization for the use of military force” in Venezuela, saying “the framers gave Congress the sole power to declare war” and demanding justification for “this unauthorized use of military force.”',
+        evidence:'Statement on Trump administration actions in Venezuela, Jan. 3, 2026.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2026/01/03/leader-jeffries-statement-on-trump-administration-actions-in-venezuela/'},
+        sources:[
+          { type:"official press release", label:"House Democratic Leader — Statement on Trump Administration Actions in Venezuela, Jan. 3, 2026", date:"2026-01-03", link:"https://jeffries.house.gov/2026/01/03/leader-jeffries-statement-on-trump-administration-actions-in-venezuela/", excerpt:"\"The Trump administration has not sought congressional authorization for the use of military force and has failed to properly notify Congress in advance of the operation in Venezuela.\"" },
+          { type:"official press release", label:"House Democratic Leader — Statement on Trump Administration Actions in Venezuela, Jan. 3, 2026", date:"2026-01-03", link:"https://jeffries.house.gov/2026/01/03/leader-jeffries-statement-on-trump-administration-actions-in-venezuela/", excerpt:"\"The House and Senate must be briefed immediately and compelling evidence to explain and justify this unauthorized use of military force should be presented forthwith.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Tariffs & Trade Authority', icon:'⚖️', pos:'support', issueKey:'tariffs_authority', issueStance:'support',
+        text:'Joined a House Democrats\' amicus brief defending “Congress’s Article I exclusive legislative power to impose tariffs,” saying the President imposed tariffs “each time without authorization from Congress. This is unlawful.”',
+        evidence:'Statement on the House Democrats\' Litigation Task Force amicus brief challenging IEEPA tariffs, May 13, 2025.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2025/05/13/house-democrats-litigation-task-force-challenges-trumps-unlawful-chaotic-imposition-of-ieepa-tariffs/'},
+        sources:[
+          { type:"official press release", label:"House Democratic Leader — Litigation Task Force Challenges Trump's IEEPA Tariffs, May 13, 2025", date:"2025-05-13", link:"https://jeffries.house.gov/2025/05/13/house-democrats-litigation-task-force-challenges-trumps-unlawful-chaotic-imposition-of-ieepa-tariffs/", excerpt:"\"He has now imposed and backed away from his reckless tariffs and tax increases on multiple occasions, each time without authorization from Congress. This is unlawful, and it is unleashing harm on hardworking American taxpayers.\"" }
+        ] },
+      // ── Leader Hakeem Jeffries × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Protect Medicare', icon:'🩺', pos:'support', issueKey:'medicare', issueStance:'support',
+        text:'Pledged to block cuts to Medicare, saying “Not now, not ever, will we let you touch Social Security, Medicare or Medicaid,” and committed to “strengthening Medicare.”',
+        evidence:'Press conference with SEIU California members, Mar. 14, 2023.',
+        source:{label:'jeffries.house.gov', url:'https://jeffries.house.gov/2023/03/14/leader-jeffries-not-now-not-ever-will-we-let-you-touch-social-security-medicare-or-medicaid/'},
+        sources:[
+          { type:"official remarks", label:"House Democratic Leader — 'Not Now, Not Ever, Will We Let You Touch Social Security, Medicare or Medicaid', Mar. 14, 2023", date:"2023-03-14", link:"https://jeffries.house.gov/2023/03/14/leader-jeffries-not-now-not-ever-will-we-let-you-touch-social-security-medicare-or-medicaid/", excerpt:"\"Our response is clear. Not now, not ever, will we let you touch Social Security, Medicare or Medicaid.\"" }
+        ] },
     ],
     schumer: [ // Chuck Schumer — 🏛 U.S. Senate Minority Leader (D-NY)
       { topic:'March 2025 Funding Vote', icon:'⚖️', pos:'mixed', issueKey:'democracy_balance', issueStance:'mixed', text:'Helped a GOP stopgap clear the 60-vote filibuster (then voted no on passage), arguing a shutdown would let Trump gut agencies \'at will\' — drawing anger from Democratic colleagues.', source:{label:'The Hill', url:'https://thehill.com/homenews/senate/5599623-schumer-shutdown-progressive-anger/'} },
@@ -5157,6 +5314,239 @@
         source:{label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 21:17)", url:"https://youtu.be/uFfy_2KTWMc?t=1277"},
         sources:[
           { type:"interview (YouTube, Uncommon Knowledge (Hoover Institution))", label:"YouTube — Mike Johnson | Uncommon Knowledge (Hoover Institution), Jun. 18, 2025 (at 21:17)", date:"2025-06-18", link:"https://youtu.be/uFfy_2KTWMc?t=1277", excerpt:"\"The president's a 100% correct on that.\"" },
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Support for Taiwan', icon:'🇹🇼', pos:'support', issueKey:'taiwan_support', issueStance:'support',
+        text:'Congratulated William Lai on his election as Taiwan\'s president and welcomed democracy thriving among the Taiwanese people, saying the United States is eager to build on its partnership with Taiwan.',
+        evidence:'Speaker\'s statement congratulating President-elect Lai, Jan. 13, 2024.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2024/01/13/speaker-johnson-congratulates-president-elect-lai/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — Speaker Johnson Congratulates President-elect Lai, Jan. 13, 2024", date:"2024-01-13", link:"https://www.speaker.gov/2024/01/13/speaker-johnson-congratulates-president-elect-lai/", excerpt:"\"We congratulate William Lai on his election as the next President of Taiwan and we are happy to see democracy thriving among the Taiwanese people.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Tough on Crime', icon:'🚔', pos:'support', issueKey:'tough_on_crime', issueStance:'support',
+        text:'Says criminals are enabled by soft-on-crime policies and softer prosecutions, and declares those days over now that Republicans are in charge: “the days of allowing soft on crime policies. We\'re not going to do it.”',
+        evidence:'Speaker\'s remarks on violent crime across America, Sep. 9, 2025.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2025/09/09/speaker-johnson-on-violent-crime-across-america-we-do-not-have-to-live-like-this/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — Speaker Johnson on Violent Crime Across America, Sep. 9, 2025", date:"2025-09-09", link:"https://www.speaker.gov/2025/09/09/speaker-johnson-on-violent-crime-across-america-we-do-not-have-to-live-like-this/", excerpt:"\"the days of allowing soft on crime policies. We're not going to do it.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'D.C. Self-Rule (Home Rule)', icon:'🏛️', pos:'oppose', issueKey:'dc_home_rule', issueStance:'oppose',
+        text:'Backs federal intervention in District of Columbia policing, saying “President Trump is right to intervene when local leaders fail to act, as we\'ve seen in D.C.,” and backed House Republicans codifying the administration\'s crackdown on D.C. crime.',
+        evidence:'Speaker\'s statement on codifying the D.C. crime crackdown, Sep. 17, 2025.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2025/09/17/house-republicans-codify-president-trumps-successful-crackdown-on-d-c-crime/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — House Republicans Codify President Trump's Crackdown on D.C. Crime, Sep. 17, 2025", date:"2025-09-17", link:"https://www.speaker.gov/2025/09/17/house-republicans-codify-president-trumps-successful-crackdown-on-d-c-crime/", excerpt:"\"President Trump is right to intervene when local leaders fail to act, as we've seen in D.C. and now this week in Memphis.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support',
+        text:'Ties domestic energy production to national security and backs cutting burdensome energy regulations to reestablish American energy dominance, saying rising demand from AI and the economy must be met.',
+        evidence:'Speaker\'s remarks on cutting energy red tape, Apr. 21, 2026.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/04/21/speaker-johnson-house-republicans-are-cutting-red-tape-burdensome-regulations-to-reestablish-american-energy-dominance/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — House Republicans Are Cutting Red Tape to Reestablish American Energy Dominance, Apr. 21, 2026", date:"2026-04-21", link:"https://www.speaker.gov/2026/04/21/speaker-johnson-house-republicans-are-cutting-red-tape-burdensome-regulations-to-reestablish-american-energy-dominance/", excerpt:"\"The production of American energy is now directly related to national security.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Countering China', icon:'🇨🇳', pos:'support', issueKey:'china_policy', issueStance:'support',
+        text:'Backed a House package of bills to counter the Chinese Communist Party, saying the measures aim to “hold China accountable for its abuses, enhance our national security, and safeguard American interests.”',
+        evidence:'Speaker\'s statement on the House China week package, Sep. 13, 2024.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2024/09/13/house-fights-to-counter-the-chinese-communist-party/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — House Fights to Counter the Chinese Communist Party, Sep. 13, 2024", date:"2024-09-13", link:"https://www.speaker.gov/2024/09/13/house-fights-to-counter-the-chinese-communist-party/", excerpt:"\"hold China accountable for its abuses, enhance our national security, and safeguard American interests\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Proof of Citizenship to Register', icon:'🪪', pos:'support', issueKey:'proof_of_citizenship', issueStance:'support',
+        text:'Backs requiring proof of citizenship and valid ID to vote, citing polling that “80 to 90% of Americans believe that proof of citizenship and proof of valid ID should be required to vote.”',
+        evidence:'Speaker\'s remarks on the SAVE America Act, Feb. 10, 2026.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/02/10/speaker-johnson-you-know-what-actually-disenfranchises-voters-when-noncitizens-participate-in-federal-elections/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — You Know What Actually Disenfranchises Voters, Feb. 10, 2026", date:"2026-02-10", link:"https://www.speaker.gov/2026/02/10/speaker-johnson-you-know-what-actually-disenfranchises-voters-when-noncitizens-participate-in-federal-elections/", excerpt:"\"80 to 90% of Americans believe that proof of citizenship and proof of valid ID should be required to vote\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Balanced Budget Amendment', icon:'📜', pos:'support', issueKey:'balanced_budget_amendment', issueStance:'support',
+        text:'Took to the House floor in support of a balanced budget amendment, calling it “a common-sense solution that will put us back on the right track and restore fiscal sanity to the Congress.”',
+        evidence:'House floor remarks in support of a balanced budget amendment, Apr. 12, 2018.',
+        source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=546'},
+        sources:[
+          { type:"official House press release", label:"mikejohnson.house.gov — Johnson Takes to House Floor in Support of Balanced Budget Amendment, Apr. 12, 2018", date:"2018-04-12", link:"https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=546", excerpt:"\"Passing a balanced budget amendment is a common-sense solution that will put us back on the right track and restore fiscal sanity to the Congress.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'FISA Section 702 Surveillance', icon:'🕵️', pos:'support', issueKey:'fisa_surveillance', issueStance:'support',
+        text:'Backs keeping FISA Section 702 while adding reforms, saying “we don\'t want to be able to lose section 702 of FISA” because it is critical to intelligence and law enforcement. In an April 5, 2024 Dear Colleague letter he wrote that “the FBI terribly abused the FISA authority in recent years” and that the responsibility is to “maintain the tool but strictly prohibit future abuses.”',
+        evidence:'Speaker\'s remarks on FISA reform, Apr. 10, 2024; Dear Colleague letter, Apr. 5, 2024.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2024/04/10/speaker-johnson-the-fbi-failed-congress-must-vote-to-reform-fisa/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — The FBI Failed, Congress Must Vote to Reform FISA, Apr. 10, 2024", date:"2024-04-10", link:"https://www.speaker.gov/2024/04/10/speaker-johnson-the-fbi-failed-congress-must-vote-to-reform-fisa/", excerpt:"\"It's critical we address these abuses because we don't want to be able to lose section 702 of FISA.\"" },
+          { type:"official Dear Colleague letter", label:"Dear Colleague letter on reforming and reauthorizing FISA Section 702, Apr. 5, 2024", date:"2024-04-05", link:"https://business.cch.com/CybersecurityPrivacy/johnsononfisa.pdf", excerpt:"\"the FBI terribly abused the FISA authority in recent years\" / \"maintain the tool but strictly prohibit future abuses.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'USAID & Foreign Aid Cuts', icon:'🌍', pos:'support', issueKey:'usaid_foreign_aid', issueStance:'support',
+        text:'Backed the rescissions package that “eliminates $9 billion in unnecessary and wasteful spending at the State Department, USAID, and the Corporation for Public Broadcasting,” saying Americans should no longer fund more than $8 billion in overseas expenses he called outrageous.',
+        evidence:'Speaker\'s statement on Senate passage of the rescissions package, Jul. 18, 2025.',
+        source:{label:'mikejohnson.house.gov', url:'https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=2650'},
+        sources:[
+          { type:"official House press release", label:"mikejohnson.house.gov — Statement on the rescissions package, Jul. 18, 2025", date:"2025-07-18", link:"https://mikejohnson.house.gov/news/documentsingle.aspx?DocumentID=2650", excerpt:"\"This package eliminates $9 billion in unnecessary and wasteful spending at the State Department, USAID, and the Corporation for Public Broadcasting.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Ban Congressional Stock Trading', icon:'🚫', pos:'support', issueKey:'stock_trading_ban', issueStance:'support',
+        text:'Celebrated House passage of the Stop Insider Trading Act, saying “This legislation bans Members of Congress from purchasing individual stocks from publicly traded companies” and helps prevent officials from profiting from inside information.',
+        evidence:'Speaker\'s statement on House passage of the Stop Insider Trading Act, Jul. 22, 2026.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/07/22/house-passes-the-stop-insider-trading-act/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — House Passes the Stop Insider Trading Act, Jul. 22, 2026", date:"2026-07-22", link:"https://www.speaker.gov/2026/07/22/house-passes-the-stop-insider-trading-act/", excerpt:"\"This legislation bans Members of Congress from purchasing individual stocks from publicly traded companies\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Freeze Spending Through a Continuing Resolution', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support',
+        text:'Praised Senate passage of a clean continuing resolution, saying Republicans stood together “to pass a CR that freezes spending and funds the government for the remainder of FY25.”',
+        evidence:'Speaker\'s statement on Senate passage of the FY25 CR, Mar. 14, 2025.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2025/03/14/speaker-johnson-on-senate-passage-of-cr-republicans-stood-together-to-get-the-job-done/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — Senate Passage of CR, Mar. 14, 2025", date:"2025-03-14", link:"https://www.speaker.gov/2025/03/14/speaker-johnson-on-senate-passage-of-cr-republicans-stood-together-to-get-the-job-done/", excerpt:"\"pass a CR that freezes spending and funds the government for the remainder of FY25.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'End DEI Programs', icon:'🚫', pos:'support', issueKey:'end_dei', issueStance:'support',
+        text:'Backed House bills “challenging divisive DEI mandates that prioritize identity over merit,” and highlighted that the House-passed FY26 defense bill codified executive orders to end what he called radical and wasteful government DEI programs.',
+        evidence:'Speaker\'s statements on the woke agenda, Sep. 20, 2024, and the FY26 NDAA, Sep. 12, 2025.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2024/09/20/house-fights-the-woke-agenda-of-the-biden-harris-administration/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — House Fights the Woke Agenda of the Biden-Harris Administration, Sep. 20, 2024", date:"2024-09-20", link:"https://www.speaker.gov/2024/09/20/house-fights-the-woke-agenda-of-the-biden-harris-administration/", excerpt:"\"challenging divisive DEI mandates that prioritize identity over merit\"" },
+          { type:"official press release", label:"Speaker.gov — House-Passed National Defense Legislation Codifies 15 of President Trump's America First Executive Orders, Sep. 12, 2025", date:"2025-09-12", link:"https://www.speaker.gov/2025/09/12/house-passed-national-defense-legislation-codifies-15-of-president-trumps-america-first-executive-orders/", excerpt:"\"executive orders to end radical and wasteful government, DEI programs\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'America First Foreign Policy', icon:'🌐', pos:'support', issueKey:'america_first_fp', issueStance:'support', claim:'campaign',
+        text:'In his first major foreign policy address as Speaker, called for “a us-led America First Coalition that advances the security interest of Americans and engages abroad with the interests of working families and businesses here at home.”',
+        evidence:'Hudson Institute foreign policy address, July 8, 2024, at 18:19.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:19)',
+        source:{label:'YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:19)', url:'https://youtu.be/jDWJa25aVn0?t=1099'},
+        sources:[
+          { type:"speech (YouTube, Hudson Institute)", label:"YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:19)", date:"2024-07-08", link:"https://youtu.be/jDWJa25aVn0?t=1099", excerpt:"\"we need a us-led America First Coalition that advances the security interest of Americans and engages abroad with the interests of working families and businesses here at home\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Strategic Engagement', icon:'⚖️', pos:'support', issueKey:'foreign_balance', issueStance:'support', claim:'campaign',
+        text:'Said Republicans “celebrate the peace and prosperity that NATO has secured and will continue to stand by our partners,” while insisting every NATO member spend at least 2% of GDP on defense.',
+        evidence:'Hudson Institute foreign policy address, July 8, 2024, at 18:48.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:48)',
+        source:{label:'YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:48)', url:'https://youtu.be/jDWJa25aVn0?t=1128'},
+        sources:[
+          { type:"speech (YouTube, Hudson Institute)", label:"YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:48)", date:"2024-07-08", link:"https://youtu.be/jDWJa25aVn0?t=1128", excerpt:"\"Republicans of course celebrate the peace and prosperity that NATO has secured and will continue to stand by our partners as we prevent needless Wars\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Ukraine', icon:'🇺🇦', pos:'support', issueKey:'ukraine_policy', issueStance:'support', claim:'campaign',
+        text:'Said “we can\'t allow Vladimir Putin to Prevail in Ukraine” because it would encourage China toward Taiwan, and added “we\'re not going to abandon them,” while demanding accountability for how the aid dollars are used.',
+        evidence:'Hannity (Fox News), October 27, 2023, at 17:27.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 17:27)',
+        source:{label:'YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 17:27)', url:'https://youtu.be/_4RC8tABeMo?t=1047'},
+        sources:[
+          { type:"interview (YouTube, Hannity (Fox News))", label:"YouTube — Mike Johnson | Hannity (Fox News), Oct. 27, 2023 (at 17:27)", date:"2023-10-27", link:"https://youtu.be/_4RC8tABeMo?t=1047", excerpt:"\"we can't allow Vladimir Putin to Prevail in Ukraine\"" }
+        ] },
+      // ── Speaker Mike Johnson × Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Transparency & Anti-Corruption', icon:'🔍', pos:'support', issueKey:'gov_transparency', issueStance:'support', claim:'campaign',
+        text:'Said the House released the Epstein files in large numbers “because we were always for maximum transparency,” while insisting victims be protected.',
+        evidence:'KTBS 3 News, November 26, 2025, at 10:53.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 10:53)',
+        source:{label:'YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 10:53)', url:'https://youtu.be/sjDvCuRscNg?t=653'},
+        sources:[
+          { type:"interview (YouTube, KTBS 3 News)", label:"YouTube — Mike Johnson | KTBS 3 News, Nov. 26, 2025 (at 10:53)", date:"2025-11-26", link:"https://youtu.be/sjDvCuRscNg?t=653", excerpt:"\"because we were always for maximum transparency.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'U.S. Military Support for Israel', icon:'🇮🇱', pos:'support', issueKey:'israel_military_aid', issueStance:'support',
+        text:'Applauded House passage of the Israel Security Supplemental, which “provides Israel with advanced weapons systems, supports the Iron Dome missile defense system,” calling it “necessary and critical assistance as Israel fights for its right to exist.”',
+        evidence:'Speaker\'s statement on passage of the Israel aid package, Nov. 2, 2023.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2023/11/02/speaker-johnson-applauds-bipartisan-passage-of-israel-aid-package/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — Speaker Johnson Applauds Bipartisan Passage of Israel Aid Package, Nov. 2, 2023", date:"2023-11-02", link:"https://www.speaker.gov/2023/11/02/speaker-johnson-applauds-bipartisan-passage-of-israel-aid-package/", excerpt:"\"Our supplemental package, which is fully offset, provides Israel with advanced weapons systems, supports the Iron Dome missile defense system, and replenishes American domestic defense stockpiles. This is necessary and critical assistance as Israel fights for its right to exist.\"" },
+          { type:"official press release", label:"Speaker.gov — Statement on House Passage of the Israel Security Assistance Support Act, May 16, 2024", date:"2024-05-16", link:"https://www.speaker.gov/2024/05/16/speaker-johnson-statement-on-house-passage-of-israel-security-assistance-support-act/", excerpt:"\"Security assistance to Israel is an urgent priority that must not be delayed.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Transgender Athletes', icon:'🏅', pos:'oppose', issueKey:'trans_athletes', issueStance:'oppose',
+        text:'Backs keeping biological males out of women\'s sports, saying “I\'m proud to stand with you as we fight to protect female only spaces and sports,” and pointed to House passage of the Protection of Women and Girls in Sports Act.',
+        evidence:'Speaker\'s remarks at the Protect Women\'s Sports Rally at the Supreme Court, Jan. 13, 2026.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/01/13/speaker-johnson-urges-supreme-court-to-uphold-basictruth-and-protect-womens-sports/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — Speaker Johnson Urges Supreme Court to Uphold Basic Truth and Protect Women's Sports, Jan. 13, 2026", date:"2026-01-13", link:"https://www.speaker.gov/2026/01/13/speaker-johnson-urges-supreme-court-to-uphold-basictruth-and-protect-womens-sports/", excerpt:"\"I'm proud to stand with you as we fight to protect female only spaces and sports, and truly the future of women's athletics.\"" },
+          { type:"official remarks", label:"Speaker.gov — Speaker Johnson Is Fighting to Protect Title IX, Women's Sports, Jun. 26, 2024", date:"2024-06-26", link:"https://www.speaker.gov/2024/06/26/speaker-johnson-is-fighting-to-protect-title-ix-womens-sports/", excerpt:"\"the Department of Education announced it was rewriting Title IX in a way that would have devastating effects for women in our schools and universities, including for women's sports\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'End Sanctuary Cities', icon:'🚫', pos:'support', issueKey:'sanctuary_cities', issueStance:'support',
+        text:'Backs cutting off federal bailouts for sanctuary jurisdictions, saying sanctuary cities were “shielding them from federal law enforcement” and that the No Bailout for Sanctuary Cities Act “ensures no federal funding can be used to bail out cities, counties, and states” that do so.',
+        evidence:'Speaker\'s statement on House passage of the No Bailout for Sanctuary Cities Act, Sep. 20, 2024.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2024/09/20/speaker-johnson-american-taxpayers-will-not-bail-out-sanctuary-cities/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — American Taxpayers Will Not Bail Out Sanctuary Cities, Sep. 20, 2024", date:"2024-09-20", link:"https://www.speaker.gov/2024/09/20/speaker-johnson-american-taxpayers-will-not-bail-out-sanctuary-cities/", excerpt:"\"sanctuary cities were providing them with things like with free housing and healthcare – at the same time shielding them from federal law enforcement.\"" },
+          { type:"official press release", label:"Speaker.gov — House Republicans Vote to End Washington D.C.'s Sanctuary City Status, Jun. 12, 2025", date:"2025-06-12", link:"https://www.speaker.gov/2025/06/12/house-republicans-vote-to-end-washington-d-c-s-sanctuary-city-status/", excerpt:"\"Today, House Republicans voted to end D.C.’s sanctuary status and restore the rule of law in our nation’s capital.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Election Integrity', icon:'🗳', pos:'support', issueKey:'election_integrity', issueStance:'support',
+        text:'Made securing elections a top priority, saying the goal is to “secure American elections by passing the SAVE America Act into law” and faulting Democrats for refusing “to work with Republicans on basic election integrity.”',
+        evidence:'Speaker\'s remarks at the House Republican leadership press conference, Jul. 21, 2026.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/07/21/speaker-johnson-reconciliation-3-0-is-essential-to-election-integrity-and-national-security/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — Reconciliation 3.0 Is Essential to Election Integrity and National Security, Jul. 21, 2026", date:"2026-07-21", link:"https://www.speaker.gov/2026/07/21/speaker-johnson-reconciliation-3-0-is-essential-to-election-integrity-and-national-security/", excerpt:"\"Number one: secure American elections by passing the SAVE America Act into law, as much of that as possible, that’s the objective.\"" },
+          { type:"official remarks", label:"Speaker.gov — Americans Should Decide American Elections, May 8, 2024", date:"2024-05-08", link:"https://www.speaker.gov/2024/05/08/speaker-johnson-americans-should-decide-american-elections/", excerpt:"\"there is currently an unprecedented and a clear and present danger to the integrity of our election system.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'AI Safety Rules', icon:'🤖', pos:'oppose', issueKey:'ai_regulation', issueStance:'oppose',
+        text:'Favors a light regulatory touch on AI so the U.S. does not lose ground to China, summarizing the House commitment as “simplify and streamline where we can, regulate only where we must,” and saying America wins the AI race “if government resists the siren song of control.”',
+        evidence:'Speaker\'s remarks at the Hill and Valley Forum, Mar. 24, 2026.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/03/24/speaker-johnson-america-will-win-the-ai-race/'},
+        sources:[
+          { type:"official press release", label:"Speaker.gov — Speaker Johnson: America Will Win the AI Race, Mar. 24, 2026", date:"2026-03-24", link:"https://www.speaker.gov/2026/03/24/speaker-johnson-america-will-win-the-ai-race/", excerpt:"\"this is our commitment in a simple summary: simplify and streamline where we can, regulate only where we must, and pave the way for American dominance.\"" },
+          { type:"official remarks", label:"Speaker.gov — America Will Win the AI Race, Mar. 24, 2026 (remarks as delivered)", date:"2026-03-24", link:"https://www.speaker.gov/2026/03/24/speaker-johnson-america-will-win-the-ai-race/", excerpt:"\"We will win it if two things happen, if government resists the siren song of control and if industry steps up as our patriotic partner.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Middle-Class Tax Relief', icon:'💵', pos:'support', issueKey:'tax_middle_class', issueStance:'support',
+        text:'Champions the Working Families Tax Cuts, saying the bill “was written for lower- and middle-class earners,” and cites a 15% average tax cut for families earning between $15,000 and $80,000.',
+        evidence:'Speaker\'s remarks at the House Republican leadership press conference, Sep. 3, 2025, and Tax Day press conference, Apr. 15, 2026.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2026/04/15/speaker-johnson-this-tax-day-means-lower-taxes-bigger-refunds-and-more-money-in-the-pockets-of-hardworking-americans/'},
+        sources:[
+          { type:"official remarks", label:"Speaker.gov — Democrats Defend Crime, Violent Criminals at the Expense of the Safety of American People, Sep. 3, 2025", date:"2025-09-03", link:"https://www.speaker.gov/2025/09/03/speaker-johnson-democrats-defend-crime-violent-criminals-at-the-expense-of-the-safety-of-american-people/", excerpt:"\"the legislation that we passed is going to benefit you. It’s going to benefit all Americans, because as we noted, it was written for lower- and middle-class earners.\"" },
+          { type:"official remarks", label:"Speaker.gov — This Tax Day Means Lower Taxes, Bigger Refunds, Apr. 15, 2026", date:"2026-04-15", link:"https://www.speaker.gov/2026/04/15/speaker-johnson-this-tax-day-means-lower-taxes-bigger-refunds-and-more-money-in-the-pockets-of-hardworking-americans/", excerpt:"\"15%: that’s the average tax cut for a family earning between $15,000 and $80,000 annually.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Religious Liberty Focus', icon:'⛪', pos:'support', issueKey:'religious_liberty', issueStance:'support',
+        text:'A former constitutional law litigator who has “long argued that the Johnson Amendment is unconstitutional,” welcoming an IRS consent judgment to restore churches\' right “to speak freely without losing their tax-exempt status.”',
+        evidence:'Speaker\'s op-ed, “The True Meaning of The Separation of Church and State,” Jul. 12, 2025.',
+        source:{label:'speaker.gov', url:'https://www.speaker.gov/2025/07/12/speaker-johnson-op-ed-the-true-meaning-of-the-separation-of-church-and-state/'},
+        sources:[
+          { type:"official op-ed", label:"Speaker.gov — Op-ed: The True Meaning of The Separation of Church and State, Jul. 12, 2025", date:"2025-07-12", link:"https://www.speaker.gov/2025/07/12/speaker-johnson-op-ed-the-true-meaning-of-the-separation-of-church-and-state/", excerpt:"\"As a former constitutional law litigator, I – along with many of my former colleagues – have long argued that the Johnson Amendment is unconstitutional.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'NATO Commitment', icon:'🛡️', pos:'support', issueKey:'nato_commitment', issueStance:'support', claim:'campaign',
+        text:'Said Republicans “celebrate the peace and prosperity that NATO has secured and will continue to stand by our partners as we prevent needless Wars,” while pressing every NATO member to spend at least 2% of GDP on defense.',
+        evidence:'Hudson Institute foreign policy address, July 8, 2024, at 18:48.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:48)',
+        source:{label:'YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:48)', url:'https://youtu.be/jDWJa25aVn0?t=1128'},
+        sources:[
+          { type:"speech (YouTube, Hudson Institute)", label:"YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 18:48)", date:"2024-07-08", link:"https://youtu.be/jDWJa25aVn0?t=1128", excerpt:"\"Republicans of course celebrate the peace and prosperity that NATO has secured and will continue to stand by our partners as we prevent needless Wars\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Border Wall', icon:'🧱', pos:'support', issueKey:'border_wall', issueStance:'support', claim:'campaign',
+        text:'Criticized the Biden administration because it “opened our borders and ended remain in Mexico and stopped building the wall and instituted catch and release,” saying the cartels and fentanyl traffickers won and Americans lost.',
+        evidence:'Hudson Institute foreign policy address, July 8, 2024, at 15:15.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 15:15)',
+        source:{label:'YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 15:15)', url:'https://youtu.be/jDWJa25aVn0?t=915'},
+        sources:[
+          { type:"speech (YouTube, Hudson Institute)", label:"YouTube — Mike Johnson | Hudson Institute, Jul. 8, 2024 (at 15:15)", date:"2024-07-08", link:"https://youtu.be/jDWJa25aVn0?t=915", excerpt:"\"as Joe Biden opened our borders and ended remain in Mexico and stopped building the wall and instituted catch and release it was the terrorists and the cartels and the fentel traffic fentel traffickers that won and Americans who lost\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Back Law Enforcement', icon:'👮', pos:'support', issueKey:'back_police', issueStance:'support', claim:'campaign',
+        text:'Contrasted Republicans with Democrats who want to “defund law enforcement, defund the police,” saying “we\'re saying apply common sense. Safety and security is the number one thing and you have to ensure it.”',
+        evidence:'KTAL News interview, September 23, 2026, at 9:47.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 9:47)',
+        source:{label:'YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 9:47)', url:'https://youtu.be/lZUo5NmQReI?t=587'},
+        sources:[
+          { type:"interview (YouTube, KTAL News)", label:"YouTube — Mike Johnson | KTAL News, Sep. 23, 2026 (at 9:47)", date:"2026-09-23", link:"https://youtu.be/lZUo5NmQReI?t=587", excerpt:"\"while the other team is saying they want to defund law enforcement, defund the police, defund federal immigration enforcement, we're saying apply common sense. Safety and security is the number one thing and you have to ensure it.\"" }
+        ] },
+      // ── Speaker Mike Johnson × Wave 2 Massie-overlap stance sweep (Dec 25, 2026) ──
+      { topic:'Tariffs on China & Unfair Trade', icon:'🇨🇳', pos:'support', issueKey:'tariffs_china', issueStance:'support', claim:'campaign',
+        text:'Defended the tariff policy, saying “there was a lot of countries that were being unfair. We had unfair trade practices with other countries, unfair agreements,” and that the tariffs “brought in a lot of new revenue.”',
+        evidence:'CBS News extended interview, July 24, 2025, at 11:38.',
+        detail:'Stated position, not a vote — YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 11:38)',
+        source:{label:'YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 11:38)', url:'https://youtu.be/r_Hl_DxCUDo?t=698'},
+        sources:[
+          { type:"interview (YouTube, CBS News)", label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 11:38)", date:"2025-07-24", link:"https://youtu.be/r_Hl_DxCUDo?t=698", excerpt:"\"The tariff policies have actually brought in a lot of new revenue.\"" },
+          { type:"interview (YouTube, CBS News)", label:"YouTube — Mike Johnson | CBS News, Jul. 24, 2025 (at 12:03)", date:"2025-07-24", link:"https://youtu.be/r_Hl_DxCUDo?t=723", excerpt:"\"there was a lot of countries that were being unfair. We had unfair trade practices with other countries, unfair agreements\"" }
         ] },
     ],
     rubio: [ // Marco Rubio — 🇺🇸 U.S. Secretary of State (R-FL)

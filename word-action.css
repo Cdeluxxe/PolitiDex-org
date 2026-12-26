@@ -3392,3 +3392,10 @@
   color: #93accf;
   white-space: nowrap;
 }
+
+/* Compact term selector in Word vs Action (All · 45th · 47th), Dec 26 2026 */
+.pdxwa-terms { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0.55rem 0 0.2rem; }
+.pdxwa-term-b { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 28px; padding: 0.15rem 0.6rem; border-radius: 9999px; border: 1px solid rgba(159,180,212,0.32); background: rgba(19,35,63,0.6); color: #cbd9ec; font: 600 0.74rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.04em; }
+.pdxwa-term-b b { color: #fff; font-weight: 700; }
+.pdxwa-term-b.is-on { border-color: rgba(245,200,66,0.75); background: rgba(245,200,66,0.14); color: #f5c842; }
+.pdxwa-term-b.is-on b { color: #f5c842; }

@@ -353,6 +353,7 @@ export function billDocs(root, opts = {}) {
   if (!opts.noCrs) attachCrsSummaries(docs, root || ROOT);
   attachIssueSources(docs, index, root || ROOT);
   applyVersionedTextLinks(docs);
+  attachSuperseded(docs, root || ROOT);
   return docs;
 }
 
@@ -488,6 +489,19 @@ export function applyTopicTags(docs, root, labels) {
     }
   }
   return added;
+}
+
+export function attachSuperseded(docs, root) {
+  const f = path.join(root || ROOT, "db", "bill-superseded.json");
+  if (!fs.existsSync(f)) return docs;
+  const bills = JSON.parse(fs.readFileSync(f, "utf8")).bills || {};
+  for (const [key, rec] of Object.entries(bills)) {
+    if (!docs[key] || !rec || !rec.supersededBy) continue;
+    const sb = { n: String(rec.supersededBy), s: String(rec.sitting || docs[key].s || "") };
+    if (rec.note) sb.note = String(rec.note);
+    docs[key] = { ...docs[key], sb };
+  }
+  return docs;
 }
 
 export function attachCrsSummaries(docs, root) {

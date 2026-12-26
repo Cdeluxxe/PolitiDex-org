@@ -164,17 +164,15 @@ for (const p of ["lee", "khanna"]) {
   ok(line.endsWith("formal voting record on PolitiDex"), "/p/" + p + " crawl line keeps formal voting record (" + line + ")");
 }
 
-// The purple WORD tile leads with the weighed (tested) count, and shows
-// "of N stated stances" underneath, so the Word / tested / Action
-// boxes read as one equation. The Math line speaks in topics.
+// The purple WORD tile leads with the weighed (tested) count as the big hero
+// number, with "of N stated stances" and "tested" underneath (Dec 25 2026).
 {
   const src = R("compact-wva-v3.js");
   ok(!/stated only/.test(src), "compact-wva-v3.js no longer says \"stated only\"");
-  // Dec 25 2026 (Colt): the WORD tile leads with the weighed (tested) count as the
-  // hero number, with "of N stated stances" underneath (Banks: 48 / of 61 stated stances).
   ok(src.includes("'<span class=\"big\">' + tested + '</span>'"), "WORD tile big number is the weighed (tested) count");
   ok(!src.includes("'<span class=\"big\">' + stated + '</span>'"), "WORD tile big number is no longer the total stated stances");
   ok(src.includes("'<span class=\"sm\">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>'"), "WORD tile sub-label reads of N stated stances");
+  ok(src.includes("'<span class=\"sm\">tested</span>'"), "WORD tile sub-label reads tested");
   ok(!src.includes("'<span class=\"sm\">' + tested + ' tested</span>'"), "WORD tile no longer shows the small N tested line");
   ok(!/statedOnly \+ ' untested/.test(src), "WORD tile and Math line no longer show a separate N untested count");
   ok(src.includes("Word: ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + ', ' + tested + ' tested"), "WORD tile aria-label reads N stated stances, N tested");
@@ -195,8 +193,8 @@ console.log("\n── 5 · PR #1932 follow-ups: ACTION total, collapsible callou
   ok(src.includes("(lensActionN === 1 ? 'Action' : 'Actions')") && src.includes("(lensActionN === 1 ? 'Vote' : 'Votes')"), "ACTION tiles label the headline Actions / Votes");
   ok((src.match(/across ' \+ actionTotal \+ topicWordA/g) || []).length >= 2, "ACTION tile subline reads across N topics");
   ok(!/without stance<\/span>/.test(src), "ACTION tile no longer leads with the topic count");
-  ok(!src.includes("stances tested across ' + lensActionN"), "middle Word vs Action column drops the repetitive N stances tested across M actions / votes copy");
-  ok(src.includes(`'<span class="l">Word vs Action</span>' +\n          chips +`), "middle Word vs Action column leads with its label and the Backed up / Mixed / Contradicted chips");
+  ok(!src.includes("stances tested across"), "middle equation box drops the redundant N stances tested across M line, including its aria-label");
+  ok(src.includes('<span class="l">Word vs Action</span>') && src.includes("chips +"), "middle equation box keeps the Word vs Action label and the result pills");
   ok(!/voteOnly \+ ' (action|vote) only<\/span>/.test(src), "ACTION tile no longer reads N action only / N vote only");
   // 2. Multi-Topic / Omnibus callout collapses to one toggle line by default.
   ok(/var omnibusCalloutOpen = false;/.test(src), "callout is collapsed by default (module-level state)");

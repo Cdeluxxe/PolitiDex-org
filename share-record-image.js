@@ -766,6 +766,8 @@
       snapshot: b.snapshot === true,
       statusLabel: b.snapshot === true ? clean(b.statusLabel) : '',
       statusGroup: b.snapshot === true ? str(b.statusGroup) : '',
+      statusKey: str(b.statusKey || ''),
+      supersededBy: b.supersededBy && clean(b.supersededBy.number) ? { number: clean(b.supersededBy.number), sitting: str(b.supersededBy.sitting || ''), note: clean(b.supersededBy.note || '') } : null,
       summary: b.snapshot === true ? clean(b.summary) : '',
       tallies: b.snapshot === true && Array.isArray(b.tallies) ? b.tallies.filter(function (t) { return t && clean(t.chamber) && clean(t.tally); }).map(function (t) { return { chamber: clean(t.chamber), tally: clean(t.tally) }; }) : [],
       pills: b.snapshot === true && Array.isArray(b.topics) ? b.topics.filter(function (t) { return t && clean(t.label); }).map(function (t) { return { key: str(t.key), label: clean(t.label) }; }) : [],
@@ -1031,13 +1033,27 @@
 
     // ground: the site's page colour with the profile-hero wash at the top
     // Bill cards: the navy-and-gold redesign, tinted by the primary branch colour.
+    var billTier = '';
+    if (rec.kind === 'bill') {
+      var _mH = rec.masthead || {};
+      var _mSt = _mH.status || (rec.snapshot && rec.statusLabel ? { headline: rec.statusLabel, group: rec.statusGroup } : null) || (rec.stands ? { headline: rec.stands.headline, group: rec.stands.group } : null);
+      var _sg = str((_mSt && _mSt.group) || rec.statusGroup || '');
+      var _sh = clean((_mSt && _mSt.headline) || rec.statusLabel || '');
+      var _sk = str(rec.statusKey || '');
+      if (rec.supersededBy && rec.supersededBy.number) billTier = 'superseded';
+      else if (_sg === 'enacted' || _sk === 'enacted' || /\b(became law|enacted|signed into law)\b/i.test(_sh)) billTier = 'tier3';
+      else if (_sg === 'failed' || _sk === 'died' || _sk === 'failed' || _sk === 'vetoed' || _sk === 'filed_without_action' || /\b(died|failed|vetoed|filed without)\b/i.test(_sh)) billTier = 'stopped';
+      else if (_sg === 'passed' || /\b(passed|agreed|presented to the president|sent to the president)\b/i.test(_sh)) billTier = 'tier2';
+      else billTier = 'tier1';
+    }
     var billSkin = rec.kind === 'bill' ? billBranchSkin(rec) : null;
-    if (billSkin) ops.push({ op: 'ground', bill: true, branch: billSkin.primary ? billSkin.primary.color : '', wash: billSkin.primary ? billSkin.primary.wash : '', soft: billSkin.primary ? billSkin.primary.soft : '' });
+    if (billSkin) ops.push({ op: 'ground', bill: true, tier: billTier, branch: billSkin.primary ? billSkin.primary.color : '', wash: billSkin.primary ? billSkin.primary.wash : '', soft: billSkin.primary ? billSkin.primary.soft : '' });
     else ops.push({ op: 'ground' });
 
     // Brand row: the PDX mark the site puts in every letterhead's corner, the wordmark, the evidence label.
     // The real logo asset (assets/politidex-wordmark.png, 720x393: scales + PoliDex + tagline).
-    ops.push({ op: 'logo', x: PAD - 8, y: 26, h: 128 });
+    var t3Inset = billTier === 'tier3' ? 46 : 0;
+    ops.push({ op: 'logo', x: PAD - 8 + t3Inset, y: billTier === 'tier3' ? 44 : 26, h: billTier === 'tier3' ? 112 : 128 });
     texts.push('POLITIDEX');   // the wordmark reads PoliDex; kept so the image's words can be checked
     if (billSkin) billBranchBandOps(billSkin, measure, ops, texts);
     // A stance card's corner badge says what the picture is; its evidence type is named in the Evidence block.
@@ -1045,8 +1061,9 @@
     if (ev) {
       var evFont = '700 26px ' + COND, evLs = 2.2;
       var evW = measure(ev, evFont) + evLs * ev.length + 44;
-      ops.push({ op: 'pill', x: W - PAD - evW, y: 64, w: evW, h: 52, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
-      text(ev, W - PAD - evW + 22, 99, evFont, NEUTRAL.ink, 'left', evLs);
+      var evY = billTier === 'tier3' ? 76 : 64;
+      ops.push({ op: 'pill', x: W - PAD - t3Inset - evW, y: evY, w: evW, h: 52, fill: NEUTRAL.bg, line: NEUTRAL.line, lw: 2 });
+      text(ev, W - PAD - t3Inset - evW + 22, evY + 35, evFont, NEUTRAL.ink, 'left', evLs);
     }
 
     // Hero: portrait frame + eyebrow (office), Bebas name, place, party — the letterhead's own arrangement.
@@ -1059,7 +1076,7 @@
       var MH = rec.masthead || {};
       var fx = PAD - 16, fw = W - 2 * (PAD - 16), cx0 = W / 2, innerW = fw - 2 * 58;
       var SERIF = 'Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif';
-      var top = 176;
+      var top = billTier === 'tier3' ? 194 : 176;
       var mStatus = MH.status || (rec.snapshot && rec.statusLabel ? { headline: rec.statusLabel, group: rec.statusGroup } : null) || (rec.stands ? { headline: rec.stands.headline, group: rec.stands.group } : null);
       if (mStatus && clean(mStatus.headline)) {
         var mt = STATUS_TONE[mStatus.group] || STATUS_TONE.pending;
@@ -1075,6 +1092,23 @@
         text('STATUS', mpx + 28, top + 36, mkf, mt.ink, 'left', mkls);
         text(mStatus.headline, mpx + 28 + mkw + 16, top + 38, mhf, mt.ink);
         top += mph + 14;
+      }
+      if (billTier === 'superseded' && rec.supersededBy && rec.supersededBy.number) {
+        var supTxt = 'SUPERSEDED BY ' + rec.supersededBy.number.toUpperCase();
+        var supF = '700 28px ' + COND, supLs = 2.4;
+        var supW = Math.min(fw, measure(supTxt, supF) + supLs * supTxt.length + 60);
+        var supX = cx0 - supW / 2;
+        ops.push({ op: 'pill', x: supX, y: top, w: supW, h: 54, fill: 'rgba(245,158,11,0.16)', line: 'rgba(245,178,66,0.65)', lw: 2, r: 10 });
+        text(supTxt, cx0, top + 37, supF, '#fcd58a', 'center', supLs);
+        top += 68;
+      } else if (billTier === 'stopped') {
+        var stpTxt = (rec.statusKey === 'failed' || /failed/i.test(clean((mStatus && mStatus.headline) || ''))) ? 'STOPPED — FAILED VOTE' : 'DIED IN COMMITTEE';
+        var stpF = '700 26px ' + COND, stpLs = 2.4;
+        var stpW = Math.min(fw, measure(stpTxt, stpF) + stpLs * stpTxt.length + 56);
+        var stpX = cx0 - stpW / 2;
+        ops.push({ op: 'pill', x: stpX, y: top, w: stpW, h: 52, fill: 'rgba(100,116,139,0.20)', line: 'rgba(148,163,184,0.52)', lw: 2, r: 10 });
+        text(stpTxt, cx0, top + 35, stpF, '#d3dbe7', 'center', stpLs);
+        top += 66;
       }
       var frameTop = top;
       var yy = frameTop + 36;
@@ -1132,7 +1166,7 @@
       var mVotes = (MH.votes && MH.votes.length) ? MH.votes : (rec.stands ? rec.stands.votes : []);
       if (mVotes.length) yy += 64;
       var frameBottom = yy + 26;
-      ops.push({ op: 'masthead', x: fx, y: frameTop, w: fw, h: frameBottom - frameTop, bw: 40 });
+      ops.push({ op: 'masthead', x: fx, y: frameTop, w: fw, h: frameBottom - frameTop, bw: billTier === 'tier2' ? 44 : billTier === 'tier3' ? 42 : 30, tier: billTier, idY: idBase2 - 36, idW: measure(rec.ident, idf2) + 2 * rec.ident.length });
       // content
       var cy = frameTop + 36;
       // Option D: the PDX gold-pillar mini-logo replaces the Capitol seal; the emblem and the
@@ -2260,25 +2294,73 @@
     ctx.textBaseline = 'alphabetic';
     p.ops.forEach(function (o) {
       if (o.op === 'ground' && o.bill) {
-        // Bill share-card redesign: deep navy gradient, primary-branch wash at the top,
-        // branch border (3px, thicker 8px along the top), gold hairline, branch glow.
+        // 3-tier legislative progression bill borders + Superseded/Stopped dashed slate.
         var bgN = ctx.createLinearGradient(0, 0, 0, canvas.height);
         bgN.addColorStop(0, '#0d1730'); bgN.addColorStop(0.45, '#0a1124'); bgN.addColorStop(1, '#070b18');
         ctx.fillStyle = bgN; ctx.fillRect(0, 0, W, canvas.height);
-        var bc = o.branch || '#d4af37', brgb = rgbOf(bc);
-        var washA = o.branch ? 0.26 : 0.10;
+        var tier = o.tier || 'tier1';
+        var bc = (tier === 'tier3' || tier === 'tier2') ? '#d4af37' : (o.branch || '#d4af37');
+        var brgb = rgbOf(bc);
+        var washA = (tier === 'superseded' || tier === 'stopped') ? 0.06 : (tier === 'tier3' ? 0.16 : 0.11);
         var bw = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, W * 0.72);
-        bw.addColorStop(0, 'rgba(' + brgb + ',' + washA + ')'); bw.addColorStop(0.6, 'rgba(' + brgb + ',0)');
+        bw.addColorStop(0, 'rgba(' + brgb + ',' + washA + ')'); bw.addColorStop(0.65, 'rgba(' + brgb + ',0)');
         ctx.fillStyle = bw; ctx.fillRect(0, 0, W, W * 0.72);
-        ctx.save();
-        // branch glow just inside the edge
-        ctx.shadowColor = 'rgba(' + brgb + ',0.45)'; ctx.shadowBlur = 28;
-        ctx.strokeStyle = bc; ctx.lineWidth = 3;
-        ctx.strokeRect(6, 6, W - 12, canvas.height - 12);
-        ctx.restore();
-        ctx.fillStyle = bc; ctx.fillRect(0, 0, W, 8);
-        ctx.strokeStyle = 'rgba(212,175,55,0.55)'; ctx.lineWidth = 2;
-        ctx.strokeRect(14, 14, W - 28, canvas.height - 28);
+        var Hc = canvas.height;
+        if (tier === 'superseded' || tier === 'stopped') {
+          ctx.save();
+          ctx.setLineDash([26, 16]);
+          ctx.strokeStyle = tier === 'superseded' ? 'rgba(196,206,222,0.95)' : 'rgba(176,186,204,0.9)';
+          ctx.lineWidth = 7;
+          ctx.strokeRect(10, 10, W - 20, Hc - 20);
+          ctx.setLineDash([14, 12]);
+          ctx.strokeStyle = 'rgba(148,163,184,0.6)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(26, 26, W - 52, Hc - 52);
+          ctx.restore();
+        } else if (tier === 'tier2') {
+          // Tier 2 (Passed Chamber / Senate): double antique-gold outer border + inner rule + corner brackets
+          ctx.save();
+          ctx.strokeStyle = '#f1d68a'; ctx.lineWidth = 4;
+          ctx.strokeRect(4, 4, W - 8, Hc - 8);
+          ctx.shadowColor = 'rgba(241,214,138,0.45)'; ctx.shadowBlur = 18;
+          ctx.strokeStyle = '#d9b25c'; ctx.lineWidth = 8;
+          ctx.strokeRect(13, 13, W - 26, Hc - 26);
+          ctx.restore();
+          ctx.strokeStyle = 'rgba(222,190,112,0.55)'; ctx.lineWidth = 2;
+          ctx.strokeRect(24, 24, W - 48, Hc - 48);
+          // Corner brackets
+          ctx.save();
+          ctx.strokeStyle = '#e6c878'; ctx.lineWidth = 6; ctx.lineCap = 'square';
+          var bLen = 56, bIn = 6;
+          [[bIn, bIn, 1, 1], [W - bIn, bIn, -1, 1], [bIn, Hc - bIn, 1, -1], [W - bIn, Hc - bIn, -1, -1]].forEach(function (c) {
+            ctx.beginPath();
+            ctx.moveTo(c[0] + c[2] * bLen, c[1]);
+            ctx.lineTo(c[0], c[1]);
+            ctx.lineTo(c[0], c[1] + c[3] * bLen);
+            ctx.stroke();
+          });
+          ctx.restore();
+        } else if (tier === 'tier3') {
+          // Tier 3 (Enacted — U.S. Official): heavier multi-layer gold rim + heavy engraved frame + corner flourishes
+          ctx.save();
+          ctx.strokeStyle = '#7a5a18'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, W - 4, Hc - 4);
+          ctx.strokeStyle = '#e9c869'; ctx.lineWidth = 6; ctx.strokeRect(7, 7, W - 14, Hc - 14);
+          ctx.strokeStyle = '#9c7726'; ctx.lineWidth = 3; ctx.strokeRect(12, 12, W - 24, Hc - 24);
+          ctx.restore();
+          ctx.save();
+          ctx.shadowColor = 'rgba(241,214,138,0.42)'; ctx.shadowBlur = 8;
+          drawMastheadFrame(ctx, imgs.frameHeavy || imgs.frame, 13, 13, W - 26, Hc - 26, 56, 104, false);
+          ctx.restore();
+          ctx.strokeStyle = 'rgba(248,226,150,0.52)'; ctx.lineWidth = 2;
+          ctx.strokeRect(64, 64, W - 128, Hc - 128);
+          ctx.strokeStyle = 'rgba(214,178,94,0.28)'; ctx.lineWidth = 1.5;
+          ctx.strokeRect(72, 72, W - 144, Hc - 144);
+          drawCornerFlourishes(ctx, imgs.flourish, 18, 18, W - 36, Hc - 36, 108);
+        } else {
+          // Tier 1 (Introduced): thin muted slate hairline border
+          ctx.strokeStyle = 'rgba(176,186,204,0.55)'; ctx.lineWidth = 3;
+          ctx.strokeRect(6, 6, W - 12, Hc - 12);
+        }
       } else if (o.op === 'ground') {
         ctx.fillStyle = BG; ctx.fillRect(0, 0, W, canvas.height);
         var g = ctx.createLinearGradient(0, 0, 0, 640);
@@ -2312,7 +2394,49 @@
         rg2.addColorStop(0, 'rgba(245,200,66,0.09)'); rg2.addColorStop(1, 'rgba(245,200,66,0)');
         ctx.fillStyle = rg2; ctx.fillRect(o.x, o.y, o.w, o.h);
         ctx.restore();
-        drawMastheadFrame(ctx, imgs.frame, o.x, o.y, o.w, o.h, o.bw || 40);
+        var mTier = o.tier || 'tier1';
+        if (mTier === 'superseded' || mTier === 'stopped') {
+          ctx.save();
+          ctx.setLineDash([18, 12]);
+          ctx.strokeStyle = 'rgba(186,198,218,0.85)'; ctx.lineWidth = 4;
+          ctx.strokeRect(o.x + 3, o.y + 3, o.w - 6, o.h - 6);
+          ctx.restore();
+        } else if (mTier === 'tier2') {
+          ctx.save();
+          ctx.shadowColor = 'rgba(241,214,138,0.32)'; ctx.shadowBlur = 4;
+          drawMastheadFrame(ctx, imgs.frameT2 || imgs.frame, o.x, o.y, o.w, o.h, o.bw || 44, 64, true);
+          ctx.restore();
+          ctx.strokeStyle = 'rgba(201,162,79,0.28)'; ctx.lineWidth = 2;
+          ctx.strokeRect(o.x + 1, o.y + 1, o.w - 2, o.h - 2);
+        } else if (mTier === 'tier3') {
+          ctx.save();
+          ctx.shadowColor = 'rgba(241,214,138,0.38)'; ctx.shadowBlur = 5;
+          drawMastheadFrame(ctx, imgs.frameHeavy || imgs.frame, o.x, o.y, o.w, o.h, o.bw || 42, 104, false);
+          ctx.restore();
+          drawCornerFlourishes(ctx, imgs.flourish, o.x + 12, o.y + 12, o.w - 24, o.h - 24, 92);
+          if (imgs.flank && o.idY && o.idW) {
+            var flkW = 116, flkH = 38, flkPad = 24;
+            var halfId = o.idW / 2;
+            var leftX = o.x + o.w / 2 - halfId - flkPad - flkW;
+            var rightX = o.x + o.w / 2 + halfId + flkPad;
+            if (leftX >= o.x + 48 && rightX + flkW <= o.x + o.w - 48) {
+              ctx.drawImage(imgs.flank, leftX, o.idY - flkH / 2, flkW, flkH);
+              ctx.save();
+              ctx.translate(rightX + flkW, o.idY - flkH / 2);
+              ctx.scale(-1, 1);
+              ctx.drawImage(imgs.flank, 0, 0, flkW, flkH);
+              ctx.restore();
+            }
+          }
+        } else {
+          // Tier 1 (Introduced): clean thin slate outline, no gold frame.
+          ctx.save();
+          ctx.strokeStyle = 'rgba(176,186,204,0.8)'; ctx.lineWidth = 3;
+          ctx.strokeRect(o.x + 2, o.y + 2, o.w - 4, o.h - 4);
+          ctx.strokeStyle = 'rgba(176,186,204,0.35)'; ctx.lineWidth = 1.5;
+          ctx.strokeRect(o.x + 10, o.y + 10, o.w - 20, o.h - 20);
+          ctx.restore();
+        }
       } else if (o.op === 'qr') {
         // White quiet-zone pad (4 modules) around crisp square modules.
         var quiet = 4, cell = o.w / (o.size + quiet * 2);
@@ -2519,17 +2643,40 @@
   // outer rule, guilloché wave band, inner double rule, filigree corners. Drawn as a 9-slice so the
   // corners keep their shape and the edges repeat the wave band, like border-image repeat: round.
   var MASTHEAD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><pattern id="w" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 C4 0.5 12 11.5 16 6" fill="none" stroke="#e8c878" stroke-width="1.6" opacity="1"/><path d="M0 6 C4 11.5 12 0.5 16 6" fill="none" stroke="#e8c878" stroke-width="1.1" opacity=".8"/></pattern><pattern id="wv" width="12" height="16" patternUnits="userSpaceOnUse"><path d="M6 0 C0.5 4 11.5 12 6 16" fill="none" stroke="#e8c878" stroke-width="1.6" opacity="1"/><path d="M6 0 C11.5 4 0.5 12 6 16" fill="none" stroke="#e8c878" stroke-width="1.1" opacity=".8"/></pattern></defs><rect x="2.5" y="2.5" width="315" height="315" fill="none" stroke="#f1d68a" stroke-width="4"/><rect x="5.5" y="5.5" width="309" height="12" fill="url(#w)"/><rect x="5.5" y="302.5" width="309" height="12" fill="url(#w)"/><rect x="5.5" y="5.5" width="12" height="309" fill="url(#wv)"/><rect x="302.5" y="5.5" width="12" height="309" fill="url(#wv)"/><rect x="19" y="19" width="282" height="282" fill="none" stroke="#f1d68a" stroke-width="2.8"/><rect x="24" y="24" width="272" height="272" fill="none" stroke="#e8c878" stroke-width="1.2" opacity=".85"/><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g><g transform="translate(320 0) scale(-1 1)"><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g></g><g transform="translate(0 320) scale(1 -1)"><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g></g><g transform="translate(320 320) scale(-1 -1)"><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#f1d68a" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#f1d68a" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#f1d68a" stroke="none"/></g></g></svg>';
-  var _mastImg = null;
-  function loadMastheadFrame() {
-    if (_mastImg) return _mastImg;
-    _mastImg = loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(MASTHEAD_SVG));
-    return _mastImg;
+  var FRAME_T2_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9ad"/><stop offset=".5" stop-color="#d9b25c"/><stop offset="1" stop-color="#f6df95"/></linearGradient></defs><path d="M30 4 L290 4 L316 30 L316 290 L290 316 L30 316 L4 290 L4 30 Z" fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="miter"/><path d="M34 15 L286 15 L305 34 L305 286 L286 305 L34 305 L15 286 L15 34 Z" fill="none" stroke="#f1d68a" stroke-width="1.8" opacity=".9"/><path d="M38 22 L282 22 L298 38 L298 282 L282 298 L38 298 L22 282 L22 38 Z" fill="none" stroke="#c9a24f" stroke-width="1" opacity=".55"/><g fill="none" stroke="#fbe9ad" stroke-width="3" stroke-linecap="square"><path d="M4 62 L4 30 L30 4 L62 4"/><path d="M258 4 L290 4 L316 30 L316 62"/><path d="M4 258 L4 290 L30 316 L62 316"/><path d="M258 316 L290 316 L316 290 L316 258"/></g><g fill="#fbe9ad" stroke="#8a6820" stroke-width=".8"><path d="M17 9 L25 17 L17 25 L9 17 Z"/><path d="M303 9 L311 17 L303 25 L295 17 Z"/><path d="M17 295 L25 303 L17 311 L9 303 Z"/><path d="M303 295 L311 303 L303 311 L295 303 Z"/></g><g fill="#f1d68a"><circle cx="44" cy="9" r="2"/><circle cx="276" cy="9" r="2"/><circle cx="44" cy="311" r="2"/><circle cx="276" cy="311" r="2"/><circle cx="9" cy="44" r="2"/><circle cx="9" cy="276" r="2"/><circle cx="311" cy="44" r="2"/><circle cx="311" cy="276" r="2"/></g></svg>';
+  var FRAME_HEAVY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><defs><pattern id="w" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 C4 0.5 12 11.5 16 6" fill="none" stroke="#f3d98a" stroke-width="1.6" opacity="1"/><path d="M0 6 C4 11.5 12 0.5 16 6" fill="none" stroke="#f3d98a" stroke-width="1.1" opacity=".8"/></pattern><pattern id="wv" width="12" height="16" patternUnits="userSpaceOnUse"><path d="M6 0 C0.5 4 11.5 12 6 16" fill="none" stroke="#f3d98a" stroke-width="1.6" opacity="1"/><path d="M6 0 C11.5 4 0.5 12 6 16" fill="none" stroke="#f3d98a" stroke-width="1.1" opacity=".8"/></pattern></defs><rect x="0.8" y="0.8" width="318.4" height="318.4" fill="none" stroke="#7a5a18" stroke-width="1.6"/><rect x="2.5" y="2.5" width="315" height="315" fill="none" stroke="#fbe3a0" stroke-width="7"/><rect x="5.5" y="5.5" width="309" height="12" fill="url(#w)"/><rect x="5.5" y="302.5" width="309" height="12" fill="url(#w)"/><rect x="5.5" y="5.5" width="12" height="309" fill="url(#wv)"/><rect x="302.5" y="5.5" width="12" height="309" fill="url(#wv)"/><rect x="28" y="28" width="264" height="264" fill="none" stroke="#8a6820" stroke-width="1.2" opacity=".8"/><rect x="19" y="19" width="282" height="282" fill="none" stroke="#fbe9ad" stroke-width="4.2"/><rect x="24" y="24" width="272" height="272" fill="none" stroke="#f6df95" stroke-width="2" opacity="1"/><g fill="none" stroke="#fbe3a0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#fbe3a0" stroke="none"/></g><g transform="translate(320 0) scale(-1 1)"><g fill="none" stroke="#fbe3a0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#fbe3a0" stroke="none"/></g></g><g transform="translate(0 320) scale(1 -1)"><g fill="none" stroke="#fbe3a0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#fbe3a0" stroke="none"/></g></g><g transform="translate(320 320) scale(-1 -1)"><g fill="none" stroke="#fbe3a0" stroke-linecap="round" stroke-linejoin="round"><path d="M5 70 L5 16 Q5 5 16 5 L70 5" stroke-width="3.2"/><path d="M17 17 C32 10 50 13 58 26 C64 36 56 48 46 43 C38 39 42 29 50 32" stroke-width="2.6"/><path d="M17 17 C10 32 13 50 26 58 C36 64 48 56 43 46 C39 38 29 42 32 50" stroke-width="2.6"/><path d="M22 22 C30 30 40 34 48 32 C54 30 54 24 49 23" stroke-width="1.6"/><path d="M22 22 C30 30 34 40 32 48 C30 54 24 54 23 49" stroke-width="1.6"/><path d="M58 26 C68 20 78 23 84 32 C89 39 84 47 78 43 C74 40 77 35 81 37" stroke-width="2.1"/><path d="M26 58 C20 68 23 78 32 84 C39 89 47 84 43 78 C40 74 35 77 37 81" stroke-width="2.1"/><path d="M84 32 C90 30 94 33 95 38" stroke-width="1.4"/><path d="M32 84 C30 90 33 94 38 95" stroke-width="1.4"/><path d="M64 9 C71 4 82 6 88 11 C80 15 70 15 64 9 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><path d="M9 64 C4 71 6 82 11 88 C15 80 15 70 9 64 Z" stroke-width="1.5" fill="#fbe3a0" fill-opacity=".35"/><circle cx="17" cy="17" r="4.6" stroke-width="2"/><circle cx="17" cy="17" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="34" cy="8" r="1.6" fill="#fbe3a0" stroke="none"/><circle cx="8" cy="34" r="1.6" fill="#fbe3a0" stroke="none"/></g></g></svg>';
+  var CORNER_FLOURISH_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bf"/><stop offset=".45" stop-color="#e8c46a"/><stop offset="1" stop-color="#b98f36"/></linearGradient></defs><g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round"><path d="M6 120 L6 22 Q6 6 22 6 L120 6" stroke-width="3.4"/><path d="M16 112 L16 30 Q16 16 30 16 L112 16" stroke-width="1.4" opacity=".85"/><path d="M14 14 C40 30 62 52 80 80 C92 98 96 116 88 128" stroke-width="2.6"/><path d="M88 128 C80 140 62 140 58 128 C54 116 66 108 74 116 C79 121 74 128 69 125" stroke-width="2.4"/><path d="M30 12 C52 8 78 14 92 30 C80 34 66 30 58 24 C50 30 40 28 34 22" stroke-width="2" fill="#e8c46a" fill-opacity=".28"/><path d="M92 30 C104 26 116 30 122 40 C112 44 100 42 94 36" stroke-width="1.8" fill="#e8c46a" fill-opacity=".25"/><path d="M60 22 C66 18 74 20 78 26" stroke-width="1.2"/><path d="M12 30 C8 52 14 78 30 92 C34 80 30 66 24 58 C30 50 28 40 22 34" stroke-width="2" fill="#e8c46a" fill-opacity=".28"/><path d="M30 92 C26 104 30 116 40 122 C44 112 42 100 36 94" stroke-width="1.8" fill="#e8c46a" fill-opacity=".25"/><path d="M22 60 C18 66 20 74 26 78" stroke-width="1.2"/><path d="M44 40 C60 34 76 42 78 56 C80 68 68 74 62 66 C58 60 64 54 69 58" stroke-width="2.1"/><path d="M40 44 C34 60 42 76 56 78 C68 80 74 68 66 62 C60 58 54 64 58 69" stroke-width="2.1"/><path d="M70 72 C84 70 96 78 98 90" stroke-width="1.5"/><path d="M72 70 C70 84 78 96 90 98" stroke-width="1.5"/><path d="M84 104 C96 104 108 112 112 124 C102 126 92 120 88 112 Z" stroke-width="1.6" fill="#e8c46a" fill-opacity=".3"/><path d="M104 84 C104 96 112 108 124 112 C126 102 120 92 112 88 Z" stroke-width="1.6" fill="#e8c46a" fill-opacity=".3"/><circle cx="20" cy="20" r="4.5" stroke-width="1.8"/><circle cx="20" cy="20" r="1.6" fill="#fff1bf" stroke="none"/><circle cx="128" cy="8" r="2.2" fill="#f6df95" stroke="none"/><circle cx="8" cy="128" r="2.2" fill="#f6df95" stroke="none"/><circle cx="134" cy="16" r="1.4" fill="#f6df95" stroke="none"/><circle cx="16" cy="134" r="1.4" fill="#f6df95" stroke="none"/></g></svg>';
+  var FLANK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40"><g fill="none" stroke="#f1d68a" stroke-linecap="round" stroke-width="1.8"><path d="M4 20 C20 6 40 6 52 20 C40 34 20 34 4 20 Z" fill="#e8c46a" fill-opacity=".22"/><path d="M52 20 C64 10 80 10 90 20 C84 26 74 26 70 20" /><path d="M90 20 L116 20" stroke-width="1.2"/><circle cx="30" cy="20" r="3" fill="#fbe9ad" stroke="none"/></g></svg>';
+  var _billFrames = null;
+  function svgImg(svg) { return loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); }
+  function loadBillFrames() {
+    if (_billFrames) return _billFrames;
+    _billFrames = Promise.all([
+      svgImg(MASTHEAD_SVG),
+      svgImg(FRAME_T2_SVG),
+      svgImg(FRAME_HEAVY_SVG),
+      svgImg(CORNER_FLOURISH_SVG),
+      svgImg(FLANK_SVG)
+    ]).then(function (a) {
+      return { frame: a[0], frameT2: a[1], frameHeavy: a[2], flourish: a[3], flank: a[4] };
+    });
+    return _billFrames;
   }
-  function drawMastheadFrame(ctx, img, x, y, w, h, bw) {
+  function drawCornerFlourishes(ctx, img, x, y, w, h, size) {
     if (!img) return;
-    var S = 320, C = 104, D = bw;   // source corner slice 104 → bw px on the card
+    var s = size || 96;
+    ctx.drawImage(img, x, y, s, s);
+    ctx.save(); ctx.translate(x + w, y); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, s, s); ctx.restore();
+    ctx.save(); ctx.translate(x, y + h); ctx.scale(1, -1); ctx.drawImage(img, 0, 0, s, s); ctx.restore();
+    ctx.save(); ctx.translate(x + w, y + h); ctx.scale(-1, -1); ctx.drawImage(img, 0, 0, s, s); ctx.restore();
+  }
+  function drawMastheadFrame(ctx, img, x, y, w, h, bw, slice, stretch) {
+    if (!img) return;
+    var S = 320, C = slice || 104, D = bw;   // source corner slice C → bw px on the card
     var scale = bw / 40;
     function tile(sx, sy, sw, sh, dx, dy, dw, dh, horizontal) {
+      if (dw <= 0 || dh <= 0) return;
+      if (stretch) { ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); return; }
       // repeat: round — fit a whole number of tiles, scaled slightly.
       var n = Math.max(1, Math.round((horizontal ? dw : dh) / ((horizontal ? sw : sh) * scale)));
       for (var i = 0; i < n; i++) {
@@ -2554,11 +2701,12 @@
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d');
     if (!ctx) return Promise.reject(new Error('no canvas'));
-    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png'), rec.kind === 'bill' ? loadMastheadFrame() : Promise.resolve(null), (rec.kind === 'bill' || rec.kind === 'profile') ? loadImage('/assets/pdx-mark-header.png') : Promise.resolve(null)]).then(function (r) {
+    return Promise.all([fontsReady(), (rec.kind === 'bill' || rec.kind === 'topic') ? Promise.resolve(null) : loadImage(avatarSrc(rec.pid)), loadImage('/assets/politidex-wordmark.png'), rec.kind === 'bill' ? loadBillFrames() : Promise.resolve(null), (rec.kind === 'bill' || rec.kind === 'profile') ? loadImage('/assets/pdx-mark-header.png') : Promise.resolve(null)]).then(function (r) {
       var measure = function (t, f) { ctx.font = f; return ctx.measureText(t).width; };
       var p = plan(rec, measure);
       canvas.height = p.H;   // resets the context; every draw sets its own font
-      paint(canvas, p, { photo: r[1], logo: r[2], frame: r[3], pdxmark: r[4], emblem: r[4] });
+      var bf = r[3] || {};
+      paint(canvas, p, { photo: r[1], logo: r[2], frame: bf.frame, frameT2: bf.frameT2, frameHeavy: bf.frameHeavy, flourish: bf.flourish, flank: bf.flank, pdxmark: r[4], emblem: r[4] });
       return canvas;
     });
   }
@@ -2751,7 +2899,7 @@
   }
   function download(url, name, dataUrl) {
     var a = document.createElement('a');
-    a.href = dataUrl || url; a.download = name; a.rel = 'noopener';
+    a.href = url || dataUrl; a.download = name; a.rel = 'noopener';
     document.body.appendChild(a); a.click();
     setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 0);
     // Where blob/data downloads are unreliable, also show the picture on its own page.
@@ -2994,7 +3142,6 @@
     var voice = !t && /voice vote/i.test(str(row.x));
     var uc = !t && /unanimous consent/i.test(str(row.x));
     var label = a
-      .replace(/^Presented to the President$/i, 'Sent to the President')
       .replace(/^Signed by the President$/i, 'Signed into law')
       .replace(/^Became law$/i, 'Became law');
     if (k.confirm) label = 'Confirmed by the Senate';
@@ -3280,6 +3427,8 @@
     if (doc) {
       if (!p.congress && doc.s) p.congress = str(doc.s);
       if (clean(doc.sl)) { p.statusLabel = clean(doc.sl); p.statusGroup = STATUS_GROUP[str(doc.st)] || 'pending'; }
+      if (doc.st) p.statusKey = str(doc.st);
+      if (doc.sb && clean(doc.sb.n)) p.supersededBy = { number: clean(doc.sb.n), sitting: str(doc.sb.s || doc.s || ''), note: clean(doc.sb.note || '') };
       var lines_ = (Array.isArray(doc.m) ? doc.m : []).filter(function (x) { return x && (str(x.k) || clean(x.i)); });
       if (lines_.length) p.topics = lines_.map(function (x) { return { key: str(x.k), label: clean(x.i) || issueLabelOf(str(x.k)) }; });
       // The page's own plain-English topic line wins over the record's stored summary, which can
@@ -3333,6 +3482,8 @@
       var st = standsFromDoc(doc, standsOf(p.stands));
       if (st) out.stands = st;
       if (ref && ref.sitting && !out.congress) out.congress = str(ref.sitting);
+      if (doc.st) out.statusKey = str(doc.st);
+      if (doc.sb && clean(doc.sb.n)) out.supersededBy = { number: clean(doc.sb.n), sitting: str(doc.sb.s || doc.s || ''), note: clean(doc.sb.note || '') };
       return out;
     }, function () { return p; });
     return loadBillDocs().then(function (docs) {
@@ -4101,6 +4252,22 @@
     var topOffice = clean(data.topOffice || [office, district || state].filter(Boolean).join(' · '));
     var seatLine = clean(data.seatLine || [district || state, party].filter(Boolean).join(' · '));
     var goldBand = data.goldBand || profileGoldBandOf({ office: office, state: state, congress: data.congress || p.congress });
+    // Years served, the same line the profile header prints under the seat
+    // (window._pdxTenure, including non-consecutive priorTerms such as Trump's).
+    var tenureLine = clean(data.tenureLine);
+    if (!tenureLine) {
+      try {
+        var tp = p;
+        if (p && !(p.id || p.pid) && id) { tp = {}; for (var tk in p) if (Object.prototype.hasOwnProperty.call(p, tk)) tp[tk] = p[tk]; tp.id = id; }
+        var tn = (typeof window._pdxTenure === 'function') ? window._pdxTenure(tp) : null;
+        if (tn && tn.start && tn.start.year) {
+          tenureLine = tn.serviceLine ? tn.serviceLine
+            : tn.current
+              ? ('In office since ' + tn.start.year + (tn.years >= 1 ? ' \u00b7 ' + tn.years + ' year' + (tn.years === 1 ? '' : 's') : ''))
+              : ('Served ' + tn.start.year + '\u2013' + (tn.end && tn.end.year ? tn.end.year : ''));
+        }
+      } catch (e) { tenureLine = ''; }
+    }
 
     var wvaIn = data.wva || {};
     var wvaPct = (typeof wvaIn.pct === 'number' && isFinite(wvaIn.pct)) ? Math.max(0, Math.min(100, Math.round(wvaIn.pct))) : null;
@@ -4146,6 +4313,7 @@
       office: office,
       topOffice: topOffice,
       seatLine: seatLine,
+      tenureLine: clean(tenureLine),
       goldBand: goldBand,
       statedCount: typeof data.statedCount === 'number' ? data.statedCount : null,
       billsSponsored: typeof data.billsSponsored === 'number' ? data.billsSponsored : null,
@@ -4205,7 +4373,11 @@
     if (waRead) {
       var noLane = WA && typeof WA.noFormalLane === 'function' && WA.noFormalLane(pid, waRead, p);
       if (!noLane && typeof waRead.pct === 'number' && isFinite(waRead.pct)) wva.pct = Math.round(waRead.pct);
-      wva.label = clean((waRead.tier && waRead.tier.label) || waRead.verdict || '');
+      // waRead.verdict is the verdict descriptor object ({ token, label, ... }),
+      // so read its label; stringifying the object printed "[object Object]".
+      var verdictLbl = (waRead.verdict && typeof waRead.verdict === 'object') ? (waRead.verdict.label || '') : (waRead.verdict || '');
+      wva.label = clean((waRead.tier && waRead.tier.label) || verdictLbl || '');
+      if (/\[object /.test(wva.label)) wva.label = '';
       if (waRead.coverage && typeof waRead.coverage.tested === 'number' && typeof waRead.coverage.scorable === 'number') {
         wva.tested = waRead.coverage.tested;
         wva.scorable = waRead.coverage.scorable;
@@ -4334,6 +4506,10 @@
         text(ln, ix, iy + 26 + k * 34, '600 31px ' + COND, '#cbd9ec', 'left', 0.9);
       });
       iy += seatLines.lines.length * 34 + 14;
+    }
+    if (rec.tenureLine) {
+      text(rec.tenureLine, ix, iy + 22, '600 25px ' + COND, '#e8c878', 'left', 0.6);
+      iy += 40;
     }
 
     if (typeof rec.statedCount === 'number' && rec.statedCount > 0) {
@@ -4566,3 +4742,4 @@
     _avatarSrc: avatarSrc
   };
 })();
+

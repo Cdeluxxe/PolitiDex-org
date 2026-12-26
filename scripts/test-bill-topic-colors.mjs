@@ -59,6 +59,9 @@ const plain = (h) => unescape(String(h).replace(/<[^>]+>/g, " ")).replace(/\s+/g
 const escAttr = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const DOC_SCRIPTS = [...BILL_HTML.matchAll(/<script\b[^>]*\bsrc="\/([^"]+)"[^>]*><\/script>/g)].map((m) => m[1]);
+// The site-wide Compass overlay is page chrome, not part of the bill panel; its
+// DOM mount needs a real document, so the vm harness leaves it out.
+DOC_SCRIPTS.splice(0, DOC_SCRIPTS.length, ...DOC_SCRIPTS.filter((f) => f !== "compass-overlay.js"));
 must(DOC_SCRIPTS.includes("bill-detail.js") && DOC_SCRIPTS.includes("issue-colors.js") && DOC_SCRIPTS.includes("issue-map.js"),
   "bill.html loads the panel, the issue vocabulary and the colour module");
 

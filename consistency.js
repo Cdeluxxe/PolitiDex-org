@@ -708,14 +708,26 @@
   var EXEC_SCOPE_DEFAULT = 'all_time';
   var _execTermScope = EXEC_SCOPE_DEFAULT;
 
-  function execTermScope() { return EXEC_TERM_SCOPES[_execTermScope] || EXEC_TERM_SCOPES[EXEC_SCOPE_DEFAULT]; }
-  function execScopeOpts() { return { allTerms: execTermScope().allTerms }; }
+  // A single earlier term is named 'term:<label>' (e.g. 'term:45'), so a
+  // multi-term executive can be read one term at a time beside All time.
+  function execTermScope() {
+    if (EXEC_TERM_SCOPES[_execTermScope]) return EXEC_TERM_SCOPES[_execTermScope];
+    var m = /^term:(.+)$/.exec(String(_execTermScope || ''));
+    if (m) return { key: _execTermScope, allTerms: false, term: m[1], label: 'Term ' + m[1] };
+    return EXEC_TERM_SCOPES[EXEC_SCOPE_DEFAULT];
+  }
+  function execScopeOpts() {
+    var sc = execTermScope();
+    var o = { allTerms: !!sc.allTerms };
+    if (sc.term) o.term = String(sc.term);
+    return o;
+  }
 
   // Run `fn` with the exec lane read at `scope`, then put the scope back. The finally
   // is the point: a read that throws must not leave the next reader on a scope they
   // never asked for.
   function withExecTermScope(scope, fn) {
-    var want = EXEC_TERM_SCOPES[scope] ? scope : EXEC_SCOPE_DEFAULT;
+    var want = (EXEC_TERM_SCOPES[scope] || /^term:.+/.test(String(scope || ''))) ? scope : EXEC_SCOPE_DEFAULT;
     var prev = _execTermScope;
     _execTermScope = want;
     try { return fn(); } finally { _execTermScope = prev; }
@@ -10426,6 +10438,8 @@
         else out.thinN++;
       });
       out.characterised = out.strongN + out.splitN;
+      out.topsAll = tops.map(_fpiShapeRow);
+      out.splitsAll = splits.map(_fpiShapeRow);
       out.tops = tops.slice(0, _FPI_TOPS_CAP).map(_fpiShapeRow);
       out.splits = splits.slice(0, _FPI_SPLITS_CAP).map(_fpiShapeRow);
       return out;
@@ -11191,8 +11205,12 @@
         else out.thinN++;
       });
       out.characterised = out.strongN + out.splitN;
-      out.tops = tops.sort(_xsByLadder).slice(0, _FPI_TOPS_CAP);
-      out.splits = splits.sort(_xsBySplit).slice(0, _FPI_SPLITS_CAP);
+      tops = tops.sort(_xsByLadder);
+      splits = splits.sort(_xsBySplit);
+      out.topsAll = tops.slice();
+      out.splitsAll = splits.slice();
+      out.tops = tops.slice(0, _FPI_TOPS_CAP);
+      out.splits = splits.slice(0, _FPI_SPLITS_CAP);
       return out;
     } catch (e) { return null; }
   }
@@ -18874,6 +18892,38 @@
       "Would tighten reporting of foreign-owned and foreign-leased farmland; the House passed it 376-43.",
     'H.R. 11270|119|cannabis_reform':
       "Would count total THC, including THCA, when testing hemp crops; the House passed it 376-43.",
+    'H.R. 11270|119|child_care':
+      "Would expand USDA rural child care facility grants and loans for rural communities; the House passed it 376-43.",
+    'H.R. 11270|119|health_rural':
+      "Would renew USDA telemedicine grants and financing for rural hospitals and health facilities; the House passed it 376-43.",
+    'H.R. 11270|119|broadband':
+      "Would renew the ReConnect Rural Broadband, middle-mile, and Community Connect grant programs through 2031; the House passed it 376-43.",
+    'H.R. 11270|119|gmo_rules':
+      "Would broaden FIFRA exemptions for plant-incorporated protectants and bioengineered crop traits; the House passed it 376-43.",
+    'H.R. 11270|119|permitting_reform':
+      "Would expand NEPA exclusions for hazard-tree removal and utility lines on National Forests; the House passed it 376-43.",
+    'H.R. 11270|119|disaster_resilience':
+      "Would renew cross-boundary wildfire mitigation, watershed restoration, and farm disaster aid through 2031; the House passed it 376-43.",
+    'H.R. 11270|119|climate_action':
+      "Would renew REAP renewable energy and efficiency grants and voluntary conservation stewardship practices; the House passed it 376-43.",
+    'H.R. 11270|119|tribal_consultation':
+      "Would expand tribal forestry co-management, self-determination projects, and USDA tribal consultation; the House passed it 376-43.",
+    'H.R. 11270|119|china_policy':
+      "Would expand CFIUS sharing and reporting on farmland owned or leased by China and other foreign adversaries; the House passed it 376-43.",
+    'H.R. 11270|119|cut_spending':
+      "Would tighten SNAP error-rate state cost-sharing and USDA spending offsets to pay for farm bill renewals; the House passed it 376-43.",
+    'H.R. 11270|119|energy_production':
+      "Would support year-round E15 ethanol fuel availability and domestic biofuel and biobased energy production; the House passed it 376-43.",
+    'H.R. 11270|119|econ_trade':
+      "Would renew and expand USDA farm export promotion programs (MAP and FMD) to defend U.S. agricultural trade; the House passed it 376-43.",
+    'H.R. 11270|119|lands_preserve':
+      "Would renew core USDA conservation programs (CRP, EQIP, CSP, and ACEP) protecting working lands and wetlands; the House passed it 376-43.",
+    'H.R. 11270|119|food_drug_safety':
+      "Would renew USDA food distribution, specialty crop food safety, and farm inspection oversight; the House passed it 376-43.",
+    'H.R. 11270|119|infrastructure':
+      "Would renew USDA rural water, waste disposal, and wastewater facility grants and loans through 2031; the House passed it 376-43.",
+    'H.R. 11270|119|water':
+      "Would fund watershed protection, agricultural water conservation, and rural water supply programs through 2031; the House passed it 376-43.",
     // H.R. 8646 (FY2027 Agriculture appropriations): scripts/hr8646-ag-bills.json, migration 20270101001037.
     'H.R. 8646|119|infrastructure':
       "Would fund $385 million in rural water and waste disposal loans and grants for 2027; the House passed it 213-210.",

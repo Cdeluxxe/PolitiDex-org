@@ -96,7 +96,7 @@ must(bodySrc.length > 100 && bodySrc.length < 4000, 'the headlineHtml body block
 // open path is now the figure, the five counts, what the score measures and the
 // term slice. compositionHtml / shapeNotesHtml are FOLDED: still called, still the
 // same markup, declared as arguments of the last control.
-const OPEN = ['tallyHtml', 'meansHtml', 'scopeStripHtml'];
+const OPEN = ['tallyHtml', 'meansHtml', 'termStripHtml'];
 const FOLDED = ['compositionHtml', 'shapeNotesHtml'];
 const CLOSED = ['indexLidHtml', 'apparatusHtml'];
 const seq = (bodySrc.match(/\b[a-zA-Z]+Html\s*\(/g) || []).map((s) => s.replace(/\s*\($/, ''));

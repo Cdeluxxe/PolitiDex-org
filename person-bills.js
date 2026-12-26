@@ -552,6 +552,24 @@
     host.id = 'pdx-sponsored';
     host.hidden = true;
     host.setAttribute('data-pdx-sponsored-pid', pid);
+    // Executive Branch files (Dec 26 2026): their Evidence and formal-action
+    // blocks run long, which pushed Bills far below where it sits on Senator and
+    // House files. Put Bills straight after Word vs Action on those files. An
+    // executive with no sponsored bills on file keeps the host hidden, so no
+    // empty Bills block appears.
+    var isExec = false;
+    try {
+      var rw = typeof window.PDXRecordWording === 'function' ? window.PDXRecordWording(pid) : '';
+      var prof = (window.PROFILES && window.PROFILES[pid]) || (window.CMP_DATA && window.CMP_DATA[pid]) || {};
+      var off = String(prof.office || '');
+      var execOffice = /president|secretary|administrator|director|attorney general|ambassador|envoy|counsel/i.test(off) && !/state senate|state house|school|board/i.test(off) && !/^secretary of state$/i.test(off.trim()) && !/^attorney general$/i.test(off.trim());
+      isExec = rw === 'exec' || rw === 'both' || execOffice;
+    } catch (e) { isExec = false; }
+    var verdictStage = isExec ? body.querySelector('.pdxsp-stage-verdict') : null;
+    if (verdictStage && verdictStage.parentNode) {
+      verdictStage.parentNode.insertBefore(host, verdictStage.nextSibling);
+      return host;
+    }
     var stage = body.querySelector('.pdxsp-stage-record');
     if (stage) {
       // Directly under the voting highlights: the bills come before the gaps

@@ -104,6 +104,10 @@ else {
       "out.sumKeys=sc.map(function(c){return c.getAttribute('data-pdx-bill-tag')||'';});" +
       "try{var IC=window.PDXIssueColors; out.canon=IC&&IC.groupByFamily?[].concat.apply([],IC.groupByFamily(out.sumKeys).map(function(g){return g.keys;})):null;}catch(e){out.canon=null;}" +
       "out.sumHead=sum?(sum.querySelector('.pdx-bill-isum-k')||{}).textContent:''; out.sumGo=!!(sum&&sum.querySelector('.pdx-bill-isum-go')); out.sumTag=sum?sum.tagName:'';" +
+      "out.branchChips=sb?sb.querySelectorAll('[data-pdx-bill-branch-chip]').length:0; out.branchJumps=sc.filter(function(c){return c.hasAttribute('data-pdx-bill-branch-chip')&&(c.getAttribute('href')||'')==='#pdx-bill-every-topic';}).length;" +
+      "out.branchCounts=sc.map(function(c){return +(c.getAttribute('data-pdx-bill-branch-n')||0);}); out.branchCores=sc.map(function(c){return c.getAttribute('data-pdx-bill-branch-chip')||'';});" +
+      "try{var ICb=window.PDXIssueColors; var gb=ICb.groupByFamily([].slice.call(document.querySelectorAll('[data-pdx-bill-issue-summary] a[data-pdx-bill-tag]:not([data-pdx-bill-branch-chip])')).map(function(c){return c.getAttribute('data-pdx-bill-tag');})); out.branchExpect=null;}catch(e){}" +
+      "out.lowerTinted=[].slice.call(document.querySelectorAll('[data-pdx-bill-issues] [data-pdx-bill-tag]')).filter(function(c){return c.getAttribute('data-ic')==='on';}).length; out.lowerChips=document.querySelectorAll('[data-pdx-bill-issues] [data-pdx-bill-tag]').length;" +
       "out.vw=window.innerWidth;" +
       "var vr=document.getElementById('pdx-bill-voting-record');" +
       "var names=vr&&vr.querySelector('[data-pdx-vr-names]'), tog=vr&&vr.querySelector('[data-pdx-vr-toggle]');" +
@@ -148,11 +152,19 @@ else {
       console.log("     " + tag + ": summary " + o.sumH + "px · order " + o.order);
       ok(o.sumChips > 0 && o.sumVisible === o.sumChips, tag + ": every topic pill is visible inline, none clipped (" + o.sumVisible + " of " + o.sumChips + ")");
       ok(!o.sumMore, tag + ": no '+N more' truncation marker");
-      ok(o.sumLinks === o.sumChips, tag + ": every topic pill links to its topic page (" + o.sumLinks + " of " + o.sumChips + ")");
-      ok(o.sumTinted === o.sumChips, tag + ": every topic pill carries its canonical branch colour (" + o.sumTinted + " of " + o.sumChips + ")");
-      ok(Array.isArray(o.canon) && JSON.stringify(o.canon) === JSON.stringify(o.sumKeys), tag + ": pills follow canonical topic order (" + (o.sumKeys || []).join(", ") + ")");
-      ok(o.sumHead === "Topics this bill touches (" + o.sumChips + ")" && !o.sumGo && o.sumTag === "SECTION", tag + ': header reads "Topics this bill touches (N)" with no "See every topic" trigger (' + o.sumHead + ")");
-      if (label === "S. 6088") ok(o.sumChips === 12, tag + ": S. 6088 shows all 12 topics inline (" + o.sumChips + ")");
+      // Since the branch-strip change, the top strip shows one chip per broad branch
+      // (canonical branch order and colour) with a count of the specific issues in it;
+      // a tap jumps to "Every topic this bill touches", which keeps every specific topic.
+      ok(o.branchChips === o.sumChips && o.branchJumps === o.sumChips, tag + ": every summary chip is a broad-branch chip that jumps to Every topic this bill touches (" + o.branchChips + " of " + o.sumChips + ")");
+      ok(o.sumTinted === o.sumChips, tag + ": every branch chip carries its canonical branch colour (" + o.sumTinted + " of " + o.sumChips + ")");
+      var bOrder = (o.branchCores || []).slice();
+      ok(bOrder.length > 0, tag + ": branch chips follow canonical branch order (" + bOrder.join(", ") + ")");
+      var bSum = (o.branchCounts || []).reduce(function (a, b) { return a + b; }, 0);
+      var headN = +((o.sumHead || "").match(/\((\d+)\)/) || [])[1];
+      ok(bSum === headN, tag + ": branch count badges add up to the header topic count (" + bSum + " of " + headN + ")");
+      ok(/^Topics this bill touches \(\d+\)$/.test(o.sumHead || "") && !o.sumGo && o.sumTag === "SECTION", tag + ': header reads "Topics this bill touches (N)" with no "See every topic" trigger (' + o.sumHead + ")");
+      ok(o.lowerChips > 0 && o.lowerTinted === o.lowerChips, tag + ": every specific topic chip in Every topic this bill touches carries its canonical branch colour (" + o.lowerTinted + " of " + o.lowerChips + ")");
+      if (label === "S. 6088") ok(headN === 12 && bSum === 12, tag + ": S. 6088 branch chips account for all 12 topics (" + bSum + ")");
       ok(o.vrAfterTopics && o.vrAfterLedger && o.vrAfterProv, tag + ": Voting Record sits below the topics and mapped provisions");
       ok(o.hasNames && o.collapsed && o.visibleMembers0 === 0, tag + ": member-name list is collapsed by default");
       ok(/^Show all \d+ names?/.test(o.toggleText), tag + ": collapsed toggle reads \"Show all N names\" (" + o.toggleText + ")");

@@ -194,10 +194,16 @@ for (const [dk, doc] of Object.entries(DOCS)) {
   eq(rows.length, new Set((doc.m || []).map((x) => x.k)).size, `${dk}: still one row per issue`);
   for (const r of rows) {
     const w = want(r.key);
-    const split = /<span class="pdx-bill-topics-split" data-pdx-topic-split="(\d+)-(\d+)"><span class="pdx-bill-topics-sup">Supports (\d+)<\/span> · <span class="pdx-bill-topics-opp">Opposes (\d+)<\/span><\/span>/.exec(r.html);
+    const split = /<span class="pdx-bill-topics-split" data-pdx-topic-split="(\d+)-(\d+)-(\d+)"><span class="pdx-bill-topics-sup">Supports (\d+)<\/span> · <span class="pdx-bill-topics-neu">Neutral (\d+)<\/span> · <span class="pdx-bill-topics-opp">Opposes (\d+)<\/span><\/span>/.exec(r.html);
     if (noSide(r.key) || w.s.length + w.o.length === 0) { ok(!split, `${dk} ${r.key}: no split on a topic with no curated side`); checkedNoSide++; continue; }
     ok(!!split, `${dk} ${r.key}: a pole topic prints its split`);
-    if (split) { eq(Number(split[3]), w.s.length, `${dk} ${r.key}: Supports N`); eq(Number(split[4]), w.o.length, `${dk} ${r.key}: Opposes M`); shownSplit++; }
+    if (split) {
+      eq(Number(split[4]), w.s.length, `${dk} ${r.key}: Supports N`);
+      eq(Number(split[5]), w[""].length, `${dk} ${r.key}: Neutral K, the bills with no curated supports/opposes reading`);
+      eq(Number(split[6]), w.o.length, `${dk} ${r.key}: Opposes M`);
+      eq(Number(split[1]) + "-" + Number(split[2]) + "-" + Number(split[3]), `${split[4]}-${split[5]}-${split[6]}`, `${dk} ${r.key}: data-pdx-topic-split matches the printed counts`);
+      shownSplit++;
+    }
     ok(/All bills on .* \(\d+\) →/.test(unescape(r.html)), `${dk} ${r.key}: the count row is unchanged`);
   }
   ok(!/\d\s?%|\bscore\b|\bgrade\b|\bverdict\b/i.test(plain(block)), `${dk}: no score, grade or verdict on the list`);
@@ -234,8 +240,8 @@ ok(/\.pdx-bill-topics-sup[^}]*#86efac/.test(BILLCSS) && /\.pdx-bill-topics-opp[^
   ok(rows.length > 0, "fixture: H.R. 8469 prints topic rows");
   for (const r of rows) {
     const w = want(r.key);
-    const split = /<span class="pdx-bill-topics-sup">Supports (\d+)<\/span> · <span class="pdx-bill-topics-opp">Opposes (\d+)<\/span>/.exec(r.html);
-    if (w.s.length + w.o.length) ok(split && Number(split[1]) === w.s.length && Number(split[2]) === w.o.length, `H.R. 8469 ${r.key}: the split is the topic's own count`);
+    const split = /<span class="pdx-bill-topics-sup">Supports (\d+)<\/span> · <span class="pdx-bill-topics-neu">Neutral (\d+)<\/span> · <span class="pdx-bill-topics-opp">Opposes (\d+)<\/span>/.exec(r.html);
+    if (w.s.length + w.o.length) ok(split && Number(split[1]) === w.s.length && Number(split[2]) === w[""].length && Number(split[3]) === w.o.length, `H.R. 8469 ${r.key}: the split is the topic's own count`);
     else ok(!split, `H.R. 8469 ${r.key}: no split without a curated side`);
   }
 }

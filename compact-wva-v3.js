@@ -651,9 +651,10 @@
           '<span class="hd"><span class="ci" aria-hidden="true">✒️</span>Word</span>' +
           '<span class="big">' + tested + '</span>' +
           '<span class="sm">of ' + stated + ' stated ' + (stated === 1 ? 'stance' : 'stances') + '</span>' +
+          '<span class="sm">tested</span>' +
           '<span class="btn">🧩 Evidence &amp; Sources</span>' +
         '</button>' +
-        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action: ' + tested + ' stated ' + (tested === 1 ? 'stance' : 'stances') + ' weighed across ' + lensActionN + (exM ? ' actions' : ' votes') + ' — open the Word vs Action section">' +
+        '<button type="button" class="pdxv3-mid" data-pdxv3-jump="pdxsec-wordaction" aria-label="Word vs Action — open the Word vs Action section">' +
           '<span class="l">Word vs Action</span>' +
           chips +
         '</button>' +

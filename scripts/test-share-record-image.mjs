@@ -597,7 +597,7 @@ const PNG1 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ
     ok(sheet && /Tip: press and hold the picture to save it\./.test(sheet.innerHTML), "sheet always shows the press-and-hold tip");
     ok(imgEl.src === PNG1, "preview image is swapped to a data: URL so press-and-hold Download image works");
     tap("save");
-    ok(clicks.length === 1 && clicks[0] === PNG1, "Save image downloads the data: URL, not the blob: URL");
+    ok(clicks.length === 1 && /^blob:/.test(clicks[0]), "Save image downloads the blob: object URL, not a huge data: URL");
     ok(/Nothing downloaded\?/.test(hintEl.textContent) && hintEl.style.background, "after Save the hint is highlighted");
     ok(brave ? (opened.length === 1 && opened[0].html.includes(PNG1) && /Download image/.test(opened[0].html)) : opened.length === 0,
       brave ? "Brave: Save also opens the picture on its own page" : "other browsers: Save does not open an extra tab");
