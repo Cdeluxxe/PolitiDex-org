@@ -1772,3 +1772,36 @@
     }
     @media (prefers-reduced-motion: reduce) { .el-pg-chev { transition: none; } }
   
+
+/* Evidence detail modal: always-visible sticky Back / Close bar (see evidence.html markup). */
+      /* Detail modal: always-visible Back / Close bar. The fixed site header
+         (z-index 1200) sat above the overlay (1000) and covered the old x on
+         phones, and margin:auto on a tall modal clipped its top inside the
+         scrolling overlay. */
+      #el-modal-overlay.el-modal-overlay { z-index: 1300; align-items: flex-start; }
+      #el-modal-overlay .el-modal { margin: 0 auto; }
+      #el-modal-overlay .el-modal-bar {
+        position: sticky; top: 0; z-index: 5;
+        display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+        padding: 0.55rem 0.7rem;
+        background: linear-gradient(180deg, rgba(17,27,48,0.99), rgba(15,24,43,0.97));
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        border-radius: 1.1rem 1.1rem 0 0;
+      }
+      #el-modal-overlay .el-modal-back,
+      #el-modal-overlay .el-modal-bar .el-modal-close {
+        position: static; width: auto; height: auto; min-height: 44px;
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        padding: 0.45rem 0.95rem; border-radius: 9999px;
+        font: inherit; font-size: 0.95rem; font-weight: 700; line-height: 1; cursor: pointer;
+        background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); color: #e6eefc;
+      }
+      #el-modal-overlay .el-modal-bar .el-modal-close { background: rgba(240,128,154,0.14); border-color: rgba(240,128,154,0.45); color: #ffb3c2; }
+      #el-modal-overlay .el-modal-back:hover { background: rgba(255,255,255,0.16); }
+      #el-modal-overlay .el-modal-bar .el-modal-close:hover { background: rgba(240,128,154,0.26); }
+      @media (max-width: 600px) {
+        #el-modal-overlay.el-modal-overlay { padding: 0.5rem 0.5rem 1rem; align-items: flex-start; }
+        #el-modal-overlay .el-modal { margin: 0 auto; border-radius: 0.9rem; }
+        #el-modal-overlay .el-modal-bar { border-radius: 0.9rem 0.9rem 0 0; }
+      }
+      #el-topics { scroll-margin-top: 4.5rem; }

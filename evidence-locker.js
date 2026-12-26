@@ -117,6 +117,24 @@
     // single word ("fentanyl") is solid (2 pts); a generic word from the weak
     // list counts only toward tiebreak presence (0 pts). A confident tag needs
     // at least one specific signal — generic-only matches stay untagged.
+    // Whole-word / whole-phrase keyword match. Plain indexOf let short keywords
+    // match inside unrelated words ('atf' inside "platform", 'ice' inside
+    // "service", 'fed' inside "federal"), which filed Randy Fine's anti-BDS card
+    // under Protect Gun Rights. Boundaries are checked only on the ends of the
+    // keyword that are letters/digits, so keywords like 'u.s.-israel' still match.
+    var _kwReCache = {};
+    function _kwMatches(low, kw) {
+      if (low.indexOf(kw) === -1) return false;
+      var re = _kwReCache[kw];
+      if (!re) {
+        var esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var pre = /^[a-z0-9]/.test(kw) ? '(^|[^a-z0-9])' : '';
+        var post = /[a-z0-9]$/.test(kw) ? '(?=$|[^a-z0-9])' : '';
+        re = _kwReCache[kw] = new RegExp(pre + esc + post);
+      }
+      return re.test(low);
+    }
+
     function _inferIssueFromText(text) {
       var imap = _issueMap();
       var low = ' ' + String(text || '').toLowerCase().replace(/\s+/g, ' ') + ' ';
@@ -128,7 +146,7 @@
         var score = 0, hits = 0;
         for (var i = 0; i < def.keywords.length; i++) {
           var kw = String(def.keywords[i]).toLowerCase();
-          if (!kw || low.indexOf(kw) === -1) continue;
+          if (!kw || !_kwMatches(low, kw)) continue;
           hits++;
           if (kw.indexOf(' ') !== -1) score += 3;       // specific multi-word phrase
           else if (_EL_WEAK_KW[kw]) score += 0;          // generic — needs corroboration
@@ -1032,7 +1050,7 @@
       if (def && def.keywords) {
         for (var i = 0; i < def.keywords.length; i++) {
           var kw = String(def.keywords[i]).toLowerCase();
-          if (!kw || low.indexOf(kw) === -1) continue;
+          if (!kw || !_kwMatches(low, kw)) continue;
           if (kw.indexOf(' ') !== -1) score += 3;
           else if (_EL_WEAK_KW[kw]) score += 0;
           else score += 2;
@@ -3011,6 +3029,62 @@
         profBtn;
     }
 
+    // Native phone Back closes the detail modal instead of leaving the page.
+    // Opening pushes one history entry; Back (popstate) closes the modal and
+    // leaves scroll position + selected topic untouched. Closing via the
+    // Back/Close buttons pops that entry so history stays balanced.
+    var _modalHistPushed = false;
+    // Chrome restores the previous history entry's saved scroll position when
+    // Back pops the modal entry, which threw the reader back to where the page
+    // first loaded (the top of the locker). Remember the scroll offset at open
+    // and put it back after the close, once that restoration has run.
+    var _modalScrollY = null;
+    var _modalScrollX = 0;
+    function _restoreModalScroll() {
+      if (_modalScrollY == null) return;
+      var y = _modalScrollY, x = _modalScrollX;
+      var fix = function () {
+        var overlay = document.getElementById('el-modal-overlay');
+        if (overlay && overlay.classList.contains('is-open')) return; // reopened meanwhile
+        var cur = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (Math.abs(cur - y) > 1) { try { window.scrollTo(x, y); } catch (e) {} }
+      };
+      fix();
+      if (window.requestAnimationFrame) window.requestAnimationFrame(function () { fix(); window.requestAnimationFrame(fix); });
+      setTimeout(fix, 0);
+      setTimeout(fix, 60);
+      setTimeout(fix, 160);
+      setTimeout(function () { fix(); _modalScrollY = null; }, 320);
+    }
+    function _modalPushHistory() {
+      if (_modalHistPushed) return;
+      _modalScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+      _modalScrollX = window.pageXOffset || document.documentElement.scrollLeft || 0;
+      try {
+        var st = history.state;
+        var ns = {};
+        if (st && typeof st === 'object') { for (var k in st) ns[k] = st[k]; }
+        ns.elModalOpen = true;
+        history.pushState(ns, '');
+        _modalHistPushed = true;
+      } catch (e) {}
+    }
+    function _requestCloseModal() {
+      if (_modalHistPushed) {
+        _modalHistPushed = false;
+        try { history.back(); return; } catch (e) {}
+      }
+      _closeModal();
+      _restoreModalScroll();
+    }
+    window.addEventListener('popstate', function () {
+      var overlay = document.getElementById('el-modal-overlay');
+      if (!overlay || overlay.hidden || !overlay.classList.contains('is-open')) { _modalHistPushed = false; return; }
+      _modalHistPushed = false;
+      _closeModal();
+      _restoreModalScroll();
+    });
+
     function _openModal(uid) {
       _openModalItem(_itemsByUid[uid]);
     }
@@ -3025,7 +3099,9 @@
         overlay.hidden = false;
         void overlay.offsetWidth; // reflow so the transition runs
       }
+      var wasClosed = !overlay.classList.contains('is-open');
       overlay.classList.add('is-open');
+      if (wasClosed) _modalPushHistory();
       document.body.style.overflow = 'hidden';
       if (!_lastFocus) _lastFocus = document.activeElement;
       var closeBtn = document.getElementById('el-modal-close');
@@ -3038,11 +3114,33 @@
       overlay.classList.remove('is-open');
       document.body.style.overflow = '';
       setTimeout(function () { if (!overlay.classList.contains('is-open')) overlay.hidden = true; }, 220);
-      if (_lastFocus && _lastFocus.focus) { try { _lastFocus.focus(); } catch (e) {} }
+      if (_lastFocus && _lastFocus.focus) { try { _lastFocus.focus({ preventScroll: true }); } catch (e) { try { _lastFocus.focus(); } catch (e2) {} } }
       _lastFocus = null;
     }
 
+    // Build the sticky Back / Close bar around the existing x button. Done here
+    // rather than in evidence.html markup to keep that document inside its size
+    // budget. Idempotent.
+    function _ensureModalBar() {
+      var closeBtn = document.getElementById('el-modal-close');
+      if (!closeBtn || !closeBtn.parentNode) return;
+      if (closeBtn.parentNode.classList && closeBtn.parentNode.classList.contains('el-modal-bar')) return;
+      var bar = document.createElement('div');
+      bar.className = 'el-modal-bar';
+      var back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'el-modal-back';
+      back.id = 'el-modal-back';
+      back.setAttribute('aria-label', 'Back to the Evidence Locker');
+      back.textContent = '\u2190 Back';
+      closeBtn.parentNode.insertBefore(bar, closeBtn);
+      bar.appendChild(back);
+      bar.appendChild(closeBtn);
+      closeBtn.innerHTML = '<span aria-hidden="true">\u00d7</span> Close';
+    }
+
     function _wireModal() {
+      _ensureModalBar();
       var results = document.getElementById('el-results');
       var overlay = document.getElementById('el-modal-overlay');
       var closeBtn = document.getElementById('el-modal-close');
@@ -3064,9 +3162,11 @@
           if (card && card.getAttribute('data-uid')) { e.preventDefault(); _openModal(card.getAttribute('data-uid')); }
         });
       }
-      if (closeBtn) closeBtn.addEventListener('click', _closeModal);
+      if (closeBtn) closeBtn.addEventListener('click', _requestCloseModal);
+      var backBtn = document.getElementById('el-modal-back');
+      if (backBtn) backBtn.addEventListener('click', _requestCloseModal);
       if (overlay) overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) _closeModal(); // click on the dimmed backdrop
+        if (e.target === overlay) _requestCloseModal(); // click on the dimmed backdrop
       });
       // Featured + Recently Added cards open the same detail modal. Their inline
       // video thumbnail / source link / profile button keep their own behavior.
@@ -3095,9 +3195,25 @@
         // so one press peels off only the topmost layer.
         var save = document.getElementById('el-save-overlay');
         if (save && !save.hidden) return;
-        _closeModal();
+        _requestCloseModal();
       });
-      window._pdxElCloseModal = _closeModal; // let the in-modal profile button dismiss first
+      // In-modal links (profile, issue chip, community) close the modal and then
+      // act on the page, so they must not trigger an async history.back().
+      // Drop the pushed entry by replacing it in place instead.
+      window._pdxElCloseModal = function () {
+        if (_modalHistPushed) {
+          _modalHistPushed = false;
+          try {
+            var st = history.state;
+            if (st && st.elModalOpen) {
+              var ns = {};
+              for (var k in st) if (k !== 'elModalOpen') ns[k] = st[k];
+              history.replaceState(ns, '');
+            }
+          } catch (e) {}
+        }
+        _closeModal();
+      };
     }
 
     // Lazy-load full Firestore docs for the roster, with a small concurrency cap,
@@ -3693,6 +3809,20 @@
         _render();
         // Stay on the core chip and the subtopic pills it just opened. Scrolling
         // to the toolbar jumped past those pills down to All Types / Floor Video.
+        // When a core topic was just SELECTED, bring its sub-topics box into view
+        // (below the fixed header) so the sub-topics are right there to tap.
+        if (_state.category) {
+          var tbx = document.getElementById('el-topics');
+          if (tbx && !tbx.hidden) {
+            var hdr = document.querySelector('.pdx-ev-bar');
+            var off = (hdr ? hdr.getBoundingClientRect().height : 52) + 12;
+            var top = tbx.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off;
+            var reduce = false;
+            try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (eR) {}
+            try { window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); }
+            catch (eS) { window.scrollTo(0, Math.max(0, top)); }
+          }
+        }
       });
       var topicBox = document.getElementById('el-topics');
       if (topicBox) topicBox.addEventListener('click', function (e) {
