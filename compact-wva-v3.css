@@ -72,8 +72,8 @@
    gives them the same height. The middle Overlap tile sits in a narrower track
    and is inset top and bottom, so it reads slightly smaller than the outer two. */
 .pdxv3-bottom {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr);
-  gap: 7px; align-items: stretch;
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr) minmax(0, .95fr);
+  gap: 6px; align-items: stretch;
 }
 .pdxv3-tile {
   min-width: 0; border-radius: 11px; padding: 7px 5px 7px;
@@ -112,7 +112,7 @@
 .pdxv3-action .sm { color: #b9d3f5; }
 .pdxv3-action .btn { border: 1px solid rgba(96, 165, 250, .6); color: #d6e8ff; background: rgba(59, 130, 246, .18); }
 .pdxv3-mid {
-  margin: 9px 0; padding: 6px 4px; border-radius: 10px;
+  min-width: 0; margin: 9px 0; padding: 6px 3px; border-radius: 10px;
   border: 1.5px solid rgba(226, 196, 119, .8); background: rgba(226, 196, 119, .10);
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px;
   font: inherit; color: inherit; cursor: pointer;
@@ -131,6 +131,12 @@
 .pdxv3-math { margin: 7px 4px 0; font-size: 11.5px; color: #9fb4d4; line-height: 1.4; }
 .pdxv3-math b { color: #e2c477; }
 .pdxv3-hm button:focus-visible, .pdxv3-card button:focus-visible { outline: 2px solid #e2c477; outline-offset: 2px; }
+
+@media (max-width: 420px) {
+  .pdxv3-bottom { grid-template-columns: minmax(0, .92fr) minmax(0, 1.16fr) minmax(0, .92fr); gap: 5px; }
+  .pdxv3-mid { padding: 6px 2px; }
+  .pdxv3-chips span { font-size: 9.5px; padding: 1px 3px; letter-spacing: -0.01em; }
+}
 
 @media (min-width: 641px) {
   .pdxv3-hm { padding: 12px 16px 12px; }

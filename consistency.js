@@ -2673,6 +2673,24 @@
       '.pdxlg-tog{font:inherit;font-size:0.66rem;color:#9fdbff;background:transparent;border:none;cursor:pointer;' +
         'padding:0.2rem 0.1rem;min-height:28px;}' +
       '.pdxlg-t tr.pdxlg-morer td{border-top:none;padding:0 0.4rem 0.55rem 0;}' +
+      '@media (max-width:600px){' +
+        '.pdxlg-g{max-width:100%;overflow-x:hidden;}' +
+        '.pdxlg-t thead{display:none;}' +
+        '.pdxlg-t,.pdxlg-t tbody{display:block;width:100%;max-width:100%;}' +
+        '.pdxlg-t tr{display:flex;flex-wrap:wrap;align-items:center;gap:0.2rem 0.45rem;width:100%;box-sizing:border-box;padding:0.35rem 0;border-top:1px solid rgba(159,180,212,0.12);}' +
+        '.pdxlg-t tbody tr:first-child{border-top:none;}' +
+        '.pdxlg-t tr[hidden]{display:none !important;}' +
+        '.pdxlg-t tr.pdxlg-effr,.pdxlg-t tr.pdxlg-ptrr,.pdxlg-t tr.pdxlg-relr{display:none;}' +
+        '.pdxlg-t tr[data-pdxlg-open]+tr.pdxlg-effr,.pdxlg-t tr[data-pdxlg-open]+tr.pdxlg-ptrr,' +
+          '.pdxlg-t tr[data-pdxlg-open]+tr.pdxlg-effr+tr.pdxlg-relr{display:block;}' +
+        '.pdxlg-t td{display:inline-flex;align-items:center;padding:0;border-top:none;max-width:100%;min-width:0;box-sizing:border-box;}' +
+        '.pdxlg-t tr.pdxlg-reasonr,.pdxlg-t tr.pdxlg-effr,.pdxlg-t tr.pdxlg-ptrr,.pdxlg-t tr.pdxlg-relr,.pdxlg-t tr.pdxlg-morer{border-top:none;padding:0 0 0.35rem;}' +
+        '.pdxlg-t tr.pdxlg-reasonr,.pdxlg-t tr.pdxlg-morer{display:block;}' +
+        '.pdxlg-t tr.pdxlg-reasonr td,.pdxlg-t tr.pdxlg-effr td,.pdxlg-t tr.pdxlg-ptrr td,.pdxlg-t tr.pdxlg-relr td,.pdxlg-t tr.pdxlg-morer td{display:block;width:100%;padding:0;}' +
+        '.pdxlg-t tr.pdxlg-fold-h td{display:block;width:100%;}' +
+        '.pdxlg-num{white-space:normal;overflow-wrap:anywhere;}' +
+        '.pdxlg-c{white-space:normal;flex-wrap:wrap;gap:0.25rem 0.35rem;margin-left:auto;}' +
+      '}' +
       // DISPLAY ONLY: repeated votes on one bill fold into one closed row.
       // The existing act rows stay in the markup and open with the fold control.
       '.pdxlg-fold-h{cursor:pointer;}' +
@@ -16799,8 +16817,8 @@
   // NO SILENT CAP. Long lists are clipped at _DOS_DRV_MAX, and the line that
   // clips them says how many were dropped and where all of them are.
   var _DOS_DRV_MAX = 6;
-  var _DOS_DRV_H = 'Which measures this came from';
-  var _DOS_DRV_H1 = 'Which measure this came from';
+  var _DOS_DRV_H = 'Which bills & orders this came from';
+  var _DOS_DRV_H1 = 'Which bill or order this came from';
   function _dosDrivers(pid, issueKey, ov) {
     var out = { rows: [], docs: 0, more: 0, items: 0 };
     var items = [];
@@ -17977,8 +17995,8 @@
         ? (t.acts === 1 ? 'vote' : 'votes')
         : (t.acts === 1 ? 'formal act' : 'formal acts'));
     if (!t.bills) return t.acts + ' ' + actNoun;
-    var meas = _rwExecOnly(pid) ? (t.bills === 1 ? 'measure' : 'measures')
-      : t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var meas = _rwExecOnly(pid) ? (t.bills === 1 ? 'bill/order' : 'bills & orders')
+      : t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'bill/order' : 'bills & orders');
     return t.acts + ' ' + actNoun + ' on ' + t.bills + ' ' + meas;
   }
   function _countLabel(pid, key, fallback) {
@@ -18074,7 +18092,7 @@
     if (!t || !t.acts) return '';
     var tf = _dosTermFilter(pid, issueKey, t, opts && opts.term);
     t = tf.t;
-    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'bill/order' : 'bills & orders');
     var out = '<div class="pdxlg" data-pdxlg="1" data-pdxlg-pid="' + escAttr(pid) + '" data-pdxlg-key="' + escAttr(issueKey) + '"' +
       (tf.term ? ' data-pdxlg-term-on="' + escAttr(tf.term) + '"' : '') + '>' +
       (tf.term
@@ -18088,7 +18106,7 @@
       // so the two can never disagree; no-pole issues get neither.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
       '<div class="pdxlg-big" data-pdxlg-big="1" role="group" aria-label="' +
-        escAttr(t.advances + ' ' + (t.advances === 1 ? 'measure' : 'measures') + ' for issue, ' + t.opposes + ' against issue') + '">' +
+        escAttr(t.advances + ' ' + (t.advances === 1 ? 'bill/order' : 'bills & orders') + ' for issue, ' + t.opposes + ' against issue') + '">' +
         '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for issue</span></span>' +
         '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against issue</span></span>' +
       '</div>') +
@@ -18102,12 +18120,12 @@
       // read two folds down refuses to print. The tally line above still counts the
       // acts; only the side line goes.
       (_DOS_LEDGER_NO_SIDE[issueKey] ? '' :
-      '<div class="pdxlg-side" title="' + escAttr('Whether each measure pushed this issue ' +
+      '<div class="pdxlg-side" title="' + escAttr('Whether each bill or order pushed this issue ' +
         'forward or held it back. Not whether it matched their stated position — ' +
         'that comparison is in How this is scored.') + '">' +
-        'Measures: ' + t.advances + ' for issue · ' + t.opposes + ' against issue' +
+        'Bills &amp; orders: ' + t.advances + ' for issue · ' + t.opposes + ' against issue' +
         (t.noSide ? ' · ' + t.noSide + ' took no side' : '') + '</div>' +
-      '<div class="pdxlg-once" data-pdxlg-once="1">Each measure counts once, based on all its votes.</div>');
+      '<div class="pdxlg-once" data-pdxlg-once="1">Each bill or order counts once, based on all its votes.</div>');
     out += _dosTermControlHtml(tf);
     // TWO VIEWS OF ONE LEDGER: "How often" (every vote) / "Compared to everyone"
     // (close votes only), the close-vs-lopsided bar and the lone-dissent count.
@@ -18120,7 +18138,7 @@
     // The lesson, stated rather than left to be noticed: one statute, several
     // recorded acts. Said where the repeated bill number is about to appear twice.
     if (t.same) {
-      out += '<div class="pdxlg-same">All ' + t.acts + ' acts are the same measure — ' +
+      out += '<div class="pdxlg-same">All ' + t.acts + ' acts are the same bill or order — ' +
         esc(t.ident) + '.</div>';
     }
     // NO METHOD UNDER THE VOTES. The table used to print the mapping rationale
@@ -18155,7 +18173,7 @@
       out += '<div class="pdxlg-g" data-pdxlg-g="' + g.id + '">' +
         (heads ? '<div class="pdxlg-gh">' + esc(g.h) + '</div>' : '') +
         '<table class="pdxlg-t"><thead><tr>' +
-          '<th>Date</th><th>Measure</th><th>Kind</th><th>' + (g.id === 'exec' ? 'Act' : 'Vote') + '</th><th>This issue</th>' +
+          '<th>Date</th><th>Bill / Order</th><th>Kind</th><th>' + (g.id === 'exec' ? 'Act' : 'Vote') + '</th><th>This issue</th>' +
         '</tr></thead>';
       var clusters = _dosFoldClusters(g.rows);
       var voteNoun = g.id === 'exec' ? 'act' : 'vote';
@@ -23110,7 +23128,7 @@
     var vl = acts ? _gapQpVoteLines(t) : [];
     if (!vl.length) return '';
     return '<section class="pdxgap-latest" data-pdxgap-latest="1" data-pdxgap-qp-votes-n="' + vl.length + '">' +
-        '<div class="pdxgap-qp-gh">Latest measures</div>' +
+        '<div class="pdxgap-qp-gh">Latest bills &amp; orders</div>' +
         '<ul class="pdxgap-qp-list">' + vl.map(function (x) {
           return '<li class="pdxgap-qp-vote" data-pdxgap-qp-vote="1">' + esc(x.text) + '</li>';
         }).join('') + '</ul>' +
@@ -23236,7 +23254,7 @@
   // '' when that section would itself be empty.
   function _gapHeadTallyHtml(t, issueKey) {
     if (!t || !t.acts) return '';
-    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'measure' : 'measures');
+    var noun = t.bill ? (t.bills === 1 ? 'bill' : 'bills') : (t.bills === 1 ? 'bill/order' : 'bills & orders');
     var spoken = t.bills + ' ' + noun + ' \u00b7 ' +
       t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts');
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {

@@ -440,8 +440,8 @@ try {
       const r = t ? t.getBoundingClientRect() : null;
       return { standalone: !!w, visible: !!(t && !t.hidden && r && r.height > 0), hasFullScreen: !!fsBtn };
     });
-    check("Fix #7 patch: politician profile (/p/jon-ossoff) gets the slim top caption strip with 'Full screen' button",
-      strip.standalone && strip.visible && strip.hasFullScreen, JSON.stringify(strip));
+    check("Fix #7 patch: politician profile (/p/jon-ossoff) hides standalone top caption strip on mobile (<=768px) while keeping DOM & 'Full screen' button for desktop",
+      strip.standalone && !strip.visible && strip.hasFullScreen, JSON.stringify(strip));
 
     await p.evaluate(() => {
       window.__starts = 0;

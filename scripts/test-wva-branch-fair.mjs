@@ -282,7 +282,7 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
   eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["front", "right", "left"], "All Votes default: All Votes front, Focused peeking right, Omnibus peeking left");
   eq([scoreOf(hm.innerHTML, "all"), scoreOf(hm.innerHTML, "focused"), scoreOf(hm.innerHTML, "bundled")], ["43%", "79%", "36%"], "each deck card shows its own score (All Votes 43%, Focused 79%, Omnibus 36%)");
   ok(!hm.innerHTML.includes("pdxv3-ghost-row") && !hm.innerHTML.includes("Compare:</span>"), "no separate compare score row under the deck");
-  ok(hm.innerHTML.includes('class="pdxv3-bench"') && hm.innerHTML.includes("U.S. House Avg") && hm.innerHTML.includes("Topic-Equal"), "Branch Benchmark bar rendered with U.S. House Avg & Topic-Equal tag");
+  ok(!hm.innerHTML.includes('class="pdxv3-bench"'), "Branch Benchmark peer-average bar is omitted from profile header");
 
   // Tap the ghosted Bundled 36% button -> switches lens, dismisses tooltip permanently, shows omnibus callout, highlights drop leaf
   const ghostBundledBtn = {

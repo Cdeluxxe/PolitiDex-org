@@ -8477,13 +8477,15 @@
         '#pdx-compass-standalone-strip .pdx-co-topstrip[data-state="listening"] .pdx-co-topstrip-dot{background:#38bdf8;}' +
         '#pdx-compass-standalone-strip .pdx-co-topstrip-who{flex-shrink:0;font:700 0.66rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:0.08em;text-transform:uppercase;color:#f5c842;}' +
         '#pdx-compass-standalone-strip .pdx-co-topstrip-line{flex:1;min-width:0;appearance:none;border:0;background:transparent;padding:0;margin:0;text-align:left;color:#e7eefb;font:400 0.76rem/1.25 "Barlow",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;}' +
-        '#pdx-compass-standalone-strip .pdx-co-topstrip-tour{flex-shrink:0;appearance:none;border:1px solid rgba(148,163,184,0.3);background:rgba(19,35,63,0.82);color:#dbe7ff;border-radius:9999px;padding:0 0.5rem;height:18px;font:700 0.62rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}';
+        '#pdx-compass-standalone-strip .pdx-co-topstrip-tour{flex-shrink:0;appearance:none;border:1px solid rgba(148,163,184,0.3);background:rgba(19,35,63,0.82);color:#dbe7ff;border-radius:9999px;padding:0 0.5rem;height:18px;font:700 0.62rem/1 "Barlow Condensed","Barlow",sans-serif;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}' +
+        '@media (max-width:768px){#pdx-compass-standalone-strip[data-pdx-profile="1"]{display:none !important;}}';
       (doc.head || doc.documentElement).appendChild(st);
     }
     var wrap = doc.createElement('div');
     wrap.id = 'pdx-compass-standalone-strip';
     wrap.className = 'pdx-co-standalone-strip';
     wrap.setAttribute('data-standalone', 'true');
+    if (/^\/p\//.test(path) || doc.querySelector('.profile-hero')) wrap.setAttribute('data-pdx-profile', '1');
     wrap.innerHTML =
       '<div id="pdx-compass-topstrip" class="pdx-co-topstrip" data-state="idle" role="status" aria-live="polite">' +
         '<span class="pdx-co-topstrip-dot" aria-hidden="true"></span>' +

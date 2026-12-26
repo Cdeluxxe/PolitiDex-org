@@ -766,10 +766,21 @@
       '<span aria-hidden="true">ⓘ</span></button>';
   }
 
+  function formatScannableBody(body) {
+    var txt = String(body || '').trim();
+    if (!txt) return '';
+    var parts = txt.split(/(?<=[.!?])\s+(?=[A-Z“"])/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (parts.length <= 1) {
+      return '<p class="pdxis-sect-b">' + esc(txt) + '</p>';
+    }
+    return '<ul class="pdxis-list">' + parts.map(function (p) {
+      return '<li>' + esc(p) + '</li>';
+    }).join('') + '</ul>';
+  }
   function sectHtml(lb, body) {
     if (!body) return '';
     return '<div class="pdxis-sect"><div class="pdxis-sect-h">' + esc(lb) + '</div>' +
-      '<p class="pdxis-sect-b">' + esc(body) + '</p></div>';
+      formatScannableBody(body) + '</div>';
   }
   function cardHtml(r) {
     // ORDER IS THE ARGUMENT. The label and its position statement first, because
@@ -781,7 +792,7 @@
         '<span class="pdxis-hd-lb">' + esc(r.label) + '</span>' +
         '<span class="pdxis-hd-tag">Issue key</span>' +
         '<button type="button" class="pdxis-x" data-pdxis-close="1" aria-label="Close">' +
-          '<span aria-hidden="true">×</span></button>' +
+          '<span aria-hidden="true">✕</span></button>' +
       '</div>' +
       (r.chip ? '<p class="pdxis-chip">' + esc(r.chip) + '</p>' : '') +
       sectHtml('What a count here means', r.pole) +
@@ -795,8 +806,7 @@
           : '<div class="pdxis-sect"><div class="pdxis-sect-h">What it covers</div>' +
             '<p class="pdxis-sect-b pdxis-off">' + esc(NO_DEF) + '</p></div>') +
       billsDoorHtml(r.key) +
-      '<p class="pdxis-wall">This is what the issue key means, and it is the same for ' +
-        'every politician on the site — it says nothing about this one’s record.</p>';
+      '<p class="pdxis-wall">Same definition on every profile — does not score this politician.</p>';
   }
 
   // ── THE ONE DOOR THIS CARD CARRIES ─────────────────────────────────────────
@@ -842,13 +852,17 @@
     return _card;
   }
 
+  var _pushedHistory = false;
+  var _closingFromPop = false;
   function open(key, trigger) {
     var r = read(key);
     if (!r || !document.body) return false;
     ensureStyles();
     var c = ensureCard();
+    var wasHidden = c.hidden;
     if (_trigger && _trigger !== trigger) _trigger.setAttribute('aria-expanded', 'false');
     c.innerHTML = cardHtml(r);
+    c.scrollTop = 0;
     _scrim.hidden = false;
     c.hidden = false;
     _openKey = r.key;
@@ -856,6 +870,14 @@
     if (_trigger) {
       _trigger.setAttribute('aria-expanded', 'true');
       _trigger.setAttribute('aria-controls', 'pdxis-card');
+    }
+    if (wasHidden && !_pushedHistory) {
+      try {
+        if (window.history && typeof window.history.pushState === 'function') {
+          window.history.pushState({ pdxisOpen: true }, '');
+          _pushedHistory = true;
+        }
+      } catch (e) {}
     }
     if (window.requestAnimationFrame) {
       window.requestAnimationFrame(function () { if (_card) _card.classList.add('is-open'); });
@@ -871,6 +893,14 @@
     if (_scrim) _scrim.hidden = true;
     var t = _trigger;
     _trigger = null; _openKey = '';
+    if (_pushedHistory && !_closingFromPop) {
+      _pushedHistory = false;
+      try {
+        if (window.history && typeof window.history.back === 'function') {
+          window.history.back();
+        }
+      } catch (e) {}
+    }
     if (t) {
       t.setAttribute('aria-expanded', 'false');
       t.removeAttribute('aria-controls');
@@ -913,6 +943,16 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && _card && !_card.hidden) { close(true); }
     }, false);
+    if (window.addEventListener) {
+      window.addEventListener('popstate', function () {
+        if (_card && !_card.hidden) {
+          _closingFromPop = true;
+          _pushedHistory = false;
+          close(true);
+          _closingFromPop = false;
+        }
+      }, false);
+    }
   }
 
   // ── STYLES, INJECTED ───────────────────────────────────────────────────────
@@ -934,30 +974,36 @@
         'background:none;border:0;border-radius:999px;color:#7596c0;font-size:0.95rem;line-height:1;cursor:pointer;}',
       '.pdxis-key:hover,.pdxis-key:focus-visible{color:#9fdbff;background:rgba(127,180,255,0.12);}',
       '.pdxis-key[aria-expanded="true"]{color:#9fdbff;background:rgba(127,180,255,0.16);}',
-      '.pdxis-scrim{position:fixed;inset:0;z-index:9998;background:rgba(4,8,18,0.66);}',
-      '.pdxis-card{position:fixed;z-index:9999;left:50%;transform:translate(-50%,8px);',
-        'bottom:max(1rem,env(safe-area-inset-bottom));width:min(30rem,calc(100vw - 1.5rem));',
-        'max-height:min(78vh,34rem);overflow:auto;-webkit-overflow-scrolling:touch;',
-        'background:linear-gradient(180deg,#101a2e,#0b1220);border:1px solid rgba(159,180,212,0.22);',
-        'border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,0.5);padding:0.9rem 1rem 1rem;',
+      '.pdxis-scrim{position:fixed;inset:0;z-index:2147483099;background:rgba(4,8,18,0.72);}',
+      '.pdxis-card{position:fixed;z-index:2147483100;left:50%;transform:translate(-50%,8px);',
+        'bottom:max(0.75rem,env(safe-area-inset-bottom));width:min(30rem,calc(100vw - 1.5rem));',
+        'max-height:min(82vh,36rem);overflow:auto;-webkit-overflow-scrolling:touch;',
+        'background:linear-gradient(180deg,#101a2e,#0b1220);border:1px solid rgba(159,180,212,0.28);',
+        'border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,0.55);padding:0 1rem calc(84px + env(safe-area-inset-bottom,0px));',
         'opacity:0;transition:opacity 0.16s ease,transform 0.16s ease;}',
       '.pdxis-card.is-open{opacity:1;transform:translate(-50%,0);}',
       '@media (min-width:40rem){.pdxis-card{bottom:auto;top:50%;transform:translate(-50%,calc(-50% + 8px));}',
         '.pdxis-card.is-open{transform:translate(-50%,-50%);}}',
-      '.pdxis-hd{display:flex;align-items:flex-start;gap:0.5rem;}',
+      '.pdxis-hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:0.5rem;',
+        'margin:0 -1rem 0.5rem;padding:0.75rem 1rem 0.65rem;background:#101a2e;',
+        'border-bottom:1px solid rgba(159,180,212,0.18);}',
       '.pdxis-hd-lb{flex:1 1 auto;min-width:0;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;',
         'font-size:1.05rem;line-height:1.2;color:#eef4ff;overflow-wrap:break-word;}',
       '.pdxis-hd-tag{flex:0 0 auto;font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.56rem;',
         'letter-spacing:0.12em;text-transform:uppercase;color:#7596c0;border:1px solid rgba(159,180,212,0.28);',
-        'border-radius:999px;padding:0.15rem 0.4rem;margin-top:0.15rem;}',
-      '.pdxis-x{flex:0 0 auto;min-width:2.25rem;min-height:2.25rem;margin:-0.4rem -0.5rem 0 0;padding:0;',
-        'background:none;border:0;color:#9fb4d4;font-size:1.25rem;line-height:1;cursor:pointer;}',
-      '.pdxis-x:hover,.pdxis-x:focus-visible{color:#eef4ff;}',
+        'border-radius:999px;padding:0.15rem 0.4rem;}',
+      '.pdxis-x{flex:0 0 auto;width:36px;height:36px;min-width:36px;min-height:36px;margin:0;padding:0;',
+        'display:inline-flex;align-items:center;justify-content:center;border-radius:999px;',
+        'background:rgba(255,255,255,0.12);border:1px solid rgba(226,232,240,0.35);',
+        'color:#ffffff;font-size:1.1rem;font-weight:700;line-height:1;cursor:pointer;}',
+      '.pdxis-x:hover,.pdxis-x:focus-visible{background:rgba(255,255,255,0.22);color:#ffffff;outline:2px solid #9fdbff;outline-offset:1px;}',
       '.pdxis-chip{margin:0.4rem 0 0.2rem;font-size:0.84rem;line-height:1.5;color:#c9d8ee;}',
       '.pdxis-sect{margin-top:0.7rem;}',
       '.pdxis-sect-h{font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:0.58rem;',
         'letter-spacing:0.11em;text-transform:uppercase;color:#7596c0;margin-bottom:0.2rem;}',
-      '.pdxis-sect-b{margin:0;font-size:0.78rem;line-height:1.55;color:#b9cae3;overflow-wrap:break-word;}',
+      '.pdxis-sect-b{margin:0;font-size:0.78rem;line-height:1.5;color:#b9cae3;overflow-wrap:break-word;}',
+      '.pdxis-list{margin:0.15rem 0 0;padding-left:1.05rem;font-size:0.78rem;line-height:1.45;color:#b9cae3;}',
+      '.pdxis-list li{margin:0.22rem 0;overflow-wrap:break-word;}',
       '.pdxis-off{color:#7596c0;font-style:italic;}',
       '.pdxis-bills{display:flex;align-items:center;gap:0.4rem;width:100%;margin:0.85rem 0 0;',
         'padding:0.55rem 0.65rem;background:rgba(127,180,255,0.08);border:1px solid rgba(159,180,212,0.22);',

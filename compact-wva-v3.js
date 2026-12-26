@@ -668,7 +668,6 @@
         '</span>' +
         '<button type="button" class="pdxv3-vs-jump" data-pdxv3-jump="pdxsec-stancetree" aria-label="View stances: jump to the stances breakdown">View stances <span aria-hidden="true">↓</span></button>' +
       '</div>' +
-      branchBenchmarkHtml(pid, lens, fig.pct) +
       '<svg class="pdxv3-branch" viewBox="0 0 350 32" aria-hidden="true">' +
         '<path class="w" d="M62 1 V24"/><path class="w" d="M56 18 L62 26 L68 18"/>' +
         '<path class="a" d="M288 1 V24"/><path class="a" d="M282 18 L288 26 L294 18"/>' +
@@ -889,10 +888,10 @@
     if (!rec || !rec.onRecord) return '';
     var d = rec.depth || '';
     if (rec.docs && !rec.single) {
-      var noun = /vote/i.test(d) ? 'bills' : 'measures';
+      var noun = /vote/i.test(d) ? (rec.docs === 1 ? 'bill' : 'bills') : (rec.docs === 1 ? 'bill/order' : 'bills & orders');
       d += ' on ' + rec.docs + ' ' + noun;
     } else if (rec.single) {
-      d += ' · 1 measure';
+      d += ' · 1 bill/order';
     }
     return d;
   }
