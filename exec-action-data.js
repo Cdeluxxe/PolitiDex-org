@@ -5518,6 +5518,68 @@
             "note": "Signed February 15, 2019 and published February 20, 2019 at 84 FR 4949. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
           }
         ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14387",
+        "executiveOrderNumber": 14387,
+        "title": "Promoting the National Defense by Ensuring an Adequate Supply of Elemental Phosphorus and Glyphosate-Based Herbicides",
+        "actedAt": "2026-02-18",
+        "publishedAt": "2026-02-23",
+        "term": "47",
+        "frCitation": "91 FR 8703",
+        "frDocumentNumber": "2026-03628",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/23/2026-03628/promoting-the-national-defense-by-ensuring-an-adequate-supply-of-elemental-phosphorus-and",
+        "sourceLabel": "Federal Register — Executive Order 14387, 91 FR 8703",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Used the Defense Production Act to secure the domestic supply of elemental phosphorus, which the order calls crucial to military readiness, and of the glyphosate-based herbicides made from it.",
+            "counts": "Defense supply-chain and industrial-base measures are part of what this issue records. The order's title, findings and delegated authority are all framed around national defense and military readiness.",
+            "rationale": "Section 1 finds that elemental phosphorus \"is pervasive in defense supply chains and is therefore crucial to military readiness and national defense\" and that it is \"a key input in smoke, illumination, and incendiary devices and is a critical component for manufacturing the semiconductors that are central to numerous defense technologies\". It finds that inadequate domestic production leaves the Nation \"vulnerable to hostile foreign actors\" and poses \"an imminent threat to military readiness\". Section 2(a) delegates the President's section 101 Defense Production Act authority over priorities and allocation for these materials to the Secretary of Agriculture, and section 2(b) directs the Secretary to use it \"in consultation with the Secretary of War\". Securing a defense industrial-base input is what this key records."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Acted to keep glyphosate-based herbicides available to farmers and ranchers, on the finding that losing access would raise their costs and cut crop yields.",
+            "counts": "The operating economics of farming are what this issue records. The order treats continued access to glyphosate-based herbicides as necessary for growers to keep yields high and production costs low.",
+            "rationale": "Section 1 states that glyphosate-based herbicides \"play a critical role in maintaining America's agricultural advantage by enabling farmers to efficiently and cost-effectively produce food and livestock feed\" and allow \"United States farmers and ranchers to maintain high yields and low production costs\". It finds that \"any major restrictions in access to glyphosate-based herbicides would result in economic losses for growers\". Section 2 gives the Secretary of Agriculture authority to set priorities and allocation to ensure a continued and adequate supply. Removing a cost and supply risk for working farms is the direction this key records as advancing."
+          },
+          {
+            "issueKey": "pesticide_rules",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Put federal priority behind keeping glyphosate-based herbicides in production and told the Agriculture Secretary not to let any order under it put the domestic producer at risk.",
+            "counts": "How strictly pesticides are kept available and reviewed is what this issue records. The order treats restrictions on access to glyphosate-based herbicides as a threat and protects the producer of the widely used herbicide.",
+            "rationale": "Section 1 says there is \"no direct one-for-one chemical alternative to glyphosate-based herbicides\" and that \"any major restrictions in access to glyphosate-based herbicides would result in economic losses for growers\". Section 2(d) directs that the Secretary \"shall ensure that any order, rule, or regulation issued under this section does not place the corporate viability of any domestic producer of elemental phosphorus or glyphosate-based herbicides at risk.\" The order does not itself change a registration review, but it sets federal policy against restricting the widely used herbicide and shields its producer, which runs against this key's pole of keeping federal review of pesticides."
+          },
+          {
+            "issueKey": "public_health_vs_chemical_liability",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Conferred the Defense Production Act's compliance immunity on producers carrying out the order, shielding them from liability for acts that follow from complying with it.",
+            "counts": "Whether chemical and pesticide makers can be held liable is what this issue records. The order grants producers a statutory immunity tied to compliance with it.",
+            "rationale": "Section 3, headed Immunity, states: \"This order confers all immunity provided for in section 707 of the Act (50 U.S.C. 4557).\" It adds that \"domestic producers of elemental phosphorus and glyphosate-based herbicides are required to comply with this order, in accordance with the provisions of 7 CFR part 789.\" Section 707 shields a person from liability for damages or penalties for acts or failures to act resulting from compliance with an order issued under the Act. Granting that immunity runs against this key's pole of keeping chemical and pesticide makers answerable in court. The immunity is the compliance immunity in section 707, not a ruling on state failure-to-warn suits."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-23",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14387 document record, 91 FR 8703",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/23/2026-03628/promoting-the-national-defense-by-ensuring-an-adequate-supply-of-elemental-phosphorus-and",
+            "note": "Signed February 18, 2026 and published February 23, 2026 at 91 FR 8703. The register's record for this document carries only the cross-reference \"See: EO 13603, March 16, 2012\" and no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
       }
     ]
   };

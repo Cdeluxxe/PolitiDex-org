@@ -87,6 +87,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001063_exec_actions_wave17_trump_flagship.sql",
   // Wave 18: President Trump Term 1 (2017-2021) executive orders, memoranda and proclamations.
   "netlify/database/migrations/20270101001066_exec_actions_wave18_trump_term1.sql",
+  // Wave 19: Executive Order 14387, elemental phosphorus and glyphosate-based herbicide supply.
+  "netlify/database/migrations/20270101001068_exec_actions_wave19_eo14387.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -172,7 +174,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 129, `the seed carries one hundred twenty-nine actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 130, `the seed carries one hundred thirty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -658,8 +660,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 90 && C.directive === 23 && C.vetoed_law === 5,
-    `class split is 11 laws + 90 orders + 23 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 91 && C.directive === 23 && C.vetoed_law === 5,
+    `class split is 11 laws + 91 orders + 23 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -740,7 +742,13 @@ if (sum && sumAll) {
   // section_230, medicare, health_price_transparency, immigrant_benefits and
   // fisa_surveillance have no current-term executive action on file, so they join the
   // pinned holes: 62 + 5 = 67.
-  const NO_ACTION_FOUND_KEYS = ["public_health_vs_chemical_liability", "no_new_wars", "no_tax_on_tips", "social_security", "ev_mandates", "sanctuary_cities", "mail_voting", "pro_life", "china_policy", "israel_support", "proof_of_citizenship", "border_wall", "free_speech", "edu_parental", "permitting_reform", "child_tax_credit", "housing_first_time", "school_safety", "civics_education", "ai_regulation", "military_pay_families", "long_term_care", "yemen_policy", "justice_balance", "lands_preserve", "farm_programs", "government_shutdowns", "infrastructure", "institutional_homebuyers", "stock_trading_ban", "datacenter_power", "datacenter_growth", "daca_dreamers", "flag_burning", "retirement_savings", "aca_subsidies", "guard_authority", "nato_commitment", "bail_reform", "gov_balance", "chips_manufacturing", "death_penalty", "asylum_rules", "rural_ag", "cannabis_reform", "senate_filibuster", "fed_independence", "debt_ceiling", "nuclear_weapons", "immig_legal", "justice_reform", "taiwan_support", "russia_sanctions", "usaid_foreign_aid", "gov_waste", "medicaid", "water_storage", "snap_benefits", "econ_smallbiz", "health_rural", "gov_services", "tech_innovation", "section_230", "medicare", "health_price_transparency", "immigrant_benefits", "fisa_surveillance"];
+  // Wave 19 (EO 14387, December 2026): the pinned list had gone stale on this branch
+  // after later Trump stance cards (election_security, enviro_energy, food_safety,
+  // food_drug_safety, healthcare_market, pesticide_rules, scotus_reform) reopened
+  // holes, reading 74 against the pin of 67. EO 14387 then files current-term
+  // action on rural_ag, pesticide_rules and public_health_vs_chemical_liability,
+  // closing those three: 74 - 3 = 71, pinned by key below.
+  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "ai_regulation", "asylum_rules", "bail_reform", "border_wall", "cannabis_reform", "child_tax_credit", "china_policy", "chips_manufacturing", "civics_education", "daca_dreamers", "datacenter_growth", "datacenter_power", "death_penalty", "debt_ceiling", "econ_smallbiz", "edu_parental", "election_security", "enviro_energy", "ev_mandates", "farm_programs", "fed_independence", "fisa_surveillance", "flag_burning", "food_drug_safety", "food_safety", "free_speech", "gov_balance", "gov_services", "gov_waste", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "housing_first_time", "immig_legal", "immigrant_benefits", "infrastructure", "institutional_homebuyers", "israel_support", "justice_balance", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "military_pay_families", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "permitting_reform", "pro_life", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "sanctuary_cities", "school_safety", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support", "tech_innovation", "usaid_foreign_aid", "water_storage", "yemen_policy"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
