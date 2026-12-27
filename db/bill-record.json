@@ -123017,6 +123017,528 @@
      "x": "Senate/ filed — Senate file for bills not passed"
     }
    ]
+  },
+  "119|H.R. 2267": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2267",
+   "ch": "house",
+   "in": "2025-03-21",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001118",
+     "n": "Rep. Cline, Ben [R-VA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S000929",
+     "n": "Rep. Spartz, Victoria [R-IN-5]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-03-21",
+     "s": "introduced",
+     "c": "house",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-10-03",
+     "s": "reported",
+     "c": "house",
+     "x": "Reported (Amended) by the Committee on Judiciary. H. Rept. 119-336."
+    },
+    {
+     "d": "2026-05-12",
+     "s": "passed",
+     "c": "house",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3369)"
+    },
+    {
+     "d": "2026-05-13",
+     "s": "received",
+     "c": "senate",
+     "x": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+    }
+   ]
+  },
+  "119|H.R. 3795": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3795",
+   "ch": "house",
+   "in": "2025-06-06",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000626",
+     "n": "Rep. Davidson, Warren [R-OH-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001240",
+     "n": "Rep. McDowell, Addison P. [R-NC-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000026",
+     "n": "Rep. Nehls, Troy E. [R-TX-22]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000605",
+     "n": "Rep. Perry, Scott [R-PA-10]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-06-06",
+     "s": "introduced",
+     "c": "house",
+     "x": "Referred to the House Committee on Financial Services."
+    }
+   ]
+  },
+  "119|H.R. 5066": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5066",
+   "ch": "house",
+   "in": "2025-08-29",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000596",
+     "n": "Rep. Greene, Marjorie Taylor [R-GA-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000825",
+     "n": "Rep. Boebert, Lauren [R-CO-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000565",
+     "n": "Rep. Gosar, Paul A. [R-AZ-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000605",
+     "n": "Rep. Perry, Scott [R-PA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000626",
+     "n": "Rep. Davidson, Warren [R-OH-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001316",
+     "n": "Rep. Burlison, Eric [R-MO-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001132",
+     "n": "Rep. Crane, Elijah [R-AZ-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001116",
+     "n": "Rep. Clyde, Andrew S. [R-GA-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M001211",
+     "n": "Rep. Miller, Mary E. [R-IL-15]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001317",
+     "n": "Rep. Brecheen, Josh [R-OK-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S001224",
+     "n": "Rep. Self, Keith [R-TX-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000596",
+     "n": "Rep. Luna, Anna Paulina [R-FL-13]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2025-08-29",
+     "s": "introduced",
+     "c": "house",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ]
+  },
+  "119|H.R. 7601": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7601",
+   "ch": "house",
+   "in": "2026-02-20",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000597",
+     "n": "Rep. Pingree, Chellie [D-ME-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000825",
+     "n": "Rep. Boebert, Lauren [R-CO-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000194",
+     "n": "Rep. Mace, Nancy [R-SC-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000389",
+     "n": "Rep. Khanna, Ro [D-CA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001069",
+     "n": "Rep. Courtney, Joe [D-CT-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000596",
+     "n": "Rep. Luna, Anna Paulina [R-FL-13]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "L000593",
+     "n": "Rep. Levin, Mike [D-CA-49]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001068",
+     "n": "Rep. Cohen, Steve [D-TN-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001132",
+     "n": "Rep. Crane, Elijah [R-AZ-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "O000172",
+     "n": "Rep. Ocasio-Cortez, Alexandria [D-NY-14]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "J000288",
+     "n": "Rep. Johnson, Henry C. \"Hank\" [D-GA-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "A000381",
+     "n": "Rep. Ansari, Yassamin [D-AZ-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "N000147",
+     "n": "Del. Norton, Eleanor Holmes [D-DC-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000607",
+     "n": "Rep. Pocan, Mark [D-WI-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000621",
+     "n": "Rep. Randall, Emily [D-WA-6]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001080",
+     "n": "Rep. Chu, Judy [D-CA-28]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-02-20",
+     "s": "introduced",
+     "c": "house",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ]
+  },
+  "119|H.R. 8470": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8470",
+   "ch": "house",
+   "in": "2026-04-23",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000825",
+     "n": "Rep. Boebert, Lauren [R-CO-4]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-04-23",
+     "s": "introduced",
+     "c": "house",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ]
+  },
+  "119|H.R. 8591": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8591",
+   "ch": "house",
+   "in": "2026-04-30",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000600",
+     "n": "Rep. Perez, Marie Gluesenkamp [D-WA-3]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "D000626",
+     "n": "Rep. Davidson, Warren [R-OH-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001309",
+     "n": "Rep. Burchett, Tim [R-TN-2]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000825",
+     "n": "Rep. Boebert, Lauren [R-CO-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "M000194",
+     "n": "Rep. Mace, Nancy [R-SC-1]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "E000246",
+     "n": "Rep. Edwards, Chuck [R-NC-11]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001316",
+     "n": "Rep. Burlison, Eric [R-MO-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "C001129",
+     "n": "Rep. Collins, Mike [R-GA-10]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "F000482",
+     "n": "Rep. Fedorchak, Julie [R-ND-At Large]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "P000605",
+     "n": "Rep. Perry, Scott [R-PA-10]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-04-30",
+     "s": "introduced",
+     "c": "house",
+     "x": "Referred to the House Committee on Ways and Means."
+    }
+   ]
+  },
+  "119|H.R. 10221": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10221",
+   "ch": "house",
+   "in": "2026-09-02",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B001316",
+     "n": "Rep. Burlison, Eric [R-MO-7]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "K000389",
+     "n": "Rep. Khanna, Ro [D-CA-17]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "S000929",
+     "n": "Rep. Spartz, Victoria [R-IN-5]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000565",
+     "n": "Rep. Gosar, Paul A. [R-AZ-9]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "R000614",
+     "n": "Rep. Roy, Chip [R-TX-21]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "B000825",
+     "n": "Rep. Boebert, Lauren [R-CO-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001102",
+     "n": "Rep. Harris, Mark [R-NC-8]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "H001101",
+     "n": "Rep. Harrigan, Pat [R-NC-10]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-09-02",
+     "s": "introduced",
+     "c": "house",
+     "x": "Referred to the House Committee on Oversight and Government Reform."
+    }
+   ]
+  },
+  "119|H.R. 11387": {
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11387",
+   "ch": "house",
+   "in": "2026-12-11",
+   "sp": [
+    {
+     "r": "sponsor",
+     "id": "M001184",
+     "n": "Rep. Massie, Thomas [R-KY-4]",
+     "h": "H"
+    },
+    {
+     "r": "cosponsor",
+     "id": "G000600",
+     "n": "Rep. Perez, Marie Gluesenkamp [D-WA-3]",
+     "h": "H"
+    }
+   ],
+   "a": [
+    {
+     "d": "2026-12-11",
+     "s": "introduced",
+     "c": "house",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ]
   }
  }
 }

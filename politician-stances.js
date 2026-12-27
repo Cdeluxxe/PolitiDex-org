@@ -8826,6 +8826,53 @@
         sources:[
           { type:"interview (YouTube, Good for America)", label:"YouTube — Thomas Massie: Covid, Epstein, and Iran, Mar. 8, 2026 (at 30:45)", date:"2026-03-08", link:"https://youtu.be/I_IXxTaJhp8?t=1845", excerpt:"\"one of the ways we've got away with it is we're the global currency. So, when we dilute our currency, we're we're not that tax isn't just on our own citizens, it's on every country that holds US dollars.\"" },
         ] },
+      // ── Thomas Massie flagship gap fill (Dec 27, 2026): official Safe Students Act release and his own verified X posts on record-only gap topics ──
+      { topic:"School Safety", icon:"🏫", pos:"support", issueKey:"school_safety", issueStance:"support", claim:'campaign',
+        text:"Reintroducing the Safe Students Act (H.R. 5066) to repeal the federal Gun-Free School Zones Act, he said: “Gun-free zones are ineffective and make our schools less safe. Since 1950, 94 percent of mass public shootings have occurred in places where citizens are banned from having guns.”",
+        evidence:"Official press release reintroducing the Safe Students Act (H.R. 5066), August 29, 2025; he also posted on X on October 16, 2026: “Gun free zones are deadly.”",
+        detail:"Campaign claim, not a vote — massie.house.gov — official press release, 2025-08-29.",
+        source:{label:"massie.house.gov — official press release, 2025-08-29", url:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395746"},
+        sources:[
+          { type:"official press release", label:"massie.house.gov — official press release, 2025-08-29", date:"2025-08-29", link:"https://massie.house.gov/news/documentsingle.aspx?DocumentID=395746", excerpt:"\"Gun-free zones are ineffective and make our schools less safe. Since 1950, 94 percent of mass public shootings have occurred in places where citizens are banned from having guns,\" Rep. Thomas Massie said. \"Banks, churches, sports stadiums, and many of my colleagues in Congress are protected with firearms. Yet children inside the classroom are too frequently left vulnerable.\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-10-16", date:"2026-10-16", link:"https://x.com/RepThomasMassie/status/2110892915681788400", excerpt:"\"Gun free zones are deadly.\"" }
+        ] },
+      // ── Thomas Massie flagship gap fill (Dec 27, 2026) ──
+      { topic:"Expand Healthcare Access", icon:"🏥", pos:"oppose", issueKey:"healthcare", issueStance:"oppose", claim:'campaign',
+        text:"Criticizing his party’s health care record, he posted: “Might as well call it Trumpcare now. Our party has made no serious effort to repeal Obamacare and legalize affordable health insurance after taking control of the House, Senate & White House. Why? Because the current system enriches insurance and hospital companies.”",
+        evidence:"Post on X, July 8, 2026, calling for repeal of Obamacare and legalizing affordable health insurance.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-07-08.",
+        source:{label:"x.com — social media post, 2026-07-08", url:"https://x.com/RepThomasMassie/status/2074985853651169361"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-08", date:"2026-07-08", link:"https://x.com/RepThomasMassie/status/2074985853651169361", excerpt:"\"Might as well call it Trumpcare now. Our party has made no serious effort to repeal Obamacare and legalize affordable health insurance after taking control of the House, Senate & White House. Why? Because the current system enriches insurance and hospital companies.\"" }
+        ] },
+      // ── Thomas Massie flagship gap fill (Dec 27, 2026) ──
+      { topic:"SNAP Food Assistance", icon:"🛒", pos:"oppose", issueKey:"snap_benefits", issueStance:"oppose", claim:'campaign',
+        text:"Proposing a change to food assistance, he posted: “Congress could adopt a policy change that doesn’t cost a penny, doesn’t involve pharmaceutical companies, and would help millions of people lose weight: Cut sugary drinks from SNAP. When did high fructose corn syrup become ‘Supplemental Nutrition’?”",
+        evidence:"Post on X, November 7, 2025, calling for sugary drinks to be cut from SNAP.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-11-07.",
+        source:{label:"x.com — social media post, 2025-11-07", url:"https://x.com/RepThomasMassie/status/1986881878272463199"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-11-07", date:"2025-11-07", link:"https://x.com/RepThomasMassie/status/1986881878272463199", excerpt:"\"Congress could adopt a policy change that doesn’t cost a penny, doesn’t involve pharmaceutical companies, and would help millions of people lose weight: Cut sugary drinks from SNAP. When did high fructose corn syrup become “Supplemental Nutrition”?\"" },
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-30", date:"2026-04-30", link:"https://x.com/RepThomasMassie/status/2049770974703124484", excerpt:"\"I will vote YES on 3 important MAHA amendments to the farm bill TODAY: ... ✅prohibit purchase of sugary soda with SNAP card\"" }
+        ] },
+      // ── Thomas Massie flagship gap fill (Dec 27, 2026) ──
+      { topic:"Affordable Child Care", icon:"🧸", pos:"oppose", issueKey:"child_care", issueStance:"oppose", claim:'campaign',
+        text:"On daycare fraud in Minnesota, he posted: “The fraud in MN is insane and should be prosecuted, but I have questions: When did it become the federal government’s role to provide daycare? Can grandmas get payments if they care for grandkids? why not? Do moms who work at home or on a farm qualify for this assistance?”",
+        evidence:"Post on X, December 31, 2025, questioning the federal government’s role in providing daycare.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-12-31.",
+        source:{label:"x.com — social media post, 2025-12-31", url:"https://x.com/RepThomasMassie/status/2006160651287134584"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-12-31", date:"2025-12-31", link:"https://x.com/RepThomasMassie/status/2006160651287134584", excerpt:"\"The fraud in MN is insane and should be prosecuted, but I have questions: When did it become the federal government’s role to provide daycare? Can grandmas get payments if they care for grandkids? why not? Do moms who work at home or on a farm qualify for this assistance?\"" }
+        ] },
+      // ── Thomas Massie flagship gap fill (Dec 27, 2026) ──
+      { topic:"Farm Bill & Farm Programs", icon:"🌽", pos:"oppose", issueKey:"farm_programs", issueStance:"oppose", claim:'campaign',
+        text:"Ahead of the House vote on the Farm Bill, he posted: “So, we’re not going to sell computer chips to China, but we’re going to sell them our farmland? Make this make sense. I’m voting NO on the Farm Bill today.”",
+        evidence:"Post on X, December 11, 2026, announcing his no vote on the Farm Bill.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-11.",
+        source:{label:"x.com — social media post, 2026-12-11", url:"https://x.com/RepThomasMassie/status/2131377761818489005"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-11", date:"2026-12-11", link:"https://x.com/RepThomasMassie/status/2131377761818489005", excerpt:"\"So, we’re not going to sell computer chips to China, but we’re going to sell them our farmland? Make this make sense. I’m voting NO on the Farm Bill today.\"" }
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
