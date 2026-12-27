@@ -1,3 +1,4 @@
+import { primarySourceRejection } from "./primary-source-gate.mjs";
 // ─────────────────────────────────────────────────────────────────────────────
 // evidence-locker-core.mjs — scored candidates → Evidence Locker
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1307,6 +1308,16 @@ export const sameTextKey = (t) => String(t || "").toLowerCase().normalize("NFKC"
 export function lockerItemAccepted(doc, review = null) {
   // C-SPAN is not a source: not even an editor-reviewed item stands on it.
   if (isCspanSource({ sourceType: doc?.source_type, attribution: doc?.attribution, link: doc?.link })) return { ok: false, reason: "C-SPAN video is not used as a source" };
+  // primary-source-v1: a news, reference, repost or index source is not evidence,
+  // even when an editor reviewed the item.
+  const owned = itemOwnership(doc);
+  const primaryWhy = primarySourceRejection({
+    link: doc?.link || doc?.source?.url,
+    sourceType: doc?.source_type || doc?.pipeline?.source_type,
+    attribution: doc?.attribution || doc?.pipeline?.attribution,
+    title: doc?.title,
+  }, { ownKind: owned.own ? owned.kind : "" });
+  if (primaryWhy) return { ok: false, reason: primaryWhy };
   if (review?.status === "reviewed") return { ok: true, reason: "editor-reviewed" };
   if (isBillListPage(doc)) return { ok: false, bill_list: true, reason: "a sponsored / cosponsored bill-list page: a bill title, not a statement of position" };
   const o = itemOwnership(doc);

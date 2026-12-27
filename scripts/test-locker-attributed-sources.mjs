@@ -118,44 +118,42 @@ await t("tier 1: a caucus page that is not theirs is accepted when it quotes the
   assert.equal(state.tier, 1);
 });
 
-await t("tier 2: a news article is accepted when it quotes them by name, with an identity check", () => {
+await t("tier 2: a news article is rejected even when it quotes them by name", () => {
   const o = own("https://www.inquirer.com/politics/pennsylvania/x.html", "amen_brown_pa", "interview / candidate statement cited for the politician", [NEWS_QUOTE]);
-  assert.equal(o.own, true, o.reason);
-  assert.ok(o.kind === "attributed_quote" || o.kind === "named_speaker", o.kind);
-  assert.equal(o.tier, 2);
+  assert.equal(o.own, false, o.reason);
+  assert.equal(o.kind, "not_primary_source");
 });
 
 await t("tier 2: a news article with no quote and no cited vote is rejected", () => {
   const o = own("https://www.inquirer.com/politics/pennsylvania/x.html", "amen_brown_pa", "news article", ["Brown has long been a vocal supporter of more police funding in Philadelphia."]);
   assert.equal(o.own, false);
-  assert.equal(o.kind, "foreign_site");
+  assert.equal(o.kind, "not_primary_source");
 });
 
-await t("tier 2: a news article that names them on a specific vote is accepted", () => {
+await t("tier 2: a news article that names them on a specific vote is rejected", () => {
   const o = own("https://www.inquirer.com/politics/pennsylvania/x.html", "amen_brown_pa", "news article", [VOTE_LINE]);
-  assert.equal(o.own, true, o.reason);
-  assert.equal(o.kind, "cited_action");
-  assert.equal(o.tier, 2);
+  assert.equal(o.own, false, o.reason);
+  assert.equal(o.kind, "not_primary_source");
 });
 
 await t("tier 3: an opinion page is never evidence, even with a quote", () => {
   const o = own("https://www.inquirer.com/opinion/x.html", "amen_brown_pa", "op-ed", [NEWS_QUOTE]);
   assert.equal(o.own, false);
-  assert.equal(o.kind, "not_evidence");
-  assert.match(o.reason, /opinion|scorecard|endorsement/i);
+  assert.equal(o.kind, "not_primary_source");
+  assert.match(o.reason, /news|opinion|scorecard|endorsement/i);
 });
 
 await t("tier 3: Ballotpedia and other reference pages are never evidence", () => {
   const o = own("https://ballotpedia.org/Amen_Brown", "amen_brown_pa", "", [NEWS_QUOTE]);
   assert.equal(o.own, false);
-  assert.equal(o.kind, "not_evidence");
-  assert.match(o.reason, /reference page/);
+  assert.equal(o.kind, "not_primary_source");
+  assert.match(o.reason, /reference|encyclopedia|voter-guide/i);
 });
 
 await t("identity mismatch: another person with the same surname is rejected", () => {
   const o = own("https://www.inquirer.com/politics/x.html", "amen_brown_pa", "news article", ["“We need more police,” said Rep. Shontel Brown (D-Ohio)."]);
   assert.equal(o.own, false);
-  assert.equal(o.kind, "identity_mismatch");
+  assert.equal(o.kind, "not_primary_source");
 });
 
 await t("identity mismatch: a different office or level is rejected", () => {
@@ -170,7 +168,8 @@ await t("identity mismatch: a different office or level is rejected", () => {
 await t("a quote with only a surname and no office, state or district is not enough on a news page", () => {
   const o = own("https://www.inquirer.com/politics/x.html", "amen_brown_pa", "news article", ["“We need more police on the street,” Brown said."]);
   assert.equal(o.own, false);
-  assert.match(o.reason, /nothing on the line confirms it is them/);
+  assert.equal(o.kind, "not_primary_source");
+  assert.match(o.reason, /news or media/);
 });
 
 await t("the House Clerk stays refused, even with a quote", () => {
@@ -201,7 +200,7 @@ await t("the Pennsylvania privacy-policy items are still refused; Borowicz's bio
   assert.equal(served.dropped.foreign, 2);
 });
 
-await t("ownEvidenceRows serves an attributed caucus or news item, and still drops a site menu", () => {
+await t("ownEvidenceRows serves an attributed caucus item, drops attributed news, and still drops a site menu", () => {
   const news = { key: "amen_brown_pa/back_police/1.json", review: null, doc: {
     politician_id: "amen_brown_pa", topic: "back_police", position: "support", confidence: 0.85, strength: "strong",
     source_type: "news article", link: "https://www.inquirer.com/politics/pennsylvania/x.html", excerpt: NEWS_QUOTE,
@@ -215,12 +214,12 @@ await t("ownEvidenceRows serves an attributed caucus or news item, and still dro
     rules_version: S.RULES_VERSION,
   } };
   const o = EL.ownEvidenceRows([news, caucus, paRow("abney_pa")]);
-  assert.equal(o.kept.length, 2);
-  assert.deepEqual(o.kept.map((r) => r.key).sort(), [news.key, caucus.key].sort());
-  assert.equal(o.dropped.foreign, 1);
+  assert.equal(o.kept.length, 1);
+  assert.deepEqual(o.kept.map((r) => r.key), [caucus.key]);
+  assert.equal(o.dropped.foreign, 2);
 });
 
-await t("maybeWriteLockerItem writes an attributed news item and stores the attributed line", async () => {
+await t("maybeWriteLockerItem does not write an attributed news item", async () => {
   const store = fakeStore();
   const raw = {
     url: "https://www.inquirer.com/politics/pennsylvania/property-tax.html",
@@ -232,17 +231,11 @@ await t("maybeWriteLockerItem writes an attributed news item and stores the attr
   };
   const candidate = S.scoreRawRecord(raw);
   const d = EL.lockerDecision(candidate, raw);
-  assert.equal(d.write, true, d.reason);
-  assert.ok(d.ownership === "attributed_quote" || d.ownership === "named_speaker", d.ownership);
+  assert.equal(d.write, false, d.reason);
+  assert.match(d.reason, /news or media|primary source/);
   const r = await EL.maybeWriteLockerItem(candidate, raw, { store, log: () => {} });
-  assert.equal(r.written, true, r.reason);
-  assert.equal(store.data.size, 1);
-  const item = store.data.get(r.key);
-  assert.equal(item.own_page, false);
-  assert.match(item.citation.attribution, /not their own page/);
-  assert.ok(item.excerpts.some((x) => /property taxes/.test(x)), `excerpts should be the attributed line, got ${JSON.stringify(item.excerpts)}`);
-  assert.ok(/property taxes/.test(item.excerpt), `stored excerpt should be the attributed line, got ${item.excerpt}`);
-  assert.deepEqual(item.citation.excerpts, item.excerpts);
+  assert.equal(r.written, false, r.reason);
+  assert.equal(store.data.size, 0);
 });
 
 await t("maybeWriteLockerItem does not write the Pennsylvania privacy-policy items", async () => {
@@ -274,7 +267,7 @@ await t("a locked ground-truth pair still refuses a non-own page, even when the 
     body: `<html><body><p>${quote}</p></body></html>`,
   };
   const owner = own(raw.url, "james_talarico", raw.source_type, [quote]);
-  assert.equal(owner.own, true, `precondition: the new rule would accept this page (${owner.reason})`);
+  assert.equal(owner.own, false, `news is not a primary source (${owner.reason})`);
   const cand = {
     politician_id: "james_talarico", topic: "cost_living", position: "support", confidence: 0.85,
     confidence_reason: "test", rules_version: S.RULES_VERSION, takes_clear_position: true,
@@ -282,7 +275,7 @@ await t("a locked ground-truth pair still refuses a non-own page, even when the 
   };
   const d = EL.lockerDecision(cand, raw, gt);
   assert.equal(d.write, false, d.reason);
-  assert.match(d.reason, /not the politician's own campaign\/official page/);
+  assert.match(d.reason, /not the politician's own|news or media|primary source/);
   const store = fakeStore();
   const r = await EL.maybeWriteLockerItem(cand, raw, { store, gt, log: () => {} });
   assert.equal(r.written, false);
