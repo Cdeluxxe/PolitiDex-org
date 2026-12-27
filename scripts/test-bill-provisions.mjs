@@ -59,10 +59,10 @@ section("1 · source order");
   const sub = C.pickSource(bill({ measureType: "amendment", number: "S.Amdt. 2307", title: "In the nature of a substitute.", summary: "" }));
   ok(!sub.source && /placeholder/.test(sub.reason), "placeholder purpose → no section, with a reason");
   ok(!C.pickSource(bill({ measureType: "amendment", title: "To improve the bill.", summary: "" })).source, "\"To improve the bill.\" is a placeholder");
-  eq(C.pickSource(bill({ summary: "", number: "S.J.Res. 188", measureType: "resolution", title: "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to air standards." })).source?.kind, "official_title", "a descriptive official title when nothing better exists");
+  eq(C.pickSource(bill({ summary: "", number: "S.J.Res. 188", measureType: "resolution", title: "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to air standards." })).source, undefined, "a descriptive official title alone is not a source (no title-only summaries)");
   const short = C.pickSource(bill({ summary: "", title: "Coast Guard Authorization Act of 2025" }));
-  ok(!short.source && /short name/.test(short.reason), "a short name is not a source");
-  eq(C.pickSource(bill({ summary: "", measureSummary: "" , title: "Providing for consideration of the bill (H.R. 276) to rename the Gulf of Mexico as the Gulf of America." })).source?.kind, "official_title", "a House rule's long title is a source");
+  ok(!short.source && /title alone is not used/.test(short.reason), "a short name is not a source");
+  eq(C.pickSource(bill({ summary: "", measureSummary: "" , title: "Providing for consideration of the bill (H.R. 276) to rename the Gulf of Mexico as the Gulf of America." })).source, undefined, "a House rule's long title alone is not a source");
   ok(C.provisionsSignature(a.source) !== C.provisionsSignature(C.pickSource(bill({ summary: CRS + " More text here about the bill." })).source), "a changed source changes the signature");
 }
 
@@ -138,12 +138,58 @@ const inputs = async (wanted) => new Map(wanted.map((w) => [`${w.congress}|${w.n
   // Failures retry (with a second try inside the run), then give up.
   const store = memStore();
   let st = null; let calls = 0; const logs = [];
-  for (let i = 0; i < C.MAX_ATTEMPTS + 1; i++) {
+  for (let i = 0; i < C.MAX_ATTEMPTS * 2; i++) {
     ({ state: st } = await R.runProvisions({ pageKeys: ["us/119/H.R.%203978"], handBuilt: new Set(), inputs, generate: async () => { calls++; return '{"points":[{"text":"Bans all nuclear power.","from":"bans nuclear power"}]}'; }, store, state: st, now: () => NOW, log: (l) => logs.push(l) }));
   }
-  eq(calls, C.MAX_ATTEMPTS * 2, "each attempt makes one retry call, and the run gives up after MAX_ATTEMPTS");
+  // The one-time backfill pass gives a page that gave up MAX_ATTEMPTS more tries.
+  eq(calls, C.MAX_ATTEMPTS * 2 * 2, "gives up after MAX_ATTEMPTS, then the backfill pass retries MAX_ATTEMPTS more times");
   ok(logs.some((l) => /GAVE UP/.test(l)) && logs.some((l) => /RETRY LATER/.test(l)), "retry / give-up are logged");
   ok(!store.m.has("us/119/H.R.%203978"), "a failed page publishes nothing");
+  const before = calls;
+  const after = await R.runProvisions({ pageKeys: ["us/119/H.R.%203978"], handBuilt: new Set(), inputs, generate: async () => { calls++; return "{}"; }, store, state: st, now: () => NOW, log: () => {} });
+  eq(calls, before, "after the backfill pass a page that gave up is not retried again");
+  eq(after.report.gaveUp, 1, "a page that gave up is counted, so still-queued 0 no longer hides it");
+  ok(/gave up 1/.test(R.provisionsSummaryLine(after.report)), "the run line reports pages that gave up");
+}
+{
+  // A page that gave up before this backfill pass, and now succeeds, is filled.
+  const store = memStore();
+  const key = "us/119/H.R.%203978";
+  const sig = C.provisionsSignature(C.pickSource(bill()).source);
+  const st = { v: C.PROVISIONS_VERSION, pages: { [key]: { sig, status: "failed", at: NOW.toISOString(), attempts: C.MAX_ATTEMPTS, reason: "old failure" } } };
+  let calls = 0;
+  const r1 = await R.runProvisions({ pageKeys: [key], handBuilt: new Set(), inputs, generate: async () => { calls++; return GOOD; }, store, state: st, now: () => NOW, log: () => {} });
+  eq([r1.report.backfilled, r1.report.generated, store.m.get(key)?.status], [1, 1, "ok"], "a page that gave up is backfilled and published");
+}
+{
+  // No CRS summary, short name: the stored bill text is the fallback source.
+  const store = memStore();
+  const key = "us/119/H.R.%206500";
+  const shortBill = async (w) => new Map(w.map((x) => [`${x.congress}|${x.number}`, bill({ number: x.number, title: "Continuing Appropriations and Extensions Act, 2027", summary: "" })]));
+  const text = "SEC. 101. The following sums are hereby appropriated for the Department of Agriculture for fiscal year 2027. This section keeps funding for food assistance programs at the same rate as the prior year.";
+  let seen = "";
+  const r1 = await R.runProvisions({ pageKeys: [key], handBuilt: new Set(), inputs: shortBill, billText: async () => ({ text, textVersion: "Enrolled" }), generate: async (_s, u) => { seen = u; return JSON.stringify({ points: [{ text: "Keeps funding for food assistance programs at the same rate as the prior year.", from: "keeps funding for food assistance programs at the same rate as the prior year" }] }); }, store, state: null, now: () => NOW, log: () => {} });
+  eq([r1.report.generated, store.m.get(key)?.src?.kind], [1, "bill_text"], "a short-name bill with no summary is written from its stored bill text");
+  ok(seen.includes("official text"), "the model is told the source is the official text");
+  // Previously unavailable for lack of a source: the fallback changes the signature, so it is retried.
+  const store2 = memStore();
+  const un = await R.runProvisions({ pageKeys: [key], handBuilt: new Set(), inputs: shortBill, generate: async () => GOOD, store: store2, state: null, now: () => NOW, log: () => {} });
+  eq(un.report.unavailable, 1, "without stored text the short-name bill stays unavailable");
+  const re = await R.runProvisions({ pageKeys: [key], handBuilt: new Set(), inputs: shortBill, billText: async () => ({ text }), generate: async () => JSON.stringify({ points: [{ text: "Keeps funding for food assistance programs at the same rate as the prior year.", from: "keeps funding for food assistance programs at the same rate as the prior year" }] }), store: store2, state: un.state, now: () => NOW, log: () => {} });
+  eq([re.report.generated, store2.m.get(key)?.status], [1, "ok"], "an unavailable page is filled once stored bill text can be read");
+}
+{
+  // A descriptive official title is not a summary. Stored bill text wins; a title alone stays unavailable.
+  const store = memStore();
+  const key = "us/119/H.R.%206501";
+  const titled = async (w) => new Map(w.map((x) => [`${x.congress}|${x.number}`, bill({ number: x.number, title: "To provide for the continuation of funding for Federal agencies and for other purposes.", summary: "" })]));
+  const text = "SEC. 101. The following sums are hereby appropriated for the Department of Agriculture for fiscal year 2027. This section keeps funding for food assistance programs at the same rate as the prior year.";
+  const both = C.fallbackSource(bill({ summary: "", title: "To provide for the continuation of funding for Federal agencies and for other purposes." }), { text, officialTitle: "To provide for the continuation of funding for Federal agencies and for other purposes." });
+  eq(both?.kind, "bill_text", "fallback prefers stored GovInfo bill text over the official title");
+  const titleOnly = C.fallbackSource(bill({ summary: "", title: "To provide for the continuation of funding for Federal agencies and for other purposes." }), { officialTitle: "To provide for the continuation of funding for Federal agencies and for other purposes." });
+  eq(titleOnly, null, "fallback does not publish an official title when there is no bill text");
+  const run = await R.runProvisions({ pageKeys: [key], handBuilt: new Set(), inputs: titled, billText: async () => ({ officialTitle: "To provide for the continuation of funding for Federal agencies and for other purposes." }), generate: async () => GOOD, store, state: null, now: () => NOW, log: () => {} });
+  eq([run.report.unavailable, store.m.get(key)?.status], [1, "unavailable"], "a descriptive title with no CRS summary, purpose, or bill text stays unavailable");
 }
 {
   // Per-run cap.

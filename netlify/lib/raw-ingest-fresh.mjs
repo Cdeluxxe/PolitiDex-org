@@ -63,6 +63,14 @@ export const HARVEST_PER_PAGE = 12;
 export const MAX_FRONTIER_PER_POLITICIAN = 30;
 // Seen-ledger size (most recent kept).
 export const MAX_SEEN = 6000;
+// Durable fetched-URL memory. The seen ledger above keeps only the most recent
+// MAX_SEEN URLs, so an older fetched URL aged out and, once harvested again,
+// re-entered the frontier and was pulled again (by Dec 26 most fresh pulls were
+// repeats). Every URL the ledger records is also kept here as a 64-bit hash,
+// sharded across SEEN_SHARDS blobs, and never trimmed. Hashes keep the blobs
+// small (about 17 bytes per URL).
+export const SEEN_DURABLE_PREFIX = "seen-durable-";
+export const SEEN_SHARDS = 16;
 // Topic targeting: how far another topic must lead the filed one to move a page.
 export const TARGET_MIN_SIGNAL = 3;
 export const TARGET_BODY_SENTENCES = 600;
@@ -86,6 +94,30 @@ const montanaExplorerHash = (x) => (x.hostname.toLowerCase().replace(/^www\d?\./
   catch { return String(u || "").toLowerCase(); }
 };
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+
+// Committee / caucus / leadership sites (same host test as page-ownership.mjs):
+// the Locker keeps their pages only when the quote is attributed to the
+// politician, so they rarely yield a card. They are not banned — they are
+// picked after the politician's member-owned pages.
+const CHAMBER_HOST = /\.(house|senate)\.gov$/;
+const COMMITTEE_WORD = /^(?:democrats|republicans|dems|gop|majority|minority|committee|caucus|budget|rules|judiciary|homeland|oversight|appropriations|approps|energycommerce|energy|commerce|financialservices|banking|finance|foreign|foreignaffairs|armedservices|armed|edworkforce|edlabor|help|naturalresources|transportation|waysandmeans|science|agriculture|ag|veterans|vets|smallbusiness|sbc|intelligence|ethics|cha|epw|hsgac|indian|aging|rpc|dpcc|dpc|jec|cecc|leader|majorityleader|democraticleader|republicanleader|speaker|whip|majoritywhip|republicanwhip|democraticwhip|clerk|docs|bioguide|history|kids|chaplain|cao|oig|crs|library|disclosures|lobbyingdisclosure|efd|ecfr|sergeantatarms|uscp|aoc)(?:$|-)/;
+export function isCommitteeLeadershipUrl(url) {
+  const h = hostOf(url);
+  if (!CHAMBER_HOST.test(h)) return false;
+  const label = h.replace(CHAMBER_HOST, "").split(".").pop();
+  return COMMITTEE_WORD.test(label);
+}
+
+/** Strong + weak Locker items per politician, from baseline counts ("pid|topic" → { strong, weak }). */
+export function evidenceByPolitician(counts) {
+  const out = new Map();
+  for (const [k, v] of Object.entries(counts || {})) {
+    const pid = String(k).split("|")[0];
+    if (!pid) continue;
+    out.set(pid, (out.get(pid) || 0) + (Number(v?.strong) || 0) + (Number(v?.weak) || 0));
+  }
+  return out;
+}
 
 // ── Which pages are harvested / retargeted ──────────────────────────────────
 const UNTARGETED_ID = /^(?:known-homepage|official-|discovered-|fresh-)/;
@@ -335,7 +367,151 @@ export function normaliseFreshState(frontierDoc, seenDoc) {
   }
   const seen = {};
   for (const [u, at] of Object.entries((s && s.urls) || {})) if (u) seen[u] = String(at || "");
-  return { frontier, seen };
+  return { frontier, seen, durable: new Set(), durableLoaded: Array.from({ length: SEEN_SHARDS }, () => false), durableDirty: new Set() };
+}
+
+// ── Durable fetched-URL memory ──────────────────────────────────────────────
+/** 64-bit hex hash of the normalized URL. */
+export const seenHash = (u) => createHash("sha1").update(normUrl(u)).digest("hex").slice(0, 16);
+export const seenShardOf = (h) => parseInt(h.slice(0, 2), 16) % SEEN_SHARDS;
+export const seenShardKey = (i) => `${SEEN_DURABLE_PREFIX}${String(i).padStart(2, "0")}.json`;
+
+/** Was this URL fetched before — in the recent seen ledger or the durable memory? */
+export function wasFetched(state, url) {
+  const n = normUrl(url);
+  if (state?.seen?.[n]) return true;
+  return Boolean(state?.durable && state.durable.has(seenHash(n)));
+}
+
+/** Record URLs in the durable memory (marks their shards dirty when new). */
+export function rememberFetched(state, urls) {
+  if (!state) return 0;
+  if (!state.durable) state.durable = new Set();
+  if (!state.durableDirty) state.durableDirty = new Set();
+  let added = 0;
+  for (const u of urls || []) {
+    if (!u) continue;
+    const h = seenHash(u);
+    if (state.durable.has(h)) continue;
+    state.durable.add(h);
+    state.durableDirty.add(seenShardOf(h));
+    added++;
+  }
+  return added;
+}
+
+/**
+ * Load the durable shards. By default every shard is loaded, because links
+ * harvested during the run can hash to a shard no current frontier URL uses.
+ * Pass `all: false` to load only the shards of the current frontier URLs. A shard that
+ * does not exist yet is seeded from the recent seen ledger, so URLs fetched
+ * before this memory existed and still in the ledger are kept. URLs that had
+ * already aged out of the ledger are caught by the raw-store check below.
+ */
+export async function loadDurableSeen(store, state, { all = true, log = console.log } = {}) {
+  if (!state) return state;
+  if (!state.durable) state.durable = new Set();
+  if (!state.durableLoaded) state.durableLoaded = Array.from({ length: SEEN_SHARDS }, () => false);
+  if (!state.durableDirty) state.durableDirty = new Set();
+  const want = new Set();
+  if (all) for (let i = 0; i < SEEN_SHARDS; i++) want.add(i);
+  else for (const list of Object.values(state.frontier || {})) for (const x of list || []) if (x?.url) want.add(seenShardOf(seenHash(x.url)));
+  await Promise.all([...want].filter((i) => !state.durableLoaded[i]).map(async (i) => {
+    let doc = null;
+    if (store) {
+      try { doc = await store.get(seenShardKey(i), { type: "json" }); }
+      catch (e) { log(`discovery: durable seen shard ${i} unreadable — ${e?.message || e}`); return; }
+    }
+    if (doc && Array.isArray(doc.hashes)) {
+      for (const h of doc.hashes) if (typeof h === "string") state.durable.add(h);
+    } else {
+      // First use of this shard: seed it from the recent ledger.
+      for (const u of Object.keys(state.seen || {})) {
+        const h = seenHash(u);
+        if (seenShardOf(h) === i && !state.durable.has(h)) { state.durable.add(h); state.durableDirty.add(i); }
+      }
+      if (!store) state.durableDirty.add(i);
+    }
+    state.durableLoaded[i] = true;
+  }));
+  return state;
+}
+
+/** Save the durable shards changed this run (only shards that were loaded). */
+export async function saveDurableSeen(store, state, { now = new Date(), log = console.log } = {}) {
+  if (!store || !state?.durable || !state.durableDirty?.size) return 0;
+  // A URL fetched this run can land in a shard that was not needed at load
+  // time. Load that shard first and merge, so saving never drops its hashes.
+  const missing = [...state.durableDirty].filter((i) => !state.durableLoaded?.[i]);
+  if (missing.length) {
+    const pending = new Set(state.durable);
+    for (const i of missing) {
+      let doc = null;
+      try { doc = await store.get(seenShardKey(i), { type: "json" }); }
+      catch (e) { log(`discovery: durable seen shard ${i} unreadable — not saved (${e?.message || e})`); state.durableDirty.delete(i); continue; }
+      if (doc && Array.isArray(doc.hashes)) for (const h of doc.hashes) if (typeof h === "string") state.durable.add(h);
+      else for (const u of Object.keys(state.seen || {})) { const h = seenHash(u); if (seenShardOf(h) === i) state.durable.add(h); }
+      state.durableLoaded[i] = true;
+    }
+    for (const h of pending) state.durable.add(h);
+  }
+  const byShard = new Map();
+  for (const i of state.durableDirty) if (state.durableLoaded?.[i]) byShard.set(i, []);
+  for (const h of state.durable) { const i = seenShardOf(h); if (byShard.has(i)) byShard.get(i).push(h); }
+  let saved = 0;
+  await Promise.all([...byShard].map(async ([i, hashes]) => {
+    try {
+      await store.setJSON(seenShardKey(i), { version: "seen-durable-v1", updated_at: now.toISOString(), hashes: hashes.sort() });
+      state.durableDirty.delete(i);
+      saved++;
+    } catch (e) { log(`discovery: durable seen shard ${i} not saved — ${e?.message || e}`); }
+  }));
+  return saved;
+}
+
+/**
+ * Raw-store backfill for URLs that aged out of the seen ledger before the
+ * durable memory existed. Every stored raw record lives at
+ * `<pid>/<topic>/<source_id>/<time>.json`, and a fresh page's source_id is
+ * `fresh-<sha1(normalized url)[0..12]>`, so listing a politician's raw records
+ * shows which of their frontier pages were already fetched. Only politicians
+ * whose frontier still holds a page the durable memory does not know are
+ * listed, at most `maxPoliticians` per run, rotating with `cursor`, so the
+ * backlog is covered over successive runs without listing the whole store.
+ * Returns { checked, remembered, cursor }.
+ */
+export const RAW_CHECK_PER_RUN = 40;
+export const RAW_CHECK_BUDGET_MS = 4000;
+export const freshSourceId = (u) => `fresh-${createHash("sha1").update(normUrl(u)).digest("hex").slice(0, 12)}`;
+
+export async function backfillDurableFromRawStore(rawStore, state, { cursor = 0, maxPoliticians = RAW_CHECK_PER_RUN, budgetMs = RAW_CHECK_BUDGET_MS, clock = () => Date.now(), log = console.log } = {}) {
+  if (!rawStore || typeof rawStore.list !== "function" || !state?.frontier) return { checked: 0, remembered: 0, cursor };
+  const started = clock();
+  const unknown = (x) => x?.url && !wasFetched(state, x.url);
+  const pids = Object.keys(state.frontier).filter((pid) => (state.frontier[pid] || []).some(unknown)).sort();
+  if (!pids.length) return { checked: 0, remembered: 0, cursor: 0 };
+  let start = pids.findIndex((p) => p >= String(cursor || ""));
+  if (start < 0) start = 0;
+  const order = [...pids.slice(start), ...pids.slice(0, start)];
+  let checked = 0, remembered = 0, next = cursor;
+  for (const pid of order) {
+    if (checked >= maxPoliticians || clock() - started > budgetMs) break;
+    checked++;
+    next = pid;
+    let keys = [];
+    try { keys = ((await rawStore.list({ prefix: `${pid}/` }))?.blobs || []).map((b) => String(b.key || "")); }
+    catch (e) { log(`discovery: raw-store check failed for ${pid} — ${e?.message || e}`); continue; }
+    const ids = new Set();
+    for (const k of keys) { const sid = k.split("/")[2]; if (sid && sid.startsWith("fresh-")) ids.add(sid); }
+    if (!ids.size) continue;
+    const hits = (state.frontier[pid] || []).filter((x) => unknown(x) && ids.has(freshSourceId(x.url)));
+    remembered += rememberFetched(state, hits.map((x) => x.url));
+  }
+  // Advance past the last politician checked.
+  const idx = pids.indexOf(next);
+  next = idx >= 0 && idx + 1 < pids.length ? pids[idx + 1] : "";
+  if (remembered) log(`discovery: durable seen — ${remembered} frontier page(s) already fetched earlier (found in the raw store) remembered across ${checked} politician(s)`);
+  return { checked, remembered, cursor: next };
 }
 
 export async function readFreshState(store, log = console.log) {
@@ -390,7 +566,7 @@ export function mergeFrontier(state, candidates) {
   let added = 0;
   for (const c of candidates || []) {
     const n = normUrl(c.url);
-    if (state.seen?.[n]) continue;
+    if (wasFetched(state, n)) continue;
     const list = (state.frontier[c.politician_id] ||= []);
     if (list.some((x) => normUrl(x.url) === n)) continue;
     list.push(c);
@@ -398,7 +574,7 @@ export function mergeFrontier(state, candidates) {
   }
   for (const pid of Object.keys(state.frontier)) {
     state.frontier[pid] = state.frontier[pid]
-      .filter((x) => !state.seen?.[normUrl(x.url)])
+      .filter((x) => !wasFetched(state, x.url))
       .sort((a, b) => (Number(b.rank) || 0) - (Number(a.rank) || 0) || String(b.found_at || "").localeCompare(String(a.found_at || "")))
       .slice(0, MAX_FRONTIER_PER_POLITICIAN);
     if (!state.frontier[pid].length) delete state.frontier[pid];
@@ -409,8 +585,9 @@ export function mergeFrontier(state, candidates) {
 /** Mark fetched URLs as seen and drop them from the frontier. */
 export function markSeen(state, urls, at) {
   for (const u of urls) if (u) state.seen[normUrl(u)] = at;
+  rememberFetched(state, urls);
   for (const pid of Object.keys(state.frontier)) {
-    state.frontier[pid] = state.frontier[pid].filter((x) => !state.seen[normUrl(x.url)]);
+    state.frontier[pid] = state.frontier[pid].filter((x) => !wasFetched(state, x.url));
     if (!state.frontier[pid].length) delete state.frontier[pid];
   }
 }
@@ -439,7 +616,7 @@ export const FRESH_SKIP_LOG_LIMIT = 20;
  * per swap, one "discovery: frontier SKIP …" per passed-over candidate (up to
  * FRESH_SKIP_LOG_LIMIT) and a "discovery: frontier —" summary line.
  */
-export function addFreshSources(sources, state, { politicians, max, perPolitician, per = FRESH_PER_POLITICIAN, protect = new Set(), skipHosts = new Set(), spare = 0, log = console.log, wordGaps = null, priority = [] } = {}) {
+export function addFreshSources(sources, state, { politicians, max, perPolitician, per = FRESH_PER_POLITICIAN, protect = new Set(), skipHosts = new Set(), spare = 0, log = console.log, wordGaps = null, priority = [], counts = null } = {}) {
   const out = [...sources];
   const known = new Set(out.map((s) => normUrl(s.url)));
   const added = [], displaced = [], skipped = [];
@@ -452,7 +629,11 @@ export function addFreshSources(sources, state, { politicians, max, perPoliticia
     // Word vs Action gaps first (by harvested topic); stable, so frontier rank breaks ties.
     // Video / speech entries (raw-ingest-video.mjs, source_id "fresh-vs-…")
     // have their own per-politician allowance and are picked there.
-    const list = preferWordGaps((state.frontier[pid] || []).filter((x) => !String(x?.source_id || "").startsWith("fresh-vs-")), wordGaps);
+    // Member-owned pages first; committee / leadership pages after them (stable).
+    const list = preferWordGaps((state.frontier[pid] || []).filter((x) => !String(x?.source_id || "").startsWith("fresh-vs-")), wordGaps)
+      .map((x, i) => ({ x, i }))
+      .sort((a, b) => (Number(isCommitteeLeadershipUrl(a.x.url)) - Number(isCommitteeLeadershipUrl(b.x.url))) || (a.i - b.i))
+      .map((o) => o.x);
     let n = 0, i = 0;
     for (; i < list.length; i++) {
       const cand = list[i];
@@ -460,7 +641,7 @@ export function addFreshSources(sources, state, { politicians, max, perPoliticia
       considered++;
       const u = normUrl(cand.url);
       if (known.has(u)) { skip(pid, cand, "already in this run's pull list"); continue; }
-      if (state.seen[u]) { skip(pid, cand, "already fetched (seen ledger)"); continue; }
+      if (wasFetched(state, u)) { skip(pid, cand, state.seen[u] ? "already fetched (seen ledger)" : "already fetched earlier (durable seen memory)"); continue; }
       const h = hostOf(cand.url);
       if (skipHosts.has(h)) { skip(pid, cand, "host failing this cycle (skipped)"); continue; }
       const mine = out.filter((s) => s.politician_id === pid);
@@ -468,7 +649,7 @@ export function addFreshSources(sources, state, { politicians, max, perPoliticia
       if (!room) {
         if (spareSlot) { skip(pid, cand, out.length >= max ? `run cap (${max}) reached` : `politician cap (${perPolitician}) reached`); i++; break; }
         // Swap out a page already fetched before (a pure re-read) for the fresh one.
-        const victim = [...mine].reverse().find((s) => state.seen[normUrl(s.url)] && !isIndexLike(s) && !s.official_kind && !protect.has(normUrl(s.url)) && !String(s.source_id || "").startsWith("fresh-"));
+        const victim = [...mine].reverse().find((s) => wasFetched(state, s.url) && !isIndexLike(s) && !s.official_kind && !protect.has(normUrl(s.url)) && !String(s.source_id || "").startsWith("fresh-"));
         if (!victim) {
           skip(pid, cand, mine.length >= perPolitician
             ? `politician cap (${perPolitician}) reached and no already-read page to displace (the rest are index, official or unread pages)`
@@ -498,9 +679,13 @@ export function addFreshSources(sources, state, { politicians, max, perPoliticia
     // Priority newsroom members with no evidence yet (planRun's priority lane)
     // go first, so pages harvested from their newsrooms are pulled soonest.
     const prio = new Set(priority || []);
+    // Politicians with fewer Locker items (zero first) go ahead of well-covered
+    // ones, after the priority-newsroom lane; frontier rank breaks ties.
+    const evidence = counts ? evidenceByPolitician(counts) : null;
+    const ev = (pid) => (evidence ? evidence.get(pid) || 0 : 0);
     const others = Object.keys(state.frontier)
       .filter((pid) => !plannedSet.has(pid) && state.frontier[pid]?.length)
-      .sort((a, b) => (Number(prio.has(b)) - Number(prio.has(a))) || (Number(state.frontier[b][0]?.rank) || 0) - (Number(state.frontier[a][0]?.rank) || 0) || a.localeCompare(b));
+      .sort((a, b) => (Number(prio.has(b)) - Number(prio.has(a))) || (ev(a) - ev(b)) || (Number(state.frontier[b][0]?.rank) || 0) - (Number(state.frontier[a][0]?.rank) || 0) || a.localeCompare(b));
     for (const pid of others) {
       if (spareAdded >= spare || out.length >= max) break;
       take(pid, { spareSlot: true });
@@ -534,7 +719,7 @@ export function noteFreshFailures(state, results, { at = new Date().toISOString(
       const cand = list.find((x) => normUrl(x.url) === n);
       if (!cand) continue;
       cand.attempts = (Number(cand.attempts) || 0) + 1;
-      if (!hostLevel.has(r.error_class) || cand.attempts >= FRESH_MAX_ATTEMPTS) { state.seen[n] = at; retired.push(r.url); }
+      if (!hostLevel.has(r.error_class) || cand.attempts >= FRESH_MAX_ATTEMPTS) { state.seen[n] = at; rememberFetched(state, [r.url]); retired.push(r.url); }
     }
   }
   if (retired.length) markSeen(state, [], at);
