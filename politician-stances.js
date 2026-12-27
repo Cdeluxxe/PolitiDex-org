@@ -9017,6 +9017,15 @@
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-10-23", date:"2026-10-23", link:"https://x.com/RepThomasMassie/status/2113447427009319101", excerpt:"\"What a joke! AIPAC has been funneling money through “democracy engine” instead of doing direct donations and bundling. I introduced a bill that would require AIPAC to disclose their influence campaigns just as others do under FARA.\"" }
         ] },
+      // ── Thomas Massie looser-match X stance (Dec 27, 2026) ──
+      { topic:"ACA Premium Tax Credits", icon:"🧾", pos:"oppose", issueKey:"aca_subsidies", issueStance:"oppose", claim:'campaign',
+        text:"Questioning a vote to extend Obamacare as his party’s health care solution, he posted: “Oh boy, more 4D chess? A vote to extend Obamacare… that’s the Republican solution to health care?”",
+        evidence:"Post on X, November 24, 2025, reacting to a Politico report on a White House pitch to extend expiring ACA subsidies by asking whether a vote to extend Obamacare is the Republican solution to health care.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-11-24.",
+        source:{label:"x.com — social media post, 2025-11-24", url:"https://x.com/RepThomasMassie/status/1992971518696153287"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-11-24", date:"2025-11-24", link:"https://x.com/RepThomasMassie/status/1992971518696153287", excerpt:"\"Oh boy, more 4D chess? A vote to extend Obamacare… that’s the Republican solution to health care?\"" }
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
