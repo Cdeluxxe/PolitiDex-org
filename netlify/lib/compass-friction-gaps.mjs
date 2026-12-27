@@ -8,6 +8,9 @@
 //   · missing_bill_or_action     — bill, vote, or executive action not on file
 //   · unmatched_topic            — issue/subtopic not in the canonical taxonomy
 //   · user_idea_or_friction      — feature request, confusion, dead end, fallback
+//   · user_submitted             — a visitor manually flagged a missing politician,
+//                                  wrong stance, broken link, or feature idea from
+//                                  the expanded Compass overlay (public queue)
 //
 // Builds on the Mission 3 demand-gap counters (compass-demand-gaps.mjs) instead
 // of replacing them: existing demand gaps are mapped into these categories, and
@@ -45,6 +48,7 @@ export const FRICTION_CATEGORIES = Object.freeze([
   "missing_bill_or_action",
   "unmatched_topic",
   "user_idea_or_friction",
+  "user_submitted",
 ]);
 const CATEGORY_SET = new Set(FRICTION_CATEGORIES);
 
@@ -65,8 +69,29 @@ export const FRICTION_REASONS = Object.freeze(
     "dead_end",
     "fallback_error",
     "usage_capped",
+    "submitted_gap",
+    "submitted_idea",
+    "submitted_error",
+    "submitted_unanswered",
+    "submitted_missing_politician",
+    "submitted_wrong_stance",
+    "submitted_broken_link",
   ])
 );
+
+/** Picker values accepted from the public submission form, mapped to reasons. */
+export const USER_SUBMIT_KINDS = Object.freeze({
+  gap: "submitted_gap",
+  idea: "submitted_idea",
+  error: "submitted_error",
+  unanswered: "submitted_unanswered",
+  missing_politician: "submitted_missing_politician",
+  wrong_stance: "submitted_wrong_stance",
+  broken_link: "submitted_broken_link",
+  feature_idea: "submitted_idea",
+});
+
+const USER_SUBMIT_REASON_SET = new Set(Object.values(USER_SUBMIT_KINDS));
 
 export const DEMAND_KIND_TO_CATEGORY = Object.freeze({
   unprofiled_politician: "missing_politician",
@@ -117,6 +142,72 @@ function sanitizeActionLabel(raw) {
   return s || null;
 }
 
+/**
+ * Short visitor-typed label for a manual gap report.
+ * Strips URLs, emails, handles, phones, and IPs, then keeps letters, digits,
+ * spaces, periods and hyphens only. Max 8 words / 80 chars. Never the raw text
+ * beyond that cleaned label.
+ */
+export function sanitizeSubmittedLabel(raw) {
+  const s = stripPii(raw)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^A-Za-z0-9.\-\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 8)
+    .join(" ")
+    .slice(0, 80)
+    .trim();
+  return s.length >= 3 ? s : null;
+}
+
+/** Site path only: leading slash, safe path chars, no query, hash, or host. */
+export function sanitizePagePath(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return null;
+  try {
+    if (/^https?:\/\//i.test(s)) {
+      const u = new URL(s);
+      s = u.pathname || "/";
+    }
+  } catch {
+    return null;
+  }
+  s = s.split("?")[0].split("#")[0];
+  if (!s.startsWith("/")) return null;
+  if (s.length > 120) s = s.slice(0, 120);
+  if (!/^\/[A-Za-z0-9\/_.\-]*$/.test(s)) return null;
+  if (s.includes("..")) return null;
+  return s;
+}
+
+const SOURCE_HOSTS = new Set(["politidex.fyi", "www.politidex.fyi"]);
+
+/**
+ * Optional source URL. Only a same-site path or an https URL on politidex.fyi
+ * is kept, and query/hash are dropped. Anything else is discarded.
+ */
+export function sanitizeSourceUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s || s.length > 300) return null;
+  if (s.startsWith("/")) return sanitizePagePath(s);
+  let u;
+  try {
+    u = new URL(s);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== "https:") return null;
+  if (!SOURCE_HOSTS.has(u.hostname.toLowerCase())) return null;
+  if (u.username || u.password) return null;
+  const path = sanitizePagePath(u.pathname || "/");
+  if (!path) return null;
+  return "https://politidex.fyi" + (path === "/" ? "/" : path);
+}
+
 function slug(s, max = 64) {
   return String(s || "")
     .toLowerCase()
@@ -157,7 +248,23 @@ export function sanitizeFrictionInput(raw) {
   const entity_label = raw.entity_label ? sanitizeActionLabel(raw.entity_label) : null;
   const detail = raw.detail && /^[a-z0-9_]{1,60}$/.test(String(raw.detail)) ? String(raw.detail) : null;
 
+  // Manual visitor reports live only in user_submitted, and only with a
+  // submitted_* reason. Automatic detectors can never write this category.
+  let submitted_label = null;
+  let page = null;
+  let source_url = null;
+  if (category === "user_submitted") {
+    if (!USER_SUBMIT_REASON_SET.has(reason)) return null;
+    submitted_label = sanitizeSubmittedLabel(raw.submitted_label || raw.label || raw.topic_phrase || "");
+    if (!submitted_label) return null;
+    page = raw.page ? sanitizePagePath(raw.page) : null;
+    source_url = raw.source_url ? sanitizeSourceUrl(raw.source_url) : null;
+  } else if (USER_SUBMIT_REASON_SET.has(reason)) {
+    return null;
+  }
+
   const subject =
+    (category === "user_submitted" && submitted_label) ||
     (category === "unmatched_topic" && topic_phrase) ||
     entity_label ||
     politician_id ||
@@ -168,7 +275,8 @@ export function sanitizeFrictionInput(raw) {
     "general";
   const subjectSlug = slug(subject, 70) || "general";
   const topicSlug = topic_id || (topic_phrase ? slug(topic_phrase, 60) : "");
-  const key = [category, reason, subjectSlug, category === "unmatched_topic" ? "" : topicSlug]
+  const tailSlug = category === "user_submitted" ? (page ? slug(page, 60) : "") : category === "unmatched_topic" ? "" : topicSlug;
+  const key = [category, reason, subjectSlug, tailSlug]
     .filter((p, i) => p || i < 3)
     .join(":")
     .replace(/:+$/g, "")
@@ -186,7 +294,34 @@ export function sanitizeFrictionInput(raw) {
     topic_phrase,
     entity_label,
     detail,
+    submitted_label,
+    page,
+    source_url,
   };
+}
+
+/**
+ * Normalize a public submission body into a sanitizable friction event.
+ * Returns { honeypot: true } when the hidden trap field is filled.
+ * Returns null when the report is not usable.
+ * Never copies raw message, email, or identity fields.
+ */
+export function buildUserSubmission(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const trap = body.website ?? body.company ?? body.hp;
+  if (typeof trap === "string" && trap.trim()) return { honeypot: true };
+  const kind = String(body.kind || "").trim().toLowerCase();
+  const reason = USER_SUBMIT_KINDS[kind] || null;
+  if (!reason) return null;
+  const label = typeof body.label === "string" ? body.label : "";
+  if (label.length > 400) return null;
+  return sanitizeFrictionInput({
+    category: "user_submitted",
+    reason,
+    submitted_label: label,
+    page: typeof body.page === "string" ? body.page : null,
+    source_url: typeof body.source_url === "string" ? body.source_url : null,
+  });
 }
 
 // ── Store helpers ────────────────────────────────────────────────────────────
@@ -213,6 +348,7 @@ export async function recordFrictionEvent(rawInput, opts = {}) {
       ...clean,
       topic_label: clean.topic_label || (existing && existing.topic_label) || null,
       politician_name: clean.politician_name || (existing && existing.politician_name) || null,
+      source_url: clean.source_url || (existing && existing.source_url) || null,
       count: prev + 1,
       first_seen: (existing && typeof existing.first_seen === "string" && existing.first_seen) || nowIso,
       last_seen: nowIso,
@@ -259,6 +395,9 @@ export async function listFrictionGaps(opts = {}) {
           topic_phrase: r.topic_phrase || null,
           entity_label: r.entity_label || null,
           detail: r.detail || null,
+          submitted_label: r.category === "user_submitted" ? r.submitted_label || null : null,
+          page: r.category === "user_submitted" ? r.page || null : null,
+          source_url: r.category === "user_submitted" ? r.source_url || null : null,
           count: Math.max(1, Math.floor(Number(r.count) || 1)),
           first_seen: typeof r.first_seen === "string" ? r.first_seen : null,
           last_seen: typeof r.last_seen === "string" ? r.last_seen : null,

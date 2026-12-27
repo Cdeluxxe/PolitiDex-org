@@ -2814,3 +2814,50 @@ body.pdx-district-map-open #pdx-compass-topstrip {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* Public gap / idea submission — subtle, inline, never covers the chat */
+.pdx-co-gap-trigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #b9c9e6;
+  font: 600 0.78rem/1.2 "Barlow", system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pdx-co-gap-trigger:hover,
+.pdx-co-gap-trigger:focus-visible { color: #F5C542; }
+.pdx-co-gap-submit {
+  margin: 0.45rem 0 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 10px;
+  background: rgba(7, 15, 31, 0.72);
+}
+.pdx-co-gap-submit[hidden] { display: none !important; }
+.pdx-co-gap-form { display: flex; flex-direction: column; gap: 0.4rem; }
+.pdx-co-gap-title { margin: 0; color: #F5C542; font: 700 0.82rem/1.2 "Barlow", system-ui, sans-serif; }
+.pdx-co-gap-kinds { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; color: #e6eeff; font: 600 0.8rem/1.2 "Barlow", system-ui, sans-serif; }
+.pdx-co-gap-kinds label { display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer; }
+.pdx-co-gap-label {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: #070f1f;
+  color: #fff;
+  font: 500 0.9rem/1.3 "Barlow", system-ui, sans-serif;
+  padding: 0.4rem 0.55rem;
+}
+.pdx-co-gap-label:focus-visible { outline: 2px solid #F5C542; outline-offset: 1px; }
+.pdx-co-gap-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.pdx-co-gap-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.pdx-co-gap-note { margin: 0; min-height: 1em; color: #b9c9e6; font-size: 0.78rem; }
