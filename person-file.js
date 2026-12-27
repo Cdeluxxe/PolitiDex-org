@@ -2432,6 +2432,55 @@
     window.addEventListener('load', wrapNavJump);
   })();
 
+  // ── Slim sticky profile Jump To bar (Word vs Action · The Tree · Voting Record · Top) ──
+  function ensureStickyJumpBar() {
+    if (typeof document === 'undefined') return null;
+    var existing = document.getElementById('pdx-sticky-jump');
+    if (existing) return existing;
+    var mb = document.getElementById('modal-body');
+    if (!mb) return null;
+    var nav = document.createElement('nav');
+    nav.id = 'pdx-sticky-jump';
+    nav.className = 'pdx-sticky-jump';
+    nav.setAttribute('aria-label', 'Jump to profile section');
+    nav.hidden = true;
+    nav.innerHTML =
+      '<span class="pdx-sj-lbl">Jump</span>' +
+      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdxsec-wordaction">⚖️ Word vs Action</button>' +
+      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdxsec-stancetree">🌳 The Tree</button>' +
+      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdxsec-voting">🗳️ Voting Record</button>' +
+      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdx-top">↑ Top</button>';
+    nav.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest && ev.target.closest('[data-pdx-sj]');
+      if (!btn) return;
+      var tgt = btn.getAttribute('data-pdx-sj') || '';
+      if (tgt === 'pdx-top') {
+        var sc = document.getElementById('modal-body');
+        if (sc && typeof sc.scrollTo === 'function') sc.scrollTo({ top: 0, behavior: 'smooth' });
+        else if (sc) sc.scrollTop = 0;
+        return;
+      }
+      if (tgt === 'pdxsec-stancetree' && !document.getElementById('pdxsec-stancetree') && document.getElementById('pdxsec-stances')) {
+        tgt = 'pdxsec-stances';
+      }
+      if (typeof window._pdxNavJump === 'function') window._pdxNavJump(tgt, btn);
+      else {
+        var el = document.getElementById(tgt);
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    if (mb.firstChild) mb.insertBefore(nav, mb.firstChild);
+    else mb.appendChild(nav);
+    mb.addEventListener('scroll', function () {
+      nav.hidden = (mb.scrollTop || 0) < 220;
+    }, { passive: true });
+    return nav;
+  }
+  if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+    setTimeout(ensureStickyJumpBar, 120);
+    window.addEventListener('pdx-person-ready', function () { ensureStickyJumpBar(); });
+  }
+
   // ── Scroll & open-branch restore across /i/ navigation & Android Back ──
   var PF_SCROLL_PREFIX = 'pdx_pf_scroll_state:';
   var PF_SCROLL_TTL_MS = 30 * 60 * 1000;
@@ -2443,6 +2492,7 @@
       if (!id) return;
       var mb = typeof document !== 'undefined' ? document.getElementById('modal-body') : null;
       var scrollTop = mb ? (mb.scrollTop || 0) : 0;
+      var winY = typeof window !== 'undefined' ? (window.scrollY || window.pageYOffset || 0) : 0;
       var branches = [];
       if (typeof document !== 'undefined') {
         var openEls = document.querySelectorAll('[data-pdxtree-branch][data-pdxtree-open="1"]');
@@ -2451,9 +2501,10 @@
           if (bk && branches.indexOf(bk) === -1) branches.push(bk);
         }
       }
-      if (scrollTop > 0 || branches.length > 0) {
+      if (scrollTop > 0 || winY > 0 || branches.length > 0) {
         sessionStorage.setItem(pfScrollKey(id), JSON.stringify({
           scrollTop: scrollTop,
+          winY: winY,
           branches: branches,
           ts: Date.now()
         }));
@@ -2501,12 +2552,15 @@
         if (mb && typeof saved.scrollTop === 'number' && saved.scrollTop > 0) {
           mb.scrollTop = saved.scrollTop;
         }
+        if (typeof saved.winY === 'number' && saved.winY > 0 && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+          window.scrollTo(0, saved.winY);
+        }
       };
       apply();
-      [60, 220, 480].forEach(function (ms) {
+      [60, 220, 500, 1000].forEach(function (ms) {
         setTimeout(function () {
           apply();
-          if (ms === 480) {
+          if (ms === 1000) {
             try { sessionStorage.removeItem(pfScrollKey(id)); } catch (eR) {}
           }
         }, ms);
@@ -2518,7 +2572,7 @@
     document.addEventListener('click', function (ev) {
       var t = ev && ev.target;
       if (!t || !t.closest) return;
-      var issueLink = t.closest('a[href^="/i/"], a[href^="/issue/"], .pdxtree-file');
+      var issueLink = t.closest('a[href^="/i/"], a[href^="/issue/"], .pdxtree-file, a[href^="/library"], a[href^="/b/"], [data-vr-bill-link], [data-vr-library-link]');
       if (issueLink && (window._pdxCurrentProfileId || fromPath())) {
         saveProfileScrollState(window._pdxCurrentProfileId || fromPath());
       }

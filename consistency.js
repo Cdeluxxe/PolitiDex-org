@@ -18148,6 +18148,12 @@
         escAttr(t.advances + ' ' + (t.advances === 1 ? 'bill/order' : 'bills & orders') + ' for issue, ' + t.opposes + ' against issue') + '">' +
         '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for issue</span></span>' +
         '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against issue</span></span>' +
+        (function () {
+          var rem = Math.max(t.noSide || 0, (t.acts || 0) - (t.advances || 0) - (t.opposes || 0));
+          return rem > 0
+            ? '<span class="pdxlg-big-n" data-pdxlg-big-neutral="' + rem + '"><b>' + rem + '</b><span>• neutral / procedural</span></span>'
+            : '';
+        }()) +
       '</div>') +
       // FOR AND AGAINST WHAT. The issue, not the stated position — those are two
       // different questions with two different answers, and the second one lives
@@ -23305,8 +23311,10 @@
       esc(t.bills + ' ' + noun) + ' \u00b7 ' +
       esc(t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts'));
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      var remH = Math.max(t.noSide || 0, (t.acts || 0) - (t.advances || 0) - (t.opposes || 0));
       html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for issue</span>' +
-        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against issue</span>';
+        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against issue</span>' +
+        (remH > 0 ? ' \u00b7 <span class="pdxgap-htally-n" data-pdxgap-htally-neutral="' + remH + '">' + esc(String(remH)) + ' neutral / procedural</span>' : '');
     }
     return html + '</button>';
   }

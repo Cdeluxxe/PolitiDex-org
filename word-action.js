@@ -5764,13 +5764,57 @@
   // direction ("Strongly supports · 18 advanced · 0 against"), and on a row where
   // the person never said anything it read like a stated stance. consistency.js's
   // stanceCoverage is the one owner of which it is, so this prints its words.
-  function shapeCovHtml(pid, key) {
+  function shapeEvidenceCount(pid, key) {
+    try {
+      var r = read(pid);
+      var rows = (r && Array.isArray(r.rows)) ? r.rows : [];
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i] && rows[i].key === key) {
+          var row = rows[i];
+          if (row.evidence && typeof row.evidence.public === 'number' && row.evidence.public > 0) return row.evidence.public;
+          if (row.stance && Array.isArray(row.stance.evidence) && row.stance.evidence.length) return row.stance.evidence.length;
+          if (row.stance && typeof row.stance.evidenceCount === 'number' && row.stance.evidenceCount > 0) return row.stance.evidenceCount;
+          if (row.evidence && typeof row.evidence.total === 'number' && row.evidence.total > 0) return row.evidence.total;
+        }
+      }
+    } catch (e) {}
+    return 0;
+  }
+  function shapeAlignPct(x, pid, key) {
+    try {
+      var r = read(pid);
+      var rows = (r && Array.isArray(r.rows)) ? r.rows : [];
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i] && rows[i].key === key && rows[i].verdict && typeof rows[i].verdict.score === 'number') {
+          return Math.round(rows[i].verdict.score * 100);
+        }
+      }
+    } catch (e) {}
+    if (x && typeof x.advances === 'number' && typeof x.opposes === 'number') {
+      var tot = x.advances + x.opposes;
+      if (tot > 0) return Math.round((Math.max(x.advances, x.opposes) / tot) * 100);
+    }
+    return null;
+  }
+  function shapeCovHtml(pid, key, x) {
     try {
       var CSc = window.PDXConsistency;
       var cov = (CSc && typeof CSc.stanceCoverage === 'function') ? CSc.stanceCoverage(pid, key) : null;
-      if (!cov || (cov.kind !== 'stated' && cov.kind !== 'pattern')) return '';
-      return '<span class="pdxwa-shape-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' +
-        esc(cov.label) + '</span>';
+      var evN = shapeEvidenceCount(pid, key);
+      var pct = shapeAlignPct(x, pid, key);
+      var parts = [];
+      if (cov && (cov.kind === 'stated' || cov.kind === 'pattern')) {
+        parts.push('<span class="pdxwa-shape-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' +
+          esc(cov.label) + '</span>');
+      }
+      if (evN > 0) {
+        parts.push('<span class="pdxwa-shape-ev" data-pdxwa-ev-count="' + evN + '">' + evN + ' evidence</span>');
+      }
+      if (pct !== null) {
+        parts.push('<span class="pdxwa-shape-pct" data-pdxwa-align-pct="' + pct + '">' + pct + '% aligned</span>');
+      }
+      if (!parts.length) return '';
+      return '<span class="pdxwa-shape-meta-group">' + parts.join('') + '</span>';
     } catch (e) { return ''; }
   }
   function shapeRowHtml(x, pid, mount) {
@@ -5799,7 +5843,7 @@
             '<span class="pdxwa-shape-go" aria-hidden="true">›</span>' +
           '</button>' +
           '<span class="pdxwa-shape-bar">' + bar + '</span>' +
-          shapeCovHtml(owner, key) +
+          shapeCovHtml(owner, key, x) +
         '</span>'
       : name + bar;
     // ── THE ROW WEARS ITS ISSUE ─────────────────────────────────────────────
@@ -5829,6 +5873,7 @@
       (door ? issueFileHtml(key, x.label, owner) : '') +
       // 🧾 The bar's proof control: the same drawer, landing on its Quick proof.
       (door ? proofControlsHtml(key, owner, x.label, 'bar', rowId) : '') +
+      (door ? '<button type="button" class="pdxwa-shape-votes-go" data-pdxwa-jump-votes="' + esc(key) + '" aria-label="' + esc('Jump to votes on ' + (x.label || key)) + '">🗳️ Votes →</button>' : '') +
       '</li>';
   }
   // ── THE TITLE IS A DOOR, AND HERE THAT DOOR IS A SIBLING ──────────────────
@@ -8622,4 +8667,25 @@
     heroHtml: heroInner,
     dotsHtml: dotsHtml
   };
+  if (typeof document !== 'undefined' && document.addEventListener && !window.__pdxWaVotesJumpBound) {
+    window.__pdxWaVotesJumpBound = true;
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest && ev.target.closest('[data-pdxwa-jump-votes]');
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var ik = btn.getAttribute('data-pdxwa-jump-votes') || '';
+      if (typeof window._pdxVotingJumpIssue === 'function' && ik) {
+        window._pdxVotingJumpIssue(ik);
+        return;
+      }
+      if (typeof window._pdxNavJump === 'function') window._pdxNavJump('pdxsec-voting', btn);
+      if (ik) {
+        setTimeout(function () {
+          var chip = document.querySelector('#pdx-voting-record [data-vr-issue="' + ik + '"]');
+          if (chip && typeof chip.click === 'function') chip.click();
+        }, 120);
+      }
+    });
+  }
 })();

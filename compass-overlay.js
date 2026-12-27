@@ -4024,7 +4024,7 @@
     clearFocusEasing();
     if (wasDocked) undock();
     setOrbScale('normal');
-    if (readSettings().roamingMode === 'roam' && ui.root.getAttribute('data-mode') === 'idle') {
+    if (wasWalking && readSettings().roamingMode === 'roam' && ui.root.getAttribute('data-mode') === 'idle') {
       ui.root.classList.add('pdx-co-yielding');
       if (yieldTimer) clearTimeout(yieldTimer);
       yieldTimer = setTimeout(function () {
@@ -6311,6 +6311,7 @@
     doc.addEventListener('touchmove', function (ev) {
       if (!ev.touches || !ev.touches.length) return;
       if (ui && ui.root && ui.root.contains(ev.target)) return;
+      if (!walkthroughActive && !dockTarget) return;
       var dx = Math.abs(ev.touches[0].clientX - touchStartX);
       var dy = Math.abs(ev.touches[0].clientY - touchStartY);
       if (dx > 24 || dy > 24) yieldActiveGlide();

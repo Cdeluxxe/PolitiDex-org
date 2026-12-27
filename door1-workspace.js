@@ -2233,14 +2233,26 @@
     return 1;
   }
   function touchLabel(n) {
-    return n === 1 ? '1 way' : (n + ' ways');
+    return n === 1 ? 'Affects this topic 1 way' : ('Affects this topic ' + n + ' ways');
   }
   function touchTitle(n) {
     return n === 1
       ? '1 provision or way this bill touches this topic'
       : (n + ' provisions or ways this bill touches this topic');
   }
-  function fillMeasureTouches(official) {
+  function stanceOfMeasure(m) {
+    var adv = (m && m.adv && m.adv.length) || 0;
+    var opp = (m && m.opp && m.opp.length) || 0;
+    if (adv > 0 && opp === 0) return 'supported';
+    if (opp > 0 && adv === 0) return 'opposed';
+    return 'neutral';
+  }
+  function stanceBadgeHtml(st) {
+    if (st === 'supported') return '<span class="d1-led-stbadge is-supported" data-pdx-stbadge="supported">Supported</span>';
+    if (st === 'opposed') return '<span class="d1-led-stbadge is-opposed" data-pdx-stbadge="opposed">Opposed</span>';
+    return '<span class="d1-led-stbadge is-neutral" data-pdx-stbadge="neutral">Neutral</span>';
+  }
+    function fillMeasureTouches(official) {
     var badges = document.querySelectorAll('[data-pdx-touch-badge]');
     for (var i = 0; i < badges.length; i++) {
       var el = badges[i];
@@ -2620,6 +2632,7 @@
     [600, 1500, 3500, 7000].forEach(function (ms) { setTimeout(decorateLedgers, ms); });
   }
   bindLedgerTools();
+  try { loadOfficial(function (d) { if (d) { try { fillMeasureWhy(d); } catch (e) {} try { refreshLawPills(); } catch (e) {} } }); } catch (ePre) {}
 
   function measuresHtml(led) {
     if (!led.measures.length) return '';
@@ -2678,7 +2691,8 @@
           ' data-pdx-law-pill="' + esc(bid) + '">' + esc(st.label) + '</span>' +
         (function () {
           var tn = topicTouchCount(_official, bid, led.key || '');
-          return '<span class="d1-led-touch' + (tn > 1 ? ' is-multi' : '') + '" data-pdx-touch-badge="' + esc(bid) + '" data-pdx-touch-key="' + esc(led.key || '') + '" data-pdx-touch-n="' + tn + '" title="' + esc(touchTitle(tn)) + '">' + esc(touchLabel(tn)) + '</span>';
+          var mst = stanceOfMeasure(m);
+          return stanceBadgeHtml(mst) + '<span class="d1-led-touch' + (tn > 1 ? ' is-multi' : '') + '" data-pdx-touch-badge="' + esc(bid) + '" data-pdx-touch-key="' + esc(led.key || '') + '" data-pdx-touch-n="' + tn + '" title="' + esc(touchTitle(tn)) + '">' + esc(touchLabel(tn)) + '</span>';
         }()) +
         // THE WHY-LINE. Under the label it qualifies and above everything the row
         // says about people, because a reader scanning this list is asking what

@@ -145,7 +145,19 @@
       '.vr-legend b{color:#eef4ff;font-weight:700;}',
       '.vr-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.3rem;vertical-align:middle;}',
       /* filters */
-      '.vr-quickjump{display:flex;flex-wrap:wrap;align-items:center;gap:.38rem;margin:0 0 .75rem;padding:.35rem .45rem;background:rgba(10,15,30,.48);border:1px solid rgba(255,255,255,.08);border-radius:.65rem;}',
+      '.vr-quickjump{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:.34rem;margin:0 -.25rem .75rem;padding:.36rem .5rem;background:rgba(10,15,30,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(147,197,253,.2);border-radius:.65rem;box-shadow:0 6px 18px rgba(0,0,0,.35);}',
+      '.vr-quickjump::-webkit-scrollbar{display:none;}',
+      'details.vr-card{padding:0;overflow:hidden;}',
+      'details.vr-card>summary.vr-card-sum{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.24rem;padding:.5rem .65rem;user-select:none;}',
+      'details.vr-card>summary.vr-card-sum::-webkit-details-marker{display:none;}',
+      '.vr-card-sum-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;}',
+      '.vr-card-sum-left{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap;min-width:0;}',
+      '.vr-card-sum-right{display:flex;align-items:center;gap:.35rem;flex:none;}',
+      '.vr-card-sum-title{font-size:.8rem;font-weight:600;color:#e6eefc;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+      'details.vr-card[open]>summary.vr-card-sum .vr-card-sum-title{white-space:normal;overflow:visible;}',
+      '.vr-card-chev{font-size:.72rem;color:#7596c0;transition:transform .15s;display:inline-block;}',
+      'details.vr-card[open]>summary.vr-card-sum .vr-card-chev{transform:rotate(180deg);color:#93c5fd;}',
+      '.vr-card-body{padding:0 .65rem .55rem;border-top:1px solid rgba(255,255,255,.06);padding-top:.45rem;}',
       '.vr-qj-lbl{font-family:"Barlow Condensed",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#7596c0;margin-right:.15rem;}',
       '.vr-qj-btn{display:inline-flex;align-items:center;gap:.26rem;cursor:pointer;background:rgba(96,165,250,.11);border:1px solid rgba(147,197,253,.28);color:#dbeafe;border-radius:999px;padding:.24rem .62rem;font-size:.73rem;font-weight:600;line-height:1.2;transition:background .15s,border-color .15s;}',
       '.vr-qj-btn:hover,.vr-qj-btn:focus-visible{background:rgba(96,165,250,.22);border-color:rgba(147,197,253,.55);color:#fff;outline:none;}',
@@ -1979,14 +1991,23 @@
     var whoHtml = whoName
       ? '<div class="vr-card-who"><span class="vr-who-dot" aria-hidden="true"></span>' + esc(whoName) + ' · ' + (exT ? 'Executive Action' : 'Voting Record') + '</div>'
       : '';
-    return '<div class="vr-card" data-vr-key="' + escAttr(window._pdxRecordKey(item)) + '"' + (alignTok ? ' data-vr-align="' + alignTok + '"' : '') + '>' +
-      whoHtml +
-      '<div class="vr-card-top"><div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;">' + num + date + stagePill + '</div>' + verdictHtml + '</div>' +
-      (item.title ? '<div class="vr-card-title">' + esc(item.title) + '</div>' : '') +
-      reasonHtml +
-      '<div class="vr-meta">' + meta.join('') + '</div>' +
-      note + componentBreakdownHtml(item, positionMap) + rowLinks +
-      '</div>';
+    var posPill = positionPill(item);
+    var sumScope = vrBillScopeBadge(item, _state && _state.id);
+    return '<details class="vr-card" data-vr-collapsible="1" data-vr-key="' + escAttr(window._pdxRecordKey(item)) + '"' + (alignTok ? ' data-vr-align="' + alignTok + '"' : '') + '>' +
+      '<summary class="vr-card-sum">' +
+        '<div class="vr-card-sum-row">' +
+          '<div class="vr-card-sum-left">' + num + posPill + date + stagePill + sumScope + '</div>' +
+          '<div class="vr-card-sum-right">' + verdictHtml + '<span class="vr-card-chev" aria-hidden="true">▾</span></div>' +
+        '</div>' +
+        (item.title ? '<div class="vr-card-sum-title">' + esc(item.title) + '</div>' : '') +
+      '</summary>' +
+      '<div class="vr-card-body">' +
+        whoHtml +
+        reasonHtml +
+        '<div class="vr-meta">' + meta.join('') + '</div>' +
+        note + componentBreakdownHtml(item, positionMap) + rowLinks +
+      '</div>' +
+      '</details>';
   }
   // Exported for the same reason _vrTeachHtml is: a pure item → HTML function that a
   // node harness can render without a DOM, so the card's markup is testable.
@@ -2393,6 +2414,7 @@
       '<span class="vr-qj-lbl">Jump to</span>' +
       '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-wordaction">⚖️ Word vs Action</button>' +
       '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-stancetree">🌳 The Tree</button>' +
+      '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-voting">🗳️ Voting Record</button>' +
       '<button type="button" class="vr-qj-btn" data-vr-jump="pdx-top">↑ Top</button>' +
       '</nav>';
     root.innerHTML =
@@ -2432,6 +2454,7 @@
       if (cards[i].getAttribute('data-vr-key') !== want) continue;
       if (!consume) _state.focusKey = '';
       var el = cards[i];
+      if (el && el.tagName === 'DETAILS') el.open = true;
       // 'center' rather than 'start': the profile modal has a sticky nav rail, and
       // centring the card keeps it clear of it without needing to know its height.
       if (el.scrollIntoView) {

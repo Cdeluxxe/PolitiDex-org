@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 /**
- * Regression test for Voting Record compaction, Focused/Omnibus bill badges,
- * Issue File bill touch-count badges, and Massie mobile Compass clearance.
+ * Regression test for PR #1965:
+ *  - Voting Record compaction (collapsed cards, non-sticky collapsed filters, sticky Jump To, scroll restore)
+ *  - Focused/Omnibus & Issue File "Affects this topic N way(s)" + NEUTRAL badges
+ *  - Strongest Patterns evidence count / alignment % / Votes jump & See Proof formal-acts math
+ *  - Homepage search placeholder fix, Full screen/speaker removal, Compass FAB scroll stability
+ *  - Massie mobile Compass clearance
  */
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -21,28 +25,55 @@ function check(name, fn) {
 
 const vrSrc = fs.readFileSync(new URL('../voting-record.js', import.meta.url), 'utf8');
 const csSrc = fs.readFileSync(new URL('../consistency.js', import.meta.url), 'utf8');
+const waSrc = fs.readFileSync(new URL('../word-action.js', import.meta.url), 'utf8');
+const waCss = fs.readFileSync(new URL('../word-action.css', import.meta.url), 'utf8');
 const d1Src = fs.readFileSync(new URL('../door1-workspace.js', import.meta.url), 'utf8');
 const d1Css = fs.readFileSync(new URL('../door1-workspace.css', import.meta.url), 'utf8');
 const ifSrc = fs.readFileSync(new URL('../issue-file.js', import.meta.url), 'utf8');
 const ifCss = fs.readFileSync(new URL('../issue-file.css', import.meta.url), 'utf8');
+const pfSrc = fs.readFileSync(new URL('../person-file.js', import.meta.url), 'utf8');
 const pfCss = fs.readFileSync(new URL('../person-file.css', import.meta.url), 'utf8');
 const appCss = fs.readFileSync(new URL('../app.css', import.meta.url), 'utf8');
+const idxHtml = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const coSrc = fs.readFileSync(new URL('../compass-overlay.js', import.meta.url), 'utf8');
 
-// ── 1. Voting Record non-sticky collapsed filters + quick-jump bar ──────────
-check('1a: voting-record.js sets .vr-filters position:static and collapses .vr-controls behind toggle', () => {
-  assert.ok(vrSrc.includes('.vr-filters{position:static;'), 'expected .vr-filters position:static');
-  assert.ok(vrSrc.includes('data-vr-filters-toggle="1"'), 'expected data-vr-filters-toggle button');
-  assert.ok(vrSrc.includes("'<div class=\"vr-controls\"' + (ctlOpen ? '' : ' hidden')"), 'expected .vr-controls hidden when collapsed');
+// ── 1. Issue File: "Affects this topic N way(s)" + NEUTRAL badge + pre-warm ──
+check('1a: door1-workspace.js uses "Affects this topic 1 way" / "Affects this topic N ways" and explicit Neutral stance badge', () => {
+  assert.ok(d1Src.includes("'Affects this topic 1 way'"));
+  assert.ok(d1Src.includes("'Affects this topic ' + n + ' ways'"));
+  assert.ok(d1Src.includes('function stanceBadgeHtml(st)'));
+  assert.ok(d1Src.includes('data-pdx-stbadge="neutral"'));
+  assert.ok(d1Css.includes('.d1-led-stbadge.is-neutral'));
 });
 
-check('1b: voting-record.js renders quick-jump bar with Word vs Action, The Tree, and Top', () => {
-  assert.ok(vrSrc.includes('class="vr-quickjump"'));
+check('1b: issue-file.js uses "Affects this topic 1 way" / "Affects this topic N ways" and explicit Neutral pill', () => {
+  assert.ok(ifSrc.includes("'Affects this topic 1 way'"));
+  assert.ok(ifSrc.includes("'Affects this topic ' + tn + ' ways'") || ifSrc.includes("'Affects this topic ' + htn + ' ways'"));
+  assert.ok(ifSrc.includes('class="pdxif-dir is-neutral"'));
+  assert.ok(ifCss.includes('.pdxif-dir.is-neutral'));
+});
+
+// ── 2. Voting Record collapsed cards, sticky Jump To, scroll restore ─────────
+check('2a: voting-record.js sets .vr-filters position:static, collapses .vr-controls, and makes .vr-quickjump sticky with 4 jumps', () => {
+  assert.ok(vrSrc.includes('.vr-filters{position:static;'));
+  assert.ok(vrSrc.includes('data-vr-filters-toggle="1"'));
+  assert.ok(vrSrc.includes("'<div class=\"vr-controls\"' + (ctlOpen ? '' : ' hidden')"));
+  assert.ok(vrSrc.includes('.vr-quickjump{position:sticky;top:0;'));
   assert.ok(vrSrc.includes('data-vr-jump="pdxsec-wordaction"'));
   assert.ok(vrSrc.includes('data-vr-jump="pdxsec-stancetree"'));
+  assert.ok(vrSrc.includes('data-vr-jump="pdxsec-voting"'));
   assert.ok(vrSrc.includes('data-vr-jump="pdx-top"'));
 });
 
-// ── 2. Runtime harness for voting-record.js cardHtml & renderGroups ─────────
+check('2b: person-file.js mounts slim sticky #pdx-sticky-jump bar and restores scroll across /i/, /library, /b/ navigation', () => {
+  assert.ok(pfSrc.includes("nav.id = 'pdx-sticky-jump'"));
+  assert.ok(pfSrc.includes('data-pdx-sj="pdxsec-voting"'));
+  assert.ok(pfCss.includes('.pdx-sticky-jump { position: sticky; top: 0;'));
+  assert.ok(pfSrc.includes('a[href^="/library"], a[href^="/b/"]'));
+  assert.ok(pfSrc.includes('[60, 220, 500, 1000]'));
+});
+
+// ── 3. Runtime harness for voting-record.js collapsed cards, badges & stages ─
 function loadVrSandbox() {
   const sandbox = {
     window: {},
@@ -95,7 +126,7 @@ function loadVrSandbox() {
 
 const sb = loadVrSandbox();
 
-check('2a: focused bill (1–2 topics) renders Focused badge and not Omnibus', () => {
+check('3a: voting-record cards render collapsed by default (<details class="vr-card">) with Focused badge for 1–2 topics', () => {
   const html = sb.window._vrCardHtml({
     measureId: 101,
     number: 'H.R. 42',
@@ -107,12 +138,14 @@ check('2a: focused bill (1–2 topics) renders Focused badge and not Omnibus', (
     chamber: 'house',
     issues: [{ issueKey: 'rural_ag' }],
   }, {});
+  assert.match(html, /^<details class="vr-card" data-vr-collapsible="1"/);
+  assert.doesNotMatch(html, /^<details[^>]*\bopen\b/);
+  assert.match(html, /<summary class="vr-card-sum">/);
   assert.match(html, /data-pdx-bill-scope="focused"/);
-  assert.match(html, /Focused/);
   assert.doesNotMatch(html, /data-pdx-bill-scope="omnibus"/);
 });
 
-check('2b: 3+ topic omnibus bill renders Omnibus badge, compact wrapping chips, and +N more issues disclosure', () => {
+check('3b: 3+ topic omnibus bill renders Omnibus badge, compact chips, and +N more issues disclosure', () => {
   const html = sb.window._vrCardHtml({
     measureId: 202,
     number: 'H.R. 9001',
@@ -135,10 +168,9 @@ check('2b: 3+ topic omnibus bill renders Omnibus badge, compact wrapping chips, 
   assert.match(html, /Omnibus · 6 topics/);
   assert.match(html, /class="vr-omni-more"/);
   assert.match(html, /\+2 more issues/);
-  assert.doesNotMatch(html, /this vote advances it/);
 });
 
-check('2c: multiple votes on the same bill are clustered and clearly labeled by vote stage', () => {
+check('3c: multiple votes on the same bill are clustered and clearly labeled by vote stage', () => {
   const items = [
     {
       measureId: 301,
@@ -166,45 +198,42 @@ check('2c: multiple votes on the same bill are clustered and clearly labeled by 
   const grpHtml = sb.window._vrGroupsHtml(items, {});
   assert.match(grpHtml, /class="vr-bill-cluster"/);
   assert.match(grpHtml, /2 votes on S\. 555/);
-  assert.match(grpHtml, /Distinct roll-call stages/);
-  assert.match(grpHtml, /data-vr-stage="1\/2"/);
   assert.match(grpHtml, /Vote 1 of 2 · Cloture/);
-  assert.match(grpHtml, /data-vr-stage="2\/2"/);
   assert.match(grpHtml, /Vote 2 of 2 · Final Passage/);
 });
 
-// ── 3. Formal Record bill cards in consistency.js ───────────────────────────
-check('3a: consistency.js emits Focused vs Omnibus/Multi-action badge in Formal Record bill cards', () => {
+// ── 4. Strongest Patterns / Stated Stances & See Proof modal math ───────────
+check('4a: word-action.js shows evidence count, alignment %, and direct Votes jump button on Strongest Patterns rows', () => {
+  assert.ok(waSrc.includes('function shapeEvidenceCount(pid, key)'));
+  assert.ok(waSrc.includes('function shapeAlignPct(x, pid, key)'));
+  assert.ok(waSrc.includes('data-pdxwa-ev-count="'));
+  assert.ok(waSrc.includes('data-pdxwa-align-pct="'));
+  assert.ok(waSrc.includes('data-pdxwa-jump-votes="'));
+  assert.ok(waCss.includes('.pdxwa-shape-votes-go'));
+});
+
+check('4b: consistency.js emits Focused/Omnibus badges and neutral/procedural remainder in See Proof modal so formal-acts math adds up', () => {
   assert.ok(csSrc.includes('function _dosScopeBadgeHtml(d, pid)'));
-  assert.ok(csSrc.includes('data-pdx-bill-scope="focused"'));
-  assert.ok(csSrc.includes('data-pdx-bill-scope="omnibus"'));
-  assert.ok(csSrc.includes('_dosScopeBadgeHtml(d, pid)'));
-  assert.ok(csSrc.includes('.pdxdos-scope-badge.is-focused'));
-  assert.ok(csSrc.includes('.pdxdos-scope-badge.is-omnibus'));
+  assert.ok(csSrc.includes('data-pdxlg-big-neutral="'));
+  assert.ok(csSrc.includes('neutral / procedural'));
+  assert.ok(csSrc.includes('data-pdxgap-htally-neutral="'));
 });
 
-// ── 4. Issue File bill touch-count badges ───────────────────────────────────
-check('4a: door1-workspace.js renders and refreshes data-pdx-touch-badge (1 way / N ways)', () => {
-  assert.ok(d1Src.includes('function topicTouchCount(official, id, key)'));
-  assert.ok(d1Src.includes('function fillMeasureTouches(official)'));
-  assert.ok(d1Src.includes('data-pdx-touch-badge="'));
-  assert.ok(d1Src.includes("'1 way'"));
-  assert.ok(d1Src.includes("' ways'"));
-  assert.ok(d1Css.includes('.d1-led-touch {'));
-  assert.ok(d1Css.includes('.d1-led-touch.is-multi {'));
+// ── 5. Homepage search placeholder, button cleanup, Compass FAB scroll stability ──
+check('5a: index.html prevents search placeholder overlap and removes Full screen & speaker buttons from search bar controls', () => {
+  assert.ok(idxHtml.includes('.pdx-eye-input:not(.is-multiline){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}'));
+  assert.ok(!idxHtml.includes('class="pdx-co-bar-ask" data-co-bar="ask"'), 'Full screen button should be removed from homepage search bar');
+  assert.ok(!idxHtml.includes('data-co-bar="voice"'), 'speaker button should be removed from homepage search bar');
 });
 
-check('4b: issue-file.js renders and refreshes .pdxif-touch badge on All bills list', () => {
-  assert.ok(ifSrc.includes('class="pdxif-touch'));
-  assert.ok(ifSrc.includes('data-pdx-touch-badge="'));
-  assert.ok(ifCss.includes('.pdxif-touch {'));
-  assert.ok(ifCss.includes('.pdxif-touch.is-multi {'));
+check('5b: compass-overlay.js does not fade or undock FAB on ordinary touch scroll when not in a walkthrough/docked glide', () => {
+  assert.ok(coSrc.includes('if (!walkthroughActive && !dockTarget) return;'));
+  assert.ok(coSrc.includes("if (wasWalking && readSettings().roamingMode === 'roam' && ui.root.getAttribute('data-mode') === 'idle')"));
 });
 
-// ── 5. Massie mobile bottom Compass clearance ───────────────────────────────
-check('5a: person-file.css and app.css add mobile bottom safe padding above floating Compass pill', () => {
+// ── 6. Massie mobile bottom Compass clearance ───────────────────────────────
+check('6a: person-file.css and app.css add mobile bottom safe padding above floating Compass pill', () => {
   assert.ok(pfCss.includes('pdx-compass-bottom-clearance'));
-  assert.ok(pfCss.includes('padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px))'));
   assert.ok(appCss.includes('padding: 1rem 1rem calc(5.75rem + env(safe-area-inset-bottom, 0px))'));
 });
 

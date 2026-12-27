@@ -962,3 +962,5 @@
 /* Touch-count pill on Issue File bill rows */
 .pdxif-touch { display: inline-flex; align-items: center; font-weight: 700; padding: 0.12rem 0.42rem; border-radius: 999px; border: 1px solid rgba(147, 197, 253, 0.28); background: rgba(96, 165, 250, 0.1); color: #bfdbfe; font-size: 0.66rem; letter-spacing: 0.02em; white-space: nowrap; margin-left: 0.3rem; }
 .pdxif-touch.is-multi { border-color: rgba(245, 200, 66, 0.45); background: rgba(245, 200, 66, 0.14); color: #fde68a; }
+
+.pdxif-dir.is-neutral { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border: 1px solid rgba(148, 163, 184, 0.36); text-transform: uppercase; }
