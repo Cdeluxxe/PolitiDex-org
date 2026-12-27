@@ -4145,6 +4145,67 @@
     } catch (e) {}
   }
 
+  // ── "ISSUES IN THIS SCORE" OPENS BY DEFAULT ────────────────────────────────
+  // The issue-by-issue breakdown (Contradicted first, via openOutcome) should be
+  // visible out of the gate on both Legislative and Executive profiles instead of
+  // waiting behind a closed lid. The lid markup itself stays closed-by-default
+  // (applyLids is shared); once it is in the page, open it through the same
+  // toggleDD the button uses, so the deferred body mounts and the shared
+  // per-profile memory (_pdxRestoreDD) keeps it open across warm repaints.
+  // A reader who closes it afterwards is respected: their close is remembered
+  // per profile and later repaints do not force it back open.
+  var _idxDefaultClosed = {};
+  var _idxDefaultWatched = false;
+  function _idxPidOf(lid) {
+    try {
+      var host = lid && lid.closest && lid.closest('[data-pdxwa-pid]');
+      var pid = host && host.getAttribute('data-pdxwa-pid');
+      return String(pid || window._pdxCurrentProfileId || '');
+    } catch (e) { return String(window._pdxCurrentProfileId || ''); }
+  }
+  function openIndexLidByDefault() {
+    try {
+      if (typeof document === 'undefined' || !document.getElementById) return;
+      var lid = document.getElementById(LID_INDEX_ID);
+      if (!lid || !lid.classList) return;
+      if (lid.classList.contains('dd-open')) return;
+      if (_idxDefaultClosed[_idxPidOf(lid)]) return;
+      if (typeof window.toggleDD === 'function') window.toggleDD(LID_INDEX_ID);
+    } catch (e) {}
+  }
+  function watchIndexLidDefault() {
+    try {
+      if (_idxDefaultWatched || typeof document === 'undefined' || !document.addEventListener) return;
+      _idxDefaultWatched = true;
+      // Remember a reader closing the lid (button tap or keyboard activation
+      // both arrive as click). Read the state after toggleDD has flipped it.
+      document.addEventListener('click', function (e) {
+        try {
+          var btn = e.target && e.target.closest && e.target.closest('#btn-' + LID_INDEX_ID);
+          if (!btn) return;
+          setTimeout(function () {
+            try {
+              var lid = document.getElementById(LID_INDEX_ID);
+              if (!lid || !lid.classList) return;
+              _idxDefaultClosed[_idxPidOf(lid)] = !lid.classList.contains('dd-open');
+            } catch (e2) {}
+          }, 0);
+        } catch (e1) {}
+      }, true);
+      // The lid can arrive after first paint (record still loading) or be rebuilt
+      // by a warm repaint; re-apply whenever the DOM changes, debounced.
+      if (typeof MutationObserver === 'function' && document.documentElement) {
+        var pending = false;
+        var mo = new MutationObserver(function () {
+          if (pending) return;
+          pending = true;
+          setTimeout(function () { pending = false; openIndexLidByDefault(); }, 60);
+        });
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+      }
+    } catch (e) {}
+  }
+
   var _ocArmed = false;
   function armIndex() {
     try {
@@ -4819,6 +4880,7 @@
     if (!html) return '';
     var m = /data-pdxwa="([^"]+)"/.exec(html);
     if (m) { try { setTimeout(function () { bind(m[1], pid, p); }, 0); } catch (e) {} }
+    try { watchIndexLidDefault(); setTimeout(openIndexLidByDefault, 0); setTimeout(openIndexLidByDefault, 400); } catch (e8) {}
     return html + statementsHtml(pid) + statedListHtml(pid);
   }
 
