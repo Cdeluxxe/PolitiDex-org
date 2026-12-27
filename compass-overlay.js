@@ -752,6 +752,7 @@
               '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="read-a-bill"><strong>Read a Bill</strong><span>Decode a bill timeline &amp; roll-call votes</span></button>' +
               '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="compare-and-align"><strong>Compare &amp; Align</strong><span>Set your stances &amp; view saved work</span></button>' +
               '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="grab-a-share-card"><strong>Grab a Share Card</strong><span>Create a verifiable receipt to share</span></button>' +
+              '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="education-hub-tour"><strong>Education Hub Tour</strong><span>Visual tour of the Voter Academy lessons</span></button>' +
             '</div>' +
           '</div>' +
           '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
@@ -2425,9 +2426,33 @@
     return true;
   }
 
+  /* Education Hub visual tour: "tour the education hub", "walk me through the
+     voter academy", "show me around the academy" start the guided tour locally. */
+  function isEducationHubTourRequest(text) {
+    var t = String(text || '').toLowerCase().replace(/[\u2019']/g, "'").replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) return false;
+    if (!/\b(education hub|voter academy|academy|learn page|education page)\b/.test(t)) return false;
+    return /\b(tour|walk me through|walk through|walkthrough|show me around|guide me (through|around)|step by step)\b/.test(t);
+  }
+
+  function startEducationHubTourFromRequest(text) {
+    appendMessage('user', text);
+    if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
+    if (startGuidedWalkthrough('education-hub-tour')) {
+      appendMessage('bot', 'Starting the Education Hub tour. I will walk you through each section of the Voter Academy.');
+      return true;
+    }
+    return false;
+  }
+
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    if (isEducationHubTourRequest(text)) {
+      cancelActiveTourForQuery();
+      stopMiniPageTour(true);
+      if (startEducationHubTourFromRequest(text)) return;
+    }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) {
       if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
       return;
@@ -2666,6 +2691,11 @@
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) return;
+    if (isEducationHubTourRequest(text)) {
+      cancelActiveTourForQuery();
+      stopMiniPageTour(true);
+      if (startEducationHubTourFromRequest(text)) return;
+    }
     cancelActiveTourForQuery();
     stopMiniPageTour(true);
     if (inPlaceVoice && ui && ui.chat.hidden) setGlimpse('You: "' + text + '"', 'thinking');
@@ -3527,6 +3557,83 @@
           target: 'profile-share',
           tip: 'Tap Share Card to grab a verifiable, source-backed PolitiDex receipt you can download or post anywhere.',
           allowAutoClick: true
+        }
+      ]
+    },
+    {
+      id: 'education-hub-tour',
+      title: 'Education Hub Tour',
+      summary: 'A visual tour of the Voter Academy Education Hub, section by section.',
+      steps: [
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-lessons',
+          tip: 'Welcome to the Voter Academy, the PolitiDex Education Hub. Ten short, self-paced lessons show how power, money, and your vote really work.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-progress',
+          fallbackSelector: '.va-progress-wrap',
+          tip: 'Your Progress tracks how many lessons you have opened, so you can pick up right where you left off.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-controls',
+          fallbackSelector: '.va-controls',
+          tip: 'Use Expand All Lessons to open every lesson at once, or Collapse All to tidy the page back up.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-foundations',
+          fallbackSelector: '#va-track-foundations',
+          tip: 'Track I, Foundations: how the U.S. government works, what each office actually controls, and how a bill becomes law.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-lesson-first',
+          tip: 'Tap any lesson title to open it. Inside, Compass handoff buttons can walk you through the same idea live on the real site.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-documents',
+          fallbackSelector: '#va-track-documents',
+          tip: 'Track II, Decode the Documents: how to read a bill, promises versus reality, and how to spot media spin.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-money',
+          fallbackSelector: '#va-track-money',
+          tip: 'Track III, Follow the Money: campaign finance, wealth transparency, and the red flags worth watching.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-rights',
+          fallbackSelector: '#va-track-rights',
+          tip: 'Track IV, Know Your Rights: the Constitution, your rights as a voter, and links to check your registration and polling place.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-next-steps',
+          fallbackSelector: '.va-foot',
+          tip: 'That is the Education Hub tour. When you are ready, head to See Your Reps or Work Your Ballot and put what you learned to work.',
+          allowAutoClick: false
         }
       ]
     }

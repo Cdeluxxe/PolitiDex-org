@@ -39,6 +39,7 @@ const EXPECTED_IDS = [
   "read-a-bill",
   "compare-and-align",
   "grab-a-share-card",
+  "education-hub-tour",
 ];
 
 // Extract GUIDED_WALKTHROUGHS literal from compass-overlay.js cleanly
@@ -57,8 +58,8 @@ const academyHtml = readRel("academy.html");
 const walkthroughs = extractGuidedWalkthroughs(overlaySrc);
 
 // 1. All 5 walkthrough definitions exist with valid id, title, and non-empty steps
-test("compass-overlay.js defines all 5 Guided Walkthroughs with valid metadata", () => {
-  assert.equal(walkthroughs.length, 5, "Expected exactly 5 guided walkthroughs");
+test("compass-overlay.js defines all 6 Guided Walkthroughs with valid metadata", () => {
+  assert.equal(walkthroughs.length, 6, "Expected exactly 6 guided walkthroughs");
   const ids = Array.from(walkthroughs, (w) => w.id);
   assert.deepEqual(ids, EXPECTED_IDS);
   for (const w of walkthroughs) {
@@ -159,7 +160,7 @@ test("compass-overlay.css styles the walkthrough picker and floating step bar", 
 });
 
 // 5. academy.html has one-tap visual handoff triggers wired to all 5 walkthrough IDs
-test("academy.html wires one-tap visual handoff buttons for all 5 walkthrough IDs inside #voter-academy", () => {
+test("academy.html wires one-tap visual handoff buttons for all 6 walkthrough IDs inside #voter-academy", () => {
   const vaStart = academyHtml.indexOf('id="voter-academy"');
   assert.notEqual(vaStart, -1, "Missing #voter-academy section");
   const vaSlice = academyHtml.slice(vaStart);
@@ -174,12 +175,12 @@ test("academy.html wires one-tap visual handoff buttons for all 5 walkthrough ID
   assert.ok(academyHtml.includes(".va-compass-handoff"), "Missing .va-compass-handoff styling in academy.html");
 });
 
-// 6. Backend validateStageDirections accepts all 5 valid start_walkthrough IDs and rejects invalid/unsafe ones
-test("ALLOWED_GUIDED_WALKTHROUGH_IDS exports the exact 5 allowlisted walkthrough IDs", () => {
+// 6. Backend validateStageDirections accepts all 6 valid start_walkthrough IDs and rejects invalid/unsafe ones
+test("ALLOWED_GUIDED_WALKTHROUGH_IDS exports the exact 6 allowlisted walkthrough IDs", () => {
   assert.deepEqual([...ALLOWED_GUIDED_WALKTHROUGH_IDS], EXPECTED_IDS);
 });
 
-test("validateStageDirections accepts all 5 valid start_walkthrough IDs (object and string)", () => {
+test("validateStageDirections accepts all 6 valid start_walkthrough IDs (object and string)", () => {
   for (const id of EXPECTED_IDS) {
     const rObj = validateStageDirections({ start_walkthrough: { id } });
     assert.deepEqual(rObj, { start_walkthrough: { id } });

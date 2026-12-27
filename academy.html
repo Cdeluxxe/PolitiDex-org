@@ -335,7 +335,7 @@
         </div>
 
         <!-- Live progress through the curriculum -->
-        <div class="va-progress-wrap">
+        <div class="va-progress-wrap" data-compass-target="academy-progress">
           <div class="va-progress-head">
             <span>Your Progress</span>
             <span><b id="va-progress-count">0 / 10</b> lessons opened</span>
@@ -344,9 +344,10 @@
         </div>
 
         <!-- Expand / collapse controls -->
-        <div class="va-controls">
+        <div class="va-controls" data-compass-target="academy-controls">
           <button type="button" class="va-ctrl-btn" onclick="vaToggleAll(true)">▾ Expand All Lessons</button>
           <button type="button" class="va-ctrl-btn" onclick="vaToggleAll(false)">▴ Collapse All</button>
+          <button type="button" class="va-ctrl-btn va-compass-handoff" data-compass-walkthrough="education-hub-tour">🧭 Tour the Education Hub</button>
         </div>
       </div>
 
@@ -354,7 +355,7 @@
       <div class="va-accordion" style="transition-delay:0.06s;">
 
         <!-- ━━━━━━ TRACK I ━━━━━━ -->
-        <div id="va-track-foundations" class="va-track" style="--va-color:#60a5fa;">
+        <div id="va-track-foundations" class="va-track" data-compass-target="academy-track-foundations" style="--va-color:#60a5fa;">
           <div class="va-track-no">I</div>
           <div class="va-track-txt">
             <h3>Foundations — How Power Is Built</h3>
@@ -488,7 +489,7 @@
         </details>
 
         <!-- ━━━━━━ TRACK II ━━━━━━ -->
-        <div id="va-track-documents" class="va-track" style="--va-color:#fb923c;">
+        <div id="va-track-documents" class="va-track" data-compass-target="academy-track-documents" style="--va-color:#fb923c;">
           <div class="va-track-no">II</div>
           <div class="va-track-txt">
             <h3>Decode the Documents — Read Past the Headlines</h3>
@@ -596,7 +597,7 @@
         </details>
 
         <!-- ━━━━━━ TRACK III ━━━━━━ -->
-        <div id="va-track-money" class="va-track" style="--va-color:#a78bfa;">
+        <div id="va-track-money" class="va-track" data-compass-target="academy-track-money" style="--va-color:#a78bfa;">
           <div class="va-track-no">III</div>
           <div class="va-track-txt">
             <h3>Follow the Money — Who Really Pays</h3>
@@ -670,7 +671,7 @@
         </details>
 
         <!-- ━━━━━━ TRACK IV ━━━━━━ -->
-        <div id="va-track-rights" class="va-track" style="--va-color:#f0213c;">
+        <div id="va-track-rights" class="va-track" data-compass-target="academy-track-rights" style="--va-color:#f0213c;">
           <div class="va-track-no">IV</div>
           <div class="va-track-txt">
             <h3>Know Your Rights — Your Power at the Ballot</h3>
@@ -746,7 +747,7 @@
       </div>
 
       <!-- Closing CTA -->
-      <div class="va-foot" style="transition-delay:0.12s;">
+      <div class="va-foot" data-compass-target="academy-next-steps" style="transition-delay:0.12s;">
         <div class="inline-block bg-navy-800/60 border border-gold-400/20 rounded-2xl px-8 py-6" style="box-shadow:0 12px 40px rgba(0,0,0,0.35),0 0 30px rgba(245,200,66,0.04);">
           <p class="font-display text-xl md:text-2xl tracking-wider text-white mb-2">AN INFORMED VOTER IS AN <span class="text-gold-400">UNSTOPPABLE</span> ONE</p>
           <p class="font-condensed text-sm tracking-widest uppercase text-steel-400 mb-3">Now take what you've learned and put it to work</p>
@@ -782,7 +783,8 @@
         'word-vs-action':'/p/lee',
         'read-a-bill':'/b/119/H.R.%201',
         'compare-and-align':'/align.html',
-        'grab-a-share-card':'/p/lee'
+        'grab-a-share-card':'/p/lee',
+        'education-hub-tour':'/academy'
       };
       sec.addEventListener('click',function(ev){
         var btn=ev.target&&ev.target.closest?ev.target.closest('[data-compass-walkthrough]'):null;
