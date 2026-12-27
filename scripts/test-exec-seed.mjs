@@ -83,6 +83,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001044_seed_exec_actions_wave15_hr185_veto.sql",
   // Wave 16: President Trump's Nov 19, 2025 signing of H.R. 4405 (Epstein Files Transparency Act, Public Law 119-38).
   "netlify/database/migrations/20270101001060_seed_exec_actions_wave16_hr4405_signing.sql",
+  // Wave 19: Trump-only record completion, batch 2 — 23 executive orders, 2 memoranda, 3 policy proclamations, and the sustained vetoes of H.R. 131 and H.R. 504.
+  "netlify/database/migrations/20270101001069_seed_exec_actions_wave19_trump_term2_batch2.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -165,7 +167,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 90, `the seed carries ninety actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 120, `the seed carries one hundred twenty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 30 from wave 19 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -651,8 +653,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 59 && C.directive === 15 && C.vetoed_law === 5,
-    `class split is 11 laws + 59 orders + 15 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 82 && C.directive === 20 && C.vetoed_law === 7,
+    `class split is 11 laws + 82 orders + 20 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -717,8 +719,13 @@ if (sum && sumAll) {
   // The accountability stances pass (Nov 2026) reopened exactly three holes: its
   // stated positions on three new keys have no action on file yet.
   // Wave 15 (H.R. 185 veto) covers epstein_files_transparency, leaving 2 of the 3 accountability keys without an executive action.
-  ok(A.noActionFound === ACCOUNTABILITY_KEYS.length - 1,
-    `every stated position outside the remaining two accountability keys has at least one action on file in the current-term scope (noActionFound ${A.noActionFound})`);
+  // Later stated-stance additions on main reopened coverage holes, so the live count
+  // was 58 before wave 19. Wave 19 closes 13 of those stated positions (asylum_rules,
+  // bail_reform, cannabis_reform, edu_parental, free_speech, housing_first_time,
+  // immig_legal, institutional_homebuyers, military_pay_families, pro_life,
+  // religious_liberty, rural_ag, sanctuary_cities) and opens none, leaving 45.
+  ok(A.noActionFound === 45,
+    `wave 19 leaves forty-five stated positions with no current-term action on file, down from fifty-eight (noActionFound ${A.noActionFound})`);
   {
     const pmap = ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {};
     const holeKey = Object.keys(pmap).sort().find((k) => {
@@ -784,7 +791,7 @@ for (const a of ACTIONS) {
    mapping the seed carries, and the direction the lane reports off it. */
 {
   const vetoes = ACTIONS.filter((a) => a.actionClass === "vetoed_law");
-  ok(vetoes.length === 5, `five vetoes are on file to check the inversion against (got ${vetoes.length})`);
+  ok(vetoes.length === 7, `seven vetoes are on file to check the inversion against (got ${vetoes.length})`);
   for (const v of vetoes) {
     for (const m of v.issues || []) {
       const flipped = EX.issueDirection(v, m);
@@ -850,8 +857,8 @@ ok(eo14248.status[eo14248.status.length - 1].effectiveAt === "2026-03-31",
   ok(hr185 && hr185.actionClass === "vetoed_law", "H.R. 185 is filed as a veto, not laundered into a generic action");
   ok(hr185 && EX.standingOf(hr185) === "overridden", `H.R. 185 current standing is overridden (got ${hr185 && EX.standingOf(hr185)})`);
   const held = ACTIONS.filter((a) => a.actionClass === "vetoed_law" && EX.standingOf(a) !== "overridden");
-  ok(held.length === 3 && held.every((a) => EX.standingOf(a) === "in_force"),
-    "the three vetoes that held are still in_force — the token distinguishes, it does not relabel");
+  ok(held.length === 5 && held.every((a) => EX.standingOf(a) === "in_force"),
+    "the five vetoes that held are still in_force — the token distinguishes, it does not relabel");
   const overridden = ACTIONS.filter((a) => EX.standingOf(a) === "overridden");
   ok(overridden.length === 2, `exactly two actions on file were overridden (got ${overridden.length})`);
 }
