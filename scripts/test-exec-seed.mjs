@@ -105,7 +105,10 @@ const REKEY_RELS = [
   "netlify/database/migrations/20260904000000_vr_split_umbrella_issue_keys.sql",
   "netlify/database/migrations/20261105000000_vr_iran_policy_issue_key.sql",
   "netlify/database/migrations/20261106000000_vr_ukraine_yemen_policy_issue_keys.sql",
-  "netlify/database/migrations/20261116000000_vr_venezuela_policy_issue_key.sql"
+  "netlify/database/migrations/20261116000000_vr_venezuela_policy_issue_key.sql",
+  // Trump flagship: EO 14418 and EO 14419 move from immigration_reform to
+  // birthright_citizenship (yea_opposes). Wave 8 is applied and frozen.
+  "netlify/database/migrations/20270101001064_exec_rekey_birthright_eos_14418_14419.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");

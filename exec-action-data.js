@@ -3635,8 +3635,8 @@
         "publishedAt": "2026-08-11",
         "issues": [
           {
-            "issueKey": "immigration_reform",
-            "direction": "advances",
+            "issueKey": "birthright_citizenship",
+            "direction": "opposes",
             "isPrimary": true,
             "weight": 90,
             "plain": "Directs federal agencies to stop issuing or accepting documents recognizing citizenship for a person born here to two noncitizen parents in four listed situations, among them a parent who is an alien enemy or a foreign government employee. It narrows who is treated as a citizen at birth.",
@@ -3669,8 +3669,8 @@
         "publishedAt": "2026-08-11",
         "issues": [
           {
-            "issueKey": "immigration_reform",
-            "direction": "advances",
+            "issueKey": "birthright_citizenship",
+            "direction": "opposes",
             "isPrimary": true,
             "weight": 80,
             "plain": "Defines birth tourism — entering on a temporary visa in order to give birth on U.S. soil — and sets preventing it as the policy governing those visa classifications.",

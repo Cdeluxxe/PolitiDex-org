@@ -3849,8 +3849,8 @@
         "_whyThisRow": "WAVE 8 — THE UNLOCK, AND THE NEWEST DOCUMENT ON FILE. immigration_reform is a stated position on this profile — birthright citizenship and the courts — and until this wave it had NO formal action mapped to it at all. The position was written from EO 14160 and Trump v. CASA, so neither of those could have unlocked it even if seeded. This is a different document, signed thirteen months later, responding to a different Supreme Court decision, and it is what makes the position testable for the first time.",
         "issues": [
           {
-            "issueKey": "immigration_reform",
-            "direction": "advances",
+            "issueKey": "birthright_citizenship",
+            "direction": "opposes",
             "isPrimary": true,
             "weight": 90,
             "plain": "Directs federal agencies to stop issuing or accepting documents recognizing citizenship for a person born here to two noncitizen parents in four listed situations, among them a parent who is an alien enemy or a foreign government employee. It narrows who is treated as a citizen at birth.",
@@ -3885,8 +3885,8 @@
         "_whyThisRow": "WAVE 8 — THE SECOND DIFFERENT DOCUMENT ON THE UNLOCKED POSITION, AND THE RECENCY ANCHOR. EO 14418 makes immigration_reform testable; this one, signed the same day under a separate order number and a separate authority, keeps that read from resting on a single document. It is also the newest presidential document of any kind in this pass, so it is what the profile's latest-action date now points at.",
         "issues": [
           {
-            "issueKey": "immigration_reform",
-            "direction": "advances",
+            "issueKey": "birthright_citizenship",
+            "direction": "opposes",
             "isPrimary": true,
             "weight": 80,
             "plain": "Defines birth tourism — entering on a temporary visa in order to give birth on U.S. soil — and sets preventing it as the policy governing those visa classifications.",
