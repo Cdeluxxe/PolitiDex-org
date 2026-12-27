@@ -4087,6 +4087,286 @@
             "note": "Enacted and published as Public Law 119-38, approved November 19, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14224",
+        "executiveOrderNumber": 14224,
+        "title": "Designating English as the Official Language of the United States",
+        "actedAt": "2025-03-01",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/03/06/2025-03694/designating-english-as-the-official-language-of-the-united-states",
+        "sourceLabel": "Federal Register — Executive Order 14224, 90 FR 11363",
+        "frCitation": "90 FR 11363",
+        "frDocumentNumber": "2025-03694",
+        "publishedAt": "2025-03-06",
+        "issues": [
+          {
+            "issueKey": "english_official_language",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Designated English as the official language of the United States.",
+            "counts": "This issue is about making English the official language of the United States, which is the order's stated purpose.",
+            "rationale": "Section 1 states that 'it is in America's best interest for the Federal Government to designate one—and only one—official language' and concludes, 'Accordingly, this order designates English as the official language of the United States.' Section 3 carries out the designation and revokes Executive Order 13166."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-03-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14224 document record, 90 FR 11363",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/03/06/2025-03694/designating-english-as-the-official-language-of-the-united-states",
+            "note": "Signed March 1, 2025 and published March 6, 2025 at 90 FR 11363. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14201",
+        "executiveOrderNumber": 14201,
+        "title": "Keeping Men Out of Women's Sports",
+        "actedAt": "2025-02-05",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/11/2025-02513/keeping-men-out-of-womens-sports",
+        "sourceLabel": "Federal Register — Executive Order 14201, 90 FR 9279",
+        "frCitation": "90 FR 9279",
+        "frDocumentNumber": "2025-02513",
+        "publishedAt": "2025-02-11",
+        "issues": [
+          {
+            "issueKey": "trans_athletes",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Made it federal policy to oppose participation by athletes born male in women's sports and to pull federal funds from programs that allow it.",
+            "counts": "This issue is about letting transgender athletes compete on teams that match their gender identity. The order sets the opposite policy for women's sports.",
+            "rationale": "Section 1 states: 'it is the policy of the United States to rescind all funds from educational programs that deprive women and girls of fair athletic opportunities' and 'It shall also be the policy of the United States to oppose male competitive participation in women's sports more broadly.' Section 3 directs the Secretary of Education to enforce that policy under Title IX, and section 4 addresses sport governing bodies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14201 document record, 90 FR 9279",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/11/2025-02513/keeping-men-out-of-womens-sports",
+            "note": "Signed February 5, 2025 and published February 11, 2025 at 90 FR 9279. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14216",
+        "executiveOrderNumber": 14216,
+        "title": "Expanding Access to In Vitro Fertilization",
+        "actedAt": "2025-02-18",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/24/2025-03064/expanding-access-to-in-vitro-fertilization",
+        "sourceLabel": "Federal Register — Executive Order 14216, 90 FR 10451",
+        "frCitation": "90 FR 10451",
+        "frDocumentNumber": "2025-03064",
+        "publishedAt": "2025-02-24",
+        "issues": [
+          {
+            "issueKey": "ivf_access",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Set a policy of reliable access to IVF and directed recommendations to lower its cost and ease barriers to treatment.",
+            "counts": "This issue is about protecting access to IVF and helping families afford it, which is the policy the order states.",
+            "rationale": "Section 1 states: 'it is the policy of my Administration to ensure reliable access to IVF treatment, including by easing unnecessary statutory or regulatory burdens to make IVF treatment drastically more affordable.' Section 2 directs the Assistant to the President for Domestic Policy to submit recommendations within 90 days."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14216 document record, 90 FR 10451",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/24/2025-03064/expanding-access-to-in-vitro-fertilization",
+            "note": "Signed February 18, 2025 and published February 24, 2025 at 90 FR 10451. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14291",
+        "executiveOrderNumber": 14291,
+        "title": "Establishment of the Religious Liberty Commission",
+        "actedAt": "2025-05-01",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/07/2025-08134/establishment-of-the-religious-liberty-commission",
+        "sourceLabel": "Federal Register — Executive Order 14291, 90 FR 19417",
+        "frCitation": "90 FR 19417",
+        "frDocumentNumber": "2025-08134",
+        "publishedAt": "2025-05-07",
+        "issues": [
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Established a Religious Liberty Commission and made vigorous enforcement of federal religious-liberty protections executive-branch policy.",
+            "counts": "This issue is about protecting religious freedom and conscience rights, which the order names as its policy.",
+            "rationale": "Section 1 states: 'It shall be the policy of the executive branch to vigorously enforce the historic and robust protections for religious liberty enshrined in Federal law.' Section 2 establishes the Religious Liberty Commission. Weight is reduced because the commission advises rather than itself changing a legal protection."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14291 document record, 90 FR 19417",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/07/2025-08134/establishment-of-the-religious-liberty-commission",
+            "note": "Signed May 1, 2025 and published May 7, 2025 at 90 FR 19417. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14192",
+        "executiveOrderNumber": 14192,
+        "title": "Unleashing Prosperity Through Deregulation",
+        "actedAt": "2025-01-31",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/06/2025-02345/unleashing-prosperity-through-deregulation",
+        "sourceLabel": "Federal Register — Executive Order 14192, 90 FR 9065",
+        "frCitation": "90 FR 9065",
+        "frDocumentNumber": "2025-02345",
+        "publishedAt": "2025-02-06",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Set a policy of significantly reducing the cost of complying with federal regulations and required at least 10 prior regulations to be identified for elimination for each new one issued.",
+            "counts": "This issue is about cutting the number and cost of federal regulations, which is the order's stated policy.",
+            "rationale": "Section 1 states: 'It is the policy of my Administration to significantly reduce the private expenditures required to comply with Federal regulations' and 'for each new regulation issued, at least 10 prior regulations be identified for elimination.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14192 document record, 90 FR 9065",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/06/2025-02345/unleashing-prosperity-through-deregulation",
+            "note": "Signed January 31, 2025 and published February 6, 2025 at 90 FR 9065. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14302",
+        "executiveOrderNumber": 14302,
+        "title": "Reinvigorating the Nuclear Industrial Base",
+        "actedAt": "2025-05-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/29/2025-09801/reinvigorating-the-nuclear-industrial-base",
+        "sourceLabel": "Federal Register — Executive Order 14302, 90 FR 22595",
+        "frCitation": "90 FR 22595",
+        "frDocumentNumber": "2025-09801",
+        "publishedAt": "2025-05-29",
+        "issues": [
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed action to rebuild the nuclear energy industrial base, including fuel supply, faster licensing of advanced reactors, and restarting or building nuclear plants.",
+            "counts": "This issue is about building more nuclear power plants, including new reactors, which the order sets out to accelerate.",
+            "rationale": "Section 1 states: 'Swift and decisive action is required to jumpstart America's nuclear energy industrial base' including 'improving the efficiency with which advanced nuclear reactors are licensed.' Section 4 addresses funding for restart, completion, uprate, or construction of nuclear plants."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14302 document record, 90 FR 22595",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/29/2025-09801/reinvigorating-the-nuclear-industrial-base",
+            "note": "Signed May 23, 2025 and published May 29, 2025 at 90 FR 22595. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14288",
+        "executiveOrderNumber": 14288,
+        "title": "Strengthening and Unleashing America's Law Enforcement To Pursue Criminals and Protect Innocent Citizens",
+        "actedAt": "2025-04-28",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/02/2025-07790/strengthening-and-unleashing-americas-law-enforcement-to-pursue-criminals-and-protect-innocent",
+        "sourceLabel": "Federal Register — Executive Order 14288, 90 FR 18765",
+        "frCitation": "90 FR 18765",
+        "frDocumentNumber": "2025-07790",
+        "publishedAt": "2025-05-02",
+        "issues": [
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed support for state and local police, including training, pay and benefits, legal protections for officers, and enhanced sentences for crimes against officers.",
+            "counts": "This issue is about backing police and tougher penalties for violent crime, which the order directs.",
+            "rationale": "Section 1 says the Administration will 'protect and defend law enforcement officers wrongly accused and abused by State or local officials; and surge resources to officers in need.' Section 3 directs best practices to aggressively police communities, expanded training, increased pay and benefits, stronger legal protections, and enhanced sentences for crimes against law enforcement officers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14288 document record, 90 FR 18765",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/02/2025-07790/strengthening-and-unleashing-americas-law-enforcement-to-pursue-criminals-and-protect-innocent",
+            "note": "Signed April 28, 2025 and published May 2, 2025 at 90 FR 18765. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14296",
+        "executiveOrderNumber": 14296,
+        "title": "Keeping Promises to Veterans and Establishing a National Center for Warrior Independence",
+        "actedAt": "2025-05-09",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/14/2025-08683/keeping-promises-to-veterans-and-establishing-a-national-center-for-warrior-independence",
+        "sourceLabel": "Federal Register — Executive Order 14296, 90 FR 20369",
+        "frCitation": "90 FR 20369",
+        "frDocumentNumber": "2025-08683",
+        "publishedAt": "2025-05-14",
+        "issues": [
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed a National Center for Warrior Independence for homeless veterans, housing vouchers, and steps to improve veterans' care, benefits, and services.",
+            "counts": "This issue is about delivering better healthcare, benefits, and support for veterans, including homeless veterans.",
+            "rationale": "Section 2 directs the Secretary of Veterans Affairs to designate a National Center for Warrior Independence on the West Los Angeles VA Campus where homeless veterans 'can seek and receive the care, benefits, and services to which they are entitled.' Section 3 directs housing vouchers for homeless veterans, and section 5 directs steps to improve care, benefits, and services, including a plan to reduce appointment wait times."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14296 document record, 90 FR 20369",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/14/2025-08683/keeping-promises-to-veterans-and-establishing-a-national-center-for-warrior-independence",
+            "note": "Signed May 9, 2025 and published May 14, 2025 at 90 FR 20369. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };

@@ -83,6 +83,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001044_seed_exec_actions_wave15_hr185_veto.sql",
   // Wave 16: President Trump's Nov 19, 2025 signing of H.R. 4405 (Epstein Files Transparency Act, Public Law 119-38).
   "netlify/database/migrations/20270101001060_seed_exec_actions_wave16_hr4405_signing.sql",
+  // Wave 17: eight 2025 Trump executive orders closing stance-only gaps.
+  "netlify/database/migrations/20270101001063_exec_actions_wave17_trump_flagship.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -165,7 +167,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 90, `the seed carries ninety actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 98, `the seed carries ninety-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -651,8 +653,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 59 && C.directive === 15 && C.vetoed_law === 5,
-    `class split is 11 laws + 59 orders + 15 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 67 && C.directive === 15 && C.vetoed_law === 5,
+    `class split is 11 laws + 67 orders + 15 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -717,8 +719,24 @@ if (sum && sumAll) {
   // The accountability stances pass (Nov 2026) reopened exactly three holes: its
   // stated positions on three new keys have no action on file yet.
   // Wave 15 (H.R. 185 veto) covers epstein_files_transparency, leaving 2 of the 3 accountability keys without an executive action.
-  ok(A.noActionFound === ACCOUNTABILITY_KEYS.length - 1,
-    `every stated position outside the remaining two accountability keys has at least one action on file in the current-term scope (noActionFound ${A.noActionFound})`);
+  // Wave 17 (Trump flagship gap fill). The count pin above went stale on main before
+  // this wave: later stated-position waves filed Trump cards on keys with no
+  // executive action, and origin/main reads noActionFound 58 against the old pin of
+  // ACCOUNTABILITY_KEYS.length - 1 (2). This wave files eight executive orders that
+  // close eight of those holes (trans_athletes, religious_liberty, back_police,
+  // veterans, gov_regulation, nuclear_power, english_official_language, ivf_access)
+  // and adds nine stated positions on record-only topics whose formal actions are
+  // signed laws outside this executive seed (usaid_foreign_aid, gov_waste, medicaid,
+  // water_storage, snap_benefits, econ_smallbiz, health_rural, gov_services,
+  // tech_innovation): 58 - 8 + 9 = 59. Rather than re-pin a bare number, the holes
+  // are pinned BY KEY, so a new stated position with no executive action, or a hole
+  // that quietly closes, still fails here.
+  const NO_ACTION_FOUND_KEYS = ["public_health_vs_chemical_liability", "no_new_wars", "no_tax_on_tips", "social_security", "ev_mandates", "sanctuary_cities", "mail_voting", "pro_life", "china_policy", "israel_support", "proof_of_citizenship", "border_wall", "free_speech", "edu_parental", "permitting_reform", "child_tax_credit", "housing_first_time", "school_safety", "civics_education", "ai_regulation", "military_pay_families", "long_term_care", "yemen_policy", "justice_balance", "lands_preserve", "farm_programs", "government_shutdowns", "infrastructure", "institutional_homebuyers", "stock_trading_ban", "datacenter_power", "retirement_savings", "aca_subsidies", "guard_authority", "nato_commitment", "bail_reform", "gov_balance", "chips_manufacturing", "death_penalty", "asylum_rules", "rural_ag", "cannabis_reform", "senate_filibuster", "fed_independence", "debt_ceiling", "nuclear_weapons", "immig_legal", "justice_reform", "taiwan_support", "russia_sanctions", "usaid_foreign_aid", "gov_waste", "medicaid", "water_storage", "snap_benefits", "econ_smallbiz", "health_rural", "gov_services", "tech_innovation"];
+  const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
+    .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
+  ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
+     JSON.stringify(noActionFoundKeys) === JSON.stringify([...NO_ACTION_FOUND_KEYS].sort()),
+    `stated positions with no current-term executive action are exactly the ${NO_ACTION_FOUND_KEYS.length} pinned keys (noActionFound ${A.noActionFound}; got ${noActionFoundKeys.join(", ")})`);
   {
     const pmap = ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {};
     const holeKey = Object.keys(pmap).sort().find((k) => {
