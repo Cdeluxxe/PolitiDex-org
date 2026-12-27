@@ -1652,6 +1652,9 @@
       if (fn(window.openModal)) { window.openModal(pid); opened = true; }
       else if (fn(window._pdxOpenFullProfileModal)) { window._pdxOpenFullProfileModal(pid); opened = true; }
     } catch (e) {}
+    if (opened && !opts.issue && !opts.section) {
+      try { restoreProfileScrollState(pid); } catch (e) {}
+    }
     if (!opened) return false;
 
     // Neither of these may take the open down with them. The modal is already
@@ -2429,6 +2432,108 @@
     window.addEventListener('load', wrapNavJump);
   })();
 
+  // ── Scroll & open-branch restore across /i/ navigation & Android Back ──
+  var PF_SCROLL_PREFIX = 'pdx_pf_scroll_state:';
+  var PF_SCROLL_TTL_MS = 30 * 60 * 1000;
+  function pfScrollKey(pid) { return PF_SCROLL_PREFIX + String(pid || ''); }
+  function saveProfileScrollState(pid) {
+    try {
+      if (typeof sessionStorage === 'undefined' || !sessionStorage) return;
+      var id = String(pid || window._pdxCurrentProfileId || fromPath() || '').trim();
+      if (!id) return;
+      var mb = typeof document !== 'undefined' ? document.getElementById('modal-body') : null;
+      var scrollTop = mb ? (mb.scrollTop || 0) : 0;
+      var branches = [];
+      if (typeof document !== 'undefined') {
+        var openEls = document.querySelectorAll('[data-pdxtree-branch][data-pdxtree-open="1"]');
+        for (var i = 0; i < openEls.length; i++) {
+          var bk = openEls[i].getAttribute('data-pdxtree-branch');
+          if (bk && branches.indexOf(bk) === -1) branches.push(bk);
+        }
+      }
+      if (scrollTop > 0 || branches.length > 0) {
+        sessionStorage.setItem(pfScrollKey(id), JSON.stringify({
+          scrollTop: scrollTop,
+          branches: branches,
+          ts: Date.now()
+        }));
+      }
+    } catch (e) {}
+  }
+  function applySavedBranches(branches) {
+    if (!branches || !branches.length || typeof document === 'undefined') return false;
+    var found = false;
+    for (var i = 0; i < branches.length; i++) {
+      var br = document.querySelector('[data-pdxtree-branch="' + branches[i] + '"]');
+      if (!br) continue;
+      found = true;
+      br.setAttribute('data-pdxtree-open', '1');
+      var btn = br.querySelector('[data-pdxtree-toggle]');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      var panel = br.querySelector('.pdxtree-panel');
+      if (panel) panel.removeAttribute('hidden');
+    }
+    return found;
+  }
+  function restoreProfileScrollState(pid) {
+    try {
+      if (typeof sessionStorage === 'undefined' || !sessionStorage) return false;
+      var id = String(pid || window._pdxCurrentProfileId || fromPath() || '').trim();
+      if (!id) return false;
+      if (topicFromUrl() || sectionFromHash()) return false;
+      var raw = sessionStorage.getItem(pfScrollKey(id));
+      if (!raw) return false;
+      var saved = JSON.parse(raw);
+      if (!saved || (Date.now() - (saved.ts || 0)) > PF_SCROLL_TTL_MS) {
+        sessionStorage.removeItem(pfScrollKey(id));
+        return false;
+      }
+      var cancelled = false;
+      var cancel = function () { cancelled = true; };
+      if (typeof window !== 'undefined') {
+        window.addEventListener('wheel', cancel, { once: true, passive: true });
+        window.addEventListener('touchstart', cancel, { once: true, passive: true });
+      }
+      var apply = function () {
+        if (cancelled) return;
+        applySavedBranches(saved.branches || []);
+        var mb = typeof document !== 'undefined' ? document.getElementById('modal-body') : null;
+        if (mb && typeof saved.scrollTop === 'number' && saved.scrollTop > 0) {
+          mb.scrollTop = saved.scrollTop;
+        }
+      };
+      apply();
+      [60, 220, 480].forEach(function (ms) {
+        setTimeout(function () {
+          apply();
+          if (ms === 480) {
+            try { sessionStorage.removeItem(pfScrollKey(id)); } catch (eR) {}
+          }
+        }, ms);
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('click', function (ev) {
+      var t = ev && ev.target;
+      if (!t || !t.closest) return;
+      var issueLink = t.closest('a[href^="/i/"], a[href^="/issue/"], .pdxtree-file');
+      if (issueLink && (window._pdxCurrentProfileId || fromPath())) {
+        saveProfileScrollState(window._pdxCurrentProfileId || fromPath());
+      }
+    }, true);
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('pagehide', function () {
+      if (window._pdxCurrentProfileId || fromPath()) saveProfileScrollState(window._pdxCurrentProfileId || fromPath());
+    });
+    window.addEventListener('pageshow', function (ev) {
+      var pid = window._pdxCurrentProfileId || fromPath();
+      if (pid && ev && ev.persisted) restoreProfileScrollState(pid);
+    });
+  }
+
   window.addEventListener('popstate', function () {
     try {
       if (window._pdxSuppressNextJumpPop) { window._pdxSuppressNextJumpPop = false; return; }
@@ -2463,6 +2568,7 @@
       if (pid) {
         try { var tspec = sectionFromHash(); if (tspec && topicFromUrl()) jumpToSectionSpec(tspec); } catch (e) {}
         jumpToTopicFromUrl();
+        try { restoreProfileScrollState(pid); } catch (e) {}
       }
     } catch (e) {}
   });
