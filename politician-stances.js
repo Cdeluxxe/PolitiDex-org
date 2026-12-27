@@ -8891,6 +8891,114 @@
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-11-07", date:"2025-11-07", link:"https://x.com/RepThomasMassie/status/1986829910577426800", excerpt:"\"It’s a conservative principle that passing laws and spending money should require more than a majority. If you make it easier to pass laws and spend money, you’ll get more of both. This is why the Senate should not nuke the filibuster. It will come back to bite us.\"" }
         ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Tackle the Cost of Living", icon:"🏠", pos:"support", issueKey:"cost_living", issueStance:"support", claim:'campaign',
+        text:"On grocery prices, he posted: “Grocery prices are insane. They’re still rising. Addressing this problem should be the number one priority of every elected leader.”",
+        evidence:"Post on X, August 3, 2026, saying rising grocery prices should be the top priority of every elected leader.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-08-03.",
+        source:{label:"x.com — social media post, 2026-08-03", url:"https://x.com/RepThomasMassie/status/2084324918842315105"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-08-03", date:"2026-08-03", link:"https://x.com/RepThomasMassie/status/2084324918842315105", excerpt:"\"Grocery prices are insane. They’re still rising. Addressing this problem should be the number one priority of every elected leader. End the stupid foreign wars and focus on this issue. It’s one of the main reasons socialists are gaining power.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"SNAP Food Assistance", icon:"🛒", pos:"support", issueKey:"snap_benefits", issueStance:"support", claim:'campaign',
+        text:"During the shutdown, he posted: “We should reconvene to vote on paying soldiers, paying air-traffic controllers, & even funding food stamps (but withhold money for sugary drinks).”",
+        evidence:"Post on X, October 28, 2025, calling on the House to reconvene and vote to fund food stamps, while withholding money for sugary drinks.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-10-28.",
+        source:{label:"x.com — social media post, 2025-10-28", url:"https://x.com/RepThomasMassie/status/1983245687815803344"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-10-28", date:"2025-10-28", link:"https://x.com/RepThomasMassie/status/1983245687815803344", excerpt:"\"During this shutdown the House has been on recess. We should reconvene to vote on paying soldiers, paying air-traffic controllers, & even funding food stamps (but withhold money for sugary drinks). Eventually we’ll pay for everything people want and defund stuff we don’t need.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Military Pay & Families", icon:"🎖️", pos:"support", issueKey:"military_pay_families", issueStance:"support", claim:'campaign',
+        text:"During the shutdown, he posted: “We should reconvene to vote on paying soldiers, paying air-traffic controllers, & even funding food stamps (but withhold money for sugary drinks).”",
+        evidence:"Post on X, October 28, 2025, calling on the House to reconvene and vote on paying soldiers.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-10-28.",
+        source:{label:"x.com — social media post, 2025-10-28", url:"https://x.com/RepThomasMassie/status/1983245687815803344"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-10-28", date:"2025-10-28", link:"https://x.com/RepThomasMassie/status/1983245687815803344", excerpt:"\"During this shutdown the House has been on recess. We should reconvene to vote on paying soldiers, paying air-traffic controllers, & even funding food stamps (but withhold money for sugary drinks). Eventually we’ll pay for everything people want and defund stuff we don’t need.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Faster Permits & Reviews", icon:"✂️", pos:"support", issueKey:"permitting_reform", issueStance:"support", claim:'campaign',
+        text:"After meeting Kentucky electric cooperative leaders, he posted that “they thanked me for voting for the SPEED Act and PERMIT Act—both of which passed the House.”",
+        evidence:"Post on X, April 28, 2026, noting that Kentucky electric cooperative leaders thanked him for voting for the SPEED Act and the PERMIT Act, both of which passed the House.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-04-28.",
+        source:{label:"x.com — social media post, 2026-04-28", url:"https://x.com/RepThomasMassie/status/2049232569930043502"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-28", date:"2026-04-28", link:"https://x.com/RepThomasMassie/status/2049232569930043502", excerpt:"\"Today, I spoke to leaders of @KyElectricCoops as they convened in DC. I updated them on what I've been working on in Congress, and they thanked me for voting for the SPEED Act and PERMIT Act—both of which passed the House. Thank you for keeping the lights on in Kentucky!\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Bank & Financial Rules", icon:"🏦", pos:"support", issueKey:"financial_regulation", issueStance:"support", claim:'campaign',
+        text:"After meeting Kentucky credit union leaders, he posted: “I'm cosponsoring H.R. 507, the Veterans Member Business Loan Act, to exclude credit union financing for veteran-owned businesses from the artificial caps on lending.”",
+        evidence:"Post on X, March 10, 2026, saying he is cosponsoring H.R. 507 to exclude credit union financing for veteran-owned businesses from artificial lending caps.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-03-10.",
+        source:{label:"x.com — social media post, 2026-03-10", url:"https://x.com/RepThomasMassie/status/2031490333788295560"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-03-10", date:"2026-03-10", link:"https://x.com/RepThomasMassie/status/2031490333788295560", excerpt:"\"Last week, I met with leaders from @KYCreditUnions. I like the community-focused approach they bring to banking. I'm cosponsoring H.R. 507, the Veterans Member Business Loan Act, to exclude credit union financing for veteran-owned businesses from the artificial caps on lending.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Innovation & Light Rules", icon:"📡", pos:"support", issueKey:"tech_innovation", issueStance:"support", claim:'campaign',
+        text:"Replying about technology, he wrote: “Open AI is the key. Legalize math and technology, don’t ban or restrict it. Let the people have it; do not reserve it to the politicians or corporations.”",
+        evidence:"Reply on X, December 7, 2026, saying math and technology should be legalized rather than banned or restricted, and should not be reserved to politicians or corporations.",
+        detail:"Campaign claim, not a vote — x.com — social media post (reply), 2026-12-07.",
+        source:{label:"x.com — social media post (reply), 2026-12-07", url:"https://x.com/RepThomasMassie/status/2129731642348749152"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post (reply), 2026-12-07", date:"2026-12-07", link:"https://x.com/RepThomasMassie/status/2129731642348749152", excerpt:"\"It’s laudable to be a patriot to your country, but socialism doesn’t work. Open AI is the key. Legalize math and technology, don’t ban or restrict it. Let the people have it; do not reserve it to the politicians or corporations.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Health Care Price Transparency", icon:"💲", pos:"support", issueKey:"health_price_transparency", issueStance:"support", claim:'campaign',
+        text:"Listing health-care reforms in a reply, he wrote: “Price transparency,” alongside insurance based on actual risk, association plans, and investigating PBMs.",
+        evidence:"Reply on X, November 24, 2025, listing price transparency among the health-care reforms he named.",
+        detail:"Campaign claim, not a vote — x.com — social media post (reply), 2025-11-24.",
+        source:{label:"x.com — social media post (reply), 2025-11-24", url:"https://x.com/RepThomasMassie/status/1992972982273421763"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post (reply), 2025-11-24", date:"2025-11-24", link:"https://x.com/RepThomasMassie/status/1992972982273421763", excerpt:"\"Price transparency Insurance based on actual risk Association plans Eliminate “certificates of need” (state) Investigate PBMs Primary care models\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Immigrant Benefit Eligibility", icon:"🧾", pos:"support", issueKey:"immigrant_benefits", issueStance:"support", claim:'campaign',
+        text:"Opposing refugee welfare, he posted: “No more refugee welfare. America First.”",
+        evidence:"Post on X, January 26, 2026, calling for an end to refugee welfare.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-01-26.",
+        source:{label:"x.com — social media post, 2026-01-26", url:"https://x.com/RepThomasMassie/status/2015844039686336884"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-01-26", date:"2026-01-26", link:"https://x.com/RepThomasMassie/status/2015844039686336884", excerpt:"\"No more refugee welfare. America First.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Pathways to Citizenship", icon:"🛂", pos:"oppose", issueKey:"immigration_reform", issueStance:"oppose", claim:'campaign',
+        text:"On the agricultural amnesty bill, a post on his account quoted him: “47 Republicans have sponsored the Agricultural Amnesty Bill... If there were activity on that bill, I would oppose it.”",
+        evidence:"Post on X, July 21, 2026, quoting him saying he would oppose H.R. 9535, the agricultural workforce bill that would provide a pathway to legal status.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-07-21.",
+        source:{label:"x.com — social media post, 2026-07-21", url:"https://x.com/RepThomasMassie/status/2079665059790545303"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-21", date:"2026-07-21", link:"https://x.com/RepThomasMassie/status/2079665059790545303", excerpt:"\"47 Republicans have sponsored the Agricultural Amnesty Bill... If there were activity on that bill, I would oppose it.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Power Grid Reliability", icon:"🔌", pos:"oppose", issueKey:"grid_reliability", issueStance:"oppose", claim:'campaign',
+        text:"Replying about a bill that forced unprofitable power plants to stay open, he wrote: “Reduce regulations and let plants that can’t compete fail.”",
+        evidence:"Reply on X, December 18, 2025, opposing a federal mandate that forced private companies to keep unprofitable power plants in operation.",
+        detail:"Campaign claim, not a vote — x.com — social media post (reply), 2025-12-18.",
+        source:{label:"x.com — social media post (reply), 2025-12-18", url:"https://x.com/RepThomasMassie/status/2001676461301006834"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post (reply), 2025-12-18", date:"2025-12-18", link:"https://x.com/RepThomasMassie/status/2001676461301006834", excerpt:"\"Reduce regulations and let plants that can’t compete fail. This bill was written to force companies in states that currently create surplus power to sell power to states that have a power deficit (in many cases due to their own stupidity). Free market prices solve this.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Military Strikes on Cartels", icon:"🎯", pos:"oppose", issueKey:"cartel_strikes", issueStance:"oppose", claim:'campaign',
+        text:"Describing the articles of impeachment he introduced against the Secretary of War, he posted that they “address how @SecWar ignored US law designed to mitigate civilian casualties, his extrajudicial executions at sea.”",
+        evidence:"Post on X, September 23, 2026, saying his articles of impeachment address extrajudicial executions at sea.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-09-23.",
+        source:{label:"x.com — social media post, 2026-09-23", url:"https://x.com/RepThomasMassie/status/2102736192076980700"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-09-23", date:"2026-09-23", link:"https://x.com/RepThomasMassie/status/2102736192076980700", excerpt:"\"The articles of impeachment also address how @SecWar ignored US law designed to mitigate civilian casualties, his extrajudicial executions at sea, the abduction of President Maduro, the bombing campaign in Yemen, and his efforts to chill free speech.\"" }
+        ] },
+      // ── Thomas Massie multi-key X stance sweep (Dec 27, 2026) ──
+      { topic:"Yemen", icon:"🇾🇪", pos:"oppose", issueKey:"yemen_policy", issueStance:"oppose", claim:'campaign',
+        text:"Describing the articles of impeachment he introduced against the Secretary of War, he posted that they address “the bombing campaign in Yemen.”",
+        evidence:"Post on X, September 23, 2026, saying his articles of impeachment address the bombing campaign in Yemen.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-09-23.",
+        source:{label:"x.com — social media post, 2026-09-23", url:"https://x.com/RepThomasMassie/status/2102736192076980700"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-09-23", date:"2026-09-23", link:"https://x.com/RepThomasMassie/status/2102736192076980700", excerpt:"\"The articles of impeachment also address how @SecWar ignored US law designed to mitigate civilian casualties, his extrajudicial executions at sea, the abduction of President Maduro, the bombing campaign in Yemen, and his efforts to chill free speech.\"" }
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
