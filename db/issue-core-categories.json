@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 252,
+  "count": 253,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -83,6 +83,7 @@
     "family_support": "economy_cost_of_living",
     "farm_programs": "economy_cost_of_living",
     "fed_independence": "checks_and_balances",
+    "federal_childcare_role": "economy_cost_of_living",
     "federal_workforce_cuts": "spending_debt_waste",
     "financial_regulation": "economy_cost_of_living",
     "fisa_surveillance": "civil_rights_culture",

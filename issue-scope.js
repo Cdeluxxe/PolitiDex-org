@@ -435,6 +435,12 @@
       pole: 'Advanced = the vote added, kept or tightened rules on how plans use prior authorization. Against = it repealed, loosened or blocked them.',
     },
     // Drug & Vaccine Liability key (Dec 18, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    // Federal Role in Child Care key (Dec 27, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    federal_childcare_role: {
+      inn: 'Whether the federal government should fund or provide childcare services at all: the federal role itself, including whether federal help reaches family, relative or stay-at-home care.',
+      out: 'Support or opposition to specific subsidized childcare programs, child-care costs and access to pre-K and early learning (Affordable Child Care), the child tax credit (Child Tax Credit) and paid family leave (Paid Family & Medical Leave).',
+      pole: 'Advanced = the vote had the federal government fund or provide childcare. Against = it ended, cut or barred a federal role in providing childcare.',
+    },
     pharma_liability: {
       inn: 'Federal liability shields, lawsuit immunity, damages caps and state tort preemption covering pharmaceutical, vaccine and medical-product manufacturers, distributors or prescribers, including the PREP Act, the 1986 Vaccine Injury Compensation Program civil-lawsuit bar, COVID-19 vaccine immunity and FDA-approved product liability shields.',
       out: 'Vaccine mandates and workplace or school medical requirements (Medical Freedom), prescription drug pricing and PBM rules (Lower Prescription Drug Prices), general corporate governance (Corporate Accountability) and routine FDA approval standards (Food & Drug Safety).',
@@ -681,6 +687,7 @@
     air_quality: "Whether to limit air pollution, such as soot, smog and engine emissions, so the air is clean and safe to breathe.",
     congress_accountability: "Whether Congress, its members and its staff should face background checks, disclosure and other rules that hold them to account.",
     prior_auth_reform: "Whether to set rules on how health plans use prior authorization, such as decision deadlines, public reporting and limits on automated denials.",
+    federal_childcare_role: "Whether the federal government should fund or provide childcare services.",
     pharma_liability: "Whether to end or narrow federal lawsuit shields for pharmaceutical, vaccine and medical-product manufacturers so injured patients can sue in court.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",

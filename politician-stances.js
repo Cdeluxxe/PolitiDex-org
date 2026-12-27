@@ -8856,7 +8856,7 @@
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-30", date:"2026-04-30", link:"https://x.com/RepThomasMassie/status/2049770974703124484", excerpt:"\"I will vote YES on 3 important MAHA amendments to the farm bill TODAY: ... ✅prohibit purchase of sugary soda with SNAP card\"" }
         ] },
       // ── Thomas Massie flagship gap fill (Dec 27, 2026) ──
-      { topic:"Affordable Child Care", icon:"🧸", pos:"oppose", issueKey:"child_care", issueStance:"oppose", claim:'campaign',
+      { topic:"Federal Role in Child Care", icon:"🧸", pos:"mixed", issueKey:"federal_childcare_role", issueStance:"mixed", claim:'campaign',
         text:"On daycare fraud in Minnesota, he posted: “The fraud in MN is insane and should be prosecuted, but I have questions: When did it become the federal government’s role to provide daycare? Can grandmas get payments if they care for grandkids? why not? Do moms who work at home or on a farm qualify for this assistance?”",
         evidence:"Post on X, December 31, 2025, questioning the federal government’s role in providing daycare.",
         detail:"Campaign claim, not a vote — x.com — social media post, 2025-12-31.",

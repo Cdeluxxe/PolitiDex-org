@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 252,
+  "count": 253,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -83,6 +83,7 @@
     "family_support",
     "farm_programs",
     "fed_independence",
+    "federal_childcare_role",
     "federal_workforce_cuts",
     "financial_regulation",
     "fisa_surveillance",
@@ -1158,6 +1159,17 @@
       "fed independence",
       "federal reserve independence",
       "independent fed"
+    ],
+    "federal_childcare_role": [
+      "federal role in child care",
+      "federal role in childcare",
+      "federal daycare",
+      "federal child care",
+      "federal childcare",
+      "government daycare",
+      "government-provided daycare",
+      "federally funded daycare",
+      "federal government’s role to provide daycare"
     ],
     "federal_workforce_cuts": [
       "federal workforce",

@@ -626,6 +626,18 @@
       // child tax credit & family support, same family. Child-care costs stay on child_care.
       // POLARITY: 'support' = raise it or widen who gets it. 'oppose' = cut it or add limits.
       // No `lean`.
+      // Federal Role in Child Care key (Dec 27, 2026); added at the owner's request for
+      // Thomas Massie's Dec 31, 2025 post questioning the federal government's role in daycare.
+      // SCOPE (federal_childcare_role): whether the federal government should fund or provide
+      // childcare services at all — the federal role itself, including whether federal help
+      // reaches family, relative or stay-at-home care. Distinct from child_care, which tracks
+      // support or oppose for specific subsidized childcare programs, costs and pre-K access.
+      // A narrower key under Affordable Child Care, same family.
+      // POLARITY: 'support' = the federal government should fund or provide childcare.
+      // 'oppose' = it should not. 'mixed' = questions or conditions the federal role without
+      // taking a side. No `lean`.
+      federal_childcare_role: { label: '🧸 Federal Role in Child Care', chip: 'Whether the federal government should fund or provide childcare services', cat: 'family', parent: 'child_care', stanceKeys: [], keywords: ['federal role in child care','federal role in childcare','federal daycare','federal child care','federal childcare','government daycare','government-provided daycare','federally funded daycare',"federal government’s role to provide daycare"] },
+
       child_tax_credit: { label: '👶 Child Tax Credit', chip: 'Keep and expand the child tax credit, including for families with low earnings', cat: 'family', parent: 'family_support', stanceKeys: [], keywords: ['child tax credit','ctc','refundable child tax credit','per-child credit'] },
 
       // ── Healthcare ──
@@ -2148,7 +2160,7 @@
     var CORE_NATIONAL_ISSUES = [
       { key: 'economy_cost_of_living', label: '💵 Economy, Cost of Living & Infrastructure',
         blurb: 'Jobs, wages, inflation, taxes on households, housing, the cost of raising children, money and digital assets, the rules the tech and AI industries build under, and the public works — roads, transit, broadband — the rest of it runs on.',
-        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation'] },
+        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
         keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits'] },

@@ -555,3 +555,11 @@ eight are standalone. No key was refused.
 - **Family:** Healthcare Costs & Access.
 - **Bills:** H.R. 4388 (PREP Repeal Act), S. 3853 and H.R. 4668 (End the Vaccine Carveout Act), H.R. 1432 (LIABLE Act), H.R. 9672 (Vaccine Injury Compensation Modernization Act of 2026, Sec. 3(d) PREP Act liability preservation), and H.R. 8840 (Fair Care Act of 2026, Sec. 383 & Sec. 386), in migration 20270101001051.
 - **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.
+
+## Federal Role in Child Care key (1 key)
+
+- **Parent: child_care (Affordable Child Care):** federal_childcare_role. Added at the owner's request (Dec 27, 2026) for Thomas Massie's Dec 31, 2025 X post questioning the federal government's role in providing daycare. child_care tracks support or oppose for specific subsidized childcare programs, costs and pre-K access; this key tracks whether the federal government should fund or provide childcare services at all.
+- **Direction note:** 'support' = the federal government should fund or provide childcare. 'oppose' = it should not. 'mixed' = questions or conditions the federal role without taking a side.
+- **Family:** Economy, Cost of Living & Infrastructure.
+- **Bills:** none mapped.
+- **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001065.
