@@ -549,7 +549,9 @@ export async function run(deps: {
   // that aged out of the 6,000-entry seen ledger before it existed.
   const SEEN_CURSOR_KEY = "seen-durable-cursor.json";
   if (fresh) {
-    await loadDurableSeen(fo.state ? null : freshStore, fresh, { log });
+    // Load every shard: links harvested later in the run can hash to a shard
+    // that no current frontier URL uses, and an aged-out URL must still be recognised.
+    await loadDurableSeen(fo.state ? null : freshStore, fresh, { all: true, log });
     if (!fo.state && deps.store && freshStore) {
       let cursor = "";
       try { cursor = String((await freshStore.get(SEEN_CURSOR_KEY, { type: "json" }))?.cursor || ""); } catch { cursor = ""; }

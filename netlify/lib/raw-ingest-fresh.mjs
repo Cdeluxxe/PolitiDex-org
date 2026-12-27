@@ -401,13 +401,14 @@ export function rememberFetched(state, urls) {
 }
 
 /**
- * Load the durable shards this run needs: the shards of every frontier URL
- * (selection and merge check them) — all shards when `all` is set. A shard that
+ * Load the durable shards. By default every shard is loaded, because links
+ * harvested during the run can hash to a shard no current frontier URL uses.
+ * Pass `all: false` to load only the shards of the current frontier URLs. A shard that
  * does not exist yet is seeded from the recent seen ledger, so URLs fetched
  * before this memory existed and still in the ledger are kept. URLs that had
  * already aged out of the ledger are caught by the raw-store check below.
  */
-export async function loadDurableSeen(store, state, { all = false, log = console.log } = {}) {
+export async function loadDurableSeen(store, state, { all = true, log = console.log } = {}) {
   if (!state) return state;
   if (!state.durable) state.durable = new Set();
   if (!state.durableLoaded) state.durableLoaded = Array.from({ length: SEEN_SHARDS }, () => false);

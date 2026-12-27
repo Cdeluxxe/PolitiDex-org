@@ -75,6 +75,27 @@ await t("durable memory: a fetched URL stays remembered after it ages out of the
   assert.equal(F.mergeFrontier(st2, [cand("chip_roy", url)]), 0, "harvest does not re-queue it");
 });
 
+await t("durable memory: a run loads every shard, so an aged-out URL harvested while off the frontier is not re-queued", async () => {
+  const store = mem();
+  const old = "https://roy.house.gov/media/press-releases/roy-old-statement-on-drug-costs";
+  let state = F.normaliseFreshState(null, null);
+  await F.loadDurableSeen(store, state);
+  F.markSeen(state, [old], "2026-12-01T00:00:00.000Z");
+  await F.saveDurableSeen(store, state);
+  // Later run: the URL has left the frontier and aged out of the ledger, then a page links to it again.
+  const next = F.normaliseFreshState({ items: {} }, { urls: {} });
+  await F.loadDurableSeen(store, next);
+  assert.equal(F.mergeFrontier(next, [cand("chip_roy", old)]), 0, "harvest does not re-queue the aged-out URL");
+  let other = null;
+  for (let i = 0; i < 500 && !other; i++) {
+    const u = "https://roy.house.gov/media/press-releases/other-" + i;
+    if (F.seenShardOf(F.seenHash(u)) !== F.seenShardOf(F.seenHash(old))) other = u;
+  }
+  const next2 = F.normaliseFreshState({ items: { chip_roy: [cand("chip_roy", other)] } }, { urls: {} });
+  await F.loadDurableSeen(store, next2);
+  assert.equal(F.mergeFrontier(next2, [cand("chip_roy", old)]), 0, "still remembered when the frontier only touches other shards");
+});
+
 await t("durable memory: saving a shard that was not loaded merges with the stored shard", async () => {
   const store = mem();
   const urls = Array.from({ length: 60 }, (_, i) => `https://example.house.gov/media/press-releases/release-${i}`);
