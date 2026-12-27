@@ -3086,6 +3086,49 @@
         sources:[
           { type:"remarks (YouTube, C-SPAN)", label:"YouTube — C-SPAN | President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025 (at 1:16)", date:"2025-08-25", link:"https://youtu.be/e2ai4Ht0axs?t=76", excerpt:"\"if you burn a flag you get one year in jail. No early uh exits. No, nothing. You get one year in jail.\"" }
         ] },
+      // ── President Donald J. Trump X stance sweep (Dec 27, 2026) — his own posts on @realDonaldTrump ──
+      { topic:"Section 230", icon:"🌐", pos:"oppose", issueKey:"section_230", issueStance:"oppose",
+        text:"Calls for ending Section 230, the legal shield for online platforms. Pressing Congress on the defense bill in December 2020, he posted, \"I will not stand by and watch this travesty of a bill happen without reigning in Big Tech. End Section 230 now, before it is too late. So bad for our Country.\"",
+        evidence:"@realDonaldTrump on X, Dec. 26, 2020: \"End Section 230 now, before it is too late.\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-12-26",
+        source:{label:"x.com — @realDonaldTrump post, Dec. 26, 2020", url:"https://x.com/realDonaldTrump/status/1342813418177392649"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 26, 2020", date:"2020-12-26", link:"https://x.com/realDonaldTrump/status/1342813418177392649", excerpt:"I will not stand by and watch this travesty of a bill happen without reigning in Big Tech. End Section 230 now, before it is too late. So bad for our Country. Show courage, and do what’s right!!!" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 8, 2020", date:"2020-12-08", link:"https://x.com/realDonaldTrump/status/1336318760106471424", excerpt:"Must include a termination of Section 230 (for National Security purposes)" }
+        ] },
+      { topic:"Protect Medicare", icon:"🩺", pos:"support", issueKey:"medicare", issueStance:"support",
+        text:"Pledges to protect Medicare. In the closing days of the 2020 campaign, he posted, \"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!\"",
+        evidence:"@realDonaldTrump on X, Oct. 28, 2020: \"protect Social Security and Medicare\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-28",
+        source:{label:"x.com — @realDonaldTrump post, Oct. 28, 2020", url:"https://x.com/realDonaldTrump/status/1321592957565202432"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 28, 2020", date:"2020-10-28", link:"https://x.com/realDonaldTrump/status/1321592957565202432", excerpt:"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!" }
+        ] },
+      { topic:"Health Care Price Transparency", icon:"💲", pos:"support", issueKey:"health_price_transparency", issueStance:"support",
+        text:"Calls for requiring price transparency in health care. In the closing days of the 2020 campaign, he posted, \"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!\"",
+        evidence:"@realDonaldTrump on X, Oct. 28, 2020: \"require price transparency\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-28",
+        source:{label:"x.com — @realDonaldTrump post, Oct. 28, 2020", url:"https://x.com/realDonaldTrump/status/1321592957565202432"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 28, 2020", date:"2020-10-28", link:"https://x.com/realDonaldTrump/status/1321592957565202432", excerpt:"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 31, 2020", date:"2020-10-31", link:"https://x.com/realDonaldTrump/status/1322687937570635777", excerpt:"We will end surprise medical billing, require price transparency, lower drug prices even more, and we will always protect patients with pre-existing conditions!" }
+        ] },
+      { topic:"Immigrant Benefit Eligibility", icon:"🧾", pos:"support", issueKey:"immigrant_benefits", issueStance:"support",
+        text:"Backs removing people in the country illegally from Medicaid. Urging Republicans to pass the 2025 budget bill, he posted that it \"will kick millions of Illegal Aliens off of Medicaid to PROTECT it for those who are the ones in real need.\"",
+        evidence:"@realDonaldTrump on X, May 16, 2025: \"it will kick millions of Illegal Aliens off of Medicaid to PROTECT it for those who are the ones in real need.\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2025-05-16",
+        source:{label:"x.com — @realDonaldTrump post, May 16, 2025", url:"https://x.com/realDonaldTrump/status/1923427418913616200"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, May 16, 2025", date:"2025-05-16", link:"https://x.com/realDonaldTrump/status/1923427418913616200", excerpt:"Not only does it cut Taxes for ALL Americans, but it will kick millions of Illegal Aliens off of Medicaid to PROTECT it for those who are the ones in real need." }
+        ] },
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"support", issueKey:"fisa_surveillance", issueStance:"support",
+        text:"Backs keeping FISA Section 702. Listing Congress's recent work in December 2026, his account posted, \"FISA Section 702: Secured a Bipartisan extension of this critical National Security and Intelligence authority, protecting our ability to detect and disrupt foreign threats to America.\"",
+        evidence:"@realDonaldTrump on X, Dec. 20, 2026: \"Secured a Bipartisan extension of this critical National Security and Intelligence authority\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2026-12-20",
+        source:{label:"x.com — @realDonaldTrump post, Dec. 20, 2026", url:"https://x.com/realDonaldTrump/status/2134778626931634644"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 20, 2026", date:"2026-12-20", link:"https://x.com/realDonaldTrump/status/2134778626931634644", excerpt:"FISA Section 702: Secured a Bipartisan extension of this critical National Security and Intelligence authority, protecting our ability to detect and disrupt foreign threats to America." }
+        ] },
     ],
     cox: [
       { topic:'Water & Great Salt Lake', icon:'💧', pos:'support', issueKey:'water', issueStance:'support',
