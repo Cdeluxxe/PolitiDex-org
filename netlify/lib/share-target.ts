@@ -159,6 +159,7 @@ export type BillDoc = {
   //   recordUrl    the official page all of the above was read from
   status: { key: string; label: string } | null;
   supersededBy?: { number: string; sitting: string; note?: string } | null;
+  supersedes?: { number: string; sitting: string; note?: string }[];
   origin: { chamber: string; date: string } | null;
   sponsors: { role: "sponsor" | "floor_sponsor" | "cosponsor"; pid: string; name: string }[];
   others: { sponsor: number; floor_sponsor: number; cosponsor: number };
@@ -331,6 +332,7 @@ function billDocOf(r: BillDocRec): BillDoc {
     })),
     status: r.st && r.sl ? { key: r.st, label: r.sl } : null,
     ...(r.sb && r.sb.n ? { supersededBy: { number: String(r.sb.n), sitting: String(r.sb.s || r.s || ""), ...(r.sb.note ? { note: String(r.sb.note) } : {}) } } : {}),
+    ...(Array.isArray(r.ss) && r.ss.length ? { supersedes: r.ss.filter((x: { n?: string }) => x && x.n).map((x: { n: string; s?: string; note?: string }) => ({ number: String(x.n), sitting: String(x.s || r.s || ""), ...(x.note ? { note: String(x.note) } : {}) })) } : {}),
     origin: r.o && (r.o.c || r.o.d) ? { chamber: r.o.c || "", date: r.o.d || "" } : null,
     sponsors: sponsorsOf(r),
     others: { sponsor: (r.su && r.su.s) || 0, floor_sponsor: (r.su && r.su.f) || 0, cosponsor: (r.su && r.su.c) || 0 },

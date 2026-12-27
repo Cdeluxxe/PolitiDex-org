@@ -25721,6 +25721,23 @@
  ],
  "status": [
   {
+   "date": "2026-12-24",
+   "key": "119|H.R. 11270",
+   "sitting": "119",
+   "number": "H.R. 11270",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "change": "updated",
+   "before": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "after": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+  },
+  {
    "date": "2026-12-19",
    "key": "119|H.R. 11270",
    "sitting": "119",

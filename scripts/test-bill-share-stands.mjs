@@ -104,10 +104,10 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
 // ── WHERE IT STANDS: bill page document ──────────────────────────────────────────────────────
 {
   const st = R.standsFromDoc(docs["119|H.R. 11270"], R.standsFromDetail(farmDetail("pending")));
-  ok(st.headline === docs["119|H.R. 11270"].sl && st.headline === "Passed both chambers — not yet law" && st.group === "passed", "doc: H.R. 11270 headline is the page's own status words, passed group");
+  ok(st.headline === docs["119|H.R. 11270"].sl && st.headline === "Enacted — became law" && st.group === "enacted", "doc: H.R. 11270 headline is the page's own status words, enacted group");
   ok(st.votes.map((v) => v.chamber + " " + v.result + " " + v.tally + " " + v.date).join(" | ") === "House Passed 376\u201343 Dec 11, 2026 | Senate Passed 88\u20139 Dec 18, 2026", "doc: House and Senate vote chips with tallies and dates");
-  ok(st.steps.map((s) => s.label + (s.tally ? " [" + s.tally + "]" : "") + " " + s.fullDate).join(" → ") === "Introduced in the House Dec 9, 2026 → Passed the House [376\u201343] Dec 11, 2026 → Passed the Senate [88\u20139] Dec 18, 2026 → Presented to the President Dec 18, 2026", "doc: milestone trail uses the page's own step words, vote pills and full dates");
-  ok(st.steps.map((s) => s.tone).join(",") === "neutral,support,support,support", "doc: timeline dot colours follow the page (introduced = gray, passage/presented = green)");
+  ok(st.steps.map((s) => s.label + (s.tally ? " [" + s.tally + "]" : "") + " " + s.fullDate).join(" → ") === "Introduced in the House Dec 9, 2026 → Passed the House [376\u201343] Dec 11, 2026 → Passed the Senate [88\u20139] Dec 18, 2026 → Presented to the President Dec 18, 2026 → Signed into law Dec 23, 2026", "doc: milestone trail uses the page's own step words, vote pills and full dates");
+  ok(st.steps.map((s) => s.tone).join(",") === "neutral,support,support,support,support", "doc: timeline dot colours follow the page (introduced = gray, passage/presented/signed = green)");
   const stalePage = Object.assign({}, docs["119|H.R. 11270"], { st: "pending", sl: "Pending — no final action yet" });
   const st2 = R.standsFromDoc(stalePage, null);
   ok(st2.headline === "Passed both chambers — not yet law" && st2.group === "passed", "doc: a stale 'pending' page status never overrides passage recorded in its history");
@@ -129,17 +129,17 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
 // ── payloadFor: doc overlay, curated preservation ────────────────────────────────────────────
 {
   const p = await R.payloadFor({ sitting: "119", number: "H.R. 11270" }, farmDetail("pending"));
-  ok(p && !p.snapshot && p.stands && p.stands.headline === "Passed both chambers — not yet law" && p.stands.steps.length === 4, "payloadFor: provision card gets the bill page's status, votes and history");
+  ok(p && !p.snapshot && p.stands && p.stands.headline === "Enacted — became law" && p.stands.steps.length === 5, "payloadFor: provision card gets the bill page's status, votes and history");
   const rec = R.billRecord(p, "");
   const plan = R.plan(rec, measure);
   const T = plan.texts.join(" | ");
-  ok(plan.texts.includes("WHERE IT STANDS") && plan.texts.includes("STATUS") && plan.texts.includes("Passed both chambers — not yet law"), "card: WHERE IT STANDS prints the page-style status pill (STATUS + the page's status words)");
+  ok(plan.texts.includes("WHERE IT STANDS") && plan.texts.includes("STATUS") && plan.texts.includes("Enacted — became law"), "card: WHERE IT STANDS prints the page-style status pill (STATUS + the page's status words)");
   ok(!plan.texts.some((t) => /^Pending\.?$/i.test(t)) && !plan.texts.includes("PASSED BOTH CHAMBERS — NOT YET LAW"), "card: no stale 'Pending.' and no old all-caps status headline");
   ok(plan.texts.includes("HOUSE") && plan.texts.includes("SENATE") && plan.texts.filter((t) => t === "376\u201343").length >= 2 && plan.texts.filter((t) => t === "88\u20139").length >= 2, "card: At-a-Glance House 376-43 and Senate 88-9 chips, repeated as timeline vote pills");
   ok(plan.ops.filter((o) => o.op === "rect" && o.fill === "#4ade80").length >= 2 && plan.ops.filter((o) => o.op === "rect" && o.fill === "#f87171").length >= 2, "card: each chamber chip carries the page's green yea / red nay split bar");
   ok(plan.texts.includes("HISTORY · FROM THE OFFICIAL RECORD") && plan.texts.includes("DEC. 9, 2026") && plan.texts.includes("Introduced in the House") && plan.texts.includes("Passed the House") && plan.texts.includes("Passed the Senate"), "card: history timeline mirrors the page (heading, full dates, step words)");
   const dots = plan.ops.filter((o) => o.op === "dot" && o.r === 8).map((o) => o.fill);
-  ok(dots.join(",") === "#7f93b3,#4ade80,#4ade80,#4ade80", "card: timeline step dots are gray for introduction and green for passage/presented, like the page's step nodes");
+  ok(dots.join(",") === "#7f93b3,#4ade80,#4ade80,#4ade80,#4ade80", "card: timeline step dots are gray for introduction and green for passage/presented/signed, like the page's step nodes");
   // Drawn lines may wrap right after "Sec.", so rejoin them before checking the section numbers survived.
   const joined = plan.texts.join(" ").replace(/\s+/g, " ");
   ok(!/\bSecs?\.\s*…/.test(joined), "card: no topic text is cut off at 'Sec.' or 'Secs.'");
@@ -160,7 +160,7 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
   const staleCurated = { "119/H.R. 11270": { congress: "119", number: "H.R. 11270", title: "Farm Bill", rows: [{ key: "farm_programs", text: "Farm programs.", src: ["https://www.govinfo.gov/x"] }], outcomes: [{ label: "STATUS", text: "Pending." }], outcomesLabel: "WHERE IT STANDS", sources: [] } };
   const rc = boot({ cards: staleCurated });
   const c2 = await rc.payloadFor({ sitting: "119", number: "H.R. 11270" }, null);
-  ok(c2.stands && c2.stands.headline === "Passed both chambers — not yet law" && c2.outcomes.length === 0, "curated card whose only status line is a stale 'Pending.' is refreshed from the bill page");
+  ok(c2.stands && c2.stands.headline === "Enacted — became law" && c2.outcomes.length === 0, "curated card whose only status line is a stale 'Pending.' is refreshed from the bill page");
 }
 
 
@@ -172,7 +172,7 @@ ok(R._clipSentence("Short text.", 170) === "Short text.", "clipSentence: short t
   const plan = R.plan(rec, measure);
   const mast = plan.ops.find((o) => o.op === "masthead");
   const mark = plan.ops.find((o) => o.op === "pdxmark");
-  ok(mast && mast.tier === "tier2" && mast.bw === 44, "masthead: Tier 2 (passed) engraved frame is drawn with its 44px border width");
+  ok(mast && mast.tier === "tier3" && mast.bw === 42, "masthead: Tier 3 (enacted) ornate gold filigree frame is drawn with its 42px border width");
   ok(!plan.ops.some((o) => o.op === "seal"), "masthead: the Capitol seal is replaced by the PDX mini-logo");
   ok(mark && mast && mark.y > mast.y && mark.y + mark.size < mast.y + mast.h && Math.abs(mark.x + mark.size / 2 - 540) < 1, "masthead: PDX gold-pillar mini-logo sits centered inside the engraved frame");
   const docketOp = plan.ops.find((o) => o.op === "text" && /^119TH CONGRESS · U\.S\. HOUSE OF REPRESENTATIVES · H\.R\. 11270$/.test(o.t));

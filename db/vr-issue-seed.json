@@ -11211,6 +11211,30 @@
           "supportMeaning": "yea_supports",
           "rationale": "Title II (Conservation) and Title VI (Rural Development) fund watershed protection, agricultural water conservation practices, and rural water supply and wastewater treatment programs. A yea enacts it. Passed House Dec 11, 2026 (376-43, Roll 355).",
           "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "family_support",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title IV (Nutrition). Title IV reauthorizes SNAP and the other USDA nutrition programs, including the Commodity Supplemental Food Program, The Emergency Food Assistance Program, and the nutrition programs that buy food for schools, and Sec. 12611 allows whole milk in the school breakfast program. Same basis as H.R. 7567, whose family_support row reads \"Reauthorizes SNAP and nutrition programs, the largest share of farm-bill spending.\" A yea enacts it. Signed into law December 23, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "enviro_balance",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title II (Conservation). Title II continues the working-lands conservation programs, including the Conservation Reserve Program, EQIP, the Conservation Stewardship Program, and the agricultural conservation easement programs, through FY2031. Same basis as H.R. 7567, whose enviro_balance row reads \"Continues working-lands conservation programs.\" A yea enacts it. Signed into law December 23, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "gov_regulation",
+          "supportMeaning": "yea_supports",
+          "rationale": "Title X, Sec. 10201, in the Regulatory Reform subtitle. Sec. 10201 amends FIFRA so plant biostimulants and nutritional chemicals are no longer regulated as pesticides, and Title XI, Sec. 11016 has the crop insurance board review and modify paperwork requirements for agents and producers to decrease burdens. Fewer federal rules and less paperwork is this key's position, so a yea is scored Supports. Signed into law December 23, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
+        },
+        {
+          "issueKey": "states_federal_power",
+          "supportMeaning": "yea_opposes",
+          "rationale": "Title XII, Sec. 12627(d) (National Uniformity). Sec. 12627(d) adds the new federal \"natural cheese\" labeling rule in section 403(aa) of the Federal Food, Drug, and Cosmetic Act to the national uniformity list in section 403A(a)(2), so no state may set a labeling requirement for that term that is not identical to the federal one. Sec. 12006 also orders USDA to report on state laws that set production standards for livestock raised in other states. Overriding state rules with a federal one runs against letting the state's choice stand, so a yea is scored Opposes, as with H.R. 7567's livestock preemption. Signed into law December 23, 2026.",
+          "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm"
         }
       ],
       "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270"

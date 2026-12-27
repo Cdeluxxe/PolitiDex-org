@@ -894,17 +894,17 @@
   // two balanced lines inside a narrower pill if that fits. Secondary type never drops below
   // 22px on the 1080px canvas (about 8px at a 390px phone width), and up to three rows are
   // used before a gold "+N" tag counts the rest.
-  function billBranchBandOps(skin, measure, ops, texts) {
-    var X0 = 306, X1 = 902, gap = 10, SEC_FS = 22, MAX_ROWS = 3;
+  function billBranchBandOps(skin, measure, ops, texts, box) {
+    var X0 = box ? box.x0 : 306, X1 = box ? box.x1 : 862, gap = 8, SEC_FS = 15, MAX_ROWS = box ? 6 : 3;
     var pr = skin.primary;
     if (!pr && !skin.secondary.length) return;
     function textW(label, f, ls) { return measure(label, f) + ls * label.length; }
     function mk(it, fs) {
-      var f = (it.primary ? '800 ' : '700 ') + fs + 'px ' + COND, ls = it.primary ? 1.8 : 1.0;
+      var f = '700 ' + fs + 'px ' + COND, ls = 1.0;
       var label = String(it.t.label || '').toUpperCase();
-      var dot = it.primary ? 22 : 14;
-      var w = textW(label, f, ls) + (it.primary ? 46 : 26) + dot;
-      return { it: it, f: f, ls: ls, label: label, lines: [label], dot: dot, w: w, h: it.primary ? 50 : 40, fs: fs };
+      var dot = 12;
+      var w = textW(label, f, ls) + 22 + dot;
+      return { it: it, f: f, ls: ls, label: label, lines: [label], dot: dot, w: w, h: 32, fs: fs };
     }
     // Two balanced lines: the split that makes the wider line as narrow as possible.
     function mkTwo(m) {
@@ -926,7 +926,7 @@
       m.more = true;
       return m;
     }
-    var prim = pr ? mk({ t: pr, primary: true }, 26) : null;
+    var prim = pr ? mk({ t: pr, primary: true }, SEC_FS) : null;
     var items = skin.secondary.map(function (t) { return mk({ t: t, primary: false }, SEC_FS); });
     var startX = X0 + (prim ? prim.w + gap : 0);
     function flow(list) {
@@ -936,7 +936,7 @@
         var left = rows.length === 1 ? startX : X0;
         if (!row.length) x = left;
         if (x + m.w > X1 && (row.length || rows.length === 1)) {
-          var two = rows.length === 1 ? mkTwo(m) : null;
+          var two = null;
           if (two && x + two.w <= X1) m = two;
           else { rows.push([]); row = rows[rows.length - 1]; x = X0; }
         }
@@ -956,21 +956,34 @@
     }
     var nRows = Math.min(MAX_ROWS, rows.length);
     var heights = rows.slice(0, nRows).map(function (row, ri) {
-      var h = ri === 0 ? 52 : 42;
+      var h = 34;
       row.forEach(function (m) { if (m.two) h = Math.max(h, m.h + 4); });
       if (ri === 0 && prim) h = Math.max(h, prim.h + 2);
       return h;
     });
     var gapY = nRows >= 3 ? 5 : 8;
     var totalH = heights.reduce(function (a, b) { return a + b; }, 0) + gapY * (nRows - 1);
-    var y = 90 - totalH / 2;   // centred on the BILL badge (y 64..116), inside the wordmark's span
+    if (!ops) return totalH;
+    var y = box ? box.y : 90 - totalH / 2;   // below the sponsor line when placed in the masthead
+    if (box && box.center) {
+      rows.slice(0, nRows).forEach(function (row, ri) {
+        if (!row.length && !(ri === 0 && prim)) return;
+        var left = ri === 0 && prim ? X0 : (row.length ? row[0].x : X0);
+        var right = row.length ? row[row.length - 1].x + row[row.length - 1].w : (prim ? X0 + prim.w : X0);
+        if (ri === 0 && prim) right = Math.max(right, X0 + prim.w);
+        var shift = ((X0 + X1) / 2) - ((left + right) / 2);
+        row.forEach(function (m) { m.x += shift; });
+        if (ri === 0 && prim) prim.shift = shift;
+      });
+    }
     rows.slice(0, nRows).forEach(function (row, ri) {
       var rh = heights[ri];
       if (ri === 0 && prim) {
         var cy1 = y + rh / 2, t0 = prim.it.t, py0 = cy1 - prim.h / 2;
-        ops.push({ op: 'pill', x: X0, y: py0, w: prim.w, h: prim.h, fill: t0.soft, line: t0.color, lw: 3, r: prim.h / 2, branch: 'primary', branchKey: t0.key });
-        ops.push({ op: 'dot', x: X0 + 26, y: cy1, r: 7, fill: t0.color });
-        ops.push({ op: 'text', t: prim.label, x: X0 + 48, y: cy1 + prim.fs * 0.36, font: prim.f, color: t0.ink, align: 'left', ls: prim.ls });
+        var px0 = X0 + (prim.shift || 0);
+        ops.push({ op: 'pill', x: px0, y: py0, w: prim.w, h: prim.h, fill: t0.soft, line: t0.color, lw: 3, r: prim.h / 2, branch: 'primary', branchKey: t0.key });
+        ops.push({ op: 'dot', x: px0 + 17, y: cy1, r: 5, fill: t0.color });
+        ops.push({ op: 'text', t: prim.label, x: px0 + 17 + prim.dot, y: cy1 + prim.fs * 0.36, font: prim.f, color: t0.ink, align: 'left', ls: prim.ls });
         texts.push(prim.label);
       }
       row.forEach(function (m) {
@@ -1055,7 +1068,6 @@
     var t3Inset = billTier === 'tier3' ? 46 : 0;
     ops.push({ op: 'logo', x: PAD - 8 + t3Inset, y: billTier === 'tier3' ? 44 : 26, h: billTier === 'tier3' ? 112 : 128 });
     texts.push('POLITIDEX');   // the wordmark reads PoliDex; kept so the image's words can be checked
-    if (billSkin) billBranchBandOps(billSkin, measure, ops, texts);
     // A stance card's corner badge says what the picture is; its evidence type is named in the Evidence block.
     var ev = rec.kind === 'stance' ? 'STANCE' : (rec.kind === 'bill' ? 'BILL' : (rec.evType ? EV_LABEL[rec.evType] : ''));
     if (ev) {
@@ -1125,7 +1137,7 @@
       var idBase2 = yy;
       var titleLines = rec.title ? wrap(measure, rec.title, '700 46px ' + SANS, innerW, 3) : { lines: [] };
       if (titleLines.clipped) overflow = true;
-      yy += titleLines.lines.length * 54 + (titleLines.lines.length ? 20 : 0);
+      yy += titleLines.lines.length * 54 + (titleLines.lines.length ? 34 : 0);
       var sponsor = clean(MH.sponsor);
       // Payloads drawn without the masthead lookup (fixtures, lens cards) still carry the
       // official sponsor record, so the compact line is built from it.
@@ -1151,6 +1163,8 @@
       var coLines = cospon ? wrap(measure, cospon, '500 25px ' + SANS, innerW - 20, 2) : { lines: [] };
       if (coLines.lines.length) yy += 4 + coLines.lines.length * 32;
       if (sponsor) yy += 50;
+      var branchBlockH = billSkin ? (billBranchBandOps(billSkin, measure, null, null, { x0: cx0 - innerW / 2, x1: cx0 + innerW / 2, y: 0, center: true }) || 0) : 0;
+      if (branchBlockH) yy += 16 + branchBlockH + 8;
       var overview = clean(MH.overview);
       var ovFont = 'italic 500 29px ' + SANS;
       var ovLines = overview ? wrap(measure, overview, ovFont, innerW - 20, 0) : { lines: [] };
@@ -1162,7 +1176,7 @@
         else { var wi = trimmed.lastIndexOf(' '); if (wi < 20) break; overview = trimmed.slice(0, wi).replace(/[,;\s]+$/, '') + '.'; }
         ovLines = wrap(measure, overview, ovFont, innerW - 20, 0);
       }
-      if (ovLines.lines.length) yy += 10 + ovLines.lines.length * 38;
+      if (ovLines.lines.length) yy += 18 + ovLines.lines.length * 38;
       var mVotes = (MH.votes && MH.votes.length) ? MH.votes : (rec.stands ? rec.stands.votes : []);
       if (mVotes.length) yy += 64;
       var frameBottom = yy + 26;
@@ -1181,10 +1195,14 @@
       text(rec.ident, cx0, idBase2, idf2, '#fbf6e6', 'center', 2);
       cy = idBase2;
       titleLines.lines.forEach(function (ln, k) { text(ln, cx0, cy + 64 + k * 54, '700 46px ' + SANS, '#f7f0dc', 'center'); });
-      cy += titleLines.lines.length * 54 + (titleLines.lines.length ? 6 : 0);
+      cy += titleLines.lines.length * 54 + (titleLines.lines.length ? 34 : 0);
       if (sponsor) {
         text(sponsor, cx0, cy + 40, '600 28px ' + SANS, '#dbe6f7', 'center');
         cy += 50;
+      }
+      if (billSkin && branchBlockH) {
+        billBranchBandOps(billSkin, measure, ops, texts, { x0: cx0 - innerW / 2, x1: cx0 + innerW / 2, y: cy + 16, center: true });
+        cy += 16 + branchBlockH + 8;
       }
       if (coLines.lines.length) {
         cy += 4;
@@ -1192,7 +1210,7 @@
         cy += coLines.lines.length * 32;
       }
       if (ovLines.lines.length) {
-        cy += 10;
+        cy += 18;
         ovLines.lines.forEach(function (ln, k) { text(ln, cx0, cy + 28 + k * 38, ovFont, '#c9d6ec', 'center'); });
         cy += ovLines.lines.length * 38;
       }
@@ -1582,6 +1600,7 @@
           });
         });
         if (bMore > 0) {
+          y += 16;   // breathing room under the last provision card
           text('+' + bMore + ' more topic' + (bMore > 1 ? 's' : '') + ' at ' + (rec.footLabel || rec.footUrl), PAD + 4, y + 26, '600 25px ' + COND, INK3, 'left', 0.6);
           y += 44;
         }

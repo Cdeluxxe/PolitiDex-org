@@ -439,6 +439,14 @@
     .pdx-bill-status[data-pdx-bill-group="failed"] { color: #fecaca !important; border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); }
     .pdx-bill-status[data-pdx-bill-group="enacted"] { color: #bbf7d0 !important; border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.1); }
     .pdx-bill-status[data-pdx-bill-group="passed"] { color: #fde68a !important; border-color: rgba(245, 200, 66, 0.45); background: rgba(245, 200, 66, 0.08); }
+    .pdx-bill-supersedes {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin: 0.15rem 0 0.75rem; padding: 0.32rem 0.75rem; border-radius: 6px;
+      border: 1px solid rgba(245, 178, 66, 0.55); background: rgba(245, 158, 11, 0.10);
+      color: #fcd58a; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.92rem; letter-spacing: 0.04em; line-height: 1.3;
+    }
+    .pdx-bill-supersedes a { color: #fde68a; text-decoration: underline; text-underline-offset: 2px; }
     .pdx-bill-superseded {
       display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
       margin: 0 0 0.85rem 0.5rem; padding: 0.35rem 0.8rem; border-radius: 6px;
@@ -848,6 +856,21 @@
       font-size: 0.85rem; letter-spacing: 0.06em;
     }
     .pdx-bill-share .pdx-shr-btn:hover { background: rgba(245, 200, 66, 0.18); color: #fff3c4; }
+    /* Compact share icon tucked into the bill card's top header row. */
+    .pdx-bill-head { position: relative; }
+    .pdx-bill-share.pdx-bill-share-top {
+      position: absolute; top: 0.12rem; right: 0.55rem; margin: 0; z-index: 3;
+      display: flex;
+    }
+    .pdx-bill-share-top .pdx-shr-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 28px; width: 28px; height: 28px; padding: 0; gap: 0;
+      line-height: 0; border-radius: 999px;
+    }
+    .pdx-bill-share-top .pdx-shr-btn svg {
+      width: 15px; height: 15px; display: block; flex: none;
+      margin: 0; position: static;
+    }
   
     /* Status pill sits fully above the engraved masthead, clear of the filigree corner. */
     .pdx-bill-doc > .pdx-bill-status {
