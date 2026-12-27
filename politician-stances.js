@@ -16807,6 +16807,20 @@
           { type:'interview (quoted)', label:'The Intercept, July 22, 2026', date:'2026-07-22', link:'https://theintercept.com/2026/07/22/ndaa-defense-bill-pentagon-israel-massie/', excerpt:'\u201cdoesn\u2019t mean we are giving away American sovereignty\u201d', weight:'strong' },
           { type:'recorded vote', label:'House Clerk — Roll Call 278 (2026)', date:'2026-07-22', link:'https://clerk.house.gov/Votes/2026278', excerpt:'Voted yes on passage of H.R. 8800, which passed 216–212 with Section 219 in the bill.', weight:'strong' },
         ] },
+      { topic:"Expanding Nuclear Energy", icon:"⚛️", pos:"support", issueKey:"nuclear_power", issueStance:"support", claim:'campaign',
+        text:"In a November 11, 2026 official House press release applauding House passage of six nuclear energy bills (single primary source), he said: \"Nuclear energy is the future.\" and \"Thanks to this legislation, an America that runs on affordable nuclear energy is well within reach during our lifetimes.\"",
+        detail:"Official House press release, not a vote — stutzman.house.gov (single source), 2026-11-11.",
+        source:{label:"stutzman.house.gov — official House press release, 2026-11-11", date:"2026-11-11", link:"https://stutzman.house.gov/media/press-releases/house-republicans-pass-multiple-bills-unleashing-nuclear-energy-across-united"},
+        sources:[
+          { type:"official House press release", label:"stutzman.house.gov — official House press release, 2026-11-11", date:"2026-11-11", link:"https://stutzman.house.gov/media/press-releases/house-republicans-pass-multiple-bills-unleashing-nuclear-energy-across-united", excerpt:"\"Nuclear energy is the future.\"" },
+        ] },
+      { topic:"Cutting Federal Spending Through Rescissions", icon:"✂️", pos:"support", issueKey:"cut_spending", issueStance:"support", claim:'campaign',
+        text:"In a July 18, 2025 official House press release on his vote for H.R. 4, the Rescissions Act of 2025 (single primary source), he said: \"This rescissions package is the first of many that will serve to reduce government spending and save money for taxpayers across the country,\" and \"While this rescissions package is a good start, there is more waste, fraud, and abuse that must be addressed and removed in future packages.\"",
+        detail:"Official House press release, not a vote — stutzman.house.gov (single source), 2025-07-18.",
+        source:{label:"stutzman.house.gov — official House press release, 2025-07-18", date:"2025-07-18", link:"https://stutzman.house.gov/media/press-releases/rep-stutzman-votes-halt-unnecessary-government-spending"},
+        sources:[
+          { type:"official House press release", label:"stutzman.house.gov — official House press release, 2025-07-18", date:"2025-07-18", link:"https://stutzman.house.gov/media/press-releases/rep-stutzman-votes-halt-unnecessary-government-spending", excerpt:"\"This rescissions package is the first of many that will serve to reduce government spending and save money for taxpayers across the country,\"" },
+        ] },
     ],
     maggie_goodlander: [ // Maggie Goodlander — U.S. Representative (D-NH-02); right-to-repair pass (Nov 2026)
       // ── RIGHT-TO-REPAIR PASS (Nov 2026) — FY2027 NDAA, H.R. 8800 §861 / S. 4784 §804 ──
@@ -22081,6 +22095,20 @@
         sources:[
           { type:"official press release", label:"houchin.house.gov — official press release, 2026-11-24", date:"2026-11-24", link:"https://houchin.house.gov/media/press-releases/houchin-introduces-receipts-act-ensure-accountability-taxpayer-dollars", excerpt:"\"Since coming to Washington, I have made it my mission to root out waste, fraud, and abuse across the federal government,\"" },
         ] },
+      { topic:"Securing the Border", icon:"🛡", pos:"support", issueKey:"border_security", issueStance:"support", claim:'campaign',
+        text:"In a May 11, 2023 official House press release on House passage of the Secure the Border Act of 2023 (single primary source), she said: \"Having seen our border firsthand a few months ago, I knew then – as Republicans have been saying for countless months – that we cannot continue on this path, and we need action to secure our border immediately.\"",
+        detail:"Official House press release, not a vote — houchin.house.gov (single source), 2023-05-11.",
+        source:{label:"houchin.house.gov — official House press release, 2023-05-11", date:"2023-05-11", link:"https://houchin.house.gov/media/press-releases/congresswoman-houchin-releases-statement-house-passage-border-bill"},
+        sources:[
+          { type:"official House press release", label:"houchin.house.gov — official House press release, 2023-05-11", date:"2023-05-11", link:"https://houchin.house.gov/media/press-releases/congresswoman-houchin-releases-statement-house-passage-border-bill", excerpt:"\"we cannot continue on this path, and we need action to secure our border immediately.\"" },
+        ] },
+      { topic:"Veterans’ Access to Crisis Support", icon:"🎖", pos:"support", issueKey:"veterans", issueStance:"support", claim:'campaign',
+        text:"Introducing the bipartisan ON TIME Act to expand VA suicide prevention services for veterans (single primary source), she said: \"When veterans experience mental health crises, they deserve the attention and follow-up necessary to address their needs,\" and \"This bill will ensure that veterans in crisis will have access to support through the VA at any time, day or night.\"",
+        detail:"Official House press release, not a vote — houchin.house.gov (single source), 2026-06-11.",
+        source:{label:"houchin.house.gov — official House press release, 2026-06-11", date:"2026-06-11", link:"https://houchin.house.gov/media/press-releases/houchin-mrvan-introduce-bill-expand-suicide-prevention-services-veterans"},
+        sources:[
+          { type:"official House press release", label:"houchin.house.gov — official House press release, 2026-06-11", date:"2026-06-11", link:"https://houchin.house.gov/media/press-releases/houchin-mrvan-introduce-bill-expand-suicide-prevention-services-veterans", excerpt:"\"When veterans experience mental health crises, they deserve the attention and follow-up necessary to address their needs,\"" },
+        ] },
     ],
     tracey_mann: [ // Tracey Mann; zero-stance backfill Batch 9 (Dec 18, 2026), own official page or release
       { topic:"Kansas Agriculture & Rural Producers", icon:"🌾", pos:"support", issueKey:"rural_ag", issueStance:"support", claim:'campaign',
@@ -24411,6 +24439,54 @@
         source:{label:"mfume.house.gov — official House press release, 2026-11-19", date:"2026-11-19", link:"https://mfume.house.gov/media/press-releases/legislation-by-reps-mfume-palmer-to-increase-transparency-in-federal-agency-settlement-agreements-unanimously-passes-house-of-representatives"},
         sources:[
           { type:"official House press release", label:"mfume.house.gov — official House press release, 2026-11-19", date:"2026-11-19", link:"https://mfume.house.gov/media/press-releases/legislation-by-reps-mfume-palmer-to-increase-transparency-in-federal-agency-settlement-agreements-unanimously-passes-house-of-representatives", excerpt:"\"The American people deserve to know how their tax dollars are spent,\"" },
+        ] },
+    ],
+    eric_burlison: [ // Eric Burlison; federal WvA gap backfill Batch 3 (Dec 26, 2026), official House press releases
+      { topic:"Privacy from Government Surveillance Cameras", icon:"🔒", pos:"support", issueKey:"privacy_rights", issueStance:"support", claim:'campaign',
+        text:"Introducing legislation with Rep. Thomas Massie to prohibit federal funds for automated license plate readers and biometric surveillance cameras (single primary source), he said: \"The Fourth Amendment protects Americans from unreasonable searches, and advances in surveillance technology should not come at the expense of our privacy and liberty. The federal government should not use taxpayer dollars to build a surveillance state that tracks law-abiding Americans.\"",
+        detail:"Official House press release, not a vote — burlison.house.gov (single source), 2026-09-03.",
+        source:{label:"burlison.house.gov — official House press release, 2026-09-03", date:"2026-09-03", link:"https://burlison.house.gov/media/press-releases/reps-massie-burlison-introduce-legislation-defund-surveillance-state-cameras"},
+        sources:[
+          { type:"official House press release", label:"burlison.house.gov — official House press release, 2026-09-03", date:"2026-09-03", link:"https://burlison.house.gov/media/press-releases/reps-massie-burlison-introduce-legislation-defund-surveillance-state-cameras", excerpt:"\"The Fourth Amendment protects Americans from unreasonable searches, and advances in surveillance technology should not come at the expense of our privacy and liberty.\"" },
+        ] },
+      { topic:"Natural Gas & Energy Choice", icon:"⛽", pos:"support", issueKey:"energy_production", issueStance:"support", claim:'campaign',
+        text:"Opening a subcommittee hearing on state and local natural gas bans (single primary source), he said: \"Meanwhile, natural gas has remained an affordable and reliable form of energy for American households.\" He added that when he was a Missouri state senator, \"I led and passed legislation to ensure Missourians were not subject to natural gas bans or other limitations to energy choice.\"",
+        detail:"Official House press release, not a vote — burlison.house.gov (single source), 2026-09-02.",
+        source:{label:"burlison.house.gov — official House press release, 2026-09-02", date:"2026-09-02", link:"https://burlison.house.gov/media/press-releases/burlison-opens-hearing-state-and-local-natural-gas-bans-increasing-energy"},
+        sources:[
+          { type:"official House press release", label:"burlison.house.gov — official House press release, 2026-09-02", date:"2026-09-02", link:"https://burlison.house.gov/media/press-releases/burlison-opens-hearing-state-and-local-natural-gas-bans-increasing-energy", excerpt:"\"Meanwhile, natural gas has remained an affordable and reliable form of energy for American households.\"" },
+        ] },
+    ],
+    suhas_subramanyam: [ // Suhas Subramanyam; federal WvA gap backfill Batch 3 (Dec 26, 2026), official House press releases
+      { topic:"Extending ACA Tax Credits to Keep Premiums Down", icon:"🏥", pos:"support", issueKey:"healthcare_costs", issueStance:"support", claim:'campaign',
+        text:"In a January 8, 2026 official House statement after the House passed a bill extending Affordable Care Act tax credits for three years (single primary source), he said: \"Extending the ACA tax credits has always been an imperative. We cannot allow health insurance premiums to skyrocket when families are already facing high costs.\"",
+        detail:"Official House press release, not a vote — subramanyam.house.gov (single source), 2026-01-08.",
+        source:{label:"subramanyam.house.gov — official House press release, 2026-01-08", date:"2026-01-08", link:"https://subramanyam.house.gov/media/press-releases/rep-subramanyam-statement-after-bill-extend-aca-tax-credits-passes-house"},
+        sources:[
+          { type:"official House press release", label:"subramanyam.house.gov — official House press release, 2026-01-08", date:"2026-01-08", link:"https://subramanyam.house.gov/media/press-releases/rep-subramanyam-statement-after-bill-extend-aca-tax-credits-passes-house", excerpt:"\"Extending the ACA tax credits has always been an imperative. We cannot allow health insurance premiums to skyrocket when families are already facing high costs.\"" },
+        ] },
+      { topic:"Data Centers Paying for Their Own Energy", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
+        text:"Introducing his National Data Center Plan, a four-bill package that the release says \"requires data centers to pay for their own energy\" (single primary source), he said: \"Because of this, our utility bills are up and transmission lines are cutting through our schools and backyards.\" and \"We need a national plan that puts communities first rather than the current ad hoc approach.\"",
+        detail:"Official House press release, not a vote — subramanyam.house.gov (single source), 2026-09-08.",
+        source:{label:"subramanyam.house.gov — official House press release, 2026-09-08", date:"2026-09-08", link:"https://subramanyam.house.gov/media/press-releases/rep-subramanyam-introduces-national-data-center-plan"},
+        sources:[
+          { type:"official House press release", label:"subramanyam.house.gov — official House press release, 2026-09-08", date:"2026-09-08", link:"https://subramanyam.house.gov/media/press-releases/rep-subramanyam-introduces-national-data-center-plan", excerpt:"\"We need a national plan that puts communities first rather than the current ad hoc approach.\"" },
+        ] },
+    ],
+    emily_randall: [ // Emily Randall; federal WvA gap backfill Batch 3 (Dec 26, 2026), official House press releases
+      { topic:"Congressional War Powers", icon:"⚔️", pos:"support", issueKey:"war_powers", issueStance:"support", claim:'campaign',
+        text:"Announcing her own War Powers Resolution on the Iran conflict (single primary source), she said: \"Yesterday, we tried again to [pass] a War Powers Resolution on the House floor to rein in this war that Trump has started – this war that is driving up the cost of fuel and everyday goods for the American people who are hurting – this war that the American people did not ask for – this war that was not approved by Congress,\"",
+        detail:"Official House press release, not a vote — randall.house.gov (single source), 2026-05-15.",
+        source:{label:"randall.house.gov — official House press release, 2026-05-15", date:"2026-05-15", link:"https://randall.house.gov/media/press-releases/iran-war-has-now-cost-american-taxpayers-29-billion-randall-introduces-war"},
+        sources:[
+          { type:"official House press release", label:"randall.house.gov — official House press release, 2026-05-15", date:"2026-05-15", link:"https://randall.house.gov/media/press-releases/iran-war-has-now-cost-american-taxpayers-29-billion-randall-introduces-war", excerpt:"\"this war that was not approved by Congress,\"" },
+        ] },
+      { topic:"Reliable Power & Grid Upgrades", icon:"🔌", pos:"support", issueKey:"grid_reliability", issueStance:"support", claim:'campaign',
+        text:"Announcing $5.2 million in federal funding to finish the Jorstad Substation along Hood Canal (single primary source), she said: \"From Lilliwaup to communities up and down Hood Canal, our neighbors deserve reliable power they can count on,\" and \"This project will help create an estimated 225 jobs and upgrade aging power infrastructure to keep up with the needs of the growing county.\"",
+        detail:"Official House press release, not a vote — randall.house.gov (single source), 2026-12-03.",
+        source:{label:"randall.house.gov — official House press release, 2026-12-03", date:"2026-12-03", link:"https://randall.house.gov/media/press-releases/randall-helps-secure-52-million-improve-power-reliability-along-hood-canal"},
+        sources:[
+          { type:"official House press release", label:"randall.house.gov — official House press release, 2026-12-03", date:"2026-12-03", link:"https://randall.house.gov/media/press-releases/randall-helps-secure-52-million-improve-power-reliability-along-hood-canal", excerpt:"\"From Lilliwaup to communities up and down Hood Canal, our neighbors deserve reliable power they can count on,\"" },
         ] },
     ],
     };
