@@ -3635,8 +3635,8 @@
         "publishedAt": "2026-08-11",
         "issues": [
           {
-            "issueKey": "immigration_reform",
-            "direction": "advances",
+            "issueKey": "birthright_citizenship",
+            "direction": "opposes",
             "isPrimary": true,
             "weight": 90,
             "plain": "Directs federal agencies to stop issuing or accepting documents recognizing citizenship for a person born here to two noncitizen parents in four listed situations, among them a parent who is an alien enemy or a foreign government employee. It narrows who is treated as a citizen at birth.",
@@ -3669,8 +3669,8 @@
         "publishedAt": "2026-08-11",
         "issues": [
           {
-            "issueKey": "immigration_reform",
-            "direction": "advances",
+            "issueKey": "birthright_citizenship",
+            "direction": "opposes",
             "isPrimary": true,
             "weight": 80,
             "plain": "Defines birth tourism — entering on a temporary visa in order to give birth on U.S. soil — and sets preventing it as the policy governing those visa classifications.",
@@ -4085,6 +4085,1499 @@
             "sourceLabel": "GovInfo — Public Law 119-38, enrolled text as published by GPO",
             "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ38/html/PLAW-119publ38.htm",
             "note": "Enacted and published as Public Law 119-38, approved November 19, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14224",
+        "executiveOrderNumber": 14224,
+        "title": "Designating English as the Official Language of the United States",
+        "actedAt": "2025-03-01",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/03/06/2025-03694/designating-english-as-the-official-language-of-the-united-states",
+        "sourceLabel": "Federal Register — Executive Order 14224, 90 FR 11363",
+        "frCitation": "90 FR 11363",
+        "frDocumentNumber": "2025-03694",
+        "publishedAt": "2025-03-06",
+        "issues": [
+          {
+            "issueKey": "english_official_language",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Designated English as the official language of the United States.",
+            "counts": "This issue is about making English the official language of the United States, which is the order's stated purpose.",
+            "rationale": "Section 1 states that 'it is in America's best interest for the Federal Government to designate one—and only one—official language' and concludes, 'Accordingly, this order designates English as the official language of the United States.' Section 3 carries out the designation and revokes Executive Order 13166."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-03-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14224 document record, 90 FR 11363",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/03/06/2025-03694/designating-english-as-the-official-language-of-the-united-states",
+            "note": "Signed March 1, 2025 and published March 6, 2025 at 90 FR 11363. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14201",
+        "executiveOrderNumber": 14201,
+        "title": "Keeping Men Out of Women's Sports",
+        "actedAt": "2025-02-05",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/11/2025-02513/keeping-men-out-of-womens-sports",
+        "sourceLabel": "Federal Register — Executive Order 14201, 90 FR 9279",
+        "frCitation": "90 FR 9279",
+        "frDocumentNumber": "2025-02513",
+        "publishedAt": "2025-02-11",
+        "issues": [
+          {
+            "issueKey": "trans_athletes",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Made it federal policy to oppose participation by athletes born male in women's sports and to pull federal funds from programs that allow it.",
+            "counts": "This issue is about letting transgender athletes compete on teams that match their gender identity. The order sets the opposite policy for women's sports.",
+            "rationale": "Section 1 states: 'it is the policy of the United States to rescind all funds from educational programs that deprive women and girls of fair athletic opportunities' and 'It shall also be the policy of the United States to oppose male competitive participation in women's sports more broadly.' Section 3 directs the Secretary of Education to enforce that policy under Title IX, and section 4 addresses sport governing bodies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14201 document record, 90 FR 9279",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/11/2025-02513/keeping-men-out-of-womens-sports",
+            "note": "Signed February 5, 2025 and published February 11, 2025 at 90 FR 9279. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14216",
+        "executiveOrderNumber": 14216,
+        "title": "Expanding Access to In Vitro Fertilization",
+        "actedAt": "2025-02-18",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/24/2025-03064/expanding-access-to-in-vitro-fertilization",
+        "sourceLabel": "Federal Register — Executive Order 14216, 90 FR 10451",
+        "frCitation": "90 FR 10451",
+        "frDocumentNumber": "2025-03064",
+        "publishedAt": "2025-02-24",
+        "issues": [
+          {
+            "issueKey": "ivf_access",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Set a policy of reliable access to IVF and directed recommendations to lower its cost and ease barriers to treatment.",
+            "counts": "This issue is about protecting access to IVF and helping families afford it, which is the policy the order states.",
+            "rationale": "Section 1 states: 'it is the policy of my Administration to ensure reliable access to IVF treatment, including by easing unnecessary statutory or regulatory burdens to make IVF treatment drastically more affordable.' Section 2 directs the Assistant to the President for Domestic Policy to submit recommendations within 90 days."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14216 document record, 90 FR 10451",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/24/2025-03064/expanding-access-to-in-vitro-fertilization",
+            "note": "Signed February 18, 2025 and published February 24, 2025 at 90 FR 10451. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14291",
+        "executiveOrderNumber": 14291,
+        "title": "Establishment of the Religious Liberty Commission",
+        "actedAt": "2025-05-01",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/07/2025-08134/establishment-of-the-religious-liberty-commission",
+        "sourceLabel": "Federal Register — Executive Order 14291, 90 FR 19417",
+        "frCitation": "90 FR 19417",
+        "frDocumentNumber": "2025-08134",
+        "publishedAt": "2025-05-07",
+        "issues": [
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Established a Religious Liberty Commission and made vigorous enforcement of federal religious-liberty protections executive-branch policy.",
+            "counts": "This issue is about protecting religious freedom and conscience rights, which the order names as its policy.",
+            "rationale": "Section 1 states: 'It shall be the policy of the executive branch to vigorously enforce the historic and robust protections for religious liberty enshrined in Federal law.' Section 2 establishes the Religious Liberty Commission. Weight is reduced because the commission advises rather than itself changing a legal protection."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14291 document record, 90 FR 19417",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/07/2025-08134/establishment-of-the-religious-liberty-commission",
+            "note": "Signed May 1, 2025 and published May 7, 2025 at 90 FR 19417. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14192",
+        "executiveOrderNumber": 14192,
+        "title": "Unleashing Prosperity Through Deregulation",
+        "actedAt": "2025-01-31",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/06/2025-02345/unleashing-prosperity-through-deregulation",
+        "sourceLabel": "Federal Register — Executive Order 14192, 90 FR 9065",
+        "frCitation": "90 FR 9065",
+        "frDocumentNumber": "2025-02345",
+        "publishedAt": "2025-02-06",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Set a policy of significantly reducing the cost of complying with federal regulations and required at least 10 prior regulations to be identified for elimination for each new one issued.",
+            "counts": "This issue is about cutting the number and cost of federal regulations, which is the order's stated policy.",
+            "rationale": "Section 1 states: 'It is the policy of my Administration to significantly reduce the private expenditures required to comply with Federal regulations' and 'for each new regulation issued, at least 10 prior regulations be identified for elimination.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14192 document record, 90 FR 9065",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/06/2025-02345/unleashing-prosperity-through-deregulation",
+            "note": "Signed January 31, 2025 and published February 6, 2025 at 90 FR 9065. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14302",
+        "executiveOrderNumber": 14302,
+        "title": "Reinvigorating the Nuclear Industrial Base",
+        "actedAt": "2025-05-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/29/2025-09801/reinvigorating-the-nuclear-industrial-base",
+        "sourceLabel": "Federal Register — Executive Order 14302, 90 FR 22595",
+        "frCitation": "90 FR 22595",
+        "frDocumentNumber": "2025-09801",
+        "publishedAt": "2025-05-29",
+        "issues": [
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed action to rebuild the nuclear energy industrial base, including fuel supply, faster licensing of advanced reactors, and restarting or building nuclear plants.",
+            "counts": "This issue is about building more nuclear power plants, including new reactors, which the order sets out to accelerate.",
+            "rationale": "Section 1 states: 'Swift and decisive action is required to jumpstart America's nuclear energy industrial base' including 'improving the efficiency with which advanced nuclear reactors are licensed.' Section 4 addresses funding for restart, completion, uprate, or construction of nuclear plants."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14302 document record, 90 FR 22595",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/29/2025-09801/reinvigorating-the-nuclear-industrial-base",
+            "note": "Signed May 23, 2025 and published May 29, 2025 at 90 FR 22595. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14288",
+        "executiveOrderNumber": 14288,
+        "title": "Strengthening and Unleashing America's Law Enforcement To Pursue Criminals and Protect Innocent Citizens",
+        "actedAt": "2025-04-28",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/02/2025-07790/strengthening-and-unleashing-americas-law-enforcement-to-pursue-criminals-and-protect-innocent",
+        "sourceLabel": "Federal Register — Executive Order 14288, 90 FR 18765",
+        "frCitation": "90 FR 18765",
+        "frDocumentNumber": "2025-07790",
+        "publishedAt": "2025-05-02",
+        "issues": [
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed support for state and local police, including training, pay and benefits, legal protections for officers, and enhanced sentences for crimes against officers.",
+            "counts": "This issue is about backing police and tougher penalties for violent crime, which the order directs.",
+            "rationale": "Section 1 says the Administration will 'protect and defend law enforcement officers wrongly accused and abused by State or local officials; and surge resources to officers in need.' Section 3 directs best practices to aggressively police communities, expanded training, increased pay and benefits, stronger legal protections, and enhanced sentences for crimes against law enforcement officers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14288 document record, 90 FR 18765",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/02/2025-07790/strengthening-and-unleashing-americas-law-enforcement-to-pursue-criminals-and-protect-innocent",
+            "note": "Signed April 28, 2025 and published May 2, 2025 at 90 FR 18765. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14296",
+        "executiveOrderNumber": 14296,
+        "title": "Keeping Promises to Veterans and Establishing a National Center for Warrior Independence",
+        "actedAt": "2025-05-09",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/14/2025-08683/keeping-promises-to-veterans-and-establishing-a-national-center-for-warrior-independence",
+        "sourceLabel": "Federal Register — Executive Order 14296, 90 FR 20369",
+        "frCitation": "90 FR 20369",
+        "frDocumentNumber": "2025-08683",
+        "publishedAt": "2025-05-14",
+        "issues": [
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed a National Center for Warrior Independence for homeless veterans, housing vouchers, and steps to improve veterans' care, benefits, and services.",
+            "counts": "This issue is about delivering better healthcare, benefits, and support for veterans, including homeless veterans.",
+            "rationale": "Section 2 directs the Secretary of Veterans Affairs to designate a National Center for Warrior Independence on the West Los Angeles VA Campus where homeless veterans 'can seek and receive the care, benefits, and services to which they are entitled.' Section 3 directs housing vouchers for homeless veterans, and section 5 directs steps to improve care, benefits, and services, including a plan to reduce appointment wait times."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14296 document record, 90 FR 20369",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/14/2025-08683/keeping-promises-to-veterans-and-establishing-a-national-center-for-warrior-independence",
+            "note": "Signed May 9, 2025 and published May 14, 2025 at 90 FR 20369. The register's record for this order carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This describes the order's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13771",
+        "executiveOrderNumber": 13771,
+        "title": "Reducing Regulation and Controlling Regulatory Costs",
+        "actedAt": "2017-01-30",
+        "publishedAt": "2017-02-03",
+        "term": "45",
+        "frCitation": "82 FR 9339",
+        "frDocumentNumber": "2017-02451",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/02/03/2017-02451/reducing-regulation-and-controlling-regulatory-costs",
+        "sourceLabel": "Federal Register — Executive Order 13771, 82 FR 9339",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ordered that for every one new regulation issued, at least two prior regulations be identified for elimination, and capped the cost of new regulations.",
+            "rationale": "Section 1 states that 'for every one new regulation issued, at least two prior regulations be identified for elimination'. Section 2(a) directs that whenever an agency promulgates a new regulation, 'it shall identify at least two existing regulations to be repealed.' That is the two-for-one deregulation rule this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-02-03",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13771 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/02/03/2017-02451/reducing-regulation-and-controlling-regulatory-costs",
+            "note": "Signed January 30, 2017 and published February 3, 2017 at 82 FR 9339. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13768",
+        "executiveOrderNumber": 13768,
+        "title": "Enhancing Public Safety in the Interior of the United States",
+        "actedAt": "2017-01-25",
+        "publishedAt": "2017-01-30",
+        "term": "45",
+        "frCitation": "82 FR 8799",
+        "frDocumentNumber": "2017-02102",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02102/enhancing-public-safety-in-the-interior-of-the-united-states",
+        "sourceLabel": "Federal Register — Executive Order 13768, 82 FR 8799",
+        "issues": [
+          {
+            "issueKey": "sanctuary_cities",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed that jurisdictions that do not comply with federal immigration law not receive federal funds, except as mandated by law, and widened interior immigration enforcement.",
+            "rationale": "Section 1 says 'Sanctuary jurisdictions across the United States willfully violate Federal law in an attempt to shield aliens from removal from the United States.' Section 2(c) makes it policy to 'Ensure that jurisdictions that fail to comply with applicable Federal law do not receive Federal funds, except as mandated by law.' Cutting funds to sanctuary jurisdictions is what this key records."
+          },
+          {
+            "issueKey": "deportations",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed interior enforcement of the immigration laws against all removable aliens.",
+            "rationale": "Section 2(a) makes it policy to 'Ensure the faithful execution of the immigration laws of the United States, including the INA, against all removable aliens.' Enforcing removal against removable aliens is the interior-enforcement direction this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-30",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13768 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02102/enhancing-public-safety-in-the-interior-of-the-united-states",
+            "note": "Signed January 25, 2017 and published January 30, 2017 at 82 FR 8799. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13993 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13768 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02102/enhancing-public-safety-in-the-interior-of-the-united-states",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 13993 of January 20, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13795",
+        "executiveOrderNumber": 13795,
+        "title": "Implementing an America-First Offshore Energy Strategy",
+        "actedAt": "2017-04-28",
+        "publishedAt": "2017-05-03",
+        "term": "45",
+        "frCitation": "82 FR 20815",
+        "frDocumentNumber": "2017-09087",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/05/03/2017-09087/implementing-an-america-first-offshore-energy-strategy",
+        "sourceLabel": "Federal Register — Executive Order 13795, 82 FR 20815",
+        "issues": [
+          {
+            "issueKey": "offshore_drilling",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Made it policy to encourage energy exploration and production on the Outer Continental Shelf and directed a review of offshore leasing.",
+            "rationale": "Section 2 states: 'It shall be the policy of the United States to encourage energy exploration and production, including on the Outer Continental Shelf.' Opening more offshore waters to leasing and drilling is what this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-05-03",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13795 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/05/03/2017-09087/implementing-an-america-first-offshore-energy-strategy",
+            "note": "Signed April 28, 2017 and published May 3, 2017 at 82 FR 20815. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13990 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13795 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/05/03/2017-09087/implementing-an-america-first-offshore-energy-strategy",
+            "note": "The disposition note on the register's own record for this document reads: 'Revokes: EO 13754, December 9, 2016; Revoked by: EO 13990, January 20, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13798",
+        "executiveOrderNumber": 13798,
+        "title": "Promoting Free Speech and Religious Liberty",
+        "actedAt": "2017-05-04",
+        "publishedAt": "2017-05-09",
+        "term": "45",
+        "frCitation": "82 FR 21675",
+        "frDocumentNumber": "2017-09574",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/05/09/2017-09574/promoting-free-speech-and-religious-liberty",
+        "sourceLabel": "Federal Register — Executive Order 13798, 82 FR 21675",
+        "issues": [
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Made it executive-branch policy to vigorously enforce federal protections for religious freedom.",
+            "rationale": "Section 1 states: 'It shall be the policy of the executive branch to vigorously enforce Federal law's robust protections for religious freedom.' Section 2 directs agencies to respect and protect religious and political speech."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-05-09",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13798 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/05/09/2017-09574/promoting-free-speech-and-religious-liberty",
+            "note": "Signed May 4, 2017 and published May 9, 2017 at 82 FR 21675. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13793",
+        "executiveOrderNumber": 13793,
+        "title": "Improving Accountability and Whistleblower Protection at the Department of Veterans Affairs",
+        "actedAt": "2017-04-27",
+        "publishedAt": "2017-05-02",
+        "term": "45",
+        "frCitation": "82 FR 20539",
+        "frDocumentNumber": "2017-08990",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/05/02/2017-08990/improving-accountability-and-whistleblower-protection-at-the-department-of-veterans-affairs",
+        "sourceLabel": "Federal Register — Executive Order 13793, 82 FR 20539",
+        "issues": [
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed the Department of Veterans Affairs to establish an Office of Accountability and Whistleblower Protection.",
+            "rationale": "Section 1 says the order 'is intended to improve accountability and whistleblower protection at the Department of Veterans Affairs (VA)'. Section 2 directs the Secretary to establish that office. Accountability at the VA is part of taking care of veterans, which is what this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-05-02",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13793 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/05/02/2017-08990/improving-accountability-and-whistleblower-protection-at-the-department-of-veterans-affairs",
+            "note": "Signed April 27, 2017 and published May 2, 2017 at 82 FR 20539. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13784",
+        "executiveOrderNumber": 13784,
+        "title": "Establishing the President's Commission on Combating Drug Addiction and the Opioid Crisis",
+        "actedAt": "2017-03-29",
+        "publishedAt": "2017-04-03",
+        "term": "45",
+        "frCitation": "82 FR 16283",
+        "frDocumentNumber": "2017-06716",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/04/03/2017-06716/establishing-the-presidents-commission-on-combating-drug-addiction-and-the-opioid-crisis",
+        "sourceLabel": "Federal Register — Executive Order 13784, 82 FR 16283",
+        "issues": [
+          {
+            "issueKey": "opioid_crisis",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Established the President's Commission on Combating Drug Addiction and the Opioid Crisis.",
+            "rationale": "Section 1 states: 'It shall be the policy of the executive branch to combat the scourge of drug abuse, addiction, and overdose (drug addiction), including opioid abuse, addiction, and overdose (opioid crisis).' Section 2 establishes the commission."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-04-03",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13784 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/04/03/2017-06716/establishing-the-presidents-commission-on-combating-drug-addiction-and-the-opioid-crisis",
+            "note": "Signed March 29, 2017 and published April 3, 2017 at 82 FR 16283. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 50305",
+        "title": "Combatting the National Drug Demand and Opioid Crisis",
+        "actedAt": "2017-10-26",
+        "publishedAt": "2017-10-31",
+        "term": "45",
+        "frCitation": "82 FR 50305",
+        "frDocumentNumber": "2017-23787",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/10/31/2017-23787/combatting-the-national-drug-demand-and-opioid-crisis",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 26, 2017, 82 FR 50305",
+        "issues": [
+          {
+            "issueKey": "opioid_crisis",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Declared the opioid crisis a public health emergency and directed the administration to use all lawful means to combat drug demand and opioid addiction.",
+            "rationale": "Section 1 states: 'It shall be the policy of the United States to use all lawful means to combat the drug demand and opioid crisis currently afflicting our country.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-10-31",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of October 26, 2017 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/10/31/2017-23787/combatting-the-national-drug-demand-and-opioid-crisis",
+            "note": "Signed October 26, 2017 and published October 31, 2017 at 82 FR 50305. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13766",
+        "executiveOrderNumber": 13766,
+        "title": "Expediting Environmental Reviews and Approvals for High Priority Infrastructure Projects",
+        "actedAt": "2017-01-24",
+        "publishedAt": "2017-01-30",
+        "term": "45",
+        "frCitation": "82 FR 8657",
+        "frDocumentNumber": "2017-02029",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02029/expediting-environmental-reviews-and-approvals-for-high-priority-infrastructure-projects",
+        "sourceLabel": "Federal Register — Executive Order 13766, 82 FR 8657",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed faster environmental reviews and approvals for high-priority infrastructure projects.",
+            "rationale": "Section 1 says infrastructure projects 'have been routinely and excessively delayed by agency processes and procedures.' The order sets up a process for designating high-priority projects and expediting their reviews, which is the faster-permits direction this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-30",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13766 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02029/expediting-environmental-reviews-and-approvals-for-high-priority-infrastructure-projects",
+            "note": "Signed January 24, 2017 and published January 30, 2017 at 82 FR 8657. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13990 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13766 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02029/expediting-environmental-reviews-and-approvals-for-high-priority-infrastructure-projects",
+            "note": "The disposition note on the register's own record for this document reads: 'See: EO 13807, August 15, 2017; Revoked by: EO 13990, January 20, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13807",
+        "executiveOrderNumber": 13807,
+        "title": "Establishing Discipline and Accountability in the Environmental Review and Permitting Process for Infrastructure Projects",
+        "actedAt": "2017-08-15",
+        "publishedAt": "2017-08-24",
+        "term": "45",
+        "frCitation": "82 FR 40463",
+        "frDocumentNumber": "2017-18134",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/08/24/2017-18134/establishing-discipline-and-accountability-in-the-environmental-review-and-permitting-process-for",
+        "sourceLabel": "Federal Register — Executive Order 13807, 82 FR 40463",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Set discipline and accountability rules, including timetables, for environmental reviews and permits for infrastructure projects.",
+            "rationale": "Section 1 says inefficiencies in environmental reviews and permit decisions 'have delayed infrastructure investments, increased project costs'. Section 2 sets the policy of avoiding duplicative processes in those reviews."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-08-24",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13807 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/08/24/2017-18134/establishing-discipline-and-accountability-in-the-environmental-review-and-permitting-process-for",
+            "note": "Signed August 15, 2017 and published August 24, 2017 at 82 FR 40463. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13990 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13807 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/08/24/2017-18134/establishing-discipline-and-accountability-in-the-environmental-review-and-permitting-process-for",
+            "note": "The disposition note on the register's own record for this document reads: 'Revokes: EO 13690, January 30, 2015 See: EO 13766, January 24, 2017; EO 13781, March 13, 2017; EO 13817, December 20, 2017; EO 14030, May 20, 2021 Revoked by: EO 13990, January 20, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13821",
+        "executiveOrderNumber": 13821,
+        "title": "Streamlining and Expediting Requests To Locate Broadband Facilities in Rural America",
+        "actedAt": "2018-01-08",
+        "publishedAt": "2018-01-11",
+        "term": "45",
+        "frCitation": "83 FR 1507",
+        "frDocumentNumber": "2018-00553",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/01/11/2018-00553/streamlining-and-expediting-requests-to-locate-broadband-facilities-in-rural-america",
+        "sourceLabel": "Federal Register — Executive Order 13821, 83 FR 1507",
+        "issues": [
+          {
+            "issueKey": "broadband",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed agencies to streamline and expedite requests to locate broadband facilities on federal property, to speed broadband access in rural America.",
+            "rationale": "Section 1 states: 'Americans need access to reliable, affordable broadband internet service' and that the problem 'is particularly acute in rural America', and makes it policy 'to use all viable tools to accelerate' deployment."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-01-11",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13821 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/01/11/2018-00553/streamlining-and-expediting-requests-to-locate-broadband-facilities-in-rural-america",
+            "note": "Signed January 8, 2018 and published January 11, 2018 at 83 FR 1507. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13810",
+        "executiveOrderNumber": 13810,
+        "title": "Imposing Additional Sanctions With Respect to North Korea",
+        "actedAt": "2017-09-20",
+        "publishedAt": "2017-09-25",
+        "term": "45",
+        "frCitation": "82 FR 44705",
+        "frDocumentNumber": "2017-20647",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/09/25/2017-20647/imposing-additional-sanctions-with-respect-to-north-korea",
+        "sourceLabel": "Federal Register — Executive Order 13810, 82 FR 44705",
+        "issues": [
+          {
+            "issueKey": "north_korea_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Imposed additional sanctions on North Korea, blocking property of persons operating in major North Korean industries and restricting vessels and aircraft that had been there.",
+            "rationale": "Section 1 blocks property of persons determined 'to operate in the construction, energy, financial services, fishing, information technology, manufacturing, medical, mining, textiles, or transportation industries in North Korea'. Section 2 restricts aircraft and vessels that have been in North Korea. Keeping sanctions pressure on North Korea is what this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-09-25",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13810 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/09/25/2017-20647/imposing-additional-sanctions-with-respect-to-north-korea",
+            "note": "Signed September 20, 2017 and published September 25, 2017 at 82 FR 44705. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13846",
+        "executiveOrderNumber": 13846,
+        "title": "Reimposing Certain Sanctions With Respect to Iran",
+        "actedAt": "2018-08-06",
+        "publishedAt": "2018-08-07",
+        "term": "45",
+        "frCitation": "83 FR 38939",
+        "frDocumentNumber": "2018-17068",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/08/07/2018-17068/reimposing-certain-sanctions-with-respect-to-iran",
+        "sourceLabel": "Federal Register — Executive Order 13846, 83 FR 38939",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Reimposed sanctions on Iran after the withdrawal from the nuclear deal, targeting Iran's energy, shipping, automotive and financial sectors.",
+            "rationale": "The order is titled 'Reimposing Certain Sanctions With Respect to Iran'. Section 1 authorizes blocking sanctions relating to Iran's energy, shipping and shipbuilding sectors, and section 2 targets Iran's automotive sector and trade in Iranian petroleum. Sanctions on Iran are one of the directions this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-08-07",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13846 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/08/07/2018-17068/reimposing-certain-sanctions-with-respect-to-iran",
+            "note": "Signed August 6, 2018 and published August 7, 2018 at 83 FR 38939. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13848",
+        "executiveOrderNumber": 13848,
+        "title": "Imposing Certain Sanctions in the Event of Foreign Interference in a United States Election",
+        "actedAt": "2018-09-12",
+        "publishedAt": "2018-09-14",
+        "term": "45",
+        "frCitation": "83 FR 46843",
+        "frDocumentNumber": "2018-20203",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/09/14/2018-20203/imposing-certain-sanctions-in-the-event-of-foreign-interference-in-a-united-states-election",
+        "sourceLabel": "Federal Register — Executive Order 13848, 83 FR 46843",
+        "issues": [
+          {
+            "issueKey": "foreign_election_interference",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Required an intelligence assessment after each federal election of any foreign interference and set up sanctions on foreign persons found to have interfered.",
+            "rationale": "Section 1(a) directs that after a United States election the Director of National Intelligence 'shall conduct an assessment of any information indicating that a foreign government ... has acted with the intent or purpose of interfering in that election.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-09-14",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13848 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/09/14/2018-20203/imposing-certain-sanctions-in-the-event-of-foreign-interference-in-a-united-states-election",
+            "note": "Signed September 12, 2018 and published September 14, 2018 at 83 FR 46843. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13847",
+        "executiveOrderNumber": 13847,
+        "title": "Strengthening Retirement Security in America",
+        "actedAt": "2018-08-31",
+        "publishedAt": "2018-09-06",
+        "term": "45",
+        "frCitation": "83 FR 45321",
+        "frDocumentNumber": "2018-19514",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/09/06/2018-19514/strengthening-retirement-security-in-america",
+        "sourceLabel": "Federal Register — Executive Order 13847, 83 FR 45321",
+        "issues": [
+          {
+            "issueKey": "retirement_savings",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed steps to expand access to workplace retirement plans, especially for workers at small businesses.",
+            "rationale": "Section 1 states: 'It shall be the policy of the Federal Government to expand access to workplace retirement plans for American workers.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-09-06",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13847 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/09/06/2018-19514/strengthening-retirement-security-in-america",
+            "note": "Signed August 31, 2018 and published September 6, 2018 at 83 FR 45321. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13859",
+        "executiveOrderNumber": 13859,
+        "title": "Maintaining American Leadership in Artificial Intelligence",
+        "actedAt": "2019-02-11",
+        "publishedAt": "2019-02-14",
+        "term": "45",
+        "frCitation": "84 FR 3967",
+        "frDocumentNumber": "2019-02544",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/02/14/2019-02544/maintaining-american-leadership-in-artificial-intelligence",
+        "sourceLabel": "Federal Register — Executive Order 13859, 84 FR 3967",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Launched the American AI Initiative to sustain U.S. leadership in artificial intelligence research, development and deployment.",
+            "rationale": "Section 1 states: 'Continued American leadership in AI is of paramount importance' and that leadership 'requires a concerted effort to promote advancements in technology and innovation'. Promoting AI innovation is the direction this key records. NOT mapped to ai_regulation: the order promotes development and does not set safety, testing or transparency rules."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-02-14",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13859 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/02/14/2019-02544/maintaining-american-leadership-in-artificial-intelligence",
+            "note": "Signed February 11, 2019 and published February 14, 2019 at 84 FR 3967. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13868",
+        "executiveOrderNumber": 13868,
+        "title": "Promoting Energy Infrastructure and Economic Growth",
+        "actedAt": "2019-04-10",
+        "publishedAt": "2019-04-15",
+        "term": "45",
+        "frCitation": "84 FR 15495",
+        "frDocumentNumber": "2019-07656",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/04/15/2019-07656/promoting-energy-infrastructure-and-economic-growth",
+        "sourceLabel": "Federal Register — Executive Order 13868, 84 FR 15495",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed more efficient permitting for energy infrastructure, including pipelines and export facilities.",
+            "rationale": "Section 2 makes it policy to promote energy infrastructure through 'efficient permitting processes and procedures that employ a single point of accountability, avoid duplicative and redundant studies and reviews, and establish clear and reasonable timetables'."
+          },
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Promoted private investment in domestic energy infrastructure to move coal, oil and natural gas.",
+            "rationale": "Section 1 says the United States 'is blessed with plentiful energy resources, including abundant supplies of coal, oil, and natural gas', and section 2 promotes investment in the infrastructure that moves them. Expanding domestic energy development is what this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-04-15",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13868 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/15/2019-07656/promoting-energy-infrastructure-and-economic-growth",
+            "note": "Signed April 10, 2019 and published April 15, 2019 at 84 FR 15495. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13990 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13868 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/15/2019-07656/promoting-energy-infrastructure-and-economic-growth",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 13990, January 20, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13878",
+        "executiveOrderNumber": 13878,
+        "title": "Establishing a White House Council on Eliminating Regulatory Barriers to Affordable Housing",
+        "actedAt": "2019-06-25",
+        "publishedAt": "2019-06-28",
+        "term": "45",
+        "frCitation": "84 FR 30853",
+        "frDocumentNumber": "2019-14016",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/06/28/2019-14016/establishing-a-white-house-council-on-eliminating-regulatory-barriers-to-affordable-housing",
+        "sourceLabel": "Federal Register — Executive Order 13878, 84 FR 30853",
+        "issues": [
+          {
+            "issueKey": "housing_build",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Created a White House council to identify and remove regulatory barriers that raise the cost of building housing.",
+            "rationale": "Section 2 states the policy 'to address, reduce, and remove the multitude of overly burdensome regulatory barriers that artificially raise the cost of housing development' and says 'Increasing the supply of housing by removing overly burdensome regulatory barriers will reduce housing costs'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-06-28",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13878 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/06/28/2019-14016/establishing-a-white-house-council-on-eliminating-regulatory-barriers-to-affordable-housing",
+            "note": "Signed June 25, 2019 and published June 28, 2019 at 84 FR 30853. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13890",
+        "executiveOrderNumber": 13890,
+        "title": "Protecting and Improving Medicare for Our Nation's Seniors",
+        "actedAt": "2019-10-03",
+        "publishedAt": "2019-10-08",
+        "term": "45",
+        "frCitation": "84 FR 53573",
+        "frDocumentNumber": "2019-22073",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/08/2019-22073/protecting-and-improving-medicare-for-our-nations-seniors",
+        "sourceLabel": "Federal Register — Executive Order 13890, 84 FR 53573",
+        "issues": [
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed actions to protect Medicare, including Medicare Advantage, and rejected replacing it with Medicare for All.",
+            "rationale": "Section 1 says the proposed Medicare for All Act 'would destroy our current Medicare program' and that 'Rather than upend Medicare as we know it, my Administration will protect and improve it.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-08",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13890 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/08/2019-22073/protecting-and-improving-medicare-for-our-nations-seniors",
+            "note": "Signed October 3, 2019 and published October 8, 2019 at 84 FR 53573. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13925",
+        "executiveOrderNumber": 13925,
+        "title": "Preventing Online Censorship",
+        "actedAt": "2020-05-28",
+        "publishedAt": "2020-06-02",
+        "term": "45",
+        "frCitation": "85 FR 34079",
+        "frDocumentNumber": "2020-12030",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/06/02/2020-12030/preventing-online-censorship",
+        "sourceLabel": "Federal Register — Executive Order 13925, 85 FR 34079",
+        "issues": [
+          {
+            "issueKey": "section_230",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed a review aimed at narrowing the Section 230 liability shield for online platforms.",
+            "rationale": "Section 2(a) states: 'It is the policy of the United States that the scope of that immunity should be clarified: the immunity should not extend beyond its text and purpose'. This key's support pole is keeping Section 230's shield, so narrowing that immunity cuts against it."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-06-02",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13925 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/02/2020-12030/preventing-online-censorship",
+            "note": "Signed May 28, 2020 and published June 2, 2020 at 85 FR 34079. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-05-14",
+            "authority": "Executive Order 14029 of May 14, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13925 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/02/2020-12030/preventing-online-censorship",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 14029, May 14, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13929",
+        "executiveOrderNumber": 13929,
+        "title": "Safe Policing for Safe Communities",
+        "actedAt": "2020-06-16",
+        "publishedAt": "2020-06-19",
+        "term": "45",
+        "frCitation": "85 FR 37325",
+        "frDocumentNumber": "2020-13449",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/06/19/2020-13449/safe-policing-for-safe-communities",
+        "sourceLabel": "Federal Register — Executive Order 13929, 85 FR 37325",
+        "issues": [
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed federal support for state and local law enforcement, tying grants to independent credentialing on safe policing practices.",
+            "rationale": "Section 1 says 'Law enforcement officers provide the essential protection that all Americans require to raise their families and lead productive lives.' Section 2 directs the Attorney General to support credentialing of law enforcement agencies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-06-19",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13929 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/19/2020-13449/safe-policing-for-safe-communities",
+            "note": "Signed June 16, 2020 and published June 19, 2020 at 85 FR 37325. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2022-05-25",
+            "authority": "Executive Order 14074 of May 25, 2022, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13929 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/19/2020-13449/safe-policing-for-safe-communities",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 14074, May 25, 2022'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13937",
+        "executiveOrderNumber": 13937,
+        "title": "Access to Affordable Life-Saving Medications",
+        "actedAt": "2020-07-24",
+        "publishedAt": "2020-07-29",
+        "term": "45",
+        "frCitation": "85 FR 45755",
+        "frDocumentNumber": "2020-16623",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/07/29/2020-16623/access-to-affordable-life-saving-medications",
+        "sourceLabel": "Federal Register — Executive Order 13937, 85 FR 45755",
+        "issues": [
+          {
+            "issueKey": "insulin_costs",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed that uninsured and low-income patients be able to buy insulin and injectable epinephrine from community health centers at the centers' acquisition cost.",
+            "rationale": "Section 1 notes 'The price of insulin in the United States has risen dramatically over the past decade.' Section 2 makes it policy 'to enable Americans without access to affordable insulin and injectable epinephrine ... to purchase these pharmaceuticals from an FQHC at a price that aligns with the cost at which the FQHC acquired the medication.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-07-29",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13937 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/07/29/2020-16623/access-to-affordable-life-saving-medications",
+            "note": "Signed July 24, 2020 and published July 29, 2020 at 85 FR 45755. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13942",
+        "executiveOrderNumber": 13942,
+        "title": "Addressing the Threat Posed by TikTok, and Taking Additional Steps To Address the National Emergency With Respect to the Information and Communications Technology and Services Supply Chain",
+        "actedAt": "2020-08-06",
+        "publishedAt": "2020-08-11",
+        "term": "45",
+        "frCitation": "85 FR 48637",
+        "frDocumentNumber": "2020-17699",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/11/2020-17699/addressing-the-threat-posed-by-tiktok-and-taking-additional-steps-to-address-the-national-emergency",
+        "sourceLabel": "Federal Register — Executive Order 13942, 85 FR 48637",
+        "issues": [
+          {
+            "issueKey": "tiktok_ban",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Prohibited transactions with ByteDance, TikTok's Chinese parent company, unless it cut ties.",
+            "rationale": "Section 1(a) prohibits 'any transaction by any person, or with respect to any property, subject to the jurisdiction of the United States, with ByteDance Ltd.' Forcing TikTok's owner to cut ties or lose access is the direction this key records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-11",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13942 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/11/2020-17699/addressing-the-threat-posed-by-tiktok-and-taking-additional-steps-to-address-the-national-emergency",
+            "note": "Signed August 6, 2020 and published August 11, 2020 at 85 FR 48637. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-06-09",
+            "authority": "Executive Order 14034 of June 9, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13942 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/11/2020-17699/addressing-the-threat-posed-by-tiktok-and-taking-additional-steps-to-address-the-national-emergency",
+            "note": "The disposition note on the register's own record for this document reads: 'See: EO 13873, May 15, 2019 Revoked by: EO 14034, June 9, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13971",
+        "executiveOrderNumber": 13971,
+        "title": "Addressing the Threat Posed by Applications and Other Software Developed or Controlled by Chinese Companies",
+        "actedAt": "2021-01-05",
+        "publishedAt": "2021-01-08",
+        "term": "45",
+        "frCitation": "86 FR 1249",
+        "frDocumentNumber": "2021-00305",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/08/2021-00305/addressing-the-threat-posed-by-applications-and-other-software-developed-or-controlled-by-chinese",
+        "sourceLabel": "Federal Register — Executive Order 13971, 86 FR 1249",
+        "issues": [
+          {
+            "issueKey": "tiktok_ban",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Prohibited transactions with companies that develop or control several Chinese apps, including Alipay, WeChat Pay and QQ.",
+            "rationale": "Section 1(a) prohibits transactions 'with persons that develop or control the following Chinese connected software applications ... Alipay, CamScanner, QQ Wallet, SHAREit, Tencent QQ, VMate, WeChat Pay, and WPS Office.'"
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Restricted Chinese-controlled apps over national-security concerns.",
+            "rationale": "The order addresses 'the threat posed by applications and other software developed or controlled by Chinese companies', extending the restrictions on Chinese-controlled applications."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-08",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13971 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/08/2021-00305/addressing-the-threat-posed-by-applications-and-other-software-developed-or-controlled-by-chinese",
+            "note": "Signed January 5, 2021 and published January 8, 2021 at 86 FR 1249. In force as published on the register's own disposition record until the later revocation recorded in the next row. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-06-09",
+            "authority": "Executive Order 14034 of June 9, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13971 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/08/2021-00305/addressing-the-threat-posed-by-applications-and-other-software-developed-or-controlled-by-chinese",
+            "note": "The disposition note on the register's own record for this document reads: 'See: EO 13873, May 15, 2019 Revoked by: EO 14034, June 9, 2021'. The document no longer stands. Revocation by a later President is a presidential act, so this row is not a statement about any challenge to the document and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13969",
+        "executiveOrderNumber": 13969,
+        "title": "Expanding Educational Opportunity Through School Choice",
+        "actedAt": "2020-12-28",
+        "publishedAt": "2021-01-04",
+        "term": "45",
+        "frCitation": "86 FR 219",
+        "frDocumentNumber": "2020-29235",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/04/2020-29235/expanding-educational-opportunity-through-school-choice",
+        "sourceLabel": "Federal Register — Executive Order 13969, 86 FR 219",
+        "issues": [
+          {
+            "issueKey": "school_choice",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed that Community Services Block Grant funds be usable for emergency learning scholarships, including private or parochial school tuition.",
+            "rationale": "Section 2 directs the Secretary of Health and Human Services to allow block-grant funds 'to provide emergency learning scholarships to disadvantaged families', which 'may be used for: (i) tuition and fees for a private or parochial school; (ii) homeschool, microschool, or learning-pod costs'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-04",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13969 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/04/2020-29235/expanding-educational-opportunity-through-school-choice",
+            "note": "Signed December 28, 2020 and published January 4, 2021 at 86 FR 219. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8493",
+        "title": "Hiring Freeze",
+        "actedAt": "2017-01-23",
+        "publishedAt": "2017-01-25",
+        "term": "45",
+        "frCitation": "82 FR 8493",
+        "frDocumentNumber": "2017-01842",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/25/2017-01842/hiring-freeze",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 23, 2017, 82 FR 8493",
+        "issues": [
+          {
+            "issueKey": "federal_workforce_cuts",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ordered an across-the-board freeze on hiring federal civilian employees.",
+            "rationale": "The memorandum states: 'I hereby order a freeze on the hiring of Federal civilian employees to be applied across the board in the executive branch.' A hiring freeze is one of the workforce reductions this key names."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-25",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of January 23, 2017 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/25/2017-01842/hiring-freeze",
+            "note": "Signed January 23, 2017 and published January 25, 2017 at 82 FR 8493. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8663",
+        "title": "Construction of the Keystone XL Pipeline",
+        "actedAt": "2017-01-24",
+        "publishedAt": "2017-01-30",
+        "term": "45",
+        "frCitation": "82 FR 8663",
+        "frDocumentNumber": "2017-02035",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02035/construction-of-the-keystone-xl-pipeline",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 24, 2017, 82 FR 8663",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Invited TransCanada to resubmit its application for a Presidential permit to build the Keystone XL Pipeline.",
+            "rationale": "Section 2 states: 'I hereby invite TransCanada Keystone Pipeline, L.P. (TransCanada), to promptly re-submit its application to the Department of State for a Presidential permit for the construction and operation of the Keystone XL Pipeline'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-30",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of January 24, 2017 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02035/construction-of-the-keystone-xl-pipeline",
+            "note": "Signed January 24, 2017 and published January 30, 2017 at 82 FR 8663. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8497",
+        "title": "Withdrawal of the United States From the Trans- Pacific Partnership Negotiations and Agreement",
+        "actedAt": "2017-01-23",
+        "publishedAt": "2017-01-25",
+        "term": "45",
+        "frCitation": "82 FR 8497",
+        "frDocumentNumber": "2017-01845",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/25/2017-01845/withdrawal-of-the-united-states-from-the-trans--pacific-partnership-negotiations-and-agreement",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 23, 2017, 82 FR 8497",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed the Trade Representative to withdraw the United States from the Trans-Pacific Partnership and pursue bilateral trade deals.",
+            "rationale": "The memorandum directs the Trade Representative 'to withdraw the United States as a signatory to the Trans-Pacific Partnership (TPP), to permanently withdraw the United States from TPP negotiations, and to begin pursuing, wherever possible, bilateral trade negotiations to promote American industry, protect American workers, and raise American wages.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-25",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of January 23, 2017 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/25/2017-01845/withdrawal-of-the-united-states-from-the-trans--pacific-partnership-negotiations-and-agreement",
+            "note": "Signed January 23, 2017 and published January 25, 2017 at 82 FR 8497. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 13099",
+        "title": "Actions by the United States Related to the Section 301 Investigation of China's Laws, Policies, Practices, or Actions Related to Technology Transfer, Intellectual Property, and Innovation",
+        "actedAt": "2018-03-22",
+        "publishedAt": "2018-03-27",
+        "term": "45",
+        "frCitation": "83 FR 13099",
+        "frDocumentNumber": "2018-06304",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/03/27/2018-06304/actions-by-the-united-states-related-to-the-section-301-investigation-of-chinas-laws-policies",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 22, 2018, 83 FR 13099",
+        "issues": [
+          {
+            "issueKey": "tariffs_china",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed the Trade Representative to act under Section 301 against China's trade practices, including considering increased tariffs on goods from China.",
+            "rationale": "Section 1(a) directs: 'The Trade Representative shall consider whether such action should include increased tariffs on goods from China.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-03-27",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of March 22, 2018 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/03/27/2018-06304/actions-by-the-united-states-related-to-the-section-301-investigation-of-chinas-laws-policies",
+            "note": "Signed March 22, 2018 and published March 27, 2018 at 83 FR 13099. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 16179",
+        "title": "Ending \"Catch and Release\" at the Border of the United States and Directing Other Enhancements to Immigration Enforcement",
+        "actedAt": "2018-04-06",
+        "publishedAt": "2018-04-13",
+        "term": "45",
+        "frCitation": "83 FR 16179",
+        "frDocumentNumber": "2018-07962",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/04/13/2018-07962/ending-catch-and-release-at-the-border-of-the-united-states-and-directing-other-enhancements-to",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 6, 2018, 83 FR 16179",
+        "issues": [
+          {
+            "issueKey": "asylum_rules",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed steps to end catch and release at the border.",
+            "rationale": "Section 2 is titled 'Ending \"Catch and Release\"' and requires a report detailing 'all measures that their respective departments have pursued or are pursuing to expeditiously end \"catch and release\" practices.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-04-13",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of April 6, 2018 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/04/13/2018-07962/ending-catch-and-release-at-the-border-of-the-united-states-and-directing-other-enhancements-to",
+            "note": "Signed April 6, 2018 and published April 13, 2018 at 83 FR 16179. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 39007",
+        "title": "Addressing China's Laws, Policies, Practices, and Actions Related to Intellectual Property, Innovation, and Technology",
+        "actedAt": "2017-08-14",
+        "publishedAt": "2017-08-17",
+        "term": "45",
+        "frCitation": "82 FR 39007",
+        "frDocumentNumber": "2017-17528",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/08/17/2017-17528/addressing-chinas-laws-policies-practices-and-actions-related-to-intellectual-property-innovation",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 14, 2017, 82 FR 39007",
+        "issues": [
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed consideration of a Section 301 investigation into China's intellectual-property and technology-transfer practices.",
+            "rationale": "Section 1 says 'China has implemented laws, policies, and practices' on intellectual property and technology transfer, and the memorandum directs the Trade Representative to consider investigating them."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-08-17",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of August 14, 2017 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/08/17/2017-17528/addressing-chinas-laws-policies-practices-and-actions-related-to-intellectual-property-innovation",
+            "note": "Signed August 14, 2017 and published August 17, 2017 at 82 FR 39007. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9844",
+        "title": "Declaring a National Emergency Concerning the Southern Border of the United States",
+        "actedAt": "2019-02-15",
+        "publishedAt": "2019-02-20",
+        "term": "45",
+        "frCitation": "84 FR 4949",
+        "frDocumentNumber": "2019-03011",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/02/20/2019-03011/declaring-a-national-emergency-concerning-the-southern-border-of-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9844, 84 FR 4949",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Declared a national emergency concerning the southern border and directed military support for border security.",
+            "rationale": "Section 1 directs the Secretary of Defense to order Ready Reserve units to active duty 'to assist and support the activities of the Secretary of Homeland Security at the southern border.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-02-20",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9844 document record",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/02/20/2019-03011/declaring-a-national-emergency-concerning-the-southern-border-of-the-united-states",
+            "note": "Signed February 15, 2019 and published February 20, 2019 at 84 FR 4949. The register's record for this document carries no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14387",
+        "executiveOrderNumber": 14387,
+        "title": "Promoting the National Defense by Ensuring an Adequate Supply of Elemental Phosphorus and Glyphosate-Based Herbicides",
+        "actedAt": "2026-02-18",
+        "publishedAt": "2026-02-23",
+        "term": "47",
+        "frCitation": "91 FR 8703",
+        "frDocumentNumber": "2026-03628",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/23/2026-03628/promoting-the-national-defense-by-ensuring-an-adequate-supply-of-elemental-phosphorus-and",
+        "sourceLabel": "Federal Register — Executive Order 14387, 91 FR 8703",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Used the Defense Production Act to secure the domestic supply of elemental phosphorus, which the order calls crucial to military readiness, and of the glyphosate-based herbicides made from it.",
+            "counts": "Defense supply-chain and industrial-base measures are part of what this issue records. The order's title, findings and delegated authority are all framed around national defense and military readiness.",
+            "rationale": "Section 1 finds that elemental phosphorus \"is pervasive in defense supply chains and is therefore crucial to military readiness and national defense\" and that it is \"a key input in smoke, illumination, and incendiary devices and is a critical component for manufacturing the semiconductors that are central to numerous defense technologies\". It finds that inadequate domestic production leaves the Nation \"vulnerable to hostile foreign actors\" and poses \"an imminent threat to military readiness\". Section 2(a) delegates the President's section 101 Defense Production Act authority over priorities and allocation for these materials to the Secretary of Agriculture, and section 2(b) directs the Secretary to use it \"in consultation with the Secretary of War\". Securing a defense industrial-base input is what this key records."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Acted to keep glyphosate-based herbicides available to farmers and ranchers, on the finding that losing access would raise their costs and cut crop yields.",
+            "counts": "The operating economics of farming are what this issue records. The order treats continued access to glyphosate-based herbicides as necessary for growers to keep yields high and production costs low.",
+            "rationale": "Section 1 states that glyphosate-based herbicides \"play a critical role in maintaining America's agricultural advantage by enabling farmers to efficiently and cost-effectively produce food and livestock feed\" and allow \"United States farmers and ranchers to maintain high yields and low production costs\". It finds that \"any major restrictions in access to glyphosate-based herbicides would result in economic losses for growers\". Section 2 gives the Secretary of Agriculture authority to set priorities and allocation to ensure a continued and adequate supply. Removing a cost and supply risk for working farms is the direction this key records as advancing."
+          },
+          {
+            "issueKey": "pesticide_rules",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Put federal priority behind keeping glyphosate-based herbicides in production and told the Agriculture Secretary not to let any order under it put the domestic producer at risk.",
+            "counts": "How strictly pesticides are kept available and reviewed is what this issue records. The order treats restrictions on access to glyphosate-based herbicides as a threat and protects the producer of the widely used herbicide.",
+            "rationale": "Section 1 says there is \"no direct one-for-one chemical alternative to glyphosate-based herbicides\" and that \"any major restrictions in access to glyphosate-based herbicides would result in economic losses for growers\". Section 2(d) directs that the Secretary \"shall ensure that any order, rule, or regulation issued under this section does not place the corporate viability of any domestic producer of elemental phosphorus or glyphosate-based herbicides at risk.\" The order does not itself change a registration review, but it sets federal policy against restricting the widely used herbicide and shields its producer, which runs against this key's pole of keeping federal review of pesticides."
+          },
+          {
+            "issueKey": "public_health_vs_chemical_liability",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Conferred the Defense Production Act's compliance immunity on producers carrying out the order, shielding them from liability for acts that follow from complying with it.",
+            "counts": "Whether chemical and pesticide makers can be held liable is what this issue records. The order grants producers a statutory immunity tied to compliance with it.",
+            "rationale": "Section 3, headed Immunity, states: \"This order confers all immunity provided for in section 707 of the Act (50 U.S.C. 4557).\" It adds that \"domestic producers of elemental phosphorus and glyphosate-based herbicides are required to comply with this order, in accordance with the provisions of 7 CFR part 789.\" Section 707 shields a person from liability for damages or penalties for acts or failures to act resulting from compliance with an order issued under the Act. Granting that immunity runs against this key's pole of keeping chemical and pesticide makers answerable in court. The immunity is the compliance immunity in section 707, not a ruling on state failure-to-warn suits."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-23",
+            "authority": "Signed by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14387 document record, 91 FR 8703",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/23/2026-03628/promoting-the-national-defense-by-ensuring-an-adequate-supply-of-elemental-phosphorus-and",
+            "note": "Signed February 18, 2026 and published February 23, 2026 at 91 FR 8703. The register's record for this document carries only the cross-reference \"See: EO 13603, March 16, 2012\" and no disposition note revoking or superseding it, so it stands as published by later presidential action. This is a statement about the register's record of presidential action and is not a statement about any challenge to the document."
           }
         ]
       }
