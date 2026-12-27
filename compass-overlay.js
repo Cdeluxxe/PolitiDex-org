@@ -1346,6 +1346,33 @@
     return null;
   }
 
+  function generalProfileArrival() {
+    try {
+      var path = String((root.location && root.location.pathname) || '');
+      if (path.indexOf('/p/') !== 0) return false;
+      var hash = String((root.location && root.location.hash) || '').replace(/^#/, '').toLowerCase();
+      if (hash && hash !== 'top') return false;
+      var q = String((root.location && root.location.search) || '');
+      if (/[?&](topic|filter|tab|issue|record)=/i.test(q)) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  function scrollGeneralProfileToTop() {
+    if (!generalProfileArrival()) return;
+    var snap = function () {
+      if (!generalProfileArrival()) return;
+      try { root.scrollTo(0, 0); } catch (e) { try { root.scrollTo({ top: 0, left: 0 }); } catch (e2) {} }
+      try { if (doc.documentElement) doc.documentElement.scrollTop = 0; } catch (e) {}
+      try { if (doc.body) doc.body.scrollTop = 0; } catch (e) {}
+      try {
+        var mb = doc.getElementById('modal-body');
+        if (mb) mb.scrollTop = 0;
+      } catch (e) {}
+    };
+    snap();
+    [80, 250, 600, 1200, 2200].forEach(function (ms) { setTimeout(snap, ms); });
+  }
+
   function runArrivalMiniPageTour(opts) {
     opts = opts || {};
     if (tourActive || heroActive || firstIntroLocked) return false;
@@ -1380,7 +1407,12 @@
         try { target.classList.add('pdx-co-minitour-spot'); } catch (e) {}
         try {
           var tr = target.getBoundingClientRect();
-          if (tr.top < 0 || tr.top > (root.innerHeight || 800) * 0.78) {
+          // A general politician-profile arrival must stay at the top of the
+          // profile. The Word vs Action mini-tour used to scroll that section
+          // into the middle of the screen.
+          if (tour.key === 'politician' && generalProfileArrival()) {
+            scrollGeneralProfileToTop();
+          } else if (tr.top < 0 || tr.top > (root.innerHeight || 800) * 0.78) {
             target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
           }
         } catch (e) {}
@@ -4835,6 +4867,7 @@
     dismissBlockingWelcomeForPageNav();
     collapseCompassPanelForPageNav();
     landCompassPageNav(o.pn || {});
+    if (!(o.pn && (o.pn.scroll === 'stances' || o.pn.scroll === 'topic'))) scrollGeneralProfileToTop();
     // Late welcome popups / chat restores: keep the page clear for a few seconds.
     [600, 1500, 3000].forEach(function (ms) {
       setTimeout(function () {

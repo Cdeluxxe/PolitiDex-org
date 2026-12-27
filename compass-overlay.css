@@ -2781,3 +2781,24 @@ body.pdx-co-modal-scroll-lock {
   line-height: 1;
   z-index: 2;
 }
+
+
+/* Colt: Compass lives only in the bottom-right FAB, not inside the global search box. */
+#pdx-eye-compass-btn {
+  display: none !important;
+}
+#pdx-compass-overlay[data-unified-eye="true"][data-surface="topstrip"] .pdx-co-orb-wrap {
+  display: flex !important;
+}
+
+/* Find Your Districts sits above the All-Seeing Eye strip while it is open. */
+#district-map-modal.pdx-map-overlay {
+  z-index: 2147483000 !important;
+}
+body:has(#district-map-modal[style*="flex"]) #pdx-compass-standalone-strip,
+body:has(#district-map-modal[style*="block"]) #pdx-compass-standalone-strip,
+body.pdx-district-map-open #pdx-compass-standalone-strip,
+body.pdx-district-map-open #pdx-compass-topstrip {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
