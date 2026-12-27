@@ -3057,6 +3057,35 @@
         sources:[
           { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks During a Roundtable Discussion With Business Leaders, Dec. 10, 2025 (DCPD-202501180)", date:"2025-12-10", link:"https://www.govinfo.gov/content/pkg/DCPD-202501180/html/DCPD-202501180.htm", excerpt:"\"We want to keep it at the Federal Government level, so it's simple for the companies.\"" }
         ] },
+
+      // ── President Donald J. Trump paced YouTube caption scrub (Dec 27, 2026) ──
+      { topic:"Data Centers & AI Growth", icon:"🖥", pos:"support", issueKey:"datacenter_growth", issueStance:"support",
+        text:"Backs building AI data centers in the United States and says communities should make data-center companies pay them rather than shut the projects out. On Nov. 20, 2026, he said, \"we're going to fight very hard for the data centers because we're not going to let China,\" and later, \"you ought to take advantage of the data centers. Make them pay you. Make them pay your community, but take advantage. Don't shut them off.\"",
+        evidence:"NBC News — Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026, at 0:00.",
+        detail:"Stated position, not a vote — YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:00)",
+        source:{label:"YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:00)", url:"https://youtu.be/mxVeOi0d43Q?t=0"},
+        sources:[
+          { type:"remarks (YouTube, NBC News)", label:"YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:00)", date:"2026-11-20", link:"https://youtu.be/mxVeOi0d43Q?t=0", excerpt:"\"we're going to fight very hard for the data centers because we're not going to let China.\"" },
+          { type:"remarks (YouTube, NBC News)", label:"YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:49)", date:"2026-11-20", link:"https://youtu.be/mxVeOi0d43Q?t=49", excerpt:"\"you ought to take advantage of the data centers. Make them pay you. Make them pay your community, but take advantage. Don't shut them off.\"" }
+        ] },
+      // ── President Donald J. Trump paced YouTube caption scrub (Dec 27, 2026) ──
+      { topic:"DACA & Dreamers", icon:"🎓", pos:"support", issueKey:"daca_dreamers", issueStance:"support",
+        text:"Says Dreamers brought to the United States as children should be able to stay, and that he wants to work out a plan with Democrats. In the Dec. 8, 2024 NBC interview, asked \"you want them to be able to stay that's what you're saying,\" he answered, \"I do I want to be able to work something out,\" and said, \"I think we can work with the Democrats and work something out.\"",
+        evidence:"NBC News — Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024, at 4:22.",
+        detail:"Stated position, not a vote — YouTube — NBC News | Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024 (at 4:22)",
+        source:{label:"YouTube — NBC News | Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024 (at 4:22)", url:"https://youtu.be/4JGFjyoXJeQ?t=262"},
+        sources:[
+          { type:"interview (YouTube, NBC News)", label:"YouTube — NBC News | Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024 (at 4:22)", date:"2024-12-08", link:"https://youtu.be/4JGFjyoXJeQ?t=262", excerpt:"\"I do I want to be able to work something out\"" }
+        ] },
+      // ── President Donald J. Trump paced YouTube caption scrub (Dec 27, 2026) ──
+      { topic:"Flag Burning", icon:"🚩", pos:"support", issueKey:"flag_burning", issueStance:"support",
+        text:"Backs jailing people who burn the American flag, saying the penalty should be a year in jail. At the Aug. 25, 2025 signing, he said, \"if you burn a flag you get one year in jail. No early uh exits. No, nothing. You get one year in jail.\"",
+        evidence:"C-SPAN — President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025, at 1:16.",
+        detail:"Stated position, not a vote — YouTube — C-SPAN | President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025 (at 1:16)",
+        source:{label:"YouTube — C-SPAN | President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025 (at 1:16)", url:"https://youtu.be/e2ai4Ht0axs?t=76"},
+        sources:[
+          { type:"remarks (YouTube, C-SPAN)", label:"YouTube — C-SPAN | President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025 (at 1:16)", date:"2025-08-25", link:"https://youtu.be/e2ai4Ht0axs?t=76", excerpt:"\"if you burn a flag you get one year in jail. No early uh exits. No, nothing. You get one year in jail.\"" }
+        ] },
     ],
     cox: [
       { topic:'Water & Great Salt Lake', icon:'💧', pos:'support', issueKey:'water', issueStance:'support',

@@ -85,6 +85,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001060_seed_exec_actions_wave16_hr4405_signing.sql",
   // Wave 17: eight 2025 Trump executive orders closing stance-only gaps.
   "netlify/database/migrations/20270101001063_exec_actions_wave17_trump_flagship.sql",
+  // Wave 18: President Trump Term 1 (2017-2021) executive orders, memoranda and proclamations.
+  "netlify/database/migrations/20270101001066_exec_actions_wave18_trump_term1.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -170,7 +172,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 98, `the seed carries ninety-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 129, `the seed carries one hundred twenty-nine actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -656,8 +658,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 67 && C.directive === 15 && C.vetoed_law === 5,
-    `class split is 11 laws + 67 orders + 15 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 90 && C.directive === 23 && C.vetoed_law === 5,
+    `class split is 11 laws + 90 orders + 23 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -734,7 +736,7 @@ if (sum && sumAll) {
   // tech_innovation): 58 - 8 + 9 = 59. Rather than re-pin a bare number, the holes
   // are pinned BY KEY, so a new stated position with no executive action, or a hole
   // that quietly closes, still fails here.
-  const NO_ACTION_FOUND_KEYS = ["public_health_vs_chemical_liability", "no_new_wars", "no_tax_on_tips", "social_security", "ev_mandates", "sanctuary_cities", "mail_voting", "pro_life", "china_policy", "israel_support", "proof_of_citizenship", "border_wall", "free_speech", "edu_parental", "permitting_reform", "child_tax_credit", "housing_first_time", "school_safety", "civics_education", "ai_regulation", "military_pay_families", "long_term_care", "yemen_policy", "justice_balance", "lands_preserve", "farm_programs", "government_shutdowns", "infrastructure", "institutional_homebuyers", "stock_trading_ban", "datacenter_power", "retirement_savings", "aca_subsidies", "guard_authority", "nato_commitment", "bail_reform", "gov_balance", "chips_manufacturing", "death_penalty", "asylum_rules", "rural_ag", "cannabis_reform", "senate_filibuster", "fed_independence", "debt_ceiling", "nuclear_weapons", "immig_legal", "justice_reform", "taiwan_support", "russia_sanctions", "usaid_foreign_aid", "gov_waste", "medicaid", "water_storage", "snap_benefits", "econ_smallbiz", "health_rural", "gov_services", "tech_innovation"];
+  const NO_ACTION_FOUND_KEYS = ["public_health_vs_chemical_liability", "no_new_wars", "no_tax_on_tips", "social_security", "ev_mandates", "sanctuary_cities", "mail_voting", "pro_life", "china_policy", "israel_support", "proof_of_citizenship", "border_wall", "free_speech", "edu_parental", "permitting_reform", "child_tax_credit", "housing_first_time", "school_safety", "civics_education", "ai_regulation", "military_pay_families", "long_term_care", "yemen_policy", "justice_balance", "lands_preserve", "farm_programs", "government_shutdowns", "infrastructure", "institutional_homebuyers", "stock_trading_ban", "datacenter_power", "datacenter_growth", "daca_dreamers", "flag_burning", "retirement_savings", "aca_subsidies", "guard_authority", "nato_commitment", "bail_reform", "gov_balance", "chips_manufacturing", "death_penalty", "asylum_rules", "rural_ag", "cannabis_reform", "senate_filibuster", "fed_independence", "debt_ceiling", "nuclear_weapons", "immig_legal", "justice_reform", "taiwan_support", "russia_sanctions", "usaid_foreign_aid", "gov_waste", "medicaid", "water_storage", "snap_benefits", "econ_smallbiz", "health_rural", "gov_services", "tech_innovation"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
@@ -772,8 +774,8 @@ if (sum && sumAll) {
      Both were added as DEPTH on rows that were reading confident on one instrument,
      and both are revoked — which is the point. A depth pass that only found surviving
      instruments would be selecting, not reading. */
-  ok(sumAll.actions.rescinded === 7 && B.rescinded === 0,
-    `the seven revoked orders are reachable in the all-terms scope only (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
+  ok(sumAll.actions.rescinded === 16 && B.rescinded === 0,
+    `the sixteen revoked orders are reachable in the all-terms scope only (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
   ok(sum.allTimeTotal === ACTIONS.length, "the all-time total counts every sourced action");
   ok(sum.allTimeTotal > B.total,
     "the current-term summary discloses a larger all-time figure rather than presenting its own total as the whole record");
