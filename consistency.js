@@ -1878,6 +1878,9 @@
       // it, because it is the part the row is meant to be read from.
       '.pdxor-why-act{display:block;font-size:0.68rem;color:#c6d4ec;line-height:1.5;margin-top:0.25rem;}' +
       '.pdxor-omni b{color:#c6d4ec;font-weight:700;}' +
+      '.pdxdos-scope-badge{display:inline-flex;align-items:center;gap:0.2rem;font-size:0.62rem;font-weight:700;letter-spacing:0.02em;border-radius:999px;padding:0.08rem 0.44rem;white-space:nowrap;border:1px solid rgba(255,255,255,0.14);}' +
+      '.pdxdos-scope-badge.is-focused{color:#99f6e4;background:rgba(45,212,191,0.12);border-color:rgba(45,212,191,0.36);}' +
+      '.pdxdos-scope-badge.is-omnibus{color:#ddd6fe;background:rgba(196,181,253,0.14);border-color:rgba(196,181,253,0.38);}' +
       '.pdxor-omnichip{display:inline-flex;align-items:center;gap:0.2rem;font-size:0.6rem;font-weight:700;color:#93a6c4;border:1px dashed rgba(147,166,196,0.4);border-radius:999px;padding:0.05rem 0.4rem;white-space:nowrap;cursor:help;}' +
       // Warmer than the omnibus chip and allowed to wrap: this one is a sentence,
       // not a count, and truncating it to one line would lose the bill number that
@@ -12594,6 +12597,33 @@
   function _dosMulti(d) {
     try { return !!(d && d.item && d.item.issues && d.item.issues.length > 1); } catch (e) { return false; }
   }
+  function _dosScopeBadgeHtml(d, pid) {
+    try {
+      var it = d && d.item;
+      if (!it) return '';
+      var n = 0;
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.measureTopicCount === 'function') {
+        n = VR.measureTopicCount(it, pid || '') || 0;
+      }
+      if (!n && Array.isArray(it.issues)) {
+        var seen = Object.create(null);
+        for (var i = 0; i < it.issues.length; i++) {
+          var k = it.issues[i] && it.issues[i].issueKey;
+          if (k && !seen[k]) { seen[k] = 1; n++; }
+        }
+      }
+      if (n <= 0) return '';
+      var isExec = !!(d.lane === 'exec' || (it.kind && /exec|order|sign|veto/i.test(String(it.kind))));
+      if (n >= 3) {
+        var lbl = isExec ? 'Multi-action' : 'Omnibus';
+        var tip = (isExec ? 'Broad multi-action executive measure' : 'Omnibus / multi-issue bill') + ' covering ' + n + ' topics';
+        return '<span class="pdxdos-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">🧩 ' + lbl + '</span>';
+      }
+      var fTip = (isExec ? 'Focused executive action' : 'Focused bill') + ' covering ' + n + ' topic' + (n === 1 ? '' : 's');
+      return '<span class="pdxdos-scope-badge is-focused" data-pdx-bill-scope="focused" title="' + escAttr(fTip) + '">🎯 Focused</span>';
+    } catch (e) { return ''; }
+  }
 
   // ── the row face's sentence budget ──────────────────────────────────────────
   // Curated prose arrives in two very different lengths. The ✒️ lane's per-issue
@@ -15155,6 +15185,7 @@
       (_vw && !nos ? '<span class="pdxdos-rec-act">' + esc(_vw) + '</span>' : '') +
       (d.held ? '<span class="pdxdos-rec-vd pdxdos-rec-hold">Not scored</span>'
         : (dir ? '<span class="pdxdos-rec-dir" data-pdxdos-cut="' + dir + '">' + esc(_ledDirShort(dir)) + '</span>' : '')) +
+      _dosScopeBadgeHtml(d, pid) +
       (d.date ? '<span class="pdxdos-rec-st">' + esc(_dosDay(d.date)) + '</span>' : '') +
       '</span>' +
       (_eff ? '<span class="pdxdos-rec-eff' + (d.effLine ? '' : ' pdxdos-rec-ptr') + '">' + esc(_eff) + '</span>' : '') +

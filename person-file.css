@@ -302,3 +302,14 @@
   .pdx-gm-stagehost .pdx-gm-led { top: 0.35rem; right: 0.4rem; }
   .profile-hero:has(.pdx-gm-stagehost .pdx-gm-stagebox) .pdx-onpage .pdx-gm-stagebox { display: none; }
 }
+
+/* pdx-compass-bottom-clearance: keep issue list & voting record clear of floating bottom Compass pill on mobile */
+@media (max-width: 768px) {
+  #modal-body,
+  .pdxpf-page #modal-body {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .pdxtree {
+    padding-bottom: 1.5rem;
+  }
+}
