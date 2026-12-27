@@ -81,6 +81,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20261205000000_seed_exec_actions_wave14.sql",
   // Wave 15: President Trump's Dec 16, 2026 veto of H.R. 185 (Epstein Files Transparency Act II), overridden Dec 17, 2026.
   "netlify/database/migrations/20270101001044_seed_exec_actions_wave15_hr185_veto.sql",
+  // Wave 16: President Trump's Nov 19, 2025 signing of H.R. 4405 (Epstein Files Transparency Act, Public Law 119-38).
+  "netlify/database/migrations/20270101001060_seed_exec_actions_wave16_hr4405_signing.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -163,7 +165,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 89, `the seed carries eighty-nine actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 90, `the seed carries ninety actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -649,8 +651,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 10 && C.executive_order === 59 && C.directive === 15 && C.vetoed_law === 5,
-    `class split is 10 laws + 59 orders + 15 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 59 && C.directive === 15 && C.vetoed_law === 5,
+    `class split is 11 laws + 59 orders + 15 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.

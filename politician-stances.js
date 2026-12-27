@@ -8722,7 +8722,7 @@
         sources:[
           { type:"interview (YouTube, Tucker Carlson)", label:"YouTube — Rep. Thomas Massie: Battling the Treachery of Trump’s Republican Party, AIPAC, and the Epstein Class, May 7, 2026 (at 2:21:35)", date:"2026-05-07", link:"https://youtu.be/5BAH56ecbE4?t=8495", excerpt:"\"So twice I have seen and stopped special provisions from being inserted into US law to help data centers over all other types of businesses.\"" },
         ] },
-      { topic:"Data Centers, Power & Ratepayers", icon:"⚡", pos:"oppose", issueKey:"datacenter_power", issueStance:"oppose", claim:'campaign',
+      { topic:"Data Centers, Power & Ratepayers", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
         text:"Criticizing a provision in the big beautiful bill on This Past Weekend with Theo Von (#592, June 24, 2025), he said, “They're trying to say that these corporations can override local zoning laws, that the local zoning board should take a backseat and let this big information center show up in your backyard that uses all kinds of water and all kinds of power.”",
         evidence:"Thomas Massie | This Past Weekend w/ Theo Von #592 (June 24, 2025), at 35:18.",
         detail:"Stated position, not a vote — YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 35:18).",
