@@ -7,7 +7,12 @@ import type { Config } from "@netlify/functions";
 // bills a run), and Netlify does not allow `schedule` on a background function.
 // This sends the POST that wakes it. The worker keeps its own lock, queue and
 // checks; a wake while a run is going is a no-op. Hourly (was every 30 min),
-// 25 minutes after vote-actions (:23) writes new bill pages. Once every generated page has
+// 25 minutes after vote-actions (:23) writes new bill pages. The worker orders
+// its queue by Colt's priority (Dec 26, 2026): 119th Congress bills that were
+// enacted or passed at least one chamber first, then the 118th, 117th and
+// earlier; bills that died in committee without passing a chamber are skipped.
+// Each generated record also carries a section-by-section map of every
+// canonical issue key each section touches, with multi-touch counts. Once every generated page has
 // a current section (or a recorded reason it cannot have one), a run reads one
 // state blob, finds nothing to do and ends — no model call is made.
 

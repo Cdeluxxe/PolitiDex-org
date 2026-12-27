@@ -12,6 +12,11 @@
 // summary / amendment purpose of each bill (pdx_action_bills, read-only through
 // vr-vote-source-db.ts loadActionBillTexts), vr_measures (the measure record's
 // summary), Blobs "raw-ingest-votes" (which version the CRS summary describes).
+// Also reads each generated page's stored status (bill-pages doc.st / doc.sl /
+// doc.h) to order the queue — 119th enacted / chamber-passed first, then 118th,
+// 117th and earlier; bills that died in committee without passing a chamber are
+// skipped — and the bill's own stored text (raw-ingest-votes) to map every
+// section to every canonical issue key it touches, counting each distinct touch.
 // Writes ONLY Blobs "bill-provisions". No score, stance, Evidence Locker or
 // video record is read or written. Hand-built pages (db/bill-docs.json) are
 // skipped.
@@ -24,7 +29,7 @@ import { db } from "../../db/index.js";
 import { vrMeasures } from "../../db/schema.js";
 import { loadActionBillTexts } from "../lib/vr-vote-source-db.js";
 import { BILL_PAGES_STORE_NAME } from "../lib/vote-actions-pages.js";
-import { RAW_VOTES_STORE_NAME } from "../lib/vote-actions-core.js";
+import { RAW_VOTES_STORE_NAME, textFromResponses } from "../lib/vote-actions-core.js";
 import { PROVISIONS_STORE_NAME, PROVISIONS_STATE_KEY, PROVISIONS_LOCK_KEY, PROVISIONS_MODEL, type ProvisionInput } from "../lib/bill-provisions-core.ts";
 import { runProvisions, provisionsSummaryLine } from "../lib/bill-provisions-run.ts";
 import billDocsFile from "../../db/bill-docs.json" with { type: "json" };
@@ -84,6 +89,30 @@ async function summaryVersionFrom(rawStore: any, rawRef: string | null | undefin
   return `${String(s.actionDesc).trim()}${d ? `, ${M[Number(d[2]) - 1]} ${Number(d[3])}, ${d[1]}` : ""}`;
 }
 
+// The generated page record's status and history, for the priority order.
+async function loadProgress(pageStore: any, wanted: Array<{ congress: number; number: string; key: string }>) {
+  const out = new Map<string, { st?: string | null; sl?: string | null; history?: Array<{ a?: string | null; x?: string | null }> | null }>();
+  for (const w of wanted) {
+    try {
+      const rec: any = await pageStore.get(w.key, { type: "json" });
+      const d = rec?.doc || rec;
+      if (d) out.set(`${w.congress}|${w.number}`, { st: d.st ?? null, sl: d.sl ?? null, history: Array.isArray(d.h) ? d.h : null });
+    } catch { /* no page record: treated as not moved */ }
+  }
+  return out;
+}
+
+// The bill's own text from the unmodified Congress.gov + GovInfo payload the
+// vote-actions job stored. Read-only.
+async function billTextFrom(rawStore: any, rawRef: string | null | undefined) {
+  if (!rawStore || !rawRef) return null;
+  try {
+    const env = await rawStore.get(rawRef, { type: "json" });
+    const f = textFromResponses(env?.responses || []);
+    return f?.text ? { text: f.text, textVersion: f.textVersion || null } : null;
+  } catch { return null; }
+}
+
 export default async (): Promise<void> => {
   // env var > /admin engines switch > default (runtime-switches.mjs); read once per run.
   const swEnv = await switchedEnv();
@@ -104,7 +133,8 @@ export default async (): Promise<void> => {
     await recordEngineHeartbeat(rot, "bill-provisions", { started, finished: new Date().toISOString(), ...rec });
   };
   try {
-    const pageKeys = await listAll(getStore(BILL_PAGES_STORE_NAME), "us/");
+    const pageStore = getStore(BILL_PAGES_STORE_NAME);
+    const pageKeys = await listAll(pageStore, "us/");
     let state: any = null;
     try { state = await store.get(PROVISIONS_STATE_KEY, { type: "json" }); } catch { state = null; }
     let rawStore: any = null;
@@ -116,6 +146,8 @@ export default async (): Promise<void> => {
       handBuilt: HAND_BUILT,
       inputs: loadInputs,
       summaryVersion: (inp: any) => summaryVersionFrom(rawStore, inp.rawRef),
+      progress: (wanted) => loadProgress(pageStore, wanted),
+      billText: (inp: any) => billTextFrom(rawStore, inp.rawRef),
       generate: async (system, user) => {
         const msg = await anthropic.messages.create({
           model: PROVISIONS_MODEL,
@@ -132,7 +164,7 @@ export default async (): Promise<void> => {
     console.log(provisionsSummaryLine(report));
     await beat({
       ok: true, error: null, work: (report.generated || 0) > 0 || (report.failed || 0) > 0,
-      counts: { pages: report.pages, withSection: report.withSection, generated: report.generated, failed: report.failed, pending: report.pending, unavailable: report.unavailable },
+      counts: { pages: report.pages, withSection: report.withSection, generated: report.generated, failed: report.failed, pending: report.pending, unavailable: report.unavailable, skippedDeadCommittee: report.skippedDeadCommittee, mapped: report.mapped },
     });
   } catch (e: any) {
     console.log(`bill-provisions: run failed — ${e?.message || e}`);
