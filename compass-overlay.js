@@ -819,8 +819,9 @@
     {
       try {
         var chromeD = bottomChromeHeight();
-        ui.root.style.setProperty('--pdx-co-lift', chromeD ? chromeD + 14 + 'px' : '0px');
-        if (chromeD) return;
+        var cappedChrome = chromeD > 0 ? Math.min(chromeD + 8, 56) : 0;
+        ui.root.style.setProperty('--pdx-co-lift', cappedChrome ? cappedChrome + 'px' : '0px');
+        if (cappedChrome) return;
       } catch (e) {}
     }
     try {
@@ -831,7 +832,7 @@
         var r = fab.getBoundingClientRect();
         if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 &&
             r.right > root.innerWidth - 260 && r.bottom > root.innerHeight - 200) {
-          lift = Math.ceil(r.height + 18);
+          lift = Math.min(Math.ceil(r.height + 12), 56);
         }
       }
       ui.root.style.setProperty('--pdx-co-lift', lift + 'px');

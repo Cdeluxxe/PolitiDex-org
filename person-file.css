@@ -315,7 +315,9 @@
 }
 
 /* Slim sticky profile Jump To bar */
-.pdx-sticky-jump { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; gap: 0.34rem; margin: -1rem -1rem 0.65rem; padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.85rem 0.45rem; background: #0a0f1e; border-bottom: 1px solid rgba(147, 197, 253, 0.24); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
+#modal-body.pdx-has-sticky-jump, #modal-body:has(> #pdx-sticky-jump) { padding-top: 0 !important; }
+#modal-body.pdx-has-sticky-jump > #modal-content, #modal-body:has(> #pdx-sticky-jump) > #modal-content { padding-top: 0.35rem !important; }
+.pdx-sticky-jump { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; gap: 0.34rem; margin: 0 -1rem 0.4rem; padding: 0.36rem 0.85rem; background: #0a0f1e; border-bottom: 1px solid rgba(147, 197, 253, 0.24); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
 .pdx-sticky-jump::-webkit-scrollbar { display: none; }
 .pdx-sticky-jump[hidden] { display: none !important; }
 .pdx-sj-lbl { flex: none; font-family: "Barlow Condensed", sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #7596c0; margin-right: 0.1rem; }

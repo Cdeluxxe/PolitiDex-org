@@ -2470,6 +2470,7 @@
         if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
+    if (mb.classList) mb.classList.add('pdx-has-sticky-jump');
     if (mb.firstChild) mb.insertBefore(nav, mb.firstChild);
     else mb.appendChild(nav);
     function syncStickyVis() {

@@ -247,15 +247,17 @@ check('7a: sticky Jump To bar is flush solid #0a0f1e at top:0, ordered Top -> Wo
   const treeIdx = pf.indexOf('data-pdx-sj="pdxsec-stancetree"');
   const vrIdx = pf.indexOf('data-pdx-sj="pdxsec-voting"');
   assert.ok(pfc.includes('background: #0a0f1e'));
-  assert.ok(pfc.includes('margin: -1rem -1rem 0.65rem'));
+  assert.ok(pfc.includes('#modal-body.pdx-has-sticky-jump, #modal-body:has(> #pdx-sticky-jump) { padding-top: 0 !important; }'));
+  assert.ok(pfc.includes('margin: 0 -1rem 0.4rem'));
+  assert.ok(!pfc.includes('env(safe-area-inset-top, 0px)) 0.85rem'));
   assert.ok(topIdx > 0 && topIdx < waIdx && waIdx < treeIdx && treeIdx < vrIdx);
   assert.ok(!pf.includes('var el = show ? ensureBtn()'));
 });
 
 check('7b: compass-overlay.css lowers floating/docked Compass FAB near bottom-right corner', () => {
   const coCss = fs.readFileSync(process.cwd() + '/compass-overlay.css', 'utf8');
-  assert.ok(coCss.includes('bottom: calc(max(16px, env(safe-area-inset-bottom, 0px) + 12px)) !important;'));
-  assert.ok(coCss.includes('bottom: calc(max(0.45rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));'));
+  assert.ok(coCss.includes('bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;'));
+  assert.ok(coCss.includes('bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));'));
 });
 
 check('7c: Strongest Patterns reads ISSUE_STANCE_DATA sources next to Stated stance on file and uses plain-English neutral instead of no-side', () => {
@@ -272,6 +274,13 @@ check('7d: The Tree collapsed rows show Stated supports/opposes + verdict + vote
   assert.ok(v3.includes("('Stated ' + saidLabel.charAt(0).toLowerCase() + saidLabel.slice(1))"));
   assert.ok(v3.includes("sumVoteInfo = nAligned + '/' + nActs + ' ' + actNoun"));
   assert.ok(v3.includes("sumShortVerdict ? sumShortVerdict + ' · ' : ''"));
+});
+
+
+check('7e: Formal Record rows and folded clusters render explicit NEUTRAL / PROCEDURAL badges for non-directional acts', () => {
+  const cs = fs.readFileSync(process.cwd() + '/consistency.js', 'utf8');
+  assert.ok(cs.includes('data-pdxlg-cut="none">NEUTRAL / PROCEDURAL</span>'));
+  assert.ok(cs.includes("data-pdxlg-cut=\"none\">NEUTRAL / PROCEDURAL' + ((a || o) ? ' ' + z : '') + '</span>"));
 });
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

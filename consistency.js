@@ -2666,7 +2666,7 @@
         'color:#c6d4ec;margin-right:0.3rem;}' +
       '.pdxlg-cut-a{color:#7fd4c1;border-color:rgba(127,212,193,0.45);}' +
       '.pdxlg-cut-o{color:#f2a3a3;border-color:rgba(242,163,163,0.45);}' +
-      '.pdxlg-cut-n{color:#8fa2c0;border-style:dashed;}' +
+      '.pdxlg-cut-n{color:#cbd5e1;border-color:rgba(148,163,184,0.55);background:rgba(148,163,184,0.14);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;}' +
       '.pdxlg-t tr[data-pdxlg-row]{cursor:pointer;}' +
       // Closed, a row is one line: its effect, pointer and Also-on lines show
       // only after a row the reader opened (_lgToggle sets data-pdxlg-open).
@@ -17208,11 +17208,12 @@
   // country subject has no pole and prints no chip; an act with no side says so
   // rather than leaving the cell blank.
   function _dosCutChip(p, issueKey) {
-    if (_DOS_LEDGER_NO_SIDE[issueKey]) return '';
     var dir = p && p.dir;
-    if (dir === 'advances') return '<span class="pdxlg-cut pdxlg-cut-a" data-pdxlg-cut="advances">' + esc(_ledDirShort(dir)) + '</span>';
-    if (dir === 'opposes') return '<span class="pdxlg-cut pdxlg-cut-o" data-pdxlg-cut="opposes">' + esc(_ledDirShort(dir)) + '</span>';
-    return '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">No side</span>';
+    if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      if (dir === 'advances') return '<span class="pdxlg-cut pdxlg-cut-a" data-pdxlg-cut="advances">' + esc(_ledDirShort(dir)) + '</span>';
+      if (dir === 'opposes') return '<span class="pdxlg-cut pdxlg-cut-o" data-pdxlg-cut="opposes">' + esc(_ledDirShort(dir)) + '</span>';
+    }
+    return '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">NEUTRAL / PROCEDURAL</span>';
   }
 
   // ── HOW THIS ROW WAS CODED, IN ONE LABELLED PLACE ───────────────────────────
@@ -18008,7 +18009,7 @@
       esc(_ledDirShort('advances')) + (a && o ? ' ' + a : '') + '</span>';
     if (o) out += '<span class="pdxlg-cut pdxlg-cut-o" data-pdxlg-cut="opposes">' +
       esc(_ledDirShort('opposes')) + (a && o ? ' ' + o : '') + '</span>';
-    if (!a && !o && z) out += '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">No side</span>';
+    if (z) out += '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">NEUTRAL / PROCEDURAL' + ((a || o) ? ' ' + z : '') + '</span>';
     return out;
   }
   function _dosFoldDate(rows) {
