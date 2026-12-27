@@ -3181,6 +3181,15 @@
           { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 8, 2020", date:"2020-12-08", link:"https://x.com/realDonaldTrump/status/1336110929856040960", excerpt:"RINOS @BrianKempGA, @GeoffDuncanGA, & Secretary of State Brad Raffensperger, will be solely responsible for the potential loss of our two GREAT Senators from Georgia, @sendavidperdue & @KLoeffler. Won’t call a Special Session or check for Signature Verification! People are ANGRY!" },
           { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 21, 2020", date:"2020-12-21", link:"https://x.com/realDonaldTrump/status/1341043285368909824", excerpt:"....@sendavidperdue will not be able to win on January 5th. unless these people allow Signature Verification in presidential race. K & D need it for their race also, & Georgia spirit will rise to such a high that they will easily bring home a great victory. Move fast @BrianKempGA" }
         ] },
+      // ── President Donald J. Trump X stance, scotus_reform (Dec 27, 2026) ──
+      { topic:"Supreme Court Reform", icon:"⚖️", pos:"oppose", issueKey:"scotus_reform", issueStance:"oppose",
+        text:"Opposes expanding the Supreme Court. On Oct. 27, 2020, he posted, \"Biden’s Handler’s want to expand the Court. This would be very bad for the USA.\"",
+        evidence:"@realDonaldTrump on X, Oct. 27, 2020: \"Biden’s Handler’s want to expand the Court. This would be very bad for the USA.\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-27",
+        source:{label:"x.com — @realDonaldTrump post, Oct. 27, 2020", url:"https://x.com/realDonaldTrump/status/1321045863301586945"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 27, 2020", date:"2020-10-27", link:"https://x.com/realDonaldTrump/status/1321045863301586945", excerpt:"Biden’s Handler’s want to expand the Court. This would be very bad for the USA. On top of that they don’t want to provide a list of who would be chosen for the Court. MUST HAVE A LIST OF THESE RADICAL LEFT JUDGES!" }
+        ] },
     ],
     cox: [
       { topic:'Water & Great Salt Lake', icon:'💧', pos:'support', issueKey:'water', issueStance:'support',
