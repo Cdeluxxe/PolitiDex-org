@@ -2488,7 +2488,7 @@
       if (!idx) return '';
       var n = idx.noSide;
       if (typeof n !== 'number' || n <= 0) return '';
-      return n + ' no side';
+      return n + ' neutral';
     }
     window._recordNoSidePhrase = _rdNoSidePhrase;
 

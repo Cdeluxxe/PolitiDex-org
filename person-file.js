@@ -2353,10 +2353,10 @@
       return el;
     }
 
-    function setVisible(show) {
+    function setVisible() {
       try {
-        var el = show ? ensureBtn() : (typeof document !== 'undefined' && document.getElementById('pdx-jump-return'));
-        if (el) el.hidden = !show;
+        var el = typeof document !== 'undefined' && document.getElementById('pdx-jump-return');
+        if (el && el.parentNode) el.parentNode.removeChild(el);
       } catch (e) {}
     }
 
@@ -2446,10 +2446,10 @@
     nav.hidden = true;
     nav.innerHTML =
       '<span class="pdx-sj-lbl">Jump</span>' +
+      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdx-top">↑ Top</button>' +
       '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdxsec-wordaction">⚖️ Word vs Action</button>' +
       '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdxsec-stancetree">🌳 The Tree</button>' +
-      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdxsec-voting">🗳️ Voting Record</button>' +
-      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdx-top">↑ Top</button>';
+      '<button type="button" class="pdx-sj-btn" data-pdx-sj="pdxsec-voting">🗳️ Voting Record</button>';
     nav.addEventListener('click', function (ev) {
       var btn = ev.target && ev.target.closest && ev.target.closest('[data-pdx-sj]');
       if (!btn) return;
@@ -2458,6 +2458,7 @@
         var sc = document.getElementById('modal-body');
         if (sc && typeof sc.scrollTo === 'function') sc.scrollTo({ top: 0, behavior: 'smooth' });
         else if (sc) sc.scrollTop = 0;
+        if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       if (tgt === 'pdxsec-stancetree' && !document.getElementById('pdxsec-stancetree') && document.getElementById('pdxsec-stances')) {
@@ -2471,9 +2472,12 @@
     });
     if (mb.firstChild) mb.insertBefore(nav, mb.firstChild);
     else mb.appendChild(nav);
-    mb.addEventListener('scroll', function () {
-      nav.hidden = (mb.scrollTop || 0) < 220;
-    }, { passive: true });
+    function syncStickyVis() {
+      var y = Math.max(mb.scrollTop || 0, typeof window !== 'undefined' ? (window.scrollY || window.pageYOffset || 0) : 0);
+      nav.hidden = y < 220;
+    }
+    mb.addEventListener('scroll', syncStickyVis, { passive: true });
+    if (typeof window !== 'undefined') window.addEventListener('scroll', syncStickyVis, { passive: true });
     return nav;
   }
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {

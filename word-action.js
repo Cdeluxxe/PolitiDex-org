@@ -5729,9 +5729,9 @@
   function shapeNoSideHtml(x) {
     var n = (typeof x.noSide === 'number') ? x.noSide : 0;
     if (n <= 0) return '';
-    var w = x.noSideCount ||
+    var w = String(x.noSideCount ||
       (window._recordNoSidePhrase ? window._recordNoSidePhrase(x) : '') ||
-      (n + ' no side');
+      (n + ' neutral')).replace(/\bno[- ]side\b/gi, 'neutral');
     return '<span class="pdxwa-shape-n pdxwa-shape-n-off">· ' + esc(w) + '</span>';
   }
   function shapeTallyHtml(x) {
@@ -5765,20 +5765,44 @@
   // the person never said anything it read like a stated stance. consistency.js's
   // stanceCoverage is the one owner of which it is, so this prints its words.
   function shapeEvidenceCount(pid, key) {
+    var best = 0;
+    try {
+      var S = window.ISSUE_STANCE_DATA || {};
+      var arr = S[pid] || [];
+      var seen = {}, srcCount = 0, cardCount = 0;
+      for (var j = 0; j < arr.length; j++) {
+        var c = arr[j];
+        if (!c || c.issueKey !== key) continue;
+        cardCount++;
+        var list = [];
+        if (c.source && (c.source.url || c.source.label)) list.push(c.source.url || c.source.label);
+        if (Array.isArray(c.sources)) {
+          for (var k = 0; k < c.sources.length; k++) {
+            var sc = c.sources[k];
+            if (sc && (sc.link || sc.url || sc.label)) list.push(sc.link || sc.url || sc.label);
+          }
+        }
+        for (var m = 0; m < list.length; m++) {
+          var sk = String(list[m] || '');
+          if (sk && !seen[sk]) { seen[sk] = 1; srcCount++; }
+        }
+      }
+      best = Math.max(best, srcCount || cardCount);
+    } catch (e) {}
     try {
       var r = read(pid);
       var rows = (r && Array.isArray(r.rows)) ? r.rows : [];
       for (var i = 0; i < rows.length; i++) {
         if (rows[i] && rows[i].key === key) {
           var row = rows[i];
-          if (row.evidence && typeof row.evidence.public === 'number' && row.evidence.public > 0) return row.evidence.public;
-          if (row.stance && Array.isArray(row.stance.evidence) && row.stance.evidence.length) return row.stance.evidence.length;
-          if (row.stance && typeof row.stance.evidenceCount === 'number' && row.stance.evidenceCount > 0) return row.stance.evidenceCount;
-          if (row.evidence && typeof row.evidence.total === 'number' && row.evidence.total > 0) return row.evidence.total;
+          if (row.evidence && typeof row.evidence.public === 'number') best = Math.max(best, row.evidence.public);
+          if (row.stance && Array.isArray(row.stance.evidence)) best = Math.max(best, row.stance.evidence.length);
+          if (row.stance && typeof row.stance.evidenceCount === 'number') best = Math.max(best, row.stance.evidenceCount);
+          if (row.evidence && typeof row.evidence.total === 'number') best = Math.max(best, row.evidence.total);
         }
       }
     } catch (e) {}
-    return 0;
+    return best;
   }
   function shapeAlignPct(x, pid, key) {
     try {
@@ -5804,11 +5828,11 @@
       var pct = shapeAlignPct(x, pid, key);
       var parts = [];
       if (cov && (cov.kind === 'stated' || cov.kind === 'pattern')) {
-        parts.push('<span class="pdxwa-shape-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' +
-          esc(cov.label) + '</span>');
-      }
-      if (evN > 0) {
-        parts.push('<span class="pdxwa-shape-ev" data-pdxwa-ev-count="' + evN + '">' + evN + ' evidence</span>');
+        var covText = cov.label + (cov.kind === 'stated' && evN > 0 ? ' · ' + evN + (evN === 1 ? ' source' : ' sources') : '');
+        parts.push('<span class="pdxwa-shape-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '"' +
+          (evN > 0 ? ' data-pdxwa-ev-count="' + evN + '"' : '') + '>' + esc(covText) + '</span>');
+      } else if (evN > 0) {
+        parts.push('<span class="pdxwa-shape-ev" data-pdxwa-ev-count="' + evN + '">' + evN + (evN === 1 ? ' source' : ' sources') + '</span>');
       }
       if (pct !== null) {
         parts.push('<span class="pdxwa-shape-pct" data-pdxwa-align-pct="' + pct + '">' + pct + '% aligned</span>');

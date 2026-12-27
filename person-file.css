@@ -315,7 +315,7 @@
 }
 
 /* Slim sticky profile Jump To bar */
-.pdx-sticky-jump { position: sticky; top: 0; z-index: 35; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; gap: 0.34rem; margin: -0.5rem -0.5rem 0.65rem; padding: 0.36rem 0.55rem; background: rgba(10, 15, 30, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(147, 197, 253, 0.2); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.pdx-sticky-jump { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; gap: 0.34rem; margin: -1rem -1rem 0.65rem; padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.85rem 0.45rem; background: #0a0f1e; border-bottom: 1px solid rgba(147, 197, 253, 0.24); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
 .pdx-sticky-jump::-webkit-scrollbar { display: none; }
 .pdx-sticky-jump[hidden] { display: none !important; }
 .pdx-sj-lbl { flex: none; font-family: "Barlow Condensed", sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #7596c0; margin-right: 0.1rem; }

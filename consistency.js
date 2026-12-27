@@ -4575,7 +4575,7 @@
     var parts = [];
     if (sp.advances) parts.push(sp.advances + ' advancing');
     if (sp.opposes) parts.push(sp.opposes + ' opposing');
-    if (sp.noSide) parts.push(sp.noSide + ' no side');
+    if (sp.noSide) parts.push(sp.noSide + ' neutral');
     // Named, and never folded into a side: a row with no mapped direction is a
     // gap in our file, said in those words.
     if (sp.unmapped) parts.push(sp.unmapped + ' unmapped');

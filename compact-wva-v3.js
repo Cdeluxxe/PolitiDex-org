@@ -1132,13 +1132,33 @@
     var expanded = !!EXPANDED[pid + '|' + key] || open;
     var ex = open ? 'true' : 'false';
     var expAttr = expanded ? 'true' : 'false';
+    var sumSaidLabel = (!lf.baseline && stated && saidLabel && !/^stated\b/i.test(saidLabel))
+      ? ('Stated ' + saidLabel.charAt(0).toLowerCase() + saidLabel.slice(1))
+      : saidLabel;
+    var sumVoteInfo = '';
+    if (rec && rec.onRecord) {
+      var mDepth = /\b(\d+)\s+(vote|action|bill)/i.exec(String(rec.depth || ''));
+      var nActs = mDepth ? parseInt(mDepth[1], 10) : 0;
+      var actNoun = mDepth ? mDepth[2].toLowerCase() : (exC ? 'action' : 'vote');
+      if (vd.pct !== null && nActs > 0) {
+        var nAligned = Math.round((vd.pct / 100) * nActs);
+        sumVoteInfo = nAligned + '/' + nActs + ' ' + actNoun + (nActs === 1 ? '' : 's');
+      } else if (nActs > 0) {
+        sumVoteInfo = nActs + ' ' + actNoun + (nActs === 1 ? '' : 's');
+      }
+    }
+    var sumShortVerdict = rec && rec.label ? String(rec.label).replace(/^[✓✕~]\s*/, '') : '';
     var sumPctHtml = vd.pct !== null
-      ? '<span class="pdxv3-sum-pct ' + vd.cls + '">' + esc(vd.pct) + '%</span>'
-      : '<span class="pdxv3-sum-pct ' + vd.cls + '">' + esc(vd.text) + '</span>';
+      ? '<span class="pdxv3-sum-pct ' + vd.cls + '">' +
+          esc((sumShortVerdict ? sumShortVerdict + ' · ' : '') + vd.pct + '%' + (sumVoteInfo ? ' (' + sumVoteInfo + ')' : '')) +
+        '</span>'
+      : '<span class="pdxv3-sum-pct ' + vd.cls + '">' +
+          esc(vd.text + (sumVoteInfo ? ' · ' + sumVoteInfo : '')) +
+        '</span>';
     return { open: open, expanded: expanded, tail: tail, html:
       '<button type="button" class="pdxv3-summary" data-pdxv3-expand="1" aria-expanded="' + expAttr + '">' +
         '<span class="pdxv3-sum-pills">' +
-          '<span class="pdxv3-sp ' + saidCls + '">' + esc(saidLabel) + '</span>' +
+          '<span class="pdxv3-sp ' + saidCls + '">' + esc(sumSaidLabel) + '</span>' +
           sumPctHtml +
         '</span>' +
         '<span class="pdxv3-sum-chev" aria-hidden="true">' + (expanded ? '▾' : '▸') + '</span>' +

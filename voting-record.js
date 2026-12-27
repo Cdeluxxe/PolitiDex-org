@@ -145,7 +145,7 @@
       '.vr-legend b{color:#eef4ff;font-weight:700;}',
       '.vr-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.3rem;vertical-align:middle;}',
       /* filters */
-      '.vr-quickjump{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:.34rem;margin:0 -.25rem .75rem;padding:.36rem .5rem;background:rgba(10,15,30,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(147,197,253,.2);border-radius:.65rem;box-shadow:0 6px 18px rgba(0,0,0,.35);}',
+      '.vr-quickjump{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:.34rem;margin:0 -.25rem .75rem;padding:.38rem .55rem;background:#0a0f1e;border:1px solid rgba(147,197,253,.24);border-radius:.65rem;box-shadow:0 4px 16px rgba(0,0,0,.45);}',
       '.vr-quickjump::-webkit-scrollbar{display:none;}',
       'details.vr-card{padding:0;overflow:hidden;}',
       'details.vr-card>summary.vr-card-sum{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.24rem;padding:.5rem .65rem;user-select:none;}',
@@ -2412,10 +2412,10 @@
 
     var quickJump = '<nav class="vr-quickjump" aria-label="Jump within profile">' +
       '<span class="vr-qj-lbl">Jump to</span>' +
+      '<button type="button" class="vr-qj-btn" data-vr-jump="pdx-top">↑ Top</button>' +
       '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-wordaction">⚖️ Word vs Action</button>' +
       '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-stancetree">🌳 The Tree</button>' +
       '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-voting">🗳️ Voting Record</button>' +
-      '<button type="button" class="vr-qj-btn" data-vr-jump="pdx-top">↑ Top</button>' +
       '</nav>';
     root.innerHTML =
       offlineNote +

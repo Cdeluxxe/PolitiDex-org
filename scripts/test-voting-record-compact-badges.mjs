@@ -237,5 +237,42 @@ check('6a: person-file.css and app.css add mobile bottom safe padding above floa
   assert.ok(appCss.includes('padding: 1rem 1rem calc(5.75rem + env(safe-area-inset-bottom, 0px))'));
 });
 
+
+// ── 7. Fetterman re-test polish: sticky Jump To order/flush, Compass FAB bottom-right, Strongest Patterns sources & neutral, Tree row clarity ──
+check('7a: sticky Jump To bar is flush solid #0a0f1e at top:0, ordered Top -> Word vs Action -> The Tree -> Voting Record, with no #pdx-jump-return button', () => {
+  const pf = fs.readFileSync(process.cwd() + '/person-file.js', 'utf8');
+  const pfc = fs.readFileSync(process.cwd() + '/person-file.css', 'utf8');
+  const topIdx = pf.indexOf('data-pdx-sj="pdx-top"');
+  const waIdx = pf.indexOf('data-pdx-sj="pdxsec-wordaction"');
+  const treeIdx = pf.indexOf('data-pdx-sj="pdxsec-stancetree"');
+  const vrIdx = pf.indexOf('data-pdx-sj="pdxsec-voting"');
+  assert.ok(pfc.includes('background: #0a0f1e'));
+  assert.ok(pfc.includes('margin: -1rem -1rem 0.65rem'));
+  assert.ok(topIdx > 0 && topIdx < waIdx && waIdx < treeIdx && treeIdx < vrIdx);
+  assert.ok(!pf.includes('var el = show ? ensureBtn()'));
+});
+
+check('7b: compass-overlay.css lowers floating/docked Compass FAB near bottom-right corner', () => {
+  const coCss = fs.readFileSync(process.cwd() + '/compass-overlay.css', 'utf8');
+  assert.ok(coCss.includes('bottom: calc(max(16px, env(safe-area-inset-bottom, 0px) + 12px)) !important;'));
+  assert.ok(coCss.includes('bottom: calc(max(0.45rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));'));
+});
+
+check('7c: Strongest Patterns reads ISSUE_STANCE_DATA sources next to Stated stance on file and uses plain-English neutral instead of no-side', () => {
+  const wa = fs.readFileSync(process.cwd() + '/word-action.js', 'utf8');
+  const sh = fs.readFileSync(process.cwd() + '/stance-helpers.js', 'utf8');
+  assert.ok(wa.includes('window.ISSUE_STANCE_DATA'));
+  assert.ok(wa.includes("cov.kind === 'stated' && evN > 0 ? ' · ' + evN"));
+  assert.ok(wa.includes("replace(/\\bno[- ]side\\b/gi, 'neutral')"));
+  assert.ok(sh.includes("return n + ' neutral';"));
+});
+
+check('7d: The Tree collapsed rows show Stated supports/opposes + verdict + vote fraction/count', () => {
+  const v3 = fs.readFileSync(process.cwd() + '/compact-wva-v3.js', 'utf8');
+  assert.ok(v3.includes("('Stated ' + saidLabel.charAt(0).toLowerCase() + saidLabel.slice(1))"));
+  assert.ok(v3.includes("sumVoteInfo = nAligned + '/' + nActs + ' ' + actNoun"));
+  assert.ok(v3.includes("sumShortVerdict ? sumShortVerdict + ' · ' : ''"));
+});
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 if (failed > 0) process.exit(1);

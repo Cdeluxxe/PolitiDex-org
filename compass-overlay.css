@@ -7,8 +7,8 @@
 
 #pdx-compass-overlay {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right, 0px));
-  bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+  right: max(0.65rem, env(safe-area-inset-right, 0px));
+  bottom: calc(max(0.65rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
   max-width: calc(100vw - 16px);
   z-index: 9400;
   display: flex;
@@ -1104,7 +1104,7 @@ html.pdx-co-reduced-motion .pdx-co-spotlight { animation: none !important; }
   /* Sit low on the right edge (was vertically centered at 52%, where it covered
      card text on phones). Clear of bottom bars / safe area. */
   top: auto !important;
-  bottom: calc(max(88px, env(safe-area-inset-bottom, 0px) + 72px)) !important;
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px) + 12px)) !important;
   transform: none;
 }
 #pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-orb-wrap {
