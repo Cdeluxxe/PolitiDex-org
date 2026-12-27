@@ -15,22 +15,111 @@ export function esc(s) {
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
+function slugifyPid(pid) {
+  return String(pid || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
 // ── Index ──────────────────────────────────────────────────────────────────
 export function buildExecIndex(seed, extra = []) {
   const bySlug = new Map();
   const actions = [];
   const add = (pid, a, origin) => {
     if (!a || !a.documentId) return;
-    const slug = execActionSlug(a);
+    let slug = execActionSlug(a);
     if (!slug) return;
+    const taken = actions.find((x) => x.slug === slug);
+    if (taken && taken.pid !== pid && origin === "db") slug = slug + "-" + slugifyPid(pid);
+    else if (taken && taken.pid === pid) return;
     const rec = { ...a, pid, slug, origin };
     actions.push(rec);
+    if (!bySlug.has(slug)) bySlug.set(slug, rec);
     for (const al of execActionAliases(a)) if (!bySlug.has(al)) bySlug.set(al, rec);
   };
   const groups = (seed && seed.actions) || {};
   for (const [pid, list] of Object.entries(groups)) for (const a of list || []) add(pid, a, "seed");
   for (const e of extra || []) add(e.pid, e.action, "db");
   return { bySlug, actions };
+}
+
+// ── Live database rows ─────────────────────────────────────────────────────
+// A row read from vr_measures + vr_positions (+ vr_measure_issues), shaped like
+// a seed row. Presidential rows only: a governor's signed or vetoed bill is not
+// a presidential executive action.
+export function isPresidentialOffice(person) {
+  const o = String((person && (person.o || person.office)) || "");
+  if (!/president/i.test(o)) return false;
+  if (/vice president|president pro|senate president|state senate|assembly|board|city|council|candidate/i.test(o)) return false;
+  return /president/i.test(o);
+}
+
+export function dbRowToExecAction(r, issueRows = []) {
+  const ext = r && r.external_ids && typeof r.external_ids === "object" ? r.external_ids : {};
+  const at = String((r && r.action_type) || "");
+  const mt = String((r && r.measure_type) || "");
+  const number = String((r && r.number) || "").trim();
+  const cls = at === "vetoed" ? "vetoed_law" : at === "signed" && mt !== "executive_order" && mt !== "proclamation" && mt !== "memorandum"
+    ? "signed_law"
+    : (mt === "executive_order" || /^Executive Order\b/i.test(number) ? "executive_order" : "directive");
+  const acted = r && r.acted_at ? new Date(r.acted_at).toISOString().slice(0, 10) : "";
+  const billLike = /^(?:H\.R\.|S\.|H\.J\.\s*Res\.|S\.J\.\s*Res\.|H\.\s*Res\.|S\.\s*Res\.)\s*\d+/i.test(number);
+  const action = {
+    actionClass: cls,
+    documentId: number,
+    title: String((r && r.title) || ""),
+    actedAt: acted,
+    term: ext.term || "",
+    congress: (r && r.congress) || undefined,
+    frDocumentNumber: ext.frDocumentNumber || ext.fr_document_number || undefined,
+    frCitation: ext.frCitation || ext.fr_citation || undefined,
+    sourceUrl: (r && r.source_url) || "",
+    sourceLabel: (r && r.source_label) || "Official source",
+    issues: (issueRows || []).map((m) => ({
+      issueKey: m.issue_key,
+      direction: m.support_meaning === "yea_opposes" ? "opposes" : "advances",
+      isPrimary: !!m.is_primary,
+      weight: m.weight,
+      plain: "",
+      rationale: m.rationale || "",
+    })),
+    status: [],
+    _dbSummary: (r && r.summary) || "",
+  };
+  if (ext.executiveOrder && !action.executiveOrderNumber) action.executiveOrderNumber = Number(ext.executiveOrder) || undefined;
+  if ((cls === "signed_law" || cls === "vetoed_law") && billLike) {
+    action.measureNumber = number.replace(/\s*\(.*$/, "").replace(/\s+/g, " ");
+    // A signed law is addressed by its public law number when the row knows it.
+    const pl = ext.publicLaw || ext.public_law || "";
+    if (cls === "signed_law" && /^\d+-\d+$/.test(String(pl))) action.documentId = "Public Law " + pl;
+  }
+  return { pid: String((r && r.politician_id) || ""), action };
+}
+
+const normUrlKey = (u) => String(u || "").trim().replace(/[#?].*$/, "").replace(/\/+$/, "").toLowerCase();
+
+// Drop database rows the seed already holds, matched on any shared identity:
+// document id, source URL, Federal Register document number, or the bill a
+// signed law or veto acted on. Also drops rows that are not a president's.
+export function filterDbExtras(seedIdx, extras, people = null) {
+  const docs = new Set(), urls = new Set(), frs = new Set(), bills = new Set(), slugs = new Set();
+  for (const a of seedIdx.actions || []) {
+    docs.add(a.pid + "|" + String(a.documentId || "").trim().toLowerCase());
+    if (a.sourceUrl) urls.add(normUrlKey(a.sourceUrl));
+    if (a.frDocumentNumber) frs.add(String(a.frDocumentNumber));
+    if (a.measureNumber && a.congress) bills.add(a.pid + "|" + a.congress + "|" + String(a.measureNumber).replace(/\s+/g, " ").toLowerCase() + "|" + a.actionClass);
+    slugs.add(a.slug);
+  }
+  const out = [];
+  for (const e of extras || []) {
+    if (!e || !e.pid || !e.action) continue;
+    if (people && people[e.pid] && !isPresidentialOffice(people[e.pid])) continue;
+    const a = e.action;
+    if (docs.has(e.pid + "|" + String(a.documentId || "").trim().toLowerCase())) continue;
+    if (a.sourceUrl && urls.has(normUrlKey(a.sourceUrl))) continue;
+    if (a.frDocumentNumber && frs.has(String(a.frDocumentNumber))) continue;
+    if (a.measureNumber && a.congress && bills.has(e.pid + "|" + a.congress + "|" + String(a.measureNumber).replace(/\s+/g, " ").toLowerCase() + "|" + a.actionClass)) continue;
+    out.push(e);
+  }
+  return out;
 }
 
 export function resolveExecAction(index, rawSlug) {
@@ -79,10 +168,33 @@ export function niceDate(iso) {
   return MONTHS[+m[2] - 1] + " " + (+m[3]) + ", " + m[1];
 }
 
-function termWords(term) {
-  const t = String(term || "");
-  if (t === "45") return "First term (45th President)";
-  if (t === "47") return "Second term (47th President)";
+export function ordinal(n) {
+  const v = Number(n);
+  const mod100 = v % 100;
+  const suffix = mod100 >= 11 && mod100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[v % 10] || "th";
+  return v + suffix;
+}
+
+// The term label is read from the president's own profile office line
+// ("46th President", "45th & 47th President"), so it is right for any president
+// and for a president who served two terms. The action's term number picks
+// which term when the office names more than one.
+export function termWords(term, office = "") {
+  const t = String(term || "").trim();
+  const off = String(office || "");
+  const nums = /president/i.test(off) && !/vice president/i.test(off)
+    ? [...off.matchAll(/(\d+)(?:st|nd|rd|th)/gi)].map((m) => m[1])
+    : [];
+  if (/^\d+$/.test(t)) {
+    const label = ordinal(t) + " President";
+    if (nums.length > 1 && nums.includes(t)) {
+      const words = ["First", "Second", "Third", "Fourth"];
+      const i = nums.indexOf(t);
+      return (words[i] || "Term " + (i + 1)) + " term (" + label + ")";
+    }
+    return label;
+  }
+  if (nums.length) return nums.map((n) => ordinal(n) + " President").join(" & ");
   return t ? "Term " + t : "";
 }
 
@@ -118,6 +230,8 @@ export function wordActionReading(said, direction) {
 // ── Body ───────────────────────────────────────────────────────────────────
 function summarySection(a, fr) {
   const issues = (a.issues || []).filter((m) => m && m.issueKey);
+  const dbSummary = !issues.some((m) => m.plain) && a._dbSummary
+    ? '<p class="pdx-bill-crs-blurb" data-pdx-exec-db-summary>' + esc(a._dbSummary) + "</p>" : "";
   const items = issues.filter((m) => m.plain).map((m) =>
     '<li data-pdx-bill-provision data-pdx-exec-issue="' + esc(m.issueKey) + '"><p class="pdx-bill-does-t">' + esc(m.plain) + "</p>" +
     (m.rationale
@@ -131,20 +245,294 @@ function summarySection(a, fr) {
     : "";
   return '<section class="pdx-bill-issues pdx-bill-does" data-pdx-exec-summary>' +
     "<h2>What this action does</h2>" + abstract +
-    (items ? "<ul>" + items + "</ul>" : '<p class="pdx-bill-issues-none">No plain-language summary is on file for this action yet.</p>') +
+    dbSummary +
+    (items ? "<ul>" + items + "</ul>" : dbSummary ? "" : '<p class="pdx-bill-issues-none">No plain-language summary is on file for this action yet.</p>') +
     src +
     '<p class="pdx-bill-does-note">Each line says what the action did on one issue it touches, written from the official document. For the exact legal text, read the official record.</p>' +
     "</section>";
 }
 
-function sectionsBlock(a, fr) {
+// ── Section citations ──────────────────────────────────────────────────────
+// The curated rationale on each issue mapping says which part of the document
+// it relies on ("Section 2(a) …", "Paragraph 14 …", "clause (3)(d) …"). Those
+// citations are read back here to put that issue's chip on that part. A
+// citation of an outside statute ("section 232 of the Trade Expansion Act",
+// "section 2(a) of Executive Order 14195", "Internal Revenue Code section 1(j)")
+// is not a part of this document and is skipped.
+
+const NUMTOK = "\\d+[A-Za-z]?(?:\\([^()]{1,8}\\))*";
+const LIST_RE = new RegExp(
+  "\\b(sections?|secs?\\.|paragraphs?|paras?\\.|clauses?)\\s*(\\(\\d+[A-Za-z]?\\)(?:\\([^()]{1,8}\\))*|" + NUMTOK + ")" +
+  "((?:\\s*(?:,|and|or|through|to|–|—|-)\\s*(?:\\(\\d+[A-Za-z]?\\)|\\d+[A-Za-z]?)(?:\\([^()]{1,8}\\))*)*)",
+  "gi");
+
+function topNumber(tok) {
+  const m = /^\(?(\d+)/.exec(String(tok || "").trim());
+  return m ? m[1] : "";
+}
+
+function externalCitation(text, start, end) {
+  const before = text.slice(Math.max(0, start - 48), start);
+  if (/(?:U\.\s?S\.\s?C\.|\bCode|\bStat\.|\bC\.F\.R\.|\bAct|\btitle\s+\d+)\s*,?\s*$/i.test(before)) return true;
+  if (/\b(?:new|whose|under|within|holds|adds)\s+$/i.test(before)) return true;
+  // "the section 232 steel tariff", "section 301 tariffs": a statute's section used as a name.
+  if (/^\s*(?:steel|aluminum|aluminium|tariffs?|duties|duty|surcharge|investigation|report|finding|actions?|authority|powers?|exemptions?|collection)\b/i.test(text.slice(end, end + 40))) return true;
+  const after = text.slice(end, end + 90);
+  const of = /^\s*(?:of|to|in)\s+(?:the\s+)?([^,;:.]{0,70})/i.exec(after);
+  if (of && !/^this\b/i.test(of[1])) return true;
+  return false;
+}
+
+// Returns [{ kind: "section"|"paragraph"|"clause", number }] cited by text.
+export function citedParts(text) {
+  const t = String(text || "");
+  const out = [];
+  for (const m of t.matchAll(LIST_RE)) {
+    const lead = m[1].toLowerCase();
+    const first = m[2];
+    const start = m.index;
+    const end = m.index + m[0].length;
+    if (externalCitation(t, start, end)) continue;
+    let kind;
+    if (/^sec/.test(lead)) kind = "section";
+    else if (/^cla/.test(lead)) kind = "clause";
+    else kind = /^\(/.test(first) ? "clause" : "paragraph";
+    const toks = [first];
+    const seps = [];
+    const tail = m[3] || "";
+    const re = /(\s*(?:,|and|or|through|to|–|—|-)\s*)(\(\d+[A-Za-z]?\)|\d+[A-Za-z]?)((?:\([^()]{1,8}\))*)/gi;
+    for (const x of tail.matchAll(re)) { seps.push(x[1].trim().toLowerCase()); toks.push(x[2]); }
+    const nums = toks.map(topNumber).filter(Boolean);
+    const add = (n) => { if (n && !out.some((o) => o.kind === kind && o.number === n)) out.push({ kind, number: n }); };
+    add(nums[0]);
+    for (let i = 1; i < nums.length; i++) {
+      const sep = seps[i - 1] || ",";
+      const a = Number(nums[i - 1]), b = Number(nums[i]);
+      if (/through|to|–|—|-/.test(sep) && b > a && b - a <= 40) for (let k = a; k <= b; k++) add(String(k));
+      else add(nums[i]);
+    }
+  }
+  return out;
+}
+
+function partId(part) {
+  const kind = part.kind || "section";
+  return "pdx-exec-" + kind + (part.number ? "-" + String(part.number).toLowerCase() : "");
+}
+
+export function partLabel(part) {
+  const kind = part.kind || "section";
+  if (kind === "paragraph") return "Paragraph " + part.number;
+  if (kind === "clause") return "Clause (" + part.number + ")";
+  if (kind === "operative") return "What the proclamation orders";
+  if (kind === "text") return "Paragraph " + part.number;
+  if (kind === "division") return part.number + (part.heading ? ": " + part.heading : "");
+  return "Sec. " + part.number + (part.heading ? ". " + part.heading : "");
+}
+
+// Issue chips for each part, from the action's own mappings.
+// parts: [{ kind, number }]. Returns array parallel to parts of [{ issueKey, direction }].
+export function sectionIssueChips(a, parts) {
+  const issues = (a.issues || []).filter((m) => m && m.issueKey);
+  const has = (kind) => parts.some((p) => (p.kind || "section") === kind);
+  return parts.map((part) => {
+    const kind = part.kind || "section";
+    const chips = [];
+    if (kind === "text" || kind === "operative") return chips;
+    for (const m of issues) {
+      const cites = citedParts(m.rationale || "");
+      const hit = cites.some((c) => {
+        if (String(c.number) !== String(part.number)) return false;
+        // "Section N" only names a part of a document that is written in sections.
+        if (c.kind === "section" && !has("section")) return false;
+        if (c.kind === kind) return true;
+        // A proclamation written in "Sec." sections may be cited as "Section N"
+        // or as "paragraph N"; a document with only sections reads either as that section.
+        if (kind === "section" && !has("paragraph") && !has("clause")) return true;
+        return false;
+      });
+      if (hit && !chips.some((c) => c.issueKey === m.issueKey)) chips.push({ issueKey: m.issueKey, direction: m.direction || "" });
+    }
+    return chips;
+  });
+}
+
+function chipHtml(c, ctx) {
+  const k = /^[A-Za-z0-9_]+$/.test(c.issueKey) ? c.issueKey : "";
+  if (!k) return "";
+  const dir = c.direction === "advances" || c.direction === "opposes" ? c.direction : "";
+  return '<span class="pdx-exec-sec-chip" data-pdx-exec-sec-issue="' + esc(k) + '">' +
+    '<a class="pdx-bill-tag" href="/i/' + esc(encodeURIComponent(k)) + '" data-pdx-bill-tag="' + esc(k) + '">' + esc(issueLabel(k, ctx.issues)) + "</a>" +
+    (dir ? ' <span class="pdx-exec-dir" data-dir="' + dir + '">' + (dir === "advances" ? "Advances" : "Cuts against") + "</span>" : "") +
+    "</span>";
+}
+
+function chipsRow(chips, ctx, a) {
+  const html = (chips || []).map((c) => chipHtml(c, ctx)).filter(Boolean).join(" ");
+  if (!html) return "";
+  const note = a && a.actionClass === "vetoed_law"
+    ? ' <span class="pdx-exec-read">Direction describes the vetoed measure.</span>' : "";
+  return '<p class="pdx-exec-sec-issues" data-pdx-exec-sec-issues><span class="pdx-bill-k">Issues this part touches</span> ' + html + note + "</p>";
+}
+
+function partBlock(part, chips, ctx, a) {
+  const kind = part.kind || "section";
+  return '<div class="pdx-exec-sec" id="' + esc(partId(part)) + '" data-pdx-exec-section="' + esc(part.number || "") + '" data-pdx-exec-part="' + esc(kind) + '">' +
+    "<h3>" + esc(partLabel(part)) + "</h3>" +
+    chipsRow(chips, ctx, a) +
+    (part.paragraphs || []).map((p) => "<p>" + esc(p) + "</p>").join("") +
+    (part.line && !(part.paragraphs || []).length ? "<p>" + esc(part.line) + "</p>" : "") +
+    "</div>";
+}
+
+function tocLabel(p) {
+  const kind = p.kind || "section";
+  if (kind === "division") return p.number;
+  if (kind === "operative") return "Operative text";
+  if (kind === "paragraph" || kind === "text") return "Paragraph " + p.number;
+  if (kind === "clause") return "Clause (" + p.number + ")";
+  return "Sec. " + p.number;
+}
+
+function tocHtml(parts) {
+  if (parts.length < 3) return "";
+  return '<nav class="pdx-exec-toc" aria-label="Parts of this action" data-pdx-exec-toc>' +
+    parts.map((p) => '<a href="#' + esc(partId(p)) + '">' + esc(tocLabel(p)) + "</a>").join("") +
+    "</nav>";
+}
+
+function sectionsBlock(a, fr, ctx = {}) {
   if (!fr || !fr.sections || !fr.sections.length) return "";
-  const rows = fr.sections.map((s) =>
-    '<div class="pdx-exec-sec" data-pdx-exec-section="' + esc(s.number) + '"><h3>Sec. ' + esc(s.number) + (s.heading ? ". " + esc(s.heading) : "") + "</h3>" +
-    s.paragraphs.map((p) => "<p>" + esc(p) + "</p>").join("") + "</div>").join("");
-  return '<section class="pdx-bill-issues" data-pdx-exec-sections><h2>Section by section</h2>' +
-    '<details class="pdx-bill-crs-more"><summary>Read the ' + fr.sections.length + " sections from the Federal Register text</summary>" + rows + "</details>" +
+  const parts = fr.sections;
+  const structure = fr.structure || (parts.every((p) => !p.kind || p.kind === "section") ? "sections" : "");
+  const chips = sectionIssueChips(a, parts);
+  const rows = parts.map((s, i) => partBlock(s, chips[i], ctx, a)).join("");
+  const n = parts.length;
+  let heading = "Section by section";
+  let lead = "The official Federal Register text, split into its " + n + " sections.";
+  if (structure === "proclamation") {
+    heading = "Paragraph by paragraph";
+    const np = parts.filter((p) => p.kind === "paragraph").length;
+    const nc = parts.filter((p) => p.kind === "clause").length;
+    lead = "The official Federal Register text: " +
+      (np ? np + " numbered preamble paragraph" + (np === 1 ? "" : "s") : "") +
+      (np && nc ? " and " : "") +
+      (nc ? nc + " operative clause" + (nc === 1 ? "" : "s") : "") +
+      (!np && !nc ? "the operative proclamation" : "") + ".";
+  } else if (structure === "paragraphs") {
+    heading = "Full text, paragraph by paragraph";
+    lead = "This document has no numbered sections, so its official Federal Register text is shown in its " + n + " paragraphs.";
+  }
+  const mapped = chips.filter((c) => c.length).length;
+  if (mapped) lead += " " + mapped + " of them " + (mapped === 1 ? "is" : "are") + " cited by an issue mapping, and carry that issue's chip.";
+  return '<section class="pdx-bill-issues" data-pdx-exec-sections data-pdx-exec-structure="' + esc(structure) + '"><h2>' + heading + "</h2>" +
+    '<p class="pdx-exec-meta">' + esc(lead) + "</p>" +
+    tocHtml(parts) + rows +
     (fr.htmlUrl ? '<p class="pdx-bill-src"><a href="' + esc(fr.htmlUrl) + '" target="_blank" rel="noopener noreferrer">Full text on federalregister.gov ↗</a></p>' : "") +
+    "</section>";
+}
+
+// ── Signed laws and vetoes: the bill file's own breakdown ───────────────────
+// db/bill-docs.json records, for bills that have a bill page, the section each
+// issue mapping rests on ("Sec. 70404") and, for omnibus laws, the divisions
+// and the issues each division touches. Where the signed or vetoed measure has
+// such a record, the action page shows that breakdown with issue chips.
+function parseJsonish(v) {
+  if (v == null) return null;
+  if (typeof v !== "string") return v;
+  try { return JSON.parse(v); } catch (e) { return null; }
+}
+
+export function billDocFor(a, billDocs) {
+  if (!billDocs || !a || !(a.actionClass === "signed_law" || a.actionClass === "vetoed_law")) return null;
+  if (!a.measureNumber || !a.congress) return null;
+  const docs = billDocs.docs || billDocs;
+  return docs[String(a.congress) + "|" + String(a.measureNumber)] || null;
+}
+
+function sectionKeyOf(ref) {
+  const r = String(ref || "").trim();
+  let m = /^(?:sec\.|section|§)\s*(\d+[A-Za-z]?)/i.exec(r);
+  if (m) return { kind: "section", number: m[1], label: "Sec. " + m[1] };
+  m = /^title\s+([IVXLC]+|\d+)/i.exec(r);
+  if (m) return { kind: "title", number: m[1].toUpperCase(), label: "Title " + m[1].toUpperCase() };
+  m = /^division\s+([A-Z]+)/i.exec(r);
+  if (m) return { kind: "division", number: "Division " + m[1].toUpperCase(), label: "Division " + m[1].toUpperCase() };
+  return null;
+}
+
+export function billBreakdown(a, doc) {
+  if (!a || !(a.actionClass === "signed_law" || a.actionClass === "vetoed_law")) return null;
+  const actionDir = new Map();
+  for (const m of a.issues || []) if (m && m.issueKey && !actionDir.has(m.issueKey)) actionDir.set(m.issueKey, m.direction || "");
+  const groups = new Map();
+  const order = [];
+  const push = (key, chip) => {
+    if (!groups.has(key.id)) { groups.set(key.id, { ...key, chips: [] }); order.push(key.id); }
+    const g = groups.get(key.id);
+    if (!g.chips.some((c) => c.issueKey === chip.issueKey)) g.chips.push(chip);
+  };
+  for (const m of (doc && parseJsonish(doc.m)) || []) {
+    if (!m || !m.k) continue;
+    const key = sectionKeyOf(m.r);
+    if (!key) continue;
+    push({ id: key.kind + ":" + key.number, ...key }, { issueKey: m.k, direction: actionDir.get(m.k) || "", line: m.l || "", onAction: actionDir.has(m.k) });
+  }
+  // Sections the action's own rationale cites, when the bill file names none for that issue.
+  if (a.actionClass === "signed_law" || a.actionClass === "vetoed_law") {
+    for (const m of a.issues || []) {
+      if (!m || !m.issueKey) continue;
+      for (const c of citedParts(m.rationale || "")) {
+        if (c.kind !== "section") continue;
+        push({ id: "section:" + c.number, kind: "section", number: c.number, label: "Sec. " + c.number },
+          { issueKey: m.issueKey, direction: m.direction || "", line: m.plain || "", onAction: true });
+      }
+    }
+  }
+  if (!doc) {
+    for (const k of [...groups.keys()]) if (!groups.get(k).chips.some((c) => c.onAction)) groups.delete(k);
+  }
+  const sections = order.filter((id) => groups.has(id)).map((id) => groups.get(id)).sort((x, y) => {
+    const rank = { title: 0, division: 1, section: 2 };
+    if (rank[x.kind] !== rank[y.kind]) return rank[x.kind] - rank[y.kind];
+    return (parseInt(x.number, 10) || 0) - (parseInt(y.number, 10) || 0);
+  });
+  const divisions = ((doc && parseJsonish(doc.dv)) || []).map((d) => ({
+    kind: "division",
+    number: String(d.d || ""),
+    heading: String(d.h || ""),
+    paragraphs: [],
+    chips: (d.m || []).filter((x) => x && x.k).map((x) => ({ issueKey: x.k, direction: actionDir.get(x.k) || "", onAction: actionDir.has(x.k) })),
+  })).filter((d) => d.number);
+  if (!sections.length && !divisions.length) return null;
+  return { sections, divisions, fromBillFile: !!doc };
+}
+
+function billBreakdownBlock(a, ctx) {
+  const bd = ctx.billBreakdown;
+  if (!bd) return "";
+  const veto = a.actionClass === "vetoed_law";
+  const chip = (c) => chipHtml(c, ctx);
+  const secRows = bd.sections.map((g) =>
+    '<div class="pdx-exec-sec" data-pdx-exec-bill-section="' + esc(g.label) + '" data-pdx-exec-part="' + esc(g.kind) + '"><h3>' + esc(g.label) + "</h3>" +
+    '<p class="pdx-exec-sec-issues" data-pdx-exec-sec-issues>' + g.chips.map(chip).filter(Boolean).join(" ") + "</p>" +
+    g.chips.filter((c) => c.line).map((c) => '<p class="pdx-exec-sec-line">' + esc(c.line) + "</p>").join("") +
+    "</div>").join("");
+  const divRows = bd.divisions.map((d) =>
+    '<div class="pdx-exec-sec" data-pdx-exec-division="' + esc(d.number) + '" data-pdx-exec-part="division"><h3>' + esc(d.number + (d.heading ? ": " + d.heading : "")) + "</h3>" +
+    (d.chips.length ? '<p class="pdx-exec-sec-issues" data-pdx-exec-sec-issues>' + d.chips.map(chip).filter(Boolean).join(" ") + "</p>"
+      : '<p class="pdx-exec-read">No issue is mapped to this division.</p>') +
+    "</div>").join("");
+  const billHref = billFileLink(a);
+  return '<section class="pdx-bill-issues" data-pdx-exec-bill-breakdown><h2>' + (bd.divisions.length && !bd.sections.length ? "Division by division" : "Section by section") + "</h2>" +
+    '<p class="pdx-exec-meta">' + (bd.fromBillFile ? "From the bill file for " : "From the sections cited in this action's curated record for ") + esc(a.measureNumber || a.documentId) + ": " +
+    (bd.sections.length ? "the sections its issue mappings rest on" : "") +
+    (bd.sections.length && bd.divisions.length ? ", and " : "") +
+    (bd.divisions.length ? "its " + bd.divisions.length + " divisions" : "") + ". " +
+    (veto ? "Directions describe the vetoed measure; the veto itself reads the other way. " : "") +
+    "</p>" +
+    secRows + divRows +
+    (billHref ? '<p class="pdx-bill-src pdx-exec-links">' + billHref + "</p>" : "") +
     "</section>";
 }
 
@@ -229,7 +617,7 @@ export function renderExecBody(a, ctx = {}) {
   if (a.actedAt) meta.push((a.actionClass === "vetoed_law" ? "Vetoed " : a.actionClass === "directive" ? "Issued " : "Signed ") + niceDate(a.actedAt));
   if (a.publishedAt && a.publishedAt !== a.actedAt) meta.push("published " + niceDate(a.publishedAt));
   if (a.frCitation) meta.push(a.frCitation);
-  const tw = termWords(a.term);
+  const tw = termWords(a.term, ctx.personOffice || "");
   if (tw) meta.push(tw);
   const latest = (a.status || []).length ? a.status[a.status.length - 1] : null;
   const statusLine = latest && latest.status
@@ -249,7 +637,8 @@ export function renderExecBody(a, ctx = {}) {
     (billFileLink(a) ? '<p class="pdx-exec-meta pdx-exec-links">' + billFileLink(a) + "</p>" : "") +
     "</header>" +
     summarySection(a, ctx.fr) +
-    sectionsBlock(a, ctx.fr) +
+    sectionsBlock(a, ctx.fr, ctx) +
+    billBreakdownBlock(a, ctx) +
     issuesSection(a, ctx) +
     stanceSection(a, ctx) +
     standingBlock(a) +

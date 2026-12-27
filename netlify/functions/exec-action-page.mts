@@ -14,7 +14,8 @@ import path from "node:path";
 import seed from "../../db/exec-action-seed.json" with { type: "json" };
 import shareIndex from "../../db/share-index.json" with { type: "json" };
 import shareStances from "../../db/share-stances.json" with { type: "json" };
-import { buildExecIndex, resolveExecAction, renderExecPage, execSlugFromPath } from "../lib/exec-action-page.mjs";
+import billDocs from "../../db/bill-docs.json" with { type: "json" };
+import { buildExecIndex, resolveExecAction, renderExecPage, execSlugFromPath, dbRowToExecAction, filterDbExtras, billDocFor, billBreakdown } from "../lib/exec-action-page.mjs";
 import { normalizeExecSlug } from "../lib/exec-action-slug.mjs";
 import { fetchExecActionText } from "../lib/exec-action-text.mjs";
 import { publicCdnHeaders, CDN_COMMITTEE } from "../lib/public-cdn-cache.mjs";
@@ -40,7 +41,9 @@ const FALLBACK_SHELL = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-
 
 const seedIndex = buildExecIndex(seed as any);
 
-// Live database rows, merged only for documents the seed does not already hold.
+// Live database rows for any president, merged only for documents the seed does
+// not already hold (matched on document id, source URL, Federal Register number
+// or the bill a signing or veto acted on).
 // Fail-open: any error returns [] and the page is built from the seed alone.
 let dbCache: { at: number; rows: any[] } | null = null;
 async function loadDbActions(): Promise<any[]> {
@@ -69,36 +72,8 @@ async function loadDbActions(): Promise<any[]> {
         (issuesBy[String(r.measure_id)] ||= []).push(r);
       }
     }
-    rows = list.map((r) => {
-      const ext = r.external_ids && typeof r.external_ids === "object" ? r.external_ids : {};
-      const at = String(r.action_type || "");
-      const cls = at === "vetoed" ? "vetoed_law" : at === "signed" ? "signed_law" : (r.measure_type === "executive_order" ? "executive_order" : "directive");
-      const acted = r.acted_at ? new Date(r.acted_at).toISOString().slice(0, 10) : "";
-      return {
-        pid: String(r.politician_id || ""),
-        action: {
-          actionClass: cls,
-          documentId: String(r.number || ""),
-          title: String(r.title || ""),
-          actedAt: acted,
-          term: ext.term || "",
-          congress: r.congress || undefined,
-          frDocumentNumber: ext.frDocumentNumber || ext.fr_document_number || undefined,
-          sourceUrl: r.source_url || "",
-          sourceLabel: r.source_label || "Official source",
-          issues: (issuesBy[String(r.id)] || []).map((m) => ({
-            issueKey: m.issue_key,
-            direction: m.support_meaning === "yea_opposes" ? "opposes" : "advances",
-            isPrimary: !!m.is_primary,
-            weight: m.weight,
-            plain: "",
-            rationale: m.rationale || "",
-          })),
-          status: [],
-          _dbSummary: r.summary || "",
-        },
-      };
-    }).filter((e) => e.pid && e.action.documentId);
+    rows = list.map((r) => dbRowToExecAction(r, issuesBy[String(r.id)] || [])).filter((e) => e.pid && e.action.documentId);
+    rows = filterDbExtras(seedIndex, rows, (shareIndex as any).people || null);
   } catch (e: any) {
     console.log(`exec-action-page: database not read — ${e?.message || e}`);
     rows = [];
@@ -139,6 +114,8 @@ export default async (req: Request): Promise<Response> => {
     issues: (shareIndex as any).issues || {},
     stances: (shareStances as any).stances || {},
     personName: person.n || action.pid,
+    personOffice: person.o || "",
+    billBreakdown: billBreakdown(action, billDocFor(action, billDocs as any)),
   });
   return html(200, body, "public, max-age=600");
 };
