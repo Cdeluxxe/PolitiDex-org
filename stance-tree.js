@@ -1570,7 +1570,12 @@
           }
         } catch (eF) { famBy = {}; }
       }
-      body = gs.map(function (g) {
+      var topicsLead = '<div class="pdxtree-topics-lead">' +
+        (gs.length === 13
+          ? '13 core topics — pick a topic to dive into'
+          : (gs.length + ' core ' + (gs.length === 1 ? 'topic' : 'topics') + ' — pick a topic to dive into')) +
+        '</div>';
+      body = topicsLead + gs.map(function (g) {
         return branchHtml(g, uid, openKeys.indexOf(g.key) !== -1, famBy[g.key]);
       }).join('');
     }

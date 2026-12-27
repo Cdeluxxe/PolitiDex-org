@@ -438,3 +438,13 @@
 .pdxtree-lockerfoot { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid rgba(159, 180, 212, .18); }
 .pdxtree-lockergrp { margin: .35rem 0; }
 .pdxtree-lockergrp .pdxtree-locker { margin-left: .35rem; }
+
+.pdxtree-topics-lead {
+  margin: 6px 0 8px;
+  font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9fb4d4;
+}

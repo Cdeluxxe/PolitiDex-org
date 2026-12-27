@@ -224,6 +224,27 @@
 
 
 .pdxv3-card { display: block; font-family: Barlow, system-ui, sans-serif; color: #e6eefb; }
+.pdxtree-leaf.pdxv3-leaf .pdxv3-body { display: none; margin-top: 8px; }
+.pdxtree-leaf.pdxv3-leaf.is-expanded .pdxv3-body { display: block; }
+.pdxtree-leaf.pdxv3-leaf:not(.is-expanded) { padding-bottom: 7px; margin-bottom: 10px; }
+.pdxtree-leaf.pdxv3-leaf:not(.is-expanded) > .pdxv3-head { margin-bottom: 4px; }
+.pdxv3-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; padding: 4px 2px 2px; border: 0; background: none;
+  color: #dbe7ff; cursor: pointer; text-align: left; font: inherit;
+}
+.pdxv3-sum-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.pdxv3-sum-pct {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 0.85rem;
+  letter-spacing: .02em; border: 1px solid rgba(150, 175, 215, .45);
+  background: rgba(120, 150, 200, .12); color: #dbe7ff;
+}
+.pdxv3-sum-pct.g { color: #86efac; border-color: #4ade80; background: rgba(74, 222, 128, .14); }
+.pdxv3-sum-pct.r { color: #fca5a5; border-color: #f87171; background: rgba(248, 113, 113, .14); }
+.pdxv3-sum-pct.y { color: #fcd66b; border-color: #f5c842; background: rgba(245, 200, 66, .12); }
+.pdxv3-sum-pct.n { color: #c9d6ec; border-color: rgba(150, 175, 215, .55); background: rgba(120, 150, 200, .10); }
+.pdxv3-sum-chev { flex: 0 0 auto; font-size: 0.92rem; color: #9fb4d4; padding: 0 4px; }
 .pdxv3-split {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border-radius: 10px; border: 1px solid rgba(120, 150, 200, .28); background: rgba(8, 14, 30, .55); overflow: hidden;

@@ -250,7 +250,7 @@ export function findBillCitation(text) {
 
 // ── Intent detection ────────────────────────────────────────────────────────
 const NAV_LEAD_RE =
-  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|we want to|we wanna|lets|let us|now)\s+)*(?:please\s+)?(take (?:me|us) to|take (?:me|us)|go to|bring (?:me|us) to|bring (?:me|us)|navigate (?:me|us) to|navigate to|navigate|head to|head over to|jump to|send (?:me|us) to|send (?:me|us)|get (?:me|us) to|open up|open|show (?:me|us)|pull up|let (?:me|us) see|find (?:me|us)|visit|view|load)\b\s*(.*)$/;
+  /^(?:(?:hey |ok |okay |hi )?compass )?(?:(?:please|can you|could you|would you|will you|can i|could i|i want to|i wanna|i would like to|id like to|i need to|we want to|we wanna|lets|let us|now)\s+)*(?:please\s+)?(take (?:me|us) to|take (?:me|us)|go to|bring (?:me|us) to|bring (?:me|us)|navigate (?:me|us) to|navigate to|navigate|head to|head over to|jump to|send (?:me|us) to|send (?:me|us)|get (?:me|us) to|open up|open|show (?:me|us)|show|pull up|let (?:me|us) see|look up|look at|check out|find (?:me|us)|see|visit|view|load)\b\s*(.*)$/;
 
 const QUESTION_RE = /\b(where|what|whats|why|how|who|whom|when|which|did|does|do|is|are|was|were|has|have|had|stand|stands|stance|stances|position|positions|vote|votes|voted|voting|record|support|supports|supported|oppose|opposes|opposed|believe|believes|think|thinks|say|says|said|explain|tell|compare|versus|vs|sponsor|sponsored|cosponsor|passed|fail|failed)\b/;
 
@@ -328,7 +328,7 @@ export function detectCompassEntityNavIntent(text) {
     verb = lead[1];
     target = lead[2];
   } else {
-    const prof = /^(?:(?:show|open|see|view)\s+)?(?:(?:me|us)\s+)?([a-z0-9'\s]+?)(?:'s|s')?\s+(?:profile|bill file|bill page)(?:\s+page)?$/.exec(norm);
+    const prof = /^(?:(?:hey |ok |okay |hi )?compass\s+)?(?:(?:please|can you|could you|would you|will you|can i|could i|i want to|i wanna|i would like to|id like to|i need to|we want to|we wanna|lets|let us|let me|now)\s+)*(?:(?:show|open|see|view|pull up|look up|look at|check out|find|take (?:me|us) to|go to|bring (?:me|us) to)\s+)?(?:(?:me|us)\s+)?([a-z0-9'\s]+?)(?:'s|s'|\s+s)?\s+(?:profile|bill file|bill page)(?:\s+page)?$/.exec(norm);
     if (prof && /profile|bill/.test(norm)) { target = prof[1]; verb = "profile"; }
     else {
       // Bare "Sen. Mike Lee" / "Bernie Sanders profile": only a title + name or

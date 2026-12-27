@@ -19,6 +19,7 @@
      filters, search and share hooks keep working. */
 
   var OPEN = {};
+  var EXPANDED = {};
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -1128,8 +1129,21 @@
     var rec = lf.record;
     var tail = depth || (rec && rec.onRecord ? 'record on file' : 'sources & record');
     var open = !!OPEN[pid + '|' + key];
+    var expanded = !!EXPANDED[pid + '|' + key] || open;
     var ex = open ? 'true' : 'false';
-    return { open: open, tail: tail, html:
+    var expAttr = expanded ? 'true' : 'false';
+    var sumPctHtml = vd.pct !== null
+      ? '<span class="pdxv3-sum-pct ' + vd.cls + '">' + esc(vd.pct) + '%</span>'
+      : '<span class="pdxv3-sum-pct ' + vd.cls + '">' + esc(vd.text) + '</span>';
+    return { open: open, expanded: expanded, tail: tail, html:
+      '<button type="button" class="pdxv3-summary" data-pdxv3-expand="1" aria-expanded="' + expAttr + '">' +
+        '<span class="pdxv3-sum-pills">' +
+          '<span class="pdxv3-sp ' + saidCls + '">' + esc(saidLabel) + '</span>' +
+          sumPctHtml +
+        '</span>' +
+        '<span class="pdxv3-sum-chev" aria-hidden="true">' + (expanded ? '▾' : '▸') + '</span>' +
+      '</button>' +
+      '<div class="pdxv3-body">' +
       '<div class="pdxv3-split">' +
         '<div class="pdxv3-col l">' +
           '<div class="pdxv3-lab">✒️ What they say</div>' +
@@ -1156,7 +1170,8 @@
         '<path class="ar" d="M172 24 L166 16.5 L178 16.5 Z"/></svg>' +
       '<div class="pdxv3-vw"><button type="button" class="pdxv3-verdict ' + vd.cls + '" data-pdxv3-toggle="both" aria-expanded="' + ex + '">' +
         '<span class="k">Word vs Action</span><span aria-hidden="true">·</span><span>' + esc(vd.text) + '</span>' +
-        (vd.pct !== null ? '<span class="pc">' + esc(vd.pct) + '%</span>' : '') + '</button></div>' };
+        (vd.pct !== null ? '<span class="pc">' + esc(vd.pct) + '%</span>' : '') + '</button></div>' +
+      '</div>' };
   }
 
   function fillDetails(leaf, pid, key) {
@@ -1203,6 +1218,7 @@
     leaf.setAttribute('data-pdxv3-pid', pid);
     arrangeHeader(leaf);
     try { syncWeightTag(leaf); } catch (e) {}
+    if (built.expanded) leaf.classList.add('is-expanded');
     if (built.open) leaf.classList.add('is-open');
     fillDetails(leaf, pid, key);
   }
@@ -1214,9 +1230,23 @@
     }
   }
 
+  function setExpanded(leaf, expanded) {
+    var pid = leaf.getAttribute('data-pdxv3-pid') || '';
+    var key = leaf.getAttribute('data-pdxtree-issue') || '';
+    EXPANDED[pid + '|' + key] = !!expanded;
+    leaf.classList.toggle('is-expanded', !!expanded);
+    var btn = leaf.querySelector('[data-pdxv3-expand]');
+    if (btn) {
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      var chev = btn.querySelector('.pdxv3-sum-chev');
+      if (chev) chev.textContent = expanded ? '▾' : '▸';
+    }
+  }
+
   function setOpen(leaf, open, focus) {
     var pid = leaf.getAttribute('data-pdxv3-pid') || '';
     var key = leaf.getAttribute('data-pdxtree-issue') || '';
+    if (open) setExpanded(leaf, true);
     OPEN[pid + '|' + key] = open;
     leaf.classList.toggle('is-open', open);
     if (open) fillDetails(leaf, pid, key);
@@ -1259,6 +1289,14 @@
     }
     var j = t.closest('[data-pdxv3-jump]');
     if (j) { jump(j.getAttribute('data-pdxv3-jump')); return; }
+    var expBtn = t.closest('[data-pdxv3-expand]');
+    if (expBtn) {
+      var expLeaf = expBtn.closest('.pdxtree-leaf');
+      if (!expLeaf) return;
+      ev.preventDefault();
+      setExpanded(expLeaf, !expLeaf.classList.contains('is-expanded'));
+      return;
+    }
     var tg = t.closest('[data-pdxv3-toggle]');
     if (tg) {
       var leaf = tg.closest('.pdxtree-leaf');

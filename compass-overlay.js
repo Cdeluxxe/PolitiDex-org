@@ -7238,9 +7238,12 @@
     try { if (typeof ensureStandaloneTopStrip === 'function') ensureStandaloneTopStrip(); } catch (e) {}
     var sWrap = doc.getElementById('pdx-compass-standalone-strip');
     var sStrip = doc.getElementById('pdx-compass-topstrip');
-    if (readSettings().floating) {
+    var isIssue = typeof isIssueFileSurface === 'function' && isIssueFileSurface();
+    if (readSettings().floating && !isIssue) {
       if (sWrap) sWrap.hidden = false;
       if (sStrip) sStrip.hidden = false;
+    } else if (isIssue && sWrap) {
+      sWrap.hidden = true;
     }
     var el = ensureKaraoke();
     var clean = stripCompassMarkdownLinks(formatForSpeech(text)).replace(/\s+/g, ' ').trim();
@@ -8459,7 +8462,24 @@
   // Districts /find, Ballot & Location) get their own slim Compass caption strip
   // pinned under the page header, so Compass stays visible and captions (with the
   // live karaoke highlight) keep showing after Compass navigates there.
+  function isIssueFileSurface() {
+    var p = currentPath();
+    if (/^\/(i|issue)(\/|$)/.test(p)) return true;
+    if (doc.querySelector('.pdx-issue-bar')) return true;
+    var ov = doc.getElementById('pdx-issue-file');
+    if (ov && !ov.hidden) return true;
+    return false;
+  }
+
   function ensureStandaloneTopStrip() {
+    if (isIssueFileSurface()) {
+      var existingWrap = doc.getElementById('pdx-compass-standalone-strip');
+      if (existingWrap) {
+        existingWrap.hidden = true;
+        existingWrap.setAttribute('data-pdx-hidden-issue', '1');
+      }
+      return null;
+    }
     if (doc.getElementById('pdx-compass-topstrip')) return doc.getElementById('pdx-compass-topstrip');
     if (doc.getElementById('pdx-eye')) return null;
     if (!doc.body || pageKind() !== 'public') return null;
@@ -8514,27 +8534,11 @@
   // panel's column and stays put above the scrolling body.
   var issueFileDockWatch = null;
   function dockStandaloneStripInIssueFile() {
-    if (!doc.querySelector('.pdx-issue-bar')) return;
+    if (!isIssueFileSurface()) return;
     var wrap = doc.getElementById('pdx-compass-standalone-strip');
     if (!wrap) return;
-    var panel = doc.querySelector('#pdx-issue-file .pdxif-panel');
-    var top = panel && panel.querySelector(':scope > .pdxif-top');
-    if (panel && top) {
-      if (wrap.parentNode !== panel || top.nextSibling !== wrap) panel.insertBefore(wrap, top.nextSibling);
-      wrap.setAttribute('data-pdx-docked', 'issue-file');
-      return;
-    }
-    if (!issueFileDockWatch && typeof MutationObserver === 'function' && doc.body) {
-      issueFileDockWatch = new MutationObserver(function () {
-        if (doc.querySelector('#pdx-issue-file .pdxif-panel > .pdxif-top')) {
-          try { dockStandaloneStripInIssueFile(); } catch (e) {}
-          if (wrap.parentNode && wrap.getAttribute('data-pdx-docked') === 'issue-file') {
-            issueFileDockWatch.disconnect();
-          }
-        }
-      });
-      issueFileDockWatch.observe(doc.body, { childList: true, subtree: true });
-    }
+    wrap.hidden = true;
+    wrap.setAttribute('data-pdx-hidden-issue', '1');
   }
 
   function bindUnifiedTopStrip() {

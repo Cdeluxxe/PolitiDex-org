@@ -4514,6 +4514,27 @@
     } catch (e) { return ''; }
   }
 
+  function activeBillLens() {
+    try {
+      var VR = typeof window !== 'undefined' ? window.PDXVotingRecord : null;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
+
+  function branchFairLens(pid) {
+    try {
+      var BF = typeof window !== 'undefined' ? window.PDXBranchFair : null;
+      if (!BF || typeof BF.lensScores !== 'function') return null;
+      var ls = BF.lensScores(pid);
+      if (!ls) return null;
+      var lens = activeBillLens();
+      var slot = ls[lens] || ls.all;
+      if (!slot || typeof slot.pct !== 'number') return null;
+      return { pct: slot.pct, word: slot.word || '', lens: lens };
+    } catch (e) { return null; }
+  }
+
   function headlineHtml(pid, p) {
     var pick = termPickOf(pid);
     var csT = C();
@@ -4585,6 +4606,18 @@
       // Shown, in a neutral colour, with its count and no verdict word.
       var lim = (!hasPct && r.limited) ? r.limited : null;
       if (lim) { col = LIMITED_COLOR; cls = 'limited'; }
+      var displayPct = hasPct ? r.pct : (lim ? lim.pct : null);
+      if (pickH === 'all' && displayPct !== null) {
+        var bfHeadline = branchFairLens(pid);
+        if (bfHeadline && typeof bfHeadline.pct === 'number') {
+          displayPct = bfHeadline.pct;
+          if (hasPct && v && typeof window !== 'undefined' && typeof window._pdxHeadlineDescriptor === 'function') {
+            v = window._pdxHeadlineDescriptor(v, displayPct);
+            col = (v && v.color) || col;
+            cls = (v && v.cls) || cls;
+          }
+        }
+      }
       // The scope tag under the metric caption. Executive lane only: a member's
       // roll-call record is not term-scoped anywhere in this engine, so tagging it
       // "all time" would name a distinction that does not exist for them.
@@ -4612,7 +4645,7 @@
       var body = '' +
         '<div class="pdxwa-top">' +
           '<div class="pdxwa-num pdxwa-num-' + cls + '" style="--pdxwa-col:' + col + ';">' +
-            '<div class="pdxwa-num-v">' + (hasPct ? r.pct + '%' : (lim ? lim.pct + '%' : '—')) + '</div>' +
+            '<div class="pdxwa-num-v">' + (displayPct !== null ? displayPct + '%' : '—') + '</div>' +
             '<div class="pdxwa-num-l">' + esc(FRAME.metric) + '</div>' +
             depthTag +
             scopeTag +
@@ -5349,19 +5382,30 @@
       if (hasPct && sr.lane === 'exec' && sr.scope && sr.scope.label) {
         sub += ' · ' + sr.scope.label.toLowerCase();
       }
+      var heroPct = lim ? lim.pct : r.pct;
+      var heroVerdict = v;
+      if ((hasPct || lim) && heroPct !== null) {
+        var bfHero = branchFairLens(pid);
+        if (bfHero && typeof bfHero.pct === 'number') {
+          heroPct = bfHero.pct;
+          if (hasPct && heroVerdict && typeof window !== 'undefined' && typeof window._pdxHeadlineDescriptor === 'function') {
+            heroVerdict = window._pdxHeadlineDescriptor(heroVerdict, heroPct);
+          }
+        }
+      }
       var out = {
         read: r,
         scoped: sr,
         word: c.word,
-        pct: lim ? lim.pct : r.pct,
+        pct: heroPct,
         // Fail closed in the hero too: below the floors there is a dash or a
         // waiting mark, never a number borrowed from a narrower lane. A limited
         // record shows its own result, in the neutral colour, with its count.
-        text: hasPct ? (r.pct + '%') : (lim ? (lim.pct + '%') : ((c.warming || hold) ? '⏳' : '—')),
-        color: hasPct ? ((v && v.color) || '#9fb4d4') : '#9fb4d4',
+        text: hasPct ? (heroPct + '%') : (lim ? (heroPct + '%') : ((c.warming || hold) ? '⏳' : '—')),
+        color: hasPct ? ((heroVerdict && heroVerdict.color) || '#9fb4d4') : '#9fb4d4',
         caption: FRAME.caption,
         scopeLabel: (sr.lane === 'exec' && sr.scope) ? sr.scope.label : '',
-        verdict: v, token: r.token, publishable: r.publishable,
+        verdict: heroVerdict, token: r.token, publishable: r.publishable,
         tested: c.tested, scorable: c.scorable, warming: c.warming || hold,
         sub: sub
       };
@@ -8142,7 +8186,7 @@
   // has to remember to warm a queue first.
   var HERO_REPAINT = ['pdx-consistency-warm', 'pdx-voting-warm', 'pdx-brief-timeout',
     'pdx-record-noted', 'pdx-locker-verified', 'pdx-stated-positions',
-    'pdx-pipeline-timeout'];
+    'pdx-pipeline-timeout', 'pdx-bill-focus-changed'];
 
   // Does an event about SOME member concern the one this hero is drawing? Both
   // ids travel on 'pdx-record-noted' (the caller's and the canonical one the rows

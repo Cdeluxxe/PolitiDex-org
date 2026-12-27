@@ -1160,12 +1160,17 @@
     try { foldBillCards(sec, k); } catch (e6) {}
     // Direction pills just landed, so the stance filter counts are recounted.
     try {
+      var law0 = sec.getAttribute('data-d1-lawon') || 'all';
       var stabs = sec.querySelectorAll('[data-d1-stancef]');
       if (stabs.length) {
         var f0 = sec.getAttribute('data-d1-stanceon') || 'all';
         stabs[0].click();
         var back = sec.querySelector('[data-d1-stancef="' + f0 + '"]');
         if (f0 !== 'all' && back) back.click();
+      }
+      if (law0 && law0 !== 'all') {
+        var lback = sec.querySelector('[data-d1-lawf="' + law0 + '"]');
+        if (lback) lback.click();
       }
     } catch (e7) {}
   }
@@ -1568,7 +1573,18 @@
     if (!body) return false;
     var host = el(ID_LEDGER);
     if (!host) return false;
+    var overlay = el(ID);
+    var scroller = overlay && overlay.querySelector ? overlay.querySelector('.pdxif-body') : null;
+    var prevScroll = scroller ? (scroller.scrollTop || 0) : 0;
+    var prevSec = host.querySelector ? host.querySelector('.d1-led-meas') : null;
+    var prevLaw = prevSec ? (prevSec.getAttribute('data-d1-lawon') || '') : '';
+    var prevStance = prevSec ? (prevSec.getAttribute('data-d1-stanceon') || '') : '';
     try { host.innerHTML = body; } catch (e) { return false; }
+    var nextSec = host.querySelector ? host.querySelector('.d1-led-meas') : null;
+    if (nextSec) {
+      if (prevLaw) nextSec.setAttribute('data-d1-lawon', prevLaw);
+      if (prevStance) nextSec.setAttribute('data-d1-stanceon', prevStance);
+    }
     // AND THE LETTERHEAD, ON THE SAME BATCH. This is what lifts the busy gate:
     // the inventory is withheld while the ledger is still saying it is reading,
     // so the paint that removes that sentence is the paint that has to publish
@@ -1578,6 +1594,14 @@
     if (headHost) { try { headHost.innerHTML = headHtml(_key); } catch (e) {} }
     paintTopicBills(_key);
     paintSunlight(_key);
+    if (scroller && prevScroll > 0) {
+      try { scroller.scrollTop = prevScroll; } catch (eS) {}
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(function () {
+          try { if (scroller) scroller.scrollTop = prevScroll; } catch (eS2) {}
+        });
+      }
+    }
     return true;
   }
 
