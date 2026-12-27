@@ -34,6 +34,7 @@ import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAG
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
 import { recordDemandGap } from "./compass-demand-gaps.mjs";
+import { logCompassFriction } from "./compass-friction-gaps.mjs";
 import { buildCompassMyRepsTurn, buildCompassSunlightPageTurn, resolveCompassPoliticianIssueNavigation, annotateCompassPageNav, resolveCompassIssueFileNavigation, stripFalseCompassOpenedClaim } from "./compass-page-nav.mjs";
 
 export { COMPASS_SITE_MAP, COMPASS_ROUTE_ALIASES, resolveCompassSiteRoute } from "./compass-site-map.mjs";
@@ -865,7 +866,7 @@ function politicianIssueNavTurn(text, transcript, budgetEval) {
   }
 }
 
-export async function handleAgentRequest(body, deps) {
+async function handleAgentRequestCore(body, deps) {
   const {
     issueKeys = [],
     callThinkingModel,
@@ -1147,4 +1148,41 @@ export async function handleAgentRequest(body, deps) {
   } catch (err) {
     return buildManualFallback(`thinking_error:${err?.message || "failed"}`, transcript, budgetEval);
   }
+}
+
+/**
+ * Compass entry point. Runs the core turn, then flags friction/gap events
+ * (missing politician, stance/evidence, bill/action, unmatched topic, user
+ * idea or friction) fire-and-forget. Logging never delays or breaks a reply.
+ */
+export async function handleAgentRequest(body, deps) {
+  let result;
+  try {
+    result = await handleAgentRequestCore(body, deps);
+  } catch (err) {
+    try {
+      if (!deps || deps.frictionLogging !== false) {
+        logCompassFriction(
+          { text: String(body?.message || ""), result: { fallback_to_manual: true, fallback_reason: "unhandled_error" } },
+          { store: deps && deps.frictionGapStore }
+        );
+      }
+    } catch {}
+    throw err;
+  }
+  try {
+    if ((!deps || deps.frictionLogging !== false) && String(body?.mode || "turn").toLowerCase() !== "interrupt") {
+      const text = String((result && result.transcript) || body?.message || "");
+      logCompassFriction(
+        {
+          text,
+          result,
+          loadLiveStances: deps && deps.loadLiveStances,
+          loadLiveVotingRecord: deps && deps.loadLiveVotingRecord,
+        },
+        { store: deps && deps.frictionGapStore }
+      );
+    }
+  } catch {}
+  return result;
 }
