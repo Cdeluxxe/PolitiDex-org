@@ -3808,6 +3808,11 @@
     var said = !cov ? (r.stance.label || '')
       : cov.kind === 'stated' ? (cov.lead + ' ' + (r.stance.label || cov.sideLabel))
       : cov.chip;
+    var evN = 0;
+    if (r && r.evidence && typeof r.evidence.public === 'number' && r.evidence.public > 0) evN = r.evidence.public;
+    else if (r && r.stance && Array.isArray(r.stance.evidence) && r.stance.evidence.length) evN = r.stance.evidence.length;
+    else if (r && r.stance && typeof r.stance.evidenceCount === 'number' && r.stance.evidenceCount > 0) evN = r.stance.evidenceCount;
+    var evBadge = (said && evN > 0) ? '<span class="pdxwa-oc-ev">' + evN + ' evidence</span>' : '';
     var aria = 'Open the issue dossier: ' + r.label +
       (o ? ' — ' + o.short : '') + (said ? ' · ' + said : '') + (cov ? ' · ' + cov.label : '') + pct.aria;
     return '<li class="pdxwa-oc-li" id="' + esc(rid) + '" data-pdxwa-issue="' + esc(r.key) + '">' +
@@ -3818,6 +3823,7 @@
           '<span class="pdxwa-oc-main">' +
             '<span class="pdxwa-oc-issue">' + esc(r.label) + '</span>' +
             (said ? '<span class="pdxwa-oc-said"' + (cov ? ' data-pdx-cov-chip="' + esc(cov.kind) + '"' : '') + '>' + esc(said) + '</span>' : '') +
+            evBadge +
             (cov ? '<span class="pdxwa-oc-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' + esc(cov.label) + '</span>' : '') +
             (stanceSnip ? '<span class="pdxwa-oc-snip">“' + esc(stanceSnip) + '”</span>' : '') +
             flags +
@@ -6835,7 +6841,7 @@
     for (var i = 0; i < all.length; i++) (briefSideOf(all[i]) === 'opp' ? opp : sup).push(all[i]);
     var splAll = (sh && (sh.splitsAll || sh.splits)) || [];
     return {
-      sup: sup.slice(0, 3), supN: sup.length,
+      sup: sup.slice(0, 2), supN: sup.length,
       opp: opp.slice(0, 2), oppN: opp.length,
       spl: splAll.slice(0, 2)
     };
@@ -6856,8 +6862,8 @@
             ? '<p class="pdxwa-shape-more">' + (of - shown) + ' more in the topic tree below.</p>' : '') +
         '</div>';
     };
-    // Balanced spread (Dec 26 2026): up to 3 record-supports, up to 2 ran both
-    // ways, up to 2 record-opposes, instead of a one-sided strongest list.
+    // Balanced spread (Dec 26 2026): up to 2 record-supports, up to 2 ran both
+    // ways, up to 2 record-opposes (2/2/2), matching shapeMix.
     var bal = briefBalance(sh);
     var tops = grp('Strongest patterns', bal.sup, bal.sup.length, bal.supN, 'brief');
     var splits = grp('Ran both ways', bal.spl, bal.spl.length, sh.splitN, 'brief-split');

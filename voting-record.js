@@ -187,6 +187,8 @@
       '@keyframes vrFocusIn{0%{box-shadow:0 0 0 6px rgba(147,197,253,0);}35%{box-shadow:0 0 0 6px rgba(147,197,253,.4);}100%{box-shadow:0 0 0 2px rgba(147,197,253,.28);}}',
       '@media (prefers-reduced-motion:reduce){.vr-card-focus{animation:none;}}',
       '.vr-card-top{display:flex;align-items:center;gap:.5rem;justify-content:space-between;margin-bottom:.3rem;flex-wrap:wrap;}',
+      '.vr-card-who{display:inline-flex;align-items:center;gap:.35rem;font-size:.66rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9fb4d4;margin-bottom:.28rem;}',
+      '.vr-who-dot{width:.38rem;height:.38rem;border-radius:50%;background:#e2c477;display:inline-block;flex:0 0 auto;}',
       '.vr-num{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.04em;color:#93c5fd;}',
       '.vr-date-txt{font-size:.72rem;color:#7596c0;}',
       '.vr-card-title{font-size:.86rem;color:#e5ecf7;line-height:1.4;margin:.1rem 0 .4rem;}',
@@ -1857,7 +1859,12 @@
       ? '<div class="vr-row-links">' + billLinkHtml + src + voteShareBtn(item) + billShareBtn(item) + '</div>'
       : (voteShareBtn(item) + billShareBtn(item));
 
+    var whoName = (_state && _state.p && _state.p.name) ? String(_state.p.name).trim() : '';
+    var whoHtml = whoName
+      ? '<div class="vr-card-who"><span class="vr-who-dot" aria-hidden="true"></span>' + esc(whoName) + ' · ' + (exT ? 'Executive Action' : 'Voting Record') + '</div>'
+      : '';
     return '<div class="vr-card" data-vr-key="' + escAttr(window._pdxRecordKey(item)) + '"' + (alignTok ? ' data-vr-align="' + alignTok + '"' : '') + '>' +
+      whoHtml +
       '<div class="vr-card-top"><div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;">' + num + date + '</div>' + verdictHtml + '</div>' +
       (item.title ? '<div class="vr-card-title">' + esc(item.title) + '</div>' : '') +
       reasonHtml +

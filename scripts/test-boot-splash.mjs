@@ -81,8 +81,10 @@ ok(appCss.includes("#c0152a") && appCss.includes("#ffffff") && appCss.includes("
   "the red/white/blue trio is not already used together in app.css");
 ok(JS.includes("radial-gradient") && JS.includes("pdx-boot-ink") && JS.includes("translate("),
   "the color change is not an ink-like flow of soft radial blobs");
-ok(/var CYCLE = 2\.1/.test(JS) && /var COLS = 6/.test(JS),
-  "the color cycle is not 2.1s or the flag ripple is not 6 columns");
+ok(/var CYCLE = 3\.3/.test(JS) && /var COLS = 6/.test(JS),
+  "the color cycle is not 3.3s or the flag ripple is not 6 columns");
+ok(/pdx-boot-truth\{[^}]*opacity:1;transform:none/.test(JS),
+  "the TRUTH label is not pinned steady with opacity:1 and transform:none");
 ok(JS.includes("pdx-boot-ripple") && JS.includes("pdx-boot-col") && JS.includes("clip-path"),
   "the splash is missing the per-column flag ripple");
 ok(JS.includes("translateY(-16%)") && JS.includes("pdx-boot-sheen"),
@@ -322,12 +324,12 @@ function boot(opts) {
      /@keyframes pdx-boot-ink-w/.test(css.textContent) &&
      /transform:translate\(/.test(css.textContent),
     "injected CSS is missing the soft ink-blob motion");
-  ok(!!css && /pdx-boot-fill 2\.1s/.test(css.textContent) &&
-     /pdx-boot-ink-w 2\.1s/.test(css.textContent) &&
-     /pdx-boot-ink-b 2\.1s/.test(css.textContent) &&
-     /pdx-boot-ink-r 2\.1s/.test(css.textContent) &&
+  ok(!!css && /pdx-boot-fill 3\.3s/.test(css.textContent) &&
+     /pdx-boot-ink-w 3\.3s/.test(css.textContent) &&
+     /pdx-boot-ink-b 3\.3s/.test(css.textContent) &&
+     /pdx-boot-ink-r 3\.3s/.test(css.textContent) &&
      !/pdx-boot-(?:fill|ink-[wbr]) (?:6s|3s)/.test(css.textContent),
-    "the color cycle is not the 2.1s timing");
+    "the color cycle is not the 3.3s timing");
   ok(!!css && /@keyframes pdx-boot-ripple/.test(css.textContent) &&
      /translateY\(-16%\)/.test(css.textContent) &&
      /clip-path:inset/.test(css.textContent) &&
