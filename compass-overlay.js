@@ -643,6 +643,69 @@
   }
   function later(fn, ms) { var t = setTimeout(fn, ms); introTimers.push(t); return t; }
 
+
+  // ── Public gap / idea submission (fire-and-forget, never blocks chat) ──
+  var gapSubmitBusy = false;
+  var gapConfirmTimer = null;
+
+  function toggleGapSubmit(open) {
+    if (!ui || !ui.gapBox) return;
+    var show = open === true ? true : open === false ? false : ui.gapBox.hidden;
+    ui.gapBox.hidden = !show;
+    if (ui.gapTrigger) ui.gapTrigger.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show && ui.gapLabel) {
+      try { ui.gapLabel.focus({ preventScroll: true }); } catch (e) { try { ui.gapLabel.focus(); } catch (e2) {} }
+    }
+    if (!show && ui.gapNote && !gapSubmitBusy) ui.gapNote.textContent = '';
+  }
+
+  function submitGapReport() {
+    if (!ui || !ui.gapForm || gapSubmitBusy) return;
+    var label = ui.gapLabel ? String(ui.gapLabel.value || '').trim() : '';
+    var kindEl = ui.gapForm.querySelector('input[name="pdx-co-gap-kind"]:checked');
+    var kind = kindEl ? String(kindEl.value || 'gap') : 'gap';
+    if (label.length < 3) {
+      if (ui.gapNote) ui.gapNote.textContent = 'Add a short label first.';
+      return;
+    }
+    var payload = {
+      kind: kind,
+      label: label.slice(0, 80),
+      page: (function () {
+        try { return String(location.pathname || '/').slice(0, 120); } catch (e) { return '/'; }
+      })(),
+      website: ui.gapHp ? String(ui.gapHp.value || '') : ''
+    };
+    gapSubmitBusy = true;
+    if (ui.gapNote) ui.gapNote.textContent = 'Sending…';
+    var done = function (msg) {
+      gapSubmitBusy = false;
+      if (ui.gapNote) ui.gapNote.textContent = msg;
+      if (ui.gapLabel) ui.gapLabel.value = '';
+      if (gapConfirmTimer) clearTimeout(gapConfirmTimer);
+      gapConfirmTimer = setTimeout(function () {
+        if (ui && ui.gapBox) toggleGapSubmit(false);
+      }, 2200);
+    };
+    try {
+      fetch('/api/compass-gap-submit', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).then(function (r) {
+        if (r.status === 429) done('Thanks. Please wait a bit before sending another flag.');
+        else if (r.ok) done('Thanks. Flagged for review.');
+        else done('Could not send that flag just now.');
+      }).catch(function () {
+        done('Could not send that flag just now.');
+      });
+    } catch (e) {
+      done('Could not send that flag just now.');
+    }
+  }
+
   function buildOverlay() {
     if (doc.getElementById(ROOT_ID)) return null;
     ensureCss();
@@ -699,12 +762,32 @@
             '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Mic mute / unmute (never interrupts Compass)"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
           '</form>' +
+          '<div class="pdx-co-gap-submit" hidden>' +
+            '<form class="pdx-co-gap-form" novalidate>' +
+              '<p class="pdx-co-gap-title">Flag a gap or idea</p>' +
+              '<div class="pdx-co-gap-kinds" role="radiogroup" aria-label="What are you flagging?">' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="gap" checked /> Gap</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="idea" /> Idea</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="error" /> Error</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="unanswered" /> Didn&apos;t answer</label>' +
+              '</div>' +
+              '<label class="sr-only" for="pdx-co-gap-label" style="position:absolute;left:-9999px">Short label for the gap or idea</label>' +
+              '<input id="pdx-co-gap-label" class="pdx-co-gap-label" type="text" maxlength="80" autocomplete="off" placeholder="Short label, like missing bill or dark mode" />' +
+              '<input class="pdx-co-gap-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
+              '<div class="pdx-co-gap-actions">' +
+                '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send flag</button>' +
+                '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="gap-cancel">Cancel</button>' +
+              '</div>' +
+              '<p class="pdx-co-gap-note" role="status" aria-live="polite"></p>' +
+            '</form>' +
+          '</div>' +
           '<div class="pdx-co-livebar">' +
             '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="dock-side" title="Minimize Compass — park it quietly on the side edge until clicked" aria-label="Minimize Compass">Minimize</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="Disconnect Compass" title="Disconnect Compass"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">Disconnect</span></button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
+            '<button type="button" class="pdx-co-gap-trigger" data-co="gap-open" aria-expanded="false" aria-controls="pdx-co-gap-label">Didn&apos;t find what you needed?</button>' +
             '<span class="pdx-co-budget" hidden></span>' +
           '</div>' +
         '</div>' +
@@ -796,6 +879,12 @@
       profileToggle: el.querySelector('.pdx-co-profile-toggle'),
       wtPicker: el.querySelector('.pdx-co-wt-picker'),
       wtToggle: el.querySelector('[data-co="walkthroughs"]'),
+      gapBox: el.querySelector('.pdx-co-gap-submit'),
+      gapForm: el.querySelector('.pdx-co-gap-form'),
+      gapLabel: el.querySelector('#pdx-co-gap-label'),
+      gapNote: el.querySelector('.pdx-co-gap-note'),
+      gapTrigger: el.querySelector('[data-co="gap-open"]'),
+      gapHp: el.querySelector('.pdx-co-gap-hp'),
       profileQuotaTxt: el.querySelector('.pdx-co-profile-quota-txt'),
       profileQuotaFill: el.querySelector('.pdx-co-profile-quota-fill'),
       profileStatus: el.querySelector('.pdx-co-profile-status')
@@ -6326,6 +6415,8 @@
         setDrawerView(curView === 'profile' ? 'chat' : 'profile');
       }
       else if (act === 'chat-view') setDrawerView('chat');
+      else if (act === 'gap-open') toggleGapSubmit(ui.gapBox ? ui.gapBox.hidden : true);
+      else if (act === 'gap-cancel') toggleGapSubmit(false);
       else if (act === 'dock-side') { markCompassMinimized(true); setRoamingMode('dock', { closeDrawer: true }); }
       else if (act === 'preview-voice') {
         unlockSpeech();
@@ -6357,6 +6448,14 @@
       });
     }
 
+    if (ui.gapForm) {
+      ui.gapForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        submitGapReport();
+      });
+    }
+
     ui.form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       unlockSpeech();
@@ -6382,6 +6481,7 @@
 
     doc.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
+      if (ui && ui.gapBox && !ui.gapBox.hidden) { toggleGapSubmit(false); return; }
       if (introActive) { cancelIntro(true); return; }
       if (ui && (!ui.chat.hidden || !ui.welcome.hidden)) {
         if (controller && state !== 'idle') { try { controller.stopAndRevert(); } catch (e) {} }
