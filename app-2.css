@@ -545,6 +545,27 @@
       display: block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       color: #7e93b4; margin-top: 0.18rem;
     }
+    .el-issue-card[data-ic="on"] {
+      border-color: var(--pdx-ic-soft, rgba(255,255,255,0.1));
+      border-left: 3px solid var(--pdx-ic);
+      background: linear-gradient(160deg, var(--pdx-ic-wash, rgba(22,32,55,0.92)), rgba(12,19,36,0.96));
+    }
+    .el-issue-card[data-ic="on"] .el-ig-cat {
+      display: inline-block;
+      color: var(--pdx-ic-ink, var(--pdx-ic));
+      background: var(--pdx-ic-soft, var(--pdx-ic-wash));
+      border: 1px solid var(--pdx-ic);
+      border-radius: 999px;
+      padding: 0.1rem 0.5rem;
+      margin-top: 0.28rem;
+    }
+    @media (hover: hover) {
+      .el-issue-card[data-ic="on"]:hover {
+        border-color: var(--pdx-ic);
+        border-left-color: var(--pdx-ic);
+      }
+      .el-issue-card[data-ic="on"]:hover .el-ig-cta { color: var(--pdx-ic-ink, var(--pdx-ic)); }
+    }
     .el-ig-stat { font-size: 0.78rem; color: #9fb4d4; line-height: 1.45; }
     .el-ig-stat strong { color: #e7eefb; font-weight: 800; }
     .el-ig-stances { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
