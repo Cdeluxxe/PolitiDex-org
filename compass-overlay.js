@@ -4784,7 +4784,18 @@
         var route = nav ? (typeof nav === 'string' ? nav : (nav.route || nav.tab || '')) : '';
         if (route && String(route).charAt(0) === '/') pn = inferCompassPageNav(route);
       }
-      if (!pn) return;
+      if (!pn) {
+        // Routes such as /me are real navigations but have no page-nav hint.
+        // Still close the full overlay so it does not cover the destination.
+        var navAny = dirs.navigate || dirs.open_tab;
+        var routeAny = navAny ? (typeof navAny === 'string' ? navAny : (navAny.route || navAny.tab || '')) : '';
+        if (routeAny && String(routeAny).charAt(0) === '/' && String(routeAny).indexOf('//') !== 0) {
+          dismissBlockingWelcomeForPageNav();
+          collapseCompassPanelForPageNav();
+          try { if (ss()) ss().setItem(PAGE_NAV_KEY + '_collapsed', '1'); } catch (e) {}
+        }
+        return;
+      }
       if (pn.chip) { pageNavChipPending = pn.chip; return; }
       var nav2 = dirs.navigate || dirs.open_tab;
       var route2 = nav2 ? (typeof nav2 === 'string' ? nav2 : (nav2.route || nav2.tab || '')) : '';
@@ -6240,7 +6251,7 @@
         }
       }
       else if (act === 'voice-mute') toggleVoiceMuted();
-      else if (act === 'voice-stop') stopVoiceLoop();
+      else if (act === 'voice-stop') stopVoiceAndMute();
       else if (act === 'walkthroughs') {
         if (ui.wtPicker) {
           var nextHidden = !ui.wtPicker.hidden;
@@ -7682,6 +7693,18 @@
     }
     if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
   }
+  // Full-overlay "Stop voice": same one-tap behavior as the mic button.
+  // Submit any buffered speech first, then mute the visitor mic and stop listening.
+  function stopVoiceAndMute() {
+    if (!micMuted() && voiceTurnBuf && voiceTurnBuf.hasPending()) {
+      try { voiceTurnBuf.flushNow(); } catch (e) {}
+    }
+    setMicMuted(true);
+    try { stopVoiceLoop(); } catch (e) {}
+    try { if (recorder && recorder.state === 'recording') stopMic(true); } catch (e) {}
+    syncDockControls();
+  }
+
   function toggleMicMuted() {
     if (micButtonLocked()) { syncDockControls(); return; } // locked muted during the first welcome intro
     if (compassDisconnected) {

@@ -89,5 +89,22 @@ console.log("\n6 · Post-dismissal question bubble");
 check("follow-up close button is pinned out of normal flow", /\.pdx-co-followup-x \{[^}]*position: absolute !important;/.test(css));
 check("follow-up close button tap target is at least 40px", /\.pdx-co-followup-x \{[^}]*min-height: 40px !important;/.test(css) && /\.pdx-co-followup-x \{[^}]*width: 40px;/.test(css));
 
+
+console.log("\n7 · Let's see Thomas Massie's page");
+for (const q of ["Let's see Thomas Massie's page", "Let’s see Thomas Massie’s page", "Take me to Thomas Massie's page", "Let's see Donald Trump's page"]) {
+  const r = routeOf(q);
+  const want = /trump/i.test(q) ? "/p/trump" : "/p/massie";
+  check(JSON.stringify(q) + " opens " + want, r?.stage_directions?.navigate?.route === want, r ? r.reply : "null");
+}
+
+console.log("\n8 · Stop voice submits buffered speech and mutes");
+const stopFn = overlay.slice(overlay.indexOf("function stopVoiceAndMute()"), overlay.indexOf("function toggleMicMuted()"));
+check("Stop voice button calls stopVoiceAndMute", overlay.includes("act === 'voice-stop') stopVoiceAndMute();"));
+check("Stop voice submits buffered speech before muting", stopFn.includes("flushNow") && stopFn.indexOf("flushNow") < stopFn.indexOf("setMicMuted(true)"));
+check("Stop voice mutes the mic", stopFn.includes("setMicMuted(true)"));
+
+console.log("\n9 · Full overlay closes after navigation");
+check("navigation without a page-nav hint still collapses the overlay", overlay.includes("Routes such as /me are real navigations") && overlay.includes("collapseCompassPanelForPageNav();"));
+
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

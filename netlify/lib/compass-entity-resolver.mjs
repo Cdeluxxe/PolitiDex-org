@@ -46,6 +46,10 @@ export function normalizeEntityText(s) {
     .replace(/[\u2019\u2018`]/g, "'")
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9'\s]/g, " ")
+    // "let's" is a contraction, not a possessive. Stripping 's turned
+    // "Let's see Thomas Massie's page" into "let see ...", which never
+    // matched a navigation verb, so Compass fell through to the model.
+    .replace(/\blet's\b/g, "lets")
     .replace(/'s(?=\s|$)/g, " ")
     .replace(/s'(?=\s|$)/g, "s")
     .replace(/'/g, "")
