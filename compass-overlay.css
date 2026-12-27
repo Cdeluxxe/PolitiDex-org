@@ -8,7 +8,7 @@
 #pdx-compass-overlay {
   position: fixed;
   right: calc(12px + env(safe-area-inset-right, 0px));
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));
   max-width: calc(100vw - 16px);
   z-index: 9400;
   display: flex;
@@ -552,7 +552,7 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
 @media (max-width: 640px) {
   #pdx-compass-overlay {
     right: calc(10px + env(safe-area-inset-right, 0px));
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));
     max-width: calc(100vw - 20px);
   }
   #pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem; height: 2.7rem; }

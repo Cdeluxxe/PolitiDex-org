@@ -817,11 +817,13 @@
   function avoidCollisions() {
     if (!ui) return;
     {
+      // Only a real PolitiDex bottom bar lifts the resting FAB. Generic fixed
+      // bottom elements (such as the Netlify Deploy Preview "Collaborate / Log in"
+      // drawer) are ignored, so the FAB stays anchored at the bottom-right.
       try {
-        var chromeD = bottomChromeHeight();
-        var cappedChrome = chromeD > 0 ? Math.min(chromeD + 8, 56) : 0;
-        ui.root.style.setProperty('--pdx-co-lift', cappedChrome ? cappedChrome + 'px' : '0px');
-        if (cappedChrome) return;
+        var barD = politidexBottomBarHeight();
+        ui.root.style.setProperty('--pdx-co-lift', barD ? (barD + 8) + 'px' : '0px');
+        if (barD) return;
       } catch (e) {}
     }
     try {
@@ -6023,6 +6025,27 @@
 
   /* Height of fixed bottom chrome overlapping the bottom edge (e.g. the
      "Collaborate / Log in" bar on Deploy Previews, app bottom bars). */
+  /* Height of a visible PolitiDex bottom bar (e.g. the Journey breadcrumb bar
+     .pj-bar.is-open) overlapping the bottom edge. Third-party or preview chrome
+     is deliberately not counted. */
+  function politidexBottomBarHeight() {
+    var h = 0;
+    try {
+      var vh = root.innerHeight || 0;
+      var bars = doc.querySelectorAll('.pj-bar.is-open, [data-pdx-bottom-bar]');
+      for (var i = 0; i < bars.length; i++) {
+        var b = bars[i];
+        if (b.closest && b.closest('#' + ROOT_ID)) continue;
+        var cs = root.getComputedStyle(b);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position !== 'fixed') continue;
+        var r = b.getBoundingClientRect();
+        if (r.height < 20 || r.height > vh * 0.3) continue;
+        if (r.bottom >= vh - 24 && r.top > vh * 0.6) h = Math.max(h, Math.ceil(vh - r.top));
+      }
+    } catch (e) {}
+    return h;
+  }
+
   function bottomChromeHeight() {
     var h = 0;
     try {

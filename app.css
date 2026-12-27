@@ -20973,5 +20973,10 @@ button[data-issue], a[data-issue], [data-issue].chip, .issue-chip { -webkit-user
    profile modal) sat over the top edge of the profile card. Drop the modal
    body below the strip so the card clears it. */
 @media (max-width: 640px) {
-  body:has(> #pdx-compass-standalone-strip:not([hidden])) #modal-overlay #modal-body { padding-top: 2.75rem !important; }
+  /* Keep the 2.75rem strip clearance only when the profile has no sticky Jump To bar.
+     With the sticky bar mounted, that padding pushed the bar 44px below the top of
+     #modal-body (a dark gap above the bar on phones). */
+  body:has(> #pdx-compass-standalone-strip:not([hidden])) #modal-overlay #modal-body:not(.pdx-has-sticky-jump):not(:has(> #pdx-sticky-jump)) { padding-top: 2.75rem !important; }
+  body:has(> #pdx-compass-standalone-strip:not([hidden])) #modal-overlay #modal-body.pdx-has-sticky-jump,
+  body:has(> #pdx-compass-standalone-strip:not([hidden])) #modal-overlay #modal-body:has(> #pdx-sticky-jump) { padding-top: 0 !important; }
 }

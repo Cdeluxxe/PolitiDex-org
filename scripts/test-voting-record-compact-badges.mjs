@@ -257,7 +257,8 @@ check('7a: sticky Jump To bar is flush solid #0a0f1e at top:0, ordered Top -> Wo
 check('7b: compass-overlay.css lowers floating/docked Compass FAB near bottom-right corner', () => {
   const coCss = fs.readFileSync(process.cwd() + '/compass-overlay.css', 'utf8');
   assert.ok(coCss.includes('bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;'));
-  assert.ok(coCss.includes('bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));'));
+  assert.ok(coCss.includes('bottom: calc(14px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));'));
+  assert.ok(!coCss.includes('bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));'));
 });
 
 check('7c: Strongest Patterns reads ISSUE_STANCE_DATA sources next to Stated stance on file and uses plain-English neutral instead of no-side', () => {
@@ -281,6 +282,23 @@ check('7e: Formal Record rows and folded clusters render explicit NEUTRAL / PROC
   const cs = fs.readFileSync(process.cwd() + '/consistency.js', 'utf8');
   assert.ok(cs.includes('data-pdxlg-cut="none">NEUTRAL / PROCEDURAL</span>'));
   assert.ok(cs.includes("data-pdxlg-cut=\"none\">NEUTRAL / PROCEDURAL' + ((a || o) ? ' ' + z : '') + '</span>"));
+});
+
+
+// ── 8. Sticky Jump To flush despite standalone-strip padding; Compass FAB ignores preview drawer ──
+check('8a: mobile standalone-strip padding does not apply to #modal-body with the sticky Jump To bar', () => {
+  const app = fs.readFileSync(process.cwd() + '/app.css', 'utf8');
+  assert.ok(!app.includes('body:has(> #pdx-compass-standalone-strip:not([hidden])) #modal-overlay #modal-body { padding-top: 2.75rem !important; }'));
+  assert.ok(app.includes('#modal-body:not(.pdx-has-sticky-jump):not(:has(> #pdx-sticky-jump)) { padding-top: 2.75rem !important; }'));
+  assert.ok(app.includes('#modal-overlay #modal-body.pdx-has-sticky-jump,\n  body:has(> #pdx-compass-standalone-strip:not([hidden])) #modal-overlay #modal-body:has(> #pdx-sticky-jump) { padding-top: 0 !important; }'));
+});
+
+check('8b: resting Compass FAB lift ignores generic fixed bottom chrome such as the Netlify preview drawer', () => {
+  const js = fs.readFileSync(process.cwd() + '/compass-overlay.js', 'utf8');
+  assert.ok(js.includes('function politidexBottomBarHeight()'));
+  assert.ok(js.includes('var barD = politidexBottomBarHeight();'));
+  assert.ok(!js.includes('var chromeD = bottomChromeHeight();'));
+  assert.ok(js.includes('.pj-bar.is-open'));
 });
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
