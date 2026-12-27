@@ -30,6 +30,7 @@ import {
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
+import { validateCursorAction } from "./compass-handsfree-cursor.mjs";
 import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
@@ -235,6 +236,18 @@ export function validateStageDirections(raw, entityIndex = null) {
     } else if (route && !route.startsWith("/") && SAFE_STAGE_TARGET_RE.test(route)) {
       out.navigate = label ? { route, label } : { route };
     }
+  }
+
+  // Hands-free cursor: structured visual glide-and-click. Only type
+  // "glide_click" with allowlisted sections, academy controls, tracks, safe
+  // hook selectors, short labels and verified same-site paths survives.
+  if (raw.cursor_action !== undefined && raw.cursor_action !== null) {
+    const ca = validateCursorAction(raw.cursor_action, (p) => {
+      const site = resolveCompassSiteRoute(p);
+      if (!site) return null;
+      return verifyCompassDetailRoute(site, entityIndex || defaultCompassEntityIndex()) || null;
+    });
+    if (ca) out.cursor_action = ca;
   }
 
   // Mission 2: safe in-page action. Only allowlisted action ids with
@@ -542,6 +555,11 @@ export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pag
     '- When a visitor asks for a step-by-step walkthrough ("show me how...", "walk me through..."), emit stage_directions.start_walkthrough with one of the 6 allowlisted IDs: "who-reps-me", "word-vs-action", "read-a-bill", "compare-and-align", "grab-a-share-card", or "education-hub-tour".',
     '- When a visitor wants to learn civics basics (how Congress works, how a bill becomes law, how to read legislation, campaign finance, or voter rights), navigate to the Education Hub (/academy) and spotlight "academy-lessons" or "academy-lesson-first" with point_and_teach so they can open a lesson and jump back into a live walkthrough anytime.',
     "",
+    "HANDS-FREE CURSOR ACTIONS:",
+    '- When the visitor asks you to open, click, or take them to a specific control, tab, section, lesson, or stance, you may add "cursor_action" inside stage_directions so Compass acts like a visual cursor: it navigates if needed, glides beside the target, spotlights it, points its needle, and clicks or expands it.',
+    '- Schema: "cursor_action": { "type": "glide_click", "path": "/p/<slug> or /academy", "section": "word-vs-action|executive-actions|voting-record|stances|stance-topic|bills|money|evidence|overview", "topic": "<canonical issue key>", "academy": "expand_all|collapse_all|open_lesson|track", "track": "foundations|documents|money|rights", "label": "<visible button/tab/link text>", "selector": "[data-compass-target="id"] or #element-id", "click": true }. Only "type" plus at least one target field is needed.',
+    '- "path" must be a real PolitiDex page; off-site URLs, unknown paths, arbitrary CSS selectors, and anything that saves, submits, deletes, or signs in/out are dropped. Omit cursor_action when the visitor is only asking a question.',
+    "",
     "OUTPUT FORMAT — return ONLY valid JSON matching this schema:",
     "{",
     '  "reply": "2-4 warm, clear, neutral sentences answering their question or debating fairly and inviting their view",',
@@ -695,7 +713,11 @@ export function parseModelTurnOutput(rawText, userWords, validIssueKeys, entityI
     activeTopicKey
   );
 
-  const stageDirections = validateStageDirections(parsed.stage_directions, entityIndex);
+  let stageDirections = validateStageDirections(parsed.stage_directions, entityIndex);
+  if (parsed.cursor_action !== undefined && parsed.cursor_action !== null && !(stageDirections && stageDirections.cursor_action)) {
+    const topCursor = validateStageDirections({ cursor_action: parsed.cursor_action }, entityIndex);
+    if (topCursor && topCursor.cursor_action) stageDirections = Object.assign({}, stageDirections || {}, { cursor_action: topCursor.cursor_action });
+  }
 
   return {
     mode: "frontier",

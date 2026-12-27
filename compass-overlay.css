@@ -2861,3 +2861,16 @@ body.pdx-district-map-open #pdx-compass-topstrip {
 }
 .pdx-co-gap-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .pdx-co-gap-note { margin: 0; min-height: 1em; color: #b9c9e6; font-size: 0.78rem; }
+
+/* Hands-free cursor: brief click cue pulsed on the target before Compass clicks it. */
+.pdx-co-cursor-click {
+  animation: pdxCoCursorClick 0.85s ease-out 1;
+}
+@keyframes pdxCoCursorClick {
+  0% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.85); }
+  60% { box-shadow: 0 0 0 14px rgba(245, 197, 66, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 197, 66, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdx-co-cursor-click { animation: none !important; outline: 3px solid #F5C542; }
+}

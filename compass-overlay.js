@@ -2448,6 +2448,10 @@
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    if (tryHandsFreeCursorCommand(text, false)) {
+      cancelActiveTourForQuery();
+      return;
+    }
     if (isEducationHubTourRequest(text)) {
       cancelActiveTourForQuery();
       stopMiniPageTour(true);
@@ -2690,6 +2694,10 @@
   function sendVoiceTranscript(text) {
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
+    if (tryHandsFreeCursorCommand(text, true)) {
+      cancelActiveTourForQuery();
+      return;
+    }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) return;
     if (isEducationHubTourRequest(text)) {
       cancelActiveTourForQuery();
@@ -5179,6 +5187,12 @@
   function executeStageDirections(dirs) {
     if (!dirs || typeof dirs !== 'object') return false;
     applyCompassPageNavDirections(dirs);
+    try {
+      var pendNav = dirs.navigate || dirs.open_tab;
+      var pendRoute = pendNav ? (typeof pendNav === 'string' ? pendNav : (pendNav.route || pendNav.tab || '')) : '';
+      if (pendRoute) handsFreeAttachPendingToRoute(pendRoute);
+    } catch (e) {}
+    if (dirs.cursor_action && executeCursorAction(dirs.cursor_action)) return true;
     var s = readSettings();
     var isDocked = s.roamingMode === 'dock';
     var acted = false;
@@ -6690,6 +6704,7 @@
     setTimeout(resumeCompassInpageAction, 450);
     setTimeout(resumeCompassPageNav, 350);
     setTimeout(resumeGuidedWalkthrough, 480);
+    setTimeout(resumeHandsFreeCursor, 650);
     setTimeout(speakCarriedReplyOnArrival, 500);
     watchWelcomeExtras();
     return ui.root;
@@ -9061,8 +9076,770 @@
     detectClientPageNavFallback: detectClientPageNavFallback,
     inferCompassPageNav: inferCompassPageNav,
     COMPASS_INPAGE_ACTIONS: COMPASS_INPAGE_ACTIONS,
-    COMPASS_ACTION_HANDOFF_KEY: COMPASS_ACTION_HANDOFF_KEY
+    COMPASS_ACTION_HANDOFF_KEY: COMPASS_ACTION_HANDOFF_KEY,
+    glideAndClickTarget: glideAndClickTarget,
+    resumeHandsFreeCursor: resumeHandsFreeCursor,
+    tryHandsFreeCursorCommand: tryHandsFreeCursorCommand,
+    parseHandsFreeCursorCommand: parseHandsFreeCursorCommand,
+    executeCursorAction: executeCursorAction,
+    HANDSFREE_CURSOR_HANDOFF_KEY: HANDSFREE_CURSOR_HANDOFF_KEY
   };
+
+
+  /* Hands-free cursor: browser mirror of netlify/lib/compass-handsfree-cursor.mjs */
+  // "HANDSFREE-CURSOR-PURE-BEGIN" and "HANDSFREE-CURSOR-PURE-END";
+// HANDSFREE-CURSOR-PURE-BEGIN
+var HANDSFREE_CURSOR_HANDOFF_KEY = 'pdx_compass_cursor_handoff_v1';
+var HANDSFREE_CURSOR_HANDOFF_TTL_MS = 120000;
+var HANDSFREE_CURSOR_SECTIONS = ['word-vs-action', 'executive-actions', 'voting-record', 'stances', 'stance-topic', 'bills', 'money', 'evidence', 'overview'];
+var HANDSFREE_CURSOR_ACADEMY_OPS = ['expand_all', 'collapse_all', 'open_lesson', 'track'];
+var HANDSFREE_CURSOR_TRACKS = ['foundations', 'documents', 'money', 'rights'];
+var HANDSFREE_CURSOR_TOUR_OPS = ['next', 'back', 'stop'];
+var HANDSFREE_CURSOR_UNSAFE_RE = /\b(save|saved|confirm|submit|delete|remove|logout|log\s*out|sign\s*out|sign\s*in|log\s*in|publish|send|post|pay|checkout|purchase|buy|donate|revoke|disconnect|deactivate|clear\s*all|reset|unfollow|unsubscribe|download)\b/i;
+var HANDSFREE_CURSOR_SELECTOR_RE = /^(?:\[data-compass-target="[a-z0-9-]{1,60}"\]|#[a-zA-Z][a-zA-Z0-9_-]{0,60}|\[data-pdx-sj="[a-z0-9_-]{1,60}"\]|\[data-pdxtree-issue="[a-z0-9_]{1,80}"\])$/;
+var HANDSFREE_CURSOR_PATH_RE = /^\/(?:p\/[a-z0-9_]+|academy|education|learn|[a-z0-9-]+(?:\/[a-z0-9._-]+)*)?$/i;
+
+function handsFreeCursorNorm(text) {
+  return String(text || '')
+    .replace(/[\u2019\u2018`]/g, "'")
+    .replace(/\bw\s*\.\s*v\s*\.\s*a\b\.?/gi, ' wva ')
+    .toLowerCase()
+    .replace(/\bword\s+verses\s+action\b/g, 'word versus action')
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function handsFreeStripLead(t) {
+  return t.replace(/^(?:(?:hey|ok|okay|hi|yo)\s+)?(?:compass\s+)?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|now)\s+)*(?:please\s+)?/, '');
+}
+
+function handsFreeCleanPerson(p) {
+  var s = String(p || '').replace(/'s$/, '').replace(/'$/, '').trim();
+  s = s.replace(/^(?:the\s+)?(?:senator|sen|representative|rep|congressman|congresswoman|governor|gov|president|mayor|mr|mrs|ms|dr)\s+/, '');
+  s = s.replace(/\s+(?:does|do|did)$/, '').trim();
+  if (!s || s.split(' ').length > 5) return '';
+  if (/\b(page|site|politidex|compass|tracker|me|my|your|our|this|that|it|here|the|his|her|their)\b/.test(s)) return '';
+  if (!/^[a-z][a-z'\s.-]*$/.test(s)) return '';
+  return s;
+}
+
+function handsFreeSectionFromPhrase(t) {
+  if (/\b(?:word|words)\s+(?:vs|versus|v|and)\s+(?:action|actions|deed|deeds)\b|\bwva\b|\bword action\b/.test(t)) return 'word-vs-action';
+  if (/\bexecutive (?:actions?|orders?|record)\b/.test(t)) return 'executive-actions';
+  if (/\b(?:voting records?|voting history|vote history|roll call votes?|roll calls?|recorded votes?|votes)\b/.test(t)) return 'voting-record';
+  if (/\b(?:sponsored bills|bills)\b/.test(t)) return 'bills';
+  if (/\b(?:donors?|campaign finance|funding|money)\b/.test(t)) return 'money';
+  if (/\b(?:evidence|receipts)\b/.test(t)) return 'evidence';
+  if (/\b(?:stances|stance|positions|position)\b/.test(t)) return 'stances';
+  return '';
+}
+
+var HANDSFREE_NAV_VERB_RE = /^(?:take me to|take me|go to|bring me to|bring me|navigate to|navigate me to|head to|jump to|send me to|get me to|show me|show|open|pull up|see|view|find|click|tap|scroll to|expand)\b/;
+
+/**
+ * Parse a hands-free cursor command. ctx: { walkthroughActive, onAcademy, onProfile }.
+ * Returns null or one of:
+ *   { kind: 'tour', op: 'next'|'back'|'stop' }
+ *   { kind: 'academy', op: 'expand_all'|'collapse_all'|'open_lesson'|'track', track? }
+ *   { kind: 'person_section', person, section }
+ *   { kind: 'person_stance', person, topic }
+ *   { kind: 'click_label', label }
+ */
+function parseHandsFreeCursorCommand(text, ctx) {
+  ctx = ctx || {};
+  var raw = String(text || '').trim();
+  if (!raw || raw.length > 240) return null;
+  var t = handsFreeStripLead(handsFreeCursorNorm(raw));
+  if (!t) return null;
+
+  // Tour controls only count while a guided walkthrough is running, so a bare
+  // "next" in conversation never gets hijacked.
+  if (ctx.walkthroughActive) {
+    if (/^(?:next|next step|next one|continue|go on|keep going|move on)(?: step)?(?: please)?$/.test(t)) return { kind: 'tour', op: 'next' };
+    if (/^(?:back|go back|previous|previous step|prev|last step)(?: please)?$/.test(t)) return { kind: 'tour', op: 'back' };
+    if (/^(?:stop|end|exit|close|quit|finish|cancel)(?: the| this)?(?: tour| walkthrough)?(?: please)?$/.test(t) && /tour|walkthrough|stop|end tour|exit/.test(t)) return { kind: 'tour', op: 'stop' };
+  }
+  if (/^(?:stop|end|exit|quit)(?: the| this)? (?:tour|walkthrough)$/.test(t)) return { kind: 'tour', op: 'stop' };
+
+  // Education Hub controls.
+  var academyish = !!ctx.onAcademy;
+  if (/^(?:expand|open|show)(?: all)?(?: the)?(?: lessons| tracks)?(?: all)?$/.test(t) && /\ball\b/.test(t)) return { kind: 'academy', op: 'expand_all' };
+  if (/^(?:collapse|close|hide)(?: all)?(?: the)?(?: lessons| tracks)?$/.test(t) && (/\ball\b/.test(t) || academyish)) return { kind: 'academy', op: 'collapse_all' };
+  if (/^(?:open|click|tap|expand|read) (?:that|this|the current|the highlighted|the first)?\s*(?:lesson|one)?$/.test(t) && /\b(that|this|current|highlighted|lesson)\b/.test(t) && (academyish || ctx.walkthroughActive || /lesson/.test(t))) {
+    return { kind: 'academy', op: 'open_lesson' };
+  }
+  var tm = /^(?:jump to|go to|take me to|show me|open|scroll to|head to|bring me to)?\s*(?:the\s+)?track\s+(i|ii|iii|iv|1|2|3|4|one|two|three|four)\b/.exec(t);
+  if (!tm) {
+    var named = /^(?:jump to|go to|take me to|show me|open|scroll to|head to|bring me to)\s+(?:the\s+)?(foundations|decode the documents|follow the money|know your rights)(?: track)?$/.exec(t);
+    if (named && (academyish || /track/.test(t))) tm = [null, named[1]];
+  }
+  if (tm) {
+    var map = { i: 'foundations', '1': 'foundations', one: 'foundations', foundations: 'foundations',
+      ii: 'documents', '2': 'documents', two: 'documents', 'decode the documents': 'documents',
+      iii: 'money', '3': 'money', three: 'money', 'follow the money': 'money',
+      iv: 'rights', '4': 'rights', four: 'rights', 'know your rights': 'rights' };
+    var track = map[tm[1]];
+    if (track) return { kind: 'academy', op: 'track', track: track };
+  }
+
+  // "open <person>'s stance on <topic>" / "take me to <person>'s stance on <topic>".
+  var sm = /^(?:take me to|go to|bring me to|open|show me|show|pull up|jump to|click|see|view)?\s*(.+?)(?:'s|s')?\s+(?:stance|position|view|stand)\s+(?:on|about|regarding)\s+(.+)$/.exec(t);
+  if (!sm) sm = /^(?:take me to|go to|open|show me|pull up|jump to|click)\s+(.+?)\s+on\s+(.+)$/.exec(t);
+  if (sm && HANDSFREE_NAV_VERB_RE.test(t) && !handsFreeSectionFromPhrase(sm[1]) && !/^(?:the\s+)?(?:word|words)/.test(sm[1].trim())) {
+    var sp = handsFreeCleanPerson(sm[1].replace(/'s$/, ''));
+    var topic = sm[2].replace(/\s+(?:please|for me)$/, '').trim();
+    if (sp && topic && topic.split(' ').length <= 8) return { kind: 'person_stance', person: sp, topic: topic };
+  }
+
+  // Politician section deep-links.
+  var section = handsFreeSectionFromPhrase(t);
+  if (section && HANDSFREE_NAV_VERB_RE.test(t) && !/\b(how|why|what is|what's|explain)\b/.test(t)) {
+    var person = '';
+    var m;
+    if ((m = /\b(?:on|for|of)\s+(.+)$/.exec(t)) && handsFreeSectionFromPhrase(t.slice(0, m.index))) person = m[1];
+    if (!person && (m = /^(?:take me to|take me|go to|bring me to|bring me|navigate to|navigate me to|head to|jump to|send me to|get me to|show me|show|open|pull up|see|view|find|click|tap|scroll to|expand)\s+(?:to\s+)?(.+?)\s+(?:word|words|wva|executive|voting|vote|roll|recorded|sponsored|bills|donors?|campaign|funding|money|evidence|receipts|stances?|positions?)\b/.exec(t))) person = m[1];
+    if (!person && (m = /^(.+?)\s+(?:word|words|wva|executive|voting|vote|roll|recorded|sponsored|bills|donors?|campaign|funding|money|evidence|receipts|stances?|positions?)\b/.exec(t))) person = m[1];
+    person = handsFreeCleanPerson(String(person || '').replace(/^(?:the\s+)?/, ''));
+    if (!person && ctx.onProfile && /\b(his|her|their|this)\b|^(?:take me to|go to|show me|open|jump to|scroll to)\s+(?:the\s+)?/.test(t)) person = '__current__';
+    if (person) return { kind: 'person_section', person: person, section: section };
+  }
+
+  // On-page label click.
+  var cm = /^(?:click|tap|press|hit)(?:\s+on)?\s+(?:the\s+)?(.+?)(?:\s+(?:button|tab|link))?$/.exec(t);
+  if (cm) {
+    var label = cm[1].replace(/\s+(?:please|for me)$/, '').trim();
+    if (label && label.length <= 60 && !/^(?:that|this|it)$/.test(label)) return { kind: 'click_label', label: label };
+    if (/^(?:that|this|it)$/.test(label) && (academyish || ctx.walkthroughActive)) return { kind: 'academy', op: 'open_lesson' };
+  }
+  return null;
+}
+
+function handsFreeCursorPath(p) {
+  var x = String(p || '/').toLowerCase().split(/[?#]/)[0].replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+  if (x === '/index') x = '/';
+  if (x === '/education' || x === '/learn') x = '/academy';
+  return x;
+}
+
+/** Validate a cursor target spec. Returns a clean spec or null. */
+function validateHandsFreeCursorSpec(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  var allowed = ['action', 'path', 'section', 'topic', 'label', 'academy', 'track', 'selector', 'click', 'at', 'v'];
+  var keys = Object.keys(raw);
+  for (var i = 0; i < keys.length; i++) if (allowed.indexOf(keys[i]) === -1) return null;
+  var out = { action: 'glide_click' };
+  if (raw.action !== undefined && String(raw.action) !== 'glide_click') return null;
+  if (raw.path !== undefined && raw.path !== null && raw.path !== '') {
+    var p = String(raw.path).trim();
+    if (p.length > 120 || !HANDSFREE_CURSOR_PATH_RE.test(p.split(/[?#]/)[0].replace(/\.html$/i, '')) || /\.\.|\/\//.test(p)) return null;
+    out.path = handsFreeCursorPath(p);
+  }
+  if (raw.section !== undefined && raw.section !== null && raw.section !== '') {
+    var s = String(raw.section).trim().toLowerCase().replace(/_/g, '-');
+    var alias = { wva: 'word-vs-action', 'word-action': 'word-vs-action', votes: 'voting-record', voting: 'voting-record', exec: 'executive-actions', 'executive-record': 'executive-actions', positions: 'stances', stance: 'stances', topic: 'stance-topic' };
+    if (alias[s]) s = alias[s];
+    if (HANDSFREE_CURSOR_SECTIONS.indexOf(s) === -1) return null;
+    out.section = s;
+  }
+  if (raw.topic !== undefined && raw.topic !== null && raw.topic !== '') {
+    var k = String(raw.topic).trim().toLowerCase();
+    if (!/^[a-z0-9_]{1,80}$/.test(k)) return null;
+    out.topic = k;
+  }
+  if (raw.label !== undefined && raw.label !== null && raw.label !== '') {
+    var l = String(raw.label).replace(/[\r\n<>]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!l || l.length > 60 || /javascript:|https?:|[{}]/i.test(l)) return null;
+    out.label = l;
+  }
+  if (raw.academy !== undefined && raw.academy !== null && raw.academy !== '') {
+    var a = String(raw.academy).trim().toLowerCase();
+    if (HANDSFREE_CURSOR_ACADEMY_OPS.indexOf(a) === -1) return null;
+    out.academy = a;
+  }
+  if (raw.track !== undefined && raw.track !== null && raw.track !== '') {
+    var tr = String(raw.track).trim().toLowerCase();
+    if (HANDSFREE_CURSOR_TRACKS.indexOf(tr) === -1) return null;
+    out.track = tr;
+  }
+  if (raw.selector !== undefined && raw.selector !== null && raw.selector !== '') {
+    var sel = String(raw.selector).trim();
+    if (!HANDSFREE_CURSOR_SELECTOR_RE.test(sel)) return null;
+    out.selector = sel;
+  }
+  out.click = raw.click === false ? false : true;
+  if (!out.section && !out.label && !out.academy && !out.selector && !out.topic) return null;
+  if (out.academy === 'track' && !out.track) return null;
+  return out;
+}
+
+function serializeHandsFreeCursorHandoff(spec, now) {
+  var clean = validateHandsFreeCursorSpec(spec);
+  if (!clean || !clean.path) return '';
+  clean.v = 1;
+  clean.at = Number(now) || Date.now();
+  return JSON.stringify(clean);
+}
+
+/** Parse a stored handoff. Returns the spec when fresh and (optionally) for this path. */
+function deserializeHandsFreeCursorHandoff(raw, currentPath, now) {
+  try {
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    if (!o || o.v !== 1) return null;
+    var t = Number(now) || Date.now();
+    if (!o.at || t - Number(o.at) > HANDSFREE_CURSOR_HANDOFF_TTL_MS || Number(o.at) - t > 60000) return null;
+    var spec = validateHandsFreeCursorSpec(o);
+    if (!spec || !spec.path) return null;
+    if (currentPath !== undefined && currentPath !== null && handsFreeCursorPath(currentPath) !== spec.path) return null;
+    return spec;
+  } catch (e) { return null; }
+}
+
+/**
+ * Safe on-page click filter over a plain description of an element:
+ * { tag, type, role, href, target, download, inForm, inCompass, disabled, hidden, text, ariaLabel, origin, pageOrigin, pagePath }
+ * Allows visible buttons, summaries, tabs, role=button and same-site links.
+ * Refuses Compass's own UI, disabled/hidden controls, submits, form submits,
+ * downloads, new-tab links, external links, and save/confirm/delete-like controls.
+ */
+function isSafeHandsFreeClickDescriptor(d) {
+  if (!d || typeof d !== 'object') return false;
+  if (d.inCompass || d.disabled || d.hidden) return false;
+  var tag = String(d.tag || '').toUpperCase();
+  var type = String(d.type || '').toLowerCase();
+  var role = String(d.role || '').toLowerCase();
+  if (type === 'submit' || type === 'reset' || type === 'file' || type === 'password') return false;
+  if (d.inForm && !(tag === 'BUTTON' && type === 'button') && tag !== 'SUMMARY' && role !== 'tab') return false;
+  var blob = [d.ariaLabel || '', d.text || '', d.id || ''].join(' ').slice(0, 200);
+  if (HANDSFREE_CURSOR_UNSAFE_RE.test(blob)) return false;
+  if (tag === 'A') {
+    if (d.download) return false;
+    var href = String(d.href || '').trim();
+    if (/^(?:javascript|data|mailto|tel|blob):/i.test(href)) return false;
+    if (String(d.target || '').toLowerCase() === '_blank') return false;
+    if (!href) return false;
+    if (d.origin && d.pageOrigin && d.origin !== d.pageOrigin) return false;
+    return true;
+  }
+  if (tag === 'BUTTON' || tag === 'SUMMARY') return true;
+  if (role === 'tab' || role === 'button') return tag !== 'INPUT' && tag !== 'FORM';
+  if (tag === 'INPUT') return type === 'button' || type === 'checkbox' || type === 'radio';
+  return false;
+}
+
+function handsFreeLabelNorm(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Score how well a candidate's visible label matches the spoken label (0 = no match). */
+function handsFreeLabelMatchScore(candidateText, wanted) {
+  var c = handsFreeLabelNorm(candidateText), w = handsFreeLabelNorm(wanted);
+  if (!c || !w) return 0;
+  if (c === w) return 3;
+  if (c.indexOf(w) === 0 && w.length >= 3) return 2;
+  if ((' ' + c + ' ').indexOf(' ' + w + ' ') !== -1 && w.length >= 3) return 1;
+  return 0;
+}
+
+/** AI cursor_action allowlist. Accepts { type:'glide_click', path?, selector?, label?, section?, topic?, academy?, track? }. */
+function validateCursorAction(raw, verifyPath) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  var keys = Object.keys(raw);
+  for (var i = 0; i < keys.length; i++) if (['type', 'path', 'selector', 'label', 'section', 'topic', 'academy', 'track', 'click'].indexOf(keys[i]) === -1) return null;
+  if (raw.type !== undefined && String(raw.type).trim().toLowerCase() !== 'glide_click') return null;
+  var spec = {};
+  ['path', 'selector', 'label', 'section', 'topic', 'academy', 'track', 'click'].forEach(function (k) { if (raw[k] !== undefined) spec[k] = raw[k]; });
+  if (spec.path !== undefined && spec.path !== null && spec.path !== '') {
+    var p = String(spec.path).trim();
+    if (!p.startsWith('/') || p.startsWith('//')) return null;
+    if (typeof verifyPath === 'function') {
+      var v = verifyPath(p);
+      if (!v) return null;
+      p = v;
+    }
+    spec.path = p.split(/[?#]/)[0];
+  }
+  var clean = validateHandsFreeCursorSpec(spec);
+  if (!clean) return null;
+  clean.type = 'glide_click';
+  return clean;
+}
+// HANDSFREE-CURSOR-PURE-END
+
+
+  /* ══ Compass Site-Wide Hands-Free Cursor & Action Engine — Phase 1 ═════════
+     Spoken or typed commands ("next", "expand all", "jump to Track II",
+     "take me to Word vs Action on Thomas Massie", "open Massie's stance on
+     guns", "click Expand All Lessons") and AI cursor_action directions make
+     Compass act like a cursor: navigate if needed (cross-page handoff in
+     sessionStorage), scroll the target into view, glide beside it, spotlight
+     it, point the needle, pulse a click cue, and click / expand it. */
+  var handsFreeLastLesson = null;
+  var handsFreeSpotlit = null;
+  var handsFreePendingPerson = null;
+  var HANDSFREE_PENDING_KEY = 'pdx_compass_cursor_pending_v1';
+  var HANDSFREE_TRACK_IDS = { foundations: 'va-track-foundations', documents: 'va-track-documents', money: 'va-track-money', rights: 'va-track-rights' };
+  var HANDSFREE_SECTION_IDS = {
+    'word-vs-action': ['pdxsec-wordaction'],
+    'executive-actions': ['pdxsec-exec-record', 'pdxsec-voting', 'pdxsec-official-record'],
+    'voting-record': ['pdxsec-voting', 'pdxsec-state-votes', 'pdxsec-official-record'],
+    stances: ['pdxsec-stancetree', 'pdxsec-stances', 'pdxsec-stated'],
+    'stance-topic': ['pdxsec-stancetree', 'pdxsec-stances'],
+    bills: ['pdx-sponsored', 'pdxsec-official-record'],
+    money: ['pdxsec-funding'],
+    evidence: ['pdxsec-evidence'],
+    overview: []
+  };
+  var HANDSFREE_SECTION_JUMP = { 'word-vs-action': 'pdxsec-wordaction', stances: 'pdxsec-stancetree', 'stance-topic': 'pdxsec-stancetree', 'voting-record': 'pdxsec-voting' };
+  var HANDSFREE_SECTION_LABEL = { 'word-vs-action': 'Word vs Action', 'executive-actions': 'Executive Actions', 'voting-record': 'Voting Record', stances: 'Stances', 'stance-topic': 'Stance', bills: 'Sponsored Bills', money: 'Money & Funding', evidence: 'Evidence', overview: 'Overview' };
+
+  function handsFreeHere() { return handsFreeCursorPath(root.location && root.location.pathname); }
+  function handsFreeOnAcademy() { return handsFreeHere() === '/academy'; }
+  function handsFreeCurrentPid() {
+    var m = /^\/p\/([a-z0-9_]+)$/i.exec(handsFreeHere());
+    return m ? m[1].toLowerCase() : '';
+  }
+  function handsFreeWalkthroughRunning() {
+    try { return !!(activeWalkthrough || readGuidedWalkthroughState()); } catch (e) { return !!activeWalkthrough; }
+  }
+
+  function handsFreeDescribe(el) {
+    var d = { tag: el.tagName, type: el.getAttribute('type') || '', role: el.getAttribute('role') || '',
+      href: el.getAttribute('href') || '', target: el.getAttribute('target') || '', download: el.hasAttribute('download'),
+      inForm: !!(el.closest && el.closest('form')), inCompass: !!(ui && ui.root && ui.root.contains(el)),
+      disabled: !!(el.disabled || el.getAttribute('aria-disabled') === 'true'), hidden: !visible(el),
+      text: String(el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120), ariaLabel: el.getAttribute('aria-label') || '',
+      id: el.id || '', origin: '', pageOrigin: '' };
+    if (d.tag === 'A' && d.href && d.href.charAt(0) !== '#') {
+      try { d.origin = new URL(d.href, root.location.href).origin; d.pageOrigin = root.location.origin; } catch (e) { d.origin = 'bad'; d.pageOrigin = 'x'; }
+    }
+    return d;
+  }
+
+  function handsFreePulse(el) {
+    try {
+      el.classList.add('pdx-co-cursor-click');
+      setTimeout(function () { try { el.classList.remove('pdx-co-cursor-click'); } catch (e) {} }, 900);
+    } catch (e) {}
+  }
+
+  function handsFreeSpotlight(el) {
+    try {
+      if (handsFreeSpotlit && handsFreeSpotlit !== el) handsFreeSpotlit.classList.remove('pdx-co-spotlight');
+      el.classList.add('pdx-co-spotlight');
+      handsFreeSpotlit = el;
+      setTimeout(function () { try { if (handsFreeSpotlit === el) { el.classList.remove('pdx-co-spotlight'); handsFreeSpotlit = null; } } catch (e) {} }, 6000);
+    } catch (e) {}
+  }
+
+  function handsFreeOpenAncestors(el) {
+    try {
+      var d = el.closest && el.closest('details:not([open])');
+      while (d) { d.open = true; d = d.parentNode && d.parentNode.closest ? d.parentNode.closest('details:not([open])') : null; }
+      var branch = el.closest && el.closest('[data-pdxtree-branch][data-pdxtree-open="0"]');
+      if (branch) {
+        var toggle = branch.querySelector('[data-pdxtree-toggle]');
+        if (toggle) toggle.click();
+      }
+    } catch (e) {}
+  }
+
+  // Click / expand the resolved target. Sections that are not themselves
+  // controls get their matching sticky "Jump" button clicked instead, which
+  // opens and scrolls to that section through the profile's own jump handler.
+  function handsFreeActivate(el, spec) {
+    if (!spec.click) return false;
+    programmaticClickUntil = Date.now() + 1500;
+    try {
+      if (el.tagName === 'SUMMARY') {
+        var det = el.parentNode;
+        if (det && det.tagName === 'DETAILS') { det.open = !det.open; handsFreeLastLesson = det; return true; }
+      }
+      if (el.tagName === 'DETAILS') { el.open = !el.open; handsFreeLastLesson = el; return true; }
+      if (isSafeHandsFreeClickDescriptor(handsFreeDescribe(el))) {
+        if (el.tagName === 'A') {
+          var href = String(el.getAttribute('href') || '');
+          if (href.charAt(0) === '#') { el.click(); return true; }
+        }
+        el.click();
+        return true;
+      }
+      if (spec.section && HANDSFREE_SECTION_JUMP[spec.section]) {
+        var jb = doc.querySelector('#pdx-sticky-jump [data-pdx-sj="' + HANDSFREE_SECTION_JUMP[spec.section] + '"]');
+        if (jb) { jb.click(); return true; }
+      }
+      if (spec.section && typeof root._pdxNavJump === 'function' && el.id) { root._pdxNavJump(el.id); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  function handsFreeVisibleSection(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      var a = doc.getElementById(ids[i]);
+      if (!a) { try { if (root._pdxRevealTarget) root._pdxRevealTarget(ids[i]); a = doc.getElementById(ids[i]); } catch (e) {} }
+      if (!a) continue;
+      if (visible(a)) return a;
+      var n = a.nextElementSibling;
+      if (n && visible(n)) return n;
+      var p = a.parentNode;
+      if (p && p.nodeType === 1 && visible(p)) return p;
+    }
+    return null;
+  }
+
+  function handsFreeAcademyButton(re) {
+    var btns = doc.querySelectorAll('.va-controls button, button.va-ctrl-btn');
+    for (var i = 0; i < btns.length; i++) if (re.test(String(btns[i].textContent || ''))) return btns[i];
+    return null;
+  }
+
+  function handsFreeFindLesson() {
+    var st = activeWalkthrough;
+    if (st && st.targetEl && doc.contains(st.targetEl)) {
+      var s = st.targetEl.tagName === 'SUMMARY' ? st.targetEl : (st.targetEl.closest && st.targetEl.closest('details'));
+      if (s) return s.tagName === 'DETAILS' ? s.querySelector('summary') || s : s;
+    }
+    if (handsFreeSpotlit && doc.contains(handsFreeSpotlit)) {
+      var d = handsFreeSpotlit.tagName === 'SUMMARY' ? handsFreeSpotlit : (handsFreeSpotlit.closest && handsFreeSpotlit.closest('details.va-item'));
+      if (d) return d.tagName === 'DETAILS' ? d.querySelector('summary') || d : d;
+    }
+    if (highlightEl && highlightEl.closest && highlightEl.closest('details.va-item')) return highlightEl.closest('details.va-item').querySelector('summary');
+    var items = doc.querySelectorAll('details.va-item');
+    for (var i = 0; i < items.length; i++) if (inViewport(items[i]) && visible(items[i])) return items[i].querySelector('summary') || items[i];
+    return items.length ? (items[0].querySelector('summary') || items[0]) : null;
+  }
+
+  function handsFreeFindStance(spec) {
+    var leaves = doc.querySelectorAll('.pdxtree-leaf');
+    var want = handsFreeLabelNorm(spec.topicPhrase || spec.label || '');
+    var best = null, bestScore = 0;
+    for (var i = 0; i < leaves.length; i++) {
+      var lf = leaves[i];
+      if (spec.topic && (lf.getAttribute('data-pdxtree-issue') === spec.topic || lf.getAttribute('data-pdxtree-topic') === spec.topic)) { best = lf; break; }
+      if (want) {
+        var nm = lf.querySelector('.pdxtree-name');
+        var sc = handsFreeLabelMatchScore(nm ? nm.textContent : '', want);
+        if (sc > bestScore) { bestScore = sc; best = lf; }
+      }
+    }
+    if (!best && spec.topic) {
+      try { best = doc.querySelector('[data-issuekey="' + cssEscape(spec.topic) + '"], [data-topic-key="' + cssEscape(spec.topic) + '"]'); } catch (e) {}
+    }
+    if (!best) return null;
+    return best.querySelector('.pdxtree-face') || best;
+  }
+
+  function handsFreeFindLabel(label) {
+    var nodes = doc.querySelectorAll('button, a[href], summary, [role="tab"], [role="button"], input[type="button"]');
+    var best = null, bestScore = 0, ties = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!visible(el)) continue;
+      var d = handsFreeDescribe(el);
+      if (!isSafeHandsFreeClickDescriptor(d)) continue;
+      var sc = Math.max(handsFreeLabelMatchScore(d.text, label), handsFreeLabelMatchScore(d.ariaLabel, label), handsFreeLabelMatchScore(el.getAttribute('title') || '', label));
+      if (sc > bestScore) { bestScore = sc; best = el; ties = 1; }
+      else if (sc && sc === bestScore) ties++;
+    }
+    return best;
+  }
+
+  function handsFreeResolveElement(spec) {
+    if (spec.academy) {
+      if (!handsFreeOnAcademy()) return null;
+      if (spec.academy === 'expand_all') return handsFreeAcademyButton(/expand all/i);
+      if (spec.academy === 'collapse_all') return handsFreeAcademyButton(/collapse all/i);
+      if (spec.academy === 'open_lesson') return handsFreeFindLesson();
+      if (spec.academy === 'track') return doc.getElementById(HANDSFREE_TRACK_IDS[spec.track] || '');
+    }
+    if (spec.selector) {
+      try { var s = doc.querySelector(spec.selector); if (s) return s; } catch (e) {}
+    }
+    if (spec.topic || spec.section === 'stance-topic') {
+      var leaf = handsFreeFindStance(spec);
+      if (leaf) return leaf;
+      if (spec.topic && !spec.label) return null; // keep waiting for the tree to paint
+    }
+    if (spec.section) {
+      if (spec.section === 'overview') return doc.getElementById('modal-body') || doc.body;
+      var sec = handsFreeVisibleSection(HANDSFREE_SECTION_IDS[spec.section] || []);
+      if (sec) return sec;
+    }
+    if (spec.label && !spec.section) return handsFreeFindLabel(spec.label);
+    return null;
+  }
+
+  /**
+   * Reusable visual cursor action. Resolves the target (retrying while the page
+   * paints), scrolls it into view, glides Compass beside it, spotlights it,
+   * aims the needle, pulses a click cue, then clicks / expands it.
+   * Returns true when the spec is valid (the run itself is asynchronous).
+   */
+  function glideAndClickTarget(rawSpec, opts) {
+    opts = opts || {};
+    var spec = rawSpec && rawSpec.type ? validateCursorAction(rawSpec) : validateHandsFreeCursorSpec(rawSpec);
+    if (!spec) return false;
+    if (rawSpec && rawSpec.topicPhrase) spec.topicPhrase = String(rawSpec.topicPhrase).slice(0, 80);
+    if (spec.path && handsFreeCursorPath(spec.path) !== handsFreeHere()) {
+      var packed = serializeHandsFreeCursorHandoff(spec);
+      if (!packed) return false;
+      try { ss() && ss().setItem(HANDSFREE_CURSOR_HANDOFF_KEY, packed); } catch (e) {}
+      try { collapseCompassPanelForPageNav(); } catch (e) {}
+      scheduleCompassPageNavigation(spec.path, { spoken: !!opts.spoken });
+      return true;
+    }
+    var tries = 0;
+    (function attempt() {
+      var el = handsFreeResolveElement(spec);
+      if (!el && tries++ < 24) { setTimeout(attempt, 250); return; }
+      if (!el) {
+        if (typeof opts.onMiss === 'function') opts.onMiss(spec);
+        return;
+      }
+      handsFreeOpenAncestors(el);
+      programmaticScrollUntil = Date.now() + 1400;
+      try { el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+      handsFreeSpotlight(el);
+      var glideDelay = prefersReducedMotion() ? 0 : 450;
+      setTimeout(function () {
+        try { dockBeside(el); } catch (e) {}
+        try { aimNeedleAt(el); } catch (e) {}
+      }, glideDelay);
+      setTimeout(function () { try { aimNeedleAt(el); } catch (e) {} }, glideDelay + 760);
+      setTimeout(function () {
+        if (spec.click) handsFreePulse(el);
+        setTimeout(function () {
+          var did = handsFreeActivate(el, spec);
+          if (spec.academy === 'open_lesson' && el.tagName !== 'SUMMARY' && el.tagName !== 'DETAILS') did = did;
+          try { aimNeedleAt(el); } catch (e) {}
+          if (typeof opts.onDone === 'function') opts.onDone(spec, el, did);
+        }, spec.click ? 380 : 0);
+      }, glideDelay + 500);
+    })();
+    return true;
+  }
+
+  function resumeHandsFreeCursor() {
+    try {
+      var st = ss();
+      if (!st) return false;
+      var raw = st.getItem(HANDSFREE_CURSOR_HANDOFF_KEY);
+      if (!raw) return false;
+      var spec = deserializeHandsFreeCursorHandoff(raw, null);
+      if (!spec) { st.removeItem(HANDSFREE_CURSOR_HANDOFF_KEY); return false; }
+      if (handsFreeCursorPath(spec.path) !== handsFreeHere()) return false; // belongs to another page
+      st.removeItem(HANDSFREE_CURSOR_HANDOFF_KEY);
+      try { collapseCompassPanelForPageNav(); } catch (e) {}
+      return glideAndClickTarget(spec, {});
+    } catch (e) { return false; }
+  }
+
+  // ── Person + topic resolution from the roster already on the page ──
+  function handsFreeNameNorm(s) {
+    return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function handsFreeResolvePersonLocal(phrase) {
+    var data = root.CMP_DATA;
+    if (!data || typeof data !== 'object') return { status: 'nodata' };
+    var want = handsFreeNameNorm(phrase);
+    if (!want) return { status: 'none' };
+    var slug = want.replace(/\s+/g, '_');
+    if (Object.prototype.hasOwnProperty.call(data, slug) && data[slug]) return { status: 'one', pid: slug };
+    var exact = [], last = [];
+    var keys = Object.keys(data);
+    for (var i = 0; i < keys.length; i++) {
+      var rec = data[keys[i]];
+      if (!rec || typeof rec !== 'object' || !rec.name) continue;
+      var nm = handsFreeNameNorm(rec.name);
+      if (nm === want) exact.push(keys[i]);
+      else if (want.indexOf(' ') === -1 && nm.split(' ').pop() === want) last.push(keys[i]);
+    }
+    if (exact.length === 1) return { status: 'one', pid: exact[0] };
+    if (exact.length > 1) return { status: 'many' };
+    if (last.length === 1) return { status: 'one', pid: last[0] };
+    if (last.length > 1) {
+      // Prefer the single federal member when state namesakes share a surname.
+      var fed = last.filter(function (k) { return /\bU\.?S\.?\b|United States|Representative|Senator|President/i.test(String(data[k].office || '')) && !/state/i.test(String(data[k].office || '')); });
+      if (fed.length === 1) return { status: 'one', pid: fed[0] };
+      return { status: 'many' };
+    }
+    return { status: 'none' };
+  }
+  function handsFreeResolveTopicLocal(phrase) {
+    var want = handsFreeLabelNorm(phrase);
+    if (!want) return '';
+    var key = want.replace(/\s+/g, '_');
+    var map = root.ISSUE_MAP;
+    if (map && typeof map === 'object') {
+      if (map[key]) return key;
+      var best = '';
+      Object.keys(map).forEach(function (k) {
+        if (best) return;
+        var e = map[k] || {};
+        if (handsFreeLabelNorm(e.label) === want) best = k;
+      });
+      if (best) return best;
+      Object.keys(map).forEach(function (k) {
+        if (best) return;
+        var kw = (map[k] && map[k].keywords) || [];
+        for (var i = 0; i < kw.length; i++) if (handsFreeLabelNorm(kw[i]) === want) { best = k; return; }
+      });
+      if (best) return best;
+    }
+    return '';
+  }
+  function handsFreeEnsureRoster(cb) {
+    if (root.CMP_DATA && Object.keys(root.CMP_DATA).length) { cb(true); return; }
+    try {
+      var s = doc.createElement('script');
+      s.src = '/cmp-data.js';
+      s.async = true;
+      s.onload = function () { cb(!!(root.CMP_DATA && Object.keys(root.CMP_DATA).length)); };
+      s.onerror = function () { cb(false); };
+      doc.head.appendChild(s);
+    } catch (e) { cb(false); }
+  }
+
+  function handsFreeSay(reply, spoken) {
+    appendMessage('compass', reply);
+    try { speak(reply, spoken ? afterSpokenReply : null); } catch (e) {}
+    if (!spoken) setState('idle');
+  }
+
+  function handsFreeRunPersonCommand(cmd, spoken) {
+    var res = cmd.person === '__current__' ? { status: handsFreeCurrentPid() ? 'one' : 'none', pid: handsFreeCurrentPid() } : handsFreeResolvePersonLocal(cmd.person);
+    if (res.status !== 'one') return false;
+    var pid = String(res.pid).toLowerCase();
+    var spec = { action: 'glide_click', path: '/p/' + pid };
+    var what;
+    if (cmd.kind === 'person_stance') {
+      spec.section = 'stance-topic';
+      var key = handsFreeResolveTopicLocal(cmd.topic);
+      if (key) spec.topic = key;
+      spec.label = cmd.topic.slice(0, 60);
+      what = 'stance on ' + cmd.topic;
+    } else {
+      spec.section = cmd.section;
+      what = HANDSFREE_SECTION_LABEL[cmd.section] || cmd.section;
+    }
+    var clean = validateHandsFreeCursorSpec(spec);
+    if (!clean) return false;
+    if (spec.label && !clean.label) clean.label = spec.label;
+    var name = (root.CMP_DATA && root.CMP_DATA[pid] && root.CMP_DATA[pid].name) || cmd.person;
+    var poss = cmd.person === '__current__' ? "this profile's" : name + (/s$/i.test(name) ? "'" : "'s");
+    handsFreeSay((clean.path !== handsFreeHere() ? 'Taking you to ' : 'Heading to ') + poss + ' ' + what + '. Watch the Compass.', spoken);
+    if (clean.path !== handsFreeHere()) {
+      var packed = serializeHandsFreeCursorHandoff(clean);
+      try { if (packed) ss() && ss().setItem(HANDSFREE_CURSOR_HANDOFF_KEY, packed); } catch (e) {}
+      try { collapseCompassPanelForPageNav(); } catch (e) {}
+      scheduleCompassPageNavigation(clean.path, { spoken: !!spoken });
+    } else {
+      glideAndClickTarget(clean, { spoken: spoken });
+    }
+    return true;
+  }
+
+  /**
+   * Voice/text entry point. Returns true when the command was handled locally.
+   */
+  function tryHandsFreeCursorCommand(text, spoken) {
+    var here = handsFreeHere();
+    var cmd = parseHandsFreeCursorCommand(text, { walkthroughActive: handsFreeWalkthroughRunning(), onAcademy: handsFreeOnAcademy(), onProfile: !!handsFreeCurrentPid() });
+    if (!cmd) return false;
+    var handled = true;
+    if (cmd.kind === 'tour') {
+      if (cmd.op === 'stop') { stopGuidedWalkthrough(); handsFreeSay('Tour stopped.', spoken); }
+      else if (!handsFreeWalkthroughRunning()) return false;
+      else { advanceGuidedWalkthrough(cmd.op === 'back' ? -1 : 1); if (spoken) setTimeout(afterSpokenReply, 300); }
+    } else if (cmd.kind === 'academy') {
+      var aspec = { action: 'glide_click', path: '/academy', academy: cmd.op };
+      if (cmd.track) aspec.track = cmd.track;
+      var words = { expand_all: 'Expanding all lessons.', collapse_all: 'Collapsing all lessons.', open_lesson: 'Opening that lesson.', track: 'Jumping to that track.' };
+      if (!handsFreeOnAcademy()) {
+        var packed = serializeHandsFreeCursorHandoff(aspec);
+        if (!packed) return false;
+        try { ss() && ss().setItem(HANDSFREE_CURSOR_HANDOFF_KEY, packed); } catch (e) {}
+        handsFreeSay('Opening the Education Hub. ' + words[cmd.op], spoken);
+        scheduleCompassPageNavigation('/academy', { spoken: !!spoken });
+      } else {
+        handsFreeSay(words[cmd.op], spoken);
+        glideAndClickTarget(aspec, { spoken: spoken });
+      }
+    } else if (cmd.kind === 'click_label') {
+      var target = handsFreeFindLabel(cmd.label);
+      if (!target) return false;
+      handsFreeSay('Clicking ' + cmd.label + '.', spoken);
+      glideAndClickTarget({ action: 'glide_click', label: cmd.label }, { spoken: spoken });
+    } else if (cmd.kind === 'person_section' || cmd.kind === 'person_stance') {
+      if (!handsFreeRunPersonCommand(cmd, spoken)) {
+        // Roster not on this page yet: load it once, then retry; otherwise let
+        // the existing Compass routing answer and finish the cursor on arrival.
+        handled = false;
+        if (!(root.CMP_DATA && Object.keys(root.CMP_DATA).length) && cmd.person !== '__current__') {
+          handled = true;
+          handsFreeEnsureRoster(function (ok) {
+            if (ok && handsFreeRunPersonCommand(cmd, spoken)) return;
+            handsFreeDeferPersonCommand(cmd, text, spoken);
+          });
+        } else {
+          handsFreeRememberPending(cmd);
+        }
+      }
+    }
+    if (handled) {
+      if (!(spoken && inPlaceVoice && ui && ui.chat.hidden)) appendMessage('user', text);
+      if (ui && ui.input) { try { ui.input.value = ''; autoGrowInput(); } catch (e) {} }
+    }
+    return handled;
+  }
+
+  function handsFreeRememberPending(cmd) {
+    try { ss() && ss().setItem(HANDSFREE_PENDING_KEY, JSON.stringify({ cmd: cmd, at: Date.now() })); } catch (e) {}
+  }
+  function handsFreeDeferPersonCommand(cmd, text, spoken) {
+    handsFreeRememberPending(cmd);
+    appendMessage('user', text);
+    lastInputWasVoice = !!spoken;
+    var navIntent = detectClientNavigationIntent(text);
+    if (navIntent) { executeClientNavigation(navIntent, !!spoken); return; }
+    setState('thinking');
+    ensureController().then(function (c) {
+      if (!c) { handleResult({ fallback_to_manual: true }, !!spoken); return; }
+      return c.sendTurn(text).then(function (res) { handleResult(res, !!spoken); });
+    }).catch(function () { handleResult({ fallback_to_manual: true }, !!spoken); });
+  }
+
+  // When existing routing navigates to a profile after a deferred person
+  // command, attach the cursor so it glides and clicks on arrival.
+  function handsFreeAttachPendingToRoute(route) {
+    try {
+      var st = ss();
+      if (!st) return;
+      var raw = st.getItem(HANDSFREE_PENDING_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || !o.cmd || Date.now() - Number(o.at || 0) > 60000) { st.removeItem(HANDSFREE_PENDING_KEY); return; }
+      var safe = route ? safeCompassNavHref(route) : '';
+      var m = safe && /^\/p\/([a-z0-9_]+)/i.exec(safe);
+      if (!m) return;
+      st.removeItem(HANDSFREE_PENDING_KEY);
+      var spec = { action: 'glide_click', path: '/p/' + m[1].toLowerCase() };
+      if (o.cmd.kind === 'person_stance') { spec.section = 'stance-topic'; spec.label = String(o.cmd.topic || '').slice(0, 60); var tm = /[?&]topic=([a-z0-9_]+)/i.exec(safe); if (tm) spec.topic = tm[1]; }
+      else spec.section = o.cmd.section;
+      var packed = serializeHandsFreeCursorHandoff(spec);
+      if (!packed) return;
+      if (handsFreeCursorPath(spec.path) === handsFreeHere()) { glideAndClickTarget(spec, {}); return; }
+      st.setItem(HANDSFREE_CURSOR_HANDOFF_KEY, packed);
+    } catch (e) {}
+  }
+
+  // AI-emitted cursor_action (already allowlist-validated on the server; re-validated here).
+  function executeCursorAction(raw) {
+    var clean = validateCursorAction(raw);
+    if (!clean) return false;
+    return glideAndClickTarget(clean, { spoken: !!lastInputWasVoice });
+  }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();
