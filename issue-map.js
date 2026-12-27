@@ -153,7 +153,7 @@
       // federal_workforce_cuts and across-the-board cuts on cut_spending.
       // POLARITY: 'support' = create, fund, keep or codify DOGE or its orders. 'oppose' = defund,
       // repeal or end DOGE or its orders. No `lean`.
-      doge: { label: '🏛 Department of Government Efficiency (DOGE)', chip: 'Keep the Department of Government Efficiency (DOGE) and write it into law', cat: 'gov', parent: 'gov_waste', stanceKeys: [], keywords: ['department of government efficiency','u.s. doge service','us doge service','doge service','doge codification'] },
+      doge: { label: '🏛 Department of Government Efficiency (DOGE)', chip: 'Keep the Department of Government Efficiency (DOGE) and write it into law', cat: 'gov', stanceKeys: [], keywords: ['department of government efficiency','u.s. doge service','us doge service','doge service','doge codification'] },
       // SCOPE, narrowed August 2026. This key used to absorb anything with the word
       // "regulation" in it, and both of its directions meant two opposite things at
       // once: 'support' held both "fewer federal rules" (CRA disapprovals, REINS,
@@ -1557,7 +1557,7 @@
       // governments. A narrower key under Firmer Line on China, same family.
       // POLARITY: 'support' = limit foreign or adversary-linked farmland ownership. 'oppose' = leave it
       // open. No `lean`.
-      foreign_farmland_ownership: { label: '🌾 Foreign Farmland Ownership', chip: 'Limit foreign governments and adversary-linked buyers from owning U.S. farmland', cat: 'foreign', parent: 'china_policy', stanceKeys: [], keywords: ['foreign farmland ownership','foreign-owned farmland','chinese farmland','afida','agricultural land foreign'] },
+      foreign_farmland_ownership: { label: '🌾 Foreign Farmland Ownership', chip: 'Limit foreign governments and adversary-linked buyers from owning U.S. farmland', cat: 'foreign', stanceKeys: [], keywords: ['foreign farmland ownership','foreign-owned farmland','chinese farmland','afida','agricultural land foreign'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
       // SCOPE (russia_sanctions): sanctions, export controls and seizure of frozen state assets aimed at
       // Russia’s government, banks, oil trade and leaders, including penalties on

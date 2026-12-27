@@ -51,9 +51,8 @@ const EXPECT = {
   medical_debt: "healthcare_costs", border_wall: "border_security", sanctuary_cities: "border_security",
   e_verify: "border_security", bail_reform: "justice_reform", civil_asset_forfeiture: "justice_reform",
   private_prisons: "justice_reform", lobbying_revolving_door: "gov_transparency", pardon_power: "checks_balances",
-  school_library_books: "edu_parental", foreign_farmland_ownership: "china_policy",
+  school_library_books: "edu_parental",
   // tagger batch 9
-  doge: "gov_waste",
   tribal_water_rights: "tribal_consultation",
   offshore_drilling: "lands_energy", ai_content_labels: "tech_balance", building_appliance_efficiency: "climate_action",
   // key sweep batch 1
@@ -65,7 +64,8 @@ Object.entries(EXPECT).forEach(([k, par]) => eq(W.ISSUE_MAP[k].parent, par, `${k
 // pairs reviewed and LEFT OUT (direction or scope not clean) must stay without a parent
 ["ukraine_aid", "iran_hostilities", "no_new_wars", "america_first_fp", "housing_support",
  "national_debt", "gov_waste", "end_fed", "lands_keep_public", "datacenter_water", "water_storage", "stock_trading_ban",
- "war_powers", "immig_fentanyl", "immigration_reform", "epstein_files_transparency"].forEach((k) =>
+ "war_powers", "immig_fentanyl", "immigration_reform", "epstein_files_transparency",
+ "foreign_farmland_ownership", "doge"].forEach((k) =>
   eq(W.ISSUE_MAP[k].parent, undefined, `${k} was reviewed and left out — it declares no parent`));
 const kids = new Set(parents);
 parents.forEach((k) => {

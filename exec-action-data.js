@@ -4042,6 +4042,51 @@
             "note": "BOTH CHAMBERS ACTED ON DECEMBER 17, 2026. The House of Representatives first passed H.R. 185 over the President's objections by 415 in favour and 5 against (Clerk of the House Roll No. 379), and the Senate completed reconsideration the same afternoon by 98 in favour and 1 against (Senate Record No. 316, two-thirds required, result: Veto Overridden), enacting the measure into law under Article I, section 7. The measure became Public Law 119-164 on December 17, 2026, as recorded by GovInfo's BILLSTATUS for H.R. 185. This states what Congress did with the returned bill and says nothing about any challenge to the veto or to the measure."
           }
         ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-38",
+        "measureNumber": "H.R. 4405",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Epstein Files Transparency Act",
+        "actedAt": "2025-11-19",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4405",
+        "sourceLabel": "Congress.gov — H.R. 4405, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "epstein_files_transparency",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 100,
+            "plain": "Signed the law requiring the Attorney General to make all unclassified Justice Department records on the Jeffrey Epstein investigation publicly available, searchable and downloadable, within 30 days.",
+            "counts": "Compelling public release of the Epstein investigation records is the whole subject of this issue, and this is the law the issue is named for.",
+            "rationale": "Public Law 119-38. The enrolled text, Sec. 2(a): \"Not later than 30 days after the date of enactment of this Act, the Attorney General shall ... make publicly available in a searchable and downloadable format all unclassified records\" relating to the Epstein investigation. This is the law the key's chip refers to, so signing it advances full release on the law's deadline.",
+            "circularWithStance": true,
+            "circularNote": "The epstein_files_transparency stance card on file cites this signing in its evidence line: \"Signed the Epstein Files Transparency Act in November 2025; the Justice Department later released more than 3 million pages with heavy redactions and missed the law's deadlines.\" A card whose evidence names this signing cannot also be tested by it, so the signing stands as record and coverage rather than as a scored test."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 80,
+            "plain": "Signed the law requiring the Justice Department to publish all unclassified records on the Epstein investigation and prosecution, including flight logs and the officials named, and to report to Congress on what it released, withheld and redacted.",
+            "counts": "Forcing the executive branch to publish federal records it had withheld is government transparency.",
+            "rationale": "Requires the Department of Justice to publish, in a searchable and downloadable format, all unclassified records relating to the investigation and prosecution of Jeffrey Epstein — including materials relating to Ghislaine Maxwell, flight logs and travel records, and the individuals named or referenced, government officials among them — and to report to Congress within 15 days the categories released and withheld, a summary of redactions, and a list of the government officials and politically exposed individuals named. Signing it compels disclosure the executive branch had withheld."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-19",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo — Public Law 119-38, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ38/html/PLAW-119publ38.htm",
+            "note": "Enacted and published as Public Law 119-38, approved November 19, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
