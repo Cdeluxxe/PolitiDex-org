@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1039,
-    "house": 81,
+    "total": 1036,
+    "house": 78,
     "state_legislators": 958,
     "priority_state_legislators": 666,
     "remaining_state_legislators": 292,
@@ -56,7 +56,6 @@
     "michelle_fischbach",
     "ann_wagner",
     "emanuel_cleaver",
-    "eric_burlison",
     "mark_alford",
     "wesley_bell",
     "ryan_zinke",
@@ -111,10 +110,8 @@
     "jennifer_mcclellan",
     "john_mcguire",
     "robert_wittman",
-    "suhas_subramanyam",
     "becca_balint",
     "dan_newhouse",
-    "emily_randall",
     "marilyn_strickland",
     "derrick_van_orden",
     "gwen_moore",
@@ -1163,12 +1160,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "eric_burlison",
-      "name": "Eric Burlison",
-      "state": "MO",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "mark_alford",
       "name": "Mark Alford",
       "state": "MO",
@@ -1493,12 +1484,6 @@
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "suhas_subramanyam",
-      "name": "Suhas Subramanyam",
-      "state": "VA",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "becca_balint",
       "name": "Becca Balint",
       "state": "VT",
@@ -1507,12 +1492,6 @@
     {
       "politician_id": "dan_newhouse",
       "name": "Dan Newhouse",
-      "state": "WA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "emily_randall",
-      "name": "Emily Randall",
       "state": "WA",
       "office": "U.S. Representative"
     },
