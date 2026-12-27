@@ -438,7 +438,7 @@ section("10 · topic card section deep-links & visual divider");
   eq(cOverview.url, "https://www.congress.gov/bill/119th-congress/house-bill/29", "does not append text fragment to non-text overview URL");
   eq(SL.sourceLinkLabel(cOverview.ref, cOverview.isText), "View official source (Sec. 2)", "non-text label says View official source");
 
-  // Rendered H.R. 11270 page: all 6 topic cards have section deep-links + divider above All bills on ...
+  // Rendered H.R. 11270 page: all 26 topic cards have section deep-links + divider above All bills on ...
   const p = await page("/b/119/H.R.%2011270");
   const expectedFrags = [
     ["cannabis_reform", "SEC.%2010005.", "Read Sec. 10005(a) in bill text"],
@@ -453,9 +453,9 @@ section("10 · topic card section deep-links & visual divider");
     ok(p.body.includes(label), `H.R. 11270 ${key}: link label "${label}" present`);
   }
   const srcCount = (p.body.match(/data-pdx-bill-issue-src/g) || []).length;
-  eq(srcCount, 6, "H.R. 11270 renders a source link on all 6 topic cards");
+  eq(srcCount, 26, "H.R. 11270 renders a source link on all 26 topic cards");
   const divCount = (p.body.match(/data-pdx-topic-divider/g) || []).length;
-  eq(divCount, 6, "H.R. 11270 renders the topic-card divider on all 6 topic cards");
+  eq(divCount, 26, "H.R. 11270 renders the topic-card divider on all 26 topic cards");
   ok(/\.pdx-bill-topic-counts\s*\{[^}]*border-top:\s*1px solid/.test(BILL_HTML), "bill.html styles the horizontal divider above All bills on [Topic]");
 
   // Rendered H.R. 185 page: both topic cards deep-link to Sec. 2 + have divider

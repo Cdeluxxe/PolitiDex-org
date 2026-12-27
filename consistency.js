@@ -18961,6 +18961,15 @@
       "Would renew USDA rural water, waste disposal, and wastewater facility grants and loans through 2031; the House passed it 376-43.",
     'H.R. 11270|119|water':
       "Would fund watershed protection, agricultural water conservation, and rural water supply programs through 2031; the House passed it 376-43.",
+    // H.R. 11270 enrolled-text audit (Dec 26, 2026): four keys H.R. 7567 carried that the enrolled text also touches.
+    'H.R. 11270|119|family_support':
+      "Would renew SNAP and the other USDA nutrition programs, including food for schools; signed into law on December 23, 2026.",
+    'H.R. 11270|119|enviro_balance':
+      "Would continue the farm bill's working-lands conservation programs through 2031; signed into law on December 23, 2026.",
+    'H.R. 11270|119|gov_regulation':
+      "Would stop regulating plant biostimulants as pesticides and cut crop insurance paperwork burdens; signed into law on December 23, 2026.",
+    'H.R. 11270|119|states_federal_power':
+      "Would bar states from setting their own labeling rules for the term natural cheese; signed into law on December 23, 2026.",
     // H.R. 8646 (FY2027 Agriculture appropriations): scripts/hr8646-ag-bills.json, migration 20270101001037.
     'H.R. 8646|119|infrastructure':
       "Would fund $385 million in rural water and waste disposal loans and grants for 2027; the House passed it 213-210.",

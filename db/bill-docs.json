@@ -33325,6 +33325,14 @@
      "r": "Secs. 12401–12404"
     },
     {
+     "i": "Cut Federal Red Tape",
+     "k": "gov_regulation",
+     "l": "Would stop regulating plant biostimulants as pesticides and cut crop insurance paperwork burdens; signed into law on December 23, 2026.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm#:~:text=SEC.%2010201.",
+     "r": "Sec. 10201"
+    },
+    {
      "i": "Cut Federal Spending & Waste",
      "k": "cut_spending",
      "l": "Would tighten SNAP error-rate state cost-sharing and USDA spending offsets to pay for farm bill renewals; the House passed it 376-43.",
@@ -33389,12 +33397,27 @@
      "r": "Title X"
     },
     {
+     "i": "Help Families with Kids",
+     "k": "family_support",
+     "l": "Would renew SNAP and the other USDA nutrition programs, including food for schools; signed into law on December 23, 2026.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm#:~:text=SEC.%2012611.",
+     "r": "Sec. 12611"
+    },
+    {
      "i": "Pesticide Review & Safety Rules",
      "k": "pesticide_rules",
      "l": "Would give EPA until 2031, not 2026, to finish its first pesticide registration reviews; the House passed it 376-43.",
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=SEC.%2010204.",
      "r": "Sec. 10204"
+    },
+    {
+     "i": "Practical Stewardship",
+     "k": "enviro_balance",
+     "l": "Would continue the farm bill's working-lands conservation programs through 2031; signed into law on December 23, 2026.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm#:~:text=TITLE%20II",
+     "r": "Title II"
     },
     {
      "i": "Protect American Jobs",
@@ -33461,6 +33484,13 @@
      "r": "Title II"
     },
     {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Would bar states from setting their own labeling rules for the term natural cheese; signed into law on December 23, 2026.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm#:~:text=SEC.%2012627.",
+     "r": "Sec. 12627(d)"
+    },
+    {
      "i": "Wildfire & Disaster Resilience",
      "k": "disaster_resilience",
      "l": "Would renew cross-boundary wildfire mitigation, watershed restoration, and farm disaster aid through 2031; the House passed it 376-43.",
@@ -33469,8 +33499,8 @@
      "r": "Title VIII"
     }
    ],
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "enacted",
+   "sl": "Enacted — became law",
    "o": {
     "c": "house",
     "d": "2026-12-09"
@@ -33503,6 +33533,11 @@
      "d": "2026-12-18",
      "a": "Presented to the President",
      "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-23",
+     "a": "Signed by the President",
+     "x": "Signed by President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
