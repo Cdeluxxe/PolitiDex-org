@@ -863,11 +863,14 @@
       display: flex;
     }
     .pdx-bill-share-top .pdx-shr-btn {
+      display: inline-flex; align-items: center; justify-content: center;
       min-height: 28px; width: 28px; height: 28px; padding: 0; gap: 0;
-      border-radius: 999px;
+      line-height: 0; border-radius: 999px;
     }
-    .pdx-bill-share-top .pdx-shr-btn svg { width: 15px; height: 15px; }
-    .pdx-bill-share-top .pdx-shr-btn svg { display: block; }
+    .pdx-bill-share-top .pdx-shr-btn svg {
+      width: 15px; height: 15px; display: block; flex: none;
+      margin: 0; position: static;
+    }
   
     /* Status pill sits fully above the engraved masthead, clear of the filigree corner. */
     .pdx-bill-doc > .pdx-bill-status {

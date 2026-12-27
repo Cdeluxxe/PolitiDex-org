@@ -1600,6 +1600,7 @@
           });
         });
         if (bMore > 0) {
+          y += 16;   // breathing room under the last provision card
           text('+' + bMore + ' more topic' + (bMore > 1 ? 's' : '') + ' at ' + (rec.footLabel || rec.footUrl), PAD + 4, y + 26, '600 25px ' + COND, INK3, 'left', 0.6);
           y += 44;
         }

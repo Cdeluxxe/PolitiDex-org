@@ -843,7 +843,7 @@
       if (head && !seam.querySelector('.pdx-bill-share-top')) {
         var top = document.createElement('p');
         top.className = 'pdx-bill-share pdx-bill-share-top';
-        var icon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>';
+        var icon = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>';
         top.innerHTML = h.replace(/<span aria-hidden="true">[\s\S]*?<\/span>\s*Share image/, icon).replace(/aria-label="[^"]*"/, 'aria-label="Share image"').replace('title="Share this bill as an image"', 'title="Share image"');
         head.insertBefore(top, head.firstChild);
       }
