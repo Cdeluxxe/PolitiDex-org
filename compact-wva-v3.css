@@ -50,9 +50,16 @@
   display: flex; flex-direction: column; align-items: center; cursor: pointer;
   border: 2px solid var(--v3-vc, rgba(248, 113, 113, .85)); border-radius: 12px;
   background: radial-gradient(90% 90% at 50% 30%, var(--v3-vbg, rgba(248, 113, 113, .22)), #0b1226 75%);
-  padding: 4px 12px 5px; box-shadow: 0 0 18px var(--v3-vbg, rgba(248, 113, 113, .22));
+  padding: 4px 13px 6px; box-shadow: 0 2px 18px var(--v3-vbg, rgba(248, 113, 113, .26));
   white-space: nowrap; font: inherit; color: inherit;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
+.pdxv3-pivot:hover, .pdxv3-pivot:focus-visible {
+  transform: translateX(-50%) translateY(-1px);
+  box-shadow: 0 6px 24px var(--v3-vbg, rgba(248, 113, 113, .42));
+  filter: brightness(1.08);
+}
+.pdxv3-pivot:focus-visible { outline: 2px solid #F5C542; outline-offset: 2px; }
 .pdxv3-pivot .k {
   font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase; font-size: 11px; color: #d6e4fb;
@@ -60,6 +67,11 @@
 .pdxv3-pivot .v { display: flex; align-items: baseline; gap: 5px; line-height: 1; }
 .pdxv3-pivot .p { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 32px; color: var(--v3-vc, #f87171); }
 .pdxv3-pivot .c { font-weight: 700; font-size: 14px; color: var(--v3-vc2, #fca5a5); }
+.pdxv3-pivot .cue {
+  margin-top: 3px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e2c477;
+  display: inline-flex; align-items: center; gap: 3px;
+}
 
 .pdxv3-hm svg.pdxv3-branch { display: block; width: 100%; height: 32px; margin-top: -12px; position: relative; }
 .pdxv3-hm svg.pdxv3-branch path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
@@ -437,10 +449,10 @@
 /* Word vs Action counts on the scale, with the crossed-swords "vs" line and the
    View stances jump right beneath it. */
 .pdxv3-vsline {
-  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-  gap: 8px 14px; margin: 2px 0 4px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 6px 10px; margin: 2px 0 4px;
 }
-.pdxv3-vs-pair { display: inline-flex; align-items: center; gap: 10px; }
+.pdxv3-vs-pair { grid-column: 2; justify-self: center; display: inline-flex; align-items: center; gap: 10px; }
 .pdxv3-vs-n { display: inline-flex; align-items: baseline; gap: 4px; }
 .pdxv3-vs-n b { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; line-height: 1; }
 .pdxv3-vs-n.w b { color: #d8ccff; }
@@ -456,12 +468,17 @@
   letter-spacing: .08em; text-transform: uppercase; color: #e2c477;
 }
 .pdxv3-vs-jump {
+  grid-column: 3; justify-self: end; white-space: nowrap;
   cursor: pointer; font: inherit; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
   font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
   color: #8fe0a8; background: rgba(74, 222, 128, .10);
   border: 1.5px solid rgba(74, 222, 128, .65); border-radius: 999px; padding: 4px 12px;
 }
 .pdxv3-vs-jump:focus-visible { outline: 2px solid #F5C542; outline-offset: 2px; }
+@media (max-width: 440px) {
+  .pdxv3-vsline { grid-template-columns: 1fr; justify-items: center; gap: 6px; }
+  .pdxv3-vs-pair, .pdxv3-vs-jump { grid-column: 1; justify-self: center; }
+}
 
 /* Dec 25 2026 (Colt): on phones the middle Word vs Action column (~82px at
    390px) clipped the red "17 Contradicted" chip (77px of text in a 70px box).

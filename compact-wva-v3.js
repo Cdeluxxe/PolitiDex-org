@@ -761,6 +761,7 @@
         '<button type="button" class="pdxv3-pivot pdxv3-pivot-hero" data-pdxv3-jump="pdxsec-wordaction" style="border-color:' + tone.b + ';" aria-label="Word vs Action: ' + esc(pctTxt + (word ? ' · ' + word : '')) + ' — open the Word vs Action section">' +
           '<span class="k">Word vs Action · ' + esc(activeLensLabel) + '</span>' +
           '<span class="v"><span class="p">' + esc(pctTxt) + '</span>' + (word ? '<span class="c">· ' + esc(word) + '</span>' : '') + '</span>' +
+          '<span class="cue">See breakdown <span aria-hidden="true">↓</span></span>' +
         '</button>' +
       '</div>' +
       '<div class="pdxv3-vsline" data-pdxv3-vsline="1">' +

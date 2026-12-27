@@ -1126,6 +1126,11 @@
 }
 .pdxwa-oc-go { flex: 0 0 auto; color: #6f88ab; font-size: 0.9rem; line-height: 1; }
 .pdxwa-oc-said { color: #a9bdd8; overflow-wrap: break-word; min-width: 0; }
+.pdxwa-oc-ev {
+  font-size: 0.62rem; color: #9fb4d4; background: rgba(159, 180, 212, 0.12);
+  border: 1px solid rgba(159, 180, 212, 0.32); border-radius: 999px;
+  padding: 0 0.38rem; white-space: nowrap;
+}
 /* Stated stance on file / No stated stance · voting record only / No stance on
    file — on every row, whatever bucket it sits in. */
 .pdxwa-oc-cov { font-size: 0.62rem; color: #9fb4d4; border: 1px solid rgba(159,180,212,0.35);
