@@ -725,6 +725,17 @@ function billNoRecordedVoteBlock(d: BillDoc): string {
     ).join("") +
     `<p class="pdx-bill-norec-why">${text(NO_RECORDED_VOTE_WHY)}</p></div>`;
 }
+
+function billSupersedesLineage(d: BillDoc): string {
+  const rows = Array.isArray(d.supersedes) ? d.supersedes.filter((x) => x && x.number) : [];
+  if (!rows.length) return "";
+  const links = rows.map((x) => {
+    const href = billDocPath({ sitting: x.sitting || d.sitting, number: x.number });
+    return `<a href="${attr(href)}">Supersedes ${text(x.number)}</a>`;
+  }).join(" ");
+  return `<p class="pdx-bill-supersedes" data-pdx-bill-supersedes="${attr(rows.map((x) => x.number).join(","))}">${links}</p>`;
+}
+
 function billHistoryBlock(d: BillDoc): string {
   if (!d.history.length) return "";
   const host = d.recordUrl ? new URL(d.recordUrl).hostname.replace(/^www\./, "") : "";
@@ -742,7 +753,9 @@ function billHistoryBlock(d: BillDoc): string {
   const earlyOl = earlier.length
     ? `<ol class="pdx-bill-hx-main" data-pdx-bill-hx-early>${earlier.map((g) => groupLis(g, dir)).join("")}</ol>`
     : "";
+  const lineage = billSupersedesLineage(d);
   return `<section class="pdx-bill-history" data-pdx-bill-history${stanceDirsAttr(d)}><h2>History · from the official record</h2>` +
+    lineage +
     stanceLegend(dir) +    billNoRecordedVoteBlock(d) +
     earlyOl +
     `<ol class="pdx-bill-hx-main">${visible.map((g) => groupLis(g, dir)).join("")}</ol>` +

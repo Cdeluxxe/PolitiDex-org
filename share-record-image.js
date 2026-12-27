@@ -1125,7 +1125,7 @@
       var idBase2 = yy;
       var titleLines = rec.title ? wrap(measure, rec.title, '700 46px ' + SANS, innerW, 3) : { lines: [] };
       if (titleLines.clipped) overflow = true;
-      yy += titleLines.lines.length * 54 + (titleLines.lines.length ? 20 : 0);
+      yy += titleLines.lines.length * 54 + (titleLines.lines.length ? 34 : 0);
       var sponsor = clean(MH.sponsor);
       // Payloads drawn without the masthead lookup (fixtures, lens cards) still carry the
       // official sponsor record, so the compact line is built from it.
@@ -1162,7 +1162,7 @@
         else { var wi = trimmed.lastIndexOf(' '); if (wi < 20) break; overview = trimmed.slice(0, wi).replace(/[,;\s]+$/, '') + '.'; }
         ovLines = wrap(measure, overview, ovFont, innerW - 20, 0);
       }
-      if (ovLines.lines.length) yy += 10 + ovLines.lines.length * 38;
+      if (ovLines.lines.length) yy += 18 + ovLines.lines.length * 38;
       var mVotes = (MH.votes && MH.votes.length) ? MH.votes : (rec.stands ? rec.stands.votes : []);
       if (mVotes.length) yy += 64;
       var frameBottom = yy + 26;
@@ -1181,7 +1181,7 @@
       text(rec.ident, cx0, idBase2, idf2, '#fbf6e6', 'center', 2);
       cy = idBase2;
       titleLines.lines.forEach(function (ln, k) { text(ln, cx0, cy + 64 + k * 54, '700 46px ' + SANS, '#f7f0dc', 'center'); });
-      cy += titleLines.lines.length * 54 + (titleLines.lines.length ? 6 : 0);
+      cy += titleLines.lines.length * 54 + (titleLines.lines.length ? 34 : 0);
       if (sponsor) {
         text(sponsor, cx0, cy + 40, '600 28px ' + SANS, '#dbe6f7', 'center');
         cy += 50;
@@ -1192,7 +1192,7 @@
         cy += coLines.lines.length * 32;
       }
       if (ovLines.lines.length) {
-        cy += 10;
+        cy += 18;
         ovLines.lines.forEach(function (ln, k) { text(ln, cx0, cy + 28 + k * 38, ovFont, '#c9d6ec', 'center'); });
         cy += ovLines.lines.length * 38;
       }

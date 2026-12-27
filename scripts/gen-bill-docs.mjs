@@ -500,6 +500,16 @@ export function attachSuperseded(docs, root) {
     const sb = { n: String(rec.supersededBy), s: String(rec.sitting || docs[key].s || "") };
     if (rec.note) sb.note = String(rec.note);
     docs[key] = { ...docs[key], sb };
+    // Reverse lineage: the successor lists every earlier bill it replaced.
+    const succSitting = String(rec.sitting || docs[key].s || "");
+    const succKey = `${succSitting}|${String(rec.supersededBy).trim()}`;
+    if (!docs[succKey]) continue;
+    const priorSitting = String(docs[key].s || key.split("|")[0] || "");
+    const priorNumber = String(docs[key].n || key.split("|").slice(1).join("|"));
+    const entry = { n: priorNumber, s: priorSitting };
+    if (rec.note) entry.note = String(rec.note);
+    const prev = Array.isArray(docs[succKey].ss) ? docs[succKey].ss.filter((x) => x && x.n !== entry.n) : [];
+    docs[succKey] = { ...docs[succKey], ss: prev.concat([entry]) };
   }
   return docs;
 }

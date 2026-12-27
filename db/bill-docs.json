@@ -33540,7 +33540,14 @@
      "x": "Signed by President."
     }
    ],
-   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+   "ss": [
+    {
+     "n": "H.R. 7567",
+     "s": "119",
+     "note": "Replaced by H.R. 11270 as the House's 2026 Farm Bill vehicle."
+    }
+   ]
   },
   "119|H.R. 11346": {
    "s": "119",
