@@ -291,10 +291,44 @@ const BILL_NICKNAMES = {
   "one big beautiful bill act": { sitting: "119", number: "H.R. 1" },
   "obbb": { sitting: "119", number: "H.R. 1" },
   "obbba": { sitting: "119", number: "H.R. 1" },
+  "megabill": { sitting: "119", number: "H.R. 1" },
+  // "farm bill" is the Farm, Food, and National Security Act of 2026 (H.R. 11270),
+  // which replaced H.R. 7567 as the 2026 Farm Bill vehicle (db/bill-superseded.json).
+  // Without this, stripping the trailing "bill" left "farm", which matched S. 179 "FARM Act".
+  "farm bill": { sitting: "119", number: "H.R. 11270" },
+  "2026 farm bill": { sitting: "119", number: "H.R. 11270" },
+  "house farm bill": { sitting: "119", number: "H.R. 11270" },
+  "senate farm bill": { sitting: "119", number: "H.R. 11270" },
+  "farm food and national security act": { sitting: "119", number: "H.R. 11270" },
+  "farm food and national security act of 2026": { sitting: "119", number: "H.R. 11270" },
+  // "epstein files" is the Epstein Files Transparency Act, H.R. 4405 (Public Law 119-38).
+  "epstein files": { sitting: "119", number: "H.R. 4405" },
+  "epstein file": { sitting: "119", number: "H.R. 4405" },
+  "epstein files bill": { sitting: "119", number: "H.R. 4405" },
+  "epstein files transparency act": { sitting: "119", number: "H.R. 4405" },
+  "epstein files transparency": { sitting: "119", number: "H.R. 4405" },
+  "epstein transparency act": { sitting: "119", number: "H.R. 4405" },
+  "epstein files transparency act ii": { sitting: "119", number: "H.R. 185" },
+  "epstein files act ii": { sitting: "119", number: "H.R. 185" },
+  "epstein files 2": { sitting: "119", number: "H.R. 185" },
+  "infrastructure bill": { sitting: "117", number: "H.R. 3684" },
+  "bipartisan infrastructure bill": { sitting: "117", number: "H.R. 3684" },
+  "bipartisan infrastructure law": { sitting: "117", number: "H.R. 3684" },
+  "chips act": { sitting: "117", number: "H.R. 4346" },
+  "chips and science act": { sitting: "117", number: "H.R. 4346" },
+  "inflation reduction act": { sitting: "117", number: "H.R. 5376" },
+  "inflation reduction act of 2022": { sitting: "117", number: "H.R. 5376" },
+  "respect for marriage act": { sitting: "117", number: "H.R. 8404" },
+  "safer communities act": { sitting: "117", number: "S. 2938" },
+  "bipartisan safer communities act": { sitting: "117", number: "S. 2938" },
 };
 
+function nicknameKey(want) {
+  return String(want || "").replace(/^(?:the|a|an)\s+/, "").replace(/\s+/g, " ").trim();
+}
+
 function resolveBillNickname(want, index) {
-  const nick = BILL_NICKNAMES[want];
+  const nick = BILL_NICKNAMES[nicknameKey(want)];
   if (!nick) return null;
   const hit = index.bills.find((b) => String(b.sitting) === nick.sitting && String(b.number) === nick.number);
   return hit ? { status: "one", bill: hit } : null;
@@ -383,7 +417,10 @@ export function detectCompassEntityNavIntent(text) {
   } else if (/^(?:the\s+)?bill\s+/.test(target) || /\s+(?:bill|bill file|bill page)$/.test(target)) {
     kind = "bill";
     explicit = true;
-    target = target.replace(/^(?:the\s+)?bill\s+(?:called\s+|named\s+)?/, "").replace(/\s+(?:bill file|bill page|bill)$/, "").trim();
+    const whole = target.replace(/\s+(?:bill file|bill page)$/, "").trim();
+    if (!Object.prototype.hasOwnProperty.call(BILL_NICKNAMES, nicknameKey(whole))) {
+      target = target.replace(/^(?:the\s+)?bill\s+(?:called\s+|named\s+)?/, "").replace(/\s+(?:bill file|bill page|bill)$/, "").trim();
+    }
   }
   target = stripPossessive(target.replace(/^(?:the|a|an)\s+/, "").trim());
   if (!target) return null;
@@ -567,6 +604,10 @@ export function resolveCompassBillTitle(target, index = defaultCompassEntityInde
   const want = titleCore(rawNorm.replace(/\b(bill|act)\b$/, (m) => m));
   const nickCore = resolveBillNickname(want, index);
   if (nickCore) return nickCore;
+  if (!/\bbill$/.test(rawNorm)) {
+    const nickWithBill = resolveBillNickname(rawNorm + " bill", index) || resolveBillNickname(want + " bill", index);
+    if (nickWithBill) return nickWithBill;
+  }
   if (!want || want.length < 4) return { status: "none" };
   const pool = index.bills.filter((b) => !b.amendment);
   let hits = pool.filter((b) => b.titleNorm === want || b.titleCore === want);
