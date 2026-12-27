@@ -8999,6 +8999,24 @@
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-09-23", date:"2026-09-23", link:"https://x.com/RepThomasMassie/status/2102736192076980700", excerpt:"\"The articles of impeachment also address how @SecWar ignored US law designed to mitigate civilian casualties, his extrajudicial executions at sea, the abduction of President Maduro, the bombing campaign in Yemen, and his efforts to chill free speech.\"" }
         ] },
+      // ── Thomas Massie looser-match X stance (Dec 27, 2026) ──
+      { topic:"Corporate Accountability", icon:"🏢", pos:"support", issueKey:"econ_corp_account", issueStance:"support", claim:'campaign',
+        text:"On meatpacking concentration, he posted: “four multinational meat packers have monopolized the industry. My PRIME Act would turn things around.”",
+        evidence:"Post on X, December 10, 2026, saying four multinational meat packers have monopolized the industry and that his PRIME Act would turn things around.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-10.",
+        source:{label:"x.com — social media post, 2026-12-10", url:"https://x.com/RepThomasMassie/status/2130822245924905283"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-10", date:"2026-12-10", link:"https://x.com/RepThomasMassie/status/2130822245924905283", excerpt:"\"Ranchers have been going broke while beef in stores is sky-high because four multinational meat packers have monopolized the industry. My PRIME Act would turn things around. It was in the House Farm Bill. Senate stripped it. I offered an Amdt to put it back. Rules cmte said no!\"" }
+        ] },
+      // ── Thomas Massie looser-match X stance (Dec 27, 2026) ──
+      { topic:"Get Money Out of Politics", icon:"💸", pos:"support", issueKey:"campaign_finance", issueStance:"support", claim:'campaign',
+        text:"On AIPAC’s spending, he posted: “What a joke! AIPAC has been funneling money through “democracy engine” instead of doing direct donations and bundling. I introduced a bill that would require AIPAC to disclose their influence campaigns just as others do under FARA.”",
+        evidence:"Post on X, October 23, 2026, saying he introduced a bill that would require AIPAC to disclose its influence campaigns just as others do under FARA.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-10-23.",
+        source:{label:"x.com — social media post, 2026-10-23", url:"https://x.com/RepThomasMassie/status/2113447427009319101"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-10-23", date:"2026-10-23", link:"https://x.com/RepThomasMassie/status/2113447427009319101", excerpt:"\"What a joke! AIPAC has been funneling money through “democracy engine” instead of doing direct donations and bundling. I introduced a bill that would require AIPAC to disclose their influence campaigns just as others do under FARA.\"" }
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },
