@@ -1633,7 +1633,9 @@
     function _rdSuppressedKey(issueKey) {
       var k = String(issueKey || '');
       if (!k) return 'no_issue';
-      if (/_balance$/.test(k)) return 'balance_key';
+      // gov_balance ("Balance the Budget") is a directional proposition, unlike the
+      // other *_balance keys, which name a pairing or trade-off with no pole.
+      if (/_balance$/.test(k) && k !== 'gov_balance') return 'balance_key';
       if (_RD_NO_POLE[k]) return 'no_pole';
       return null;
     }

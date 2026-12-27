@@ -757,7 +757,7 @@
   // stays whole rather than guess.
   function topicHasPole(key) {
     var k = String(key || '');
-    if (!k || /_balance$/.test(k)) return false;
+    if (!k || (/_balance$/.test(k) && k !== 'gov_balance')) return false;
     var np = null;
     try { np = window._PDX_RD_NO_POLE; } catch (e) {}
     if (!np || typeof np !== 'object') return false;

@@ -170,7 +170,8 @@ export function noSideKeys(root) {
   const at = /var _RD_NO_POLE = \{([\s\S]*?)\};/.exec(src);
   const set = new Set();
   if (at) for (const m of at[1].replace(/\/\/.*$/gm, "").matchAll(/([A-Za-z0-9_]+)\s*:/g)) set.add(m[1]);
-  return (k) => set.has(k) || /_balance$/.test(k);
+  // gov_balance ("Balance the Budget") takes a side; every other *_balance key does not.
+  return (k) => set.has(k) || (/_balance$/.test(k) && k !== "gov_balance");
 }
 import { deriveStatus, statusLabel, historyRows, resolveSponsors, rosterTables, groupOf } from "./bill-record-core.mjs";
 import { sameTextTable } from "./gen-same-text.mjs";

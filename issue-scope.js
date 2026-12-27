@@ -723,7 +723,7 @@
   // promising a direction the record will never print.
   function noPole(key) {
     try {
-      if (/_balance$/.test(String(key || ''))) return 'balance';
+      if (/_balance$/.test(String(key || '')) && String(key) !== 'gov_balance') return 'balance';
       var T = window._PDX_RD_NO_POLE;
       if (T && T[key]) return 'nopole';
     } catch (e) {}
