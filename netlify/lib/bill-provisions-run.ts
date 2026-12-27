@@ -21,18 +21,32 @@ import {
   pickSource, provisionsSignature, provisionsKey, buildUserPrompt, SYSTEM_PROMPT, parseModelJson, checkPoints,
   okRecord, unavailableRecord, priorityOf,
 } from "./bill-provisions-core.ts";
+import { progressClass, congressRank, type ProgressClass } from "./bill-provisions-priority.ts";
+import { buildSectionMap, SECTION_MAP_VERSION, type SectionMap } from "./bill-provisions-sections.ts";
 
 export type ProvisionsStore = {
   get(key: string, opts: { type: "json" }): Promise<any>;
   setJSON(key: string, value: unknown): Promise<unknown>;
   list(opts: { prefix: string }): Promise<{ blobs: Array<{ key: string }> }>;
 };
-export type ProvisionsState = { v: string; pages: Record<string, { sig: string; status: string; at: string; attempts?: number; reason?: string; points?: number; kind?: string }>; lastRun?: any };
+export type PageProgress = { st?: string | null; sl?: string | null; history?: Array<{ a?: string | null; x?: string | null }> | null };
+export type BillTextSource = { text: string | null; textVersion?: string | null };
+export type PageState = { sig: string; status: string; at: string; attempts?: number; reason?: string; points?: number; kind?: string; mapSig?: string; mapBasis?: string; progress?: ProgressClass };
+export type ProvisionsState = { v: string; pages: Record<string, PageState>; lastRun?: any };
 export type ProvisionsDeps = {
   pageKeys: string[];                                  // "us/<c>/<encoded number>"
   handBuilt: Set<string>;                              // "<sitting>|<number>"
   inputs: (wanted: Array<{ congress: number; number: string }>) => Promise<Map<string, ProvisionInput & { billKey?: string; hasMeasureRecord?: boolean }>>;
   summaryVersion?: (inp: ProvisionInput & { billKey?: string; rawRef?: string | null }) => Promise<string | null>;
+  // Each generated page's stored status and history (bill-pages doc.st / doc.sl /
+  // doc.h), keyed "<congress>|<number>". Drives the Congress / moved priority
+  // order and the dead-in-committee skip. A page with no status is treated as
+  // not moved (never skipped).
+  progress?: (wanted: Array<{ congress: number; number: string; key: string }>) => Promise<Map<string, PageProgress>>;
+  // The bill's own stored text (GovInfo XML read by vote-actions), for the
+  // section-by-section map. Null / absent: the map falls back to the summary.
+  billText?: (inp: ProvisionInput & { billKey?: string; rawRef?: string | null }) => Promise<BillTextSource | null>;
+  maxMapsPerRun?: number;
   generate: (system: string, user: string) => Promise<string>;
   store: ProvisionsStore;
   state: ProvisionsState | null;
@@ -45,6 +59,12 @@ export type ProvisionsDeps = {
 export type ProvisionsReport = {
   pages: number; handBuilt: number; current: number; generated: number; unavailable: number; failed: number;
   pending: number; budgetHit: boolean; withSection: number; reasons: Record<string, number>;
+  // Priority order: pages skipped because the bill died in committee without
+  // passing a chamber, and how many jobs of each class this run generated.
+  skippedDeadCommittee: number; generatedByClass: Record<string, number>;
+  // Section maps written this run (on new records or added to current ones), and
+  // current records still waiting for a map from their bill text.
+  mapped: number; mappedFromText: number; mapPending: number;
 };
 
 export function parsePageKey(key: string): { congress: number; number: string } | null {
@@ -61,7 +81,8 @@ export async function runProvisions(deps: ProvisionsDeps): Promise<{ report: Pro
   const budget = deps.budgetMs ?? 11 * 60_000;
   const maxPerRun = deps.maxPerRun ?? 60;
   const state: ProvisionsState = deps.state && deps.state.v === PROVISIONS_VERSION && deps.state.pages ? deps.state : { v: PROVISIONS_VERSION, pages: {} };
-  const report: ProvisionsReport = { pages: 0, handBuilt: 0, current: 0, generated: 0, unavailable: 0, failed: 0, pending: 0, budgetHit: false, withSection: 0, reasons: {} };
+  const report: ProvisionsReport = { pages: 0, handBuilt: 0, current: 0, generated: 0, unavailable: 0, failed: 0, pending: 0, budgetHit: false, withSection: 0, reasons: {}, skippedDeadCommittee: 0, generatedByClass: {}, mapped: 0, mappedFromText: 0, mapPending: 0 };
+  const maxMaps = deps.maxMapsPerRun ?? 400;
 
   const wanted: Array<{ congress: number; number: string; key: string }> = [];
   for (const key of deps.pageKeys) {
@@ -73,12 +94,36 @@ export async function runProvisions(deps: ProvisionsDeps): Promise<{ report: Pro
     wanted.push({ ...p, key: provisionsKey(p.congress, p.number) });
   }
   const inputs = await deps.inputs(wanted);
+  let progress = new Map<string, PageProgress>();
+  if (deps.progress) { try { progress = await deps.progress(wanted); } catch { progress = new Map(); } }
+  const classOf = (w: { congress: number; number: string }) => {
+    const p = progress.get(`${w.congress}|${w.number}`) || {};
+    return progressClass({ congress: w.congress, st: p.st, sl: p.sl, history: p.history });
+  };
+  const newest = Math.max(119, ...wanted.map((w) => w.congress));
+  const rankOf = (w: { congress: number; number: string }) => {
+    const p = progress.get(`${w.congress}|${w.number}`) || {};
+    return congressRank({ congress: w.congress, st: p.st, sl: p.sl, history: p.history }, newest);
+  };
 
-  type Job = { key: string; inp: ProvisionInput & { billKey?: string; hasMeasureRecord?: boolean; rawRef?: string | null }; prio: number };
+  // Section map for one bill: its own text when stored, else its summary.
+  const mapFor = async (inp: ProvisionInput & { billKey?: string; rawRef?: string | null }, srcText: string | null): Promise<SectionMap | null> => {
+    let bt: BillTextSource | null = null;
+    if (deps.billText && inp.measureType !== "amendment") { try { bt = await deps.billText(inp); } catch { bt = null; } }
+    try { return buildSectionMap({ text: bt?.text || null, textVersion: bt?.textVersion || null, summary: srcText || inp.summary || inp.measureSummary || null }); } catch (e: any) {
+      log(`bill-provisions: section map failed for ${inp.congress} ${inp.number} — ${e?.message || e}`);
+      return null;
+    }
+  };
+
+  type Job = { key: string; inp: ProvisionInput & { billKey?: string; hasMeasureRecord?: boolean; rawRef?: string | null }; prio: number; rank: number; cls: ProgressClass };
   const jobs: Job[] = [];
+  const mapQueue: Array<{ key: string; w: { congress: number; number: string; key: string }; inp: ProvisionInput & { billKey?: string; rawRef?: string | null }; rank: number }> = [];
   for (const w of wanted) {
     const inp = inputs.get(`${w.congress}|${w.number}`);
     const prev = state.pages[w.key];
+    // DIED IN COMMITTEE WITHOUT PASSING A CHAMBER: not generated, not mapped.
+    if (classOf(w) === "dead_committee") { report.skippedDeadCommittee++; continue; }
     if (!inp) {
       // A page whose bill row is gone: nothing to read it from.
       const reason = "no stored bill record to read the text from";
@@ -93,15 +138,23 @@ export async function runProvisions(deps: ProvisionsDeps): Promise<{ report: Pro
     // the signature is computed from the text alone.
     const picked = pickSource(inp);
     const sig = "source" in picked ? provisionsSignature(picked.source) : provisionsSignature(null, picked.reason);
-    if (prev && prev.sig === sig && (prev.status !== "failed" || (prev.attempts || 0) >= MAX_ATTEMPTS)) { continue; }
+    if (prev && prev.sig === sig && (prev.status !== "failed" || (prev.attempts || 0) >= MAX_ATTEMPTS)) {
+      // A current section: still give it a section map if it has none, or if its
+      // map was read from the summary and the bill text may now be on file.
+      if (prev.status === "ok" && (!prev.mapSig || prev.mapBasis === "summary")) mapQueue.push({ key: w.key, w, inp, rank: rankOf(w) });
+      continue;
+    }
     if (!("source" in picked)) {
       await deps.store.setJSON(w.key, unavailableRecord({ ...inp }, picked.reason, now()));
       state.pages[w.key] = { sig, status: "unavailable", at: now().toISOString(), reason: picked.reason };
       continue;
     }
-    jobs.push({ key: w.key, inp, prio: priorityOf(picked.source.kind, !!inp.hasMeasureRecord) });
+    jobs.push({ key: w.key, inp, prio: priorityOf(picked.source.kind, !!inp.hasMeasureRecord), rank: rankOf(w), cls: classOf(w) });
   }
-  jobs.sort((a, b) => a.prio - b.prio || b.inp.congress - a.inp.congress || a.key.localeCompare(b.key));
+  // PRIORITY: 119th enacted / chamber-passed first, then 118th, 117th and earlier
+  // moved bills; bills that never passed a chamber come after all of those.
+  jobs.sort((a, b) => a.rank - b.rank || a.prio - b.prio || b.inp.congress - a.inp.congress || a.key.localeCompare(b.key));
+  mapQueue.sort((a, b) => a.rank - b.rank || a.key.localeCompare(b.key));
 
   let done = 0;
   for (const job of jobs) {
@@ -131,10 +184,13 @@ export async function runProvisions(deps: ProvisionsDeps): Promise<{ report: Pro
         if (second.items.length > checked.items.length) checked = second;
       }
       if (!checked.items.length) throw new Error(`no point passed the check (${checked.dropped.map((d) => d.why).join("; ") || "unparseable reply"})`);
-      const rec = okRecord(inp, src, checked.items, now(), PROVISIONS_MODEL);
+      const rec: ProvisionsRecord & { sections?: SectionMap } = okRecord(inp, src, checked.items, now(), PROVISIONS_MODEL);
+      const map = await mapFor(inp, src.text);
+      if (map) { rec.sections = map; report.mapped++; if (map.basis === "bill_text") report.mappedFromText++; }
       await deps.store.setJSON(job.key, rec);
-      state.pages[job.key] = { sig, status: "ok", at: rec.generatedAt, points: checked.items.length, kind: src.kind };
+      state.pages[job.key] = { sig, status: "ok", at: rec.generatedAt, points: checked.items.length, kind: src.kind, progress: job.cls, ...(map ? { mapSig: map.sig, mapBasis: map.basis } : {}) };
       report.generated++;
+      report.generatedByClass[job.cls] = (report.generatedByClass[job.cls] || 0) + 1;
       log(`bill-provisions: OK ${job.key} — ${checked.items.length} point(s) from ${src.kind}${checked.dropped.length ? ` · dropped ${checked.dropped.length} (${checked.dropped.map((d) => d.why).join(", ")})` : ""}`);
     } catch (e: any) {
       const msg = String(e?.message || e).slice(0, 200);
@@ -142,6 +198,28 @@ export async function runProvisions(deps: ProvisionsDeps): Promise<{ report: Pro
       report.failed++;
       log(`bill-provisions: ${attempts >= MAX_ATTEMPTS ? "GAVE UP" : "RETRY LATER"} ${job.key} — ${msg} (attempt ${attempts})`);
     }
+  }
+
+  // Section maps for pages whose plain-language section is already current.
+  // No model call: the map is read from the stored bill text (or the summary).
+  let mapsDone = 0;
+  for (const m of mapQueue) {
+    if (mapsDone >= maxMaps || clock() - started > budget) { report.mapPending++; continue; }
+    const prev = state.pages[m.key];
+    const rec: any = await deps.store.get(m.key, { type: "json" });
+    if (!rec || rec.status !== "ok" || rec.v !== PROVISIONS_VERSION) { if (prev) { prev.mapSig = prev.mapSig || "none"; } continue; }
+    mapsDone++;
+    const map = await mapFor(m.inp, null);
+    if (!map) { prev.mapSig = "none"; continue; }
+    const had: any = rec.sections;
+    if (!had || had.sig !== map.sig) {
+      rec.sections = map;
+      await deps.store.setJSON(m.key, rec);
+      report.mapped++;
+      if (map.basis === "bill_text") report.mappedFromText++;
+    }
+    prev.mapSig = map.sig;
+    prev.mapBasis = map.basis;
   }
 
   for (const w of wanted) {
@@ -157,7 +235,7 @@ export async function runProvisions(deps: ProvisionsDeps): Promise<{ report: Pro
 
 export function provisionsSummaryLine(r: ProvisionsReport): string {
   const reasons = Object.entries(r.reasons).map(([k, n]) => `${n}× ${k}`).join("; ");
-  return `bill-provisions: run — pages ${r.pages} (hand-built skipped ${r.handBuilt}) · with a section ${r.withSection} · new ${r.generated} · failed ${r.failed} · still queued ${r.pending}${r.budgetHit ? " (budget reached)" : ""} · no source ${r.unavailable}${reasons ? ` [${reasons}]` : ""}`;
+  return `bill-provisions: run — pages ${r.pages} (hand-built skipped ${r.handBuilt}, died in committee skipped ${r.skippedDeadCommittee ?? 0}) · with a section ${r.withSection} · new ${r.generated} · failed ${r.failed} · still queued ${r.pending}${r.budgetHit ? " (budget reached)" : ""} · section maps ${r.mapped ?? 0} (${r.mappedFromText ?? 0} from bill text) · no source ${r.unavailable}${reasons ? ` [${reasons}]` : ""}`;
 }
 
 export type { ProvisionsRecord, SourceKind };
