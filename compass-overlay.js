@@ -938,9 +938,12 @@
       sawMd = true;
       if (md.index > mdLast) appendBareLinkedText(container, str.slice(mdLast, md.index));
       var href = md[2];
-      if (/^\/[a-z0-9\/_-]+(?:\?[a-z0-9_=&%-]+)?(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0) {
+      // Bill files (/b/<sitting>/<number>) carry dots and %20, e.g. /b/119/H.R.%204405.
+      var billHref = typeof canonicalCompassBillFileRoute === 'function' ? canonicalCompassBillFileRoute(href) : '';
+      if (billHref || (/^\/[a-z0-9\/_-]+(?:\?[a-z0-9_=&%-]+)?(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0)) {
         var mda = doc.createElement('a');
-        mda.className = 'pdx-co-inline-link';
+        mda.className = 'pdx-co-inline-link' + (billHref ? ' pdx-co-bill-link' : '');
+        if (billHref) href = billHref;
         mda.setAttribute('href', enrichFindHref(href));
         if (/^\/sunlight/i.test(href)) mda.setAttribute('data-sunlight-link', '1');
         mda.textContent = md[1];
@@ -986,6 +989,8 @@
     var d = doc.createElement('div');
     d.className = 'pdx-co-msg pdx-co-msg-' + role;
     if (role === 'compass') {
+      // Bill choice replies list one bill link per line.
+      d.classList.toggle('pdx-co-msg-lines', String(text).indexOf('\n') !== -1);
       appendLinkedText(d, text);
       if (typeof setTopStripLine === 'function') setTopStripLine(text);
     } else d.textContent = text;
@@ -6050,10 +6055,51 @@
   var lastVvMax = null;
   var lastKeyboardOpen = false;
 
+  // Full-screen Compass chat on phones: lock the page behind it so scrolling the
+  // conversation never drags the page underneath.
+  var pageScrollLocked = false;
+  var pageScrollLockY = 0;
+  function syncPageScrollLock() {
+    var lock = false;
+    try { lock = !!(ui && ui.chat && !ui.chat.hidden && isMobileLayout()); } catch (e) { lock = false; }
+    if (lock === pageScrollLocked) return;
+    pageScrollLocked = lock;
+    try {
+      var b = doc.body, h = doc.documentElement;
+      if (lock) {
+        pageScrollLockY = root.pageYOffset || (h && h.scrollTop) || 0;
+        if (h) h.classList.add('pdx-co-modal-scroll-lock');
+        if (b) {
+          b.classList.add('pdx-co-modal-scroll-lock');
+          b.style.top = '-' + pageScrollLockY + 'px';
+        }
+      } else {
+        if (h) h.classList.remove('pdx-co-modal-scroll-lock');
+        if (b) {
+          b.classList.remove('pdx-co-modal-scroll-lock');
+          b.style.top = '';
+        }
+        try { root.scrollTo(0, pageScrollLockY); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  var pageScrollLockWatched = false;
+  function watchChatVisibilityForScrollLock() {
+    if (pageScrollLockWatched || !ui || !ui.chat || typeof root.MutationObserver !== 'function') return;
+    pageScrollLockWatched = true;
+    try {
+      new root.MutationObserver(function () { syncPageScrollLock(); }).observe(ui.chat, { attributes: true, attributeFilter: ['hidden'] });
+      root.addEventListener('resize', syncPageScrollLock);
+    } catch (e) {}
+  }
+
   function syncDrawerToViewport() {
     if (!ui) return;
+    watchChatVisibilityForScrollLock();
     var open = !ui.chat.hidden || !ui.welcome.hidden;
     ui.root.classList.toggle('pdx-co-drawer-open', !ui.chat.hidden);
+    syncPageScrollLock();
     var vv = root.visualViewport;
     if (!open || !vv || !isMobileLayout()) {
       if (lastVvBottom !== null || lastVvMax !== null) {
@@ -7646,10 +7692,26 @@
       return;
     }
     clearFirstIntroMicCue();
-    // Tapping the mic while the visitor's speech is being transcribed submits that
-    // speech to Compass right away instead of discarding it and muting.
-    if (!micMuted() && voiceLoop && voiceTurnBuf && voiceTurnBuf.hasPending()) {
-      try { voiceTurnBuf.flushNow(); } catch (e) {}
+    // One tap = one toggle. A tap on a mic that is ON (unmuted and listening)
+    // always mutes right away. It used to send pending speech instead, or fall
+    // through to "start listening" when the loop had paused, so phones needed
+    // two taps to mute.
+    if (!micMuted() && voiceLoop) {
+      setMicMuted(true);
+      // Mute ONLY the user's mic — NEVER stop, cancel, or interrupt Compass while
+      // it is thinking, speaking, or running the tour.
+      try { stopVoiceLoop(); } catch (e) {}
+      try { if (recorder && recorder.state === 'recording') stopMic(true); } catch (e) {}
+      if (ui && ui.chat.hidden && state !== 'thinking' && state !== 'speaking' && !tourActive) {
+        setGlimpse('Mic muted — Compass is not listening. Tap the mic to talk again.', 'muted', 3500);
+      }
+      syncDockControls();
+      return;
+    }
+    // The open chat's mic button reads the stored mute flag only, so an unmuted
+    // mic whose listening loop paused still shows "Mute mic". A tap there mutes.
+    if (!micMuted() && !voiceLoop && ui && ui.chat && !ui.chat.hidden) {
+      setMicMuted(true);
       syncDockControls();
       return;
     }
