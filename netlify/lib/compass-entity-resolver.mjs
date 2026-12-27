@@ -332,6 +332,20 @@ const BILL_NICKNAMES = {
 // (H.R. 185), so Compass asks which one instead of guessing or giving up.
 // Only the two flagship bills are offered, so the spoken question stays short.
 const BILL_NICKNAME_CHOICES = {
+  // "REINS Act" is the Regulations from the Executive in Need of Scrutiny Act of
+  // 2025, filed in both chambers: H.R. 142 and its Senate companion S. 485.
+  "reins act": [
+    { sitting: "119", number: "H.R. 142", label: "REINS Act (House)" },
+    { sitting: "119", number: "S. 485", label: "REINS Act (Senate companion)" },
+  ],
+  "reins": [
+    { sitting: "119", number: "H.R. 142", label: "REINS Act (House)" },
+    { sitting: "119", number: "S. 485", label: "REINS Act (Senate companion)" },
+  ],
+  "reins act of 2025": [
+    { sitting: "119", number: "H.R. 142", label: "REINS Act (House)" },
+    { sitting: "119", number: "S. 485", label: "REINS Act (Senate companion)" },
+  ],
   "epstein transparency": [
     { sitting: "119", number: "H.R. 4405", label: "Epstein Files Transparency Act" },
     { sitting: "119", number: "H.R. 185", label: "Epstein Files Transparency Act II" },
