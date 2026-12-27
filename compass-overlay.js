@@ -8489,7 +8489,7 @@
     wrap.innerHTML =
       '<div id="pdx-compass-topstrip" class="pdx-co-topstrip" data-state="idle" role="status" aria-live="polite">' +
         '<span class="pdx-co-topstrip-dot" aria-hidden="true"></span>' +
-        '<span class="pdx-co-topstrip-who">Compass</span>' +
+        '<span class="pdx-co-topstrip-who">All-Seeing Eye</span>' +
         '<button type="button" class="pdx-co-topstrip-line" data-co-bar="ask" title="Open Compass full screen"><span id="pdx-compass-topstrip-text"></span></button>' +
         '<button type="button" class="pdx-co-topstrip-tour" data-co-bar="ask" aria-label="Open Compass full screen" title="Open Compass full screen">Full screen</button>' +
         '<button type="button" class="pdx-co-topstrip-tour" data-co-bar="tour" aria-label="Guided tour of PolitiDex" title="Take a guided tour">Tour</button>' +

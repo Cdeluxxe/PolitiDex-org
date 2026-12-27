@@ -1695,19 +1695,41 @@
         pols[it.id] = it.name;
         types[it.typeKey] = (types[it.typeKey] || 0) + 1;
       });
-      // Broad Category dropdown — list only the Categories that actually have
-      // evidence on the page, in the canonical EVIDENCE_CATEGORIES order, so the
-      // filter never offers an empty bucket. Each option carries a live count so
-      // a visitor can see how much sits under a topic before selecting it.
+      // Core Topic dropdown — canonical 13 Core National Issues in canonical
+      // PDXIssueColors order using "core:<key>" values (already handled by
+      // _matches()), falling back to legacy broad categories only if core data
+      // is unavailable. Each option carries a live count so a visitor can see
+      // how much sits under a topic before selecting it.
       var catSel = document.getElementById('el-f-category');
       if (catSel) {
-        var allCats = (typeof window._pdxEvidenceCategories === 'function') ? window._pdxEvidenceCategories() : [];
-        allCats.filter(function (c) { return cats[c.key]; }).forEach(function (c) {
-          var o = document.createElement('option');
-          o.value = c.key;
-          o.textContent = (c.icon ? c.icon + ' ' : '') + c.label + ' (' + cats[c.key] + ')';
-          catSel.appendChild(o);
+        var coreCounts = {};
+        _items.forEach(function (it) {
+          if (!it.issueKey || typeof window.coreIssueForKey !== 'function') return;
+          var ci = window.coreIssueForKey(it.issueKey);
+          if (ci && ci.key) coreCounts[ci.key] = (coreCounts[ci.key] || 0) + 1;
         });
+        var cores = Array.isArray(window.CORE_NATIONAL_ISSUES) ? window.CORE_NATIONAL_ISSUES.slice() : [];
+        var Ccat = window.PDXIssueColors;
+        if (Ccat && typeof Ccat.sortByTopic === 'function') {
+          try { cores = Ccat.sortByTopic(cores, function (c) { return c.key; }); } catch (e) {}
+        }
+        var populatedCores = 0;
+        cores.filter(function (c) { return c && coreCounts[c.key]; }).forEach(function (c) {
+          var o = document.createElement('option');
+          o.value = 'core:' + c.key;
+          o.textContent = (c.icon ? c.icon + ' ' : '') + c.label + ' (' + coreCounts[c.key] + ')';
+          catSel.appendChild(o);
+          populatedCores++;
+        });
+        if (!populatedCores) {
+          var allCats = (typeof window._pdxEvidenceCategories === 'function') ? window._pdxEvidenceCategories() : [];
+          allCats.filter(function (c) { return cats[c.key]; }).forEach(function (c) {
+            var o = document.createElement('option');
+            o.value = c.key;
+            o.textContent = (c.icon ? c.icon + ' ' : '') + c.label + ' (' + cats[c.key] + ')';
+            catSel.appendChild(o);
+          });
+        }
       }
       var issueSel = document.getElementById('el-f-issue');
       var polSel = document.getElementById('el-f-pol');
@@ -2829,17 +2851,26 @@
         } catch (e) {}
       }
       var C = window.PDXIssueColors;
-      // Every subtopic pill inherits the PARENT core's branch colour, so an
-      // expanded core reads as one colour instead of each leaf's own tint.
+      // Resolve the parent core's canonical PDXIssueColors branch skin so both
+      // the "All in this core topic" pill and every sub-topic chip carry their
+      // canonical branch colour (never a uniform gold fallback).
       var parentSkin = '';
       try {
-        if (coreSel && C && typeof C.skin === 'function') parentSkin = C.skin(coreSel).attr || '';
+        if (C && typeof C.skin === 'function') {
+          var skinKey = coreSel || _state.category;
+          parentSkin = C.skin(skinKey).attr || '';
+        }
       } catch (e3) { parentSkin = ''; }
       box.innerHTML = '<p class="el-topics-h">Narrow ' + _esc(catLabel) + ' by topic</p><div class="el-topics-row">' +
         '<button type="button" class="el-topic el-topic--all' + (!_state.issue ? ' is-active' : '') + '"' + parentSkin + ' data-topic="">All in ' + (coreSel ? 'this core topic' : 'category') + ' <span class="el-topic-n">' + total + '</span></button>' +
         keys.map(function (k) {
-          var sk = parentSkin;
-          if (!coreSel) { try { if (C && C.skin) sk = C.skin(k).attr || ''; } catch (e2) {} }
+          var sk = '';
+          try {
+            if (C && typeof C.skin === 'function') {
+              sk = C.skin(k).attr || parentSkin;
+            }
+          } catch (e2) { sk = parentSkin; }
+          if (!sk) sk = parentSkin;
           return '<button type="button" class="el-topic' + (_state.issue === k ? ' is-active' : '') + '"' + sk +
             ' data-topic="' + _esc(k) + '">' + _esc(labels[k]) + ' <span class="el-topic-n">' + counts[k] + '</span></button>';
         }).join('') + '</div>';
@@ -3444,7 +3475,7 @@
       var iss = document.getElementById('el-f-issue');
       var pol = document.getElementById('el-f-pol');
       var bil = document.getElementById('el-f-bill');
-      if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
+      if (cat) { cat.value = _state.category || ''; if (cat.value !== (_state.category || '')) cat.value = ''; }
       if (iss) iss.value = _state.issue;
       if (pol) pol.value = _state.pol;
       if (bil) bil.value = _state.bill;
@@ -3761,7 +3792,7 @@
         clear.hidden = true; _state.search = '';
         _render(); if (s) s.focus();
       });
-      if (cat) cat.addEventListener('change', function () { _state.category = cat.value; _state.compare = null; _render(); });
+      if (cat) cat.addEventListener('change', function () { _state.category = cat.value; _state.issue = ''; if (iss) iss.value = ''; _state.compare = null; _render(); });
       if (iss) iss.addEventListener('change', function () { _state.issue = iss.value; _state.compare = null; _render(); });
       if (pol) pol.addEventListener('change', function () { _state.pol = pol.value; _state.compare = null; _updatePolBridge(); _render(); });
       _wirePolTypeahead();
@@ -3805,7 +3836,7 @@
         _state.category = (_state.category === k) ? '' : k;
         _state.issue = '';
         if (iss) iss.value = '';
-        if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
+        if (cat) { cat.value = _state.category || ''; if (cat.value !== (_state.category || '')) cat.value = ''; }
         _render();
         // Stay on the core chip and the subtopic pills it just opened. Scrolling
         // to the toolbar jumped past those pills down to All Types / Floor Video.
@@ -5047,11 +5078,16 @@
       _items.forEach(function (it) {
         if (!it.issueKey) return;   // only tracked issues become gateways
         var g = byIssue[it.issueKey];
-        if (!g) g = byIssue[it.issueKey] = {
-          key: it.issueKey, label: it.issueLabel || it.issueKey,
-          icon: it.categoryIcon || '🎯', categoryLabel: it.categoryLabel || '',
-          items: 0, pols: Object.create(null)
-        };
+        if (!g) {
+          var ci = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null;
+          g = byIssue[it.issueKey] = {
+            key: it.issueKey, label: it.issueLabel || it.issueKey,
+            icon: (ci && ci.icon) || it.categoryIcon || '🎯',
+            coreKey: (ci && ci.key) || '',
+            categoryLabel: (ci && ci.label) || it.categoryLabel || '',
+            items: 0, pols: Object.create(null)
+          };
+        }
         g.items++;
         var p = g.pols[it.id];
         if (!p) p = g.pols[it.id] = { sup: 0, opp: 0 };
@@ -5088,17 +5124,26 @@
       if (g.opp) sts += '<span class="el-ig-st is-oppose">✕ ' + g.opp + ' Oppose' + (g.opp === 1 ? 's' : '') + '</span>';
       if (g.mix) sts += '<span class="el-ig-st is-mixed">~ ' + g.mix + ' Mixed</span>';
       if (g.rec) sts += '<span class="el-ig-st is-rec">• ' + g.rec + ' On record</span>';
+      var C = window.PDXIssueColors;
+      var ci = (typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(g.key) : null;
+      var coreLabel = (ci && ci.label) || g.categoryLabel || '';
+      var sk = '';
+      try {
+        if (C && typeof C.skin === 'function') {
+          sk = C.skin(g.key).attr || ((ci && ci.key) ? (C.skin(ci.key).attr || '') : '');
+        }
+      } catch (e) { sk = ''; }
       // Quiet community-activity hint, scannable alongside the stance chips. A
       // static span (the whole card is a button) revealed only when the issue has
       // posts — same cached count, so the grid stays clean for quiet issues.
       var ceeTag = '<span class="el-cee-tag" hidden data-cee-issue="' + _esc(g.key) +
         '" data-cee-label="' + _esc(g.label || '') + '">' +
         '<span class="el-cee-tag-ico" aria-hidden="true">💬</span><span class="el-cee-tag-n"></span></span>';
-      return '<button type="button" class="el-issue-card" role="listitem" data-el-issue-gw="' + _esc(g.key) + '" ' +
+      return '<button type="button" class="el-issue-card"' + sk + ' role="listitem" data-el-issue-gw="' + _esc(g.key) + '" ' +
         'aria-label="Explore evidence on ' + _esc(g.label) + ' — ' + g.pols + ' politician' + (g.pols === 1 ? '' : 's') + ' on record">' +
         '<div class="el-ig-top"><span class="el-ig-ico" aria-hidden="true">' + _esc(g.icon) + '</span>' +
         '<div class="el-ig-head"><span class="el-ig-title">' + _esc(g.label) + '</span>' +
-        (g.categoryLabel ? '<span class="el-ig-cat">' + _esc(g.categoryLabel) + '</span>' : '') + '</div></div>' +
+        (coreLabel ? '<span class="el-ig-cat">' + _esc(coreLabel) + '</span>' : '') + '</div></div>' +
         '<div class="el-ig-stat"><strong>' + g.pols + '</strong> politician' + (g.pols === 1 ? '' : 's') + ' on record · ' +
         '<strong>' + g.items + '</strong> receipt' + (g.items === 1 ? '' : 's') + '</div>' +
         '<div class="el-ig-stances">' + sts + ceeTag + '</div>' +
@@ -5613,7 +5658,7 @@
       var bil = document.getElementById('el-f-bill');
       if (s) s.value = _state.search;
       if (clear) clear.hidden = !_state.search;
-      if (cat) cat.value = (_state.category && _state.category.indexOf('core:') === 0) ? '' : _state.category;
+      if (cat) { cat.value = _state.category || ''; if (cat.value !== (_state.category || '')) cat.value = ''; }
       if (iss) iss.value = _state.issue;
       if (pol) pol.value = _state.pol;
       if (bil) bil.value = _state.bill;
