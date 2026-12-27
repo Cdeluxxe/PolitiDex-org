@@ -378,7 +378,10 @@ ok(!step.includes('data-pdxc-gap="' + ISSUE + '"'), "step: never pointing back a
 // All four levels arrive together, in order, and the sheet still ends with the
 // existing next-step row and footer.
 const sheet = C.gapViewHtml(MEMBER, ISSUE);
-has(sheet, 'class="pdxdos"', "sheet: L1 is in the sheet");
+// "The short version" (L1, _dosSummaryHtml) is no longer printed in the sheet
+// (Dec 26 2026). The standalone L1 export above is unchanged.
+hasnt(sheet, 'class="pdxdos"', "sheet: L1 'The short version' is no longer in the sheet");
+hasnt(sheet, "The short version", "sheet: nor its heading");
 // ONE LIST (v325): a sheet with a vote table carries its acts there, once; the
 // record list is printed only where there is no table to hold them.
 const listAt = sheet.indexOf('data-pdxgap-record="ledger"') !== -1
@@ -392,11 +395,11 @@ has(sheet, "pdxdos-step", "sheet: so is the issue stepper");
 // knows who this is — what they are waiting on is what the record said.
 ok(sheet.indexOf('class="pdxgap-title') < sheet.indexOf('class="pdxgap-id"'),
   "sheet: issue first — the title leads, not the identity slab");
-ok(sheet.indexOf('class="pdxgap-id"') < sheet.indexOf('class="pdxdos"'),
-  "sheet: identity is still in the header, above the assembled answer — moved, not dropped");
+ok(sheet.indexOf('class="pdxgap-id"') < sheet.indexOf('data-pdxgap-sec="record"'),
+  "sheet: identity is still in the header, above the Formal record section — moved, not dropped");
 const sidesAt = sheet.indexOf('class="pdxgap-sides');
-ok(sidesAt > 0 && sheet.indexOf('class="pdxdos"') < sidesAt,
-  "sheet: then the assembled answer, above the two record panels");
+ok(sidesAt > 0 && sheet.indexOf('data-pdxgap-sec="record"') < sidesAt,
+  "sheet: then the Formal record section, above the record detail");
 ok(sidesAt > 0 && (sheet.indexOf("pdxdos-recs") === -1 ? listAt < sidesAt : sidesAt < listAt),
   "sheet: the one list — the table above the panels, or the enumeration below them");
 ok(sheet.indexOf("pdxdos-recs") < sheet.indexOf("pdxdos-step"),

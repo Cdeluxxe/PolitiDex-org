@@ -219,8 +219,10 @@ const mounts = (sheet.match(/data-pdxgap-menu=/g) || []).length;
 eq(mounts, 0, "the dossier no longer prints the package institutional note");
 lacks(sheet, `data-pdxgap-menu="provision_only"`, "…no package-only note is addressed in it");
 lacks(sheet, LOCKED.provision_only, "…and the locked package phrase is not printed where a reader can see it");
-const iSide = sheet.indexOf("pdxgap-side-h");
-const iActs = Math.max(sheet.indexOf("pdxgap-acts"), sheet.indexOf("pdxgap-side-empty"));
+// The 🏛️ column's "Official Record" heading (pdxgap-side-h) is no longer printed
+// in the dossier (Dec 26 2026); its contents stay in the unheaded record detail.
+const iSide = sheet.indexOf('data-pdxgap-record-detail=');
+const iActs = Math.max(sheet.indexOf("pdxgap-acts"), sheet.indexOf("pdxgap-side-empty"), sheet.indexOf("data-pdxgap-record-detail"));
 const iShare = sheet.indexOf("pdxgap-share");
 must(iSide >= 0 && iActs >= 0 && iShare >= 0, "the 🏛️ column no longer has the landmarks this checks against");
 lacks(sheet, `<details class="pdxgap-side-sub pdxgap-omni pdxgap-menu"`,

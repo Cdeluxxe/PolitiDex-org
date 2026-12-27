@@ -5823,7 +5823,15 @@
     if (ov.lane === 'exec') {
       var pool = ov.execPool || ov.execHeld;
       if (pool) return ((pool.items || []).length) + ((pool.held || []).length);
-      return (typeof ov.execTouched === 'number') ? ov.execTouched : 0;
+      if (typeof ov.execTouched === 'number') return ov.execTouched;
+      // Scored off the systematic record feed (officialIssue branch 1), which also
+      // carries a president's formal actions: the lane reads 'exec' from the items,
+      // but no exec pool is attached. The count is the feed's own record total —
+      // without this every such presidential row printed "0 executive actions"
+      // beside a Backed up verdict (Dec 26 2026).
+      if (ov.record && ov.record.total) return ov.record.total;
+      if (ov.officialActions && ov.officialActions.total) return ov.officialActions.total;
+      return 0;
     }
     if (ov.record && ov.record.total) return ov.record.total;
     if (ov.officialActions && ov.officialActions.total) return ov.officialActions.total;
@@ -23580,6 +23588,28 @@
         // Full-width because this sheet is a mobile bottom sheet first.
         '<div class="pdxgap-share">' + _rcShareHtml(pid, issueKey, { block: true }) + '</div>' +
       '</div>';
+    // The same contents without the "Official Record" heading — see _scoredBody.
+    // With quoted acts, the whole detail. With none, only the context notes
+    // (omnibus provenance, floor menu) if there are any — never the empty-state
+    // body, so no empty panel stacks under "Formal record".
+    // The quoted-acts list is not the only content the panel held: the formal
+    // read and the measures behind it can be there with no quoted act (a
+    // "Limited voting record" body, say). Keep all of it whenever any of it
+    // exists; only the empty-state body itself is dropped when nothing is quoted.
+    var offDetail = offItems.length
+      ? '<div class="pdxgap-side" data-pdxgap-record-detail="1">' +
+          offRead +
+          offDrv +
+          offCtx +
+          offBody +
+          '<div class="pdxgap-share">' + _rcShareHtml(pid, issueKey, { block: true }) + '</div>' +
+        '</div>'
+      : ((offRead || offDrv || offCtx)
+        ? '<div class="pdxgap-side" data-pdxgap-record-detail="context">' +
+            offRead + offDrv + offCtx +
+            '<div class="pdxgap-share">' + _rcShareHtml(pid, issueKey, { block: true }) + '</div>' +
+          '</div>'
+        : '');
 
     // ── 🧾 Say-vs-Do side ─────────────────────────────────────────────────────
     // Two genuinely different situations, and only one of them is a column:
@@ -23675,8 +23705,21 @@
       (_lgOn ? _dosBucketHtml(_dosRow) +
         (relHtml ? '<div class="pdxgap-meta">' + relHtml + '</div>' : '') +
         gapNote : '') +
-      _dosSummaryHtml(pid, issueKey, _dosRow, { noSaid: _lgOn, dirNamed: _dirNamed }) +
-      '<div class="pdxgap-sides' + sidesCls + '">' + offSide + saySide + '</div>' +
+      // "The short version" (_dosSummaryHtml) is no longer printed in this sheet:
+      // it restated the verdict, the depth and the caveat the header and the
+      // Formal record section already carry (Dec 26 2026).
+      // The 🏛️ Official Record panel (offSide) opened with its own "Official
+      // Record" heading over the same acts the "Formal record" section above
+      // already lists — and on a sheet with no acts it stacked an empty
+      // "Official Record" panel straight under the "Formal record" heading.
+      // The heading (and its repeated score pill and lane labels) is dropped; the
+      // panel's contents — the formal read, the measures behind it, the omnibus
+      // and floor-menu notes, the quoted acts with their source links and the
+      // multi-issue breakdown, and the record-card share slot — stay, unheaded.
+      // With no quoted acts nothing of that is rendered, so no empty panel.
+      // The 🧾 public side is unchanged.
+      ((offDetail || saySide) ? '<div class="pdxgap-sides' + sidesCls + '">' + offDetail + saySide + '</div>' : '') +
+      (offDetail ? '' : '<div class="pdxgap-share">' + _rcShareHtml(pid, issueKey, { block: true }) + '</div>') +
       // ── THE WALL, EXPLAINED WHERE IT IS VISIBLE ──────────────────────────────
       // Immediately below the two columns, because that is the inch of screen where
       // a reader has just seen the lanes disagree and has no way to interpret it.

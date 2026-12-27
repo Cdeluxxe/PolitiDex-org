@@ -202,12 +202,16 @@ has(html, 'class="pdxgap-relpct"', "verdict: with the score itself, not just a w
 ok(/pdxgap-relpct">\d+%<\/span> [^<]+<\/span>/.test(html),
   "verdict: the hero chip reads as <score>% <verdict label>");
 has(html, "judged votes on this issue", "verdict: the depth behind the score is stated");
-// The header % and the panel pill are the SAME number — a second figure would read
-// as a second score.
+// The 🏛️ Official Record panel heading, with its repeated score pill, is no
+// longer printed in the sheet (Dec 26 2026): it duplicated the "Formal record"
+// section. The header chip is the one score; no second pill may reappear.
 const heroPct = (html.match(/pdxgap-relpct">(\d+)%/) || [])[1];
-const pillPct = (html.match(/pdxgap-pct" style="color:[^"]*">(\d+)%/) || [])[1];
-ok(heroPct && heroPct === pillPct,
-  `verdict: header and panel print one number, not two (hero ${heroPct}, pill ${pillPct})`);
+ok(!!heroPct, `verdict: the header chip prints the score (hero ${heroPct})`);
+hasnt(html, 'class="pdxgap-pct"', "verdict: no second score pill from a repeated Official Record panel");
+hasnt(html, 'class="pdxgap-side-name"><span aria-hidden="true">🏛️</span>',
+  "verdict: the sheet prints no separate 🏛️ Official Record panel heading");
+hasnt(html, "The short version", "verdict: 'The short version' is no longer printed in the sheet");
+hasnt(html, 'class="pdxdos-h"', "verdict: nor its summary block");
 
 // ── 3. Official-Record-only arrival: an intentional empty state ──────────────
 // This is every shared card: formal record present, curated Say-vs-Do absent.
@@ -256,8 +260,9 @@ hasnt(html, "Nothing on the public record yet",
 ok(html.split('class="pdxgap-side"').length - 1 === 1,
   "solo: exactly one panel renders — the empty column is not a column");
 // The reader is never told a Say-vs-Do figure that does not exist.
-ok((html.match(/%/g) || []).length === 2,
-  "solo: only the Official Record % appears (header chip + panel pill), nothing else");
+// URL-encoded spaces in the ledger's bill links (H.R.%201) are not scores.
+ok((html.replace(/%[0-9A-F]{2}/g, "").match(/%/g) || []).length === 1,
+  "solo: only the Official Record % appears (the header chip), nothing else");
 
 // ── 4. The two-column comparison still exists ───────────────────────────────
 // Curated public-record evidence present → the sheet this was originally built for,

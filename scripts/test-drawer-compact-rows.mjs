@@ -303,7 +303,34 @@ if (HEAD_SRC && HEAD_SRC !== SRC) {
     rows.sort((a, b) => a.i - b.i);
     return '<table class="pdxlg-t">' + thead + rows.map((r) => r.html).join("") + '</table>';
   });
-  const norm = (s) => sortActs(noFold(noQp(s)))
+  // DELIBERATE CHANGE (Dec 26 2026): the drawer no longer prints "The short
+  // version" (<div class="pdxdos">…</div>) or the 🏛️ "Official Record" panel
+  // heading (pdxgap-side-h, its subtitle and lane label). The panel's contents
+  // stay in an unheaded block marked data-pdxgap-record-detail. Set exactly those
+  // pieces aside on both sides so everything else still compares byte for byte.
+  const dropDiv = (s, open) => {
+    let out = String(s || "");
+    for (;;) {
+      const i = out.indexOf(open);
+      if (i < 0) return out;
+      const re = /<div\b|<\/div>/g;
+      re.lastIndex = i;
+      let depth = 0, m, end = -1;
+      while ((m = re.exec(out))) {
+        depth += m[0] === "</div>" ? -1 : 1;
+        if (depth === 0) { end = m.index + m[0].length; break; }
+      }
+      if (end < 0) return out;
+      out = out.slice(0, i) + out.slice(end);
+    }
+  };
+  const dropModalDupes = (s) => dropDiv(String(s || ""), '<div class="pdxdos">')
+    .replace(/<div class="pdxgap-side-h">[\s\S]*?<\/div>\s*<div class="pdxgap-side-sub">[\s\S]*?<\/div>\s*<div class="pdxgap-lane-lb">[\s\S]*?<\/div>/g, "")
+    .replace(/ data-pdxgap-record-detail="[^"]*"/g, "")
+    // With no quoted act the panel's empty-state line ("Limited voting record",
+    // "No qualifying votes on record yet") is no longer printed either.
+    .replace(/<div class="pdxgap-side-empty">[\s\S]*?<\/div>/g, "");
+  const norm = (s) => dropModalDupes(sortActs(noFold(noQp(s))))
     // Header polish: wordmark at the top left, and the register line under the
     // person is a topic chip (and a link when the family table is present).
     .replace(/<a\b[^>]*class="pdxgap-brand"[\s\S]*?<\/a>/g, "")

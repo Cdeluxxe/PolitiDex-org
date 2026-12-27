@@ -469,7 +469,11 @@ section("5 · both lanes, all four surfaces");
   // The lane's own nouns survive the unification: an executive record is counted in
   // actions, never in votes. (The glossary chip below still teaches "roll-call vote"
   // as a term — that is a definition, not a count of this president's record.)
-  has(REF, "judged actions", "the executive dossier does not count in the executive lane's noun");
+  // "The short version" (which printed "N judged actions on this issue") is no
+  // longer in the dossier (Dec 26 2026). The executive lane's own noun still has
+  // to be what the sheet uses: actions, never votes.
+  has(REF, "executive actions", "the executive dossier does not speak in the executive lane's noun");
+  hasnt(REF, "judged votes", "the executive dossier counts in the congressional noun");
   ok(!/\d+ votes/.test(REF), "the executive dossier counts votes for a president");
   // And the congressional one still says votes.
   has(String(C.gapViewHtml(MEMBER, ISSUE)), "judged votes", "the congressional dossier lost its lane noun");
