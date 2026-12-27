@@ -264,6 +264,16 @@
       // POLARITY: 'support' = keep or widen SNAP funding or eligibility. 'oppose' = cut it,
       // shift costs to states, or narrow who qualifies. No `lean`.
       snap_benefits: { label: '🛒 SNAP Food Assistance', chip: 'Protect SNAP food assistance funding and eligibility', cat: 'gov', parent: 'gov_services', stanceKeys: [], keywords: ['snap','food stamps','snap benefits','supplemental nutrition assistance program','food assistance'] },
+      // SNAP Nutrition Rules key (Dec 27, 2026); added at the owner's request for
+      // Thomas Massie's posts calling for sugary drinks to be cut from SNAP (MAHA nutrition rules).
+      // SCOPE (snap_nutrition_rules): what SNAP benefits may be spent on — nutrition rules such as
+      // barring sugary drinks, candy or other unhealthy items, and MAHA-style healthy-food rules.
+      // Distinct from snap_benefits, which tracks SNAP funding, benefit size, state cost-sharing
+      // and who qualifies. A narrower key under SNAP Food Assistance, same family.
+      // POLARITY: 'support' = restrict what SNAP can buy or add nutrition rules (for example,
+      // no sugary drinks). 'oppose' = keep SNAP purchases unrestricted. No `lean`.
+      snap_nutrition_rules: { label: '🥤 SNAP Nutrition Rules', chip: 'Restrict SNAP purchases of sugary drinks and other unhealthy items', cat: 'gov', parent: 'snap_benefits', stanceKeys: [], keywords: ['snap nutrition rules','snap nutrition','sugary drinks from snap','sugary soda with snap','soda snap','snap soda ban','snap junk food','healthy snap','maha snap','snap food restrictions','nutrition standards for snap'] },
+
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (postal_service): the U.S. Postal Service — funding, service standards, delivery cuts, pre-funding
       // rules and privatization. A narrower key under Invest in Public Services, same family.
@@ -626,6 +636,18 @@
       // child tax credit & family support, same family. Child-care costs stay on child_care.
       // POLARITY: 'support' = raise it or widen who gets it. 'oppose' = cut it or add limits.
       // No `lean`.
+      // Federal Role in Child Care key (Dec 27, 2026); added at the owner's request for
+      // Thomas Massie's Dec 31, 2025 post questioning the federal government's role in daycare.
+      // SCOPE (federal_childcare_role): whether the federal government should fund or provide
+      // childcare services at all — the federal role itself, including whether federal help
+      // reaches family, relative or stay-at-home care. Distinct from child_care, which tracks
+      // support or oppose for specific subsidized childcare programs, costs and pre-K access.
+      // A narrower key under Affordable Child Care, same family.
+      // POLARITY: 'support' = the federal government should fund or provide childcare.
+      // 'oppose' = it should not. 'mixed' = questions or conditions the federal role without
+      // taking a side. No `lean`.
+      federal_childcare_role: { label: '🧸 Federal Role in Child Care', chip: 'Whether the federal government should fund or provide childcare services', cat: 'family', parent: 'child_care', stanceKeys: [], keywords: ['federal role in child care','federal role in childcare','federal daycare','federal child care','federal childcare','government daycare','government-provided daycare','federally funded daycare',"federal government’s role to provide daycare"] },
+
       child_tax_credit: { label: '👶 Child Tax Credit', chip: 'Keep and expand the child tax credit, including for families with low earnings', cat: 'family', parent: 'family_support', stanceKeys: [], keywords: ['child tax credit','ctc','refundable child tax credit','per-child credit'] },
 
       // ── Healthcare ──
@@ -1207,6 +1229,17 @@
       homeless:           { label: '🏕 Homelessness Policy', chip: 'Tackle homelessness with shelter, mental-health and addiction services, and keeping public spaces clear', cat: 'housing', stanceKeys: [], keywords: ['homeless','homelessness','unhoused','homeless encampment','encampment','homeless shelter','shelter','housing first','panhandling','vagrancy','transient','street homelessness','tent','mental health','addiction','wraparound services'] },
       property_tax:       { label: '🏡 Lower Property Taxes (Housing)', chip: 'Cap property taxes so families and seniors can afford to stay in their homes', cat: 'housing', parent: 'prop_tax', stanceKeys: [], keywords: ['property tax','property taxes','homeowner','home value','assessment','tax relief','seniors','fixed income','homestead','escrow'] },
       housing_first_time: { label: '🔑 Help First-Time Buyers', chip: 'Help first-time and young buyers afford their first home', cat: 'housing', parent: 'housing', stanceKeys: [], keywords: ['first-time buyer','first time home','down payment','starter home','young families','homeownership','home buyer','first home','american dream','mortgage rate','closing costs'] },
+      // Long-Term Mortgages key (Dec 27, 2026); added at the owner's request for
+      // Thomas Massie's post criticizing 50-year mortgages.
+      // SCOPE (housing_long_term_mortgages): very long mortgage terms, such as 50-year
+      // mortgages and other proposals to stretch home loans well past the standard 30 years.
+      // Distinct from housing_first_time, which tracks help for first-time and young buyers
+      // (down payments, starter homes), and from housing, which tracks affordability as a whole.
+      // A narrower key under Housing Affordability, same family.
+      // POLARITY: 'support' = offer, back or expand 50-year or other very long mortgage terms.
+      // 'oppose' = reject or criticize 50-year or other very long mortgage terms. No `lean`.
+      housing_long_term_mortgages: { label: '🏦 Long-Term Mortgages', chip: 'Offer 50-year and other very long-term home mortgages', cat: 'housing', parent: 'housing', stanceKeys: [], keywords: ['50-year mortgage','50 year mortgage','fifty-year mortgage','fifty year mortgage','long-term mortgage','long term mortgage','40-year mortgage','mortgage term','mortgage length'] },
+
       // More keys pass, batch 3 (Dec 2026); keys only, no position seeded.
       // SCOPE (institutional_homebuyers): large investors and corporate landlords buying single-family homes. A separate key:
       // housing supply advocates and affordability advocates can split on this, so it does not
@@ -2148,7 +2181,7 @@
     var CORE_NATIONAL_ISSUES = [
       { key: 'economy_cost_of_living', label: '💵 Economy, Cost of Living & Infrastructure',
         blurb: 'Jobs, wages, inflation, taxes on households, housing, the cost of raising children, money and digital assets, the rules the tech and AI industries build under, and the public works — roads, transit, broadband — the rest of it runs on.',
-        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation'] },
+        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','housing_long_term_mortgages','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
         keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits'] },
@@ -2157,7 +2190,7 @@
         keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety','disability_services','cancer_screening','health_price_transparency','gmo_rules','prior_auth_reform','pharma_liability'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
-        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge','balanced_budget_amendment'] },
+        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','snap_nutrition_rules','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge','balanced_budget_amendment'] },
       { key: 'abortion_repro', label: '🕊 Abortion / Reproductive Rights',
         blurb: 'Abortion access, limits and exceptions, and reproductive freedom.',
         keys: ['pro_life','repro_balance','pro_choice','ivf_access','mifepristone','contraception_access'] },

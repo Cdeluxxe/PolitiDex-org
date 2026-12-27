@@ -643,6 +643,69 @@
   }
   function later(fn, ms) { var t = setTimeout(fn, ms); introTimers.push(t); return t; }
 
+
+  // ── Public gap / idea submission (fire-and-forget, never blocks chat) ──
+  var gapSubmitBusy = false;
+  var gapConfirmTimer = null;
+
+  function toggleGapSubmit(open) {
+    if (!ui || !ui.gapBox) return;
+    var show = open === true ? true : open === false ? false : ui.gapBox.hidden;
+    ui.gapBox.hidden = !show;
+    if (ui.gapTrigger) ui.gapTrigger.setAttribute('aria-expanded', show ? 'true' : 'false');
+    if (show && ui.gapLabel) {
+      try { ui.gapLabel.focus({ preventScroll: true }); } catch (e) { try { ui.gapLabel.focus(); } catch (e2) {} }
+    }
+    if (!show && ui.gapNote && !gapSubmitBusy) ui.gapNote.textContent = '';
+  }
+
+  function submitGapReport() {
+    if (!ui || !ui.gapForm || gapSubmitBusy) return;
+    var label = ui.gapLabel ? String(ui.gapLabel.value || '').trim() : '';
+    var kindEl = ui.gapForm.querySelector('input[name="pdx-co-gap-kind"]:checked');
+    var kind = kindEl ? String(kindEl.value || 'missing_politician') : 'missing_politician';
+    if (label.length < 3) {
+      if (ui.gapNote) ui.gapNote.textContent = 'Add a short label first.';
+      return;
+    }
+    var payload = {
+      kind: kind,
+      label: label.slice(0, 80),
+      page: (function () {
+        try { return String(location.pathname || '/').slice(0, 120); } catch (e) { return '/'; }
+      })(),
+      website: ui.gapHp ? String(ui.gapHp.value || '') : ''
+    };
+    gapSubmitBusy = true;
+    if (ui.gapNote) ui.gapNote.textContent = 'Sending…';
+    var done = function (msg) {
+      gapSubmitBusy = false;
+      if (ui.gapNote) ui.gapNote.textContent = msg;
+      if (ui.gapLabel) ui.gapLabel.value = '';
+      if (gapConfirmTimer) clearTimeout(gapConfirmTimer);
+      gapConfirmTimer = setTimeout(function () {
+        if (ui && ui.gapBox) toggleGapSubmit(false);
+      }, 2200);
+    };
+    try {
+      fetch('/api/compass-gap-submit', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).then(function (r) {
+        if (r.status === 429) done('Thanks. Please wait a bit before sending another flag.');
+        else if (r.ok) done('Thanks. Flagged for review.');
+        else done('Could not send that flag just now.');
+      }).catch(function () {
+        done('Could not send that flag just now.');
+      });
+    } catch (e) {
+      done('Could not send that flag just now.');
+    }
+  }
+
   function buildOverlay() {
     if (doc.getElementById(ROOT_ID)) return null;
     ensureCss();
@@ -689,6 +752,7 @@
               '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="read-a-bill"><strong>Read a Bill</strong><span>Decode a bill timeline &amp; roll-call votes</span></button>' +
               '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="compare-and-align"><strong>Compare &amp; Align</strong><span>Set your stances &amp; view saved work</span></button>' +
               '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="grab-a-share-card"><strong>Grab a Share Card</strong><span>Create a verifiable receipt to share</span></button>' +
+              '<button type="button" class="pdx-co-wt-pick-btn" data-co-walkthrough="education-hub-tour"><strong>Education Hub Tour</strong><span>Visual tour of the Voter Academy lessons</span></button>' +
             '</div>' +
           '</div>' +
           '<div class="pdx-co-log" role="log" aria-live="polite"></div>' +
@@ -699,12 +763,32 @@
             '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-mic" data-co="mic" aria-pressed="false" aria-label="Unmute mic — start listening" title="Mic mute / unmute (never interrupts Compass)"><span class="pdx-co-chat-mic-ico" aria-hidden="true">&#127908;</span><span class="pdx-co-mic-label">Unmute mic</span></button>' +
           '</form>' +
+          '<div class="pdx-co-gap-submit" hidden>' +
+            '<form class="pdx-co-gap-form" novalidate>' +
+              '<p class="pdx-co-gap-title">Report a gap or share an idea</p>' +
+              '<div class="pdx-co-gap-kinds" role="radiogroup" aria-label="What are you flagging?">' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="missing_politician" checked /> Missing politician</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="wrong_stance" /> Wrong stance</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="broken_link" /> Broken link</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="feature_idea" /> Feature idea</label>' +
+              '</div>' +
+              '<label class="sr-only" for="pdx-co-gap-label" style="position:absolute;left:-9999px">Short label for the gap or idea</label>' +
+              '<input id="pdx-co-gap-label" class="pdx-co-gap-label" type="text" maxlength="80" autocomplete="off" placeholder="Short label, like Jane Doe or dark mode" />' +
+              '<input class="pdx-co-gap-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
+              '<div class="pdx-co-gap-actions">' +
+                '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send flag</button>' +
+                '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="gap-cancel">Cancel</button>' +
+              '</div>' +
+              '<p class="pdx-co-gap-note" role="status" aria-live="polite"></p>' +
+            '</form>' +
+          '</div>' +
           '<div class="pdx-co-livebar">' +
             '<span class="pdx-co-status" aria-live="polite">Ready</span>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-stop" data-co="voice-stop" hidden>&#9632; Stop voice</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm" data-co="dock-side" title="Minimize Compass — park it quietly on the side edge until clicked" aria-label="Minimize Compass">Minimize</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-chat-pause" data-co="pause" aria-pressed="false" aria-label="Disconnect Compass" title="Disconnect Compass"><span class="pdx-co-conn-ico" aria-hidden="true"></span><span class="pdx-co-conn-label">Disconnect</span></button>' +
             '<button type="button" class="pdx-co-settings-link pdx-co-settings-btn" data-co="profile">Compass Profile</button>' +
+            '<button type="button" class="pdx-co-gap-trigger" data-co="gap-open" aria-expanded="false" aria-controls="pdx-co-gap-label">Didn&apos;t find what you needed?</button>' +
             '<span class="pdx-co-budget" hidden></span>' +
           '</div>' +
         '</div>' +
@@ -796,6 +880,12 @@
       profileToggle: el.querySelector('.pdx-co-profile-toggle'),
       wtPicker: el.querySelector('.pdx-co-wt-picker'),
       wtToggle: el.querySelector('[data-co="walkthroughs"]'),
+      gapBox: el.querySelector('.pdx-co-gap-submit'),
+      gapForm: el.querySelector('.pdx-co-gap-form'),
+      gapLabel: el.querySelector('#pdx-co-gap-label'),
+      gapNote: el.querySelector('.pdx-co-gap-note'),
+      gapTrigger: el.querySelector('[data-co="gap-open"]'),
+      gapHp: el.querySelector('.pdx-co-gap-hp'),
       profileQuotaTxt: el.querySelector('.pdx-co-profile-quota-txt'),
       profileQuotaFill: el.querySelector('.pdx-co-profile-quota-fill'),
       profileStatus: el.querySelector('.pdx-co-profile-status')
@@ -2336,9 +2426,33 @@
     return true;
   }
 
+  /* Education Hub visual tour: "tour the education hub", "walk me through the
+     voter academy", "show me around the academy" start the guided tour locally. */
+  function isEducationHubTourRequest(text) {
+    var t = String(text || '').toLowerCase().replace(/[\u2019']/g, "'").replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!t) return false;
+    if (!/\b(education hub|voter academy|academy|learn page|education page)\b/.test(t)) return false;
+    return /\b(tour|walk me through|walk through|walkthrough|show me around|guide me (through|around)|step by step)\b/.test(t);
+  }
+
+  function startEducationHubTourFromRequest(text) {
+    appendMessage('user', text);
+    if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
+    if (startGuidedWalkthrough('education-hub-tour')) {
+      appendMessage('bot', 'Starting the Education Hub tour. I will walk you through each section of the Voter Academy.');
+      return true;
+    }
+    return false;
+  }
+
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    if (isEducationHubTourRequest(text)) {
+      cancelActiveTourForQuery();
+      stopMiniPageTour(true);
+      if (startEducationHubTourFromRequest(text)) return;
+    }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) {
       if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
       return;
@@ -2577,6 +2691,11 @@
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) return;
+    if (isEducationHubTourRequest(text)) {
+      cancelActiveTourForQuery();
+      stopMiniPageTour(true);
+      if (startEducationHubTourFromRequest(text)) return;
+    }
     cancelActiveTourForQuery();
     stopMiniPageTour(true);
     if (inPlaceVoice && ui && ui.chat.hidden) setGlimpse('You: "' + text + '"', 'thinking');
@@ -3438,6 +3557,83 @@
           target: 'profile-share',
           tip: 'Tap Share Card to grab a verifiable, source-backed PolitiDex receipt you can download or post anywhere.',
           allowAutoClick: true
+        }
+      ]
+    },
+    {
+      id: 'education-hub-tour',
+      title: 'Education Hub Tour',
+      summary: 'A visual tour of the Voter Academy Education Hub, section by section.',
+      steps: [
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-lessons',
+          tip: 'Welcome to the Voter Academy, the PolitiDex Education Hub. Ten short, self-paced lessons show how power, money, and your vote really work.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-progress',
+          fallbackSelector: '.va-progress-wrap',
+          tip: 'Your Progress tracks how many lessons you have opened, so you can pick up right where you left off.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-controls',
+          fallbackSelector: '.va-controls',
+          tip: 'Use Expand All Lessons to open every lesson at once, or Collapse All to tidy the page back up.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-foundations',
+          fallbackSelector: '#va-track-foundations',
+          tip: 'Track I, Foundations: how the U.S. government works, what each office actually controls, and how a bill becomes law.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-lesson-first',
+          tip: 'Tap any lesson title to open it. Inside, Compass handoff buttons can walk you through the same idea live on the real site.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-documents',
+          fallbackSelector: '#va-track-documents',
+          tip: 'Track II, Decode the Documents: how to read a bill, promises versus reality, and how to spot media spin.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-money',
+          fallbackSelector: '#va-track-money',
+          tip: 'Track III, Follow the Money: campaign finance, wealth transparency, and the red flags worth watching.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-track-rights',
+          fallbackSelector: '#va-track-rights',
+          tip: 'Track IV, Know Your Rights: the Constitution, your rights as a voter, and links to check your registration and polling place.',
+          allowAutoClick: false
+        },
+        {
+          route: '/academy',
+          matchPathRe: /^\/(?:academy|education|learn)(?:\.html)?\/?$/i,
+          target: 'academy-next-steps',
+          fallbackSelector: '.va-foot',
+          tip: 'That is the Education Hub tour. When you are ready, head to See Your Reps or Work Your Ballot and put what you learned to work.',
+          allowAutoClick: false
         }
       ]
     }
@@ -6326,6 +6522,8 @@
         setDrawerView(curView === 'profile' ? 'chat' : 'profile');
       }
       else if (act === 'chat-view') setDrawerView('chat');
+      else if (act === 'gap-open') toggleGapSubmit(ui.gapBox ? ui.gapBox.hidden : true);
+      else if (act === 'gap-cancel') toggleGapSubmit(false);
       else if (act === 'dock-side') { markCompassMinimized(true); setRoamingMode('dock', { closeDrawer: true }); }
       else if (act === 'preview-voice') {
         unlockSpeech();
@@ -6357,6 +6555,14 @@
       });
     }
 
+    if (ui.gapForm) {
+      ui.gapForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        submitGapReport();
+      });
+    }
+
     ui.form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       unlockSpeech();
@@ -6382,6 +6588,7 @@
 
     doc.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
+      if (ui && ui.gapBox && !ui.gapBox.hidden) { toggleGapSubmit(false); return; }
       if (introActive) { cancelIntro(true); return; }
       if (ui && (!ui.chat.hidden || !ui.welcome.hidden)) {
         if (controller && state !== 'idle') { try { controller.stopAndRevert(); } catch (e) {} }

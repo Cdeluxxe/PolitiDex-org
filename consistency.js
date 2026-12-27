@@ -22186,6 +22186,53 @@
       "Created the three-judge panel reassignment mechanism invoked by Utah to seek transfer of the Great Salt Lake public-trust lawsuit.",
     'H.B. 392|2026GS|gov_transparency':
       "Granted the attorney general an unconditional right to intervene in civil actions challenging the constitutionality of state statutes.",
+    // Thomas Massie flagship record fill (PR #1972): plain-English effect lines for the
+    // 8 added 119th bills, written from each bill's GovInfo text (engrossed for H.R. 2267,
+    // introduced for the rest). Pending bills open "Would".
+    'H.R. 2267|119|gov_transparency':
+      'Would require a yearly report on the demographics of people a NICS check found ineligible to buy a gun; House passed by voice vote.',
+    'H.R. 2267|119|congress_oversight':
+      'Would send the yearly NICS denial report, including denials overturned on appeal, to the House and Senate Judiciary Committees.',
+    'H.R. 2267|119|gun_rights':
+      'Would put on record who the federal background check blocks from buying a firearm and how often appeals reverse those denials.',
+    'H.R. 3795|119|audit_spending':
+      'Would have an independent auditor assay, inventory and audit all U.S. gold reserves, including leases, swaps and 50 years of sales.',
+    'H.R. 3795|119|gov_transparency':
+      'Would post the gold audit report and the source materials behind it on the internet, allowing redactions only for physical security details.',
+    'H.R. 3795|119|sound_money':
+      'Would account for all gold the U.S. Government or the Federal Reserve has a direct or indirect interest in, including gold held abroad.',
+    'H.R. 5066|119|gun_rights':
+      'Would strike the federal ban on knowingly possessing a firearm in a school zone and repeal the Gun-Free School Zones Act of 1990.',
+    'H.R. 5066|119|school_safety':
+      'Would repeal the Gun-Free School Zones Act of 1990, removing the federal restriction on possessing a firearm in a school zone.',
+    'H.R. 5066|119|states_federal_power':
+      'Would repeal the federal Gun-Free School Zones Act, removing the federal rule on firearms near schools.',
+    'H.R. 7601|119|public_health_vs_chemical_liability':
+      'Would let people harmed by phosphorus or glyphosate exposure sue the makers and sellers, and bar those companies from civil immunity.',
+    'H.R. 7601|119|pesticide_rules':
+      'Would bar glyphosate makers from defending a suit by saying production followed the 2026 executive order or the Defense Production Act.',
+    'H.R. 7601|119|checks_balances':
+      'Would bar federal funds from being used to implement, administer or enforce the February 18, 2026 glyphosate executive order.',
+    'H.R. 7601|119|states_federal_power':
+      'Would state that the glyphosate liability section does not preempt, displace or limit any right or remedy available under state law.',
+    'H.R. 8470|119|privacy_rights':
+      'Would require a warrant for searches, including access to third-party personal data, and bar warrantless biometric and plate collection.',
+    'H.R. 8470|119|fisa_surveillance':
+      "Would require a warrant before government surveillance or monitoring of a person's communications, internet use, finances or travel.",
+    'H.R. 8591|119|lower_taxes':
+      'Would exclude from gross income the gain on selling qualified farm property to a spouse, lineal descendant or other qualified family member.',
+    'H.R. 8591|119|rural_ag':
+      "Would limit the gain exclusion to land owned and used as a farm, and delay the buyer's basis increase until it is held 10 years.",
+    'H.R. 10221|119|privacy_rights':
+      'Would bar federal funds for automated license plate and biometric camera systems and require federally funded ones removed within 180 days.',
+    'H.R. 10221|119|cut_spending':
+      'Would cut off federal spending on covered camera systems and withhold funds from violators until they repay the Treasury.',
+    'H.R. 10221|119|border_security':
+      'Would exempt camera systems within 1 mile of the northern or southern border used primarily for border security.',
+    'H.R. 11387|119|right_to_repair':
+      'Would make it lawful to bypass access controls, and to provide the tools, to diagnose, maintain or repair digital electronic equipment.',
+    'H.R. 11387|119|cybersecurity':
+      'Would make it lawful to bypass access controls on digital electronic equipment for good-faith testing or correction of a security flaw.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

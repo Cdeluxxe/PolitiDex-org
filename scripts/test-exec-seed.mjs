@@ -86,7 +86,7 @@ const MIGRATION_RELS = [
   // Wave 17: eight 2025 Trump executive orders closing stance-only gaps.
   "netlify/database/migrations/20270101001063_exec_actions_wave17_trump_flagship.sql",
   // Wave 18: President Trump Term 1 (2017-2021) executive orders, memoranda and proclamations.
-  "netlify/database/migrations/20270101001066_exec_actions_wave18_trump_term1.sql",
+  "netlify/database/migrations/20270101001070_exec_actions_wave18_trump_term1.sql",
   // Wave 19: Executive Order 14387, elemental phosphorus and glyphosate-based herbicide supply.
   "netlify/database/migrations/20270101001068_exec_actions_wave19_eo14387.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
