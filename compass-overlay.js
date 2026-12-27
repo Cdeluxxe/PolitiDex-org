@@ -941,9 +941,12 @@
       sawMd = true;
       if (md.index > mdLast) appendBareLinkedText(container, str.slice(mdLast, md.index));
       var href = md[2];
-      if (/^\/[a-z0-9\/_-]+(?:\?[a-z0-9_=&%-]+)?(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0) {
+      // Bill files (/b/<sitting>/<number>) carry dots and %20, e.g. /b/119/H.R.%204405.
+      var billHref = typeof canonicalCompassBillFileRoute === 'function' ? canonicalCompassBillFileRoute(href) : '';
+      if (billHref || (/^\/[a-z0-9\/_-]+(?:\?[a-z0-9_=&%-]+)?(?:#[a-z0-9_-]+)?$/i.test(href) && href.indexOf('//') !== 0)) {
         var mda = doc.createElement('a');
-        mda.className = 'pdx-co-inline-link';
+        mda.className = 'pdx-co-inline-link' + (billHref ? ' pdx-co-bill-link' : '');
+        if (billHref) href = billHref;
         mda.setAttribute('href', enrichFindHref(href));
         if (/^\/sunlight/i.test(href)) mda.setAttribute('data-sunlight-link', '1');
         mda.textContent = md[1];
@@ -989,6 +992,8 @@
     var d = doc.createElement('div');
     d.className = 'pdx-co-msg pdx-co-msg-' + role;
     if (role === 'compass') {
+      // Bill choice replies list one bill link per line.
+      d.classList.toggle('pdx-co-msg-lines', String(text).indexOf('\n') !== -1);
       appendLinkedText(d, text);
       if (typeof setTopStripLine === 'function') setTopStripLine(text);
     } else d.textContent = text;
@@ -1344,6 +1349,33 @@
     return null;
   }
 
+  function generalProfileArrival() {
+    try {
+      var path = String((root.location && root.location.pathname) || '');
+      if (path.indexOf('/p/') !== 0) return false;
+      var hash = String((root.location && root.location.hash) || '').replace(/^#/, '').toLowerCase();
+      if (hash && hash !== 'top') return false;
+      var q = String((root.location && root.location.search) || '');
+      if (/[?&](topic|filter|tab|issue|record)=/i.test(q)) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  function scrollGeneralProfileToTop() {
+    if (!generalProfileArrival()) return;
+    var snap = function () {
+      if (!generalProfileArrival()) return;
+      try { root.scrollTo(0, 0); } catch (e) { try { root.scrollTo({ top: 0, left: 0 }); } catch (e2) {} }
+      try { if (doc.documentElement) doc.documentElement.scrollTop = 0; } catch (e) {}
+      try { if (doc.body) doc.body.scrollTop = 0; } catch (e) {}
+      try {
+        var mb = doc.getElementById('modal-body');
+        if (mb) mb.scrollTop = 0;
+      } catch (e) {}
+    };
+    snap();
+    [80, 250, 600, 1200, 2200].forEach(function (ms) { setTimeout(snap, ms); });
+  }
+
   function runArrivalMiniPageTour(opts) {
     opts = opts || {};
     if (tourActive || heroActive || firstIntroLocked) return false;
@@ -1378,7 +1410,12 @@
         try { target.classList.add('pdx-co-minitour-spot'); } catch (e) {}
         try {
           var tr = target.getBoundingClientRect();
-          if (tr.top < 0 || tr.top > (root.innerHeight || 800) * 0.78) {
+          // A general politician-profile arrival must stay at the top of the
+          // profile. The Word vs Action mini-tour used to scroll that section
+          // into the middle of the screen.
+          if (tour.key === 'politician' && generalProfileArrival()) {
+            scrollGeneralProfileToTop();
+          } else if (tr.top < 0 || tr.top > (root.innerHeight || 800) * 0.78) {
             target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
           }
         } catch (e) {}
@@ -4782,7 +4819,18 @@
         var route = nav ? (typeof nav === 'string' ? nav : (nav.route || nav.tab || '')) : '';
         if (route && String(route).charAt(0) === '/') pn = inferCompassPageNav(route);
       }
-      if (!pn) return;
+      if (!pn) {
+        // Routes such as /me are real navigations but have no page-nav hint.
+        // Still close the full overlay so it does not cover the destination.
+        var navAny = dirs.navigate || dirs.open_tab;
+        var routeAny = navAny ? (typeof navAny === 'string' ? navAny : (navAny.route || navAny.tab || '')) : '';
+        if (routeAny && String(routeAny).charAt(0) === '/' && String(routeAny).indexOf('//') !== 0) {
+          dismissBlockingWelcomeForPageNav();
+          collapseCompassPanelForPageNav();
+          try { if (ss()) ss().setItem(PAGE_NAV_KEY + '_collapsed', '1'); } catch (e) {}
+        }
+        return;
+      }
       if (pn.chip) { pageNavChipPending = pn.chip; return; }
       var nav2 = dirs.navigate || dirs.open_tab;
       var route2 = nav2 ? (typeof nav2 === 'string' ? nav2 : (nav2.route || nav2.tab || '')) : '';
@@ -4822,6 +4870,7 @@
     dismissBlockingWelcomeForPageNav();
     collapseCompassPanelForPageNav();
     landCompassPageNav(o.pn || {});
+    if (!(o.pn && (o.pn.scroll === 'stances' || o.pn.scroll === 'topic'))) scrollGeneralProfileToTop();
     // Late welcome popups / chat restores: keep the page clear for a few seconds.
     [600, 1500, 3000].forEach(function (ms) {
       setTimeout(function () {
@@ -6074,10 +6123,51 @@
   var lastVvMax = null;
   var lastKeyboardOpen = false;
 
+  // Full-screen Compass chat on phones: lock the page behind it so scrolling the
+  // conversation never drags the page underneath.
+  var pageScrollLocked = false;
+  var pageScrollLockY = 0;
+  function syncPageScrollLock() {
+    var lock = false;
+    try { lock = !!(ui && ui.chat && !ui.chat.hidden && isMobileLayout()); } catch (e) { lock = false; }
+    if (lock === pageScrollLocked) return;
+    pageScrollLocked = lock;
+    try {
+      var b = doc.body, h = doc.documentElement;
+      if (lock) {
+        pageScrollLockY = root.pageYOffset || (h && h.scrollTop) || 0;
+        if (h) h.classList.add('pdx-co-modal-scroll-lock');
+        if (b) {
+          b.classList.add('pdx-co-modal-scroll-lock');
+          b.style.top = '-' + pageScrollLockY + 'px';
+        }
+      } else {
+        if (h) h.classList.remove('pdx-co-modal-scroll-lock');
+        if (b) {
+          b.classList.remove('pdx-co-modal-scroll-lock');
+          b.style.top = '';
+        }
+        try { root.scrollTo(0, pageScrollLockY); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+
+  var pageScrollLockWatched = false;
+  function watchChatVisibilityForScrollLock() {
+    if (pageScrollLockWatched || !ui || !ui.chat || typeof root.MutationObserver !== 'function') return;
+    pageScrollLockWatched = true;
+    try {
+      new root.MutationObserver(function () { syncPageScrollLock(); }).observe(ui.chat, { attributes: true, attributeFilter: ['hidden'] });
+      root.addEventListener('resize', syncPageScrollLock);
+    } catch (e) {}
+  }
+
   function syncDrawerToViewport() {
     if (!ui) return;
+    watchChatVisibilityForScrollLock();
     var open = !ui.chat.hidden || !ui.welcome.hidden;
     ui.root.classList.toggle('pdx-co-drawer-open', !ui.chat.hidden);
+    syncPageScrollLock();
     var vv = root.visualViewport;
     if (!open || !vv || !isMobileLayout()) {
       if (lastVvBottom !== null || lastVvMax !== null) {
@@ -6218,7 +6308,7 @@
         }
       }
       else if (act === 'voice-mute') toggleVoiceMuted();
-      else if (act === 'voice-stop') stopVoiceLoop();
+      else if (act === 'voice-stop') stopVoiceAndMute();
       else if (act === 'walkthroughs') {
         if (ui.wtPicker) {
           var nextHidden = !ui.wtPicker.hidden;
@@ -7661,6 +7751,18 @@
     }
     if (typeof syncTopBarMuteButtons === 'function') syncTopBarMuteButtons(mm, vm);
   }
+  // Full-overlay "Stop voice": same one-tap behavior as the mic button.
+  // Submit any buffered speech first, then mute the visitor mic and stop listening.
+  function stopVoiceAndMute() {
+    if (!micMuted() && voiceTurnBuf && voiceTurnBuf.hasPending()) {
+      try { voiceTurnBuf.flushNow(); } catch (e) {}
+    }
+    setMicMuted(true);
+    try { stopVoiceLoop(); } catch (e) {}
+    try { if (recorder && recorder.state === 'recording') stopMic(true); } catch (e) {}
+    syncDockControls();
+  }
+
   function toggleMicMuted() {
     if (micButtonLocked()) { syncDockControls(); return; } // locked muted during the first welcome intro
     if (compassDisconnected) {
@@ -7671,10 +7773,30 @@
       return;
     }
     clearFirstIntroMicCue();
-    // Tapping the mic while the visitor's speech is being transcribed submits that
-    // speech to Compass right away instead of discarding it and muting.
-    if (!micMuted() && voiceLoop && voiceTurnBuf && voiceTurnBuf.hasPending()) {
-      try { voiceTurnBuf.flushNow(); } catch (e) {}
+    // One tap = one toggle. A tap on a mic that is ON mutes right away.
+    // If the visitor already spoke and that speech is still buffered, submit
+    // it first so the spoken command is not discarded, then mute in the same tap.
+    // flushNow must run BEFORE mute/stopVoiceLoop: stopVoiceLoop cancels the
+    // buffer, and onCommit drops the transcript once the mic is muted.
+    if (!micMuted() && voiceLoop) {
+      if (voiceTurnBuf && voiceTurnBuf.hasPending()) {
+        try { voiceTurnBuf.flushNow(); } catch (e) {}
+      }
+      setMicMuted(true);
+      // Mute ONLY the user's mic — NEVER stop, cancel, or interrupt Compass while
+      // it is thinking, speaking, or running the tour.
+      try { stopVoiceLoop(); } catch (e) {}
+      try { if (recorder && recorder.state === 'recording') stopMic(true); } catch (e) {}
+      if (ui && ui.chat.hidden && state !== 'thinking' && state !== 'speaking' && !tourActive) {
+        setGlimpse('Mic muted — Compass is not listening. Tap the mic to talk again.', 'muted', 3500);
+      }
+      syncDockControls();
+      return;
+    }
+    // The open chat's mic button reads the stored mute flag only, so an unmuted
+    // mic whose listening loop paused still shows "Mute mic". A tap there mutes.
+    if (!micMuted() && !voiceLoop && ui && ui.chat && !ui.chat.hidden) {
+      setMicMuted(true);
       syncDockControls();
       return;
     }

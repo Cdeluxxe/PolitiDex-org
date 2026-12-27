@@ -828,7 +828,7 @@
            this list from scrolling the page behind the modal. */
         .pdx-map-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
           -webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
-        .pdx-map-head{display:flex;align-items:flex-start;gap:0.85rem;padding:1.1rem 1.25rem 0.85rem;flex-shrink:0;}
+        .pdx-map-head{position:static;display:flex;align-items:flex-start;gap:0.85rem;padding:1.1rem 1.25rem 0.85rem;flex-shrink:0;}
         .pdx-map-head-ico{font-size:1.7rem;line-height:1;width:2.9rem;height:2.9rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;
           border-radius:0.85rem;background:linear-gradient(135deg,rgba(192,21,42,0.25),rgba(30,58,138,0.25));border:1px solid rgba(255,255,255,0.12);}
         .pdx-map-title{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;line-height:1;letter-spacing:0.03em;color:#fff;}
@@ -841,7 +841,7 @@
         .pdx-map-search{padding:0 1.25rem 0.75rem;flex-shrink:0;}
         .pdx-map-search-field{display:flex;gap:0.5rem;align-items:stretch;}
         .pdx-map-search-input{flex:1;min-width:0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:0.95rem;letter-spacing:0.01em;
-          color:#fff;background:rgba(8,13,28,0.72);border:1.5px solid rgba(255,255,255,0.14);border-radius:0.7rem;padding:0.62rem 0.85rem;min-height:46px;
+          color:#f8fafc !important;caret-color:#f8fafc;-webkit-text-fill-color:#f8fafc;background:rgba(8,13,28,0.72);border:1.5px solid rgba(255,255,255,0.14);border-radius:0.7rem;padding:0.62rem 0.85rem;min-height:46px;
           transition:border-color 0.2s ease,box-shadow 0.2s ease;}
         .pdx-map-search-input::placeholder{color:#5d7299;}
         .pdx-map-search-input:focus{outline:none;border-color:rgba(245,200,66,0.65);box-shadow:0 0 0 3px rgba(245,200,66,0.12);}
@@ -3810,6 +3810,7 @@
       }
 
       modal.style.display = 'flex';
+      try { document.body.classList.add('pdx-district-map-open'); } catch (e) {}
       document.body.style.overflow = 'hidden';
       updateSelectionUI();
       // KEEP WHAT THE READER TYPED ACROSS A REMOUNT. This function can legitimately
@@ -3853,6 +3854,7 @@
       var modal = document.getElementById('district-map-modal');
       if (!modal) return;
       modal.style.display = 'none';
+      try { document.body.classList.remove('pdx-district-map-open'); } catch (e) {}
       document.body.style.overflow = '';
       // NOTHING KEEPS RUNNING BEHIND A CLOSED FINDER: every request is cancelled
       // and its token retired, so nothing late can paint here.

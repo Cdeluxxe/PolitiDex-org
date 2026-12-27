@@ -46,6 +46,10 @@ export function normalizeEntityText(s) {
     .replace(/[\u2019\u2018`]/g, "'")
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9'\s]/g, " ")
+    // "let's" is a contraction, not a possessive. Stripping 's turned
+    // "Let's see Thomas Massie's page" into "let see ...", which never
+    // matched a navigation verb, so Compass fell through to the model.
+    .replace(/\blet's\b/g, "lets")
     .replace(/'s(?=\s|$)/g, " ")
     .replace(/s'(?=\s|$)/g, "s")
     .replace(/'/g, "")
@@ -323,6 +327,124 @@ const BILL_NICKNAMES = {
   "bipartisan safer communities act": { sitting: "117", number: "S. 2938" },
 };
 
+// Nicknames that name MORE THAN ONE bill. "epstein transparency" fits both the
+// Epstein Files Transparency Act (H.R. 4405) and Epstein Files Transparency Act II
+// (H.R. 185), so Compass asks which one instead of guessing or giving up.
+// Only the two flagship bills are offered, so the spoken question stays short.
+const BILL_NICKNAME_CHOICES = {
+  "epstein transparency": [
+    { sitting: "119", number: "H.R. 4405", label: "Epstein Files Transparency Act" },
+    { sitting: "119", number: "H.R. 185", label: "Epstein Files Transparency Act II" },
+  ],
+  "epstein transparency bill": [
+    { sitting: "119", number: "H.R. 4405", label: "Epstein Files Transparency Act" },
+    { sitting: "119", number: "H.R. 185", label: "Epstein Files Transparency Act II" },
+  ],
+  "epstein transparency bills": [
+    { sitting: "119", number: "H.R. 4405", label: "Epstein Files Transparency Act" },
+    { sitting: "119", number: "H.R. 185", label: "Epstein Files Transparency Act II" },
+  ],
+  "epstein transparency act bill": [
+    { sitting: "119", number: "H.R. 4405", label: "Epstein Files Transparency Act" },
+    { sitting: "119", number: "H.R. 185", label: "Epstein Files Transparency Act II" },
+  ],
+};
+
+function billChoiceFor(want, index) {
+  const key = nicknameKey(String(want || "").replace(/\s+(?:please|for me|now|thanks|thank you)$/, ""));
+  const list = BILL_NICKNAME_CHOICES[key];
+  if (!list) return null;
+  const out = [];
+  for (const c of list) {
+    const hit = index.bills.find((b) => String(b.sitting) === c.sitting && String(b.number) === c.number);
+    if (hit) out.push({ bill: hit, label: c.label });
+  }
+  return out.length >= 2 ? out : null;
+}
+
+function isBillChoiceKey(want) {
+  return Object.prototype.hasOwnProperty.call(BILL_NICKNAME_CHOICES, nicknameKey(want));
+}
+
+const CHOICE_ORDINALS = ["first", "second", "third", "fourth"];
+
+function billChoiceTurn(choices, target) {
+  const parts = choices.map((c, i) => {
+    const ord = CHOICE_ORDINALS[i] || String(i + 1);
+    return "the " + ord + " one, " + c.label + " (" + c.bill.number + ")";
+  });
+  const links = choices.map((c, i) =>
+    (i + 1) + ". [" + c.bill.number + " \u2014 " + c.label + "](" + c.bill.route + ")"
+  );
+  const reply =
+    "Do you want " + parts.join(" or ") + "? Say \"the first one\" or \"the second one\", or tap a bill below.\n" +
+    links.join("\n");
+  return turn(reply, null, {
+    status: "ambiguous",
+    kind: "bill",
+    choice: true,
+    matches: choices.map((c) => c.bill.route),
+  });
+}
+
+// Follow-up after a bill choice question: "the first one", "second", "4405",
+// "H.R. 185", "the second bill please". Only used when the previous Compass
+// reply was a bill choice, so ordinary speech is never hijacked.
+export function resolveCompassBillChoiceFollowup(text, history, index = defaultCompassEntityIndex()) {
+  if (!Array.isArray(history) || !history.length) return null;
+  let prev = null;
+  for (let i = history.length - 1; i >= 0; i--) {
+    const h = history[i];
+    if (h && h.role === "assistant" && typeof h.content === "string") { prev = h.content; break; }
+  }
+  if (!prev || !/^Do you want the first one, /.test(prev.trim())) return null;
+  const routes = [];
+  const re = /\]\((\/b\/[^)\s]+)\)/g;
+  let m;
+  while ((m = re.exec(prev))) if (!routes.includes(m[1])) routes.push(m[1]);
+  if (routes.length < 2) return null;
+  const bills = routes.map((r) => index.bills.find((b) => b.route === r)).filter(Boolean);
+  if (bills.length !== routes.length) return null;
+
+  let norm = normalizeEntityText(text);
+  norm = norm.replace(/^(?:(?:hey |ok |okay )?compass )?(?:(?:please|um|uh|well|so|i want|i wanna|id like|i would like|lets do|let us do|lets go with|go with|ill take|i will take|give me|open|show me|pick|choose|select)\s+)*/, "");
+  norm = norm.replace(/\s+(?:please|thanks|thank you|one please)$/, "").trim();
+  if (!norm || norm.length > 60) return null;
+
+  let pick = -1;
+  const ord = /^(?:the\s+)?(first|1st|second|2nd|third|3rd|fourth|4th)(?:\s+(?:one|bill|option|act))?$/.exec(norm)
+    || /^(?:option|number|choice)\s+(one|two|three|four|1|2|3|4)$/.exec(norm)
+    || /^(one|two|1|2)$/.exec(norm);
+  if (ord) {
+    const map = { first: 0, "1st": 0, one: 0, "1": 0, second: 1, "2nd": 1, two: 1, "2": 1, third: 2, "3rd": 2, three: 2, "3": 2, fourth: 3, "4th": 3, four: 3, "4": 3 };
+    pick = map[ord[1]];
+  } else {
+    const cite = findBillCitation(text);
+    const bareNum = /^(?:the\s+)?(\d{2,5})(?:\s+one)?$/.exec(norm);
+    const num = cite ? cite.num : bareNum ? String(Number(bareNum[1])) : "";
+    if (num) {
+      const hits = bills.map((b, i) => ({ b, i })).filter(({ b }) => {
+        const p = parseBillNumber(b.number);
+        return p && p.num === num && (!cite || !cite.type || p.type === cite.type);
+      });
+      if (hits.length === 1) pick = hits[0].i;
+    }
+    if (pick < 0) {
+      // "the transparency act two" / "act ii" / "the original"
+      if (/\b(?:ii|2|two|second)\b$/.test(norm) && /\b(?:act|version|bill)\b/.test(norm)) pick = 1;
+      else if (/^(?:the\s+)?(?:original|first act|earlier one)$/.test(norm)) pick = 0;
+    }
+  }
+  if (pick < 0 && /^(?:neither|none|never mind|nevermind|cancel|no|nope|stop)$/.test(norm)) {
+    return turn("Okay, I won't open either bill. What would you like to look at next?", null, { status: "cancelled", kind: "bill" });
+  }
+  if (!(pick >= 0 && pick < bills.length)) {
+    if (QUESTION_RE.test(norm) || norm.split(" ").length > 6) return null;
+    return null;
+  }
+  return billTurn(bills[pick]);
+}
+
 function nicknameKey(want) {
   return String(want || "").replace(/^(?:the|a|an)\s+/, "").replace(/\s+/g, " ").trim();
 }
@@ -337,6 +459,9 @@ function resolveBillNickname(want, index) {
 function bareTitleOnly(norm) {
   const cleaned = norm.replace(/^(?:the|a|an)\s+/, "").trim();
   if (Object.prototype.hasOwnProperty.call(BILL_NICKNAMES, cleaned)) return true;
+  if (Object.prototype.hasOwnProperty.call(BILL_NICKNAME_CHOICES, cleaned)) return true;
+  const cleanedNoTail = cleaned.replace(/\s+(?:please|for me|now|thanks|thank you)$/, "").trim();
+  if (cleanedNoTail !== cleaned && Object.prototype.hasOwnProperty.call(BILL_NICKNAME_CHOICES, cleanedNoTail)) return true;
   if (!/\b(act|resolution|bill)$/.test(norm)) return false;
   const words = norm.split(" ").filter(Boolean);
   if (words.length < 2 || words.length > 14) return false;
@@ -418,7 +543,7 @@ export function detectCompassEntityNavIntent(text) {
     kind = "bill";
     explicit = true;
     const whole = target.replace(/\s+(?:bill file|bill page)$/, "").trim();
-    if (!Object.prototype.hasOwnProperty.call(BILL_NICKNAMES, nicknameKey(whole))) {
+    if (!Object.prototype.hasOwnProperty.call(BILL_NICKNAMES, nicknameKey(whole)) && !isBillChoiceKey(whole)) {
       target = target.replace(/^(?:the\s+)?bill\s+(?:called\s+|named\s+)?/, "").replace(/\s+(?:bill file|bill page|bill)$/, "").trim();
     }
   }
@@ -678,6 +803,11 @@ export function resolveCompassEntityNavigation(text, index = defaultCompassEntit
   const intent = detectCompassEntityNavIntent(text);
   if (!intent) return null;
   const { target, kind } = intent;
+
+  if (kind !== "person") {
+    const choices = billChoiceFor(target, index) || billChoiceFor(normalizeEntityText(text), index);
+    if (choices) return billChoiceTurn(choices, target);
+  }
 
   if (kind !== "person") {
     const c = intent.citation || findBillCitation(target);

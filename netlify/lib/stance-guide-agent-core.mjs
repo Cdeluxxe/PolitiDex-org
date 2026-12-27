@@ -26,6 +26,7 @@ import {
   buildCompassEntityIndex,
   defaultCompassEntityIndex,
   resolveCompassEntityNavigation,
+  resolveCompassBillChoiceFollowup,
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
@@ -770,10 +771,13 @@ async function loadEntityIndex(deps) {
   return defaultCompassEntityIndex();
 }
 
-async function resolveEntityJumpTurn(text, transcript, budgetEval, deps) {
+async function resolveEntityJumpTurn(text, transcript, budgetEval, deps, history) {
   if (typeof text !== "string" || !text.trim()) return null;
   try {
-    const intentTurn = resolveCompassEntityNavigation(text, defaultCompassEntityIndex());
+    // "The first one" / "the second one" / "4405" right after Compass asked which bill.
+    let intentTurn = null;
+    try { intentTurn = resolveCompassBillChoiceFollowup(text, history, defaultCompassEntityIndex()); } catch { intentTurn = null; }
+    if (!intentTurn) intentTurn = resolveCompassEntityNavigation(text, defaultCompassEntityIndex());
     if (!intentTurn) return null;
     let turn = intentTurn;
     if (turn.entity_jump && turn.entity_jump.status === "not_found" && deps && typeof deps.loadExtraBillRows === "function") {
@@ -938,7 +942,7 @@ export async function handleAgentRequest(body, deps) {
   }
 
   if (mode !== "voice" && typeof body?.message === "string") {
-    const entityTurn = await resolveEntityJumpTurn(body.message, null, budgetEval, deps);
+    const entityTurn = await resolveEntityJumpTurn(body.message, null, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
     const piTurn = politicianIssueNavTurn(body.message, null, budgetEval);
     if (piTurn) return piTurn;
@@ -1021,7 +1025,7 @@ export async function handleAgentRequest(body, deps) {
 
   // Politician / bill jumps (spoken), checked on the transcript.
   if (mode === "voice") {
-    const entityTurn = await resolveEntityJumpTurn(userText, transcript, budgetEval, deps);
+    const entityTurn = await resolveEntityJumpTurn(userText, transcript, budgetEval, deps, body?.history);
     if (entityTurn) return entityTurn;
   }
   if (mode === "voice") {

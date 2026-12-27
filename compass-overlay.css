@@ -2664,3 +2664,153 @@ html[data-pdx-compass-tour="active"] .pdx-co-glimpse[data-kind="handoff"] { disp
 .pdx-co-guest-cap-reset { margin: 0 0 0.45rem; font-size: 0.8rem; color: #b9c9e6; }
 .pdx-co-guest-cap-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
 .pdx-co-guest-cap-cta { text-decoration: none; }
+
+/* ══ Compass full-screen modal: solid header, scroll lock, compact top, chat border ══
+   Colt phone smoke test on Deploy Preview #1966. */
+#pdx-compass-overlay .pdx-co-chat.pdx-co-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#pdx-compass-overlay .pdx-co-chat.pdx-co-card[hidden] { display: none !important; }
+#pdx-compass-overlay .pdx-co-chat .pdx-co-card-head {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0 0.35rem;
+  background: #0B1628;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  isolation: isolate;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-card-head .pdx-co-head-actions {
+  flex-wrap: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-badge.pdx-co-wordmark {
+  flex: 0 0 auto;
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-chat-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-log {
+  position: relative;
+  z-index: 1;
+  border: 1.5px solid rgba(245, 197, 66, 0.55);
+  border-radius: 12px;
+  padding: 0.55rem 0.55rem 0.6rem;
+  background: rgba(7, 15, 31, 0.55);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form {
+  flex: 0 0 auto;
+  align-items: stretch;
+}
+#pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input {
+  min-height: 4.6rem;
+  padding: 0.65rem 0.75rem;
+}
+#pdx-compass-overlay .pdx-co-msg-lines { white-space: pre-line; }
+#pdx-compass-overlay .pdx-co-bill-link {
+  display: inline-block;
+  margin: 0.15rem 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 66, 0.7);
+  background: rgba(245, 197, 66, 0.12);
+  color: #ffe9a8;
+  font-weight: 700;
+  text-decoration: none;
+}
+html.pdx-co-modal-scroll-lock,
+body.pdx-co-modal-scroll-lock {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+body.pdx-co-modal-scroll-lock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+@media (max-width: 520px) {
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-head-actions .pdx-co-btn {
+    padding: 0.22rem 0.42rem;
+    font-size: 0.72rem;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-badge.pdx-co-wordmark {
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 4.8rem;
+  }
+  #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-btn-sm { width: 100%; }
+}
+
+/* Post-dismissal Compass question bubble: the global button rule forces
+   position:relative and a 48px min-height, so the close × sat in normal flow
+   at the top-left and left a tall empty band above the question. Pin it to the
+   top-right and give it a 40px tap target without growing the bubble. */
+.pdx-co-followup {
+  padding-top: 0.4rem;
+}
+.pdx-co-followup-q {
+  padding-right: 2.1rem;
+}
+.pdx-co-followup-x {
+  position: absolute !important;
+  top: 0.1rem;
+  right: 0.1rem;
+  left: auto;
+  width: 40px;
+  height: 40px;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  line-height: 1;
+  z-index: 2;
+}
+
+
+/* Colt: Compass lives only in the bottom-right FAB, not inside the global search box. */
+#pdx-eye-compass-btn {
+  display: none !important;
+}
+#pdx-compass-overlay[data-unified-eye="true"][data-surface="topstrip"] .pdx-co-orb-wrap {
+  display: flex !important;
+}
+
+/* Find Your Districts sits above the All-Seeing Eye strip while it is open. */
+#district-map-modal.pdx-map-overlay {
+  z-index: 2147483000 !important;
+}
+body:has(#district-map-modal[style*="flex"]) #pdx-compass-standalone-strip,
+body:has(#district-map-modal[style*="block"]) #pdx-compass-standalone-strip,
+body.pdx-district-map-open #pdx-compass-standalone-strip,
+body.pdx-district-map-open #pdx-compass-topstrip {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
