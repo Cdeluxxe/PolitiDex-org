@@ -93,6 +93,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001069_seed_exec_actions_wave19_trump_term2_batch2.sql",
   // Wave 20: Trump-only record completion, batch 3 — 38 second-term executive orders, EO 14147 through EO 14220.
   "netlify/database/migrations/20270101001072_seed_exec_actions_wave20_trump_term2_batch3.sql",
+  // Wave 21: Trump-only record completion, batch 4 — 38 second-term executive orders, EO 14223 through EO 14269.
+  "netlify/database/migrations/20270101001075_seed_exec_actions_wave21_trump_term2_batch4.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -178,7 +180,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 198, `the seed carries one hundred ninety-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 236, `the seed carries two hundred thirty-six actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -203,7 +205,7 @@ ok(SCOPE_ALL.kept.length > SCOPE_CUR.kept.length,
 ok(SCOPE_ALL.kept.length - SCOPE_CUR.kept.length === priorTerm.length,
   `every prior-term action survives the source gate and is reachable in the all-time scope (gap ${SCOPE_ALL.kept.length - SCOPE_CUR.kept.length}, prior-term rows ${priorTerm.length})`);
 
-const seenDocIds = new Set(), seenTitles = new Set(), seenFrDocs = new Set();
+const seenDocIds = new Set(), seenTitles = new Map(), seenFrDocs = new Set();
 for (const a of ACTIONS) {
   const id = a.documentId || "(no documentId)";
   ok(!!a.documentId, `${id}: has a documentId`);
@@ -212,9 +214,16 @@ for (const a of ACTIONS) {
   // Official titles can repeat across terms (the 2017 and 2025 Hiring Freeze
   // memoranda are both titled "Hiring Freeze"). documentId stays globally unique;
   // the title check is scoped to the term so a duplicated row inside one term still fails.
+  // Wave 21: official titles also repeat WITHIN term 47 — Executive Orders 14226 and
+  // 14231 are both titled "Amendment to Duties To Address the Flow of Illicit Drugs
+  // Across Our Northern Border" in the Federal Register. A repeated title is allowed
+  // only when the two rows are different Federal Register documents; the same
+  // document filed twice still fails.
   const titleKey = `${a.term}|${a.title}`;
-  ok(!seenTitles.has(titleKey), `${id}: title is unique within term ${a.term}`);
-  seenTitles.add(titleKey);
+  const priorTitle = seenTitles.get(titleKey);
+  ok(priorTitle === undefined || (!!a.frDocumentNumber && !!priorTitle && priorTitle !== a.frDocumentNumber),
+    `${id}: title is unique within term ${a.term}, unless it is a different Federal Register document`);
+  if (priorTitle === undefined) seenTitles.set(titleKey, a.frDocumentNumber || null);
 
   ok(!!TYPES.actionClasses[a.actionClass], `${id}: actionClass "${a.actionClass}" is in exec-action-types.json`);
   ok(!!EX.CLASSES[a.actionClass], `${id}: actionClass is renderable by the shipped lane`);
@@ -668,8 +677,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 152 && C.directive === 28 && C.vetoed_law === 7,
-    `class split is 11 laws + 152 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 190 && C.directive === 28 && C.vetoed_law === 7,
+    `class split is 11 laws + 190 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -757,7 +766,7 @@ if (sum && sumAll) {
   // action on rural_ag, pesticide_rules and public_health_vs_chemical_liability,
   // closing those three: 74 - 3 = 71, pinned by key below.
   // Batch 2 (wave 19, thirty second-term actions) closes fifteen of the seventy-one pinned holes: asylum_rules, bail_reform, cannabis_reform, edu_parental, flag_burning, free_speech, housing_first_time, immig_legal, immigrant_benefits, institutional_homebuyers, military_pay_families, pro_life, sanctuary_cities, usaid_foreign_aid, water_storage. 71 - 15 = 56, pinned by key below.
-  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "chips_manufacturing", "daca_dreamers", "datacenter_growth", "datacenter_power", "death_penalty", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "food_drug_safety", "food_safety", "gov_balance", "gov_services", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
+  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "daca_dreamers", "datacenter_growth", "death_penalty", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "food_drug_safety", "food_safety", "gov_balance", "gov_services", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
@@ -795,8 +804,8 @@ if (sum && sumAll) {
      Both were added as DEPTH on rows that were reading confident on one instrument,
      and both are revoked — which is the point. A depth pass that only found surviving
      instruments would be selecting, not reading. */
-  ok(sumAll.actions.rescinded === 16 && B.rescinded === 0,
-    `the sixteen revoked orders are reachable in the all-terms scope only (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
+  ok(sumAll.actions.rescinded === 17 && B.rescinded === 1,
+    `the revoked orders are reachable in the all-terms scope, and the one revoked current-term order (EO 14237) in the current scope (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
   ok(sum.allTimeTotal === ACTIONS.length, "the all-time total counts every sourced action");
   ok(sum.allTimeTotal > B.total,
     "the current-term summary discloses a larger all-time figure rather than presenting its own total as the whole record");
