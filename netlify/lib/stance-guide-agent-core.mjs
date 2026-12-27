@@ -120,8 +120,8 @@ export function pageManifestBlock(manifest) {
   const lines = [
     "SPATIAL STAGE DIRECTIONS (OPTIONAL):",
     '- You may include an optional "stage_directions" object in your JSON reply to glide beside, gaze toward, spotlight, or scroll to a visible landmark on the page (or politely open a tab/section when the visitor asks you to show them).',
-    '- Schema: "stage_directions": { "glide_to": "target_id_or_anchor", "gaze_at": "target_id", "spotlight": "target_id", "scroll_to": "target_id", "scale": "compact|normal|engaged", "point_and_teach": { "target": "target_id", "tip": "One short plain-English line telling them what this button does", "allowAutoClick": false }, "start_walkthrough": { "id": "who-reps-me|word-vs-action|read-a-bill|compare-and-align|grab-a-share-card" }, "navigate": { "route": "/reps", "label": "Who Represents Me" }, "walkthrough": [{ "target": "target_id", "label": "1. Tap Your Ballot", "action": "tap|hover", "waitMs": 950 }] }',
-    '- Use "start_walkthrough" with one of the 5 allowlisted IDs ("who-reps-me", "word-vs-action", "read-a-bill", "compare-and-align", "grab-a-share-card") when a visitor asks for a step-by-step guided tour of finding reps, Word vs Action, reading a bill, setting stances/comparing alignment, or grabbing a share card.',
+    '- Schema: "stage_directions": { "glide_to": "target_id_or_anchor", "gaze_at": "target_id", "spotlight": "target_id", "scroll_to": "target_id", "scale": "compact|normal|engaged", "point_and_teach": { "target": "target_id", "tip": "One short plain-English line telling them what this button does", "allowAutoClick": false }, "start_walkthrough": { "id": "who-reps-me|word-vs-action|read-a-bill|compare-and-align|grab-a-share-card|education-hub-tour" }, "navigate": { "route": "/reps", "label": "Who Represents Me" }, "walkthrough": [{ "target": "target_id", "label": "1. Tap Your Ballot", "action": "tap|hover", "waitMs": 950 }] }',
+    '- Use "start_walkthrough" with one of the 6 allowlisted IDs ("who-reps-me", "word-vs-action", "read-a-bill", "compare-and-align", "grab-a-share-card", "education-hub-tour") when a visitor asks for a step-by-step guided tour of finding reps, Word vs Action, reading a bill, setting stances/comparing alignment, grabbing a share card, or touring the Voter Academy Education Hub.',
     '- Use "point_and_teach" when showing a visitor where a specific button or control is on the current page: pick a teachable target from VISIBLE PAGE MANIFEST, write one short plain-English tip (under 220 chars), and set allowAutoClick: true only if a one-tap "Do it for me" shortcut would genuinely help.',
     '- Use "walkthrough" (alias "tap_sequence") with 1-8 steps when teaching a multi-step navigation flow on the page so the visible Compass Guided Pointer travels and taps through each target in sequence.',
     "- Only use target IDs listed in VISIBLE PAGE MANIFEST below, viewport anchors (top-left, top-right, bottom-left, bottom-right, center-left, center-right), or safe PolitiDex routes (/reps, /ballot, /library, /voice, /stances, /education, /#say-vs-do). Omit stage_directions when not helpful.",
@@ -162,6 +162,7 @@ export const ALLOWED_GUIDED_WALKTHROUGH_IDS = new Set([
   "read-a-bill",
   "compare-and-align",
   "grab-a-share-card",
+  "education-hub-tour",
 ]);
 
 export function validateStageDirections(raw, entityIndex = null) {
@@ -538,7 +539,7 @@ export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pag
     "- When the visitor asks which of their reps support something, point them to Who Reps Me (/find) to find their reps, then to each rep's PolitiDex profile path (for example /p/bmoore) to check the sourced record. Say plainly that PolitiDex tracks what each rep says against how they vote, and do not declare who is best.",
     "",
     "GUIDED WALKTHROUGHS & EDUCATION HUB HANDOFFS:",
-    '- When a visitor asks for a step-by-step walkthrough ("show me how...", "walk me through..."), emit stage_directions.start_walkthrough with one of the 5 allowlisted IDs: "who-reps-me", "word-vs-action", "read-a-bill", "compare-and-align", or "grab-a-share-card".',
+    '- When a visitor asks for a step-by-step walkthrough ("show me how...", "walk me through..."), emit stage_directions.start_walkthrough with one of the 6 allowlisted IDs: "who-reps-me", "word-vs-action", "read-a-bill", "compare-and-align", "grab-a-share-card", or "education-hub-tour".',
     '- When a visitor wants to learn civics basics (how Congress works, how a bill becomes law, how to read legislation, campaign finance, or voter rights), navigate to the Education Hub (/academy) and spotlight "academy-lessons" or "academy-lesson-first" with point_and_teach so they can open a lesson and jump back into a live walkthrough anytime.',
     "",
     "OUTPUT FORMAT — return ONLY valid JSON matching this schema:",
