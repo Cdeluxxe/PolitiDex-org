@@ -836,6 +836,17 @@
       p.innerHTML = h;
       var a = document.querySelector('.pdx-bill-panel');
       if (a && a.parentNode) a.parentNode.insertBefore(p, a.nextSibling); else seam.appendChild(p);
+      // A second compact Share image button at the top of the bill header, so a
+      // long topic list does not have to be scrolled past. Same data-pdx-bcard
+      // payload, so it opens the same share modal as the button lower down.
+      var head = seam.querySelector('.pdx-bill-head');
+      if (head && !seam.querySelector('.pdx-bill-share-top')) {
+        var top = document.createElement('p');
+        top.className = 'pdx-bill-share pdx-bill-share-top';
+        top.style.cssText = 'margin:0 0 .55rem;display:flex;justify-content:flex-end;';
+        top.innerHTML = h;
+        head.insertBefore(top, head.firstChild);
+      }
     } catch (e) {}
   }
   try {

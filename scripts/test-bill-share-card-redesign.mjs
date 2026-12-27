@@ -143,10 +143,10 @@ function checkBill(name, rec, plan) {
     const lbl = plan.ops.find((o) => o.op === "text" && o.t === "+" + hidden);
     ok(!!lbl && /212,175,55|#d4af37/i.test(more[0].line), name + ": gold +" + hidden + " overflow tag counts the hidden branches");
   } else ok(gotSec.length === wantSec.length, name + ": every secondary branch is shown");
-  // secondary type stays legible on mobile: never below 22px on the 1080px canvas
+  // branch pills share one smaller size so a many-topic bill stays even
   const secTexts = plan.ops.filter((o) => o.op === "text" && o.y < 170 && o.x >= 300 && o.x < 905 && !bs.some(() => false));
-  const small = secTexts.filter((o) => { const px = parseInt(/(\d+)px/.exec(o.font)[1], 10); return px < 22; });
-  ok(small.length === 0, name + ": branch tag type is at least 22px (small: " + small.map((o) => o.t + " " + o.font.slice(0, 8)).join(", ") + ")");
+  const small = secTexts.filter((o) => { const px = parseInt(/(\d+)px/.exec(o.font)[1], 10); return px < 15; });
+  ok(small.length === 0, name + ": branch tag type is at least 15px (small: " + small.map((o) => o.t + " " + o.font.slice(0, 8)).join(", ") + ")");
   // first row fills beside the primary pill
   if (prim[0] && wantSec.length) {
     const beside = sec.filter((o) => o.x >= prim[0].x + prim[0].w && o.y < prim[0].y + prim[0].h && o.y + o.h > prim[0].y);

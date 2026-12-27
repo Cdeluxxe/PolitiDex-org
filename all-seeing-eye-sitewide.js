@@ -181,19 +181,50 @@
     return loading;
   }
 
+  function focusEyeInput() {
+    var input = doc.getElementById('pdx-eye-input');
+    if (!input || (overlay && overlay.hidden)) return false;
+    try { if (window.PDXEye && window.PDXEye.focus) window.PDXEye.focus(); } catch (e) {}
+    try { input.focus({ preventScroll: true }); } catch (e2) { try { input.focus(); } catch (e3) {} }
+    try { input.dispatchEvent(new Event('focus')); } catch (e4) {}
+    return doc.activeElement === input;
+  }
+  // iOS only opens the keyboard for a focus() that happens inside the tap.
+  // The first open loads the search script asynchronously, so a proxy field is
+  // focused during the tap and focus moves to the real search box once it exists.
+  function armFocusProxy() {
+    var proxy = overlay.querySelector('[data-eyesw-focus-proxy]');
+    if (!proxy) {
+      proxy = doc.createElement('input');
+      proxy.type = 'text';
+      proxy.setAttribute('data-eyesw-focus-proxy', '1');
+      proxy.setAttribute('aria-hidden', 'true');
+      proxy.tabIndex = -1;
+      proxy.style.cssText = 'position:absolute;opacity:0;height:1px;width:1px;border:0;padding:0;';
+      overlay.appendChild(proxy);
+    }
+    try { proxy.focus({ preventScroll: true }); } catch (e) { try { proxy.focus(); } catch (e2) {} }
+    return proxy;
+  }
   function openOverlay(prefill) {
     buildOverlay();
     lastFocus = doc.activeElement;
     overlay.hidden = false;
     doc.documentElement.classList.add('pdx-eyesw-open');
+    var ready = !!doc.getElementById('pdx-eye-input');
+    if (!ready) armFocusProxy();
+    else focusEyeInput();
     mountEye().then(function (ok) {
       if (!ok || overlay.hidden) return;
       var input = doc.getElementById('pdx-eye-input');
       try {
         if (prefill) window.PDXEye.search(prefill);
-        else { window.PDXEye.focus(); if (input) { input.dispatchEvent(new Event('focus')); } }
       } catch (e) {}
-      try { if (input) input.focus({ preventScroll: true }); } catch (e2) { try { input.focus(); } catch (e3) {} }
+      focusEyeInput();
+      setTimeout(focusEyeInput, 60);
+      setTimeout(focusEyeInput, 250);
+      var proxy = overlay.querySelector('[data-eyesw-focus-proxy]');
+      if (proxy && input && doc.activeElement === proxy) focusEyeInput();
       decorate();
       if (pageKind() === 'person') warmProfileBills();
     });

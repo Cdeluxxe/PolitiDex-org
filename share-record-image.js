@@ -895,16 +895,16 @@
   // 22px on the 1080px canvas (about 8px at a 390px phone width), and up to three rows are
   // used before a gold "+N" tag counts the rest.
   function billBranchBandOps(skin, measure, ops, texts) {
-    var X0 = 306, X1 = 902, gap = 10, SEC_FS = 22, MAX_ROWS = 3;
+    var X0 = 306, X1 = 862, gap = 8, SEC_FS = 15, MAX_ROWS = 3;
     var pr = skin.primary;
     if (!pr && !skin.secondary.length) return;
     function textW(label, f, ls) { return measure(label, f) + ls * label.length; }
     function mk(it, fs) {
-      var f = (it.primary ? '800 ' : '700 ') + fs + 'px ' + COND, ls = it.primary ? 1.8 : 1.0;
+      var f = '700 ' + fs + 'px ' + COND, ls = 1.0;
       var label = String(it.t.label || '').toUpperCase();
-      var dot = it.primary ? 22 : 14;
-      var w = textW(label, f, ls) + (it.primary ? 46 : 26) + dot;
-      return { it: it, f: f, ls: ls, label: label, lines: [label], dot: dot, w: w, h: it.primary ? 50 : 40, fs: fs };
+      var dot = 12;
+      var w = textW(label, f, ls) + 22 + dot;
+      return { it: it, f: f, ls: ls, label: label, lines: [label], dot: dot, w: w, h: 32, fs: fs };
     }
     // Two balanced lines: the split that makes the wider line as narrow as possible.
     function mkTwo(m) {
@@ -926,7 +926,7 @@
       m.more = true;
       return m;
     }
-    var prim = pr ? mk({ t: pr, primary: true }, 26) : null;
+    var prim = pr ? mk({ t: pr, primary: true }, SEC_FS) : null;
     var items = skin.secondary.map(function (t) { return mk({ t: t, primary: false }, SEC_FS); });
     var startX = X0 + (prim ? prim.w + gap : 0);
     function flow(list) {
@@ -936,7 +936,7 @@
         var left = rows.length === 1 ? startX : X0;
         if (!row.length) x = left;
         if (x + m.w > X1 && (row.length || rows.length === 1)) {
-          var two = rows.length === 1 ? mkTwo(m) : null;
+          var two = null;
           if (two && x + two.w <= X1) m = two;
           else { rows.push([]); row = rows[rows.length - 1]; x = X0; }
         }
@@ -956,7 +956,7 @@
     }
     var nRows = Math.min(MAX_ROWS, rows.length);
     var heights = rows.slice(0, nRows).map(function (row, ri) {
-      var h = ri === 0 ? 52 : 42;
+      var h = 34;
       row.forEach(function (m) { if (m.two) h = Math.max(h, m.h + 4); });
       if (ri === 0 && prim) h = Math.max(h, prim.h + 2);
       return h;
