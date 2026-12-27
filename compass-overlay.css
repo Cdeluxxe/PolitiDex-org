@@ -2753,3 +2753,31 @@ body.pdx-co-modal-scroll-lock {
   }
   #pdx-compass-overlay .pdx-co-chat .pdx-co-form .pdx-co-btn-sm { width: 100%; }
 }
+
+/* Post-dismissal Compass question bubble: the global button rule forces
+   position:relative and a 48px min-height, so the close × sat in normal flow
+   at the top-left and left a tall empty band above the question. Pin it to the
+   top-right and give it a 40px tap target without growing the bubble. */
+.pdx-co-followup {
+  padding-top: 0.4rem;
+}
+.pdx-co-followup-q {
+  padding-right: 2.1rem;
+}
+.pdx-co-followup-x {
+  position: absolute !important;
+  top: 0.1rem;
+  right: 0.1rem;
+  left: auto;
+  width: 40px;
+  height: 40px;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  line-height: 1;
+  z-index: 2;
+}

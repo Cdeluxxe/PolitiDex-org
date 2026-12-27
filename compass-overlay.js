@@ -7692,11 +7692,15 @@
       return;
     }
     clearFirstIntroMicCue();
-    // One tap = one toggle. A tap on a mic that is ON (unmuted and listening)
-    // always mutes right away. It used to send pending speech instead, or fall
-    // through to "start listening" when the loop had paused, so phones needed
-    // two taps to mute.
+    // One tap = one toggle. A tap on a mic that is ON mutes right away.
+    // If the visitor already spoke and that speech is still buffered, submit
+    // it first so the spoken command is not discarded, then mute in the same tap.
+    // flushNow must run BEFORE mute/stopVoiceLoop: stopVoiceLoop cancels the
+    // buffer, and onCommit drops the transcript once the mic is muted.
     if (!micMuted() && voiceLoop) {
+      if (voiceTurnBuf && voiceTurnBuf.hasPending()) {
+        try { voiceTurnBuf.flushNow(); } catch (e) {}
+      }
       setMicMuted(true);
       // Mute ONLY the user's mic — NEVER stop, cancel, or interrupt Compass while
       // it is thinking, speaking, or running the tour.

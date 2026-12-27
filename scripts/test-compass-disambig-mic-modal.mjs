@@ -65,10 +65,12 @@ const mdBlock = overlay.slice(overlay.indexOf("function appendPlainLinkedText"),
 check("markdown link check accepts canonical bill routes", mdBlock.includes("canonicalCompassBillFileRoute(href)"));
 check("bill links get the bill-link class", mdBlock.includes("pdx-co-bill-link"));
 
-console.log("\n4 · Mic mute on one tap");
+console.log("\n4 · Mic mute on one tap, including buffered speech");
 const micFn = overlay.slice(overlay.indexOf("function toggleMicMuted()"), overlay.indexOf("function ensureGlimpse"));
-check("pending speech no longer swallows the mute tap", !micFn.includes("flushNow"));
-check("an unmuted listening mic mutes immediately", /if \(!micMuted\(\) && voiceLoop\) \{\s*setMicMuted\(true\);/.test(micFn));
+check("buffered speech is submitted before the mic is muted", micFn.includes("voiceTurnBuf.hasPending()") && micFn.includes("flushNow") && micFn.indexOf("flushNow") < micFn.indexOf("setMicMuted(true)"));
+check("flush happens before the listening loop is stopped", micFn.indexOf("flushNow") < micFn.indexOf("stopVoiceLoop"));
+check("an unmuted listening mic still mutes in that same tap", /if \(!micMuted\(\) && voiceLoop\) \{[\s\S]*?setMicMuted\(true\);/.test(micFn));
+check("with no buffered speech the tap still mutes", micFn.includes("setMicMuted(true)"));
 check("open chat mic that shows Mute mic mutes even if listening paused", micFn.includes("!ui.chat.hidden") && micFn.indexOf("!ui.chat.hidden") < micFn.indexOf("if (micMuted() || !voiceLoop)"));
 
 console.log("\n5 · Full-screen modal layout");
@@ -82,6 +84,10 @@ check("chat log contains overscroll", /pdx-co-log \{[^}]*overscroll-behavior: co
 check("input gets more room", /pdx-co-input \{[^}]*min-height: 4\.6rem;/.test(tail));
 check("page scroll lock styles exist", css.includes("body.pdx-co-modal-scroll-lock"));
 check("overlay locks page scroll while the chat is open", overlay.includes("function syncPageScrollLock") && overlay.includes("syncPageScrollLock();"));
+
+console.log("\n6 · Post-dismissal question bubble");
+check("follow-up close button is pinned out of normal flow", /\.pdx-co-followup-x \{[^}]*position: absolute !important;/.test(css));
+check("follow-up close button tap target is at least 40px", /\.pdx-co-followup-x \{[^}]*min-height: 40px !important;/.test(css) && /\.pdx-co-followup-x \{[^}]*width: 40px;/.test(css));
 
 console.log("\n" + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);
