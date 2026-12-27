@@ -13319,6 +13319,1924 @@
             "note": "Signed 2025-07-07 and published 2025-07-10 at 90 FR 30823. The register's disposition record for this document reads: 'See: EO 14257, April 2, 2025; EO 14266, April 9, 2025; EO 14298, May 12, 2025; Notice of March 24, 2026 (91 FR 15517)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14318",
+        "executiveOrderNumber": 14318,
+        "title": "Accelerating Federal Permitting of Data Center Infrastructure",
+        "actedAt": "2025-07-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/28/2025-14212/accelerating-federal-permitting-of-data-center-infrastructure",
+        "sourceLabel": "Federal Register — Executive Order 14318, 90 FR 35385",
+        "frCitation": "90 FR 35385",
+        "frDocumentNumber": "2025-14212",
+        "publishedAt": "2025-07-28",
+        "issues": [
+          {
+            "issueKey": "datacenter_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ordered faster federal permitting and financial support for large AI data centers and the components they depend on, and revoked the prior administration's AI infrastructure order.",
+            "rationale": "Section 1 makes rapid buildout of AI data centers and the infrastructure that powers them a priority by easing federal regulatory burdens. Section 3 directs the Secretary of Commerce to launch financial support for qualifying projects. Section 4 revokes Executive Order 14141."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Directed agencies to find and create categorical exclusions under the environmental review law for qualifying data center projects and to move them onto the expedited federal permitting dashboard.",
+            "rationale": "Section 5 directs agencies to identify categorical exclusions under NEPA and directs the Council on Environmental Quality to coordinate new ones. Section 6 lets qualifying projects be placed on the FAST-41 Permitting Dashboard and moved to covered-project status."
+          },
+          {
+            "issueKey": "datacenter_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Included transmission lines, gas pipelines, substations, and natural gas, coal, nuclear, and geothermal power equipment built to serve data centers among the projects eligible for faster treatment.",
+            "rationale": "Section 2(b) defines covered components to include transmission lines, natural gas pipelines, substations, and natural gas turbines, coal power equipment, nuclear power equipment, and geothermal power equipment used principally to serve a data center project."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Tied the permitting push to AI data centers used for inference, training, simulation, and synthetic data generation.",
+            "rationale": "Section 2(a) defines a data center project as a facility requiring more than 100 megawatts of new load dedicated to AI inference, training, simulation, or synthetic data generation."
+          },
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Told Interior and Energy to offer authorizations for suitable federal sites, and told Defense to identify military sites that could be leased for data center component projects.",
+            "rationale": "Section 9 directs Interior and Energy to offer appropriate authorizations for identified sites and directs the Secretary of Defense to identify suitable sites on military installations and competitively lease available lands for qualifying projects."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14318 document record, 90 FR 35385",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/28/2025-14212/accelerating-federal-permitting-of-data-center-infrastructure",
+            "note": "Signed 2025-07-23 and published 2025-07-28 at 90 FR 35385. The register's disposition record for this document reads: 'Revokes: EO 14141, January 14, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14319",
+        "executiveOrderNumber": 14319,
+        "title": "Preventing Woke AI in the Federal Government",
+        "actedAt": "2025-07-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/28/2025-14217/preventing-woke-ai-in-the-federal-government",
+        "sourceLabel": "Federal Register — Executive Order 14319, 90 FR 35389",
+        "frCitation": "90 FR 35389",
+        "frDocumentNumber": "2025-14217",
+        "publishedAt": "2025-07-28",
+        "issues": [
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Told agencies to buy only large language models that follow truth-seeking and ideological neutrality principles and that do not manipulate responses in favor of diversity, equity, and inclusion agendas.",
+            "rationale": "Section 1 describes DEI in AI as including suppression of factual information about race or sex and incorporation of critical race theory. Section 3 requires agencies to procure LLMs developed under truth-seeking and ideological neutrality principles, and says LLMs shall not manipulate responses in favor of ideological dogmas such as DEI."
+          },
+          {
+            "issueKey": "ai_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Set federal procurement rules for large language models, including contract terms that can charge vendors for decommissioning if a model fails those principles.",
+            "rationale": "Section 4 directs OMB guidance and requires agency contracts for LLMs to include terms requiring compliance with the Unbiased AI Principles, with decommissioning costs charged to the vendor after termination for noncompliance."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14319 document record, 90 FR 35389",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/28/2025-14217/preventing-woke-ai-in-the-federal-government",
+            "note": "Signed 2025-07-23 and published 2025-07-28 at 90 FR 35389. The register's disposition record for this document reads: 'See: EO 13960, December 3, 2020'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14320",
+        "executiveOrderNumber": 14320,
+        "title": "Promoting the Export of the American AI Technology Stack",
+        "actedAt": "2025-07-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/28/2025-14218/promoting-the-export-of-the-american-ai-technology-stack",
+        "sourceLabel": "Federal Register — Executive Order 14320, 90 FR 35393",
+        "frCitation": "90 FR 35393",
+        "frDocumentNumber": "2025-14218",
+        "publishedAt": "2025-07-28",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Created the American AI Exports Program to promote full-stack American AI packages, including chips, cloud services, models, and applications, to buyers abroad.",
+            "rationale": "Section 3 directs the Secretary of Commerce to establish the American AI Exports Program and to invite industry consortia to propose full-stack AI technology packages."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Directed federal financing tools, including loans, guarantees, and credit support, toward priority AI export packages and a strategy to promote exports of American AI technologies.",
+            "rationale": "Section 4 directs the Economic Diplomacy Action Group to mobilize federal financing tools and directs the Secretary of State to develop a strategy to promote the export of American AI technologies and standards."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Aimed the export program at decreasing international dependence on AI technologies developed by adversaries.",
+            "rationale": "Section 2 states the policy of preserving American leadership in AI and decreasing international dependence on AI technologies developed by our adversaries."
+          },
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Required export proposals to describe measures that secure the AI models and systems being offered.",
+            "rationale": "Section 3(b)(i)(D) requires each proposal to include measures to ensure the security and cybersecurity of AI models and systems."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14320 document record, 90 FR 35393",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/28/2025-14218/promoting-the-export-of-the-american-ai-technology-stack",
+            "note": "Signed 2025-07-23 and published 2025-07-28 at 90 FR 35393. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14322",
+        "executiveOrderNumber": 14322,
+        "title": "Saving College Sports",
+        "actedAt": "2025-07-24",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/29/2025-14392/saving-college-sports",
+        "sourceLabel": "Federal Register — Executive Order 14322, 90 FR 35821",
+        "frCitation": "90 FR 35821",
+        "frDocumentNumber": "2025-14392",
+        "publishedAt": "2025-07-29",
+        "issues": [
+          {
+            "issueKey": "edu_college_cost",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 60,
+            "plain": "Set an executive branch policy to preserve and, where possible, expand scholarships and roster spots in women's and non-revenue college sports, and to bar third-party pay-for-play payments while allowing fair-market endorsement deals.",
+            "rationale": "Section 2 states the policy that scholarship and competition opportunities in women's and non-revenue sports must be preserved and where possible expanded, and that third-party pay-for-play payments should not be permitted, while compensation for fair market value such as brand endorsements is not covered by that policy. Section 2(d) directs the Secretary of Education to develop a plan using regulatory, enforcement, and litigation mechanisms, including Title IX."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14322 document record, 90 FR 35821",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/29/2025-14392/saving-college-sports",
+            "note": "Signed 2025-07-24 and published 2025-07-29 at 90 FR 35821. The register's disposition record for this document reads: 'See: EO 14400, April 3, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14323",
+        "executiveOrderNumber": 14323,
+        "title": "Addressing Threats to the United States by the Government of Brazil",
+        "actedAt": "2025-07-30",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/05/2025-14896/addressing-threats-to-the-united-states-by-the-government-of-brazil",
+        "sourceLabel": "Federal Register — Executive Order 14323, 90 FR 37739",
+        "frCitation": "90 FR 37739",
+        "frDocumentNumber": "2025-14896",
+        "publishedAt": "2025-08-05",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Imposed an additional 40 percent duty on certain products of Brazil, citing threats to the national security, foreign policy, and economy of the United States.",
+            "rationale": "Section 2 determines that an additional ad valorem duty rate of 40 percent shall apply to certain products of Brazil, and states that articles of Brazil shall be subject to that additional rate."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Set the Brazil duty by executive order under emergency economic powers rather than under a rate schedule enacted by Congress.",
+            "rationale": "The order cites the International Emergency Economic Powers Act and the National Emergencies Act as authority for the additional duty."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Cited Brazilian orders compelling United States online platforms to censor accounts and content of United States persons as part of the threat the duty addresses.",
+            "rationale": "Section 1 says Brazilian officials issued orders to compel United States online platforms to censor accounts or content of United States persons protected by the First Amendment."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Used an additional import duty on Brazilian goods as the instrument for dealing with the declared emergency.",
+            "rationale": "Section 2 imposes the additional duty to deal with the national emergency declared in the order."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Added a 40 percent duty on top of other duties that apply to covered Brazilian imports, which raises the duty charged on those goods.",
+            "rationale": "Section 3(a) states that the duty imposed in the order is in addition to any other duties, fees, taxes, exactions, and charges applicable to such imports, unless a section 232 action applies."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Placed an additional duty on covered Brazilian goods without pairing it with relief for purchasers of those imports.",
+            "rationale": "Section 2 applies an additional 40 percent duty to articles of Brazil, and section 3 stacks it on other applicable duties."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14323 document record, 90 FR 37739",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/05/2025-14896/addressing-threats-to-the-united-states-by-the-government-of-brazil",
+            "note": "Signed 2025-07-30 and published 2025-08-05 at 90 FR 37739. The register's disposition record for this document reads: 'See: EO 14257 of April 2, 2025; Proc. 10976, September 29, 2025; EO 14361, November 20, 2025; EO 14389, February 20, 2026; Notice of July 28, 2026 (91 FR 47929)'. The order stood as published until the later action recorded in the row below ended its additional duties. That the order stood is a fact about the record and is reported separately from what ended those duties. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2026-02-20",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14389, Ending Certain Tariff Actions, 91 FR 9437",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/25/2026-03832/ending-certain-tariff-actions",
+            "note": "Executive Order 14389, signed February 20, 2026 and published February 25, 2026, provides that the additional ad valorem duties imposed under the International Emergency Economic Powers Act by this order, as amended, \"shall no longer be in effect and, as soon as practicable, shall no longer be collected.\" That order names this one expressly and states that the national emergency declared or described in it, and every other action taken under it that does not impose or implement those duties, are unaffected, so this row records the end of the duties and not the end of the order. Read from Executive Order 14389 itself; this is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14324",
+        "executiveOrderNumber": 14324,
+        "title": "Suspending Duty-Free De Minimis Treatment for All Countries",
+        "actedAt": "2025-07-30",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/05/2025-14897/suspending-duty-free-de-minimis-treatment-for-all-countries",
+        "sourceLabel": "Federal Register — Executive Order 14324, 90 FR 37775",
+        "frCitation": "90 FR 37775",
+        "frDocumentNumber": "2025-14897",
+        "publishedAt": "2025-08-05",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Ended duty-free de minimis treatment for low-value shipments from all countries and set duties on international postal shipments.",
+            "rationale": "Section 2 provides that the duty-free de minimis exemption shall no longer apply to covered shipments regardless of value, country of origin, or mode of transportation. Section 3 sets duty methods for international postal shipments."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Tied the end of duty-free low-value treatment to deceptive shipments that conceal illicit drugs, including goods tied to the northern border, southern border, and synthetic opioid emergencies.",
+            "rationale": "Section 1 describes concealment of illicit substances in low-value shipments and ties the suspension to the emergencies declared in Executive Orders 14193, 14194, and 14195."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Placed duties on low-value shipments that had been eligible to enter duty-free, including per-item postal charges.",
+            "rationale": "Section 3 sets an ad valorem duty equal to the effective emergency tariff rate, or a specific duty of 80, 160, or 200 dollars per postal item depending on that rate."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Suspended the de minimis exemption by executive order under emergency economic powers.",
+            "rationale": "The order cites the International Emergency Economic Powers Act as authority for suspending duty-free de minimis treatment."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Ended duty-free entry for low-value consumer shipments from every country and applied duties to postal packages.",
+            "rationale": "Section 2 ends the de minimis exemption regardless of country of origin, and section 3 applies duties to international postal shipments."
+          },
+          {
+            "issueKey": "tariffs_china",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Continued the suspension of duty-free de minimis treatment for certain goods of China and Hong Kong.",
+            "rationale": "Section 1 states that it is still necessary to continue to suspend duty-free de minimis treatment for certain goods of the PRC and Hong Kong to deal with the emergency declared in Executive Order 14195."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14324 document record, 90 FR 37775",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/05/2025-14897/suspending-duty-free-de-minimis-treatment-for-all-countries",
+            "note": "Signed 2025-07-30 and published 2025-08-05 at 90 FR 37775. The register's disposition record for this document reads: 'Supersedes: EO 14256, April 2, 2025 (in part) See: EO 14193, February 1, 2025; EO 14194, EO 14195, February 1, 2025; February 1, 2025; EO 14200, February 5, 2025; EO 14226, March 2, 2025; EO 14227, March 2, 2025; EO 14257, April 2, 2025; EO 14289, April 29, 2025; Notice of March 24, 2026 (91 FR 15517) Amended by: EO 14388, February 20, 2026'. Executive Order 14388, signed February 20, 2026 and published February 25, 2026, revised sections 2 and 3 of this order and struck section 5, effective February 24, 2026, and continued the suspension of duty-free de minimis treatment rather than ending it. An amendment that continues the order is not a revocation or a supersession, so this order stands as amended by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14325",
+        "executiveOrderNumber": 14325,
+        "title": "Amendment to Duties To Address the Flow of Illicit Drugs Across Our Northern Border",
+        "actedAt": "2025-07-31",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/06/2025-14999/amendment-to-duties-to-address-the-flow-of-illicit-drugs-across-our-northern-border",
+        "sourceLabel": "Federal Register — Executive Order 14325, 90 FR 37957",
+        "frCitation": "90 FR 37957",
+        "frDocumentNumber": "2025-14999",
+        "publishedAt": "2025-08-06",
+        "issues": [
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Raised the additional duty on covered products of Canada from 25 percent to 35 percent, citing the flow of illicit drugs across the northern border.",
+            "rationale": "Section 2 provides that articles subject to the additional 25 percent duty under Executive Order 14193, as amended, shall instead be subject to an additional 35 percent duty."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Increased the northern-border duty on covered Canadian goods and set a 40 percent duty on goods found to be transshipped to evade those duties.",
+            "rationale": "Section 2 raises the rate from 25 percent to 35 percent. Section 3 applies an additional 40 percent duty to goods determined to have been transshipped to evade the duties."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Changed the Canada duty rate by executive order under emergency economic powers.",
+            "rationale": "The order amends duties imposed under Executive Order 14193, which cited emergency economic powers."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Raised the additional duty on covered Canadian goods, increasing the duty charged on those imports.",
+            "rationale": "Section 2 increases the additional ad valorem rate from 25 percent to 35 percent."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Used a higher duty on Canadian goods as leverage on the northern-border emergency.",
+            "rationale": "Section 1 recounts the duties imposed to address the flow of illicit drugs across the northern border, and section 2 raises the rate."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14325 document record, 90 FR 37957",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/06/2025-14999/amendment-to-duties-to-address-the-flow-of-illicit-drugs-across-our-northern-border",
+            "note": "Signed 2025-07-31 and published 2025-08-06 at 90 FR 37957. The register's disposition record for this document reads: 'See: EO 14193, February 1, 2025; EO 14289, April 29, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14326",
+        "executiveOrderNumber": 14326,
+        "title": "Further Modifying the Reciprocal Tariff Rates",
+        "actedAt": "2025-07-31",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/06/2025-15010/further-modifying-the-reciprocal-tariff-rates",
+        "sourceLabel": "Federal Register — Executive Order 14326, 90 FR 37963",
+        "frCitation": "90 FR 37963",
+        "frDocumentNumber": "2025-15010",
+        "publishedAt": "2025-08-06",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Set new partner-specific reciprocal tariff rates, including a structure that brings covered European Union goods to a 15 percent total rate when their normal duty is lower.",
+            "rationale": "Section 2 modifies the tariff schedule as provided in the annexes and sets the European Union additional rate so that the sum of the normal duty and the additional duty is 15 percent when the normal duty is below 15 percent. Partners not listed remain at the 10 percent rate under Executive Order 14257."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Tied the new rates to trading partners that had agreed to, or were close to concluding, trade and security agreements.",
+            "rationale": "Section 2(b) says certain partners identified in Annex I have agreed to, or are on the verge of concluding, meaningful trade and security agreements, and remain subject to the annex rates until those agreements are concluded."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Modified reciprocal tariff rates by executive order under emergency economic powers.",
+            "rationale": "The order cites the International Emergency Economic Powers Act and modifies duties imposed under Executive Order 14257."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Kept additional duties on imported goods and replaced the earlier country-rate headings with new partner-specific rates.",
+            "rationale": "Section 2 continues additional duties and terminates earlier headings so the new partner-specific rates can be implemented."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14326 document record, 90 FR 37963",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/06/2025-15010/further-modifying-the-reciprocal-tariff-rates",
+            "note": "Signed 2025-07-31 and published 2025-08-06 at 90 FR 37963. The register's disposition record for this document reads: 'See: EO 14257, April 2, 2025; EO 14298, May 12, 2025; EO 14345, September 4, 2025; EO 14346, September 5, 2025; Notice of March 24, 2026 (91 FR 15517)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14327",
+        "executiveOrderNumber": 14327,
+        "title": "President's Council on Sports, Fitness, and Nutrition, and the Reestablishment of the Presidential Fitness Test",
+        "actedAt": "2025-07-31",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/06/2025-15011/presidents-council-on-sports-fitness-and-nutrition-and-the-reestablishment-of-the-presidential",
+        "sourceLabel": "Federal Register — Executive Order 14327, 90 FR 37993",
+        "frCitation": "90 FR 37993",
+        "frDocumentNumber": "2025-15011",
+        "publishedAt": "2025-08-06",
+        "issues": [
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Reestablished the Presidential Fitness Test and revitalized the President's Council on Sports, Fitness, and Nutrition to address declining fitness, obesity, and chronic disease.",
+            "rationale": "Section 1, as revised, reestablishes the Presidential Fitness Test, to be administered by the Secretary of Health and Human Services with support from the Secretary of Education, and describes obesity, chronic disease, inactivity, and inadequate nutrition as being at crisis levels. Section 4 directs the council to recommend strategies for the fitness test and for youth fitness."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14327 document record, 90 FR 37993",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/06/2025-15011/presidents-council-on-sports-fitness-and-nutrition-and-the-reestablishment-of-the-presidential",
+            "note": "Signed 2025-07-31 and published 2025-08-06 at 90 FR 37993. The register's disposition record for this document reads: 'See: EO 10830, July 24, 1959 Revokes: EO 12345, February 2, 1982; EO 13824, February 26, 2018 Amends: EO 13265, June 6, 2002'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14328",
+        "executiveOrderNumber": 14328,
+        "title": "Establishing the White House Task Force on the 2028 Summer Olympics",
+        "actedAt": "2025-08-05",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/08/2025-15193/establishing-the-white-house-task-force-on-the-2028-summer-olympics",
+        "sourceLabel": "Federal Register — Executive Order 14328, 90 FR 38597",
+        "frCitation": "90 FR 38597",
+        "frDocumentNumber": "2025-15193",
+        "publishedAt": "2025-08-08",
+        "issues": [
+          {
+            "issueKey": "travel_tourism",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 75,
+            "plain": "Created a White House task force to coordinate federal planning for security, transportation, and entry of visitors for the 2028 Summer Olympics.",
+            "rationale": "Section 1 says the federal government will lead an effort to ensure safety, secure borders, and transportation for visitors throughout the Games. Section 3 directs the task force to coordinate planning for security, transportation, and entry and exit processes."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Included secure borders and visa and credential processing for foreign athletes, coaches, officials, and media among the task force's planning duties.",
+            "rationale": "Section 1 names secure borders among the goals for visitors. Section 3(d) directs the task force to assist in planning visa processing and credentialing for foreign athletes, coaches, officials, and media."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14328 document record, 90 FR 38597",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/08/2025-15193/establishing-the-white-house-task-force-on-the-2028-summer-olympics",
+            "note": "Signed 2025-08-05 and published 2025-08-08 at 90 FR 38597. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14329",
+        "executiveOrderNumber": 14329,
+        "title": "Addressing Threats to the United States by the Government of the Russian Federation",
+        "actedAt": "2025-08-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/11/2025-15267/addressing-threats-to-the-united-states-by-the-government-of-the-russian-federation",
+        "sourceLabel": "Federal Register — Executive Order 14329, 90 FR 38701",
+        "frCitation": "90 FR 38701",
+        "frDocumentNumber": "2025-15267",
+        "publishedAt": "2025-08-11",
+        "issues": [
+          {
+            "issueKey": "russia_sanctions",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Imposed an additional 25 percent duty on articles of India because India was found to be directly or indirectly importing Russian Federation oil, to deal with the emergency over Russia's actions in Ukraine.",
+            "rationale": "Section 1 finds that the emergency described in Executive Order 14066 continues and determines that an additional duty on imports of articles of India, which is directly or indirectly importing Russian Federation oil, is necessary. Section 2 finds that India is importing Russian Federation oil and imposes an additional 25 percent duty."
+          },
+          {
+            "issueKey": "ukraine_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Tied the India duty to Russia's continued actions regarding Ukraine and to measures already taken over those actions.",
+            "rationale": "Section 1 cites Executive Order 14066, which addressed continued Russian Federation efforts to undermine the sovereignty and territorial integrity of Ukraine, and says the duty will more effectively deal with that emergency."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Set the India duty by executive order under emergency economic powers.",
+            "rationale": "The order cites the International Emergency Economic Powers Act as authority for the additional duty."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Used an additional import duty as pressure related to purchases of Russian oil.",
+            "rationale": "Section 2 imposes an additional ad valorem rate of duty of 25 percent on articles of India."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Added a 25 percent duty on top of other duties that apply to covered Indian imports.",
+            "rationale": "Section 3(a) states that the duty is in addition to any other duties, fees, taxes, exactions, and charges, unless a section 232 action applies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14329 document record, 90 FR 38701",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/11/2025-15267/addressing-threats-to-the-united-states-by-the-government-of-the-russian-federation",
+            "note": "Signed 2025-08-06 and published 2025-08-11 at 90 FR 38701. The register's disposition record for this document reads: 'See: EO 14024, April 15, 2021; EO 14066, March 8, 2022; EO 14257, April 2, 2025; Proc. 10976, September 29, 2025; EO 14389, February 20, 2026; Notice of March 24, 2026 (91 FR 15515)'. The order stood as published until the later action recorded in the row below ended its additional duties. That the order stood is a fact about the record and is reported separately from what ended those duties. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2026-02-20",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14389, Ending Certain Tariff Actions, 91 FR 9437",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/25/2026-03832/ending-certain-tariff-actions",
+            "note": "Executive Order 14389, signed February 20, 2026 and published February 25, 2026, provides that the additional ad valorem duties imposed under the International Emergency Economic Powers Act by this order, as amended, \"shall no longer be in effect and, as soon as practicable, shall no longer be collected.\" That order names this one expressly and states that the national emergency declared or described in it, and every other action taken under it that does not impose or implement those duties, are unaffected, so this row records the end of the duties and not the end of the order. Read from Executive Order 14389 itself; this is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14330",
+        "executiveOrderNumber": 14330,
+        "title": "Democratizing Access to Alternative Assets for 401(k) Investors",
+        "actedAt": "2025-08-07",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15340/democratizing-access-to-alternative-assets-for-401k-investors",
+        "sourceLabel": "Federal Register — Executive Order 14330, 90 FR 38921",
+        "frCitation": "90 FR 38921",
+        "frDocumentNumber": "2025-15340",
+        "publishedAt": "2025-08-12",
+        "issues": [
+          {
+            "issueKey": "retirement_savings",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed the Labor Department to reconsider guidance that has limited 401(k) and other defined-contribution plans from offering alternative assets, so participants can have access to those investments when a fiduciary finds that appropriate.",
+            "rationale": "Section 2 states the policy that every American preparing for retirement should have access to funds that include alternative assets when the plan fiduciary determines that such access is appropriate. Section 3 directs the Secretary of Labor to reexamine fiduciary guidance under ERISA and to consider rescinding the December 21, 2021 Supplemental Private Equity Statement."
+          },
+          {
+            "issueKey": "crypto_cbdc",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Included holdings in actively managed investment vehicles that invest in digital assets among the alternative assets the order seeks to open to retirement plans.",
+            "rationale": "Section 3(a)(iii) defines alternative assets to include holdings in actively managed investment vehicles that are investing in digital assets."
+          },
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed a reexamination of Labor Department fiduciary guidance and possible safe harbors for offering funds that contain alternative assets.",
+            "rationale": "Section 3(c) directs clarification of fiduciary duties and says proposed rules or guidance may include appropriately calibrated safe harbors."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14330 document record, 90 FR 38921",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15340/democratizing-access-to-alternative-assets-for-401k-investors",
+            "note": "Signed 2025-08-07 and published 2025-08-12 at 90 FR 38921. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14331",
+        "executiveOrderNumber": 14331,
+        "title": "Guaranteeing Fair Banking for All Americans",
+        "actedAt": "2025-08-07",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15341/guaranteeing-fair-banking-for-all-americans",
+        "sourceLabel": "Federal Register — Executive Order 14331, 90 FR 38925",
+        "frCitation": "90 FR 38925",
+        "frDocumentNumber": "2025-15341",
+        "publishedAt": "2025-08-12",
+        "issues": [
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Directed federal banking regulators to remove reputation-risk concepts that could lead to politicized or unlawful debanking, and to review institutions for such practices.",
+            "rationale": "Section 4 directs banking regulators to remove the use of reputation risk or equivalent concepts that could result in politicized or unlawful debanking from guidance and examination materials. Section 5 directs reviews and possible remedial action."
+          },
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed regulators to look for unlawful debanking on the basis of religion and to refer unresolved cases to the Attorney General.",
+            "rationale": "Section 5(c) directs federal banking regulators to identify institutions that have engaged in unlawful debanking on the basis of religion and to refer such matters to the Attorney General when compliance is not obtained."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Aimed the order at denial of banking services because of political beliefs, affiliations, or political views.",
+            "rationale": "Section 2 states the policy that no American should be denied access to financial services because of constitutionally or statutorily protected beliefs, affiliations, or political views."
+          },
+          {
+            "issueKey": "econ_smallbiz",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed the Small Business Administration to require lenders in its programs to identify and offer to reinstate clients denied service through politicized or unlawful debanking.",
+            "rationale": "Section 4(b) directs the SBA to notify financial institutions in its guaranteed-loan programs to identify previous and potential clients denied service through politicized or unlawful debanking and to advise them of the renewed option to engage in those services."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14331 document record, 90 FR 38925",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15341/guaranteeing-fair-banking-for-all-americans",
+            "note": "Signed 2025-08-07 and published 2025-08-12 at 90 FR 38925. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14332",
+        "executiveOrderNumber": 14332,
+        "title": "Improving Oversight of Federal Grantmaking",
+        "actedAt": "2025-08-07",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15344/improving-oversight-of-federal-grantmaking",
+        "sourceLabel": "Federal Register — Executive Order 14332, 90 FR 38929",
+        "frCitation": "90 FR 38929",
+        "frDocumentNumber": "2025-15344",
+        "publishedAt": "2025-08-12",
+        "issues": [
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Required senior appointees to review discretionary federal grants and funding announcements, citing wasteful grants and duplicated research.",
+            "rationale": "Section 1 says there is a need to strengthen oversight and coordination of agency grantmaking and to prevent waste. Section 3 requires each agency head to designate a senior appointee to review funding opportunity announcements and discretionary grants."
+          },
+          {
+            "issueKey": "audit_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Required annual review of discretionary awards for alignment with agency priorities and substantial progress, with accountability for officials who select the awards.",
+            "rationale": "Section 3(b) directs senior appointees to review discretionary awards annually and says the review shall include an accountability mechanism for officials responsible for selection and granting of the awards."
+          },
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Barred discretionary awards from funding racial preferences or denial of the sex binary, and cited diversity, equity, and inclusion grants as examples of misuse.",
+            "rationale": "Section 4(b)(ii) says discretionary awards shall not be used to fund racial preferences or denial of the sex binary. Section 1 cites grants for diversity, equity, and inclusion initiatives."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Directed agencies to limit funding announcements to requirements needed to evaluate applications and to write them in plain language.",
+            "rationale": "Section 3(a)(iv) requires review of funding announcements to ensure they include only requirements necessary for an adequate evaluation and are written in plain language."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14332 document record, 90 FR 38929",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15344/improving-oversight-of-federal-grantmaking",
+            "note": "Signed 2025-08-07 and published 2025-08-12 at 90 FR 38929. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14333",
+        "executiveOrderNumber": 14333,
+        "title": "Declaring a Crime Emergency in the District of Columbia",
+        "actedAt": "2025-08-11",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/14/2025-15550/declaring-a-crime-emergency-in-the-district-of-columbia",
+        "sourceLabel": "Federal Register — Executive Order 14333, 90 FR 39301",
+        "frCitation": "90 FR 39301",
+        "frDocumentNumber": "2025-15550",
+        "publishedAt": "2025-08-14",
+        "issues": [
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Declared a crime emergency in the District of Columbia and required the mayor to provide the Metropolitan Police Department for federal purposes for the maximum period allowed under the Home Rule Act.",
+            "rationale": "Section 2 determines that special conditions of an emergency nature exist and directs the mayor to provide the services of the Metropolitan Police force for federal purposes for the maximum period permitted under section 740 of the Home Rule Act. Section 3 delegates that presidential authority to the Attorney General."
+          },
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Placed the District's Metropolitan Police Department under the direction of the Attorney General for federal purposes during the emergency.",
+            "rationale": "Section 3 provides that the mayor shall provide such services of the Metropolitan Police force as the Attorney General may deem necessary and appropriate."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14333 document record, 90 FR 39301",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/14/2025-15550/declaring-a-crime-emergency-in-the-district-of-columbia",
+            "note": "Signed 2025-08-11 and published 2025-08-14 at 90 FR 39301. The register's disposition record for this document reads: 'See: EO 14339, August 25, 2025; EO 14340, August 25, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14334",
+        "executiveOrderNumber": 14334,
+        "title": "Further Modifying Reciprocal Tariff Rates To Reflect Ongoing Discussions With the People's Republic of China",
+        "actedAt": "2025-08-11",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/14/2025-15554/further-modifying-reciprocal-tariff-rates-to-reflect-ongoing-discussions-with-the-peoples-republic",
+        "sourceLabel": "Federal Register — Executive Order 14334, 90 FR 39305",
+        "frCitation": "90 FR 39305",
+        "frDocumentNumber": "2025-15554",
+        "publishedAt": "2025-08-14",
+        "issues": [
+          {
+            "issueKey": "tariffs_china",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Continued the suspension of the higher country-specific reciprocal duty on goods of China until November 10, 2025, while discussions with China continued.",
+            "rationale": "Section 2 continues the suspension of heading 9903.01.63 and the related note until 12:01 a.m. eastern standard time on November 10, 2025."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Tied the continued suspension to ongoing discussions with China on trade reciprocity and national and economic security concerns.",
+            "rationale": "Section 1 recounts discussions with the People's Republic of China and the earlier suspension ordered in Executive Order 14298."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Kept the lower suspended rate in place for Chinese goods for an additional period instead of restoring the higher country-specific rate.",
+            "rationale": "Section 2 continues the suspension of the country-specific ad valorem rate of duty."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Extended a tariff modification made to reflect trade discussions with China.",
+            "rationale": "Section 1 describes the suspension as reflecting ongoing discussions with the People's Republic of China."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Extended the China tariff suspension by executive order under emergency economic powers.",
+            "rationale": "The order cites the International Emergency Economic Powers Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14334 document record, 90 FR 39305",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/14/2025-15554/further-modifying-reciprocal-tariff-rates-to-reflect-ongoing-discussions-with-the-peoples-republic",
+            "note": "Signed 2025-08-11 and published 2025-08-14 at 90 FR 39305. The register's disposition record for this document reads: 'See: EO 14257, April 2, 2025; EO 14259, April 8, 2025; EO 14266, April 9, 2025; EO 14298, May 12, 2025; Notice of March 24, 2026 (91 FR 15517)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14335",
+        "executiveOrderNumber": 14335,
+        "title": "Enabling Competition in the Commercial Space Industry",
+        "actedAt": "2025-08-13",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/19/2025-15822/enabling-competition-in-the-commercial-space-industry",
+        "sourceLabel": "Federal Register — Executive Order 14335, 90 FR 40219",
+        "frCitation": "90 FR 40219",
+        "frDocumentNumber": "2025-15822",
+        "publishedAt": "2025-08-19",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed faster license and permit approvals for commercial space launch, reentry, spaceports, and novel space activities, to increase launch cadence by 2030.",
+            "rationale": "Section 2 states the policy of enabling a competitive launch marketplace and substantially increasing commercial space launch cadence and novel space activities by 2030 by streamlining license and permit approvals."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed Transportation to eliminate or expedite environmental reviews for launch and reentry licenses, and directed agencies to expedite reviews for spaceport infrastructure.",
+            "rationale": "Section 3 directs the Secretary of Transportation to eliminate or expedite environmental reviews for launch and reentry licenses and to consider categorical exclusions. Section 4 directs expedited environmental and administrative reviews for spaceport development."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed Transportation to reevaluate, amend, or rescind launch and reentry regulations, and directed Commerce to propose a streamlined authorization process for novel space activities.",
+            "rationale": "Section 3(b) directs reevaluation of 14 CFR Part 450. Section 5 directs the Secretary of Commerce to propose a process for individualized mission authorizations for novel space activities."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed that spaceport review alignment preserve required national security space launch capacity.",
+            "rationale": "Section 4(b) directs a memorandum of understanding that aligns spaceport reviews and preserves required Federal space-exploration and National Security Space Launch capacity."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14335 document record, 90 FR 40219",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/19/2025-15822/enabling-competition-in-the-commercial-space-industry",
+            "note": "Signed 2025-08-13 and published 2025-08-19 at 90 FR 40219. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14336",
+        "executiveOrderNumber": 14336,
+        "title": "Ensuring American Pharmaceutical Supply Chain Resilience by Filling the Strategic Active Pharmaceutical Ingredients Reserve",
+        "actedAt": "2025-08-13",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/19/2025-15823/ensuring-american-pharmaceutical-supply-chain-resilience-by-filling-the-strategic-active",
+        "sourceLabel": "Federal Register — Executive Order 14336, 90 FR 40223",
+        "frCitation": "90 FR 40223",
+        "frDocumentNumber": "2025-15823",
+        "publishedAt": "2025-08-19",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed the health preparedness office to ready the Strategic Active Pharmaceutical Ingredients Reserve and obtain a six-month supply of ingredients for about 26 critical drugs, with a preference for domestic manufacture.",
+            "rationale": "Section 2 directs the ASPR to list approximately 26 critical drugs, ready the SAPIR repository, and obtain a 6-month supply of the APIs needed to make those drugs, with a preference for domestically manufactured APIs."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Aimed the stockpile at essential medicines whose active ingredients are chiefly made outside the United States.",
+            "rationale": "Section 1 says only about 10 percent of APIs by volume for finished drug products used in the United States are made here, and that filling the reserve can encourage domestic production."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Sought to insulate the United States from foreign concentration in the starting materials used to make pharmaceutical ingredients.",
+            "rationale": "Section 1 says filling the reserve will insulate the United States from the concentration of foreign, sometimes adversary, nations in the supply of key starting materials."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14336 document record, 90 FR 40223",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/19/2025-15823/ensuring-american-pharmaceutical-supply-chain-resilience-by-filling-the-strategic-active",
+            "note": "Signed 2025-08-13 and published 2025-08-19 at 90 FR 40223. The register's disposition record for this document reads: 'See: EO 13944, August 6, 2020'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14337",
+        "executiveOrderNumber": 14337,
+        "title": "Revocation of Executive Order on Competition",
+        "actedAt": "2025-08-13",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/19/2025-15824/revocation-of-executive-order-on-competition",
+        "sourceLabel": "Federal Register — Executive Order 14337, 90 FR 40227",
+        "frCitation": "90 FR 40227",
+        "frDocumentNumber": "2025-15824",
+        "publishedAt": "2025-08-19",
+        "issues": [
+          {
+            "issueKey": "antitrust_big_tech",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Revoked the 2021 executive order on promoting competition in the American economy.",
+            "rationale": "Section 1 revokes Executive Order 14036 of July 9, 2021, Promoting Competition in the American Economy. The revocation ends that order's competition directives."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14337 document record, 90 FR 40227",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/19/2025-15824/revocation-of-executive-order-on-competition",
+            "note": "Signed 2025-08-13 and published 2025-08-19 at 90 FR 40227. The register's disposition record for this document reads: 'Revokes: EO 14036 of July 9, 2021'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14338",
+        "executiveOrderNumber": 14338,
+        "title": "Improving Our Nation Through Better Design",
+        "actedAt": "2025-08-21",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/26/2025-16396/improving-our-nation-through-better-design",
+        "sourceLabel": "Federal Register — Executive Order 14338, 90 FR 41759",
+        "frCitation": "90 FR 41759",
+        "frDocumentNumber": "2025-16396",
+        "publishedAt": "2025-08-26",
+        "issues": [
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 60,
+            "plain": "Created a National Design Studio and a Chief Design Officer to improve federal websites and physical sites and to advise agencies on reducing duplicative design costs.",
+            "rationale": "Section 1 announces America by Design and says the National Design Studio will advise agencies on how to reduce duplicative design costs. Section 3 directs agencies to prioritize websites and physical sites that have a major impact on everyday lives and to comply with the 21st Century Integrated Digital Experience Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14338 document record, 90 FR 41759",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/26/2025-16396/improving-our-nation-through-better-design",
+            "note": "Signed 2025-08-21 and published 2025-08-26 at 90 FR 41759. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14339",
+        "executiveOrderNumber": 14339,
+        "title": "Additional Measures To Address the Crime Emergency in the District of Columbia",
+        "actedAt": "2025-08-25",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/28/2025-16614/additional-measures-to-address-the-crime-emergency-in-the-district-of-columbia",
+        "sourceLabel": "Federal Register — Executive Order 14339, 90 FR 42121",
+        "frCitation": "90 FR 42121",
+        "frDocumentNumber": "2025-16614",
+        "publishedAt": "2025-08-28",
+        "issues": [
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Ordered more Park Police officers and prosecutors in the District of Columbia, and specialized public-safety units, to address the crime emergency declared earlier.",
+            "rationale": "Section 2 directs the National Park Service to hire additional United States Park Police in the District and directs the United States Attorney to hire additional prosecutors focused on violent and property crimes. It also directs specialized units dedicated to public safety and order."
+          },
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed hiring of additional Park Police and creation of specialized law enforcement units that can be deployed in the capital.",
+            "rationale": "Section 2(a) directs hiring of additional United States Park Police. Section 2(c) directs law enforcement agencies on the D.C. Safe and Beautiful Task Force to create specialized units dedicated to public safety."
+          },
+          {
+            "issueKey": "guard_authority",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed a specialized unit within the District of Columbia National Guard, subject to activation under Title 32, and directed that state Guard members be available to assist law enforcement in quelling civil disturbances.",
+            "rationale": "Section 2(d) directs the Secretary of Defense to create a specialized unit within the District of Columbia National Guard subject to activation under Title 32, and to ensure state Guard members are available for rapid mobilization to assist law enforcement."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14339 document record, 90 FR 42121",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/28/2025-16614/additional-measures-to-address-the-crime-emergency-in-the-district-of-columbia",
+            "note": "Signed 2025-08-25 and published 2025-08-28 at 90 FR 42121. The register's disposition record for this document reads: 'See: EO 14252, March 27, 2025; EO 14333, August 11, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14340",
+        "executiveOrderNumber": 14340,
+        "title": "Measures To End Cashless Bail and Enforce the Law in the District of Columbia",
+        "actedAt": "2025-08-25",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/28/2025-16615/measures-to-end-cashless-bail-and-enforce-the-law-in-the-district-of-columbia",
+        "sourceLabel": "Federal Register — Executive Order 14340, 90 FR 42125",
+        "frCitation": "90 FR 42125",
+        "frDocumentNumber": "2025-16615",
+        "publishedAt": "2025-08-28",
+        "issues": [
+          {
+            "issueKey": "bail_reform",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Directed federal officers to hold arrestees in the District of Columbia in federal custody and seek pretrial detention where possible, and directed pressure on the District if it continues to prohibit cash bail.",
+            "rationale": "Section 1 states the policy of ending cashless bail and ensuring pretrial detention of suspects who threaten public safety. Section 2 directs federal law enforcement to hold arrestees in federal custody and pursue pretrial detention whenever possible. Section 3 directs the Attorney General to determine whether the District continues to prohibit cash bail and, if so, directs agencies to identify actions to press the District to change that policy."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Aimed the pretrial detention measures at suspects accused of violent, sexual, and property offenses who pose a threat to public safety.",
+            "rationale": "Section 3 lists violent or sexual offenses such as rape, murder, carjacking, and assault, and property offenses such as burglary, looting, and vandalism, as cases where cashless release is at issue."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14340 document record, 90 FR 42125",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/28/2025-16615/measures-to-end-cashless-bail-and-enforce-the-law-in-the-district-of-columbia",
+            "note": "Signed 2025-08-25 and published 2025-08-28 at 90 FR 42125. The register's disposition record for this document reads: 'See: EO 14252, March 27, 2025; EO 14333, August 11, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14343",
+        "executiveOrderNumber": 14343,
+        "title": "Further Exclusions From the Federal Labor- Management Relations Program",
+        "actedAt": "2025-08-28",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/03/2025-16924/further-exclusions-from-the-federal-labor--management-relations-program",
+        "sourceLabel": "Federal Register — Executive Order 14343, 90 FR 42683",
+        "frCitation": "90 FR 42683",
+        "frDocumentNumber": "2025-16924",
+        "publishedAt": "2025-09-03",
+        "issues": [
+          {
+            "issueKey": "union_rights",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Excluded additional federal units from labor-management relations programs, including Bureau of Reclamation hydropower units, Commerce trade and patent offices, weather and satellite units, NASA, and the U.S. Agency for Global Media.",
+            "rationale": "Section 1 determines that the listed agencies and subdivisions have a primary function of intelligence, counterintelligence, investigative, or national security work and that the labor-management statute cannot be applied to them consistently with national security. Section 2 amends Executive Order 12171 to add those exclusions."
+          },
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Removed collective bargaining coverage from the newly listed units on national security grounds.",
+            "rationale": "Section 2 adds the listed units to the exclusions from the Federal Labor-Management Relations Program."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14343 document record, 90 FR 42683",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/03/2025-16924/further-exclusions-from-the-federal-labor--management-relations-program",
+            "note": "Signed 2025-08-28 and published 2025-09-03 at 90 FR 42683. The register's disposition record for this document reads: 'Amends: EO 12171, November 19, 1979 See: EO 14251, March 27, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14344",
+        "executiveOrderNumber": 14344,
+        "title": "Making Federal Architecture Beautiful Again",
+        "actedAt": "2025-08-28",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/03/2025-16928/making-federal-architecture-beautiful-again",
+        "sourceLabel": "Federal Register — Executive Order 14344, 90 FR 42685",
+        "frCitation": "90 FR 42685",
+        "frDocumentNumber": "2025-16928",
+        "publishedAt": "2025-09-03",
+        "issues": [
+          {
+            "issueKey": "civics_education",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 55,
+            "plain": "Set traditional and classical architecture as the preferred style for federal public buildings, citing the Founders' use of classical design to connect public buildings with civic virtue.",
+            "rationale": "Section 1 describes classical architecture as a way to remind citizens of their rights and responsibilities. Section 2 states that architecture, particularly traditional and classical architecture, that uplifts public spaces and is visually identifiable as civic is the preferred architecture, and that classical architecture shall be the preferred and default architecture in the District of Columbia absent exceptional factors."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14344 document record, 90 FR 42685",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/03/2025-16928/making-federal-architecture-beautiful-again",
+            "note": "Signed 2025-08-28 and published 2025-09-03 at 90 FR 42685. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14345",
+        "executiveOrderNumber": 14345,
+        "title": "Implementing the United States-Japan Agreement",
+        "actedAt": "2025-09-04",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/09/2025-17389/implementing-the-united-states-japan-agreement",
+        "sourceLabel": "Federal Register — Executive Order 14345, 90 FR 43535",
+        "frCitation": "90 FR 43535",
+        "frDocumentNumber": "2025-17389",
+        "publishedAt": "2025-09-09",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Implemented the United States-Japan framework agreement by setting a baseline tariff treatment for Japanese goods and separate treatment for aerospace, automobiles, and certain other products.",
+            "rationale": "Section 1 describes the framework agreement. Section 2 sets the additional duty on products of Japan so that the total reaches 15 percent when the normal duty is lower, in lieu of earlier reciprocal duties. Section 3 ends listed tariffs on Japanese civil aircraft products. Section 4 sets automobile duty treatment."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Applied a baseline tariff framework to nearly all Japanese imports while removing or adjusting duties on aerospace products and setting automobile rates under the agreement.",
+            "rationale": "Section 1 says the United States will apply a baseline 15 percent tariff on nearly all Japanese imports, with separate treatment for automobiles, aerospace, generic pharmaceuticals, and certain natural resources."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Set the Japan tariff framework by executive order rather than by a rate schedule enacted by Congress.",
+            "rationale": "The order cites trade and emergency authorities and modifies duties imposed under Executive Order 14257 and section 232 proclamations."
+          },
+          {
+            "issueKey": "health_drug_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Authorized the Commerce Secretary to reduce the reciprocal tariff to zero for generic pharmaceuticals, ingredients, and precursors from Japan.",
+            "rationale": "Section 5 authorizes modification of the reciprocal tariff rate to zero percent for products of Japan that are generic pharmaceuticals, generic pharmaceutical ingredients, and generic pharmaceutical chemical precursors."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14345 document record, 90 FR 43535",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/09/2025-17389/implementing-the-united-states-japan-agreement",
+            "note": "Signed 2025-09-04 and published 2025-09-09 at 90 FR 43535. The register's disposition record for this document reads: 'See: EO 14257, April 2, 2025; Proc. 9704, March 8, 2018; Proc. 9705, March 8, 2018; Proc. 9888, May 17, 2019; Proc. 10962, July 30, 2025; EO 14326, July 31, 2025; Notice of March 24, 2026 (91 FR 15517)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14346",
+        "executiveOrderNumber": 14346,
+        "title": "Modifying the Scope of Reciprocal Tariffs and Establishing Procedures for Implementing Trade and Security Agreements",
+        "actedAt": "2025-09-05",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/10/2025-17507/modifying-the-scope-of-reciprocal-tariffs-and-establishing-procedures-for-implementing-trade-and",
+        "sourceLabel": "Federal Register — Executive Order 14346, 90 FR 43737",
+        "frCitation": "90 FR 43737",
+        "frDocumentNumber": "2025-17507",
+        "publishedAt": "2025-09-10",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Updated the list of goods excluded from reciprocal tariffs and set procedures for Commerce and the Trade Representative to implement trade and security framework and final agreements.",
+            "rationale": "Section 2 attaches an updated Annex II of goods not subject to the reciprocal duties. Sections 3 and 4 direct the Secretary of Commerce and the United States Trade Representative to implement framework and final agreements."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Modified the scope of reciprocal tariffs and authorized tariff changes needed to carry out trade and security agreements.",
+            "rationale": "Section 1 says modifications of tariffs required to implement framework agreements are necessary to deal with the emergency declared in Executive Order 14257, and says that except in rare circumstances the scope of the reciprocal tariff will not be narrowed before a final agreement."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Changed the scope of reciprocal tariffs and delegated agreement implementation by executive order under emergency and trade authorities.",
+            "rationale": "The order cites the International Emergency Economic Powers Act and section 232 proclamations."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14346 document record, 90 FR 43737",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/10/2025-17507/modifying-the-scope-of-reciprocal-tariffs-and-establishing-procedures-for-implementing-trade-and",
+            "note": "Signed 2025-09-05 and published 2025-09-10 at 90 FR 43737. The register's disposition record for this document reads: 'See: Proc. 9704, March 8, 2018; Proc. 9705, March 8, 2018; Proc. 9888, May 17, 2019; EO 14257, April 2, 2025; Proc. 10962, July 30, 2025; EO 14326, July 31, 2025; Proc. 10976, September 29, 2025; EO 14360, November 14, 2025; Proc. 10999, December 29, 2025; Notice of March 24, 2026 (91 FR 15517)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14347",
+        "executiveOrderNumber": 14347,
+        "title": "Restoring the United States Department of War",
+        "actedAt": "2025-09-05",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/10/2025-17508/restoring-the-united-states-department-of-war",
+        "sourceLabel": "Federal Register — Executive Order 14347, 90 FR 43893",
+        "frCitation": "90 FR 43893",
+        "frDocumentNumber": "2025-17508",
+        "publishedAt": "2025-09-10",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Authorized the Department of Defense and the Secretary of Defense to use the secondary titles Department of War and Secretary of War, while leaving statutory names unchanged until Congress acts.",
+            "rationale": "Section 2 authorizes use of the secondary titles in official correspondence, public communications, ceremonial contexts, and non-statutory documents, and states that statutory references remain controlling until changed by law. Section 1 says the name Department of War signals strength and resolve."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14347 document record, 90 FR 43893",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/10/2025-17508/restoring-the-united-states-department-of-war",
+            "note": "Signed 2025-09-05 and published 2025-09-10 at 90 FR 43893. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14348",
+        "executiveOrderNumber": 14348,
+        "title": "Strengthening Efforts To Protect U.S. Nationals From Wrongful Detention Abroad",
+        "actedAt": "2025-09-05",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/10/2025-17509/strengthening-efforts-to-protect-us-nationals-from-wrongful-detention-abroad",
+        "sourceLabel": "Federal Register — Executive Order 14348, 90 FR 43895",
+        "frCitation": "90 FR 43895",
+        "frDocumentNumber": "2025-17509",
+        "publishedAt": "2025-09-10",
+        "issues": [
+          {
+            "issueKey": "america_first",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Authorized the Secretary of State to designate countries as State Sponsors of Wrongful Detention and to respond with sanctions, visa restrictions, and other measures to protect United States nationals detained abroad.",
+            "rationale": "Section 1 says the United States will use every tool available to curb wrongful detention of U.S. nationals and describes such detentions as attacks on sovereignty. Section 2 sets criteria for designation. Section 3 lists responses including sanctions under emergency economic powers, visa ineligibility, and passport travel restrictions."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14348 document record, 90 FR 43895",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/10/2025-17509/strengthening-efforts-to-protect-us-nationals-from-wrongful-detention-abroad",
+            "note": "Signed 2025-09-05 and published 2025-09-10 at 90 FR 43895. The register's disposition record for this document reads: 'See: EO 11295, August 5, 1966'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14349",
+        "executiveOrderNumber": 14349,
+        "title": "Establishing an Emergency Board To Investigate Disputes Between the Long Island Rail Road Company and Certain of Its Employees Represented by Certain Labor Organizations",
+        "actedAt": "2025-09-16",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/23/2025-18479/establishing-an-emergency-board-to-investigate-disputes-between-the-long-island-rail-road-company",
+        "sourceLabel": "Federal Register — Executive Order 14349, 90 FR 45901",
+        "frCitation": "90 FR 45901",
+        "frDocumentNumber": "2025-18479",
+        "publishedAt": "2025-09-23",
+        "issues": [
+          {
+            "issueKey": "union_rights",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 60,
+            "plain": "Created an emergency board under the Railway Labor Act to investigate and report on disputes between the Long Island Rail Road and unions representing certain of its employees, and barred changes in disputed conditions for 120 days except by agreement.",
+            "rationale": "The order states that parties empowered by the Railway Labor Act requested an emergency board. Section 1 establishes the board. Section 3 provides that for 120 days no change in the conditions out of which the disputes arose shall be made except by agreement of the parties."
+          },
+          {
+            "issueKey": "transit",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Used the statutory rail dispute process for a commuter railroad dispute, holding disputed working conditions in place while the board investigated.",
+            "rationale": "The order concerns disputes between the Long Island Rail Road Company and certain of its employees represented by labor organizations, and section 3 maintains conditions during the board's work."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14349 document record, 90 FR 45901",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/23/2025-18479/establishing-an-emergency-board-to-investigate-disputes-between-the-long-island-rail-road-company",
+            "note": "Signed 2025-09-16 and published 2025-09-23 at 90 FR 45901. The register's disposition record for this document reads: 'See: EO 14374, January 14, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14350",
+        "executiveOrderNumber": 14350,
+        "title": "Further Extending the TikTok Enforcement Delay",
+        "actedAt": "2025-09-16",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/23/2025-18482/further-extending-the-tiktok-enforcement-delay",
+        "sourceLabel": "Federal Register — Executive Order 14350, 90 FR 45903",
+        "frCitation": "90 FR 45903",
+        "frDocumentNumber": "2025-18482",
+        "publishedAt": "2025-09-23",
+        "issues": [
+          {
+            "issueKey": "tiktok_ban",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Extended the delay in enforcing the foreign-adversary applications law against TikTok until December 16, 2025, and barred penalties for earlier noncompliance.",
+            "rationale": "Section 1 further extends the enforcement delay until December 16, 2025, and directs the Department of Justice not to enforce the Act or impose penalties for noncompliance during that period or earlier periods."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Continued the pause on enforcement of the law aimed at TikTok, whose parent company is based in China.",
+            "rationale": "Section 1 extends the delay on enforcement of the Protecting Americans from Foreign Adversary Controlled Applications Act."
+          },
+          {
+            "issueKey": "checks_balances",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Directed the Attorney General to defend the executive branch's exclusive authority to enforce the applications law against enforcement by states or private parties.",
+            "rationale": "Section 1(d) says attempted enforcement by the states or private parties represents an encroachment on the powers of the Executive, and directs the Attorney General to preserve the Executive's exclusive enforcement authority."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14350 document record, 90 FR 45903",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/23/2025-18482/further-extending-the-tiktok-enforcement-delay",
+            "note": "Signed 2025-09-16 and published 2025-09-23 at 90 FR 45903. The register's disposition record for this document reads: 'See: EO 14166, January 20, 2025; EO 14310, June 19, 2025; EO 14352, September 25, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14351",
+        "executiveOrderNumber": 14351,
+        "title": "The Gold Card",
+        "actedAt": "2025-09-19",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/24/2025-18602/the-gold-card",
+        "sourceLabel": "Federal Register — Executive Order 14351, 90 FR 46031",
+        "frCitation": "90 FR 46031",
+        "frDocumentNumber": "2025-18602",
+        "publishedAt": "2025-09-24",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Created a Gold Card program under which an alien, or a company on the alien's behalf, who makes a gift of 1 million dollars, or 2 million dollars from a company, can establish eligibility for an immigrant visa through an expedited process.",
+            "rationale": "Section 2 directs establishment of a Gold Card program authorizing an alien who makes an unrestricted gift to the Department of Commerce to establish eligibility for an immigrant visa using an expedited process, with a gift of 1 million dollars for an individual and 2 million dollars for a corporation donating on behalf of an individual."
+          },
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed that gifts collected under the Gold Card be used to promote commerce and American industry.",
+            "rationale": "Section 2(c) directs the Secretary of Commerce to deposit the gifts in a separate Treasury fund and use them to promote commerce and American industry."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14351 document record, 90 FR 46031",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/24/2025-18602/the-gold-card",
+            "note": "Signed 2025-09-19 and published 2025-09-24 at 90 FR 46031. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14352",
+        "executiveOrderNumber": 14352,
+        "title": "Saving TikTok While Protecting National Security",
+        "actedAt": "2025-09-25",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/30/2025-19139/saving-tiktok-while-protecting-national-security",
+        "sourceLabel": "Federal Register — Executive Order 14352, 90 FR 47219",
+        "frCitation": "90 FR 47219",
+        "frDocumentNumber": "2025-19139",
+        "publishedAt": "2025-09-30",
+        "issues": [
+          {
+            "issueKey": "tiktok_ban",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Determined that a proposed divestiture of TikTok's United States operations into a United States joint venture would be a qualified divestiture, allowing the app to continue operating once the agreements are executed.",
+            "rationale": "Section 2 determines that the divestiture outlined in the framework agreement, once implementation agreements are executed, is a qualified divestiture under the Act, including for TikTok, Lemon8, and CapCut. Section 1 says the joint venture would be principally owned and controlled by United States persons."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Conditioned the divestiture finding on removing TikTok from the control of a foreign adversary and limiting ByteDance ownership to less than 20 percent.",
+            "rationale": "Section 2 finds that the new joint venture would be based in the United States and that less than 20 percent would be owned or controlled by foreign adversary entities or persons."
+          },
+          {
+            "issueKey": "privacy_rights",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Cited requirements that sensitive United States user data be stored in a cloud run by an American company and that recommendation algorithms be retrained and monitored by trusted security partners.",
+            "rationale": "Section 2(b)(iii) describes prohibitions on storage of sensitive user data under foreign adversary control and monitoring of software updates, algorithms, and data flows."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14352 document record, 90 FR 47219",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/30/2025-19139/saving-tiktok-while-protecting-national-security",
+            "note": "Signed 2025-09-25 and published 2025-09-30 at 90 FR 47219. The register's disposition record for this document reads: 'Revokes: Memo. of July 24, 2024 See: EO 14166, January 20, 2025; EO 14258, April 4, 2025; EO 14310, June 19, 2025; EO 14350, September 16, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14354",
+        "executiveOrderNumber": 14354,
+        "title": "Continuance of Certain Federal Advisory Committees",
+        "actedAt": "2025-09-29",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/06/2025-19485/continuance-of-certain-federal-advisory-committees",
+        "sourceLabel": "Federal Register — Executive Order 14354, 90 FR 48145",
+        "frCitation": "90 FR 48145",
+        "frDocumentNumber": "2025-19485",
+        "publishedAt": "2025-10-06",
+        "issues": [
+          {
+            "issueKey": "lands_preserve",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 55,
+            "plain": "Continued national monument advisory committees, including Bears Ears, Gold Butte, Avi Kwa Ame, Grand Canyon ancestral footprints, Chuckwalla, Sattitla Highlands, and Grand Staircase-Escalante, until September 30, 2027, along with other listed advisory committees.",
+            "rationale": "Section 1 continues listed advisory committees until September 30, 2027, including several national monument advisory committees administered by Interior or Agriculture. Section 3 supersedes sections 1 and 2 of Executive Order 14109."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14354 document record, 90 FR 48145",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/06/2025-19485/continuance-of-certain-federal-advisory-committees",
+            "note": "Signed 2025-09-29 and published 2025-10-06 at 90 FR 48145. The register's disposition record for this document reads: 'Continues: EO 11145, March 7, 1964; EO 11183, October 3, 1964; EO 12382, September 13, 1982; EO 12829, January 6, 1993; EO 12905, March 25, 1994; EO 12916, May 13, 1994; EO 12963, June 14, 1995; EO 12994, March 21, 1996; EO 13179, December 7, 2000; EO 13265, June 6, 2002; EO 13540, April 26, 2010; EO 14109, September 29, 2023; EO 14177, January 23, 2025; EO 14283, April 23, 2025; EO 14291, May 1, 2025 Supersedes (in part): EO 14109, September 29, 2023'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14355",
+        "executiveOrderNumber": 14355,
+        "title": "Unlocking Cures for Pediatric Cancer With Artificial Intelligence",
+        "actedAt": "2025-09-30",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/07/2025-19495/unlocking-cures-for-pediatric-cancer-with-artificial-intelligence",
+        "sourceLabel": "Federal Register — Executive Order 14355, 90 FR 48153",
+        "frCitation": "90 FR 48153",
+        "frDocumentNumber": "2025-19495",
+        "publishedAt": "2025-10-07",
+        "issues": [
+          {
+            "issueKey": "cancer_screening",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed use of artificial intelligence to improve diagnosis, treatment, cures, and prevention of pediatric cancer, including better data for clinical trials and biomarkers.",
+            "rationale": "Section 2 directs the MAHA Commission to develop ways to use AI to unlock improved diagnoses, treatments, cures, and prevention strategies for pediatric cancer, including AI-ready data and predictive modeling."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed strategies to expand federal investment in pediatric cancer research and to integrate AI into health data used for research and care.",
+            "rationale": "Section 3 directs strategies for increasing investment from existing federal funds for pediatric cancer initiatives. Section 4 addresses interoperability of electronic health record and claims data."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Made AI-enabled science and scientific datasets the tool for accelerating pediatric cancer research.",
+            "rationale": "Section 1 says AI can build on the Childhood Cancer Data Initiative, and section 2 focuses on AI-driven solutions at that initiative."
+          },
+          {
+            "issueKey": "privacy_rights",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Directed that patients and parents control their health information while AI is integrated into health data sharing.",
+            "rationale": "Section 4 directs that patients and parents control their health information and that interoperability standards enable safe and privacy-compliant exchanges."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14355 document record, 90 FR 48153",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/07/2025-19495/unlocking-cures-for-pediatric-cancer-with-artificial-intelligence",
+            "note": "Signed 2025-09-30 and published 2025-10-07 at 90 FR 48153. The register's disposition record for this document reads: 'See: EO 14212, February 13, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14356",
+        "executiveOrderNumber": 14356,
+        "title": "Ensuring Continued Accountability in Federal Hiring",
+        "actedAt": "2025-10-15",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/20/2025-19614/ensuring-continued-accountability-in-federal-hiring",
+        "sourceLabel": "Federal Register — Executive Order 14356, 90 FR 48387",
+        "frCitation": "90 FR 48387",
+        "frDocumentNumber": "2025-19614",
+        "publishedAt": "2025-10-20",
+        "issues": [
+          {
+            "issueKey": "federal_workforce_cuts",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Froze filling vacant federal civilian positions and creating new ones unless an exception applies, and required strategic hiring committees and annual staffing plans.",
+            "rationale": "Section 2 provides that no federal civilian position that is vacant may be filled, and no new position may be created, except as provided in the order or required by law. It requires Strategic Hiring Committees and Annual Staffing Plans."
+          },
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Required hiring to follow the Merit Hiring Plan and placed approval of vacancies with senior agency hiring committees.",
+            "rationale": "Section 2(a) requires hiring to be in line with the Merit Hiring Plan. Section 2(b) requires each agency head to establish a Strategic Hiring Committee to approve creation or filling of vacancies."
+          },
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed staffing plans to eliminate duplicative or unnecessary functions and reduce unnecessary contractor positions.",
+            "rationale": "Section 2(c) says agencies shall seek to improve operational efficiency, eliminate duplicative or unnecessary functions and positions, and reduce unnecessary or low-value contractor positions."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14356 document record, 90 FR 48387",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/20/2025-19614/ensuring-continued-accountability-in-federal-hiring",
+            "note": "Signed 2025-10-15 and published 2025-10-20 at 90 FR 48387. The register's disposition record for this document reads: 'See: EO 14170, January 20, 2025; EO 14210, February 11, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14357",
+        "executiveOrderNumber": 14357,
+        "title": "Modifying Duties Addressing the Synthetic Opioid Supply Chain in the People's Republic of China",
+        "actedAt": "2025-11-04",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/07/2025-19825/modifying-duties-addressing-the-synthetic-opioid-supply-chain-in-the-peoples-republic-of-china",
+        "sourceLabel": "Federal Register — Executive Order 14357, 90 FR 50725",
+        "frCitation": "90 FR 50725",
+        "frDocumentNumber": "2025-19825",
+        "publishedAt": "2025-11-07",
+        "issues": [
+          {
+            "issueKey": "tariffs_china",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Reduced the additional duty on covered products of China tied to the synthetic opioid supply chain from 20 percent to 10 percent, effective November 10, 2025.",
+            "rationale": "Section 2 provides that articles subject to the additional 20 percent duty under Executive Order 14195, as amended, shall instead be subject to an additional 10 percent duty, effective November 10, 2025."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Lowered the additional duty on covered Chinese goods from 20 percent to 10 percent.",
+            "rationale": "Section 2 reduces the additional ad valorem rate from 20 percent to 10 percent."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Tied the duty reduction to a commitment by China regarding the synthetic opioid supply chain.",
+            "rationale": "Section 1 says that in light of the PRC's commitment, the United States committed to reduce the additional duty from 20 percent to 10 percent."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Reduced a duty on covered Chinese imports, lowering the duty charged on those goods.",
+            "rationale": "Section 2 lowers the additional duty applicable to covered products of the PRC."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Changed the China duty rate by executive order under emergency economic powers.",
+            "rationale": "The order modifies duties imposed under Executive Order 14195."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14357 document record, 90 FR 50725",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/07/2025-19825/modifying-duties-addressing-the-synthetic-opioid-supply-chain-in-the-peoples-republic-of-china",
+            "note": "Signed 2025-11-04 and published 2025-11-07 at 90 FR 50725. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14359",
+        "executiveOrderNumber": 14359,
+        "title": "Fostering the Future for American Children and Families",
+        "actedAt": "2025-11-13",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/19/2025-20406/fostering-the-future-for-american-children-and-families",
+        "sourceLabel": "Federal Register — Executive Order 14359, 90 FR 52227",
+        "frCitation": "90 FR 52227",
+        "frDocumentNumber": "2025-20406",
+        "publishedAt": "2025-11-19",
+        "issues": [
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Directed modernization of foster care data and systems, a scorecard for state child-welfare outcomes, and a Fostering the Future initiative for education and employment of young people in or leaving foster care.",
+            "rationale": "Section 2 directs HHS to improve child-welfare data, promote modernization of state systems, and publish an annual scorecard. Section 3 directs a Fostering the Future initiative and online platform for people in or transitioning out of foster care."
+          },
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed action against state and local policies that bar qualified people or organizations from federally funded child-welfare programs because of their religious beliefs.",
+            "rationale": "Section 4 directs HHS to address policies that inappropriately prohibit participation in federally funded child-welfare programs by qualified individuals or organizations based upon their sincerely held religious beliefs or moral convictions, and to increase partnerships with faith-based organizations."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14359 document record, 90 FR 52227",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/19/2025-20406/fostering-the-future-for-american-children-and-families",
+            "note": "Signed 2025-11-13 and published 2025-11-19 at 90 FR 52227. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14361",
+        "executiveOrderNumber": 14361,
+        "title": "Modifying the Scope of Tariffs on the Government of Brazil",
+        "actedAt": "2025-11-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/26/2025-21417/modifying-the-scope-of-tariffs-on-the-government-of-brazil",
+        "sourceLabel": "Federal Register — Executive Order 14361, 90 FR 54467",
+        "frCitation": "90 FR 54467",
+        "frDocumentNumber": "2025-21417",
+        "publishedAt": "2025-11-26",
+        "issues": [
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Removed certain agricultural products of Brazil from the additional 40 percent duty imposed under the Brazil tariff order, citing progress in negotiations.",
+            "rationale": "Section 2 modifies the scope of products subject to the additional duty under Executive Order 14323 and determines that certain agricultural products shall not be subject to that additional duty."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Lifted the additional Brazil duty from certain agricultural imports.",
+            "rationale": "Section 2 states that certain agricultural products shall not be subject to the additional ad valorem rate of duty imposed under Executive Order 14323."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Narrowed the Brazil duty after officials reported initial progress in negotiations with the Government of Brazil.",
+            "rationale": "Section 1 recounts recommendations that certain agricultural imports should no longer be subject to the additional duty because of initial progress in negotiations."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Removed an additional duty from certain agricultural imports from Brazil.",
+            "rationale": "Section 2 exempts certain agricultural products from the additional duty imposed under Executive Order 14323."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14361 document record, 90 FR 54467",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/26/2025-21417/modifying-the-scope-of-tariffs-on-the-government-of-brazil",
+            "note": "Signed 2025-11-20 and published 2025-11-26 at 90 FR 54467. The register's disposition record for this document reads: 'See: EO 14323, July 30, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
