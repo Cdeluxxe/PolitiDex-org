@@ -84,7 +84,7 @@ const MIGRATION_RELS = [
   // Wave 16: President Trump's Nov 19, 2025 signing of H.R. 4405 (Epstein Files Transparency Act, Public Law 119-38).
   "netlify/database/migrations/20270101001060_seed_exec_actions_wave16_hr4405_signing.sql",
   // Wave 17: eight 2025 Trump executive orders closing stance-only gaps.
-  "netlify/database/migrations/20270101001063_exec_actions_wave17_trump_flagship.sql",
+  "netlify/database/migrations/20270101001073_exec_actions_wave17_trump_flagship.sql",
   // Wave 18: President Trump Term 1 (2017-2021) executive orders, memoranda and proclamations.
   "netlify/database/migrations/20270101001070_exec_actions_wave18_trump_term1.sql",
   // Wave 19: Executive Order 14387, elemental phosphorus and glyphosate-based herbicide supply.
@@ -116,7 +116,7 @@ const REKEY_RELS = [
   "netlify/database/migrations/20261116000000_vr_venezuela_policy_issue_key.sql",
   // Trump flagship: EO 14418 and EO 14419 move from immigration_reform to
   // birthright_citizenship (yea_opposes). Wave 8 is applied and frozen.
-  "netlify/database/migrations/20270101001064_exec_rekey_birthright_eos_14418_14419.sql"
+  "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
