@@ -361,6 +361,7 @@ import { acquireRawIngestLease, releaseRawIngestLease, leaseSkipLine } from "../
 import { lockerEntriesFor, syncPolitician, promotableWrite, stancePromotionEnabled } from "../lib/stated-positions-core.mjs";
 import {
   readFreshState, saveFreshState, saveSeenLedger, harvestLinks, mergeFrontier, markSeen, addFreshSources, targetTopic,
+  loadDurableSeen, saveDurableSeen, backfillDurableFromRawStore, wasFetched,
   isHarvestable, sharedHosts, normUrl, normaliseFreshState, FRESH_PER_POLITICIAN,
   FRESH_SPARE_PER_RUN, noteFreshFailures, droppedSummary,
 } from "../lib/raw-ingest-fresh.mjs";
@@ -544,6 +545,19 @@ export async function run(deps: {
   const fo: any = deps.fresh ? (typeof deps.fresh === "object" ? deps.fresh : {}) : null;
   const freshStore = fo ? (fo.store ?? deps.rotationStore) : null;
   const fresh: any = fo ? (fo.state ? normaliseFreshState({ items: fo.state.frontier || {} }, { urls: fo.state.seen || {} }) : await readFreshState(freshStore, log)) : null;
+  // Durable fetched-URL memory (never trimmed) + raw-store backfill for URLs
+  // that aged out of the 6,000-entry seen ledger before it existed.
+  const SEEN_CURSOR_KEY = "seen-durable-cursor.json";
+  if (fresh) {
+    await loadDurableSeen(fo.state ? null : freshStore, fresh, { log });
+    if (!fo.state && deps.store && freshStore) {
+      let cursor = "";
+      try { cursor = String((await freshStore.get(SEEN_CURSOR_KEY, { type: "json" }))?.cursor || ""); } catch { cursor = ""; }
+      const bf = await backfillDurableFromRawStore(deps.store, fresh, { cursor, log });
+      if (bf.checked) { try { await freshStore.setJSON(SEEN_CURSOR_KEY, { cursor: bf.cursor, updated_at: nowFn().toISOString() }); } catch { /* next run restarts the scan */ } }
+      (fresh as any).raw_backfill = bf;
+    }
+  }
   const freshTally = { harvested: 0, from_pages: 0 };
   // Frontier quality filter: low-signal links dropped this run ({ url, reason }).
   const lowSignal: any[] = [];
@@ -556,7 +570,7 @@ export async function run(deps: {
     if (!inScope(scope, src?.politician_id)) return;
     const page = { ...src, ...(finalUrl ? { final_url: finalUrl } : {}) };
     if (!isHarvestable(page, shared)) return;
-    const seen = new Set(Object.keys(fresh.seen));
+    const seen = { has: (n: string) => Boolean(fresh.seen[n]) || wasFetched(fresh, n) };
     const dropped: any[] = [];
     const found = harvestLinks(page, body, { known: knownUrls, seen, counts, now: nowFn(), dropped });
     const fresher = dropped.filter((d: any) => !lowSignal.some((x: any) => normUrl(x.url) === normUrl(d.url)));
@@ -731,7 +745,7 @@ export async function run(deps: {
       videoSpeech = { checked: vd.checked, channels_checked: vd.channels_checked || [], queued: vd.added, discovery: vd.sources, added: va.added.length };
     }
     if (fresh) {
-      const f = addFreshSources(sources, fresh, { politicians: plan.politicians, max: max - cpReserved, perPolitician: MAX_SOURCES_PER_POLITICIAN, per: fo.per ?? FRESH_PER_POLITICIAN, protect, skipHosts: new Set(skipHosts.keys()), spare: fo.spare ?? FRESH_SPARE_PER_RUN, log, wordGaps, priority: plan.priority?.pids || [] });
+      const f = addFreshSources(sources, fresh, { politicians: plan.politicians, max: max - cpReserved, perPolitician: MAX_SOURCES_PER_POLITICIAN, per: fo.per ?? FRESH_PER_POLITICIAN, protect, skipHosts: new Set(skipHosts.keys()), spare: fo.spare ?? FRESH_SPARE_PER_RUN, log, wordGaps, priority: plan.priority?.pids || [], counts });
       sources = f.sources;
       discovered = [...discovered, ...f.added];
       (freshTally as any).added = f.added.length;
@@ -836,7 +850,7 @@ export async function run(deps: {
     if (fo.state || !freshStore || checkpointing || Date.now() - lastCheckpoint < seenCheckpointMs) return;
     lastCheckpoint = Date.now();
     checkpointing = saveSeenLedger(freshStore, fresh, { now: nowFn(), log })
-      .then((ok: boolean) => { if (ok) checkpoints++; })
+      .then(async (ok: boolean) => { if (ok) checkpoints++; await saveDurableSeen(freshStore, fresh, { now: nowFn(), log }); })
       .finally(() => { checkpointing = null; });
   };
   const scorePage = async (incoming: any): Promise<"held" | void> => {
@@ -1031,6 +1045,7 @@ export async function run(deps: {
     // A checkpoint still in flight must land before the final save, never after it.
     if (checkpointing) await checkpointing;
     if (!fo.state) await saveFreshState(freshStore, fresh, { now: nowFn(), log });
+    if (!fo.state) await saveDurableSeen(freshStore, fresh, { now: nowFn(), log });
     const frontierSize = Object.values(fresh.frontier).reduce((n: number, l: any) => n + l.length, 0);
     const headlineOverrides = targeted.filter((x) => x.via === "headline").length;
     report.fresh = { added: (freshTally as any).added || 0, outcomes, displaced: (freshTally as any).displaced || 0, harvested: freshTally.harvested, frontier: frontierSize, seen: Object.keys(fresh.seen).length, targeted, headline_overrides: headlineOverrides, low_signal_dropped: lowSignal.length, low_signal_reasons: droppedSummary(lowSignal) || null };
@@ -1129,20 +1144,45 @@ export async function run(deps: {
     const priority = new Set(thin.map((w) => w.politician_id));
     const thinPairs = [...new Map(thin.map((w) => [`${w.politician_id}|${w.topic}`, w])).values()];
     if (thin.length) log(`stated-positions: new evidence on thin topic(s) — ${thinPairs.map((w) => `${w.politician_id}|${w.topic} (${w.strength} ${w.confidence})`).join(", ")}; recomputing first`);
-    const pids = [...new Set([...priority, ...lockerWrites.map((w) => w.politician_id), ...(plan ? plan.politicians : [])])].filter((p) => p && inScope(scope, p));
+    // Deferred promotions are persisted (rotation store, PROMOTION_DEFERRED_KEY)
+    // and drained first on later runs. Runs regularly reach the promotion step
+    // after the 25 s budget, so a deferred politician used to be recomputed only
+    // if a later run happened to touch them again before its own budget ran
+    // out. Queued politicians now go right after this run's priority ones and
+    // are not deferred by the run budget; they stop only at the hard stop, and
+    // at most PROMOTION_DRAIN_PER_RUN of them per run, so the drain stays bounded.
+    const queued = deps.rotationStore ? await readPromotionDeferred(deps.rotationStore, log) : [];
+    const queuedSet = new Set(queued);
+    const current = [...new Set([...priority, ...lockerWrites.map((w) => w.politician_id), ...(plan ? plan.politicians : [])])].filter((p) => p && inScope(scope, p));
+    const pids = [...new Set([...priority, ...queued.filter((p) => inScope(scope, p)), ...current])];
     const moved: any[] = [];
-    let checked = 0, deferred = 0;
+    const done = new Set<string>();
+    const deferredNow: string[] = [];
+    let checked = 0, deferred = 0, drained = 0;
     for (const pid of pids) {
-      if (!priority.has(pid) && Date.now() - startedAt > RUN_BUDGET_MS) { deferred = pids.length - checked; break; }
+      const fromQueue = queuedSet.has(pid) && !priority.has(pid);
+      const overBudget = Date.now() - startedAt > RUN_BUDGET_MS;
+      const drainable = fromQueue && drained < PROMOTION_DRAIN_PER_RUN && Date.now() - startedAt < PROMOTION_DRAIN_DEADLINE_MS;
+      if (!priority.has(pid) && overBudget && !drainable) {
+        // Everything left is deferred: count it and remember it for later runs.
+        for (const rest of pids.slice(pids.indexOf(pid))) if (!done.has(rest)) deferredNow.push(rest);
+        deferred = deferredNow.length;
+        break;
+      }
+      if (fromQueue) drained++;
       checked++;
+      done.add(pid);
       let entries: any[] = [];
       try { entries = await lockerEntriesFor(deps.lockerStore, pid, flags); }
       catch (e: any) { log(`stated-positions: ERROR ${pid} — Locker unreadable (${e?.message || e})`); continue; }
       const r = await syncPolitician(pid, entries, { db: deps.statedDb, log, now: deps.now, ...(sw.promotionEnabled !== undefined ? { promotionEnabled: sw.promotionEnabled } : {}) });
       if (r.upserts.length || r.withdraw.length) moved.push({ politician_id: pid, promoted: r.upserts.map((u: any) => ({ issue_key: u.issueKey, stance: u.stance, strength: u.strength })), withdrawn: r.withdraw, ...(r.held?.length ? { held: r.held } : {}) });
     }
-    report.stated_positions = { checked, deferred, moved, priority: [...priority] };
-    log(`stated-positions: run complete — ${checked} politician(s) recomputed, ${moved.length} with changes${deferred ? `, ${deferred} deferred (run budget)` : ""}`);
+    // Keep queued politicians that were not reached, plus the ones deferred now.
+    const stillQueued = [...new Set([...queued.filter((p) => !done.has(p)), ...deferredNow])].slice(0, PROMOTION_DEFERRED_MAX);
+    if (deps.rotationStore && (queued.length || stillQueued.length)) await savePromotionDeferred(deps.rotationStore, stillQueued, { now: nowFn(), log });
+    report.stated_positions = { checked, deferred, moved, priority: [...priority], drained_from_queue: drained, queued_before: queued.length, queued_after: stillQueued.length };
+    log(`stated-positions: run complete — ${checked} politician(s) recomputed, ${moved.length} with changes${deferred ? `, ${deferred} deferred (run budget)` : ""}${queued.length || stillQueued.length ? ` · deferred queue ${queued.length} → ${stillQueued.length} (${drained} drained)` : ""}`);
   }
   if (plan) {
     // Baseline progress after this run's writes (recounted from the Locker when
@@ -1410,3 +1450,32 @@ export default async (): Promise<Response> => scheduled();
 export const config: Config = {
   schedule: "*/5 * * * *",
 };
+
+// ── Deferred promotions queue ───────────────────────────────────────────────
+// Politicians whose stated-position recompute was deferred by the run budget.
+export const PROMOTION_DEFERRED_KEY = "promotion-deferred.json";
+export const PROMOTION_DRAIN_PER_RUN = 10;
+// The drain may run past the 36 s pull hard stop (promotion is an end step),
+// but never past this point, leaving room before the 60 s function limit.
+export const PROMOTION_DRAIN_DEADLINE_MS = 50_000;
+export const PROMOTION_DEFERRED_MAX = 5000;
+export async function readPromotionDeferred(store: any, log: (l: string) => void = console.log): Promise<string[]> {
+  if (!store) return [];
+  try {
+    const doc: any = await store.get(PROMOTION_DEFERRED_KEY, { type: "json" });
+    return Array.isArray(doc?.pids) ? [...new Set<string>(doc.pids.filter((p: any) => typeof p === "string" && p))] : [];
+  } catch (e: any) {
+    log(`stated-positions: deferred queue unreadable — ${e?.message || e}`);
+    return [];
+  }
+}
+export async function savePromotionDeferred(store: any, pids: string[], { now = new Date(), log = console.log }: { now?: Date; log?: (l: string) => void } = {}): Promise<boolean> {
+  if (!store) return false;
+  try {
+    await store.setJSON(PROMOTION_DEFERRED_KEY, { version: "promotion-deferred-v1", updated_at: now.toISOString(), pids });
+    return true;
+  } catch (e: any) {
+    log(`stated-positions: deferred queue not saved — ${e?.message || e}`);
+    return false;
+  }
+}
