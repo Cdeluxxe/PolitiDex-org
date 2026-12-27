@@ -40,13 +40,18 @@
 -- Numbers, signing dates, publication dates, citations and URLs are the Federal
 -- Register document records (API listing of Donald Trump executive orders).
 --
--- pack-generation: derived — vr_measure_issues rows below are guarded by
---   ON CONFLICT DO NOTHING so a re-run is a no-op.
+-- pack-generation: derived — vr_measure_issues rows below are guarded by a
+--   NOT EXISTS check on (measure_id, issue_key) so a re-run is a no-op. The
+--   unique index vr_measure_issues_unique was widened by 20261214000000 from
+--   (measure_id, issue_key) to (measure_id, issue_key, support_meaning), so the
+--   ON CONFLICT (measure_id, issue_key) that waves 1-14 used no longer matches
+--   any constraint (42P10). Waves 15 and 16 guard issue rows the same way.
 --
 -- APPEND-ONLY
 -- No UPDATE, no DELETE, no ALTER. Every measure lookup is a guarded SELECT, every
--- issue and position insert carries ON CONFLICT DO NOTHING, and every standing row
--- is guarded by a NOT EXISTS.
+-- issue insert is guarded by a NOT EXISTS, every position insert carries
+-- ON CONFLICT (measure_id, politician_id, action_type) DO NOTHING, and every
+-- standing row is guarded by a NOT EXISTS.
 -- ─────────────────────────────────────────────────────────────────────────────
 
 DO $$
@@ -93,12 +98,13 @@ BEGIN
   END IF;
 
   IF m_eo14224 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14224, 'english_official_language', 90, true, 'yea_supports',
-       'Section 1 states that ''it is in America''s best interest for the Federal Government to designate one—and only one—official language'' and concludes, ''Accordingly, this order designates English as the official language of the United States.'' Section 3 carries out the designation and revokes Executive Order 13166.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14224 AND issue_key = 'english_official_language') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14224, 'english_official_language', 90, true, 'yea_supports',
+         'Section 1 states that ''it is in America''s best interest for the Federal Government to designate one—and only one—official language'' and concludes, ''Accordingly, this order designates English as the official language of the United States.'' Section 3 carries out the designation and revokes Executive Order 13166.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -154,12 +160,13 @@ BEGIN
   END IF;
 
   IF m_eo14201 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14201, 'trans_athletes', 90, true, 'yea_opposes',
-       'Section 1 states: ''it is the policy of the United States to rescind all funds from educational programs that deprive women and girls of fair athletic opportunities'' and ''It shall also be the policy of the United States to oppose male competitive participation in women''s sports more broadly.'' Section 3 directs the Secretary of Education to enforce that policy under Title IX, and section 4 addresses sport governing bodies.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14201 AND issue_key = 'trans_athletes') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14201, 'trans_athletes', 90, true, 'yea_opposes',
+         'Section 1 states: ''it is the policy of the United States to rescind all funds from educational programs that deprive women and girls of fair athletic opportunities'' and ''It shall also be the policy of the United States to oppose male competitive participation in women''s sports more broadly.'' Section 3 directs the Secretary of Education to enforce that policy under Title IX, and section 4 addresses sport governing bodies.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -215,12 +222,13 @@ BEGIN
   END IF;
 
   IF m_eo14216 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14216, 'ivf_access', 90, true, 'yea_supports',
-       'Section 1 states: ''it is the policy of my Administration to ensure reliable access to IVF treatment, including by easing unnecessary statutory or regulatory burdens to make IVF treatment drastically more affordable.'' Section 2 directs the Assistant to the President for Domestic Policy to submit recommendations within 90 days.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14216 AND issue_key = 'ivf_access') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14216, 'ivf_access', 90, true, 'yea_supports',
+         'Section 1 states: ''it is the policy of my Administration to ensure reliable access to IVF treatment, including by easing unnecessary statutory or regulatory burdens to make IVF treatment drastically more affordable.'' Section 2 directs the Assistant to the President for Domestic Policy to submit recommendations within 90 days.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -276,12 +284,13 @@ BEGIN
   END IF;
 
   IF m_eo14291 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14291, 'religious_liberty', 80, true, 'yea_supports',
-       'Section 1 states: ''It shall be the policy of the executive branch to vigorously enforce the historic and robust protections for religious liberty enshrined in Federal law.'' Section 2 establishes the Religious Liberty Commission. Weight is reduced because the commission advises rather than itself changing a legal protection.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14291 AND issue_key = 'religious_liberty') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14291, 'religious_liberty', 80, true, 'yea_supports',
+         'Section 1 states: ''It shall be the policy of the executive branch to vigorously enforce the historic and robust protections for religious liberty enshrined in Federal law.'' Section 2 establishes the Religious Liberty Commission. Weight is reduced because the commission advises rather than itself changing a legal protection.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -337,12 +346,13 @@ BEGIN
   END IF;
 
   IF m_eo14192 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14192, 'gov_regulation', 90, true, 'yea_supports',
-       'Section 1 states: ''It is the policy of my Administration to significantly reduce the private expenditures required to comply with Federal regulations'' and ''for each new regulation issued, at least 10 prior regulations be identified for elimination.''', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14192 AND issue_key = 'gov_regulation') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14192, 'gov_regulation', 90, true, 'yea_supports',
+         'Section 1 states: ''It is the policy of my Administration to significantly reduce the private expenditures required to comply with Federal regulations'' and ''for each new regulation issued, at least 10 prior regulations be identified for elimination.''', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -398,12 +408,13 @@ BEGIN
   END IF;
 
   IF m_eo14302 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14302, 'nuclear_power', 90, true, 'yea_supports',
-       'Section 1 states: ''Swift and decisive action is required to jumpstart America''s nuclear energy industrial base'' including ''improving the efficiency with which advanced nuclear reactors are licensed.'' Section 4 addresses funding for restart, completion, uprate, or construction of nuclear plants.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14302 AND issue_key = 'nuclear_power') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14302, 'nuclear_power', 90, true, 'yea_supports',
+         'Section 1 states: ''Swift and decisive action is required to jumpstart America''s nuclear energy industrial base'' including ''improving the efficiency with which advanced nuclear reactors are licensed.'' Section 4 addresses funding for restart, completion, uprate, or construction of nuclear plants.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -459,12 +470,13 @@ BEGIN
   END IF;
 
   IF m_eo14288 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14288, 'back_police', 90, true, 'yea_supports',
-       'Section 1 says the Administration will ''protect and defend law enforcement officers wrongly accused and abused by State or local officials; and surge resources to officers in need.'' Section 3 directs best practices to aggressively police communities, expanded training, increased pay and benefits, stronger legal protections, and enhanced sentences for crimes against law enforcement officers.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14288 AND issue_key = 'back_police') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14288, 'back_police', 90, true, 'yea_supports',
+         'Section 1 says the Administration will ''protect and defend law enforcement officers wrongly accused and abused by State or local officials; and surge resources to officers in need.'' Section 3 directs best practices to aggressively police communities, expanded training, increased pay and benefits, stronger legal protections, and enhanced sentences for crimes against law enforcement officers.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -520,12 +532,13 @@ BEGIN
   END IF;
 
   IF m_eo14296 IS NOT NULL THEN
-    INSERT INTO vr_measure_issues
-      (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
-    VALUES
-      (m_eo14296, 'veterans', 90, true, 'yea_supports',
-       'Section 2 directs the Secretary of Veterans Affairs to designate a National Center for Warrior Independence on the West Los Angeles VA Campus where homeless veterans ''can seek and receive the care, benefits, and services to which they are entitled.'' Section 3 directs housing vouchers for homeless veterans, and section 5 directs steps to improve care, benefits, and services, including a plan to reduce appointment wait times.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_eo14296 AND issue_key = 'veterans') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_eo14296, 'veterans', 90, true, 'yea_supports',
+         'Section 2 directs the Secretary of Veterans Affairs to designate a National Center for Warrior Independence on the West Los Angeles VA Campus where homeless veterans ''can seek and receive the care, benefits, and services to which they are entitled.'' Section 3 directs housing vouchers for homeless veterans, and section 5 directs steps to improve care, benefits, and services, including a plan to reduce appointment wait times.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
