@@ -89,6 +89,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001070_exec_actions_wave18_trump_term1.sql",
   // Wave 19: Executive Order 14387, elemental phosphorus and glyphosate-based herbicide supply.
   "netlify/database/migrations/20270101001068_exec_actions_wave19_eo14387.sql",
+  // Wave 19: Trump-only record completion, batch 2 — 23 executive orders, 2 memoranda, 3 policy proclamations, and the sustained vetoes of H.R. 131 and H.R. 504.
+  "netlify/database/migrations/20270101001069_seed_exec_actions_wave19_trump_term2_batch2.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -174,7 +176,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 130, `the seed carries one hundred thirty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 160, `the seed carries one hundred sixty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -205,8 +207,12 @@ for (const a of ACTIONS) {
   ok(!!a.documentId, `${id}: has a documentId`);
   ok(!seenDocIds.has(a.documentId), `${id}: documentId is unique`);
   seenDocIds.add(a.documentId);
-  ok(!seenTitles.has(a.title), `${id}: title is unique`);
-  seenTitles.add(a.title);
+  // Official titles can repeat across terms (the 2017 and 2025 Hiring Freeze
+  // memoranda are both titled "Hiring Freeze"). documentId stays globally unique;
+  // the title check is scoped to the term so a duplicated row inside one term still fails.
+  const titleKey = `${a.term}|${a.title}`;
+  ok(!seenTitles.has(titleKey), `${id}: title is unique within term ${a.term}`);
+  seenTitles.add(titleKey);
 
   ok(!!TYPES.actionClasses[a.actionClass], `${id}: actionClass "${a.actionClass}" is in exec-action-types.json`);
   ok(!!EX.CLASSES[a.actionClass], `${id}: actionClass is renderable by the shipped lane`);
@@ -660,8 +666,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 91 && C.directive === 23 && C.vetoed_law === 5,
-    `class split is 11 laws + 91 orders + 23 directives + 5 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 114 && C.directive === 28 && C.vetoed_law === 7,
+    `class split is 11 laws + 114 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -748,7 +754,8 @@ if (sum && sumAll) {
   // holes, reading 74 against the pin of 67. EO 14387 then files current-term
   // action on rural_ag, pesticide_rules and public_health_vs_chemical_liability,
   // closing those three: 74 - 3 = 71, pinned by key below.
-  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "ai_regulation", "asylum_rules", "bail_reform", "border_wall", "cannabis_reform", "child_tax_credit", "china_policy", "chips_manufacturing", "civics_education", "daca_dreamers", "datacenter_growth", "datacenter_power", "death_penalty", "debt_ceiling", "econ_smallbiz", "edu_parental", "election_security", "enviro_energy", "ev_mandates", "farm_programs", "fed_independence", "fisa_surveillance", "flag_burning", "food_drug_safety", "food_safety", "free_speech", "gov_balance", "gov_services", "gov_waste", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "housing_first_time", "immig_legal", "immigrant_benefits", "infrastructure", "institutional_homebuyers", "israel_support", "justice_balance", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "military_pay_families", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "permitting_reform", "pro_life", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "sanctuary_cities", "school_safety", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support", "tech_innovation", "usaid_foreign_aid", "water_storage", "yemen_policy"];
+  // Batch 2 (wave 19, thirty second-term actions) closes fifteen of the seventy-one pinned holes: asylum_rules, bail_reform, cannabis_reform, edu_parental, flag_burning, free_speech, housing_first_time, immig_legal, immigrant_benefits, institutional_homebuyers, military_pay_families, pro_life, sanctuary_cities, usaid_foreign_aid, water_storage. 71 - 15 = 56, pinned by key below.
+  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "ai_regulation", "border_wall", "child_tax_credit", "china_policy", "chips_manufacturing", "civics_education", "daca_dreamers", "datacenter_growth", "datacenter_power", "death_penalty", "debt_ceiling", "econ_smallbiz", "election_security", "enviro_energy", "ev_mandates", "farm_programs", "fed_independence", "fisa_surveillance", "food_drug_safety", "food_safety", "gov_balance", "gov_services", "gov_waste", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "infrastructure", "israel_support", "justice_balance", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "permitting_reform", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "school_safety", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support", "tech_innovation", "yemen_policy"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
@@ -819,7 +826,7 @@ for (const a of ACTIONS) {
    mapping the seed carries, and the direction the lane reports off it. */
 {
   const vetoes = ACTIONS.filter((a) => a.actionClass === "vetoed_law");
-  ok(vetoes.length === 5, `five vetoes are on file to check the inversion against (got ${vetoes.length})`);
+  ok(vetoes.length === 7, `seven vetoes are on file to check the inversion against (got ${vetoes.length})`);
   for (const v of vetoes) {
     for (const m of v.issues || []) {
       const flipped = EX.issueDirection(v, m);
@@ -885,8 +892,8 @@ ok(eo14248.status[eo14248.status.length - 1].effectiveAt === "2026-03-31",
   ok(hr185 && hr185.actionClass === "vetoed_law", "H.R. 185 is filed as a veto, not laundered into a generic action");
   ok(hr185 && EX.standingOf(hr185) === "overridden", `H.R. 185 current standing is overridden (got ${hr185 && EX.standingOf(hr185)})`);
   const held = ACTIONS.filter((a) => a.actionClass === "vetoed_law" && EX.standingOf(a) !== "overridden");
-  ok(held.length === 3 && held.every((a) => EX.standingOf(a) === "in_force"),
-    "the three vetoes that held are still in_force — the token distinguishes, it does not relabel");
+  ok(held.length === 5 && held.every((a) => EX.standingOf(a) === "in_force"),
+    "the five vetoes that held are still in_force — the token distinguishes, it does not relabel");
   const overridden = ACTIONS.filter((a) => EX.standingOf(a) === "overridden");
   ok(overridden.length === 2, `exactly two actions on file were overridden (got ${overridden.length})`);
 }
