@@ -2196,7 +2196,11 @@
       // (see its own note below).
       // ── Phase 3 · Wave 2 (first-class issue records) ──────────────────────────
       { topic:'Cryptocurrency & CBDC Policy', icon:'🪙', pos:'support', issueKey:'crypto_cbdc', issueStance:'support', text:'Ran on clear federal rules for digital assets and against a government-issued digital dollar. The platform he campaigned on says Republicans will "end Democrats\' unlawful and unAmerican Crypto crackdown and oppose the creation of a Central Bank Digital Currency," and commits to "defend the right to mine Bitcoin" and to protect self-custody of digital assets.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — digital-assets plank.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'} },
-      { topic:'Mass Deportations & Interior Enforcement', icon:'🚨', pos:'support', issueKey:'deportations', issueStance:'support', text:'Made mass deportation of people here illegally a central second-term priority, signing his first law — the Laken Riley Act (Public Law 119-1) mandating ICE detention and removal of unauthorized immigrants charged with theft or violent crimes — and ordering expanded interior ICE enforcement.', evidence:'Signed the Laken Riley Act into law, Jan. 29, 2025.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/119th-congress/senate-bill/5'} },
+      { topic:'Mass Deportations & Interior Enforcement', icon:'🚨', pos:'support', issueKey:'deportations', issueStance:'support', text:"Promised mass deportation. In his Inaugural Address on Jan. 20, 2025, he said, \"we will begin the process of returning millions and millions of criminal aliens back to the places from which they came.\" In his Address Before a Joint Session of Congress on Mar. 4, 2025, he asked Congress for funding to \"complete the largest deportation operation in American history.\"", evidence:"Inaugural Address, Jan. 20, 2025 (GovInfo DCPD-202500103); Address Before a Joint Session of the Congress, Mar. 4, 2025 (GovInfo DCPD-202500325).", source:{label:"GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm"},
+        sources:[
+          { type:"address (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)", date:"2025-01-20", link:"https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm", excerpt:"\"we will begin the process of returning millions and millions of criminal aliens back to the places from which they came.\"" },
+          { type:"address (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Address Before a Joint Session of the Congress, Mar. 4, 2025 (DCPD-202500325)", date:"2025-03-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm", excerpt:"\"complete the largest deportation operation in American history\"" }
+        ] },
       { topic:'Voter ID & Proof of Citizenship', icon:'🪪', pos:'support', issueKey:'voter_id', issueStance:'support', text:'Ran on tightening who may register and vote. The platform he campaigned on commits to securing elections through voter identification, sophisticated paper ballots and proof of citizenship, and lists that commitment among its core promises.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — elections chapter and core promise 19.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'} },
       { topic:'Cut Federal Spending (DOGE)', icon:'✂️', pos:'support', issueKey:'cut_spending', issueStance:'support', text:'Ran on shrinking federal spending as the route to a stable economy. The platform he campaigned on says Republicans "will immediately stabilize the Economy by slashing wasteful Government spending and promoting Economic Growth," and lists "reining in wasteful spending, cutting excessive Regulations" among the steps it promises against inflation.', evidence:'2024 Republican Party Platform, adopted July 8, 2024 — economy chapter.', source:{label:'The American Presidency Project — 2024 Republican Party Platform', url:'https://www.presidency.ucsb.edu/documents/2024-republican-party-platform'},
         sources:[
@@ -2213,14 +2217,15 @@
       // ── President Donald J. Trump YouTube stance sweep, Wave 1 (Dec 20, 2026) — extra evidence ──
           { type:"address (YouTube, 2026 State of the Union Address: FULL SPEECH: President Trump Delivers a Record-Breaking State of the Union Address - 02/24/26)", label:"YouTube — President Donald J. Trump | 2026 State of the Union Address: FULL SPEECH: President Trump Delivers a Record-Breaking State of the Union Address - 02/24/26, Feb. 25, 2026 (at 37:14)", date:"2026-02-25", link:"https://www.youtube.com/watch?v=WqMf4g-JGUQ&t=2234", excerpt:"“In addition, my plan requires maximum price transparency. That's a big deal.”" }
         ] },
-      { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support', text:'Declared a national energy emergency at the start of his second term, moving to fast-track oil, gas and pipeline permitting, reopen federal lands and waters to drilling, and lift limits on liquefied-natural-gas exports.', evidence:'Signed the "Unleashing American Energy" and "National Energy Emergency" executive orders (Jan. 2025).', source:{label:'WhiteHouse.gov', url:'https://www.whitehouse.gov/presidential-actions/2025/01/unleashing-american-energy/'},
+      { topic:'Domestic Energy Production', icon:'🛢', pos:'support', issueKey:'energy_production', issueStance:'support', text:'Promised to expand domestic oil and gas production. In his Inaugural Address on Jan. 20, 2025, he said, "that is why today I will also declare a national energy emergency. We will drill, baby, drill," and added, "we have something that no other manufacturing nation will ever have, the largest amount of oil and gas of any country on earth, and we are going to use it."', evidence:'Inaugural Address, Jan. 20, 2025, GovInfo DCPD-202500103.', source:{label:'GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)', url:'https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm'},
           // ── Dec 20, 2026 White House 119th Congress release (matching the Dec 20 Facebook legislative roundup post): appended official evidence ──
         sources:[
+      // ── President Donald J. Trump YouTube stance sweep, Wave 1 (Dec 20, 2026) — extra evidence ──
+          { type:"address (YouTube, 2025 Second Inaugural Address: President Donald Trump's second inauguration address [FULL SPEECH])", label:"YouTube — President Donald J. Trump | 2025 Second Inaugural Address: President Donald Trump's second inauguration address [FULL SPEECH], Jan. 20, 2025 (at 14:06)", date:"2025-01-20", link:"https://www.youtube.com/watch?v=QmNCfDk5NAo&t=846", excerpt:"“that is why today I will also declare a national Energy emergency we will drill baby drill”" },
+          {"type": "address (GovInfo, Public Papers of the Presidents)", "label": "GovInfo — Inaugural Address, Jan. 20, 2025 (DCPD-202500103)", "date": "2025-01-20", "link": "https://www.govinfo.gov/content/pkg/DCPD-202500103/html/DCPD-202500103.htm", "excerpt": "\"that is why today I will also declare a national energy emergency. We will drill, baby, drill.\""},
           {"type": "official executive order", "label": "WhiteHouse.gov — “Unleashing American Energy” executive order, Jan. 2025", "date": "2025-01", "link": "https://www.whitehouse.gov/presidential-actions/2025/01/unleashing-american-energy/", "excerpt": "Signed the \"Unleashing American Energy\" and \"National Energy Emergency\" executive orders (Jan. 2025)."},
           {"type": "official White House release (matching the Dec 20, 2026 Facebook legislative roundup post)", "label": "whitehouse.gov — “President Trump Delivers Historic Results in the 119th Congress, Caps Year with Major Lame-Duck Victories,” 2026-12-20", "date": "2026-12-20", "link": "https://www.whitehouse.gov/releases/2026/12/president-trump-delivers-historic-results-in-the-119th-congress-caps-year-with-major-lame-duck-victories/", "excerpt": "“DELIVERING CERTAINTY FOR AMERICA’S FARMERS AND RANCHERS: Passed the first comprehensive, five-year Farm Bill since President Trump’s first term, providing long-term certainty for America’s agricultural producers. This legislation strengthens the agricultural safety net, invests in rural development and conservation, supports domestic energy production, and reinforces America’s agricultural economy.”"},
           {"type": "congress.gov (official bill record)", "label": "congress.gov — H.R. 11270, Farm, Food, and National Security Act of 2026 (five-year Farm Bill)", "date": "2026-12-18", "link": "https://www.congress.gov/bill/119th-congress/house-bill/11270", "excerpt": "Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317. (December 18, 2026); Presented to President, Dec. 18, 2026."},
-      // ── President Donald J. Trump YouTube stance sweep, Wave 1 (Dec 20, 2026) — extra evidence ──
-          { type:"address (YouTube, 2025 Second Inaugural Address: President Donald Trump's second inauguration address [FULL SPEECH])", label:"YouTube — President Donald J. Trump | 2025 Second Inaugural Address: President Donald Trump's second inauguration address [FULL SPEECH], Jan. 20, 2025 (at 14:06)", date:"2025-01-20", link:"https://www.youtube.com/watch?v=QmNCfDk5NAo&t=846", excerpt:"“that is why today I will also declare a national Energy emergency we will drill baby drill”" }
         ] },
       { topic:'Tough on Crime', icon:'🚔', pos:'support', issueKey:'tough_on_crime', issueStance:'support', text:'Campaigns on a law-and-order agenda, pressing for tougher sentencing, expanded policing and the death penalty for some offenses, and signed executive actions directing more aggressive prosecution of violent crime.', evidence:'Signed executive actions on public safety and federal law enforcement (2025).', source:{label:'WhiteHouse.gov', url:'https://www.whitehouse.gov'},
           // ── Dec 20, 2026 White House 119th Congress release (matching the Dec 20 Facebook legislative roundup post): appended official evidence ──
@@ -2260,7 +2265,7 @@
       { topic:'H.R.1: Tax Cuts', icon:'💵', pos:'support', issueKey:'lower_taxes', issueStance:'support', text:'Signed the One Big Beautiful Bill Act (July 4, 2025), making the 2017 individual tax rates permanent, adding new deductions, and funding border and defense — passed 51-50 in the Senate, with the Vice President breaking the 50-50 tie, and 218-214 in the House.', evidence:'Signed H.R.1 into law, July 4, 2025.', source:{label:'Congress.gov', url:'https://www.congress.gov/bill/119th-congress/house-bill/1'} },
       { topic:'Reducing the National Debt', icon:'📉', pos:'support', issueKey:'national_debt', issueStance:'support', text:'Campaigns on shrinking the federal debt through spending discipline, standing up the Department of Government Efficiency in his first days in office to cut federal spending and workforce and sending Congress a rescissions request to claw back money already appropriated.', evidence:'Signed the DOGE executive order (Jan. 20, 2025) and the Rescissions Act of 2025 into law.', source:{label:'WhiteHouse.gov', url:'https://www.whitehouse.gov/presidential-actions/2025/01/establishing-and-implementing-the-presidents-department-of-government-efficiency/'} },
       { topic:'H.R.1: Medicaid & SNAP', icon:'🏥', pos:'mixed', issueKey:'healthcare', issueStance:'mixed', text:'Offsets part of its cost with Medicaid and SNAP reductions the CBO estimates leave ~12M more people uninsured by 2034; supporters call them work requirements and program integrity.', evidence:'CBO coverage estimate for H.R.1, 2025.', source:{label:'CBS News', url:'https://www.cbsnews.com/news/hakeem-jeffries-speech-house-floor-record/'} },
-      { topic:'Birthright Citizenship & Courts', icon:'⚖️', pos:'support', issueKey:'immigration_reform', issueStance:'support', text:'Signed EO 14160 to end birthright citizenship for children of unauthorized immigrants; in Trump v. CASA (6-3, June 2025) the Supreme Court curbed nationwide injunctions blocking it — without ruling on the order\'s constitutionality.', evidence:'Supreme Court decision in Trump v. CASA, June 27, 2025.', source:{label:'Congress.gov (CRS)', url:'https://www.congress.gov/crs-product/LSB11331'} },
+      { topic:'Birthright Citizenship & Courts', icon:'⚖️', pos:'oppose', issueKey:'birthright_citizenship', issueStance:'oppose', text:"Opposes treating birthright citizenship as applying to children of people who entered the country unlawfully or as visitors. After the Supreme Court decision on nationwide injunctions, on June 27, 2025, he said of \"ending birthright citizenship, which now comes to the fore. That was meant for the babies of slaves. It wasn't meant for people trying to scam the system and come into the country on a vacation.\"", evidence:"Remarks on the United States Supreme Court Decision on Nationwide Injunctions From Lower Federal Courts and an Exchange With Reporters, June 27, 2025 (GovInfo DCPD-202500722).", source:{label:"GovInfo — Remarks on the Supreme Court Decision on Nationwide Injunctions, June 27, 2025 (DCPD-202500722)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500722/html/DCPD-202500722.htm"} },
       // ── Said-side unlock · the war/restraint cluster (Aug 2026, verified) ─────
       // Two rows were holding formal instruments that could not be read. Military
       // Restraint had four documents on file, every one of them pointing away from
@@ -2987,6 +2992,203 @@
         source:{label:"YouTube — President Donald J. Trump | 60 Minutes (Nov 2026): Extended Interview: President Trump on 60 Minutes, Nov. 9, 2026 (at 42:20)", url:"https://www.youtube.com/watch?v=m2aC8lAOQbg&t=2540"},
         sources:[
           { type:"interview (YouTube, 60 Minutes (Nov 2026): Extended Interview: President Trump on 60 Minutes)", label:"YouTube — President Donald J. Trump | 60 Minutes (Nov 2026): Extended Interview: President Trump on 60 Minutes, Nov. 9, 2026 (at 42:20)", date:"2026-11-09", link:"https://www.youtube.com/watch?v=m2aC8lAOQbg&t=2540", excerpt:"“Look at our trade. Look what I've done to them on trade with the sanctions and everything else.”" }
+        ] },
+      // ── Trump flagship gap fill (Dec 27, 2026) — stated positions for record-only topics, from GovInfo presidential documents ──
+      { topic:"USAID & Foreign Aid Cuts", icon:"🌍", pos:"support", issueKey:"usaid_foreign_aid", issueStance:"support",
+        text:"Backs closing USAID and cutting foreign aid. Before a working lunch with African leaders on July 9, 2025, he said, \"we have closed the USAID group to eliminate waste, fraud, and abuse, which was tremendous waste, fraud, and abuse.\"",
+        evidence:"Remarks Prior to a Working Lunch With African Leaders and an Exchange With Reporters, July 9, 2025 (GovInfo DCPD-202500757).",
+        source:{label:"GovInfo — Remarks Prior to a Working Lunch With African Leaders, July 9, 2025 (DCPD-202500757)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500757/html/DCPD-202500757.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks Prior to a Working Lunch With African Leaders, July 9, 2025 (DCPD-202500757)", date:"2025-07-09", link:"https://www.govinfo.gov/content/pkg/DCPD-202500757/html/DCPD-202500757.htm", excerpt:"\"we have closed the USAID group to eliminate waste, fraud, and abuse, which was tremendous waste, fraud, and abuse.\"" }
+        ] },
+      { topic:"Cut Waste, Not Services", icon:"🧹", pos:"support", issueKey:"gov_waste", issueStance:"support",
+        text:"Pledges to end waste of taxpayer dollars. In his Address Before a Joint Session of Congress on Mar. 4, 2025, he said, \"we'll be ending the flagrant waste of taxpayer dollars,\" and later, \"By slashing all of the fraud, waste, and theft we can find, we will defeat inflation.\"",
+        evidence:"Address Before a Joint Session of the Congress, Mar. 4, 2025 (GovInfo DCPD-202500325).",
+        source:{label:"GovInfo — Address Before a Joint Session of the Congress, Mar. 4, 2025 (DCPD-202500325)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Address Before a Joint Session of the Congress, Mar. 4, 2025 (DCPD-202500325)", date:"2025-03-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500325/html/DCPD-202500325.htm", excerpt:"\"we'll be ending the flagrant waste of taxpayer dollars.\"" }
+        ] },
+      { topic:"Protect Medicaid", icon:"🏥", pos:"support", issueKey:"medicaid", issueStance:"support",
+        text:"Promises to protect Medicaid. In his State of the Union Address on Feb. 24, 2026, he said, \"We will always protect Social Security, Medicare, Medicaid.\"",
+        evidence:"Address Before a Joint Session of the Congress on the State of the Union, Feb. 24, 2026 (GovInfo DCPD-202600136).",
+        source:{label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", url:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", date:"2026-02-24", link:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm", excerpt:"\"We will always protect Social Security, Medicare, Medicaid.\"" }
+        ] },
+      { topic:"Water Storage & Infrastructure", icon:"🚰", pos:"support", issueKey:"water_storage", issueStance:"support",
+        text:"Says he acted to send more water to California. In remarks on domestic coal production on Apr. 8, 2025, he said, \"I released billions of gallons of water going in from upstate California, from the most northern parts of California,\" adding, \"And I released it. It was being sent out to the Pacific Ocean.\"",
+        evidence:"Remarks on Domestic Coal Production, Apr. 8, 2025 (GovInfo DCPD-202500441).",
+        source:{label:"GovInfo — Remarks on Domestic Coal Production, Apr. 8, 2025 (DCPD-202500441)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500441/html/DCPD-202500441.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks on Domestic Coal Production, Apr. 8, 2025 (DCPD-202500441)", date:"2025-04-08", link:"https://www.govinfo.gov/content/pkg/DCPD-202500441/html/DCPD-202500441.htm", excerpt:"\"I released billions of gallons of water going in from upstate California, from the most northern parts of California.\"" }
+        ] },
+      { topic:"SNAP Food Assistance", icon:"🛒", pos:"oppose", issueKey:"snap_benefits", issueStance:"oppose",
+        text:"Presents reducing food stamp rolls as an achievement rather than defending SNAP enrollment. In his State of the Union Address on Feb. 24, 2026, he said, \"And in one year, we have lifted 2.4 million Americans—a record—off of food stamps.\"",
+        evidence:"Address Before a Joint Session of the Congress on the State of the Union, Feb. 24, 2026 (GovInfo DCPD-202600136).",
+        source:{label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", url:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", date:"2026-02-24", link:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm", excerpt:"\"And in one year, we have lifted 2.4 million Americans—a record—off of food stamps.\"" }
+        ] },
+      { topic:"Help Small Businesses", icon:"🏪", pos:"support", issueKey:"econ_smallbiz", issueStance:"support",
+        text:"Casts his tax changes as protecting small businesses. At an Independence Day celebration on July 4, 2025, he said, \"And to protect 2 million family farms and other small businesses, we're eliminating the estate tax—or the death tax.\"",
+        evidence:"Remarks at an Independence Day Celebration With Military Families and Signing Ceremony for Tax Code Reform and Government Appropriations Legislation, July 4, 2025 (GovInfo DCPD-202500746).",
+        source:{label:"GovInfo — Remarks at an Independence Day Celebration, July 4, 2025 (DCPD-202500746)", url:"https://www.govinfo.gov/content/pkg/DCPD-202500746/html/DCPD-202500746.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks at an Independence Day Celebration, July 4, 2025 (DCPD-202500746)", date:"2025-07-04", link:"https://www.govinfo.gov/content/pkg/DCPD-202500746/html/DCPD-202500746.htm", excerpt:"\"And to protect 2 million family farms and other small businesses, we're eliminating the estate tax—or the death tax.\"" }
+        ] },
+      { topic:"Protect Rural Hospitals", icon:"🚑", pos:"support", issueKey:"health_rural", issueStance:"support",
+        text:"Points to funding for rural hospitals as part of his agenda. At a dinner on Oct. 15, 2025, he said, \"We have great social programs. Fifty billion dollars going to rural hospitals.\"",
+        evidence:"Remarks During a Ballroom Dinner, Oct. 15, 2025 (GovInfo DCPD-202501018).",
+        source:{label:"GovInfo — Remarks During a Ballroom Dinner, Oct. 15, 2025 (DCPD-202501018)", url:"https://www.govinfo.gov/content/pkg/DCPD-202501018/html/DCPD-202501018.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks During a Ballroom Dinner, Oct. 15, 2025 (DCPD-202501018)", date:"2025-10-15", link:"https://www.govinfo.gov/content/pkg/DCPD-202501018/html/DCPD-202501018.htm", excerpt:"\"We have great social programs. Fifty billion dollars going to rural hospitals.\"" }
+        ] },
+      { topic:"Invest in Public Services", icon:"🏛", pos:"support", issueKey:"gov_services", issueStance:"support",
+        text:"Promises to protect Social Security and Medicare. In his State of the Union Address on Feb. 24, 2026, he said, \"And under this administration, we will always protect Social Security and Medicare.\"",
+        evidence:"Address Before a Joint Session of the Congress on the State of the Union, Feb. 24, 2026 (GovInfo DCPD-202600136).",
+        source:{label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", url:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — State of the Union Address, Feb. 24, 2026 (DCPD-202600136)", date:"2026-02-24", link:"https://www.govinfo.gov/content/pkg/DCPD-202600136/html/DCPD-202600136.htm", excerpt:"\"And under this administration, we will always protect Social Security and Medicare.\"" }
+        ] },
+      { topic:"Innovation & Light Rules", icon:"🚀", pos:"support", issueKey:"tech_innovation", issueStance:"support",
+        text:"Wants technology rules kept simple for companies. At a roundtable with business leaders on Dec. 10, 2025, he said, \"Our administration is committed to total dominance in technology,\" and of AI rules, \"We want to keep it at the Federal Government level, so it's simple for the companies,\" adding, \"We want to make it as simple as possible, as easy.\"",
+        evidence:"Remarks During a Roundtable Discussion With Business Leaders and an Exchange With Reporters, Dec. 10, 2025 (GovInfo DCPD-202501180).",
+        source:{label:"GovInfo — Remarks During a Roundtable Discussion With Business Leaders, Dec. 10, 2025 (DCPD-202501180)", url:"https://www.govinfo.gov/content/pkg/DCPD-202501180/html/DCPD-202501180.htm"},
+        sources:[
+          { type:"remarks (GovInfo, Public Papers of the Presidents)", label:"GovInfo — Remarks During a Roundtable Discussion With Business Leaders, Dec. 10, 2025 (DCPD-202501180)", date:"2025-12-10", link:"https://www.govinfo.gov/content/pkg/DCPD-202501180/html/DCPD-202501180.htm", excerpt:"\"We want to keep it at the Federal Government level, so it's simple for the companies.\"" }
+        ] },
+
+      // ── President Donald J. Trump paced YouTube caption scrub (Dec 27, 2026) ──
+      { topic:"Data Centers & AI Growth", icon:"🖥", pos:"support", issueKey:"datacenter_growth", issueStance:"support",
+        text:"Backs building AI data centers in the United States and says communities should make data-center companies pay them rather than shut the projects out. On Nov. 20, 2026, he said, \"we're going to fight very hard for the data centers because we're not going to let China,\" and later, \"you ought to take advantage of the data centers. Make them pay you. Make them pay your community, but take advantage. Don't shut them off.\"",
+        evidence:"NBC News — Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026, at 0:00.",
+        detail:"Stated position, not a vote — YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:00)",
+        source:{label:"YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:00)", url:"https://youtu.be/mxVeOi0d43Q?t=0"},
+        sources:[
+          { type:"remarks (YouTube, NBC News)", label:"YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:00)", date:"2026-11-20", link:"https://youtu.be/mxVeOi0d43Q?t=0", excerpt:"\"we're going to fight very hard for the data centers because we're not going to let China.\"" },
+          { type:"remarks (YouTube, NBC News)", label:"YouTube — NBC News | Trump says he won't allow U.S. companies to build data centers outside the country, Nov. 20, 2026 (at 0:49)", date:"2026-11-20", link:"https://youtu.be/mxVeOi0d43Q?t=49", excerpt:"\"you ought to take advantage of the data centers. Make them pay you. Make them pay your community, but take advantage. Don't shut them off.\"" }
+        ] },
+      // ── President Donald J. Trump paced YouTube caption scrub (Dec 27, 2026) ──
+      { topic:"DACA & Dreamers", icon:"🎓", pos:"support", issueKey:"daca_dreamers", issueStance:"support",
+        text:"Says Dreamers brought to the United States as children should be able to stay, and that he wants to work out a plan with Democrats. In the Dec. 8, 2024 NBC interview, asked \"you want them to be able to stay that's what you're saying,\" he answered, \"I do I want to be able to work something out,\" and said, \"I think we can work with the Democrats and work something out.\"",
+        evidence:"NBC News — Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024, at 4:22.",
+        detail:"Stated position, not a vote — YouTube — NBC News | Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024 (at 4:22)",
+        source:{label:"YouTube — NBC News | Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024 (at 4:22)", url:"https://youtu.be/4JGFjyoXJeQ?t=262"},
+        sources:[
+          { type:"interview (YouTube, NBC News)", label:"YouTube — NBC News | Trump says he wants DACA recipients to be able to remain in U.S., Dec. 8, 2024 (at 4:22)", date:"2024-12-08", link:"https://youtu.be/4JGFjyoXJeQ?t=262", excerpt:"\"I do I want to be able to work something out\"" }
+        ] },
+      // ── President Donald J. Trump paced YouTube caption scrub (Dec 27, 2026) ──
+      { topic:"Flag Burning", icon:"🚩", pos:"support", issueKey:"flag_burning", issueStance:"support",
+        text:"Backs jailing people who burn the American flag, saying the penalty should be a year in jail. At the Aug. 25, 2025 signing, he said, \"if you burn a flag you get one year in jail. No early uh exits. No, nothing. You get one year in jail.\"",
+        evidence:"C-SPAN — President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025, at 1:16.",
+        detail:"Stated position, not a vote — YouTube — C-SPAN | President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025 (at 1:16)",
+        source:{label:"YouTube — C-SPAN | President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025 (at 1:16)", url:"https://youtu.be/e2ai4Ht0axs?t=76"},
+        sources:[
+          { type:"remarks (YouTube, C-SPAN)", label:"YouTube — C-SPAN | President Trump Signs Executive Order on Flag Burning, Aug. 25, 2025 (at 1:16)", date:"2025-08-25", link:"https://youtu.be/e2ai4Ht0axs?t=76", excerpt:"\"if you burn a flag you get one year in jail. No early uh exits. No, nothing. You get one year in jail.\"" }
+        ] },
+      // ── President Donald J. Trump X stance sweep (Dec 27, 2026) — his own posts on @realDonaldTrump ──
+      { topic:"Section 230", icon:"🌐", pos:"oppose", issueKey:"section_230", issueStance:"oppose",
+        text:"Calls for ending Section 230, the legal shield for online platforms. Pressing Congress on the defense bill in December 2020, he posted, \"I will not stand by and watch this travesty of a bill happen without reigning in Big Tech. End Section 230 now, before it is too late. So bad for our Country.\"",
+        evidence:"@realDonaldTrump on X, Dec. 26, 2020: \"End Section 230 now, before it is too late.\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-12-26",
+        source:{label:"x.com — @realDonaldTrump post, Dec. 26, 2020", url:"https://x.com/realDonaldTrump/status/1342813418177392649"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 26, 2020", date:"2020-12-26", link:"https://x.com/realDonaldTrump/status/1342813418177392649", excerpt:"I will not stand by and watch this travesty of a bill happen without reigning in Big Tech. End Section 230 now, before it is too late. So bad for our Country. Show courage, and do what’s right!!!" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 8, 2020", date:"2020-12-08", link:"https://x.com/realDonaldTrump/status/1336318760106471424", excerpt:"Must include a termination of Section 230 (for National Security purposes)" }
+        ] },
+      { topic:"Protect Medicare", icon:"🩺", pos:"support", issueKey:"medicare", issueStance:"support",
+        text:"Pledges to protect Medicare. In the closing days of the 2020 campaign, he posted, \"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!\"",
+        evidence:"@realDonaldTrump on X, Oct. 28, 2020: \"protect Social Security and Medicare\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-28",
+        source:{label:"x.com — @realDonaldTrump post, Oct. 28, 2020", url:"https://x.com/realDonaldTrump/status/1321592957565202432"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 28, 2020", date:"2020-10-28", link:"https://x.com/realDonaldTrump/status/1321592957565202432", excerpt:"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!" }
+        ] },
+      { topic:"Health Care Price Transparency", icon:"💲", pos:"support", issueKey:"health_price_transparency", issueStance:"support",
+        text:"Calls for requiring price transparency in health care. In the closing days of the 2020 campaign, he posted, \"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!\"",
+        evidence:"@realDonaldTrump on X, Oct. 28, 2020: \"require price transparency\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-28",
+        source:{label:"x.com — @realDonaldTrump post, Oct. 28, 2020", url:"https://x.com/realDonaldTrump/status/1321592957565202432"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 28, 2020", date:"2020-10-28", link:"https://x.com/realDonaldTrump/status/1321592957565202432", excerpt:"We will end surprise medical billing, require price transparency, lower drug prices even more, protect Social Security and Medicare, and we will ALWAYS protect patients with pre-existing conditions!" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 31, 2020", date:"2020-10-31", link:"https://x.com/realDonaldTrump/status/1322687937570635777", excerpt:"We will end surprise medical billing, require price transparency, lower drug prices even more, and we will always protect patients with pre-existing conditions!" }
+        ] },
+      { topic:"Immigrant Benefit Eligibility", icon:"🧾", pos:"support", issueKey:"immigrant_benefits", issueStance:"support",
+        text:"Backs removing people in the country illegally from Medicaid. Urging Republicans to pass the 2025 budget bill, he posted that it \"will kick millions of Illegal Aliens off of Medicaid to PROTECT it for those who are the ones in real need.\"",
+        evidence:"@realDonaldTrump on X, May 16, 2025: \"it will kick millions of Illegal Aliens off of Medicaid to PROTECT it for those who are the ones in real need.\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2025-05-16",
+        source:{label:"x.com — @realDonaldTrump post, May 16, 2025", url:"https://x.com/realDonaldTrump/status/1923427418913616200"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, May 16, 2025", date:"2025-05-16", link:"https://x.com/realDonaldTrump/status/1923427418913616200", excerpt:"Not only does it cut Taxes for ALL Americans, but it will kick millions of Illegal Aliens off of Medicaid to PROTECT it for those who are the ones in real need." }
+        ] },
+      { topic:"FISA Section 702 Surveillance", icon:"🕵️", pos:"support", issueKey:"fisa_surveillance", issueStance:"support",
+        text:"Backs keeping FISA Section 702. Listing Congress's recent work in December 2026, his account posted, \"FISA Section 702: Secured a Bipartisan extension of this critical National Security and Intelligence authority, protecting our ability to detect and disrupt foreign threats to America.\"",
+        evidence:"@realDonaldTrump on X, Dec. 20, 2026: \"Secured a Bipartisan extension of this critical National Security and Intelligence authority\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2026-12-20",
+        source:{label:"x.com — @realDonaldTrump post, Dec. 20, 2026", url:"https://x.com/realDonaldTrump/status/2134778626931634644"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 20, 2026", date:"2026-12-20", link:"https://x.com/realDonaldTrump/status/2134778626931634644", excerpt:"FISA Section 702: Secured a Bipartisan extension of this critical National Security and Intelligence authority, protecting our ability to detect and disrupt foreign threats to America." }
+        ] },
+      // ── President Donald J. Trump multi-key X sweep (Dec 27, 2026) — every canonical key a collected post clearly touches ──
+      { topic:"Food Dyes & Additives", icon:"🍽", pos:"support", issueKey:"food_safety", issueStance:"support",
+        text:"Says Americans should be protected from harmful food additives. Announcing Robert F. Kennedy Jr. as Health and Human Services secretary on Nov. 14, 2024, he posted that Americans have been \"crushed by the industrial food complex\" and that HHS will help ensure \"everybody will be protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives that have contributed to the overwhelming Health Crisis in this Country.\"",
+        evidence:"@realDonaldTrump on X, Nov. 14, 2024: \"protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2024-11-14",
+        source:{label:"x.com — @realDonaldTrump post, Nov. 14, 2024", url:"https://x.com/realDonaldTrump/status/1857170020427595797"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Nov. 14, 2024", date:"2024-11-14", link:"https://x.com/realDonaldTrump/status/1857170020427595797", excerpt:"I am thrilled to announce Robert F. Kennedy Jr. as The United States Secretary of Health and Human Services (HHS). For too long, Americans have been crushed by the industrial food complex and drug companies who have engaged in deception, misinformation, and disinformation when it comes to Public Health. The Safety and Health of all Americans is the most important role of any Administration, and HHS will play a big role in helping ensure that everybody will be protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives that have contributed to the overwhelming Health Crisis in this Country. Mr. Kennedy will restore these Agencies to the traditions of Gold Standard Scientific Research, and beacons of Transparency, to end the Chronic Disease epidemic, and to Make America Great and Healthy Again!" }
+        ] },
+      { topic:"Pesticide Review & Safety Rules", icon:"🐛", pos:"support", issueKey:"pesticide_rules", issueStance:"support",
+        text:"Says Americans should be protected from harmful pesticides. Announcing Robert F. Kennedy Jr. as Health and Human Services secretary on Nov. 14, 2024, he posted that HHS will play a big role in helping ensure \"everybody will be protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives that have contributed to the overwhelming Health Crisis in this Country.\"",
+        evidence:"@realDonaldTrump on X, Nov. 14, 2024: \"everybody will be protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives\".",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2024-11-14",
+        source:{label:"x.com — @realDonaldTrump post, Nov. 14, 2024", url:"https://x.com/realDonaldTrump/status/1857170020427595797"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Nov. 14, 2024", date:"2024-11-14", link:"https://x.com/realDonaldTrump/status/1857170020427595797", excerpt:"I am thrilled to announce Robert F. Kennedy Jr. as The United States Secretary of Health and Human Services (HHS). For too long, Americans have been crushed by the industrial food complex and drug companies who have engaged in deception, misinformation, and disinformation when it comes to Public Health. The Safety and Health of all Americans is the most important role of any Administration, and HHS will play a big role in helping ensure that everybody will be protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives that have contributed to the overwhelming Health Crisis in this Country. Mr. Kennedy will restore these Agencies to the traditions of Gold Standard Scientific Research, and beacons of Transparency, to end the Chronic Disease epidemic, and to Make America Great and Healthy Again!" }
+        ] },
+      { topic:"Food Safety & FDA Oversight", icon:"🥫", pos:"support", issueKey:"food_drug_safety", issueStance:"support",
+        text:"Says federal health agencies should protect people from harmful food and pharmaceutical products. Announcing Robert F. Kennedy Jr. as Health and Human Services secretary on Nov. 14, 2024, he posted that HHS will help ensure \"everybody will be protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives,\" and that Kennedy \"will restore these Agencies to the traditions of Gold Standard Scientific Research, and beacons of Transparency.\"",
+        evidence:"@realDonaldTrump on X, Nov. 14, 2024: HHS will help ensure protection from harmful pharmaceutical products and food additives, and Kennedy will restore the agencies to gold-standard scientific research and transparency.",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2024-11-14",
+        source:{label:"x.com — @realDonaldTrump post, Nov. 14, 2024", url:"https://x.com/realDonaldTrump/status/1857170020427595797"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Nov. 14, 2024", date:"2024-11-14", link:"https://x.com/realDonaldTrump/status/1857170020427595797", excerpt:"I am thrilled to announce Robert F. Kennedy Jr. as The United States Secretary of Health and Human Services (HHS). For too long, Americans have been crushed by the industrial food complex and drug companies who have engaged in deception, misinformation, and disinformation when it comes to Public Health. The Safety and Health of all Americans is the most important role of any Administration, and HHS will play a big role in helping ensure that everybody will be protected from harmful chemicals, pollutants, pesticides, pharmaceutical products, and food additives that have contributed to the overwhelming Health Crisis in this Country. Mr. Kennedy will restore these Agencies to the traditions of Gold Standard Scientific Research, and beacons of Transparency, to end the Chronic Disease epidemic, and to Make America Great and Healthy Again!" }
+        ] },
+      { topic:"Market-Based Healthcare", icon:"🏥", pos:"support", issueKey:"healthcare_market", issueStance:"support",
+        text:"Opposes abolishing private health care and government price controls. On Aug. 25, 2024, he posted, \"Under her plan, Kamala will implement SOVIET Style Price Controls. She will abolish private health care.\" In 2020 he also said Biden would \"eliminate private healthcare\" and that \"180 Million People will lose their Private Healthcare Plans.\"",
+        evidence:"@realDonaldTrump on X, Aug. 25, 2024: \"She will abolish private health care.\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2024-08-25",
+        source:{label:"x.com — @realDonaldTrump post, Aug. 25, 2024", url:"https://x.com/realDonaldTrump/status/1827796042760560764"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Aug. 25, 2024", date:"2024-08-25", link:"https://x.com/realDonaldTrump/status/1827796042760560764", excerpt:"If you think things are expensive now, they will get 100 times WORSE if Kamala gets four years as President. Under her plan, Kamala will implement SOVIET Style Price Controls. She will abolish private health care, and make California's ridiculous tax policies the law of the land, meaning EVERY American will be taxed up to 80% of their income! If you want more CASH and less TAX, VOTE TRUMP!!!" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 31, 2020", date:"2020-10-31", link:"https://x.com/realDonaldTrump/status/1322643687923281920", excerpt:"Biden would wipe out your factories, ship your jobs to China, raise your taxes, & eliminate private healthcare!" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 21, 2020", date:"2020-10-21", link:"https://x.com/realDonaldTrump/status/1318924531092828162", excerpt:"Additionally, 180 Million People will lose their Private Healthcare Plans." }
+        ] },
+      { topic:"Energy Independence", icon:"⚡", pos:"support", issueKey:"enviro_energy", issueStance:"support",
+        text:"Backs American energy independence through domestic oil and gas. On Oct. 31, 2020, he posted, \"Just signed an order to protect fracking and the oil and gas industry. This means JOBS, low energy bills, and continued AMERICAN ENERGY INDEPENDENCE!\"",
+        evidence:"@realDonaldTrump on X, Oct. 31, 2020: \"continued AMERICAN ENERGY INDEPENDENCE!\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-31",
+        source:{label:"x.com — @realDonaldTrump post, Oct. 31, 2020", url:"https://x.com/realDonaldTrump/status/1322661450540814336"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 31, 2020", date:"2020-10-31", link:"https://x.com/realDonaldTrump/status/1322661450540814336", excerpt:"Just signed an order to protect fracking and the oil and gas industry. This means JOBS, low energy bills, and continued AMERICAN ENERGY INDEPENDENCE! Sleepy Joe would BAN fracking and destroy American energy jobs! He has NO clue!!" }
+        ] },
+      { topic:"Election Security & Ballot Safeguards", icon:"🔐", pos:"support", issueKey:"election_security", issueStance:"support",
+        text:"Presses for signature verification of ballots. On Dec. 8, 2020, he posted that Georgia officials \"Won’t call a Special Session or check for Signature Verification!\" On Dec. 21, 2020, he posted that a candidate would not be able to win \"unless these people allow Signature Verification in presidential race.\"",
+        evidence:"@realDonaldTrump on X, Dec. 8, 2020: \"Won’t call a Special Session or check for Signature Verification!\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-12-08",
+        source:{label:"x.com — @realDonaldTrump post, Dec. 8, 2020", url:"https://x.com/realDonaldTrump/status/1336110929856040960"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 8, 2020", date:"2020-12-08", link:"https://x.com/realDonaldTrump/status/1336110929856040960", excerpt:"RINOS @BrianKempGA, @GeoffDuncanGA, & Secretary of State Brad Raffensperger, will be solely responsible for the potential loss of our two GREAT Senators from Georgia, @sendavidperdue & @KLoeffler. Won’t call a Special Session or check for Signature Verification! People are ANGRY!" },
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Dec. 21, 2020", date:"2020-12-21", link:"https://x.com/realDonaldTrump/status/1341043285368909824", excerpt:"....@sendavidperdue will not be able to win on January 5th. unless these people allow Signature Verification in presidential race. K & D need it for their race also, & Georgia spirit will rise to such a high that they will easily bring home a great victory. Move fast @BrianKempGA" }
+        ] },
+      // ── President Donald J. Trump X stance, scotus_reform (Dec 27, 2026) ──
+      { topic:"Supreme Court Reform", icon:"⚖️", pos:"oppose", issueKey:"scotus_reform", issueStance:"oppose",
+        text:"Opposes expanding the Supreme Court. On Oct. 27, 2020, he posted, \"Biden’s Handler’s want to expand the Court. This would be very bad for the USA.\"",
+        evidence:"@realDonaldTrump on X, Oct. 27, 2020: \"Biden’s Handler’s want to expand the Court. This would be very bad for the USA.\"",
+        detail:"Stated position, not a vote — x.com — @realDonaldTrump post, 2020-10-27",
+        source:{label:"x.com — @realDonaldTrump post, Oct. 27, 2020", url:"https://x.com/realDonaldTrump/status/1321045863301586945"},
+        sources:[
+          { type:"social media post (own X account, @realDonaldTrump)", label:"x.com — @realDonaldTrump post, Oct. 27, 2020", date:"2020-10-27", link:"https://x.com/realDonaldTrump/status/1321045863301586945", excerpt:"Biden’s Handler’s want to expand the Court. This would be very bad for the USA. On top of that they don’t want to provide a list of who would be chosen for the Court. MUST HAVE A LIST OF THESE RADICAL LEFT JUDGES!" }
         ] },
     ],
     cox: [

@@ -9,6 +9,10 @@ import {
   sanitizeTopicPhrase,
   logCompassFriction,
   FRICTION_CATEGORIES,
+  buildUserSubmission,
+  sanitizeSubmittedLabel,
+  sanitizePagePath,
+  sanitizeSourceUrl,
 } from "../netlify/lib/compass-friction-gaps.mjs";
 import { handleAgentRequest } from "../netlify/lib/stance-guide-agent-core.mjs";
 
@@ -48,13 +52,14 @@ const cats = (listed) => new Set(listed.items.map((i) => i.category));
 
 console.log("── Compass Friction & Gap Logger");
 
-await test("categories are the five requested", () => {
+await test("categories are the five automatic ones plus user_submitted", () => {
   assert.deepEqual([...FRICTION_CATEGORIES], [
     "missing_politician",
     "missing_stance_or_evidence",
     "missing_bill_or_action",
     "unmatched_topic",
     "user_idea_or_friction",
+    "user_submitted",
   ]);
 });
 
@@ -115,7 +120,8 @@ await test("missing_politician: unprofiled stance question", async () => {
 });
 
 await test("missing_stance_or_evidence: profiled politician without stance on topic", async () => {
-  const { listed } = await runTurn("Where does Thomas Massie stand on healthcare?");
+  // Massie gained a healthcare stance in #1972, so this uses immigration, which he still has no stance on.
+  const { listed } = await runTurn("Where does Thomas Massie stand on immigration?");
   const hit = listed.items.find((i) => i.category === "missing_stance_or_evidence");
   assert.ok(hit, JSON.stringify(listed.items));
   assert.equal(hit.politician_id, "massie");
@@ -216,5 +222,154 @@ await test("admin endpoint requires sign in", async () => {
   assert.equal(unauth.status, 401);
 });
 
+
+await test("user_submitted sanitizer strips PII and keeps a short label", () => {
+  const clean = buildUserSubmission({
+    kind: "gap",
+    label: "Missing H.R. 1234 vote email me at colt@example.com https://evil.test/x @someone 801-555-1234",
+    page: "/p/massie?email=colt@example.com#x",
+    source_url: "https://www.politidex.fyi/bills/hr-1234?utm=1",
+    message: "raw user text should not be stored",
+    ip: "1.2.3.4",
+  });
+  assert.ok(clean, "expected a clean submission");
+  assert.equal(clean.category, "user_submitted");
+  assert.equal(clean.reason, "submitted_gap");
+  assert.equal(clean.page, "/p/massie");
+  assert.equal(clean.source_url, "https://politidex.fyi/bills/hr-1234");
+  const blob = JSON.stringify(clean);
+  assert.ok(!blob.includes("example.com"), blob);
+  assert.ok(!blob.includes("evil.test"), blob);
+  assert.ok(!blob.includes("555"), blob);
+  assert.ok(!blob.includes("someone"), blob);
+  assert.ok(!blob.includes("raw user text"), blob);
+  assert.ok(!("message" in clean) && !("ip" in clean));
+  assert.match(clean.submitted_label, /Missing H\.R\. 1234 vote/);
+});
+
+await test("user_submitted rejects bad kinds, empty labels, and foreign source URLs", () => {
+  assert.equal(buildUserSubmission({ kind: "nope", label: "missing bill" }), null);
+  assert.equal(buildUserSubmission({ kind: "idea", label: "me@example.com" }), null);
+  assert.equal(buildUserSubmission(null), null);
+  assert.equal(sanitizeSubmittedLabel("!!"), null);
+  assert.equal(sanitizePagePath("https://evil.test/p/massie"), "/p/massie");
+  assert.equal(sanitizePagePath("/../secret"), null);
+  assert.equal(sanitizeSourceUrl("https://evil.test/phish"), null);
+  assert.equal(sanitizeSourceUrl("javascript:alert(1)"), null);
+  assert.equal(sanitizeSourceUrl("/i/healthcare"), "/i/healthcare");
+  const dropped = buildUserSubmission({ kind: "error", label: "broken share card", source_url: "https://evil.test/x" });
+  assert.ok(dropped);
+  assert.equal(dropped.source_url, null);
+  const trap = buildUserSubmission({ kind: "gap", label: "missing bill", website: "http://spam.test" });
+  assert.equal(trap.honeypot, true);
+});
+
+await test("submitted reasons cannot be written under automatic categories", () => {
+  assert.equal(sanitizeFrictionInput({ category: "user_idea_or_friction", reason: "submitted_gap", detail: "feature_request" }), null);
+  assert.equal(sanitizeFrictionInput({ category: "user_submitted", reason: "feature_request", submitted_label: "dark mode" }), null);
+});
+
+await test("user_submitted records rank in the admin summary", async () => {
+  const store = createMemoryGapStore();
+  const a = buildUserSubmission({ kind: "gap", label: "missing water rights", page: "/i/water" });
+  const b = buildUserSubmission({ kind: "idea", label: "dark mode", page: "/compass" });
+  await recordFrictionEvent(a, { store });
+  await recordFrictionEvent(a, { store });
+  await recordFrictionEvent(b, { store });
+  await recordFrictionEvent({ category: "missing_politician", reason: "profile_not_found", politician_name: "John Smith" }, { store });
+  const listed = await listFrictionGaps({ store, category: "user_submitted" });
+  assert.equal(listed.byCategory.user_submitted.events, 2);
+  assert.equal(listed.byCategory.user_submitted.hits, 3);
+  assert.equal(listed.items[0].submitted_label, "missing water rights");
+  assert.equal(listed.items[0].count, 2);
+  assert.equal(listed.items[0].page, "/i/water");
+  assert.equal(listed.byCategory.missing_politician.events, 1);
+});
+
+await test("public submit endpoint stores sanitized reports and rate limits", async () => {
+  const { handle, resetSubmitRateLimits } = await import("../netlify/functions/compass-gap-submit.mts");
+  resetSubmitRateLimits();
+  const store = createMemoryGapStore();
+  const post = (body, ip = "203.0.113.9") =>
+    handle(
+      new Request("https://politidex.fyi/api/compass-gap-submit", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-nf-client-connection-ip": ip },
+        body: JSON.stringify(body),
+      }),
+      { store }
+    );
+
+  const ok = await post({ kind: "unanswered", label: "did not find my reps", page: "/find", message: "full raw question" });
+  assert.equal(ok.status, 200);
+  const okBody = await ok.json();
+  assert.equal(okBody.recorded, true);
+  const dump = JSON.stringify(store._dump());
+  assert.ok(dump.includes("user_submitted"), dump);
+  assert.ok(dump.includes("submitted_unanswered"), dump);
+  assert.ok(!dump.includes("full raw question"), dump);
+  assert.ok(!dump.includes("203.0.113.9"), dump);
+
+  const bad = await post({ kind: "gap", label: "" });
+  assert.equal(bad.status, 400);
+
+  const trap = await post({ kind: "gap", label: "spam label here", website: "bot" });
+  assert.equal(trap.status, 200);
+  assert.equal((await trap.json()).recorded, false);
+
+  const method = await handle(new Request("https://politidex.fyi/api/compass-gap-submit"), { store });
+  assert.equal(method.status, 405);
+
+  resetSubmitRateLimits();
+  let last = null;
+  for (let i = 0; i < 7; i++) last = await post({ kind: "idea", label: "idea number " + i }, "198.51.100.4");
+  assert.equal(last.status, 429);
+
+  const broken = {
+    get: async () => { throw new Error("down"); },
+    setJSON: async () => { throw new Error("down"); },
+    list: async () => { throw new Error("down"); },
+  };
+  resetSubmitRateLimits();
+  const down = await handle(
+    new Request("https://politidex.fyi/api/compass-gap-submit", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-nf-client-connection-ip": "198.51.100.8" },
+      body: JSON.stringify({ kind: "error", label: "share card failed" }),
+    }),
+    { store: broken }
+  );
+  assert.equal(down.status, 202);
+  assert.equal((await down.json()).ok, true);
+});
+
+await test("overlay exposes the public gap submission control", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../compass-overlay.js", import.meta.url), "utf8");
+  assert.ok(src.includes('data-co="gap-open"'));
+  assert.ok(src.includes("/api/compass-gap-submit"));
+  assert.ok(src.includes("pdx-co-gap-form"));
+  assert.ok(src.includes('value="missing_politician"'));
+  assert.ok(src.includes('value="wrong_stance"'));
+  assert.ok(src.includes('value="broken_link"'));
+  assert.ok(src.includes('value="feature_idea"'));
+  assert.ok(src.includes("Didn&apos;t find what you needed?"));
+});
+
+await test("public form kinds map to user_submitted reasons", () => {
+  const cases = [
+    ["missing_politician", "submitted_missing_politician"],
+    ["wrong_stance", "submitted_wrong_stance"],
+    ["broken_link", "submitted_broken_link"],
+    ["feature_idea", "submitted_idea"],
+  ];
+  for (const [kind, reason] of cases) {
+    const clean = buildUserSubmission({ kind, label: "sample report label", page: "/p/massie" });
+    assert.ok(clean, kind);
+    assert.equal(clean.category, "user_submitted");
+    assert.equal(clean.reason, reason);
+    assert.equal(clean.page, "/p/massie");
+  }
+});
 console.log((failed ? "✗" : "✓") + " compass friction gaps: " + passed + " passed, " + failed + " failed");
 if (failed) process.exit(1);

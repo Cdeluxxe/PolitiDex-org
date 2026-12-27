@@ -83,6 +83,12 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001044_seed_exec_actions_wave15_hr185_veto.sql",
   // Wave 16: President Trump's Nov 19, 2025 signing of H.R. 4405 (Epstein Files Transparency Act, Public Law 119-38).
   "netlify/database/migrations/20270101001060_seed_exec_actions_wave16_hr4405_signing.sql",
+  // Wave 17: eight 2025 Trump executive orders closing stance-only gaps.
+  "netlify/database/migrations/20270101001063_exec_actions_wave17_trump_flagship.sql",
+  // Wave 18: President Trump Term 1 (2017-2021) executive orders, memoranda and proclamations.
+  "netlify/database/migrations/20270101001070_exec_actions_wave18_trump_term1.sql",
+  // Wave 19: Executive Order 14387, elemental phosphorus and glyphosate-based herbicide supply.
+  "netlify/database/migrations/20270101001068_exec_actions_wave19_eo14387.sql",
   // Wave 19: Trump-only record completion, batch 2 — 23 executive orders, 2 memoranda, 3 policy proclamations, and the sustained vetoes of H.R. 131 and H.R. 504.
   "netlify/database/migrations/20270101001069_seed_exec_actions_wave19_trump_term2_batch2.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
@@ -105,7 +111,10 @@ const REKEY_RELS = [
   "netlify/database/migrations/20260904000000_vr_split_umbrella_issue_keys.sql",
   "netlify/database/migrations/20261105000000_vr_iran_policy_issue_key.sql",
   "netlify/database/migrations/20261106000000_vr_ukraine_yemen_policy_issue_keys.sql",
-  "netlify/database/migrations/20261116000000_vr_venezuela_policy_issue_key.sql"
+  "netlify/database/migrations/20261116000000_vr_venezuela_policy_issue_key.sql",
+  // Trump flagship: EO 14418 and EO 14419 move from immigration_reform to
+  // birthright_citizenship (yea_opposes). Wave 8 is applied and frozen.
+  "netlify/database/migrations/20270101001064_exec_rekey_birthright_eos_14418_14419.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
@@ -167,7 +176,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 120, `the seed carries one hundred twenty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 30 from wave 19 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 160, `the seed carries one hundred sixty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -198,8 +207,12 @@ for (const a of ACTIONS) {
   ok(!!a.documentId, `${id}: has a documentId`);
   ok(!seenDocIds.has(a.documentId), `${id}: documentId is unique`);
   seenDocIds.add(a.documentId);
-  ok(!seenTitles.has(a.title), `${id}: title is unique`);
-  seenTitles.add(a.title);
+  // Official titles can repeat across terms (the 2017 and 2025 Hiring Freeze
+  // memoranda are both titled "Hiring Freeze"). documentId stays globally unique;
+  // the title check is scoped to the term so a duplicated row inside one term still fails.
+  const titleKey = `${a.term}|${a.title}`;
+  ok(!seenTitles.has(titleKey), `${id}: title is unique within term ${a.term}`);
+  seenTitles.add(titleKey);
 
   ok(!!TYPES.actionClasses[a.actionClass], `${id}: actionClass "${a.actionClass}" is in exec-action-types.json`);
   ok(!!EX.CLASSES[a.actionClass], `${id}: actionClass is renderable by the shipped lane`);
@@ -653,8 +666,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 82 && C.directive === 20 && C.vetoed_law === 7,
-    `class split is 11 laws + 82 orders + 20 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 114 && C.directive === 28 && C.vetoed_law === 7,
+    `class split is 11 laws + 114 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -719,13 +732,35 @@ if (sum && sumAll) {
   // The accountability stances pass (Nov 2026) reopened exactly three holes: its
   // stated positions on three new keys have no action on file yet.
   // Wave 15 (H.R. 185 veto) covers epstein_files_transparency, leaving 2 of the 3 accountability keys without an executive action.
-  // Later stated-stance additions on main reopened coverage holes, so the live count
-  // was 58 before wave 19. Wave 19 closes 13 of those stated positions (asylum_rules,
-  // bail_reform, cannabis_reform, edu_parental, free_speech, housing_first_time,
-  // immig_legal, institutional_homebuyers, military_pay_families, pro_life,
-  // religious_liberty, rural_ag, sanctuary_cities) and opens none, leaving 45.
-  ok(A.noActionFound === 45,
-    `wave 19 leaves forty-five stated positions with no current-term action on file, down from fifty-eight (noActionFound ${A.noActionFound})`);
+  // Wave 17 (Trump flagship gap fill). The count pin above went stale on main before
+  // this wave: later stated-position waves filed Trump cards on keys with no
+  // executive action, and origin/main reads noActionFound 58 against the old pin of
+  // ACCOUNTABILITY_KEYS.length - 1 (2). This wave files eight executive orders that
+  // close eight of those holes (trans_athletes, religious_liberty, back_police,
+  // veterans, gov_regulation, nuclear_power, english_official_language, ivf_access)
+  // and adds nine stated positions on record-only topics whose formal actions are
+  // signed laws outside this executive seed (usaid_foreign_aid, gov_waste, medicaid,
+  // water_storage, snap_benefits, econ_smallbiz, health_rural, gov_services,
+  // tech_innovation): 58 - 8 + 9 = 59. Rather than re-pin a bare number, the holes
+  // are pinned BY KEY, so a new stated position with no executive action, or a hole
+  // that quietly closes, still fails here.
+  // X stance sweep (Dec 27, 2026): five stated positions from Trump's own X posts on
+  // section_230, medicare, health_price_transparency, immigrant_benefits and
+  // fisa_surveillance have no current-term executive action on file, so they join the
+  // pinned holes: 62 + 5 = 67.
+  // Wave 19 (EO 14387, December 2026): the pinned list had gone stale on this branch
+  // after later Trump stance cards (election_security, enviro_energy, food_safety,
+  // food_drug_safety, healthcare_market, pesticide_rules, scotus_reform) reopened
+  // holes, reading 74 against the pin of 67. EO 14387 then files current-term
+  // action on rural_ag, pesticide_rules and public_health_vs_chemical_liability,
+  // closing those three: 74 - 3 = 71, pinned by key below.
+  // Batch 2 (wave 19, thirty second-term actions) closes fifteen of the seventy-one pinned holes: asylum_rules, bail_reform, cannabis_reform, edu_parental, flag_burning, free_speech, housing_first_time, immig_legal, immigrant_benefits, institutional_homebuyers, military_pay_families, pro_life, sanctuary_cities, usaid_foreign_aid, water_storage. 71 - 15 = 56, pinned by key below.
+  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "ai_regulation", "border_wall", "child_tax_credit", "china_policy", "chips_manufacturing", "civics_education", "daca_dreamers", "datacenter_growth", "datacenter_power", "death_penalty", "debt_ceiling", "econ_smallbiz", "election_security", "enviro_energy", "ev_mandates", "farm_programs", "fed_independence", "fisa_surveillance", "food_drug_safety", "food_safety", "gov_balance", "gov_services", "gov_waste", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "infrastructure", "israel_support", "justice_balance", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "permitting_reform", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "school_safety", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support", "tech_innovation", "yemen_policy"];
+  const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
+    .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
+  ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
+     JSON.stringify(noActionFoundKeys) === JSON.stringify([...NO_ACTION_FOUND_KEYS].sort()),
+    `stated positions with no current-term executive action are exactly the ${NO_ACTION_FOUND_KEYS.length} pinned keys (noActionFound ${A.noActionFound}; got ${noActionFoundKeys.join(", ")})`);
   {
     const pmap = ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {};
     const holeKey = Object.keys(pmap).sort().find((k) => {
@@ -758,8 +793,8 @@ if (sum && sumAll) {
      Both were added as DEPTH on rows that were reading confident on one instrument,
      and both are revoked — which is the point. A depth pass that only found surviving
      instruments would be selecting, not reading. */
-  ok(sumAll.actions.rescinded === 7 && B.rescinded === 0,
-    `the seven revoked orders are reachable in the all-terms scope only (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
+  ok(sumAll.actions.rescinded === 16 && B.rescinded === 0,
+    `the sixteen revoked orders are reachable in the all-terms scope only (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
   ok(sum.allTimeTotal === ACTIONS.length, "the all-time total counts every sourced action");
   ok(sum.allTimeTotal > B.total,
     "the current-term summary discloses a larger all-time figure rather than presenting its own total as the whole record");
