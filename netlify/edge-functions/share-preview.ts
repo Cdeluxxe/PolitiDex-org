@@ -867,6 +867,7 @@ const PROVISION_SOURCE_WORD: Record<string, string> = {
   measure_record: "From the measure record",
   amendment_purpose: "From the amendment's stated purpose",
   official_title: "From the official title",
+  bill_text: "From the official bill text",
 };
 function billProvisionsBlock(d: BillDoc): string {
   const P = d.provisions;

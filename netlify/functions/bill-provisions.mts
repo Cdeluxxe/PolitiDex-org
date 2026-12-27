@@ -109,7 +109,7 @@ async function billTextFrom(rawStore: any, rawRef: string | null | undefined) {
   try {
     const env = await rawStore.get(rawRef, { type: "json" });
     const f = textFromResponses(env?.responses || []);
-    return f?.text ? { text: f.text, textVersion: f.textVersion || null } : null;
+    return f?.text || f?.officialTitle ? { text: f.text || null, textVersion: f.textVersion || null, officialTitle: f.officialTitle || null } : null;
   } catch { return null; }
 }
 

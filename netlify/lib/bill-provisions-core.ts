@@ -50,8 +50,13 @@ export const MAX_GRADE = 11;
 export const MAX_ATTEMPTS = 3;
 export const MIN_SOURCE_CHARS = 40;
 
-export type SourceKind = "crs_summary" | "measure_record" | "amendment_purpose" | "official_title";
-export const SOURCE_KINDS: SourceKind[] = ["crs_summary", "measure_record", "amendment_purpose", "official_title"];
+export type SourceKind = "crs_summary" | "measure_record" | "amendment_purpose" | "official_title" | "bill_text";
+export const SOURCE_KINDS: SourceKind[] = ["crs_summary", "measure_record", "amendment_purpose", "official_title", "bill_text"];
+// One backfill pass for pages that gave up after MAX_ATTEMPTS while their source
+// stayed the same. Bump this string to grant those pages another set of attempts.
+export const PROVISIONS_BACKFILL = "bp-backfill-2026-12-27";
+// Bill text handed to the model is capped so an omnibus stays inside one call.
+export const BILL_TEXT_SOURCE_CHARS = 18000;
 export const MIN_PURPOSE_WORDS = 4;
 export type ProvisionSource = { kind: SourceKind; text: string; url: string; label: string };
 export type ProvisionPoint = { t: string; q: string };
@@ -139,11 +144,10 @@ export function pickSource(b: ProvisionInput): { source: ProvisionSource } | { r
       ? "amendment's only stated purpose is placeholder wording (e.g. \"In the nature of a substitute\") and Congress.gov has no summary for it"
       : "amendment has no CRS summary, and its listed purpose is a heading or an en bloc list rather than a description of what it changes" };
   }
-  const title = cleanText(b.title);
-  if (descriptiveTitle(title)) {
-    return { source: { kind: "official_title", text: /[.!?]$/.test(title) ? title : `${title}.`, url, label: "The measure's official title, as Congress.gov lists it (no CRS summary yet)" } };
-  }
-  return { reason: "no CRS summary has been published yet, and the title is only a short name that does not say what the bill does" };
+  // No title-only source: a title is not the bill's contents. With no CRS
+  // summary or measure record, stored GovInfo bill text is tried next
+  // (fallbackSource); without real bill text the page stays unavailable.
+  return { reason: "no CRS summary has been published yet, and no stored bill text was available (a title alone is not used as a summary)" };
 }
 
 // A long official title that states what the measure does, as opposed to a
@@ -154,6 +158,22 @@ export function descriptiveTitle(title: string): boolean {
   if (t.split(/\s+/).length < 8) return false;
   if (/\bAct(?: of \d{4})?\.?$/.test(t) && !/^(?:To|A (?:bill|joint resolution|resolution|concurrent resolution))\b/i.test(t)) return false;
   return /^(?:To|A (?:bill|joint resolution|resolution|concurrent resolution|executive resolution)|An executive resolution|Providing|Relating|Impeaching|Censuring|Condemning|Denouncing|Requesting|Expressing|Recognizing|Supporting|Authorizing|Directing|Disapproving|Electing|Making|Amending|Establishing|Calling)\b/i.test(t);
+}
+
+
+// When the summary and purpose give nothing usable, the measure's stored
+// GovInfo bill text (its actual sections). A title alone is never a source.
+export function fallbackSource(b: ProvisionInput, extra: { text?: string | null; textVersion?: string | null; officialTitle?: string | null } | null): ProvisionSource | null {
+  if (!extra) return null;
+  const url = /^https:\/\/www\.congress\.gov\//.test(String(b.sourceUrl || "")) ? String(b.sourceUrl) : "";
+  let t = cleanText(String(extra.text || "").replace(/\u2029/g, " "));
+  if (t.length < MIN_SOURCE_CHARS) return null;
+  if (t.length > BILL_TEXT_SOURCE_CHARS) {
+    const cut = t.slice(0, BILL_TEXT_SOURCE_CHARS);
+    const at = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "));
+    t = (at > 2000 ? cut.slice(0, at + 1) : cut).trim();
+  }
+  return { kind: "bill_text", text: t, url, label: `The measure's official text, as GovInfo publishes it${extra.textVersion ? ` · ${extra.textVersion}` : ""}` };
 }
 
 // What the page depends on: a different source (a late CRS summary) or a new
