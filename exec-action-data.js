@@ -15237,6 +15237,2100 @@
             "note": "Signed 2025-11-20 and published 2025-11-26 at 90 FR 54467. The register's disposition record for this document reads: 'See: EO 14323, July 30, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14362",
+        "executiveOrderNumber": 14362,
+        "title": "Designation of Certain Muslim Brotherhood Chapters as Foreign Terrorist Organizations and Specially Designated Global Terrorists",
+        "actedAt": "2025-11-24",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/28/2025-21664/designation-of-certain-muslim-brotherhood-chapters-as-foreign-terrorist-organizations-and-specially",
+        "sourceLabel": "Federal Register — Executive Order 14362, 90 FR 55033",
+        "frCitation": "90 FR 55033",
+        "frDocumentNumber": "2025-21664",
+        "publishedAt": "2025-11-28",
+        "issues": [
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Started a process to consider designating certain Muslim Brotherhood chapters, including those in Lebanon, Jordan, and Egypt, as foreign terrorist organizations and specially designated global terrorists.",
+            "rationale": "Section 1 sets in motion a process by which certain chapters or subdivisions of the Muslim Brotherhood shall be considered for designation as Foreign Terrorist Organizations and specially designated global terrorists. Section 3 directs the Secretary of State and the Secretary of the Treasury to report and then take appropriate action on those designations."
+          },
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Cited rocket attacks on Israel by the military wing of the Lebanese chapter after the October 7, 2023 attack, and support for Hamas by Jordanian Muslim Brotherhood leaders, as part of the threat the designations address.",
+            "rationale": "Section 1 says the military wing of the Lebanese chapter joined Hamas, Hezbollah, and Palestinian factions to launch multiple rocket attacks against civilian and military targets within Israel, and that Jordanian Muslim Brotherhood leaders have long provided material support to the militant wing of Hamas."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Set a policy of working with regional partners to eliminate the capabilities and operations of designated chapters and deprive them of resources.",
+            "rationale": "Section 2 states the policy of cooperating with regional partners to eliminate the capabilities and operations of Muslim Brotherhood chapters designated as foreign terrorist organizations and to deprive those chapters of resources."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14362 document record, 90 FR 55033",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/28/2025-21664/designation-of-certain-muslim-brotherhood-chapters-as-foreign-terrorist-organizations-and-specially",
+            "note": "Signed 2025-11-24 and published 2025-11-28 at 90 FR 55033. The register's disposition record for this document reads: 'See: EO 13224, September 23, 2001'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14363",
+        "executiveOrderNumber": 14363,
+        "title": "Launching the Genesis Mission",
+        "actedAt": "2025-11-24",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/28/2025-21665/launching-the-genesis-mission",
+        "sourceLabel": "Federal Register — Executive Order 14363, 90 FR 55035",
+        "frCitation": "90 FR 55035",
+        "frDocumentNumber": "2025-21665",
+        "publishedAt": "2025-11-28",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Launched the Genesis Mission, a national effort led by the Department of Energy to use federal scientific datasets, supercomputers, and AI agents to accelerate scientific discovery.",
+            "rationale": "Section 1 launches the Genesis Mission to build an integrated AI platform that harnesses Federal scientific datasets to train scientific foundation models and create AI agents. Section 2 establishes the Mission and makes the Secretary of Energy responsible for implementing it within DOE."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Tied the mission to national security, including secure operation of the platform and national security sites among the research resources it brings together.",
+            "rationale": "Section 1 says the Mission will strengthen national security. Section 3(b) requires the platform to meet security requirements in line with its national security and competitiveness mission, including classification, supply chain security, and Federal cybersecurity standards."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Named securing energy dominance as one aim of the mission and listed nuclear fission and fusion energy among the national science and technology challenges it would address.",
+            "rationale": "Section 1 says the Mission will secure energy dominance. Section 4(a) lists nuclear fission and fusion energy among the priority domains for the national science and technology challenges."
+          },
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Listed nuclear fission and fusion energy among the priority domains for the national science and technology challenges the mission is meant to address.",
+            "rationale": "Section 4(a)(iv) names nuclear fission and fusion energy among the domains included in the list of at least 20 science and technology challenges of national importance."
+          },
+          {
+            "issueKey": "chips_manufacturing",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Listed semiconductors and microelectronics among the priority domains for the mission's national science and technology challenges.",
+            "rationale": "Section 4(a)(vi) names semiconductors and microelectronics among the domains included in the list of national science and technology challenges."
+          },
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Required cybersecurity standards for the platform and for outside collaborators who access its datasets, models, and computing environments.",
+            "rationale": "Section 3(b) requires Federal cybersecurity standards for the platform. Section 5(c)(iii) requires uniform and stringent cybersecurity standards for non-Federal collaborators."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Directed competitive fellowships, internships, and apprenticeships focused on applying AI to the mission's scientific challenges.",
+            "rationale": "Section 5(b) directs competitive programs for research fellowships, internships, and apprenticeships focused on the application of AI to scientific domains identified as national challenges, including placement at DOE national laboratories."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14363 document record, 90 FR 55035",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/28/2025-21665/launching-the-genesis-mission",
+            "note": "Signed 2025-11-24 and published 2025-11-28 at 90 FR 55035. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14364",
+        "executiveOrderNumber": 14364,
+        "title": "Addressing Security Risks From Price Fixing and Anti-Competitive Behavior in the Food Supply Chain",
+        "actedAt": "2025-12-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/10/2025-22537/addressing-security-risks-from-price-fixing-and-anti-competitive-behavior-in-the-food-supply-chain",
+        "sourceLabel": "Federal Register — Executive Order 14364, 90 FR 57349",
+        "frCitation": "90 FR 57349",
+        "frDocumentNumber": "2025-22537",
+        "publishedAt": "2025-12-10",
+        "issues": [
+          {
+            "issueKey": "econ_corp_account",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Ordered Justice Department and Federal Trade Commission task forces to investigate price fixing and anti-competitive behavior in the food supply chain and to remedy what they find.",
+            "rationale": "Section 2(a) directs the Attorney General and the Chairman of the Federal Trade Commission each to establish a Food Supply Chain Security Task Force to determine whether anti-competitive behavior exists in food supply chains and to remedy any anti-competitive behavior uncovered, including enforcement actions."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Aimed the investigations at whether anti-competitive behavior, especially by foreign-controlled companies, raises the cost of food for Americans.",
+            "rationale": "Section 1 says the Administration will act to determine whether anti-competitive behavior, especially by foreign-controlled companies, increases the cost of living for Americans. Section 2 asks whether foreign control of food-related industries is increasing the cost of food products."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Named meat processing, seed, fertilizer, and equipment as food supply sectors exposed to price fixing and other anti-competitive practices.",
+            "rationale": "Section 1 states that food supply sectors including meat processing, seed, fertilizer, and equipment have similar vulnerabilities to price fixing and other anti-competitive practices."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14364 document record, 90 FR 57349",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/10/2025-22537/addressing-security-risks-from-price-fixing-and-anti-competitive-behavior-in-the-food-supply-chain",
+            "note": "Signed 2025-12-06 and published 2025-12-10 at 90 FR 57349. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14365",
+        "executiveOrderNumber": 14365,
+        "title": "Ensuring a National Policy Framework for Artificial Intelligence",
+        "actedAt": "2025-12-11",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence",
+        "sourceLabel": "Federal Register — Executive Order 14365, 90 FR 58499",
+        "frCitation": "90 FR 58499",
+        "frDocumentNumber": "2025-23092",
+        "publishedAt": "2025-12-16",
+        "issues": [
+          {
+            "issueKey": "ai_regulation",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Set a policy of a minimally burdensome national framework for artificial intelligence and directed federal steps to challenge state AI laws the administration considers onerous.",
+            "rationale": "Section 2 states the policy of sustaining United States global AI dominance through a minimally burdensome national policy framework for AI. Section 3 directs the Attorney General to establish an AI Litigation Task Force to challenge State AI laws in conflict with that policy."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Argued that AI companies must be free to innovate without cumbersome regulation and framed the national framework as a way to win the AI race.",
+            "rationale": "Section 1 says United States AI companies must be free to innovate without cumbersome regulation, and that a carefully crafted national framework can ensure that the United States wins the AI race."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Directed challenges to state AI laws, made states with onerous AI laws ineligible for certain broadband grant funds, and called for a federal framework that preempts conflicting state laws.",
+            "rationale": "Section 3 directs the AI Litigation Task Force to challenge State AI laws. Section 5(a) provides that States with onerous AI laws are ineligible for non-deployment BEAD funds. Section 8 calls for a legislative recommendation that preempts State AI laws that conflict with the policy."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed review of state AI laws that require models to alter their truthful outputs or that compel disclosures that may violate the First Amendment.",
+            "rationale": "Section 4 directs the evaluation of State AI laws to identify laws that require AI models to alter their truthful outputs, or that may compel AI developers or deployers to disclose or report information in a manner that would violate the First Amendment."
+          },
+          {
+            "issueKey": "broadband",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 30,
+            "plain": "Tied eligibility for remaining non-deployment funds under the federal broadband deployment program to whether a state has onerous AI laws.",
+            "rationale": "Section 5(a) directs a Policy Notice on conditions for remaining funding under the Broadband Equity Access and Deployment Program, providing that States with onerous AI laws are ineligible for non-deployment funds."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14365 document record, 90 FR 58499",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence",
+            "note": "Signed 2025-12-11 and published 2025-12-16 at 90 FR 58499. The register's disposition record for this document reads: 'See: EO 14179, January 23, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14366",
+        "executiveOrderNumber": 14366,
+        "title": "Protecting American Investors From Foreign-Owned and Politically-Motivated Proxy Advisors",
+        "actedAt": "2025-12-11",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/16/2025-23093/protecting-american-investors-from-foreign-owned-and-politically-motivated-proxy-advisors",
+        "sourceLabel": "Federal Register — Executive Order 14366, 90 FR 58503",
+        "frCitation": "90 FR 58503",
+        "frDocumentNumber": "2025-23093",
+        "publishedAt": "2025-12-16",
+        "issues": [
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed the Securities and Exchange Commission to review rules on proxy advisors and shareholder proposals and to consider registration, disclosure, and anti-fraud enforcement for proxy advisors.",
+            "rationale": "Section 2(a) directs the SEC Chairman to review all rules, regulations, guidance, bulletins, and memoranda relating to proxy advisors and consider revising or rescinding those in conflict with the order. Section 2(c) directs consideration of registration, increased transparency, and enforcement of anti-fraud provisions."
+          },
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Targeted proxy advisor recommendations that the order said advance diversity, equity, and inclusion and environmental, social, and governance agendas.",
+            "rationale": "Section 1 says these proxy advisors regularly use their power to advance politically motivated agendas like diversity, equity, and inclusion and environmental, social, and governance. Section 2 directs review of SEC materials especially to the extent they implicate those policies."
+          },
+          {
+            "issueKey": "retirement_savings",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed the Labor Department to strengthen fiduciary standards for pension and retirement plans covered by federal pension law and to review the role of proxy advisors in those plans.",
+            "rationale": "Section 4 directs the Secretary of Labor to revise regulations regarding the fiduciary status of those who advise on shares held by ERISA plans and to strengthen the fiduciary standards of pension and retirement plans covered under ERISA."
+          },
+          {
+            "issueKey": "econ_corp_account",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed the Federal Trade Commission to investigate whether proxy advisors engage in unfair methods of competition or deceptive practices that harm investors.",
+            "rationale": "Section 3(b) directs the FTC Chairman to investigate whether proxy advisors engage in unfair methods of competition or unfair or deceptive acts or practices that harm United States consumers, including by failing to disclose conflicts of interest."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14366 document record, 90 FR 58503",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/16/2025-23093/protecting-american-investors-from-foreign-owned-and-politically-motivated-proxy-advisors",
+            "note": "Signed 2025-12-11 and published 2025-12-16 at 90 FR 58503. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14368",
+        "executiveOrderNumber": 14368,
+        "title": "Adjustments of Certain Rates of Pay",
+        "actedAt": "2025-12-18",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/23/2025-23844/adjustments-of-certain-rates-of-pay",
+        "sourceLabel": "Federal Register — Executive Order 14368, 90 FR 60521",
+        "frCitation": "90 FR 60521",
+        "frDocumentNumber": "2025-23844",
+        "publishedAt": "2025-12-23",
+        "issues": [
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 60,
+            "plain": "Set the 2026 pay schedules for federal civilian employees, including the General Schedule, and superseded the prior year's pay order.",
+            "rationale": "Section 1 sets the rates of basic pay of the statutory pay systems, including the General Schedule. Section 8 supersedes Executive Order 14132 of December 23, 2024, as of the effective dates in section 7."
+          },
+          {
+            "issueKey": "military_pay_families",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Set the 2026 monthly basic pay rates for members of the uniformed services and for cadets and midshipmen.",
+            "rationale": "Section 4 sets forth the rates of monthly basic pay for members of the uniformed services, as adjusted under 37 U.S.C. 1009, and the rate of monthly cadet or midshipman pay, effective January 1, 2026."
+          },
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed the personnel office to assess whether to give certain federal civilian law enforcement personnel a total pay increase of up to 3.8 percent.",
+            "rationale": "Section 4 directs the Director of the Office of Personnel Management to assess whether to provide up to a total increase of 3.8 percent to the rates of pay of certain Federal civilian law enforcement personnel."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14368 document record, 90 FR 60521",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/23/2025-23844/adjustments-of-certain-rates-of-pay",
+            "note": "Signed 2025-12-18 and published 2025-12-23 at 90 FR 60521. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14369",
+        "executiveOrderNumber": 14369,
+        "title": "Ensuring American Space Superiority",
+        "actedAt": "2025-12-18",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/23/2025-23845/ensuring-american-space-superiority",
+        "sourceLabel": "Federal Register — Executive Order 14369, 90 FR 60537",
+        "frCitation": "90 FR 60537",
+        "frDocumentNumber": "2025-23845",
+        "publishedAt": "2025-12-23",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Set a space superiority policy that includes next-generation missile defense prototypes, countering threats to United States space interests, and a national security space architecture.",
+            "rationale": "Section 2(b) sets priorities of developing prototype next-generation missile defense technologies by 2028, ensuring the ability to detect, characterize, and counter threats to United States space interests, and creating a responsive national security space architecture."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Set goals of returning Americans to the Moon by 2028, growing a commercial space economy, and replacing the International Space Station through a commercial pathway by 2030.",
+            "rationale": "Section 2(a) sets the goal of returning Americans to the Moon by 2028 through the Artemis Program. Section 2(c) sets goals of attracting at least $50 billion of additional investment in American space markets by 2028 and a commercial pathway to replace the International Space Station by 2030."
+          },
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Called for deploying nuclear reactors on the Moon and in orbit, including a lunar surface reactor ready for launch by 2030.",
+            "rationale": "Section 2(d)(ii) calls for enabling near-term utilization of space nuclear power by deploying nuclear reactors on the Moon and in orbit, including a lunar surface reactor ready for launch by 2030. Section 3(a) directs guidance on a National Initiative for American Space Nuclear Power."
+          },
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Aimed to grow a commercial space economy and attract at least 50 billion dollars of additional investment in American space markets by 2028.",
+            "rationale": "Section 2(c) sets the priority of growing a vibrant commercial space economy, fostering economic growth, and attracting at least $50 billion of additional investment in American space markets by 2028."
+          },
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Ordered reviews of major Commerce and NASA space acquisition programs that are well behind schedule or over cost, and preferred firm fixed-price contracts for space weather services.",
+            "rationale": "Section 3(b)(ii) directs reviews of major space acquisition programs to identify programs more than 30 percent behind schedule or over cost. Section 2(d)(iii) calls for improved business approaches such as firm fixed-price contracts."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14369 document record, 90 FR 60537",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/23/2025-23845/ensuring-american-space-superiority",
+            "note": "Signed 2025-12-18 and published 2025-12-23 at 90 FR 60537. The register's disposition record for this document reads: 'Amends: Space Policy Directive 3, June 18, 2018 Revokes: EO 14056, December 1, 2021 See: EO 14186, January 27, 2025; EO 14271, April 15, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14371",
+        "executiveOrderNumber": 14371,
+        "title": "Providing for the Closing of Executive Departments and Agencies of the Federal Government on December 24, 2025, and December 26, 2025",
+        "actedAt": "2025-12-18",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/23/2025-23847/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on",
+        "sourceLabel": "Federal Register — Executive Order 14371, 90 FR 60545",
+        "frCitation": "90 FR 60545",
+        "frDocumentNumber": "2025-23847",
+        "publishedAt": "2025-12-23",
+        "issues": [
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 40,
+            "plain": "Closed federal executive departments and agencies on December 24 and December 26, 2025, and excused employees from duty on those days, with holiday pay and leave rules applying.",
+            "rationale": "Section 1 closes executive departments and agencies and excuses their employees from duty on December 24, 2025, and December 26, 2025. Section 3 provides that those days fall within the scope of Executive Order 11582 and of 5 U.S.C. 5546 and 6103(b) as they relate to the pay and leave of employees."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14371 document record, 90 FR 60545",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/23/2025-23847/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on",
+            "note": "Signed 2025-12-18 and published 2025-12-23 at 90 FR 60545. The register's disposition record for this document reads: 'See: EO 11582 of February 11, 1971'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14372",
+        "executiveOrderNumber": 14372,
+        "title": "Prioritizing the Warfighter in Defense Contracting",
+        "actedAt": "2026-01-07",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/13/2026-00554/prioritizing-the-warfighter-in-defense-contracting",
+        "sourceLabel": "Federal Register — Executive Order 14372, 91 FR 1377",
+        "frCitation": "91 FR 1377",
+        "frDocumentNumber": "2026-00554",
+        "publishedAt": "2026-01-13",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed the Defense Department to identify underperforming defense contractors and to bar stock buybacks and dividends by contractors during periods of underperformance, to speed production for the military.",
+            "rationale": "Section 2 states the policy to accelerate defense procurement and revitalize the defense industrial base. Section 4(b) directs that future defense contracts prohibit stock buy-backs and corporate distributions during periods of underperformance."
+          },
+          {
+            "issueKey": "econ_corp_account",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Tied defense contractor executive pay to on-time delivery and production, and allowed caps on executive base salaries of underperforming contractors.",
+            "rationale": "Section 4(b) directs that executive incentive compensation for contractors not be tied to short-term financial metrics and instead be linked to on-time delivery and increased production, and allows the Secretary to require that executive base salaries be capped at current levels."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14372 document record, 91 FR 1377",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/13/2026-00554/prioritizing-the-warfighter-in-defense-contracting",
+            "note": "Signed 2026-01-07 and published 2026-01-13 at 91 FR 1377. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14374",
+        "executiveOrderNumber": 14374,
+        "title": "Establishing a Second Emergency Board To Investigate Disputes Between the Long Island Rail Road Company and Certain of Its Employees Represented by Certain Labor Organizations",
+        "actedAt": "2026-01-14",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/20/2026-01061/establishing-a-second-emergency-board-to-investigate-disputes-between-the-long-island-rail-road",
+        "sourceLabel": "Federal Register — Executive Order 14374, 91 FR 2457",
+        "frCitation": "91 FR 2457",
+        "frDocumentNumber": "2026-01061",
+        "publishedAt": "2026-01-20",
+        "issues": [
+          {
+            "issueKey": "union_rights",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 60,
+            "plain": "Created a second emergency board under the Railway Labor Act to investigate disputes between the Long Island Rail Road and unions representing certain of its employees, and barred changes in disputed conditions except by agreement.",
+            "rationale": "The order states that a party empowered by the Railway Labor Act requested a second emergency board. Section 1 establishes the board. Section 3 provides that the parties shall make no change in the conditions out of which the disputes arose except by agreement."
+          },
+          {
+            "issueKey": "transit",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Used the statutory rail dispute process for a commuter railroad dispute, holding disputed working conditions in place while the second board investigated.",
+            "rationale": "The order concerns disputes between the Long Island Rail Road Company and certain of its employees represented by labor organizations, and section 3 maintains conditions during the board's work."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14374 document record, 91 FR 2457",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/20/2026-01061/establishing-a-second-emergency-board-to-investigate-disputes-between-the-long-island-rail-road",
+            "note": "Signed 2026-01-14 and published 2026-01-20 at 91 FR 2457. The register's disposition record for this document reads: 'See: EO 14349, September 16, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14375",
+        "executiveOrderNumber": 14375,
+        "title": "Designating the Board of Peace as a Public International Organization Entitled To Enjoy Certain Privileges, Exemptions, and Immunities",
+        "actedAt": "2026-01-16",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/22/2026-01271/designating-the-board-of-peace-as-a-public-international-organization-entitled-to-enjoy-certain",
+        "sourceLabel": "Federal Register — Executive Order 14375, 91 FR 2837",
+        "frCitation": "91 FR 2837",
+        "frDocumentNumber": "2026-01271",
+        "publishedAt": "2026-01-22",
+        "issues": [
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 45,
+            "plain": "Designated the Board of Peace as a public international organization entitled to the privileges, exemptions, and immunities of the International Organizations Immunities Act.",
+            "rationale": "Section 1 designates the Board of Peace as a public international organization entitled to enjoy the privileges, exemptions, and immunities provided by the International Organizations Immunities Act, after finding that the United States participates in it."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14375 document record, 91 FR 2837",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/22/2026-01271/designating-the-board-of-peace-as-a-public-international-organization-entitled-to-enjoy-certain",
+            "note": "Signed 2026-01-16 and published 2026-01-22 at 91 FR 2837. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14377",
+        "executiveOrderNumber": 14377,
+        "title": "Addressing State and Local Failures To Rebuild Los Angeles After Wildfire Disasters",
+        "actedAt": "2026-01-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/29/2026-01871/addressing-state-and-local-failures-to-rebuild-los-angeles-after-wildfire-disasters",
+        "sourceLabel": "Federal Register — Executive Order 14377, 91 FR 3989",
+        "frCitation": "91 FR 3989",
+        "frDocumentNumber": "2026-01871",
+        "publishedAt": "2026-01-29",
+        "issues": [
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Ordered federal steps so that federally funded rebuilding of homes and businesses in the Pacific Palisades and Eaton Canyon wildfire areas proceeds quickly and is not held up by state and local permitting.",
+            "rationale": "Section 2 sets the policy that federally funded reconstruction projects in the wildfire-impacted neighborhoods proceed with the maximum speed compatible with public safety. Section 4 directs agencies to expedite federal reviews for structures rebuilt using Federal emergency-relief funds."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed FEMA and the Small Business Administration to consider rules replacing state or local permitting for federally funded rebuilding with builder self-certification to federal health and safety standards.",
+            "rationale": "Section 3(a) directs the agencies to consider regulations that preempt State or local permitting processes that have unduly impeded the timely use of Federal emergency-relief funds and replace them with a requirement that builders self-certify compliance with substantive State and local health and safety standards."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed consideration of federal rules that would preempt California state and local permitting for rebuilding paid for with federal disaster funds.",
+            "rationale": "Section 3(a)(i) directs consideration of regulations that preempt State or local permitting processes, and other similar pre-approval requirements, that have unduly impeded the timely use of Federal emergency-relief funds."
+          },
+          {
+            "issueKey": "housing_build",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Aimed to speed reconstruction of homes destroyed in the Los Angeles wildfires, saying only a fraction of the permits needed to rebuild had been approved.",
+            "rationale": "Section 1 says State and local governments delay or prevent reconstruction by approving only a fraction of the permits needed to rebuild, and that nearly all of the tens of thousands of homes and businesses destroyed have not yet been rebuilt."
+          },
+          {
+            "issueKey": "audit_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Ordered a federal audit of California's use of nearly 3 billion dollars in hazard mitigation grant funding and allowed recoupment or new grant conditions based on the findings.",
+            "rationale": "Section 6 directs FEMA to determine what amount of the nearly $3 billion in unspent Hazard Mitigation Grant Program funding granted to California was awarded arbitrarily, capriciously, or contrary to law, and to conduct a Federal audit of California's use of that funding."
+          },
+          {
+            "issueKey": "econ_smallbiz",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Included small businesses displaced by the wildfires among those the order aims to help reopen and rebuild.",
+            "rationale": "Section 1 says American families and small businesses affected by the wildfires remain displaced, and section 6 refers to expediting the use of funds for individuals, families, and small businesses."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14377 document record, 91 FR 3989",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/29/2026-01871/addressing-state-and-local-failures-to-rebuild-los-angeles-after-wildfire-disasters",
+            "note": "Signed 2026-01-23 and published 2026-01-29 at 91 FR 3989. The register's disposition record for this document reads: 'See: EO 14181, January 24, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14378",
+        "executiveOrderNumber": 14378,
+        "title": "Continuance of the Federal Emergency Management Agency Review Council",
+        "actedAt": "2026-01-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/29/2026-01872/continuance-of-the-federal-emergency-management-agency-review-council",
+        "sourceLabel": "Federal Register — Executive Order 14378, 91 FR 3993",
+        "frCitation": "91 FR 3993",
+        "frDocumentNumber": "2026-01872",
+        "publishedAt": "2026-01-29",
+        "issues": [
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 60,
+            "plain": "Continued the Federal Emergency Management Agency Review Council until March 25, 2026, and kept the Homeland Security Secretary in charge of its advisory committee functions.",
+            "rationale": "Section 1 continues the Federal Emergency Management Agency Review Council, created by Executive Order 14180, until March 25, 2026. Section 2 provides that the Federal Advisory Committee Act functions for the council shall be performed by the Secretary of Homeland Security."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14378 document record, 91 FR 3993",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/29/2026-01872/continuance-of-the-federal-emergency-management-agency-review-council",
+            "note": "Signed 2026-01-23 and published 2026-01-29 at 91 FR 3993. The register's disposition record for this document reads: 'See: EO 14181, January 24, 2025 Superseded by (in part): EO 14397, March 24, 2026'. The order stood as published until the later action recorded in the row below superseded its operative sections. That the order stood is a fact about the record and is reported separately from what superseded it. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2026-03-24",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14397, Further Continuance of the Federal Emergency Management Agency Review Council, 91 FR 15509",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/27/2026-06075/further-continuance-of-the-federal-emergency-management-agency-review-council",
+            "note": "The register records this order as superseded in part by Executive Order 14397. Executive Order 14397, signed March 24, 2026 and published March 27, 2026, states that sections 1 and 2 of Executive Order 14378 \"are hereby superseded by sections 1 and 2 of this order,\" replacing the continuance of the Federal Emergency Management Agency Review Council until March 25, 2026 with a further continuance until 10 days after the council report is submitted or May 29, 2026, whichever occurs first. The supersession covers the operative sections, so this row records their replacement by the later continuance. Read from Executive Order 14397 itself; this is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14379",
+        "executiveOrderNumber": 14379,
+        "title": "Addressing Addiction Through the Great American Recovery Initiative",
+        "actedAt": "2026-01-29",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/03/2026-02249/addressing-addiction-through-the-great-american-recovery-initiative",
+        "sourceLabel": "Federal Register — Executive Order 14379, 91 FR 5081",
+        "frCitation": "91 FR 5081",
+        "frDocumentNumber": "2026-02249",
+        "publishedAt": "2026-02-03",
+        "issues": [
+          {
+            "issueKey": "opioid_crisis",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Established the White House Great American Recovery Initiative to coordinate the federal response to addiction, including treatment and recovery support.",
+            "rationale": "Section 2 establishes the White House Great American Recovery Initiative. Section 3 directs it to recommend steps to coordinate the Federal Government's response to the addiction crisis and to advise on programs that integrate prevention, treatment, and recovery support."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed advice on integrating addiction prevention, treatment, and recovery into public health and healthcare systems and on directing grants to support recovery.",
+            "rationale": "Section 3(iii) directs advice on implementing programs that integrate prevention, early intervention, treatment, recovery support, and re-entry into relevant public health and healthcare systems. Section 3(iv) directs advice on directing grants to support addiction recovery."
+          },
+          {
+            "issueKey": "health_mental",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Treated addiction as a chronic, treatable disease and included the HHS mental health and substance use office among the initiative's members.",
+            "rationale": "Section 1 describes addiction, also known as substance use disorder, as a chronic, treatable disease. Section 2(b) includes the Assistant Secretary for Mental Health and Substance Use among the members of the Initiative."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14379 document record, 91 FR 5081",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/03/2026-02249/addressing-addiction-through-the-great-american-recovery-initiative",
+            "note": "Signed 2026-01-29 and published 2026-02-03 at 91 FR 5081. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14380",
+        "executiveOrderNumber": 14380,
+        "title": "Addressing Threats to the United States by the Government of Cuba",
+        "actedAt": "2026-01-29",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/03/2026-02250/addressing-threats-to-the-united-states-by-the-government-of-cuba",
+        "sourceLabel": "Federal Register — Executive Order 14380, 91 FR 5085",
+        "frCitation": "91 FR 5085",
+        "frDocumentNumber": "2026-02250",
+        "publishedAt": "2026-02-03",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Declared a national emergency over the Government of Cuba and set up a tariff system allowing an additional duty on goods from any country that sells or provides oil to Cuba.",
+            "rationale": "Section 1 declares a national emergency with respect to the threat posed by the Government of Cuba and determines that a tariff system is necessary. Section 2(a) provides that an additional ad valorem rate of duty may be imposed on goods that are products of any other country that directly or indirectly sells or otherwise provides any oil to Cuba."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Cited Cuba's ties to Russia, China, Iran, Hamas, and Hezbollah, and its treatment of political opponents, as the threat behind the emergency and tariff system.",
+            "rationale": "Section 1 says the Government of Cuba aligns itself with and provides support for hostile countries and transnational terrorist groups, including Russia, the PRC, Iran, Hamas, and Hezbollah, and declares a national emergency with respect to that threat."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Set up the Cuba-related tariff system by executive order under emergency economic powers rather than under a rate schedule enacted by Congress.",
+            "rationale": "The order cites the International Emergency Economic Powers Act and the National Emergencies Act, and section 2 establishes a system under which an additional ad valorem duty may be imposed."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Used the prospect of additional import duties on countries that supply oil to Cuba as the tool for dealing with the declared emergency.",
+            "rationale": "Section 1 states that to deal with the national emergency it is necessary and appropriate to establish a tariff system, and section 2 sets out how the additional duty may be imposed."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Cited Cuba's intelligence and defense cooperation with China among the threats the emergency addresses.",
+            "rationale": "Section 1 says Cuba continues to build deep intelligence and defense cooperation with the PRC."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Cited the Cuban government's denial of free speech and press to the Cuban people among the grounds for the emergency.",
+            "rationale": "Section 1 says the Cuban regime denies the Cuban people free speech and press, prohibits free press, and denies the ability to speak freely, including on the internet."
+          },
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 30,
+            "plain": "Cited Cuban authorities harassing worshippers among the grounds for the emergency.",
+            "rationale": "Section 1 says Cuban authorities harass worshippers, block free association by civil society organizations, and prohibit free press."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14380 document record, 91 FR 5085",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/03/2026-02250/addressing-threats-to-the-united-states-by-the-government-of-cuba",
+            "note": "Signed 2026-01-29 and published 2026-02-03 at 91 FR 5085. The register's disposition record for this document reads: 'See: EO 14389, February 20, 2026; EO 14404, May 1, 2026'. The order stood as published until the later action recorded in the row below ended its additional duties. That the order stood is a fact about the record and is reported separately from what ended those duties. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2026-02-20",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14389, Ending Certain Tariff Actions, 91 FR 9437",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/25/2026-03832/ending-certain-tariff-actions",
+            "note": "Executive Order 14389, signed February 20, 2026 and published February 25, 2026, provides that the additional ad valorem duties imposed under the International Emergency Economic Powers Act by this order \"shall no longer be in effect and, as soon as practicable, shall no longer be collected.\" That order names this one expressly and states that the national emergency declared or described in it, and every other action taken under it that does not impose or implement those duties, are unaffected, so this row records the end of the duties and not the end of the order. Read from Executive Order 14389 itself; this is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14381",
+        "executiveOrderNumber": 14381,
+        "title": "Celebrating American Greatness With American Motor Racing",
+        "actedAt": "2026-01-30",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/04/2026-02292/celebrating-american-greatness-with-american-motor-racing",
+        "sourceLabel": "Federal Register — Executive Order 14381, 91 FR 5211",
+        "frCitation": "91 FR 5211",
+        "frDocumentNumber": "2026-02292",
+        "publishedAt": "2026-02-04",
+        "issues": [
+          {
+            "issueKey": "civics_education",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 55,
+            "plain": "Announced the Freedom 250 Grand Prix, an IndyCar street race in Washington near the National Mall, to celebrate America's 250th birthday, and directed a route and expedited permits for it.",
+            "rationale": "Section 1 announces the Freedom 250 Grand Prix in celebration of America's 250th birthday. Section 2 directs designation of a route, and section 3 directs expeditious issuance of permits and approvals."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Promoted a race meant to showcase the capital and draw spectators, and allowed permitted aerial photography to enhance public enjoyment of the event.",
+            "rationale": "Section 1 notes that people travel from across the globe to the Indianapolis 500 and says the race will showcase the majesty of the capital. Section 3 directs steps so that aerial photography may be used to enhance the public's enjoyment of the race."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14381 document record, 91 FR 5211",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/04/2026-02292/celebrating-american-greatness-with-american-motor-racing",
+            "note": "Signed 2026-01-30 and published 2026-02-04 at 91 FR 5211. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14383",
+        "executiveOrderNumber": 14383,
+        "title": "Establishing an America First Arms Transfer Strategy",
+        "actedAt": "2026-02-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02814/establishing-an-america-first-arms-transfer-strategy",
+        "sourceLabel": "Federal Register — Executive Order 14383, 91 FR 6497",
+        "frCitation": "91 FR 6497",
+        "frDocumentNumber": "2026-02814",
+        "publishedAt": "2026-02-11",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Established an America First Arms Transfer Strategy that uses foreign arms purchases to build United States defense production capacity and streamlines arms sales processes.",
+            "rationale": "Section 2 sets the policy of using arms transfers as a tool of foreign policy and to expand strategically relevant industrial production capacity. Section 4 directs steps to streamline the defense sales process, including end-use monitoring criteria and third-party transfer review."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Directed that arms sales prioritize American interests and partners that invest in their own defense or contribute to United States economic security.",
+            "rationale": "Section 1 says future arms sales will prioritize American interests by using foreign purchases and capital to build American production and capacity. Section 3(a)(iv) prioritizes arms sales to partners that have invested in their own self-defense or contribute to economic security."
+          },
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Aimed to use foreign arms purchases and capital to support domestic reindustrialization and expand defense production capacity.",
+            "rationale": "Section 3(a)(ii) says the United States will use foreign purchases and capital to support domestic reindustrialization, expand production capacity, and improve the resilience of the defense industrial base."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Directed quarterly publication of performance metrics on foreign military sales cases and on export license decisions.",
+            "rationale": "Section 5(b) directs the Secretaries of State, War, and Commerce to begin to publish aggregate quarterly performance metrics on FMS case development and execution, and on the adjudication of Commerce and State export licenses."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14383 document record, 91 FR 6497",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02814/establishing-an-america-first-arms-transfer-strategy",
+            "note": "Signed 2026-02-06 and published 2026-02-11 at 91 FR 6497. The register's disposition record for this document reads: 'Amends: EO 13637, March 8, 2013 See: EO 14268, April 9, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14384",
+        "executiveOrderNumber": 14384,
+        "title": "Modifying Duties To Address Threats to the United States by the Government of the Russian Federation",
+        "actedAt": "2026-02-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02818/modifying-duties-to-address-threats-to-the-united-states-by-the-government-of-the-russian-federation",
+        "sourceLabel": "Federal Register — Executive Order 14384, 91 FR 6501",
+        "frCitation": "91 FR 6501",
+        "frDocumentNumber": "2026-02818",
+        "publishedAt": "2026-02-11",
+        "issues": [
+          {
+            "issueKey": "russia_sanctions",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 75,
+            "plain": "Removed the additional 25 percent duty on products of India that had been imposed over India's imports of Russian oil, after finding India had committed to stop those imports.",
+            "rationale": "Section 1 determines that India has taken significant steps to address the national emergency described in Executive Order 14066 and determines to eliminate the additional ad valorem rate of duty imposed on imports of articles of India pursuant to Executive Order 14329. Section 2 ends that duty effective February 7, 2026."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Ended an additional 25 percent duty on Indian imports and provided for refunds of duties collected where implementation requires them.",
+            "rationale": "Section 2 provides that products of India shall no longer be subject to the additional ad valorem rate of duty of 25 percent imposed pursuant to Executive Order 14329, and that refunds shall be processed pursuant to applicable law."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Lifted the India duty after India committed to stop importing Russian oil, to buy United States energy products, and to a framework expanding defense cooperation.",
+            "rationale": "Section 1 notes that India has committed to stop directly or indirectly importing Russian Federation oil, has represented that it will purchase United States energy products, and has committed to a framework to expand defense cooperation."
+          },
+          {
+            "issueKey": "ukraine_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Acted within the national emergency over Russia's actions against Ukraine, removing the India duty after India took steps to address that emergency.",
+            "rationale": "Section 1 describes Executive Order 14066 as addressing continued Russian Federation efforts to undermine the sovereignty and territorial integrity of Ukraine, and modifies duties to deal with that national emergency."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Removed an additional duty on imports from India, lowering the duty charged on those goods.",
+            "rationale": "Section 2 terminates the additional 25 percent duty on products of India and the related tariff headings."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14384 document record, 91 FR 6501",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02818/modifying-duties-to-address-threats-to-the-united-states-by-the-government-of-the-russian-federation",
+            "note": "Signed 2026-02-06 and published 2026-02-11 at 91 FR 6501. The register's disposition record for this document reads: 'See: EO 14066, March 8, 2022; EO 14329, August 6, 2025; Notice of March 24, 2026 (91 FR 15515)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14385",
+        "executiveOrderNumber": 14385,
+        "title": "Protecting the National Security and Welfare of the United States and Its Citizens From Criminal Actors and Other Public Safety Threats",
+        "actedAt": "2026-02-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02819/protecting-the-national-security-and-welfare-of-the-united-states-and-its-citizens-from-criminal",
+        "sourceLabel": "Federal Register — Executive Order 14385, 91 FR 6505",
+        "frCitation": "91 FR 6505",
+        "frDocumentNumber": "2026-02819",
+        "publishedAt": "2026-02-11",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed the Justice Department to give Homeland Security access to criminal history records for immigration screening and vetting, and allowed reciprocal sharing of felony conviction records with trusted countries.",
+            "rationale": "Section 2 directs the Attorney General to provide DHS with access to criminal history record information for purposes related to DHS screening and vetting missions. Section 3 allows DHS to exchange such records with border security and immigration authorities of Visa Waiver Program and other trusted countries on a reciprocal basis."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Aimed the order at protecting the country from criminal actors, including foreign nationals with criminal histories.",
+            "rationale": "Section 1 states the policy of protecting the welfare and security of the United States and its citizens from criminal actors, which may include foreign nationals with criminal histories."
+          },
+          {
+            "issueKey": "privacy_rights",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 30,
+            "plain": "Required that any exchange of criminal history records with foreign countries include safeguards to protect the privacy of United States persons and others.",
+            "rationale": "Section 3(b) requires that exchanges with foreign countries be under an agreement that contains appropriate safeguards to protect the privacy of United States persons and other individuals."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14385 document record, 91 FR 6505",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02819/protecting-the-national-security-and-welfare-of-the-united-states-and-its-citizens-from-criminal",
+            "note": "Signed 2026-02-06 and published 2026-02-11 at 91 FR 6505. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14386",
+        "executiveOrderNumber": 14386,
+        "title": "Strengthening United States National Defense With America's Beautiful Clean Coal Power Generation Fleet",
+        "actedAt": "2026-02-11",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/17/2026-03156/strengthening-united-states-national-defense-with-americas-beautiful-clean-coal-power-generation",
+        "sourceLabel": "Federal Register — Executive Order 14386, 91 FR 7393",
+        "frCitation": "91 FR 7393",
+        "frDocumentNumber": "2026-03156",
+        "publishedAt": "2026-02-17",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed the Defense Department to seek long-term power purchase agreements with coal-fired plants to serve military installations and other mission-critical facilities.",
+            "rationale": "Section 3 directs the Secretary of War, in coordination with the Secretary of Energy, to seek to procure power from the United States coal generation fleet by approving long-term Power Purchase Agreements with coal-fired energy production facilities."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Tied coal power to keeping military installations, command centers, and defense industry facilities powered during disasters or wartime.",
+            "rationale": "Section 1 says coal generation ensures that military installations, command centers, and defense-industrial bases remain fully powered under all conditions, and section 3 gives priority to projects that enhance mission assurance for defense and intelligence capabilities."
+          },
+          {
+            "issueKey": "grid_reliability",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Gave priority to coal power projects that improve grid reliability and prevent blackouts, citing coal as continuous baseload power.",
+            "rationale": "Section 3(a) gives priority to projects that enhance grid reliability and blackout prevention. Section 1 cites the reliability of the coal-fired generation fleet in providing continuous, on-demand baseload power."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed federal defense purchases toward coal generation and said the grid should not rely on intermittent energy sources.",
+            "rationale": "Section 1 says the grid must remain resilient and reliable, and not reliant on intermittent energy sources. Section 2 states the policy that coal is essential to national and economic security."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14386 document record, 91 FR 7393",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/17/2026-03156/strengthening-united-states-national-defense-with-americas-beautiful-clean-coal-power-generation",
+            "note": "Signed 2026-02-11 and published 2026-02-17 at 91 FR 7393. The register's disposition record for this document reads: 'See: EO 14156, January 20, 2025; EO 14241, March 20, 2025; EO 14261, April 8, 2025; EO 14262, April 8, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14388",
+        "executiveOrderNumber": 14388,
+        "title": "Continuing the Suspension of Duty-Free De Minimis Treatment for All Countries",
+        "actedAt": "2026-02-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/25/2026-03829/continuing-the-suspension-of-duty-free-de-minimis-treatment-for-all-countries",
+        "sourceLabel": "Federal Register — Executive Order 14388, 91 FR 9433",
+        "frCitation": "91 FR 9433",
+        "frDocumentNumber": "2026-03829",
+        "publishedAt": "2026-02-25",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Continued the suspension of duty-free de minimis treatment for low-value shipments from all countries and revised the duty rules for international postal shipments.",
+            "rationale": "Section 2 revises section 2 of Executive Order 14324 so that the duty-free de minimis exemption shall not apply to covered shipments regardless of value, country of origin, mode of transportation, or method of entry. Section 3 revises the duty rates for international postal shipments."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Continued the suspension to deal with the national emergencies over illicit drugs at the northern and southern borders and the synthetic opioid supply chain.",
+            "rationale": "Section 1 states that these actions are necessary and appropriate to deal with the national emergencies declared in Executive Order 14193, Executive Order 14194, Executive Order 14195, and Executive Order 14257."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Kept duties on low-value shipments that would otherwise qualify for duty-free treatment, setting postal shipment duties at the rate of the temporary import surcharge.",
+            "rationale": "Section 3 provides that a duty equal to the rate provided in the Proclamation of February 20, 2026, imposing a temporary import surcharge, shall be assessed on each dutiable postal item."
+          },
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Continued the suspension of duty-free de minimis treatment by executive order under emergency economic powers.",
+            "rationale": "The order cites the International Emergency Economic Powers Act and the National Emergencies Act as authority for continuing the suspension."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Kept duties in place on low-value consumer shipments from every country, including postal packages.",
+            "rationale": "Section 2 continues the suspension regardless of country of origin, and section 3 sets duties on international postal shipments."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Kept low-value imports subject to applicable duties and required country of origin and value to be declared for postal shipments.",
+            "rationale": "Section 2 provides that covered shipments shall be subject to all applicable duties, taxes, fees, exactions, and charges, and section 3(c) requires the country of origin and value to be declared."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14388 document record, 91 FR 9433",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/25/2026-03829/continuing-the-suspension-of-duty-free-de-minimis-treatment-for-all-countries",
+            "note": "Signed 2026-02-20 and published 2026-02-25 at 91 FR 9433. The register's disposition record for this document reads: 'See: EO 14193, February 1, 2025; EO 14194, February 1, 2025; EO 14195, February 1, 2025; EO 14257, April 2, 2025; EO 14389, February 20, 2026 Amends: EO 14324, July 30, 2025 Republished at: 91 FR 17839, April 9, 2026'. The later publication at 91 FR 17839 on April 9, 2026 is a republication of this same order, not a new order, and it is not counted as a separate action. Executive Order 14389, signed the same day, states that this order is unaffected by it. Nothing has revoked or superseded this order, so it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14390",
+        "executiveOrderNumber": 14390,
+        "title": "Combating Cybercrime, Fraud, and Predatory Schemes Against American Citizens",
+        "actedAt": "2026-03-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/11/2026-04826/combating-cybercrime-fraud-and-predatory-schemes-against-american-citizens",
+        "sourceLabel": "Federal Register — Executive Order 14390, 91 FR 12051",
+        "frCitation": "91 FR 12051",
+        "frDocumentNumber": "2026-04826",
+        "publishedAt": "2026-03-11",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Ordered an action plan and a federal operational cell to detect, disrupt, and dismantle foreign criminal groups running scam centers and cybercrime against Americans.",
+            "rationale": "Section 2 directs an action plan that provides for an operational cell within the National Coordination Center responsible for coordinating Federal efforts to detect, disrupt, dismantle, and deter cyber-enabled criminal activity conducted by foreign transnational criminal organizations."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Directed the Attorney General to keep prioritizing prosecutions of cyber-enabled fraud, including scam centers and sextortion schemes.",
+            "rationale": "Section 2(d) directs the Attorney General to continue to prioritize prosecutions of defendants engaged in cyber-enabled fraud, including scam centers and sextortion schemes."
+          },
+          {
+            "issueKey": "econ_corp_account",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed a recommendation on a program to restore money to victims of cyber-enabled fraud from funds seized from the criminal groups behind the schemes.",
+            "rationale": "Section 3 directs the Attorney General to submit a recommendation regarding a Victims Restoration Program designed to provide restoration or remission to victims of cyber-enabled fraud schemes from funds clawed back, forfeited, or seized."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed the State Department to press foreign governments to act against scam operations and to consider limiting foreign assistance, sanctions, visa restrictions, and trade penalties for nations that tolerate them.",
+            "rationale": "Section 4 directs the Secretary of State to engage foreign governments and to ensure that nations that tolerate such predatory activity face consequences such as the limitation of foreign assistance, targeted sanctions, visa restrictions, and trade penalties."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14390 document record, 91 FR 12051",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/11/2026-04826/combating-cybercrime-fraud-and-predatory-schemes-against-american-citizens",
+            "note": "Signed 2026-03-06 and published 2026-03-11 at 91 FR 12051. The register's disposition record for this document reads: 'See: EO 14159, January 20, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14391",
+        "executiveOrderNumber": 14391,
+        "title": "Adjusting Certain Delegations Under the Defense Production Act",
+        "actedAt": "2026-03-13",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/18/2026-05382/adjusting-certain-delegations-under-the-defense-production-act",
+        "sourceLabel": "Federal Register — Executive Order 14391, 91 FR 13199",
+        "frCitation": "91 FR 13199",
+        "frDocumentNumber": "2026-05382",
+        "publishedAt": "2026-03-18",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 65,
+            "plain": "Added the Secretary of Energy as a holder of delegated Defense Production Act authority and clarified when agency heads may act under the national energy emergency order without first recommending action to the President.",
+            "rationale": "Section 2 amends Executive Order 13603 to delegate authority to the Secretary of Commerce and the Secretary of Energy. Section 3 clarifies that section 2(a) of Executive Order 14156 does not require a recommendation to the President when the agency head already holds delegated authority."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Adjusted delegations of presidential authority under the Defense Production Act, which governs national defense resources preparedness.",
+            "rationale": "Section 1 says Executive Order 13603 delegates certain authorities of the President under the Defense Production Act to specified agency heads, and section 2 amends that delegation."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14391 document record, 91 FR 13199",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/18/2026-05382/adjusting-certain-delegations-under-the-defense-production-act",
+            "note": "Signed 2026-03-13 and published 2026-03-18 at 91 FR 13199. The register's disposition record for this document reads: 'Amends: EO 13603, March 16, 2012 See: EO 14156, January 20, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14392",
+        "executiveOrderNumber": 14392,
+        "title": "Ensuring Truthful Advertising of Products Claiming To Be Made in America",
+        "actedAt": "2026-03-13",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/18/2026-05383/ensuring-truthful-advertising-of-products-claiming-to-be-made-in-america",
+        "sourceLabel": "Federal Register — Executive Order 14392, 91 FR 13201",
+        "frCitation": "91 FR 13201",
+        "frDocumentNumber": "2026-05383",
+        "publishedAt": "2026-03-18",
+        "issues": [
+          {
+            "issueKey": "america_first",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Directed the Federal Trade Commission to prioritize enforcement against false Made in America claims and directed agencies to verify American-origin claims on products sold to the government.",
+            "rationale": "Section 2(a) directs the FTC Chairman to prioritize enforcement actions where a claim that a product is Made in America or Made in the U.S.A. violates the law. Section 2(d) directs agencies to verify Buy American Act and similar claims for products acquired through government-wide contracts."
+          },
+          {
+            "issueKey": "econ_corp_account",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed consumer protection enforcement and consideration of rules on online marketplaces that fail to verify country-of-origin claims.",
+            "rationale": "Section 2(b) directs the FTC to consider proposed regulations providing that the failure of an online marketplace to establish procedures for verifying country-of-origin claims may constitute an unfair or deceptive act or practice."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed agencies that oversee country-of-origin labeling to consider rules promoting voluntary labeling for products made in the United States.",
+            "rationale": "Section 2(c) directs agencies with oversight of country-of-origin labeling to consider promulgating regulations that promote voluntary country-of-origin labeling for products made or manufactured in the United States."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14392 document record, 91 FR 13201",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/18/2026-05383/ensuring-truthful-advertising-of-products-claiming-to-be-made-in-america",
+            "note": "Signed 2026-03-13 and published 2026-03-18 at 91 FR 13201. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14393",
+        "executiveOrderNumber": 14393,
+        "title": "Promoting Access to Mortgage Credit",
+        "actedAt": "2026-03-13",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/18/2026-05384/promoting-access-to-mortgage-credit",
+        "sourceLabel": "Federal Register — Executive Order 14393, 91 FR 13203",
+        "frCitation": "91 FR 13203",
+        "frDocumentNumber": "2026-05384",
+        "publishedAt": "2026-03-18",
+        "issues": [
+          {
+            "issueKey": "housing",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Directed regulators to consider easing mortgage rules so creditworthy borrowers, including rural and low- and moderate-income households, can get mortgage credit.",
+            "rationale": "Section 1 states the policy to improve the availability and affordability of mortgage credit. Section 2 directs the CFPB to consider amendments that tailor ability-to-repay and qualified mortgage requirements for smaller banks."
+          },
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed banking regulators to consider tailoring mortgage, capital, appraisal, and servicing rules for community and smaller banks and to favor correction-first supervision for technical errors.",
+            "rationale": "Section 1 sets the policy of tailoring rules for community banks and smaller banks. Section 4 directs consideration of revised capital regulations, and section 2(b) directs supervisory guidance favoring correction-first treatment of good-faith technical compliance errors."
+          },
+          {
+            "issueKey": "housing_first_time",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed consideration of targeted Federal Home Loan Bank liquidity programs for entry-level housing and owner-occupied purchase loans.",
+            "rationale": "Section 4(a)(iv) directs consideration of creating targeted FHLB liquidity programs for entry-level housing, owner-occupied purchase loans, and small residential builders."
+          },
+          {
+            "issueKey": "housing_build",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed regulators to consider excluding residential construction lending from commercial real estate concentration guidance to support construction lending by community banks.",
+            "rationale": "Section 5 directs consideration of revising supervisory guidance to exclude one-to-four-family residential development and construction lending from commercial real estate concentration guidance."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed consideration of removing burdensome mortgage disclosure, appraisal, signature, and licensing requirements.",
+            "rationale": "Section 7 directs consideration of eliminating unnecessary wet-signature requirements, and section 10 directs consideration of eliminating duplicative or unnecessary licensing or registration requirements for mortgage loan officers of smaller banks."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Named rural households among the creditworthy borrowers whose access to mortgage credit the order aims to restore, and included the Agriculture Department in digital mortgage modernization.",
+            "rationale": "Section 1 says the regulatory changes resulted in reduced access to credit for some creditworthy borrowers, including rural households. Section 7 includes the Secretary of Agriculture among those directed to consider digital mortgage modernization."
+          },
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 30,
+            "plain": "Directed the Veterans Affairs Department to consider aligning VA home loan appraisal standards with FHA standards and expanding repair flexibility.",
+            "rationale": "Section 6(b) directs the Secretary of Veterans Affairs to consider aligning appraisal standards between the Federal Housing Administration and VA Home Loan Program and expanding post-closing repair flexibility."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14393 document record, 91 FR 13203",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/18/2026-05384/promoting-access-to-mortgage-credit",
+            "note": "Signed 2026-03-13 and published 2026-03-18 at 91 FR 13203. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14395",
+        "executiveOrderNumber": 14395,
+        "title": "Establishing the Task Force To Eliminate Fraud",
+        "actedAt": "2026-03-16",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/19/2026-05497/establishing-the-task-force-to-eliminate-fraud",
+        "sourceLabel": "Federal Register — Executive Order 14395, 91 FR 13485",
+        "frCitation": "91 FR 13485",
+        "frDocumentNumber": "2026-05497",
+        "publishedAt": "2026-03-19",
+        "issues": [
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Created a Task Force to Eliminate Fraud, chaired by the Vice President, to coordinate a national strategy against fraud, waste, and abuse in federal benefit programs.",
+            "rationale": "Section 2 establishes the Task Force to Eliminate Fraud within the Executive Office of the President. Section 3 directs it to coordinate and accelerate a comprehensive national strategy to stop fraud, waste, and abuse within Federal benefit programs."
+          },
+          {
+            "issueKey": "audit_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Directed pre-payment fraud controls, eligibility verification, audits, and compliance monitoring for federal benefit programs.",
+            "rationale": "Section 3(a) directs measures to improve eligibility verification and controls before funds are obligated or disbursed, and audit and prospective compliance monitoring. Section 4 directs minimum anti-fraud requirements."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Cited estimated Medicaid fraud in Minnesota in the billions of dollars as part of the fraud the task force is meant to stop in federal benefit programs.",
+            "rationale": "Section 1 says Federal prosecutors estimate that Medicaid fraud in Minnesota in recent years could total in the billions, and includes Health and Human Services among the task force agencies."
+          },
+          {
+            "issueKey": "snap_benefits",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Cited estimated errors in Minnesota food stamp spending and a lawsuit by states over federal review of SNAP eligibility as part of the fraud problem the task force addresses.",
+            "rationale": "Section 1 says nearly 9 percent of the roughly $866 million spent on food stamps in Minnesota each year is estimated to be spent in error, and describes a lawsuit by Minnesota and 20 other States over review of SNAP eligibility."
+          },
+          {
+            "issueKey": "immigrant_benefits",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Said people in the country illegally exploit federal benefit programs and directed controls against fraud tied to immigration sponsors and beneficiaries.",
+            "rationale": "Section 1 says illegal aliens and others exploit programs intended for lawfully eligible Americans. Section 4(b)(iii) includes coordinated recovery and enforcement pathways to prevent immigration sponsor and beneficiary and household-related fraud."
+          },
+          {
+            "issueKey": "child_care",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 30,
+            "plain": "Cited the theft of hundreds of millions of dollars in federal childcare funding in Minnesota as an example of the benefits fraud the task force targets.",
+            "rationale": "Section 1 says hundreds of millions of dollars in Federal childcare funding to Minnesota were stolen by an organized ring."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14395 document record, 91 FR 13485",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/19/2026-05497/establishing-the-task-force-to-eliminate-fraud",
+            "note": "Signed 2026-03-16 and published 2026-03-19 at 91 FR 13485. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14396",
+        "executiveOrderNumber": 14396,
+        "title": "Preserving America's Game",
+        "actedAt": "2026-03-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/25/2026-05867/preserving-americas-game",
+        "sourceLabel": "Federal Register — Executive Order 14396, 91 FR 14639",
+        "frCitation": "91 FR 14639",
+        "frDocumentNumber": "2026-05867",
+        "publishedAt": "2026-03-25",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 50,
+            "plain": "Set a policy that no college football playoff or other postseason game be broadcast in conflict with the Army-Navy Game, citing the morale of the military service academies.",
+            "rationale": "Section 1 states the policy that no college football game, specifically the College Football Playoffs or other postseason games, be broadcast in a manner that directly conflicts with the Army-Navy Game, citing morale of vital interest to the Department of War. Section 2 directs coordination toward an exclusive broadcast window."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14396 document record, 91 FR 14639",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/25/2026-05867/preserving-americas-game",
+            "note": "Signed 2026-03-20 and published 2026-03-25 at 91 FR 14639. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14397",
+        "executiveOrderNumber": 14397,
+        "title": "Further Continuance of the Federal Emergency Management Agency Review Council",
+        "actedAt": "2026-03-24",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/27/2026-06075/further-continuance-of-the-federal-emergency-management-agency-review-council",
+        "sourceLabel": "Federal Register — Executive Order 14397, 91 FR 15509",
+        "frCitation": "91 FR 15509",
+        "frDocumentNumber": "2026-06075",
+        "publishedAt": "2026-03-27",
+        "issues": [
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 60,
+            "plain": "Further continued the Federal Emergency Management Agency Review Council until 10 days after its report is submitted or May 29, 2026, whichever comes first.",
+            "rationale": "Section 1 further continues the Federal Emergency Management Agency Review Council until 10 days after the report required under Executive Order 14180 is submitted, or May 29, 2026, whichever occurs first. Section 3 supersedes sections 1 and 2 of Executive Order 14378."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-27",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14397 document record, 91 FR 15509",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/27/2026-06075/further-continuance-of-the-federal-emergency-management-agency-review-council",
+            "note": "Signed 2026-03-24 and published 2026-03-27 at 91 FR 15509. The register's disposition record for this document reads: 'See: EO 14180, January 24, 2025 Supersedes (in part): EO 14378, January 23, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14398",
+        "executiveOrderNumber": 14398,
+        "title": "Addressing DEI Discrimination by Federal Contractors",
+        "actedAt": "2026-03-26",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/31/2026-06286/addressing-dei-discrimination-by-federal-contractors",
+        "sourceLabel": "Federal Register — Executive Order 14398, 91 FR 16147",
+        "frCitation": "91 FR 16147",
+        "frDocumentNumber": "2026-06286",
+        "publishedAt": "2026-03-31",
+        "issues": [
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Required federal contracts to include a clause barring contractors and subcontractors from racially discriminatory diversity, equity, and inclusion activities, with cancellation and debarment for violations.",
+            "rationale": "Section 3 directs agencies to ensure contracts include a clause under which the contractor agrees not to engage in racially discriminatory DEI activities. Section 4 directs cancellation, termination, or suspension of contracts and suspension and debarment for noncompliance."
+          },
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Justified the contractor clause as promoting economy and efficiency in federal contracting, saying DEI activities cause inefficiencies, waste, and abuse.",
+            "rationale": "Section 1 says DEI activities cause inefficiencies, waste, and abuse, and states the policy of promoting economy and efficiency in Federal contracting by preventing racial discrimination."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14398 document record, 91 FR 16147",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/31/2026-06286/addressing-dei-discrimination-by-federal-contractors",
+            "note": "Signed 2026-03-26 and published 2026-03-31 at 91 FR 16147. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14400",
+        "executiveOrderNumber": 14400,
+        "title": "Urgent National Action To Save College Sports",
+        "actedAt": "2026-04-03",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/09/2026-06961/urgent-national-action-to-save-college-sports",
+        "sourceLabel": "Federal Register — Executive Order 14400, 91 FR 18267",
+        "frCitation": "91 FR 18267",
+        "frDocumentNumber": "2026-06961",
+        "publishedAt": "2026-04-09",
+        "issues": [
+          {
+            "issueKey": "edu_college_cost",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Directed agencies to weigh violations of college sports rules on eligibility, transfers, revenue sharing, and improper payments when judging universities that receive federal contracts or grants, to protect scholarships in women's and Olympic sports.",
+            "rationale": "Section 4(a) directs agency heads that contract with or provide grants to higher education institutions to evaluate violations of governing body rules concerning eligibility limits, transfers, revenue-sharing, and improper financial activities. Section 1 cites almost $4 billion in scholarships."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed the Attorney General to pursue actions to invalidate state laws that conflict with national college sports governing body rules.",
+            "rationale": "Section 5 directs the Attorney General to take appropriate measures to further meritorious actions to invalidate State laws that conflict with interstate intercollegiate athletic governing body rules."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14400 document record, 91 FR 18267",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/09/2026-06961/urgent-national-action-to-save-college-sports",
+            "note": "Signed 2026-04-03 and published 2026-04-09 at 91 FR 18267. The register's disposition record for this document reads: 'See: EO 14322, July 24, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14401",
+        "executiveOrderNumber": 14401,
+        "title": "Accelerating Medical Treatments for Serious Mental Illness",
+        "actedAt": "2026-04-18",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/22/2026-07907/accelerating-medical-treatments-for-serious-mental-illness",
+        "sourceLabel": "Federal Register — Executive Order 14401, 91 FR 21709",
+        "frCitation": "91 FR 21709",
+        "frDocumentNumber": "2026-07907",
+        "publishedAt": "2026-04-22",
+        "issues": [
+          {
+            "issueKey": "health_mental",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Directed faster review and access pathways for psychedelic drugs, including ibogaine compounds, being studied for serious mental illness, and at least 50 million dollars for state partnerships.",
+            "rationale": "Section 2 directs priority review vouchers for appropriate psychedelic drugs with Breakthrough Therapy designation and a Right to Try pathway. Section 3 directs at least $50 million to support State programs advancing psychedelic drugs for serious mental illnesses."
+          },
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed health agencies to work with the Department of Veterans Affairs on clinical trials and data for psychedelic drugs, citing the higher suicide rate among veterans.",
+            "rationale": "Section 1 says the veteran suicide rate is more than twice the non-veteran adult rate. Section 4 directs HHS and FDA to collaborate with the Department of Veterans Affairs to increase clinical trial participation, data sharing, and real-world evidence on psychedelic drugs."
+          },
+          {
+            "issueKey": "medical_freedom",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed a pathway for eligible patients to access psychedelic drugs under the Right to Try Act before approval.",
+            "rationale": "Section 2(b) directs the FDA and DEA to facilitate and establish a pathway for eligible patients to access psychedelic drugs, including ibogaine compounds, under the Right to Try Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14401 document record, 91 FR 21709",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/22/2026-07907/accelerating-medical-treatments-for-serious-mental-illness",
+            "note": "Signed 2026-04-18 and published 2026-04-22 at 91 FR 21709. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14403",
+        "executiveOrderNumber": 14403,
+        "title": "Promoting Retirement-Savings Access for American Workers by Establishing TrumpIRA.gov",
+        "actedAt": "2026-04-30",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/05/05/2026-08908/promoting-retirement-savings-access-for-american-workers-by-establishing-trumpiragov",
+        "sourceLabel": "Federal Register — Executive Order 14403, 91 FR 24329",
+        "frCitation": "91 FR 24329",
+        "frDocumentNumber": "2026-08908",
+        "publishedAt": "2026-05-05",
+        "issues": [
+          {
+            "issueKey": "retirement_savings",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed Treasury to create TrumpIRA.gov by January 1, 2027, listing low-cost private IRAs for workers without employer plans and explaining the federal Saver's Match of up to 1,000 dollars.",
+            "rationale": "Section 2 directs the Secretary of the Treasury to establish TrumpIRA.gov, providing information about high-quality, low-cost IRAs with a focus on workers without access to an employer-sponsored retirement plan, and notes the Federal Saver's Match of up to $1,000."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Focused the retirement platform on small business workers, part-time workers, independent contractors, and self-employed workers who lack workplace retirement plans.",
+            "rationale": "Section 1 says workers in small businesses, part-time workers, independent contractors, and self-employed workers face barriers to saving for retirement."
+          },
+          {
+            "issueKey": "econ_smallbiz",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Named workers in small businesses among those the retirement platform is meant to reach.",
+            "rationale": "Section 1 and section 6 name workers in small businesses among those lacking access to employer-provided retirement plans."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-05-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14403 document record, 91 FR 24329",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/05/05/2026-08908/promoting-retirement-savings-access-for-american-workers-by-establishing-trumpiragov",
+            "note": "Signed 2026-04-30 and published 2026-05-05 at 91 FR 24329. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14404",
+        "executiveOrderNumber": 14404,
+        "title": "Imposing Sanctions on Those Responsible for Repression in Cuba and for Threats to United States National Security and Foreign Policy",
+        "actedAt": "2026-05-01",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/05/07/2026-09173/imposing-sanctions-on-those-responsible-for-repression-in-cuba-and-for-threats-to-united-states",
+        "sourceLabel": "Federal Register — Executive Order 14404, 91 FR 25061",
+        "frCitation": "91 FR 25061",
+        "frDocumentNumber": "2026-09173",
+        "publishedAt": "2026-05-07",
+        "issues": [
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Authorized blocking sanctions on foreign persons tied to the Cuban government, its key economic sectors, human rights abuse, or corruption, and suspended their entry into the United States.",
+            "rationale": "Section 2 blocks property of foreign persons determined to operate in listed sectors of the Cuban economy, act for the Government of Cuba, or be responsible for serious human rights abuse or corruption related to Cuba. Section 3 suspends entry of such persons."
+          },
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Authorized sanctions on foreign financial institutions that conduct significant transactions for sanctioned persons, including cutting off correspondent accounts.",
+            "rationale": "Section 4 authorizes the Secretary of the Treasury to prohibit correspondent or payable-through accounts or block property of a foreign financial institution that conducts significant transactions for a person blocked under the order."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-05-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14404 document record, 91 FR 25061",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/05/07/2026-09173/imposing-sanctions-on-those-responsible-for-repression-in-cuba-and-for-threats-to-united-states",
+            "note": "Signed 2026-05-01 and published 2026-05-07 at 91 FR 25061. The register's disposition record for this document reads: 'See: EO 14380, January 29, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14405",
+        "executiveOrderNumber": 14405,
+        "title": "Integrating Financial Technology Innovation Into Regulatory Frameworks",
+        "actedAt": "2026-05-19",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/05/22/2026-10399/integrating-financial-technology-innovation-into-regulatory-frameworks",
+        "sourceLabel": "Federal Register — Executive Order 14405, 91 FR 30475",
+        "frCitation": "91 FR 30475",
+        "frDocumentNumber": "2026-10399",
+        "publishedAt": "2026-05-22",
+        "issues": [
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed federal financial regulators to review and update rules that impede fintech firms, including partnerships with banks and applications for charters, and asked the Federal Reserve to evaluate access to its payment services.",
+            "rationale": "Section 3 directs each Federal financial regulator to review regulations, guidance, and application processes that unduly impede fintech firms and to take steps to encourage innovation. Section 4 requests a Federal Reserve evaluation of access to Reserve Bank payment accounts."
+          },
+          {
+            "issueKey": "crypto_cbdc",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Called for updating regulations to integrate digital assets into traditional financial services and included digital asset firms in the review of access to Federal Reserve payment services.",
+            "rationale": "Section 1 says the Federal Government must update regulations to allow integration of digital assets and innovative technology into traditional financial services and payment systems. Section 4 includes firms engaged in digital assets among covered firms."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Set a policy of streamlining regulation and reducing barriers to entry for financial technology firms.",
+            "rationale": "Section 1 states the policy to streamline regulatory processes, reduce unnecessary barriers to entry, and encourage collaboration between fintech firms, federally regulated financial institutions, and Federal financial regulators."
+          },
+          {
+            "issueKey": "econ_smallbiz",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Directed the reviews to focus especially on small and emerging fintech firms.",
+            "rationale": "Section 3(a) directs reviews to identify regulations that could be updated to facilitate innovation and competition for fintech firms, particularly those that are small and emerging."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-05-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14405 document record, 91 FR 30475",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/05/22/2026-10399/integrating-financial-technology-innovation-into-regulatory-frameworks",
+            "note": "Signed 2026-05-19 and published 2026-05-22 at 91 FR 30475. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14408",
+        "executiveOrderNumber": 14408,
+        "title": "Removing Unnecessary and Counterproductive Restrictions on Access to Federal Lands",
+        "actedAt": "2026-05-29",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/03/2026-11181/removing-unnecessary-and-counterproductive-restrictions-on-access-to-federal-lands",
+        "sourceLabel": "Federal Register — Executive Order 14408, 91 FR 33577",
+        "frCitation": "91 FR 33577",
+        "frDocumentNumber": "2026-11181",
+        "publishedAt": "2026-06-03",
+        "issues": [
+          {
+            "issueKey": "lands_keep_public",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 75,
+            "plain": "Rescinded two older orders on off-road vehicle use on public lands, saying the change would allow more access and recreation on federal lands.",
+            "rationale": "Section 1 says rescinding Executive Order 11644 and Executive Order 11989 would facilitate a system for off-road vehicle use designation that provides more access, recreational opportunities, and greater multiple use benefits. Section 2 rescinds both orders."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed agencies to rescind or revise regulations adopted to carry out the rescinded off-road vehicle orders.",
+            "rationale": "Section 2 directs the Secretaries of War, the Interior, and Agriculture, the TVA Board, and other agencies to initiate rulemakings to rescind or revise the regulations previously adopted to implement those Executive Orders."
+          },
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Said the older off-road vehicle criteria often created barriers to energy and timber production and utility maintenance on federal lands.",
+            "rationale": "Section 1 says the criteria often result in barriers to energy and timber production and utility maintenance, permit delays, and de facto bans on hiking and other forms of recreation."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Removed off-road vehicle designation criteria meant to minimize wildlife habitat disruption and protect natural and scenic values, calling them vague and subjective.",
+            "rationale": "Section 1 describes the criteria, including minimizing significant disruption of wildlife habitats and ensuring off-road vehicle use will not adversely affect natural, aesthetic, or scenic values, as vague and subjective, and section 2 rescinds the orders that imposed them."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Aimed the rescission at expanding recreational opportunities on federal lands.",
+            "rationale": "Section 1 says the rescission would provide more access, recreational opportunities, and greater multiple use benefits to the public."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14408 document record, 91 FR 33577",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/03/2026-11181/removing-unnecessary-and-counterproductive-restrictions-on-access-to-federal-lands",
+            "note": "Signed 2026-05-29 and published 2026-06-03 at 91 FR 33577. The register's disposition record for this document reads: 'Rescinds: EO 11644, February 8, 1972; EO 11989, May 24, 1977'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14409",
+        "executiveOrderNumber": 14409,
+        "title": "Promoting Advanced Artificial Intelligence Innovation and Security",
+        "actedAt": "2026-06-02",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security",
+        "sourceLabel": "Federal Register — Executive Order 14409, 91 FR 34565",
+        "frCitation": "91 FR 34565",
+        "frDocumentNumber": "2026-11415",
+        "publishedAt": "2026-06-05",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Directed faster cyber defense of federal systems, an AI cybersecurity clearinghouse for finding and fixing software vulnerabilities, and access to AI defensive tools for critical infrastructure.",
+            "rationale": "Section 2 directs prioritized cyber defense of national security, Defense Department, and civilian federal systems, and an AI cybersecurity clearinghouse that coordinates scanning for software vulnerabilities and remediation."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Set a policy of promoting AI innovation and said the government would not create a mandatory licensing or preclearance requirement for new AI models.",
+            "rationale": "Section 1 states the policy to promote AI innovation and security. Section 3(c) says nothing in that section shall be construed to authorize a mandatory governmental licensing, preclearance, or permitting requirement for new AI models."
+          },
+          {
+            "issueKey": "military_cyber_ai",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed the Defense Department to prioritize cyber defense of its information systems and involved the National Security Agency in assessing the cyber capabilities of advanced AI models.",
+            "rationale": "Section 2(b) directs the Secretary of War to prioritize the cyber defense of Department of War information systems. Section 3 directs a classified benchmarking process, with designation by the Director of NSA, to assess the advanced cyber capabilities of AI models."
+          },
+          {
+            "issueKey": "ai_regulation",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Said the administration refuses to stifle AI innovation with overly burdensome regulation and ruled out mandatory government licensing of new AI models.",
+            "rationale": "Section 1 says the United States refuses to stifle this innovation with overly burdensome regulation. Section 3(c) rules out a mandatory governmental licensing, preclearance, or permitting requirement for AI models."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed the Attorney General to prioritize prosecution of people who use AI to illegally access or damage computers.",
+            "rationale": "Section 4 directs the Attorney General to prioritize enforcement of federal criminal laws against anyone who utilizes AI to illegally access or damage a computer without authorization."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14409 document record, 91 FR 34565",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/05/2026-11415/promoting-advanced-artificial-intelligence-innovation-and-security",
+            "note": "Signed 2026-06-02 and published 2026-06-05 at 91 FR 34565. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14412",
+        "executiveOrderNumber": 14412,
+        "title": "Securing the Nation Against Advanced Cryptographic Attacks",
+        "actedAt": "2026-06-22",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks",
+        "sourceLabel": "Federal Register — Executive Order 14412, 91 FR 38483",
+        "frCitation": "91 FR 38483",
+        "frDocumentNumber": "2026-12909",
+        "publishedAt": "2026-06-25",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ordered federal high value and high impact systems moved to post-quantum cryptography for key establishment by the end of 2030 and for digital signatures by the end of 2031.",
+            "rationale": "Section 4(b) directs guidance requiring agencies to transition all high value assets and high impact systems to use post-quantum cryptography for key establishment by December 31, 2030, and for digital signatures by December 31, 2031."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Included national security systems in the migration reporting and tied the transition to safeguarding national security against quantum attacks by adversaries.",
+            "rationale": "Section 1 says the policy is to safeguard national security by executing the transition to post-quantum cryptography. Section 5(c) directs annual reports on post-quantum migration for National Security Systems."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 35,
+            "plain": "Directed faster validation of cryptographic modules and assistance to critical infrastructure owners planning their post-quantum transition.",
+            "rationale": "Section 6(b) directs NIST to revise processes to accelerate validations of cryptographic modules. Section 5(a) directs sector risk management agencies to assist critical infrastructure owners and operators with migration plans."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14412 document record, 91 FR 38483",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks",
+            "note": "Signed 2026-06-22 and published 2026-06-25 at 91 FR 38483. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14413",
+        "executiveOrderNumber": 14413,
+        "title": "Ushering in the Next Frontier of Quantum Innovation",
+        "actedAt": "2026-06-22",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/25/2026-12910/ushering-in-the-next-frontier-of-quantum-innovation",
+        "sourceLabel": "Federal Register — Executive Order 14413, 91 FR 38487",
+        "frCitation": "91 FR 38487",
+        "frDocumentNumber": "2026-12910",
+        "publishedAt": "2026-06-25",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Launched a national effort to develop a quantum computer for scientific discovery, prioritized quantum sensor projects, and directed an updated National Quantum Strategy.",
+            "rationale": "Section 4 establishes the Quantum Computer for Application Development and Discovery Science Effort. Section 5 directs the Secretary of War to identify at least three next-generation quantum sensor projects. Section 3 directs an update of the National Quantum Strategy."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed defense programs for national security uses of quantum computing and priority quantum sensor projects to be fielded by September 2028.",
+            "rationale": "Section 4(d) directs the Secretary of War to establish or designate activities to advance readiness for national security applications of quantum computing. Section 5(a) directs identification of at least three next-generation quantum sensor projects to field by September 30, 2028."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed a federal quantum workforce recruitment strategy and prioritization of quantum industry needs in workforce training and registered apprenticeships.",
+            "rationale": "Section 8 directs a Government-wide QIST recruitment and retention strategy and directs the Secretary of Labor to ensure QIST-relevant industry needs are prioritized in workforce training, including expansion of registered apprenticeships."
+          },
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed assessment of the national security implications of commercial quantum computers, including for the move to post-quantum cryptography, and expanded counterintelligence protection for quantum technology.",
+            "rationale": "Section 4(f) directs identification of national security implications such as those for the migration to post-quantum cryptography. Section 7(b) directs proposals to expand the QIST Counterintelligence Protection Team, including against cybersecurity threats."
+          },
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Aimed to accelerate commercialization of quantum computing, sensing, and networking and to strengthen domestic quantum supply chains.",
+            "rationale": "Section 1 says the United States must accelerate deployment and commercialization of quantum computing, sensing, and networking. Section 6 directs plans to strengthen the QIST ecosystem and domestic supply chains."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 30,
+            "plain": "Directed recommendations to address foreign trade barriers and discriminatory treatment that limit American quantum companies.",
+            "rationale": "Section 9(b) directs the Secretary of Commerce, with the United States Trade Representative, to identify recommendations to address foreign trade barriers, discriminatory treatment, and other policies that limit the competitiveness of American QIST companies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14413 document record, 91 FR 38487",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/25/2026-12910/ushering-in-the-next-frontier-of-quantum-innovation",
+            "note": "Signed 2026-06-22 and published 2026-06-25 at 91 FR 38487. The register's disposition record for this document reads: 'See: EO 14073, May 4, 2022; EO 14278, April 23, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
