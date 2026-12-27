@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 252,
+  "count": 255,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -83,6 +83,7 @@
     "family_support",
     "farm_programs",
     "fed_independence",
+    "federal_childcare_role",
     "federal_workforce_cuts",
     "financial_regulation",
     "fisa_surveillance",
@@ -120,6 +121,7 @@
     "housing",
     "housing_build",
     "housing_first_time",
+    "housing_long_term_mortgages",
     "housing_support",
     "illegal_fishing",
     "immig_balance",
@@ -217,6 +219,7 @@
     "section_230",
     "senate_filibuster",
     "snap_benefits",
+    "snap_nutrition_rules",
     "social_security",
     "sound_money",
     "state_standing",
@@ -1159,6 +1162,17 @@
       "federal reserve independence",
       "independent fed"
     ],
+    "federal_childcare_role": [
+      "federal role in child care",
+      "federal role in childcare",
+      "federal daycare",
+      "federal child care",
+      "federal childcare",
+      "government daycare",
+      "government-provided daycare",
+      "federally funded daycare",
+      "federal government’s role to provide daycare"
+    ],
     "federal_workforce_cuts": [
       "federal workforce",
       "federal employees",
@@ -1621,6 +1635,17 @@
       "american dream",
       "mortgage rate",
       "closing costs"
+    ],
+    "housing_long_term_mortgages": [
+      "50-year mortgage",
+      "50 year mortgage",
+      "fifty-year mortgage",
+      "fifty year mortgage",
+      "long-term mortgage",
+      "long term mortgage",
+      "40-year mortgage",
+      "mortgage term",
+      "mortgage length"
     ],
     "housing_support": [
       "affordable housing",
@@ -2610,6 +2635,19 @@
       "snap benefits",
       "supplemental nutrition assistance program",
       "food assistance"
+    ],
+    "snap_nutrition_rules": [
+      "snap nutrition rules",
+      "snap nutrition",
+      "sugary drinks from snap",
+      "sugary soda with snap",
+      "soda snap",
+      "snap soda ban",
+      "snap junk food",
+      "healthy snap",
+      "maha snap",
+      "snap food restrictions",
+      "nutrition standards for snap"
     ],
     "social_security": [
       "social security",

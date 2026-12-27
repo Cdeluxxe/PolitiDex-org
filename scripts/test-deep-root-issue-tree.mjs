@@ -3,7 +3,7 @@
 // Deep-Root Issue Tree & Bill-Section Mapping — Phase 1 verification
 // ─────────────────────────────────────────────────────────────────────────────
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
@@ -72,7 +72,17 @@ function parseSeededNodes(sql) {
   return rows;
 }
 
-const seededNodes = parseSeededNodes(migSql);
+// The applied deep-root seed is append-only, so keys added later arrive in later
+// migrations (e.g. 20270101001065 federal_childcare_role). Read those inserts too.
+const MIG_DIR = "netlify/database/migrations";
+const laterSeededNodes = readdirSync(join(ROOT, MIG_DIR))
+  .filter((f) => f.endsWith(".sql") && f > "20270101001055_deep_root_issue_tree.sql")
+  .sort()
+  .flatMap((f) => {
+    const sql = read(join(MIG_DIR, f));
+    return sql.includes('INSERT INTO "issue_nodes"') ? parseSeededNodes(sql) : [];
+  });
+const seededNodes = [...parseSeededNodes(migSql), ...laterSeededNodes];
 
 console.log("Deep-Root Issue Tree & Bill-Section Mapping tests:");
 
@@ -124,10 +134,10 @@ test("all 13 canonical branches seeded in exact CORE_NATIONAL_ISSUES order", () 
   }
 });
 
-test("all 252 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
-  assert.equal(seededNodes.length, 263, "13 branches + 252 topics - 2 colliding keys = 263 rows");
+test("all 255 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
+  assert.equal(seededNodes.length, 266, "13 branches + 255 topics - 2 colliding keys = 266 rows");
   const scorable = seededNodes.filter((n) => n.is_scorable);
-  assert.equal(scorable.length, 252);
+  assert.equal(scorable.length, 255);
   const scorableSet = new Set(scorable.map((n) => n.key));
   for (const k of issueKeysJson.keys) {
     assert.ok(scorableSet.has(k), `Canonical key ${k} missing from issue_nodes seed`);

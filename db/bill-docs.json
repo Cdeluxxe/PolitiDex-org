@@ -17604,6 +17604,76 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2111"
   },
+  "119|H.R. 2267": {
+   "s": "119",
+   "n": "H.R. 2267",
+   "c": "house",
+   "t": "NICS Data Reporting Act of 2026",
+   "m": [
+    {
+     "i": "Congressional Oversight",
+     "k": "congress_oversight",
+     "l": "Would send the yearly NICS denial report, including denials overturned on appeal, to the House and Senate Judiciary Committees.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2267eh/html/BILLS-119hr2267eh.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would put on record who the federal background check blocks from buying a firearm and how often appeals reverse those denials.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2267eh/html/BILLS-119hr2267eh.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would require a yearly report on the demographics of people a NICS check found ineligible to buy a gun; House passed by voice vote.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2267eh/html/BILLS-119hr2267eh.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ],
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
+   "o": {
+    "c": "house",
+    "d": "2025-03-21"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "ben_cline",
+     "victoria_spartz"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-21",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-10-03",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Judiciary. H. Rept. 119-336."
+    },
+    {
+     "d": "2026-05-12",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3369)"
+    },
+    {
+     "d": "2026-05-13",
+     "a": "Received in the Senate",
+     "x": "Received in the Senate and Read twice and referred to the Committee on the Judiciary."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2267"
+  },
   "119|H.R. 2290": {
    "s": "119",
    "n": "H.R. 2290",
@@ -20412,6 +20482,63 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3764"
   },
+  "119|H.R. 3795": {
+   "s": "119",
+   "n": "H.R. 3795",
+   "c": "house",
+   "t": "Gold Reserve Transparency Act of 2025",
+   "m": [
+    {
+     "i": "Audit Spending & the Fed",
+     "k": "audit_spending",
+     "l": "Would have an independent auditor assay, inventory and audit all U.S. gold reserves, including leases, swaps and 50 years of sales.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr3795ih/html/BILLS-119hr3795ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Gold & Sound Money",
+     "k": "sound_money",
+     "l": "Would account for all gold the U.S. Government or the Federal Reserve has a direct or indirect interest in, including gold held abroad.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr3795ih/html/BILLS-119hr3795ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "l": "Would post the gold audit report and the source materials behind it on the internet, allowing redactions only for physical security details.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr3795ih/html/BILLS-119hr3795ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(b)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-06-06"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "warren_davidson",
+     "addison_mcdowell",
+     "troy_nehls",
+     "scott_perry"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-06-06",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on Financial Services."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3795"
+  },
   "119|H.R. 3838": {
    "s": "119",
    "n": "H.R. 3838",
@@ -22092,6 +22219,71 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4975"
+  },
+  "119|H.R. 5066": {
+   "s": "119",
+   "n": "H.R. 5066",
+   "c": "house",
+   "t": "Safe Students Act",
+   "m": [
+    {
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Would strike the federal ban on knowingly possessing a firearm in a school zone and repeal the Gun-Free School Zones Act of 1990.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5066ih/html/BILLS-119hr5066ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "School Safety",
+     "k": "school_safety",
+     "l": "Would repeal the Gun-Free School Zones Act of 1990, removing the federal restriction on possessing a firearm in a school zone.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5066ih/html/BILLS-119hr5066ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Would repeal the federal Gun-Free School Zones Act, removing the federal rule on firearms near schools.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5066ih/html/BILLS-119hr5066ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2025-08-29"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "mtg",
+     "boebert",
+     "paul_gosar",
+     "chip_roy",
+     "scott_perry",
+     "warren_davidson",
+     "eric_burlison",
+     "eli_crane",
+     "andrew_clyde",
+     "mary_miller",
+     "josh_brecheen",
+     "keith_self",
+     "luna"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-08-29",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5066"
   },
   "119|H.R. 5068": {
    "s": "119",
@@ -26294,6 +26486,84 @@
     "note": "Replaced by H.R. 11270 as the House's 2026 Farm Bill vehicle."
    }
   },
+  "119|H.R. 7601": {
+   "s": "119",
+   "n": "H.R. 7601",
+   "c": "house",
+   "t": "No Immunity for Glyphosate Act",
+   "m": [
+    {
+     "i": "Chemical & Pesticide Maker Liability",
+     "k": "public_health_vs_chemical_liability",
+     "l": "Would let people harmed by phosphorus or glyphosate exposure sue the makers and sellers, and bar those companies from civil immunity.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7601ih/html/BILLS-119hr7601ih.htm#:~:text=SEC.%203.",
+     "r": "Sec. 3(a)"
+    },
+    {
+     "i": "Congress as a Check on the Executive",
+     "k": "checks_balances",
+     "l": "Would bar federal funds from being used to implement, administer or enforce the February 18, 2026 glyphosate executive order.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7601ih/html/BILLS-119hr7601ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Pesticide Review & Safety Rules",
+     "k": "pesticide_rules",
+     "l": "Would bar glyphosate makers from defending a suit by saying production followed the 2026 executive order or the Defense Production Act.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7601ih/html/BILLS-119hr7601ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Whose Rule Governs: State or Federal",
+     "k": "states_federal_power",
+     "l": "Would state that the glyphosate liability section does not preempt, displace or limit any right or remedy available under state law.",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7601ih/html/BILLS-119hr7601ih.htm#:~:text=SEC.%203.",
+     "r": "Sec. 3(i)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-02-20"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "chellie_pingree",
+     "boebert",
+     "nancy_mace",
+     "khanna",
+     "joe_courtney",
+     "luna",
+     "mike_levin",
+     "steve_cohen",
+     "eli_crane",
+     "aoc",
+     "hank_johnson",
+     "yassamin_ansari",
+     "mark_pocan",
+     "emily_randall",
+     "judy_chu"
+    ]
+   },
+   "su": {
+    "c": 1
+   },
+   "h": [
+    {
+     "d": "2026-02-20",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7601"
+  },
   "119|H.R. 7608": {
    "s": "119",
    "n": "H.R. 7608",
@@ -27921,6 +28191,52 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8447"
   },
+  "119|H.R. 8470": {
+   "s": "119",
+   "n": "H.R. 8470",
+   "c": "house",
+   "t": "Surveillance Accountability Act",
+   "m": [
+    {
+     "i": "FISA Section 702 Surveillance",
+     "k": "fisa_surveillance",
+     "l": "Would require a warrant before government surveillance or monitoring of a person's communications, internet use, finances or travel.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8470ih/html/BILLS-119hr8470ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Privacy & Big-Tech Accountability",
+     "k": "privacy_rights",
+     "l": "Would require a warrant for searches, including access to third-party personal data, and bar warrantless biometric and plate collection.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8470ih/html/BILLS-119hr8470ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-23"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "boebert"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-23",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8470"
+  },
   "119|H.R. 8481": {
    "s": "119",
    "n": "H.R. 8481",
@@ -28044,6 +28360,62 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8488"
+  },
+  "119|H.R. 8591": {
+   "s": "119",
+   "n": "H.R. 8591",
+   "c": "house",
+   "t": "No Capital Gains Tax on Family Farms Act",
+   "m": [
+    {
+     "i": "Cut Income & Business Taxes",
+     "k": "lower_taxes",
+     "l": "Would exclude from gross income the gain on selling qualified farm property to a spouse, lineal descendant or other qualified family member.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8591ih/html/BILLS-119hr8591ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Farmers & Rural Communities",
+     "k": "rural_ag",
+     "l": "Would limit the gain exclusion to land owned and used as a farm, and delay the buyer's basis increase until it is held 10 years.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8591ih/html/BILLS-119hr8591ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-04-30"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "marie_gluesenkamp_perez",
+     "chip_roy",
+     "warren_davidson",
+     "tim_burchett",
+     "boebert",
+     "nancy_mace",
+     "charles_chuck_edwards",
+     "eric_burlison",
+     "mike_collins",
+     "julie_fedorchak",
+     "scott_perry"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-04-30",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on Ways and Means."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8591"
   },
   "119|H.R. 8595": {
    "s": "119",
@@ -31679,6 +32051,67 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10215"
   },
+  "119|H.R. 10221": {
+   "s": "119",
+   "n": "H.R. 10221",
+   "c": "house",
+   "t": "Flock-Off Act",
+   "m": [
+    {
+     "i": "Cut Federal Spending & Waste",
+     "k": "cut_spending",
+     "l": "Would cut off federal spending on covered camera systems and withhold funds from violators until they repay the Treasury.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10221ih/html/BILLS-119hr10221ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Privacy & Big-Tech Accountability",
+     "k": "privacy_rights",
+     "l": "Would bar federal funds for automated license plate and biometric camera systems and require federally funded ones removed within 180 days.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10221ih/html/BILLS-119hr10221ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(a)"
+    },
+    {
+     "i": "Strong Border & Enforcement",
+     "k": "border_security",
+     "l": "Would exempt camera systems within 1 mile of the northern or southern border used primarily for border security.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10221ih/html/BILLS-119hr10221ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(b)"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-09-02"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "eric_burlison",
+     "khanna",
+     "victoria_spartz",
+     "paul_gosar",
+     "chip_roy",
+     "boebert",
+     "mark_harris",
+     "pat_harrigan"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-09-02",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on Oversight and Government Reform."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/10221"
+  },
   "119|H.R. 10225": {
    "s": "119",
    "n": "H.R. 10225",
@@ -33651,6 +34084,52 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11373"
+  },
+  "119|H.R. 11387": {
+   "s": "119",
+   "n": "H.R. 11387",
+   "c": "house",
+   "t": "Freedom to Fix Act",
+   "m": [
+    {
+     "i": "Cybersecurity",
+     "k": "cybersecurity",
+     "l": "Would make it lawful to bypass access controls on digital electronic equipment for good-faith testing or correction of a security flaw.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11387ih/html/BILLS-119hr11387ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
+     "i": "Right to Repair",
+     "k": "right_to_repair",
+     "l": "Would make it lawful to bypass access controls, and to provide the tools, to diagnose, maintain or repair digital electronic equipment.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11387ih/html/BILLS-119hr11387ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ],
+   "st": "pending",
+   "sl": "Pending — no final action yet",
+   "o": {
+    "c": "house",
+    "d": "2026-12-11"
+   },
+   "sp": {
+    "s": [
+     "massie"
+    ],
+    "c": [
+     "marie_gluesenkamp_perez"
+    ]
+   },
+   "h": [
+    {
+     "d": "2026-12-11",
+     "a": "Introduced in the House",
+     "x": "Referred to the House Committee on the Judiciary."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11387"
   },
   "119|H.R. 11424": {
    "s": "119",

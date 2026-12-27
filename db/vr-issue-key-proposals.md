@@ -555,3 +555,27 @@ eight are standalone. No key was refused.
 - **Family:** Healthcare Costs & Access.
 - **Bills:** H.R. 4388 (PREP Repeal Act), S. 3853 and H.R. 4668 (End the Vaccine Carveout Act), H.R. 1432 (LIABLE Act), H.R. 9672 (Vaccine Injury Compensation Modernization Act of 2026, Sec. 3(d) PREP Act liability preservation), and H.R. 8840 (Fair Care Act of 2026, Sec. 383 & Sec. 386), in migration 20270101001051.
 - **Database:** the key goes into dd_issue_keys in the same migration, so district threads, polls, voice posts and letters on this topic are accepted.
+
+## Federal Role in Child Care key (1 key)
+
+- **Parent: child_care (Affordable Child Care):** federal_childcare_role. Added at the owner's request (Dec 27, 2026) for Thomas Massie's Dec 31, 2025 X post questioning the federal government's role in providing daycare. child_care tracks support or oppose for specific subsidized childcare programs, costs and pre-K access; this key tracks whether the federal government should fund or provide childcare services at all.
+- **Direction note:** 'support' = the federal government should fund or provide childcare. 'oppose' = it should not. 'mixed' = questions or conditions the federal role without taking a side.
+- **Family:** Economy, Cost of Living & Infrastructure.
+- **Bills:** none mapped.
+- **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001065.
+
+## SNAP Nutrition Rules key (1 key)
+
+- **Parent: snap_benefits (SNAP Food Assistance):** snap_nutrition_rules. Added at the owner's request (Dec 27, 2026) for Thomas Massie's X posts calling for sugary drinks to be cut from SNAP (MAHA nutrition rules). snap_benefits tracks SNAP funding, benefit size, state cost-sharing and who qualifies; this key tracks what SNAP benefits may be spent on.
+- **Direction note:** 'support' = restrict what SNAP can buy or add nutrition rules (for example, no sugary drinks). 'oppose' = keep SNAP purchases unrestricted.
+- **Family:** Government Spending, Debt & Waste.
+- **Bills:** none mapped.
+- **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001066.
+
+## Long-Term Mortgages key (1 key)
+
+- **Parent: housing (Housing Affordability):** housing_long_term_mortgages. Added at the owner's request (Dec 27, 2026) for Thomas Massie's X post criticizing 50-year mortgages. housing_first_time tracks help for first-time and young buyers; this key tracks very long mortgage terms, such as 50-year mortgages.
+- **Direction note:** 'support' = offer, back or expand 50-year or other very long mortgage terms. 'oppose' = reject or criticize 50-year or other very long mortgage terms.
+- **Family:** Economy, Cost of Living & Infrastructure.
+- **Bills:** none mapped.
+- **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001067.

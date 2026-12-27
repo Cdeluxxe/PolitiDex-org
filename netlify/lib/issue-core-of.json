@@ -17,6 +17,7 @@
     "housing_build": "economy_cost_of_living",
     "housing_support": "economy_cost_of_living",
     "housing_first_time": "economy_cost_of_living",
+    "housing_long_term_mortgages": "economy_cost_of_living",
     "homeless": "economy_cost_of_living",
     "property_tax": "economy_cost_of_living",
     "tariffs_china": "economy_cost_of_living",
@@ -121,6 +122,7 @@
     "wealth_inequality_tax_fairness": "spending_debt_waste",
     "debt_ceiling": "spending_debt_waste",
     "snap_benefits": "spending_debt_waste",
+    "snap_nutrition_rules": "spending_debt_waste",
     "postal_service": "spending_debt_waste",
     "federal_workforce_cuts": "spending_debt_waste",
     "estate_tax": "spending_debt_waste",
@@ -263,7 +265,8 @@
     "foreign_farmland_ownership": "foreign_policy_defense",
     "congress_accountability": "checks_and_balances",
     "prior_auth_reform": "healthcare",
-    "pharma_liability": "healthcare"
+    "pharma_liability": "healthcare",
+    "federal_childcare_role": "economy_cost_of_living"
   },
   "palette": {
     "economy_cost_of_living": {
