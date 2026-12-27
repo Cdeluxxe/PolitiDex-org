@@ -563,3 +563,11 @@ eight are standalone. No key was refused.
 - **Family:** Economy, Cost of Living & Infrastructure.
 - **Bills:** none mapped.
 - **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001065.
+
+## SNAP Nutrition Rules key (1 key)
+
+- **Parent: snap_benefits (SNAP Food Assistance):** snap_nutrition_rules. Added at the owner's request (Dec 27, 2026) for Thomas Massie's X posts calling for sugary drinks to be cut from SNAP (MAHA nutrition rules). snap_benefits tracks SNAP funding, benefit size, state cost-sharing and who qualifies; this key tracks what SNAP benefits may be spent on.
+- **Direction note:** 'support' = restrict what SNAP can buy or add nutrition rules (for example, no sugary drinks). 'oppose' = keep SNAP purchases unrestricted.
+- **Family:** Government Spending, Debt & Waste.
+- **Bills:** none mapped.
+- **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001066.

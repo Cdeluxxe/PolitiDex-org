@@ -435,6 +435,12 @@
       pole: 'Advanced = the vote added, kept or tightened rules on how plans use prior authorization. Against = it repealed, loosened or blocked them.',
     },
     // Drug & Vaccine Liability key (Dec 18, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    // SNAP Nutrition Rules key (Dec 27, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    snap_nutrition_rules: {
+      inn: 'What SNAP benefits may be spent on: nutrition rules such as barring sugary drinks, candy or other unhealthy items, and MAHA-style healthy-food rules for SNAP purchases.',
+      out: 'SNAP funding, benefit size, state cost-sharing and who qualifies (SNAP Food Assistance), SNAP work requirements (Safety Net Work Requirements) and general food additive or dye rules (Food Safety).',
+      pole: 'Advanced = the vote restricted what SNAP can buy or added nutrition rules. Against = it kept SNAP purchases unrestricted or blocked such rules.',
+    },
     // Federal Role in Child Care key (Dec 27, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
     federal_childcare_role: {
       inn: 'Whether the federal government should fund or provide childcare services at all: the federal role itself, including whether federal help reaches family, relative or stay-at-home care.',
@@ -688,6 +694,7 @@
     congress_accountability: "Whether Congress, its members and its staff should face background checks, disclosure and other rules that hold them to account.",
     prior_auth_reform: "Whether to set rules on how health plans use prior authorization, such as decision deadlines, public reporting and limits on automated denials.",
     federal_childcare_role: "Whether the federal government should fund or provide childcare services.",
+    snap_nutrition_rules: "Whether to restrict what SNAP benefits can buy, such as sugary drinks and other unhealthy items.",
     pharma_liability: "Whether to end or narrow federal lawsuit shields for pharmaceutical, vaccine and medical-product manufacturers so injured patients can sue in court.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",

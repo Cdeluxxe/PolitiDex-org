@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-core-categories.mjs (from CORE_NATIONAL_ISSUES in issue-map.js)",
-  "count": 253,
+  "count": 254,
   "categoryOf": {
     "aca_subsidies": "healthcare",
     "ai_content_labels": "economy_cost_of_living",
@@ -218,6 +218,7 @@
     "section_230": "economy_cost_of_living",
     "senate_filibuster": "checks_and_balances",
     "snap_benefits": "spending_debt_waste",
+    "snap_nutrition_rules": "spending_debt_waste",
     "social_security": "healthcare",
     "sound_money": "economy_cost_of_living",
     "state_standing": "checks_and_balances",

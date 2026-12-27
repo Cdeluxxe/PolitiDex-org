@@ -197,6 +197,16 @@
       // POLARITY: 'support' = keep or widen SNAP funding or eligibility. 'oppose' = cut it,
       // shift costs to states, or narrow who qualifies. No `lean`.
       snap_benefits: { label: '🛒 SNAP Food Assistance', chip: 'Protect SNAP food assistance funding and eligibility', cat: 'gov', parent: 'gov_services', stanceKeys: [], keywords: ['snap','food stamps','snap benefits','supplemental nutrition assistance program','food assistance'] },
+      // SNAP Nutrition Rules key (Dec 27, 2026); added at the owner's request for
+      // Thomas Massie's posts calling for sugary drinks to be cut from SNAP (MAHA nutrition rules).
+      // SCOPE (snap_nutrition_rules): what SNAP benefits may be spent on — nutrition rules such as
+      // barring sugary drinks, candy or other unhealthy items, and MAHA-style healthy-food rules.
+      // Distinct from snap_benefits, which tracks SNAP funding, benefit size, state cost-sharing
+      // and who qualifies. A narrower key under SNAP Food Assistance, same family.
+      // POLARITY: 'support' = restrict what SNAP can buy or add nutrition rules (for example,
+      // no sugary drinks). 'oppose' = keep SNAP purchases unrestricted. No `lean`.
+      snap_nutrition_rules: { label: '🥤 SNAP Nutrition Rules', chip: 'Restrict SNAP purchases of sugary drinks and other unhealthy items', cat: 'gov', parent: 'snap_benefits', stanceKeys: [], keywords: ['snap nutrition rules','snap nutrition','sugary drinks from snap','sugary soda with snap','soda snap','snap soda ban','snap junk food','healthy snap','maha snap','snap food restrictions','nutrition standards for snap'] },
+
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (postal_service): the U.S. Postal Service — funding, service standards, delivery cuts, pre-funding
       // rules and privatization. A narrower key under Invest in Public Services, same family.
@@ -2102,7 +2112,7 @@
         keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety','disability_services','cancer_screening','health_price_transparency','gmo_rules','prior_auth_reform','pharma_liability'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
-        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge','balanced_budget_amendment'] },
+        keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','snap_nutrition_rules','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge','balanced_budget_amendment'] },
       { key: 'abortion_repro', label: '🕊 Abortion / Reproductive Rights',
         blurb: 'Abortion access, limits and exceptions, and reproductive freedom.',
         keys: ['pro_life','repro_balance','pro_choice','ivf_access','mifepristone','contraception_access'] },

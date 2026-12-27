@@ -134,10 +134,10 @@ test("all 13 canonical branches seeded in exact CORE_NATIONAL_ISSUES order", () 
   }
 });
 
-test("all 253 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
-  assert.equal(seededNodes.length, 264, "13 branches + 253 topics - 2 colliding keys = 264 rows");
+test("all 254 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
+  assert.equal(seededNodes.length, 265, "13 branches + 254 topics - 2 colliding keys = 265 rows");
   const scorable = seededNodes.filter((n) => n.is_scorable);
-  assert.equal(scorable.length, 253);
+  assert.equal(scorable.length, 254);
   const scorableSet = new Set(scorable.map((n) => n.key));
   for (const k of issueKeysJson.keys) {
     assert.ok(scorableSet.has(k), `Canonical key ${k} missing from issue_nodes seed`);

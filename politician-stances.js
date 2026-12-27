@@ -8846,8 +8846,8 @@
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-07-08", date:"2026-07-08", link:"https://x.com/RepThomasMassie/status/2074985853651169361", excerpt:"\"Might as well call it Trumpcare now. Our party has made no serious effort to repeal Obamacare and legalize affordable health insurance after taking control of the House, Senate & White House. Why? Because the current system enriches insurance and hospital companies.\"" }
         ] },
       // ── Thomas Massie flagship gap fill (Dec 27, 2026) ──
-      { topic:"SNAP Food Assistance", icon:"🛒", pos:"oppose", issueKey:"snap_benefits", issueStance:"oppose", claim:'campaign',
-        text:"Proposing a change to food assistance, he posted: “Congress could adopt a policy change that doesn’t cost a penny, doesn’t involve pharmaceutical companies, and would help millions of people lose weight: Cut sugary drinks from SNAP. When did high fructose corn syrup become ‘Supplemental Nutrition’?”",
+      { topic:"SNAP Nutrition Rules", icon:"🥤", pos:"support", issueKey:"snap_nutrition_rules", issueStance:"support", claim:'campaign',
+        text:"Proposing a nutrition rule for food assistance, he posted: “Congress could adopt a policy change that doesn’t cost a penny, doesn’t involve pharmaceutical companies, and would help millions of people lose weight: Cut sugary drinks from SNAP. When did high fructose corn syrup become ‘Supplemental Nutrition’?”",
         evidence:"Post on X, November 7, 2025, calling for sugary drinks to be cut from SNAP.",
         detail:"Campaign claim, not a vote — x.com — social media post, 2025-11-07.",
         source:{label:"x.com — social media post, 2025-11-07", url:"https://x.com/RepThomasMassie/status/1986881878272463199"},
@@ -8872,6 +8872,24 @@
         source:{label:"x.com — social media post, 2026-12-11", url:"https://x.com/RepThomasMassie/status/2131377761818489005"},
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-11", date:"2026-12-11", link:"https://x.com/RepThomasMassie/status/2131377761818489005", excerpt:"\"So, we’re not going to sell computer chips to China, but we’re going to sell them our farmland? Make this make sense. I’m voting NO on the Farm Bill today.\"" }
+        ] },
+      // ── Thomas Massie X stance sweep (Dec 27, 2026): his own verified X posts on record-only gap topics ──
+      { topic:"Right to Repair", icon:"🔧", pos:"support", issueKey:"right_to_repair", issueStance:"support", claim:'campaign',
+        text:"Announcing the Freedom to Fix Act (H.R. 11387), he posted: “If you buy it, you own it. If you own it, you should be able to fix it.”",
+        evidence:"Post on X, December 23, 2026, saying owners should be able to fix what they buy and introducing the Freedom to Fix Act to stop federal copyright law from blocking repairs to tractors, trucks, phones and more.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-12-23.",
+        source:{label:"x.com — social media post, 2026-12-23", url:"https://x.com/RepThomasMassie/status/2135529451106832663"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-12-23", date:"2026-12-23", link:"https://x.com/RepThomasMassie/status/2135529451106832663", excerpt:"\"If you buy it, you own it. If you own it, you should be able to fix it. @RepMGP and I introduced the Freedom to Fix Act to stop federal copyright law from blocking repairs to your tractor, truck, phone and more. H.R. 11387\"" }
+        ] },
+      // ── Thomas Massie X stance sweep (Dec 27, 2026) ──
+      { topic:"Senate Filibuster", icon:"🎙", pos:"support", issueKey:"senate_filibuster", issueStance:"support", claim:'campaign',
+        text:"Defending the Senate’s 60-vote rule, he posted: “It’s a conservative principle that passing laws and spending money should require more than a majority. If you make it easier to pass laws and spend money, you’ll get more of both. This is why the Senate should not nuke the filibuster. It will come back to bite us.”",
+        evidence:"Post on X, November 7, 2025, arguing the Senate should not eliminate the filibuster.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-11-07.",
+        source:{label:"x.com — social media post, 2025-11-07", url:"https://x.com/RepThomasMassie/status/1986829910577426800"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-11-07", date:"2025-11-07", link:"https://x.com/RepThomasMassie/status/1986829910577426800", excerpt:"\"It’s a conservative principle that passing laws and spending money should require more than a majority. If you make it easier to pass laws and spend money, you’ll get more of both. This is why the Senate should not nuke the filibuster. It will come back to bite us.\"" }
         ] },
     ],
     owens: [

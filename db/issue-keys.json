@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 253,
+  "count": 254,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -218,6 +218,7 @@
     "section_230",
     "senate_filibuster",
     "snap_benefits",
+    "snap_nutrition_rules",
     "social_security",
     "sound_money",
     "state_standing",
@@ -2622,6 +2623,19 @@
       "snap benefits",
       "supplemental nutrition assistance program",
       "food assistance"
+    ],
+    "snap_nutrition_rules": [
+      "snap nutrition rules",
+      "snap nutrition",
+      "sugary drinks from snap",
+      "sugary soda with snap",
+      "soda snap",
+      "snap soda ban",
+      "snap junk food",
+      "healthy snap",
+      "maha snap",
+      "snap food restrictions",
+      "nutrition standards for snap"
     ],
     "social_security": [
       "social security",
