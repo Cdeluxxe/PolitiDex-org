@@ -663,7 +663,7 @@
     if (!ui || !ui.gapForm || gapSubmitBusy) return;
     var label = ui.gapLabel ? String(ui.gapLabel.value || '').trim() : '';
     var kindEl = ui.gapForm.querySelector('input[name="pdx-co-gap-kind"]:checked');
-    var kind = kindEl ? String(kindEl.value || 'gap') : 'gap';
+    var kind = kindEl ? String(kindEl.value || 'missing_politician') : 'missing_politician';
     if (label.length < 3) {
       if (ui.gapNote) ui.gapNote.textContent = 'Add a short label first.';
       return;
@@ -764,15 +764,15 @@
           '</form>' +
           '<div class="pdx-co-gap-submit" hidden>' +
             '<form class="pdx-co-gap-form" novalidate>' +
-              '<p class="pdx-co-gap-title">Flag a gap or idea</p>' +
+              '<p class="pdx-co-gap-title">Report a gap or share an idea</p>' +
               '<div class="pdx-co-gap-kinds" role="radiogroup" aria-label="What are you flagging?">' +
-                '<label><input type="radio" name="pdx-co-gap-kind" value="gap" checked /> Gap</label>' +
-                '<label><input type="radio" name="pdx-co-gap-kind" value="idea" /> Idea</label>' +
-                '<label><input type="radio" name="pdx-co-gap-kind" value="error" /> Error</label>' +
-                '<label><input type="radio" name="pdx-co-gap-kind" value="unanswered" /> Didn&apos;t answer</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="missing_politician" checked /> Missing politician</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="wrong_stance" /> Wrong stance</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="broken_link" /> Broken link</label>' +
+                '<label><input type="radio" name="pdx-co-gap-kind" value="feature_idea" /> Feature idea</label>' +
               '</div>' +
               '<label class="sr-only" for="pdx-co-gap-label" style="position:absolute;left:-9999px">Short label for the gap or idea</label>' +
-              '<input id="pdx-co-gap-label" class="pdx-co-gap-label" type="text" maxlength="80" autocomplete="off" placeholder="Short label, like missing bill or dark mode" />' +
+              '<input id="pdx-co-gap-label" class="pdx-co-gap-label" type="text" maxlength="80" autocomplete="off" placeholder="Short label, like Jane Doe or dark mode" />' +
               '<input class="pdx-co-gap-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
               '<div class="pdx-co-gap-actions">' +
                 '<button type="submit" class="pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm">Send flag</button>' +

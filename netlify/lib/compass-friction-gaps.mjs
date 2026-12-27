@@ -8,8 +8,9 @@
 //   · missing_bill_or_action     — bill, vote, or executive action not on file
 //   · unmatched_topic            — issue/subtopic not in the canonical taxonomy
 //   · user_idea_or_friction      — feature request, confusion, dead end, fallback
-//   · user_submitted             — a visitor manually flagged a gap, idea, or error
-//                                  from the expanded Compass overlay (public queue)
+//   · user_submitted             — a visitor manually flagged a missing politician,
+//                                  wrong stance, broken link, or feature idea from
+//                                  the expanded Compass overlay (public queue)
 //
 // Builds on the Mission 3 demand-gap counters (compass-demand-gaps.mjs) instead
 // of replacing them: existing demand gaps are mapped into these categories, and
@@ -72,6 +73,9 @@ export const FRICTION_REASONS = Object.freeze(
     "submitted_idea",
     "submitted_error",
     "submitted_unanswered",
+    "submitted_missing_politician",
+    "submitted_wrong_stance",
+    "submitted_broken_link",
   ])
 );
 
@@ -81,6 +85,10 @@ export const USER_SUBMIT_KINDS = Object.freeze({
   idea: "submitted_idea",
   error: "submitted_error",
   unanswered: "submitted_unanswered",
+  missing_politician: "submitted_missing_politician",
+  wrong_stance: "submitted_wrong_stance",
+  broken_link: "submitted_broken_link",
+  feature_idea: "submitted_idea",
 });
 
 const USER_SUBMIT_REASON_SET = new Set(Object.values(USER_SUBMIT_KINDS));

@@ -349,7 +349,27 @@ await test("overlay exposes the public gap submission control", async () => {
   assert.ok(src.includes('data-co="gap-open"'));
   assert.ok(src.includes("/api/compass-gap-submit"));
   assert.ok(src.includes("pdx-co-gap-form"));
-  assert.ok(src.includes('value="unanswered"'));
+  assert.ok(src.includes('value="missing_politician"'));
+  assert.ok(src.includes('value="wrong_stance"'));
+  assert.ok(src.includes('value="broken_link"'));
+  assert.ok(src.includes('value="feature_idea"'));
+  assert.ok(src.includes("Didn&apos;t find what you needed?"));
+});
+
+await test("public form kinds map to user_submitted reasons", () => {
+  const cases = [
+    ["missing_politician", "submitted_missing_politician"],
+    ["wrong_stance", "submitted_wrong_stance"],
+    ["broken_link", "submitted_broken_link"],
+    ["feature_idea", "submitted_idea"],
+  ];
+  for (const [kind, reason] of cases) {
+    const clean = buildUserSubmission({ kind, label: "sample report label", page: "/p/massie" });
+    assert.ok(clean, kind);
+    assert.equal(clean.category, "user_submitted");
+    assert.equal(clean.reason, reason);
+    assert.equal(clean.page, "/p/massie");
+  }
 });
 console.log((failed ? "✗" : "✓") + " compass friction gaps: " + passed + " passed, " + failed + " failed");
 if (failed) process.exit(1);
