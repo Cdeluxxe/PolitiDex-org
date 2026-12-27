@@ -836,15 +836,15 @@
       p.innerHTML = h;
       var a = document.querySelector('.pdx-bill-panel');
       if (a && a.parentNode) a.parentNode.insertBefore(p, a.nextSibling); else seam.appendChild(p);
-      // A second compact Share image button at the top of the bill header, so a
-      // long topic list does not have to be scrolled past. Same data-pdx-bcard
-      // payload, so it opens the same share modal as the button lower down.
+      // One small share icon in the top header row of the bill card, so the
+      // large Share image button does not take a row of its own. Same
+      // data-pdx-bcard payload, so it opens the same share modal as the button lower down.
       var head = seam.querySelector('.pdx-bill-head');
       if (head && !seam.querySelector('.pdx-bill-share-top')) {
         var top = document.createElement('p');
         top.className = 'pdx-bill-share pdx-bill-share-top';
-        top.style.cssText = 'margin:0 0 .55rem;display:flex;justify-content:flex-end;';
-        top.innerHTML = h;
+        var icon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>';
+        top.innerHTML = h.replace(/<span aria-hidden="true">[\s\S]*?<\/span>\s*Share image/, icon).replace(/aria-label="[^"]*"/, 'aria-label="Share image"').replace('title="Share this bill as an image"', 'title="Share image"');
         head.insertBefore(top, head.firstChild);
       }
     } catch (e) {}

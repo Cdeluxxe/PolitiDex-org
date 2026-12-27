@@ -894,8 +894,8 @@
   // two balanced lines inside a narrower pill if that fits. Secondary type never drops below
   // 22px on the 1080px canvas (about 8px at a 390px phone width), and up to three rows are
   // used before a gold "+N" tag counts the rest.
-  function billBranchBandOps(skin, measure, ops, texts) {
-    var X0 = 306, X1 = 862, gap = 8, SEC_FS = 15, MAX_ROWS = 3;
+  function billBranchBandOps(skin, measure, ops, texts, box) {
+    var X0 = box ? box.x0 : 306, X1 = box ? box.x1 : 862, gap = 8, SEC_FS = 15, MAX_ROWS = box ? 6 : 3;
     var pr = skin.primary;
     if (!pr && !skin.secondary.length) return;
     function textW(label, f, ls) { return measure(label, f) + ls * label.length; }
@@ -963,14 +963,27 @@
     });
     var gapY = nRows >= 3 ? 5 : 8;
     var totalH = heights.reduce(function (a, b) { return a + b; }, 0) + gapY * (nRows - 1);
-    var y = 90 - totalH / 2;   // centred on the BILL badge (y 64..116), inside the wordmark's span
+    if (!ops) return totalH;
+    var y = box ? box.y : 90 - totalH / 2;   // below the sponsor line when placed in the masthead
+    if (box && box.center) {
+      rows.slice(0, nRows).forEach(function (row, ri) {
+        if (!row.length && !(ri === 0 && prim)) return;
+        var left = ri === 0 && prim ? X0 : (row.length ? row[0].x : X0);
+        var right = row.length ? row[row.length - 1].x + row[row.length - 1].w : (prim ? X0 + prim.w : X0);
+        if (ri === 0 && prim) right = Math.max(right, X0 + prim.w);
+        var shift = ((X0 + X1) / 2) - ((left + right) / 2);
+        row.forEach(function (m) { m.x += shift; });
+        if (ri === 0 && prim) prim.shift = shift;
+      });
+    }
     rows.slice(0, nRows).forEach(function (row, ri) {
       var rh = heights[ri];
       if (ri === 0 && prim) {
         var cy1 = y + rh / 2, t0 = prim.it.t, py0 = cy1 - prim.h / 2;
-        ops.push({ op: 'pill', x: X0, y: py0, w: prim.w, h: prim.h, fill: t0.soft, line: t0.color, lw: 3, r: prim.h / 2, branch: 'primary', branchKey: t0.key });
-        ops.push({ op: 'dot', x: X0 + 26, y: cy1, r: 7, fill: t0.color });
-        ops.push({ op: 'text', t: prim.label, x: X0 + 48, y: cy1 + prim.fs * 0.36, font: prim.f, color: t0.ink, align: 'left', ls: prim.ls });
+        var px0 = X0 + (prim.shift || 0);
+        ops.push({ op: 'pill', x: px0, y: py0, w: prim.w, h: prim.h, fill: t0.soft, line: t0.color, lw: 3, r: prim.h / 2, branch: 'primary', branchKey: t0.key });
+        ops.push({ op: 'dot', x: px0 + 17, y: cy1, r: 5, fill: t0.color });
+        ops.push({ op: 'text', t: prim.label, x: px0 + 17 + prim.dot, y: cy1 + prim.fs * 0.36, font: prim.f, color: t0.ink, align: 'left', ls: prim.ls });
         texts.push(prim.label);
       }
       row.forEach(function (m) {
@@ -1055,7 +1068,6 @@
     var t3Inset = billTier === 'tier3' ? 46 : 0;
     ops.push({ op: 'logo', x: PAD - 8 + t3Inset, y: billTier === 'tier3' ? 44 : 26, h: billTier === 'tier3' ? 112 : 128 });
     texts.push('POLITIDEX');   // the wordmark reads PoliDex; kept so the image's words can be checked
-    if (billSkin) billBranchBandOps(billSkin, measure, ops, texts);
     // A stance card's corner badge says what the picture is; its evidence type is named in the Evidence block.
     var ev = rec.kind === 'stance' ? 'STANCE' : (rec.kind === 'bill' ? 'BILL' : (rec.evType ? EV_LABEL[rec.evType] : ''));
     if (ev) {
@@ -1151,6 +1163,8 @@
       var coLines = cospon ? wrap(measure, cospon, '500 25px ' + SANS, innerW - 20, 2) : { lines: [] };
       if (coLines.lines.length) yy += 4 + coLines.lines.length * 32;
       if (sponsor) yy += 50;
+      var branchBlockH = billSkin ? (billBranchBandOps(billSkin, measure, null, null, { x0: cx0 - innerW / 2, x1: cx0 + innerW / 2, y: 0, center: true }) || 0) : 0;
+      if (branchBlockH) yy += 16 + branchBlockH + 8;
       var overview = clean(MH.overview);
       var ovFont = 'italic 500 29px ' + SANS;
       var ovLines = overview ? wrap(measure, overview, ovFont, innerW - 20, 0) : { lines: [] };
@@ -1185,6 +1199,10 @@
       if (sponsor) {
         text(sponsor, cx0, cy + 40, '600 28px ' + SANS, '#dbe6f7', 'center');
         cy += 50;
+      }
+      if (billSkin && branchBlockH) {
+        billBranchBandOps(billSkin, measure, ops, texts, { x0: cx0 - innerW / 2, x1: cx0 + innerW / 2, y: cy + 16, center: true });
+        cy += 16 + branchBlockH + 8;
       }
       if (coLines.lines.length) {
         cy += 4;

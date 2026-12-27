@@ -144,17 +144,27 @@ function checkBill(name, rec, plan) {
     ok(!!lbl && /212,175,55|#d4af37/i.test(more[0].line), name + ": gold +" + hidden + " overflow tag counts the hidden branches");
   } else ok(gotSec.length === wantSec.length, name + ": every secondary branch is shown");
   // branch pills share one smaller size so a many-topic bill stays even
-  const secTexts = plan.ops.filter((o) => o.op === "text" && o.y < 170 && o.x >= 300 && o.x < 905 && !bs.some(() => false));
+  const secTexts = plan.ops.filter((o) => o.op === "text" && /15px|\d+px/.test(o.font) && bs.some((b) => Math.abs((b.y + b.h / 2) - (o.y - 5)) < 22 && o.x >= b.x && o.x <= b.x + b.w));
   const small = secTexts.filter((o) => { const px = parseInt(/(\d+)px/.exec(o.font)[1], 10); return px < 15; });
-  ok(small.length === 0, name + ": branch tag type is at least 15px (small: " + small.map((o) => o.t + " " + o.font.slice(0, 8)).join(", ") + ")");
+  ok(secTexts.length >= bs.length && small.length === 0, name + ": branch tag type is at least 15px (matched " + secTexts.length + ", small: " + small.map((o) => o.t + " " + o.font.slice(0, 8)).join(", ") + ")");
   // first row fills beside the primary pill
   if (prim[0] && wantSec.length) {
     const beside = sec.filter((o) => o.x >= prim[0].x + prim[0].w && o.y < prim[0].y + prim[0].h && o.y + o.h > prim[0].y);
     ok(beside.length >= 1, name + ": the first row carries a secondary tag beside the primary pill");
-    ok(beside.every((o) => o.x + o.w <= 902 + 1), name + ": first-row tags stay left of the BILL badge");
+    ok(beside.every((o) => o.x + o.w <= 1010), name + ": first-row tags stay inside the card");
   }
-  // everything stays inside the brand band, above the masthead
-  bs.forEach((o) => ok(o.x >= 306 && o.x + o.w <= 903 && o.y >= 8 && o.y + o.h <= 172, name + ": " + (o.branchKey || o.branch) + " stays in the brand band (x " + Math.round(o.x) + ".." + Math.round(o.x + o.w) + ", y " + Math.round(o.y) + ".." + Math.round(o.y + o.h) + ")"));
+  // topic pills sit below the sponsor line, not in the top brand band
+  const sponsor = plan.ops.find((o) => o.op === "text" && /^Sponsor\b/.test(String(o.t || "")));
+  ok(!!sponsor, name + ": sponsor line is drawn");
+  bs.forEach((o) => ok(o.y < 172 ? false : true, name + ": " + (o.branchKey || o.branch) + " is not in the top brand band (y " + Math.round(o.y) + ")"));
+  if (sponsor) bs.forEach((o) => ok(o.y >= sponsor.y + 4, name + ": " + (o.branchKey || o.branch) + " sits below the sponsor line (pill y " + Math.round(o.y) + ", sponsor y " + Math.round(sponsor.y) + ")"));
+  const mast = plan.ops.find((o) => o.op === "masthead");
+  bs.forEach((o) => ok(o.x >= 70 && o.x + o.w <= 1010 && (!mast || (o.y >= mast.y && o.y + o.h <= mast.y + mast.h)), name + ": " + (o.branchKey || o.branch) + " stays inside the masthead below the sponsor (x " + Math.round(o.x) + ".." + Math.round(o.x + o.w) + ", y " + Math.round(o.y) + ".." + Math.round(o.y + o.h) + ")"));
+  const overview = plan.ops.filter((o) => o.op === "text" && /italic/.test(o.font || ""));
+  if (overview.length) {
+    const ovTop = Math.min(...overview.map((o) => o.y));
+    bs.forEach((o) => ok(o.y + o.h <= ovTop - 2, name + ": " + (o.branchKey || o.branch) + " stays above the description (pill bottom " + Math.round(o.y + o.h) + ", description y " + Math.round(ovTop) + ")"));
+  }
   // no overlap between branch pills
   for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
     const a = bs[i], b = bs[j];
