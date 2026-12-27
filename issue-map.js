@@ -1162,6 +1162,17 @@
       homeless:           { label: '🏕 Homelessness Policy', chip: 'Tackle homelessness with shelter, mental-health and addiction services, and keeping public spaces clear', cat: 'housing', stanceKeys: [], keywords: ['homeless','homelessness','unhoused','homeless encampment','encampment','homeless shelter','shelter','housing first','panhandling','vagrancy','transient','street homelessness','tent','mental health','addiction','wraparound services'] },
       property_tax:       { label: '🏡 Lower Property Taxes (Housing)', chip: 'Cap property taxes so families and seniors can afford to stay in their homes', cat: 'housing', parent: 'prop_tax', stanceKeys: [], keywords: ['property tax','property taxes','homeowner','home value','assessment','tax relief','seniors','fixed income','homestead','escrow'] },
       housing_first_time: { label: '🔑 Help First-Time Buyers', chip: 'Help first-time and young buyers afford their first home', cat: 'housing', parent: 'housing', stanceKeys: [], keywords: ['first-time buyer','first time home','down payment','starter home','young families','homeownership','home buyer','first home','american dream','mortgage rate','closing costs'] },
+      // Long-Term Mortgages key (Dec 27, 2026); added at the owner's request for
+      // Thomas Massie's post criticizing 50-year mortgages.
+      // SCOPE (housing_long_term_mortgages): very long mortgage terms, such as 50-year
+      // mortgages and other proposals to stretch home loans well past the standard 30 years.
+      // Distinct from housing_first_time, which tracks help for first-time and young buyers
+      // (down payments, starter homes), and from housing, which tracks affordability as a whole.
+      // A narrower key under Housing Affordability, same family.
+      // POLARITY: 'support' = offer, back or expand 50-year or other very long mortgage terms.
+      // 'oppose' = reject or criticize 50-year or other very long mortgage terms. No `lean`.
+      housing_long_term_mortgages: { label: '🏦 Long-Term Mortgages', chip: 'Offer 50-year and other very long-term home mortgages', cat: 'housing', parent: 'housing', stanceKeys: [], keywords: ['50-year mortgage','50 year mortgage','fifty-year mortgage','fifty year mortgage','long-term mortgage','long term mortgage','40-year mortgage','mortgage term','mortgage length'] },
+
       // More keys pass, batch 3 (Dec 2026); keys only, no position seeded.
       // SCOPE (institutional_homebuyers): large investors and corporate landlords buying single-family homes. A separate key:
       // housing supply advocates and affordability advocates can split on this, so it does not
@@ -2103,7 +2114,7 @@
     var CORE_NATIONAL_ISSUES = [
       { key: 'economy_cost_of_living', label: '💵 Economy, Cost of Living & Infrastructure',
         blurb: 'Jobs, wages, inflation, taxes on households, housing, the cost of raising children, money and digital assets, the rules the tech and AI industries build under, and the public works — roads, transit, broadband — the rest of it runs on.',
-        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation'] },
+        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','housing_long_term_mortgages','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
         keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits'] },

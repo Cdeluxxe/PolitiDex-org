@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 254,
+  "count": 255,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -121,6 +121,7 @@
     "housing",
     "housing_build",
     "housing_first_time",
+    "housing_long_term_mortgages",
     "housing_support",
     "illegal_fishing",
     "immig_balance",
@@ -1634,6 +1635,17 @@
       "american dream",
       "mortgage rate",
       "closing costs"
+    ],
+    "housing_long_term_mortgages": [
+      "50-year mortgage",
+      "50 year mortgage",
+      "fifty-year mortgage",
+      "fifty year mortgage",
+      "long-term mortgage",
+      "long term mortgage",
+      "40-year mortgage",
+      "mortgage term",
+      "mortgage length"
     ],
     "housing_support": [
       "affordable housing",

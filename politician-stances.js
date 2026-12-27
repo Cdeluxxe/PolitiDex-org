@@ -9026,6 +9026,24 @@
         sources:[
           { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-11-24", date:"2025-11-24", link:"https://x.com/RepThomasMassie/status/1992971518696153287", excerpt:"\"Oh boy, more 4D chess? A vote to extend Obamacare… that’s the Republican solution to health care?\"" }
         ] },
+      // ── Thomas Massie looser-match X stance (Dec 27, 2026) ──
+      { topic:"Long-Term Mortgages", icon:"🏦", pos:"oppose", issueKey:"housing_long_term_mortgages", issueStance:"oppose", claim:'campaign',
+        text:"Criticizing 50-year mortgages, he posted: “How is “here, enjoy this 50 year mortgage” different from “you will own nothing and you will like it””",
+        evidence:"Post on X, November 9, 2025, asking how offering a 50-year mortgage is different from “you will own nothing and you will like it.”",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2025-11-09.",
+        source:{label:"x.com — social media post, 2025-11-09", url:"https://x.com/RepThomasMassie/status/1987537420263338275"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2025-11-09", date:"2025-11-09", link:"https://x.com/RepThomasMassie/status/1987537420263338275", excerpt:"\"How is “here, enjoy this 50 year mortgage” different from “you will own nothing and you will like it”\"" }
+        ] },
+      // ── Thomas Massie looser-match X stance (Dec 27, 2026) ──
+      { topic:"Balance the Federal Budget", icon:"⚖️", pos:"support", issueKey:"gov_balance", issueStance:"support", claim:'campaign',
+        text:"On the debt badge he invented, he posted: “3 years ago I invented this debt badge and began wearing it everyday in Congress to bring attention to our spending problem. This is serial #001. I made the case from copper roof flashing I had in my basement. Sadly it was $31 trillion then, but now it’s $39 trillion!”",
+        evidence:"Post on X, April 20, 2026, holding serial #001 of the debt badge he invented and has worn every day in Congress to bring attention to the national debt, which he said rose from $31 trillion to $39 trillion.",
+        detail:"Campaign claim, not a vote — x.com — social media post, 2026-04-20.",
+        source:{label:"x.com — social media post, 2026-04-20", url:"https://x.com/RepThomasMassie/status/2046033838455832895"},
+        sources:[
+          { type:"social media post (own X account, @RepThomasMassie)", label:"x.com — social media post, 2026-04-20", date:"2026-04-20", link:"https://x.com/RepThomasMassie/status/2046033838455832895", excerpt:"\"3 years ago I invented this debt badge and began wearing it everyday in Congress to bring attention to our spending problem. This is serial #001. I made the case from copper roof flashing I had in my basement. Sadly it was $31 trillion then, but now it’s $39 trillion!\"" }
+        ] },
     ],
     owens: [
       { topic:'Background-Check Bills', icon:'🦺', pos:'oppose', issueKey:'gun_safety', issueStance:'oppose', text:'Opposing the 2021 background-check bills, said "in this last week, I received over 1,000 emails from constituents in strong opposition to these anti-gun bills," describing the right to own a gun as "granted to me by God" and something that "cannot be taken away from me by D.C. bureaucrats."', source:{label:'Washington Examiner, March 11, 2021', url:'https://www.washingtonexaminer.com/news/burgess-owens-slams-gun-control-legislation-right-own-gun-granted-god'} },

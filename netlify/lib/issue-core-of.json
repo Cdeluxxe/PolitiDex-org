@@ -17,6 +17,7 @@
     "housing_build": "economy_cost_of_living",
     "housing_support": "economy_cost_of_living",
     "housing_first_time": "economy_cost_of_living",
+    "housing_long_term_mortgages": "economy_cost_of_living",
     "homeless": "economy_cost_of_living",
     "property_tax": "economy_cost_of_living",
     "tariffs_china": "economy_cost_of_living",

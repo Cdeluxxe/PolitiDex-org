@@ -435,6 +435,12 @@
       pole: 'Advanced = the vote added, kept or tightened rules on how plans use prior authorization. Against = it repealed, loosened or blocked them.',
     },
     // Drug & Vaccine Liability key (Dec 18, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    // Long-Term Mortgages key (Dec 27, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    housing_long_term_mortgages: {
+      inn: 'Very long mortgage terms: 50-year mortgages and other proposals to stretch home loans well past the standard 30 years.',
+      out: 'Help for first-time and young buyers such as down payments and starter homes (Help First-Time Buyers), housing supply and zoning (Build More Housing), and affordability as a whole (Housing Affordability).',
+      pole: 'Advanced = the vote offered, backed or expanded 50-year or other very long mortgage terms. Against = it rejected, blocked or limited such terms.',
+    },
     // SNAP Nutrition Rules key (Dec 27, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
     snap_nutrition_rules: {
       inn: 'What SNAP benefits may be spent on: nutrition rules such as barring sugary drinks, candy or other unhealthy items, and MAHA-style healthy-food rules for SNAP purchases.',
@@ -695,6 +701,7 @@
     prior_auth_reform: "Whether to set rules on how health plans use prior authorization, such as decision deadlines, public reporting and limits on automated denials.",
     federal_childcare_role: "Whether the federal government should fund or provide childcare services.",
     snap_nutrition_rules: "Whether to restrict what SNAP benefits can buy, such as sugary drinks and other unhealthy items.",
+    housing_long_term_mortgages: "Whether to offer 50-year and other very long-term home mortgages.",
     pharma_liability: "Whether to end or narrow federal lawsuit shields for pharmaceutical, vaccine and medical-product manufacturers so injured patients can sue in court.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",

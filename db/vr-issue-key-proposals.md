@@ -571,3 +571,11 @@ eight are standalone. No key was refused.
 - **Family:** Government Spending, Debt & Waste.
 - **Bills:** none mapped.
 - **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001066.
+
+## Long-Term Mortgages key (1 key)
+
+- **Parent: housing (Housing Affordability):** housing_long_term_mortgages. Added at the owner's request (Dec 27, 2026) for Thomas Massie's X post criticizing 50-year mortgages. housing_first_time tracks help for first-time and young buyers; this key tracks very long mortgage terms, such as 50-year mortgages.
+- **Direction note:** 'support' = offer, back or expand 50-year or other very long mortgage terms. 'oppose' = reject or criticize 50-year or other very long mortgage terms.
+- **Family:** Economy, Cost of Living & Infrastructure.
+- **Bills:** none mapped.
+- **Database:** the key goes into dd_issue_keys and issue_nodes in migration 20270101001067.
