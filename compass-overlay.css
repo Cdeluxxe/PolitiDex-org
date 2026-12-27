@@ -2143,15 +2143,15 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   max-width: calc(100vw - 16px);
 }
 .pdx-co-tuck-tab[hidden] { display: none !important; }
-/* Minimized "< Compass" pill: bottom-left, level with the FAB (14px).
+/* Minimized "< Compass" pill: bottom-right, same spot as the FAB (14px).
    The global button rule (button:not(.close-btn):not(.browse-search-clear)
    { position: relative }) outranks the class rule above, which dropped the
    pill into normal flow at the top-left. Pin it with !important. */
 .pdx-co-tuck-tab,
 #pdx-compass-tuck-tab {
   position: fixed !important;
-  left: 12px !important;
-  right: auto !important;
+  right: 12px !important;
+  left: auto !important;
   top: auto !important;
   bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
 }
