@@ -7,8 +7,8 @@
 
 #pdx-compass-overlay {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right, 0px));
-  bottom: calc(max(1rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));
   max-width: calc(100vw - 16px);
   z-index: 9400;
   display: flex;
@@ -551,8 +551,8 @@ html.pdx-co-reduced-motion .pdx-co-truth-bloom,
 /* Compact resting orb on mobile so it stays clear of right-aligned card badges */
 @media (max-width: 640px) {
   #pdx-compass-overlay {
-    right: max(10px, env(safe-area-inset-right, 0px));
-    bottom: calc(max(0.45rem, env(safe-area-inset-bottom, 0px)) + var(--pdx-co-lift, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px) + var(--pdx-co-lift, 0px));
     max-width: calc(100vw - 20px);
   }
   #pdx-compass-overlay[data-mode="idle"] .pdx-co-orb { width: 2.7rem; height: 2.7rem; }
@@ -1104,7 +1104,7 @@ html.pdx-co-reduced-motion .pdx-co-spotlight { animation: none !important; }
   /* Sit low on the right edge (was vertically centered at 52%, where it covered
      card text on phones). Clear of bottom bars / safe area. */
   top: auto !important;
-  bottom: calc(max(88px, env(safe-area-inset-bottom, 0px) + 72px)) !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
   transform: none;
 }
 #pdx-compass-overlay[data-roam-mode="dock"][data-mode="idle"] .pdx-co-orb-wrap {
@@ -2143,6 +2143,18 @@ html[data-pdx-compass-surface="active"] #pdx-eye-compass-btn {
   max-width: calc(100vw - 16px);
 }
 .pdx-co-tuck-tab[hidden] { display: none !important; }
+/* Minimized "< Compass" pill: bottom-right, same spot as the FAB (14px).
+   The global button rule (button:not(.close-btn):not(.browse-search-clear)
+   { position: relative }) outranks the class rule above, which dropped the
+   pill into normal flow at the top-left. Pin it with !important. */
+.pdx-co-tuck-tab,
+#pdx-compass-tuck-tab {
+  position: fixed !important;
+  right: 12px !important;
+  left: auto !important;
+  top: auto !important;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+}
 .pdx-co-tuck-tab svg { width: 14px; height: 14px; flex: none; display: block; }
 .pdx-co-tuck-tab:hover,
 .pdx-co-tuck-tab:focus-visible { border-color: #fde68a; background: rgba(19, 35, 63, 0.98); outline: none; }

@@ -2220,7 +2220,55 @@
     if (t.length > 260) t = t.slice(0, 260).replace(/\s+\S*$/, '') + '…';
     return t;
   }
-  function fillMeasureWhy(official) {
+  function topicTouchCount(official, id, key) {
+    try {
+      if (official && official.plains && official.plains[id] && official.plains[id][key]) {
+        var pl = official.plains[id][key];
+        if (Array.isArray(pl)) {
+          var n = pl.filter(function (x) { return typeof x === 'string' ? !!x.trim() : !!(x && x.line && String(x.line).trim()); }).length;
+          if (n > 0) return n;
+        }
+      }
+    } catch (e) {}
+    return 1;
+  }
+  function touchLabel(n) {
+    return n === 1 ? 'Affects this topic 1 way' : ('Affects this topic ' + n + ' ways');
+  }
+  function touchTitle(n) {
+    return n === 1
+      ? '1 provision or way this bill touches this topic'
+      : (n + ' provisions or ways this bill touches this topic');
+  }
+  function stanceOfMeasure(m) {
+    var adv = (m && m.adv && m.adv.length) || 0;
+    var opp = (m && m.opp && m.opp.length) || 0;
+    if (adv > 0 && opp === 0) return 'supported';
+    if (opp > 0 && adv === 0) return 'opposed';
+    return 'neutral';
+  }
+  function stanceBadgeHtml(st) {
+    if (st === 'supported') return '<span class="d1-led-stbadge is-supported" data-pdx-stbadge="supported">Supported</span>';
+    if (st === 'opposed') return '<span class="d1-led-stbadge is-opposed" data-pdx-stbadge="opposed">Opposed</span>';
+    return '<span class="d1-led-stbadge is-neutral" data-pdx-stbadge="neutral">Neutral</span>';
+  }
+    function fillMeasureTouches(official) {
+    var badges = document.querySelectorAll('[data-pdx-touch-badge]');
+    for (var i = 0; i < badges.length; i++) {
+      var el = badges[i];
+      var id = el.getAttribute('data-pdx-touch-badge') || '';
+      var key = el.getAttribute('data-pdx-touch-key') || '';
+      var n = topicTouchCount(official, id, key);
+      el.textContent = touchLabel(n);
+      el.setAttribute('data-pdx-touch-n', String(n));
+      el.setAttribute('title', touchTitle(n));
+      if (el.classList) {
+        if (n > 1) el.classList.add('is-multi');
+        else el.classList.remove('is-multi');
+      }
+    }
+  }
+    function fillMeasureWhy(official) {
     var slots = document.querySelectorAll('.d1-led-bwhy[data-pdx-mwhy]');
     for (var i = 0; i < slots.length; i++) {
       var el0 = slots[i];
@@ -2233,6 +2281,7 @@
         el0.setAttribute('data-pdx-mwhy-filled', '1');
       }
     }
+    fillMeasureTouches(official);
   }
   // A `pending` bill whose latest recorded action is its introduction is shown
   // as "Introduced"; one that has moved further (reported from committee, etc.)
@@ -2583,6 +2632,7 @@
     [600, 1500, 3500, 7000].forEach(function (ms) { setTimeout(decorateLedgers, ms); });
   }
   bindLedgerTools();
+  try { loadOfficial(function (d) { if (d) { try { fillMeasureWhy(d); } catch (e) {} try { refreshLawPills(); } catch (e) {} } }); } catch (ePre) {}
 
   function measuresHtml(led) {
     if (!led.measures.length) return '';
@@ -2639,6 +2689,11 @@
         // the bill itself became law, off the bill index's own status.
         '<span class="d1-led-law is-' + esc(st.group) + (st.kind ? ' is-' + esc(st.kind) : '') + '"' +
           ' data-pdx-law-pill="' + esc(bid) + '">' + esc(st.label) + '</span>' +
+        (function () {
+          var tn = topicTouchCount(_official, bid, led.key || '');
+          var mst = stanceOfMeasure(m);
+          return stanceBadgeHtml(mst) + '<span class="d1-led-touch' + (tn > 1 ? ' is-multi' : '') + '" data-pdx-touch-badge="' + esc(bid) + '" data-pdx-touch-key="' + esc(led.key || '') + '" data-pdx-touch-n="' + tn + '" title="' + esc(touchTitle(tn)) + '">' + esc(touchLabel(tn)) + '</span>';
+        }()) +
         // THE WHY-LINE. Under the label it qualifies and above everything the row
         // says about people, because a reader scanning this list is asking what
         // the bill is doing here before they ask who voted on it. Plain text, by

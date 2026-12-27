@@ -1003,6 +1003,12 @@
 
 /* Law status pill on each bill card. */
 .d1-led-law { flex: none; font-weight: 700; padding: 0.16rem 0.42rem; border-radius: 0.4rem; border: 1px solid rgba(255, 255, 255, 0.12); text-transform: none; letter-spacing: 0.03em; font-size: 0.68rem; white-space: nowrap; }
+.d1-led-touch { flex: none; display: inline-flex; align-items: center; font-weight: 700; padding: 0.15rem 0.44rem; border-radius: 999px; border: 1px solid rgba(147, 197, 253, 0.28); background: rgba(96, 165, 250, 0.1); color: #bfdbfe; font-size: 0.67rem; letter-spacing: 0.02em; white-space: nowrap; }
+.d1-led-touch.is-multi { border-color: rgba(245, 200, 66, 0.45); background: rgba(245, 200, 66, 0.14); color: #fde68a; }
+.d1-led-stbadge { flex: none; display: inline-flex; align-items: center; font-weight: 700; padding: 0.15rem 0.44rem; border-radius: 999px; font-size: 0.66rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; border: 1px solid rgba(255,255,255,0.16); }
+.d1-led-stbadge.is-supported { color: #86efac; background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.34); }
+.d1-led-stbadge.is-opposed { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.34); }
+.d1-led-stbadge.is-neutral { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.36); }
 .d1-led-law.is-law { color: #bbf7d0; background: rgba(74, 222, 128, 0.14); border-color: rgba(74, 222, 128, 0.45); }
 .d1-led-law.is-not { color: #dbe4f3; background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.38); }
 .d1-led-law.is-failed, .d1-led-law.is-vetoed { color: #fecaca; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.4); }

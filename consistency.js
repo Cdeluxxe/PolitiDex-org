@@ -1878,6 +1878,9 @@
       // it, because it is the part the row is meant to be read from.
       '.pdxor-why-act{display:block;font-size:0.68rem;color:#c6d4ec;line-height:1.5;margin-top:0.25rem;}' +
       '.pdxor-omni b{color:#c6d4ec;font-weight:700;}' +
+      '.pdxdos-scope-badge{display:inline-flex;align-items:center;gap:0.2rem;font-size:0.62rem;font-weight:700;letter-spacing:0.02em;border-radius:999px;padding:0.08rem 0.44rem;white-space:nowrap;border:1px solid rgba(255,255,255,0.14);}' +
+      '.pdxdos-scope-badge.is-focused{color:#99f6e4;background:rgba(45,212,191,0.12);border-color:rgba(45,212,191,0.36);}' +
+      '.pdxdos-scope-badge.is-omnibus{color:#ddd6fe;background:rgba(196,181,253,0.14);border-color:rgba(196,181,253,0.38);}' +
       '.pdxor-omnichip{display:inline-flex;align-items:center;gap:0.2rem;font-size:0.6rem;font-weight:700;color:#93a6c4;border:1px dashed rgba(147,166,196,0.4);border-radius:999px;padding:0.05rem 0.4rem;white-space:nowrap;cursor:help;}' +
       // Warmer than the omnibus chip and allowed to wrap: this one is a sentence,
       // not a count, and truncating it to one line would lose the bill number that
@@ -2663,7 +2666,7 @@
         'color:#c6d4ec;margin-right:0.3rem;}' +
       '.pdxlg-cut-a{color:#7fd4c1;border-color:rgba(127,212,193,0.45);}' +
       '.pdxlg-cut-o{color:#f2a3a3;border-color:rgba(242,163,163,0.45);}' +
-      '.pdxlg-cut-n{color:#8fa2c0;border-style:dashed;}' +
+      '.pdxlg-cut-n{color:#cbd5e1;border-color:rgba(148,163,184,0.55);background:rgba(148,163,184,0.14);font-weight:700;letter-spacing:0.03em;text-transform:uppercase;}' +
       '.pdxlg-t tr[data-pdxlg-row]{cursor:pointer;}' +
       // Closed, a row is one line: its effect, pointer and Also-on lines show
       // only after a row the reader opened (_lgToggle sets data-pdxlg-open).
@@ -4572,7 +4575,7 @@
     var parts = [];
     if (sp.advances) parts.push(sp.advances + ' advancing');
     if (sp.opposes) parts.push(sp.opposes + ' opposing');
-    if (sp.noSide) parts.push(sp.noSide + ' no side');
+    if (sp.noSide) parts.push(sp.noSide + ' neutral');
     // Named, and never folded into a side: a row with no mapped direction is a
     // gap in our file, said in those words.
     if (sp.unmapped) parts.push(sp.unmapped + ' unmapped');
@@ -12594,6 +12597,33 @@
   function _dosMulti(d) {
     try { return !!(d && d.item && d.item.issues && d.item.issues.length > 1); } catch (e) { return false; }
   }
+  function _dosScopeBadgeHtml(d, pid) {
+    try {
+      var it = d && d.item;
+      if (!it) return '';
+      var n = 0;
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.measureTopicCount === 'function') {
+        n = VR.measureTopicCount(it, pid || '') || 0;
+      }
+      if (!n && Array.isArray(it.issues)) {
+        var seen = Object.create(null);
+        for (var i = 0; i < it.issues.length; i++) {
+          var k = it.issues[i] && it.issues[i].issueKey;
+          if (k && !seen[k]) { seen[k] = 1; n++; }
+        }
+      }
+      if (n <= 0) return '';
+      var isExec = !!(d.lane === 'exec' || (it.kind && /exec|order|sign|veto/i.test(String(it.kind))));
+      if (n >= 3) {
+        var lbl = isExec ? 'Multi-action' : 'Omnibus';
+        var tip = (isExec ? 'Broad multi-action executive measure' : 'Omnibus / multi-issue bill') + ' covering ' + n + ' topics';
+        return '<span class="pdxdos-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">🧩 ' + lbl + '</span>';
+      }
+      var fTip = (isExec ? 'Focused executive action' : 'Focused bill') + ' covering ' + n + ' topic' + (n === 1 ? '' : 's');
+      return '<span class="pdxdos-scope-badge is-focused" data-pdx-bill-scope="focused" title="' + escAttr(fTip) + '">🎯 Focused</span>';
+    } catch (e) { return ''; }
+  }
 
   // ── the row face's sentence budget ──────────────────────────────────────────
   // Curated prose arrives in two very different lengths. The ✒️ lane's per-issue
@@ -15155,6 +15185,7 @@
       (_vw && !nos ? '<span class="pdxdos-rec-act">' + esc(_vw) + '</span>' : '') +
       (d.held ? '<span class="pdxdos-rec-vd pdxdos-rec-hold">Not scored</span>'
         : (dir ? '<span class="pdxdos-rec-dir" data-pdxdos-cut="' + dir + '">' + esc(_ledDirShort(dir)) + '</span>' : '')) +
+      _dosScopeBadgeHtml(d, pid) +
       (d.date ? '<span class="pdxdos-rec-st">' + esc(_dosDay(d.date)) + '</span>' : '') +
       '</span>' +
       (_eff ? '<span class="pdxdos-rec-eff' + (d.effLine ? '' : ' pdxdos-rec-ptr') + '">' + esc(_eff) + '</span>' : '') +
@@ -17177,11 +17208,12 @@
   // country subject has no pole and prints no chip; an act with no side says so
   // rather than leaving the cell blank.
   function _dosCutChip(p, issueKey) {
-    if (_DOS_LEDGER_NO_SIDE[issueKey]) return '';
     var dir = p && p.dir;
-    if (dir === 'advances') return '<span class="pdxlg-cut pdxlg-cut-a" data-pdxlg-cut="advances">' + esc(_ledDirShort(dir)) + '</span>';
-    if (dir === 'opposes') return '<span class="pdxlg-cut pdxlg-cut-o" data-pdxlg-cut="opposes">' + esc(_ledDirShort(dir)) + '</span>';
-    return '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">No side</span>';
+    if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      if (dir === 'advances') return '<span class="pdxlg-cut pdxlg-cut-a" data-pdxlg-cut="advances">' + esc(_ledDirShort(dir)) + '</span>';
+      if (dir === 'opposes') return '<span class="pdxlg-cut pdxlg-cut-o" data-pdxlg-cut="opposes">' + esc(_ledDirShort(dir)) + '</span>';
+    }
+    return '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">NEUTRAL / PROCEDURAL</span>';
   }
 
   // ── HOW THIS ROW WAS CODED, IN ONE LABELLED PLACE ───────────────────────────
@@ -17977,7 +18009,7 @@
       esc(_ledDirShort('advances')) + (a && o ? ' ' + a : '') + '</span>';
     if (o) out += '<span class="pdxlg-cut pdxlg-cut-o" data-pdxlg-cut="opposes">' +
       esc(_ledDirShort('opposes')) + (a && o ? ' ' + o : '') + '</span>';
-    if (!a && !o && z) out += '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">No side</span>';
+    if (z) out += '<span class="pdxlg-cut pdxlg-cut-n" data-pdxlg-cut="none">NEUTRAL / PROCEDURAL' + ((a || o) ? ' ' + z : '') + '</span>';
     return out;
   }
   function _dosFoldDate(rows) {
@@ -18117,6 +18149,12 @@
         escAttr(t.advances + ' ' + (t.advances === 1 ? 'bill/order' : 'bills & orders') + ' for issue, ' + t.opposes + ' against issue') + '">' +
         '<span class="pdxlg-big-a" data-pdxlg-big-for="' + t.advances + '"><b>' + t.advances + '</b><span>▲ for issue</span></span>' +
         '<span class="pdxlg-big-o" data-pdxlg-big-against="' + t.opposes + '"><b>' + t.opposes + '</b><span>▼ against issue</span></span>' +
+        (function () {
+          var rem = Math.max(t.noSide || 0, (t.acts || 0) - (t.advances || 0) - (t.opposes || 0));
+          return rem > 0
+            ? '<span class="pdxlg-big-n" data-pdxlg-big-neutral="' + rem + '"><b>' + rem + '</b><span>• neutral / procedural</span></span>'
+            : '';
+        }()) +
       '</div>') +
       // FOR AND AGAINST WHAT. The issue, not the stated position — those are two
       // different questions with two different answers, and the second one lives
@@ -23283,8 +23321,10 @@
       esc(t.bills + ' ' + noun) + ' \u00b7 ' +
       esc(t.acts + ' formal ' + (t.acts === 1 ? 'act' : 'acts'));
     if (!_DOS_LEDGER_NO_SIDE[issueKey]) {
+      var remH = Math.max(t.noSide || 0, (t.acts || 0) - (t.advances || 0) - (t.opposes || 0));
       html += ' \u00b7 <span class="pdxgap-htally-a">' + esc(String(t.advances)) + ' for issue</span>' +
-        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against issue</span>';
+        ' \u00b7 <span class="pdxgap-htally-o">' + esc(String(t.opposes)) + ' against issue</span>' +
+        (remH > 0 ? ' \u00b7 <span class="pdxgap-htally-n" data-pdxgap-htally-neutral="' + remH + '">' + esc(String(remH)) + ' neutral / procedural</span>' : '');
     }
     return html + '</button>';
   }

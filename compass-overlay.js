@@ -817,10 +817,13 @@
   function avoidCollisions() {
     if (!ui) return;
     {
+      // Only a real PolitiDex bottom bar lifts the resting FAB. Generic fixed
+      // bottom elements (such as the Netlify Deploy Preview "Collaborate / Log in"
+      // drawer) are ignored, so the FAB stays anchored at the bottom-right.
       try {
-        var chromeD = bottomChromeHeight();
-        ui.root.style.setProperty('--pdx-co-lift', chromeD ? chromeD + 14 + 'px' : '0px');
-        if (chromeD) return;
+        var barD = politidexBottomBarHeight();
+        ui.root.style.setProperty('--pdx-co-lift', barD ? (barD + 8) + 'px' : '0px');
+        if (barD) return;
       } catch (e) {}
     }
     try {
@@ -831,7 +834,7 @@
         var r = fab.getBoundingClientRect();
         if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 &&
             r.right > root.innerWidth - 260 && r.bottom > root.innerHeight - 200) {
-          lift = Math.ceil(r.height + 18);
+          lift = Math.min(Math.ceil(r.height + 12), 56);
         }
       }
       ui.root.style.setProperty('--pdx-co-lift', lift + 'px');
@@ -4024,7 +4027,7 @@
     clearFocusEasing();
     if (wasDocked) undock();
     setOrbScale('normal');
-    if (readSettings().roamingMode === 'roam' && ui.root.getAttribute('data-mode') === 'idle') {
+    if (wasWalking && readSettings().roamingMode === 'roam' && ui.root.getAttribute('data-mode') === 'idle') {
       ui.root.classList.add('pdx-co-yielding');
       if (yieldTimer) clearTimeout(yieldTimer);
       yieldTimer = setTimeout(function () {
@@ -6022,6 +6025,27 @@
 
   /* Height of fixed bottom chrome overlapping the bottom edge (e.g. the
      "Collaborate / Log in" bar on Deploy Previews, app bottom bars). */
+  /* Height of a visible PolitiDex bottom bar (e.g. the Journey breadcrumb bar
+     .pj-bar.is-open) overlapping the bottom edge. Third-party or preview chrome
+     is deliberately not counted. */
+  function politidexBottomBarHeight() {
+    var h = 0;
+    try {
+      var vh = root.innerHeight || 0;
+      var bars = doc.querySelectorAll('.pj-bar.is-open, [data-pdx-bottom-bar]');
+      for (var i = 0; i < bars.length; i++) {
+        var b = bars[i];
+        if (b.closest && b.closest('#' + ROOT_ID)) continue;
+        var cs = root.getComputedStyle(b);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position !== 'fixed') continue;
+        var r = b.getBoundingClientRect();
+        if (r.height < 20 || r.height > vh * 0.3) continue;
+        if (r.bottom >= vh - 24 && r.top > vh * 0.6) h = Math.max(h, Math.ceil(vh - r.top));
+      }
+    } catch (e) {}
+    return h;
+  }
+
   function bottomChromeHeight() {
     var h = 0;
     try {
@@ -6311,6 +6335,7 @@
     doc.addEventListener('touchmove', function (ev) {
       if (!ev.touches || !ev.touches.length) return;
       if (ui && ui.root && ui.root.contains(ev.target)) return;
+      if (!walkthroughActive && !dockTarget) return;
       var dx = Math.abs(ev.touches[0].clientX - touchStartX);
       var dy = Math.abs(ev.touches[0].clientY - touchStartY);
       if (dx > 24 || dy > 24) yieldActiveGlide();

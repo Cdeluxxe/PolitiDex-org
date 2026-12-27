@@ -3410,3 +3410,10 @@
 .pdxwa-oc-snip { flex: 1 0 100%; min-width: 0; margin-top: 0.15rem; font-size: 0.74rem; line-height: 1.35;
   color: #c9d6ea; font-style: italic; overflow-wrap: break-word;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Strongest patterns / stated stances right-side metadata & direct votes jump */
+.pdxwa-shape-meta-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.32rem; margin-top: 0.25rem; }
+.pdxwa-shape-ev { display: inline-flex; align-items: center; font-size: 0.68rem; font-weight: 700; color: #bfdbfe; background: rgba(96, 165, 250, 0.14); border: 1px solid rgba(147, 197, 253, 0.32); border-radius: 999px; padding: 0.08rem 0.44rem; white-space: nowrap; }
+.pdxwa-shape-pct { display: inline-flex; align-items: center; font-size: 0.68rem; font-weight: 700; color: #86efac; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.34); border-radius: 999px; padding: 0.08rem 0.44rem; white-space: nowrap; }
+.pdxwa-shape-votes-go { display: inline-flex; align-items: center; gap: 0.22rem; cursor: pointer; font-size: 0.7rem; font-weight: 700; color: #fde68a; background: rgba(245, 200, 66, 0.12); border: 1px solid rgba(245, 200, 66, 0.38); border-radius: 999px; padding: 0.18rem 0.56rem; white-space: nowrap; margin-left: auto; }
+.pdxwa-shape-votes-go:hover, .pdxwa-shape-votes-go:focus-visible { background: rgba(245, 200, 66, 0.22); border-color: #f5c842; color: #fef08a; outline: none; }

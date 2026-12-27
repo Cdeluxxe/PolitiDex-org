@@ -145,7 +145,37 @@
       '.vr-legend b{color:#eef4ff;font-weight:700;}',
       '.vr-dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.3rem;vertical-align:middle;}',
       /* filters */
-      '.vr-filters{margin-bottom:.9rem;}',
+      '.vr-quickjump{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:.34rem;margin:0 -.25rem .75rem;padding:.38rem .55rem;background:#0a0f1e;border:1px solid rgba(147,197,253,.24);border-radius:.65rem;box-shadow:0 4px 16px rgba(0,0,0,.45);}',
+      '.vr-quickjump::-webkit-scrollbar{display:none;}',
+      'details.vr-card{padding:0;overflow:hidden;}',
+      'details.vr-card>summary.vr-card-sum{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.24rem;padding:.5rem .65rem;user-select:none;}',
+      'details.vr-card>summary.vr-card-sum::-webkit-details-marker{display:none;}',
+      '.vr-card-sum-row{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;}',
+      '.vr-card-sum-left{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap;min-width:0;}',
+      '.vr-card-sum-right{display:flex;align-items:center;gap:.35rem;flex:none;}',
+      '.vr-card-sum-title{font-size:.8rem;font-weight:600;color:#e6eefc;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}',
+      'details.vr-card[open]>summary.vr-card-sum .vr-card-sum-title{white-space:normal;overflow:visible;}',
+      '.vr-card-chev{font-size:.72rem;color:#7596c0;transition:transform .15s;display:inline-block;}',
+      'details.vr-card[open]>summary.vr-card-sum .vr-card-chev{transform:rotate(180deg);color:#93c5fd;}',
+      '.vr-card-body{padding:0 .65rem .55rem;border-top:1px solid rgba(255,255,255,.06);padding-top:.45rem;}',
+      '.vr-qj-lbl{font-family:"Barlow Condensed",sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#7596c0;margin-right:.15rem;}',
+      '.vr-qj-btn{display:inline-flex;align-items:center;gap:.26rem;cursor:pointer;background:rgba(96,165,250,.11);border:1px solid rgba(147,197,253,.28);color:#dbeafe;border-radius:999px;padding:.24rem .62rem;font-size:.73rem;font-weight:600;line-height:1.2;transition:background .15s,border-color .15s;}',
+      '.vr-qj-btn:hover,.vr-qj-btn:focus-visible{background:rgba(96,165,250,.22);border-color:rgba(147,197,253,.55);color:#fff;outline:none;}',
+      '.vr-filters{position:static;margin-bottom:.8rem;}',
+      '.vr-filter-bar{display:flex;align-items:center;gap:.45rem;margin-top:.45rem;flex-wrap:wrap;}',
+      '.vr-filter-toggle{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;background:rgba(10,15,30,.6);border:1px solid rgba(255,255,255,.14);color:#cbd9ec;border-radius:999px;padding:.28rem .68rem;font-size:.74rem;font-weight:600;transition:border-color .15s,background .15s;}',
+      '.vr-filter-toggle:hover,.vr-filter-toggle:focus-visible{border-color:rgba(96,165,250,.55);color:#fff;outline:none;}',
+      '.vr-filter-toggle.has-active{background:rgba(96,165,250,.16);border-color:rgba(96,165,250,.5);color:#dbeafe;}',
+      '.vr-filter-clear-inline{cursor:pointer;background:transparent;border:1px solid rgba(248,113,113,.35);color:#fca5a5;border-radius:999px;padding:.22rem .55rem;font-size:.71rem;font-weight:600;}',
+      '.vr-filter-clear-inline:hover{background:rgba(248,113,113,.14);color:#fecaca;}',
+      '.vr-controls[hidden]{display:none!important;}',
+      '.vr-scope-badge{font-weight:700;letter-spacing:.02em;}',
+      '.vr-scope-badge.is-focused{background:rgba(45,212,191,.13);border-color:rgba(45,212,191,.38);color:#99f6e4;}',
+      '.vr-scope-badge.is-omnibus{background:rgba(196,181,253,.14);border-color:rgba(196,181,253,.38);color:#ddd6fe;}',
+      '.vr-stage-pill{display:inline-flex;align-items:center;gap:.24rem;font-size:.67rem;font-weight:700;letter-spacing:.02em;color:#fde68a;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.34);border-radius:999px;padding:.08rem .46rem;white-space:nowrap;}',
+      '.vr-bill-cluster{border:1px solid rgba(147,197,253,.2);border-radius:.75rem;padding:.45rem .5rem .35rem;margin-bottom:.55rem;background:rgba(15,23,42,.38);}',
+      '.vr-bill-cluster-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font-size:.71rem;font-weight:700;color:#93c5fd;margin:0 0 .4rem;padding:0 .15rem;}',
+      '.vr-bill-cluster-sub{font-weight:500;color:#8fa4c6;font-size:.68rem;}',
       '.vr-chips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.35rem;-webkit-overflow-scrolling:touch;}',
       '.vr-chip{flex:none;cursor:pointer;background:rgba(10,15,30,.5);border:1px solid rgba(255,255,255,.12);color:#c8d6ec;border-radius:999px;padding:.32rem .7rem;font-size:.78rem;white-space:nowrap;transition:all .15s;}',
       '.vr-chip:hover{border-color:rgba(96,165,250,.5);color:#eaf1ff;}',
@@ -227,9 +257,12 @@
       '.vr-omni-touch{font-size:.78rem;color:#cbd9ec;line-height:1.5;margin:0 0 .4rem;}',
       '.vr-omni-touch b{color:#e6eefc;font-weight:700;}',
       '.vr-omni-sep{color:#5f7aa8;padding:0 .1rem;}',
-      '.vr-omni-rows{border-top:1px solid rgba(255,255,255,.06);padding-top:.3rem;}',
+      '.vr-omni-rows{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;border-top:1px solid rgba(255,255,255,.06);padding-top:.32rem;}',
       '.vr-omni-cap{font-size:.66rem;color:#7596c0;letter-spacing:.03em;margin-bottom:.15rem;}',
-      '.vr-omni-row{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;padding:.2rem 0;font-size:.75rem;color:#cbd9ec;line-height:1.4;}',
+      '.vr-omni-row{display:inline-flex;align-items:center;gap:.26rem;padding:.16rem .42rem;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);font-size:.7rem;color:#cbd9ec;line-height:1.25;max-width:100%;}',
+      '.vr-omni-more{margin-top:.35rem;}',
+      '.vr-omni-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.25rem;font-size:.7rem;font-weight:600;color:#93c5fd;padding:.16rem .5rem;border-radius:999px;background:rgba(96,165,250,.1);border:1px solid rgba(147,197,253,.28);}',
+      '.vr-omni-more>summary::-webkit-details-marker{display:none;}',
       '.vr-omni-issue{font-weight:600;color:#e6eefc;}',
       /* branch-tinted issue tags (approved mockup, #1769/#1772 palette). Driven entirely by
          the inline --pdx-ic / --pdx-ic-ink / --pdx-ic-soft vars from PDXIssueColors.skin();
@@ -1522,31 +1555,44 @@
       return '<b>' + esc(c.label) + '</b>';
     }).join('<span class="vr-omni-sep" aria-hidden="true"> · </span>');
 
-    // Layer 2 — what this vote did to each of them, in the same order.
+    // Layer 2 — compact wrapping chips for each touched issue (collapsing overflow
+    // beyond 4 issues into an inline disclosure so omnibus bills stay scannable).
     var ex = rwItemIsExec(item);
-    var rows = comps.map(function (c) {
+    var COMPACT_CAP = 4;
+    function renderCompChip(c) {
       var eff = '';
-      if (c.effect === 'advances') eff = '<span class="vr-omni-eff vr-omni-eff-adv">' + (ex ? 'this action advances it' : 'this vote advances it') + '</span>';
-      else if (c.effect === 'opposes') eff = '<span class="vr-omni-eff vr-omni-eff-opp">' + (ex ? 'this action cuts against it' : 'this vote cuts against it') + '</span>';
-      var v = c.hasStance && _OMNI_VERDICT[c.verdict]
-        ? '<span class="vr-omni-v ' + _OMNI_VERDICT[c.verdict].cls + '">' + esc(_OMNI_VERDICT[c.verdict].label) + '</span>'
-        : '';
-      return '<div class="vr-omni-row">' +
+      if (c.effect === 'advances') {
+        eff = '<span class="vr-omni-eff vr-omni-eff-adv" title="' + escAttr(ex ? 'This action advances it' : 'This vote advances it') + '">▲</span>';
+      } else if (c.effect === 'opposes') {
+        eff = '<span class="vr-omni-eff vr-omni-eff-opp" title="' + escAttr(ex ? 'This action cuts against it' : 'This vote cuts against it') + '">▼</span>';
+      }
+      var v = '';
+      if (c.hasStance && _OMNI_VERDICT[c.verdict]) {
+        var shortV = c.verdict === 'consistent' ? '✓' : c.verdict === 'contradicts' ? '⚠' : c.verdict === 'mixed' ? '~' : '';
+        v = shortV
+          ? '<span class="vr-omni-v ' + _OMNI_VERDICT[c.verdict].cls + '" title="' + escAttr(_OMNI_VERDICT[c.verdict].label) + '">' + shortV + '</span>'
+          : '';
+      }
+      return '<span class="vr-omni-row">' +
         '<span class="vr-omni-issue"' + vrIcAttr(c.issueKey) + '>' + esc(c.label) + '</span>' + eff + v +
-      '</div>';
-    }).join('');
+      '</span>';
+    }
+    var headChips = comps.slice(0, COMPACT_CAP).map(renderCompChip).join('');
+    var tailComps = comps.slice(COMPACT_CAP);
+    var tailHtml = tailComps.length
+      ? '<details class="vr-omni-more" data-vr-omni-more="1">' +
+          '<summary>+' + tailComps.length + ' more issue' + (tailComps.length === 1 ? '' : 's') + ' ▾</summary>' +
+          '<div class="vr-omni-rows">' + tailComps.map(renderCompChip).join('') + '</div>' +
+        '</details>'
+      : '';
 
-    // The lead now carries the same spread the badge summarises, so the two never
-    // disagree — both read from _multiIssueSpread over these very components.
     var sp = (typeof window._multiIssueSpread === 'function') ? window._multiIssueSpread(brk) : null;
     var lead = sp ? ('Multi-issue bill · ' + esc(sp.label)) : ('Multi-issue bill · one ' + (ex ? 'action' : 'vote') + ', ' + brk.count + ' issues');
 
     return '<div class="vr-omni">' +
       '<div class="vr-omni-lead">' + lead + '</div>' +
-      '<div class="vr-omni-rows">' +
-        '<div class="vr-omni-cap">What this one ' + (ex ? 'action' : 'vote') + ' did for each:</div>' +
-        rows +
-      '</div>' +
+      '<div class="vr-omni-rows">' + headChips + '</div>' +
+      tailHtml +
     '</div>';
   }
 
@@ -1747,7 +1793,86 @@
     } catch (e) { return ''; }
   }
 
-  function cardHtml(item, positionMap) {
+  // ── Focused vs. Omnibus / Multi-action pill badge ─────────────────────────
+  function vrBillTopicCount(item, pid) {
+    try {
+      if (PDXVotingRecord && typeof PDXVotingRecord.measureTopicCount === 'function') {
+        var n = PDXVotingRecord.measureTopicCount(item, pid || (_state && _state.id) || '');
+        if (n > 0) return n;
+      }
+    } catch (e) {}
+    var seen = Object.create(null), c = 0;
+    var arr = (item && Array.isArray(item.issues)) ? item.issues : [];
+    for (var i = 0; i < arr.length; i++) {
+      var k = arr[i] && arr[i].issueKey;
+      if (k && !seen[k]) { seen[k] = 1; c++; }
+    }
+    return c;
+  }
+
+  function vrBillScopeBadge(item, pid) {
+    var n = vrBillTopicCount(item, pid);
+    if (n <= 0) return '';
+    var ex = rwItemIsExec(item);
+    if (n >= 3) {
+      var lbl = ex ? ('Multi-action · ' + n + ' topics') : ('Omnibus · ' + n + ' topics');
+      var tip = (ex ? 'Broad multi-topic executive action' : 'Omnibus / multi-action bill') + ' covering ' + n + ' distinct issues.';
+      return '<span class="vr-tag vr-omni-tag vr-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">' +
+        LT('omnibus', '🧩 ' + lbl) + '</span>';
+    }
+    var fTip = (ex ? 'Focused executive action' : 'Focused bill') + ' covering ' + n + ' issue' + (n === 1 ? '' : 's') + '.';
+    return '<span class="vr-tag vr-scope-badge is-focused" data-pdx-bill-scope="focused" title="' + escAttr(fTip) + '">🎯 Focused</span>';
+  }
+
+  // ── Distinct vote-stage labeling when a member voted multiple times on one bill ─
+  function vrBillGroupKey(item) {
+    if (!item || !item.number) return '';
+    var num = String(item.number).trim().toLowerCase().replace(/\s+/g, ' ');
+    var cong = item.congress == null ? '' : String(item.congress).trim();
+    return cong + '|' + num;
+  }
+
+  function vrVoteStageLabel(item) {
+    var a = String((item && item.action) || '').trim();
+    if (!a) return item && item.isAmendment ? 'Amendment' : (item && item.isProcedural ? 'Procedural' : 'Roll call');
+    if (/cloture/i.test(a)) return 'Cloture';
+    if (/motion to proceed/i.test(a)) return 'Motion to Proceed';
+    if (/recommit/i.test(a)) return 'Motion to Recommit';
+    if (/table/i.test(a)) return 'Motion to Table';
+    if (/conference/i.test(a)) return 'Conference Report';
+    if (/veto/i.test(a)) return 'Veto Override';
+    if (/concur|agree to.*senate|agree to.*house/i.test(a)) return 'Concurrence';
+    if (/on passage|passage of the bill|final passage/i.test(a)) return 'Final Passage';
+    if (/amendment/i.test(a) || (item && item.isAmendment)) return 'Amendment';
+    if (item && item.kind === 'position') return titleCase(a);
+    return a.length > 28 ? a.slice(0, 26).replace(/\s+\S*$/, '') + '…' : a;
+  }
+
+  function buildStageMap(items) {
+    var byBill = Object.create(null);
+    (items || []).forEach(function (it) {
+      var bk = vrBillGroupKey(it);
+      if (!bk) return;
+      (byBill[bk] = byBill[bk] || []).push(it);
+    });
+    var stageByKey = Object.create(null);
+    Object.keys(byBill).forEach(function (bk) {
+      var arr = byBill[bk];
+      if (arr.length < 2) return;
+      var sorted = arr.slice().sort(function (a, b) {
+        var da = String((a && a.date) || ''), db = String((b && b.date) || '');
+        if (da !== db) return da < db ? -1 : 1;
+        return String((a && a.rollcallId) || '').localeCompare(String((b && b.rollcallId) || ''));
+      });
+      sorted.forEach(function (it, idx) {
+        var rk = window._pdxRecordKey ? window._pdxRecordKey(it) : String(it.measureId || '') + '|' + String(it.date || '') + '|' + idx;
+        stageByKey[rk] = { index: idx + 1, total: sorted.length, stage: vrVoteStageLabel(it) };
+      });
+    });
+    return stageByKey;
+  }
+
+  function cardHtml(item, positionMap, stageInfo) {
     var num = item.number ? '<span class="vr-num">' + LNUM(item.number) + '</span>' : '';
     var date = item.date ? '<span class="vr-date-txt">' + esc(fmtDate(item.date)) + '</span>' : '';
     var vb = verdictBadge(item, positionMap);
@@ -1810,10 +1935,10 @@
     if (item.isProcedural) meta.push('<span class="vr-tag">' + LT('procedural', 'Procedural') + '</span>');
     // Flag the multi-issue case in the pill row too, so it's visible while scanning
     // (and in flat-sort mode, where cards aren't grouped under an issue heading).
-    if (isOmnibusItem(item)) {
-      // Was a hover-only title, which is dead on touch. Now the tag itself opens
-      // the omnibus definition — the concept a first-time visitor needs before
-      // the split below makes any sense.
+    var scopeBdg = vrBillScopeBadge(item, _state && _state.id);
+    if (scopeBdg) {
+      meta.push(scopeBdg);
+    } else if (isOmnibusItem(item)) {
       meta.push('<span class="vr-tag vr-omni-tag">' + LT('omnibus', '🧩 Multi-issue') + '</span>');
     }
 
@@ -1859,18 +1984,30 @@
       ? '<div class="vr-row-links">' + billLinkHtml + src + voteShareBtn(item) + billShareBtn(item) + '</div>'
       : (voteShareBtn(item) + billShareBtn(item));
 
+    var stagePill = stageInfo && stageInfo.total > 1
+      ? '<span class="vr-stage-pill" data-vr-stage="' + stageInfo.index + '/' + stageInfo.total + '" title="' + escAttr('Vote ' + stageInfo.index + ' of ' + stageInfo.total + ' on ' + (item.number || 'this bill') + ': ' + stageInfo.stage) + '">Vote ' + stageInfo.index + ' of ' + stageInfo.total + ' · ' + esc(stageInfo.stage) + '</span>'
+      : '';
     var whoName = (_state && _state.p && _state.p.name) ? String(_state.p.name).trim() : '';
     var whoHtml = whoName
       ? '<div class="vr-card-who"><span class="vr-who-dot" aria-hidden="true"></span>' + esc(whoName) + ' · ' + (exT ? 'Executive Action' : 'Voting Record') + '</div>'
       : '';
-    return '<div class="vr-card" data-vr-key="' + escAttr(window._pdxRecordKey(item)) + '"' + (alignTok ? ' data-vr-align="' + alignTok + '"' : '') + '>' +
-      whoHtml +
-      '<div class="vr-card-top"><div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;">' + num + date + '</div>' + verdictHtml + '</div>' +
-      (item.title ? '<div class="vr-card-title">' + esc(item.title) + '</div>' : '') +
-      reasonHtml +
-      '<div class="vr-meta">' + meta.join('') + '</div>' +
-      note + componentBreakdownHtml(item, positionMap) + rowLinks +
-      '</div>';
+    var posPill = positionPill(item);
+    var sumScope = vrBillScopeBadge(item, _state && _state.id);
+    return '<details class="vr-card" data-vr-collapsible="1" data-vr-key="' + escAttr(window._pdxRecordKey(item)) + '"' + (alignTok ? ' data-vr-align="' + alignTok + '"' : '') + '>' +
+      '<summary class="vr-card-sum">' +
+        '<div class="vr-card-sum-row">' +
+          '<div class="vr-card-sum-left">' + num + posPill + date + stagePill + sumScope + '</div>' +
+          '<div class="vr-card-sum-right">' + verdictHtml + '<span class="vr-card-chev" aria-hidden="true">▾</span></div>' +
+        '</div>' +
+        (item.title ? '<div class="vr-card-sum-title">' + esc(item.title) + '</div>' : '') +
+      '</summary>' +
+      '<div class="vr-card-body">' +
+        whoHtml +
+        reasonHtml +
+        '<div class="vr-meta">' + meta.join('') + '</div>' +
+        note + componentBreakdownHtml(item, positionMap) + rowLinks +
+      '</div>' +
+      '</details>';
   }
   // Exported for the same reason _vrTeachHtml is: a pure item → HTML function that a
   // node harness can render without a DOM, so the card's markup is testable.
@@ -2046,8 +2183,18 @@
         depthNote +
         '</div>';
 
-      var cards = list.filter(function (it) { return !nested[it.measureId]; }).map(function (it) {
-        var html = cardHtml(it, positionMap);
+      var stageMap = buildStageMap(list);
+      var topItems = list.filter(function (it) { return !nested[it.measureId]; });
+      var billOrder = [], billBuckets = Object.create(null);
+      topItems.forEach(function (it, idx) {
+        var bk = vrBillGroupKey(it);
+        var slot = bk ? ('b:' + bk) : ('u:' + idx);
+        if (!billBuckets[slot]) { billBuckets[slot] = []; billOrder.push(slot); }
+        billBuckets[slot].push(it);
+      });
+      var renderOne = function (it) {
+        var rk = window._pdxRecordKey ? window._pdxRecordKey(it) : '';
+        var html = cardHtml(it, positionMap, rk ? stageMap[rk] : null);
         var kids = childrenByParent[it.measureId];
         if (kids && kids.length) {
           html += '<details class="vr-amends"><summary>' + kids.length + ' amendment vote' +
@@ -2056,6 +2203,18 @@
             '</details>';
         }
         return html;
+      };
+      var cards = billOrder.map(function (slot) {
+        var arr = billBuckets[slot];
+        if (arr.length <= 1) return renderOne(arr[0]);
+        var numLbl = arr[0] && arr[0].number ? String(arr[0].number) : 'this bill';
+        return '<div class="vr-bill-cluster" data-vr-bill-cluster="' + escAttr(numLbl) + '">' +
+          '<div class="vr-bill-cluster-head">' +
+            '<span>' + arr.length + ' votes on ' + esc(numLbl) + '</span>' +
+            '<span class="vr-bill-cluster-sub">Distinct roll-call stages</span>' +
+          '</div>' +
+          arr.map(renderOne).join('') +
+        '</div>';
       }).join('');
 
       // "Other records" — the procedural list with no mapped issue — waits
@@ -2165,9 +2324,25 @@
     var procToggle = '<label class="vr-toggle' + (f.hideProcedural ? ' is-active' : '') + '">' +
       '<input type="checkbox" data-vr-filter="hideProcedural"' + (f.hideProcedural ? ' checked' : '') + '> Hide procedural</label>';
 
-    return '<div class="vr-filters">' +
+    var activeCtlCount = 0;
+    if (f.alignment) activeCtlCount++;
+    if (f.chamber) activeCtlCount++;
+    if (f.actionType) activeCtlCount++;
+    if (f.position) activeCtlCount++;
+    if (f.sort) activeCtlCount++;
+    if (f.from || f.to) activeCtlCount++;
+    if (f.hideProcedural) activeCtlCount++;
+    var ctlOpen = !!_state.filtersOpen;
+
+    return '<div class="vr-filters" data-vr-filters="1">' +
       '<div class="vr-chips">' + issueChips + '</div>' +
-      '<div class="vr-controls">' + alignSel + chamberSel + actionSel + posSel + sortSel + dateInputs + procToggle + '</div>' +
+      '<div class="vr-filter-bar">' +
+        '<button type="button" class="vr-filter-toggle' + (activeCtlCount ? ' has-active' : '') + '" data-vr-filters-toggle="1" aria-expanded="' + (ctlOpen ? 'true' : 'false') + '">' +
+          '⚙ Filters' + (activeCtlCount ? ' (' + activeCtlCount + ')' : '') + (ctlOpen ? ' ▴' : ' ▾') +
+        '</button>' +
+        (hasActiveFilters() ? '<button type="button" class="vr-filter-clear-inline" data-vr-clear="1">Clear</button>' : '') +
+      '</div>' +
+      '<div class="vr-controls"' + (ctlOpen ? '' : ' hidden') + '>' + alignSel + chamberSel + actionSel + posSel + sortSel + dateInputs + procToggle + '</div>' +
       '</div>';
   }
 
@@ -2205,8 +2380,12 @@
     if (!_state.filters.sort) {
       listHtml = renderGroups(shownItems, pm);
     } else {
+      var flatStageMap = buildStageMap(shownItems);
       listHtml = shownItems.length
-        ? shownItems.map(function (it) { return cardHtml(it, pm); }).join('')
+        ? shownItems.map(function (it) {
+            var rk = window._pdxRecordKey ? window._pdxRecordKey(it) : '';
+            return cardHtml(it, pm, rk ? flatStageMap[rk] : null);
+          }).join('')
         : noMatchHtml();
     }
 
@@ -2231,8 +2410,16 @@
       ? '<div class="vr-offline">📡 Showing a saved copy — reconnect for the latest and to filter the full record.</div>'
       : '';
 
+    var quickJump = '<nav class="vr-quickjump" aria-label="Jump within profile">' +
+      '<span class="vr-qj-lbl">Jump to</span>' +
+      '<button type="button" class="vr-qj-btn" data-vr-jump="pdx-top">↑ Top</button>' +
+      '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-wordaction">⚖️ Word vs Action</button>' +
+      '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-stancetree">🌳 The Tree</button>' +
+      '<button type="button" class="vr-qj-btn" data-vr-jump="pdxsec-voting">🗳️ Voting Record</button>' +
+      '</nav>';
     root.innerHTML =
       offlineNote +
+      quickJump +
       renderSummary({ summary: data.summary, items: _state.items }, pm) +
       renderFilters() +
       // At most one teaching note, chosen by priority — see teachHtml().
@@ -2267,6 +2454,7 @@
       if (cards[i].getAttribute('data-vr-key') !== want) continue;
       if (!consume) _state.focusKey = '';
       var el = cards[i];
+      if (el && el.tagName === 'DETAILS') el.open = true;
       // 'center' rather than 'start': the profile modal has a sticky nav rail, and
       // centring the card keeps it clear of it without needing to know its height.
       if (el.scrollIntoView) {
@@ -2493,6 +2681,36 @@
 
     section.addEventListener('click', function (e) {
       if (e.target.closest('[data-vr-clear]')) { clearFilters(); return; }
+      var fTog = e.target.closest('[data-vr-filters-toggle]');
+      if (fTog) {
+        _state.filtersOpen = !_state.filtersOpen;
+        var ctls = section.querySelector('.vr-controls');
+        if (ctls) ctls.hidden = !_state.filtersOpen;
+        fTog.setAttribute('aria-expanded', _state.filtersOpen ? 'true' : 'false');
+        fTog.textContent = fTog.textContent.replace(/[▾▴]\s*$/, _state.filtersOpen ? '▴' : '▾');
+        return;
+      }
+      var qj = e.target.closest('[data-vr-jump]');
+      if (qj) {
+        var tgt = qj.getAttribute('data-vr-jump') || '';
+        if (tgt === 'pdx-top') {
+          var mb = document.getElementById('modal-body');
+          if (mb && typeof mb.scrollTo === 'function') mb.scrollTo({ top: 0, behavior: 'smooth' });
+          else if (mb) mb.scrollTop = 0;
+          else if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (tgt === 'pdxsec-stancetree' && !document.getElementById('pdxsec-stancetree') && document.getElementById('pdxsec-stances')) {
+          tgt = 'pdxsec-stances';
+        }
+        if (typeof window._pdxNavJump === 'function') {
+          window._pdxNavJump(tgt, qj);
+        } else {
+          var elT = document.getElementById(tgt);
+          if (elT && elT.scrollIntoView) elT.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
       if (e.target.closest('[data-vr-retry]')) { applyFilters(); return; }
       // Dismiss the omnibus explainer for good — remove it in place (no re-render,
       // so the reader keeps their scroll position) and remember the choice.

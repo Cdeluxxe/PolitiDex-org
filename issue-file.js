@@ -806,7 +806,12 @@
       // Pill first, then the title, so the direction is the first thing on the card.
       // The card itself is tinted from the same reading; a bill with no direction
       // gets neither a pill nor a tint.
-      var pill = dl ? '<span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '';
+      var pill = dl ? '<span class="pdxif-dir is-' + dl.id + '" data-pdx-dir="' + dl.id + '" title="' + esc(dl.tip) + '">' + esc(dl.word) + '</span>' : '<span class="pdxif-dir is-neutral" data-pdx-dir="neutral" title="Does not clearly support or oppose this topic">Neutral</span>';
+      var hid = String(h.sitting || '') + '|' + String(h.number || '');
+      var hpl = official && official.plains && official.plains[hid] && official.plains[hid][key];
+      var htn = (Array.isArray(hpl) && hpl.length) ? hpl.length : 1;
+      var touchPill = '<span class="pdxif-touch' + (htn > 1 ? ' is-multi' : '') + '" data-pdx-touch-badge="' + esc(hid) + '" data-pdx-touch-key="' + esc(key) + '" data-pdx-touch-n="' + htn + '" title="' + esc(htn === 1 ? '1 provision or way this bill touches this topic' : (htn + ' provisions or ways this bill touches this topic')) + '">' + (htn === 1 ? 'Affects this topic 1 way' : ('Affects this topic ' + htn + ' ways')) + '</span>';
+      pill = pill + touchPill;
       var cls = 'pdxif-bill' + (dl ? ' is-' + dl.id : '');
       var attr = dl ? ' data-pdx-bill-dir="' + dl.id + '"' : '';
       // THE TAP KEEPS GOING TO THE BILL'S PAGE (unchanged). Under the link, "how":
@@ -961,6 +966,16 @@
         for (var i = 0; i < slots.length; i++) {
           var slot = slots[i];
           var lines = howLinesFor(official, L, slot.getAttribute('data-pdx-bill-how'), key);
+          var bId = slot.getAttribute('data-pdx-bill-how') || '';
+          var tb = slot.parentNode && slot.parentNode.querySelector && slot.parentNode.querySelector('[data-pdx-touch-badge]');
+          if (tb && bId) {
+            var plArr = official && official.plains && official.plains[bId] && official.plains[bId][key];
+            var tn = (Array.isArray(plArr) && plArr.length) ? plArr.length : (lines && lines.length ? lines.length : 1);
+            tb.textContent = tn === 1 ? 'Affects this topic 1 way' : ('Affects this topic ' + tn + ' ways');
+            tb.setAttribute('data-pdx-touch-n', String(tn));
+            tb.setAttribute('title', tn === 1 ? '1 provision or way this bill touches this topic' : (tn + ' provisions or ways this bill touches this topic'));
+            if (tb.classList) { if (tn > 1) tb.classList.add('is-multi'); else tb.classList.remove('is-multi'); }
+          }
           if (!lines.length) continue;
           try { slot.innerHTML = howHtml(lines); } catch (e) { continue; }
           try { slot.setAttribute('data-pdx-how-has', ''); } catch (e) {}

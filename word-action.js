@@ -4145,6 +4145,67 @@
     } catch (e) {}
   }
 
+  // ── "ISSUES IN THIS SCORE" OPENS BY DEFAULT ────────────────────────────────
+  // The issue-by-issue breakdown (Contradicted first, via openOutcome) should be
+  // visible out of the gate on both Legislative and Executive profiles instead of
+  // waiting behind a closed lid. The lid markup itself stays closed-by-default
+  // (applyLids is shared); once it is in the page, open it through the same
+  // toggleDD the button uses, so the deferred body mounts and the shared
+  // per-profile memory (_pdxRestoreDD) keeps it open across warm repaints.
+  // A reader who closes it afterwards is respected: their close is remembered
+  // per profile and later repaints do not force it back open.
+  var _idxDefaultClosed = {};
+  var _idxDefaultWatched = false;
+  function _idxPidOf(lid) {
+    try {
+      var host = lid && lid.closest && lid.closest('[data-pdxwa-pid]');
+      var pid = host && host.getAttribute('data-pdxwa-pid');
+      return String(pid || window._pdxCurrentProfileId || '');
+    } catch (e) { return String(window._pdxCurrentProfileId || ''); }
+  }
+  function openIndexLidByDefault() {
+    try {
+      if (typeof document === 'undefined' || !document.getElementById) return;
+      var lid = document.getElementById(LID_INDEX_ID);
+      if (!lid || !lid.classList) return;
+      if (lid.classList.contains('dd-open')) return;
+      if (_idxDefaultClosed[_idxPidOf(lid)]) return;
+      if (typeof window.toggleDD === 'function') window.toggleDD(LID_INDEX_ID);
+    } catch (e) {}
+  }
+  function watchIndexLidDefault() {
+    try {
+      if (_idxDefaultWatched || typeof document === 'undefined' || !document.addEventListener) return;
+      _idxDefaultWatched = true;
+      // Remember a reader closing the lid (button tap or keyboard activation
+      // both arrive as click). Read the state after toggleDD has flipped it.
+      document.addEventListener('click', function (e) {
+        try {
+          var btn = e.target && e.target.closest && e.target.closest('#btn-' + LID_INDEX_ID);
+          if (!btn) return;
+          setTimeout(function () {
+            try {
+              var lid = document.getElementById(LID_INDEX_ID);
+              if (!lid || !lid.classList) return;
+              _idxDefaultClosed[_idxPidOf(lid)] = !lid.classList.contains('dd-open');
+            } catch (e2) {}
+          }, 0);
+        } catch (e1) {}
+      }, true);
+      // The lid can arrive after first paint (record still loading) or be rebuilt
+      // by a warm repaint; re-apply whenever the DOM changes, debounced.
+      if (typeof MutationObserver === 'function' && document.documentElement) {
+        var pending = false;
+        var mo = new MutationObserver(function () {
+          if (pending) return;
+          pending = true;
+          setTimeout(function () { pending = false; openIndexLidByDefault(); }, 60);
+        });
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+      }
+    } catch (e) {}
+  }
+
   var _ocArmed = false;
   function armIndex() {
     try {
@@ -4819,6 +4880,7 @@
     if (!html) return '';
     var m = /data-pdxwa="([^"]+)"/.exec(html);
     if (m) { try { setTimeout(function () { bind(m[1], pid, p); }, 0); } catch (e) {} }
+    try { watchIndexLidDefault(); setTimeout(openIndexLidByDefault, 0); setTimeout(openIndexLidByDefault, 400); } catch (e8) {}
     return html + statementsHtml(pid) + statedListHtml(pid);
   }
 
@@ -5729,9 +5791,9 @@
   function shapeNoSideHtml(x) {
     var n = (typeof x.noSide === 'number') ? x.noSide : 0;
     if (n <= 0) return '';
-    var w = x.noSideCount ||
+    var w = String(x.noSideCount ||
       (window._recordNoSidePhrase ? window._recordNoSidePhrase(x) : '') ||
-      (n + ' no side');
+      (n + ' neutral')).replace(/\bno[- ]side\b/gi, 'neutral');
     return '<span class="pdxwa-shape-n pdxwa-shape-n-off">· ' + esc(w) + '</span>';
   }
   function shapeTallyHtml(x) {
@@ -5764,13 +5826,81 @@
   // direction ("Strongly supports · 18 advanced · 0 against"), and on a row where
   // the person never said anything it read like a stated stance. consistency.js's
   // stanceCoverage is the one owner of which it is, so this prints its words.
-  function shapeCovHtml(pid, key) {
+  function shapeEvidenceCount(pid, key) {
+    var best = 0;
+    try {
+      var S = window.ISSUE_STANCE_DATA || {};
+      var arr = S[pid] || [];
+      var seen = {}, srcCount = 0, cardCount = 0;
+      for (var j = 0; j < arr.length; j++) {
+        var c = arr[j];
+        if (!c || c.issueKey !== key) continue;
+        cardCount++;
+        var list = [];
+        if (c.source && (c.source.url || c.source.label)) list.push(c.source.url || c.source.label);
+        if (Array.isArray(c.sources)) {
+          for (var k = 0; k < c.sources.length; k++) {
+            var sc = c.sources[k];
+            if (sc && (sc.link || sc.url || sc.label)) list.push(sc.link || sc.url || sc.label);
+          }
+        }
+        for (var m = 0; m < list.length; m++) {
+          var sk = String(list[m] || '');
+          if (sk && !seen[sk]) { seen[sk] = 1; srcCount++; }
+        }
+      }
+      best = Math.max(best, srcCount || cardCount);
+    } catch (e) {}
+    try {
+      var r = read(pid);
+      var rows = (r && Array.isArray(r.rows)) ? r.rows : [];
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i] && rows[i].key === key) {
+          var row = rows[i];
+          if (row.evidence && typeof row.evidence.public === 'number') best = Math.max(best, row.evidence.public);
+          if (row.stance && Array.isArray(row.stance.evidence)) best = Math.max(best, row.stance.evidence.length);
+          if (row.stance && typeof row.stance.evidenceCount === 'number') best = Math.max(best, row.stance.evidenceCount);
+          if (row.evidence && typeof row.evidence.total === 'number') best = Math.max(best, row.evidence.total);
+        }
+      }
+    } catch (e) {}
+    return best;
+  }
+  function shapeAlignPct(x, pid, key) {
+    try {
+      var r = read(pid);
+      var rows = (r && Array.isArray(r.rows)) ? r.rows : [];
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i] && rows[i].key === key && rows[i].verdict && typeof rows[i].verdict.score === 'number') {
+          return Math.round(rows[i].verdict.score * 100);
+        }
+      }
+    } catch (e) {}
+    if (x && typeof x.advances === 'number' && typeof x.opposes === 'number') {
+      var tot = x.advances + x.opposes;
+      if (tot > 0) return Math.round((Math.max(x.advances, x.opposes) / tot) * 100);
+    }
+    return null;
+  }
+  function shapeCovHtml(pid, key, x) {
     try {
       var CSc = window.PDXConsistency;
       var cov = (CSc && typeof CSc.stanceCoverage === 'function') ? CSc.stanceCoverage(pid, key) : null;
-      if (!cov || (cov.kind !== 'stated' && cov.kind !== 'pattern')) return '';
-      return '<span class="pdxwa-shape-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '">' +
-        esc(cov.label) + '</span>';
+      var evN = shapeEvidenceCount(pid, key);
+      var pct = shapeAlignPct(x, pid, key);
+      var parts = [];
+      if (cov && (cov.kind === 'stated' || cov.kind === 'pattern')) {
+        var covText = cov.label + (cov.kind === 'stated' && evN > 0 ? ' · ' + evN + (evN === 1 ? ' source' : ' sources') : '');
+        parts.push('<span class="pdxwa-shape-cov pdx-cov pdx-cov-' + esc(cov.kind) + '" data-pdx-cov="' + esc(cov.kind) + '"' +
+          (evN > 0 ? ' data-pdxwa-ev-count="' + evN + '"' : '') + '>' + esc(covText) + '</span>');
+      } else if (evN > 0) {
+        parts.push('<span class="pdxwa-shape-ev" data-pdxwa-ev-count="' + evN + '">' + evN + (evN === 1 ? ' source' : ' sources') + '</span>');
+      }
+      if (pct !== null) {
+        parts.push('<span class="pdxwa-shape-pct" data-pdxwa-align-pct="' + pct + '">' + pct + '% aligned</span>');
+      }
+      if (!parts.length) return '';
+      return '<span class="pdxwa-shape-meta-group">' + parts.join('') + '</span>';
     } catch (e) { return ''; }
   }
   function shapeRowHtml(x, pid, mount) {
@@ -5799,7 +5929,7 @@
             '<span class="pdxwa-shape-go" aria-hidden="true">›</span>' +
           '</button>' +
           '<span class="pdxwa-shape-bar">' + bar + '</span>' +
-          shapeCovHtml(owner, key) +
+          shapeCovHtml(owner, key, x) +
         '</span>'
       : name + bar;
     // ── THE ROW WEARS ITS ISSUE ─────────────────────────────────────────────
@@ -5829,6 +5959,7 @@
       (door ? issueFileHtml(key, x.label, owner) : '') +
       // 🧾 The bar's proof control: the same drawer, landing on its Quick proof.
       (door ? proofControlsHtml(key, owner, x.label, 'bar', rowId) : '') +
+      (door ? '<button type="button" class="pdxwa-shape-votes-go" data-pdxwa-jump-votes="' + esc(key) + '" aria-label="' + esc('Jump to votes on ' + (x.label || key)) + '">🗳️ Votes →</button>' : '') +
       '</li>';
   }
   // ── THE TITLE IS A DOOR, AND HERE THAT DOOR IS A SIBLING ──────────────────
@@ -8622,4 +8753,25 @@
     heroHtml: heroInner,
     dotsHtml: dotsHtml
   };
+  if (typeof document !== 'undefined' && document.addEventListener && !window.__pdxWaVotesJumpBound) {
+    window.__pdxWaVotesJumpBound = true;
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest && ev.target.closest('[data-pdxwa-jump-votes]');
+      if (!btn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      var ik = btn.getAttribute('data-pdxwa-jump-votes') || '';
+      if (typeof window._pdxVotingJumpIssue === 'function' && ik) {
+        window._pdxVotingJumpIssue(ik);
+        return;
+      }
+      if (typeof window._pdxNavJump === 'function') window._pdxNavJump('pdxsec-voting', btn);
+      if (ik) {
+        setTimeout(function () {
+          var chip = document.querySelector('#pdx-voting-record [data-vr-issue="' + ik + '"]');
+          if (chip && typeof chip.click === 'function') chip.click();
+        }, 120);
+      }
+    });
+  }
 })();

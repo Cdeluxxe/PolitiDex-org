@@ -302,3 +302,24 @@
   .pdx-gm-stagehost .pdx-gm-led { top: 0.35rem; right: 0.4rem; }
   .profile-hero:has(.pdx-gm-stagehost .pdx-gm-stagebox) .pdx-onpage .pdx-gm-stagebox { display: none; }
 }
+
+/* pdx-compass-bottom-clearance: keep issue list & voting record clear of floating bottom Compass pill on mobile */
+@media (max-width: 768px) {
+  #modal-body,
+  .pdxpf-page #modal-body {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .pdxtree {
+    padding-bottom: 1.5rem;
+  }
+}
+
+/* Slim sticky profile Jump To bar */
+#modal-body.pdx-has-sticky-jump, #modal-body:has(> #pdx-sticky-jump) { padding-top: 0 !important; }
+#modal-body.pdx-has-sticky-jump > #modal-content, #modal-body:has(> #pdx-sticky-jump) > #modal-content { padding-top: 0.35rem !important; }
+.pdx-sticky-jump { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; align-items: center; gap: 0.34rem; margin: 0 -1rem 0.4rem; padding: 0.36rem 0.85rem; background: #0a0f1e; border-bottom: 1px solid rgba(147, 197, 253, 0.24); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
+.pdx-sticky-jump::-webkit-scrollbar { display: none; }
+.pdx-sticky-jump[hidden] { display: none !important; }
+.pdx-sj-lbl { flex: none; font-family: "Barlow Condensed", sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #7596c0; margin-right: 0.1rem; }
+.pdx-sj-btn { flex: none; display: inline-flex; align-items: center; gap: 0.24rem; cursor: pointer; background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(147, 197, 253, 0.3); color: #dbeafe; border-radius: 999px; padding: 0.24rem 0.6rem; font-size: 0.72rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.pdx-sj-btn:hover, .pdx-sj-btn:focus-visible { background: rgba(96, 165, 250, 0.24); border-color: rgba(147, 197, 253, 0.6); color: #fff; outline: none; }
