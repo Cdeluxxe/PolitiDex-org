@@ -34,6 +34,9 @@ const FILES = {
 };
 
 function boot(o = {}) {
+  // o.extraRows: rows appended to /bill-search-index.js as the edge function does
+  // for bill pages the scheduled job generated, to prove a new bill shows up.
+  const extraRows = Array.isArray(o.extraRows) ? o.extraRows : [];
   const nodes = {};
   const listeners = {};
   const winL = {};
@@ -69,7 +72,10 @@ function boot(o = {}) {
     const file = FILES[el.src];
     queueMicrotask(() => {
       if (!file) { if (el.onerror) el.onerror(); return; }
-      try { vm.runInContext(R(file), ctx, { filename: file }); } catch (err) { if (el.onerror) el.onerror(); return; }
+      try {
+        vm.runInContext(R(file), ctx, { filename: file });
+        if (file === "bill-search-index.js" && extraRows.length && Array.isArray(ctx.PDX_BILL_SEARCH)) ctx.PDX_BILL_SEARCH.push(...extraRows);
+      } catch (err) { if (el.onerror) el.onerror(); return; }
       if (el.onload) el.onload();
     });
     return el;
@@ -156,7 +162,12 @@ const canonIds = new Set(canon.map((r) => String(r[0]) + "|" + String(r[1])));
 
 section("1 · canonical /bill-search-index.js is the catalog");
 ok(injected.includes("/bill-search-index.js"), "the Legislation tab did not load /bill-search-index.js");
-eq(canon.length, 1023, "bill-search-index.js no longer holds 1,023 bills");
+// Single source of truth: the served index must hold exactly the bill documents
+// in db/bill-docs.json, whatever the count is today (it grows as bills are added).
+const docIds = new Set(Object.keys(JSON.parse(R("db/bill-docs.json")).docs));
+eq(canonIds.size, docIds.size, "bill-search-index.js and db/bill-docs.json hold different bill counts");
+eq([...canonIds].filter((id) => !docIds.has(id)).length, 0, "bill-search-index.js lists a bill that db/bill-docs.json does not have");
+eq([...docIds].filter((id) => !canonIds.has(id)).length, 0, "db/bill-docs.json has a bill that bill-search-index.js does not list");
 const shownTotal = totalOf(pager()) ?? rows(grid()).length;
 eq(shownTotal, canonIds.size, "the Legislation tab does not list every canonical bill");
 console.log(`      loaded ${shownTotal} of ${canonIds.size} canonical bills`);
@@ -608,6 +619,34 @@ section("9 · hero header, wrapped topic pills, 4-card spotlight");
   for (const c of cards.filter((c) => c.kind === "active")) {
     eq(bucket(String(byId.get(c.id)[3])), "active", `Active spotlight card ${c.id} is not an active bill`);
   }
+}
+
+section("10 · a newly added bill appears with no manual sync");
+{
+  const extra = [
+    ["119", "H.R. 99901", "Test Generated Bill Page Act of 2026", "pending", "house", ["gov_transparency"]],
+    ["2026GS", "H.B. 99902", "Test Generated Utah Bill", "enacted", "house", []],
+  ];
+  const b = boot({ extraRows: extra });
+  b.ctx.PDXDigitalLibrary.focus({ mode: "legislation" });
+  await settle(16);
+  const g = () => b.nodes["dlib-grid"] ? b.nodes["dlib-grid"].innerHTML : "";
+  const pg = () => b.nodes["dlib-bill-pager"] ? b.nodes["dlib-bill-pager"].innerHTML : "";
+  const total = totalOf(pg()) ?? rows(g()).length;
+  eq(total, canonIds.size + extra.length, "a bill added to /bill-search-index.js did not appear in the Library");
+  const seen = new Map();
+  const info = pageInfo(pg());
+  const pages = info ? info.pages : 1;
+  for (let p = 1; p <= pages; p++) {
+    if (p > 1) click(b.nodes["dlib-bill-pager"], "data-page", String(p));
+    for (const r of rows(g())) seen.set(r.id, r.href);
+  }
+  for (const e of extra) {
+    const id = e[0] + "|" + e[1];
+    ok(seen.has(id), "new bill " + id + " is missing from the Library");
+    eq(seen.get(id), "/b/" + e[0] + "/" + encodeURIComponent(e[1]), "new bill " + id + " does not link to its own /b/ page");
+  }
+  eq(seen.size, canonIds.size + extra.length, "paging did not show every canonical bill plus the new ones exactly once");
 }
 
 if (failures.length) {
