@@ -1310,7 +1310,7 @@
     // The no-pole list stance-helpers.js publishes; bill.html does not load that
     // file, so the same keys are listed here (kept equal by the stance test).
     var NP = window._PDX_RD_NO_POLE || TL_NO_POLE;
-    return /_balance$/.test(k) || !!NP[k];
+    return (/_balance$/.test(k) && k !== 'gov_balance') || !!NP[k];
   }
   // issues: the panel's mapping rows ({ issueKey, supportMeaning }).
   function tlConsensus(issues) {

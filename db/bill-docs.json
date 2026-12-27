@@ -7777,6 +7777,7 @@
      "i": "Balance the Budget",
      "k": "gov_balance",
      "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless three-fifths of Congress allows it.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hjres10ih/html/BILLS-119hjres10ih.htm"
     },
     {
@@ -8050,6 +8051,7 @@
      "i": "Balance the Budget",
      "k": "gov_balance",
      "l": "Would amend the Constitution to bar federal outlays from exceeding receipts in a year unless two-thirds of Congress allows it.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hjres17ih/html/BILLS-119hjres17ih.htm"
     },
     {
@@ -8954,6 +8956,7 @@
      "i": "Balance the Budget",
      "k": "gov_balance",
      "l": "Would amend the Constitution to cap yearly federal spending at the average receipts of the three prior years.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hjres139rh/html/BILLS-119hjres139rh.htm"
     },
     {
@@ -34818,6 +34821,7 @@
      "i": "Balance the Budget",
      "k": "gov_balance",
      "l": "Would withhold pay from Members of Congress in a chamber that has not adopted a balanced budget resolution.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s45is/html/BILLS-119s45is.htm"
     },
     {

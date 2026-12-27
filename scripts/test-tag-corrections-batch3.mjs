@@ -40,7 +40,9 @@ for (const [s, n, k, d] of SIDES) {
 }
 for (const [s, n, k] of BALANCE) {
   const x = (DOCS[`${s}|${n}`].m || []).find((y) => y.k === k);
-  ok(x && !x.d, `${n} ${k}: balance key listed with no side`);
+  // gov_balance ("Balance the Budget") now shows its stored yea_supports reading.
+  ok(x && x.d === "s", `${n} ${k}: gov_balance listed with its Supports side`);
+  const r = row(s, n); ok(r && r[6] && r[6][k] === "s", `${n} ${k}: search index carries the Supports side`);
 }
 ok(!/INSERT INTO vr_(positions|roll_calls|votes)/i.test(SQL), "no positions or roll calls are added");
 for (const [bk, keys] of Object.entries(GONE)) for (const k of keys) ok(!(DOCS[bk].m || []).some((y) => y.k === k), `${bk} no longer lists ${k}`);

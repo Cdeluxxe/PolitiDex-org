@@ -43,7 +43,8 @@ const SH = R("stance-helpers.js");
 const NO_POLE = {};
 for (const m of (/var _RD_NO_POLE = \{([\s\S]*?)\};/.exec(SH) || ["", ""])[1].replace(/\/\/.*$/gm, "").matchAll(/([A-Za-z0-9_]+)\s*:/g)) NO_POLE[m[1]] = 1;
 ok(Object.keys(NO_POLE).length >= 15, "fixture: the stance engine's no-pole table was read");
-const noSide = (k) => !!NO_POLE[k] || /_balance$/.test(k);
+// gov_balance ("Balance the Budget") is directional; every other *_balance key has no side.
+const noSide = (k) => !!NO_POLE[k] || (/_balance$/.test(k) && k !== "gov_balance");
 
 // ── 1 · where a direction comes from ────────────────────────────────────────
 const SIDE = { yea_supports: "s", yea_opposes: "o" };
@@ -148,7 +149,7 @@ for (const key of [...Object.keys(NO_POLE), ...balanceKeys]) {
   }
   eq((html.match(/<a href="\/b\//g) || []).length, n, `${key}: every bill is listed once`);
 }
-ok(F._topicHasPole("strong_defense") && !F._topicHasPole("states_federal_power") && !F._topicHasPole("gov_balance") && !F._topicHasPole(""), "topicHasPole follows the engine's rule");
+ok(F._topicHasPole("strong_defense") && !F._topicHasPole("states_federal_power") && F._topicHasPole("gov_balance") && !F._topicHasPole("enviro_balance") && !F._topicHasPole(""), "topicHasPole follows the engine's rule");
 // the engine's table is not required to group rated bills
 {
   const sb2 = { ...sandbox, window: { PDX_BILL_SEARCH: ROWS } }; sb2.globalThis = sb2;
