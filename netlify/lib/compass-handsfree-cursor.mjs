@@ -19,6 +19,8 @@ var HANDSFREE_CURSOR_TOUR_OPS = ['next', 'back', 'stop'];
 var HANDSFREE_CURSOR_UNSAFE_RE = /\b(save|saved|confirm|submit|delete|remove|logout|log\s*out|sign\s*out|sign\s*in|log\s*in|publish|send|post|pay|checkout|purchase|buy|donate|revoke|disconnect|deactivate|clear\s*all|reset|unfollow|unsubscribe|download)\b/i;
 var HANDSFREE_CURSOR_SELECTOR_RE = /^(?:\[data-compass-target="[a-z0-9-]{1,60}"\]|#[a-zA-Z][a-zA-Z0-9_-]{0,60}|\[data-pdx-sj="[a-z0-9_-]{1,60}"\]|\[data-pdxtree-issue="[a-z0-9_]{1,80}"\])$/;
 var HANDSFREE_CURSOR_PATH_RE = /^\/(?:p\/[a-z0-9_]+|academy|education|learn|[a-z0-9-]+(?:\/[a-z0-9._-]+)*)?$/i;
+// Bill files (/b/<sitting>/<number>) percent-encode the space in the number, e.g. /b/119/H.R.%20142.
+var HANDSFREE_CURSOR_BILL_PATH_RE = /^\/b\/(?:1\d{2}|20\d{2}[a-z]{2})\/[a-z0-9._%\-]+$/i;
 
 function handsFreeCursorNorm(text) {
   return String(text || '')
@@ -153,7 +155,7 @@ function validateHandsFreeCursorSpec(raw) {
   if (raw.action !== undefined && String(raw.action) !== 'glide_click') return null;
   if (raw.path !== undefined && raw.path !== null && raw.path !== '') {
     var p = String(raw.path).trim();
-    if (p.length > 120 || !HANDSFREE_CURSOR_PATH_RE.test(p.split(/[?#]/)[0].replace(/\.html$/i, '')) || /\.\.|\/\//.test(p)) return null;
+    if (p.length > 120 || !(HANDSFREE_CURSOR_PATH_RE.test(p.split(/[?#]/)[0].replace(/\.html$/i, '')) || HANDSFREE_CURSOR_BILL_PATH_RE.test(p.split(/[?#]/)[0])) || /\.\.|\/\//.test(p)) return null;
     out.path = handsFreeCursorPath(p);
   }
   if (raw.section !== undefined && raw.section !== null && raw.section !== '') {
