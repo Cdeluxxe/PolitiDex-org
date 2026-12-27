@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+<!-- ═════════════════════════════════════════════════════════════════════════════
+     bill.html — THE FIFTEENTH SHELL. /b/<sitting>/<number> IS ITS OWN DOCUMENT.
+     ────────────────────────────────────────────────────────────────────────────
+     WHAT WAS WRONG. /b/119/H.J.Res.%20131 was in the sitemap and every drawer
+     link already pointed at it, and the server answered it with index.html. The
+     bill only appeared after the homepage's JavaScript opened a panel over the
+     front page, and share-preview.ts rewrote the <head> and put nothing in the
+     body — so a crawler fetched the homepage, 2 MB of it, under a bill's title.
+     The issue page's measure row was worse: a <button> with no href, which on a
+     page without the panel dropped a bill hash on top of /issue/<key>.
+
+     WHAT THIS IS. One template, served for /b/* by the one existing netlify.toml
+     rule, the way /p/<pid> is served by person.html. It carries:
+
+       • ONE SEAM, between the two pdx:bill-doc comment markers below, which the
+         edge fills with the measure the archive holds — number, sitting, the
+         stored title, and each issue it is mapped to, with the effect line
+         stored for that pair where there is one —
+         or, for a sitting or a number the archive does not hold, the honest
+         empty (with a real 404 and noindex). The words come from
+         db/bill-docs.json; see scripts/gen-bill-docs.mjs.
+       • the bill panel (bills.js + bill-detail.js) — roll calls, members, the
+         bundle, sources — exactly the panel the homepage opens. THE DOCUMENT
+         LEADS: on this address the panel does not open by itself. The seam is
+         the page, and its one control ([data-pdx-bill-panel]) opens the panel
+         over it; closing returns to the document. The address in the bar stays
+         /b/<sitting>/<number> either way; nothing is appended after it. The
+         empty has no control: there is no measure to open.
+       • share-links.js, the one builder of a bill's address, and issue-map.js
+         with issue-scope.js, so the panel's issue chips carry their names.
+         issue-map.js IS THE NAME. issue-scope.js only reads window.ISSUE_MAP,
+         and without the register on this document every chip, every "every
+         topic this act touches" row and every explore link fell through to the
+         key prettified into words: the seam printed "Protect Public Lands" and
+         the panel over it printed "Lands Preserve", so one mapping read as two
+         topics. The panel now names an issue with ISSUE_MAP's own label — the
+         label the seam prints (the seam drops its leading icon). A key with no
+         ISSUE_MAP row keeps the words it had. stance-helpers.js is still not
+         loaded, so no axis or direction word arrives with the register.
+
+     WHAT THE SEAM NEVER SAYS. No scraped Congress.gov text, no score, no
+     percentage, no direction, no member tally. And a measure the archive does not
+     hold is never printed: the template names no bill on its own, and only the
+     edge — reading the archive — puts one in it.
+
+     THE RULE THIS DOCUMENT LIVES BY: EVERY SAME-ORIGIN PATH IS ROOT-ABSOLUTE.
+     /b/<sitting>/<number> is two segments deep and the rewrite answers 200 for
+     anything under /b/, so a bare relative script path would resolve to
+     /b/119/bill-detail.js, match the rule, and hand the browser this document to
+     parse as JavaScript. scripts/test-bill-document.mjs fails on a relative path.
+     ═══════════════════════════════════════════════════════════════════════════════ -->
+
+  <!-- THE HEAD THE EDGE FUNCTION WRITES INTO. share-preview.ts replaces the FIRST
+       match of each tag below by an attribute-ordered regex, so `property` then
+       `content` (and `rel` then `href` on the canonical) is load-bearing. The
+       static values name no bill: an address the edge could not resolve keeps
+       them, and its canonical points at the front page rather than at itself. -->
+  <title>Executive action · PolitiDex</title>
+  <link rel="canonical" href="https://politidex.fyi/" />
+  <meta name="description" content="An executive action on PolitiDex: what it does, every issue it touches, and the stated positions it can be checked against." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PolitiDex" />
+  <meta property="og:title" content="Executive action · PolitiDex" />
+  <meta property="og:description" content="An executive action on PolitiDex: what it does, every issue it touches, and the stated positions it can be checked against." />
+  <meta property="og:url" content="https://politidex.fyi/" />
+  <meta property="og:image" content="https://politidex.fyi/assets/og-image.png" />
+  <meta property="og:image:alt" content="PolitiDex executive action" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Executive action · PolitiDex" />
+  <meta name="twitter:description" content="An executive action on PolitiDex: what it does, every issue it touches, and the stated positions it can be checked against." />
+  <meta name="twitter:image" content="https://politidex.fyi/assets/og-image.png" />
+<meta name="theme-color" content="#0a0f1e" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- The earliest honest answer to "which document is this", for the modules
+       that need to know before anything else has booted. -->
+  <script>window.__PDX_EXEC_DOC = true;</script>
+
+  <style>
+    :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
+    @supports (padding-top: env(safe-area-inset-top)) {
+      :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); }
+    }
+    html, body { background: #070b16; color: #e7eefb; }
+    body {
+      margin: 0;
+      font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+      padding-top: calc(var(--pdx-chrome) + 0.75rem);
+    }
+    .pdx-bill-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1200;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; height: 3.25rem; padding: env(safe-area-inset-top, 0px) 1rem 0; box-sizing: content-box;
+      background: rgba(10, 15, 30, 0.86); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .pdx-bill-bar a { text-decoration: none; }
+    .pdx-bill-wordmark {
+      font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem; letter-spacing: 0.12em; color: #fff;
+    }
+    .pdx-bill-wordmark span { color: #e0273f; }
+    .pdx-bill-home {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #9fb4d4;
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.5rem;
+      padding: 0.3rem 0.65rem; white-space: nowrap;
+    }
+
+    /* THE DOCUMENT. What the edge writes, and what a reader with JavaScript off
+       reads. Sized for prose, not for a panel. */
+    .pdx-bill-doc { max-width: 44rem; margin: 1.5rem auto 3rem; padding: 0 1.1rem; }
+    .pdx-bill-kicker {
+      margin: 0 0 0.5rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #a78bfa;
+    }
+    /* The PolitiDex mark beside "Bill file" — the same compact tile as the shell
+       bar, the person letterhead and the issue drawer. Drawn by the stylesheet so
+       the kicker's words (the edge's, and the client paint's) stay as they are. */
+    .pdx-bill-kicker { display: flex; align-items: center; gap: 0.5rem; }
+    .pdx-bill-kicker::before {
+      content: ""; flex: none; width: 1.35rem; height: 1.35rem; border-radius: 0.35rem;
+      background: url('/assets/pdx-mark-192.png') center / cover no-repeat;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
+    }
+    /* THE BILL FILE'S HEADER. A framed card like the cover of a file: a thin
+       double rule in the brand gold, a paper-dark ground, the docket line, then
+       the short name (when the file has one) as the headline, the number big, and
+       the full official title in a document serif. Nothing here carries a party
+       colour or a verdict; the status pill keeps the existing green/amber/red. */
+    .pdx-bill-head {
+      position: relative; margin: 0 0 1.25rem; padding: 1rem 1rem 1.05rem; min-width: 0;
+      border: 4px double rgba(245, 200, 66, 0.5); border-radius: 6px;
+      background: linear-gradient(180deg, #131c34 0%, #0d1427 100%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    /* The status pill is the first element in the document; here it sits on the
+       card's top rule like the tab of a file folder. */
+    .pdx-bill-doc > .pdx-bill-status {
+      position: relative; z-index: 1; margin: 0 0 -1.15rem 1.1rem; padding: 0.4rem 0.9rem; font-size: 1rem;
+      max-width: calc(100% - 2.2rem); background-color: #0b1224;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.6rem; }
+    .pdx-bill-head .pdx-bill-kicker {
+      margin: 0 0 0.35rem; padding-bottom: 0.55rem; font-size: 0.8rem; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.28);
+    }
+    .pdx-bill-doc .pdx-bill-short {
+      margin: 0.25rem 0 0; font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif; font-weight: 400;
+      font-size: clamp(3.4rem, 19vw, 5.4rem); line-height: 0.95; letter-spacing: 0.04em;
+      color: #f5c842; overflow-wrap: anywhere;
+    }
+    .pdx-bill-num {
+      margin: 0 0 0.55rem; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 700;
+      font-size: clamp(2.1rem, 10.5vw, 3rem); line-height: 1.05; letter-spacing: 0.04em; color: #eef4ff;
+      overflow-wrap: anywhere;
+    }
+    .pdx-bill-short + .pdx-bill-num { font-size: clamp(1.7rem, 8.5vw, 2.4rem); color: #c9d8f2; margin-top: 0.1rem; }
+    .pdx-bill-doc .pdx-bill-title {
+      margin: 0 0 0.7rem; font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-size: clamp(1.05rem, 4.3vw, 1.35rem); font-weight: 600; line-height: 1.35; color: #f3ecd8;
+      overflow-wrap: anywhere;
+    }
+    .pdx-bill-docket {
+      margin: 0 0 0.45rem; padding-bottom: 0.4rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #f5c842;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.28);
+    }
+    .pdx-bill-head .pdx-bill-title {
+      padding-top: 0.6rem; padding-bottom: 0.65rem;
+      border-top: 1px solid rgba(245, 200, 66, 0.28);
+      border-bottom: 3px double rgba(245, 200, 66, 0.36);
+    }
+    .pdx-bill-glance {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+      margin: 0.75rem 0 0; padding-top: 0.1rem;
+    }
+    .pdx-bill-glance-item {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.6rem;
+      border-radius: 999px; border: 1px solid rgba(245, 200, 66, 0.3); background: rgba(7, 11, 22, 0.45);
+      font-size: 0.84rem; color: #eef4ff;
+    }
+    .pdx-bill-glance-k {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-glance-v { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em; color: #f5c842; }
+    .pdx-bill-glance-bar {
+      display: inline-flex; width: 2.6rem; height: 5px; border-radius: 999px; overflow: hidden;
+      background: rgba(159, 180, 212, 0.18);
+    }
+    .pdx-bill-glance-bar .is-y { background: #4ade80; }
+    .pdx-bill-glance-bar .is-n { background: #f87171; }
+    .pdx-bill-coverage {
+      margin: -0.35rem 0 1rem; padding: 0.55rem 0.9rem;
+      border: 1px solid rgba(159, 180, 212, 0.22); border-left: 3px solid rgba(245, 200, 66, 0.55); border-radius: 8px;
+      background: rgba(19, 28, 52, 0.45);
+      color: #b9cae3; font-size: 0.88rem; line-height: 1.45;
+    }
+    /* Topics this bill touches, under the title card: every topic the bill maps to,
+       inline, as a wrapped grid of pills in each topic's canonical branch colour.
+       No cap, no fold, no jump: each pill links to its topic page (/i/<key>). */
+    .pdx-bill-isum {
+      display: block; margin: -0.55rem 0 0.85rem; padding: 0.45rem 0.75rem 0.55rem;
+      border: 1px solid rgba(245, 200, 66, 0.3); border-radius: 10px;
+      background: rgba(19, 28, 52, 0.55); color: #eef4ff;
+    }
+    .pdx-bill-isum-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; margin: 0; }
+    .pdx-bill-isum-k { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.04em; color: #f5c842; }
+    .pdx-bill-isum-chips {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px 5px;
+      margin-top: 0.35rem;
+    }
+    .pdx-bill-isum .pdx-bill-isum-chip {
+      display: inline-flex; align-items: center; gap: 0.22rem; flex: 0 1 auto; min-width: 0; max-width: 100%;
+      min-height: 24px; padding: 2px 0.5rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600; line-height: 1.15; white-space: normal;
+      border-left-width: 3px; text-decoration: none; cursor: pointer;
+    }
+    .pdx-bill-isum .pdx-bill-isum-chip:hover, .pdx-bill-isum .pdx-bill-isum-chip:focus-visible { filter: brightness(1.2); outline: 1px solid rgba(245, 200, 66, 0.6); outline-offset: 1px; }
+    .pdx-bill-isum-n { flex: none; font-size: 0.66rem; font-weight: 700; opacity: 0.85; }
+    #pdx-bill-topics { scroll-margin-top: 76px; }
+    #pdx-bill-topics.pdx-flash { outline: 2px solid rgba(245, 200, 66, 0.6); outline-offset: 4px; }
+    .pdx-bill-meta {
+      display: grid; grid-template-columns: 1fr; gap: 0.45rem 1.25rem;
+      margin: -0.65rem 0 1.2rem; padding: 0.7rem 0.95rem;
+      border: 1px solid rgba(245, 200, 66, 0.24); border-radius: 8px;
+      background: rgba(19, 28, 52, 0.55);
+    }
+    @media (min-width: 36rem) {
+      .pdx-bill-meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; }
+    }
+    .pdx-bill-meta .pdx-bill-origin { margin: 0; font-size: 0.9rem; }
+    .pdx-bill-meta .pdx-bill-sponsors h2 { margin: 0 0 0.25rem; }
+    .pdx-bill-meta .pdx-bill-sponsors p { margin: 0 0 0.25rem; font-size: 0.9rem; }
+    .pdx-bill-meta .pdx-bill-sponsors p:last-child { margin-bottom: 0; }
+    .pdx-bill-head .pdx-bill-aka { margin: 0; font-size: 0.9rem; }
+    .pdx-bill-head > :last-child { margin-bottom: 0; }
+    /* Official CRS summary under the title, on a People's Mandate bill. */
+    .pdx-bill-crs { margin: 0 0 1rem; padding: 0.7rem 0.8rem; border-radius: 10px;
+      border: 1px solid rgba(159, 180, 212, 0.16); background: rgba(127, 180, 255, 0.05); }
+    .pdx-bill-crs h2 {
+      margin: 0 0 0.35rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-crs-blurb { margin: 0; color: #e6eefc !important; font-size: 0.95rem; line-height: 1.55; }
+    .pdx-bill-crs-more { margin-top: 0.25rem; }
+    .pdx-bill-crs-more > summary {
+      cursor: pointer; display: inline-flex; align-items: center; min-height: 32px; padding: 0.15rem 0;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #9fdbff;
+    }
+    .pdx-bill-crs-more > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-crs-more p { margin: 0.2rem 0 0; color: #c9d8f2 !important; font-size: 0.9rem; line-height: 1.55; }
+    .pdx-bill-crs-src {
+      display: inline-block; margin-top: 0.4rem; font-size: 0.78rem; color: #9fb4d4;
+      text-decoration: underline; text-decoration-color: rgba(159, 180, 212, 0.4); text-underline-offset: 2px;
+    }
+    a.pdx-bill-crs-src:hover, a.pdx-bill-crs-src:focus-visible { color: #9fdbff; outline: none; }
+    .pdx-bill-doc p { color: #9fb4d4; line-height: 1.6; }
+    .pdx-bill-issues h2 {
+      margin: 1.4rem 0 0.5rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-issues ul { margin: 0; padding: 0; list-style: none; }
+    .pdx-bill-issues li {
+      margin: 0 0 0.55rem; padding: 0.6rem 0.75rem; border: 1px solid rgba(159, 180, 212, 0.16);
+      border-radius: 10px; background: rgba(127, 180, 255, 0.04); color: #dbe6f7; line-height: 1.5;
+    }
+    .pdx-bill-iss-i {
+      display: block; margin-bottom: 0.15rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4d4;
+    }
+    /* What this bill does on a topic. Closed preview is two lines; tap to expand. */
+    .pdx-bill-iss-s { display: block; margin-top: 0.1rem; font-size: 0.9rem; line-height: 1.45; color: #c9d8f2; }
+    .pdx-bill-iss-s + .pdx-bill-iss-s { margin-top: 0.3rem; }
+    .pdx-bill-iss-s b { font-weight: 600; color: #9fb4d4; }
+    .pdx-bill-iss-s > summary { list-style: none; display: block; cursor: default; }
+    .pdx-bill-iss-s > summary::-webkit-details-marker,
+    .pdx-bill-iss-s > summary::marker { display: none; content: ""; }
+    .pdx-bill-iss-s:not([open]) .pdx-bill-iss-body {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    }
+    .pdx-bill-iss-body, .pdx-bill-iss-body p, .pdx-bill-iss-body ul { margin: 0; padding: 0; }
+    .pdx-bill-iss-body ul { list-style: disc; padding-left: 1.15rem; }
+    .pdx-bill-iss-body li { margin: 0 0 0.25rem; }
+    .pdx-bill-iss-more { display: none; margin-top: 0.2rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: #9fdbff; }
+    .pdx-bill-iss-more::before { content: "Show full"; }
+    .pdx-bill-iss-s[open] .pdx-bill-iss-more::before { content: "Show less"; }
+    .pdx-bill-iss-s[data-expandable] > summary { cursor: pointer; }
+    .pdx-bill-iss-s[data-expandable] .pdx-bill-iss-more { display: inline-block; min-height: 1.5rem; }
+    /* A topic row takes its core family's colour (the same table the "Also touches"
+       chips read, applied by the tint script at the foot of the page): a spine, a
+       wash that fades out before the text, a family-coloured heading. A key the
+       table does not hold keeps the plain navy row. */
+    /* Downward topic funnel: land clear of the sticky top bar. */
+    #pdx-bill-every-topic, .pdx-bill-issues .pdx-bill-also a[data-pdx-bill-tag] { scroll-margin-top: 124px; }
+    .pdx-bill-issues .pdx-bill-also a[data-pdx-bill-tag].pdx-flash { outline: 2px solid var(--pdx-ic, #9fdbff); outline-offset: 2px; }
+    .pdx-bill-issues li { scroll-margin-top: 124px; transition: outline-color 0.5s ease; outline: 2px solid transparent; outline-offset: 2px; }
+    .pdx-bill-issues li[data-ic="on"] {
+      border-color: var(--pdx-ic-soft, rgba(159, 180, 212, 0.16)); border-left: 3px solid var(--pdx-ic);
+      background: linear-gradient(90deg, var(--pdx-ic-wash, rgba(127, 180, 255, 0.04)) 0%, rgba(127, 180, 255, 0.04) 70%);
+    }
+    .pdx-bill-issues li[data-ic="on"] > .pdx-bill-iss-i { color: var(--pdx-ic-ink, #9fb4d4); }
+    /* The brief highlight when an "Also touches" chip (or a #pdx-topic-<key> link) lands here. */
+    .pdx-bill-issues li.pdx-flash { outline-color: var(--pdx-ic, #9fdbff); }
+    /* Two doors per topic: the issue drawer and the issue page. 44px targets, side by side. */
+    .pdx-bill-acts { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+    .pdx-bill-act {
+      flex: 1 1 0; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 0.6rem; border-radius: 10px; border: 1px solid var(--pdx-ic, rgba(159, 180, 212, 0.4));
+      background: var(--pdx-ic-soft, transparent); color: var(--pdx-ic-ink, #dbe6f7); text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .pdx-bill-act:hover, .pdx-bill-act:focus-visible { border-color: #9fdbff; outline: none; }
+    /* "Also touches": the issues this bill is stored on, each a link to its issue page. */
+    .pdx-bill-also { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 1rem; }
+    .pdx-bill-also-k {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-tag {
+      display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.6rem; border-radius: 999px;
+      border: 1px solid rgba(159, 180, 212, 0.3); color: #dbe6f7; font-size: 0.82rem; text-decoration: none;
+    }
+    .pdx-bill-tag[data-ic="on"] {
+      border-color: var(--pdx-ic); background: var(--pdx-ic-wash, transparent); color: var(--pdx-ic-ink, #eef4ff);
+    }
+    .pdx-bill-tag:hover, .pdx-bill-tag:focus-visible { border-color: #9fdbff; outline: none; }
+    /* Also touches, grouped under the 13 core families in family colour order. */
+    .pdx-bill-also { align-items: flex-start; }
+    .pdx-bill-also-fams { display: flex; flex-direction: column; gap: 0.4rem; flex: 1 1 100%; min-width: 0; width: 100%; }
+    .pdx-bill-also-fam {
+      min-width: 0; border-radius: 10px;
+      border: 1px solid var(--pdx-ic, rgba(159, 180, 212, 0.28));
+      background: var(--pdx-ic-wash, rgba(127, 180, 255, 0.05));
+    }
+    .pdx-bill-also-fam > summary {
+      cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.7rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--pdx-ic-ink, #dbe6f7);
+    }
+    .pdx-bill-also-fam > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-also-fam-n { margin-left: auto; font-weight: 400; letter-spacing: 0.04em; color: var(--pdx-ic-ink, #9fb4d4); opacity: 0.85; }
+    .pdx-bill-also-keys { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0 0.65rem 0.5rem; }
+    .pdx-bill-also-flat { padding: 0; flex: 1 1 100%; margin-top: 0.15rem; }
+    .pdx-bill-also > .pdx-bill-also-k { flex: 1 1 100%; }
+    .pdx-bill-also-flat .pdx-bill-tag { min-height: 36px; }
+    .pdx-bill-issues-fam { margin: 0 0 0.85rem; min-width: 0; }
+    .pdx-bill-issues-fam > h3, .pdx-bill-topics-fam > h3 {
+      margin: 0 0 0.4rem; padding: 0.15rem 0 0.15rem 0.65rem;
+      border-left: 3px solid var(--pdx-ic, rgba(159, 180, 212, 0.5));
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--pdx-ic-ink, #9fb4d4);
+    }
+    /* "What's packed in": an omnibus bill's divisions, each with its issue chips.
+       Folded when long; chips are the "Also touches" chips. */
+    .pdx-bill-packed { margin: 0 0 1rem; }
+    .pdx-bill-packed h2, .pdx-bill-packed summary h2 {
+      display: inline; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-packed summary { cursor: pointer; min-height: 32px; padding: 0.35rem 0; }
+    .pdx-bill-packed summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-packed-n { margin-left: 0.4rem; color: #9fb4d4; font-weight: 400; letter-spacing: 0.04em; }
+    .pdx-bill-packed ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+    .pdx-bill-packed li { margin: 0 0 0.7rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.2); }
+    .pdx-bill-part-k {
+      display: inline-block; margin-right: 0.35rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-part-h { color: #dbe6f7; font-size: 0.92rem; line-height: 1.4; }
+    .pdx-bill-packed .pdx-bill-also { margin: 0.35rem 0 0; }
+    /* "All bills that touch this topic": one row per issue, a count, and a
+       short list of other bills on that issue. Folded when the bill touches
+       many issues so an omnibus stays short at phone width. */
+    .pdx-bill-topics { margin: 0 0 1rem; }
+    .pdx-bill-topics h2, .pdx-bill-topics summary h2 {
+      display: inline; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-topics summary { cursor: pointer; min-height: 32px; padding: 0.35rem 0; }
+    .pdx-bill-topics summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-topics-n { margin-left: 0.4rem; color: #9fb4d4; font-weight: 400; letter-spacing: 0.04em; }
+    .pdx-bill-topics-split { display: block; margin-top: 0.1rem; color: #9fb4d4; font-size: 0.8rem; letter-spacing: 0.02em; }
+    /* Same support / oppose tokens as the issue file and the rest of the site. */
+    .pdx-bill-topics-sup { color: #86efac; font-weight: 600; }
+    .pdx-bill-topics-opp { color: #fca5a5; font-weight: 600; }
+    .pdx-bill-topics-neu { color: #cbd5e1; font-weight: 600; }
+    .pdx-bill-topics > ul, .pdx-bill-topics details > ul { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+    .pdx-bill-topics > ul > li, .pdx-bill-topics details > ul > li {
+      margin: 0 0 0.65rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.2);
+    }
+    .pdx-bill-topics-all {
+      display: inline-block; color: #9fdbff; font-size: 0.92rem; line-height: 1.35; text-decoration: none;
+      max-width: 100%;
+    }
+    .pdx-bill-topics-all:hover, .pdx-bill-topics-all:focus-visible { text-decoration: underline; outline: none; }
+    .pdx-bill-topics-more { margin: 0.2rem 0 0; padding: 0; list-style: none; }
+    .pdx-bill-topics-more li { margin: 0; padding: 0; border: 0; }
+    .pdx-bill-topics-more a {
+      display: block; color: #c9d8f2; font-size: 0.84rem; line-height: 1.35; text-decoration: none;
+      padding: 0.12rem 0; overflow-wrap: anywhere;
+    }
+    .pdx-bill-topics-more a:hover, .pdx-bill-topics-more a:focus-visible { color: #9fdbff; outline: none; }
+    .pdx-bill-panel button {
+      display: inline-block; margin-top: 0.6rem; padding: 0.6rem 1.1rem; border: 0; border-radius: 10px;
+      background: #f5c842; color: #0a0f1e; font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .pdx-bill-panel button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .pdx-bill-open a {
+      display: inline-block; margin-top: 0.6rem; padding: 0.6rem 1.1rem; border-radius: 10px;
+      background: #f5c842; color: #0a0f1e; font-weight: 700; text-decoration: none;
+    }
+
+    /* STATUS LEADS. The first line of the document, read off the official
+       record: a failed measure is marked failed here before anything else. */
+    .pdx-bill-status {
+      display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.85rem; padding: 0.35rem 0.75rem;
+      border-radius: 999px; border: 1px solid rgba(159, 180, 212, 0.35); background: rgba(127, 180, 255, 0.06);
+      color: #dbe6f7 !important; font-weight: 600; font-size: 0.92rem; line-height: 1.3;
+    }
+    .pdx-bill-status-k {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.68rem;
+      letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8;
+    }
+    .pdx-bill-status[data-pdx-bill-group="failed"] { color: #fecaca !important; border-color: rgba(248, 113, 113, 0.5); background: rgba(248, 113, 113, 0.12); }
+    .pdx-bill-status[data-pdx-bill-group="enacted"] { color: #bbf7d0 !important; border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.1); }
+    .pdx-bill-status[data-pdx-bill-group="passed"] { color: #fde68a !important; border-color: rgba(245, 200, 66, 0.45); background: rgba(245, 200, 66, 0.08); }
+    .pdx-bill-supersedes {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin: 0.15rem 0 0.75rem; padding: 0.32rem 0.75rem; border-radius: 6px;
+      border: 1px solid rgba(245, 178, 66, 0.55); background: rgba(245, 158, 11, 0.10);
+      color: #fcd58a; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.92rem; letter-spacing: 0.04em; line-height: 1.3;
+    }
+    .pdx-bill-supersedes a { color: #fde68a; text-decoration: underline; text-underline-offset: 2px; }
+    .pdx-bill-superseded {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin: 0 0 0.85rem 0.5rem; padding: 0.35rem 0.8rem; border-radius: 6px;
+      border: 1px solid rgba(245, 178, 66, 0.6); background: rgba(245, 158, 11, 0.13);
+      color: #fcd58a; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.92rem; letter-spacing: 0.05em; line-height: 1.3;
+    }
+    .pdx-bill-superseded-k { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #e9b45a; }
+    .pdx-bill-superseded a { color: #fde68a; text-decoration: underline; text-underline-offset: 2px; }
+    .pdx-bill-superseded-note { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.82rem; letter-spacing: 0; color: #e2d4b0; }
+    .pdx-bill-stopped {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      margin: 0 0 0.85rem 0.5rem; padding: 0.32rem 0.75rem; border-radius: 6px;
+      border: 1px dashed rgba(148, 163, 184, 0.5); background: rgba(100, 116, 139, 0.18);
+      color: #d3dbe7; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.88rem; letter-spacing: 0.08em; line-height: 1.3;
+    }
+    .pdx-bill-stopped-k { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: #9aa8bd; }
+    .pdx-bill-k {
+      display: inline-block; min-width: 6.5rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-origin { margin: 0 0 0.6rem; }
+    .pdx-bill-sponsors h2, .pdx-bill-history h2 {
+      margin: 1.4rem 0 0.5rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-sponsors p { margin: 0 0 0.45rem; }
+    .pdx-bill-sponsors a, .pdx-bill-src a { color: #9fdbff; }
+    .pdx-bill-sponsors details summary { cursor: pointer; color: #c9d8f2; }
+    .pdx-bill-more { color: #7596c0; font-size: 0.88rem; }
+    .pdx-bill-history ol { margin: 0 0 0 0.35rem; padding: 0; list-style: none; border-left: 2px solid rgba(159, 180, 212, 0.28); }
+    .pdx-bill-history li { margin: 0 0 0.85rem; padding: 0.08rem 0 0.08rem 1.05rem; color: #dbe6f7; line-height: 1.58; }
+    .pdx-bill-history time {
+      display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
+      letter-spacing: 0.06em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-norec { margin: 0 0 0.9rem; padding: 0.6rem 0.85rem; border: 1px solid rgba(159, 180, 212, 0.22); border-radius: 8px; background: rgba(159, 180, 212, 0.06); }
+    .pdx-bill-norec p { margin: 0 0 0.3rem; color: #dbe6f7; font-size: 0.92rem; line-height: 1.5; }
+    .pdx-bill-norec .pdx-bill-norec-why { margin: 0.2rem 0 0; color: #9fb4d4; font-size: 0.84rem; }
+    .pdx-bill-step-x { display: block; margin-top: 0.14rem; color: #9fb4d4; font-size: 0.88rem; line-height: 1.5; }
+    .pdx-bill-vote-pill {
+      display: inline-block; margin-left: 0.4rem; padding: 0.08rem 0.5rem; vertical-align: baseline;
+      border-radius: 999px; border: 1px solid rgba(159, 180, 212, 0.32); background: rgba(127, 180, 255, 0.09);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.05em; color: #dbe6f7;
+    }
+    .pdx-bill-history li[data-pdx-stance="support"] > .pdx-bill-vote-pill {
+      border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.12); color: #bbf7d0;
+    }
+    .pdx-bill-history li[data-pdx-stance="oppose"] > .pdx-bill-vote-pill {
+      border-color: rgba(248, 113, 113, 0.48); background: rgba(248, 113, 113, 0.13); color: #fecaca;
+    }
+    .pdx-bill-src { font-size: 0.85rem; }
+    /* History: the three most recent milestones up front. Earlier milestones and
+       the actions in between sit behind "Show full timeline" (a <details>, so it
+       works without JavaScript too). Opening it reveals the rest in record order;
+       the script also opens every per-milestone fold. :has() on the section, not
+       a previous-sibling trick, because the toggle sits below the lists. The
+       nested list drops the outer rail so the fold reads as a child. */
+    .pdx-bill-hx-li { margin: -0.3rem 0 0.6rem !important; }
+    .pdx-bill-hx > summary {
+      cursor: pointer; display: inline-flex; align-items: center; min-height: 32px; padding: 0.1rem 0.6rem;
+      border-radius: 999px; border: 1px solid rgba(159, 180, 212, 0.25); background: rgba(127, 180, 255, 0.05);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.72rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #9fdbff; list-style: none;
+    }
+    .pdx-bill-hx > summary::-webkit-details-marker { display: none; }
+    .pdx-bill-hx > summary::before { content: "+"; margin-right: 0.4rem; font-size: 0.9rem; }
+    .pdx-bill-hx[open] > summary::before { content: "\2212"; }
+    .pdx-bill-hx > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-history ol.pdx-bill-hx-list { margin: 0.5rem 0 0; padding: 0; border-left: 0; }
+    .pdx-bill-hx-list li { margin: 0 0 0.5rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.14); color: #b9c9e4; font-size: 0.9rem; }
+    /* Compact default: hide earlier milestones and every "N more actions" fold
+       until the full-timeline <details> is open. The child combinator keeps an
+       open per-milestone fold from revealing the rest. */
+    .pdx-bill-history[data-pdx-bill-hx-open="0"] [data-pdx-bill-hx-early],
+    .pdx-bill-history[data-pdx-bill-hx-open="0"] .pdx-bill-hx-li,
+    .pdx-bill-history:not([data-pdx-bill-hx-open]):not(:has(> [data-pdx-bill-hx-full][open])) [data-pdx-bill-hx-early],
+    .pdx-bill-history:not([data-pdx-bill-hx-open]):not(:has(> [data-pdx-bill-hx-full][open])) .pdx-bill-hx-li { display: none; }
+    .pdx-bill-history [data-pdx-bill-hx-early] + ol.pdx-bill-hx-main { margin-top: 0; }
+    .pdx-bill-hx-all { margin: 0.2rem 0 0.5rem; }
+    .pdx-bill-hx-all > summary {
+      display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.3rem 0.95rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.08); color: #fde68a; font: inherit; font-size: 0.85rem;
+      list-style: none;
+    }
+    .pdx-bill-hx-all > summary::-webkit-details-marker { display: none; }
+    .pdx-bill-hx-all > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+
+    /* STANCE-DIRECTION COLOURS on the history timeline and the status pill
+       (netlify/lib/bill-timeline-stance.mjs). Green: the step is in line with the
+       mapped topic; red: it runs against it; gray: no stance either way (a step
+       that neither advances nor blocks the bill, a bill with no sided topic, or
+       topics that point different ways). Layout is unchanged: a coloured dot on
+       the timeline rail and a coloured rail segment, plus a matching outline on
+       the status pill. The words are repeated in a visually hidden phrase. */
+    .pdx-bill-doc {
+      --pdx-stance-support: #4ade80; --pdx-stance-oppose: #f87171; --pdx-stance-neutral: #7f93b3;
+    }
+    .pdx-sr {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance] { position: relative; }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance]::before {
+      content: ""; position: absolute; left: -6px; top: 0.45rem; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--pdx-stance-neutral); box-shadow: 0 0 0 2px #0a0f1e;
+    }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"]::before { background: var(--pdx-stance-support); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"]::before { background: var(--pdx-stance-oppose); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"] { box-shadow: inset 2px 0 0 rgba(74, 222, 128, 0.55); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"] { box-shadow: inset 2px 0 0 rgba(248, 113, 113, 0.55); }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="support"] > b { color: #bbf7d0; }
+    .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance="oppose"] > b { color: #fecaca; }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance] { border-left-width: 3px; }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="support"] { border-left-color: rgba(74, 222, 128, 0.7); }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="oppose"] { border-left-color: rgba(248, 113, 113, 0.7); }
+    .pdx-bill-history li.pdx-bill-rolls-r[data-pdx-stance="neutral"] { border-left-color: rgba(127, 147, 179, 0.5); }
+    .pdx-bill-status[data-pdx-stance="support"] { box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.45); }
+    .pdx-bill-status[data-pdx-stance="oppose"] { box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.5); }
+    .pdx-bill-status[data-pdx-stance="neutral"] { box-shadow: 0 0 0 2px rgba(127, 147, 179, 0.3); }
+    .pdx-bill-stance-legend {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; margin: 0 0 0.6rem;
+      font-size: 0.78rem; color: #9fb4d4;
+    }
+    .pdx-bill-stance-sw { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-left: 0.35rem; }
+    .pdx-bill-stance-legend .pdx-bill-stance-sw:first-child { margin-left: 0; }
+    .pdx-bill-stance-sw.is-support { background: var(--pdx-stance-support, #4ade80); }
+    .pdx-bill-stance-sw.is-oppose { background: var(--pdx-stance-oppose, #f87171); }
+    .pdx-bill-stance-sw.is-neutral { background: var(--pdx-stance-neutral, #7f93b3); }
+    .pdx-bill-issues-none { margin: 0; padding: 0.6rem 0.75rem; border: 1px dashed rgba(159, 180, 212, 0.25); border-radius: 10px; }
+    @media (forced-colors: active) {
+      .pdx-bill-history li[data-pdx-bill-step][data-pdx-stance]::before { border: 1px solid CanvasText; }
+    }
+
+    /* "What this bill does": plain-language points, each with the source
+       wording it came from one tap away. Generated pages only. */
+    .pdx-bill-does li { padding: 0.7rem 0.85rem; }
+    .pdx-bill-doc .pdx-bill-does-t { margin: 0; color: #eef4ff; font-size: 1.02rem; line-height: 1.55; }
+    .pdx-bill-does-q { margin-top: 0.35rem; }
+    .pdx-bill-does-q summary {
+      cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #7596c0;
+    }
+    .pdx-bill-does-q summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-does-q blockquote {
+      margin: 0.4rem 0 0; padding: 0.1rem 0 0.1rem 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.3);
+      color: #9fb4d4; font-size: 0.88rem; line-height: 1.5;
+    }
+    .pdx-bill-doc .pdx-bill-does-note { margin: 0.2rem 0 0; font-size: 0.8rem; color: #7596c0; }
+
+    /* "Lobbying reports that name this bill": a one-line count, then every
+       client and firm one tap away (phone-first: one column, names wrap). The
+       nested lists drop the row box the issue lists use. */
+    .pdx-bill-lobby { min-width: 0; }
+    .pdx-bill-doc .pdx-bill-lobby-sum { margin: 0 0 0.5rem; color: #dbe6f7; font-size: 0.98rem; line-height: 1.55; }
+    .pdx-bill-lobby-all > summary, .pdx-bill-lobby-who > summary {
+      cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem;
+      letter-spacing: 0.06em; text-transform: uppercase; color: #9fdbff;
+    }
+    .pdx-bill-lobby-all > summary { display: inline-flex; align-items: center; min-height: 2.5rem; }
+    .pdx-bill-lobby-who > summary { display: inline-flex; align-items: center; min-height: 2rem; margin-top: 0.25rem; font-size: 0.72rem; }
+    .pdx-bill-lobby-all > summary:focus-visible, .pdx-bill-lobby-who > summary:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-lobby-rows { margin-top: 0.4rem !important; }
+    .pdx-bill-lobby-rows > li { overflow-wrap: anywhere; }
+    .pdx-bill-doc .pdx-bill-lobby-c { margin: 0; color: #eef4ff; font-weight: 600; font-size: 0.95rem; line-height: 1.4; }
+    .pdx-bill-doc .pdx-bill-lobby-f { margin: 0.1rem 0 0; font-size: 0.85rem; }
+    .pdx-bill-issues .pdx-bill-lobby-fl li, .pdx-bill-issues .pdx-bill-lobby-who li, .pdx-bill-issues .pdx-bill-lobby-notes li {
+      margin: 0; padding: 0; border: 0; border-radius: 0; background: none; outline: 0;
+    }
+    .pdx-bill-issues .pdx-bill-lobby-fl { margin: 0.25rem 0 0; }
+    .pdx-bill-issues .pdx-bill-lobby-fl li { font-size: 0.85rem; color: #c9d8f2; line-height: 1.5; }
+    .pdx-bill-lobby-qt { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.04em; color: #9fb4d4; }
+    .pdx-bill-lobby-fl a, .pdx-bill-lobby-note a { color: #9fdbff; }
+    .pdx-bill-lobby-q {
+      margin: 0.4rem 0 0; padding: 0.1rem 0 0.1rem 0.7rem; border-left: 2px solid rgba(159, 180, 212, 0.3);
+      color: #dbe6f7; font-size: 0.88rem; line-height: 1.5;
+    }
+    .pdx-bill-lobby-qs { display: block; margin-top: 0.1rem; font-size: 0.75rem; color: #7596c0; }
+    .pdx-bill-issues .pdx-bill-lobby-who ul { margin: 0.2rem 0 0; }
+    .pdx-bill-issues .pdx-bill-lobby-who li { padding: 0.25rem 0; border-top: 1px solid rgba(159, 180, 212, 0.1); font-size: 0.85rem; color: #c9d8f2; }
+    .pdx-bill-lobby-n { display: block; color: #dbe6f7; }
+    .pdx-bill-lobby-cp { display: block; font-size: 0.8rem; color: #9fb4d4; }
+    .pdx-bill-lobby-cp .pdx-bill-k { display: block; }
+    .pdx-bill-doc .pdx-bill-lobby-note { margin: 0.2rem 0 0.4rem; font-size: 0.85rem; }
+    .pdx-bill-issues .pdx-bill-lobby-notes { margin: 0.6rem 0 0.3rem; padding-left: 1.1rem; list-style: disc; }
+    .pdx-bill-issues .pdx-bill-lobby-notes li { margin: 0 0 0.25rem; font-size: 0.8rem; color: #7596c0; line-height: 1.45; }
+
+    /* "Reforms this touches": the People's Mandate reforms a bill is tied to and
+       the other bills on each (bill-mandates.js). Phone-first: one column,
+       long titles and numbers wrap. */
+    .pdx-bill-mandates { min-width: 0; }
+    .pbm-lede { color: #9fb4d4; font-size: 0.88rem; line-height: 1.5; }
+    .pbm-reform {
+      margin: 0 0 0.8rem; padding: 0.75rem 0.85rem; border: 1px solid rgba(159, 180, 212, 0.2);
+      border-radius: 10px; background: rgba(127, 180, 255, 0.04); min-width: 0;
+    }
+    .pbm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+    .pdx-bill-sponsors .pbm-name { font-weight: 700; font-size: 1.02rem; line-height: 1.3; color: #eef4ff; overflow-wrap: anywhere; }
+    .pbm-rel, .pbm-grp {
+      display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; white-space: nowrap;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pbm-rel--direct { background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.35); color: #86efac; }
+    .pbm-rel--affects { background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+    .pdx-bill-sponsors .pbm-why { margin: 0.35rem 0 0; color: #c9d8f2; font-size: 0.9rem; line-height: 1.5; }
+    .pbm-sub {
+      margin: 0.8rem 0 0.2rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7596c0;
+    }
+    .pbm-list { list-style: none; margin: 0; padding: 0; }
+    .pbm-item { padding: 0.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.07); min-width: 0; }
+    .pbm-item:first-child { border-top: 0; }
+    .pbm-item[hidden] { display: none; }
+    .pbm-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+    .pdx-bill-sponsors .pbm-cit { font-weight: 700; color: #9fdbff; }
+    .pbm-grp--0 { background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.4); color: #bbf7d0; }
+    .pbm-grp--1 { background: rgba(245, 200, 66, 0.1); border: 1px solid rgba(245, 200, 66, 0.4); color: #fde68a; }
+    .pbm-grp--2 { background: rgba(148, 163, 184, 0.1); border: 1px solid rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+    .pbm-grp--3 { background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.4); color: #fecaca; }
+    .pbm-title { margin-top: 0.15rem; color: #dbe6f7; font-size: 0.9rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .pbm-meta { display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; margin-top: 0.15rem; font-size: 0.8rem; color: #9fb4d4; }
+    .pbm-st { color: #dbe6f7; font-weight: 600; }
+    .pdx-bill-sponsors p.pbm-none { margin: 0.2rem 0 0.2rem; color: #9fb4d4; font-size: 0.86rem; font-style: italic; }
+    .pbm-toggle {
+      margin-top: 0.35rem; min-height: 2.5rem; padding: 0.3rem 0.9rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(245, 200, 66, 0.4); background: rgba(245, 200, 66, 0.08); color: #fde68a; font: inherit; font-size: 0.85rem;
+    }
+    .pbm-toggle:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-bill-sponsors .pbm-asof { margin: 0.2rem 0 0; font-size: 0.76rem; color: #7596c0; }
+
+    /* The panel opens below this document's one-row bar rather than over it. */
+    .bd-overlay { top: var(--pdx-chrome); }
+  
+    /* ══ BILL PAGE VISUAL UPGRADES (Dec 17, 2026) ══════════════════════════════
+       1 · engraved banknote masthead frame, 2 · bigger section headers, 3 · brighter
+       topic chips, 4 · lobbying spotlight, 5 · button contrast fixes. Display only. */
+
+    /* 1 · OFFICIAL MASTHEAD: a U.S. banknote-style engraved frame. One inline SVG
+       (no external asset) drawn as a border-image: crisp antique-gold outer rule,
+       a fine guilloché wave band, an inner double rule, and symmetrical filigree
+       scrollwork in all four corners. The text inside stays clear of the frame. */
+    .pdx-bill-head {
+      padding: 0.9rem 0.8rem 0.9rem;
+      border: 40px solid transparent;
+      border-radius: 0;
+      border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cdefs%3E%3Cpattern%20id%3D%22w%22%20width%3D%2216%22%20height%3D%2212%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M0%206%20C4%200.5%2012%2011.5%2016%206%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.6%22%20opacity%3D%221%22%2F%3E%3Cpath%20d%3D%22M0%206%20C4%2011.5%2012%200.5%2016%206%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.1%22%20opacity%3D%22.8%22%2F%3E%3C%2Fpattern%3E%3Cpattern%20id%3D%22wv%22%20width%3D%2212%22%20height%3D%2216%22%20patternUnits%3D%22userSpaceOnUse%22%3E%3Cpath%20d%3D%22M6%200%20C0.5%204%2011.5%2012%206%2016%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.6%22%20opacity%3D%221%22%2F%3E%3Cpath%20d%3D%22M6%200%20C11.5%204%200.5%2012%206%2016%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.1%22%20opacity%3D%22.8%22%2F%3E%3C%2Fpattern%3E%3C%2Fdefs%3E%3Crect%20x%3D%222.5%22%20y%3D%222.5%22%20width%3D%22315%22%20height%3D%22315%22%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%225.5%22%20y%3D%225.5%22%20width%3D%22309%22%20height%3D%2212%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Crect%20x%3D%225.5%22%20y%3D%22302.5%22%20width%3D%22309%22%20height%3D%2212%22%20fill%3D%22url%28%23w%29%22%2F%3E%3Crect%20x%3D%225.5%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%22309%22%20fill%3D%22url%28%23wv%29%22%2F%3E%3Crect%20x%3D%22302.5%22%20y%3D%225.5%22%20width%3D%2212%22%20height%3D%22309%22%20fill%3D%22url%28%23wv%29%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2219%22%20width%3D%22282%22%20height%3D%22282%22%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-width%3D%222.8%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22272%22%20height%3D%22272%22%20fill%3D%22none%22%20stroke%3D%22%23e8c878%22%20stroke-width%3D%221.2%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28320%200%29%20scale%28-1%201%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%280%20320%29%20scale%281%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28320%20320%29%20scale%28-1%20-1%29%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f1d68a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2070%20L5%2016%20Q5%205%2016%205%20L70%205%22%20stroke-width%3D%223.2%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C32%2010%2050%2013%2058%2026%20C64%2036%2056%2048%2046%2043%20C38%2039%2042%2029%2050%2032%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M17%2017%20C10%2032%2013%2050%2026%2058%20C36%2064%2048%2056%2043%2046%20C39%2038%2029%2042%2032%2050%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2040%2034%2048%2032%20C54%2030%2054%2024%2049%2023%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M22%2022%20C30%2030%2034%2040%2032%2048%20C30%2054%2024%2054%2023%2049%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M58%2026%20C68%2020%2078%2023%2084%2032%20C89%2039%2084%2047%2078%2043%20C74%2040%2077%2035%2081%2037%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M26%2058%20C20%2068%2023%2078%2032%2084%20C39%2089%2047%2084%2043%2078%20C40%2074%2035%2077%2037%2081%22%20stroke-width%3D%222.1%22%2F%3E%3Cpath%20d%3D%22M84%2032%20C90%2030%2094%2033%2095%2038%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%2084%20C30%2090%2033%2094%2038%2095%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M64%209%20C71%204%2082%206%2088%2011%20C80%2015%2070%2015%2064%209%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M9%2064%20C4%2071%206%2082%2011%2088%20C15%2080%2015%2070%209%2064%20Z%22%20stroke-width%3D%221.5%22%20fill%3D%22%23f1d68a%22%20fill-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%224.6%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%228%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2234%22%20r%3D%221.6%22%20fill%3D%22%23f1d68a%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      border-image-slice: 104;
+      border-image-width: 40px;
+      border-image-repeat: round;
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(245, 200, 66, 0.07) 0%, transparent 60%),
+        linear-gradient(180deg, #16203a 0%, #0c1326 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.35rem; }
+    .pdx-bill-docket {
+      margin: 0 0 0.55rem; padding: 0.1rem 0 0.5rem;
+      font-size: 0.78rem; letter-spacing: 0.18em; color: #f6d36b;
+      border-bottom: 3px double rgba(214, 178, 94, 0.5);
+      text-align: center; justify-content: center;
+    }
+    .pdx-bill-head .pdx-bill-kicker { justify-content: center; border-bottom: 0; padding-bottom: 0.2rem; }
+    .pdx-bill-head .pdx-bill-num {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; text-align: center;
+      font-size: clamp(2.5rem, 12vw, 3.6rem); letter-spacing: 0.02em; color: #fbf6e6;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+    }
+    .pdx-bill-head .pdx-bill-short + .pdx-bill-num { text-align: left; font-family: 'Barlow Condensed', 'Barlow', sans-serif; }
+    .pdx-bill-head .pdx-bill-short { text-align: center; }
+    .pdx-bill-head .pdx-bill-title {
+      text-align: center; font-weight: 700;
+      font-size: clamp(1.15rem, 4.8vw, 1.5rem); line-height: 1.35; color: #f7f0dc;
+    }
+    .pdx-bill-head .pdx-bill-glance { justify-content: center; }
+    /* ══ PDX MINI-LOGO BILL HEADER (Option D, Dec 18, 2026) ══
+       The PDX gold-pillar mini-logo sits centered above the docket line
+       ("119th Congress · U.S. House of Representatives · H.R. …"), and the
+       emblem + docket line are scaled together to 70% so the bill number stays
+       the dominant element. Drawn by the stylesheet so the edge's docket
+       markup (and its words) stay exactly as they are. */
+    .pdx-bill-head .pdx-bill-docket::before {
+      content: ""; display: block; width: 1.95rem; height: 1.95rem;
+      margin: 0 auto -0.2rem;
+      background: url('/assets/pdx-mark-header.png') center / contain no-repeat;
+    }
+    .pdx-bill-head .pdx-bill-docket { font-size: 0.546rem; }
+    @media (max-width: 30rem) {
+      .pdx-bill-head .pdx-bill-docket::before { width: 1.75rem; height: 1.75rem; }
+      /* Narrow phones (390px): keep the bill number on the same line as "H.R."
+         instead of orphaning it on a second line by itself. */
+      .pdx-bill-head .pdx-bill-docket { letter-spacing: 0.1em; }
+    }
+    @media (max-width: 23.5rem) {
+      .pdx-bill-head .pdx-bill-docket { font-size: 0.5rem; letter-spacing: 0.06em; }
+    }
+
+    @media (max-width: 30rem) {
+      .pdx-bill-head {
+        padding-left: 0.35rem; padding-right: 0.35rem;
+        border-width: 34px; border-image-width: 34px;
+      }
+      /* Keep the split House / Senate vote bars side by side inside the thicker frame. */
+      .pdx-bill-head .pdx-bill-glance { flex-wrap: nowrap; gap: 0.4rem 0.45rem; }
+      .pdx-bill-head .pdx-bill-glance-item { gap: 0.3rem; padding: 0.26rem 0.45rem; }
+      .pdx-bill-head .pdx-bill-glance-bar { width: 2rem; }
+    }
+
+    /* 2 · SECTION HEADERS: larger, bright, with a gold accent bar. */
+    .pdx-bill-doc h2,
+    .pdx-bill-doc summary h2 {
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; font-size: clamp(1.25rem, 5vw, 1.45rem); line-height: 1.25;
+      letter-spacing: 0.005em; text-transform: none; color: #f4f7fb;
+    }
+    .pdx-bill-doc section > h2,
+    .pdx-bill-history > h2 {
+      display: block; margin: 1.8rem 0 0.8rem; padding: 0 0 0.45rem 0.7rem;
+      border-left: 4px solid #f5c842;
+      border-bottom: 1px solid rgba(245, 200, 66, 0.32);
+    }
+    .pdx-bill-doc section > details > summary { padding: 0.2rem 0; }
+    .pdx-bill-doc section > details > summary > h2 {
+      display: inline; padding: 0.1rem 0 0.3rem 0.7rem;
+      border-left: 4px solid #f5c842;
+    }
+    .pdx-bill-doc h2 .pdx-bill-topics-n, .pdx-bill-doc h2 .pdx-bill-packed-n {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    /* Sponsors inside the compact meta strip stay a small label. */
+    .pdx-bill-meta .pdx-bill-sponsors > h2 {
+      margin: 0 0 0.25rem; padding: 0; border: 0;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #9fb4d4;
+    }
+    .pdx-bill-doc .pdx-loop-title {
+      margin: 0 0 0.8rem; padding: 0 0 0.45rem 0.7rem;
+      border-left: 4px solid #f5c842; border-bottom: 1px solid rgba(245, 200, 66, 0.32);
+      font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      font-weight: 700; font-size: clamp(1.25rem, 5vw, 1.45rem); letter-spacing: 0.005em; color: #f4f7fb;
+    }
+
+    /* 3 · TOPIC CHIPS: brighter surface, clear border, bright text. */
+    .pdx-bill-tag {
+      min-height: 36px; padding: 0 0.75rem;
+      border: 1px solid rgba(214, 178, 94, 0.5);
+      background: rgba(159, 180, 212, 0.14);
+      color: #eef3fb; font-weight: 600;
+    }
+    .pdx-bill-tag[data-ic="on"] {
+      border-color: var(--pdx-ic, rgba(214, 178, 94, 0.5));
+      background: linear-gradient(0deg, rgba(159, 180, 212, 0.12), rgba(159, 180, 212, 0.12)), var(--pdx-ic-wash, transparent);
+      color: #f4f7fb;
+      box-shadow: inset 3px 0 0 var(--pdx-ic, transparent);
+      padding-left: 0.9rem;
+    }
+    .pdx-bill-also-k { color: #c9d8f2; font-size: 0.8rem; }
+
+    /* 4 · LOBBYING SPOTLIGHT */
+    .pdx-bill-doc .pdx-bill-lobby {
+      margin: 1.6rem 0 1rem; padding: 0.2rem 1rem 1rem;
+      border: 1px solid rgba(245, 200, 66, 0.5); border-radius: 12px;
+      background: linear-gradient(180deg, rgba(245, 200, 66, 0.1) 0%, rgba(245, 200, 66, 0.03) 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .pdx-bill-doc .pdx-bill-lobby > h2 { margin-top: 0.9rem; }
+    .pdx-bill-doc .pdx-bill-lobby-sum {
+      margin: 0 0 0.8rem; padding: 0.7rem 0.85rem; border-radius: 10px;
+      border: 1px solid rgba(245, 200, 66, 0.3); background: rgba(7, 11, 22, 0.45);
+      color: #f7f0dc; font-size: 1.05rem; font-weight: 600; line-height: 1.5;
+    }
+    .pdx-bill-lobby-all > summary {
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+      padding: 0.55rem 1rem; border-radius: 10px; list-style: none;
+      border: 1px solid rgba(245, 200, 66, 0.7); background: rgba(245, 200, 66, 0.16);
+      color: #fde68a; font-size: 0.85rem; letter-spacing: 0.06em;
+    }
+    .pdx-bill-lobby-all > summary::-webkit-details-marker { display: none; }
+    .pdx-bill-lobby-all > summary::after { content: "\25BE"; font-size: 0.9rem; }
+    .pdx-bill-lobby-all[open] > summary::after { content: "\25B4"; }
+    .pdx-bill-lobby-all > summary:hover { background: rgba(245, 200, 66, 0.24); }
+
+    /* 5a · QUICK LOOK: high-contrast light text on a bordered, elevated pill. */
+    .pdx-bill-act {
+      border: 1px solid rgba(214, 178, 94, 0.6) !important;
+      background: #1a2542 !important;
+      color: #f4f7fb !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .pdx-bill-act:hover, .pdx-bill-act:focus-visible { border-color: #f5c842 !important; background: #22305a !important; }
+
+    /* 5b · ROLL CALLS BUTTON: comfortable padding, no cramped wrap. */
+    .pdx-bill-panel button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0.7rem 1.15rem; line-height: 1.35; text-align: center;
+      max-width: 100%;
+    }
+
+    /* 5c · SHARE IMAGE: a real secondary button. */
+    .pdx-bill-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pdx-bill-share .pdx-shr-btn {
+      min-height: 44px; padding: 0.6rem 1.05rem; gap: 0.45rem;
+      border-radius: 10px; border: 1px solid rgba(214, 178, 94, 0.6);
+      background: rgba(245, 200, 66, 0.1); color: #fde68a;
+      font-size: 0.85rem; letter-spacing: 0.06em;
+    }
+    .pdx-bill-share .pdx-shr-btn:hover { background: rgba(245, 200, 66, 0.18); color: #fff3c4; }
+    /* Compact share icon tucked into the bill card's top header row. */
+    .pdx-bill-head { position: relative; }
+    .pdx-bill-share.pdx-bill-share-top {
+      position: absolute; top: 0.12rem; right: 0.55rem; margin: 0; z-index: 3;
+      display: flex;
+    }
+    .pdx-bill-share-top .pdx-shr-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 28px; width: 28px; height: 28px; padding: 0; gap: 0;
+      line-height: 0; border-radius: 999px;
+    }
+    .pdx-bill-share-top .pdx-shr-btn svg {
+      width: 15px; height: 15px; display: block; flex: none;
+      margin: 0; position: static;
+    }
+  
+    /* Status pill sits fully above the engraved masthead, clear of the filigree corner. */
+    .pdx-bill-doc > .pdx-bill-status {
+      margin: 0 0 0.85rem; max-width: 100%;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.1rem; }
+    /* Breathing room inside the lobbying list button. */
+    .pdx-bill-doc .pdx-bill-lobby-all > summary {
+      padding: 0.7rem 1.15rem !important; gap: 0.55rem; justify-content: center;
+    }
+
+    /* ══ ONE TOPICS SECTION + TOPIC-CHIP TREE (Dec 17, 2026) ══ */
+    .pdx-bill-topics-one .pdx-bill-also { margin: 0.2rem 0 1rem; }
+    .pdx-bill-topics-one .pdx-bill-also,
+    .pdx-bill-topics-one .pdx-bill-also-keys {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem;
+    }
+    .pdx-bill-topics-one .pdx-bill-also-keys {
+      position: relative; flex: 1 1 100%; width: auto; max-width: 100%; box-sizing: border-box;
+      padding: 0.15rem 0 0.15rem 1rem; margin-left: 0.2rem;
+      border-left: 2px solid rgba(214, 178, 94, 0.5);
+      border-radius: 2px;
+    }
+    .pdx-bill-topics-one .pdx-bill-also > .pdx-bill-tag { margin-left: 1.2rem; }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag {
+      position: relative;
+      font-size: 0.95rem; font-weight: 700; line-height: 1.3;
+      padding: 0.5rem 0.95rem 0.5rem 1.05rem; min-height: 42px;
+      border-left: 5px solid var(--pdx-ic, #94A3B8) !important;
+      box-shadow: none;
+    }
+    /* Branch tick from the trunk to each chip's stem, in the chip's family colour. */
+    .pdx-bill-topics-one .pdx-bill-also-keys .pdx-bill-tag::before {
+      content: ""; position: absolute; left: -1.05rem; top: 50%; width: 0.85rem; height: 2px;
+      background: var(--pdx-ic, #94A3B8); opacity: 0.75;
+    }
+    /* Each chip wears its topic-tree family colour: the --pdx-ic* tokens that
+       issue-colors.js skin() writes on the chip from its data-pdx-bill-tag key,
+       the same ones the topic cards below, the topic tree and the issue drawer
+       use. No hue by position and no gradient label. The label stays bright for
+       contrast; the family colour is carried by the border, stem, tick and wash. */
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag {
+      color: #f4f7fb; -webkit-text-fill-color: currentColor;
+      background-image: none;
+    }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag[data-ic="on"] {
+      border-color: var(--pdx-ic);
+      background-color: transparent;
+      background-image: linear-gradient(90deg, var(--pdx-ic-wash, rgba(127, 180, 255, 0.04)) 0%, rgba(127, 180, 255, 0.04) 85%);
+    }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag:hover,
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag:focus-visible {
+      border-color: var(--pdx-ic, #9fdbff);
+      outline: 2px solid var(--pdx-ic, #9fdbff); outline-offset: 2px;
+    }
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag[data-ic="on"]:hover,
+    .pdx-bill-topics-one .pdx-bill-also .pdx-bill-tag[data-ic="on"]:focus-visible {
+      background-image: linear-gradient(90deg, var(--pdx-ic-wash, rgba(127, 180, 255, 0.04)) 0%, var(--pdx-ic-soft, rgba(127, 180, 255, 0.08)) 100%);
+    }
+    /* Topic cards inside the one section. */
+    .pdx-bill-iss-link { text-decoration: none; }
+    .pdx-bill-iss-link:hover, .pdx-bill-iss-link:focus-visible { color: #9fdbff; text-decoration: underline; outline: none; }
+    .pdx-bill-iss-src { margin: 0.45rem 0 0; }
+    .pdx-bill-iss-src-link {
+      display: inline-flex; align-items: center; min-height: 1.75rem;
+      font-size: 0.84rem; font-weight: 600; color: #9fdbff; text-decoration: none;
+    }
+    .pdx-bill-iss-src-link:hover, .pdx-bill-iss-src-link:focus-visible {
+      color: #c8ecff; text-decoration: underline; outline: none;
+    }
+    .pdx-bill-topic-counts {
+      margin: 0.7rem 0 0; padding-top: 0.65rem;
+      border-top: 1px solid rgba(159, 180, 212, 0.22);
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem;
+    }
+    .pdx-bill-topic-counts .pdx-bill-topics-split { display: inline; margin: 0; }
+  
+    /* What's next: "See how your reps voted on this bill" shortcut, and the
+       members from the reader's saved state marked inside the roll-call panel. */
+    .pdx-bill-reps-voted { cursor: pointer; font: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+    .bd-vote-row.pdx-bill-my-rep,
+    li.pdx-bill-my-rep {
+      background: rgba(245, 200, 66, 0.14); border-radius: 6px;
+      box-shadow: inset 3px 0 0 #f5c842; padding: 0.15rem 0.4rem 0.15rem 0.55rem !important;
+    }
+    li.pdx-bill-my-rep > a, .bd-vote-row.pdx-bill-my-rep .bd-vote-name { color: #fde68a !important; font-weight: 700; }
+    .pdx-bill-my-rep-k {
+      margin-left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 999px;
+      border: 1px solid rgba(245, 200, 66, 0.55); color: #fde68a;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.66rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* ══ STATUS PILL TUCKED INTO THE BANKNOTE FRAME'S TOP BORDER (Dec 17, 2026) ══
+       Like the old design's tab on the card's top rule: the pill straddles the
+       engraved frame's top rail, with an opaque ground so the gold rails are
+       masked cleanly behind it. Shifted right past the top-left filigree corner. */
+    .pdx-bill-doc > .pdx-bill-status {
+      position: relative; z-index: 2;
+      margin: 0 0 -20px 3.6rem;
+      box-sizing: border-box;
+      max-width: 36rem;
+      padding: 0.4rem 0.95rem;
+      background-color: #0b1224;
+      background-image: none;
+      box-shadow: 0 0 0 3px #0b1224;
+    }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="enacted"] { background-image: linear-gradient(rgba(74, 222, 128, 0.14), rgba(74, 222, 128, 0.14)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="passed"] { background-image: linear-gradient(rgba(245, 200, 66, 0.12), rgba(245, 200, 66, 0.12)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="failed"] { background-image: linear-gradient(rgba(248, 113, 113, 0.14), rgba(248, 113, 113, 0.14)); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="support"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(74, 222, 128, 0.45); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="oppose"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(248, 113, 113, 0.5); }
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-stance="neutral"] { box-shadow: 0 0 0 3px #0b1224, 0 0 0 5px rgba(127, 147, 179, 0.3); }
+    /* PASSED, NOT YET LAW: the pill stays one clean gold. The stance-direction
+       ring (green for "moved forward") clashed with the gold border and text on
+       a passed_both pill, so a passed-group pill keeps only the opaque mask
+       that covers the frame's gold rail. Timeline and roll-call stance colours
+       are unchanged. */
+    .pdx-bill-doc > .pdx-bill-status[data-pdx-bill-group="passed"][data-pdx-stance] { box-shadow: 0 0 0 3px #0b1224; }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.7rem; }
+    @media (max-width: 30rem) {
+      .pdx-bill-doc > .pdx-bill-status { margin: 0 0 -17px 3.1rem; box-sizing: border-box; max-width: 17rem; }
+      .pdx-bill-doc > .pdx-bill-status + .pdx-bill-head { padding-top: 1.55rem; }
+    }
+
+    /* SUPERSEDED / STOPPED BANNER CLEAR OF THE STATUS PILL. The pill tucks down
+       over the next element with a negative bottom margin (the folder-tab look on
+       the bill card). When a Superseded or Stopped banner sits between the pill
+       and the card, that tuck covered the banner's top half, so here the pill
+       keeps its normal flow and the banner starts on its own line below it. */
+    .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-superseded),
+    .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-stopped) {
+      margin-bottom: 0.6rem;
+    }
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-superseded,
+    .pdx-bill-doc > .pdx-bill-status + .pdx-bill-stopped {
+      display: flex; width: fit-content; max-width: 100%; box-sizing: border-box;
+      margin: 0 0 1.1rem 0;
+    }
+    @media (max-width: 30rem) {
+      .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-superseded),
+      .pdx-bill-doc > .pdx-bill-status:has(+ .pdx-bill-stopped) {
+        margin-bottom: 0.55rem;
+      }
+    }
+
+    /* 4 · 3-TIER LEGISLATIVE PROGRESSION BORDERS on the bill page header card,
+       matching the bill share card renderer. The edge stamps
+       data-pdx-bill-tier on .pdx-bill-head. */
+    .pdx-bill-head[data-pdx-bill-tier="tier1"],
+    .pdx-bill-head[data-pdx-bill-tier="tier2"],
+    .pdx-bill-head[data-pdx-bill-tier="superseded"],
+    .pdx-bill-head[data-pdx-bill-tier="stopped"] {
+      border-image: none !important;
+      border-radius: 4px;
+    }
+    /* Tier 1 · Introduced: clean thin slate outline. */
+    .pdx-bill-head[data-pdx-bill-tier="tier1"] {
+      border: 2px solid rgba(176, 186, 204, 0.7) !important;
+      padding: 1.1rem 1rem 1.1rem !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    /* Tier 2 · Passed a chamber / both chambers, not yet law: double antique-gold
+       border (outer rule + offset inner rule) with notched corner brackets. */
+    .pdx-bill-head[data-pdx-bill-tier="tier2"] {
+      border: 4px solid #c9a24f !important;
+      outline: 2px solid rgba(246, 223, 149, 0.85);
+      outline-offset: 4px;
+      padding: 1.25rem 1.05rem 1.2rem !important;
+      box-shadow: 0 0 0 1px rgba(122, 90, 24, 0.9), 0 0 22px rgba(201, 162, 79, 0.28), 0 12px 30px rgba(0, 0, 0, 0.4);
+      background:
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px top 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px top 7px / 4px 30px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px top 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px top 7px / 4px 30px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px bottom 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) left 7px bottom 7px / 4px 30px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px bottom 7px / 30px 4px no-repeat,
+        linear-gradient(#fbe9ad, #fbe9ad) right 7px bottom 7px / 4px 30px no-repeat,
+        linear-gradient(#e6c878, #e6c878) left 16px top 16px / 14px 2px no-repeat,
+        linear-gradient(#e6c878, #e6c878) right 16px top 16px / 14px 2px no-repeat,
+        linear-gradient(#e6c878, #e6c878) left 16px bottom 16px / 14px 2px no-repeat,
+        linear-gradient(#e6c878, #e6c878) right 16px bottom 16px / 14px 2px no-repeat,
+        radial-gradient(120% 80% at 50% 0%, rgba(245, 200, 66, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, #16203a 0%, #0c1326 100%);
+    }
+    .pdx-bill-head[data-pdx-bill-tier="tier2"]::before {
+      content: ""; position: absolute; inset: 6px; pointer-events: none;
+      border: 1.5px solid rgba(230, 200, 120, 0.7);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+    }
+    /* Tier 3 · Enacted: the heavy multi-layer official U.S. gold engraved frame
+       with corner filigree, reinforced with an outer bronze rule and glow. */
+    .pdx-bill-head[data-pdx-bill-tier="tier3"] {
+      outline: 3px solid #8a6820;
+      outline-offset: 0;
+      box-shadow: 0 0 0 2px #f6df95, 0 0 26px rgba(241, 214, 138, 0.35), 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    /* Superseded / Stopped: muted dashed slate frame, never the active gold. */
+    .pdx-bill-head[data-pdx-bill-tier="superseded"],
+    .pdx-bill-head[data-pdx-bill-tier="stopped"] {
+      border: 3px dashed rgba(176, 186, 204, 0.75) !important;
+      outline: 1px dashed rgba(148, 163, 184, 0.45);
+      outline-offset: 5px;
+      padding: 1.2rem 1rem 1.15rem !important;
+      background: linear-gradient(180deg, #141b2c 0%, #0c111d 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      filter: saturate(0.7);
+    }
+    .pdx-bill-head[data-pdx-bill-tier="superseded"] .pdx-bill-docket,
+    .pdx-bill-head[data-pdx-bill-tier="stopped"] .pdx-bill-docket {
+      color: #b8c3d6; border-bottom-color: rgba(148, 163, 184, 0.45);
+    }
+
+    /* Top "Topics this bill touches" strip: one chip per broad branch, in
+       canonical branch order and colour, with a count of the specific issues
+       that branch holds. The full list stays in "Every topic this bill touches". */
+    .pdx-bill-isum .pdx-bill-isum-branch {
+      gap: 0.4rem; min-height: 30px; padding: 3px 0.35rem 3px 0.65rem;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.86rem;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .pdx-bill-isum .pdx-bill-isum-branch .pdx-bill-isum-bn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 1.35rem; padding: 0.05rem 0.4rem; border-radius: 999px;
+      border: 1px solid var(--pdx-ic, rgba(159, 180, 212, 0.5));
+      background: var(--pdx-ic-wash, rgba(159, 180, 212, 0.14));
+      font-size: 0.74rem; letter-spacing: 0.02em; text-transform: none; white-space: nowrap;
+    }
+  </style>
+  <style>
+    /* Executive-action page additions, on top of the bill file's own styles. */
+    .pdx-exec-badge { display:inline-block; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; font-size:.82rem; padding:.12rem .6rem; border-radius:999px; border:1px solid rgba(245,200,66,.55);
+      color:#f5c842; background:rgba(245,200,66,.10); }
+    .pdx-exec-badge[data-class="vetoed_law"] { color:#fecaca; border-color:rgba(248,113,113,.5); background:rgba(248,113,113,.12); }
+    .pdx-exec-badge[data-class="signed_law"] { color:#bbf7d0; border-color:rgba(74,222,128,.45); background:rgba(74,222,128,.10); }
+    .pdx-exec-meta { color:#9fb4d4; margin:.35rem 0 .2rem; font-size:.95rem; }
+    .pdx-exec-meta a { color:#9fdbff; }
+    .pdx-exec-standing { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0 0; padding:0; list-style:none; }
+    .pdx-exec-standing li { border:1px solid rgba(159,180,212,.3); border-radius:999px; padding:.08rem .6rem; font-size:.82rem; color:#dbe6f7; }
+    .pdx-exec-dir { display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+      border-radius:999px; padding:.04rem .5rem; margin-left:.35rem; border:1px solid transparent; vertical-align:middle; }
+    .pdx-exec-dir[data-dir="advances"] { color:#bbf7d0; border-color:rgba(74,222,128,.45); background:rgba(74,222,128,.10); }
+    .pdx-exec-dir[data-dir="opposes"] { color:#fecaca; border-color:rgba(248,113,113,.5); background:rgba(248,113,113,.12); }
+    .pdx-exec-said { display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+      border-radius:999px; padding:.04rem .5rem; margin-left:.35rem; border:1px solid rgba(159,180,212,.35); color:#dbe6f7; }
+    .pdx-exec-said[data-said="support"] { color:#bbf7d0; border-color:rgba(74,222,128,.45); }
+    .pdx-exec-said[data-said="oppose"] { color:#fecaca; border-color:rgba(248,113,113,.5); }
+    .pdx-exec-said[data-said="mixed"] { color:#fde68a; border-color:rgba(245,200,66,.5); }
+    .pdx-exec-read { font-size:.8rem; color:#9fb4d4; margin-left:.35rem; }
+    .pdx-exec-sec h3 { font-size:1rem; margin:.9rem 0 .25rem; color:#dbe6f7; }
+    .pdx-exec-sec p { margin:.2rem 0 .5rem; }
+    .pdx-exec-stance-text { display:block; color:#c9d6ea; margin-top:.2rem; }
+    .pdx-exec-links a { margin-right:.6rem; }
+  </style>
+  <link rel="stylesheet" href="/pdx-loop.css">
+</head>
+<body>
+
+  <!--pdx:boot-splash-->
+  <!-- PDX boot splash: a centered mark that waits ~300ms, washes red,
+       white and blue through the PDX letters like ink in water, ripples
+       like a flag, and always gets out of the way. Source of truth:
+       boot-splash.js. Identical on index, person, issue and bill. -->
+  <script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   boot-splash.js — the PolitiDex boot mark
+   ────────────────────────────────────────────────────────────────────────────
+   A centered PDX mark on the site navy, shown only when the page is still
+   booting after ~300ms (no flash on a fast load). It washes the site's red,
+   white and blue through the mark like ink bleeding into water — a compact
+   blob that travels the P, the gold columns under it, the D, the X, then
+   the packed blue bars, hopping faster across the tight gaps — and the
+   mark itself ripples in vertical slices, left to right, like a flag in
+   the wind. It fades out at first meaningful paint (DOMContentLoaded +
+   two animation frames) or when anything calls PDXBoot.ready(). A safety
+   timer always removes it at ~8s so a hung request, including a Firestore
+   quota error, can never trap the page or hide "Reading the record…".
+
+   IN-APP OPENS. PDXBoot.cover() raises this same mark at once (no 300ms wait)
+   for ~3.5s, or until PDXBoot.ready(). A card or search result calls it just
+   before it navigates to /p/<pid>, so the page and menu being left are covered
+   instead of showing through, and person.html keeps it up until the profile
+   header is drawn. A person.html shell (<html data-pdx-boot-hold>) also shows
+   the mark at once, so the edge's plain-text preview, which stays in the HTML
+   for crawlers and no-JS readers, is never what a JS reader sees first.
+   cover() never throws, always has a cap, and a bfcache restore clears it.
+
+   prefers-reduced-motion: the real mark with a still red-white-blue wash,
+   no ink motion, no ripple and no sheen.
+   The overlay never sets overflow on html or body, never captures taps
+   (pointer-events: none), and adds no new asset beyond the existing
+   /assets/pdx-mark-header.png already used in the chrome.
+
+   This file is inlined, byte-for-byte, in index.html, person.html, issue.html
+   and bill.html so the timer starts as soon as the parser reaches the early
+   body — no extra request on the critical path. scripts/test-boot-splash.mjs
+   pins the copy, the colors, the timers and the "do not trap the page" rules.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  try {
+    if (window.PDXBoot) return;
+
+    // Brand red, white and blue already used together on the academy
+    // progress bar and the ballot section rule (app.css). White is #ffffff
+    // so the mark still reads on the site navy. Copied here because this
+    // script must run before the rest of the page has loaded.
+    var COLORS = ['#c0152a','#ffffff','#3b82f6'];
+    var MARK = '/assets/pdx-mark-header.png';
+    var BG = '#0a0f1e'; // issue-colors.js DARK_BG — the site navy
+    var DELAY = 300;
+    var LIMIT = 8000;
+    // A shell that renders its real content after DOMContentLoaded (person.html,
+    // marked <html data-pdx-boot-hold>) keeps the mark up until that content
+    // calls PDXBoot.ready() — but never longer than HOLD. Fails open.
+    var HOLD = 3500;
+    var FADE = 280;
+    var CYCLE = 3.3; // seconds — unhurried ink wash across the mark
+    var COLS = 6;
+
+    // Centers (x%, y%, scale, t 0-1) along the logo. The path starts at the
+    // top of the P, runs down the stem and through the bowl, hops the tight
+    // gold columns, crosses the D, hops to the X, then hops the packed blue
+    // bars. Short gaps in t are the fast hops between close shapes.
+    var PATH = [
+      [22, 40, 0.32, 0],
+      [20, 64, 0.36, 0.14],
+      [30, 48, 0.40, 0.26],
+      [36, 68, 0.34, 0.32],
+      [52, 50, 0.42, 0.50],
+      [68, 48, 0.40, 0.58],
+      [80, 54, 0.45, 0.72],
+      [88, 62, 0.40, 0.80],
+      [76, 78, 0.38, 0.86],
+      [62, 80, 0.40, 0.91],
+      [48, 80, 0.42, 0.96]
+    ];
+
+    var shown = false, done = false;
+    var showT = 0, killT = 0, hideT = 0;
+    var demo = false;
+    try {
+      demo = /(?:\?|&)pdx-boot=1(?:&|$)/.test(String(location.search || ''));
+    } catch (e) { demo = false; }
+
+    function mark(name) {
+      try { if (window.PDXPerf && window.PDXPerf.mark) window.PDXPerf.mark(name); } catch (e) {}
+    }
+
+    function reduced() {
+      try {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) { return false; }
+    }
+
+    function frames(fn) {
+      var r = window.requestAnimationFrame || function (f) { setTimeout(f, 16); };
+      r.call(window, function () { r.call(window, fn); });
+    }
+
+    function ready() {
+      if (done) return;
+      done = true;
+      mark('boot-splash-done');
+      if (showT) { clearTimeout(showT); showT = 0; }
+      if (killT) { clearTimeout(killT); killT = 0; }
+      var el = document.getElementById('pdx-boot-splash');
+      if (!el) return;
+      el.classList.remove('is-on');
+      el.classList.add('is-off');
+      var drop = function () {
+        if (hideT) { clearTimeout(hideT); hideT = 0; }
+        try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (e) {}
+        try {
+          var st = document.getElementById('pdx-boot-splash-css');
+          if (st && st.parentNode) st.parentNode.removeChild(st);
+        } catch (e2) {}
+      };
+      try { el.addEventListener('transitionend', drop, { once: true }); } catch (e) {}
+      hideT = setTimeout(drop, FADE + 80);
+    }
+
+    // Raise the mark again for an in-app open. Same markup, same CSS, same
+    // fade; only the wait is gone and the cap is HOLD. Fails open: the cap
+    // timer, ready() and a bfcache restore all take it down.
+    function cover() {
+      try {
+        if (!document.body) return false;
+        // Already up and not leaving: the mark covering the page is this one.
+        var live = document.getElementById('pdx-boot-splash');
+        if (live && !done && live.classList.contains('is-on')) return true;
+        if (hideT) { clearTimeout(hideT); hideT = 0; }
+        if (showT) { clearTimeout(showT); showT = 0; }
+        if (killT) { clearTimeout(killT); killT = 0; }
+        var old = document.getElementById('pdx-boot-splash');
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var oldCss = document.getElementById('pdx-boot-splash-css');
+        if (oldCss && oldCss.parentNode) oldCss.parentNode.removeChild(oldCss);
+        done = false;
+        shown = false;
+        killT = setTimeout(ready, HOLD);
+        covering = true;
+        show(true);
+        covering = false;
+        return shown;
+      } catch (e) { return false; }
+    }
+
+    function stillWash() {
+      return 'linear-gradient(125deg,' + COLORS[0] + ' 0%,' + COLORS[1] + ' 48%,' + COLORS[2] + ' 100%)';
+    }
+
+    // Soft, slightly irregular ink head — edges feather; the motion comes
+    // from transform on the layer, not from a wipe or a corner flood.
+    function inkBg(c) {
+      return 'radial-gradient(ellipse 70% 85% at 50% 50%,' + c + ' 0%,' + c + ' 28%,transparent 62%),' +
+        'radial-gradient(ellipse 90% 65% at 42% 58%,' + c + ' 0%,' + c + ' 18%,transparent 52%),' +
+        'radial-gradient(ellipse 60% 80% at 60% 40%,' + c + ' 0%,' + c + ' 16%,transparent 48%)';
+    }
+
+    function inkXf(pt) {
+      return 'transform:translate(' + (pt[0] - 50) + '%,' + (pt[1] - 50) + '%) scale(' + pt[2] + ')';
+    }
+
+    function inkKeys(name, color, start, end) {
+      var travelEnd = start + (end - start) * 0.86;
+      var frames = [];
+      var hideUntil = (start - 0.15).toFixed(2);
+      frames.push('0%,' + hideUntil + '%{opacity:0;' + inkXf(PATH[0]) + ';background-color:transparent}');
+      var i, pct;
+      for (i = 0; i < PATH.length; i++) {
+        pct = start + PATH[i][3] * (travelEnd - start);
+        frames.push(pct.toFixed(2) + '%{opacity:1;' + inkXf(PATH[i]) + ';background-color:transparent}');
+      }
+      frames.push(end.toFixed(2) + '%{opacity:1;transform:translate(0,0) scale(2.5);background-color:' + color + '}');
+      if (end < 99.5) {
+        frames.push((end + 0.15).toFixed(2) + '%,100%{opacity:0;' + inkXf(PATH[0]) + ';background-color:transparent}');
+      }
+      return '@keyframes ' + name + '{' + frames.join('') + '}';
+    }
+
+    function colRules() {
+      var out = '', i, left, right, delay;
+      for (i = 0; i < COLS; i++) {
+        left = (i * 100 / COLS).toFixed(3);
+        right = (100 - ((i + 1) * 100 / COLS)).toFixed(3);
+        delay = (i * 0.16 - 1.45).toFixed(2);
+        out += '#pdx-boot-splash .pdx-boot-col[data-c="' + i + '"]{clip-path:inset(0 ' + right + '% 0 ' + left + '%);-webkit-clip-path:inset(0 ' + right + '% 0 ' + left + '%);animation-delay:' + delay + 's}';
+      }
+      return out;
+    }
+
+    function css(quiet) {
+      var mask = '-webkit-mask:url(' + MARK + ') center/contain no-repeat;mask:url(' + MARK + ') center/contain no-repeat;';
+      return (
+        '#pdx-boot-splash{position:fixed;inset:0;z-index:8000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.85rem;margin:0;padding:0;background:' + BG + ';pointer-events:none;opacity:0;transition:opacity ' + FADE + 'ms ease;}' +
+        '#pdx-boot-splash.is-on{opacity:1;}' +
+        // An in-app cover sits above the menu, bottom bar and any first-visit
+        // sheet it is hiding, but still under the offline banner.
+        '#pdx-boot-splash.is-cover{z-index:2147482000;}' +
+        '#pdx-boot-splash.is-off{opacity:0;}' +
+        '#pdx-boot-splash .pdx-boot-mark{position:relative;display:block;width:6rem;height:6rem;max-width:40vw;max-height:40vw;' +
+          (quiet ? ('background-image:' + stillWash() + ';background-size:100% 100%;' + mask) : 'background:transparent;') + '}' +
+        (quiet ? '' : (
+          '#pdx-boot-splash .pdx-boot-col{position:absolute;inset:0;' + mask + 'animation:pdx-boot-ripple 1.45s ease-in-out infinite;}' +
+          colRules() +
+          '#pdx-boot-splash .pdx-boot-col::before{content:"";position:absolute;inset:0;background:' + COLORS[0] + ';animation:pdx-boot-fill ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-col::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:pdx-boot-sheen 1.6s ease-in-out infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink{position:absolute;inset:0;opacity:0;pointer-events:none;}' +
+          '#pdx-boot-splash .pdx-boot-ink-w{background-image:' + inkBg(COLORS[1]) + ';animation:pdx-boot-ink-w ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-b{background-image:' + inkBg(COLORS[2]) + ';animation:pdx-boot-ink-b ' + CYCLE + 's linear infinite;}' +
+          '#pdx-boot-splash .pdx-boot-ink-r{background-image:' + inkBg(COLORS[0]) + ';animation:pdx-boot-ink-r ' + CYCLE + 's linear infinite;}' +
+          '@keyframes pdx-boot-ripple{0%,100%{transform:translateY(0)}25%{transform:translateY(-16%)}75%{transform:translateY(16%)}}' +
+          '@keyframes pdx-boot-sheen{0%{background-position:120% 0;opacity:0}25%{opacity:1}100%{background-position:-40% 0;opacity:0}}' +
+          '@keyframes pdx-boot-fill{0%,6%{background:' + COLORS[0] + '}33%,39%{background:' + COLORS[1] + '}66%,72%{background:' + COLORS[2] + '}100%{background:' + COLORS[0] + '}}' +
+          inkKeys('pdx-boot-ink-w', COLORS[1], 6, 33) +
+          inkKeys('pdx-boot-ink-b', COLORS[2], 39, 66) +
+          inkKeys('pdx-boot-ink-r', COLORS[0], 72, 100)
+        )) +
+        '#pdx-boot-splash .pdx-boot-truth{order:-1;position:relative;z-index:2;display:block;opacity:1;transform:none;' + (quiet ? '' : 'animation:none;') + 'font-family:\"Barlow Condensed\",Barlow,system-ui,sans-serif;font-weight:700;font-size:.95rem;line-height:1;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:rgba(226,196,119,.92);}' +
+        '#pdx-boot-splash .pdx-boot-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}'
+      );
+    }
+
+    var covering = false;
+    function show(now) {
+      if (done || shown) return;
+      if (!document.body) return;
+      shown = true;
+      mark('boot-splash-shown');
+      var quiet = reduced();
+      var st = document.createElement('style');
+      st.id = 'pdx-boot-splash-css';
+      st.textContent = css(quiet);
+      (document.head || document.documentElement).appendChild(st);
+      var el = document.createElement('div');
+      el.id = 'pdx-boot-splash';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.setAttribute('aria-label', 'Loading PolitiDex');
+      var markEl = document.createElement('span');
+      markEl.className = 'pdx-boot-mark';
+      markEl.setAttribute('aria-hidden', 'true');
+      if (!quiet) {
+        var kinds = ['w', 'b', 'r'];
+        var c, k, col, ink;
+        for (c = 0; c < COLS; c++) {
+          col = document.createElement('span');
+          col.className = 'pdx-boot-col';
+          col.setAttribute('data-c', String(c));
+          for (k = 0; k < kinds.length; k++) {
+            ink = document.createElement('span');
+            ink.className = 'pdx-boot-ink pdx-boot-ink-' + kinds[k];
+            col.appendChild(ink);
+          }
+          markEl.appendChild(col);
+        }
+      }
+      var truth = document.createElement('span');
+      truth.className = 'pdx-boot-truth';
+      truth.setAttribute('aria-hidden', 'true');
+      truth.textContent = 'TRUTH';
+      var sr = document.createElement('span');
+      sr.className = 'pdx-boot-sr';
+      sr.textContent = 'Loading PolitiDex';
+      el.appendChild(markEl);
+      el.appendChild(truth);
+      el.appendChild(sr);
+      // An immediate show (cover, or a holding shell) is opaque from its first
+      // paint, so nothing it is covering gets a frame of its own.
+      if (now === true) el.classList.add('is-on');
+      if (covering) el.classList.add('is-cover');
+      document.body.appendChild(el);
+      // Next frames so the opacity transition actually runs.
+      if (now !== true) frames(function () { if (!done && el.parentNode) el.classList.add('is-on'); });
+    }
+
+    function armReady() {
+      if (demo) return; // stay up so the fade can be shown on purpose; LIMIT still wins
+      var hold = false;
+      try { hold = document.documentElement.hasAttribute('data-pdx-boot-hold'); } catch (e) {}
+      if (hold) { setTimeout(ready, HOLD); return; }
+      if (document.readyState === 'interactive' || document.readyState === 'complete') {
+        frames(ready);
+      } else {
+        document.addEventListener('DOMContentLoaded', function () { frames(ready); }, { once: true });
+      }
+    }
+
+    window.PDXBoot = { ready: ready, cover: cover, colors: COLORS, mark: MARK, delay: DELAY, limit: LIMIT, hold: HOLD };
+
+    // A shell that holds the mark (person.html) shows it at once: its first
+    // paint is the edge's plain-text preview, which a JS reader should never
+    // see. Every other shell keeps the 300ms wait so a fast load never flashes.
+    var holdShell = false;
+    try { holdShell = !demo && !!document.body && document.documentElement.hasAttribute('data-pdx-boot-hold'); } catch (e) {}
+    if (holdShell) show(true);
+    else showT = setTimeout(show, demo ? 0 : DELAY);
+    killT = setTimeout(ready, LIMIT);
+    if (demo) setTimeout(ready, 4000);
+    armReady();
+    try {
+      window.addEventListener('pageshow', function (e) { if (e && e.persisted) ready(); });
+    } catch (e) {}
+  } catch (err) {
+    try { window.PDXBoot = { ready: function () {} }; } catch (e) {}
+  }
+})();
+  </script>
+  <!--/pdx:boot-splash-->
+
+  <header class="pdx-bill-bar">
+    <a href="/" class="pdx-bill-wordmark" aria-label="PolitiDex home"><img src="/assets/pdx-mark-192.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
+    <!-- THE ROOM LINKS (pdx-loop.css): the same six rooms, in the same order, as the
+         shared bar on /mandate, /reps and /voice, so this page is not a dead end. -->
+    <nav class="pdx-loop-nav" aria-label="PolitiDex">
+      <a class="pdx-loop-navlink" href="/reps"><span class="pdx-loop-full">🏛️ Who Represents Me</span><span class="pdx-loop-short">Reps</span></a>
+      <a class="pdx-loop-navlink" href="/#say-vs-do"><span class="pdx-loop-full">👁️ Find the Record</span><span class="pdx-loop-short">Record</span></a>
+      <a class="pdx-loop-navlink" href="/ballot"><span class="pdx-loop-full">⭐ Your Ballot</span><span class="pdx-loop-short">Ballot</span></a>
+      <a class="pdx-loop-navlink" href="/mandate"><span class="pdx-loop-full">✊ Mandate</span><span class="pdx-loop-short">Mandate</span></a>
+      <a class="pdx-loop-navlink" href="/voice"><span class="pdx-loop-full">📣 District Voice</span><span class="pdx-loop-short">Voice</span></a>
+      <a class="pdx-loop-navlink" href="/money"><span class="pdx-loop-full">💰 Follow the Money</span><span class="pdx-loop-short">Money</span></a>
+    </nav>
+    <a href="/" class="pdx-bill-home">← All politicians</a>
+  </header>
+
+  <!-- THE SEAM. netlify/functions/exec-action-page.mts replaces everything between
+       the two markers with the executive action this address names, or with the
+       honest empty and a 404. -->
+  <!--pdx:exec-doc--><main id="pdx-bill-doc" class="pdx-bill-doc" data-pdx-exec-doc data-pdx-exec-pending>
+    <p class="pdx-bill-kicker">Executive action</p>
+    <h1 class="pdx-bill-num">Executive action · record still loading</h1>
+    <p>This address names an executive action on PolitiDex. If the action does not appear, the record holds none at this address.</p>
+    <p class="pdx-bill-open"><a href="/">Go to PolitiDex</a></p>
+  </main><!--/pdx:exec-doc-->
+
+  <script defer src="/issue-colors.js"></script>
+  <script>
+  // Tint each issue chip and topic row with its core family's colour, the same
+  // way the bill file does. A key the colour table does not hold stays plain.
+  (function () {
+    function tint() {
+      var IC = window.PDXIssueColors;
+      if (!IC || typeof IC.skin !== 'function') return;
+      var els = document.querySelectorAll('[data-pdx-bill-tag], [data-pdx-bill-issue-key]');
+      for (var i = 0; i < els.length; i++) {
+        var key = els[i].getAttribute('data-pdx-bill-tag') || els[i].getAttribute('data-pdx-bill-issue-key') || '';
+        try { var sk = IC.skin(key); if (sk && sk.on && sk.style) { els[i].setAttribute('style', sk.style); els[i].setAttribute('data-ic', 'on'); } } catch (e) {}
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tint); else tint();
+    window.addEventListener('load', tint);
+  })();
+  </script>
+  <script defer src="/all-seeing-eye-sitewide.js"></script>
+  <script defer src="/compass-overlay.js"></script>
+</body>
+</html>

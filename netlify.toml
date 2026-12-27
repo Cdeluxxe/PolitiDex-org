@@ -460,6 +460,26 @@
   status = 200
   force = true
 
+# THE EXECUTIVE ACTION PAGE. /exec/<slug> (eo-14418, memo-90-fr-8471, proc-10886,
+# law-119-21, veto-119-hr-185) is a page of its own, rendered by
+# netlify/functions/exec-action-page.mts into exec.html — the bill file's shell and
+# styles — from db/exec-action-seed.json. It shows the action's type, title, date,
+# president and official source, a plain-English "What this action does", the
+# Federal Register sections when they can be read, every issue the action touches,
+# and the president's stated positions on those same issues. An unknown slug is an
+# honest 404 page. force = true so the static exec.html never shadows the function.
+[[redirects]]
+  from = "/exec/*"
+  to = "/api/exec-action-page/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/exec"
+  to = "/api/exec-action-page"
+  status = 200
+  force = true
+
 # /share-og is the social card. A Function paints it (SVG, or PNG when ?fm=png)
 # because an Edge Function's 50 ms CPU budget cannot rasterise a 1200×630 card,
 # and Netlify's Image CDN will not convert SVG. It is a pure v2 Function that
@@ -37621,3 +37641,7 @@
     "netlify/lib/og-raster/**",
     "!netlify/lib/og-raster/**/*.ts",
   ]
+
+# The executive action page reads its shell, exec.html, at runtime.
+[functions."exec-action-page"]
+  included_files = ["exec.html"]
