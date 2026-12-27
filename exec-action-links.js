@@ -82,6 +82,9 @@
 
   // Every seeded action a piece of text (and an optional source URL) cites.
   function findCited(text, url) {
+    return findCitedAny(text, url).filter(allowedHere);
+  }
+  function findCitedAny(text, url) {
     var ix = build();
     if (!ix) return [];
     var out = [], seen = {};
@@ -122,6 +125,10 @@
   // A row identity such as "Executive Order 14418", "H.R. 185 (119th Congress)"
   // or "H.R. 185". Vetoes are only matched when the row is a veto.
   function findIdent(ident, isVeto) {
+    var rec = findIdentAny(ident, isVeto);
+    return allowedHere(rec) ? rec : null;
+  }
+  function findIdentAny(ident, isVeto) {
     var ix = build();
     if (!ix) return null;
     var s = String(ident || '').trim();
@@ -144,6 +151,27 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
+  // The profile being viewed, from /p/<pid>. On a president's own profile, an
+  // "Action page" door is only added for that president's own actions, so one
+  // president's profile never sends a reader to another president's action.
+  // Anywhere else (a legislator's profile citing an order, the homepage) the
+  // door goes to whichever president's action is cited.
+  var PRESIDENTS = { trump: 1, biden: 1, obama: 1, gwbush: 1, george_w_bush: 1, bill_clinton: 1 };
+  function viewedPid() {
+    try {
+      var m = String(window.location && window.location.pathname || '').match(/^\/p\/([A-Za-z0-9_]+)\/?$/);
+      if (m) return m[1];
+      var q = /(?:^|[?&])p=([A-Za-z0-9_]+)/.exec(String(window.location && window.location.search || ''));
+      return q ? q[1] : '';
+    } catch (e) { return ''; }
+  }
+  function allowedHere(rec) {
+    if (!rec) return false;
+    var pid = viewedPid();
+    if (!pid || !PRESIDENTS[pid]) return true;
+    return rec.pid === pid;
+  }
+
   function linkHtml(rec) {
     return '<a class="pdxbill-page pdxexec-page" href="/exec/' + encodeURIComponent(rec.slug) + '"' +
       ' data-pdxexec-page="' + esc(rec.slug) + '"' +
@@ -248,5 +276,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.PDXExecActionLinks = { slugOf: slugOf, findCited: findCited, findIdent: findIdent, decorate: decorate, linkHtml: linkHtml };
+  window.PDXExecActionLinks = { slugOf: slugOf, findCited: findCited, findIdent: findIdent, decorate: decorate, linkHtml: linkHtml, viewedPid: viewedPid, allowedHere: allowedHere };
 })();
