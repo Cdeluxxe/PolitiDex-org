@@ -91,6 +91,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001068_exec_actions_wave19_eo14387.sql",
   // Wave 19: Trump-only record completion, batch 2 — 23 executive orders, 2 memoranda, 3 policy proclamations, and the sustained vetoes of H.R. 131 and H.R. 504.
   "netlify/database/migrations/20270101001069_seed_exec_actions_wave19_trump_term2_batch2.sql",
+  // Wave 20: Trump-only record completion, batch 3 — 38 second-term executive orders, EO 14147 through EO 14220.
+  "netlify/database/migrations/20270101001072_seed_exec_actions_wave20_trump_term2_batch3.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -176,7 +178,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 160, `the seed carries one hundred sixty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 198, `the seed carries one hundred ninety-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -666,8 +668,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 114 && C.directive === 28 && C.vetoed_law === 7,
-    `class split is 11 laws + 114 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 152 && C.directive === 28 && C.vetoed_law === 7,
+    `class split is 11 laws + 152 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -755,7 +757,7 @@ if (sum && sumAll) {
   // action on rural_ag, pesticide_rules and public_health_vs_chemical_liability,
   // closing those three: 74 - 3 = 71, pinned by key below.
   // Batch 2 (wave 19, thirty second-term actions) closes fifteen of the seventy-one pinned holes: asylum_rules, bail_reform, cannabis_reform, edu_parental, flag_burning, free_speech, housing_first_time, immig_legal, immigrant_benefits, institutional_homebuyers, military_pay_families, pro_life, sanctuary_cities, usaid_foreign_aid, water_storage. 71 - 15 = 56, pinned by key below.
-  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "ai_regulation", "border_wall", "child_tax_credit", "china_policy", "chips_manufacturing", "civics_education", "daca_dreamers", "datacenter_growth", "datacenter_power", "death_penalty", "debt_ceiling", "econ_smallbiz", "election_security", "enviro_energy", "ev_mandates", "farm_programs", "fed_independence", "fisa_surveillance", "food_drug_safety", "food_safety", "gov_balance", "gov_services", "gov_waste", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "infrastructure", "israel_support", "justice_balance", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "permitting_reform", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "school_safety", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support", "tech_innovation", "yemen_policy"];
+  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "chips_manufacturing", "daca_dreamers", "datacenter_growth", "datacenter_power", "death_penalty", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "food_drug_safety", "food_safety", "gov_balance", "gov_services", "government_shutdowns", "guard_authority", "health_price_transparency", "health_rural", "healthcare_market", "justice_reform", "lands_preserve", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_new_wars", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "retirement_savings", "russia_sanctions", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&

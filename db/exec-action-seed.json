@@ -1,5 +1,5 @@
 {
-  "_purpose": "✒️ Executive Enactment Record — the formal actions, curated from primary sources. Wave 1 (Phase 3) seeded five actions; wave 2 added EO 14156 as its own row and backfilled EO 14151's standing history; wave 3 added eleven actions that closed the largest holes in the record — the tariff program, the drug-pricing orders, the two day-one immigration orders, the digital-asset orders and law, the rescissions law and the fentanyl-scheduling law. Waves 4 and 5 closed the remaining stated-position holes and the two fully-held issues. Wave 6 is the first wave whose purpose is BALANCE rather than coverage: it adds documents that push against readings the file could only agree with, and it declines several that would only have agreed harder. Wave 7 is the first wave whose purpose is TERM SCOPE: every action before it was term 47, so the lane's term filter separated nothing, and it adds eight Term 45 documents — three vetoes, four revoked orders and one law. Wave 8 is the recency backfill: eight documents from April to August 2026, added because the newest order on file had stopped four months before the profile was being read. Wave 9 is the first wave whose purpose is neither coverage nor balance nor recency but STANDING — it re-reads the post-action status layer against the courts' current dockets, appends what had gone stale, and adds the one disposition the vocabulary was missing: `overridden`, for a veto Congress passed the measure over. It seeds exactly one action, the FY2021 defense authorization, because exactly one exists. Wave 10 is the first wave whose purpose is TAXONOMY: it does not close a coverage hole, a balance hole, a recency hole or a standing hole, it closes a VOCABULARY hole. Wave 7 reviewed Executive Order 13957 and refused it in writing because db/issue-keys.json had no honest key for civil-service or executive-branch personnel control, and wrote down that the fix was an issue key rather than a mapping. The key civil_service_control now exists and the five formal actions that belong under it are filed: EO 13839 and EO 13957 from term 45, EO 14171, EO 14317 and EO 14410 from term 47. The key is action-only — no stated position on this profile concerns the civil service, so Axis A reads it as coverage — and no stance was invented to change that. This file is the single source of truth for the lane's action data: the seed_exec_actions_wave*.sql migrations write the same rows into the vr_* spine, and exec-action-data.js is generated from this file by scripts/gen-exec-action-data.mjs. scripts/test-exec-seed.mjs asserts they all agree, so the SQL and the client data cannot drift apart. Wave 19 is the first Trump-only record-completion batch after the Phase 2 executive action pages: it adds thirty second-term instruments not previously on file — twenty-three executive orders, two presidential memoranda, three policy proclamations and the two sustained December 29, 2025 vetoes (H.R. 131 and H.R. 504) — each mapped to every canonical issue key its text clearly touches. It deliberately leaves out Executive Order 14387 and the December 23, 2026 glyphosate memorandum, which are being filed on the Trump flagship branch, and every action already filed there in waves 17 and 18.",
+  "_purpose": "✒️ Executive Enactment Record — the formal actions, curated from primary sources. Wave 1 (Phase 3) seeded five actions; wave 2 added EO 14156 as its own row and backfilled EO 14151's standing history; wave 3 added eleven actions that closed the largest holes in the record — the tariff program, the drug-pricing orders, the two day-one immigration orders, the digital-asset orders and law, the rescissions law and the fentanyl-scheduling law. Waves 4 and 5 closed the remaining stated-position holes and the two fully-held issues. Wave 6 is the first wave whose purpose is BALANCE rather than coverage: it adds documents that push against readings the file could only agree with, and it declines several that would only have agreed harder. Wave 7 is the first wave whose purpose is TERM SCOPE: every action before it was term 47, so the lane's term filter separated nothing, and it adds eight Term 45 documents — three vetoes, four revoked orders and one law. Wave 8 is the recency backfill: eight documents from April to August 2026, added because the newest order on file had stopped four months before the profile was being read. Wave 9 is the first wave whose purpose is neither coverage nor balance nor recency but STANDING — it re-reads the post-action status layer against the courts' current dockets, appends what had gone stale, and adds the one disposition the vocabulary was missing: `overridden`, for a veto Congress passed the measure over. It seeds exactly one action, the FY2021 defense authorization, because exactly one exists. Wave 10 is the first wave whose purpose is TAXONOMY: it does not close a coverage hole, a balance hole, a recency hole or a standing hole, it closes a VOCABULARY hole. Wave 7 reviewed Executive Order 13957 and refused it in writing because db/issue-keys.json had no honest key for civil-service or executive-branch personnel control, and wrote down that the fix was an issue key rather than a mapping. The key civil_service_control now exists and the five formal actions that belong under it are filed: EO 13839 and EO 13957 from term 45, EO 14171, EO 14317 and EO 14410 from term 47. The key is action-only — no stated position on this profile concerns the civil service, so Axis A reads it as coverage — and no stance was invented to change that. This file is the single source of truth for the lane's action data: the seed_exec_actions_wave*.sql migrations write the same rows into the vr_* spine, and exec-action-data.js is generated from this file by scripts/gen-exec-action-data.mjs. scripts/test-exec-seed.mjs asserts they all agree, so the SQL and the client data cannot drift apart. Wave 19 is the first Trump-only record-completion batch after the Phase 2 executive action pages: it adds thirty second-term instruments not previously on file — twenty-three executive orders, two presidential memoranda, three policy proclamations and the two sustained December 29, 2025 vetoes (H.R. 131 and H.R. 504) — each mapped to every canonical issue key its text clearly touches. It deliberately leaves out Executive Order 14387 and the December 23, 2026 glyphosate memorandum, which are being filed on the Trump flagship branch, and every action already filed there in waves 17 and 18. Wave 20 is the next Trump-only record-completion batch: it adds thirty-eight second-term executive orders not previously on file, from Executive Order 14147 through Executive Order 14220, each mapped to every canonical issue key its text clearly touches.",
   "_readBy": [
     "scripts/gen-exec-action-data.mjs (generates exec-action-data.js — regenerate after every edit)",
     "scripts/test-exec-seed.mjs",
@@ -7065,6 +7065,2042 @@
             "sourceLabel": "Congress.gov — H.R. 504, 119th Congress, legislative action history",
             "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/504/all-actions",
             "note": "The bill was vetoed by the President on December 29, 2025, and the veto message was printed as House Document 119-120. On January 8, 2026 the House took up passage notwithstanding the President's objections and did not reach the two-thirds Article I, section 7 requires, failing 236 to 188. The bill therefore did not become law. This states what Congress did with the returned bill and says nothing about any challenge to the veto."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14147",
+        "executiveOrderNumber": 14147,
+        "title": "Ending the Weaponization of the Federal Government",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01900/ending-the-weaponization-of-the-federal-government",
+        "sourceLabel": "Federal Register — Executive Order 14147, 90 FR 8235",
+        "frCitation": "90 FR 8235",
+        "frDocumentNumber": "2025-01900",
+        "publishedAt": "2025-01-28",
+        "issues": [
+          {
+            "issueKey": "justice_balance",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ordered reviews of federal law enforcement and intelligence activity over the prior administration to identify and correct weaponization against perceived political opponents.",
+            "rationale": "Section 2 makes it policy to identify and correct past misconduct related to the weaponization of law enforcement and the Intelligence Community. Section 3 directs the Attorney General and the Director of National Intelligence to review those activities and recommend remedial actions."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed a review of enforcement actions aimed at people who spoke out against the prior administration, including parents protesting at school board meetings.",
+            "rationale": "Section 1 says activities directed at parents protesting at school board meetings and Americans who spoke out against the prior administration appeared contrary to constitutionally protected rights, and the order sets a process to correct that weaponization."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14147 document record, 90 FR 8235",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01900/ending-the-weaponization-of-the-federal-government",
+            "note": "Signed 2025-01-20 and published 2025-01-28 at 90 FR 8235. The register's disposition record for this document reads: 'See: EO 14230, March 6, 2025; EO 14237, March 14, 2025; EO 14246, March 25, 2025; EO 14263, April 9, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14148",
+        "executiveOrderNumber": 14148,
+        "title": "Initial Rescissions of Harmful Executive Orders and Actions",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01901/initial-rescissions-of-harmful-executive-orders-and-actions",
+        "sourceLabel": "Federal Register — Executive Order 14148, 90 FR 8237",
+        "frCitation": "90 FR 8237",
+        "frDocumentNumber": "2025-01901",
+        "publishedAt": "2025-01-28",
+        "issues": [
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 100,
+            "plain": "Revoked prior orders that embedded diversity, equity, and inclusion programs across the federal government and directed agencies to end implementation of that ideology.",
+            "rationale": "Section 1 criticizes the injection of diversity, equity, and inclusion into federal institutions. Section 2 revokes Executive Orders 13985, 14035, and 14091, among others. Section 3 directs agency heads to end federal implementation of DEI ideology."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 80,
+            "plain": "Revoked prior climate orders and memoranda, including orders on the climate crisis, climate-related financial risk, and clean cars and trucks.",
+            "rationale": "Section 1 says climate extremism overburdened businesses. Section 2 revokes Executive Orders 13990, 14008, 14027, 14030, 14037, 14057, and 14082, and withdraws outer continental shelf leasing restrictions tied to climate policy."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Revoked prior immigration orders that the order said had opened the borders, including the revision of civil immigration enforcement policies.",
+            "rationale": "Section 1 says orders to open the borders endangered the American people. Section 2 revokes Executive Order 13993 on civil immigration enforcement policies and priorities and related migration orders."
+          },
+          {
+            "issueKey": "asylum_rules",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Revoked the prior order creating a regional migration framework and safe and orderly processing of asylum seekers at the border.",
+            "rationale": "Section 2(u) revokes Executive Order 14010, which created a regional framework to manage migration and provide safe and orderly processing of asylum seekers at the United States border."
+          },
+          {
+            "issueKey": "lgbtq_rights",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Revoked orders that barred discrimination on the basis of gender identity or sexual orientation and that advanced equality for LGBTQ individuals.",
+            "rationale": "Section 2 revokes Executive Order 13988 on preventing discrimination on the basis of gender identity or sexual orientation, Executive Order 14021, Executive Order 14020 establishing the Gender Policy Council, and Executive Order 14075."
+          },
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Revoked the prior order protecting the federal workforce and later succession designations for personnel offices.",
+            "rationale": "Section 2(o) revokes Executive Order 14003, Protecting the Federal Workforce, and later items revoke designation memoranda for acting personnel officials."
+          },
+          {
+            "issueKey": "private_prisons",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Revoked the prior order that directed an end to the use of privately operated criminal detention facilities.",
+            "rationale": "Section 2(q) revokes Executive Order 14006, Reforming Our Incarceration System To Eliminate the Use of Privately Operated Criminal Detention Facilities."
+          },
+          {
+            "issueKey": "offshore_drilling",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Revoked memoranda that had withdrawn outer continental shelf areas from oil or natural gas leasing.",
+            "rationale": "Section 2(ccc), 2(vvv), and 2(www) revoke presidential memoranda withdrawing areas of the outer continental shelf from oil or gas leasing."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Revoked climate and leasing actions that limited oil and gas development and federal sustainability rules favoring clean energy.",
+            "rationale": "Section 2 revokes climate orders and the memoranda withdrawing outer continental shelf areas from oil or natural gas leasing, restoring room for domestic energy leasing."
+          },
+          {
+            "issueKey": "ev_mandates",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Revoked the prior order strengthening American leadership in clean cars and trucks.",
+            "rationale": "Section 2(kk) revokes Executive Order 14037, Strengthening American Leadership in Clean Cars and Trucks."
+          },
+          {
+            "issueKey": "health_drug_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Revoked the prior order on lowering prescription drug costs for Americans.",
+            "rationale": "Section 2(zz) revokes Executive Order 14087, Lowering Prescription Drug Costs for Americans."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Revoked prior orders strengthening Medicaid and the Affordable Care Act and expanding access to health coverage.",
+            "rationale": "Section 2(t) revokes Executive Order 14009, Strengthening Medicaid and the Affordable Care Act, and section 2(uu) revokes Executive Order 14070 on access to affordable health coverage."
+          },
+          {
+            "issueKey": "voting_access",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Revoked the prior order promoting access to the ballot.",
+            "rationale": "Section 2(aa) revokes Executive Order 14019, Promoting Access to the Ballot."
+          },
+          {
+            "issueKey": "ai_regulation",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Revoked the prior order on safe, secure, and trustworthy development and use of artificial intelligence.",
+            "rationale": "Section 2(ggg) revokes Executive Order 14110, Safe, Secure, and Trustworthy Development and Use of Artificial Intelligence."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Revoked prior COVID-19 response orders, including orders organizing the pandemic response and establishing a testing board.",
+            "rationale": "Section 2 revokes Executive Orders 13987, 13995, 13996, 13997, and 14002 on the COVID-19 response, testing, treatment, and pandemic relief."
+          },
+          {
+            "issueKey": "police_reform",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Revoked the prior order advancing accountable policing and criminal justice practices.",
+            "rationale": "Section 2(vv) revokes Executive Order 14074, Advancing Effective, Accountable Policing and Criminal Justice Practices To Enhance Public Trust and Public Safety."
+          },
+          {
+            "issueKey": "immig_legal",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Revoked prior orders restoring legal immigration systems and rebuilding refugee resettlement programs.",
+            "rationale": "Section 2(w) revokes Executive Order 14012 on legal immigration systems, and section 2(x) revokes Executive Order 14013 on refugee resettlement."
+          },
+          {
+            "issueKey": "medical_freedom",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Revoked the prior order on moving beyond COVID-19 vaccination requirements for federal workers, as part of unwinding pandemic mandates.",
+            "rationale": "Section 2(fff) revokes Executive Order 14099, Moving Beyond COVID-19 Vaccination Requirements for Federal Workers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14148 document record, 90 FR 8237",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01901/initial-rescissions-of-harmful-executive-orders-and-actions",
+            "note": "Signed 2025-01-20 and published 2025-01-28 at 90 FR 8237. The register's disposition record for this document reads: 'Revokes: EO 13985, January 20, 2021; EO 13986, January 20, 2021; EO 13987, January 20, 2021; EO 13988, January 20, 2021; EO 13989, January 20, 2021; EO 13990, January 20, 2021; EO 13992, January 20, 2021; EO 13993, January 20, 2021; EO 13995, January 21, 2021; EO 13996, January 21, 2021; EO 13997, January 21, 2021; EO 13999, January 21, 2021; EO 14000, January 21, 2021; EO 14002, January 22, 2021; EO 14003, January 22, 2021; EO 14004, January 25, 2021; EO 14006, January 26, 2021; EO 14007, January 27, 2021; EO 14008, January 27, 2021; EO 14009, January 28, 2021; EO 14010, February 2, 2021; EO 14011, February 2, 2021; EO 14012, February 2, 2021; EO 14013, February 4, 2021; EO 14015, February 14, 2021; EO 14018, February 24, 2021; EO 14019, March 7, 2021; EO 14020, March 8, 2021; EO 14021, March 8, 2021; EO 14022, April 1, 2021; EO 14023, April 9, 2021; EO 14027, May 7, 2021; EO 14029, May 14, 2021; EO 14030, May 20, 2021; EO 14031, May 28, 2021; EO 14035, June 25, 2021; EO 14037, August 5, 2021; EO 14044; EO 14045, September 13, 2021; EO 14049, October 11, 2021; EO 14050, October 19, 2021; EO 14052, November 15, 2021; EO 14055, November 18, 2021; EO 14057, December 8, 2021; EO 14060, December 15, 2021; EO 14069, March 15, 2022; EO 14070, April 5, 2022; EO 14074, May 25, 2022; EO 14075, June 15, 2022; EO 14082, September 12, 2022; EO 14084, September 30, 2022; EO 14087, October 14, 2022; EO 14089, December 13, 2022; EO 14091, February 16, 2023; Memo. of March 13, 2023; EO 14094, April 6, 2023; EO 14096, April 21, 2023; EO 14099, May 9, 2023; EO 14110, October 30, 2023; EO 14115, February 1, 2024; EO 14124, July 17, 2024; EO 14134, January 3, 2025; EO 14135, January 3, 2025; EO 14136, January 3, 2025; EO 14137, January 3, 2025; EO 14138, January 3, 2025; EO 14139, January 3, 2025; Memo. of January 3, 2025; Memo. of January 3, 2025; Memo. of January 3, 2025; Memo. of January 3, 2025; Memo. of January 3, 2025; Memo. of January 3, 2025; Memo. of January 6, 2025; Memo. of January 6, 2025; Memo. of January 14, 2025; Memo. of January 14, 2025; EO 14143, January 16, 2025 See: EO 14183, January 27, 2025; EO 14248, March 25, 2025; Memo of July 15, 2025; Notice of March 24, 2026 (91 FR 15511)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14152",
+        "executiveOrderNumber": 14152,
+        "title": "Holding Former Government Officials Accountable for Election Interference and Improper Disclosure of Sensitive Governmental Information",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-01954/holding-former-government-officials-accountable-for-election-interference-and-improper-disclosure-of",
+        "sourceLabel": "Federal Register — Executive Order 14152, 90 FR 8343",
+        "frCitation": "90 FR 8343",
+        "frDocumentNumber": "2025-01954",
+        "publishedAt": "2025-01-29",
+        "issues": [
+          {
+            "issueKey": "election_integrity",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Revoked security clearances of former intelligence officials tied to the 2020 laptop letter and of John Bolton, and ordered a review of intelligence involvement in that episode.",
+            "rationale": "Section 1 says the letter discredited reporting on the laptop and that classified information in a memoir risked exposure. Section 3 directs the Director of National Intelligence to revoke those clearances and report on preventing intelligence personnel from influencing domestic elections."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Set a policy against public disclosure of classified information in memoirs published for personal gain, as part of accountability for sensitive government information.",
+            "rationale": "Section 2(c) states that classified information should not be publicly disclosed in memoirs, especially those published for personal monetary gain, and the order revokes Bolton's clearance over that disclosure."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14152 document record, 90 FR 8343",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-01954/holding-former-government-officials-accountable-for-election-interference-and-improper-disclosure-of",
+            "note": "Signed 2025-01-20 and published 2025-01-29 at 90 FR 8343. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14158",
+        "executiveOrderNumber": 14158,
+        "title": "Establishing and Implementing the President's \"Department of Government Efficiency\"",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-02005/establishing-and-implementing-the-presidents-department-of-government-efficiency",
+        "sourceLabel": "Federal Register — Executive Order 14158, 90 FR 8441",
+        "frCitation": "90 FR 8441",
+        "frDocumentNumber": "2025-02005",
+        "publishedAt": "2025-01-29",
+        "issues": [
+          {
+            "issueKey": "doge",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 100,
+            "plain": "Established the Department of Government Efficiency by renaming the United States Digital Service and creating agency DOGE teams to carry out the DOGE agenda.",
+            "rationale": "Section 1 establishes the Department of Government Efficiency. Section 3 renames the United States Digital Service as the United States DOGE Service and requires each agency to establish a DOGE Team."
+          },
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed a software modernization initiative to improve the quality and efficiency of government-wide technology systems.",
+            "rationale": "Section 4 directs the USDS Administrator to commence a Software Modernization Initiative to improve the quality and efficiency of government-wide software, networks, and information technology systems."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Ordered modernization of federal software, network infrastructure, and information technology to raise governmental efficiency.",
+            "rationale": "Section 4(a) directs work to improve government-wide software, promote interoperability, ensure data integrity, and facilitate responsible data collection."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14158 document record, 90 FR 8441",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-02005/establishing-and-implementing-the-presidents-department-of-government-efficiency",
+            "note": "Signed 2025-01-20 and published 2025-01-29 at 90 FR 8441. The register's disposition record for this document reads: 'See: EO 14210, February 11, 2025; EO 14219, February 19, 2025; EO 14222, February 26, 2025; EO 14270, April 9, 2025; EO 14300, May 23, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14161",
+        "executiveOrderNumber": 14161,
+        "title": "Protecting the United States From Foreign Terrorists and Other National Security and Public Safety Threats",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02009/protecting-the-united-states-from-foreign-terrorists-and-other-national-security-and-public-safety",
+        "sourceLabel": "Federal Register — Executive Order 14161, 90 FR 8451",
+        "frCitation": "90 FR 8451",
+        "frDocumentNumber": "2025-02009",
+        "publishedAt": "2025-01-30",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ordered maximum vetting of aliens seeking admission or already present, and a report identifying countries whose screening gaps could warrant suspending admissions.",
+            "rationale": "Section 2 directs restored screening baselines and vetting to the maximum degree possible. It also requires a report on countries whose deficient vetting could warrant a partial or full suspension of admission under the immigration statute."
+          },
+          {
+            "issueKey": "deportations",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed immediate steps to exclude or remove aliens identified as security or public-safety threats when that information supports exclusion or removal.",
+            "rationale": "Section 2(c) directs the Secretary of Homeland Security to take immediate steps to exclude or remove any alien described in the screening report unless doing so would inhibit a significant investigation or harm national security."
+          },
+          {
+            "issueKey": "asylum_rules",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Required safeguards so refugees and stateless people are not admitted without stringent identity checks beyond those used for other applicants.",
+            "rationale": "Section 3(b) directs officials to ensure safeguards prevent any refugee or stateless individual from being admitted without stringent identification verification."
+          },
+          {
+            "issueKey": "immig_legal",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed evaluation of visa programs to ensure they are not used by hostile actors, tightening scrutiny of legal admission channels.",
+            "rationale": "Section 3(c) directs evaluation of all visa programs to ensure they are not used by foreign nation-states or hostile actors to harm United States interests."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14161 document record, 90 FR 8451",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02009/protecting-the-united-states-from-foreign-terrorists-and-other-national-security-and-public-safety",
+            "note": "Signed 2025-01-20 and published 2025-01-30 at 90 FR 8451. The register's disposition record for this document reads: 'See: Proc. 10949, June 4, 2025; Proc. 10949, June 4, 2025; Presidential Determination 2025-13, September 30, 2025; Proc. 10998, December 16, 2025; Presidential Determination 2026-14, May 21, 2026; Presidential Determination 2026-24, September 25, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14166",
+        "executiveOrderNumber": 14166,
+        "title": "Application of Protecting Americans From Foreign Adversary Controlled Applications Act to TikTok",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02087/application-of-protecting-americans-from-foreign-adversary-controlled-applications-act-to-tiktok",
+        "sourceLabel": "Federal Register — Executive Order 14166, 90 FR 8611",
+        "frCitation": "90 FR 8611",
+        "frDocumentNumber": "2025-02087",
+        "publishedAt": "2025-01-30",
+        "issues": [
+          {
+            "issueKey": "tiktok_ban",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Instructed the Attorney General not to enforce the foreign-adversary applications law against TikTok for 75 days, to avoid an abrupt shutdown while national security concerns were reviewed.",
+            "rationale": "Section 1 says the administration intends to pursue a resolution that protects national security while saving a platform used by 170 million Americans. Section 2 orders the Attorney General not to enforce the Act for 75 days and not to penalize covered conduct during that period."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Paused enforcement of the law aimed at TikTok and ByteDance, its China-based parent, while the administration reviewed the national security concerns.",
+            "rationale": "Section 1 describes the Act as regulating applications operated by TikTok and ByteDance on national security grounds, and section 2 pauses enforcement so a resolution can be negotiated."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14166 document record, 90 FR 8611",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02087/application-of-protecting-americans-from-foreign-adversary-controlled-applications-act-to-tiktok",
+            "note": "Signed 2025-01-20 and published 2025-01-30 at 90 FR 8611. The register's disposition record for this document reads: 'See: EO 14258, April 4, 2025; EO 14310, June 19, 2025; EO 14350, September 16, 2025; EO 14352, September 25, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14167",
+        "executiveOrderNumber": 14167,
+        "title": "Clarifying the Military's Role in Protecting the Territorial Integrity of the United States",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02089/clarifying-the-militarys-role-in-protecting-the-territorial-integrity-of-the-united-states",
+        "sourceLabel": "Federal Register — Executive Order 14167, 90 FR 8613",
+        "frCitation": "90 FR 8613",
+        "frDocumentNumber": "2025-02089",
+        "publishedAt": "2025-01-30",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Assigned Northern Command the mission to seal the borders and directed planning for steady southern border security against unlawful migration and smuggling.",
+            "rationale": "Section 3 directs a revision of the Unified Command Plan assigning USNORTHCOM the mission to seal the borders, and adds planning requirements for steady-state southern border security."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Directed the armed forces to prioritize protection of territorial integrity along the national borders, including through command planning.",
+            "rationale": "Section 2 makes it policy that the armed forces prioritize protection of sovereignty and territorial integrity along the national borders."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed military planning to repel narcotics trafficking, human smuggling, and trafficking at the borders.",
+            "rationale": "Section 3 lists narcotics trafficking, human smuggling and trafficking, and other criminal activities among the threats the Northern Command mission is to repel."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14167 document record, 90 FR 8613",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02089/clarifying-the-militarys-role-in-protecting-the-territorial-integrity-of-the-united-states",
+            "note": "Signed 2025-01-20 and published 2025-01-30 at 90 FR 8613. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14170",
+        "executiveOrderNumber": 14170,
+        "title": "Reforming the Federal Hiring Process and Restoring Merit to Government Service",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02094/reforming-the-federal-hiring-process-and-restoring-merit-to-government-service",
+        "sourceLabel": "Federal Register — Executive Order 14170, 90 FR 8621",
+        "frCitation": "90 FR 8621",
+        "frDocumentNumber": "2025-02094",
+        "publishedAt": "2025-01-30",
+        "issues": [
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ordered a federal hiring plan focused on merit, skill, and shorter time-to-hire, and barred hiring based on race, sex, or religion.",
+            "rationale": "Section 2 directs a Federal Hiring Plan that prioritizes merit and skill, prevents hiring based on race, sex, or religion, and decreases time-to-hire to under 80 days."
+          },
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Rejected hiring based on equity preferences or gender identity and directed recruitment around merit and constitutional commitment.",
+            "rationale": "Section 1 says federal hiring should not be based on commitment to racial discrimination under the guise of equity or to gender identity over sex."
+          },
+          {
+            "issueKey": "doge",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed that the hiring plan be developed in consultation with the Department of Government Efficiency and that agencies use its advice.",
+            "rationale": "Section 2(a) includes the Administrator of the Department of Government Efficiency among the officials consulted on the Federal Hiring Plan, and section 2(d) calls for DOGE advice on human resources practices."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14170 document record, 90 FR 8621",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02094/reforming-the-federal-hiring-process-and-restoring-merit-to-government-service",
+            "note": "Signed 2025-01-20 and published 2025-01-30 at 90 FR 8621. The register's disposition record for this document reads: 'See: EO 14210, February 11, 2025; EO 14356, October 15, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14172",
+        "executiveOrderNumber": 14172,
+        "title": "Restoring Names That Honor American Greatness",
+        "actedAt": "2025-01-20",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02096/restoring-names-that-honor-american-greatness",
+        "sourceLabel": "Federal Register — Executive Order 14172, 90 FR 8629",
+        "frCitation": "90 FR 8629",
+        "frDocumentNumber": "2025-02096",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "america_first",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Directed restoration of the name Mount McKinley and renaming of the Gulf of Mexico as the Gulf of America, and set a naming policy honoring American figures.",
+            "rationale": "Section 3 directs the Secretary of the Interior to reinstate the name Mount McKinley. Section 4 directs renaming the covered continental shelf area as the Gulf of America. Section 1 sets a policy that national treasures honor American heroes."
+          },
+          {
+            "issueKey": "civics_education",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Set a policy that naming of national treasures should honor American heroes so future generations celebrate that heritage.",
+            "rationale": "Section 1 says it is in the national interest to promote the heritage of the Nation and ensure future generations celebrate the legacy of American heroes."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14172 document record, 90 FR 8629",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02096/restoring-names-that-honor-american-greatness",
+            "note": "Signed 2025-01-20 and published 2025-01-31 at 90 FR 8629. The register's disposition record for this document reads: 'See: EO 14422, August 27, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14174",
+        "executiveOrderNumber": 14174,
+        "title": "Revocation of Certain Executive Orders",
+        "actedAt": "2025-01-21",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02098/revocation-of-certain-executive-orders",
+        "sourceLabel": "Federal Register — Executive Order 14174, 90 FR 8637",
+        "frCitation": "90 FR 8637",
+        "frDocumentNumber": "2025-02098",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "medical_freedom",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Revoked the COVID-19 vaccination requirement for federal employees and the COVID safety protocols for federal contractors.",
+            "rationale": "Section 1 revokes Executive Order 14042, Ensuring Adequate COVID Safety Protocols for Federal Contractors, and Executive Order 14043, Requiring Coronavirus Disease 2019 Vaccination for Federal Employees."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14174 document record, 90 FR 8637",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02098/revocation-of-certain-executive-orders",
+            "note": "Signed 2025-01-21 and published 2025-01-31 at 90 FR 8637. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14175",
+        "executiveOrderNumber": 14175,
+        "title": "Designation of Ansar Allah as a Foreign Terrorist Organization",
+        "actedAt": "2025-01-22",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02103/designation-of-ansar-allah-as-a-foreign-terrorist-organization",
+        "sourceLabel": "Federal Register — Executive Order 14175, 90 FR 8639",
+        "frCitation": "90 FR 8639",
+        "frDocumentNumber": "2025-02103",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "yemen_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Started the process of designating Ansar Allah, the Houthis, as a foreign terrorist organization and directed review of aid partners in Yemen tied to that group.",
+            "rationale": "Section 3 directs a report and action on designating Ansar Allah as a foreign terrorist organization, and directs USAID to review and terminate Yemen projects tied to payments to the group."
+          },
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Cited Houthi attacks on Israel and partners as part of the basis for moving toward a terrorist designation.",
+            "rationale": "Section 1 notes more than 300 projectiles fired at Israel since October 2023 and attacks on regional partners, and section 2 sets a policy to eliminate Ansar Allah's capabilities."
+          },
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Identified Iran's Revolutionary Guard Quds Force as arming and training the Houthis in the order that starts their terrorist designation.",
+            "rationale": "Section 1 says Ansar Allah is supported by Iran's Islamic Revolutionary Guard Corps Quds Force, which arms and trains terrorist organizations."
+          },
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed USAID to review Yemen partners and terminate projects, grants, or contracts tied to Ansar Allah.",
+            "rationale": "Section 3(c) and 3(d) direct the USAID Administrator to identify entities with relationships to Ansar Allah and take appropriate action to terminate those projects, grants, or contracts."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14175 document record, 90 FR 8639",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02103/designation-of-ansar-allah-as-a-foreign-terrorist-organization",
+            "note": "Signed 2025-01-22 and published 2025-01-31 at 90 FR 8639. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14176",
+        "executiveOrderNumber": 14176,
+        "title": "Declassification of Records Concerning the Assassinations of President John F. Kennedy, Senator Robert F. Kennedy, and the Reverend Dr. Martin Luther King, Jr.",
+        "actedAt": "2025-01-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02116/declassification-of-records-concerning-the-assassinations-of-president-john-f-kennedy-senator-robert",
+        "sourceLabel": "Federal Register — Executive Order 14176, 90 FR 8641",
+        "frCitation": "90 FR 8641",
+        "frDocumentNumber": "2025-02116",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Ordered plans for the full release of federal records on the assassinations of President Kennedy, Senator Robert Kennedy, and the Reverend Martin Luther King.",
+            "rationale": "Section 1 says the families and the American people deserve transparency and that continued redaction of Kennedy assassination records is not in the public interest. Section 2 directs plans for full and complete release of those records."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14176 document record, 90 FR 8641",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02116/declassification-of-records-concerning-the-assassinations-of-president-john-f-kennedy-senator-robert",
+            "note": "Signed 2025-01-23 and published 2025-01-31 at 90 FR 8641. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14177",
+        "executiveOrderNumber": 14177,
+        "title": "President's Council of Advisors on Science and Technology",
+        "actedAt": "2025-01-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02121/presidents-council-of-advisors-on-science-and-technology",
+        "sourceLabel": "Federal Register — Executive Order 14177, 90 FR 8643",
+        "frCitation": "90 FR 8643",
+        "frDocumentNumber": "2025-02121",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Reestablished the President's Council of Advisors on Science and Technology to advise on science, technology, education, and innovation, including artificial intelligence and quantum computing.",
+            "rationale": "Section 1 frames technological dominance in artificial intelligence, quantum computing, and biotechnology as a national priority. Section 2 establishes PCAST, and section 3 assigns it to advise on science, technology, education, and innovation policy."
+          },
+          {
+            "issueKey": "ai_regulation",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Criticized ideological constraints on science and technology and charged the council with charting American leadership in emerging technologies.",
+            "rationale": "Section 1 says ideological dogmas have stifled innovation, and the council is established to guide leadership in transformative technologies including artificial intelligence."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14177 document record, 90 FR 8643",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02121/presidents-council-of-advisors-on-science-and-technology",
+            "note": "Signed 2025-01-23 and published 2025-01-31 at 90 FR 8643. The register's disposition record for this document reads: 'See: EO 12968, August 2, 1995; EO 14009, September 29, 2023 Revokes: EO 14007, January 27, 2021 Continued by: EO 14354, September 29, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14179",
+        "executiveOrderNumber": 14179,
+        "title": "Removing Barriers to American Leadership in Artificial Intelligence",
+        "actedAt": "2025-01-23",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+        "sourceLabel": "Federal Register — Executive Order 14179, 90 FR 8741",
+        "frCitation": "90 FR 8741",
+        "frDocumentNumber": "2025-02172",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "ai_regulation",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Revoked barriers tied to the prior artificial intelligence order and directed agencies to suspend or rescind actions that obstruct American AI leadership.",
+            "rationale": "Section 1 revokes certain existing AI policies that act as barriers to innovation. Section 5 directs review of actions taken under Executive Order 14110 and suspension, revision, or rescission of those that obstruct the policy of AI dominance."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 80,
+            "plain": "Set a policy of sustaining American leadership in artificial intelligence and ordered an action plan to achieve it.",
+            "rationale": "Section 2 makes it policy to sustain and enhance America's global AI dominance. Section 4 directs development of an Artificial Intelligence Action Plan."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Framed AI leadership as competition with global competitors racing to exploit transformative technologies.",
+            "rationale": "Section 1 of the related science council order is separate; this order's section 2 ties AI dominance to economic competitiveness and national security against competing powers. The text itself says global competitors in the purpose of leadership."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14179 document record, 90 FR 8741",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+            "note": "Signed 2025-01-23 and published 2025-01-31 at 90 FR 8741. The register's disposition record for this document reads: 'See: EO 14365, December 11, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14180",
+        "executiveOrderNumber": 14180,
+        "title": "Council To Assess the Federal Emergency Management Agency",
+        "actedAt": "2025-01-24",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02173/council-to-assess-the-federal-emergency-management-agency",
+        "sourceLabel": "Federal Register — Executive Order 14180, 90 FR 8743",
+        "frCitation": "90 FR 8743",
+        "frDocumentNumber": "2025-02173",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Established a council to review FEMA's disaster response and recommend improvements or structural changes for national resilience.",
+            "rationale": "Section 1 says federal responses to Hurricane Helene and other disasters show the need to improve FEMA, and that the agency requires a full-scale review. Section 2 establishes the FEMA Review Council."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed the review council to include expertise on federal-state relationships in disaster response.",
+            "rationale": "Section 2(b) says non-federal members shall have expertise in disaster relief, emergency preparedness, natural disasters, federal-state relationships, and budget management."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14180 document record, 90 FR 8743",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02173/council-to-assess-the-federal-emergency-management-agency",
+            "note": "Signed 2025-01-24 and published 2025-01-31 at 90 FR 8743. The register's disposition record for this document reads: 'See: EO 14239, March 18, 2025; EO 14397, March 24, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14181",
+        "executiveOrderNumber": 14181,
+        "title": "Emergency Measures To Provide Water Resources in California and Improve Disaster Response in Certain Areas",
+        "actedAt": "2025-01-24",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02174/emergency-measures-to-provide-water-resources-in-california-and-improve-disaster-response-in-certain",
+        "sourceLabel": "Federal Register — Executive Order 14181, 90 FR 8747",
+        "frCitation": "90 FR 8747",
+        "frDocumentNumber": "2025-02174",
+        "publishedAt": "2025-01-31",
+        "issues": [
+          {
+            "issueKey": "water_storage",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed federal agencies to maximize water deliveries and storage in California, including Central Valley Project operations, to support wildfire response.",
+            "rationale": "Section 2 directs actions to override activities that burden water deliveries and directs the Bureau of Reclamation to operate the Central Valley Project to deliver more water, including by increasing storage and conveyance."
+          },
+          {
+            "issueKey": "water",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 80,
+            "plain": "Ordered emergency measures to provide Southern California with water resources for fighting and preventing wildfires.",
+            "rationale": "Section 1 makes it policy to provide Southern California with necessary water resources. Section 2 directs agencies to ensure adequate water resources in Southern California."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 85,
+            "plain": "Directed housing relief, debris removal, road repair, and preparedness grants for communities hit by the Los Angeles wildfires and Hurricane Helene.",
+            "rationale": "Section 4 directs housing relief for wildfire survivors, expedited debris removal, and use of preparedness grants. Section 5 directs roadway clearance and housing relief for North Carolina families affected by Hurricane Helene."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed identification of regulatory hurdles on California water projects and plans to suspend, revise, or rescind rules that unduly burden those projects.",
+            "rationale": "Section 2(g) directs officials to identify regulatory hurdles that unduly burden water-supply and storage projects and develop a plan to suspend, revise, or rescind regulations that unduly burden them."
+          },
+          {
+            "issueKey": "housing_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed federal housing strategies to expedite housing relief for families displaced by the Los Angeles wildfires and Hurricane Helene.",
+            "rationale": "Section 4(a) and section 5(b) direct HUD and FEMA to provide integrated federal housing strategies that expedite housing relief for displaced survivors."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed expedited clearance and rebuilding of roads and bridges, including Interstate 40 in North Carolina, after Hurricane Helene.",
+            "rationale": "Section 5(a) directs transportation, FEMA, and the Small Business Administration to expedite roadway clearance or rebuilding, including Interstate 40, and repair of roads and bridges."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed federal water operations to proceed notwithstanding contrary California state or local laws.",
+            "rationale": "Section 2(c) directs operation of the Central Valley Project to deliver more water notwithstanding any contrary State or local laws."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed the Bureau of Reclamation to use the Central Valley Project to produce additional hydropower along with more water deliveries.",
+            "rationale": "Section 2(c) directs the Bureau of Reclamation to operate the Central Valley Project to deliver more water and produce additional hydropower."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14181 document record, 90 FR 8747",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02174/emergency-measures-to-provide-water-resources-in-california-and-improve-disaster-response-in-certain",
+            "note": "Signed 2025-01-24 and published 2025-01-31 at 90 FR 8747. The register's disposition record for this document reads: 'See: EO 14377, January 23, 2026; EO 14378, January 23, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14183",
+        "executiveOrderNumber": 14183,
+        "title": "Prioritizing Military Excellence and Readiness",
+        "actedAt": "2025-01-27",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02178/prioritizing-military-excellence-and-readiness",
+        "sourceLabel": "Federal Register — Executive Order 14183, 90 FR 8757",
+        "frCitation": "90 FR 8757",
+        "frDocumentNumber": "2025-02178",
+        "publishedAt": "2025-02-03",
+        "issues": [
+          {
+            "issueKey": "lgbtq_rights",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Directed updated military medical standards so that service is limited for people with gender dysphoria, and ended pronoun practices that do not reflect sex.",
+            "rationale": "Section 2 says the readiness policy conflicts with medical constraints on individuals with gender dysphoria and with pronoun usage that does not reflect sex. Section 4 directs updates to Defense Department medical standards and an end to identification-based pronoun usage."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 80,
+            "plain": "Set military readiness, lethality, and cohesion standards and directed the services to implement them.",
+            "rationale": "Section 1 says military excellence cannot be diluted, and section 2 sets policy for troop readiness, lethality, cohesion, and integrity."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14183 document record, 90 FR 8757",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02178/prioritizing-military-excellence-and-readiness",
+            "note": "Signed 2025-01-27 and published 2025-02-03 at 90 FR 8757. The register's disposition record for this document reads: 'See: EO 14148, January 20, 2025; EO 14168, January 20, 2025 Revokes: EO 14004, January 25, 2021'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14185",
+        "executiveOrderNumber": 14185,
+        "title": "Restoring America's Fighting Force",
+        "actedAt": "2025-01-27",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02181/restoring-americas-fighting-force",
+        "sourceLabel": "Federal Register — Executive Order 14185, 90 FR 8763",
+        "frCitation": "90 FR 8763",
+        "frDocumentNumber": "2025-02181",
+        "publishedAt": "2025-02-03",
+        "issues": [
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Abolished diversity, equity, and inclusion offices in the Defense Department and the Coast Guard and barred race or sex preferences in the armed forces.",
+            "rationale": "Section 2 sets a policy that the armed forces operate free from preference based on race or sex. Section 4 directs abolition of every DEI office within the Department of Defense and the Coast Guard."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Tied the removal of DEI programs to restoring merit, unit cohesion, and force readiness.",
+            "rationale": "Section 1 says DEI programs undermine leadership, merit, and unit cohesion, thereby eroding lethality and force readiness."
+          },
+          {
+            "issueKey": "lgbtq_rights",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Barred military institutions from promoting gender ideology and directed review of academy leadership and curriculum.",
+            "rationale": "Section 4 includes programs that promote gender ideology among vestiges to abolish, and section 6 prohibits promoting gender ideology in defense institutions."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14185 document record, 90 FR 8763",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02181/restoring-americas-fighting-force",
+            "note": "Signed 2025-01-27 and published 2025-02-03 at 90 FR 8763. The register's disposition record for this document reads: 'See: EO 13950, September 22, 2020; EO 14168, January 20, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14188",
+        "executiveOrderNumber": 14188,
+        "title": "Additional Measures To Combat Anti-Semitism",
+        "actedAt": "2025-01-29",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02230/additional-measures-to-combat-anti-semitism",
+        "sourceLabel": "Federal Register — Executive Order 14188, 90 FR 8847",
+        "frCitation": "90 FR 8847",
+        "frDocumentNumber": "2025-02230",
+        "publishedAt": "2025-02-03",
+        "issues": [
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Reaffirmed the earlier antisemitism order and directed agencies to identify tools to combat antisemitism after the October 7 attacks on Israel.",
+            "rationale": "Section 1 reaffirms Executive Order 13899 and directs additional measures after the Hamas attacks of October 7, 2023, against Israel. Section 3 directs agency reports on authorities to curb antisemitism."
+          },
+          {
+            "issueKey": "school_safety",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Directed inventories of civil-rights complaints about campus antisemitism, including harassment and threats against Jewish students.",
+            "rationale": "Section 1 describes denial of access, intimidation, harassment, and assault faced by Jewish students. Section 3 directs reports on complaints against institutions of higher education and Title VI complaints, including in K-12 education."
+          },
+          {
+            "issueKey": "deportations",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed recommendations so institutions can report alien students and staff whose conduct may support removal under inadmissibility grounds.",
+            "rationale": "Section 3(e) directs recommendations for monitoring and reporting activities by alien students and staff relevant to inadmissibility grounds, and for ensuring such reports lead, as appropriate, to investigations and removal."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14188 document record, 90 FR 8847",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02230/additional-measures-to-combat-anti-semitism",
+            "note": "Signed 2025-01-29 and published 2025-02-03 at 90 FR 8847. The register's disposition record for this document reads: 'See: EO 13899, December 11, 2019'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14189",
+        "executiveOrderNumber": 14189,
+        "title": "Celebrating America's 250th Birthday",
+        "actedAt": "2025-01-29",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02231/celebrating-americas-250th-birthday",
+        "sourceLabel": "Federal Register — Executive Order 14189, 90 FR 8849",
+        "frCitation": "90 FR 8849",
+        "frDocumentNumber": "2025-02231",
+        "publishedAt": "2025-02-03",
+        "issues": [
+          {
+            "issueKey": "civics_education",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 75,
+            "plain": "Established a White House task force to plan the 250th anniversary celebration and reinstated orders on monuments and the National Garden of American Heroes.",
+            "rationale": "Section 2 establishes Task Force 250 to plan the celebration of the 250th anniversary of American Independence. Section 3 reinstates orders on monuments and the National Garden of American Heroes."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Reinstated the prior order protecting American monuments, memorials, and statues from vandalism and related violence.",
+            "rationale": "Section 4 reinstates Executive Order 13933, Protecting American Monuments, Memorials, and Statues and Combatting Recent Criminal Violence, citing vandalism and assaults on federal officers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14189 document record, 90 FR 8849",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/03/2025-02231/celebrating-americas-250th-birthday",
+            "note": "Signed 2025-01-29 and published 2025-02-03 at 90 FR 8849. The register's disposition record for this document reads: 'See: EO 14029, May 14, 2021; EO 14252, March 27, 2025 Reinstates: EO 13933, June 26, 2020; EO 13934, July 3, 2020; EO 13978, January 18, 2021'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14196",
+        "executiveOrderNumber": 14196,
+        "title": "A Plan for Establishing a United States Sovereign Wealth Fund",
+        "actedAt": "2025-02-03",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02477/a-plan-for-establishing-a-united-states-sovereign-wealth-fund",
+        "sourceLabel": "Federal Register — Executive Order 14196, 90 FR 9181",
+        "frCitation": "90 FR 9181",
+        "frDocumentNumber": "2025-02477",
+        "publishedAt": "2025-02-10",
+        "issues": [
+          {
+            "issueKey": "national_debt",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Directed a plan for a United States sovereign wealth fund to promote fiscal sustainability and economic security for future generations.",
+            "rationale": "Section 1 says a sovereign wealth fund would promote fiscal sustainability, lessen the burden of taxes, and establish economic security for future generations. Section 2 directs Treasury and Commerce to develop the plan."
+          },
+          {
+            "issueKey": "lower_taxes",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Described a sovereign wealth fund as a way to lessen the burden of taxes on American families and small businesses.",
+            "rationale": "Section 1 says it is in the interest of the American people to establish a sovereign wealth fund to lessen the burden of taxes on American families and small businesses."
+          },
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed planning for a fund intended to steward national wealth and promote United States economic leadership.",
+            "rationale": "Section 1 ties the fund to stewardship of national wealth and promotion of United States economic and strategic leadership internationally."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14196 document record, 90 FR 9181",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02477/a-plan-for-establishing-a-united-states-sovereign-wealth-fund",
+            "note": "Signed 2025-02-03 and published 2025-02-10 at 90 FR 9181. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14197",
+        "executiveOrderNumber": 14197,
+        "title": "Progress on the Situation at Our Northern Border",
+        "actedAt": "2025-02-03",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02478/progress-on-the-situation-at-our-northern-border",
+        "sourceLabel": "Federal Register — Executive Order 14197, 90 FR 9183",
+        "frCitation": "90 FR 9183",
+        "frDocumentNumber": "2025-02478",
+        "publishedAt": "2025-02-10",
+        "issues": [
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Paused additional duties on Canadian products until March 4, 2025, while assessing Canada's steps on migration and illicit drugs.",
+            "rationale": "Section 3 pauses the additional 25 percent duties, and 10 percent duties on energy products, so they would not take effect until March 4, 2025, and amends the February 1 order to that date."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Kept the northern border tariff threat in place while officials assessed illegal migration and continued review of the border situation.",
+            "rationale": "Section 2 says Canada took immediate steps on illegal migration and illicit drugs, and section 3 says tariffs could be implemented immediately if those crises worsen."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Tied the paused northern border duties to the illicit drug crisis and Canada's interception of drug trafficking.",
+            "rationale": "Section 1 describes the threat as failure to intercept drug trafficking organizations and illicit drugs, and section 3 keeps assessment of the illicit drug crisis during the pause."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Delayed the effective date of additional duties on products of Canada, including energy products.",
+            "rationale": "Section 3 pauses the additional ad valorem duties on articles that are products of Canada until March 4, 2025."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14197 document record, 90 FR 9183",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02478/progress-on-the-situation-at-our-northern-border",
+            "note": "Signed 2025-02-03 and published 2025-02-10 at 90 FR 9183. The register's disposition record for this document reads: 'See: EO 14193, February 1, 2025; EO 14227, March 2, 2025; EO 14257, April 2, 2025; EO 14289, April 29, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14198",
+        "executiveOrderNumber": 14198,
+        "title": "Progress on the Situation at Our Southern Border",
+        "actedAt": "2025-02-03",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02479/progress-on-the-situation-at-our-southern-border",
+        "sourceLabel": "Federal Register — Executive Order 14198, 90 FR 9185",
+        "frCitation": "90 FR 9185",
+        "frDocumentNumber": "2025-02479",
+        "publishedAt": "2025-02-10",
+        "issues": [
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Paused the additional 25 percent duty on Mexican products until March 4, 2025, while assessing Mexico's steps on migration and illicit drugs.",
+            "rationale": "Section 3 pauses the additional 25 percent ad valorem duty so it would not take effect until March 4, 2025, and amends the February 1 southern border order."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Kept the southern border tariff threat in place while officials assessed illegal migration from Mexico.",
+            "rationale": "Section 2 notes Mexico's steps on illegal migration and illicit drugs, and section 3 says the tariffs could be implemented immediately if those crises worsen."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Tied the paused southern border duties to Mexican drug trafficking organizations and the illicit drug crisis.",
+            "rationale": "Section 1 describes the threat as failure to intercept Mexican drug trafficking organizations and illicit drugs."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Delayed the effective date of the additional duty on articles that are products of Mexico.",
+            "rationale": "Section 3 pauses the additional 25 percent duty on products of Mexico until March 4, 2025."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14198 document record, 90 FR 9185",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02479/progress-on-the-situation-at-our-southern-border",
+            "note": "Signed 2025-02-03 and published 2025-02-10 at 90 FR 9185. The register's disposition record for this document reads: 'See: EO 14194, February 1, 2025; EO 14227, March 2, 2025; EO 14257, April 2, 2025; EO 14289, April 29, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14199",
+        "executiveOrderNumber": 14199,
+        "title": "Withdrawing the United States From and Ending Funding to Certain United Nations Organizations and Reviewing United States Support to All International Organizations",
+        "actedAt": "2025-02-04",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02504/withdrawing-the-united-states-from-and-ending-funding-to-certain-united-nations-organizations-and",
+        "sourceLabel": "Federal Register — Executive Order 14199, 90 FR 9275",
+        "frCitation": "90 FR 9275",
+        "frDocumentNumber": "2025-02504",
+        "publishedAt": "2025-02-10",
+        "issues": [
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 90,
+            "plain": "Ended United States participation in the UN Human Rights Council, stopped funding for UNRWA, reviewed UNESCO membership, and ordered a review of other international organizations.",
+            "rationale": "Section 2 says the United States will not participate in the UNHRC and will review UNESCO membership. Section 3 bars funds for UNRWA and directs a review of international organizations, conventions, and treaties."
+          },
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Cited anti-Israel and antisemitic conduct by UN bodies, including reported UNRWA ties to the October 7 attack, as grounds for withdrawal and funding cuts.",
+            "rationale": "Section 1 says UNRWA employees were involved in the October 7, 2023 Hamas attack on Israel and that UNESCO demonstrated anti-Israel sentiment."
+          },
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed withholding of contributions to named UN bodies and a review of funding to international organizations.",
+            "rationale": "Section 3 directs agencies not to fund UNRWA and to withhold the United States share of UN regular budget funding for the UNHRC, and orders review of support to international organizations."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14199 document record, 90 FR 9275",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/10/2025-02504/withdrawing-the-united-states-from-and-ending-funding-to-certain-united-nations-organizations-and",
+            "note": "Signed 2025-02-04 and published 2025-02-10 at 90 FR 9275. The register's disposition record for this document reads: 'See: Memo. of January 7, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14200",
+        "executiveOrderNumber": 14200,
+        "title": "Amendment to Duties Addressing the Synthetic Opioid Supply Chain in the People's Republic of China",
+        "actedAt": "2025-02-05",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/11/2025-02512/amendment-to-duties-addressing-the-synthetic-opioid-supply-chain-in-the-peoples-republic-of-china",
+        "sourceLabel": "Federal Register — Executive Order 14200, 90 FR 9277",
+        "frCitation": "90 FR 9277",
+        "frDocumentNumber": "2025-02512",
+        "publishedAt": "2025-02-11",
+        "issues": [
+          {
+            "issueKey": "tariffs_china",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Amended the China synthetic-opioid duty order so duty-free de minimis treatment would end once systems could collect the tariff revenue.",
+            "rationale": "Section 1 replaces subsection (g) so duty-free de minimis treatment remains available until the Secretary of Commerce notifies the President that adequate systems are in place to collect the tariff revenue."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Adjusted duty rules aimed at the synthetic opioid supply chain in China, including treatment of low-value shipments.",
+            "rationale": "The order amends duties addressing the synthetic opioid supply chain in the People's Republic of China and sets when de minimis treatment ceases for covered articles."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Amended the tariff order addressing the synthetic opioid supply chain in the People's Republic of China.",
+            "rationale": "Section 1 amends the February 1, 2025 order imposing duties to address the synthetic opioid supply chain in the People's Republic of China."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14200 document record, 90 FR 9277",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/11/2025-02512/amendment-to-duties-addressing-the-synthetic-opioid-supply-chain-in-the-peoples-republic-of-china",
+            "note": "Signed 2025-02-05 and published 2025-02-11 at 90 FR 9277. The register's disposition record for this document reads: 'See: EO 14195, February 1, 2025; EO 14228, March 3, 2025; EO 14256, April 2, 2025; EO 14324, July 30, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14202",
+        "executiveOrderNumber": 14202,
+        "title": "Eradicating Anti-Christian Bias",
+        "actedAt": "2025-02-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02611/eradicating-anti-christian-bias",
+        "sourceLabel": "Federal Register — Executive Order 14202, 90 FR 9365",
+        "frCitation": "90 FR 9365",
+        "frDocumentNumber": "2025-02611",
+        "publishedAt": "2025-02-12",
+        "issues": [
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Established a Justice Department task force to identify and end unlawful anti-Christian policies and protect religious liberty.",
+            "rationale": "Section 1 makes it policy to protect religious freedoms and end anti-Christian weaponization of government. Section 2 establishes the Task Force to Eradicate Anti-Christian Bias."
+          },
+          {
+            "issueKey": "pro_life",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Cited prosecutions of pro-life Christians demonstrating outside abortion facilities as part of the basis for the religious-liberty task force.",
+            "rationale": "Section 1 describes federal charges against peaceful pro-life Christians for praying and demonstrating outside abortion facilities, and notes pardons issued on January 23, 2025."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14202 document record, 90 FR 9365",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02611/eradicating-anti-christian-bias",
+            "note": "Signed 2025-02-06 and published 2025-02-12 at 90 FR 9365. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14203",
+        "executiveOrderNumber": 14203,
+        "title": "Imposing Sanctions on the International Criminal Court",
+        "actedAt": "2025-02-06",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02612/imposing-sanctions-on-the-international-criminal-court",
+        "sourceLabel": "Federal Register — Executive Order 14203, 90 FR 9369",
+        "frCitation": "90 FR 9369",
+        "frDocumentNumber": "2025-02612",
+        "publishedAt": "2025-02-12",
+        "issues": [
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Declared a national emergency and imposed sanctions on the International Criminal Court over actions targeting the United States and Israel, including warrants against Israeli officials.",
+            "rationale": "The preamble says the ICC issued arrest warrants targeting Israeli Prime Minister Benjamin Netanyahu and former Defense Minister Yoav Gallant. Section 1 blocks property of listed persons and others engaged in ICC efforts against protected persons."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Blocked property and suspended entry of ICC officials and others supporting ICC cases against protected United States persons and allies.",
+            "rationale": "Section 1 blocks property of persons engaged in ICC efforts to investigate or prosecute protected persons without consent. Section 4 suspends entry of covered aliens and immediate family members."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Acted to protect United States service members and officials from ICC investigation or prosecution.",
+            "rationale": "The preamble says ICC actions endanger current and former United States personnel, including active service members, and cites the American Servicemembers' Protection Act."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14203 document record, 90 FR 9369",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02612/imposing-sanctions-on-the-international-criminal-court",
+            "note": "Signed 2025-02-06 and published 2025-02-12 at 90 FR 9369. The register's disposition record for this document reads: 'See: Proc. 8693, July 24, 2011; Notice of January 20, 2026 (91 FR 3311)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14204",
+        "executiveOrderNumber": 14204,
+        "title": "Addressing Egregious Actions of the Republic of South Africa",
+        "actedAt": "2025-02-07",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02630/addressing-egregious-actions-of-the-republic-of-south-africa",
+        "sourceLabel": "Federal Register — Executive Order 14204, 90 FR 9497",
+        "frCitation": "90 FR 9497",
+        "frDocumentNumber": "2025-02630",
+        "publishedAt": "2025-02-12",
+        "issues": [
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed agencies, including USAID, to halt foreign aid or assistance to South Africa to the maximum extent allowed by law.",
+            "rationale": "Section 2 says the United States shall not provide aid or assistance to South Africa. Section 3 directs agencies, including USAID, to halt foreign aid or assistance delivered to South Africa."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Cut aid to South Africa and directed prioritized refugee resettlement for Afrikaners described as victims of racial discrimination.",
+            "rationale": "Section 2 sets the policy of ending aid and promoting resettlement of Afrikaner refugees. Section 4 directs steps to prioritize admission and resettlement through the refugee admissions program."
+          },
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Directed prioritization of refugee admission and resettlement for Afrikaners in South Africa.",
+            "rationale": "Section 4 directs the Secretary of State and the Secretary of Homeland Security to prioritize humanitarian relief, including admission and resettlement through the United States Refugee Admissions Program, for Afrikaners in South Africa."
+          },
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Cited South Africa's genocide case against Israel at the International Court of Justice among the actions the order opposed.",
+            "rationale": "Section 1 says South Africa accused Israel, not Hamas, of genocide in the International Court of Justice."
+          },
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Cited South Africa's renewed relations with Iran, including commercial, military, and nuclear arrangements, among the actions the order opposed.",
+            "rationale": "Section 1 says South Africa has been reinvigorating its relations with Iran to develop commercial, military, and nuclear arrangements."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14204 document record, 90 FR 9497",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02630/addressing-egregious-actions-of-the-republic-of-south-africa",
+            "note": "Signed 2025-02-07 and published 2025-02-12 at 90 FR 9497. The register's disposition record for this document reads: 'See: Presidential Determination 2025-13, September 30, 2025; Presidential Determination 2026-14, May 21, 2026; Presidential Determination 2026-24, September 25, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14205",
+        "executiveOrderNumber": 14205,
+        "title": "Establishment of the White House Faith Office",
+        "actedAt": "2025-02-07",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02635/establishment-of-the-white-house-faith-office",
+        "sourceLabel": "Federal Register — Executive Order 14205, 90 FR 9499",
+        "frCitation": "90 FR 9499",
+        "frDocumentNumber": "2025-02635",
+        "publishedAt": "2025-02-12",
+        "issues": [
+          {
+            "issueKey": "religious_liberty",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Established the White House Faith Office to help faith-based organizations serve communities and to identify burdens on the free exercise of religion.",
+            "rationale": "Section 1 says the executive branch will honor religious liberty and end religious discrimination by the federal government. Section 3 establishes the White House Faith Office, and section 4 directs it to identify burdens on free exercise."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed the Faith Office to support faith-based work that strengthens families, foster care, and adoption.",
+            "rationale": "The order's opening purpose includes strengthening American families, and section 4 lists strengthening marriage and family and promoting foster care and adoption among areas for consultation."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14205 document record, 90 FR 9499",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/12/2025-02635/establishment-of-the-white-house-faith-office",
+            "note": "Signed 2025-02-07 and published 2025-02-12 at 90 FR 9499. The register's disposition record for this document reads: 'See: EO 13198, January 29, 2001; EO 13280, December 12, 2002; EO 13342, June 1, 2004; EO 13397, March 7, 2006; EO 13559, November 17, 2010 Amends: EO 13279, December 12, 2002; EO 13280, December 12, 2002; EO 13342, June 1, 2004; EO 13397, March 7, 2006'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14207",
+        "executiveOrderNumber": 14207,
+        "title": "Eliminating the Federal Executive Institute",
+        "actedAt": "2025-02-10",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02734/eliminating-the-federal-executive-institute",
+        "sourceLabel": "Federal Register — Executive Order 14207, 90 FR 9583",
+        "frCitation": "90 FR 9583",
+        "frDocumentNumber": "2025-02734",
+        "publishedAt": "2025-02-14",
+        "issues": [
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed the Office of Personnel Management to eliminate the Federal Executive Institute and revoked documents that required it.",
+            "rationale": "Section 1 says the Federal Executive Institute should be eliminated to refocus government on serving taxpayers. Section 2 directs OPM to eliminate it and revokes the memorandum and order provisions that required it."
+          },
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Eliminated a federal leadership-training program as part of treating taxpayer dollars responsibly.",
+            "rationale": "Section 1 says it is policy to treat taxpayer dollars responsibly and eliminate programs that do not directly benefit the American people, and section 2 eliminates the institute."
+          },
+          {
+            "issueKey": "federal_workforce_cuts",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Ended a government program designed to provide leadership training to federal executives.",
+            "rationale": "Section 2 directs elimination of the Federal Executive Institute, a program designed to provide leadership training to federal executives."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14207 document record, 90 FR 9583",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02734/eliminating-the-federal-executive-institute",
+            "note": "Signed 2025-02-10 and published 2025-02-14 at 90 FR 9583. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14208",
+        "executiveOrderNumber": 14208,
+        "title": "Ending Procurement and Forced Use of Paper Straws",
+        "actedAt": "2025-02-10",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02735/ending-procurement-and-forced-use-of-paper-straws",
+        "sourceLabel": "Federal Register — Executive Order 14208, 90 FR 9585",
+        "frCitation": "90 FR 9585",
+        "frDocumentNumber": "2025-02735",
+        "publishedAt": "2025-02-14",
+        "issues": [
+          {
+            "issueKey": "climate_action",
+            "direction": "opposes",
+            "isPrimary": true,
+            "weight": 70,
+            "plain": "Directed agencies to stop procuring paper straws and to end policies that disfavor plastic straws.",
+            "rationale": "Section 1 makes it policy to end the use of paper straws. Section 2 directs agencies to eliminate procurement of paper straws and policies designed to disfavor plastic straws."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Ordered elimination of executive-branch policies designed to disfavor plastic straws and a national strategy to end paper straw use.",
+            "rationale": "Section 2(c) directs a National Strategy to End the Use of Paper Straws covering elimination of policies that disfavor plastic straws and contract terms with jurisdictions that ban them."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14208 document record, 90 FR 9585",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02735/ending-procurement-and-forced-use-of-paper-straws",
+            "note": "Signed 2025-02-10 and published 2025-02-14 at 90 FR 9585. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14209",
+        "executiveOrderNumber": 14209,
+        "title": "Pausing Foreign Corrupt Practices Act Enforcement To Further American Economic and National Security",
+        "actedAt": "2025-02-10",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02736/pausing-foreign-corrupt-practices-act-enforcement-to-further-american-economic-and-national-security",
+        "sourceLabel": "Federal Register — Executive Order 14209, 90 FR 9587",
+        "frCitation": "90 FR 9587",
+        "frDocumentNumber": "2025-02736",
+        "publishedAt": "2025-02-14",
+        "issues": [
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 75,
+            "plain": "Paused new Foreign Corrupt Practices Act investigations and directed revised enforcement guidelines to reduce barriers to American commerce abroad.",
+            "rationale": "Section 2 directs the Attorney General to cease initiation of new FCPA investigations or enforcement actions during a review period and to issue updated guidelines."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Tied the pause in foreign-bribery enforcement to presidential foreign policy authority and American economic competitiveness.",
+            "rationale": "Section 1 says overexpansive FCPA enforcement harms American economic competitiveness and national security, and directs enforcement discretion to preserve foreign affairs authority."
+          },
+          {
+            "issueKey": "econ_corp_account",
+            "direction": "opposes",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Paused new investigations under the Foreign Corrupt Practices Act and ordered review of existing cases.",
+            "rationale": "Section 2(a) directs the Attorney General to cease initiation of new FCPA investigations or enforcement actions, unless an exception is made, and to review existing matters."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14209 document record, 90 FR 9587",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02736/pausing-foreign-corrupt-practices-act-enforcement-to-further-american-economic-and-national-security",
+            "note": "Signed 2025-02-10 and published 2025-02-14 at 90 FR 9587. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14211",
+        "executiveOrderNumber": 14211,
+        "title": "One Voice for America's Foreign Relations",
+        "actedAt": "2025-02-12",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/18/2025-02841/one-voice-for-americas-foreign-relations",
+        "sourceLabel": "Federal Register — Executive Order 14211, 90 FR 9831",
+        "frCitation": "90 FR 9831",
+        "frDocumentNumber": "2025-02841",
+        "publishedAt": "2025-02-18",
+        "issues": [
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed Foreign Service personnel reforms so employees who do not faithfully implement the President's foreign policy can face discipline, including separation.",
+            "rationale": "Section 2 says failure to faithfully implement the President's policy is grounds for professional discipline, including separation. Section 5 directs reforms in recruiting, evaluation, and retention."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed the Secretary of State to reform administration of foreign relations so the President's foreign policy is implemented faithfully.",
+            "rationale": "Section 5 directs the Secretary to reform the Foreign Service and the administration of foreign relations to ensure faithful implementation of the President's foreign policy agenda."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14211 document record, 90 FR 9831",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/18/2025-02841/one-voice-for-americas-foreign-relations",
+            "note": "Signed 2025-02-12 and published 2025-02-18 at 90 FR 9831. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14213",
+        "executiveOrderNumber": 14213,
+        "title": "Establishing the National Energy Dominance Council",
+        "actedAt": "2025-02-14",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/20/2025-02928/establishing-the-national-energy-dominance-council",
+        "sourceLabel": "Federal Register — Executive Order 14213, 90 FR 9945",
+        "frCitation": "90 FR 9945",
+        "frDocumentNumber": "2025-02928",
+        "publishedAt": "2025-02-20",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Established the National Energy Dominance Council to advise on producing more domestic energy, including oil, gas, coal, nuclear, and critical minerals.",
+            "rationale": "Section 1 makes it policy to make America energy dominant. Section 2 establishes the council, and section 4 directs advice on increasing energy production, pipelines, and power plants."
+          },
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Directed the council to advise on bringing small modular nuclear reactors online.",
+            "rationale": "Section 4(d)(ii) includes bringing Small Modular Nuclear Reactors online among actions agencies can take to increase energy production."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Directed advice on improving permitting and rapidly facilitating approvals for energy infrastructure.",
+            "rationale": "Section 4(b)(ii) directs advice on improving processes for permitting, production, generation, distribution, and transportation of American energy."
+          },
+          {
+            "issueKey": "national_debt",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Said expanded domestic energy production would grow the economy and enable reduction of deficits and debt.",
+            "rationale": "Section 1 says using national energy assets will grow the economy, thereby enabling the reduction of deficits and debt."
+          },
+          {
+            "issueKey": "enviro_energy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Directed a strategy to expand reliable and affordable energy production across domestic sources.",
+            "rationale": "Section 1 lists crude oil, natural gas, uranium, coal, biofuels, geothermal heat, hydropower, and critical minerals as assets for energy dominance."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14213 document record, 90 FR 9945",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/20/2025-02928/establishing-the-national-energy-dominance-council",
+            "note": "Signed 2025-02-14 and published 2025-02-20 at 90 FR 9945. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14215",
+        "executiveOrderNumber": 14215,
+        "title": "Ensuring Accountability for All Agencies",
+        "actedAt": "2025-02-18",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/24/2025-03063/ensuring-accountability-for-all-agencies",
+        "sourceLabel": "Federal Register — Executive Order 14215, 90 FR 10447",
+        "frCitation": "90 FR 10447",
+        "frDocumentNumber": "2025-03063",
+        "publishedAt": "2025-02-24",
+        "issues": [
+          {
+            "issueKey": "checks_balances",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Required independent regulatory agencies to submit significant rules for White House review and placed them under presidential supervision, while carving out Federal Reserve monetary policy.",
+            "rationale": "Section 1 requires independent regulatory agencies to submit significant regulatory actions to OIRA. Sections 4 through 6 direct performance standards, apportionment review, and consultation with the Executive Office of the President."
+          },
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Made the President and Attorney General's legal interpretations controlling on executive branch employees, including independent agencies.",
+            "rationale": "Section 7 says the President and the Attorney General provide authoritative interpretations of law for the executive branch, and employees may not advance a contrary interpretation unless authorized."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 55,
+            "plain": "Brought significant regulations of independent agencies under presidential review before publication.",
+            "rationale": "Section 1 requires all executive departments and agencies, including independent agencies, to submit proposed and final significant regulatory actions to OIRA before publication."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14215 document record, 90 FR 10447",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/24/2025-03063/ensuring-accountability-for-all-agencies",
+            "note": "Signed 2025-02-18 and published 2025-02-24 at 90 FR 10447. The register's disposition record for this document reads: 'Amends: EO 12866, September 30, 1993'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14217",
+        "executiveOrderNumber": 14217,
+        "title": "Commencing the Reduction of the Federal Bureaucracy",
+        "actedAt": "2025-02-19",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/25/2025-03133/commencing-the-reduction-of-the-federal-bureaucracy",
+        "sourceLabel": "Federal Register — Executive Order 14217, 90 FR 10577",
+        "frCitation": "90 FR 10577",
+        "frDocumentNumber": "2025-03133",
+        "publishedAt": "2025-02-25",
+        "issues": [
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 85,
+            "plain": "Ordered reduction of listed federal entities to the minimum required by law, rejected funding requests that conflict with that reduction, and terminated advisory committees and fellowship programs.",
+            "rationale": "Section 1 says the administration will dramatically reduce the size of the federal government. Section 2 eliminates non-statutory functions of listed entities, directs rejection of that conflict funding requests, and terminates named advisory committees."
+          },
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 75,
+            "plain": "Began reducing bureaucracy the order described as unnecessary, including the Presidential Management Fellows Program and Federal Executive Boards.",
+            "rationale": "Section 2 directs elimination of Federal Executive Boards and termination of the Presidential Management Fellows Program, and termination of listed advisory committees."
+          },
+          {
+            "issueKey": "federal_workforce_cuts",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Directed listed entities to reduce associated personnel to the minimum required by law and terminated a fellowship hiring program.",
+            "rationale": "Section 2(a) directs listed entities to reduce associated personnel to the minimum presence required by law, and section 2(e) terminates the Presidential Management Fellows Program."
+          },
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Directed USAID to terminate the Advisory Committee on Voluntary Foreign Aid.",
+            "rationale": "Section 2(f)(i) directs the USAID Administrator to terminate the Advisory Committee on Voluntary Foreign Aid."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14217 document record, 90 FR 10577",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/25/2025-03133/commencing-the-reduction-of-the-federal-bureaucracy",
+            "note": "Signed 2025-02-19 and published 2025-02-25 at 90 FR 10577. The register's disposition record for this document reads: 'Revokes: Memo. of November 13, 1961; EO 13318, November 21, 2003 Amends: EO 13562, December 27, 2010 Amended by: EO 14410, June 3, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14219",
+        "executiveOrderNumber": 14219,
+        "title": "Ensuring Lawful Governance and Implementing the President's \"Department of Government Efficiency\" Deregulatory Initiative",
+        "actedAt": "2025-02-19",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/25/2025-03138/ensuring-lawful-governance-and-implementing-the-presidents-department-of-government-efficiency",
+        "sourceLabel": "Federal Register — Executive Order 14219, 90 FR 10583",
+        "frCitation": "90 FR 10583",
+        "frDocumentNumber": "2025-03138",
+        "publishedAt": "2025-02-25",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 95,
+            "plain": "Directed agencies to review regulations for legal defects and undue burdens and to rescind or modify those identified, with DOGE team leads involved.",
+            "rationale": "Section 2 directs agency heads, with DOGE Team Leads, to review regulations and identify classes for rescission or modification, including rules that impose significant costs or unduly burden small business."
+          },
+          {
+            "issueKey": "doge",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Assigned DOGE team leads a role in reviewing regulations and consulting on potential new regulations.",
+            "rationale": "Section 2 requires coordination with DOGE Team Leads, and section 4 requires consultation with DOGE Team Leads on potential new regulations."
+          },
+          {
+            "issueKey": "econ_smallbiz",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 60,
+            "plain": "Included regulations that impose undue burdens on small business among the classes agencies must identify for review.",
+            "rationale": "Section 2(a)(vii) lists regulations that impose undue burdens on small business and impede private enterprise and entrepreneurship."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Included regulations that unjustifiably impede energy production among the classes agencies must identify.",
+            "rationale": "Section 2(a)(vi) lists regulations that harm the national interest by significantly and unjustifiably impeding energy production, among other objectives."
+          },
+          {
+            "issueKey": "checks_balances",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 50,
+            "plain": "Directed review of regulations that exceed constitutional powers or rest on unlawful delegations of legislative power.",
+            "rationale": "Section 1 says ending federal overreach and restoring separation of powers is a priority. Section 2 lists unconstitutional regulations and regulations based on unlawful delegations of legislative power."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14219 document record, 90 FR 10583",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/25/2025-03138/ensuring-lawful-governance-and-implementing-the-presidents-department-of-government-efficiency",
+            "note": "Signed 2025-02-19 and published 2025-02-25 at 90 FR 10583. The register's disposition record for this document reads: 'See: EO 12866, September 30, 1993; EO 13422, January 18, 2007; EO 14158, January 20, 2025; EO 14267, April 9, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 14220",
+        "executiveOrderNumber": 14220,
+        "title": "Addressing the Threat to National Security From Imports of Copper",
+        "actedAt": "2025-02-25",
+        "term": "47",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/28/2025-03439/addressing-the-threat-to-national-security-from-imports-of-copper",
+        "sourceLabel": "Federal Register — Executive Order 14220, 90 FR 11001",
+        "frCitation": "90 FR 11001",
+        "frDocumentNumber": "2025-03439",
+        "publishedAt": "2025-02-28",
+        "issues": [
+          {
+            "issueKey": "tariffs_authority",
+            "direction": "advances",
+            "isPrimary": true,
+            "weight": 80,
+            "plain": "Directed a national-security investigation of copper imports under the trade expansion statute, including whether tariffs or quotas are necessary.",
+            "rationale": "Section 2 directs the Secretary of Commerce to investigate the national security effects of copper imports. Section 3 requires recommendations that may include tariffs, export controls, or incentives for domestic production."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 70,
+            "plain": "Framed copper supply as essential to defense applications and directed assessment of defense demand and import dependence.",
+            "rationale": "Section 1 says copper plays a vital role in defense applications and that import dependence threatens national security. Section 2 includes defense demand among investigation factors."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 65,
+            "plain": "Ordered review of foreign subsidies, overcapacity, and trade practices affecting domestic copper smelting and refining.",
+            "rationale": "Section 2 directs assessment of foreign government subsidies, overcapacity, predatory trade practices, and whether additional measures including tariffs or quotas are necessary."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 45,
+            "plain": "Noted that a single foreign producer dominates global copper smelting and refining, as part of the national security investigation.",
+            "rationale": "Section 1 says a single foreign producer controls over 50 percent of global smelting capacity and four of the top five refining facilities."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "weight": 40,
+            "plain": "Called for policy recommendations to strengthen the copper supply chain through permitting reforms.",
+            "rationale": "Section 3(b)(iii) requires policy recommendations for strengthening the copper supply chain through strategic investments, permitting reforms, and recycling."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14220 document record, 90 FR 11001",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/28/2025-03439/addressing-the-threat-to-national-security-from-imports-of-copper",
+            "note": "Signed 2025-02-25 and published 2025-02-28 at 90 FR 11001. The register's disposition record for this document reads: 'See: Proc.10987, October 24, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
       }
