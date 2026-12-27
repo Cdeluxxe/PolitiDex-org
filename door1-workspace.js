@@ -2286,9 +2286,49 @@
     if (id === 'opposes') return 'opposed';
     return 'neutral';
   }
+  // Would picking this pill (kind 'law' or 'stance', id) hide every bill while
+  // the list has bills? Counted the same way applyLawFilter counts: the other
+  // filter stays as it is. "all" is never empty while any bill is on file.
+  function emptyFilterPick(sec, kind, id) {
+    if (!sec || !id || id === 'all') return false;
+    try {
+      var f = kind === 'law' ? id : (sec.getAttribute('data-d1-lawon') || 'all');
+      var sf = kind === 'stance' ? id : (sec.getAttribute('data-d1-stanceon') || 'all');
+      var cards = sec.querySelectorAll('li.d1-led-b');
+      if (!cards.length) return false;
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var lawOk = f === 'all' || card.getAttribute('data-pdx-law') === f;
+        var stOk = sf === 'all' || stanceOfCard(card) === sf;
+        if (lawOk && stOk) return false;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
   function applyLawFilter(sec) {
     var f = sec.getAttribute('data-d1-lawon') || 'all';
     var sf = sec.getAttribute('data-d1-stanceon') || 'all';
+    // A stored pick that now matches nothing (the list changed under it) falls
+    // back to "all" rather than leaving the list empty under All 0.
+    var cardsNow = sec.querySelectorAll('li.d1-led-b');
+    if (cardsNow.length && (f !== 'all' || sf !== 'all')) {
+      var anyNow = false;
+      for (var z = 0; z < cardsNow.length; z++) {
+        var lz = f === 'all' || cardsNow[z].getAttribute('data-pdx-law') === f;
+        var sz = sf === 'all' || stanceOfCard(cardsNow[z]) === sf;
+        if (lz && sz) { anyNow = true; break; }
+      }
+      if (!anyNow) {
+        if (sf !== 'all' && f !== 'all') {
+          // Drop the stance pick first; if the law pick alone still matches, keep it.
+          sf = 'all';
+          var anyLaw = false;
+          for (var z2 = 0; z2 < cardsNow.length; z2++) if (cardsNow[z2].getAttribute('data-pdx-law') === f) { anyLaw = true; break; }
+          if (!anyLaw) f = 'all';
+        } else { f = 'all'; sf = 'all'; }
+        try { sec.setAttribute('data-d1-lawon', f); sec.setAttribute('data-d1-stanceon', sf); } catch (e) {}
+      }
+    }
     var tabs = sec.querySelectorAll('[data-d1-lawf]');
     for (var t = 0; t < tabs.length; t++) {
       if (tabs[t].hasAttribute('data-d1-stancef')) continue;
@@ -2340,6 +2380,24 @@
     }
     var none = sec.querySelector('[data-d1-lawnone]');
     if (none) none.hidden = shown > 0;
+    // Pills that would show nothing are marked so they read as unavailable.
+    var mark = function (btn, id, count) {
+      if (id === 'all') return;
+      var empty = cards.length > 0 && !(count > 0);
+      if (empty) btn.setAttribute('aria-disabled', 'true'); else btn.removeAttribute('aria-disabled');
+      btn.classList.toggle('is-empty', empty);
+    };
+    for (var m1 = 0; m1 < stabs.length; m1++) {
+      var sid2 = stabs[m1].getAttribute('data-d1-stancef');
+      mark(stabs[m1], sid2, sc[sid2]);
+    }
+    for (var m2 = 0; m2 < tabs.length; m2++) {
+      if (tabs[m2].hasAttribute('data-d1-stancef')) continue;
+      var lid2 = tabs[m2].getAttribute('data-d1-lawf');
+      // lc is counted within the active stance filter, which is every card when that filter is "all".
+      var lcount = lc[lid2];
+      mark(tabs[m2], lid2, lcount);
+    }
   }
 
   // ══════════════════════════════════════════════════════════════════════════
@@ -2455,14 +2513,19 @@
       var stab2 = t.closest('[data-d1-stancef]');
       if (stab2) {
         var ssec = stab2.closest('.d1-led-meas');
-        if (ssec) { ssec.setAttribute('data-d1-stanceon', stab2.getAttribute('data-d1-stancef')); recountLaw(ssec); }
+        var sid = stab2.getAttribute('data-d1-stancef');
+        // A pill that would leave no bill showing (e.g. "Opposed 0") is not a
+        // filter the reader can land on: applying it emptied the list and
+        // rewrote the law "All" pill from All N to All 0.
+        if (ssec && !emptyFilterPick(ssec, 'stance', sid)) { ssec.setAttribute('data-d1-stanceon', sid); recountLaw(ssec); }
         ev.preventDefault();
         return;
       }
       var tab = t.closest('[data-d1-lawf]');
       if (tab) {
         var lsec = tab.closest('.d1-led-meas');
-        if (lsec) { lsec.setAttribute('data-d1-lawon', tab.getAttribute('data-d1-lawf')); recountLaw(lsec); }
+        var lid = tab.getAttribute('data-d1-lawf');
+        if (lsec && !emptyFilterPick(lsec, 'law', lid)) { lsec.setAttribute('data-d1-lawon', lid); recountLaw(lsec); }
         ev.preventDefault();
         return;
       }

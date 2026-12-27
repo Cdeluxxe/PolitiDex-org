@@ -954,3 +954,7 @@
 }
 .pdxif-fold-open { color: #0b1220; background: #f5c842; border: 1px solid #f5c842; }
 .pdxif-fold-more .d1-cite { color: #f5d77a; background: rgba(245, 200, 66, 0.08); border: 1px solid rgba(245, 200, 66, 0.4); }
+
+/* Issue File bill filters: a pill that would show no bills (e.g. "Opposed 0")
+   is not selectable, so tapping it cannot empty the list or turn "All N" into "All 0". */
+.d1-led-lawtab.is-empty { opacity: 0.45; cursor: default; }
