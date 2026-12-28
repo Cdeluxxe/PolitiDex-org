@@ -18,6 +18,10 @@ import {
   sunlightSolutionPromptLines,
 } from "./compass-sunlight-solutions.mjs";
 import {
+  buildExecOrderContextLines,
+  shouldSkipSunlightForExecOrder,
+} from "./compass-exec-order-context.mjs";
+import {
   resolveCompassSiteRoute,
   compassSiteMapLabel,
   compassSiteMapPromptLines,
@@ -970,7 +974,12 @@ async function handleAgentRequestCore(body, deps) {
     if (pnTurn) return pnTurn;
   }
 
-  if (mode !== "voice" && typeof body?.message === "string" && detectSunlightSolutionIntent(body.message)) {
+  // Executive-order questions ("…executive order 13813 … how exactly did this
+  // help lower medical costs…") must reach the grounded brain, not the canned
+  // Sunlight Governance solution answer.
+  const earlyExecPath = body?.pageManifest && typeof body.pageManifest === "object" && typeof body.pageManifest.path === "string" ? body.pageManifest.path : "";
+  if (mode !== "voice" && typeof body?.message === "string" && detectSunlightSolutionIntent(body.message) &&
+      !shouldSkipSunlightForExecOrder(body.message, earlyExecPath)) {
     const sunlightTurn = buildSunlightSolutionTurn(body.message, null, budgetEval);
     if (sunlightTurn) return sunlightTurn;
   }
@@ -1042,7 +1051,7 @@ async function handleAgentRequestCore(body, deps) {
     if (pnTurn) return pnTurn;
   }
 
-  if (mode === "voice" && detectSunlightSolutionIntent(userText)) {
+  if (mode === "voice" && detectSunlightSolutionIntent(userText) && !shouldSkipSunlightForExecOrder(userText, earlyExecPath)) {
     const sunlightTurn = buildSunlightSolutionTurn(userText, transcript, budgetEval);
     if (sunlightTurn) return sunlightTurn;
   }
@@ -1135,7 +1144,7 @@ async function handleAgentRequestCore(body, deps) {
     siteKnowledge = null;
   }
 
-  const systemPrompt = buildThinkingSystemPrompt(
+  let systemPrompt = buildThinkingSystemPrompt(
     issueKeys,
     body?.preferences,
     body?.visitorLocation,
@@ -1143,6 +1152,21 @@ async function handleAgentRequestCore(body, deps) {
     siteKnowledge,
     billExplainer
   );
+
+  // Executive Order grounding: when the visitor is on an /exec/... page or names
+  // a specific executive order, add the order's title, summary, standing and
+  // provisions, and tell Compass to answer that question directly first.
+  let execOrderContext = null;
+  try {
+    const rawM = body?.pageManifest && typeof body.pageManifest === "object" ? body.pageManifest : null;
+    const execPath = rawM && typeof rawM.path === "string" ? rawM.path : "";
+    execOrderContext = await buildExecOrderContextLines(userText, execPath, deps || {});
+    if (execOrderContext && execOrderContext.lines.length) {
+      systemPrompt = systemPrompt + "\n" + execOrderContext.lines.join("\n");
+    }
+  } catch {
+    execOrderContext = null;
+  }
 
   try {
     const callArgs = {
@@ -1205,6 +1229,7 @@ async function handleAgentRequestCore(body, deps) {
       ...validated,
       ...(knowledgeMeta ? { site_knowledge: knowledgeMeta } : {}),
       ...(guestMeta ? (guestMeta.scope === "account" ? { account_taste: guestMeta } : { guest_taste: guestMeta }) : {}),
+      ...(execOrderContext && execOrderContext.resolved ? { exec_order_context: { slug: execOrderContext.resolved.slug, found: Boolean(execOrderContext.resolved.action) } } : {}),
       transcript,
       budget: updatedBudget,
     });

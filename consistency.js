@@ -634,7 +634,7 @@
   // What a president does instead is sign or veto legislation, issue orders, and
   // direct agencies. db/exec-action-seed.json already holds those actions, mapped
   // to the SAME issue vocabulary as votes and stances, with per-issue directions
-  // and weights. This feeder converts them into the record-item shape the
+  // and no mapping weight: every mapped action counts equally. This feeder converts them into the record-item shape the
   // congressional lane already understands and hands them to the SAME summariser.
   //
   // WHY THAT IS THE WHOLE INTEGRATION. stance-helpers.js#_issueRecordSummary is
@@ -941,7 +941,8 @@
         issues.push({
           issueKey: m2.issueKey,
           supportMeaning: _EXEC_MEANING[m2.direction] || 'yea_supports',
-          weight: (typeof m2.weight === 'number') ? m2.weight : 100,
+          // No mapping weight: an executive action either maps to an issue with a
+          // direction or it does not map, and every mapped action counts equally.
           plain: m2.plain || '',
           // The curated "why this document counts on THIS issue" sentence, when the
           // seed carries one. It travels per mapping for the same reason `plain`
