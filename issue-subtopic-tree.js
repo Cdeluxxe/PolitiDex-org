@@ -145,6 +145,15 @@
     '.pdx-ist-kids{list-style:none;margin:0;padding:.1rem .8rem .7rem 1.1rem}',
     '.pdx-ist-kids .pdx-ist-kids{padding:.1rem 0 .2rem .95rem;margin-left:.35rem;border-left:1px solid color-mix(in srgb,var(--ist-c) 45%,transparent)}',
     '.pdx-ist-kids>li{position:relative;padding:.1rem 0 .1rem .8rem}',
+    '.pdx-ist-kids>li.pdx-ist-has-kids{display:flex;flex-wrap:wrap;align-items:center}',
+    '.pdx-ist-kids>li.pdx-ist-has-kids>a{order:1}',
+    '.pdx-ist-fold{order:0;flex:0 0 auto}',
+    '.pdx-ist-fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:32px;min-height:36px;color:var(--ist-c);font-size:.85rem}',
+    '.pdx-ist-fold>summary::-webkit-details-marker{display:none}',
+    '.pdx-ist-fold>summary::before{content:"\\25B8"}',
+    '.pdx-ist-fold[open]>summary::before{content:"\\25BE"}',
+    '.pdx-ist-kids>li.pdx-ist-has-kids>ul{order:2;flex:0 0 100%}',
+    '.pdx-ist-fold:not([open]) + a + ul{display:none}',
     '.pdx-ist-kids>li::before{content:"";position:absolute;left:0;top:1.15rem;width:.55rem;border-top:1px solid color-mix(in srgb,var(--ist-c) 45%,transparent)}',
     '.pdx-ist-kids>li>a{display:inline-flex;align-items:center;min-height:36px;padding:.15rem .45rem;border-radius:6px;font-size:.95rem;line-height:1.3}',
     '.pdx-ist-kids .pdx-ist-kids>li>a{font-size:.9rem;color:#c9d6ec}',
@@ -161,11 +170,19 @@
     '.pdx-ist-path a{color:#c9d6ec;border-bottom:1px solid rgba(201,214,236,.3)}',
     '.pdx-ist-path a:hover{color:#fff}',
     '.pdx-ist-path [aria-current="page"]{color:#fff;font-weight:600}',
-    '.pdx-ist-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.35rem 0 0}',
-    '.pdx-ist-lbl{flex:0 0 auto;font-family:\'Barlow Condensed\',sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#9fb4d4;margin-right:.15rem}',
-    '.pdx-ist-chip{display:inline-flex;align-items:center;min-height:36px;padding:.25rem .7rem;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:.86rem;line-height:1.2;color:#e7eefb!important;max-width:100%}',
+    '.pdx-ist-row{display:block;margin:.35rem 0 0}',
+    '.pdx-ist-row--related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}',
+    '.pdx-ist-row--related>.pdx-ist-lbl{grid-column:1 / -1}',
+    '.pdx-ist-row--related>.pdx-ist-chip{display:flex!important;width:auto;margin:0;justify-content:flex-start;text-align:left}',
+    '.pdx-ist-corebar{display:block;margin:.15rem 0 .45rem}',
+    '.pdx-ist-corebar .pdx-ist-lbl{flex:0 0 100%}',
+    '.pdx-ist-chip--parent{border-color:var(--ist-c);background:color-mix(in srgb,var(--ist-c) 18%,transparent);font-weight:600}',
+    '.pdx-ist-branches{margin:.55rem 0 0;padding:.35rem .55rem .5rem;border-left:2px solid var(--ist-c);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--ist-c) 6%,transparent)}',
+    '.pdx-ist-branches .pdx-ist-row{margin-top:0}',
+    '.pdx-ist-kid{font-family:\'Barlow Condensed\',sans-serif;font-size:.72rem;letter-spacing:.04em;color:var(--ist-c);border-left:1px solid color-mix(in srgb,var(--ist-c) 45%,transparent);padding-left:.35rem}',
+    '.pdx-ist-lbl{flex:0 0 100%;display:block;font-family:\'Barlow Condensed\',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f5a623;margin:0 0 .1rem}',
+    '.pdx-ist-chip{display:inline-flex!important;align-items:center;gap:.35rem;width:auto;margin:0 .3rem .3rem 0;vertical-align:top;min-height:32px;padding:.18rem .5rem;border:1px solid color-mix(in srgb,var(--ist-c) 55%,transparent);border-radius:999px;background:color-mix(in srgb,var(--ist-c) 10%,transparent);font-size:.82rem;line-height:1.2;color:#e7eefb!important;max-width:100%}',
     '.pdx-ist-chip:hover{border-color:var(--ist-c);background:rgba(255,255,255,.05)}',
-    '.pdx-ist-chip--parent{border-color:color-mix(in srgb,var(--ist-c) 60%,transparent)}',
     '.pdx-ist-more{margin:.4rem 0 0}',
     '.pdx-ist-more>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:36px;font-size:.84rem;color:#93c5fd}',
     '.pdx-ist-more>summary::-webkit-details-marker{display:none}',
@@ -188,7 +205,11 @@
     if (!kids.length) return '';
     return '<ul class="pdx-ist-kids">' + kids.map(function (k) {
       var cur = k.key === current ? ' aria-current="page"' : '';
-      return '<li><a href="' + esc(hrefFor(k.key)) + '"' + cur + '>' + esc(k.label) + '</a>' +
+      var link = '<a href="' + esc(hrefFor(k.key)) + '"' + cur + '>' + esc(k.label) + '</a>';
+      if (!k.children.length) return '<li>' + link + '</li>';
+      // One level at a time: sub-issues stay folded until this arrow is tapped.
+      return '<li class="pdx-ist-has-kids"><details class="pdx-ist-fold"><summary aria-label="' +
+        esc('Show sub-issues of ' + k.label) + '"></summary></details>' + link +
         listHtml(k.children, current) + '</li>';
     }).join('') + '</ul>';
   }
@@ -219,47 +240,65 @@
 
   // ── THE STRIP ON AN ISSUE FILE ─────────────────────────────────────────────
   var SIB_LIMIT = 8;
+  var CORE_ID = 'pdx-issue-subtopic-core';
   function chip(n, cls) {
     return '<a class="pdx-ist-chip' + (cls ? ' ' + cls : '') + '" href="' + esc(hrefFor(n.key)) + '">' + esc(n.label) + '</a>';
+  }
+  // A sub-issue chip says so when narrower topics branch off it.
+  function branchChip(n) {
+    var kids = (n.children || []).length;
+    return '<a class="pdx-ist-chip pdx-ist-chip--branch" href="' + esc(hrefFor(n.key)) + '">' + esc(n.label) +
+      (kids ? '<span class="pdx-ist-kid" title="' + kids + ' sub-issue' + (kids === 1 ? '' : 's') + '">▸ ' + kids + '</span>' : '') +
+      '</a>';
+  }
+  // The CORE TOPIC block, painted above the issue title.
+  function coreHtml(key) {
+    var n = node(key);
+    if (!n || !n.parent) return '';
+    var root = rootOf(key);
+    if (!root) return '';
+    return '<div id="' + CORE_ID + '" class="pdx-ist pdx-ist-corebar" data-pdx-ist-key="' + esc(n.key) + '"' +
+      ' style="--ist-c:' + esc(colorOf(n.key)) + '">' +
+      '<span class="pdx-ist-lbl">Core topic</span>' +
+      '<a class="pdx-ist-chip pdx-ist-chip--parent" href="' + esc(hrefFor(root.key)) + '">' + esc(root.label) + '</a>' +
+      '</div>';
   }
   function stripHtml(key) {
     var n = node(key);
     if (!n || !n.parent) return '';
-    var anc = ancestorsOf(key);
     var parent = node(n.parent);
     var root = rootOf(key);
-    var path = '<ol class="pdx-ist-path" aria-label="Where this issue sits in the tree">' +
-      anc.map(function (a) { return '<li><a href="' + esc(hrefFor(a.key)) + '">' + esc(a.label) + '</a></li>'; }).join('') +
-      '<li><span aria-current="page">' + esc(n.label) + '</span></li></ol>';
     var rows = '';
-    if (parent) {
-      rows += '<div class="pdx-ist-row"><span class="pdx-ist-lbl">' + (parent.depth === 0 ? 'Core topic' : 'Parent issue') + '</span>' +
+    if (parent && parent.depth !== 0) {
+      rows += '<div class="pdx-ist-row pdx-ist-row--parent"><span class="pdx-ist-lbl">Parent issue</span>' +
         chip(parent, 'pdx-ist-chip--parent') + '</div>';
     }
     var sibs = parent ? parent.children.filter(function (s) { return s.key !== n.key; }) : [];
     if (sibs.length) {
       var shown = sibs.slice(0, SIB_LIMIT), rest = sibs.slice(SIB_LIMIT);
-      rows += '<div class="pdx-ist-row"><span class="pdx-ist-lbl">' +
-        (parent.depth === 0 ? 'Sibling issues' : 'Sibling subtopics') + '</span>' +
+      rows += '<div class="pdx-ist-row pdx-ist-row--related"><span class="pdx-ist-lbl">Related issues</span>' +
         shown.map(function (s) { return chip(s); }).join('') + '</div>';
       if (rest.length) {
-        rows += '<details class="pdx-ist-more"><summary>Show ' + rest.length + ' more</summary><div class="pdx-ist-row">' +
+        rows += '<details class="pdx-ist-more"><summary>+ Show ' + rest.length + ' more</summary><div class="pdx-ist-row pdx-ist-row--related">' +
           rest.map(function (s) { return chip(s); }).join('') + '</div></details>';
       }
     }
     if (n.children.length) {
-      rows += '<div class="pdx-ist-row"><span class="pdx-ist-lbl">Subtopics</span>' +
-        n.children.map(function (c) { return chip(c); }).join('') + '</div>';
+      rows += '<div class="pdx-ist-branches"><div class="pdx-ist-row pdx-ist-row--related">' +
+        '<span class="pdx-ist-lbl">Branches off this issue</span>' +
+        n.children.map(function (c) { return branchChip(c); }).join('') + '</div>';
       var grand = [];
       n.children.forEach(function (c) { c.children.forEach(function (g) { grand.push(g); }); });
       if (grand.length) {
-        rows += '<div class="pdx-ist-row"><span class="pdx-ist-lbl">More specific</span>' +
-          grand.map(function (g) { return chip(g); }).join('') + '</div>';
+        rows += '<details class="pdx-ist-more"><summary>+ Show ' + grand.length + ' more specific</summary><div class="pdx-ist-row pdx-ist-row--related">' +
+          grand.map(function (g) { return chip(g); }).join('') + '</div></details>';
       }
+      rows += '</div>';
     }
+    if (!rows) return '';
     return '<nav id="' + STRIP_ID + '" class="pdx-ist pdx-ist-strip" data-pdx-ist-key="' + esc(n.key) + '"' +
       ' data-pdx-ist-root="' + esc(root ? root.key : '') + '" style="--ist-c:' + esc(colorOf(n.key)) + '"' +
-      ' aria-label="Related topics in the issue tree">' + path + rows + '</nav>';
+      ' aria-label="Related topics in the issue tree">' + rows + '</nav>';
   }
 
   // ── MOUNTS ─────────────────────────────────────────────────────────────────
@@ -268,17 +307,31 @@
       var k = norm(key);
       var head = document.getElementById('pdx-issue-file-head');
       if (!head || !head.parentNode || !k) return false;
-      var old = document.getElementById(STRIP_ID);
-      if (old && old.parentNode) old.parentNode.removeChild(old);
+      [STRIP_ID, CORE_ID].forEach(function (id) {
+        var o = document.getElementById(id);
+        if (o && o.parentNode) o.parentNode.removeChild(o);
+      });
       var html = stripHtml(k);
-      if (!html) return false;
+      var core = coreHtml(k);
+      if (!html && !core) return false;
       ensureCss();
-      var wrap = document.createElement('div');
-      wrap.innerHTML = html;
-      var nav = wrap.firstChild;
-      if (!nav) return false;
-      head.parentNode.insertBefore(nav, head.nextSibling);
-      return true;
+      var painted = false;
+      if (html) {
+        var wrap = document.createElement('div');
+        wrap.innerHTML = html;
+        var nav = wrap.firstChild;
+        if (nav) { head.parentNode.insertBefore(nav, head.nextSibling); painted = true; }
+      }
+      // CORE TOPIC goes above the issue title, which lives in the file's top bar.
+      if (core) {
+        var cwrap = document.createElement('div');
+        cwrap.innerHTML = core;
+        var cnode = cwrap.firstChild;
+        var title = document.getElementById('pdx-issue-file-title');
+        if (cnode && title && title.parentNode) { title.parentNode.insertBefore(cnode, title); painted = true; }
+        else if (cnode) { head.parentNode.insertBefore(cnode, head); painted = true; }
+      }
+      return painted;
     } catch (e) { return false; }
   }
 
@@ -340,11 +393,22 @@
     try {
       var hub = document.getElementById(HUB_ID);
       if (hub && hub.innerHTML) mountHub();
+      notifyShelves();
       var strip = document.getElementById(STRIP_ID);
       if (strip) mountStrip(strip.getAttribute('data-pdx-ist-key'));
       var fam = document.getElementById(FAMILY_TREE_ID);
       var shelf = document.getElementById('pdx-family-keys');
       if (fam && shelf) mountFamily(shelf.getAttribute('data-pdx-family'));
+    } catch (e) {}
+  }
+
+  // The Browse issues desk on /stances draws its core shelves from this tree
+  // (stance-library.js). It loads first, so tell it when the tree is ready and
+  // again when the live tree replaces the snapshot.
+  function notifyShelves() {
+    try {
+      var L = window.PDXStanceLibrary;
+      if (L && typeof L.repaintForTree === 'function') L.repaintForTree();
     } catch (e) {}
   }
 
@@ -359,6 +423,7 @@
         if (p && p[0] === 'family') mountFamily(p[1]);
       });
     } catch (e) {}
+    notifyShelves();
     refresh().then(function (changed) { if (changed) repaintAll(); });
     return painted;
   }
@@ -376,6 +441,7 @@
     treeHtml: treeHtml,
     hubHtml: hubHtml,
     stripHtml: stripHtml,
+    coreHtml: coreHtml,
     mountHub: mountHub,
     mountStrip: mountStrip,
     mountFamily: mountFamily,

@@ -396,13 +396,98 @@
   // PDXIssueColors, resolved by the same table (and the same ROLLUP_PARENT road)
   // the cards and every bill letterhead use; a shelf that is not a Core National
   // Issue gets no treatment rather than a guessed one.
+  // ── Core shelves as a one-level-at-a-time tree ───────────────────────────
+  // Colt's review of the separate Issue Tree on /stances: keep this Browse
+  // issues desk as the one list, and give each core the tree's shape. Opening
+  // a core shows only its immediate children; a child with sub-issues carries
+  // a ▸ arrow that opens just the next level. Only issues with documented
+  // stances are drawn, so every card here is one the shelf count counts. A
+  // branch with no record of its own but recorded sub-issues is drawn as a
+  // plain branch label linking to its issue file, so nothing beneath it is lost.
+  function treeApi() {
+    var T = G('PDXIssueSubtopicTree');
+    return (T && typeof T.childrenOf === 'function' && typeof T.node === 'function') ? T : null;
+  }
+  function branchKidsHtml(T, key, byKey, depth) {
+    var out = '';
+    T.childrenOf(key).forEach(function (ck) {
+      var kids = branchKidsHtml(T, ck, byKey, depth + 1);
+      var row = byKey[ck];
+      if (!row && !kids) return;
+      var face = row
+        ? cardHtml(row)
+        : '<a class="sl-branch-label" href="/i/' + encodeURIComponent(ck) + '">' +
+            esc((T.node(ck) && T.node(ck).label) || ck) + '</a>';
+      var label = (T.node(ck) && T.node(ck).label) || ck;
+      out += '<div class="sl-branch" data-sl-branch="' + esc(ck) + '" data-sl-depth="' + depth + '">' +
+        '<div class="sl-branch-line">' + face +
+        (kids
+          ? '<button type="button" class="sl-branch-toggle" data-sl-branch-toggle="' + esc(ck) + '"' +
+              ' aria-expanded="false" aria-label="' + esc('Show sub-issues of ' + label) + '">' +
+              '<span class="sl-branch-arrow" aria-hidden="true">▸</span></button>'
+          : '') +
+        '</div>' +
+        (kids ? '<div class="sl-branch-kids" hidden>' + kids + '</div>' : '') +
+      '</div>';
+    });
+    return out;
+  }
+  function coreTreeHtml(sh) {
+    var T = treeApi();
+    if (!T || !T.node(sh.key)) return '';
+    var byKey = Object.create(null);
+    sh.rows.forEach(function (o) { byKey[o.key] = o; });
+    var body = branchKidsHtml(T, sh.key, byKey, 1);
+    // The core's own key can itself be an issue on record (Healthcare,
+    // Election Integrity). It leads the shelf rather than disappearing.
+    var self = byKey[sh.key] ? '<div class="sl-branch sl-branch--self">' + cardHtml(byKey[sh.key]) + '</div>' : '';
+    if (!body && !self) return '';
+    // Anything on this shelf the tree does not file under this core still shows.
+    var placed = Object.create(null);
+    if (byKey[sh.key]) placed[sh.key] = true;
+    (function walk(k) { T.childrenOf(k).forEach(function (c) { placed[c] = true; walk(c); }); })(sh.key);
+    var rest = sh.rows.filter(function (o) { return !placed[o.key]; });
+    return '<div class="sl-branches">' + self + body +
+      rest.map(function (o) { return '<div class="sl-branch">' + cardHtml(o) + '</div>'; }).join('') +
+      '</div>';
+  }
+  function repaintShelvesForTree() {
+    try {
+      if (state.view !== 'browse') return;
+      var host = el('sl-results'); if (!host) return;
+      var open = {};
+      host.querySelectorAll('details.sl-shelf[open]').forEach(function (d) { open[d.getAttribute('data-sl-shelf')] = true; });
+      var expanded = {};
+      host.querySelectorAll('[data-sl-branch-toggle][aria-expanded="true"]').forEach(function (b) { expanded[b.getAttribute('data-sl-branch-toggle')] = true; });
+      renderResults();
+      host.querySelectorAll('details.sl-shelf').forEach(function (d) { if (open[d.getAttribute('data-sl-shelf')]) d.open = true; });
+      host.querySelectorAll('[data-sl-branch-toggle]').forEach(function (b) {
+        if (expanded[b.getAttribute('data-sl-branch-toggle')]) setBranch(b, true);
+      });
+    } catch (e) {}
+  }
+  function setBranch(btn, on) {
+    var branch = btn.closest('.sl-branch');
+    var kids = branch && branch.querySelector(':scope > .sl-branch-kids');
+    if (!kids) return;
+    kids.hidden = !on;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var arrow = btn.querySelector('.sl-branch-arrow');
+    if (arrow) arrow.textContent = on ? '▾' : '▸';
+    btn.setAttribute('aria-label', (on ? 'Hide' : 'Show') + ' sub-issues of ' +
+      String(btn.getAttribute('aria-label') || '').replace(/^(Show|Hide) sub-issues of /, ''));
+  }
+
   function shelfHtml(sh) {
     var IC = G('PDXIssueColors');
     var ic = (sh.kind === 'core' && IC && typeof IC.styleFor === 'function') ? IC.styleFor(sh.key) : '';
     var n = sh.rows.length;
+    // A Core National Issue shelf, once the issue tree is here, opens onto its
+    // immediate children only; sub-issues stay folded behind an arrow.
+    var tree = (sh.kind === 'core') ? coreTreeHtml(sh) : '';
     var full = !!state.shown[sh.key];
     var rows = full ? sh.rows : sh.rows.slice(0, SHELF_PREVIEW);
-    var hidden = n - rows.length;
+    var hidden = tree ? 0 : n - rows.length;
     return '<details class="sl-shelf" data-sl-shelf="' + esc(sh.key) + '"' +
         (sh.open ? ' open' : '') + (ic ? ' style="' + esc(ic) + '"' : '') + '>' +
       '<summary class="sl-shelf-sum">' +
@@ -410,7 +495,7 @@
         '<span class="sl-shelf-n">' + n + ' issue' + (n === 1 ? '' : 's') + '</span>' +
       '</summary>' +
       '<div class="sl-shelf-body">' +
-        '<div class="sl-grid">' + rows.map(cardHtml).join('') + '</div>' +
+        (tree || ('<div class="sl-grid">' + rows.map(cardHtml).join('') + '</div>')) +
         (hidden > 0
           ? '<button type="button" class="sl-shelf-more" data-sl-more="' + esc(sh.key) + '">' +
               'Show all ' + n + ' in this bundle</button>'
@@ -863,6 +948,11 @@
         state.query = ''; var si = el('sl-search'); if (si) { si.value = ''; try { si.focus(); } catch (e) {} }
         renderResults(); syncClearBtn(); return;
       }
+      var branchBtn = t.closest && t.closest('[data-sl-branch-toggle]');
+      if (branchBtn) {
+        setBranch(branchBtn, branchBtn.getAttribute('aria-expanded') !== 'true');
+        return;
+      }
       var more = t.closest && t.closest('[data-sl-more]');
       if (more) {
         state.shown[more.getAttribute('data-sl-more')] = true;
@@ -980,6 +1070,7 @@
       try { el(MOUNT).scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
       if (issueKey && ensureIndex() && _index[issueKey]) renderDetail(issueKey);
     },
+    repaintForTree: repaintShelvesForTree,
     _view: function () {
       if (!ensureIndex()) return null;
       var save = { fkind: state.fkind, fkey: state.fkey, query: state.query };

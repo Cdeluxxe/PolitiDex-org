@@ -9,7 +9,7 @@
 //   3. Rendering: the hub lists every node as a /i/<key> link, nested under its
 //      parent; the strip on /i/gov_balance shows its core, siblings and path;
 //      a subtopic strip shows its parent issue and sibling subtopics.
-//   4. Wiring: stances.html mounts the hub, issue-file.js and
+//   4. Wiring: stances.html loads the tree for the Browse issues shelves, issue-file.js and
 //      pdx-issue-profile.js load the tree on demand.
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -118,16 +118,19 @@ ok(sb > 0 && sn > sb && hub.slice(sb, sn).includes('<ul class="pdx-ist-kids">'),
 
 const strip = T.stripHtml("gov_balance");
 ok(strip.includes('data-pdx-ist-key="gov_balance"'), "strip stamped with its key");
-ok(strip.includes('href="/i/spending_debt_waste"'), "strip links up to its core topic");
-ok(strip.includes('aria-current="page"'), "strip marks the current issue");
+const core = T.coreHtml("gov_balance");
+ok(core.includes('href="/i/spending_debt_waste"') && core.includes("Core topic"), "core topic block links up to its core topic");
+ok(!/sibling/i.test(strip + sub0()) && strip.includes("Related issues"), "siblings are labelled Related issues");
+function sub0() { return T.stripHtml("birthright_citizenship"); }
 ok(strip.includes('href="/i/national_debt"'), "strip links sibling issues");
-ok(strip.includes("Core topic") && strip.includes("Sibling issues"), "strip labels core and siblings");
+ok(strip.includes("+ Show 5 more"), "related issues keep the Show more control");
+ok(!strip.includes("Core topic"), "the core topic block is separate from the related strip");
 const sub = T.stripHtml("birthright_citizenship");
 ok(sub.includes("Parent issue") && sub.includes('href="/i/immigration_reform"'), "subtopic strip links its parent issue");
-ok(sub.includes('href="/i/immigration_border"') && sub.includes("Sibling subtopics"), "subtopic strip shows core path and sibling subtopics");
+ok(T.coreHtml("birthright_citizenship").includes('href="/i/immigration_border"') && sub.includes("Related issues"), "subtopic shows its core topic block and related issues");
 ok(sub.includes('href="/i/daca_dreamers"'), "birthright sibling daca_dreamers shown");
 const par = T.stripHtml("snap_benefits");
-ok(par.includes("Subtopics") && par.includes('href="/i/snap_nutrition_rules"'), "parent issue strip lists its subtopics");
+ok(par.includes("Branches off this issue") && par.includes('href="/i/snap_nutrition_rules"'), "parent issue strip lists the sub-issues that branch off it");
 ok(T.stripHtml("spending_debt_waste") === "", "a core has no file strip");
 ok(T.stripHtml("not_a_key") === "", "unknown key renders nothing");
 ok(!/\d+%/.test(strip + hub), "tree prints no percentages");
@@ -148,7 +151,9 @@ win.location.search = "";
 
 // 4. wiring
 const stances = R("stances.html");
-ok(stances.includes('id="pdx-issue-subtopic-hub"'), "stances.html has the hub mount");
+ok(!stances.includes('id="pdx-issue-subtopic-hub"'), "stances.html no longer mounts the separate top issue tree");
+ok(R("stance-library.js").includes("coreTreeHtml(sh)") && R("stance-library.js").includes("data-sl-branch-toggle"), "Browse issues core shelves draw the one-level tree");
+ok(hub.includes('class="pdx-ist-fold"') && !/<details class="pdx-ist-fold"[^>]* open/.test(hub), "tree sub-issues start folded behind an arrow");
 ok(stances.includes('src="/issue-subtopic-tree.js"') && stances.includes('src="/issue-subtopic-tree-data.js"'), "stances.html loads the tree");
 ok(R("issue-file.js").includes("loadSubtopicTree(k)"), "issue-file.js loads the strip");
 ok(R("pdx-issue-profile.js").includes("loadFamilyTree(key)"), "family landing loads the tree");

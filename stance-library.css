@@ -449,3 +449,34 @@
   .sl-adopt-btn { flex: 1; justify-content: center; }
   .sl-adopt-btns { width: 100%; }
 }
+
+/* ── Core shelves drawn as a one-level-at-a-time tree ─────────────────────
+   Opening a core shows its immediate children; a child with sub-issues has a
+   ▸ arrow that opens only the next level, indented under a line in the
+   core's own colour. */
+.sl-branches { display: flex; flex-direction: column; gap: 0.6rem; }
+.sl-branch-line { display: flex; align-items: stretch; gap: 0.45rem; }
+.sl-branch-line > .sl-card { flex: 1 1 auto; min-width: 0; }
+.sl-branch-label {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; min-height: 44px;
+  padding: 0.5rem 0.8rem; border-radius: 0.7rem;
+  border: 1px dashed var(--pdx-ic, rgba(96, 165, 250, 0.35));
+  color: var(--pdx-ic-ink, #dbe7fb); text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem;
+}
+.sl-branch-toggle {
+  flex: none; cursor: pointer; width: 44px; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 0.7rem; border: 1px solid var(--pdx-ic, rgba(96, 165, 250, 0.35));
+  background: var(--pdx-ic-soft, rgba(96, 165, 250, 0.1));
+  color: var(--pdx-ic-ink, #dbe7fb); font-size: 1.05rem; line-height: 1;
+}
+.sl-branch-toggle:hover { background: var(--pdx-ic-wash, rgba(96, 165, 250, 0.2)); }
+.sl-branch-toggle:focus-visible { outline: 2px solid var(--pdx-ic, #60a5fa); outline-offset: 2px; }
+.sl-branch-toggle[aria-expanded="true"] { background: var(--pdx-ic-wash, rgba(96, 165, 250, 0.22)); }
+.sl-branch-kids {
+  display: flex; flex-direction: column; gap: 0.5rem;
+  margin: 0.5rem 0 0.15rem 0.7rem; padding-left: 0.7rem;
+  border-left: 2px solid var(--pdx-ic, rgba(96, 165, 250, 0.35));
+}
+.sl-branch-kids[hidden] { display: none; }
