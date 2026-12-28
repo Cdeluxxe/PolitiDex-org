@@ -162,6 +162,60 @@ ok(R("exec.html").includes(".pdx-bill-history ol"), "exec.html carries the bill 
   ok(spill.length === 0, "What's in it text keeps right padding inside its box: " + spill.join(" | "));
 }
 
+// ── 6 & 7 · Section touchpoint counts and the in-card section outline ───────
+{
+  const T = await import(join(ROOT, "netlify/lib/exec-action-text.mjs"));
+  const eo = idx.bySlug.get("eo-13813");
+  const frText = [
+    "Section 1. Policy. (a) It shall be the policy of the executive branch to facilitate the purchase of insurance across State lines.",
+    "",
+    "Section 2. Expanded Access to Association Health Plans. Within 60 days, the Secretary of Labor shall consider proposing regulations.",
+    "",
+    "Section 3. Short-Term, Limited-Duration Insurance. Within 60 days, the Secretaries shall consider proposing regulations.",
+    "",
+    "Section 4. Health Reimbursement Arrangements. Within 120 days, the Secretaries shall consider proposing regulations.",
+    "",
+    "Section 5. Public Comment. The Secretaries shall consider and evaluate public comments.",
+    "",
+    "Section 6. Reports. The Secretary of Health and Human Services shall submit a report.",
+    "",
+    "Section 7. General Provisions. (a) Nothing in this order shall be construed to impair authority.",
+  ].join("\n");
+  const fr = { sections: T.splitFrSections(frText), structure: "sections" };
+  ok(fr.sections.length === 7, "fixture splits EO 13813 into 7 sections");
+  const tp = P.issueTouchpoints(eo, fr);
+  const hits = tp.get("healthcare_costs") || [];
+  ok(hits.map((t) => t.label).join(",") === "Sec. 1,Sec. 2,Sec. 3,Sec. 4", "eo-13813: touchpoints are the sections whose chip carries Lower Healthcare Costs (got " + hits.map((t) => t.label).join(",") + ")");
+  const html = P.renderExecBody(eo, { issues, fr });
+  const bar = html.slice(html.indexOf("data-pdx-exec-issue-summary"), html.indexOf("</section>", html.indexOf("data-pdx-exec-issue-summary")));
+  ok(bar.includes("1 issue · 4 sections"), "eo-13813: top Core Topic chip shows the multi-section count");
+  ok(/data-pdx-exec-branch-touch="4"/.test(bar), "eo-13813: top chip records the touchpoint count");
+  const ev = html.indexOf("<h2>Every issue this action touches</h2>");
+  const card = html.slice(ev, html.indexOf("</section>", ev));
+  ok(card.includes("Touched in 4 sections"), "eo-13813: issue card shows the Touched in 4 sections badge");
+  const outline = card.slice(card.indexOf("pdx-exec-touch-list"));
+  const items = [...outline.matchAll(/data-pdx-exec-touch-part="([^"]+)"/g)].map((m) => m[1]);
+  ok(items.join(",") === "Sec. 1,Sec. 2,Sec. 3,Sec. 4", "eo-13813: outline lists each touching section once, in order");
+  ok(outline.includes("Expanded Access to Association Health Plans") && outline.includes("Health Reimbursement Arrangements"), "eo-13813: outline names each section");
+  ok(outline.includes("Secretary of Labor shall consider proposing regulations"), "eo-13813: outline explains how Sec. 2 touches the issue");
+  ok(outline.includes('href="#pdx-exec-section-2"') && html.includes('id="pdx-exec-section-2"'), "eo-13813: outline section links point at the section in the full details");
+  ok(!/Sec\. [567]</.test(outline), "eo-13813: sections that do not carry the issue chip are not listed");
+
+  const plain = P.renderExecBody(eo, { issues });
+  ok(!plain.includes("data-pdx-exec-touch") && !plain.includes("data-pdx-exec-branch-touch"), "eo-13813: without section text, no touchpoint badge or outline is invented");
+  ok(plain.includes(">1 issue<"), "eo-13813: without section text, the top chip still reads 1 issue");
+
+  const one = { sections: fr.sections.slice(1, 2).concat(fr.sections.slice(4)), structure: "sections" };
+  const oneHtml = P.renderExecBody(eo, { issues, fr: one });
+  const oneHits = (P.issueTouchpoints(eo, one).get("healthcare_costs") || []).length;
+  ok(oneHits === 1, "fixture: only Sec. 2 carries the issue");
+  ok(!oneHtml.includes("data-pdx-exec-touch=") && !oneHtml.includes("Touched in"), "single-section issue shows no touchpoint badge");
+
+  const shell = R("exec.html");
+  ok(shell.includes(".pdx-exec-touch-badge") && shell.includes(".pdx-exec-touch-list"), "exec.html styles the touchpoint badge and outline");
+  ok(shell.includes("a[data-pdx-exec-touch-link]"), "exec.html opens the collapsed section details from an outline link");
+}
+
 if (failures.length) {
   console.log("\n✗ " + failures.length + " failed, " + passed + " passed");
   for (const f of failures) console.log("  - " + f);

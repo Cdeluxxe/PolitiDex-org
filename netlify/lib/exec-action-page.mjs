@@ -229,6 +229,75 @@ export function wordActionReading(said, direction) {
 }
 
 
+
+// ── Section touchpoints per issue ───────────────────────────────────────────
+// One mapped issue can be touched by several parts of the order. EO 13813 maps
+// one issue, Lower Healthcare Costs, but Sec. 1, Sec. 2, Sec. 3 and Sec. 4 each
+// carry that issue's chip. The touchpoints are exactly the parts whose
+// "Issues this part touches" row carries the issue, so the count on the issue
+// card matches what the section-by-section list shows.
+function touchUnit(part) {
+  const kind = part.kind || "section";
+  if (kind === "paragraph" || kind === "text") return "paragraph";
+  if (kind === "clause") return "clause";
+  if (kind === "division") return "division";
+  return "section";
+}
+function shortPartLabel(part) {
+  const kind = part.kind || "section";
+  if (kind === "paragraph" || kind === "text") return "Para. " + part.number;
+  if (kind === "clause") return "Clause (" + part.number + ")";
+  if (kind === "division") return String(part.number || "");
+  return "Sec. " + part.number;
+}
+function oneLine(text, max = 170) {
+  let t = String(text || "").replace(/\s+/g, " ").trim();
+  t = t.replace(/^\((?:[a-z]|\d+|[ivx]+)\)\s*/i, "");
+  const m = /^(.{30,}?[.;])\s+[A-Z(]/.exec(t);
+  if (m) t = m[1];
+  if (t.length > max) {
+    const cut = t.slice(0, max);
+    t = cut.slice(0, Math.max(cut.lastIndexOf(" "), 40)).replace(/[,;:\s]+$/, "") + "…";
+  }
+  return t;
+}
+export function issueTouchpoints(a, fr) {
+  const out = new Map();
+  if (!fr || !Array.isArray(fr.sections) || !fr.sections.length) return out;
+  const parts = fr.sections;
+  const chips = sectionIssueChips(a, parts);
+  parts.forEach((part, i) => {
+    for (const c of chips[i] || []) {
+      if (!out.has(c.issueKey)) out.set(c.issueKey, []);
+      const body = (part.paragraphs || []).join(" ") || part.line || part.text || "";
+      out.get(c.issueKey).push({
+        id: partId(part),
+        label: shortPartLabel(part),
+        heading: String(part.heading || "").replace(/(\w)- (\w)/g, "$1-$2").trim(),
+        unit: touchUnit(part),
+        line: oneLine(body),
+      });
+    }
+  });
+  return out;
+}
+function touchCountText(list) {
+  const units = new Set(list.map((t) => t.unit));
+  const unit = units.size === 1 ? [...units][0] : "part";
+  return list.length + " " + unit + (list.length === 1 ? "" : "s");
+}
+function touchOutline(list) {
+  if (!list || list.length < 2) return "";
+  return '<div class="pdx-exec-touch" data-pdx-exec-touch="' + list.length + '">' +
+    '<p class="pdx-exec-touch-h"><span class="pdx-exec-touch-badge" data-pdx-exec-touch-badge>Touched in ' + esc(touchCountText(list)) + "</span></p>" +
+    '<ul class="pdx-exec-touch-list">' +
+    list.map((t) => '<li data-pdx-exec-touch-part="' + esc(t.label) + '"><a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
+      (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "") +
+      (t.line ? ' <span class="pdx-exec-touch-x">' + (t.heading ? "— " : "") + esc(t.line) + "</span>" : "") +
+      "</li>").join("") +
+    "</ul></div>";
+}
+
 // ── Top "Topics this action touches" bar ────────────────────────────────────
 // The bill file's top strip, on the executive action page: right under the hero
 // header and before "What this action does". One chip per Core Topic the action
@@ -272,14 +341,21 @@ export function coreTopicGroups(issues) {
   if (other.length) out.push({ core: "", label: "Other", keys: other });
   return { total: keys.length, groups: out };
 }
-function topicsSummarySection(a) {
+function topicsSummarySection(a, fr) {
   const { total, groups } = coreTopicGroups(a.issues || []);
+  const touch = issueTouchpoints(a, fr);
   if (!total) return "";
   const head = "Topics this action touches (" + total + ")";
   const chips = groups.map((g) => {
     const n = g.keys.length;
-    const count = n === 1 ? "1 issue" : n + " issues";
-    return '<a class="pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch" href="#pdx-bill-every-topic" data-pdx-bill-branch-chip="' + esc(g.core || "other") + '"' +
+    let count = n === 1 ? "1 issue" : n + " issues";
+    // When the issues in this Core Topic are touched across several parts, the
+    // chip says how many parts, e.g. "1 issue · 4 sections".
+    const hits = [];
+    for (const k of g.keys) for (const t of touch.get(k) || []) hits.push(t);
+    const multi = g.keys.some((k) => (touch.get(k) || []).length > 1);
+    if (multi) count += " · " + touchCountText(hits);
+    return '<a class="pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch"' + (multi ? ' data-pdx-exec-branch-touch="' + hits.length + '"' : "") + ' href="#pdx-bill-every-topic" data-pdx-bill-branch-chip="' + esc(g.core || "other") + '"' +
       (g.core ? ' data-pdx-bill-tag="' + esc(g.core) + '"' : "") + ' data-pdx-bill-branch-n="' + n + '"' +
       ' aria-label="' + esc(g.label + ": " + count + ". Jump to Every issue this action touches") + '"' + coreSkinAttr(g.core) + ">" +
       '<span class="pdx-bill-isum-bl">' + esc(g.label) + '</span><span class="pdx-bill-isum-bn">' + count + "</span></a>";
@@ -710,6 +786,7 @@ function billBreakdownBlock(a, ctx) {
 
 function issuesSection(a, ctx) {
   const issues = (a.issues || []).filter((m) => m && m.issueKey);
+  const touch = issueTouchpoints(a, ctx.fr);
   if (!issues.length) {
     return '<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues><h2>Every issue this action touches</h2>' +
       '<p class="pdx-bill-issues-none">No issues are mapped to this action yet.</p></section>';
@@ -727,6 +804,7 @@ function issuesSection(a, ctx) {
       (dir ? ' <span class="pdx-exec-dir" data-dir="' + dir + '">' + (dir === "advances" ? "Advances" : "Cuts against") + "</span>" : "") +
       (m.isPrimary ? ' <span class="pdx-exec-read">primary</span>' : "") +
       (m.plain ? ' <span class="pdx-bill-iss-l">' + esc(m.plain) + "</span>" : "") +
+      touchOutline(touch.get(m.issueKey)) +
       "</li>";
   }).join("");
   return '<section class="pdx-bill-issues pdx-bill-topics-one" id="pdx-bill-every-topic" data-pdx-bill-issues data-pdx-bill-topics-one data-pdx-exec-issues>' +
@@ -825,7 +903,7 @@ export function renderExecBody(a, ctx = {}) {
     "</p>" +
     (billFileLink(a) ? '<p class="pdx-exec-meta pdx-exec-links">' + billFileLink(a) + "</p>" : "") +
     "</header>" +
-    topicsSummarySection(a) +
+    topicsSummarySection(a, ctx.fr) +
     summarySection(a, ctx.fr) +
     historySection(a) +
     issuesSection(a, ctx) +
