@@ -4935,4 +4935,162 @@
       BADGE: BADGE
     };
   })();
+
+  // ── PDXCompactOffice — one clean subtitle for a compact list row ──────────
+  // The roster spells the same seat several ways, and the subtitle joins
+  // office · district · state, so a seat can repeat its state or district and
+  // carry a long area description:
+  //   "U.S. Representative · Colorado's 4th Congressional District (CO-04) · Colorado · CO-04 (Eastern Plains)"
+  //   "U.S. Representative — Pennsylvania (PA-10) · PA-10 · Pennsylvania"
+  // A compact row prints the seat once: role · ST-NN · State for the U.S. House,
+  // role · State for U.S. senators and governors, and role · District N · State
+  // for state legislators. Leadership titles (House Majority Leader, House
+  // Freedom Caucus Chair) are the role and are kept. Local offices and anything
+  // unrecognized are returned as written. Display only: filters keep reading
+  // the raw string.
+  (function () {
+    var ABBR = {
+      Alabama:'AL', Alaska:'AK', Arizona:'AZ', Arkansas:'AR', California:'CA', Colorado:'CO', Connecticut:'CT',
+      Delaware:'DE', 'District of Columbia':'DC', Florida:'FL', Georgia:'GA', Hawaii:'HI', Idaho:'ID', Illinois:'IL',
+      Indiana:'IN', Iowa:'IA', Kansas:'KS', Kentucky:'KY', Louisiana:'LA', Maine:'ME', Maryland:'MD',
+      Massachusetts:'MA', Michigan:'MI', Minnesota:'MN', Mississippi:'MS', Missouri:'MO', Montana:'MT', Nebraska:'NE',
+      Nevada:'NV', 'New Hampshire':'NH', 'New Jersey':'NJ', 'New Mexico':'NM', 'New York':'NY', 'North Carolina':'NC',
+      'North Dakota':'ND', Ohio:'OH', Oklahoma:'OK', Oregon:'OR', Pennsylvania:'PA', 'Rhode Island':'RI',
+      'South Carolina':'SC', 'South Dakota':'SD', Tennessee:'TN', Texas:'TX', Utah:'UT', Vermont:'VT', Virginia:'VA',
+      Washington:'WA', 'West Virginia':'WV', Wisconsin:'WI', Wyoming:'WY'
+    };
+    var CODES = { UT:'Utah', US:'U.S.' };
+    var NAMES = Object.keys(ABBR).sort(function (a, b) { return b.length - a.length; });
+    var BY_ABBR = {};
+    NAMES.forEach(function (n) { BY_ABBR[ABBR[n]] = n; });
+
+    function clean(s) {
+      return String(s == null ? '' : s).replace(/^[^A-Za-z0-9]+/, '').replace(/\s+/g, ' ').trim();
+    }
+    function wholeState(p) {
+      var t = String(p || '').trim();
+      for (var i = 0; i < NAMES.length; i++) if (t.toLowerCase() === NAMES[i].toLowerCase()) return NAMES[i];
+      return '';
+    }
+    function stateWordIn(text) {
+      var t = ' ' + String(text).replace(/[’']/g, "'").replace(/[^A-Za-z' ]+/g, ' ') + ' ';
+      for (var i = 0; i < NAMES.length; i++) {
+        if (new RegExp(' ' + NAMES[i] + "(?='s | |$)", 'i').test(t)) return NAMES[i];
+      }
+      return '';
+    }
+    function pad(n) { n = String(parseInt(n, 10)); return n.length < 2 ? '0' + n : n; }
+    function splitParts(s) {
+      return s.split(/\s*·\s*|\s+[—–]\s+|\s+-\s+/).map(function (p) { return p.trim(); }).filter(Boolean);
+    }
+
+    function compact(raw) {
+      var orig = String(raw == null ? '' : raw);
+      var s = clean(orig);
+      if (!s) return orig;
+      var lead = orig.slice(0, orig.indexOf(s.charAt(0)) >= 0 ? orig.indexOf(s.charAt(0)) : 0);
+      // Parentheticals: a district code or district name is kept as its own part,
+      // a party note stays, an area description is dropped.
+      var party = '';
+      s = s.replace(/\s*\(([^()]*)\)/g, function (_, inner) {
+        inner = inner.trim();
+        if (/^(independent|republican|democrat|democratic|libertarian|gop)$/i.test(inner)) { party = inner; return ''; }
+        if (/^[A-Za-z]{2}-(\d{1,2}|AL)$/i.test(inner) || /^district\b/i.test(inner) ||
+            /^\d{1,2}(st|nd|rd|th)\s+(congressional\s+)?district$/i.test(inner) || /^at[-\s]?large$/i.test(inner)) {
+          return ' · ' + inner.replace(/^district\s+/i, function (m) { return m; }) + ' · ';
+        }
+        return ' ';
+      }).replace(/\s+/g, ' ').replace(/( · )+/g, ' · ').replace(/^ · | · $/g, '').trim();
+      var parts = splitParts(s);
+      if (!parts.length) return orig;
+      var role = parts[0];
+      var tail = parts.slice(1);
+
+      var stateLeg = /\b(state|assembly)\b/i.test(role) && /\b(representative|senator|delegate|assembly\s*member|assemblymember)\b/i.test(role) ||
+        /^(former\s+)?UT\s+State\s+(Representative|Senator)$/i.test(role) ||
+        /\bstate\s+(house|senate)\b.*\bcandidate\b/i.test(role) || /\bassembly\s+candidate\b/i.test(role);
+      var usHouseCand = /\bU\.?S\.?\s+House\s+Candidate\b/i.test(role);
+      var usHouse = !stateLeg && !usHouseCand && !/\bcandidate\b/i.test(role) && (
+        /\bU\.?S\.?\s+Representative\b/i.test(role) || /\bCongress(man|woman|member)\b/i.test(role) ||
+        /^(former\s+)?(house|speaker of the (u\.?s\.?\s+)?house)\b/i.test(role) || /\bU\.?S\.?\s+House\b/i.test(role));
+      var usSen = /\bU\.?S\.?\s+Senator\b/i.test(role) || /\bU\.?S\.?\s+Senate\s+Candidate\b/i.test(role);
+      var gov = /^(former\s+)?governor$/i.test(role);
+
+      // State: a part that is exactly a state name wins; otherwise read the text.
+      var state = '';
+      for (var i = tail.length - 1; i >= 0 && !state; i--) {
+        // Only the final part can be the bare state; an earlier part that happens
+        // to be a state name ("Vermont State Senator · Washington · Vermont") is a district.
+        if (stateLeg && i !== tail.length - 1) continue;
+        var w = wholeState(tail[i].split(/\s*·\s*/)[0]);
+        if (w) state = w;
+        else {
+          var head = tail[i].split(/\s+/)[0];
+          if (wholeState(tail[i].replace(/\s+(·.*)?$/, ''))) state = wholeState(tail[i]);
+        }
+      }
+      if (!state) {
+        for (var j = 0; j < tail.length && !state; j++) {
+          var m0 = tail[j].match(/^([A-Za-z .]+?)\s*·/);
+          if (wholeState(tail[j])) state = wholeState(tail[j]);
+        }
+      }
+      var all = s;
+      var codeM = all.match(/\b([A-Z]{2})-(\d{1,2}|AL)\b/);
+      if (!state && codeM && BY_ABBR[codeM[1]]) state = BY_ABBR[codeM[1]];
+      if (!state && (usHouse || usSen || gov)) state = stateWordIn(tail.join(' · '));
+      if (!state && stateLeg) {
+        var rm = role.match(/^(?:Former\s+)?([A-Za-z ]+?)\s+State\b/) || role.match(/^(?:Former\s+)?([A-Za-z ]+?)\s+Assembly/);
+        if (rm && wholeState(rm[1])) state = wholeState(rm[1]);
+        if (!state && /^(Former\s+)?UT\s+State/i.test(role)) state = 'Utah';
+      }
+
+      if (usHouse || usHouseCand) {
+        var num = '';
+        if (codeM) num = /^al$/i.test(codeM[2]) ? 'AL' : pad(codeM[2]);
+        if (!num) {
+          var m = all.match(/\b(\d{1,2})(?:st|nd|rd|th)\s+(?:congressional\s+)?district\b/i) ||
+                  all.match(/\bdistrict\s+(\d{1,2})\b/i);
+          if (m) num = pad(m[1]);
+          else if (/\bat[-\s]?large\b/i.test(all)) num = 'AL';
+          else {
+            for (var k = 0; k < tail.length && !num; k++) if (/^\d{1,2}$/.test(tail[k])) num = pad(tail[k]);
+          }
+        }
+        var ab = state ? ABBR[state] : '';
+        var out = [role];
+        if (ab && num) out.push(ab + '-' + num);
+        else if (num) out.push(num === 'AL' ? 'At-Large' : 'District ' + parseInt(num, 10));
+        if (state) out.push(state);
+        return out.join(' · ');
+      }
+      if (usSen || gov) {
+        var o1 = role + (party ? ' (' + party + ')' : '');
+        return (state ? o1 + ' · ' + state : o1);
+      }
+      if (stateLeg) {
+        var o2 = [role], seen = [];
+        tail.forEach(function (p) {
+          if (wholeState(p) && (p === tail[tail.length - 1] || wholeState(p) === state)) return;
+        var q = p.replace(/^UT\s+(?=District\b)/i, '');
+          // "District 12, Position B" → keep; bare "12" repeats "(District 12)".
+          if (/^\d{1,3}[A-Za-z]?$/.test(q)) {
+            if (seen.some(function (e) { return /district/i.test(e); })) return;
+            q = 'District ' + q;
+          }
+          var key = q.toLowerCase();
+          if (seen.indexOf(key) >= 0) return;
+          if (seen.some(function (e) { return e.replace(/^district\s+/, '') === key || key.replace(/^district\s+/, '') === e; })) return;
+          seen.push(q.replace(/^district\s+/i, 'District '));
+          seen[seen.length - 1] = key;
+          o2.push(q);
+        });
+        if (state) o2.push(state);
+        return o2.join(' · ');
+      }
+      return orig;
+    }
+    (typeof window !== 'undefined' ? window : globalThis).PDXCompactOffice = compact;
+  })();
+
 })();

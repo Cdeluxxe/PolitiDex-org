@@ -627,6 +627,16 @@
     var meta = polMeta(p.id);
     var name = polName(p.id);
     var office = [meta.office, meta.district].filter(Boolean).join(' · ');
+    try {
+      var CO = G('PDXCompactOffice');
+      if (office && typeof CO === 'function') {
+        // Same seat, printed once: add the state only when neither field names it.
+        var withState = office;
+        if (meta.state && office.toLowerCase().indexOf(String(meta.state).toLowerCase()) < 0) withState += ' · ' + meta.state;
+        office = CO(withState) || office;
+        if (office === withState && withState !== [meta.office, meta.district].filter(Boolean).join(' · ')) office = [meta.office, meta.district].filter(Boolean).join(' · ');
+      }
+    } catch (e) {}
     var PS = G('PDXStance');
     var pill = (PS && typeof PS.stancePill === 'function') ? PS.stancePill(p.stance) : '';
     var texts = p.cards.map(function (card) {
@@ -643,7 +653,7 @@
       '<div class="sl-pol-top">' + polPhoto(p.id, meta) +
         '<div class="sl-pol-id">' +
           '<div class="sl-pol-name">' + esc(name) + partyTag(meta.party) + yourRepBadge(p.id) + '</div>' +
-          (office ? '<div class="sl-pol-office">' + esc(office) + '</div>' : '') +
+          (office ? '<div class="sl-pol-office" title="' + esc(office) + '">' + esc(office) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="sl-pol-sig">' + pill + '</div>' +

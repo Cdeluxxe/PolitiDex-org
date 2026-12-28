@@ -1936,6 +1936,13 @@
     } catch (e) { return ''; }
   }
 
+  function compactOffice(office) {
+    try {
+      if (typeof window.PDXCompactOffice === 'function') return window.PDXCompactOffice(office) || office;
+    } catch (e) {}
+    return office;
+  }
+
   function ledgerRowHtml(r, key) {
     var chip = '<span class="d1-led-pat is-' + esc(r.tone) + '">' + esc(r.label) +
       (r.tally ? ' <span class="d1-led-t">(' + esc(r.tally) + ')</span>' : '') + '</span>';
@@ -1967,7 +1974,7 @@
       '<span class="d1-led-hd">' +
         personLink(r.pid, r.name, 'd1-led-a') +
         yourRepBadge(r.pid) +
-        (r.office ? '<span class="d1-led-o">' + esc(r.office) + '</span>' : '') +
+        (r.office ? '<span class="d1-led-o" title="' + esc(compactOffice(r.office)) + '">' + esc(compactOffice(r.office)) + '</span>' : '') +
       '</span>' + chip +
       (r.viaParent ? '<span class="d1-led-via" data-pdx-led-via="' + esc(r.viaParent) + '">' +
         esc(viaParentWords(r.viaParent)) + '</span>' : '') +

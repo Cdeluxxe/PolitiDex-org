@@ -493,6 +493,49 @@ section("6 · 15-row cap with Show all / Show fewer");
   ok(R("door1-workspace.css").indexOf("d1-pg-off") >= 0, "folded rows hidden by d1-pg-off");
 }
 
+
+// section 7 placeholder
+section("7 · compact row subtitle prints each seat once");
+{
+  const w = boot();
+  const C = w.PDXCompactOffice;
+  ok(typeof C === "function", "stance-helpers.js exposes PDXCompactOffice");
+  const cases = [
+    ["U.S. Representative · Colorado's 4th Congressional District (CO-04) · Colorado · CO-04 (Eastern Plains)", "U.S. Representative · CO-04 · Colorado", "Boebert"],
+    ["U.S. Representative · District 2 (Southwestern Utah & part of Salt Lake County) · Utah", "U.S. Representative · UT-02 · Utah", "Maloy"],
+    ["U.S. Representative — Pennsylvania (PA-10) · PA-10 · Pennsylvania", "U.S. Representative · PA-10 · Pennsylvania", "Perry"],
+    ["U.S. Representative — Oklahoma (2nd District) · Oklahoma — 2nd District · Oklahoma", "U.S. Representative · OK-02 · Oklahoma", "Brecheen"],
+    ["U.S. Senator · Utah", "U.S. Senator · Utah", "senator"],
+    ["U.S. Senator (Independent) · Maine", "U.S. Senator (Independent) · Maine", "independent senator keeps party note"],
+    ["House Freedom Caucus Chair · MD-1 · Maryland", "House Freedom Caucus Chair · MD-01 · Maryland", "leadership title kept"],
+    ["House Majority Leader · LA-1 · Louisiana", "House Majority Leader · LA-01 · Louisiana", "majority leader kept"],
+    ["U.S. Representative · Utah · District 2", "U.S. Representative · UT-02 · Utah", "bundle dialect state · District N"],
+    ["U.S. Representative · Alaska · At-Large", "U.S. Representative · AK-AL · Alaska", "at-large"],
+    ["Governor · Utah", "Governor · Utah", "governor"],
+    ["Utah State Representative · UT District 52 (Lehi, Utah County) · Utah", "Utah State Representative · District 52 · Utah", "state rep drops area description"],
+    ["Vermont State Senator · Washington · Vermont", "Vermont State Senator · Washington · Vermont", "district named like a state is kept"],
+    ["Summit County Council (Chair) · Utah", "Summit County Council (Chair) · Utah", "local office untouched"],
+    ["42nd President · U.S.", "42nd President · U.S.", "president untouched"],
+  ];
+  for (const [inp, want, label] of cases) eq(C(inp), want, label + ": " + JSON.stringify(inp));
+  const subs = [...base.html.matchAll(/<span class="d1-led-o"[^>]*>([^<]*)<\/span>/g)].map((m) => m[1]);
+  ok(subs.length > 20, "ledger rows paint subtitles (" + subs.length + ")");
+  let dup = 0, paren = 0;
+  for (const t of subs) {
+    const parts = t.split(" · ").map((x) => x.trim().toLowerCase());
+    if (new Set(parts).size !== parts.length) dup++;
+    if (/\((?!(independent|republican|democrat))/i.test(t)) paren++;
+  }
+  eq(dup, 0, "no painted subtitle repeats a part");
+  eq(paren, 0, "no painted subtitle carries a parenthetical description: " + subs.filter((t) => /\((?!(independent|republican|democrat))/i.test(t)).join(" | "));
+  ok(R("door1-workspace.js").indexOf("compactOffice(r.office)") >= 0, "ledger row renders the compact subtitle");
+  ok(R("stance-library.js").indexOf("PDXCompactOffice") >= 0, "/stances cards use the same compact subtitle");
+  ok(/\.d1-led-o \{[^}]*white-space: nowrap;[^}]*text-overflow: ellipsis;/.test(R("door1-workspace.css")), "ledger subtitle stays on one line with ellipsis");
+  ok(/\.d1-led-hd \{ flex-wrap: nowrap;/.test(R("door1-workspace.css")), "name, badge and subtitle share one line on desktop");
+  ok(/\.sl-pol-office \{[^}]*white-space: nowrap;/.test(R("stance-library.css")), "/stances office line stays on one line");
+  ok(R("door1-workspace.js").indexOf("stateOfOffice(r.office)") >= 0, "state filter attribute still reads the raw office");
+}
+
 console.log(`\n${failures.length ? "✗" : "✓"} your reps issue lists: ${failures.length} failure(s), ${passed} passed`);
 for (const f of failures) console.log("   · " + f);
 process.exit(failures.length ? 1 : 0);
