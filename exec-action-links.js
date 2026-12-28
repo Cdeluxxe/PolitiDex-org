@@ -176,7 +176,7 @@
     return '<a class="pdxbill-page pdxexec-page" href="/exec/' + encodeURIComponent(rec.slug) + '"' +
       ' data-pdxexec-page="' + esc(rec.slug) + '"' +
       ' title="' + esc(rec.id + ' on PolitiDex — what it does, every issue it touches, word vs action') + '"' +
-      ' aria-label="' + esc('The executive action page for ' + rec.id) + '">Action page</a>';
+      ' aria-label="' + esc('The executive action page for ' + rec.id) + '">PolitiDex page</a>';
   }
   function makeLink(rec) {
     var t = document.createElement('span');
@@ -200,24 +200,116 @@
 
   // Word vs Action / Formal Record rows: the identity cell or line.
   var ROW_IDS = '.pdxdos-rec-id, .pdxlg-num, .pdxlg-more-door, .pdxdos-rec-ttl';
+  // The main title of a row (not the "Open ..." door inside Details).
+  var TITLE_IDS = '.pdxdos-rec-id, .pdxlg-num, .pdxdos-rec-ttl';
+  function isExternal(a) {
+    return !!a && a.tagName === 'A' && (/^https?:\/\//i.test(a.getAttribute('href') || '') || a.getAttribute('data-pdxbill-ext') === '1');
+  }
+  // MAIN TITLE -> POLITIDEX PAGE. The white title of an executive order used to be
+  // the official-source link (federalregister.gov, new tab). When PolitiDex has its
+  // own page for that action, the title now opens /exec/<slug> on PolitiDex, and
+  // the official receipt moves to a clearly labelled "Official source" link.
+  function pointTitleInside(el, rec) {
+    if (!el || el.tagName !== 'A' || !el.matches || !el.matches(TITLE_IDS)) return;
+    if (!isExternal(el) || el.getAttribute('data-pdxexec-title')) return;
+    var href = el.getAttribute('href') || '';
+    el.setAttribute('data-pdxexec-official', href);
+    el.setAttribute('data-pdxexec-title', rec.slug);
+    el.setAttribute('href', '/exec/' + encodeURIComponent(rec.slug));
+    el.removeAttribute('target');
+    el.removeAttribute('rel');
+    el.removeAttribute('data-pdxbill-ext');
+    el.classList.remove('pdxdoc-ext');
+    el.classList.remove('pdxbill-ext');
+    el.classList.add('pdxexec-title');
+    el.setAttribute('title', rec.id + ' on PolitiDex');
+    el.setAttribute('aria-label', rec.id + ' on PolitiDex');
+  }
+  function officialLink(href, rec) {
+    var a = document.createElement('a');
+    a.className = 'pdxbill-page pdxexec-official';
+    a.setAttribute('href', href);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener noreferrer');
+    a.setAttribute('data-pdxexec-official-link', '1');
+    a.setAttribute('title', rec.id + ' on the official source (leaves PolitiDex)');
+    a.setAttribute('aria-label', 'Official source for ' + rec.id + ' (leaves PolitiDex, opens in a new tab)');
+    a.textContent = 'Official source \u2197';
+    return a;
+  }
+  // DETAILS DOOR: "Open Executive Order 14255 ->" (the official receipt) becomes
+  // "Official source"; the internal door beside it reads "PolitiDex page".
+  function labelDetailsDoor(el) {
+    if (!el || !el.classList || !el.classList.contains('pdxlg-more-door')) return;
+    if (!isExternal(el) || el.getAttribute('data-pdxexec-official-door')) return;
+    el.setAttribute('data-pdxexec-official-door', '1');
+    el.classList.add('pdxexec-official');
+    el.innerHTML = 'Official source <span aria-hidden="true">\u2197</span>';
+  }
   function decorateRows(root) {
     var els = root.querySelectorAll(ROW_IDS);
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       var host = el.parentNode;
-      if (!host || host.querySelector('[data-pdxexec-page]')) continue;
-      var txt = (el.textContent || '').replace(/\s*→\s*$/, '').replace(/^Open\s+/, '').trim();
+      if (!host) continue;
+      var txt = (el.textContent || '').replace(/\s*[\u2192\u2197]\s*$/, '').replace(/^Open\s+/, '').replace(/^Official source\s*$/, '').trim();
       var ctx = (host.textContent || '') + ' ' + ((host.parentNode && host.parentNode.textContent) || '');
       var isVeto = /veto/i.test(ctx);
-      var rec = findIdent(txt, isVeto);
+      var rec = txt ? findIdent(txt, isVeto) : null;
       if (!rec && el.tagName === 'A' && el.getAttribute('href')) {
-        var byUrl = findCited('', el.getAttribute('href'));
+        var byUrl = findCited('', el.getAttribute('data-pdxexec-official') || el.getAttribute('href'));
         if (byUrl.length === 1) rec = byUrl[0];
       }
       if (!rec) continue;
+      // Only executive actions (orders, proclamations, memoranda, directives).
+      // A bill or signed-law row keeps its own title destination and bill-page door.
+      var execOnly = /^(eo|proc|memo|nspm|letter|dir)-/.test(rec.slug || "");
+      if (rec.slug && execOnly) {
+        try { pointTitleInside(el, rec); } catch (e) {}
+        try { labelDetailsDoor(el); } catch (e) {}
+      }
       // Signed laws and vetoes already carry a Bill page door; the action page is
       // the presidential act itself, so both can sit side by side.
-      host.insertBefore(makeLink(rec), el.nextSibling);
+      var door = host.querySelector('[data-pdxexec-page]');
+      if (!door && rec.slug) {
+        door = makeLink(rec);
+        host.insertBefore(door, el.nextSibling);
+      }
+      // On a title that now opens PolitiDex, keep the official receipt one tap
+      // away, labelled, right after the PolitiDex page link.
+      var official = el.getAttribute && el.getAttribute('data-pdxexec-official');
+      if (official && door && execOnly && !host.querySelector('[data-pdxexec-official-link]')) {
+        host.insertBefore(officialLink(official, rec), door.nextSibling);
+      }
+    }
+  }
+
+  // MAPPED ACTIONS list on the compact Word vs Action card: the order's number
+  // opens its PolitiDex page when one exists, with the official receipt kept as a
+  // labelled "Official source" link.
+  function decorateMappedActions(root) {
+    var links = root.querySelectorAll('.pdxv3-vote .no > a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.getAttribute('data-pdxexec-title') || a.hasAttribute('data-pdxexec-official-link') || a.hasAttribute('data-pdxexec-page') || !isExternal(a)) continue;
+      var txt = (a.textContent || '').trim();
+      var rec = findIdent(txt, /veto/i.test(txt));
+      if (!rec) {
+        var byUrl = findCited('', a.getAttribute('href'));
+        if (byUrl.length === 1 && allowedHere(byUrl[0])) rec = byUrl[0];
+      }
+      if (!rec) continue;
+      if (!/^(eo|proc|memo|nspm|letter|dir)-/.test(rec.slug)) continue;
+      var href = a.getAttribute('href') || '';
+      a.setAttribute('data-pdxexec-official', href);
+      a.setAttribute('data-pdxexec-title', rec.slug);
+      a.setAttribute('href', '/exec/' + encodeURIComponent(rec.slug));
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+      a.classList.add('pdxexec-title');
+      a.setAttribute('title', rec.id + ' on PolitiDex');
+      var host = a.parentNode;
+      if (host && !host.querySelector('[data-pdxexec-official-link]')) host.appendChild(officialLink(href, rec));
     }
   }
 
@@ -256,6 +348,7 @@
     if (!build() || !root.querySelectorAll) return;
     try { decorateFormalCards(root); } catch (e) {}
     try { decorateRows(root); } catch (e) {}
+    try { decorateMappedActions(root); } catch (e) {}
     try { decorateStanceCards(root); } catch (e) {}
     try { decorateSaid(root); } catch (e) {}
   }

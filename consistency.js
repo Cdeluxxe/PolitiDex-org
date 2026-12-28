@@ -2638,6 +2638,16 @@
       '.pdxlg-t td{vertical-align:baseline;padding:0.3rem 0.4rem 0.3rem 0;' +
         'border-top:1px solid rgba(255,255,255,0.06);color:#c6d4ec;line-height:1.4;}' +
       '.pdxlg-t tbody tr:first-child td{border-top:none;}' +
+      // DIVIDING LINES BETWEEN ACTIONS. Each action is its own <tbody>, so the
+      // first-row rule above removed the rule between one action and the next.
+      // Draw a subtle line, with breathing room, at the top of every action after
+      // the first (desktop cells and the mobile flex rows alike).
+      '.pdxlg-t tbody + tbody > tr:first-child td{border-top:1px solid rgba(159,180,212,0.22);padding-top:0.7rem;}' +
+      '.pdxlg-t tbody > tr:last-child td{padding-bottom:0.6rem;}' +
+      '@media (max-width:600px){' +
+        '.pdxlg-t tbody + tbody > tr:first-child{border-top:1px solid rgba(159,180,212,0.24);padding-top:0.75rem;margin-top:0.2rem;}' +
+        '.pdxlg-t tbody > tr.pdxlg-reasonr{padding-bottom:0.6rem;}' +
+      '}' +
       // The effect line sits under its own row and belongs to it: no rule between them.
       '.pdxlg-t tr.pdxlg-effr td{border-top:none;padding:0 0.4rem 0.4rem 0;' +
         'color:#b8c7de;font-size:0.72rem;line-height:1.4;}' +
@@ -24937,6 +24947,7 @@
     dossierFinding: _dosFinding,
     dossierActKind: _dosActKind,
     dossierActVote: _dosActVote,
+    dossierActDir: _dosActDir,
     dossierLedgerHtml: _dosLedgerHtml,
     dossierLedgerMoreHtml: _dosLedgerMoreHtml,
     ledgerToggle: _lgToggle,

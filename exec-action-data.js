@@ -8764,7 +8764,7 @@
             "direction": "advances",
             "isPrimary": false,
             "weight": 60,
-            "plain": "Included regulations that impose undue burdens on small business among the classes agencies must identify for review.",
+            "plain": "Told federal agencies to find rules that put an unfair burden on small businesses, and to review them for removal or changes.",
             "rationale": "Section 2(a)(vii) lists regulations that impose undue burdens on small business and impede private enterprise and entrepreneurship."
           },
           {
@@ -9775,7 +9775,7 @@
             "direction": "advances",
             "isPrimary": false,
             "weight": 35,
-            "plain": "Directed the Small Business Administration to recommend legislation and rules supporting financing for small businesses in mineral production.",
+            "plain": "Asked the Small Business Administration to suggest laws and rule changes that help small mining businesses get loans and financing.",
             "rationale": "Section 6(h) directs the SBA Administrator to recommend legislation and take steps on regulations to support financings to domestic small businesses engaged in mineral production."
           }
         ],
@@ -10373,7 +10373,7 @@
             "direction": "advances",
             "isPrimary": false,
             "weight": 35,
-            "plain": "Said the policy is to unleash investment from small businesses to the largest companies.",
+            "plain": "Set a goal of boosting investment across the board, from small businesses all the way up to the biggest companies.",
             "rationale": "Section 2 says the policy is to unleash investment from our small businesses to the largest companies."
           }
         ],

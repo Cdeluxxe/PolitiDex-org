@@ -1133,7 +1133,37 @@
     .pdx-exec-toc { display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0 .6rem; }
     .pdx-exec-toc a { border:1px solid rgba(159,180,212,.3); border-radius:999px; padding:.06rem .55rem; font-size:.8rem; color:#9fdbff; text-decoration:none; }
     .pdx-exec-toc a:hover, .pdx-exec-toc a:focus-visible { border-color:#9fdbff; }
-  </style>
+  
+    /* EXEC PAGE POLISH: center the standing badge on the header top rail.
+       In force gets gold lettering and a gold accent matching the gold frame.
+       Full legal section text is collapsed behind See full section details. */
+    .pdx-bill-doc[data-pdx-exec-doc] > .pdx-bill-status {
+      display: flex; width: fit-content; margin-left: auto; margin-right: auto;
+    }
+    .pdx-bill-doc[data-pdx-exec-doc] > .pdx-bill-status[data-pdx-exec-status="in_force"] {
+      color: #f5c842 !important;
+      border-color: rgba(245, 200, 66, 0.9);
+      box-shadow: 0 0 0 3px #0b1224, 0 0 0 4px rgba(245, 200, 66, 0.35);
+    }
+    .pdx-bill-doc[data-pdx-exec-doc] > .pdx-bill-status[data-pdx-exec-status="in_force"] .pdx-bill-status-k {
+      color: #f5c842; opacity: 0.95;
+    }
+    .pdx-exec-fulltext { margin: 0; }
+    .pdx-exec-fulltext > summary.pdx-exec-fulltext-sum {
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.75rem 0.95rem; border-radius: 8px;
+      border: 1px solid rgba(245, 200, 66, 0.45); background: rgba(245, 200, 66, 0.06);
+      color: #f5c842; font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 1.02rem; letter-spacing: 0.03em;
+    }
+    .pdx-exec-fulltext > summary.pdx-exec-fulltext-sum::-webkit-details-marker { display: none; }
+    .pdx-exec-fulltext > summary.pdx-exec-fulltext-sum::after { content: "▾"; font-size: 0.95rem; opacity: 0.9; }
+    .pdx-exec-fulltext[open] > summary.pdx-exec-fulltext-sum::after { content: "▴"; }
+    .pdx-exec-fulltext > summary.pdx-exec-fulltext-sum:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+    .pdx-exec-fulltext-body { padding-top: 0.85rem; }
+    .pdx-exec-fulltext-body > h2 { margin-top: 0; }
+
+</style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
 <body>
@@ -1476,6 +1506,7 @@
     <p class="pdx-bill-open"><a href="/">Go to PolitiDex</a></p>
   </main><!--/pdx:exec-doc-->
 
+  <script defer src="/issue-map.js"></script>
   <script defer src="/issue-colors.js"></script>
   <script>
   // Tint each issue chip and topic row with its core family's colour, the same

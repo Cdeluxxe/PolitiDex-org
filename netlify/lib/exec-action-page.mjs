@@ -425,11 +425,14 @@ function sectionsBlock(a, fr, ctx = {}) {
   }
   const mapped = chips.filter((c) => c.length).length;
   if (mapped) lead += " " + mapped + " of them " + (mapped === 1 ? "is" : "are") + " cited by an issue mapping, and carry that issue's chip.";
-  return '<section class="pdx-bill-issues" data-pdx-exec-sections data-pdx-exec-structure="' + esc(structure) + '"><h2>' + heading + "</h2>" +
+  return '<section class="pdx-bill-issues pdx-exec-sections-wrap" data-pdx-exec-sections data-pdx-exec-structure="' + esc(structure) + '">' +
+    '<details class="pdx-exec-fulltext" data-pdx-exec-fulltext>' +
+    '<summary class="pdx-exec-fulltext-sum">See full section details</summary>' +
+    '<div class="pdx-exec-fulltext-body"><h2>' + heading + "</h2>" +
     '<p class="pdx-exec-meta">' + esc(lead) + "</p>" +
     tocHtml(parts) + rows +
     (fr.htmlUrl ? '<p class="pdx-bill-src"><a href="' + esc(fr.htmlUrl) + '" target="_blank" rel="noopener noreferrer">Full text on federalregister.gov ↗</a></p>' : "") +
-    "</section>";
+    "</div></details></section>";
 }
 
 // ── Signed laws and vetoes: the bill file's own breakdown ───────────────────
@@ -610,6 +613,23 @@ function billFileLink(a) {
   return "";
 }
 
+// FRAME BY STANDING. An executive action still in force keeps the gold engraved
+// "in force" frame the bill file uses for enacted law. One that is no longer in
+// force (rescinded / revoked, superseded, lapsed, struck down, or a veto Congress
+// overrode) takes the muted dashed slate frame the bill file gives superseded and
+// stopped bills, so the gold frame never reads as "still the law" on an order
+// that is not.
+const EXEC_NOT_IN_FORCE = { rescinded: 1, revoked: 1, superseded: 1, expired: 1, struck_down: 1, overridden: 1 };
+export function execFrameTier(a, latest) {
+  const st = latest === undefined ? ((a && a.status || []).length ? a.status[a.status.length - 1] : null) : latest;
+  const k = String((st && st.status) || "").toLowerCase();
+  return EXEC_NOT_IN_FORCE[k] ? "superseded" : "";
+}
+function execTierAttr(a, latest) {
+  const t = execFrameTier(a, latest);
+  return t ? ' data-pdx-bill-tier="' + t + '" data-pdx-exec-tier="not-in-force"' : ' data-pdx-exec-tier="in-force"';
+}
+
 export function renderExecBody(a, ctx = {}) {
   const name = ctx.personName || a.pid;
   const badge = execTypeBadge(a);
@@ -626,7 +646,7 @@ export function renderExecBody(a, ctx = {}) {
     : "";
   return '<main id="pdx-bill-doc" class="pdx-bill-doc" data-pdx-bill-doc data-pdx-exec-doc data-pdx-exec-slug="' + esc(a.slug) + '" data-pdx-exec-class="' + esc(a.actionClass) + '">' +
     statusLine +
-    '<header class="pdx-bill-head" data-pdx-bill-head>' +
+    '<header class="pdx-bill-head" data-pdx-bill-head' + execTierAttr(a, latest) + '>' +
     '<p class="pdx-bill-kicker"><span class="pdx-exec-badge" data-class="' + esc(a.actionClass) + '" data-pdx-exec-badge>' + esc(badge) + "</span> · Executive action</p>" +
     '<h1 class="pdx-bill-num">' + esc(a.documentId) + "</h1>" +
     (a.title ? '<p class="pdx-bill-title">' + esc(a.title) + "</p>" : "") +
@@ -637,9 +657,9 @@ export function renderExecBody(a, ctx = {}) {
     (billFileLink(a) ? '<p class="pdx-exec-meta pdx-exec-links">' + billFileLink(a) + "</p>" : "") +
     "</header>" +
     summarySection(a, ctx.fr) +
+    issuesSection(a, ctx) +
     sectionsBlock(a, ctx.fr, ctx) +
     billBreakdownBlock(a, ctx) +
-    issuesSection(a, ctx) +
     stanceSection(a, ctx) +
     standingBlock(a) +
     "</main>";
