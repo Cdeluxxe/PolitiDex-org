@@ -132,6 +132,22 @@ const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
 
 const ACTIONS = (SEED.actions && SEED.actions.trump) || [];
+// Routine administrative orders deliberately left unmapped (no issue, no weight).
+const UNMAPPED_ADMIN_ORDERS = new Set([
+  "Executive Order 14371", // holiday closure, December 24 and 26, 2025
+  "Executive Order 14441", // Department of Justice order of succession
+  "Executive Order 14444", // holiday closure, December 24, 2026
+]);
+{
+  const eo14371 = ACTIONS.find((a) => a.documentId === "Executive Order 14371");
+  ok(!!eo14371, "Executive Order 14371 stays on file");
+  ok(!!eo14371 && Array.isArray(eo14371.issues) && eo14371.issues.length === 0,
+    "Executive Order 14371 stays unmapped");
+  const weighted = ACTIONS.flatMap((a) => (a.issues || []).filter((m) => "weight" in m).map((m) => `${a.documentId}/${m.issueKey}`));
+  ok(weighted.length === 0, `no executive issue mapping carries a weight (${weighted.length} do)`);
+  const clientText = R("exec-action-data.js");
+  ok(!/"weight"\s*:/.test(clientText), "the generated client action data carries no mapping weight");
+}
 const PRIMARY_HOSTS = TYPES.sourceRule.primaryHosts;
 const REJECTED = TYPES.sourceRule.rejectedUrlPatterns.map((p) => new RegExp(p, "i"));
 const FORBIDDEN = new RegExp(SUMKEYS.forbidden.pattern, SUMKEYS.forbidden.flags);
@@ -259,9 +275,15 @@ for (const a of ACTIONS) {
 
   // Issue mappings.
   const maps = a.issues || [];
-  ok(maps.length > 0, `${id}: maps at least one issue`);
+  // A routine administrative order (a holiday closure, an order of succession)
+  // is left unmapped rather than filed at a lowered weight. Only the orders
+  // named here may carry no issue mapping.
+  if (UNMAPPED_ADMIN_ORDERS.has(id)) {
+    ok(maps.length === 0, `${id}: routine administrative order stays unmapped (got ${maps.length} mapping(s))`);
+  } else {
+    ok(maps.length > 0, `${id}: maps at least one issue`);
+  }
   const primaries = maps.filter((m) => m.isPrimary);
-  const hasWeights = maps.some((m) => m.weight !== undefined);
   ok(primaries.length <= 1, `${id}: at most one primary issue (got ${primaries.length})`);
   const seenIssues = new Set();
   for (const m of maps) {
@@ -269,15 +291,12 @@ for (const a of ACTIONS) {
     ok(!seenIssues.has(m.issueKey), `${id}: issue "${m.issueKey}" mapped once`);
     seenIssues.add(m.issueKey);
     ok(!!TYPES.issueDirections[m.direction], `${id}/${m.issueKey}: direction "${m.direction}" is in the vocabulary`);
-    if (m.weight !== undefined) {
-      ok(Number.isInteger(m.weight) && m.weight > 0 && m.weight <= 100, `${id}/${m.issueKey}: weight in 1..100`);
-    }
+    // Executive action issue mappings carry no weight: an action either maps to
+    // an issue with a direction or it does not map, and every mapped action
+    // counts equally.
+    ok(!("weight" in m), `${id}/${m.issueKey}: executive mapping carries no weight`);
     ok(typeof m.rationale === "string" && m.rationale.trim().length > 20,
       `${id}/${m.issueKey}: rationale explains the mapping`);
-  }
-  if (primaries.length === 1 && hasWeights) {
-    ok(primaries[0].weight === Math.max(...maps.map((m) => m.weight || 0)),
-      `${id}: the primary issue carries the highest weight`);
   }
 }
 
@@ -828,6 +847,10 @@ if (sum && sumAll) {
 // for it there and calling the absence a failure would be testing the filter backwards.
 for (const a of ACTIONS) {
   const primary = (a.issues || []).find((m) => m.isPrimary) || (a.issues || [])[0];
+  if (!primary) {
+    ok(UNMAPPED_ADMIN_ORDERS.has(a.documentId), `${a.documentId}: has no issue mapping and is not a listed routine administrative order`);
+    continue;
+  }
   const scope = String(a.term) === EX.currentTerm("trump") ? {} : { allTerms: true };
   const res = EX.issue("trump", primary.issueKey, scope);
   ok(res.score === null, `${primary.issueKey}: per-issue score is null`);
@@ -939,7 +962,7 @@ const fixture = (issueKey, direction, status) => ({
   actedAt: "2025-06-01", term: "47",
   sourceUrl: "https://www.federalregister.gov/documents/2025/06/01/2025-99999/synthetic-fixture",
   sourceLabel: "Fixture",
-  issues: [{ issueKey, direction, isPrimary: true, weight: 100, rationale: "Fixture." }],
+  issues: [{ issueKey, direction, isPrimary: true, rationale: "Fixture." }],
   status: status || []
 });
 

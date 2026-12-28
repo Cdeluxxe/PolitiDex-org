@@ -187,7 +187,7 @@ for (const it of bs.items) {
   for (const m of it.issues) {
     ok(m.supportMeaning === "yea_supports" || m.supportMeaning === "yea_opposes",
       "adapter: every mapping resolves to a supportMeaning the shared engine understands");
-    ok(typeof m.weight === "number" && m.weight > 0, "adapter: every mapping carries a positive weight");
+    ok(!("weight" in m), "adapter: executive mappings carry no weight — every mapped action counts equally");
   }
 }
 
