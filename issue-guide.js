@@ -272,7 +272,9 @@
 
   function askCompass(k) {
     var label = labelOf(k).replace(/^[^\p{L}\p{N}]+/u, '');
-    var q = 'Explain the issue "' + label + '" (issue key: ' + k + '). What does it mean, what are the two sides, and where does it fit in its issue family?';
+    // Name the issue by key only: labels such as "Healthcare Costs & Access" trip
+    // Compass's Sunlight cost-of-care shortcut and bury the issue explanation.
+    var q = 'Explain the PolitiDex issue with key ' + k + '. What does it mean, what are the two sides, and where does it fit in its issue family?';
     var orb = document.querySelector('.pdx-co-orb');
     var root = document.getElementById('pdx-compass-overlay');
     var mode = root ? root.getAttribute('data-mode') : '';
