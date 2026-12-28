@@ -64,7 +64,12 @@
     var sibs = [];
     try { sibs = T.siblingsOf(k) || []; } catch (e) {}
     var pill = function (x) {
-      return '<button type="button" class="ig-fam-pill" data-ig-open="' + esc(x) + '">' + esc(labelOf(x)) + '</button>';
+      // Each branch / related chip wears its own issue's topic colour (issue-colors.js).
+      var IC = G('PDXIssueColors');
+      var ic = '';
+      try { ic = (IC && typeof IC.styleFor === 'function') ? (IC.styleFor(x) || '') : ''; } catch (e) { ic = ''; }
+      return '<button type="button" class="ig-fam-pill" data-ig-open="' + esc(x) + '"' +
+        (ic ? ' style="' + esc(ic) + '"' : '') + '>' + esc(labelOf(x)) + '</button>';
     };
     return '<div class="ig-block ig-family"><div class="ig-h">Where it sits in the issue tree</div>' +
       '<div class="ig-crumbs">' + crumbs + '</div>' +
@@ -138,7 +143,8 @@
         (sc && sc.out ? '<details class="ig-out"><summary>What this issue does not cover</summary><p class="ig-p">' + esc(sc.out) + '</p></details>' : '') +
       '</div>' +
       familyHtml(k) +
-      setStanceHtml(k) +
+      // The general "Set your stance" block was removed from the issue detail:
+      // the "Adopt this stance / Where do you stand?" card above already sets it.
       '<div class="ig-actions">' +
         '<button type="button" class="ig-compass" data-ig-compass="' + esc(k) + '">🧭 Ask Compass about this issue</button>' +
         '<a class="ig-link" href="/i/' + encodeURIComponent(k) + '">Open the full issue file →</a>' +
