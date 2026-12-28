@@ -1057,3 +1057,7 @@ li.d1-led-p.d1-pg-off { display: none !important; }
 }
 .d1-led-pgmore[hidden] { display: none !important; }
 .d1-led-pgmore:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+
+/* "Your Rep" — the visitor's own representatives, floated to the top of each
+   ledger band. Same quiet pill the bill roll call prints (.bd-rel). */
+.pdx-your-rep { display: inline-block; vertical-align: baseline; white-space: nowrap; font: 700 0.54rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: #7dd3fc; background: rgba(125, 211, 252, 0.12); border: 1px solid rgba(125, 211, 252, 0.3); border-radius: 999px; padding: 0.12rem 0.38rem; }

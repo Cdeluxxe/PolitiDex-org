@@ -4630,4 +4630,307 @@
     } catch (e) { return ''; }
   };
 
+  // ── PDXYourReps — the visitor's own representatives, for list ordering ─────
+  // A read-only answer to "is this person one of the visitor's own reps?", used
+  // by the /i/<topic> ledger bands (door1-workspace.js) and the /stances
+  // Supported / Opposed / Mixed groups (stance-library.js) to float those reps
+  // to the top of each list with a small "Your Rep" badge.
+  //
+  // It lives here because stance-helpers.js is already loaded, before both of
+  // those modules, on /i/* and /stances — no new script tag on either shell.
+  //
+  // SOURCES, all the visitor's own saved records, read and never written:
+  //   • politidex_home_base.slots   the saved Home Team ({ raceKey: pid })
+  //   • politidex_my_team           the saved ballot map ({ raceKey: pid })
+  //   • politidex_voter_location    the saved location, ONLY when the visitor
+  //       chose it (the same rule voter-hub-location.js applies): its
+  //       resolved memo (house / statesenate / statehouse pids, valid only
+  //       while its sig matches the location) plus state / district matching
+  //       against CMP_DATA for the seats the memo does not name.
+  // Person ids are compared through the alias tables (a built-in copy of
+  // ACCT_ALIAS, PDX_PROFILE_ALIAS and the retired-id map, plus those tables
+  // themselves when the page loads them) so one person saved under one id
+  // is recognised under another.
+  (function () {
+    var ALIASES = {
+      "susan_collins": "collins", "kennedy_rfk": "rfkjr", "cullimore_s19": "kcullimore", "calbrecht": "carl_albrecht",
+      "derek_brown": "derek_brown_ut", "mccay_s11": "dmccay", "harper_s16": "wharper", "teuscher_h44": "jteuscher",
+      "eliason_h45": "seliason", "ivory_h39": "kivory", "lisonbee_h14": "klisonbee", "tclancy": "tyler_clancy",
+      "dhawkins": "jon_hawkins", "mmckell": "mckell_s25", "csnider": "snider_h5", "trevor_lee": "tlee",
+      "escamilla": "lescamilla", "romero": "aromero", "stephanie_gricius": "gricius_h50", "jake_fitisemanu": "fitisemanu_h30",
+      "vickers": "evickers", "schultz": "mschultz", "weiler": "tweiler", "mccay": "mccay_s11",
+      "cullimore": "kcullimore", "stevenson": "jstevenson", "millner": "amillner", "sandall_s": "ssandall",
+      "blouin": "blouin_s13", "grover": "kgrover", "mckell": "mckell_s25", "val_peterson": "valpeterson_h56",
+      "eliason": "eliason_h45", "teuscher": "teuscher_h44", "hollins": "hollins_h24", "ray_ward": "rward",
+      "raymond_ward": "rward", "cal_roberts": "calvin_roberts", "clint_okerlund": "clinton_okerlund", "jen_dailey_provost": "jennifer_dailey_provost",
+      "jen_plumb": "jennifer_plumb", "jim_dunnigan": "james_dunnigan", "norm_thurston": "nthurston", "francisco_aguilar": "cisco_aguilar",
+      "gil_cisneros": "gilbert_cisneros", "herb_conaway": "herbert_conaway", "lou_correa": "j_correa", "nelida_pou": "nellie_pou",
+      "suzanne_lee": "susie_lee", "snider": "snider_h5", "lisonbee": "lisonbee_h14", "ken_ivory": "ivory_h39",
+      "brady_brammer": "brammer_s21", "katy_hall": "hall_h11", "rosie_rivera_slco": "rosie_rivera", "mike_smith_utco": "mike_smith_sheriff",
+      "mhogan": "michelle_kaufusi", "dwatts": "monica_zoltanski_sandy", "rwood": "troy_walker_draper", "evan_vickers": "evickers",
+      "mike_mckell": "mckell_s25", "mike_schultz": "mschultz", "steve_eliason": "eliason_h45", "karen_kwan": "kwan_s12",
+      "daniel_mccay": "mccay_s11", "ariel_defay": "defay_h15", "celeste_maloy": "maloy", "wayne_harper": "harper_s16",
+      "keith_grover": "kgrover", "kirk_cullimore": "kcullimore", "mike_kohler": "kohler_h59", "rosie_rivera": "rosie_rivera_slco",
+      "sandra_hollins": "hollins_h24", "angela_romero": "aromero", "karianne_lisonbee": "lisonbee_h14", "jordan_teuscher": "teuscher_h44",
+      "ann_millner": "amillner", "kivory": "ivory_h39", "wharper": "harper_s16", "seliason": "eliason_h45",
+      "klisonbee": "lisonbee_h14", "dmccay": "mccay_s11", "jteuscher": "teuscher_h44", "bridger_bolinder": "bolinder_h68",
+      "casey_snider": "snider_h5", "cory_maloy": "cory_maloy_h52", "curt_bramble": "cbramble", "don_ipson": "dipson",
+      "jerry_stevenson": "jstevenson", "jill_koford": "koford_h10", "luz_escamilla": "lescamilla", "matthew_gwynn": "gwynn_h6",
+      "nate_blouin": "blouin_s13", "phil_lyman": "lyman", "scott_chew": "chew_h68", "scott_sandall": "ssandall",
+      "stephen_l_whyte": "whyte_h63", "stuart_adams": "sadams", "tiara_auxier": "auxier_h4", "todd_weiler": "tweiler",
+      "troy_shelley": "shelley_h66", "chris_todd": "todd_tn", "dave_mccormick": "mccormick", "david_cannon": "cannon_id",
+      "doug_smith": "smith_ny", "frank_burns": "burns_pa", "jason_barrett": "barrett_ms", "mark_johnson": "mark_johnson_mn",
+      "mike_lee": "lee", "mike_smith": "mike_smith_sheriff", "chase_blasi": "chase_blasi_ks", "dinah_sykes": "dinah_sykes_ks",
+    };
+    var STATES = {
+      AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado',
+      CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia',
+      HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas',
+      KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts',
+      MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana',
+      NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico',
+      NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+      OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+      SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont',
+      VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming'
+    };
+    var STATE_NAMES = Object.keys(STATES).map(function (k) { return STATES[k]; })
+      .sort(function (a, b) { return b.length - a.length; });
+
+    function readJson(key) {
+      try {
+        var st = window.PDXStore;
+        if (st && typeof st.read === 'function') {
+          var v = st.read(key, null);
+          if (v != null) return typeof v === 'string' ? JSON.parse(v) : v;
+        }
+      } catch (e) {}
+      try {
+        var s = window.localStorage && window.localStorage.getItem(key);
+        return s ? JSON.parse(s) : null;
+      } catch (e2) { return null; }
+    }
+    function digits(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+    function num(v) { var d = digits(v); return d ? String(parseInt(d, 10)) : ''; }
+
+    // Alias groups: every id that names the same person shares one root.
+    var _aliasSig = '';
+    var _aliasRoot = null;
+    function aliasRoot() {
+      var maps = [ALIASES, window.ACCT_ALIAS, window.PDX_PROFILE_ALIAS];
+      var sig = maps.map(function (m) { return m && typeof m === 'object' ? Object.keys(m).length : 0; }).join(',');
+      if (_aliasRoot && sig === _aliasSig) return _aliasRoot;
+      var parent = {};
+      function find(x) { while (parent[x] && parent[x] !== x) x = parent[x]; return x; }
+      maps.forEach(function (m) {
+        if (!m || typeof m !== 'object') return;
+        Object.keys(m).forEach(function (a) {
+          var b = m[a];
+          if (typeof b !== 'string' || !a || !b) return;
+          if (!parent[a]) parent[a] = a;
+          if (!parent[b]) parent[b] = b;
+          var ra = find(a), rb = find(b);
+          if (ra !== rb) parent[ra] = rb;
+        });
+      });
+      var root = {};
+      Object.keys(parent).forEach(function (k) { root[k] = find(k); });
+      _aliasRoot = root; _aliasSig = sig;
+      return root;
+    }
+    function canon(pid) {
+      pid = String(pid == null ? '' : pid);
+      var r = aliasRoot();
+      return r[pid] || pid;
+    }
+
+    function stateName(raw) {
+      var s = String(raw || '').trim();
+      if (!s) return '';
+      if (STATES[s.toUpperCase()]) return STATES[s.toUpperCase()];
+      var low = s.toLowerCase();
+      for (var i = 0; i < STATE_NAMES.length; i++) {
+        if (low === STATE_NAMES[i].toLowerCase()) return STATE_NAMES[i];
+      }
+      return '';
+    }
+    // The state a CMP_DATA record belongs to, from its state (and district) text.
+    function recState(d) {
+      var txt = ' ' + String(d.state || '') + ' ' + String(d.district || '') + ' ';
+      var m = txt.match(/^\s*([A-Z]{2})\b/);
+      if (m && STATES[m[1]]) return STATES[m[1]];
+      for (var i = 0; i < STATE_NAMES.length; i++) {
+        var re = new RegExp('(^|[^A-Za-z])' + STATE_NAMES[i] + '(?=$|[^A-Za-z])', 'i');
+        if (re.test(txt)) return STATE_NAMES[i];
+      }
+      m = txt.match(/\b([A-Z]{2})-(?:\d|AL\b)/);
+      if (m && STATES[m[1]]) return STATES[m[1]];
+      return '';
+    }
+    // 'AL' for an at-large seat, a district token like '2' or '13A', or ''.
+    function recDistrict(d) {
+      var fields = [String(d.district || ''), String(d.state || '')];
+      for (var i = 0; i < fields.length; i++) {
+        if (/-AL\b|at[- ]large/i.test(fields[i])) return 'AL';
+      }
+      for (var j = 0; j < fields.length; j++) {
+        var f = fields[j];
+        if (!f) continue;
+        var m = f.match(/\b(?:HD|SD|AD|LD)\s*0*(\d+\s*[A-Za-z]?)\b/i) ||
+                f.match(/\bdistrict\s*0*(\d+\s*[A-Za-z]?)\b/i) ||
+                f.match(/\b[A-Z]{2}-0*(\d+)\b/) ||
+                f.match(/\b0*(\d+)(?:st|nd|rd|th)\b/i) ||
+                f.match(/^\s*0*(\d+\s*[A-Za-z]?)\s*$/) ||
+                f.match(/-0*(\d+)\b/);
+        if (m) {
+          var t = m[1].replace(/\s+/g, '').toUpperCase();
+          var mm = t.match(/^(\d+)([A-Z]?)$/);
+          return mm ? String(parseInt(mm[1], 10)) + mm[2] : t;
+        }
+      }
+      return '';
+    }
+    function wantToken(v) {
+      var t = String(v == null ? '' : v).trim().toUpperCase().replace(/[^0-9A-Z]/g, '');
+      var m = t.match(/^0*(\d+)([A-Z]?)$/);
+      return m ? String(parseInt(m[1], 10)) + m[2] : '';
+    }
+
+    function locChosen(p) {
+      if (!p || typeof p !== 'object') return false;
+      if (p.src === 'set') return true;
+      if (p.src) return false;
+      var city = String(p.city || '').trim(), county = String(p.county || '').trim();
+      return !!(String(p.district || '').trim() || String(p.stateHouseDistrict || '').trim() ||
+        String(p.stateSenateDistrict || '').trim() || p.mapSelected ||
+        (city && city.toLowerCase() !== county.toLowerCase()));
+    }
+
+    function addPid(set, v) {
+      if (v == null) return;
+      if (typeof v === 'object') v = v.pid || v.id || '';
+      v = String(v || '').trim();
+      if (v) set[canon(v)] = 1;
+    }
+    function addSlots(set, obj) {
+      if (!obj || typeof obj !== 'object') return;
+      Object.keys(obj).forEach(function (k) { addPid(set, obj[k]); });
+    }
+
+    // The current answer, recomputed on every call from storage (cheap: a few
+    // JSON parses), so a location saved in another tab is never stale here.
+    function resolve() {
+      var ids = {};
+      var hb = readJson('politidex_home_base');
+      if (hb && typeof hb === 'object') addSlots(ids, hb.slots);
+      var team = readJson('politidex_my_team');
+      if (team && typeof team === 'object' && !Array.isArray(team)) addSlots(ids, team);
+      else if (Array.isArray(team)) team.forEach(function (p) { addPid(ids, p); });
+
+      var loc = null;
+      var saved = readJson('politidex_voter_location');
+      if (saved && typeof saved === 'object' && String(saved.state || '').trim() && locChosen(saved)) loc = saved;
+
+      var seat = { state: '', house: '', statesenate: '', statehouse: '' };
+      if (loc) {
+        seat.state = stateName(loc.state);
+        seat.house = wantToken(loc.district);
+        seat.statehouse = wantToken(loc.stateHouseDistrict);
+        seat.statesenate = wantToken(loc.stateSenateDistrict);
+        var r = loc.resolved;
+        if (r && typeof r === 'object') {
+          var sig = [String(seat.state || loc.state || ''), String(loc.city || ''), String(loc.county || ''),
+                     String(loc.district || '')].join('|').toLowerCase();
+          // voter-hub signs with the location's own state string.
+          var sigRaw = [String(loc.state || ''), String(loc.city || ''), String(loc.county || ''),
+                        String(loc.district || '')].join('|').toLowerCase();
+          if (String(r.sig || '') === sigRaw || String(r.sig || '') === sig) {
+            ['house', 'statesenate', 'statehouse'].forEach(function (k) {
+              var e = r[k];
+              if (!e || typeof e !== 'object') return;
+              if (e.pid) addPid(ids, e.pid);
+              var dt = wantToken(e.d);
+              if (dt && !seat[k]) seat[k] = dt;
+            });
+          }
+        }
+      }
+      var any = Object.keys(ids).length > 0 || !!seat.state;
+      return { ids: ids, seat: seat, any: any };
+    }
+
+    function record(pid) {
+      var C = window.CMP_DATA;
+      if (C && C[pid]) return C[pid];
+      var P = window.PROFILES;
+      if (P && P[pid]) return P[pid];
+      // Try alias siblings.
+      var root = aliasRoot();
+      var want = root[pid];
+      if (want) {
+        var keys = Object.keys(root);
+        for (var i = 0; i < keys.length; i++) {
+          if (root[keys[i]] !== want) continue;
+          if (C && C[keys[i]]) return C[keys[i]];
+          if (P && P[keys[i]]) return P[keys[i]];
+        }
+      }
+      return null;
+    }
+
+    function seatKind(office) {
+      var o = String(office || '').toLowerCase();
+      if (!o) return '';
+      if (/\bcandidate\b|\bformer\b|\bnominee\b|\bretired\b/.test(o)) return '';
+      if (/u\.?s\.? senator|united states senator/.test(o) || (/senator/.test(o) && !/state/.test(o) && /u\.?s\.?\b/.test(o))) return 'ussenate';
+      if (/^governor\b/.test(o.trim())) return 'governor';
+      if (/state senator|state senate/.test(o)) return 'statesenate';
+      if (/state representative|state assembly|state house|house delegate|assembly member|state delegate|general assembly/.test(o)) return 'statehouse';
+      if (/u\.?s\.? representative|u\.?s\.? house|congressman|congresswoman/.test(o)) return 'house';
+      return '';
+    }
+
+    function isRep(pid, R) {
+      if (!pid) return false;
+      R = R || resolve();
+      if (!R.any) return false;
+      if (R.ids[canon(pid)]) return true;
+      var seat = R.seat;
+      if (!seat.state) return false;
+      var d = record(String(pid));
+      if (!d) return false;
+      var kind = seatKind(d.office);
+      if (!kind) return false;
+      if (recState(d) !== seat.state) return false;
+      if (kind === 'ussenate' || kind === 'governor') return true;
+      var want = seat[kind];
+      if (!want) return false;
+      var got = recDistrict(d);
+      if (got === 'AL') return kind === 'house';
+      return !!got && got === want;
+    }
+
+    function prioritize(list, idOf) {
+      if (!Array.isArray(list) || list.length < 2) return list;
+      var R = resolve();
+      if (!R.any) return list;
+      idOf = idOf || function (x) { return x && (x.pid || x.id); };
+      var mine = [], rest = [];
+      list.forEach(function (x) { (isRep(idOf(x), R) ? mine : rest).push(x); });
+      if (!mine.length || !rest.length) return list;
+      return mine.concat(rest);
+    }
+
+    var BADGE = '<span class="pdx-your-rep" data-pdx-your-rep="1" title="One of your own representatives">Your Rep</span>';
+    function badge(pid) { return isRep(pid) ? BADGE : ''; }
+
+    window.PDXYourReps = {
+      isRep: function (pid) { return isRep(pid); },
+      prioritize: prioritize,
+      badge: badge,
+      hasAny: function () { return resolve().any; },
+      _resolve: resolve,
+      BADGE: BADGE
+    };
+  })();
 })();

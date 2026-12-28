@@ -1671,6 +1671,13 @@
         if (a.held !== c.held) return c.held - a.held;
         return String(a.name || '').localeCompare(String(c.name || ''));
       });
+      // YOUR REPS FIRST. When the visitor has saved reps or a location, their
+      // own representatives float to the top of this band; the band's own order
+      // is kept within the reps and within everyone else (stable partition).
+      try {
+        var YR = window.PDXYourReps;
+        if (YR && typeof YR.prioritize === 'function') list = YR.prioritize(list, function (r) { return r.pid; });
+      } catch (eYr) {}
       bands.push({ id: b.id, lb: b.lb, note: b.note, tail: !!b.tail, rows: list });
     });
 
@@ -1896,6 +1903,14 @@
     return 'Vote on the broader topic: ' + ((e && e.label) ? e.label : par);
   }
 
+  // The "Your Rep" badge, same quiet pill the bill roll call prints (bd-rel).
+  function yourRepBadge(pid) {
+    try {
+      var YR = window.PDXYourReps;
+      return (YR && typeof YR.badge === 'function') ? (YR.badge(pid) || '') : '';
+    } catch (e) { return ''; }
+  }
+
   function ledgerRowHtml(r, key) {
     var chip = '<span class="d1-led-pat is-' + esc(r.tone) + '">' + esc(r.label) +
       (r.tally ? ' <span class="d1-led-t">(' + esc(r.tally) + ')</span>' : '') + '</span>';
@@ -1926,6 +1941,7 @@
       ' data-pdx-led-st="' + esc(stateOfOffice(r.office)) + '">' +
       '<span class="d1-led-hd">' +
         personLink(r.pid, r.name, 'd1-led-a') +
+        yourRepBadge(r.pid) +
         (r.office ? '<span class="d1-led-o">' + esc(r.office) + '</span>' : '') +
       '</span>' + chip +
       (r.viaParent ? '<span class="d1-led-via" data-pdx-led-via="' + esc(r.viaParent) + '">' +
