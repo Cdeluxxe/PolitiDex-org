@@ -220,6 +220,49 @@
     }
     .pdx-stx-note a { color: #f5d77a; }
 
+    /* ── THE "ISSUES SET" CHIP ─────────────────────────────────────────────
+       Always in the fixed shell bar, between the mark and the two room links,
+       so it is on screen at the very top on mobile and desktop and stays there
+       while the reader scrolls. It reads the reader's own saved stances
+       (pdx_my_stances_v1) and says "0 issues set" until they set one, which is
+       the nudge. Gold hairline and navy glass to match the rotunda hero below. */
+    .pdx-stx-setchip {
+      display: inline-flex; align-items: center; gap: 0.4rem; flex: 0 1 auto; min-width: 0;
+      margin: 0 auto; cursor: pointer; white-space: nowrap;
+      min-height: 2rem; padding: 0.3rem 0.75rem; border-radius: 999px;
+      border: 1px solid rgba(241, 207, 106, 0.55);
+      background: linear-gradient(180deg, rgba(20, 28, 48, 0.92), rgba(11, 17, 32, 0.92));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 14px rgba(245, 200, 66, 0.08);
+      color: #f1cf6a; font: 700 0.78rem/1 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .pdx-stx-setchip:hover, .pdx-stx-setchip:focus-visible {
+      border-color: rgba(241, 207, 106, 0.9); color: #fff3c4; outline: none;
+      background: linear-gradient(180deg, rgba(34, 44, 70, 0.95), rgba(16, 24, 42, 0.95));
+    }
+    .pdx-stx-setchip:focus-visible { box-shadow: 0 0 0 2px rgba(241, 207, 106, 0.45); }
+    .pdx-stx-setchip-dot {
+      width: 0.5rem; height: 0.5rem; border-radius: 50%; flex: 0 0 auto;
+      background: #f1cf6a; box-shadow: 0 0 0 3px rgba(241, 207, 106, 0.16);
+    }
+    .pdx-stx-setchip[data-count="0"] .pdx-stx-setchip-dot { background: transparent; box-shadow: inset 0 0 0 1.5px #f1cf6a; }
+    .pdx-stx-setchip-n { font-size: 0.95rem; color: #fff3c4; letter-spacing: 0.02em; }
+    .pdx-stx-setchip.is-bump { animation: pdx-stx-bump 0.45s ease; }
+    /* The All-Seeing Eye strip (compass-overlay.js) is sticky at top: 0 with a
+       z-index above this fixed bar, so once the reader scrolled it parked over
+       the bar and hid the chip. On this document it parks just below the bar
+       instead, which keeps the chip on screen the whole way down. */
+    #pdx-compass-standalone-strip { top: var(--pdx-chrome) !important; }
+    @keyframes pdx-stx-bump { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .pdx-stx-setchip.is-bump { animation: none; } }
+    @media (max-width: 420px) {
+      .pdx-stx-setchip { padding: 0.28rem 0.55rem; font-size: 0.72rem; letter-spacing: 0.05em; gap: 0.3rem; }
+      .pdx-stx-link { padding: 0.3rem 0.45rem; letter-spacing: 0.08em; }
+      .pdx-stx-links { gap: 0.3rem; }
+      .pdx-stx-bar { gap: 0.45rem; padding-left: 0.7rem; padding-right: 0.7rem; }
+    }
+
     /* The door from this shelf to the standalone Spotlights hub (/spotlights).
        The shelf itself stays here; this is only a link to the room that holds
        every Spotlight category. */
@@ -283,6 +326,10 @@
        other shell. ═══════════════════════════════════════════════════════ -->
   <header class="pdx-stx-bar">
     <a class="pdx-stx-wordmark" href="/" id="pdx-stx-home-mark"><img src="/assets/pdx-mark-header.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
+    <button type="button" class="pdx-stx-setchip" id="pdx-stx-setchip" data-count="0" aria-live="polite" title="See the issues you have set, or start setting your stances">
+      <span class="pdx-stx-setchip-dot" aria-hidden="true"></span>
+      <span class="pdx-stx-setchip-txt"><span class="pdx-stx-setchip-n" id="pdx-stx-setchip-n">0</span> <span id="pdx-stx-setchip-w">issues set</span></span>
+    </button>
     <nav class="pdx-stx-links" aria-label="PolitiDex">
       <a class="pdx-stx-link pdx-stx-link--room" href="/evidence">Evidence locker &rarr;</a>
       <a class="pdx-stx-link" href="/" id="pdx-stx-home">&larr; Home</a>
@@ -787,6 +834,123 @@
        table, loaded for the reason ballot.html loads it: "a name with no face is
        a worse record than the one the profile already paints."
        ═══════════════════════════════════════════════════════════════════ -->
+  <!-- ══ THE "ISSUES SET" CHIP IN THE SHELL BAR ══════════════════════════════
+       Counts the reader's own saved stances from pdx_my_stances_v1 with the
+       same rules PDXStances.count() uses (a real position, not tombstoned, and
+       an issue that still exists in ISSUE_MAP once the map has loaded), so the
+       chip agrees with the Issue Guide's "You have set N issues". It reads the
+       store directly rather than loading my-stances.js up front, and prefers
+       PDXStances.count() once the Issue Guide has brought that module in.
+       Live updates: my-stances.js fires pdx-stances-change on every set,
+       remove or sync pull; other tabs arrive through the storage event; and a
+       pageshow covers a back/forward restore. Clicking it goes to the Issue
+       Guide intro on the browse view (opening it), or to the open issue's own
+       "Set your stance" block when an issue is open, so a reader at 0 can
+       start right away.
+       ═══════════════════════════════════════════════════════════════════ -->
+  <script>
+  (function () {
+    'use strict';
+    var KEY = 'pdx_my_stances_v1';
+    var chip = document.getElementById('pdx-stx-setchip');
+    if (!chip) return;
+    var nEl = document.getElementById('pdx-stx-setchip-n');
+    var wEl = document.getElementById('pdx-stx-setchip-w');
+    var last = null;
+
+    function readRaw() {
+      try {
+        if (window.PDXStore && typeof window.PDXStore.read === 'function') return window.PDXStore.read(KEY, null);
+      } catch (e) {}
+      try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; }
+    }
+    function countStored() {
+      var raw = readRaw();
+      var items = (raw && raw.items && typeof raw.items === 'object') ? raw.items : {};
+      var tombs = (raw && raw.tombstones && typeof raw.tombstones === 'object') ? raw.tombstones : {};
+      var M = (window.ISSUE_MAP && typeof window.ISSUE_MAP === 'object') ? window.ISSUE_MAP : null;
+      var mapReady = !!(M && Object.keys(M).length);
+      var n = 0;
+      Object.keys(items).forEach(function (k) {
+        var r = items[k] || {};
+        if (!k) return;
+        if (r.position !== 'support' && r.position !== 'oppose' && r.position !== 'mixed') return;
+        if (mapReady && !M[k]) return;
+        var t = tombs[k];
+        if (typeof t === 'number' && t > 0 && t >= (r.updatedAt || 0)) return;
+        n++;
+      });
+      return n;
+    }
+    function count() {
+      var PS = window.PDXStances;
+      var M = window.ISSUE_MAP;
+      if (PS && typeof PS.count === 'function' && M && Object.keys(M).length) {
+        try { var c = PS.count(); if (typeof c === 'number') return c; } catch (e) {}
+      }
+      return countStored();
+    }
+    function paint(bump) {
+      var n = count();
+      nEl.textContent = String(n);
+      wEl.textContent = (n === 1 ? 'issue set' : 'issues set');
+      chip.setAttribute('data-count', String(n));
+      chip.setAttribute('aria-label', n + (n === 1 ? ' issue set' : ' issues set') + '. ' +
+        (n === 0 ? 'Start setting your stances.' : 'Go to the issue guide and your stances.'));
+      if (bump && last !== null && last !== n) {
+        chip.classList.remove('is-bump');
+        void chip.offsetWidth;
+        chip.classList.add('is-bump');
+      }
+      last = n;
+    }
+    // Land the target just below the fixed shell bar (and the All-Seeing Eye
+    // row under it, when that row is pinned), so its heading is not hidden.
+    function offsetTop() {
+      var off = 8;
+      var bar = document.querySelector('.pdx-stx-bar');
+      if (bar) off += bar.getBoundingClientRect().height;
+      var all = document.body.querySelectorAll('*');
+      for (var i = 0; i < all.length; i++) {
+        var cs = getComputedStyle(all[i]);
+        if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        if (bar && (all[i] === bar || bar.contains(all[i]))) continue;
+        var rc = all[i].getBoundingClientRect();
+        if (rc.height > 0 && rc.height < 120 && rc.top >= 0 && rc.top <= off + 4 && rc.bottom > off && rc.width > window.innerWidth * 0.5) off = rc.bottom;
+      }
+      return off;
+    }
+    function scrollToEl(el) {
+      if (!el) return;
+      var y = el.getBoundingClientRect().top + window.scrollY - offsetTop();
+      try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+    }
+    chip.addEventListener('click', function () {
+      var detail = document.querySelector('#sl-body .sl-detail [data-ig-stance]') ||
+        document.querySelector('#sl-body .sl-detail [data-ig-guide]');
+      if (detail) { scrollToEl(detail); return; }
+      var intro = document.getElementById('ig-intro');
+      if (intro) {
+        intro.open = true;
+        scrollToEl(intro);
+        var sum = intro.querySelector('summary');
+        if (sum) { try { sum.focus({ preventScroll: true }); } catch (e) { sum.focus(); } }
+        return;
+      }
+      var firstGuide = document.querySelector('#sl-body .ig-btn');
+      scrollToEl(document.getElementById('stance-library'));
+      if (firstGuide) { try { firstGuide.focus({ preventScroll: true }); } catch (e) {} }
+    });
+
+    window.addEventListener('pdx-stances-change', function () { paint(true); });
+    window.addEventListener('storage', function (ev) { if (!ev || ev.key === null || ev.key === KEY) paint(true); });
+    window.addEventListener('pageshow', function () { paint(false); });
+    document.addEventListener('DOMContentLoaded', function () { paint(false); });
+    window.addEventListener('load', function () { paint(false); setTimeout(function () { paint(false); }, 800); });
+    paint(false);
+  })();
+  </script>
+
   <script defer src="/cmp-data.js"></script>
   <script defer src="/browse-photos.js"></script>
 
@@ -849,6 +1013,9 @@
        reads /stance-library.css, loaded render-blocking in the head. -->
   <script defer src="/spotlight-hub.js"></script>
   <script defer src="/stance-library.js"></script>
+  <script defer src="/issue-subtopic-tree-data.js"></script>
+  <script defer src="/issue-subtopic-tree.js"></script>
+  <script defer src="/issue-guide.js"></script>
 
   <script defer src="/compass-overlay.js"></script>
 </body>

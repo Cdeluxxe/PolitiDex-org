@@ -128,6 +128,40 @@
       '<p class="pdxif-sunlight-n">' + esc(SUNLIGHT_NOTE[k]) + '</p>' +
       '</aside>';
   }
+  var _istPromise = null;
+  function loadSubtopicTree(k) {
+    function run() {
+      var T = window.PDXIssueSubtopicTree;
+      if (!T) return;
+      try { T.mountStrip(k); } catch (e) {}
+    }
+    try { (window.__pdxIstPending = window.__pdxIstPending || []).push(['strip', k]); } catch (e) {}
+    if (window.PDXIssueSubtopicTree && window.PDX_ISSUE_SUBTOPIC_DATA) {
+      try { window.__pdxIstPending = []; } catch (e) {}
+      run(); return;
+    }
+    function load(src) {
+      return new Promise(function (resolve) {
+        try {
+          var s = document.createElement('script');
+          s.src = src; s.async = true;
+          s.onload = function () { resolve(true); };
+          s.onerror = function () { resolve(false); };
+          (document.head || document.documentElement).appendChild(s);
+        } catch (e) { resolve(false); }
+      });
+    }
+    if (!_istPromise) {
+      var first = window.PDX_ISSUE_SUBTOPIC_DATA ? Promise.resolve(true) : load('/issue-subtopic-tree-data.js');
+      _istPromise = first.then(function () {
+        return window.PDXIssueSubtopicTree ? true : load('/issue-subtopic-tree.js');
+      });
+    }
+    _istPromise.then(function () {
+      setTimeout(function () { try { window.__pdxIstPending = []; } catch (e) {} run(); }, 0);
+    });
+  }
+
   function paintSunlight(key) {
     var host = el(ID_SUNLIGHT);
     if (!host) return;
@@ -1494,6 +1528,9 @@
     } catch (e) {}
     paintTopicBills(k);
     paintSunlight(k);
+    // Issue Subtopic Tree strip: parent, siblings and subtopics, loaded on demand
+    // so this document gains no extra <script> tag.
+    try { loadSubtopicTree(k); } catch (e) {}
     hideTopicCrawl();
     return true;
   }
