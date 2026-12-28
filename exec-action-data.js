@@ -23476,6 +23476,1005 @@
             "note": "Signed October 13, 2020 and published October 16, 2020 at 85 FR 65643. The register's disposition record for this document reads: 'See: EO 13855, December 21, 2018'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13956",
+        "executiveOrderNumber": 13956,
+        "title": "Modernizing America's Water Resource Management and Water Infrastructure",
+        "actedAt": "2020-10-13",
+        "publishedAt": "2020-10-16",
+        "term": "45",
+        "frCitation": "85 FR 65647",
+        "frDocumentNumber": "2020-23116",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/16/2020-23116/modernizing-americas-water-resource-management-and-water-infrastructure",
+        "sourceLabel": "Federal Register — Executive Order 13956, 85 FR 65647",
+        "issues": [
+          {
+            "issueKey": "water_storage",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a White House Water Subcabinet and told it to recommend ways to increase water storage, keep water supplies reliable and prepare for drought, including building more storage and updating how existing dams are operated.",
+            "rationale": "Section 3 establishes the interagency Water Policy Committee known as the Water Subcabinet. Section 5(a) directs it to recommend 'Actions to increase water storage, water supply reliability, and drought resiliency, including through: (i) developing additional storage capacity, including an examination of operational changes and opportunities to update dam water control manuals for existing facilities'."
+          },
+          {
+            "issueKey": "water",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed federal agencies to coordinate on managing the nation's water, including improving water quality, protecting drinking water sources, restoring waters such as the Great Lakes and the Everglades, and expanding water reuse.",
+            "rationale": "Section 2(c) makes it policy to 'Efficiently and effectively manage America's water resources'. Section 5(b) calls for actions 'to improve water quality, source water protection, and nutrient management; to promote restoration activities', naming the Great Lakes Restoration Initiative and the Comprehensive Everglades Restoration Plan, and section 5(c)(ii) names the National Water Reuse Action Plan."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Ordered coordinated federal planning to maintain and modernize water infrastructure, including drinking water, wastewater, irrigation, flood control, storage and river transportation systems.",
+            "rationale": "Section 7 directs the Water Subcabinet to 'identify and recommend actions and priorities ... to support integrated planning and coordination among agencies to maintain and modernize our Nation's water infrastructure, including for drinking water, desalination, water reuse, wastewater, irrigation, flood control, transportation on our rivers and inland waterways, and water storage and conveyance'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13956 document record, 85 FR 65647",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/16/2020-23116/modernizing-americas-water-resource-management-and-water-infrastructure",
+            "note": "Signed October 13, 2020 and published October 16, 2020 at 85 FR 65647. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13958",
+        "executiveOrderNumber": 13958,
+        "title": "Establishing the President's Advisory 1776 Commission",
+        "actedAt": "2020-11-02",
+        "publishedAt": "2020-11-05",
+        "term": "45",
+        "frCitation": "85 FR 70951",
+        "frDocumentNumber": "2020-24793",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/05/2020-24793/establishing-the-presidents-advisory-1776-commission",
+        "sourceLabel": "Federal Register — Executive Order 13958, 85 FR 70951",
+        "issues": [
+          {
+            "issueKey": "civics_education",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created the President's Advisory 1776 Commission to promote teaching of the American founding, set up a Presidential 1776 Award for students' knowledge of the founding, and told agencies to prioritize the American founding in federal civics and history grants.",
+            "rationale": "Section 2(a) establishes the 1776 Commission 'to better enable a rising generation to understand the history and principles of the founding of the United States in 1776'. Section 2(c)(iii) creates a Presidential 1776 Award for student knowledge of the founding, and section 4 directs the Education Department's American History and Civics programs and the Defense Department's civics pilot to 'prioritize Federal resources ... to promote patriotic education'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13958 document record, 85 FR 70951",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/05/2020-24793/establishing-the-presidents-advisory-1776-commission",
+            "note": "Signed November 2, 2020 and published November 5, 2020 at 85 FR 70951. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13985 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13958 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/05/2020-24793/establishing-the-presidents-advisory-1776-commission",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 13985, January 1, 2021' and 'See: EO 14190, January 29, 2025'. Section 10(c) of Executive Order 13985, signed January 20, 2021, reads: 'Executive Order 13958 of November 2, 2020 (Establishing the President's Advisory 1776 Commission), is hereby revoked.' The register dates that revocation January 1, 2021, while Executive Order 13985 itself is dated January 20, 2021, so this row uses the date of the revoking order. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13959",
+        "executiveOrderNumber": 13959,
+        "title": "Addressing the Threat From Securities Investments That Finance Communist Chinese Military Companies",
+        "actedAt": "2020-11-12",
+        "publishedAt": "2020-11-17",
+        "term": "45",
+        "frCitation": "85 FR 73185",
+        "frDocumentNumber": "2020-25459",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/17/2020-25459/addressing-the-threat-from-securities-investments-that-finance-communist-chinese-military-companies",
+        "sourceLabel": "Federal Register — Executive Order 13959, 85 FR 73185",
+        "issues": [
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Declared a national emergency and barred Americans from buying publicly traded stocks and related investments in companies identified as Communist Chinese military companies, to stop U.S. investment money from financing China's military buildup.",
+            "rationale": "The order declares 'a national emergency with respect to this threat'. Section 1(a)(i) prohibits, beginning January 11, 2021, 'any transaction in publicly traded securities, or any securities that are derivative of, or are designed to provide investment exposure to such securities, of any Communist Chinese military company ... by any United States person'."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Targeted the Chinese companies that support China's military and intelligence services, aiming to cut off the U.S. capital those companies raise by selling securities to American investors.",
+            "rationale": "The order finds that the People's Republic of China 'is increasingly exploiting United States capital to resource and to enable the development and modernization of its military, intelligence, and other security apparatuses' through its Military-Civil Fusion strategy, and that this 'constitutes an unusual and extraordinary threat ... to the national security, foreign policy, and economy of the United States'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13959 document record, 85 FR 73185",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/17/2020-25459/addressing-the-threat-from-securities-investments-that-finance-communist-chinese-military-companies",
+            "note": "Signed November 12, 2020 and published November 17, 2020 at 85 FR 73185. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-06-03",
+            "authority": "Executive Order 14032 of June 3, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13959 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/17/2020-25459/addressing-the-threat-from-securities-investments-that-finance-communist-chinese-military-companies",
+            "note": "The disposition note on the register's own record for this document reads: 'Amended by: EO 13974, January 13, 2021', 'Superseded in part by: EO 14032, June 3, 2021' and 'See: Notice of November 3, 2026 (91 FR 69953)'. Executive Order 13974 of January 13, 2021 amended the divestment and possession provisions of this order. Section 1 of Executive Order 14032 states that 'Sections 1 through 5 of Executive Order 13959, as amended by Executive Order 13974 ... are hereby replaced and superseded in their entirety', and section 2 replaces its Annex. The replacement kept and broadened the ban on U.S. investment in listed Chinese companies, so the investment prohibition continued under the later order's text. The notice of November 3, 2026 continued the national emergency. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13960",
+        "executiveOrderNumber": 13960,
+        "title": "Promoting the Use of Trustworthy Artificial Intelligence in the Federal Government",
+        "actedAt": "2020-12-03",
+        "publishedAt": "2020-12-08",
+        "term": "45",
+        "frCitation": "85 FR 78939",
+        "frDocumentNumber": "2020-27065",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/08/2020-27065/promoting-the-use-of-trustworthy-artificial-intelligence-in-the-federal-government",
+        "sourceLabel": "Federal Register — Executive Order 13960, 85 FR 78939",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Encouraged federal agencies to keep adopting artificial intelligence to improve government services and operations, building on the earlier order on American leadership in artificial intelligence.",
+            "rationale": "Section 2(a) states the policy 'to promote the innovation and use of AI, where appropriate, to improve Government operations and services', and section 1 says the order aligns with Executive Order 13859, Maintaining American Leadership in Artificial Intelligence."
+          },
+          {
+            "issueKey": "ai_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Set common principles for how federal agencies design, buy and use artificial intelligence, including that it be lawful, accurate, secure, understandable, traceable and regularly monitored, with guidance from the Office of Management and Budget.",
+            "rationale": "Section 3 lists the Principles for Use of AI in Government, including 'Lawful and respectful of our Nation's values', 'Accurate, reliable, and effective', 'Safe, secure, and resilient', 'Understandable', 'Responsible and traceable' and 'Regularly monitored'. Section 2(c) provides that the Principles 'shall be governed by common policy guidance issued by the Office of Management and Budget'. The principles govern federal agency use of AI, not private developers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13960 document record, 85 FR 78939",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/08/2020-27065/promoting-the-use-of-trustworthy-artificial-intelligence-in-the-federal-government",
+            "note": "Signed December 3, 2020 and published December 8, 2020 at 85 FR 78939. The register's disposition record for this document reads: 'See: EO 13859, February 11, 2019; EO 14319, July 23, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13961",
+        "executiveOrderNumber": 13961,
+        "title": "Governance and Integration of Federal Mission Resilience",
+        "actedAt": "2020-12-07",
+        "publishedAt": "2020-12-10",
+        "term": "45",
+        "frCitation": "85 FR 79379",
+        "frDocumentNumber": "2020-27353",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/10/2020-27353/governance-and-integration-of-federal-mission-resilience",
+        "sourceLabel": "Federal Register — Executive Order 13961, 85 FR 79379",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13961 document record, 85 FR 79379",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/10/2020-27353/governance-and-integration-of-federal-mission-resilience",
+            "note": "Signed December 7, 2020 and published December 10, 2020 at 85 FR 79379. The register's disposition record for this document reads: 'Amends: EO 13618, July 6, 2012 / Revoked in part by: EO 14146, January 19, 2025 / See: EO 14239, March 18, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13962",
+        "executiveOrderNumber": 13962,
+        "title": "Ensuring Access to United States Government COVID-19 Vaccines",
+        "actedAt": "2020-12-08",
+        "publishedAt": "2020-12-11",
+        "term": "45",
+        "frCitation": "85 FR 79777",
+        "frDocumentNumber": "2020-27455",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/11/2020-27455/ensuring-access-to-united-states-government-covid-19-vaccines",
+        "sourceLabel": "Federal Register — Executive Order 13962, 85 FR 79777",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Made it U.S. policy that Americans get priority access to free COVID-19 vaccines, directed health officials to secure enough doses for every American who chose to be vaccinated, and allowed international access only after American needs were met.",
+            "rationale": "Section 2 states: 'It is the policy of the United States to ensure Americans have priority access to free, safe, and effective COVID-19 vaccines.' Section 3(c) directs the Secretary of Health and Human Services to 'ensure that a sufficient supply of COVID-19 vaccine doses is available for all Americans who choose to be vaccinated', and section 4 allows international access only after that supply exists."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed the Department of Health and Human Services, through Operation Warp Speed, to coordinate with states, territories and tribes so COVID-19 vaccines reached the American people quickly, giving first access to the vulnerable.",
+            "rationale": "Section 3(a) directs the Secretary of Health and Human Services, through Operation Warp Speed, to 'ensure safe and effective COVID-19 vaccines are available to the American people, coordinating with public and private entities'. Section 3(b) directs that the vulnerable United States populations have first access to such vaccines."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13962 document record, 85 FR 79777",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/11/2020-27455/ensuring-access-to-united-states-government-covid-19-vaccines",
+            "note": "Signed December 8, 2020 and published December 11, 2020 at 85 FR 79777. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13963",
+        "executiveOrderNumber": 13963,
+        "title": "Providing an Order of Succession Within the Department of Defense",
+        "actedAt": "2020-12-10",
+        "publishedAt": "2020-12-15",
+        "term": "45",
+        "frCitation": "85 FR 81331",
+        "frDocumentNumber": "2020-27739",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/15/2020-27739/providing-an-order-of-succession-within-the-department-of-defense",
+        "sourceLabel": "Federal Register — Executive Order 13963, 85 FR 81331",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13963 document record, 85 FR 81331",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/15/2020-27739/providing-an-order-of-succession-within-the-department-of-defense",
+            "note": "Signed December 10, 2020 and published December 15, 2020 at 85 FR 81331. The register's disposition record for this document reads: 'Revokes: EO 13533, March 1, 2010'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13964",
+        "executiveOrderNumber": 13964,
+        "title": "Rebranding United States Foreign Assistance To Advance American Influence",
+        "actedAt": "2020-12-10",
+        "publishedAt": "2020-12-15",
+        "term": "45",
+        "frCitation": "85 FR 81333",
+        "frDocumentNumber": "2020-27740",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/15/2020-27740/rebranding-united-states-foreign-assistance-to-advance-american-influence",
+        "sourceLabel": "Federal Register — Executive Order 13964, 85 FR 81333",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13964 document record, 85 FR 81333",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/15/2020-27740/rebranding-united-states-foreign-assistance-to-advance-american-influence",
+            "note": "Signed December 10, 2020 and published December 15, 2020 at 85 FR 81333. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-05-14",
+            "authority": "Executive Order 14029 of May 14, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13964 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/15/2020-27740/rebranding-united-states-foreign-assistance-to-advance-american-influence",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 14029, May 14, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13965",
+        "executiveOrderNumber": 13965,
+        "title": "Providing for the Closing of Executive Departments and Agencies of the Federal Government on December 24, 2020",
+        "actedAt": "2020-12-11",
+        "publishedAt": "2020-12-16",
+        "term": "45",
+        "frCitation": "85 FR 81337",
+        "frDocumentNumber": "2020-27807",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/16/2020-27807/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on",
+        "sourceLabel": "Federal Register — Executive Order 13965, 85 FR 81337",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13965 document record, 85 FR 81337",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/16/2020-27807/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on",
+            "note": "Signed December 11, 2020 and published December 16, 2020 at 85 FR 81337. The register's disposition record for this document reads: 'See: EO 11582, February 11, 1971'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13966",
+        "executiveOrderNumber": 13966,
+        "title": "Increasing Economic and Geographic Mobility",
+        "actedAt": "2020-12-14",
+        "publishedAt": "2020-12-17",
+        "term": "45",
+        "frCitation": "85 FR 81777",
+        "frDocumentNumber": "2020-27948",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/17/2020-27948/increasing-economic-and-geographic-mobility",
+        "sourceLabel": "Federal Register — Executive Order 13966, 85 FR 81777",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set a federal policy of cutting back occupational licensing rules, encouraging states to use the least restrictive licensing needed to protect health and safety and to recognize licenses workers already hold from other states.",
+            "rationale": "Section 1 states: 'it is the policy of the United States Government to support occupational regulation reform throughout the Nation'. Its principles call for licensing criteria 'least restrictive to competition sufficient to protect consumers from significant and demonstrable harm' and for states to license people who already hold a license in good standing from another state."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to make it easier for workers to move between states and change jobs by reducing licensing requirements that force them to get new licenses when they relocate, including for people with criminal records.",
+            "rationale": "Section 1 says the purpose 'is to reduce the burden of occupational regulations in order to promote the free practice of commerce, lower consumer costs, and increase economic and geographic mobility', and notes that licensing rules 'reduce worker mobility, disproportionately harm low-income Americans'. Principle 4 encourages people with criminal records to seek a preliminary licensing decision."
+          },
+          {
+            "issueKey": "military_pay_families",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Called for accommodations for military spouses who need occupational licenses after moving because of a service member's change of station orders.",
+            "rationale": "Principle 6 states: 'Accommodations should be made for any applicant for an occupational license who is the spouse of an active duty member of the uniformed services and who is relocating with the member due to the member's official permanent change of station orders.' The order encourages states rather than requiring them."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13966 document record, 85 FR 81777",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/17/2020-27948/increasing-economic-and-geographic-mobility",
+            "note": "Signed December 14, 2020 and published December 17, 2020 at 85 FR 81777. The register's disposition record for this document reads: 'See: EO 13777, February 24, 2017'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13967",
+        "executiveOrderNumber": 13967,
+        "title": "Promoting Beautiful Federal Civic Architecture",
+        "actedAt": "2020-12-18",
+        "publishedAt": "2020-12-23",
+        "term": "45",
+        "frCitation": "85 FR 83739",
+        "frDocumentNumber": "2020-28605",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/23/2020-28605/promoting-beautiful-federal-civic-architecture",
+        "sourceLabel": "Federal Register — Executive Order 13967, 85 FR 83739",
+        "issues": [
+          {
+            "issueKey": "civics_education",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Made traditional and classical architecture the preferred style for federal public buildings, and the default in Washington, D.C., citing the Founders' use of classical design to connect public buildings with civic virtue.",
+            "rationale": "Section 2(a) states that architecture, 'with particular regard for traditional and classical architecture', that uplifts public spaces is the preferred architecture for applicable federal public buildings, and that 'In the District of Columbia, classical architecture shall be the preferred and default architecture'. Section 1 describes the Founders' use of classical architecture to remind citizens of their rights and responsibilities."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13967 document record, 85 FR 83739",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/23/2020-28605/promoting-beautiful-federal-civic-architecture",
+            "note": "Signed December 18, 2020 and published December 23, 2020 at 85 FR 83739. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-02-24",
+            "authority": "Executive Order 14018 of February 24, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13967 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/23/2020-28605/promoting-beautiful-federal-civic-architecture",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 14018, February 24, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13968",
+        "executiveOrderNumber": 13968,
+        "title": "Promoting Redemption of Savings Bonds",
+        "actedAt": "2020-12-18",
+        "publishedAt": "2020-12-23",
+        "term": "45",
+        "frCitation": "85 FR 83745",
+        "frDocumentNumber": "2020-28606",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/23/2020-28606/promoting-redemption-of-savings-bonds",
+        "sourceLabel": "Federal Register — Executive Order 13968, 85 FR 83745",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13968 document record, 85 FR 83745",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/23/2020-28606/promoting-redemption-of-savings-bonds",
+            "note": "Signed December 18, 2020 and published December 23, 2020 at 85 FR 83745. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13970",
+        "executiveOrderNumber": 13970,
+        "title": "Adjustments of Certain Rates of Pay",
+        "actedAt": "2020-12-31",
+        "publishedAt": "2021-01-06",
+        "term": "45",
+        "frCitation": "86 FR 421",
+        "frDocumentNumber": "2021-00040",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/06/2021-00040/adjustments-of-certain-rates-of-pay",
+        "sourceLabel": "Federal Register — Executive Order 13970, 86 FR 421",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13970 document record, 86 FR 421",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/06/2021-00040/adjustments-of-certain-rates-of-pay",
+            "note": "Signed December 31, 2020 and published January 6, 2021 at 86 FR 421. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-12-22",
+            "authority": "Executive Order 14061 of December 22, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13970 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/06/2021-00040/adjustments-of-certain-rates-of-pay",
+            "note": "The disposition note on the register's own record for this document reads: 'Supersedes: EO 13901, December 26, 2019' and 'Superseded by: EO 14061, December 22, 2021'. The pay schedules it set were replaced by the next annual pay order, so it no longer stands as the operative instrument. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13972",
+        "executiveOrderNumber": 13972,
+        "title": "Promoting Small Modular Reactors for National Defense and Space Exploration",
+        "actedAt": "2021-01-05",
+        "publishedAt": "2021-01-14",
+        "term": "45",
+        "frCitation": "86 FR 3727",
+        "frDocumentNumber": "2021-01013",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/14/2021-01013/promoting-small-modular-reactors-for-national-defense-and-space-exploration",
+        "sourceLabel": "Federal Register — Executive Order 13972, 86 FR 3727",
+        "issues": [
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Promoted small modular and micro nuclear reactors, ordered a demonstration of a licensed micro-reactor at a military installation, and directed work on a domestic supply of the advanced nuclear fuel those reactors need.",
+            "rationale": "Section 2 states the policy 'to promote advanced reactor technologies, including small modular reactors'. Section 3(a) directs the Secretary of Defense to plan a demonstration of 'a Nuclear Regulatory Commission-licensed micro-reactor at a domestic military installation', and section 6(b) directs the Secretary of Energy to complete a demonstration of U.S.-origin enrichment technology for high-assay low-enriched uranium."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to give military bases and defense missions more secure, independent power through transportable micro-reactors, and to develop nuclear power and propulsion for space.",
+            "rationale": "Section 3(b) names defense considerations such as 'the ability to provide resilient, independent energy delivery to installations in the event that connections to an electrical grid are compromised'. Section 4(b) directs analysis of military uses for space nuclear power and propulsion and a transportable micro-reactor prototype."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Supported reviving the domestic nuclear energy industry and building a U.S. supply of advanced reactor fuel, including a plan to move enrichment technology into private commercial use.",
+            "rationale": "Section 1 says the purpose includes taking 'an important additional step to revitalize the United States nuclear energy sector', and section 6(b) directs the Secretary of Energy to 'develop a plan to promote successful transition of this technology to the private sector for commercial adoption'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13972 document record, 86 FR 3727",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/14/2021-01013/promoting-small-modular-reactors-for-national-defense-and-space-exploration",
+            "note": "Signed January 5, 2021 and published January 14, 2021 at 86 FR 3727. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13973",
+        "executiveOrderNumber": 13973,
+        "title": "Providing an Order of Succession Within the Environmental Protection Agency",
+        "actedAt": "2021-01-08",
+        "publishedAt": "2021-01-15",
+        "term": "45",
+        "frCitation": "86 FR 3733",
+        "frDocumentNumber": "2021-01094",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/15/2021-01094/providing-an-order-of-succession-within-the-environmental-protection-agency",
+        "sourceLabel": "Federal Register — Executive Order 13973, 86 FR 3733",
+        "issues": [],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13973 document record, 86 FR 3733",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/15/2021-01094/providing-an-order-of-succession-within-the-environmental-protection-agency",
+            "note": "Signed January 8, 2021 and published January 15, 2021 at 86 FR 3733. The register's disposition record for this document reads: 'Revokes: EO 13763, January 13, 2017'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13974",
+        "executiveOrderNumber": 13974,
+        "title": "Amending Executive Order 13959--Addressing the Threat From Securities Investments That Finance Communist Chinese Military Companies",
+        "actedAt": "2021-01-13",
+        "publishedAt": "2021-01-19",
+        "term": "45",
+        "frCitation": "86 FR 4875",
+        "frDocumentNumber": "2021-01228",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/19/2021-01228/amending-executive-order-13959--addressing-the-threat-from-securities-investments-that-finance",
+        "sourceLabel": "Federal Register — Executive Order 13974, 86 FR 4875",
+        "issues": [
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Tightened the ban on U.S. investment in Communist Chinese military companies by also prohibiting Americans from continuing to hold those securities after the divestment deadline, and by clarifying which companies and subsidiaries the ban covers.",
+            "rationale": "Section 1 amends Executive Order 13959 to add: 'Effective at 11:59 p.m. eastern standard time on November 11, 2021, possession of any such securities by a United States person is prohibited.' Section 2 revises the definition of Communist Chinese military company to cover listed subsidiaries and companies operating in the United States."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13974 document record, 86 FR 4875",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/19/2021-01228/amending-executive-order-13959--addressing-the-threat-from-securities-investments-that-finance",
+            "note": "Signed January 13, 2021 and published January 19, 2021 at 86 FR 4875. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-06-03",
+            "authority": "Executive Order 14032 of June 3, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13974 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/19/2021-01228/amending-executive-order-13959--addressing-the-threat-from-securities-investments-that-finance",
+            "note": "The disposition note on the register's own record for this document reads: 'Amends: EO 13959, November 12, 2020', 'Revoked by: EO 14032, June 3, 2021' and 'See: Notice of November 3, 2026 (91 FR 69953)'. Section 4 of Executive Order 14032 states: 'Executive Order 13974 is hereby revoked in its entirety.' The investment restrictions themselves were replaced and broadened by Executive Order 14032 rather than ended. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13975",
+        "executiveOrderNumber": 13975,
+        "title": "Encouraging Buy American Policies for the United States Postal Service",
+        "actedAt": "2021-01-14",
+        "publishedAt": "2021-01-21",
+        "term": "45",
+        "frCitation": "86 FR 6547",
+        "frDocumentNumber": "2021-01469",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/21/2021-01469/encouraging-buy-american-policies-for-the-united-states-postal-service",
+        "sourceLabel": "Federal Register — Executive Order 13975, 86 FR 6547",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Encouraged the U.S. Postal Service to strengthen its preference for American-made goods in purchasing, matching the stronger Buy American price preferences and domestic content rules ordered for federal agencies.",
+            "rationale": "Section 3(b) says that to 'further promote my Administration's Buy American policy goals, USPS is encouraged to consider similar changes to its Buy American domestic procurement preferences'. Section 4 encourages the Postmaster General to amend Postal Service purchasing rules to match federal price differentials and foreign origin rules."
+          },
+          {
+            "issueKey": "postal_service",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Asked the Postal Service to align its own purchasing rules with federal Buy American standards, though it encouraged rather than required the change.",
+            "rationale": "Section 4 encourages the United States Postmaster General to consider amendments to the Postal Service Supplying Principles and Practices so they conform with Federal Acquisition Regulation provisions on Buy American preferences."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13975 document record, 86 FR 6547",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/21/2021-01469/encouraging-buy-american-policies-for-the-united-states-postal-service",
+            "note": "Signed January 14, 2021 and published January 21, 2021 at 86 FR 6547. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-25",
+            "authority": "Executive Order 14006 of January 25, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13975 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/21/2021-01469/encouraging-buy-american-policies-for-the-united-states-postal-service",
+            "note": "The disposition note on the register's own record for this document reads: 'See: EO 13788, April 18, 2017; EO 13858, January 31, 2019; EO 13881, July 15, 2019' and 'Revoked by: EO 14006, January 25, 2021'. The register dates the revocation January 25, 2021, and Executive Order 14006 is dated January 26, 2021, so this row uses the date the register records. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13976",
+        "executiveOrderNumber": 13976,
+        "title": "Establishing the Wildland Fire Management Policy Committee",
+        "actedAt": "2021-01-14",
+        "publishedAt": "2021-01-21",
+        "term": "45",
+        "frCitation": "86 FR 6549",
+        "frDocumentNumber": "2021-01476",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/21/2021-01476/establishing-the-wildland-fire-management-policy-committee",
+        "sourceLabel": "Federal Register — Executive Order 13976, 86 FR 6549",
+        "issues": [
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a Wildland Fire Subcabinet to coordinate federal wildfire policy, including funding for clearing hazardous fuels, wildfire response, recovery after fires and keeping trained firefighters available year round.",
+            "rationale": "Section 3 establishes the interagency Wildland Fire Management Policy Committee known as the Wildland Fire Subcabinet. Section 5 directs it to write a strategic plan covering 'preparedness resources, initial attack response, extended attack and large-fire support, post-wildfire rehabilitation, and hazardous fuels', and section 5(f) covers personnel policies for 'the year-round availability of a well-trained firefighting force'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13976 document record, 86 FR 6549",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/21/2021-01476/establishing-the-wildland-fire-management-policy-committee",
+            "note": "Signed January 14, 2021 and published January 21, 2021 at 86 FR 6549. The register's disposition record for this document reads: 'See: EO 13855, December 21, 2018'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13977",
+        "executiveOrderNumber": 13977,
+        "title": "Protecting Law Enforcement Officers, Judges, Prosecutors, and Their Families",
+        "actedAt": "2021-01-18",
+        "publishedAt": "2021-01-22",
+        "term": "45",
+        "frCitation": "86 FR 6803",
+        "frDocumentNumber": "2021-01635",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01635/protecting-law-enforcement-officers-judges-prosecutors-and-their-families",
+        "sourceLabel": "Federal Register — Executive Order 13977, 86 FR 6803",
+        "issues": [
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed agencies to remove obstacles that kept current and retired federal law enforcement officers from carrying concealed firearms, let federal prosecutors be deputized to carry firearms when threatened, and prioritized prosecuting violence against officers, judges and prosecutors and their families.",
+            "rationale": "Section 2(a) makes it policy 'to remove any undue obstacle preventing current or retired Federal law enforcement officers from carrying a concealed firearm as allowed under the Law Enforcement Officers Safety Act of 2004'. Section 3 directs a rule granting federal prosecutors special deputation to carry firearms when they or their families face risk, and section 4(b) directs the Attorney General to 'prioritize the investigation and prosecution of Federal crimes involving actual or threatened violence against judges, prosecutors, or law enforcement officers or their family members'."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Called for legislation to increase penalties for threatening or attacking federal judges, prosecutors and law enforcement officers and their families.",
+            "rationale": "Section 5 directs the Attorney General to propose legislation that would 'increase penalties for threatened and actual violence against Federal judges, prosecutors, and law enforcement officers and their families'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13977 document record, 86 FR 6803",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01635/protecting-law-enforcement-officers-judges-prosecutors-and-their-families",
+            "note": "Signed January 18, 2021 and published January 22, 2021 at 86 FR 6803. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13978",
+        "executiveOrderNumber": 13978,
+        "title": "Building the National Garden of American Heroes",
+        "actedAt": "2021-01-18",
+        "publishedAt": "2021-01-22",
+        "term": "45",
+        "frCitation": "86 FR 6809",
+        "frDocumentNumber": "2021-01643",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01643/building-the-national-garden-of-american-heroes",
+        "sourceLabel": "Federal Register — Executive Order 13978, 86 FR 6809",
+        "issues": [
+          {
+            "issueKey": "civics_education",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Moved ahead with building the National Garden of American Heroes, named the Americans to be honored with statues there, and directed the Interior Secretary to pick a site and proceed with construction.",
+            "rationale": "Section 1 says this order revises Executive Order 13934, which made it policy to establish the National Garden of American Heroes. Section 3 lists the individuals whose statues the Garden should include, and section 4 amends Executive Order 13934 so the Interior Secretary 'shall identify a site suitable for the establishment of the National Garden' and 'proceed with construction'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13978 document record, 86 FR 6809",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01643/building-the-national-garden-of-american-heroes",
+            "note": "Signed January 18, 2021 and published January 22, 2021 at 86 FR 6809. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-05-14",
+            "authority": "Executive Order 14029 of May 14, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13978 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01643/building-the-national-garden-of-american-heroes",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 14029, May 14, 2021'. The order no longer stood from that date until the reinstatement recorded in the next row. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          },
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-29",
+            "authority": "Executive Order 14189 of January 29, 2025, which reinstated it",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13978 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01643/building-the-national-garden-of-american-heroes",
+            "note": "The disposition note on the register's own record for this document reads: 'Amends: EO 13934, July 3, 2020 / Revoked by: EO 14029, May 14, 2021 / Reinstated by: EO 14189, January 29, 2025'. Executive Order 14189, signed January 29, 2025 and published February 3, 2025, reinstated this order, so it stands again. Reinstatement by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13979",
+        "executiveOrderNumber": 13979,
+        "title": "Ensuring Democratic Accountability in Agency Rulemaking",
+        "actedAt": "2021-01-18",
+        "publishedAt": "2021-01-22",
+        "term": "45",
+        "frCitation": "86 FR 6813",
+        "frDocumentNumber": "2021-01644",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01644/ensuring-democratic-accountability-in-agency-rulemaking",
+        "sourceLabel": "Federal Register — Executive Order 13979, 86 FR 6813",
+        "issues": [
+          {
+            "issueKey": "checks_balances",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Required that federal agency rules be signed and started only by senior political appointees chosen under the President, rather than by career officials, so that rulemaking stayed accountable to elected leadership.",
+            "rationale": "Section 1 says some agencies allowed 'career officials to authorize, approve, and serve as the final word on regulations', which 'undermines the power of the American people to choose who governs them'. Section 2(a) requires that agency rules 'must be signed by a senior appointee' and that 'only senior appointees may initiate the rulemaking process'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13979 document record, 86 FR 6813",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01644/ensuring-democratic-accountability-in-agency-rulemaking",
+            "note": "Signed January 18, 2021 and published January 22, 2021 at 86 FR 6813. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-02-24",
+            "authority": "Executive Order 14018 of February 24, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13979 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01644/ensuring-democratic-accountability-in-agency-rulemaking",
+            "note": "The disposition note on the register's own record for this document reads: 'See: EO 12866, September 30, 1993; Revoked by: EO 14018, February 24, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13980",
+        "executiveOrderNumber": 13980,
+        "title": "Protecting Americans From Overcriminalization Through Regulatory Reform",
+        "actedAt": "2021-01-18",
+        "publishedAt": "2021-01-22",
+        "term": "45",
+        "frCitation": "86 FR 6817",
+        "frDocumentNumber": "2021-01645",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01645/protecting-americans-from-overcriminalization-through-regulatory-reform",
+        "sourceLabel": "Federal Register — Executive Order 13980, 86 FR 6817",
+        "issues": [
+          {
+            "issueKey": "justice_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Aimed to protect people from criminal punishment for unintentionally breaking federal regulations, favoring civil or administrative enforcement of strict liability regulatory offenses and focusing criminal cases on people who knew the rule and chose not to comply.",
+            "rationale": "Section 2(b) says that where appropriate 'agencies should consider administrative or civil enforcement of strict liability regulatory offenses, rather than criminal enforcement'. Section 2(c) says criminal prosecution of regulatory offenses 'should focus on matters where a putative defendant had actual or constructive knowledge that conduct was prohibited'."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Told agencies that proposed and final rules should state plainly whether violating them can lead to criminal penalties and what state of mind must be proven.",
+            "rationale": "Section 4(a) says notices of proposed rulemaking and final rules 'should include a statement that describes whether individuals who violate any of the prohibitions ... may be subject to criminal penalties', and section 4(b) says the regulatory text should 'explicitly state a mens rea requirement'."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed agencies to publish plans for handling regulatory offenses administratively instead of referring them for criminal prosecution, easing the criminal burden of regulatory violations.",
+            "rationale": "Section 1 says the purpose 'is to alleviate regulatory burdens on Americans by ensuring that they have notice of potential criminal liability for violations of regulations'. Section 5(a) directs each agency to publish guidance 'describing its plan to administratively address regulatory offenses subject to potential criminal liability rather than refer those offenses to the Department of Justice for criminal enforcement'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13980 document record, 86 FR 6817",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01645/protecting-americans-from-overcriminalization-through-regulatory-reform",
+            "note": "Signed January 18, 2021 and published January 22, 2021 at 86 FR 6817. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-05-14",
+            "authority": "Executive Order 14029 of May 14, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13980 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01645/protecting-americans-from-overcriminalization-through-regulatory-reform",
+            "note": "The disposition note on the register's own record for this document reads: 'Revoked by: EO 14029, May 14, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13981",
+        "executiveOrderNumber": 13981,
+        "title": "Protecting the United States From Certain Unmanned Aircraft Systems",
+        "actedAt": "2021-01-18",
+        "publishedAt": "2021-01-22",
+        "term": "45",
+        "frCitation": "86 FR 6821",
+        "frDocumentNumber": "2021-01646",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01646/protecting-the-united-states-from-certain-unmanned-aircraft-systems",
+        "sourceLabel": "Federal Register — Executive Order 13981, 86 FR 6821",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Moved to stop the federal government from buying or funding drones made by foreign adversaries such as China, Russia, Iran and North Korea, and to support building drones and drone parts in the United States.",
+            "rationale": "Section 1 states the policy 'to prevent the use of taxpayer dollars to procure UAS that present unacceptable risks and are manufactured by, or contain software or critical electronic components from, foreign adversaries, and to encourage the use of domestically produced UAS', and says domestic production 'is critical for national defense and the security and strength of our defense industrial base'. Section 6(a) defines adversary country to include China, Russia, Iran and North Korea."
+          },
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Ordered a review of drones the federal government owns or operates that come from foreign adversaries, because their data could be accessed by those adversaries, and directed an assessment of the security risks.",
+            "rationale": "Section 1 says the use of drones 'manufactured and developed by foreign adversaries ... may allow this sensitive information to be accessed by or transferred to foreign adversaries'. Section 3 directs agencies to report such drones and the Director of National Intelligence to assess 'the security risks posed by the existing Federal UAS fleet'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13981 document record, 86 FR 6821",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01646/protecting-the-united-states-from-certain-unmanned-aircraft-systems",
+            "note": "Signed January 18, 2021 and published January 22, 2021 at 86 FR 6821. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13982",
+        "executiveOrderNumber": 13982,
+        "title": "Care of Veterans With Service in Uzbekistan",
+        "actedAt": "2021-01-19",
+        "publishedAt": "2021-01-25",
+        "term": "45",
+        "frCitation": "86 FR 6833",
+        "frDocumentNumber": "2021-01712",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01712/care-of-veterans-with-service-in-uzbekistan",
+        "sourceLabel": "Federal Register — Executive Order 13982, 86 FR 6833",
+        "issues": [
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed the Veterans Affairs Secretary to consider treating veterans who served in Uzbekistan from 2001 to 2005 as having served in a combat theater, which affects VA health care eligibility, and ordered a Defense Department study of toxic exposure at the Karshi-Khanabad Air Base.",
+            "rationale": "Section 1 directs the Secretary of Veterans Affairs to 'consider whether to designate veterans who served on active duty in Uzbekistan between October 1, 2001, and December 31, 2005, as veterans who served on active duty in a theater of combat operations'. Section 2 orders a study 'investigating toxic exposure by members of the Armed Forces deployed to the Karshi-Khanabad Air Base'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13982 document record, 86 FR 6833",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01712/care-of-veterans-with-service-in-uzbekistan",
+            "note": "Signed January 19, 2021 and published January 25, 2021 at 86 FR 6833. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13983",
+        "executiveOrderNumber": 13983,
+        "title": "Revocation of Executive Order 13770",
+        "actedAt": "2021-01-19",
+        "publishedAt": "2021-01-25",
+        "term": "45",
+        "frCitation": "86 FR 6835",
+        "frDocumentNumber": "2021-01713",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01713/revocation-of-executive-order-13770",
+        "sourceLabel": "Federal Register — Executive Order 13983, 86 FR 6835",
+        "issues": [
+          {
+            "issueKey": "lobbying_revolving_door",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Revoked the 2017 ethics pledge, Executive Order 13770, effective at noon on January 20, 2021, ending its requirement that executive branch appointees promise not to lobby their former agency for five years after leaving.",
+            "rationale": "Section 1 reads: 'Executive Order 13770 of January 28, 2017, Ethics Commitments by Executive Branch Appointees, is hereby revoked, effective at noon January 20, 2021.' Executive Order 13770 required appointees to pledge not to lobby their former agency for five years after leaving and not to accept gifts from registered lobbyists."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13983 document record, 86 FR 6835",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01713/revocation-of-executive-order-13770",
+            "note": "Signed January 19, 2021 and published January 25, 2021 at 86 FR 6835. The register's disposition record for this document reads: 'Revokes: EO 13770, January 28, 2017'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13984",
+        "executiveOrderNumber": 13984,
+        "title": "Taking Additional Steps To Address the National Emergency With Respect to Significant Malicious Cyber- Enabled Activities",
+        "actedAt": "2021-01-19",
+        "publishedAt": "2021-01-25",
+        "term": "45",
+        "frCitation": "86 FR 6837",
+        "frDocumentNumber": "2021-01714",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01714/taking-additional-steps-to-address-the-national-emergency-with-respect-to-significant-malicious",
+        "sourceLabel": "Federal Register — Executive Order 13984, 86 FR 6837",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed the Commerce Department to write rules requiring U.S. cloud computing providers to verify the identity of foreign customers and keep records, so foreign hackers could not easily use rented U.S. servers for cyberattacks, and allowed limits on access from places tied to malicious cyber activity.",
+            "rationale": "Section 1 directs the Secretary of Commerce to propose regulations 'that require United States IaaS providers to verify the identity of a foreign person that obtains an Account' and to keep records. Section 2 authorizes special measures where a foreign jurisdiction or person is linked to malicious cyber-enabled activities. The order says foreign actors use U.S. cloud products 'in carrying out malicious cyber-enabled activities'."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13984 document record, 86 FR 6837",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01714/taking-additional-steps-to-address-the-national-emergency-with-respect-to-significant-malicious",
+            "note": "Signed January 19, 2021 and published January 25, 2021 at 86 FR 6837. The register's disposition record for this document reads: 'Amends: EO 13694, April 1, 2015 / See: EO 14144, January 16, 2025; EO 14306, June 6, 2025; Notice of March 24, 2026 (91 FR 15511)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
