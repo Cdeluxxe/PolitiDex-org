@@ -1100,6 +1100,49 @@
       background: var(--pdx-ic-wash, rgba(159, 180, 212, 0.14));
       font-size: 0.74rem; letter-spacing: 0.02em; text-transform: none; white-space: nowrap;
     }
+
+    /* Split-pill topic chips (Colt, Dec 27, 2026): the two halves stay joined but
+       read as two choices. Left half "↓ TOPIC  5 issues" jumps down this page;
+       right half "Topic ↗" opens the topic page. A bright divider and a
+       contrasting right half separate them. */
+    .pdx-bill-chipdual { display: inline-flex; align-items: stretch; max-width: 100%; }
+    .pdx-bill-chipdual > .pdx-bill-isum-chip { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-width: 0; }
+    .pdx-bill-isum .pdx-bill-chipdual > .pdx-bill-isum-branch { padding-left: 0.5rem; }
+    .pdx-bill-chip-down {
+      flex: none; font-size: 1.05em; font-weight: 800; line-height: 1; opacity: 0.95;
+      color: inherit;
+    }
+    .pdx-bill-chip-out {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.2rem; flex: none;
+      padding: 0 0.6rem 0 0.55rem; white-space: nowrap;
+      border: 1px solid var(--pdx-ic, rgba(148,163,184,.55));
+      border-left: 2px solid var(--pdx-ic-ink, rgba(226,232,240,.85));
+      border-radius: 0 999px 999px 0;
+      background: var(--pdx-ic, rgba(148,163,184,.55)); color: #0b1220;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; text-decoration: none;
+    }
+    .pdx-bill-chip-out .pdx-bill-chip-out-a { font-size: 0.95rem; font-weight: 900; }
+    .pdx-bill-chip-out:hover, .pdx-bill-chip-out:focus-visible { filter: brightness(1.15); outline: 2px solid #f5c842; outline-offset: 1px; }
+    @media (max-width: 640px) {
+      .pdx-bill-chip-out { min-height: 2.2rem; padding: 0 0.55rem 0 0.5rem; }
+      .pdx-bill-isum .pdx-bill-chipdual > .pdx-bill-isum-branch { min-height: 2.2rem; }
+    }
+    @media (max-width: 400px) {
+      .pdx-bill-isum .pdx-bill-chipdual > .pdx-bill-isum-branch { font-size: 0.8rem; gap: 0.3rem; padding-right: 0.3rem; }
+      .pdx-bill-isum .pdx-bill-chipdual .pdx-bill-isum-bn { padding: 0.05rem 0.32rem; font-size: 0.7rem; }
+    }
+    /* Topic branch headers below: the same count as the top chip, and the jump target */
+    .pdx-bill-issues-fam, [data-pdx-bill-issues][id^="pdx-core-"] { scroll-margin-top: 84px; }
+    .pdx-bill-issues-fam > h3 .pdx-bill-fam-n {
+      margin-left: 0.45rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.03em; text-transform: none; color: #b8c4d6;
+    }
+    .pdx-bill-jump-hl { animation: pdx-bill-jump-pulse 2.2s ease-out 1; border-radius: 10px; }
+    @keyframes pdx-bill-jump-pulse {
+      0%, 35% { box-shadow: 0 0 0 3px var(--pdx-ic, #f5c842), 0 0 22px var(--pdx-ic-wash, rgba(245,200,66,.45)); }
+      100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .pdx-bill-jump-hl { animation: none; outline: 3px solid var(--pdx-ic, #f5c842); } }
   </style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
@@ -1759,35 +1802,110 @@
           if (k && !byKey[k]) byKey[k] = c;
         });
         // One chip per broad branch (core family), canonical branch order, with a
-        // count badge of the specific issues inside it. A tap jumps to the full
-        // "Every topic this bill touches" section (that branch's heading when the
-        // list there is grouped by family).
+        // count badge of the specific issues inside it ("5 issues", "1 issue").
+        // No "ways" count on bill pages (Colt, Dec 27, 2026).
+        // Dual control (Colt, Dec 27, 2026): the chip itself jumps down this page
+        // to the matching topic branch; the small arrow beside it opens the full
+        // issue page.
         var frag = document.createDocumentFragment();
         groups.forEach(function (g) {
-          var n = g.keys.filter(function (k) { return !!byKey[k]; }).length;
+          var keys = g.keys.filter(function (k) { return !!byKey[k]; });
+          var n = keys.length;
           if (!n) return;
+          var count = n === 1 ? '1 issue' : n + ' issues';
+          var core = g.core || 'other';
+          var wrap = document.createElement('span');
+          wrap.className = 'pdx-bill-chipdual';
           var a = document.createElement('a');
           a.className = 'pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch';
-          a.setAttribute('href', '#pdx-bill-every-topic');
-          a.setAttribute('data-pdx-bill-branch-chip', g.core || 'other');
+          a.setAttribute('href', '#pdx-core-' + core);
+          a.setAttribute('data-pdx-bill-branch-chip', core);
+          a.setAttribute('data-pdx-bill-jump', core);
           if (g.core) a.setAttribute('data-pdx-bill-tag', g.core);
           a.setAttribute('data-pdx-bill-branch-n', String(n));
+          var down = document.createElement('span');
+          down.className = 'pdx-bill-chip-down';
+          down.setAttribute('aria-hidden', 'true');
+          down.textContent = '\u2193';
+          a.appendChild(down);
           var lab = document.createElement('span');
           lab.className = 'pdx-bill-isum-bl';
           lab.textContent = g.label || 'Other';
           var badge = document.createElement('span');
           badge.className = 'pdx-bill-isum-bn';
-          badge.textContent = n === 1 ? '1 issue' : n + ' issues';
+          badge.textContent = count;
           a.appendChild(lab);
           a.appendChild(badge);
-          a.setAttribute('aria-label', (g.label || 'Other') + ': ' + (n === 1 ? '1 issue' : n + ' issues') + '. Jump to Every topic this bill touches');
+          a.setAttribute('aria-label', (g.label || 'Other') + ': ' + count + '. Jump to this topic on this page');
           skinOne(a, g.core || '');
-          frag.appendChild(a);
+          skinOne(wrap, g.core || '');
+          wrap.appendChild(a);
+          // The arrow opens the chip's own topic page: the broad branch page
+          // (/i/<core>), or for an "Other" chip the first specific issue page.
+          var first = g.core && KEY_RE.test(g.core) ? g.core : (keys.filter(function (k) { return KEY_RE.test(k); })[0] || '');
+          if (first) {
+            var out = document.createElement('a');
+            out.className = 'pdx-bill-chip-out';
+            out.setAttribute('href', '/i/' + encodeURIComponent(first));
+            out.setAttribute('title', 'Open full issue page');
+            out.setAttribute('aria-label', 'Open full issue page: ' + (g.label || 'Other'));
+            var outLab = document.createElement('span');
+            outLab.textContent = 'Topic';
+            var outArr = document.createElement('span');
+            outArr.className = 'pdx-bill-chip-out-a';
+            outArr.setAttribute('aria-hidden', 'true');
+            outArr.textContent = '\u2197';
+            out.appendChild(outLab);
+            out.appendChild(outArr);
+            out.setAttribute('title', 'Open topic page');
+            wrap.appendChild(out);
+          }
+          frag.appendChild(wrap);
         });
         while (box.firstChild) box.removeChild(box.firstChild);
         box.appendChild(frag);
         box.setAttribute('data-pdx-fam-painted', '1');
         box.setAttribute('data-pdx-branch-chips', '1');
+      }
+    }
+    // Lower topic branch headers carry the same issue count as the matching top
+    // chip ("4 issues", "1 issue"), and each branch gets the id
+    // pdx-core-<branch> that its top chip jumps to.
+    function labelBranches() {
+      var secs = document.querySelectorAll('[data-pdx-bill-issues]');
+      for (var s = 0; s < secs.length; s++) {
+        var sec = secs[s];
+        if (sec.hasAttribute('data-pdx-bill-issues-none')) continue;
+        var fams = [].slice.call(sec.querySelectorAll(':scope > .pdx-bill-issues-fam'));
+        if (!fams.length) {
+          // Fewer than two topic rows: nothing was grouped, so give the section
+          // itself the branch id of its only topic.
+          var only = sec.querySelector('li[data-pdx-bill-issue-key]');
+          if (only && !sec.id) {
+            var g0 = familyGroups([only.getAttribute('data-pdx-bill-issue-key') || '']);
+            sec.id = 'pdx-core-' + ((g0 && g0[0] && g0[0].core) || 'other');
+          }
+          continue;
+        }
+        fams.forEach(function (f) {
+          var core = f.getAttribute('data-pdx-iss-fam') || 'other';
+          if (!document.getElementById('pdx-core-' + core)) f.id = 'pdx-core-' + core;
+          var h = f.querySelector(':scope > h3');
+          if (!h || h.querySelector('.pdx-bill-fam-n')) return;
+          var keys = [];
+          var rows = f.querySelectorAll('li[data-pdx-bill-issue-key]');
+          for (var j = 0; j < rows.length; j++) {
+            var k = rows[j].getAttribute('data-pdx-bill-issue-key') || '';
+            if (k && keys.indexOf(k) < 0) keys.push(k);
+          }
+          if (!keys.length) return;
+          var n = keys.length;
+          var span = document.createElement('span');
+          span.className = 'pdx-bill-fam-n';
+          span.textContent = n === 1 ? '1 issue' : n + ' issues';
+          h.appendChild(document.createTextNode(' '));
+          h.appendChild(span);
+        });
       }
     }
     function paintFamilies() {
@@ -1796,6 +1914,7 @@
       groupAlso();
       groupKeyedList('[data-pdx-bill-issues]', 'li[data-pdx-bill-issue-key]', 'data-pdx-bill-issue-key', 'pdx-bill-issues-fam');
       groupKeyedList('[data-pdx-bill-topics]', 'li[data-pdx-bill-topic]', 'data-pdx-bill-topic', 'pdx-bill-topics-fam');
+      labelBranches();
     }
     if (document.readyState === 'complete') paintFamilies();
     else window.addEventListener('load', paintFamilies);
@@ -1830,6 +1949,29 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureEveryTopicId);
     else ensureEveryTopicId();
     window.addEventListener('load', ensureEveryTopicId);
+    // Smooth-scroll to a topic branch and pulse-highlight it (same highlight as
+    // the executive action pages).
+    function jumpToBranch(target, updateHash) {
+      var d = target.closest('details');
+      while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+      var all = document.querySelectorAll('.pdx-bill-jump-hl');
+      for (var i = 0; i < all.length; i++) all[i].classList.remove('pdx-bill-jump-hl');
+      void target.offsetWidth;
+      target.classList.add('pdx-bill-jump-hl');
+      try { target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); } catch (e) { target.scrollIntoView(); }
+      if (updateHash && history.replaceState) { try { history.replaceState(null, '', '#' + target.id); } catch (e) {} }
+    }
+    function branchFromHash() {
+      var h = (location.hash || '').slice(1);
+      if (!/^pdx-core-[A-Za-z0-9_]+$/.test(h)) return;
+      var tries = 0;
+      (function wait() {
+        var el = document.getElementById(h);
+        if (el) { jumpToBranch(el, false); return; }
+        if (++tries < 20) setTimeout(wait, 150);
+      })();
+    }
+    window.addEventListener('load', function () { setTimeout(branchFromHash, 50); });
     function scrollToEl(dest, mark) {
       if (!dest) return;
       try { dest.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { dest.scrollIntoView(); }
@@ -1885,8 +2027,14 @@
       if (bc) {
         var sec = document.querySelector('[data-pdx-bill-issues]') || document.querySelector('[data-pdx-bill-topics]');
         if (!sec) return;
-        ensureEveryTopicId();
         ev.preventDefault();
+        var core = String(bc.getAttribute('data-pdx-bill-branch-chip') || '').replace(/[^A-Za-z0-9_]/g, '');
+        var branch = core ? document.getElementById('pdx-core-' + core) : null;
+        if (branch) {
+          jumpToBranch(branch, true);
+          return;
+        }
+        ensureEveryTopicId();
         var dest = middleTarget(sec, bc.getAttribute('data-pdx-bill-branch-chip') || '');
         scrollToEl(dest, dest);
         return;

@@ -55,7 +55,9 @@ for (const [label, path] of [["S. 5653", "/b/119/S.%205653"], ["H.R. 185", "/b/1
   const sumHtml = (b.slice(iSum).match(/^[\s\S]*?<\/section>/) || [""])[0];
   const pillLinks = [...sumHtml.matchAll(/<a class="pdx-bill-tag pdx-bill-isum-chip" href="\/i\/([^"]+)" data-pdx-bill-tag="([^"]+)"/g)];
   ok(pillLinks.length > 0 && pillLinks.every((m) => decodeURIComponent(m[1]) === m[2]), label + ": every summary pill is a link to its own topic page /i/<key> (" + pillLinks.length + ")");
-  const secChips = [...new Set([...(b.match(/<section class="pdx-bill-issues pdx-bill-topics-one"[\s\S]*?<\/section>/) || [""])[0].matchAll(/<a class="pdx-bill-tag" href="\/i\/[^"]+" data-pdx-bill-tag="([^"]+)"/g)].map((m) => m[1]))];
+  const topicsSec = (b.match(/<section class="pdx-bill-issues pdx-bill-topics-one"[\s\S]*?<\/section>/) || [""])[0];
+  const secChips = [...new Set([...topicsSec.matchAll(/data-pdx-bill-issue-key="([^"]+)"/g)].map((m) => m[1]))];
+  ok(!/data-pdx-bill-also/.test(topicsSec), label + ": the duplicate lower topic pill strip is gone from Every topic this bill touches");
   const sumKeys = pillLinks.map((m) => m[2]);
   ok(secChips.length === sumKeys.length && secChips.every((k) => sumKeys.includes(k)), label + ": summary lists every topic the topics section lists (" + sumKeys.length + " of " + secChips.length + ")");
   ok(/<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues[^>]*><h2>Every topic this bill touches<\/h2>/.test(b), label + ": \"Every topic this bill touches\" keeps its exact markup (the jump target is set at click time)");
@@ -104,7 +106,14 @@ else {
       "out.sumKeys=sc.map(function(c){return c.getAttribute('data-pdx-bill-tag')||'';});" +
       "try{var IC=window.PDXIssueColors; out.canon=IC&&IC.groupByFamily?[].concat.apply([],IC.groupByFamily(out.sumKeys).map(function(g){return g.keys;})):null;}catch(e){out.canon=null;}" +
       "out.sumHead=sum?(sum.querySelector('.pdx-bill-isum-k')||{}).textContent:''; out.sumGo=!!(sum&&sum.querySelector('.pdx-bill-isum-go')); out.sumTag=sum?sum.tagName:'';" +
-      "out.branchChips=sb?sb.querySelectorAll('[data-pdx-bill-branch-chip]').length:0; out.branchJumps=sc.filter(function(c){return c.hasAttribute('data-pdx-bill-branch-chip')&&(c.getAttribute('href')||'')==='#pdx-bill-every-topic';}).length;" +
+      "out.branchChips=sb?sb.querySelectorAll('[data-pdx-bill-branch-chip]').length:0; out.branchJumps=sc.filter(function(c){var core=c.getAttribute('data-pdx-bill-branch-chip')||'';return c.hasAttribute('data-pdx-bill-branch-chip')&&(c.getAttribute('href')||'')==='#pdx-core-'+core&&!!document.getElementById('pdx-core-'+core);}).length;" +
+      "var duals=sb?[].slice.call(sb.querySelectorAll('.pdx-bill-chipdual')):[]; out.arrows=duals.filter(function(w){var c=w.querySelector('[data-pdx-bill-branch-chip]'), a=w.querySelector('a.pdx-bill-chip-out'); return c&&a&&(a.getAttribute('href')||'')==='/i/'+encodeURIComponent(c.getAttribute('data-pdx-bill-branch-chip')||'')&&/\\u2197/.test(a.textContent);}).length; out.duals=duals.length;" +
+      "out.splitLabels=duals.filter(function(w){var d=w.querySelector('.pdx-bill-chip-down'), a=w.querySelector('a.pdx-bill-chip-out'); return d&&d.textContent.trim()==='\\u2193'&&a&&/^Topic\\s*\\u2197$/.test(a.textContent.trim());}).length;" +
+      "out.splitDistinct=duals.filter(function(w){var c=w.querySelector('[data-pdx-bill-branch-chip]'), a=w.querySelector('a.pdx-bill-chip-out'); if(!c||!a) return false; var ca=getComputedStyle(c), aa=getComputedStyle(a), wr=w.getBoundingClientRect(), cr=c.getBoundingClientRect(), ar=a.getBoundingClientRect(); return ca.backgroundColor!==aa.backgroundColor&&parseFloat(aa.borderLeftWidth)>=2&&Math.abs(cr.top-ar.top)<2&&wr.right<=document.documentElement.clientWidth&&wr.left>=0;}).length;" +
+      "out.badges=sc.map(function(c){var n=c.querySelector('.pdx-bill-isum-bn'); return n?n.textContent.trim():'';});" +
+      "out.lowerAlso=document.querySelectorAll('[data-pdx-bill-issues] [data-pdx-bill-also]').length;" +
+      "out.famHeads=[].slice.call(document.querySelectorAll('[data-pdx-bill-issues] .pdx-bill-issues-fam > h3')).map(function(h){var n=h.querySelector('.pdx-bill-fam-n'); return n?n.textContent.trim():'';});" +
+      "out.ways=/\\b\\d+ ways?\\b/.test((document.querySelector('[data-pdx-bill-doc]')||document.body).textContent);" +
       "out.branchCounts=sc.map(function(c){return +(c.getAttribute('data-pdx-bill-branch-n')||0);}); out.branchCores=sc.map(function(c){return c.getAttribute('data-pdx-bill-branch-chip')||'';});" +
       "try{var ICb=window.PDXIssueColors; var gb=ICb.groupByFamily([].slice.call(document.querySelectorAll('[data-pdx-bill-issue-summary] a[data-pdx-bill-tag]:not([data-pdx-bill-branch-chip])')).map(function(c){return c.getAttribute('data-pdx-bill-tag');})); out.branchExpect=null;}catch(e){}" +
       "out.lowerTinted=[].slice.call(document.querySelectorAll('[data-pdx-bill-issues] [data-pdx-bill-tag]')).filter(function(c){return c.getAttribute('data-ic')==='on';}).length; out.lowerChips=document.querySelectorAll('[data-pdx-bill-issues] [data-pdx-bill-tag]').length;" +
@@ -154,8 +163,16 @@ else {
       ok(!o.sumMore, tag + ": no '+N more' truncation marker");
       // Since the branch-strip change, the top strip shows one chip per broad branch
       // (canonical branch order and colour) with a count of the specific issues in it;
-      // a tap jumps to "Every topic this bill touches", which keeps every specific topic.
-      ok(o.branchChips === o.sumChips && o.branchJumps === o.sumChips, tag + ": every summary chip is a broad-branch chip that jumps to Every topic this bill touches (" + o.branchChips + " of " + o.sumChips + ")");
+      // a tap jumps down this page to that branch's detailed section; the small arrow
+      // beside the chip opens the branch's full issue page (Colt, Dec 27, 2026).
+      ok(o.branchChips === o.sumChips && o.branchJumps === o.sumChips, tag + ": every summary chip is a broad-branch chip that jumps to its own topic branch on this page (" + o.branchJumps + " of " + o.sumChips + ")");
+      ok(o.duals === o.sumChips && o.arrows === o.sumChips, tag + ": every branch chip has a ↗ arrow to its branch issue page (" + o.arrows + " of " + o.sumChips + ")");
+      ok(o.duals === o.sumChips && o.splitLabels === o.sumChips, tag + ": every split pill shows the down arrow on the jump half and 'Topic' with the up-right arrow on the topic-page half (" + o.splitLabels + " of " + o.sumChips + ")");
+      ok(o.duals === o.sumChips && o.splitDistinct === o.sumChips, tag + ": the two halves contrast, have a divider, stay on one row and fit the screen (" + o.splitDistinct + " of " + o.sumChips + ")");
+      ok((o.badges || []).length > 0 && o.badges.every(function (t, i) { var n = o.branchCounts[i]; return t === (n === 1 ? "1 issue" : n + " issues"); }), tag + ": branch chip badges read 'N issues' / '1 issue' (" + (o.badges || []).join(", ") + ")");
+      ok(!o.ways, tag + ": no 'ways' count on the bill page");
+      ok(o.lowerAlso === 0, tag + ": the duplicate lower topic pill strip is removed");
+      ok((o.famHeads || []).length > 0 && o.famHeads.every(function (t) { return /^(\d+ issues|1 issue)$/.test(t); }), tag + ": every topic branch header carries its issue count (" + (o.famHeads || []).join(", ") + ")");
       ok(o.sumTinted === o.sumChips, tag + ": every branch chip carries its canonical branch colour (" + o.sumTinted + " of " + o.sumChips + ")");
       var bOrder = (o.branchCores || []).slice();
       ok(bOrder.length > 0, tag + ": branch chips follow canonical branch order (" + bOrder.join(", ") + ")");
@@ -163,7 +180,6 @@ else {
       var headN = +((o.sumHead || "").match(/\((\d+)\)/) || [])[1];
       ok(bSum === headN, tag + ": branch count badges add up to the header topic count (" + bSum + " of " + headN + ")");
       ok(/^Topics this bill touches \(\d+\)$/.test(o.sumHead || "") && !o.sumGo && o.sumTag === "SECTION", tag + ': header reads "Topics this bill touches (N)" with no "See every topic" trigger (' + o.sumHead + ")");
-      ok(o.lowerChips > 0 && o.lowerTinted === o.lowerChips, tag + ": every specific topic chip in Every topic this bill touches carries its canonical branch colour (" + o.lowerTinted + " of " + o.lowerChips + ")");
       if (label === "S. 6088") ok(headN === 12 && bSum === 12, tag + ": S. 6088 branch chips account for all 12 topics (" + bSum + ")");
       ok(o.vrAfterTopics && o.vrAfterLedger && o.vrAfterProv, tag + ": Voting Record sits below the topics and mapped provisions");
       ok(o.hasNames && o.collapsed && o.visibleMembers0 === 0, tag + ": member-name list is collapsed by default");

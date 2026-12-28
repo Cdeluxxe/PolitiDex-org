@@ -1074,13 +1074,6 @@ function billDocBlock(d: BillDoc, forPath: string): string {
   const issues = d.issues.length
     ? (() => {
         const items = uniqueTopicItems(d.issues);
-        const seenChip = new Set<string>();
-        const chipHtml = d.issues
-          .filter((x) => x.key && /^[A-Za-z0-9_]+$/.test(x.key))
-          .filter((x) => (seenChip.has(x.key) ? false : (seenChip.add(x.key), true)))
-          .map((x) =>
-          `<a class="pdx-bill-tag" href="/i/${attr(encodeURIComponent(x.key))}" data-pdx-bill-tag="${attr(x.key)}">${text(x.issue)}</a>`
-        ).join(" ");
         const cards = items.map((x) => {
           const k = x.key && /^[A-Za-z0-9_]+$/.test(x.key) ? x.key : "";
           const idAttr = k ? ` id="pdx-topic-${attr(k)}" data-pdx-bill-issue-key="${attr(k)}"` : "";
@@ -1111,7 +1104,6 @@ function billDocBlock(d: BillDoc, forPath: string): string {
         }).join("");
         return `<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-topics-one>` +
           `<h2>Every topic this bill touches</h2>` +
-          (chipHtml ? `<p class="pdx-bill-also" data-pdx-bill-also>${chipHtml}</p>` : "") +
           `<ul>${cards}</ul></section>`;
       })()
     : d.held === "doc"
