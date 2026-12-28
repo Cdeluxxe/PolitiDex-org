@@ -1090,6 +1090,18 @@
     return { html: html, lockers: lockers };
   }
 
+  // ADVANCED / AGAINST / NEUTRAL on each mapped action or vote, read from the
+  // same per-act direction the ledger's Advances / Cuts against chip counts.
+  function dirBadge(CS, d) {
+    var dir = '';
+    try { dir = (CS && typeof CS.dossierActDir === 'function') ? (CS.dossierActDir(d) || '') : ''; } catch (e) { dir = ''; }
+    if (d && d.held) dir = '';
+    var word = dir === 'advances' ? 'Advanced' : dir === 'opposes' ? 'Against' : 'Neutral';
+    var cls = dir === 'advances' ? 'adv' : dir === 'opposes' ? 'agn' : 'neu';
+    var ico = dir === 'advances' ? '\u25b2 ' : dir === 'opposes' ? '\u25bc ' : '';
+    return '<span class="pdxv3-dir ' + cls + '" data-pdxv3-dir="' + (dir || 'neutral') + '">' + ico + word + '</span>';
+  }
+
   function votesHtml(pid, key) {
     var CS = window.PDXConsistency;
     var items = [];
@@ -1106,6 +1118,7 @@
         '<span class="no">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(no) + '</a>' : esc(no)) + '</span>' +
         '<span class="bt">' + esc(String(d.title || '').trim()) + (d.held ? ' <span class="held">(not scored)</span>' : '') + '</span>' +
         '<span class="vt ' + esc(v.cls || 'o') + '">' + esc(v.word || '') + '</span>' +
+        dirBadge(CS, d) +
       '</div>';
     });
     return html;

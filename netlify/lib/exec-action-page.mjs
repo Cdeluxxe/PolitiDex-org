@@ -7,6 +7,7 @@
 // when the database answers; the seed wins on any document both hold.
 
 import { execActionSlug, execActionAliases, normalizeExecSlug } from "./exec-action-slug.mjs";
+import coreTable from "./issue-core-of.json" with { type: "json" };
 
 export const SITE = "https://politidex.fyi";
 
@@ -226,6 +227,251 @@ export function wordActionReading(said, direction) {
   return "";
 }
 
+
+
+// ── Section touchpoints per issue ───────────────────────────────────────────
+// One mapped issue can be touched by several parts of the order. EO 13813 maps
+// one issue, Lower Healthcare Costs, but Sec. 1, Sec. 2, Sec. 3 and Sec. 4 each
+// carry that issue's chip. The touchpoints are exactly the parts whose
+// "Issues this part touches" row carries the issue, so the count on the issue
+// card matches what the section-by-section list shows.
+function touchUnit(part) {
+  const kind = part.kind || "section";
+  if (kind === "paragraph" || kind === "text") return "paragraph";
+  if (kind === "clause") return "clause";
+  if (kind === "division") return "division";
+  return "section";
+}
+function shortPartLabel(part) {
+  const kind = part.kind || "section";
+  if (kind === "paragraph" || kind === "text") return "Para. " + part.number;
+  if (kind === "clause") return "Clause (" + part.number + ")";
+  if (kind === "division") return String(part.number || "");
+  return "Sec. " + part.number;
+}
+function oneLine(text, max = 170) {
+  let t = String(text || "").replace(/\s+/g, " ").trim();
+  t = t.replace(/^\((?:[a-z]|\d+|[ivx]+)\)\s*/i, "");
+  const m = /^(.{30,}?[.;])\s+[A-Z(]/.exec(t);
+  if (m) t = m[1];
+  if (t.length > max) {
+    const cut = t.slice(0, max);
+    t = cut.slice(0, Math.max(cut.lastIndexOf(" "), 40)).replace(/[,;:\s]+$/, "") + "…";
+  }
+  return t;
+}
+export function issueTouchpoints(a, fr) {
+  const out = new Map();
+  if (!fr || !Array.isArray(fr.sections) || !fr.sections.length) return out;
+  const parts = fr.sections;
+  const chips = sectionIssueChips(a, parts);
+  parts.forEach((part, i) => {
+    for (const c of chips[i] || []) {
+      if (!out.has(c.issueKey)) out.set(c.issueKey, []);
+      const body = (part.paragraphs || []).join(" ") || part.line || part.text || "";
+      out.get(c.issueKey).push({
+        id: partId(part),
+        label: shortPartLabel(part),
+        heading: String(part.heading || "").replace(/(\w)- (\w)/g, "$1-$2").trim(),
+        unit: touchUnit(part),
+        line: oneLine(body),
+      });
+    }
+  });
+  return out;
+}
+// Counted in "ways", not "sections": one issue can be touched in several
+// different ways, and those touches can run across sections that build on
+// each other (Colt, Dec 27, 2026).
+function touchCountText(list) {
+  return list.length + (list.length === 1 ? " way" : " ways");
+}
+function touchOutline(list) {
+  if (!list || list.length < 2) return "";
+  return '<div class="pdx-exec-touch" data-pdx-exec-touch="' + list.length + '">' +
+    '<p class="pdx-exec-touch-h"><span class="pdx-exec-touch-badge" data-pdx-exec-touch-badge>Touched ' + esc(touchCountText(list)) + "</span></p>" +
+    '<ul class="pdx-exec-touch-list">' +
+    list.map((t) => '<li data-pdx-exec-touch-part="' + esc(t.label) + '"><a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
+      (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "") +
+      (t.line ? ' <span class="pdx-exec-touch-x">' + (t.heading ? "— " : "") + esc(t.line) + "</span>" : "") +
+      "</li>").join("") +
+    "</ul></div>";
+}
+
+// ── Top "Topics this action touches" bar ────────────────────────────────────
+// The bill file's top strip, on the executive action page: right under the hero
+// header and before "What this action does". One chip per Core Topic the action
+// touches, in the site's core order, each in its Core Topic colour with a count
+// of the specific issues inside it. The header counts the distinct issues mapped
+// to the action, the same way "Topics this bill touches (N)" counts a bill's.
+const CORE_OF = (coreTable && coreTable.coreOf) || {};
+const CORE_PALETTE = (coreTable && coreTable.palette) || {};
+function rgbaOf(hex, a) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
+  if (!m) return "rgba(148,163,184," + a + ")";
+  const n = parseInt(m[1], 16);
+  return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+}
+function coreSkinAttr(core) {
+  const t = core && CORE_PALETTE[core];
+  if (!t || !t.color) return "";
+  return ' data-ic="on" style="--pdx-ic:' + esc(t.color) + ";--pdx-ic-soft:" + rgbaOf(t.color, 0.14) +
+    ";--pdx-ic-wash:" + rgbaOf(t.color, 0.26) + ";--pdx-ic-ink:" + esc(t.ink || t.color) + ';"';
+}
+export function coreTopicGroups(issues) {
+  const seen = new Set();
+  const keys = [];
+  for (const m of issues || []) {
+    const k = m && m.issueKey ? String(m.issueKey) : "";
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    keys.push(k);
+  }
+  const order = Object.keys(CORE_PALETTE);
+  const buckets = new Map();
+  const other = [];
+  for (const k of keys) {
+    const c = CORE_OF[k] || CORE_OF[k.toLowerCase()] || "";
+    if (!c || !CORE_PALETTE[c]) { other.push(k); continue; }
+    if (!buckets.has(c)) buckets.set(c, []);
+    buckets.get(c).push(k);
+  }
+  const out = [];
+  for (const c of order) if (buckets.has(c)) out.push({ core: c, label: CORE_PALETTE[c].label || c, keys: buckets.get(c) });
+  if (other.length) out.push({ core: "", label: "Other", keys: other });
+  return { total: keys.length, groups: out };
+}
+function topicsSummarySection(a, fr) {
+  const { total, groups } = coreTopicGroups(a.issues || []);
+  const touch = issueTouchpoints(a, fr);
+  if (!total) return "";
+  const head = "Topics this action touches (" + total + ")";
+  const chips = groups.map((g) => {
+    const n = g.keys.length;
+    let count = n === 1 ? "1 issue" : n + " issues";
+    // When the issues in this Core Topic are touched across several parts, the
+    // chip says how many ways, e.g. "1 issue · 4 ways".
+    const hits = [];
+    for (const k of g.keys) for (const t of touch.get(k) || []) hits.push(t);
+    const multi = g.keys.some((k) => (touch.get(k) || []).length > 1);
+    if (multi) count += " · " + touchCountText(hits);
+    return '<a class="pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch"' + (multi ? ' data-pdx-exec-branch-touch="' + hits.length + '"' : "") + ' href="#pdx-bill-every-topic" data-pdx-bill-branch-chip="' + esc(g.core || "other") + '"' +
+      (g.core ? ' data-pdx-bill-tag="' + esc(g.core) + '"' : "") + ' data-pdx-bill-branch-n="' + n + '"' +
+      ' aria-label="' + esc(g.label + ": " + count + ". Jump to Every issue this action touches") + '"' + coreSkinAttr(g.core) + ">" +
+      '<span class="pdx-bill-isum-bl">' + esc(g.label) + '</span><span class="pdx-bill-isum-bn">' + count + "</span></a>";
+  }).join("");
+  return '<section class="pdx-bill-isum" data-pdx-bill-issue-summary data-pdx-exec-issue-summary data-pdx-branch-chips="1" aria-label="' + esc(head) + '">' +
+    '<p class="pdx-bill-isum-h"><span class="pdx-bill-isum-k">' + esc(head) + "</span></p>" +
+    '<span class="pdx-bill-isum-chips">' + chips + "</span></section>";
+}
+
+// ── "History — from the official record" vertical timeline ──────────────────
+// The bill file's timeline, on the executive action page, right after "What this
+// action does". Every row is read from the action's own record: the signed (or
+// issued / vetoed) date, the Federal Register publication with its citation, and
+// each later standing change on file (rescinded, revoked, amended, superseded,
+// reinstated, court rulings, lapse) with the order or authority that made it.
+const HISTORY_VERB = {
+  rescinded: "Rescinded",
+  revoked: "Revoked",
+  superseded: "Superseded",
+  expired: "Lapsed or expired",
+  struck_down: "Struck down",
+  overridden: "Overridden by Congress",
+  blocked: "Blocked by court order",
+  partly_blocked: "Partly blocked in court",
+  challenged_unverified: "Challenged in court",
+  published_dcpd: "Published in the Daily Compilation",
+};
+const MONTH_RE = "(January|February|March|April|May|June|July|August|September|October|November|December)\\s+(\\d{1,2}),\\s+(\\d{4})";
+function isoFromWords(mon, day, year) {
+  const i = MONTHS.indexOf(mon);
+  if (i < 0) return "";
+  return year + "-" + String(i + 1).padStart(2, "0") + "-" + String(+day).padStart(2, "0");
+}
+function historyKind(s, seenEnded) {
+  const st = String(s.status || "").toLowerCase();
+  const words = String(s.authority || "") + " " + String(s.note || "");
+  if (st === "in_force") return seenEnded && /reinstat/i.test(words) ? "Reinstated" : "In force";
+  return HISTORY_VERB[st] || STANDING_LABEL[st] || st.replace(/_/g, " ");
+}
+// "Amended by: EO 14410, June 3, 2026" lines quoted in a standing note are part of
+// the standing record too, so each dated amendment becomes its own milestone.
+function amendmentsFromNotes(status) {
+  const out = [];
+  const item = new RegExp("(EOs?|E\\.O\\.|Executive Orders?|Proc\\.|Proclamation|Public Law|Pub\\. L\\.)\\s*(?:No\\.\\s*)?([\\d-]+)(?:\\s+of|,)?\\s+" + MONTH_RE, "gi");
+  const push = (chunk, s) => {
+    let x;
+    item.lastIndex = 0;
+    while ((x = item.exec(chunk))) {
+      const kind = /^(proc\.|proclamation)$/i.test(x[1]) ? "Proclamation " : /^(public law|pub\. l\.)$/i.test(x[1]) ? "Public Law " : "Executive Order ";
+      out.push({ date: isoFromWords(x[3], x[4], x[5]), stage: "Amended", text: "Amended by " + kind + x[2], sourceUrl: s.sourceUrl || "", sourceLabel: s.sourceLabel || "" });
+    }
+  };
+  for (const s of status || []) {
+    const note = String((s && s.note) || "");
+    // The register quotes its disposition lines inside single quotes: "Amended by:
+    // EO 14410, June 3, 2026'". A chunk ends at that closing quote, the next
+    // "See:" line, or a sentence end.
+    const quoted = /Amended by:\s*([^\n]*?)(?='|\u2019|"|\u201c|\u201d|\bSee:|$)/gi;
+    let m;
+    while ((m = quoted.exec(note))) push(m[1], s);
+    // Narrative notes: "as amended by Executive Order 14226 of March 2, 2025 and
+    // Executive Order 14289 of April 29, 2025".
+    const prose = /\bamended by\s+((?:Executive Order|EO|Proclamation)\s+\d[\s\S]*?\d{4})(?=[,;.]|\s+for\b|$)/gi;
+    while ((m = prose.exec(note))) push(m[1], s);
+  }
+  return out;
+}
+export function execHistoryRows(a) {
+  const rows = [];
+  const cls = a.actionClass;
+  const signedVerb = cls === "vetoed_law" ? "Vetoed" : cls === "directive" ? "Issued" : "Signed";
+  if (a.actedAt) rows.push({ date: a.actedAt, stage: signedVerb, text: signedVerb + " by the President", ord: 0 });
+  const status = (a.status || []).filter((s) => s && s.status);
+  if (a.publishedAt || a.frCitation) {
+    const cite = a.frCitation ? " at " + a.frCitation : "";
+    rows.push({ date: a.publishedAt || "", stage: "Published in the Federal Register", text: "Published in the Federal Register" + cite, ord: 1,
+      sourceUrl: a.sourceUrl || "", sourceLabel: a.sourceLabel || "" });
+  }
+  let seenEnded = false;
+  status.forEach((s, i) => {
+    const st = String(s.status || "").toLowerCase();
+    const d = String(s.effectiveAt || "");
+    // The opening "in force" row is the issuance itself, already shown as Signed
+    // and Published; only later standing changes are milestones of their own.
+    const opening = i === 0 && (st === "in_force" || st === "published_dcpd");
+    if (opening) return;
+    if (st === "in_force" && !seenEnded && (d === a.actedAt || d === a.publishedAt)) return;
+    const stage = historyKind(s, seenEnded);
+    if (st !== "in_force" && st !== "challenged_unverified") seenEnded = true;
+    if (st === "in_force") seenEnded = false;
+    rows.push({ date: d, stage, text: s.authority || "", note: "", sourceUrl: s.sourceUrl || "", sourceLabel: s.sourceLabel || "", ord: 2 });
+  });
+  for (const am of amendmentsFromNotes(status)) {
+    if (!rows.some((r) => r.stage === "Amended" && r.text === am.text)) rows.push({ ...am, ord: 2 });
+  }
+  rows.sort((x, y) => {
+    const dx = x.date || "9999", dy = y.date || "9999";
+    return dx < dy ? -1 : dx > dy ? 1 : x.ord - y.ord;
+  });
+  return rows;
+}
+function historySection(a) {
+  const rows = execHistoryRows(a);
+  if (!rows.length) return "";
+  const lis = rows.map((r) =>
+    '<li data-pdx-bill-step data-pdx-exec-history-step="' + esc(r.stage.toLowerCase().replace(/[^a-z]+/g, "-")) + '" data-pdx-stance="neutral">' +
+    (r.date ? '<time datetime="' + esc(r.date) + '">' + esc(niceDate(r.date)) + "</time> " : "") +
+    "<b>" + esc(r.stage) + "</b>" +
+    (r.text && r.text !== r.stage ? ' <span class="pdx-bill-step-x">' + esc(r.text) + "</span>" : "") +
+    (r.sourceUrl ? ' <a class="pdx-bill-step-text" href="' + esc(r.sourceUrl) + '" rel="noopener noreferrer" target="_blank" data-pdx-exec-history-src>' +
+      esc(r.stage === "Published in the Federal Register" ? "Federal Register" : (r.sourceLabel || "Official source")) + " ↗</a>" : "") +
+    "</li>").join("");
+  return '<section class="pdx-bill-history" data-pdx-bill-history data-pdx-exec-history><h2>History — from the official record</h2>' +
+    '<ol class="pdx-bill-hx-main">' + lis + "</ol></section>";
+}
+
 // ── Body ───────────────────────────────────────────────────────────────────
 function summarySection(a, fr) {
   const issues = (a.issues || []).filter((m) => m && m.issueKey);
@@ -424,11 +670,14 @@ function sectionsBlock(a, fr, ctx = {}) {
   }
   const mapped = chips.filter((c) => c.length).length;
   if (mapped) lead += " " + mapped + " of them " + (mapped === 1 ? "is" : "are") + " cited by an issue mapping, and carry that issue's chip.";
-  return '<section class="pdx-bill-issues" data-pdx-exec-sections data-pdx-exec-structure="' + esc(structure) + '"><h2>' + heading + "</h2>" +
+  return '<section class="pdx-bill-issues pdx-exec-sections-wrap" data-pdx-exec-sections data-pdx-exec-structure="' + esc(structure) + '">' +
+    '<details class="pdx-exec-fulltext" data-pdx-exec-fulltext>' +
+    '<summary class="pdx-exec-fulltext-sum">See full section details</summary>' +
+    '<div class="pdx-exec-fulltext-body"><h2>' + heading + "</h2>" +
     '<p class="pdx-exec-meta">' + esc(lead) + "</p>" +
     tocHtml(parts) + rows +
     (fr.htmlUrl ? '<p class="pdx-bill-src"><a href="' + esc(fr.htmlUrl) + '" target="_blank" rel="noopener noreferrer">Full text on federalregister.gov ↗</a></p>' : "") +
-    "</section>";
+    "</div></details></section>";
 }
 
 // ── Signed laws and vetoes: the bill file's own breakdown ───────────────────
@@ -537,6 +786,7 @@ function billBreakdownBlock(a, ctx) {
 
 function issuesSection(a, ctx) {
   const issues = (a.issues || []).filter((m) => m && m.issueKey);
+  const touch = issueTouchpoints(a, ctx.fr);
   if (!issues.length) {
     return '<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues><h2>Every issue this action touches</h2>' +
       '<p class="pdx-bill-issues-none">No issues are mapped to this action yet.</p></section>';
@@ -554,9 +804,10 @@ function issuesSection(a, ctx) {
       (dir ? ' <span class="pdx-exec-dir" data-dir="' + dir + '">' + (dir === "advances" ? "Advances" : "Cuts against") + "</span>" : "") +
       (m.isPrimary ? ' <span class="pdx-exec-read">primary</span>' : "") +
       (m.plain ? ' <span class="pdx-bill-iss-l">' + esc(m.plain) + "</span>" : "") +
+      touchOutline(touch.get(m.issueKey)) +
       "</li>";
   }).join("");
-  return '<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues data-pdx-bill-topics-one data-pdx-exec-issues>' +
+  return '<section class="pdx-bill-issues pdx-bill-topics-one" id="pdx-bill-every-topic" data-pdx-bill-issues data-pdx-bill-topics-one data-pdx-exec-issues>' +
     "<h2>Every issue this action touches</h2>" +
     '<p class="pdx-bill-also" data-pdx-bill-also>' + chips + "</p>" +
     "<ul>" + cards + "</ul></section>";
@@ -609,6 +860,23 @@ function billFileLink(a) {
   return "";
 }
 
+// FRAME BY STANDING. An executive action still in force keeps the gold engraved
+// "in force" frame the bill file uses for enacted law. One that is no longer in
+// force (rescinded / revoked, superseded, lapsed, struck down, or a veto Congress
+// overrode) takes the muted dashed slate frame the bill file gives superseded and
+// stopped bills, so the gold frame never reads as "still the law" on an order
+// that is not.
+const EXEC_NOT_IN_FORCE = { rescinded: 1, revoked: 1, superseded: 1, expired: 1, struck_down: 1, overridden: 1 };
+export function execFrameTier(a, latest) {
+  const st = latest === undefined ? ((a && a.status || []).length ? a.status[a.status.length - 1] : null) : latest;
+  const k = String((st && st.status) || "").toLowerCase();
+  return EXEC_NOT_IN_FORCE[k] ? "superseded" : "";
+}
+function execTierAttr(a, latest) {
+  const t = execFrameTier(a, latest);
+  return t ? ' data-pdx-bill-tier="' + t + '" data-pdx-exec-tier="not-in-force"' : ' data-pdx-exec-tier="in-force"';
+}
+
 export function renderExecBody(a, ctx = {}) {
   const name = ctx.personName || a.pid;
   const badge = execTypeBadge(a);
@@ -625,7 +893,7 @@ export function renderExecBody(a, ctx = {}) {
     : "";
   return '<main id="pdx-bill-doc" class="pdx-bill-doc" data-pdx-bill-doc data-pdx-exec-doc data-pdx-exec-slug="' + esc(a.slug) + '" data-pdx-exec-class="' + esc(a.actionClass) + '">' +
     statusLine +
-    '<header class="pdx-bill-head" data-pdx-bill-head>' +
+    '<header class="pdx-bill-head" data-pdx-bill-head' + execTierAttr(a, latest) + '>' +
     '<p class="pdx-bill-kicker"><span class="pdx-exec-badge" data-class="' + esc(a.actionClass) + '" data-pdx-exec-badge>' + esc(badge) + "</span> · Executive action</p>" +
     '<h1 class="pdx-bill-num">' + esc(a.documentId) + "</h1>" +
     (a.title ? '<p class="pdx-bill-title">' + esc(a.title) + "</p>" : "") +
@@ -635,10 +903,12 @@ export function renderExecBody(a, ctx = {}) {
     "</p>" +
     (billFileLink(a) ? '<p class="pdx-exec-meta pdx-exec-links">' + billFileLink(a) + "</p>" : "") +
     "</header>" +
+    topicsSummarySection(a, ctx.fr) +
     summarySection(a, ctx.fr) +
+    historySection(a) +
+    issuesSection(a, ctx) +
     sectionsBlock(a, ctx.fr, ctx) +
     billBreakdownBlock(a, ctx) +
-    issuesSection(a, ctx) +
     stanceSection(a, ctx) +
     standingBlock(a) +
     "</main>";

@@ -922,6 +922,53 @@
       return { list: head.concat(tail).slice(0, ranked.length || head.length), lead: true };
     }
 
+    // A BILL NAMED BY ITS NAME LEADS THE FORMAL LANE. "save act" is the name of
+    // H.R. 22, but the formal lane prints Issue files first, so the bill sat
+    // below a stack of issue files and the reader had to scroll to it. When the
+    // query is exactly one of a bill's own names (its title, short title,
+    // acronym or parenthetical short name, ignoring case and punctuation), or
+    // the start of such a name on a word boundary with at least two words or
+    // five letters typed, those bills move to the head of the measures list and
+    // the measures group moves ahead of the issue files — the same promotion a
+    // citation ("H.R. 22") already gets. Exact names lead prefix matches.
+    function nameKey(s) { return String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+    function billNameMatch(e, qk) {
+      var names = (e && e.names) || [];
+      var best = 0;
+      for (var i = 0; i < names.length; i++) {
+        var nk = nameKey(names[i]);
+        if (!nk) continue;
+        if (nk === qk) return 2;
+        if (nk.indexOf(qk + ' ') === 0) best = 1;
+      }
+      // The display title can carry the short name too ("… (BAAJA)").
+      var tk = nameKey(e && e.title);
+      if (tk && tk === qk) return 2;
+      return best;
+    }
+    function nameFirst(ranked, all, q) {
+      var qk = nameKey(q);
+      if (qk.length < 3) return { list: ranked, lead: false };
+      var words = qk.split(' ').length;
+      var allowPrefix = words >= 2;
+      var pool = [], seen = [];
+      (ranked || []).concat(all || []).forEach(function (e) {
+        if (!e || e.kind !== 'bill' || seen.indexOf(e) !== -1) return;
+        seen.push(e);
+        pool.push(e);
+      });
+      var exact = [], prefix = [];
+      pool.forEach(function (e) {
+        var m = billNameMatch(e, qk);
+        if (m === 2) exact.push(e);
+        else if (m === 1 && allowPrefix) prefix.push(e);
+      });
+      var hits = exact.concat(prefix);
+      if (!hits.length) return { list: ranked, lead: false };
+      var tail = (ranked || []).filter(function (e) { return hits.indexOf(e) === -1; });
+      return { list: hits.concat(tail), lead: true };
+    }
+
     // ── build the search index (people + issues), memoized ────────────
     var index = null, indexKey = '', relCache = {};
     function buildIndex() {
@@ -1214,7 +1261,24 @@
           while ((m = re.exec(joined))) add(m[1]);
           return out;
         }
+        function billNames(b) {
+          var out = [];
+          [b.title, b.shortTitle, b.acronym].concat(Array.isArray(b.aliases) ? b.aliases : []).forEach(function (x) {
+            x = String(x == null ? '' : x).trim();
+            if (!x) return;
+            if (out.indexOf(x) === -1) out.push(x);
+            var m, re = /\(([^()]{2,40})\)/g;
+            while ((m = re.exec(x))) if (out.indexOf(m[1].trim()) === -1) out.push(m[1].trim());
+            var bare = x.replace(/\s*\([^()]*\)\s*/g, ' ').trim();
+            if (bare && out.indexOf(bare) === -1) out.push(bare);
+          });
+          return out;
+        }
         function foldBillWords(entry, b) {
+          billNames(b).forEach(function (nm) {
+            entry.names = entry.names || [];
+            if (entry.names.indexOf(nm) === -1) entry.names.push(nm);
+          });
           var words = billWords(b);
           for (var wi = 0; wi < words.length; wi++) {
             var lc = norm(words[wi]);
@@ -1309,6 +1373,10 @@
               // The curated card's own keywords (hand-written: the plain terms a
               // reader types for the bill's headline provisions). See billBoost.
               kwLc: ' ' + norm(b.keywords || inlineKw[natKey] || '').replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ',
+              // The bill's own names (title, short title, acronym, parenthetical
+              // short name), kept apart from the haystack so a query that IS one
+              // of those names can be recognised as naming this bill. See nameFirst.
+              names: billNames(b),
               hay: parts.filter(Boolean).join(' ').toLowerCase()
             };
             foldBillWords(billEntry, b);
@@ -4236,6 +4304,10 @@
       if (formal) {
         var cl = citeFirst(bls, data.bills || [], q);
         bls = cl.list; citeLead = cl.lead;
+      }
+      if (formal && !citeLead) {
+        var nl = nameFirst(bls, data.bills || [], q);
+        bls = nl.list; citeLead = nl.lead;
       }
       // ── AND NOW THE ORDER STOPS MOVING ──────────────────────────────────
       // Everything above is relevance, and relevance is recomputed every paint
