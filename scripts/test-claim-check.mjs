@@ -399,27 +399,82 @@ const eye = read("all-seeing-eye.js");
   ok(html.indexOf('src="/claim-check.js"') > html.indexOf('src="/say-vs-do.js"'),
      "wiring: claim-check.js loads AFTER say-vs-do.js, whose renderer it calls");
 
-  // The eye calls in defensively and is unchanged if the module is absent.
-  ok(/function claimBlock\(q\)/.test(eye), "wiring: the eye has a claim block hook");
-  ok(/if \(!window\.PDXClaimCheck \|\| typeof window\.PDXClaimCheck\.blockHtml !== 'function'\) return '';/.test(eye),
-     "wiring: the eye degrades to its old behaviour when claim-check.js is absent");
-  ok(/var claimHtml = claimBlock\(rawQ\);/.test(eye),
-     "wiring: the claim block is built from the RAW query, not the lowercased search key");
-  ok(/var rawQ = String\(q == null \? '' : q\)\.trim\(\);/.test(eye),
-     "wiring: the eye captures the query as typed before normalising it for matching");
+  // Claim Check left the All-Seeing Eye search box (folded into Compass and the
+  // Door 1 "Check a claim" desk). The eye must not render, run, or advertise it.
+  ok(!/function claimBlock\(q\)/.test(eye), "wiring: the eye no longer has a claim block hook");
+  ok(!/PDXClaimCheck/.test(eye), "wiring: the eye never calls PDXClaimCheck");
+  ok(!/claimOffered/.test(eye), "wiring: Enter in the eye no longer runs a claim check");
+  ok(!/pdx-claim-check/.test(eye), "wiring: the eye never looks for the claim block element");
+  ok(!/paste a claim/i.test(eye), "wiring: the eye's resting panel no longer invites a pasted claim");
+  ok(/if \(nothingElse\) \{/.test(eye),
+     "wiring: with no matches, the eye shows its original empty state");
 
-  // A short name/issue search must behave exactly as before: blockHtml() returns
-  // '' below the paste threshold, and the no-match copy is unchanged.
-  ok(/if \(!claimHtml && nothingElse\)/.test(eye),
-     "wiring: with no claim block and no matches, the eye shows its original empty state");
+  // Door 1's desk still uses the adapter.
+  const door1 = read("door1-workspace.js");
+  ok(/window\.PDXClaimCheck/.test(door1) && /C\.check/.test(door1),
+     "wiring: the Door 1 Check a claim desk still runs PDXClaimCheck.check");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// 7b. COMPASS — claims are checked there, with the receipt and a page jump
+// ═════════════════════════════════════════════════════════════════════════════
+{
+  const co = read("compass-overlay.js");
+  ok(/CLAIM_RESOLVE_ENDPOINT = '\/api\/claim-resolve'/.test(co),
+     "compass: Compass calls /api/claim-resolve");
+  ok(/CLAIM_CONFIDENCE_GATE = 0\.72/.test(co),
+     "compass: the confidence gate is 0.72");
+  ok(/Number\(d\.confidence\) >= CLAIM_CONFIDENCE_GATE/.test(co),
+     "compass: a receipt is shown only at or above the confidence gate");
+  const sendText = co.slice(co.indexOf("  function sendText(text) {"), co.indexOf("  function sunlightLocalResult"));
+  ok(/tryCompassClaimReceipt\(text, false, continueNormalTurn\)/.test(sendText),
+     "compass: typed turns try the claim resolver first");
+  ok(sendText.indexOf("tryCompassClaimReceipt") < sendText.indexOf("continueNormalTurn();\n  }") ||
+     /if \(tryCompassClaimReceipt\(text, false, continueNormalTurn\)\) return;\s*\n\s*continueNormalTurn\(\);/.test(sendText),
+     "compass: an unresolved claim falls through to the normal typed turn");
+  const voice = co.slice(co.indexOf("  function sendVoiceTranscript(text) {"));
+  ok(/tryCompassClaimReceipt\(text, true, continueNormalTurn\)/.test(voice.slice(0, 4000)),
+     "compass: spoken turns try the claim resolver too");
+  const tryFn = co.slice(co.indexOf("  function tryCompassClaimReceipt"), co.indexOf("  function sendText(text) {"));
+  ok(/continueNormal\(\)/.test(tryFn), "compass: unresolved results call the normal turn");
+  ok(!/could not find a politician/i.test(tryFn) && !/d\.reason/.test(tryFn),
+     "compass: the resolver's unresolved reason is never printed");
+  ok(/seq !== claimTurnSeq/.test(tryFn),
+     "compass: a stale claim response is dropped by sequence");
+  ok(/if \(role === 'user' && !restoringChat\) claimTurnSeq\+\+;/.test(co),
+     "compass: every new visitor message supersedes a pending claim check");
+  const render = co.slice(co.indexOf("  function renderCompassClaimReceipt"), co.indexOf("  function tryCompassClaimReceipt"));
+  ok(/PDXReceipts\.cardHTML\(card, \{ actions: false \}\)/.test(render),
+     "compass: the receipt is the shared Official Record card renderer");
+  ok(/data-compass-claim-goto/.test(render) && /compassGoToClaimRecord/.test(render),
+     "compass: the receipt offers a jump to the record on the page");
+  ok(/\?topic=/.test(co.slice(co.indexOf("function compassClaimProfileHref"), co.indexOf("function compassClaimProfileHref") + 400)),
+     "compass: the jump targets the issue on the person's profile");
+  const go = co.slice(co.indexOf("function compassGoToClaimRecord"), co.indexOf("function compassGoToClaimRecord") + 900);
+  ok(/writeCompassPageNavHandoff/.test(go) && /inferCompassPageNav/.test(go),
+     "compass: the jump uses the existing page-navigation highlight handoff");
+
+  // Behaviour: extract the pure detector and run it.
+  const src = co.slice(co.indexOf("  function compassClaimInvoked"), co.indexOf("  function compassLoadScript"));
+  const det = new Function("CLAIM_MAX_CHARS", "CLAIM_MIN_CHARS", "CLAIM_MIN_WORDS",
+    src + "; return compassLooksLikeClaim;")(1200, 40, 6);
+  ok(det("Mike Lee says he wants to cut spending but voted for the omnibus") === true,
+     "compass: a long statement about a politician reads as a claim");
+  ok(det("Who actually backs housing?") === false, "compass: a short question stays a question");
+  ok(det("What has Mike Lee said about cutting federal spending and the omnibus bill?") === false,
+     "compass: a long question stays a question");
+  ok(det("Check this claim: Lee voted to gut border funding") === true,
+     "compass: an explicit claim-check request is treated as a claim");
 }
 
 // ── The paste-friendly field ─────────────────────────────────────────────────
 {
   ok(/<textarea id="pdx-eye-input"/.test(html), "field: the eye input is a textarea, so a paste is visible");
   ok(/rows="1"/.test(html), "field: it starts exactly one line tall");
-  ok(/placeholder="[^"]*paste a claim/i.test(html), "field: the placeholder invites a pasted claim");
-  ok(/aria-label="[^"]*paste a claim/i.test(html), "field: the accessible name mentions the claim path too");
+  ok(!/placeholder="[^"]*paste a claim/i.test(html), "field: the placeholder no longer invites a pasted claim");
+  ok(!/aria-label="[^"]*paste a claim/i.test(html), "field: the accessible name no longer mentions a claim path");
+  ok(/placeholder="Find a name, bill, or issue…"/.test(html), "field: the placeholder offers a name, bill, or issue");
+  ok(!/or paste a claim/i.test(html), "field: no homepage copy invites pasting a claim into search");
   ok(/role="combobox"/.test(html), "field: it is still announced as the search combobox");
   ok(!/maxlength/i.test(html.slice(html.indexOf('id="pdx-eye-input"'), html.indexOf('id="pdx-eye-input"') + 600)),
      "field: no maxlength, so a long claim is never silently truncated in the field");
@@ -445,9 +500,10 @@ const eye = read("all-seeing-eye.js");
   ok(/ev\.key === 'Enter'\) \{\s*\n[^\n]*\n[^\n]*\n[^\n]*ev\.preventDefault\(\);/.test(eye) ||
      /Enter[\s\S]{0,300}ev\.preventDefault\(\);\s*\n\s*if \(actIdx >= 0\)/.test(eye),
      "field: Enter is prevented unconditionally, so a textarea never gains a newline");
-  ok(/function claimOffered\(\)/.test(eye), "field: Enter can run a pending claim check");
-  ok(eye.indexOf("claimOffered()") < eye.indexOf("active >= 0 && flat[active]) { activateEntry"),
-     "field: a paste-shaped claim takes Enter precedence over the auto-highlighted row");
+  ok(!/claimOffered/.test(eye) && !/PDXClaimCheck\.check/.test(eye),
+     "field: Enter never runs a claim check from the search box");
+  ok(/else if \(active >= 0 && flat\[active\]\) \{ activateEntry\(flat\[active\]\); \}/.test(eye),
+     "field: Enter keeps its original row behaviour");
 }
 
 // ── The service worker sees the new file ─────────────────────────────────────
