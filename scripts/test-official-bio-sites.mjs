@@ -83,7 +83,9 @@ await t("Aguiar-Curry: both the linked short host and the host it redirects to a
   const short = own("https://a04.asmdc.org/", "aguiar_curry_ca");
   assert.equal(short.own, true, short.reason);
   assert.equal(short.kind, "official_bio_site", "the short host does not name her, so the bio-link rule has to accept it");
-  const live = own("https://aguiar-curry.asmdc.org/press-releases", "aguiar_curry_ca");
+  // primary-source-v1: the bare /press-releases listing is a generic index and is
+  // no longer a stance source, so the host check uses one specific release.
+  const live = own("https://aguiar-curry.asmdc.org/press-releases/aguiar-curry-statement", "aguiar_curry_ca");
   assert.equal(live.own, true, live.reason);
   // The live host often already passes as a campaign_site (it names her); either kind is theirs.
   assert.ok(live.kind === "official_bio_site" || live.kind === "campaign_site", live.kind);

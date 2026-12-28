@@ -1,3 +1,4 @@
+import { primarySourceRejection } from "./primary-source-gate.mjs";
 // ─────────────────────────────────────────────────────────────────────────────
 // stated-positions-core.mjs — Evidence Locker items → promoted stance records
 // ─────────────────────────────────────────────────────────────────────────────
@@ -454,6 +455,7 @@ const typeOfLabel = (l) => String(l || "").replace(/^Source:\s*/i, "").trim();
  */
 export function rowAtRisk(row) {
   if (isCspanSource({ sourceLabel: row?.sourceLabel, sourceUrl: row?.sourceUrl })) return true;
+  if (primarySourceRejection({ link: row?.sourceUrl, sourceLabel: row?.sourceLabel })) return true;
   if (SITE_POLICY.test(String(row?.text || ""))) return true;
   if (isBillListPage({ link: row?.sourceUrl, excerpt: row?.text })) return true;
   const o = itemOwnership({ politician_id: row?.politicianId, link: row?.sourceUrl, source_type: typeOfLabel(row?.sourceLabel), excerpt: row?.text });
@@ -508,6 +510,9 @@ export function cardsBody(rows, labels = {}, { hiddenKey = () => false, groundTr
     if (r.stance !== "support" && r.stance !== "oppose" && r.stance !== "mixed") continue;
     // C-SPAN is not a source: a card whose source is a C-SPAN clip is not served (no blob read needed).
     if (isCspanSource({ sourceLabel: r.sourceLabel, sourceUrl: r.sourceUrl })) continue;
+    // primary-source-v1: the card's own displayed source must be primary, even
+    // if some other stored evidence item would otherwise keep the row backed.
+    if (primarySourceRejection({ link: r.sourceUrl, sourceLabel: r.sourceLabel })) continue;
     const locked = lockedLabelFor(groundTruth, r.politicianId, r.issueKey);
     if (locked && locked.position !== r.stance) continue;
     // A promotion whose every piece of evidence has since been hidden is not served.
