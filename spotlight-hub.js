@@ -16,7 +16,7 @@
      • window._issueLabel(issueKey)     → friendly issue label
 
    Mounts into the markup in #all-spotlights (see index.html #hot-topics):
-     #shub-scope-chips   scope filter chips (All / National / Utah & Local)
+     #shub-scope-chips   scope filter chips (All / National / State & Local) + state dropdown
      #shub-cat-chips     category filter chips (built from the registry)
      #sh-search        text filter input
      #shub-grid          the card grid
@@ -47,7 +47,7 @@
   // Filter state — scope (all|national|local), category key ('' = all), and the
   // free-text query. Cards are rendered once with data-* attributes; filtering
   // just toggles visibility, so switching filters is instant even at 40+ cards.
-  var _state = { scope: 'all', cat: '', q: '' };
+  var _state = { scope: 'all', cat: '', q: '', state: '' };
   var _built = false;
 
   // A Spotlight's place tells us national vs local: the national guides all lead
@@ -57,6 +57,26 @@
   function scopeOf(sp) {
     var place = String(sp.place || '').toLowerCase();
     return /^national/.test(place) ? 'national' : 'local';
+  }
+
+  // The state a State & Local Spotlight belongs to, read from its place line
+  // ("Southern Utah", "Box Elder County, Utah", "Statewide · Utah"). Full state
+  // names are matched on word boundaries so every state works as more are
+  // seeded; a local Spotlight whose place names no state (e.g. Washington,
+  // D.C.) gets '' and shows only under "All states".
+  var STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+  function stateOf(sp) {
+    if (scopeOf(sp) !== 'local') return '';
+    var place = String(sp.place || '');
+    // Longest names first so "West Virginia" is not read as "Virginia".
+    var names = STATES.slice().sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < names.length; i++) {
+      var re = new RegExp('(^|[^A-Za-z])' + names[i] + '([^A-Za-z]|$)');
+      // "Washington, D.C." is the federal district, not Washington state.
+      if (names[i] === 'Washington' && /Washington,?\s+D\.?\s?C\.?/i.test(place)) continue;
+      if (re.test(place)) return names[i];
+    }
+    return '';
   }
 
   // Broad category key for a Spotlight, via its primary issue. Falls back to
@@ -146,7 +166,7 @@
     // An <a>, not a <button>: this is a link to another document.
     return '<a class="shub-card" href="/issue/' + encodeURIComponent(sp.slug) + '" ' +
         'data-slug="' + esc(sp.slug) + '" ' +
-        'data-scope="' + scope + '" data-cat="' + esc(cat) + '" data-hay="' + esc(hay) + '" ' +
+        'data-scope="' + scope + '" data-state="' + esc(stateOf(sp)) + '" data-cat="' + esc(cat) + '" data-hay="' + esc(hay) + '" ' +
         'style="--cat:' + col + ';' + ics + '" ' +
         'aria-label="Open the ' + esc(sp.title) + ' Issue Spotlight">' +
       '<span class="shub-card-top">' + scopeChip +
@@ -183,13 +203,13 @@
     var scopeChips = [
       { key: 'all', label: 'All Spotlights', n: list.length },
       { key: 'national', label: '🇺🇸 National', n: nNat },
-      { key: 'local', label: '📍 Utah & Local', n: nLoc }
+      { key: 'local', label: '📍 State & Local', n: nLoc }
     ];
     scopeWrap.innerHTML = scopeChips.filter(function (c) { return c.n > 0; }).map(function (c) {
       return '<button type="button" class="shub-chip' + (_state.scope === c.key ? ' is-active' : '') +
         '" data-scope="' + c.key + '">' + esc(c.label) +
         ' <span class="shub-chip-n">' + c.n + '</span></button>';
-    }).join('');
+    }).join('') + stateSelectHtml(list);
 
     // Categories ordered by count (most-covered first), capped so the row stays
     // scannable; an "All topics" reset leads.
@@ -205,11 +225,41 @@
     catWrap.innerHTML = catHtml;
 
     scopeWrap.querySelectorAll('[data-scope]').forEach(function (b) {
-      b.addEventListener('click', function () { _state.scope = b.getAttribute('data-scope') || 'all'; syncChips(); applyFilter(); scrollToResults(); });
+      b.addEventListener('click', function () {
+        _state.scope = b.getAttribute('data-scope') || 'all';
+        if (_state.scope !== 'local') { _state.state = ''; var sel = document.getElementById('shub-state'); if (sel) sel.value = ''; }
+        syncChips(); applyFilter(); scrollToResults();
+      });
     });
+    wireStateSelect();
     catWrap.querySelectorAll('[data-cat]').forEach(function (b) {
       b.addEventListener('click', function () { _state.cat = b.getAttribute('data-cat') || ''; syncChips(); applyFilter(); scrollToResults(); });
     });
+  }
+
+  // Compact state filter for State & Local browsing. Lists all 50 states;
+  // states with Spotlights on file show their count and can be picked, the
+  // rest are listed but disabled until they are seeded.
+  function stateSelectHtml(list) {
+    if (!list.some(function (sp) { return scopeOf(sp) === 'local'; })) return '';
+    var counts = {};
+    list.forEach(function (sp) { var st = stateOf(sp); if (st) counts[st] = (counts[st] || 0) + 1; });
+    var opts = '<option value="">All states</option>' + STATES.map(function (st) {
+      var n = counts[st] || 0;
+      return '<option value="' + esc(st) + '"' + (n ? '' : ' disabled') + (_state.state === st ? ' selected' : '') + '>' +
+        esc(st) + (n ? ' (' + n + ')' : '') + '</option>';
+    }).join('');
+    return '<label class="shub-state" id="shub-state-wrap"' + (_state.scope === 'local' ? '' : ' hidden') + '>' +
+      '<span class="shub-state-lab">State</span>' +
+      '<select class="shub-state-select" id="shub-state" aria-label="Filter State & Local spotlights by state">' + opts + '</select>' +
+    '</label>';
+  }
+
+  function wireStateSelect() {
+    var sel = document.getElementById('shub-state');
+    if (!sel || sel._shWired) return;
+    sel._shWired = true;
+    sel.addEventListener('change', function () { _state.state = sel.value || ''; applyFilter(); });
   }
 
   // Nudge the freshly filtered results into view after a chip tap. block:'nearest'
@@ -222,7 +272,9 @@
 
   // Reset every filter (scope, topic, search) back to "show everything".
   function clearFilters() {
-    _state.scope = 'all'; _state.cat = ''; _state.q = '';
+    _state.scope = 'all'; _state.cat = ''; _state.q = ''; _state.state = '';
+    var sel0 = document.getElementById('shub-state');
+    if (sel0) sel0.value = '';
     var input = document.getElementById('sh-search');
     if (input) input.value = '';
     syncChips(); applyFilter();
@@ -237,6 +289,8 @@
     if (catWrap) catWrap.querySelectorAll('[data-cat]').forEach(function (b) {
       b.classList.toggle('is-active', (b.getAttribute('data-cat') || '') === _state.cat);
     });
+    var stateWrap = document.getElementById('shub-state-wrap');
+    if (stateWrap) stateWrap.hidden = _state.scope !== 'local';
   }
 
   function applyFilter() {
@@ -249,10 +303,11 @@
     var shown = 0, total = cards.length;
     cards.forEach(function (c) {
       var okScope = _state.scope === 'all' || c.getAttribute('data-scope') === _state.scope;
+      var okState = !(_state.scope === 'local' && _state.state) || c.getAttribute('data-state') === _state.state;
       var okCat = !_state.cat || c.getAttribute('data-cat') === _state.cat;
       var hay = c.getAttribute('data-hay') || '';
       var okQ = !terms.length || terms.every(function (t) { return hay.indexOf(t) !== -1; });
-      var ok = okScope && okCat && okQ;
+      var ok = okScope && okState && okCat && okQ;
       c.classList.toggle('shub-hidden', !ok);
       if (ok) shown++;
     });
@@ -312,6 +367,13 @@
       '.shub-scope{font:700 .58rem/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;' +
         'border-radius:999px;padding:.22rem .5rem;}' +
       '.shub-scope-national{color:#9ec8ff;background:rgba(96,165,250,.12);border:1px solid rgba(96,165,250,.3);}' +
+      '.shub-state{display:inline-flex;align-items:center;gap:.35rem;margin-left:.2rem;}' +
+      '.shub-state[hidden]{display:none;}' +
+      '.shub-state-lab{font:700 .62rem/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7ee2a8;}' +
+      '.shub-state-select{cursor:pointer;font:600 .74rem/1.2 "Barlow",sans-serif;color:#dbe6f7;background:#0d1526;' +
+        'border:1px solid rgba(74,222,128,.35);border-radius:999px;padding:.32rem 1.6rem .32rem .7rem;max-width:12rem;}' +
+      '.shub-state-select:focus-visible{outline:2px solid #7ee2a8;outline-offset:2px;}' +
+      '.shub-state-select option:disabled{color:#5d6f8c;}' +
       '.shub-scope-local{color:#7ee2a8;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);}' +
       '.shub-doc{font:700 .56rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;' +
         'border-radius:999px;padding:.22rem .48rem;border:1px solid transparent;white-space:nowrap;}' +

@@ -8,8 +8,9 @@
        One room for every Spotlight: the Issue Spotlight collection (the same
        shelf spotlight-hub.js paints at the bottom of /stances, read from the
        card-sized spotlight-index.js, never the 1.2 MB corpus), plus starter
-       sections for Politician Spotlights and Bill & Record Spotlights that say
-       "coming soon" rather than inventing entries. The /stances shelf stays
+       plus Politician, Bill and Executive Action Spotlights painted by
+       spotlights-live.js from spotlights-live-data.js (generated from real
+       repo and live data by scripts/gen-spotlights-live.mjs). The /stances shelf stays
        where it is; this page is the separate home for all Spotlights.
 
        EVERY SAME-ORIGIN PATH IS ROOT-ABSOLUTE, for the reason stances.html
@@ -94,6 +95,17 @@
       background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
     }
     .sph-hero > * { position: relative; z-index: 1; }
+    /* Subtle upward spotlight beam behind the hero title. Decorative only; the PDX logo is untouched. */
+    .sph-hero .sph-beam {
+      position: absolute; left: 50%; bottom: -4%; width: min(38rem, 110%); height: 118%;
+      transform: translateX(-50%); z-index: 0 !important; pointer-events: none;
+      background: conic-gradient(from 0deg at 50% 100%,
+        rgba(255, 236, 170, 0.28) 0deg, rgba(255, 236, 170, 0.14) 16deg, rgba(255, 236, 170, 0) 34deg,
+        rgba(255, 236, 170, 0) 326deg, rgba(255, 236, 170, 0.14) 344deg, rgba(255, 236, 170, 0.28) 360deg);
+      -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+      filter: blur(6px);
+    }
     .sph-eyebrow {
       display: inline-flex; align-items: center; gap: 0.45rem;
       font: 700 0.72rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.2em; text-transform: uppercase;
@@ -178,6 +190,123 @@
     .sph-crossnav a { color: #93c5fd; text-decoration: none; }
     .sph-crossnav a:hover { color: #dbeafe; }
 
+
+    /* ── LIVE SPOTLIGHT CARDS (politicians, bills, executive actions) ───── */
+    .sph-sec-sub { font: 500 0.95rem/1.5 'Barlow', sans-serif; color: #b8c8e2; max-width: 44rem; margin: 0.2rem auto 0; }
+    .sph-live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: 0.9rem; }
+    .sph-live-card {
+      display: flex; flex-direction: column; gap: 0.5rem; text-align: left; text-decoration: none; color: inherit;
+      padding: 1rem 1rem 0.9rem; border-radius: 0.9rem;
+      background: linear-gradient(160deg, rgba(19, 29, 52, 0.78), rgba(13, 21, 38, 0.86));
+      border: 1px solid rgba(241, 207, 106, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .sph-live-card:hover { transform: translateY(-3px); border-color: rgba(241, 207, 106, 0.6); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
+    .sph-live-card:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+    .sph-live-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+    .sph-live-kicker {
+      font: 700 0.7rem/1.2 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #f5d77a;
+    }
+    .sph-live-status {
+      font: 700 0.62rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #b8c8e2; border: 1px solid rgba(159, 180, 212, 0.28); border-radius: 999px; padding: 0.24rem 0.55rem;
+    }
+    .sph-live-title { font: 700 1.08rem/1.25 'Barlow', sans-serif; color: #fff; }
+    .sph-live-meta { font: 500 0.82rem/1.35 'Barlow', sans-serif; color: #9fb4d4; }
+    .sph-live-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .sph-live-tag {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font: 600 0.68rem/1.2 'Barlow Condensed', sans-serif; letter-spacing: 0.03em;
+      color: var(--pdx-ic, #b8c8e2); border: 1px solid var(--pdx-ic, rgba(159, 180, 212, 0.24));
+      border-radius: 999px; padding: 0.2rem 0.5rem;
+    }
+    .sph-live-tag--more { color: #9fb4d4; border-style: dashed; }
+    .sph-dir { font-weight: 800; text-transform: uppercase; font-size: 0.58rem; letter-spacing: 0.06em; opacity: 0.85; }
+    .sph-live-cta {
+      margin-top: auto; padding-top: 0.3rem; align-self: flex-end;
+      font: 700 0.76rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f5d77a;
+    }
+    .sph-pol-top { display: flex; align-items: center; gap: 0.75rem; }
+    .sph-pol-id { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .sph-pol-photo {
+      width: 3.6rem; height: 3.6rem; border-radius: 50%; object-fit: cover; object-position: top center; flex: none;
+      border: 2px solid rgba(241, 207, 106, 0.55); background: #0b1120;
+    }
+    .sph-pol-photo--empty { display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+
+    /* Real data hooks, on Issue Spotlight cards and on the live cards. */
+    .sph-hooks { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .sph-hook {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      font: 600 0.7rem/1.25 'Barlow', sans-serif; color: #dbe6f7;
+      background: rgba(245, 200, 66, 0.08); border: 1px solid rgba(245, 200, 66, 0.26);
+      border-radius: 0.45rem; padding: 0.22rem 0.45rem;
+    }
+    #shub-grid .sph-hooks { margin-top: 0.15rem; }
+    /* Gold hero stat, shared by Politician, Bill and Executive Action cards. */
+    .sph-hook.sph-hook--count {
+      font: 800 0.82rem/1.2 'Barlow Condensed', 'Barlow', sans-serif; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #1a1303; background: linear-gradient(180deg, #ffe08a 0%, #f5c842 55%, #d9a92a 100%);
+      border: 1px solid #ffe9a8; border-radius: 999px; padding: 0.3rem 0.7rem;
+      box-shadow: 0 0 0 1px rgba(245, 200, 66, 0.35), 0 0 14px rgba(245, 200, 66, 0.45);
+      max-width: 100%; white-space: normal; text-align: left;
+    }
+
+    /* Issue shelf cap: cards past the current limit stay in the grid but hidden. */
+    #shub-grid .shub-card.sph-capped { display: none; }
+    .sph-more-wrap { display: flex; justify-content: center; margin: 1.2rem 0 0.4rem; }
+    .sph-more-wrap[hidden] { display: none; }
+    .sph-show-more {
+      cursor: pointer; font: 700 0.82rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #f5d77a; background: rgba(245, 200, 66, 0.12); border: 1px solid rgba(245, 200, 66, 0.55);
+      border-radius: 999px; padding: 0.7rem 1.3rem;
+    }
+    .sph-show-more:hover { background: rgba(245, 200, 66, 0.2); }
+    .sph-show-more:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
+
+
+    /* Word vs Action badge on Politician Spotlight cards. */
+    .sph-wva {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 0.3rem; flex-wrap: wrap;
+      font: 600 0.74rem/1.25 'Barlow', sans-serif; color: #e6eefb;
+      background: rgba(120, 170, 255, 0.1); border: 1px solid rgba(140, 180, 255, 0.35);
+      border-radius: 999px; padding: 0.24rem 0.6rem; max-width: 100%;
+    }
+    .sph-wva b { font: 800 0.86rem/1 'Barlow Condensed', 'Barlow', sans-serif; color: #fff; letter-spacing: 0.02em; }
+    .sph-wva--none { color: #9fb4d4; border-style: dashed; }
+
+    /* Compact sort + filter bar above each live Spotlights tab. */
+    .sph-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem;
+      margin: 0 0 0.8rem;
+    }
+    .sph-ctl { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; max-width: 100%; }
+    .sph-ctl-label {
+      font: 700 0.66rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .sph-select {
+      max-width: 100%; min-width: 0; cursor: pointer;
+      font: 600 0.78rem/1.2 'Barlow', sans-serif; color: #e6eefb;
+      background: #0d1526; border: 1px solid rgba(159, 180, 212, 0.35); border-radius: 999px;
+      padding: 0.36rem 1.6rem 0.36rem 0.7rem;
+    }
+    .sph-select:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
+    .sph-ctl-chips { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+    .sph-ctl-chip {
+      cursor: pointer; font: 700 0.68rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #b8c8e2; background: rgba(159, 180, 212, 0.08); border: 1px solid rgba(159, 180, 212, 0.3);
+      border-radius: 999px; padding: 0.38rem 0.65rem;
+    }
+    .sph-ctl-chip.is-active { color: #1a1303; background: #f5c842; border-color: #ffe9a8; }
+    .sph-ctl-chip:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
+    .sph-ctl-count { font: 600 0.74rem/1 'Barlow', sans-serif; color: #9fb4d4; }
+    .sph-ctl-empty { margin: 0.4rem 0 0; color: #9fb4d4; font-size: 0.9rem; }
+    @media (max-width: 480px) {
+      .sph-controls { gap: 0.35rem 0.45rem; }
+      .sph-select { font-size: 0.74rem; padding: 0.34rem 1.4rem 0.34rem 0.6rem; }
+      .sph-ctl-chip { padding: 0.34rem 0.55rem; }
+    }
     .sph-note { max-width: 40rem; margin: 2.5rem auto; padding: 0 1.1rem; color: #9fb4d4; line-height: 1.6; }
     .sph-note a { color: #f5d77a; }
   </style>
@@ -195,6 +324,7 @@
 
   <main class="sph-main">
     <section class="sph-hero" aria-labelledby="sph-title">
+      <span class="sph-beam" aria-hidden="true"></span>
       <div class="sph-eyebrow"><span aria-hidden="true">🔦</span> PolitiDex Spotlights</div>
       <h1 class="sph-title" id="sph-title">Spotlights</h1>
       <p class="sph-sub">Deep-dive dossiers on issues, politicians, and major public records — sourced, neutral, and built to be checked.</p>
@@ -205,15 +335,16 @@
     </noscript>
 
     <div class="sph-tabs" role="tablist" aria-label="Spotlight categories">
-      <button type="button" class="sph-tab" role="tab" id="sph-tab-all" data-sph-tab="all" aria-selected="true" aria-controls="sph-issues sph-politicians sph-records">All</button>
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-all" data-sph-tab="all" aria-selected="true" aria-controls="sph-issues sph-politicians sph-bills sph-exec">All</button>
       <button type="button" class="sph-tab" role="tab" id="sph-tab-issues" data-sph-tab="issues" aria-selected="false" aria-controls="sph-issues">📌 Issue Spotlights <span class="sph-tab-n" id="sph-issue-n"></span></button>
-      <button type="button" class="sph-tab" role="tab" id="sph-tab-politicians" data-sph-tab="politicians" aria-selected="false" aria-controls="sph-politicians">🏛️ Politician Spotlights</button>
-      <button type="button" class="sph-tab" role="tab" id="sph-tab-records" data-sph-tab="records" aria-selected="false" aria-controls="sph-records">📜 Bill &amp; Record Spotlights</button>
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-politicians" data-sph-tab="politicians" aria-selected="false" aria-controls="sph-politicians">🏛️ Politician Spotlights <span class="sph-tab-n" id="sph-pol-n"></span></button>
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-bills" data-sph-tab="bills" aria-selected="false" aria-controls="sph-bills">📜 Bill Spotlights <span class="sph-tab-n" id="sph-bill-n"></span></button>
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-exec" data-sph-tab="exec" aria-selected="false" aria-controls="sph-exec">✒️ Executive Action Spotlights <span class="sph-tab-n" id="sph-exec-n"></span></button>
     </div>
 
     <!-- ISSUE SPOTLIGHTS — the same shelf markup /stances carries, so
          spotlight-hub.js paints it unchanged: scope chips (All / National /
-         Utah & Local), category-colored topic chips, search, and the grid. -->
+         State & Local, with a state dropdown), category-colored topic chips, search, and the grid. -->
     <section class="sph-section" id="sph-issues" data-sph-cat="issues" aria-label="Issue Spotlights">
       <div id="all-spotlights">
         <div class="shub-head">
@@ -239,22 +370,29 @@
       <div class="sph-sec-head">
         <div class="sph-sec-eyebrow"><span aria-hidden="true">🏛️</span> Politician Spotlights</div>
         <h2 class="sph-sec-title" id="sph-pol-title">Politician Spotlights</h2>
+        <p class="sph-sec-sub">The politicians with stated positions on the most issues on file. Each card shows how much they have said and how deep their official record runs, and opens their full profile.</p>
       </div>
-      <div class="sph-soon">
-        <span class="sph-soon-badge">Coming soon</span>
-        <p>Coming soon — curated politician deep-dives. Each one will pull together what a politician has said, how they voted, and the receipts, in one sourced dossier.</p>
-      </div>
+      <div class="sph-live-grid" id="sph-pol-grid"></div>
+      <noscript><p class="sph-note">Browse every politician from <a href="/tracker">All Politicians</a>.</p></noscript>
     </section>
 
-    <section class="sph-section" id="sph-records" data-sph-cat="records" aria-labelledby="sph-rec-title">
+    <section class="sph-section" id="sph-bills" data-sph-cat="bills" aria-labelledby="sph-bill-title">
       <div class="sph-sec-head">
-        <div class="sph-sec-eyebrow"><span aria-hidden="true">📜</span> Bill &amp; Record Spotlights</div>
-        <h2 class="sph-sec-title" id="sph-rec-title">Bill &amp; Record Spotlights</h2>
+        <div class="sph-sec-eyebrow"><span aria-hidden="true">📜</span> Bill Spotlights</div>
+        <h2 class="sph-sec-title" id="sph-bill-title">Bill Spotlights</h2>
+        <p class="sph-sec-sub">Landmark enacted bills, ranked by how many issues their provisions touch. Each card opens the bill's own page.</p>
       </div>
-      <div class="sph-soon">
-        <span class="sph-soon-badge">Coming soon</span>
-        <p>Coming soon — deep-dives on major bills, executive actions, and public records. Until then, browse <a href="/library">Bills &amp; Legislation</a> or the <a href="/evidence">Evidence Locker</a>.</p>
+      <div class="sph-live-grid" id="sph-bill-grid"></div>
+      <noscript><p class="sph-note">Browse every bill on file in <a href="/library">Bills &amp; Legislation</a>.</p></noscript>
+    </section>
+
+    <section class="sph-section" id="sph-exec" data-sph-cat="exec" aria-labelledby="sph-exec-title">
+      <div class="sph-sec-head">
+        <div class="sph-sec-eyebrow"><span aria-hidden="true">✒️</span> Executive Action Spotlights</div>
+        <h2 class="sph-sec-title" id="sph-exec-title">Executive Action Spotlights</h2>
+        <p class="sph-sec-sub">Executive orders on file, ranked by how many issues they are mapped to. Each card shows those issue mappings and opens the order's own page.</p>
       </div>
+      <div class="sph-live-grid" id="sph-exec-grid"></div>
     </section>
 
     <nav class="sph-crossnav" aria-label="Keep exploring">
@@ -270,6 +408,8 @@
   <script defer src="/issue-colors.js"></script>
   <script defer src="/spotlight-index.js"></script>
   <script defer src="/spotlight-hub.js"></script>
+  <script defer src="/spotlights-live-data.js"></script>
+  <script defer src="/spotlights-live.js"></script>
   <script defer src="/spotlights-page.js"></script>
   <script defer src="/compass-overlay.js"></script>
 </body>

@@ -1,9 +1,10 @@
 /* spotlights-page.js — category tabs for the /spotlights hub.
-   Shows or hides the three category sections (Issue, Politician, Bill & Record).
+   Shows or hides the four category sections (Issue, Politician, Bill,
+   Executive Action). The live sections are painted by spotlights-live.js.
    The Issue shelf itself is painted by spotlight-hub.js, unchanged. */
 (function () {
   'use strict';
-  var TABS = ['all', 'issues', 'politicians', 'records'];
+  var TABS = ['all', 'issues', 'politicians', 'bills', 'exec'];
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-sph-tab]'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('[data-sph-cat]'));
   if (!tabs.length) return;
@@ -37,6 +38,7 @@
 
   function fromHash() {
     var h = (location.hash || '').replace(/^#/, '');
+    if (h === 'records') h = 'bills'; // old Bill & Record tab address
     select(TABS.indexOf(h) > 0 ? h : 'all', false);
   }
   window.addEventListener('hashchange', fromHash);

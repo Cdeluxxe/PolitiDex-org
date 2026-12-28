@@ -25,21 +25,22 @@ for (const slug of ["eo-13813", "eo-14362", "eo-14193"]) {
   const { a, html } = body(slug);
   const head = html.indexOf("</header>");
   const bar = html.indexOf("data-pdx-exec-issue-summary");
-  const does = html.indexOf("What this action does");
   const hist = html.indexOf("data-pdx-exec-history");
   const every = html.indexOf("<h2>Every issue this action touches</h2>");
   const n = P.coreTopicGroups(a.issues || []).total;
   if (n) {
-    ok(bar > head && bar < does, slug + ": topics bar sits between the header and What this action does");
+    ok(bar > head && bar < hist, slug + ": topics bar sits between the header and the history timeline");
+    ok(!html.includes("What this action does") && !html.includes("data-pdx-exec-summary"), slug + ": redundant What this action does section is gone");
     ok(html.includes("Topics this action touches (" + n + ")"), slug + ": topics bar header counts the mapped issues (" + n + ")");
     const seg = html.slice(bar, html.indexOf("</section>", bar));
     const chips = [...seg.matchAll(/data-pdx-bill-branch-chip="([^"]+)"[^>]*data-pdx-bill-branch-n="(\d+)"/g)];
     ok(chips.length === P.coreTopicGroups(a.issues || []).groups.length, slug + ": one chip per Core Topic");
     ok(chips.reduce((s, c) => s + Number(c[2]), 0) === n, slug + ": chip counts add up to the mapped issues");
     ok(/pdx-bill-isum-branch[^>]*data-ic="on"[^>]*style="--pdx-ic:/.test(seg), slug + ": Core Topic chips carry their Core Topic colour");
-    ok(seg.includes('href="#pdx-bill-every-topic"') && html.includes('id="pdx-bill-every-topic"'), slug + ": chips jump to Every issue this action touches");
+    ok(chips.length > 0 && chips.every((c) => seg.includes('href="#pdx-core-' + c[1] + '"') && html.includes('id="pdx-core-' + c[1] + '"')), slug + ": each top chip jumps to its own Core Topic branch on this page");
+    ok((seg.match(/class="pdx-exec-chip-out" href="\/i\//g) || []).length === chips.length, slug + ": each top chip has a small arrow link to the full issue page");
   }
-  ok(hist > does && hist < every, slug + ": history timeline follows What this action does");
+  ok(hist > head && hist < every, slug + ": history timeline follows the header and precedes Every issue this action touches");
   ok(html.includes("<h2>History — from the official record</h2>"), slug + ": history heading matches the bill page wording");
   const hseg = html.slice(hist, html.indexOf("</section>", hist));
   ok(hseg.includes('class="pdx-bill-hx-main"') && (hseg.match(/data-pdx-bill-step/g) || []).length >= 2, slug + ": history is a vertical timeline of steps");

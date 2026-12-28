@@ -1,0 +1,175 @@
+{
+ "_comment": "Snapshot of GET https://politidex.fyi/api/voting-record/member/<pid>?pageSize=1 summary blocks for the politicians ranked deepest by stated positions. Read by scripts/gen-spotlights-live.mjs for the Politician Spotlights record-depth lines.",
+ "source": "https://politidex.fyi/api/voting-record/member/<pid>",
+ "fetchedAt": "2026-12-27",
+ "summaries": {
+  "massie": {
+   "totalRecords": 357,
+   "votes": 343,
+   "positions": 14,
+   "mappedVotes": 266,
+   "mappedIssues": 174
+  },
+  "trump": {
+   "totalRecords": 458,
+   "votes": 0,
+   "positions": 458,
+   "mappedVotes": 436,
+   "mappedIssues": 156
+  },
+  "angus_king": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "thune": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "cantwell": {
+   "totalRecords": 262,
+   "votes": 262,
+   "positions": 0,
+   "mappedVotes": 255,
+   "mappedIssues": 142
+  },
+  "booker": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "crapo": {
+   "totalRecords": 262,
+   "votes": 262,
+   "positions": 0,
+   "mappedVotes": 255,
+   "mappedIssues": 142
+  },
+  "kaine": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "durbin": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "mike_johnson": {
+   "totalRecords": 283,
+   "votes": 283,
+   "positions": 0,
+   "mappedVotes": 208,
+   "mappedIssues": 166
+  },
+  "cruz": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "vance": {
+   "totalRecords": 48,
+   "votes": 48,
+   "positions": 0,
+   "mappedVotes": 48,
+   "mappedIssues": 47
+  },
+  "warner": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "jeffries": {
+   "totalRecords": 330,
+   "votes": 330,
+   "positions": 0,
+   "mappedVotes": 250,
+   "mappedIssues": 168
+  },
+  "schumer": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "collins": {
+   "totalRecords": 267,
+   "votes": 266,
+   "positions": 1,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "boebert": {
+   "totalRecords": 344,
+   "votes": 343,
+   "positions": 1,
+   "mappedVotes": 254,
+   "mappedIssues": 168
+  },
+  "markey": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "padilla": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "gavin_newsom": {
+   "totalRecords": 57,
+   "votes": 0,
+   "positions": 57,
+   "mappedVotes": 57,
+   "mappedIssues": 28
+  },
+  "lankford": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "coons": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "grassley": {
+   "totalRecords": 267,
+   "votes": 266,
+   "positions": 1,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  },
+  "blumenthal": {
+   "totalRecords": 266,
+   "votes": 266,
+   "positions": 0,
+   "mappedVotes": 259,
+   "mappedIssues": 142
+  }
+ }
+}

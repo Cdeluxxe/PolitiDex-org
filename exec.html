@@ -1100,7 +1100,80 @@
       background: var(--pdx-ic-wash, rgba(159, 180, 212, 0.14));
       font-size: 0.74rem; letter-spacing: 0.02em; text-transform: none; white-space: nowrap;
     }
-  </style>
+  
+    /* Dual-control topic chips: the chip jumps down this page, the arrow opens the issue page */
+    .pdx-exec-chipdual { display: inline-flex; align-items: stretch; max-width: 100%; }
+    .pdx-exec-chipdual > .pdx-bill-isum-chip { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .pdx-exec-chip-out {
+      display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; padding: 0 0.5rem;
+      border: 1px solid var(--pdx-ic, rgba(148,163,184,.55)); border-left: 0; border-radius: 0 999px 999px 0;
+      background: var(--pdx-ic-soft, rgba(148,163,184,.12)); color: var(--pdx-ic-ink, #cbd5e1);
+      font-size: 0.9rem; font-weight: 800; line-height: 1; text-decoration: none;
+    }
+    .pdx-exec-chip-out:hover, .pdx-exec-chip-out:focus-visible { background: var(--pdx-ic-wash, rgba(148,163,184,.24)); outline: 2px solid var(--pdx-ic, #f5c842); outline-offset: 1px; }
+    @media (max-width: 640px) { .pdx-exec-chip-out { min-width: 2.4rem; min-height: 2.2rem; } }
+
+    /* Every issue this action touches, grouped into Core Topic branches */
+    .pdx-exec-coretree { list-style: none; margin: 0; padding: 0; }
+    .pdx-exec-corebranch {
+      margin: 0 0 0.8rem; padding: 0.55rem 0.7rem 0.35rem 0.8rem; border-radius: 10px;
+      border: 1px solid var(--pdx-ic-soft, rgba(148,163,184,.25)); border-left: 4px solid var(--pdx-ic, #94a3b8);
+      background: linear-gradient(90deg, var(--pdx-ic-soft, rgba(148,163,184,.10)), rgba(0,0,0,0) 70%);
+      scroll-margin-top: 84px;
+    }
+    .pdx-exec-corebranch-h { margin: 0 0 0.3rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.55rem; }
+    .pdx-exec-corebranch-k { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.08rem; letter-spacing: .03em; color: var(--pdx-ic-ink, #e2e8f0); }
+    .pdx-exec-corebranch-n { font-size: 0.76rem; font-weight: 700; color: #b8c4d6; }
+    .pdx-exec-corebranch-list { list-style: none; margin: 0; padding: 0; }
+    .pdx-exec-jump-hl { animation: pdx-exec-jump-pulse 2.2s ease-out 1; }
+    @keyframes pdx-exec-jump-pulse {
+      0%, 35% { box-shadow: 0 0 0 3px var(--pdx-ic, #f5c842), 0 0 22px var(--pdx-ic-wash, rgba(245,200,66,.45)); }
+      100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .pdx-exec-jump-hl { animation: none; outline: 3px solid var(--pdx-ic, #f5c842); } }
+
+    /* Standing: long Federal Register disposition records */
+    .pdx-exec-disp-sum { color: #f1f5f9; font-weight: 700; }
+    .pdx-exec-disp { margin: 0.55rem 0 0.2rem; }
+    .pdx-exec-disp > summary.pdx-exec-disp-toggle {
+      cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.38rem 0.75rem; border-radius: 999px; border: 1px solid rgba(159,180,212,.45);
+      color: #cfe0f7; font-size: 0.84rem; font-weight: 700; background: rgba(159,180,212,.08);
+    }
+    .pdx-exec-disp > summary.pdx-exec-disp-toggle::-webkit-details-marker { display: none; }
+    .pdx-exec-disp > summary.pdx-exec-disp-toggle::after { content: "▾"; opacity: .85; }
+    .pdx-exec-disp[open] > summary.pdx-exec-disp-toggle::after { content: "▴"; }
+    .pdx-exec-disp > summary.pdx-exec-disp-toggle:focus-visible { outline: 2px solid #9fdbff; outline-offset: 2px; }
+    .pdx-exec-disp-body { margin-top: 0.6rem; }
+    .pdx-exec-disp-verb { margin: 0.4rem 0 0.45rem; font-weight: 800; color: #e6eefb; font-size: 0.92rem; }
+    .pdx-exec-revtree { list-style: none; margin: 0; padding: 0 0 0 0.55rem; border-left: 2px solid rgba(159,180,212,.28); }
+    .pdx-exec-revbranch {
+      position: relative; margin: 0 0 0.55rem 0.7rem; padding: 0.4rem 0.6rem 0.35rem 0.7rem; border-radius: 9px;
+      border-left: 4px solid var(--pdx-ic, #94a3b8); background: linear-gradient(90deg, var(--pdx-ic-soft, rgba(148,163,184,.10)), rgba(0,0,0,0) 75%);
+      scroll-margin-top: 84px;
+    }
+    .pdx-exec-revbranch::before { content: ""; position: absolute; left: -0.78rem; top: 1rem; width: 0.7rem; height: 2px; background: rgba(159,180,212,.35); }
+    .pdx-exec-revbranch-h { margin: 0 0 0.2rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.5rem; }
+    .pdx-exec-revbranch-k { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.02rem; letter-spacing: .03em; color: var(--pdx-ic-ink, #e2e8f0); }
+    .pdx-exec-revbranch-n {
+      display: inline-block; min-width: 1.4rem; text-align: center; padding: 0 0.4rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; color: var(--pdx-ic-ink, #e2e8f0); border: 1px solid var(--pdx-ic, #94a3b8); background: var(--pdx-ic-soft, rgba(148,163,184,.12));
+    }
+    .pdx-exec-revbranch-i { margin-left: auto; font-size: 0.76rem; color: #9fdbff; text-decoration: none; }
+    .pdx-exec-revbranch-i:hover, .pdx-exec-revbranch-i:focus-visible { text-decoration: underline; }
+    .pdx-exec-revleaf { list-style: none; margin: 0; padding: 0 0 0 0.9rem; border-left: 1px dashed var(--pdx-ic-wash, rgba(148,163,184,.35)); }
+    .pdx-exec-revleaf li { margin: 0.16rem 0; font-size: 0.88rem; line-height: 1.4; color: #d7deea; }
+    .pdx-exec-disp-num { font-weight: 800; color: #f1f5f9; white-space: nowrap; }
+    .pdx-exec-disp-link { font-weight: 800; color: #9fdbff; white-space: nowrap; text-decoration: none; }
+    .pdx-exec-disp-link:hover, .pdx-exec-disp-link:focus-visible { text-decoration: underline; }
+    .pdx-exec-disp-title { color: #c3ccdb; }
+    .pdx-exec-disp-desc { display: block; margin-top: 0.1rem; color: #aebbd0; font-size: 0.82rem; line-height: 1.4; }
+    .pdx-exec-disp-other { margin: 0.3rem 0 0.6rem 1.25rem; }
+    .pdx-exec-disp-other-h { margin: 0 0 0.2rem; font-size: 0.84rem; font-weight: 800; color: #b8c4d6; }
+    .pdx-exec-revleaf-other { border-left-color: rgba(148,163,184,.35); }
+    .pdx-exec-disp-verbatim-h { margin: 0.8rem 0 0.25rem; font-size: 0.78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #9fb0c8; }
+    .pdx-exec-disp-verbatim { margin: 0; padding: 0.5rem 0.7rem; border-left: 3px solid rgba(159,180,212,.4); color: #b9c5d6; font-size: 0.82rem; line-height: 1.5; overflow-wrap: anywhere; }
+</style>
   <style>
     /* Executive-action page additions, on top of the bill file's own styles. */
     .pdx-exec-badge { display:inline-block; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:.08em;
@@ -1175,6 +1248,9 @@
     .pdx-exec-touch-sec:hover, .pdx-exec-touch-sec:focus-visible { text-decoration: underline; }
     .pdx-exec-touch-t { color: #f1f5f9; font-weight: 700; }
     .pdx-exec-touch-x { color: #c3ccdb; }
+    .pdx-exec-touch-revoked { list-style: none; margin: 0.3rem 0 0.1rem; padding: 0 0 0 0.7rem; border-left: 2px solid rgba(245,200,66,.35); }
+    .pdx-exec-touch-revoked li { margin: 0.22rem 0; font-size: 0.88rem; line-height: 1.4; }
+    .pdx-exec-touch-revoked li::marker { content: ""; }
 </style>
   <link rel="stylesheet" href="/pdx-loop.css">
 </head>
@@ -1561,6 +1637,46 @@
       openFor(id);
     });
     if (location.hash) setTimeout(function () { openFor(location.hash.slice(1)); }, 0);
+  })();
+  </script>
+  <script>
+  /* Top topic chips on an executive action page: the chip jumps down this same
+     page to the matching Core Topic branch (opening any collapsed section around
+     it) and highlights it. The small arrow beside the chip opens the issue page. */
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function jump(core, updateHash) {
+      if (!core) return false;
+      var target = document.getElementById("pdx-core-" + core) || document.getElementById("pdx-rev-" + core);
+      if (!target) return false;
+      var d = target.closest("details");
+      while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      var all = document.querySelectorAll(".pdx-exec-jump-hl");
+      for (var i = 0; i < all.length; i++) all[i].classList.remove("pdx-exec-jump-hl");
+      void target.offsetWidth;
+      target.classList.add("pdx-exec-jump-hl");
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      if (updateHash && history.replaceState) history.replaceState(null, "", "#" + target.id);
+      return true;
+    }
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest && e.target.closest("a[data-pdx-exec-jump]");
+      if (!a) return;
+      if (jump(a.getAttribute("data-pdx-exec-jump"), true)) e.preventDefault();
+    });
+    function fromHash() {
+      var h = (location.hash || "").slice(1);
+      var m = /^pdx-(?:core|rev)-([A-Za-z0-9_]+)$/.exec(h);
+      if (!m) return;
+      var el = document.getElementById(h);
+      if (!el) return;
+      var d = el.closest("details");
+      while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      el.classList.add("pdx-exec-jump-hl");
+      el.scrollIntoView({ block: "start" });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fromHash); else fromHash();
   })();
   </script>
 </body>

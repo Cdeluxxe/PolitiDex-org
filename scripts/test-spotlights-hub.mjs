@@ -20,9 +20,12 @@ ok(/\/assets\/spotlights-hero\.webp/.test(html) && fs.existsSync(path.join(ROOT,
 ok(/border: 1px solid rgba\(241, 207, 106/.test(html), 'gold frame on hero');
 ok(/\.sph-hero::before[\s\S]*rgba\(7, 11, 22/.test(html), 'dark scrim on hero');
 
-for (const t of ['all', 'issues', 'politicians', 'records']) ok(visible.includes('data-sph-tab="' + t + '"'), 'tab ' + t);
-ok(/Coming soon — curated politician deep-dives/.test(visible), 'politician coming soon');
-ok(/Bill &amp; Record Spotlights/.test(visible), 'bill & record section');
+for (const t of ['all', 'issues', 'politicians', 'bills', 'exec']) ok(visible.includes('data-sph-tab="' + t + '"'), 'tab ' + t);
+ok(!visible.includes('data-sph-tab="records"'), 'old combined Bill & Record tab replaced');
+ok(!/Coming soon/.test(visible), 'no coming-soon placeholders left');
+for (const id of ['sph-pol-grid', 'sph-bill-grid', 'sph-exec-grid']) ok(visible.includes('id="' + id + '"'), 'live grid #' + id);
+for (const s of ['/spotlights-live-data.js', '/spotlights-live.js']) ok(html.includes('src="' + s + '"'), 'loads ' + s);
+ok(html.indexOf('/spotlights-live-data.js') < html.indexOf('/spotlights-live.js'), 'live data loads before its renderer');
 
 for (const id of ['all-spotlights', 'shub-scope-chips', 'shub-cat-chips', 'sh-search', 'shub-grid', 'shub-count', 'shub-empty'])
   ok(visible.includes('id="' + id + '"'), 'shelf host #' + id);

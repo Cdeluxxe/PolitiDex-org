@@ -116,6 +116,9 @@ export default async (req: Request): Promise<Response> => {
     personName: person.n || action.pid,
     personOffice: person.o || "",
     billBreakdown: billBreakdown(action, billDocFor(action, billDocs as any)),
+    // Every executive action on file, so a long Federal Register disposition
+    // record can link the orders it names to their own /exec/ pages.
+    catalog: seedIndex.actions,
   });
   return html(200, body, "public, max-age=600");
 };
