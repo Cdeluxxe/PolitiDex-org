@@ -577,7 +577,6 @@ for (const card of CARDS) {
     ok(!!card, `${a.documentId} has no card to explain itself on`);
     if (!card) continue;
     if (m.plain) { withPlain++; hasText(card, m.plain, `${a.documentId} · ${m.issueKey}: the explanation line is not rendered`); }
-    if (typeof m.weight === "number" && m.weight <= 45) narrow++;
     // The direction on the row is the one the engine scores, so a card can never
     // disagree with the number it feeds. For a blocking class the two differ.
     const eff = EX.issueDirection(a, m);
@@ -589,7 +588,7 @@ for (const card of CARDS) {
   ok(withPlain === mapped.length,
     `${mapped.length - withPlain} of ${mapped.length} rendered action-issue pairs carry no explanation`);
   eq((HTML.match(/pdxer-iss-scope/g) || []).length, narrow,
-    "scope sentences do not match the low-weight mappings");
+    "a scope or narrowness sentence is rendered — executive mappings carry no weight");
   ok(!/pdxer-narrow|pdxer-primary|pdxer-second/.test(HTML),
     "a rank or narrowness badge is back on the rows — scope belongs in the explanation, and 'primary' is not a visibility rule here");
   ok(invert > 0, "fixture drift: no blocking action remains, so the inversion path is untested");
@@ -638,7 +637,7 @@ for (const card of CARDS) {
       actedAt: "2025-06-01", term: "47",
       sourceUrl: "https://www.federalregister.gov/documents/2025/06/02/2025-99999/fixture-order",
       sourceLabel: "Federal Register — fixture",
-      issues: [{ issueKey: "energy_production", direction: "advances", isPrimary: true, weight: 100, rationale: "Fixture rationale." }],
+      issues: [{ issueKey: "energy_production", direction: "advances", isPrimary: true, rationale: "Fixture rationale." }],
       // A standing with no citation, and one citing a fact sheet: both must be refused.
       status: [
         { status: "in_force", effectiveAt: "2025-06-01", authority: "President of the United States", basis: "register_disposition", note: "Fixture." },
@@ -673,7 +672,7 @@ for (const card of CARDS) {
       actedAt: "2025-05-01", term: "47",
       sourceUrl: "https://www.congress.gov/bill/119th-congress/house-bill/9999",
       sourceLabel: "Congress.gov — fixture",
-      issues: [{ issueKey: "lower_taxes", direction: "advances", isPrimary: true, weight: 100, rationale: "<b>raw</b>" }],
+      issues: [{ issueKey: "lower_taxes", direction: "advances", isPrimary: true, rationale: "<b>raw</b>" }],
       status: [{ status: "in_force", effectiveAt: "2025-05-01", authority: "Congress & the President", basis: "enacted_law_published", sourceLabel: "GovInfo — fixture", sourceUrl: "https://www.govinfo.gov/content/pkg/PLAW-119publ99/pdf/PLAW-119publ99.pdf" }]
     }]
   };
@@ -721,8 +720,8 @@ for (const card of CARDS) {
       sourceUrl: "https://www.federalregister.gov/documents/2025/02/03/2025-90001/alpha-order",
       sourceLabel: "Federal Register — Alpha",
       issues: [
-        { issueKey: "alpha_key", direction: "advances", isPrimary: true, weight: 100, rationale: "Alpha rationale." },
-        { issueKey: "beta_key", direction: "opposes", isPrimary: false, weight: 50, rationale: "Beta rationale." }
+        { issueKey: "alpha_key", direction: "advances", isPrimary: true, rationale: "Alpha rationale." },
+        { issueKey: "beta_key", direction: "opposes", isPrimary: false, rationale: "Beta rationale." }
       ],
       status: [{ status: "partly_blocked", effectiveAt: "2025-03-03", authority: "A district court", basis: "court_ruling", sourceLabel: "CourtListener — Alpha ruling", sourceUrl: "https://storage.courtlistener.com/pdf/2025/03/03/alpha.pdf", note: "Alpha note." }]
     }]

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- spotlights.html — THE SPOTLIGHTS HUB. /spotlights IS ITS OWN DOCUMENT.
+       One room for every Spotlight: the Issue Spotlight collection (the same
+       shelf spotlight-hub.js paints at the bottom of /stances, read from the
+       card-sized spotlight-index.js, never the 1.2 MB corpus), plus starter
+       sections for Politician Spotlights and Bill & Record Spotlights that say
+       "coming soon" rather than inventing entries. The /stances shelf stays
+       where it is; this page is the separate home for all Spotlights.
+
+       EVERY SAME-ORIGIN PATH IS ROOT-ABSOLUTE, for the reason stances.html
+       states: /spotlights/ is served with HTTP 200 at a trailing-slash path. -->
+
+  <title>Spotlights &middot; PolitiDex</title>
+  <link rel="canonical" href="https://politidex.fyi/spotlights" />
+  <meta name="description" content="Spotlights — deep-dive dossiers on issues, politicians, and major public records. Browse every Issue Spotlight, national and Utah &amp; local." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PolitiDex" />
+  <meta property="og:title" content="Spotlights &middot; PolitiDex" />
+  <meta property="og:description" content="Spotlights — deep-dive dossiers on issues, politicians, and major public records." />
+  <meta property="og:url" content="https://politidex.fyi/spotlights" />
+  <meta property="og:image" content="https://politidex.fyi/assets/spotlights-hero.webp" />
+  <meta property="og:image:alt" content="PolitiDex Spotlights — a gold spotlight on an empty hearing chamber" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spotlights &middot; PolitiDex" />
+  <meta name="twitter:description" content="Spotlights — deep-dive dossiers on issues, politicians, and major public records." />
+  <meta name="twitter:image" content="https://politidex.fyi/assets/spotlights-hero.webp" />
+  <meta name="theme-color" content="#0a0f1e" />
+
+  <link rel="preload" as="image" href="/assets/spotlights-hero.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" onload="this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+
+  <style>
+    :root { --pdx-chrome: 3.25rem; color-scheme: dark; }
+    @supports (padding-top: env(safe-area-inset-top)) {
+      :root { --pdx-chrome: calc(3.25rem + env(safe-area-inset-top, 0px)); }
+    }
+    html, body { background: #070b16; color: #e7eefb; }
+    body {
+      margin: 0;
+      font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+      padding-top: var(--pdx-chrome);
+    }
+
+    /* The one-row shell bar, the same chrome stances.html declares. */
+    .pdx-sph-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1200;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; height: 3.25rem; padding: env(safe-area-inset-top, 0px) 1rem 0; box-sizing: content-box;
+      background: rgba(10, 15, 30, 0.86); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .pdx-sph-bar a { text-decoration: none; }
+    .pdx-sph-links { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+    .pdx-sph-link {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #9fb4d4;
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.5rem;
+      padding: 0.3rem 0.65rem; white-space: nowrap;
+    }
+    .pdx-sph-link--room { color: #93c5fd; border-color: rgba(96, 165, 250, 0.32); }
+    @media (max-width: 420px) { .pdx-sph-link { letter-spacing: 0.08em; padding: 0.3rem 0.5rem; } }
+
+    main.sph-main { max-width: 80rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+
+    /* ── THE HERO ─────────────────────────────────────────────────────────
+       A single gold spotlight beam on an empty hearing chamber, framed in the
+       same gold hairline the Evidence Locker vault and the Law Library carry,
+       under a dark navy scrim so the title stays crisp. Distinct from both:
+       the beam, not the rotunda or the vault door, is the picture. */
+    .sph-hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      margin: 0.25rem 0 1.4rem; padding: 3.2rem 1.1rem 2.6rem;
+      border-radius: 1.1rem; text-align: center;
+      background: #0b1120 url('/assets/spotlights-hero.webp') 62% 40% / cover no-repeat;
+      border: 1px solid rgba(241, 207, 106, 0.66);
+      box-shadow: inset 0 0 0 3px rgba(11, 17, 32, 0.5), inset 0 0 0 4px rgba(241, 207, 106, 0.3), 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    .sph-hero::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(7, 11, 22, 0.22) 0%, rgba(7, 11, 22, 0.3) 50%, rgba(7, 11, 22, 0.7) 100%),
+        radial-gradient(ellipse at 50% 50%, rgba(7, 11, 22, 0.5) 0%, rgba(7, 11, 22, 0.22) 55%, rgba(7, 11, 22, 0.04) 100%);
+    }
+    .sph-hero::after {
+      content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 1px; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+    }
+    .sph-hero > * { position: relative; z-index: 1; }
+    .sph-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font: 700 0.72rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #f5c842; background: rgba(10, 15, 30, 0.55); border: 1px solid rgba(245, 200, 66, 0.38);
+      border-radius: 999px; padding: 0.38rem 0.85rem; margin-bottom: 0.8rem;
+    }
+    .sph-title {
+      font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      font-size: clamp(3.4rem, 12vw, 6.4rem); line-height: 0.95; letter-spacing: 0.08em;
+      margin: 0 0 0.6rem; color: #fff;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9), 0 0 34px rgba(245, 200, 66, 0.28);
+    }
+    .sph-sub {
+      font: 500 clamp(0.95rem, 2.4vw, 1.15rem)/1.5 'Barlow', sans-serif; color: #dbe6f7;
+      max-width: 40rem; margin: 0 auto; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+    }
+    @media (min-width: 768px) { .sph-hero { padding: 4.4rem 1.5rem 3.4rem; } }
+    @media (max-width: 640px) { .sph-hero { background-position: 68% 40%; padding: 2.6rem 0.9rem 2.1rem; } }
+
+    /* Category tabs: All / Issue / Politician / Bill & Record. */
+    .sph-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;
+      margin: 0 0 1.6rem;
+    }
+    .sph-tab {
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+      font: 700 0.8rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #b8c8e2; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(159, 180, 212, 0.24);
+      border-radius: 999px; padding: 0.55rem 0.95rem;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .sph-tab:hover { color: #fff; border-color: rgba(241, 207, 106, 0.45); }
+    .sph-tab[aria-selected="true"] {
+      color: #f5d77a; background: rgba(245, 200, 66, 0.14); border-color: rgba(245, 200, 66, 0.62);
+      box-shadow: 0 0 14px rgba(245, 200, 66, 0.12);
+    }
+    .sph-tab:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
+    .sph-tab-n { font-size: 0.68rem; opacity: 0.75; }
+
+    .sph-section { margin: 0 0 2.6rem; scroll-margin-top: calc(var(--pdx-chrome) + 0.75rem); }
+    .sph-section[hidden] { display: none; }
+
+    /* The Issue Spotlight shelf: spotlight-hub.js injects its own .shub- CSS. */
+    #all-spotlights { max-width: 80rem; margin: 0 auto; padding: 0; }
+    #all-spotlights .shub-head { margin-top: 0.4rem; }
+
+    .sph-sec-head { text-align: center; margin: 0 0 1rem; }
+    .sph-sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font: 700 0.7rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #f5c842; background: rgba(245, 200, 66, 0.1); border: 1px solid rgba(245, 200, 66, 0.28);
+      border-radius: 999px; padding: 0.35rem 0.8rem; margin-bottom: 0.7rem;
+    }
+    .sph-sec-title {
+      font: 800 1.5rem/1.1 'Barlow Condensed', sans-serif; letter-spacing: 0.02em; text-transform: uppercase;
+      color: #fff; margin: 0 0 0.3rem;
+    }
+
+    .sph-soon {
+      position: relative; overflow: hidden;
+      max-width: 46rem; margin: 0 auto; padding: 1.6rem 1.2rem; text-align: center;
+      border-radius: 1rem;
+      background: linear-gradient(160deg, rgba(19, 29, 52, 0.78), rgba(13, 21, 38, 0.86));
+      border: 1px solid rgba(241, 207, 106, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+    }
+    .sph-soon-badge {
+      display: inline-block; font: 800 0.68rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #0a0f1e; background: linear-gradient(90deg, #f1cf6a, #d4af37);
+      border-radius: 999px; padding: 0.32rem 0.7rem; margin-bottom: 0.7rem;
+    }
+    .sph-soon p { margin: 0; font: 500 0.95rem/1.55 'Barlow', sans-serif; color: #b8c8e2; }
+    .sph-soon a { color: #93c5fd; }
+
+    .sph-crossnav {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 0.9rem;
+      margin-top: 1rem; padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font: 700 0.78rem/1.4 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .sph-crossnav-lab { color: #7d97bd; }
+    .sph-crossnav a { color: #93c5fd; text-decoration: none; }
+    .sph-crossnav a:hover { color: #dbeafe; }
+
+    .sph-note { max-width: 40rem; margin: 2.5rem auto; padding: 0 1.1rem; color: #9fb4d4; line-height: 1.6; }
+    .sph-note a { color: #f5d77a; }
+  </style>
+</head>
+<body>
+
+  <header class="pdx-sph-bar">
+    <a href="/" id="pdx-sph-home-mark"><img src="/assets/pdx-mark-header.png" alt="PolitiDex" width="32" height="32" decoding="async" style="display:block;width:2rem;height:2rem;max-width:none" /></a>
+    <nav class="pdx-sph-links" aria-label="PolitiDex">
+      <a class="pdx-sph-link pdx-sph-link--room" href="/stances">Issues &amp; Stances</a>
+      <a class="pdx-sph-link pdx-sph-link--room" href="/evidence">Evidence Locker</a>
+      <a class="pdx-sph-link" href="/">&larr; Home</a>
+    </nav>
+  </header>
+
+  <main class="sph-main">
+    <section class="sph-hero" aria-labelledby="sph-title">
+      <div class="sph-eyebrow"><span aria-hidden="true">🔦</span> PolitiDex Spotlights</div>
+      <h1 class="sph-title" id="sph-title">Spotlights</h1>
+      <p class="sph-sub">Deep-dive dossiers on issues, politicians, and major public records — sourced, neutral, and built to be checked.</p>
+    </section>
+
+    <noscript>
+      <p class="sph-note">The Spotlight collection needs JavaScript to build. Each Issue Spotlight reads as its own page at <code>/issue/&lt;slug&gt;</code>, and the <a href="/stances">Issues &amp; Stances</a> desk lists them too.</p>
+    </noscript>
+
+    <div class="sph-tabs" role="tablist" aria-label="Spotlight categories">
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-all" data-sph-tab="all" aria-selected="true" aria-controls="sph-issues sph-politicians sph-records">All</button>
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-issues" data-sph-tab="issues" aria-selected="false" aria-controls="sph-issues">📌 Issue Spotlights <span class="sph-tab-n" id="sph-issue-n"></span></button>
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-politicians" data-sph-tab="politicians" aria-selected="false" aria-controls="sph-politicians">🏛️ Politician Spotlights</button>
+      <button type="button" class="sph-tab" role="tab" id="sph-tab-records" data-sph-tab="records" aria-selected="false" aria-controls="sph-records">📜 Bill &amp; Record Spotlights</button>
+    </div>
+
+    <!-- ISSUE SPOTLIGHTS — the same shelf markup /stances carries, so
+         spotlight-hub.js paints it unchanged: scope chips (All / National /
+         Utah & Local), category-colored topic chips, search, and the grid. -->
+    <section class="sph-section" id="sph-issues" data-sph-cat="issues" aria-label="Issue Spotlights">
+      <div id="all-spotlights">
+        <div class="shub-head">
+          <div class="shub-head-eyebrow"><span aria-hidden="true">📌</span> Issue Spotlights</div>
+          <h2 class="shub-head-title">Explore Every Issue Spotlight</h2>
+          <p class="shub-head-sub">Neutral, sourced deep-dives on the fights shaping 2026 — national and local. Filter by scope or topic, or search to jump straight to one.</p>
+        </div>
+        <div class="shub-controls">
+          <div class="shub-chips" id="shub-scope-chips" role="group" aria-label="Filter spotlights by scope"></div>
+          <div class="shub-chips" id="shub-cat-chips" role="group" aria-label="Filter spotlights by topic"></div>
+          <div class="shub-searchbar">
+            <span class="shub-search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="sh-search" autocomplete="off" placeholder="Search spotlights — “data center,” “housing,” “tariffs”…" aria-label="Search Issue Spotlights">
+          </div>
+        </div>
+        <div class="shub-count" id="shub-count" aria-live="polite"></div>
+        <div class="shub-grid" id="shub-grid"></div>
+        <div class="shub-empty" id="shub-empty">No spotlights match that filter yet. Try a broader topic or clear the search.</div>
+      </div>
+    </section>
+
+    <section class="sph-section" id="sph-politicians" data-sph-cat="politicians" aria-labelledby="sph-pol-title">
+      <div class="sph-sec-head">
+        <div class="sph-sec-eyebrow"><span aria-hidden="true">🏛️</span> Politician Spotlights</div>
+        <h2 class="sph-sec-title" id="sph-pol-title">Politician Spotlights</h2>
+      </div>
+      <div class="sph-soon">
+        <span class="sph-soon-badge">Coming soon</span>
+        <p>Coming soon — curated politician deep-dives. Each one will pull together what a politician has said, how they voted, and the receipts, in one sourced dossier.</p>
+      </div>
+    </section>
+
+    <section class="sph-section" id="sph-records" data-sph-cat="records" aria-labelledby="sph-rec-title">
+      <div class="sph-sec-head">
+        <div class="sph-sec-eyebrow"><span aria-hidden="true">📜</span> Bill &amp; Record Spotlights</div>
+        <h2 class="sph-sec-title" id="sph-rec-title">Bill &amp; Record Spotlights</h2>
+      </div>
+      <div class="sph-soon">
+        <span class="sph-soon-badge">Coming soon</span>
+        <p>Coming soon — deep-dives on major bills, executive actions, and public records. Until then, browse <a href="/library">Bills &amp; Legislation</a> or the <a href="/evidence">Evidence Locker</a>.</p>
+      </div>
+    </section>
+
+    <nav class="sph-crossnav" aria-label="Keep exploring">
+      <span class="sph-crossnav-lab">Keep exploring:</span>
+      <a href="/stances">🎯 Issues &amp; Stances</a>
+      <a href="/evidence">🔎 Evidence Locker</a>
+      <a href="/library">📜 Bills &amp; Legislation</a>
+      <a href="/tracker">🏛️ All Politicians</a>
+    </nav>
+  </main>
+
+  <script defer src="/issue-map.js"></script>
+  <script defer src="/issue-colors.js"></script>
+  <script defer src="/spotlight-index.js"></script>
+  <script defer src="/spotlight-hub.js"></script>
+  <script defer src="/spotlights-page.js"></script>
+  <script defer src="/compass-overlay.js"></script>
+</body>
+</html>

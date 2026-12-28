@@ -67,7 +67,7 @@ async function loadDbActions(): Promise<any[]> {
     const ids = list.map((r) => Number(r.id)).filter((n) => Number.isFinite(n));
     let issuesBy: Record<string, any[]> = {};
     if (ids.length) {
-      const qi: any = await (db as any).execute(sql`SELECT measure_id, issue_key, is_primary, weight, support_meaning, rationale FROM vr_measure_issues WHERE measure_id IN (${sql.join(ids.map((n) => sql`${n}`), sql`, `)})`);
+      const qi: any = await (db as any).execute(sql`SELECT measure_id, issue_key, is_primary, support_meaning, rationale FROM vr_measure_issues WHERE measure_id IN (${sql.join(ids.map((n) => sql`${n}`), sql`, `)})`);
       for (const r of (Array.isArray(qi) ? qi : (qi && qi.rows) || [])) {
         (issuesBy[String(r.measure_id)] ||= []).push(r);
       }

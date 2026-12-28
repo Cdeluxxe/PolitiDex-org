@@ -68,6 +68,17 @@
     contradicts: { solid: '#f87171', ink: '#fca5a5', fill: 'rgba(248,113,113,0.18)', line: 'rgba(248,113,113,0.36)' }
   };
   var PANEL = { x: PAD, w: W - PAD * 2, padT: 18, padB: 16 }, PANEL_GAP = 12, BILL_ROWS_MAX = 8, LENS_ROWS_MAX = 9;
+  // Extra right padding for text inside a "What's in it" provision box.
+  var ROW_RIGHT_PAD = 14;
+  // A pill label wider than its pill is shortened with an ellipsis rather than
+  // running out past the pill and the box edge.
+  function fitLabel(measure, label, font, ls, maxW) {
+    var width = function (t) { return measure(t, font) + ls * String(t).length; };
+    if (width(label) <= maxW) return label;
+    var t = String(label);
+    while (t.length > 1 && width(t.replace(/\s+$/, '') + '\u2026') > maxW) t = t.slice(0, -1);
+    return t.replace(/\s+$/, '') + '\u2026';
+  }
   function rgbOf(c) {
     var m = /^#([0-9a-f]{6})$/i.exec(String(c || ''));
     if (m) return parseInt(m[1].slice(0, 2), 16) + ',' + parseInt(m[1].slice(2, 4), 16) + ',' + parseInt(m[1].slice(4, 6), 16);
@@ -771,6 +782,10 @@
       summary: b.snapshot === true ? clean(b.summary) : '',
       tallies: b.snapshot === true && Array.isArray(b.tallies) ? b.tallies.filter(function (t) { return t && clean(t.chamber) && clean(t.tally); }).map(function (t) { return { chamber: clean(t.chamber), tally: clean(t.tally) }; }) : [],
       pills: b.snapshot === true && Array.isArray(b.topics) ? b.topics.filter(function (t) { return t && clean(t.label); }).map(function (t) { return { key: str(t.key), label: clean(t.label) }; }) : [],
+      // Every issue the bill page maps to the bill (doc.m), so the masthead's
+      // branch tags name every Core Topic the bill touches, not only the topics
+      // that happen to have a "What's in it" row.
+      mappedKeys: Array.isArray(b.mappedKeys) ? b.mappedKeys.map(str).filter(Boolean) : [],
       eyebrow: [congress, clean(b.publicLaw) || clean(b.acronym)].filter(Boolean).join(' · '),
       ident: ident, title: title,
       topics: familyLabel ? [{ key: key, label: familyLabel }] : (topicLabel ? [{ key: key, label: topicLabel }] : []),
@@ -876,6 +891,7 @@
     var pool = [];
     (rec.rows || []).forEach(function (r) { if (r && r.key) pool.push(r.key); });
     (rec.pills || []).forEach(function (t) { if (t && t.key) pool.push(t.key); });
+    if (!rec.lens) (rec.mappedKeys || []).forEach(function (k) { if (k) pool.push(k); });
     var cores = [], seen = {};
     pool.forEach(function (k) { var t = tok(k); if (t && !seen[t.key]) { seen[t.key] = 1; cores.push(t); } });
     cores.sort(function (a, b) { return rank(a.key) - rank(b.key); });
@@ -1585,18 +1601,34 @@
           // A lens card carries many rows, so its rows are a little tighter (same type, less air).
           var lensRow = !!rec.lens, rLH = lensRow ? 28 : 30, rPill = lensRow ? 30 : 34, rF = lensRow ? '500 24px ' : '500 25px ';
           y = panel(y, { rgb: rgb, accent: tc.color, padT: lensRow ? 7 : 10, padB: lensRow ? 6 : 9, gap: lensRow ? 5 : 7 }, function (yy) {
+            // A provision row with no topic key has no topic name to print, so it
+            // gets no pill at all instead of an empty gray pill (H.R. 22, "Duties &
+            // penalties for election officials"). A row with a key but no label of
+            // its own falls back to the issue's own label, then the key's words.
             var lab = r.label ? String(r.label) : (tc.label || '');
-            var f = '700 22px ' + COND, ls = 1.3, lw = measure(lab.toUpperCase(), f) + ls * lab.length + 40 + 22;
-            var keyW = r.number ? measure(r.number, '400 48px ' + DISPLAY) + 2 * r.number.length : 0;
-            lw = Math.min(lw, iw - keyW - 20);
-            ops.push({ op: 'pill', x: ix, y: yy, w: lw, h: rPill, fill: tc.soft, line: tc.color, lw: 2 });
-            ops.push({ op: 'dot', x: ix + 20, y: yy + rPill / 2, r: 6, fill: tc.color });
-            text(lab.toUpperCase(), ix + 36, yy + rPill / 2 + 7, f, tc.ink, 'left', ls);
-            if (r.number) text(r.number, ix + iw, yy + rPill - 3, '400 46px ' + DISPLAY, INK, 'right', 2);
-            var tl = wrap(measure, r.text, rF + SANS, iw, 3);
+            if (!lab && r.key) lab = issueLabelOf(r.key) || String(r.key).replace(/_/g, ' ');
+            if (lab && r.key && !tc.mapped && lab === r.key) lab = String(r.key).replace(/_/g, ' ');
+            var hasPill = !!lab;
+            var pillH = hasPill ? rPill : 0;
+            // Right padding inside the box: the text wraps a little short of the
+            // panel's inner edge so no line runs into the right border.
+            var rowW = iw - ROW_RIGHT_PAD;
+            if (hasPill) {
+              var f = '700 22px ' + COND, ls = 1.3, lw = measure(lab.toUpperCase(), f) + ls * lab.length + 40 + 22;
+              var keyW = r.number ? measure(r.number, '400 48px ' + DISPLAY) + 2 * r.number.length : 0;
+              lw = Math.min(lw, rowW - keyW - 20);
+              ops.push({ op: 'pill', x: ix, y: yy, w: lw, h: rPill, fill: tc.soft, line: tc.color, lw: 2 });
+              ops.push({ op: 'dot', x: ix + 20, y: yy + rPill / 2, r: 6, fill: tc.color });
+              text(fitLabel(measure, lab.toUpperCase(), f, ls, lw - 36 - 16), ix + 36, yy + rPill / 2 + 7, f, tc.ink, 'left', ls);
+            } else if (r.number) {
+              text(r.number, ix + rowW, yy + rPill - 3, '400 46px ' + DISPLAY, INK, 'right', 2);
+              pillH = rPill;
+            }
+            if (hasPill && r.number) text(r.number, ix + rowW, yy + rPill - 3, '400 46px ' + DISPLAY, INK, 'right', 2);
+            var tl = wrap(measure, r.text, rF + SANS, rowW, 3);
             if (tl.clipped) overflow = true;
-            tl.lines.forEach(function (ln, k) { text(ln, ix, yy + rPill + 25 + k * rLH, rF + SANS, '#e2ebf8'); });
-            return yy + rPill + 7 + tl.lines.length * rLH;
+            tl.lines.forEach(function (ln, k) { text(ln, ix, yy + pillH + 25 + k * rLH, rF + SANS, '#e2ebf8'); });
+            return yy + pillH + 7 + tl.lines.length * rLH;
           });
         });
         if (bMore > 0) {
@@ -3909,6 +3941,11 @@
     return Promise.all([loadBillDocs(), loadBillRecords(), loadBillOfficial(), loadSharePeople()]).then(function (r) {
       var doc = recordFor(r[0], ref, p);
       var out = Object.assign({}, p);
+      if (doc && Array.isArray(doc.m)) {
+        var mk = [], mkSeen = {};
+        doc.m.forEach(function (x) { var k = str(x && x.k); if (k && !mkSeen[k]) { mkSeen[k] = 1; mk.push(k); } });
+        if (mk.length) out.mappedKeys = mk;
+      }
       var num = clean(p.number);
       out.mastOverview = mastheadOverview(p, doc);
       out.leadSponsor = leadSponsorLine(p, recordFor(r[1], ref, p), recordFor(r[2], ref, p), doc, num, r[3]);
