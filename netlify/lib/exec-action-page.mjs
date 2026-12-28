@@ -281,6 +281,14 @@ export function issueTouchpoints(a, fr) {
 function touchCountText(list) {
   return list.length + (list.length === 1 ? " way" : " ways");
 }
+// Same rule the top topic chip uses: when any issue in the Core Topic is touched
+// across several parts, add how many ways, e.g. " · 5 ways".
+function coreWaysSuffix(keys, touch) {
+  const hits = [];
+  for (const k of keys) for (const t of touch.get(k) || []) hits.push(t);
+  const multi = keys.some((k) => (touch.get(k) || []).length > 1);
+  return multi ? " · " + touchCountText(hits) : "";
+}
 
 // ── Issue cards on an omnibus revocation order ──────────────────────────────
 // EO 14148 revokes 78 actions inside one Sec. 2, so the opening line of that
@@ -447,7 +455,7 @@ function topicsSummarySection(a, fr) {
     const hits = [];
     for (const k of g.keys) for (const t of touch.get(k) || []) hits.push(t);
     const multi = g.keys.some((k) => (touch.get(k) || []).length > 1);
-    if (multi) count += " · " + touchCountText(hits);
+    count += coreWaysSuffix(g.keys, touch);
     // Dual control (Colt, Dec 27, 2026): the chip itself jumps down this page to
     // the matching topic branch; the small arrow beside it opens the full issue page.
     const core = g.core || "other";
@@ -890,9 +898,11 @@ function issuesSection(a, ctx) {
   const branches = coreOrder.map((c) => {
     const list = byCore.get(c);
     const label = (CORE_PALETTE[c] && CORE_PALETTE[c].label) || "Other";
-    const n = new Set(list.map((m) => m.issueKey)).size;
+    const keys = [...new Set(list.map((m) => m.issueKey))];
+    const n = keys.length;
+    const count = n + (n === 1 ? " issue" : " issues") + coreWaysSuffix(keys, touch);
     return '<li class="pdx-exec-corebranch" id="pdx-core-' + esc(c) + '" data-pdx-exec-corebranch="' + esc(c) + '"' + coreSkinAttr(c === "other" ? "" : c) + ">" +
-      '<p class="pdx-exec-corebranch-h"><span class="pdx-exec-corebranch-k">' + esc(label) + '</span> <span class="pdx-exec-corebranch-n">' + n + (n === 1 ? " issue" : " issues") + "</span></p>" +
+      '<p class="pdx-exec-corebranch-h"><span class="pdx-exec-corebranch-k">' + esc(label) + '</span> <span class="pdx-exec-corebranch-n">' + esc(count) + "</span></p>" +
       '<ul class="pdx-exec-corebranch-list">' + list.map(card).join("") + "</ul></li>";
   }).join("");
   return '<section class="pdx-bill-issues pdx-bill-topics-one" id="pdx-bill-every-topic" data-pdx-bill-issues data-pdx-bill-topics-one data-pdx-exec-issues>' +

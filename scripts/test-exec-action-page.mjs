@@ -355,6 +355,9 @@ console.log("── standing: long disposition records, reverse topic tree, dual
   ok((top.match(/class="pdx-exec-chip-out"/g) || []).length === jumps.length && top.includes('aria-label="Open full issue page: Climate &amp; Energy"'), "eo-14148: each top chip has a small labelled arrow to the full issue page");
   const climate = html.slice(html.indexOf('id="pdx-core-climate_energy"'), html.indexOf("</li>", html.indexOf('id="pdx-topic-ev_mandates"')));
   ok(climate.includes('data-pdx-bill-issue-key="climate_action"') && climate.includes('data-pdx-bill-issue-key="ev_mandates"'), "eo-14148: the Climate & Energy branch holds its issues");
+  const chipCounts = [...html.matchAll(/pdx-bill-isum-bl">([^<]+)<\/span>\s*<span class="pdx-bill-isum-bn">([^<]+)/g)].map((m) => m[1] + " | " + m[2]);
+  const branchCounts = [...html.matchAll(/pdx-exec-corebranch-k">([^<]+)<\/span> <span class="pdx-exec-corebranch-n">([^<]+)/g)].map((m) => m[1] + " | " + m[2]);
+  ok(chipCounts.length === 8 && chipCounts.join("\n") === branchCounts.join("\n"), "eo-14148: each topic branch header repeats the top chip count, ways included: " + branchCounts.join("; "));
   ok(shell.includes("a[data-pdx-exec-jump]") && shell.includes("scrollIntoView"), "exec.html smooth-scrolls chip jumps on the same page");
 }
 
@@ -386,6 +389,10 @@ console.log("── issue cards on an omnibus revocation order");
     ok(dei.includes(">Revokes 3 actions<") && !dei.includes("Purpose and Policy"), "eo-14148: DEI card badge counts its own 3 revoked actions and drops Sec. 1");
     ok(!html.includes("data-pdx-bill-also"), "eo-14148: the duplicate bottom issue pill list is removed");
     ok(html.includes("data-pdx-exec-issue-summary"), "eo-14148: the top Topics this action touches list stays");
+    const chipCounts = [...html.matchAll(/pdx-bill-isum-bl">([^<]+)<\/span>\s*<span class="pdx-bill-isum-bn">([^<]+)/g)].map((m) => m[1] + " | " + m[2]);
+    const branchCounts = [...html.matchAll(/pdx-exec-corebranch-k">([^<]+)<\/span> <span class="pdx-exec-corebranch-n">([^<]+)/g)].map((m) => m[1] + " | " + m[2]);
+    ok(chipCounts.length === branchCounts.length && chipCounts.join("\n") === branchCounts.join("\n"), "eo-14148: each topic branch header repeats the top chip count, ways included: " + branchCounts.join("; "));
+    ok(branchCounts.includes("Climate &amp; Energy | 4 issues · 5 ways"), "eo-14148: Climate & Energy branch header says 4 issues · 5 ways");
   }
 }
 
