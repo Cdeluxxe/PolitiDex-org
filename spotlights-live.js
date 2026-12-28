@@ -89,6 +89,19 @@
     return tags ? '<span class="sph-live-tags">' + tags + more + '</span>' : '';
   }
 
+  // Word vs Action: the profile's own published figure (PDXWordAction.figure),
+  // with the tested-issue count behind it. No percentage is shown when the
+  // engine does not publish one.
+  function wvaBadge(p) {
+    var w = p.wordVsAction;
+    if (!w) return '';
+    if (typeof w.pct !== 'number') {
+      return '<span class="sph-wva sph-wva--none" data-sph-wva="">⚖️ Word vs. Action: not enough paired issues</span>';
+    }
+    var frac = w.tested > 0 && w.eligible > 0 ? ' · ' + num(w.tested) + ' of ' + num(w.eligible) + ' issues tested' : '';
+    return '<span class="sph-wva" data-sph-wva="' + Number(w.pct) + '">⚖️ <b>' + Number(w.pct) + '%</b> Word vs. Action' + esc(frac) + '</span>';
+  }
+
   function politicianCard(p, data) {
     var where = [p.office, p.state].filter(Boolean).join(' · ');
     var photo = p.photo
@@ -104,6 +117,7 @@
         (where ? '<span class="sph-live-meta">' + esc(where) + '</span>' : '') + '</span></span>' +
       '<span class="sph-hooks"><span class="sph-hook sph-hook--count" data-sph-stated-issues="' + Number(p.statedIssues || 0) + '">🗣️ ' + esc(politicianHero(p)) + '</span>' +
         mapped + '</span>' +
+      wvaBadge(p) +
       topicPills(p.issues, p.statedIssues, data) +
       '<span class="sph-live-cta">View profile →</span>' +
     '</a>';
@@ -159,6 +173,160 @@
       (tags ? '<span class="sph-live-tags">' + tags + more + '</span>' : '') +
       '<span class="sph-live-cta">View executive action →</span>' +
     '</a>';
+  }
+
+
+  // ── Sort and filter controls, one compact bar per live tab ───────────────
+  function wvaPct(p) {
+    var w = p.wordVsAction;
+    return w && typeof w.pct === 'number' ? w.pct : null;
+  }
+  function recordSize(p) {
+    var r = p.record || {};
+    return Number(r.total || r.votes || 0);
+  }
+  function byIssues(key) {
+    return function (a, b) { return (b[key] || 0) - (a[key] || 0); };
+  }
+  function byDateDesc(key) {
+    return function (a, b) { return String(b[key] || '').localeCompare(String(a[key] || '')); };
+  }
+  // Highest / lowest Word vs Action: politicians without a published figure go last.
+  function byWva(dir) {
+    return function (a, b) {
+      var x = wvaPct(a), y = wvaPct(b);
+      if (x === null && y === null) return 0;
+      if (x === null) return 1;
+      if (y === null) return -1;
+      return dir * (y - x);
+    };
+  }
+  function keysOf(row) { return row.issueKeys || row.issues || []; }
+
+  var TABS = {
+    politicians: {
+      grid: 'sph-pol-grid', rows: 'politicians',
+      card: function (p, data) { return politicianCard(p, data); },
+      sorts: [
+        { id: 'issues', label: 'Most Issues', cmp: byIssues('statedIssues') },
+        { id: 'record', label: 'Most Votes & Actions', cmp: function (a, b) { return recordSize(b) - recordSize(a); } },
+        { id: 'wva-high', label: 'Highest Word vs. Action', cmp: byWva(1) },
+        { id: 'wva-low', label: 'Lowest Word vs. Action', cmp: byWva(-1) },
+        { id: 'recent', label: 'Most Recent', cmp: byDateDesc('latestRecordDate') }
+      ],
+      chips: [
+        { id: 'all', label: 'All' },
+        { id: 'executive', label: 'Executive', match: function (p) { return p.branch === 'executive'; } },
+        { id: 'senate', label: 'Senate', match: function (p) { return p.branch === 'senate'; } },
+        { id: 'house', label: 'House', match: function (p) { return p.branch === 'house'; } }
+      ],
+      chipsLabel: 'Filter by branch or chamber'
+    },
+    bills: {
+      grid: 'sph-bill-grid', rows: 'bills',
+      card: function (b, data) { return billCard(b, data); },
+      sorts: [
+        { id: 'issues', label: 'Most Issues', cmp: byIssues('issueCount') },
+        { id: 'recent', label: 'Most Recent', cmp: byDateDesc('enactedDate') }
+      ],
+      chips: [
+        { id: 'all', label: 'All' },
+        { id: 'house', label: 'House', match: function (b) { return b.chamber === 'house'; } },
+        { id: 'senate', label: 'Senate', match: function (b) { return b.chamber === 'senate'; } }
+      ],
+      chipsLabel: 'Filter by chamber'
+    },
+    exec: {
+      grid: 'sph-exec-grid', rows: 'exec',
+      card: function (e, data) { return execCard(e, data); },
+      sorts: [
+        { id: 'issues', label: 'Most Issues', cmp: byIssues('issueCount') },
+        { id: 'recent', label: 'Most Recent', cmp: byDateDesc('date') }
+      ],
+      chips: [
+        { id: 'all', label: 'All' },
+        { id: 'term47', label: 'Second Term', match: function (e) { return String(e.term) === '47'; } },
+        { id: 'term45', label: 'First Term', match: function (e) { return String(e.term) === '45'; } },
+        { id: 'in_force', label: 'In Force', match: function (e) { return e.standing === 'in_force'; } }
+      ],
+      chipsLabel: 'Filter by term or status'
+    }
+  };
+
+  function controlsHtml(tab, cfg, rows, data) {
+    var topics = {};
+    rows.forEach(function (r) { keysOf(r).forEach(function (k) { if (typeof k === 'string') topics[k] = label(k, data); }); });
+    var opts = Object.keys(topics).sort(function (a, b) { return topics[a].localeCompare(topics[b]); }).map(function (k) {
+      return '<option value="' + esc(k) + '">' + esc(topics[k]) + '</option>';
+    }).join('');
+    return '<div class="sph-controls" data-sph-controls="' + tab + '">' +
+      '<label class="sph-ctl"><span class="sph-ctl-label">Sort</span><select class="sph-select" data-sph-sort="' + tab + '" aria-label="Sort ' + tab + '">' +
+        cfg.sorts.map(function (s) { return '<option value="' + s.id + '">' + esc(s.label) + '</option>'; }).join('') +
+      '</select></label>' +
+      '<span class="sph-ctl-chips" role="group" aria-label="' + esc(cfg.chipsLabel) + '">' +
+        cfg.chips.map(function (c, i) {
+          return '<button type="button" class="sph-ctl-chip' + (i === 0 ? ' is-active' : '') + '" data-sph-chip="' + c.id + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(c.label) + '</button>';
+        }).join('') +
+      '</span>' +
+      '<label class="sph-ctl"><span class="sph-ctl-label">Topic</span><select class="sph-select" data-sph-topic="' + tab + '" aria-label="Filter ' + tab + ' by topic">' +
+        '<option value="">All topics</option>' + opts +
+      '</select></label>' +
+      '<span class="sph-ctl-count" data-sph-ctl-count aria-live="polite"></span>' +
+    '</div>';
+  }
+
+  function setupTab(tab, data) {
+    var cfg = TABS[tab];
+    var grid = document.getElementById(cfg.grid);
+    var rows = data[cfg.rows] || [];
+    if (!grid || !rows.length) return;
+    var base = rows.map(function (r, i) { return { r: r, i: i }; });
+    grid.insertAdjacentHTML('beforebegin', controlsHtml(tab, cfg, rows, data));
+    var bar = grid.previousElementSibling;
+    var state = { sort: 'issues', chip: 'all', topic: '' };
+
+    function paint() {
+      var sort = cfg.sorts.filter(function (s) { return s.id === state.sort; })[0] || cfg.sorts[0];
+      var chip = cfg.chips.filter(function (c) { return c.id === state.chip; })[0] || cfg.chips[0];
+      var list = base.filter(function (x) {
+        if (chip.match && !chip.match(x.r)) return false;
+        if (state.topic && keysOf(x.r).indexOf(state.topic) < 0) return false;
+        return true;
+      });
+      // Stable: ties keep the default (Most Issues) order.
+      list.sort(function (a, b) { return sort.cmp(a.r, b.r) || a.i - b.i; });
+      grid.innerHTML = list.length
+        ? list.map(function (x) { return cfg.card(x.r, data); }).join('')
+        : '';
+      var empty = grid.nextElementSibling && grid.nextElementSibling.classList.contains('sph-ctl-empty') ? grid.nextElementSibling : null;
+      if (!list.length) {
+        if (!empty) {
+          grid.insertAdjacentHTML('afterend', '<p class="sph-ctl-empty">No spotlights match these filters. Try All or All topics.</p>');
+        }
+      } else if (empty) empty.remove();
+      var count = bar.querySelector('[data-sph-ctl-count]');
+      if (count) count.textContent = list.length === rows.length ? '' : list.length + ' of ' + rows.length;
+    }
+
+    bar.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t.matches('[data-sph-sort]')) state.sort = t.value;
+      else if (t.matches('[data-sph-topic]')) state.topic = t.value;
+      else return;
+      paint();
+    });
+    bar.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-sph-chip]');
+      if (!btn) return;
+      state.chip = btn.getAttribute('data-sph-chip');
+      Array.prototype.forEach.call(bar.querySelectorAll('[data-sph-chip]'), function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      paint();
+    });
+    paint();
   }
 
   function fill(id, rows, fn, countId) {
@@ -246,9 +414,12 @@
       if (tries > 40) return;
       return setTimeout(function () { boot(tries + 1); }, 150);
     }
-    fill('sph-pol-grid', data.politicians, function (p) { return politicianCard(p, data); }, 'sph-pol-n');
-    fill('sph-bill-grid', data.bills, function (b) { return billCard(b, data); }, 'sph-bill-n');
-    fill('sph-exec-grid', data.exec, function (e) { return execCard(e, data); }, 'sph-exec-n');
+    ['politicians', 'bills', 'exec'].forEach(function (tab) {
+      var cfg = TABS[tab];
+      var c = document.getElementById(cfg.grid === 'sph-pol-grid' ? 'sph-pol-n' : cfg.grid === 'sph-bill-grid' ? 'sph-bill-n' : 'sph-exec-n');
+      if (c && data[cfg.rows] && data[cfg.rows].length) c.textContent = String(data[cfg.rows].length);
+      setupTab(tab, data);
+    });
 
     (function waitGrid(n) {
       if (decorateIssues(data)) { watchShelf(document.getElementById('shub-grid')); return; }

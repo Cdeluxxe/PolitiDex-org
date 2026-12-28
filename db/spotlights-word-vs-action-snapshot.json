@@ -1,0 +1,119 @@
+{
+ "_comment": "Word vs Action snapshot for the /spotlights Politician Spotlight cards and sorts. Each figure is PDXWordAction.figure(pid) — the same all-time read the profile letterhead prints — computed by scripts/snapshot-spotlights-wva.mjs with the live pipeline stance cards (/api/stated-positions) and the live official record (/api/voting-record/member/<pid>) loaded. pct is null when the engine does not publish a percentage. latestRecordDate is the date of the newest official record item. Read by scripts/gen-spotlights-live.mjs.",
+ "sources": {
+  "statedPositions": "https://politidex.fyi/api/stated-positions",
+  "votingRecord": "https://politidex.fyi/api/voting-record/member/<pid>",
+  "engine": "word-action.js PDXWordAction.figure"
+ },
+ "fetchedAt": "2026-12-27",
+ "politicians": {
+  "massie": {
+   "pct": 69,
+   "tested": 97,
+   "eligible": 118,
+   "publishable": true,
+   "latestRecordDate": "2026-12-21",
+   "recordItems": 357,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "trump": {
+   "pct": 86,
+   "tested": 108,
+   "eligible": 126,
+   "publishable": true,
+   "latestRecordDate": "2026-12-16",
+   "recordItems": 538,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "angus_king": {
+   "pct": 66,
+   "tested": 76,
+   "eligible": 97,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 266,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "thune": {
+   "pct": 60,
+   "tested": 66,
+   "eligible": 95,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 266,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "cantwell": {
+   "pct": 70,
+   "tested": 73,
+   "eligible": 92,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 262,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "booker": {
+   "pct": 61,
+   "tested": 71,
+   "eligible": 91,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 266,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "crapo": {
+   "pct": 66,
+   "tested": 70,
+   "eligible": 90,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 262,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "kaine": {
+   "pct": 67,
+   "tested": 71,
+   "eligible": 89,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 266,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "durbin": {
+   "pct": 66,
+   "tested": 63,
+   "eligible": 80,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 266,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "mike_johnson": {
+   "pct": 82,
+   "tested": 67,
+   "eligible": 75,
+   "publishable": true,
+   "latestRecordDate": "2026-12-21",
+   "recordItems": 283,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "cruz": {
+   "pct": 59,
+   "tested": 66,
+   "eligible": 77,
+   "publishable": true,
+   "latestRecordDate": "2026-12-20",
+   "recordItems": 266,
+   "mappingVersion": "m3233-8e00837b17b8"
+  },
+  "vance": {
+   "pct": 52,
+   "tested": 27,
+   "eligible": 78,
+   "publishable": true,
+   "latestRecordDate": "2025-01-09",
+   "recordItems": 48,
+   "mappingVersion": "m3233-8e00837b17b8"
+  }
+ }
+}

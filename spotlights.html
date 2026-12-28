@@ -265,6 +265,48 @@
     .sph-show-more:hover { background: rgba(245, 200, 66, 0.2); }
     .sph-show-more:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
 
+
+    /* Word vs Action badge on Politician Spotlight cards. */
+    .sph-wva {
+      align-self: flex-start; display: inline-flex; align-items: center; gap: 0.3rem; flex-wrap: wrap;
+      font: 600 0.74rem/1.25 'Barlow', sans-serif; color: #e6eefb;
+      background: rgba(120, 170, 255, 0.1); border: 1px solid rgba(140, 180, 255, 0.35);
+      border-radius: 999px; padding: 0.24rem 0.6rem; max-width: 100%;
+    }
+    .sph-wva b { font: 800 0.86rem/1 'Barlow Condensed', 'Barlow', sans-serif; color: #fff; letter-spacing: 0.02em; }
+    .sph-wva--none { color: #9fb4d4; border-style: dashed; }
+
+    /* Compact sort + filter bar above each live Spotlights tab. */
+    .sph-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem;
+      margin: 0 0 0.8rem;
+    }
+    .sph-ctl { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; max-width: 100%; }
+    .sph-ctl-label {
+      font: 700 0.66rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #9fb4d4;
+    }
+    .sph-select {
+      max-width: 100%; min-width: 0; cursor: pointer;
+      font: 600 0.78rem/1.2 'Barlow', sans-serif; color: #e6eefb;
+      background: #0d1526; border: 1px solid rgba(159, 180, 212, 0.35); border-radius: 999px;
+      padding: 0.36rem 1.6rem 0.36rem 0.7rem;
+    }
+    .sph-select:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
+    .sph-ctl-chips { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+    .sph-ctl-chip {
+      cursor: pointer; font: 700 0.68rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #b8c8e2; background: rgba(159, 180, 212, 0.08); border: 1px solid rgba(159, 180, 212, 0.3);
+      border-radius: 999px; padding: 0.38rem 0.65rem;
+    }
+    .sph-ctl-chip.is-active { color: #1a1303; background: #f5c842; border-color: #ffe9a8; }
+    .sph-ctl-chip:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
+    .sph-ctl-count { font: 600 0.74rem/1 'Barlow', sans-serif; color: #9fb4d4; }
+    .sph-ctl-empty { margin: 0.4rem 0 0; color: #9fb4d4; font-size: 0.9rem; }
+    @media (max-width: 480px) {
+      .sph-controls { gap: 0.35rem 0.45rem; }
+      .sph-select { font-size: 0.74rem; padding: 0.34rem 1.4rem 0.34rem 0.6rem; }
+      .sph-ctl-chip { padding: 0.34rem 0.55rem; }
+    }
     .sph-note { max-width: 40rem; margin: 2.5rem auto; padding: 0 1.1rem; color: #9fb4d4; line-height: 1.6; }
     .sph-note a { color: #f5d77a; }
   </style>

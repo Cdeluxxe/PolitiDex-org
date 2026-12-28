@@ -23,6 +23,11 @@
 //     that issue (static stance files + live pipeline cards counted in
 //     db/spotlights-politician-topics-snapshot.json), ties broken by the number
 //     of official record items mapped to the issue (same snapshot), then key.
+//     Each also carries its Word vs Action figure from
+//     db/spotlights-word-vs-action-snapshot.json (PDXWordAction.figure, the same
+//     all-time read the profile letterhead prints), its branch (executive, senate
+//     or house), the date of its latest official record item, and every issue key
+//     it has a stated position on, for the tab's topic filter.
 //   • Bill Spotlights also carry the enacted date, read from the bill's own
 //     history in db/bill-docs.json ("Became law", else "Signed by the President").
 //   • Bill Spotlights — landmark federal bills: enacted first, then passed by a
@@ -69,6 +74,7 @@ export function build() {
   const live = J('db/stated-positions-live-keys-snapshot.json');
   const depth = J('db/spotlights-record-depth-snapshot.json');
   const topics = J('db/spotlights-politician-topics-snapshot.json');
+  const wva = J('db/spotlights-word-vs-action-snapshot.json');
 
   const personKeys = new Map();
   const add = (pid, k) => { if (!k) return; if (!personKeys.has(pid)) personKeys.set(pid, new Set()); personKeys.get(pid).add(k); };
@@ -124,6 +130,13 @@ export function build() {
     .filter(([pid]) => roster[pid] && roster[pid].name)
     .map(([pid, ks]) => ({ pid, n: ks.size }))
     .sort((a, b) => b.n - a.n || a.pid.localeCompare(b.pid));
+  const branchOf = (p) => {
+    const o = String(p.office || '');
+    if (/president|vice president|governor|secretary|executive/i.test(o) && !/senat|representative|house/i.test(o)) return 'executive';
+    if (/senat/i.test(o)) return 'senate';
+    if (/representative|house|speaker|delegate/i.test(o)) return 'house';
+    return '';
+  };
   const politicians = ranked.slice(0, 12).map(({ pid, n }) => {
     const p = roster[pid];
     const d = depth.summaries[pid] || null;
@@ -134,6 +147,8 @@ export function build() {
     for (const c of staticStances[pid] || []) if (c && c.issueKey) statedCards[c.issueKey] = (statedCards[c.issueKey] || 0) + 1;
     for (const [k, n] of Object.entries(t.liveStatedCards || {})) statedCards[k] = (statedCards[k] || 0) + n;
     const recordByIssue = t.recordByIssue || {};
+    const w = wva.politicians[pid];
+    if (!w) throw new Error('no Word vs Action snapshot for ' + pid);
     const topIssues = [...personKeys.get(pid)]
       .sort((a, b) =>
         (statedCards[b] || 0) - (statedCards[a] || 0) ||
@@ -149,6 +164,14 @@ export function build() {
       statedIssues: n,
       record: { total: d.totalRecords, votes: d.votes, mappedIssues: d.mappedIssues },
       issues: topIssues,
+      issueKeys: [...personKeys.get(pid)].sort(),
+      branch: branchOf(p),
+      latestRecordDate: w.latestRecordDate || '',
+      wordVsAction: {
+        pct: typeof w.pct === 'number' && w.publishable ? w.pct : null,
+        tested: w.tested || 0,
+        eligible: w.eligible || 0,
+      },
     };
   });
 
@@ -179,6 +202,8 @@ export function build() {
     issueCount: b.all.length,
     provisions: b.provisions,
     issues: b.all.slice(0, 4),
+    issueKeys: [...b.all].sort(),
+    chamber: /^S\./.test(String(b.number)) ? 'senate' : /^H\./.test(String(b.number)) ? 'house' : '',
   }));
 
   const distinct = (e) => new Set(e.issues.map((i) => i.k)).size;
@@ -194,12 +219,16 @@ export function build() {
     standingLabel: STANDING[e.standing] || '',
     issueCount: distinct(e),
     issues: e.issues.slice(0, 4),
+    issueKeys: [...new Set(e.issues.map((i) => i.k))].sort(),
   }));
 
   const labels = {};
   const want = new Set();
   billCards.forEach((b) => b.issues.forEach((k) => want.add(k)));
   politicians.forEach((p) => p.issues.forEach((k) => want.add(k)));
+  politicians.forEach((p) => p.issueKeys.forEach((k) => want.add(k)));
+  billCards.forEach((b) => b.issueKeys.forEach((k) => want.add(k)));
+  execCards.forEach((e) => e.issueKeys.forEach((k) => want.add(k)));
   execCards.forEach((e) => e.issues.forEach((i) => want.add(i.k)));
   Object.values(issues).forEach((h) => h.primary && want.add(h.primary));
   for (const k of [...want].sort()) {
@@ -212,6 +241,7 @@ export function build() {
       liveStanceSnapshot: live.fetchedAt,
       recordDepthSnapshot: depth.fetchedAt,
       politicianTopicsSnapshot: topics.fetchedAt,
+      wordVsActionSnapshot: wva.fetchedAt,
     },
     totals: {
       issueSpotlights: index.length,
