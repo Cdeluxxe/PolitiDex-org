@@ -1974,7 +1974,7 @@
       '<span class="d1-led-hd">' +
         personLink(r.pid, r.name, 'd1-led-a') +
         yourRepBadge(r.pid) +
-        (r.office ? '<span class="d1-led-o" title="' + esc(compactOffice(r.office)) + '">' + esc(compactOffice(r.office)) + '</span>' : '') +
+        (r.office ? '<span class="d1-led-o">' + esc(compactOffice(r.office)) + '</span>' : '') +
       '</span>' + chip +
       (r.viaParent ? '<span class="d1-led-via" data-pdx-led-via="' + esc(r.viaParent) + '">' +
         esc(viaParentWords(r.viaParent)) + '</span>' : '') +
