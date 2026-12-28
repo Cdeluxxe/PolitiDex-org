@@ -799,8 +799,7 @@
           '<span class="sl-sec-title">' + esc(s.label) + '</span>' +
           '<span class="sl-sec-n">' + list.length + '</span></div>' +
         '<div class="sl-polgrid">' + list.map(function (p) { return polCardHtml(p, issueKey); }).join('') + '</div>' +
-        (list.length > POL_PAGE ? '<button type="button" class="sl-more" data-sl-more="' + s.key + '">Show more (' +
-          (list.length - POL_PAGE) + ' remaining)</button>' : '') +
+        (list.length > POL_PAGE ? '<button type="button" class="sl-more" data-sl-more="' + s.key + '">Show all ' + list.length + '</button>' : '') +
         '<div class="sl-sec-empty" hidden>No politicians in this group match your filter.</div>' +
       '</section>';
     }).join('');
@@ -905,9 +904,12 @@
       });
       var more = sec.querySelector('[data-sl-more]');
       if (more) {
-        var remaining = matched - visible;
-        more.hidden = remaining <= 0;
-        more.textContent = 'Show more (' + remaining + ' remaining)';
+        // 15 cards by default; "Show all N" opens the whole group (N is the
+        // count matching the quick filter) and flips to "Show fewer".
+        var expanded = shown > POL_PAGE && visible > POL_PAGE;
+        more.hidden = matched <= POL_PAGE && !expanded;
+        more.textContent = expanded ? 'Show fewer' : ('Show all ' + matched);
+        more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
       }
       var empty = sec.querySelector('.sl-sec-empty');
       if (empty) empty.hidden = !(terms.length && matched === 0);
@@ -1124,7 +1126,8 @@
         var msec = moreBtn.closest('.sl-sec');
         if (msec) {
           var cur = parseInt(msec.getAttribute('data-sl-shown') || POL_PAGE, 10) || POL_PAGE;
-          msec.setAttribute('data-sl-shown', String(cur + POL_PAGE));
+          // One tap opens the whole group; the next folds it back to 15.
+          msec.setAttribute('data-sl-shown', String(cur > POL_PAGE ? POL_PAGE : 1000000));
           applyPolLimits(false);
         }
         return;

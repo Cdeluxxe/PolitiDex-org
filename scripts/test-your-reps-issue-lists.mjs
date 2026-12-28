@@ -422,6 +422,77 @@ section("4 · styling");
 ok(R("door1-workspace.css").indexOf(".pdx-your-rep") >= 0, "door1-workspace.css styles the badge");
 ok(R("stance-library.css").indexOf(".pdx-your-rep") >= 0, "stance-library.css styles the badge");
 
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("5 · band sort leads with the side the band is named for");
+{
+  const share = (r, side) => { const d = (r.adv || 0) + (r.opp || 0); return d ? (r[side] || 0) / d : 0; };
+  const cmpTail = (a, b) => {
+    if (a.judged !== b.judged) return b.judged - a.judged;
+    if (a.held !== b.held) return b.held - a.held;
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  };
+  const cmpSide = (side) => (a, b) => {
+    if ((a[side] || 0) !== (b[side] || 0)) return (b[side] || 0) - (a[side] || 0);
+    if (share(a, side) !== share(b, side)) return share(b, side) - share(a, side);
+    return cmpTail(a, b);
+  };
+  let sawInversion = 0;
+  for (const key of [KEY, "border_security"]) {
+    let led = base.led;
+    if (key !== KEY) {
+      const w = boot();
+      if (w.pdxDoor1Open) w.pdxDoor1Open("issue");
+      if (w.pdxDoor1Issue) { w.pdxDoor1Issue(key); await tick2(); await tick2(); }
+      led = w.PDXDoor1._ledger(null, key);
+    }
+    for (const band of led.bands) {
+      const side = band.id === "advanced" ? "adv" : band.id === "against" ? "opp" : "";
+      const rows = band.rows;
+      ok(rows.every((r) => Number.isFinite(r.adv) && Number.isFinite(r.opp)), key + "/" + band.id + ": rows carry advanced and against counts");
+      for (let i = 1; i < rows.length; i++) {
+        const a = rows[i - 1], b = rows[i];
+        const c = side ? cmpSide(side)(a, b) : cmpTail(a, b);
+        ok(c <= 0, key + "/" + band.id + ": " + a.name + " [" + a.tally + "] before " + b.name + " [" + b.tally + "] breaks the band order");
+      }
+      if (side) {
+        const old = rows.slice().sort(cmpTail);
+        for (let i = 1; i < old.length; i++) if ((old[i - 1][side] || 0) < (old[i][side] || 0)) sawInversion++;
+      }
+    }
+  }
+  ok(sawInversion > 0, "corpus exercises the case where judged/held order buried a stronger side count");
+  for (const band of mine.led.bands) {
+    const b0 = base.led.bands.find((x) => x.id === band.id);
+    const isR = (r) => mine.Y.isRep(r.pid);
+    const rest = band.rows.filter((r) => !isR(r)).map((r) => r.pid);
+    eq(rest.join(","), b0.rows.filter((r) => !isR(r)).map((r) => r.pid).join(","), band.id + ": non-reps keep the band order under rep priority");
+    const firstNon = band.rows.findIndex((r) => !isR(r));
+    ok(firstNon < 0 || band.rows.slice(firstNon).every((r) => !isR(r)), band.id + ": reps are contiguous at the top");
+  }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("6 · 15-row cap with Show all / Show fewer");
+{
+  const D = R("door1-workspace.js"), S = R("stance-library.js");
+  ok(/var PAGE = 15;/.test(D), "/i/ bands default to 15 rows");
+  ok(/var POL_PAGE = 15;/.test(S), "/stances groups default to 15 cards");
+  ok(D.indexOf("'Show all ' + match") >= 0 && D.indexOf("'Show fewer'") >= 0, "/i/ toggle reads Show all N (matching count) and Show fewer");
+  ok(S.indexOf("'Show all ' + matched") >= 0 && S.indexOf("'Show fewer'") >= 0, "/stances toggle reads Show all N (matching count) and Show fewer");
+  ok(D.indexOf("Show 15 more") < 0, "/i/ no longer pages 15 at a time");
+  ok(S.indexOf("' remaining)") < 0, "/stances no longer pages 15 at a time");
+  ok(/cur > PAGE \? PAGE : 1000000/.test(D), "/i/ tap expands the whole band, next tap folds to 15");
+  ok(/cur > POL_PAGE \? POL_PAGE : 1000000/.test(S), "/stances tap expands the whole group, next tap folds to 15");
+  ok(/more\.hidden = match <= PAGE && !expanded/.test(D), "/i/ no toggle when 15 or fewer match");
+  ok(/more\.hidden = matched <= POL_PAGE && !expanded/.test(S), "/stances no toggle when 15 or fewer match");
+  const resets = (D.match(/setAttribute\('data-d1-pgshown', String\(PAGE\)\)/g) || []).length;
+  ok(resets >= 2, "/i/ search and state filters reset the fold to 15 (" + resets + ")");
+  ok(/if \(resetPages\) sec\.setAttribute\('data-sl-shown', String\(POL_PAGE\)\)/.test(S), "/stances quick filter resets the fold to 15");
+  ok(base.html.indexOf("d1-led-pg") >= 0, "ledger paints the band pager");
+  ok(R("door1-workspace.css").indexOf("d1-pg-off") >= 0, "folded rows hidden by d1-pg-off");
+}
+
 console.log(`\n${failures.length ? "✗" : "✓"} your reps issue lists: ${failures.length} failure(s), ${passed} passed`);
 for (const f of failures) console.log("   · " + f);
 process.exit(failures.length ? 1 : 0);
