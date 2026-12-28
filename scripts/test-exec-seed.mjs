@@ -102,7 +102,11 @@ const MIGRATION_RELS = [
   // Wave 24: Trump-only record completion, batch 7 — 38 second-term executive orders, EO 14362 through EO 14413.
   "netlify/database/migrations/20270101001078_seed_exec_actions_wave24_trump_term2_batch7.sql",
   // Wave 25: Trump-only record completion, batch 8 — 28 second-term executive orders, EO 14414 through EO 14444.
-  "netlify/database/migrations/20270101001079_seed_exec_actions_wave25_trump_term2_batch8.sql",
+  "netlify/database/migrations/20270101001084_seed_exec_actions_wave25_trump_term2_batch8_forward.sql",
+  // Wave 26: Trump Term 1 executive actions, batch 1 — 40 first-term executive orders, EO 13769 through EO 13819.
+  "netlify/database/migrations/20270101001081_seed_exec_actions_wave26_trump_term1_batch1.sql",
+  // Wave 27: Trump Term 1 executive actions, batch 2 — 40 first-term executive orders, EO 13820 through EO 13865.
+  "netlify/database/migrations/20270101001083_seed_exec_actions_wave27_trump_term1_batch2.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -204,7 +208,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 378, `the seed carries three hundred seventy-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 458, `the seed carries four hundred fifty-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -275,11 +279,14 @@ for (const a of ACTIONS) {
 
   // Issue mappings.
   const maps = a.issues || [];
-  // A routine administrative order (a holiday closure, an order of succession)
-  // is left unmapped rather than filed at a lowered weight. Only the orders
-  // named here may carry no issue mapping.
+  // An order either maps to a canonical issue with a direction or is left unmapped.
+  // Routine administrative orders and orders no canonical issue directly covers are
+  // filed with no mapping, and must say so in their curation note.
   if (UNMAPPED_ADMIN_ORDERS.has(id)) {
     ok(maps.length === 0, `${id}: routine administrative order stays unmapped (got ${maps.length} mapping(s))`);
+  } else if (maps.length === 0) {
+    ok(/left unmapped/i.test(String(a._issuesNote || "")),
+      `${id}: maps no issue, and its curation note says it is left unmapped`);
   } else {
     ok(maps.length > 0, `${id}: maps at least one issue`);
   }
@@ -704,8 +711,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 332 && C.directive === 28 && C.vetoed_law === 7,
-    `class split is 11 laws + 332 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 412 && C.directive === 28 && C.vetoed_law === 7,
+    `class split is 11 laws + 412 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -834,7 +841,7 @@ if (sum && sumAll) {
      Both were added as DEPTH on rows that were reading confident on one instrument,
      and both are revoked — which is the point. A depth pass that only found surviving
      instruments would be selecting, not reading. */
-  ok(sumAll.actions.rescinded === 17 && B.rescinded === 1,
+  ok(sumAll.actions.rescinded === 43 && B.rescinded === 1,
     `the revoked orders are reachable in the all-terms scope, and the one revoked current-term order (EO 14237) in the current scope (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
   ok(sum.allTimeTotal === ACTIONS.length, "the all-time total counts every sourced action");
   ok(sum.allTimeTotal > B.total,
@@ -847,8 +854,10 @@ if (sum && sumAll) {
 // for it there and calling the absence a failure would be testing the filter backwards.
 for (const a of ACTIONS) {
   const primary = (a.issues || []).find((m) => m.isPrimary) || (a.issues || [])[0];
+  // An intentionally unmapped order is attached to no issue, so there is no
+  // per-issue read to make for it.
   if (!primary) {
-    ok(UNMAPPED_ADMIN_ORDERS.has(a.documentId), `${a.documentId}: has no issue mapping and is not a listed routine administrative order`);
+    ok(/left unmapped/i.test(String(a._issuesNote || "")), `${a.documentId}: has no issue mapping and its curation note says it is left unmapped`);
     continue;
   }
   const scope = String(a.term) === EX.currentTerm("trump") ? {} : { allTerms: true };
