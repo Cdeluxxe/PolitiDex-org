@@ -913,7 +913,8 @@
       "whitfield_harrington": {"receipts":143381.62,"disbursements":123897.47,"cashOnHand":19484.15,"coverageEnd":"2026-10-14","cycle":2026,"committeeId":"C00931428","candidateId":"S6IL00680","source":"https://www.fec.gov/data/committee/C00931428/","name":"Whitfield Harrington Jr.","office":"U.S. Senate Candidate"},
       "wilneida_negron": {"receipts":57807.2,"disbursements":52277.25,"cashOnHand":6086.87,"coverageEnd":"2026-09-30","cycle":2026,"committeeId":"C00927095","candidateId":"H6NY12313","source":"https://www.fec.gov/data/committee/C00927095/","name":"Wilneida Negron","office":"U.S. House Candidate (NY-12)"},
       "yolanda_prince": {"receipts":33181.85,"disbursements":19850.91,"cashOnHand":8231.92,"coverageEnd":"2026-10-14","cycle":2026,"committeeId":"C00922625","candidateId":"H6TX01352","source":"https://www.fec.gov/data/committee/C00922625/","name":"Yolanda R. Prince","office":"U.S. House Candidate (TX-1)"},
-      "zack_mullock": {"receipts":960948.05,"disbursements":855547.83,"cashOnHand":105400.22,"coverageEnd":"2026-10-14","cycle":2026,"committeeId":"C00939280","candidateId":"H6NJ02251","source":"https://www.fec.gov/data/committee/C00939280/","name":"Zack Mullock","office":"U.S. House Candidate (NJ-2)"}
+      "zack_mullock": {"receipts":960948.05,"disbursements":855547.83,"cashOnHand":105400.22,"coverageEnd":"2026-10-14","cycle":2026,"committeeId":"C00939280","candidateId":"H6NJ02251","source":"https://www.fec.gov/data/committee/C00939280/","name":"Zack Mullock","office":"U.S. House Candidate (NJ-2)"},
+      "zuhdi_jasser": {"receipts":775568.5,"disbursements":727582.13,"cashOnHand":47986.37,"coverageEnd":"2026-11-23","cycle":2026,"committeeId":"C00914598","candidateId":"H4AZ04115","source":"https://www.fec.gov/data/committee/C00914598/","name":"Zuhdi Jasser","office":"U.S. House Candidate (AZ-4)"}
     };
     // ── END FTM_FEC_SUMMARY ──
 
