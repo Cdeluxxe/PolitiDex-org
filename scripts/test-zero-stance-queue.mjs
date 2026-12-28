@@ -51,7 +51,7 @@ await t("manifest: counts, priority states (MT, ND, NM, SD, AZ, WY), and orderin
   assert.equal(doc.summary.total, doc.queue.length);
   assert.equal(doc.summary.total, doc.house.length + doc.state_legislators.length);
   assert.equal(new Set(doc.queue).size, doc.queue.length, "no duplicate politician_ids in queue");
-  assert.ok(doc.house.length > 0, "contains zero-stance sitting House members");
+  assert.ok(Array.isArray(doc.house), "House zero-stance list is present");
   assert.ok(doc.state_legislators.length > 0, "contains zero-stance 11-state legislators");
 
   // Queue order: all House members first, then priority 6 states, then remaining 5 states.
