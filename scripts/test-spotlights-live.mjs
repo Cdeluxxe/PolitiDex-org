@@ -1,0 +1,67 @@
+// scripts/test-spotlights-live.mjs — the live Politician, Bill and Executive
+// Action tabs and the Issue Spotlight data hooks on /spotlights.
+import fs from 'fs';
+import path from 'path';
+import vm from 'vm';
+import { execActionSlug } from '../netlify/lib/exec-action-slug.mjs';
+import { build, render } from './gen-spotlights-live.mjs';
+
+const ROOT = path.resolve(new URL('.', import.meta.url).pathname, '..');
+const R = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+let pass = 0, fail = 0;
+const ok = (c, m) => { if (c) pass++; else { fail++; console.error('  ✗ ' + m); } };
+
+// Generated file matches its sources.
+ok(R('spotlights-live-data.js') === render(build()), 'spotlights-live-data.js is regenerated from current sources');
+
+const ctx = { window: {} };
+vm.createContext(ctx);
+vm.runInContext(R('spotlights-live-data.js'), ctx);
+const d = ctx.window.PDX_SPOTLIGHTS_LIVE;
+
+// Issue hooks cover every Issue Spotlight.
+const idx = { window: {} }; vm.createContext(idx); vm.runInContext(R('spotlight-index.js'), idx);
+const slugs = idx.window.PDXSpotlight.list().map((r) => r.slug);
+ok(slugs.length === 60, 'index lists 60 Issue Spotlights');
+ok(slugs.every((s) => d.issues[s]), 'every Issue Spotlight has hooks');
+ok(Object.values(d.issues).every((h) => h.politicians > 0 || h.bills > 0 || h.exec > 0), 'every Issue Spotlight has at least one real hook');
+
+// Politicians: real roster ids, profile links, no party framing in the renderer.
+const cmp = { window: {} }; vm.createContext(cmp); vm.runInContext(R('cmp-data.js'), cmp);
+ok(d.politicians.length === 12, '12 featured politicians');
+ok(d.politicians.every((p) => cmp.window.CMP_DATA[p.pid] && cmp.window.CMP_DATA[p.pid].name === p.name), 'featured politicians are roster entries');
+ok(d.politicians.every((p, i, a) => i === 0 || a[i - 1].statedIssues >= p.statedIssues), 'politicians ordered by stated-position depth');
+ok(d.politicians.every((p) => p.statedIssues > 0 && p.record && p.record.total >= 0), 'politician depth numbers present');
+const live = R('spotlights-live.js');
+ok(live.includes("/p/' + encodeURIComponent(p.pid)"), 'politician cards link to /p/<pid>');
+ok(!/party|against own party|againstParty/i.test(live + R('spotlights-live-data.js')), 'no party framing');
+
+// Bills: enacted full bills with a /b/ page, no joint resolutions.
+const pages = new Set([...R('bill-pages.js').matchAll(/"([^"]+)": 1/g)].map((m) => m[1]));
+const docs = JSON.parse(R('db/bill-docs.json')).docs;
+ok(d.bills.length === 12, '12 bill spotlights');
+ok(d.bills.every((b) => pages.has(b.congress + '/' + b.number)), 'every bill spotlight has a /b/ page');
+ok(d.bills.every((b) => (docs[b.congress + '|' + b.number] || {}).st === 'enacted'), 'every bill spotlight is enacted');
+ok(d.bills.every((b) => /^(H\.R\.|S\.)\s/.test(b.number)), 'bill spotlights are full bills, not joint resolutions');
+ok(d.bills.every((b) => b.href === '/b/' + encodeURIComponent(b.congress) + '/' + encodeURIComponent(b.number)), 'bill hrefs point at /b/<congress>/<number>');
+ok(d.bills.every((b) => b.issueCount > 0 && b.issues.length > 0), 'bill spotlights carry issue touchpoints');
+
+// Executive orders: seeded, mapped, correct slug.
+const seed = JSON.parse(R('db/exec-action-seed.json')).actions.trump;
+const bySlug = new Map(seed.map((a) => [execActionSlug(a), a]));
+ok(d.exec.length === 12, '12 executive action spotlights');
+ok(d.exec.every((e) => { const a = bySlug.get(e.slug); return a && a.actionClass === 'executive_order' && a.title === e.title; }), 'every executive spotlight is a seeded executive order at its real slug');
+ok(d.exec.every((e) => e.issueCount > 0 && e.issues.length > 0 && e.issues.every((i) => ['advances', 'opposes'].includes(i.d))), 'executive spotlights carry real issue mappings');
+ok(live.includes("/exec/' + encodeURIComponent(e.slug)"), 'executive cards link to /exec/<slug>');
+
+// Labels exist for every key shown.
+const keys = [...d.bills.flatMap((b) => b.issues), ...d.exec.flatMap((e) => e.issues.map((i) => i.k))];
+ok(keys.every((k) => d.labels[k]), 'every shown issue key has a label');
+
+// Page wiring.
+const html = R('spotlights.html');
+ok(/\/assets\/spotlights-hero\.webp/.test(html), 'hero image kept');
+ok(/src="\/assets\/pdx-mark-header\.png"/.test(html), 'PDX mark kept');
+
+console.log((fail ? '✗' : '✓') + ' spotlights live: ' + pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);
