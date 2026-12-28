@@ -20707,6 +20707,1466 @@
             "note": "Signed March 26, 2019 and published March 29, 2019 at 84 FR 12041. The register's disposition record for this document reads: 'See: EO 13800, May 11, 2017'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13866",
+        "executiveOrderNumber": 13866,
+        "title": "Adjustments of Certain Rates of Pay",
+        "actedAt": "2019-03-28",
+        "publishedAt": "2019-04-02",
+        "term": "45",
+        "frCitation": "84 FR 12853",
+        "frDocumentNumber": "2019-06548",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/04/02/2019-06548/adjustments-of-certain-rates-of-pay",
+        "sourceLabel": "Federal Register — Executive Order 13866, 84 FR 12853",
+        "issues": [],
+        "_issuesNote": "Routine annual pay-schedule order. Left unmapped. Superseded Executive Order 13856 as of the effective dates in January 2019, and was itself superseded by Executive Order 13901 as of the effective dates in January 2020.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-04-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13866 document record, 84 FR 12853",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/02/2019-06548/adjustments-of-certain-rates-of-pay",
+            "note": "Signed March 28, 2019 and published April 2, 2019 at 84 FR 12853. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2020-01-01",
+            "authority": "Executive Order 13901 of December 26, 2019, signed by the same President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13901, Adjustments of Certain Rates of Pay, 84 FR 72213",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/12/30/2019-28286/adjustments-of-certain-rates-of-pay",
+            "note": "Section 8 of Executive Order 13901 reads: 'Executive Order 13866 of March 28, 2019, is superseded as of the effective dates specified in section 7 of this order.' Section 7 makes the uniformed services schedule effective January 1, 2020 and the other schedules effective on the first day of the first applicable pay period beginning on or after January 1, 2020. The order no longer stands as the operative instrument. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13867",
+        "executiveOrderNumber": 13867,
+        "title": "Issuance of Permits With Respect to Facilities and Land Transportation Crossings at the International Boundaries of the United States",
+        "actedAt": "2019-04-10",
+        "publishedAt": "2019-04-15",
+        "term": "45",
+        "frCitation": "84 FR 15491",
+        "frDocumentNumber": "2019-07645",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/04/15/2019-07645/issuance-of-permits-with-respect-to-facilities-and-land-transportation-crossings-at-the",
+        "sourceLabel": "Federal Register — Executive Order 13867, 84 FR 15491",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Replaced the older presidential permit process for cross-border pipelines, bridges and land crossings with a State Department process meant to be finished within 60 days of an application.",
+            "rationale": "Section 1 says earlier executive actions and regulations 'have unnecessarily complicated the Presidential permitting process' and that the order revises the process for permits covering facilities and land transportation crossings at the international boundaries. Section 2(a) directs the Secretary of State to adopt procedures so the listed steps 'can be completed within 60 days of the receipt of an application for a Presidential permit.'"
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to promote cross-border infrastructure such as pipelines, bridges and border crossings by simplifying how permit applications reach the President.",
+            "rationale": "Section 1 says the earlier process was 'hindering the economic development of the United States' and that the order is meant 'to promote cross-border infrastructure.' Section 2(b) covers pipelines, bridges, and border crossings for motor and rail vehicles."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-04-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13867 document record, 84 FR 15491",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/15/2019-07645/issuance-of-permits-with-respect-to-facilities-and-land-transportation-crossings-at-the",
+            "note": "Signed April 10, 2019 and published April 15, 2019 at 84 FR 15491. The register's disposition record for this document reads: 'See: EO 10485, September 3, 1953; EO 10530 of May 10, 1954 Revokes: EO 11423 of August 16, 1968; EO 13337, April 30, 2004'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13869",
+        "executiveOrderNumber": 13869,
+        "title": "Transferring Responsibility for Background Investigations to the Department of Defense",
+        "actedAt": "2019-04-24",
+        "publishedAt": "2019-04-29",
+        "term": "45",
+        "frCitation": "84 FR 18125",
+        "frDocumentNumber": "2019-08797",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/04/29/2019-08797/transferring-responsibility-for-background-investigations-to-the-department-of-defense",
+        "sourceLabel": "Federal Register — Executive Order 13869, 84 FR 18125",
+        "issues": [],
+        "_issuesNote": "Transferred primary responsibility for federal background investigations from the Office of Personnel Management to the Department of Defense and renamed the Defense Security Service as the Defense Counterintelligence and Security Agency, carrying out a statutory mandate. No canonical issue directly covers how background investigations are organized. Left unmapped.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-04-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13869 document record, 84 FR 18125",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/29/2019-08797/transferring-responsibility-for-background-investigations-to-the-department-of-defense",
+            "note": "Signed April 24, 2019 and published April 29, 2019 at 84 FR 18125. The register's disposition record for this document reads: 'Amends: EO 13467, June 30, 2008; EO 12171, November 18, 1979 See: EO 13488, January 16, 2009'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13870",
+        "executiveOrderNumber": 13870,
+        "title": "America's Cybersecurity Workforce",
+        "actedAt": "2019-05-02",
+        "publishedAt": "2019-05-09",
+        "term": "45",
+        "frCitation": "84 FR 20523",
+        "frDocumentNumber": "2019-09750",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/09/2019-09750/americas-cybersecurity-workforce",
+        "sourceLabel": "Federal Register — Executive Order 13870, 84 FR 20523",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set out to strengthen the federal cybersecurity workforce through rotational assignments, skills frameworks, reskilling assessments and an annual cybersecurity competition.",
+            "rationale": "Section 1(a) calls America's cybersecurity workforce 'a strategic asset that protects the American people, the homeland, and the American way of life.' Section 2(a) directs the Secretary of Homeland Security to establish a cybersecurity rotational assignment program, and section 2(e) creates an annual President's Cup Cybersecurity Competition."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13870 document record, 84 FR 20523",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/09/2019-09750/americas-cybersecurity-workforce",
+            "note": "Signed May 2, 2019 and published May 9, 2019 at 84 FR 20523. The register's disposition record for this document reads: 'See:  EO 13800, May 11, 2017;  EO 10694, January 10, 1957'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13871",
+        "executiveOrderNumber": 13871,
+        "title": "Imposing Sanctions With Respect to the Iron, Steel, Aluminum, and Copper Sectors of Iran",
+        "actedAt": "2019-05-08",
+        "publishedAt": "2019-05-10",
+        "term": "45",
+        "frCitation": "84 FR 20761",
+        "frDocumentNumber": "2019-09877",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/10/2019-09877/imposing-sanctions-with-respect-to-the-iron-steel-aluminum-and-copper-sectors-of-iran",
+        "sourceLabel": "Federal Register — Executive Order 13871, 84 FR 20761",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Blocked property of people operating in Iran's iron, steel, aluminum and copper sectors to deny the Iranian government revenue from those exports.",
+            "rationale": "The order finds it is United States policy 'to deny the Iranian government revenue, including revenue derived from the export of products from Iran's iron, steel, aluminum, and copper sectors.' Section 1(a) blocks property of persons determined to operate in those sectors of Iran."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13871 document record, 84 FR 20761",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/10/2019-09877/imposing-sanctions-with-respect-to-the-iron-steel-aluminum-and-copper-sectors-of-iran",
+            "note": "Signed May 8, 2019 and published May 10, 2019 at 84 FR 20761. The register's disposition record for this document reads: 'See: EO 12957, March 15, 1995; Notice of March 2, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13872",
+        "executiveOrderNumber": 13872,
+        "title": "Economic Empowerment of Asian Americans and Pacific Islanders",
+        "actedAt": "2019-05-13",
+        "publishedAt": "2019-05-16",
+        "term": "45",
+        "frCitation": "84 FR 22321",
+        "frDocumentNumber": "2019-10398",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/16/2019-10398/economic-empowerment-of-asian-americans-and-pacific-islanders",
+        "sourceLabel": "Federal Register — Executive Order 13872, 84 FR 22321",
+        "issues": [
+          {
+            "issueKey": "econ_smallbiz",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a commission and White House initiative to broaden access by Asian American and Pacific Islander businesses to small-business loans, counseling and federal procurement.",
+            "rationale": "Section 1 notes that that more than 1.9 million AAPI-owned enterprises include 'small sole-proprietorships that need assistance to access available resources such as business development counseling, small-business loans, and government procurement opportunities.' The order establishes the President's Advisory Commission on Asian Americans and Pacific Islanders and the White House Initiative on Asian Americans and Pacific Islanders to broaden that access."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13872 document record, 84 FR 22321",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/16/2019-10398/economic-empowerment-of-asian-americans-and-pacific-islanders",
+            "note": "Signed May 13, 2019 and published May 16, 2019 at 84 FR 22321. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-05-28",
+            "authority": "Executive Order 14031 of May 28, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14031, 86 FR 29675",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/06/03/2021-11792/advancing-equity-justice-and-opportunity-for-asian-americans-native-hawaiians-and-pacific-islanders",
+            "note": "The disposition note on the register's own record for this document reads: 'Superseded by: EO 14031, May 28, 2021.' The order no longer stands as the operative instrument. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13873",
+        "executiveOrderNumber": 13873,
+        "title": "Securing the Information and Communications Technology and Services Supply Chain",
+        "actedAt": "2019-05-15",
+        "publishedAt": "2019-05-17",
+        "term": "45",
+        "frCitation": "84 FR 22689",
+        "frDocumentNumber": "2019-10538",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/17/2019-10538/securing-the-information-and-communications-technology-and-services-supply-chain",
+        "sourceLabel": "Federal Register — Executive Order 13873, 84 FR 22689",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Declared a national emergency over foreign adversaries exploiting technology supply chains and authorized blocking transactions in information and communications technology tied to foreign adversaries.",
+            "rationale": "The order finds that foreign adversaries are 'creating and exploiting vulnerabilities in information and communications technology and services' to commit malicious cyber-enabled actions. Section 1(a) prohibits transactions in such technology supplied by persons owned or controlled by a foreign adversary where the transaction poses an undue risk of sabotage or catastrophic effects on critical infrastructure."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13873 document record, 84 FR 22689",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/17/2019-10538/securing-the-information-and-communications-technology-and-services-supply-chain",
+            "note": "Signed May 15, 2019 and published May 17, 2019 at 84 FR 22689. The register's disposition record for this document reads: 'See: EO 13636, February 12, 2013; Notice of May 11, 2026 / Amended by: EO 14117, February 28, 2024'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. A later amendment (Amended by: EO 14117, February 28, 2024) changed it but did not revoke it. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13874",
+        "executiveOrderNumber": 13874,
+        "title": "Modernizing the Regulatory Framework for Agricultural Biotechnology Products",
+        "actedAt": "2019-06-11",
+        "publishedAt": "2019-06-14",
+        "term": "45",
+        "frCitation": "84 FR 27899",
+        "frDocumentNumber": "2019-12802",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/06/14/2019-12802/modernizing-the-regulatory-framework-for-agricultural-biotechnology-products",
+        "sourceLabel": "Federal Register — Executive Order 13874, 84 FR 27899",
+        "issues": [
+          {
+            "issueKey": "gmo_rules",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Directed agencies to streamline regulation of agricultural biotechnology and to exempt low-risk genetically engineered products from what it called undue regulation.",
+            "rationale": "Section 4 directs the Agriculture Department, EPA and FDA to identify regulations that can be streamlined and, 'use existing statutory authority, as appropriate, to exempt low-risk products of agricultural biotechnology from undue regulation.' Section 3 says regulation should be 'proportionate responses to the risks such products pose,' which loosens rather than strengthens safety review of genetically engineered products."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to help farmers and rural communities benefit from agricultural biotechnology by easing the regulatory path for those products.",
+            "rationale": "Section 1 says biotechnology can 'raise the productivity of the American farmer' and enhance rural prosperity. Section 6(a) directs review of rules on genome-edited specialty crops, 'in particular those that are likely to benefit rural communities significantly.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-06-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13874 document record, 84 FR 27899",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/06/14/2019-12802/modernizing-the-regulatory-framework-for-agricultural-biotechnology-products",
+            "note": "Signed June 11, 2019 and published June 14, 2019 at 84 FR 27899. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13875",
+        "executiveOrderNumber": 13875,
+        "title": "Evaluating and Improving the Utility of Federal Advisory Committees",
+        "actedAt": "2019-06-14",
+        "publishedAt": "2019-06-19",
+        "term": "45",
+        "frCitation": "84 FR 28711",
+        "frDocumentNumber": "2019-13175",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/06/19/2019-13175/evaluating-and-improving-the-utility-of-federal-advisory-committees",
+        "sourceLabel": "Federal Register — Executive Order 13875, 84 FR 28711",
+        "issues": [
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Required agencies to terminate at least one-third of their discretionary advisory committees, including those whose cost was excessive relative to their benefit, and capped the government-wide total.",
+            "rationale": "Section 1(b) requires each agency to terminate at least one-third of its current committees established under section 9(a)(2) of FACA, including committees where 'the cost of operation is excessive in relation to the benefits to the Federal Government.' Section 2 caps the combined total of eligible committees at 350."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-06-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13875 document record, 84 FR 28711",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/06/19/2019-13175/evaluating-and-improving-the-utility-of-federal-advisory-committees",
+            "note": "Signed June 14, 2019 and published June 19, 2019 at 84 FR 28711. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13992 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13875 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/06/19/2019-13175/evaluating-and-improving-the-utility-of-federal-advisory-committees",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 13992, January 20, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13876",
+        "executiveOrderNumber": 13876,
+        "title": "Imposing Sanctions With Respect to Iran",
+        "actedAt": "2019-06-24",
+        "publishedAt": "2019-06-26",
+        "term": "45",
+        "frCitation": "84 FR 30573",
+        "frDocumentNumber": "2019-13793",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/06/26/2019-13793/imposing-sanctions-with-respect-to-iran",
+        "sourceLabel": "Federal Register — Executive Order 13876, 84 FR 30573",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Blocked property of Iran's Supreme Leader, his office, and officials appointed by him, citing Iran's destabilizing actions and ballistic missile program.",
+            "rationale": "The order cites actions of the Government of Iran and Iranian-backed proxies 'taken to destabilize the Middle East, promote international terrorism, and advance Iran's ballistic missile program.' Section 1(a) blocks property of the Supreme Leader of Iran and the Supreme Leader's Office and of officials appointed by them."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-06-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13876 document record, 84 FR 30573",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/06/26/2019-13793/imposing-sanctions-with-respect-to-iran",
+            "note": "Signed June 24, 2019 and published June 26, 2019 at 84 FR 30573. The register's disposition record for this document reads: 'See: EO 12957, March 15, 1995; Notice of March 2, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13879",
+        "executiveOrderNumber": 13879,
+        "title": "Advancing American Kidney Health",
+        "actedAt": "2019-07-10",
+        "publishedAt": "2019-07-15",
+        "term": "45",
+        "frCitation": "84 FR 33817",
+        "frDocumentNumber": "2019-15159",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/07/15/2019-15159/advancing-american-kidney-health",
+        "sourceLabel": "Federal Register — Executive Order 13879, 84 FR 33817",
+        "issues": [
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed new Medicare payment models and other steps to prevent kidney failure, expand home dialysis and increase kidney transplants.",
+            "rationale": "Section 2 sets policy to 'prevent kidney failure whenever possible,' increase patient choice through affordable alternative treatments, and increase access to kidney transplants. Sections 4 and 5 direct the selection of payment models focused on earlier care, home dialysis and transplants."
+          },
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Tested Medicare payment models that reward earlier kidney care, home dialysis and transplants for Medicare beneficiaries.",
+            "rationale": "Section 4 says the model should broaden 'the range of care and Medicare payment options' for patients with advanced kidney disease. Section 5 selects a model to evaluate payment incentives for home dialysis and kidney transplants 'for Medicare beneficiaries on dialysis.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-07-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13879 document record, 84 FR 33817",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/07/15/2019-15159/advancing-american-kidney-health",
+            "note": "Signed July 10, 2019 and published July 15, 2019 at 84 FR 33817. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13880",
+        "executiveOrderNumber": 13880,
+        "title": "Collecting Information About Citizenship Status in Connection With the Decennial Census",
+        "actedAt": "2019-07-11",
+        "publishedAt": "2019-07-16",
+        "term": "45",
+        "frCitation": "84 FR 33821",
+        "frDocumentNumber": "2019-15222",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/07/16/2019-15222/collecting-information-about-citizenship-status-in-connection-with-the-decennial-census",
+        "sourceLabel": "Federal Register — Executive Order 13880, 84 FR 33821",
+        "issues": [],
+        "_issuesNote": "Ordered federal agencies to share administrative records with the Commerce Department so citizenship data could be compiled in connection with the census. It gathered data and did not itself change immigration, voting or redistricting rules, and no canonical issue directly covers census data collection. Left unmapped. Revoked by Executive Order 13986 of January 20, 2021.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-07-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13880 document record, 84 FR 33821",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/07/16/2019-15222/collecting-information-about-citizenship-status-in-connection-with-the-decennial-census",
+            "note": "Signed July 11, 2019 and published July 16, 2019 at 84 FR 33821. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13986 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13880 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/07/16/2019-15222/collecting-information-about-citizenship-status-in-connection-with-the-decennial-census",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 13986, January 20, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13881",
+        "executiveOrderNumber": 13881,
+        "title": "Maximizing Use of American-Made Goods, Products, and Materials",
+        "actedAt": "2019-07-15",
+        "publishedAt": "2019-07-18",
+        "term": "45",
+        "frCitation": "84 FR 34257",
+        "frDocumentNumber": "2019-15449",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/07/18/2019-15449/maximizing-use-of-american-made-goods-products-and-materials",
+        "sourceLabel": "Federal Register — Executive Order 13881, 84 FR 34257",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed consideration of stricter Buy American rules, raising the domestic content threshold and the price preference for American-made goods in federal purchasing.",
+            "rationale": "Section 1(a) says the Administration 'shall enforce the Buy American Act to the greatest extent permitted by law.' Section 2(a) directs the FAR Council to consider raising the foreign content test to 5 percent for iron and steel and 45 percent for other products, and raising the price differential to 20 percent, or 30 percent for small businesses."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-07-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13881 document record, 84 FR 34257",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/07/18/2019-15449/maximizing-use-of-american-made-goods-products-and-materials",
+            "note": "Signed July 15, 2019 and published July 18, 2019 at 84 FR 34257. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-25",
+            "authority": "Executive Order 14005 of January 25, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14005, 86 FR 7475",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/28/2021-02038/ensuring-the-future-is-made-in-all-of-america-by-all-of-americas-workers",
+            "note": "The disposition note on the register's own record for this document reads: 'Superseded by: EO 14005, January 25, 2021.' The order no longer stands as the operative instrument. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13882",
+        "executiveOrderNumber": 13882,
+        "title": "Blocking Property and Suspending Entry of Certain Persons Contributing to the Situation in Mali",
+        "actedAt": "2019-07-26",
+        "publishedAt": "2019-07-30",
+        "term": "45",
+        "frCitation": "84 FR 37055",
+        "frDocumentNumber": "2019-16383",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/07/30/2019-16383/blocking-property-and-suspending-entry-of-certain-persons-contributing-to-the-situation-in-mali",
+        "sourceLabel": "Federal Register — Executive Order 13882, 84 FR 37055",
+        "issues": [],
+        "_issuesNote": "Declared a national emergency over the situation in Mali and blocked property of persons contributing to it. No canonical issue covers Mali. Left unmapped rather than stretched onto a country-specific foreign policy key.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-07-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13882 document record, 84 FR 37055",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/07/30/2019-16383/blocking-property-and-suspending-entry-of-certain-persons-contributing-to-the-situation-in-mali",
+            "note": "Signed July 26, 2019 and published July 30, 2019 at 84 FR 37055. The register's disposition record for this document reads: 'See: Notice of July 20, 2021, 86 FR 38903; Notice of July 21, 2025, 86 FR 38903; Notice of July 21, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13883",
+        "executiveOrderNumber": 13883,
+        "title": "Administration of Proliferation Sanctions and Amendment of Executive Order 12851",
+        "actedAt": "2019-08-01",
+        "publishedAt": "2019-08-05",
+        "term": "45",
+        "frCitation": "84 FR 38113",
+        "frDocumentNumber": "2019-16879",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/08/05/2019-16879/administration-of-proliferation-sanctions-and-amendment-of-executive-order-12851",
+        "sourceLabel": "Federal Register — Executive Order 13883, 84 FR 38113",
+        "issues": [],
+        "_issuesNote": "Assigned the Treasury Secretary to carry out certain sanctions under the Chemical and Biological Weapons Control and Warfare Elimination Act and amended Executive Order 12851. It is an administrative assignment of existing sanctions duties, and no canonical issue directly covers chemical and biological weapons proliferation sanctions. Left unmapped.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-08-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13883 document record, 84 FR 38113",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/08/05/2019-16879/administration-of-proliferation-sanctions-and-amendment-of-executive-order-12851",
+            "note": "Signed August 1, 2019 and published August 5, 2019 at 84 FR 38113. The register's disposition record for this document reads: 'See: EO 12938, November 14, 1994; Amends: EO 12851, June 11, 1993'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13884",
+        "executiveOrderNumber": 13884,
+        "title": "Blocking Property of the Government of Venezuela",
+        "actedAt": "2019-08-05",
+        "publishedAt": "2019-08-07",
+        "term": "45",
+        "frCitation": "84 FR 38843",
+        "frDocumentNumber": "2019-17052",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/08/07/2019-17052/blocking-property-of-the-government-of-venezuela",
+        "sourceLabel": "Federal Register — Executive Order 13884, 84 FR 38843",
+        "issues": [
+          {
+            "issueKey": "venezuela_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Blocked all property of the Government of Venezuela in the United States, citing the continued usurpation of power by Nicolas Maduro.",
+            "rationale": "The order cites 'the continued usurpation of power by Nicolas Maduro and persons affiliated with him' and human rights abuses. Section 1(a) blocks all property and interests in property of the Government of Venezuela that are in the United States."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-08-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13884 document record, 84 FR 38843",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/08/07/2019-17052/blocking-property-of-the-government-of-venezuela",
+            "note": "Signed August 5, 2019 and published August 7, 2019 at 84 FR 38843. The register's disposition record for this document reads: 'See: EO 13692, March 8, 2015; EO 14245, March 24, 2025; Notice of February 18, 2026 (91 FR 8357)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13885",
+        "executiveOrderNumber": 13885,
+        "title": "Establishing the National Quantum Initiative Advisory Committee",
+        "actedAt": "2019-08-30",
+        "publishedAt": "2019-09-05",
+        "term": "45",
+        "frCitation": "84 FR 46873",
+        "frDocumentNumber": "2019-19367",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/09/05/2019-19367/establishing-the-national-quantum-initiative-advisory-committee",
+        "sourceLabel": "Federal Register — Executive Order 13885, 84 FR 46873",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Established an advisory committee to support continued American leadership in quantum information science and technology.",
+            "rationale": "The order is issued 'in order to ensure continued American leadership in quantum information science and technology applications.' Section 2 directs the committee to advise on reviewing and revising the National Quantum Initiative Program."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-09-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13885 document record, 84 FR 46873",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/09/05/2019-19367/establishing-the-national-quantum-initiative-advisory-committee",
+            "note": "Signed August 30, 2019 and published September 5, 2019 at 84 FR 46873. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2022-05-04",
+            "authority": "Executive Order 14073 of May 4, 2022, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13885 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/09/05/2019-19367/establishing-the-national-quantum-initiative-advisory-committee",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 14073, May 4, 2022'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13886",
+        "executiveOrderNumber": 13886,
+        "title": "Modernizing Sanctions To Combat Terrorism",
+        "actedAt": "2019-09-09",
+        "publishedAt": "2019-09-12",
+        "term": "45",
+        "frCitation": "84 FR 48041",
+        "frDocumentNumber": "2019-19895",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/09/12/2019-19895/modernizing-sanctions-to-combat-terrorism",
+        "sourceLabel": "Federal Register — Executive Order 13886, 84 FR 48041",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Strengthened and consolidated sanctions against foreign terrorists and those who support them, amending Executive Order 13224.",
+            "rationale": "The order finds it necessary 'to consolidate and enhance sanctions to combat acts of terrorism and threats of terrorism by foreign terrorists.' Section 1 rewrites section 1 of Executive Order 13224 to broaden the grounds for blocking property of terrorists and their supporters."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-09-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13886 document record, 84 FR 48041",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/09/12/2019-19895/modernizing-sanctions-to-combat-terrorism",
+            "note": "Signed September 9, 2019 and published September 12, 2019 at 84 FR 48041. The register's disposition record for this document reads: 'Revokes: EO 12947, January 23, 1995 / See: EO 13099, August 20, 1998; Notice of September 8, 2025 / Amends: EO 13224, September 23, 2001'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13887",
+        "executiveOrderNumber": 13887,
+        "title": "Modernizing Influenza Vaccines in the United States to Promote National Security and Public Health",
+        "actedAt": "2019-09-19",
+        "publishedAt": "2019-09-24",
+        "term": "45",
+        "frCitation": "84 FR 49935",
+        "frDocumentNumber": "2019-20804",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/09/24/2019-20804/modernizing-influenza-vaccines-in-the-united-states-to-promote-national-security-and-public-health",
+        "sourceLabel": "Federal Register — Executive Order 13887, 84 FR 49935",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a task force and directed a national plan to modernize influenza vaccine manufacturing so the country can respond faster to a pandemic.",
+            "rationale": "Section 1(e) says a pandemic can emerge rapidly and the Government must act 'to promote faster and more scalable manufacturing platforms.' Section 3 establishes a National Influenza Vaccine Task Force to produce a 5-year national plan for more agile and scalable vaccine manufacturing."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-09-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13887 document record, 84 FR 49935",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/09/24/2019-20804/modernizing-influenza-vaccines-in-the-united-states-to-promote-national-security-and-public-health",
+            "note": "Signed September 19, 2019 and published September 24, 2019 at 84 FR 49935. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13888",
+        "executiveOrderNumber": 13888,
+        "title": "Enhancing State and Local Involvement in Refugee Resettlement",
+        "actedAt": "2019-09-26",
+        "publishedAt": "2019-10-01",
+        "term": "45",
+        "frCitation": "84 FR 52355",
+        "frDocumentNumber": "2019-21505",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/01/2019-21505/enhancing-state-and-local-involvement-in-refugee-resettlement",
+        "sourceLabel": "Federal Register — Executive Order 13888, 84 FR 52355",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Required written consent from both the state and the locality before refugees are resettled there, giving jurisdictions a way to decline refugee placement.",
+            "rationale": "Section 1 says the Federal Government 'should resettle refugees only in those jurisdictions in which both the State and local governments have consented to receive refugees.' Section 2(b) provides that if either a state or locality has not consented, refugees should not be resettled there except in limited cases."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Gave state and local governments a larger role in deciding whether refugees are resettled in their jurisdictions.",
+            "rationale": "Section 1 says there is 'a need for closer coordination and a more clearly defined role for State and local governments in the refugee resettlement process.' Section 2 ties resettlement under the Reception and Placement Program to written state and local consent."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-01",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13888 document record, 84 FR 52355",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/01/2019-21505/enhancing-state-and-local-involvement-in-refugee-resettlement",
+            "note": "Signed September 26, 2019 and published October 1, 2019 at 84 FR 52355. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-02-04",
+            "authority": "Executive Order 14013 of February 4, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13888 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/01/2019-21505/enhancing-state-and-local-involvement-in-refugee-resettlement",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 14013, February 4, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13889",
+        "executiveOrderNumber": 13889,
+        "title": "Continuance of Certain Federal Advisory Committees",
+        "actedAt": "2019-09-27",
+        "publishedAt": "2019-10-02",
+        "term": "45",
+        "frCitation": "84 FR 52743",
+        "frDocumentNumber": "2019-21630",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/02/2019-21630/continuance-of-certain-federal-advisory-committees",
+        "sourceLabel": "Federal Register — Executive Order 13889, 84 FR 52743",
+        "issues": [],
+        "_issuesNote": "Routine administrative continuance of advisory committees. Left unmapped. Sections 1 and 2 superseded sections 1 and 2 of Executive Order 13811, effective September 30, 2019.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13889 document record, 84 FR 52743",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/02/2019-21630/continuance-of-certain-federal-advisory-committees",
+            "note": "Signed September 27, 2019 and published October 2, 2019 at 84 FR 52743. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-05-28",
+            "authority": "Executive Order 14031 of May 28, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14031, 86 FR 29675",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/06/03/2021-11792/advancing-equity-justice-and-opportunity-for-asian-americans-native-hawaiians-and-pacific-islanders",
+            "note": "The disposition note on the register's own record for this document reads: 'Superseded by: EO 14031, May 28, 2021; partially superseded by: EO 14048, September 30, 2021.' The order no longer stands as the operative instrument. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13891",
+        "executiveOrderNumber": 13891,
+        "title": "Promoting the Rule of Law Through Improved Agency Guidance Documents",
+        "actedAt": "2019-10-09",
+        "publishedAt": "2019-10-15",
+        "term": "45",
+        "frCitation": "84 FR 55235",
+        "frDocumentNumber": "2019-22623",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/15/2019-22623/promoting-the-rule-of-law-through-improved-agency-guidance-documents",
+        "sourceLabel": "Federal Register — Executive Order 13891, 84 FR 55235",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred agencies from treating guidance documents as binding and required them to follow proper rulemaking procedures before imposing obligations.",
+            "rationale": "Section 1 says agencies have sometimes used guidance 'in attempts to regulate the public without following the rulemaking procedures of the APA.' It makes it policy that agencies treat guidance documents as non-binding and impose legally binding requirements only through regulations or adjudications."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Required each agency to post all of its guidance documents in a single searchable online database.",
+            "rationale": "Section 3(a) requires each agency to 'establish or maintain on its website a single, searchable, indexed database that contains or links to all guidance documents in effect.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13891 document record, 84 FR 55235",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/15/2019-22623/promoting-the-rule-of-law-through-improved-agency-guidance-documents",
+            "note": "Signed October 9, 2019 and published October 15, 2019 at 84 FR 55235. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13992 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13891 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/15/2019-22623/promoting-the-rule-of-law-through-improved-agency-guidance-documents",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 13992, January 20, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13892",
+        "executiveOrderNumber": 13892,
+        "title": "Promoting the Rule of Law Through Transparency and Fairness in Civil Administrative Enforcement and Adjudication",
+        "actedAt": "2019-10-09",
+        "publishedAt": "2019-10-15",
+        "term": "45",
+        "frCitation": "84 FR 55239",
+        "frDocumentNumber": "2019-22624",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/15/2019-22624/promoting-the-rule-of-law-through-transparency-and-fairness-in-civil-administrative-enforcement-and",
+        "sourceLabel": "Federal Register — Executive Order 13892, 84 FR 55239",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Required agencies to give regulated parties fair notice of the rules before civil enforcement and barred penalties based on standards that were not published.",
+            "rationale": "Section 1 says no person should face civil administrative enforcement 'absent prior public notice of both the enforcing agency's jurisdiction over particular conduct and the legal standards applicable to that conduct.' The order sets safeguards for regulated parties in civil administrative enforcement and adjudication."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Required agencies to act transparently in civil enforcement and adjudication so regulated parties know the rules in advance.",
+            "rationale": "Section 1 opens: 'The rule of law requires transparency. Regulated parties must know in advance the rules by which the Federal Government will judge their actions.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13892 document record, 84 FR 55239",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/15/2019-22624/promoting-the-rule-of-law-through-transparency-and-fairness-in-civil-administrative-enforcement-and",
+            "note": "Signed October 9, 2019 and published October 15, 2019 at 84 FR 55239. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13992 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13892 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/15/2019-22624/promoting-the-rule-of-law-through-transparency-and-fairness-in-civil-administrative-enforcement-and",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 13992, January 20, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13893",
+        "executiveOrderNumber": 13893,
+        "title": "Increasing Government Accountability for Administrative Actions by Reinvigorating Administrative PAYGO",
+        "actedAt": "2019-10-10",
+        "publishedAt": "2019-10-16",
+        "term": "45",
+        "frCitation": "84 FR 55487",
+        "frDocumentNumber": "2019-22749",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/16/2019-22749/increasing-government-accountability-for-administrative-actions-by-reinvigorating-administrative",
+        "sourceLabel": "Federal Register — Executive Order 13893, 84 FR 55487",
+        "issues": [
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Required agencies proposing administrative actions that increase mandatory spending to propose comparable offsets, to keep mandatory spending under control.",
+            "rationale": "Section 2 states: 'It is the policy of the executive branch to control Federal spending and restore the Nation's fiscal security.' Section 5(b) requires an agency whose action would increase mandatory spending to propose other actions that would comparably reduce it."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13893 document record, 84 FR 55487",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/16/2019-22749/increasing-government-accountability-for-administrative-actions-by-reinvigorating-administrative",
+            "note": "Signed October 10, 2019 and published October 16, 2019 at 84 FR 55487. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-20",
+            "authority": "Executive Order 13992 of January 20, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13893 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/16/2019-22749/increasing-government-accountability-for-administrative-actions-by-reinvigorating-administrative",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 13992, January 20, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13894",
+        "executiveOrderNumber": 13894,
+        "title": "Blocking Property and Suspending Entry of Certain Persons Contributing to the Situation in Syria",
+        "actedAt": "2019-10-14",
+        "publishedAt": "2019-10-17",
+        "term": "45",
+        "frCitation": "84 FR 55851",
+        "frDocumentNumber": "2019-22849",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/17/2019-22849/blocking-property-and-suspending-entry-of-certain-persons-contributing-to-the-situation-in-syria",
+        "sourceLabel": "Federal Register — Executive Order 13894, 84 FR 55851",
+        "issues": [],
+        "_issuesNote": "Declared a national emergency over the situation in Syria and blocked property of persons contributing to it. No canonical issue covers Syria. Left unmapped rather than stretched onto a country-specific foreign policy key.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13894 document record, 84 FR 55851",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/17/2019-22849/blocking-property-and-suspending-entry-of-certain-persons-contributing-to-the-situation-in-syria",
+            "note": "Signed October 14, 2019 and published October 17, 2019 at 84 FR 55851. The register's disposition record for this document reads: 'Amended by: EO 14142, January 15, 2025; EO 14312, June 30, 2025 / See: Notice of September 30, 2025; See: Notice of September 30, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. A later amendment (Amended by: EO 14142, January 15, 2025; EO 14312, June 30, 2025) changed it but did not revoke it. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13895",
+        "executiveOrderNumber": 13895,
+        "title": "President's Council of Advisors on Science and Technology",
+        "actedAt": "2019-10-22",
+        "publishedAt": "2019-10-25",
+        "term": "45",
+        "frCitation": "84 FR 57309",
+        "frDocumentNumber": "2019-23525",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/25/2019-23525/presidents-council-of-advisors-on-science-and-technology",
+        "sourceLabel": "Federal Register — Executive Order 13895, 84 FR 57309",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Reestablished the President's Council of Advisors on Science and Technology to advise on science, technology and innovation policy.",
+            "rationale": "Section 1 says the Nation needs new approaches 'for unleashing the creativity of our research enterprise and empowering private sector innovation to ensure American technological dominance.' Section 3 directs the council to advise the President on science, technology, education, and innovation policy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13895 document record, 84 FR 57309",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/25/2019-23525/presidents-council-of-advisors-on-science-and-technology",
+            "note": "Signed October 22, 2019 and published October 25, 2019 at 84 FR 57309. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-01-27",
+            "authority": "Executive Order 14007 of January 27, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13895 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/25/2019-23525/presidents-council-of-advisors-on-science-and-technology",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 14007, January 27, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13896",
+        "executiveOrderNumber": 13896,
+        "title": "Commission on Law Enforcement and the Administration of Justice",
+        "actedAt": "2019-10-28",
+        "publishedAt": "2019-11-01",
+        "term": "45",
+        "frCitation": "84 FR 58595",
+        "frDocumentNumber": "2019-24040",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/11/01/2019-24040/commission-on-law-enforcement-and-the-administration-of-justice",
+        "sourceLabel": "Federal Register — Executive Order 13896, 84 FR 58595",
+        "issues": [
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a commission to recommend actions to prevent, reduce and control crime and improve law enforcement.",
+            "rationale": "Section 1 says 'My Administration is focused on reducing crime.' Section 3 directs the commission to recommend actions 'to prevent, reduce, and control crime, increase respect for the law, and assist victims.'"
+          },
+          {
+            "issueKey": "back_police",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed study of police recruitment, training, retention, safety and public respect for law enforcement officers.",
+            "rationale": "Section 3(a) lists among the commission's topics 'the recruitment, hiring, training, and retention of law enforcement officers,' officer safety and wellness, and 'the need to promote public respect for the law and law enforcement officers.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-11-01",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13896 document record, 84 FR 58595",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/11/01/2019-24040/commission-on-law-enforcement-and-the-administration-of-justice",
+            "note": "Signed October 28, 2019 and published November 1, 2019 at 84 FR 58595. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13897",
+        "executiveOrderNumber": 13897,
+        "title": "Improving Federal Contractor Operations by Revoking Executive Order 13495",
+        "actedAt": "2019-10-31",
+        "publishedAt": "2019-11-05",
+        "term": "45",
+        "frCitation": "84 FR 59709",
+        "frDocumentNumber": "2019-24288",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/11/05/2019-24288/improving-federal-contractor-operations-by-revoking-executive-order-13495",
+        "sourceLabel": "Federal Register — Executive Order 13897, 84 FR 59709",
+        "issues": [
+          {
+            "issueKey": "econ_workers",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Revoked the requirement that successor federal service contractors offer jobs first to qualified workers of the previous contractor.",
+            "rationale": "Section 1 revokes Executive Order 13495, 'which requires that successor Federal contractors in certain circumstances offer a right of first refusal of employment to employees employed under the predecessor contract.' Section 3 ends enforcement actions based on that order."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Removed a federal contracting requirement and directed agencies to rescind the rules that carried it out, in the name of procurement efficiency.",
+            "rationale": "The order is issued 'in order to promote economy and efficiency in Federal Government procurement.' Section 2 directs the Labor Secretary, the FAR Council and agencies to rescind rules and policies implementing Executive Order 13495."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-11-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13897 document record, 84 FR 59709",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/11/05/2019-24288/improving-federal-contractor-operations-by-revoking-executive-order-13495",
+            "note": "Signed October 31, 2019 and published November 5, 2019 at 84 FR 59709. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-11-18",
+            "authority": "Executive Order 14055 of November 18, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13897 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/11/05/2019-24288/improving-federal-contractor-operations-by-revoking-executive-order-13495",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 14055 of November 18, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13898",
+        "executiveOrderNumber": 13898,
+        "title": "Establishing the Task Force on Missing and Murdered American Indians and Alaska Natives",
+        "actedAt": "2019-11-26",
+        "publishedAt": "2019-12-02",
+        "term": "45",
+        "frCitation": "84 FR 66059",
+        "frDocumentNumber": "2019-26178",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/12/02/2019-26178/establishing-the-task-force-on-missing-and-murdered-american-indians-and-alaska-natives",
+        "sourceLabel": "Federal Register — Executive Order 13898, 84 FR 66059",
+        "issues": [
+          {
+            "issueKey": "tribal_consultation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a task force to consult with tribal governments on missing and murdered American Indians and Alaska Natives and coordinate the response.",
+            "rationale": "Section 1 says the Administration 'has heard the ongoing and serious concerns of tribal governments regarding missing and murdered members of American Indian and Alaska Native communities.' Section 4 directs the task force to 'conduct appropriate consultations with tribal governments' on the scope of the issue."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed model protocols and cold case reviews to improve how law enforcement investigates missing and murdered indigenous people.",
+            "rationale": "Section 4 directs model protocols and best practices for 'improving the way law enforcement investigators and prosecutors respond' to these cases, and a multi-jurisdictional team to review cold cases."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-12-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13898 document record, 84 FR 66059",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/12/02/2019-26178/establishing-the-task-force-on-missing-and-murdered-american-indians-and-alaska-natives",
+            "note": "Signed November 26, 2019 and published December 2, 2019 at 84 FR 66059. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13899",
+        "executiveOrderNumber": 13899,
+        "title": "Combating Anti-Semitism",
+        "actedAt": "2019-12-11",
+        "publishedAt": "2019-12-16",
+        "term": "45",
+        "frCitation": "84 FR 68779",
+        "frDocumentNumber": "2019-27217",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/12/16/2019-27217/combating-anti-semitism",
+        "sourceLabel": "Federal Register — Executive Order 13899, 84 FR 68779",
+        "issues": [
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed agencies enforcing Title VI to consider the IHRA definition of anti-Semitism so discrimination rooted in anti-Semitism is enforced against as vigorously as other prohibited discrimination.",
+            "rationale": "Section 1 says it is policy 'to enforce Title VI against prohibited forms of discrimination rooted in anti-Semitism as vigorously as against all other forms of discrimination prohibited by Title VI.' Section 2 directs agencies to consider the IHRA working definition of anti-Semitism."
+          },
+          {
+            "issueKey": "school_safety",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Targeted anti-Semitic harassment of students in schools and on college campuses through civil rights enforcement.",
+            "rationale": "Section 1 notes that 'students, in particular, continue to face anti-Semitic harassment in schools and on university and college campuses.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13899 document record, 84 FR 68779",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/12/16/2019-27217/combating-anti-semitism",
+            "note": "Signed December 11, 2019 and published December 16, 2019 at 84 FR 68779. The register's disposition record for this document reads: 'See: EO 14188, January 29, 2025'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13900",
+        "executiveOrderNumber": 13900,
+        "title": "Providing for the Closing of Executive Departments and Agencies of the Federal Government on December 24, 2019",
+        "actedAt": "2019-12-17",
+        "publishedAt": "2019-12-20",
+        "term": "45",
+        "frCitation": "84 FR 69983",
+        "frDocumentNumber": "2019-27678",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/12/20/2019-27678/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on",
+        "sourceLabel": "Federal Register — Executive Order 13900, 84 FR 69983",
+        "issues": [],
+        "_issuesNote": "Left unmapped on purpose. This is a routine administrative order: it closed federal executive departments and agencies on December 24, 2019, and excused employees from duty. It does not directly touch a canonical issue.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-12-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13900 document record, 84 FR 69983",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/12/20/2019-27678/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on",
+            "note": "Signed December 17, 2019 and published December 20, 2019 at 84 FR 69983. The register's disposition record for this document reads: 'See: EO 11582, February 11, 1971'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13901",
+        "executiveOrderNumber": 13901,
+        "title": "Adjustments of Certain Rates of Pay",
+        "actedAt": "2019-12-26",
+        "publishedAt": "2019-12-30",
+        "term": "45",
+        "frCitation": "84 FR 72213",
+        "frDocumentNumber": "2019-28286",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/12/30/2019-28286/adjustments-of-certain-rates-of-pay",
+        "sourceLabel": "Federal Register — Executive Order 13901, 84 FR 72213",
+        "issues": [],
+        "_issuesNote": "Routine annual pay-schedule order. Left unmapped. Superseded Executive Order 13866 as of the effective dates in January 2020.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-12-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13901 document record, 84 FR 72213",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/12/30/2019-28286/adjustments-of-certain-rates-of-pay",
+            "note": "Signed December 26, 2019 and published December 30, 2019 at 84 FR 72213. The register's disposition record for this document reads: 'Supersedes:  EO 13866, March 28, 2019'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13902",
+        "executiveOrderNumber": 13902,
+        "title": "Imposing Sanctions With Respect to Additional Sectors of Iran",
+        "actedAt": "2020-01-10",
+        "publishedAt": "2020-01-14",
+        "term": "45",
+        "frCitation": "85 FR 2003",
+        "frDocumentNumber": "2020-00534",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/01/14/2020-00534/imposing-sanctions-with-respect-to-additional-sectors-of-iran",
+        "sourceLabel": "Federal Register — Executive Order 13902, 85 FR 2003",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Blocked property of people operating in Iran's construction, mining, manufacturing and textiles sectors to deny the Iranian government revenue.",
+            "rationale": "The order states it is United States policy 'to deny the Iranian government revenues, including revenues derived from the export of products from key sectors of Iran's economy.' Section 1(a) blocks property of persons operating in the construction, mining, manufacturing or textiles sectors of Iran."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-01-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13902 document record, 85 FR 2003",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/01/14/2020-00534/imposing-sanctions-with-respect-to-additional-sectors-of-iran",
+            "note": "Signed January 10, 2020 and published January 14, 2020 at 85 FR 2003. The register's disposition record for this document reads: 'See: EO 12957, March 15, 1995; EO 14382, February 6, 2026; Notice of March 2, 2026'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13903",
+        "executiveOrderNumber": 13903,
+        "title": "Combating Human Trafficking and Online Child Exploitation in the United States",
+        "actedAt": "2020-01-31",
+        "publishedAt": "2020-02-05",
+        "term": "45",
+        "frCitation": "85 FR 6721",
+        "frDocumentNumber": "2020-02438",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02438/combating-human-trafficking-and-online-child-exploitation-in-the-united-states",
+        "sourceLabel": "Federal Register — Executive Order 13903, 85 FR 6721",
+        "issues": [
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Made vigorous prosecution of human traffickers and online child exploiters executive branch policy and directed better coordination against them.",
+            "rationale": "Section 1 says it is policy 'to prioritize its resources to vigorously prosecute offenders, to assist victims, and to provide prevention education to combat human trafficking and online sexual exploitation of children.' Section 3 directs improved interagency coordination in targeting traffickers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-02-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13903 document record, 85 FR 6721",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02438/combating-human-trafficking-and-online-child-exploitation-in-the-united-states",
+            "note": "Signed January 31, 2020 and published February 5, 2020 at 85 FR 6721. The register's disposition record for this document reads: 'See: EO 13898, November 26, 2019'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13904",
+        "executiveOrderNumber": 13904,
+        "title": "Ensuring Safe and Lawful E-Commerce for United States Consumers, Businesses, Government Supply Chains, and Intellectual Property Rights Holders",
+        "actedAt": "2020-01-31",
+        "publishedAt": "2020-02-05",
+        "term": "45",
+        "frCitation": "85 FR 6725",
+        "frDocumentNumber": "2020-02439",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02439/ensuring-safe-and-lawful-e-commerce-for-united-states-consumers-businesses-government-supply-chains",
+        "sourceLabel": "Federal Register — Executive Order 13904, 85 FR 6725",
+        "issues": [
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Targeted e-commerce shipments used to bring fentanyl and other narcotics into the country, including stricter importer rules and scrutiny of non-compliant foreign postal services.",
+            "rationale": "Section 1 says e-commerce is being exploited by traffickers to introduce contraband, and sets policy to protect against 'narcotics (including synthetic opioids such as fentanyl).' Section 5 bases international post compliance scores partly on trafficking of narcotics including fentanyl and prioritizes inspection of imports from non-compliant posts."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cracked down on importers who evade customs duties or bring in counterfeit goods through e-commerce.",
+            "rationale": "Section 1 says e-commerce is exploited 'by foreign exporters and United States importers to avoid applicable customs duties, taxes, and fees' and aims to protect businesses from counterfeit goods. Section 2 directs criteria for importer of record numbers that exclude persons debarred for trade violations."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-02-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13904 document record, 85 FR 6725",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02439/ensuring-safe-and-lawful-e-commerce-for-united-states-consumers-businesses-government-supply-chains",
+            "note": "Signed January 31, 2020 and published February 5, 2020 at 85 FR 6725. The register's disposition record for this document reads: 'See: EO 12549, February 18, 1986'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13905",
+        "executiveOrderNumber": 13905,
+        "title": "Strengthening National Resilience Through Responsible Use of Positioning, Navigation, and Timing Services",
+        "actedAt": "2020-02-12",
+        "publishedAt": "2020-02-18",
+        "term": "45",
+        "frCitation": "85 FR 9359",
+        "frDocumentNumber": "2020-03337",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/02/18/2020-03337/strengthening-national-resilience-through-responsible-use-of-positioning-navigation-and-timing",
+        "sourceLabel": "Federal Register — Executive Order 13905, 85 FR 9359",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed profiles and guidance so critical infrastructure can withstand disruption or manipulation of GPS and other positioning, navigation and timing services.",
+            "rationale": "Section 3 makes it policy 'to ensure that disruption or manipulation of PNT services does not undermine the reliable and efficient functioning of its critical infrastructure.' Section 4 directs PNT profiles to help detect disruption and manipulation and manage the risks."
+          },
+          {
+            "issueKey": "grid_reliability",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Addressed the electric power grid's dependence on timing signals and the risk that disrupting them poses to reliable service.",
+            "rationale": "Section 1 lists 'the electrical power grid' among the infrastructure that depends on positioning, navigation and timing services, and notes disruption 'has the potential to adversely affect the national and economic security of the United States.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-02-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13905 document record, 85 FR 9359",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/18/2020-03337/strengthening-national-resilience-through-responsible-use-of-positioning-navigation-and-timing",
+            "note": "Signed February 12, 2020 and published February 18, 2020 at 85 FR 9359. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13906",
+        "executiveOrderNumber": 13906,
+        "title": "Amending Executive Order 13803Reviving the National Space Council",
+        "actedAt": "2020-02-13",
+        "publishedAt": "2020-02-20",
+        "term": "45",
+        "frCitation": "85 FR 10031",
+        "frDocumentNumber": "2020-03556",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/02/20/2020-03556/amending-executive-order-13803reviving-the-national-space-council",
+        "sourceLabel": "Federal Register — Executive Order 13906, 85 FR 10031",
+        "issues": [],
+        "_issuesNote": "Amended the membership of the National Space Council and revoked its quarterly reporting requirement. No canonical issue directly covers national space policy coordination. Left unmapped rather than stretched onto defense or technology keys. Revoked by Executive Order 14056 of December 1, 2021.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-02-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13906 document record, 85 FR 10031",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/20/2020-03556/amending-executive-order-13803reviving-the-national-space-council",
+            "note": "Signed February 13, 2020 and published February 20, 2020 at 85 FR 10031. In force as published on the register's own disposition record until the later change recorded in the next row. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "rescinded",
+            "effectiveAt": "2021-12-01",
+            "authority": "Executive Order 14056 of December 1, 2021, signed by the succeeding President",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13906 document record, disposition notes",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/20/2020-03556/amending-executive-order-13803reviving-the-national-space-council",
+            "note": "The disposition note on the register's own record for this document includes: 'Revoked by: EO 14056, December 1, 2021'. The order no longer stands. Revocation by a later presidential order is a presidential act, so this row is not a statement about any challenge to the order and no court is claimed to have reached it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13907",
+        "executiveOrderNumber": 13907,
+        "title": "Establishment of the Interagency Environment Committee for Monitoring and Enforcement Under Section 811 of the United States-Mexico-Canada Agreement Implementation Act",
+        "actedAt": "2020-02-28",
+        "publishedAt": "2020-03-05",
+        "term": "45",
+        "frCitation": "85 FR 12977",
+        "frDocumentNumber": "2020-04730",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/05/2020-04730/establishment-of-the-interagency-environment-committee-for-monitoring-and-enforcement-under-section",
+        "sourceLabel": "Federal Register — Executive Order 13907, 85 FR 12977",
+        "issues": [],
+        "_issuesNote": "Established an interagency committee required by the United States-Mexico-Canada Agreement Implementation Act to coordinate monitoring and enforcement of environmental obligations. It set up a coordinating body and did not itself change environmental rules, and no canonical issue directly covers this committee. Left unmapped.",
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13907 document record, 85 FR 12977",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/05/2020-04730/establishment-of-the-interagency-environment-committee-for-monitoring-and-enforcement-under-section",
+            "note": "Signed February 28, 2020 and published March 5, 2020 at 85 FR 12977. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13908",
+        "executiveOrderNumber": 13908,
+        "title": "Establishment of the Interagency Committee on Trade in Automotive Goods Under Section 202A of the United States Mexico Canada Agreement Implementation Act",
+        "actedAt": "2020-02-28",
+        "publishedAt": "2020-03-06",
+        "term": "45",
+        "frCitation": "85 FR 12983",
+        "frDocumentNumber": "2020-04755",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/06/2020-04755/establishment-of-the-interagency-committee-on-trade-in-automotive-goods-under-section-202a-of-the",
+        "sourceLabel": "Federal Register — Executive Order 13908, 85 FR 12983",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created an interagency committee to advise on enforcing the USMCA rules for automotive goods, including the automotive rules of origin.",
+            "rationale": "Section 1 establishes the committee 'to provide advice, as appropriate, on the implementation, enforcement, and modification of provisions' of the USMCA relating to automotive goods, including rules of origin, and to review their economic effects on the United States economy, workers and consumers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13908 document record, 85 FR 12983",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/06/2020-04755/establishment-of-the-interagency-committee-on-trade-in-automotive-goods-under-section-202a-of-the",
+            "note": "Signed February 28, 2020 and published March 6, 2020 at 85 FR 12983. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "executive_order",
+        "documentId": "Executive Order 13909",
+        "executiveOrderNumber": 13909,
+        "title": "Prioritizing and Allocating Health and Medical Resources to Respond to the Spread of COVID-19",
+        "actedAt": "2020-03-18",
+        "publishedAt": "2020-03-23",
+        "term": "45",
+        "frCitation": "85 FR 16227",
+        "frDocumentNumber": "2020-06161",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/23/2020-06161/prioritizing-and-allocating-health-and-medical-resources-to-respond-to-the-spread-of-covid-19",
+        "sourceLabel": "Federal Register — Executive Order 13909, 85 FR 16227",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Invoked the Defense Production Act so health and medical resources such as protective equipment and ventilators could be prioritized and allocated for the COVID-19 response.",
+            "rationale": "Section 1 finds that health and medical resources needed to respond to COVID-19, 'including personal protective equipment and ventilators,' meet the Defense Production Act criteria. Section 2 delegates authority to the Health and Human Services Secretary to set priorities and allocate those resources."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to keep protective equipment and ventilators flowing to the healthcare system as COVID-19 threatened to strain it.",
+            "rationale": "Section 1 says the spread of COVID-19 'threatens to strain our Nation's healthcare system' and that resources must be 'properly distributed to the Nation's healthcare system and others with the greatest need.'"
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13909 document record, 85 FR 16227",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/23/2020-06161/prioritizing-and-allocating-health-and-medical-resources-to-respond-to-the-spread-of-covid-19",
+            "note": "Signed March 18, 2020 and published March 23, 2020 at 85 FR 16227. The register's disposition record for this document reads: 'See: EO 13603, March 16, 2012'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   },
