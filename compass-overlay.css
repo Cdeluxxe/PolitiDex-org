@@ -2874,3 +2874,7 @@ body.pdx-district-map-open #pdx-compass-topstrip {
 @media (prefers-reduced-motion: reduce) {
   .pdx-co-cursor-click { animation: none !important; outline: 3px solid #F5C542; }
 }
+
+/* Bill page quick action: "Explain how this affects me" (Compass bill explainer). */
+.pdx-co-bill-explain { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.5rem; }
+.pdx-co-bill-explain-chip { border-color: rgba(245, 200, 66, 0.55); }
