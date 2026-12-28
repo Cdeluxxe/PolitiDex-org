@@ -204,9 +204,9 @@ const guideSrc = fs.readFileSync(path.join(ROOT, "netlify/lib/stance-guide-agent
 const indexSrc = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 check("Fix 5: chat livebar button reads 'Minimize' (no 'Dock to side' label)",
   /data-co="dock-side"[^>]*>Minimize<\/button>/.test(overlaySrc) && !/>Dock to side</.test(overlaySrc));
-check("Fix 3: docked + top-bar mic buttons use 'Mute mic' / 'Unmute mic' labels",
+check("Fix 3: docked mic button uses 'Mute mic' / 'Unmute mic' labels (top-bar mic removed; controls live in the bottom-right dock)",
   overlaySrc.includes("'Mute mic — stop listening'") && overlaySrc.includes("'Unmute mic — start listening'") &&
-  indexSrc.includes('aria-label="Mute mic — stop listening"'));
+  !indexSrc.includes('data-co-bar="mic"'));
 check("Fix 3: docked + top-bar + chat speaker buttons use 'Mute voice' / 'Unmute voice' labels",
   overlaySrc.includes("'Mute voice — turn Compass spoken audio off'") && overlaySrc.includes("'Unmute voice — turn Compass spoken audio back on'") &&
   indexSrc.includes('aria-label="Mute voice — turn Compass spoken audio off"'));
@@ -311,18 +311,12 @@ if (playwright) {
         mutedBefore: window.PDXCompassOverlay?.voiceMuted()
       };
     });
-    check("mobile-360 active chat screen: both Speaker Mute and Live Mic toggles are visible",
-      chatControls.vmVisible && chatControls.micVisible && chatControls.mutedBefore === false,
+    check("mobile-360 active chat screen: Live Mic toggle is visible and the removed 'Write only' toggle is gone",
+      !chatControls.vmVisible && chatControls.micVisible,
       JSON.stringify(chatControls));
 
-    await page.click('.pdx-co-chat [data-co="voice-mute"]');
-    await page.waitForTimeout(150);
-    const mutedAfter = await page.evaluate(() => ({
-      muted: window.PDXCompassOverlay?.voiceMuted(),
-      pressed: document.querySelector('.pdx-co-chat [data-co="voice-mute"]')?.getAttribute("aria-pressed")
-    }));
-    check("Speaker Mute toggle in chat header mutes immediately and updates aria-pressed",
-      mutedAfter.muted === true && mutedAfter.pressed === "true", JSON.stringify(mutedAfter));
+    const writeOnlyGone = await page.evaluate(() => !document.querySelector('.pdx-co-chat [data-co="voice-mute"]'));
+    check("Compass chat header no longer carries the 'Write only' speaker toggle (Colt, Dec 27 2026)", writeOnlyGone);
 
     // C. /find?zip=84041&topic=public_lands auto-fills #pdx-map-search-input with 84041
     const findPage = await ctx.newPage();
