@@ -77,7 +77,6 @@ export function dbRowToExecAction(r, issueRows = []) {
       issueKey: m.issue_key,
       direction: m.support_meaning === "yea_opposes" ? "opposes" : "advances",
       isPrimary: !!m.is_primary,
-      weight: m.weight,
       plain: "",
       rationale: m.rationale || "",
     })),

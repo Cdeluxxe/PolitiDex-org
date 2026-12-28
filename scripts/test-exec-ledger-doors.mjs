@@ -357,7 +357,7 @@ section("the person file, after the live voting-record read");
       date: a.actedAt + "T00:00:00.000Z", action: at, actionType: at, position: at, result: null,
       supports: at !== "vetoed", isProcedural: false, advanceInverted: false, isAmendment: false,
       rollcallId: null, congress: null, session: null, rollNumber: null, measureIdent: null,
-      issues: (a.issues || []).map((i) => ({ issueKey: i.issueKey, weight: i.weight, supportMeaning: "yea_supports", rationale: i.counts || "" })),
+      issues: (a.issues || []).map((i) => ({ issueKey: i.issueKey, supportMeaning: "yea_supports", rationale: i.counts || "" })),
       source: { url: a.sourceUrl, label: a.sourceLabel } };
   });
   const P = makeSandbox();
@@ -386,7 +386,7 @@ section("the person file, after the live voting-record read");
   }
   // Iran, as the preview's database holds it after the iran_policy migration.
   const liveIran = live.map((x) => x.number === "S.J. Res. 68"
-    ? { ...x, issues: x.issues.concat([{ issueKey: "iran_policy", weight: 90, supportMeaning: "yea_supports", rationale: "" }]) } : x);
+    ? { ...x, issues: x.issues.concat([{ issueKey: "iran_policy", supportMeaning: "yea_supports", rationale: "" }]) } : x);
   P.PDXVotingRecord.noteMember("trump", liveIran);
   const ih = P.PDXConsistency.gapViewHtml("trump", "iran_policy") || "";
   const ir = rowOf(ih, "S.J. Res. 68");
