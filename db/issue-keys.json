@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 255,
+  "count": 256,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -132,6 +132,7 @@
     "infrastructure",
     "institutional_homebuyers",
     "insulin_costs",
+    "insurer_subsidy_distortion",
     "iran_hostilities",
     "iran_policy",
     "irs_funding",
@@ -1756,6 +1757,16 @@
       "insulin prices",
       "cap insulin",
       "$35 insulin"
+    ],
+    "insurer_subsidy_distortion": [
+      "insurer subsidies",
+      "insurer subsidy",
+      "subsidy market distortion",
+      "inflate premiums",
+      "premium inflation",
+      "payments to insurance companies",
+      "give money directly to the people",
+      "aca subsidy distortion"
     ],
     "iran_hostilities": [
       "unauthorized hostilities against iran",

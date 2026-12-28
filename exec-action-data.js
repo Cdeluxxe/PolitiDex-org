@@ -272,6 +272,12 @@
             "isPrimary": true,
             "plain": "Ordered Labor, Treasury and HHS to widen three cheaper alternatives to Affordable Care Act plans — association health plans, short-term policies and health reimbursement arrangements — on the stated ground that exchange premiums had roughly doubled since 2013.",
             "rationale": "Section 1(a) states the policy of facilitating \"a healthcare system that provides high-quality care at affordable prices\" and finds that the average exchange premium in the 39 healthcare.gov States \"is more than double the average overall individual market premium recorded in 2013.\" Section 1(b) names association health plans, short-term limited-duration insurance and health reimbursement arrangements as the three near-term priorities. Sections 2, 3 and 4 direct the Secretaries of Labor, the Treasury and Health and Human Services to consider rulemaking expanding each. Mapped to the price chip rather than to the coverage chip because the order’s own stated mechanism is cost."
+          },
+          {
+            "issueKey": "insurer_subsidy_distortion",
+            "direction": "advances",
+            "plain": "Cited ACA exchange premiums roughly doubling since 2013 and widened non-subsidized coverage alternatives (association health plans, short-term policies, and HRAs) to compete outside the subsidized insurer marketplace.",
+            "rationale": "Section 1 states that individual-market premiums roughly doubled since 2013 under the ACA and directs Labor, Treasury, and HHS to expand alternatives outside subsidized exchange plans."
           }
         ],
         "status": [
@@ -474,6 +480,12 @@
             "circularNote": "Declared, not matched. The healthcare_costs stance card on file is built entirely from remarks he gave on health-care price transparency on June 24, 2019 — the day he signed this order, at the event where he signed it. The card quotes the words and cites the Public Papers, and it names no document, so neither the identifier matcher nor an evidence-line check would fire; but the word and the deed here are the same event, and a document cannot test a card that is a transcript of its own signing ceremony. Flagged by hand for that reason. The row ships as record and is not counted in this issue’s scored depth.",
             "plain": "Ordered hospitals to publish the prices they actually negotiate rather than list rates, and told agencies to write rules giving patients an out-of-pocket estimate before they receive care.",
             "rationale": "Section 3 directs the Secretary of Health and Human Services to propose a rule requiring hospitals to publish \"standard charge information, including charges and information based on negotiated rates and for common or shoppable items and services, in an easy-to-understand, consumer-friendly, and machine-readable format.\" Section 4 directs the Secretaries of Health and Human Services, the Treasury and Labor to propose a rule requiring providers and insurers to give patients expected out-of-pocket cost information before care."
+          },
+          {
+            "issueKey": "health_price_transparency",
+            "direction": "advances",
+            "plain": "Ordered hospitals to publish actual negotiated prices instead of list rates and told agencies to require advance out-of-pocket cost estimates for patients.",
+            "rationale": "Section 3 directs HHS to require hospitals to publicly post standard charge information, including negotiated rates, in an easy-to-understand format."
           }
         ],
         "status": [
@@ -1853,6 +1865,12 @@
             "isPrimary": true,
             "plain": "Directed Treasury, Labor and HHS to enforce hospital and health-plan price disclosure, require actual prices instead of estimates, and standardize the data so patients can compare across providers.",
             "rationale": "Directs the Departments of the Treasury, Labor and Health and Human Services to enforce the hospital and health-plan price-disclosure requirements, to require disclosure of actual prices rather than estimates, and to standardize pricing data so it can be compared across providers."
+          },
+          {
+            "issueKey": "health_price_transparency",
+            "direction": "advances",
+            "plain": "Directed Treasury, Labor, and HHS to enforce hospital and health-plan price disclosure using actual prices instead of estimates so patients can compare costs.",
+            "rationale": "Section 2 directs agencies to rapidly implement and enforce the healthcare price transparency regulations originally issued under EO 13877."
           }
         ],
         "status": [
@@ -2488,6 +2506,18 @@
             "plain": "Creates a federal tax credit for donations to K-12 private-school scholarship organizations — a single provision, and an indirect route to the goal.",
             "counts": "This issue is about routing public support to schools families pick for themselves. The law's route is indirect — a federal tax credit for donations to K-12 private-school scholarship organizations — and it is one provision, not a program.",
             "rationale": "Creates a federal tax credit for donations to K-12 private-school scholarship organizations."
+          },
+          {
+            "issueKey": "aca_subsidies",
+            "direction": "opposes",
+            "plain": "Tightened eligibility and verification limits on Affordable Care Act marketplace premium tax credits rather than extending the enhanced credits.",
+            "rationale": "Title VII reconciliation provisions tighten ACA marketplace premium tax credit eligibility and recapture rules, carried out in the 2027 CMS Notice of Benefit and Payment Parameters (91 FR 29526)."
+          },
+          {
+            "issueKey": "insurer_subsidy_distortion",
+            "direction": "advances",
+            "plain": "Curbed federal ACA premium tax credit payments sent to marketplace insurers by tightening eligibility and recapture limits.",
+            "rationale": "Title VII reconciliation provisions narrow taxpayer-funded premium tax credit payments flowing to marketplace insurers under the ACA."
           }
         ],
         "status": [
@@ -8215,13 +8245,6 @@
             "rationale": "Section 4(b)(ii) directs advice on improving processes for permitting, production, generation, distribution, and transportation of American energy."
           },
           {
-            "issueKey": "national_debt",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Said expanded domestic energy production would grow the economy and enable reduction of deficits and debt.",
-            "rationale": "Section 1 says using national energy assets will grow the economy, thereby enabling the reduction of deficits and debt."
-          },
-          {
             "issueKey": "enviro_energy",
             "direction": "advances",
             "isPrimary": false,
@@ -9767,13 +9790,6 @@
             "isPrimary": false,
             "plain": "Directed work to remove ideology the order described as divisive and race-centered from Smithsonian museums and programs.",
             "rationale": "Section 1 criticizes a divisive, race-centered ideology. Section 2 directs the Vice President to seek to remove improper ideology from Smithsonian properties."
-          },
-          {
-            "issueKey": "trans_athletes",
-            "direction": "opposes",
-            "isPrimary": false,
-            "plain": "Directed that future Smithsonian appropriations not recognize men as women in the American Women's History Museum.",
-            "rationale": "Section 2(b)(ii) says appropriations should celebrate the achievements of women and not recognize men as women in any respect in the Museum."
           }
         ],
         "status": [
@@ -10528,7 +10544,7 @@
           },
           {
             "issueKey": "building_appliance_efficiency",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
             "plain": "Included Department of Energy rules under the national appliance energy conservation law among the regulations set to sunset unless extended.",
             "rationale": "Section 3(b)(ii) applies the order to Department of Energy regulations issued pursuant to the National Appliance Energy Conservation Act of 1987."
@@ -15757,32 +15773,11 @@
             "rationale": "Section 3(a) directs measures to improve eligibility verification and controls before funds are obligated or disbursed, and audit and prospective compliance monitoring. Section 4 directs minimum anti-fraud requirements."
           },
           {
-            "issueKey": "medicaid",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Cited estimated Medicaid fraud in Minnesota in the billions of dollars as part of the fraud the task force is meant to stop in federal benefit programs.",
-            "rationale": "Section 1 says Federal prosecutors estimate that Medicaid fraud in Minnesota in recent years could total in the billions, and includes Health and Human Services among the task force agencies."
-          },
-          {
-            "issueKey": "snap_benefits",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Cited estimated errors in Minnesota food stamp spending and a lawsuit by states over federal review of SNAP eligibility as part of the fraud problem the task force addresses.",
-            "rationale": "Section 1 says nearly 9 percent of the roughly $866 million spent on food stamps in Minnesota each year is estimated to be spent in error, and describes a lawsuit by Minnesota and 20 other States over review of SNAP eligibility."
-          },
-          {
             "issueKey": "immigrant_benefits",
             "direction": "advances",
             "isPrimary": false,
             "plain": "Said people in the country illegally exploit federal benefit programs and directed controls against fraud tied to immigration sponsors and beneficiaries.",
             "rationale": "Section 1 says illegal aliens and others exploit programs intended for lawfully eligible Americans. Section 4(b)(iii) includes coordinated recovery and enforcement pathways to prevent immigration sponsor and beneficiary and household-related fraud."
-          },
-          {
-            "issueKey": "child_care",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Cited the theft of hundreds of millions of dollars in federal childcare funding in Minnesota as an example of the benefits fraud the task force targets.",
-            "rationale": "Section 1 says hundreds of millions of dollars in Federal childcare funding to Minnesota were stolen by an organized ring."
           }
         ],
         "status": [
@@ -16144,13 +16139,6 @@
         "frDocumentNumber": "2026-11181",
         "publishedAt": "2026-06-03",
         "issues": [
-          {
-            "issueKey": "lands_keep_public",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Rescinded two older orders on off-road vehicle use on public lands, saying the change would allow more access and recreation on federal lands.",
-            "rationale": "Section 1 says rescinding Executive Order 11644 and Executive Order 11989 would facilitate a system for off-road vehicle use designation that provides more access, recreational opportunities, and greater multiple use benefits. Section 2 rescinds both orders."
-          },
           {
             "issueKey": "gov_regulation",
             "direction": "advances",

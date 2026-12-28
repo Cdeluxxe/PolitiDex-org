@@ -346,7 +346,7 @@ console.log("── standing: long disposition records, reverse topic tree, dual
 
   const short = P.resolveExecAction(index, "eo-14371");
   const shortHtml = P.renderExecBody(short, { ...ctxFor(short), catalog: cat });
-  ok(!shortHtml.includes("data-pdx-exec-disp-details") && shortHtml.includes("See: EO 11582 of February 11, 1971"), "eo-14371: a short one-line disposition note stays inline");
+  ok(!shortHtml.includes("data-pdx-exec-disp-details") && shortHtml.replace(/<[^>]+>/g, "").replace(/\s*↗/g, "").includes("See: EO 11582 of February 11, 1971") && shortHtml.includes("https://www.federalregister.gov/executive-orders/11582"), "eo-14371: a short one-line disposition note stays inline and links EO 11582");
 
   const top = html.slice(html.indexOf("data-pdx-exec-issue-summary"), html.indexOf("</section>", html.indexOf("data-pdx-exec-issue-summary")));
   const jumps = [...top.matchAll(/href="#pdx-core-([a-z_]+)" data-pdx-exec-jump/g)].map((m) => m[1]);

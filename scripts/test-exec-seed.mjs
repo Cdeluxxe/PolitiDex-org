@@ -115,6 +115,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001087_seed_exec_actions_wave30_trump_term1_batch5.sql",
   // Wave 31: Trump policy proclamations and memoranda — 168 directives from both terms, 107 proclamations and 61 memoranda.
   "netlify/database/migrations/20270101001088_seed_exec_actions_wave31_trump_proclamations_memos.sql",
+  // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
+  "netlify/database/migrations/20270101001089_insurer_subsidy_distortion_add_mappings.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -668,9 +670,9 @@ for (const a of ACTIONS) {
 // signed omnibus would read as a clean win in the 🏛️ lane and a mixed one here.
 const hr1 = ACTIONS.find((a) => a.documentId === "Public Law 119-21");
 const hr1Opposes = (hr1.issues || []).filter((m) => m.direction === "opposes").map((m) => m.issueKey);
-ok(hr1Opposes.length === 4, `H.R. 1 carries four opposing mappings (${hr1Opposes.join(", ")})`);
+ok(hr1Opposes.length === 5, `H.R. 1 carries five opposing mappings (${hr1Opposes.join(", ")})`);
 for (const k of hr1Opposes) {
-  ok(new RegExp(`'${k}',\\s*\\d+,\\s*(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
+  ok(new RegExp(`'${k}',\\s*(?:\\d+,\\s*)?(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
     `H.R. 1/${k}: recorded as yea_opposes in the migration`);
 }
 // Every source_url the migration writes must still be openable and not an index.
@@ -811,7 +813,7 @@ if (sum && sumAll) {
   // Batch 6 (wave 23, thirty-eight second-term executive orders) closes four pinned holes: datacenter_growth, guard_authority, retirement_savings, russia_sanctions. 36 - 4 = 32.
   // Batch 7 (wave 24, thirty-eight second-term executive orders) closes two pinned holes: medicaid, snap_benefits. 32 - 2 = 30.
   // Batch 8 (wave 25, twenty-eight second-term executive orders) closes one pinned hole: food_drug_safety, because EO 14424 directs USDA to modernize meat inspection to focus on core food safety. 30 - 1 = 29.
-  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "gov_balance", "gov_services", "government_shutdowns", "health_price_transparency", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "taiwan_support"];
+  const NO_ACTION_FOUND_KEYS = ["border_wall", "child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "gov_balance", "gov_services", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
