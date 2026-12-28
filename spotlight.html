@@ -175,6 +175,14 @@
       font-size: 1.15rem; letter-spacing: 0.12em; color: #fff;
     }
     .pdx-spot-wordmark span { color: #e0273f; }
+    .pdx-spot-menu-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; padding: 0; cursor: pointer; border: 1px solid rgba(159,180,212,0.22); border-radius: 0.7rem; background: rgba(255,255,255,0.04); color: #cbd5e1; }
+    .pdx-spot-menu-btn svg { width: 1.4rem; height: 1.4rem; }
+    .pdx-spot-menu-btn:hover, .pdx-spot-menu-btn[aria-expanded="true"] { color: #fff; border-color: rgba(241,207,106,0.55); }
+    .pdx-spot-menu-btn:focus-visible { outline: 2px solid #f5c842; outline-offset: 2px; }
+    .pdx-spot-menu { position: sticky; top: 0; z-index: 40; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; padding: 0.7rem 1rem 0.9rem; background: rgba(10,15,30,0.98); border-bottom: 1px solid rgba(241,207,106,0.28); }
+    .pdx-spot-menu[hidden] { display: none; }
+    .pdx-spot-menu a { display: flex; align-items: center; min-height: 44px; padding: 0.45rem 0.7rem; border: 1px solid rgba(159,180,212,0.18); border-radius: 0.65rem; background: rgba(255,255,255,0.03); color: #dbe7fb; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.86rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .pdx-spot-menu a:hover { border-color: rgba(241,207,106,0.5); color: #fff; }
     .pdx-spot-links { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
     .pdx-spot-back, .pdx-spot-home {
       font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem;
@@ -215,8 +223,21 @@
     <span class="pdx-spot-links">
       <a id="pdx-spot-back" class="pdx-spot-back" href="/" hidden>← Back</a>
       <a href="/" class="pdx-spot-home">← All politicians</a>
+      <button type="button" class="pdx-spot-menu-btn" id="pdx-spot-menu-btn" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </span>
   </header>
+  <nav class="pdx-spot-menu" id="pdx-spot-menu" hidden>
+    <a href="/">🏠 Home</a>
+    <a href="/stances">🧭 Browse Issues</a>
+    <a href="/evidence">📂 Evidence Locker</a>
+    <a href="/library?mode=legislation">📜 Bills &amp; Measures</a>
+    <a href="/reps">🏛 Who Represents Me</a>
+    <a href="/ballot">⭐ Your Ballot</a>
+    <a href="/me">👤 PersonalDex</a>
+    <a href="/sunlight">☀️ Sunlight Governance</a>
+  </nav>
 
   <p class="pdx-spot-note" id="pdx-spot-note">
     Loading this Issue Spotlight… If it does not appear, the address may not name
@@ -450,5 +471,12 @@
   <script defer fetchpriority="low" src="/politician-stances-ext.js"></script>
 
   <script defer src="/compass-overlay.js"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('pdx-spot-menu-btn'), menu = document.getElementById('pdx-spot-menu');
+      function set(o) { menu.hidden = !o; btn.setAttribute('aria-expanded', o); }
+      btn.addEventListener('click', function () { set(menu.hidden); });
+          })();
+  </script>
 </body>
 </html>

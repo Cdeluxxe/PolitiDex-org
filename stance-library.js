@@ -347,11 +347,73 @@
   }
 
   // ── Browse cards ─────────────────────────────────────────────────────────
+  // Stance split: percentages are over the CLASSIFIED politicians only
+  // (supported + opposed + mixed). 'none' (no clear position) is never folded
+  // into a side; it is reported separately so the split can't mislead, and a
+  // zero classified total never divides by zero.
+  function splitStats(c) {
+    c = c || {};
+    var sup = +c.supported || 0, opp = +c.opposed || 0, mix = +c.mixed || 0, none = +c.none || 0;
+    var total = sup + opp + mix;
+    var parts = [
+      { key: 'supported', n: sup, word: 'support', cls: 'sl-bar-sup', tcls: 'sl-split-sup' },
+      { key: 'opposed',   n: opp, word: 'oppose',  cls: 'sl-bar-opp', tcls: 'sl-split-opp' },
+      { key: 'mixed',     n: mix, word: 'mixed',   cls: 'sl-bar-mix', tcls: 'sl-split-mix' }
+    ];
+    if (total > 0) {
+      // Largest-remainder rounding so the displayed whole percentages add to 100.
+      var left = 100;
+      parts.forEach(function (p) { p.exact = p.n / total * 100; p.pct = Math.floor(p.exact); left -= p.pct; });
+      parts.map(function (p, i) { return { p: p, i: i, r: p.exact - p.pct }; })
+        .sort(function (a, b) { return (b.r - a.r) || (a.i - b.i); })
+        .forEach(function (o) { if (left > 0 && o.p.n > 0) { o.p.pct++; left--; } });
+    } else {
+      parts.forEach(function (p) { p.pct = 0; });
+    }
+    return { total: total, none: none, parts: parts };
+  }
+  // A nonzero share that rounds to 0 reads "<1%", never "0%".
+  function splitPctText(p) { return (p.n > 0 && p.pct === 0) ? '&lt;1%' : p.pct + '%'; }
+  function splitAria(st) {
+    return (st.parts.map(function (p) { return p.n + ' ' + p.key + ' (' + splitPctText(p) + ')'; }).join(', ') +
+      (st.none ? ', ' + st.none + ' with no clear position' : '')).replace(/&lt;/g, 'under ');
+  }
+  function splitBarSegs(st) {
+    return st.parts.map(function (p) {
+      return p.n ? '<span class="sl-bar-seg ' + p.cls + '" style="width:' + (p.n / st.total * 100) + '%"></span>' : '';
+    }).join('');
+  }
+  function splitLegend(st, full) {
+    return '<div class="sl-split-legend">' + st.parts.filter(function (p) { return full || p.n > 0; }).map(function (p) {
+      return '<span class="sl-split-item ' + p.tcls + '"><i class="sl-split-dot ' + p.cls + '" aria-hidden="true"></i><b>' +
+        splitPctText(p) + '</b> ' + p.word + (full ? ' <span class="sl-split-n">(' + p.n + ')</span>' : '') + '</span>';
+    }).join('<span class="sl-split-sep" aria-hidden="true">·</span>') + '</div>';
+  }
+  // Compact version on browse cards: bar + nonzero percentages.
   function miniBar(c) {
-    var total = c.supported + c.opposed + c.mixed; if (!total) return '';
-    function seg(cls, n) { return n ? '<span class="sl-bar-seg ' + cls + '" style="width:' + (n / total * 100) + '%"></span>' : ''; }
-    return '<div class="sl-bar" role="img" aria-label="' + c.supported + ' supported, ' + c.opposed + ' opposed, ' + c.mixed + ' mixed">' +
-      seg('sl-bar-sup', c.supported) + seg('sl-bar-opp', c.opposed) + seg('sl-bar-mix', c.mixed) + '</div>';
+    var st = splitStats(c);
+    if (!st.total) {
+      return st.none ? '<div class="sl-split sl-split--card sl-split--empty">No classified positions yet</div>' : '';
+    }
+    return '<div class="sl-split sl-split--card">' +
+      '<div class="sl-bar" role="img" aria-label="Stance split: ' + esc(splitAria(st)) + '">' + splitBarSegs(st) + '</div>' +
+      splitLegend(st, false) +
+    '</div>';
+  }
+  // Full version in the issue detail header: bar + all three shares with counts.
+  function detailSplitHtml(c) {
+    var st = splitStats(c);
+    if (!st.total) {
+      return st.none ? '<div class="sl-split sl-split--detail sl-split--empty">No classified positions yet · <b>' +
+        st.none + '</b> with no clear position</div>' : '';
+    }
+    var note = 'Share of <b>' + st.total + '</b> politician' + (st.total === 1 ? '' : 's') + ' with a classified position' +
+      (st.none ? ' · <b>' + st.none + '</b> with no clear position not included' : '');
+    return '<div class="sl-split sl-split--detail">' +
+      '<div class="sl-bar sl-bar--detail" role="img" aria-label="Stance split: ' + esc(splitAria(st)) + '">' + splitBarSegs(st) + '</div>' +
+      splitLegend(st, true) +
+      '<div class="sl-split-note">' + note + '</div>' +
+    '</div>';
   }
   function cardHtml(o) {
     var m = o.meta, c = o.agg.counts, hot = hotTopicsFor(o.key).length;
@@ -396,13 +458,98 @@
   // PDXIssueColors, resolved by the same table (and the same ROLLUP_PARENT road)
   // the cards and every bill letterhead use; a shelf that is not a Core National
   // Issue gets no treatment rather than a guessed one.
+  // ── Core shelves as a one-level-at-a-time tree ───────────────────────────
+  // Colt's review of the separate Issue Tree on /stances: keep this Browse
+  // issues desk as the one list, and give each core the tree's shape. Opening
+  // a core shows only its immediate children; a child with sub-issues carries
+  // a ▸ arrow that opens just the next level. Only issues with documented
+  // stances are drawn, so every card here is one the shelf count counts. A
+  // branch with no record of its own but recorded sub-issues is drawn as a
+  // plain branch label linking to its issue file, so nothing beneath it is lost.
+  function treeApi() {
+    var T = G('PDXIssueSubtopicTree');
+    return (T && typeof T.childrenOf === 'function' && typeof T.node === 'function') ? T : null;
+  }
+  function branchKidsHtml(T, key, byKey, depth) {
+    var out = '';
+    T.childrenOf(key).forEach(function (ck) {
+      var kids = branchKidsHtml(T, ck, byKey, depth + 1);
+      var row = byKey[ck];
+      if (!row && !kids) return;
+      var face = row
+        ? cardHtml(row)
+        : '<a class="sl-branch-label" href="/i/' + encodeURIComponent(ck) + '">' +
+            esc((T.node(ck) && T.node(ck).label) || ck) + '</a>';
+      var label = (T.node(ck) && T.node(ck).label) || ck;
+      out += '<div class="sl-branch" data-sl-branch="' + esc(ck) + '" data-sl-depth="' + depth + '">' +
+        '<div class="sl-branch-line">' + face +
+        (kids
+          ? '<button type="button" class="sl-branch-toggle" data-sl-branch-toggle="' + esc(ck) + '"' +
+              ' aria-expanded="false" aria-label="' + esc('Show sub-issues of ' + label) + '">' +
+              '<span class="sl-branch-arrow" aria-hidden="true">▸</span></button>'
+          : '') +
+        '</div>' +
+        (kids ? '<div class="sl-branch-kids" hidden>' + kids + '</div>' : '') +
+      '</div>';
+    });
+    return out;
+  }
+  function coreTreeHtml(sh) {
+    var T = treeApi();
+    if (!T || !T.node(sh.key)) return '';
+    var byKey = Object.create(null);
+    sh.rows.forEach(function (o) { byKey[o.key] = o; });
+    var body = branchKidsHtml(T, sh.key, byKey, 1);
+    // The core's own key can itself be an issue on record (Healthcare,
+    // Election Integrity). It leads the shelf rather than disappearing.
+    var self = byKey[sh.key] ? '<div class="sl-branch sl-branch--self">' + cardHtml(byKey[sh.key]) + '</div>' : '';
+    if (!body && !self) return '';
+    // Anything on this shelf the tree does not file under this core still shows.
+    var placed = Object.create(null);
+    if (byKey[sh.key]) placed[sh.key] = true;
+    (function walk(k) { T.childrenOf(k).forEach(function (c) { placed[c] = true; walk(c); }); })(sh.key);
+    var rest = sh.rows.filter(function (o) { return !placed[o.key]; });
+    return '<div class="sl-branches">' + self + body +
+      rest.map(function (o) { return '<div class="sl-branch">' + cardHtml(o) + '</div>'; }).join('') +
+      '</div>';
+  }
+  function repaintShelvesForTree() {
+    try {
+      if (state.view !== 'browse') return;
+      var host = el('sl-results'); if (!host) return;
+      var open = {};
+      host.querySelectorAll('details.sl-shelf[open]').forEach(function (d) { open[d.getAttribute('data-sl-shelf')] = true; });
+      var expanded = {};
+      host.querySelectorAll('[data-sl-branch-toggle][aria-expanded="true"]').forEach(function (b) { expanded[b.getAttribute('data-sl-branch-toggle')] = true; });
+      renderResults();
+      host.querySelectorAll('details.sl-shelf').forEach(function (d) { if (open[d.getAttribute('data-sl-shelf')]) d.open = true; });
+      host.querySelectorAll('[data-sl-branch-toggle]').forEach(function (b) {
+        if (expanded[b.getAttribute('data-sl-branch-toggle')]) setBranch(b, true);
+      });
+    } catch (e) {}
+  }
+  function setBranch(btn, on) {
+    var branch = btn.closest('.sl-branch');
+    var kids = branch && branch.querySelector(':scope > .sl-branch-kids');
+    if (!kids) return;
+    kids.hidden = !on;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var arrow = btn.querySelector('.sl-branch-arrow');
+    if (arrow) arrow.textContent = on ? '▾' : '▸';
+    btn.setAttribute('aria-label', (on ? 'Hide' : 'Show') + ' sub-issues of ' +
+      String(btn.getAttribute('aria-label') || '').replace(/^(Show|Hide) sub-issues of /, ''));
+  }
+
   function shelfHtml(sh) {
     var IC = G('PDXIssueColors');
     var ic = (sh.kind === 'core' && IC && typeof IC.styleFor === 'function') ? IC.styleFor(sh.key) : '';
     var n = sh.rows.length;
+    // A Core National Issue shelf, once the issue tree is here, opens onto its
+    // immediate children only; sub-issues stay folded behind an arrow.
+    var tree = (sh.kind === 'core') ? coreTreeHtml(sh) : '';
     var full = !!state.shown[sh.key];
     var rows = full ? sh.rows : sh.rows.slice(0, SHELF_PREVIEW);
-    var hidden = n - rows.length;
+    var hidden = tree ? 0 : n - rows.length;
     return '<details class="sl-shelf" data-sl-shelf="' + esc(sh.key) + '"' +
         (sh.open ? ' open' : '') + (ic ? ' style="' + esc(ic) + '"' : '') + '>' +
       '<summary class="sl-shelf-sum">' +
@@ -410,7 +557,7 @@
         '<span class="sl-shelf-n">' + n + ' issue' + (n === 1 ? '' : 's') + '</span>' +
       '</summary>' +
       '<div class="sl-shelf-body">' +
-        '<div class="sl-grid">' + rows.map(cardHtml).join('') + '</div>' +
+        (tree || ('<div class="sl-grid">' + rows.map(cardHtml).join('') + '</div>')) +
         (hidden > 0
           ? '<button type="button" class="sl-shelf-more" data-sl-more="' + esc(sh.key) + '">' +
               'Show all ' + n + ' in this bundle</button>'
@@ -450,6 +597,15 @@
   }
 
   // ── Detail view ────────────────────────────────────────────────────────
+  function partyWords(party) {
+    var p = String(party || '').trim().toUpperCase();
+    if (!p) return '';
+    if (p.charAt(0) === 'R') return 'republican gop';
+    if (p.charAt(0) === 'D') return 'democrat democratic';
+    if (p.charAt(0) === 'I') return 'independent';
+    if (p.charAt(0) === 'L') return 'libertarian';
+    return '';
+  }
   function partyTag(party) {
     if (!party) return '';
     var p = String(party).charAt(0).toUpperCase();
@@ -473,7 +629,9 @@
       return '<div class="sl-pol-text">' + topic + esc(card.text || '') + src + '</div>';
     }).join('');
     var jid = esc(p.id).replace(/'/g, ''); var jk = esc(issueKey).replace(/'/g, '');
-    return '<div class="sl-pol">' +
+    var find = [name, meta.state, meta.party, meta.office, meta.district, partyWords(meta.party)]
+      .filter(Boolean).join(' ').toLowerCase();
+    return '<div class="sl-pol" data-sl-find="' + esc(find) + '">' +
       '<div class="sl-pol-top">' + polPhoto(p.id, meta) +
         '<div class="sl-pol-id">' +
           '<div class="sl-pol-name">' + esc(name) + partyTag(meta.party) + '</div>' +
@@ -531,9 +689,20 @@
     var status = cur
       ? '<span class="sl-adopt-status is-set">✓ Saved to <button type="button" class="sl-adopt-link" data-sl-adopt-open="' + esc(issueKey) + '">My Stances</button> · tap your pick again to remove</span>'
       : '<span class="sl-adopt-status">One tap saves it to your <button type="button" class="sl-adopt-link" data-sl-adopt-open="' + esc(issueKey) + '">My Stances</button> and scores every politician against it.</span>';
-    return '<div class="sl-adopt' + (cur ? ' is-set' : '') + '" data-sl-adoptwrap="' + esc(issueKey) + '">' +
+    // Name the issue right here, in its topic colour, so the reader knows which
+    // issue this stance is for.
+    var AIC = G('PDXIssueColors');
+    var aIc = '';
+    try { aIc = (AIC && typeof AIC.styleFor === 'function') ? (AIC.styleFor(issueKey) || '') : ''; } catch (e) { aIc = ''; }
+    var aMeta = issueMeta(issueKey);
+    var aTitle = (aMeta && aMeta.title) || issueKey;
+    return '<div class="sl-adopt' + (cur ? ' is-set' : '') + '" data-sl-adoptwrap="' + esc(issueKey) + '"' +
+      (aIc ? ' style="' + esc(aIc) + '"' : '') + '>' +
       '<div class="sl-adopt-lead"><span class="sl-adopt-eyebrow">🎯 Adopt this stance</span>' +
       '<span class="sl-adopt-q">Where do <em>you</em> stand?</span></div>' +
+      '<div class="sl-adopt-issue"><span class="sl-adopt-issue-lbl">On this issue</span>' +
+        '<span class="sl-adopt-issue-name">' + (aMeta && aMeta.icon ? esc(aMeta.icon) + ' ' : '') + esc(aTitle) + '</span>' +
+        '<span class="sl-adopt-issue-sub">Set your stance and see which politicians actually line up with you.</span></div>' +
       '<div class="sl-adopt-btns">' + btns + '</div>' + status +
       '</div>';
   }
@@ -585,6 +754,9 @@
   function detailHtml(issueKey) {
     var b = _index[issueKey]; var m = issueMeta(issueKey);
     var c = b.counts;
+    // Same topic colour the browse card wears (issue-colors.js), carried onto the header.
+    var DIC = G('PDXIssueColors');
+    var dIc = (DIC && typeof DIC.styleFor === 'function') ? DIC.styleFor(issueKey) : '';
     var buckets = {}; STANCE_ORDER.forEach(function (s) { buckets[s.key] = []; });
     b.order.forEach(function (id) { buckets[b.pols[id].stance].push(b.pols[id]); });
     Object.keys(buckets).forEach(function (bk) {
@@ -608,13 +780,18 @@
           '<span class="sl-sec-title">' + esc(s.label) + '</span>' +
           '<span class="sl-sec-n">' + list.length + '</span></div>' +
         '<div class="sl-polgrid">' + list.map(function (p) { return polCardHtml(p, issueKey); }).join('') + '</div>' +
+        (list.length > POL_PAGE ? '<button type="button" class="sl-more" data-sl-more="' + s.key + '">Show more (' +
+          (list.length - POL_PAGE) + ' remaining)</button>' : '') +
+        '<div class="sl-sec-empty" hidden>No politicians in this group match your filter.</div>' +
       '</section>';
     }).join('');
 
+    // Counts wear their stance colour: green supported, red opposed, amber mixed.
     var summary = '<strong>' + b.total + '</strong> politician' + (b.total === 1 ? '' : 's') + ' on record' +
-      (c.supported ? ' · <strong>' + c.supported + '</strong> supported' : '') +
-      (c.opposed ? ' · <strong>' + c.opposed + '</strong> opposed' : '') +
-      (c.mixed ? ' · <strong>' + c.mixed + '</strong> mixed' : '');
+      (c.supported ? ' · <span class="sl-cnt sl-split-sup"><strong>' + c.supported + '</strong> supported</span>' : '') +
+      (c.opposed ? ' · <span class="sl-cnt sl-split-opp"><strong>' + c.opposed + '</strong> opposed</span>' : '') +
+      (c.mixed ? ' · <span class="sl-cnt sl-split-mix"><strong>' + c.mixed + '</strong> mixed</span>' : '') +
+      (c.none ? ' · <span class="sl-cnt sl-cnt-none"><strong>' + c.none + '</strong> no clear position</span>' : '');
 
     var hasLocker = typeof G('_pdxOpenEvidenceLocker') === 'function';
     // Reverse "connecting the dots" link: if an Issue Spotlight covers this issue,
@@ -622,17 +799,30 @@
     var spot = null;
     try {
       var SA = G('PDXSpotlight');
-      if (SA && typeof SA.forIssueKey === 'function') spot = (SA.forIssueKey(issueKey) || [])[0] || null;
+      if (SA && typeof SA.forIssueKey === 'function') {
+        // forIssueKey also returns spotlights that merely mention this issue as a
+        // secondary key, in shelf order — so "Expand Healthcare Access" (healthcare)
+        // used to open the Veterans spotlight, which lists healthcare second. Only a
+        // spotlight whose PRIMARY issue is this key is "the" spotlight for it; with
+        // none, the button is hidden rather than sent somewhere else.
+        var hits = SA.forIssueKey(issueKey) || [];
+        for (var hi = 0; hi < hits.length; hi++) {
+          if (hits[hi] && hits[hi].primaryIssueKey === issueKey) { spot = hits[hi]; break; }
+        }
+      }
     } catch (e) { spot = null; }
     return '' +
       '<button type="button" class="sl-back" id="sl-back">← All issues</button>' +
-      '<div class="sl-dhead">' +
+      '<div class="sl-dhead"' + (dIc ? ' style="' + esc(dIc) + '"' : '') + '>' +
         '<div class="sl-dhead-main">' +
           '<span class="sl-dhead-ico" aria-hidden="true">' + esc(m.icon) + '</span>' +
           '<div>' +
-            '<div class="sl-dhead-eyebrow">Where they stand' + (m.core ? ' · ' + esc(m.core.label) : (m.catLabel ? ' · ' + esc(m.catLabel) : '')) + '</div>' +
+            '<div class="sl-dhead-eyebrow">Where they stand' +
+              (m.core ? ' · <span class="sl-dhead-topic">' + esc(m.core.label) + '</span>'
+                      : (m.catLabel ? ' · <span class="sl-dhead-topic">' + esc(m.catLabel) + '</span>' : '')) + '</div>' +
             '<div class="sl-dhead-title">' + esc(m.title) + '</div>' +
             '<div class="sl-dhead-sub">' + summary + '</div>' +
+            detailSplitHtml(c) +
           '</div>' +
         '</div>' +
         '<div class="sl-dactions">' +
@@ -649,6 +839,12 @@
       // lands on one key and never learns the other exists. This states the model
       // and cross-links the paired axis in one tap. Additive — '' everywhere else.
       axesExplainerHtml(issueKey) +
+      '<div class="sl-polfilter">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M21 21l-5-5"/></svg>' +
+        '<input type="search" id="sl-polfilter" class="sl-polfilter-input" placeholder="Filter politicians by name, state, party, or office…" aria-label="Filter politicians by name, state, party, or office" autocomplete="off">' +
+        '<span class="sl-polfilter-n" id="sl-polfilter-n" aria-live="polite"></span>' +
+      '</div>' +
+      '<div class="sl-polfilter-empty" id="sl-polfilter-empty" hidden>No politicians on this issue match that filter.</div>' +
       '<div class="sl-jnav">' + jnav + '</div>' +
       // Issue-level distributional summary ("who this issue's measures affect").
       // Self-hydrating placeholder; hidden until data lands, so issues with no
@@ -665,10 +861,53 @@
       '</div>';
   }
 
+  // Politician lists show POL_PAGE cards per stance group at first; "Show more"
+  // reveals the next POL_PAGE. The quick filter narrows by name, state, party or
+  // office, and the cap applies to the filtered set too.
+  var POL_PAGE = 15;
+  function applyPolLimits(resetPages) {
+    var input = el('sl-polfilter');
+    var q = input ? String(input.value || '').trim().toLowerCase() : '';
+    var terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    var secs = document.querySelectorAll('#sl-body .sl-detail .sl-sec');
+    var totalMatch = 0;
+    Array.prototype.forEach.call(secs, function (sec) {
+      if (resetPages) sec.setAttribute('data-sl-shown', String(POL_PAGE));
+      var shown = parseInt(sec.getAttribute('data-sl-shown') || POL_PAGE, 10) || POL_PAGE;
+      var cards = sec.querySelectorAll('.sl-polgrid > .sl-pol');
+      var matched = 0, visible = 0;
+      Array.prototype.forEach.call(cards, function (card) {
+        var hay = card.getAttribute('data-sl-find') || '';
+        var ok = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+        if (ok) matched++;
+        var vis = ok && matched <= shown;
+        card.hidden = !vis;
+        if (vis) visible++;
+      });
+      var more = sec.querySelector('[data-sl-more]');
+      if (more) {
+        var remaining = matched - visible;
+        more.hidden = remaining <= 0;
+        more.textContent = 'Show more (' + remaining + ' remaining)';
+      }
+      var empty = sec.querySelector('.sl-sec-empty');
+      if (empty) empty.hidden = !(terms.length && matched === 0);
+      sec.hidden = !!(terms.length && matched === 0);
+      var nEl = sec.querySelector('.sl-sec-n');
+      if (nEl) nEl.textContent = terms.length ? (matched + ' of ' + cards.length) : String(cards.length);
+      totalMatch += matched;
+    });
+    var nOut = el('sl-polfilter-n');
+    if (nOut) nOut.textContent = terms.length ? (totalMatch + ' match' + (totalMatch === 1 ? '' : 'es')) : '';
+    var none = el('sl-polfilter-empty');
+    if (none) none.hidden = !(terms.length && totalMatch === 0);
+  }
+
   function renderDetail(issueKey) {
     var host = el('sl-body'); if (!host || !_index || !_index[issueKey]) { renderBrowse(); return; }
     state.view = 'detail'; state.issueKey = issueKey;
     host.innerHTML = '<div class="sl-detail">' + detailHtml(issueKey) + '</div>';
+    applyPolLimits(true);
     loadCommunity(issueKey);
     loadRecordRollup(issueKey);
     try { el(MOUNT).scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
@@ -856,12 +1095,30 @@
 
   function wireOnce() {
     var mount = el(MOUNT); if (!mount || mount._slWired) return; mount._slWired = true;
+    mount.addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'sl-polfilter') applyPolLimits(true);
+    });
     mount.addEventListener('click', function (e) {
       var t = e.target;
+      var moreBtn = t.closest && t.closest('[data-sl-more]');
+      if (moreBtn) {
+        var msec = moreBtn.closest('.sl-sec');
+        if (msec) {
+          var cur = parseInt(msec.getAttribute('data-sl-shown') || POL_PAGE, 10) || POL_PAGE;
+          msec.setAttribute('data-sl-shown', String(cur + POL_PAGE));
+          applyPolLimits(false);
+        }
+        return;
+      }
       var clr = t.closest && t.closest('#sl-search-clear');
       if (clr) {
         state.query = ''; var si = el('sl-search'); if (si) { si.value = ''; try { si.focus(); } catch (e) {} }
         renderResults(); syncClearBtn(); return;
+      }
+      var branchBtn = t.closest && t.closest('[data-sl-branch-toggle]');
+      if (branchBtn) {
+        setBranch(branchBtn, branchBtn.getAttribute('aria-expanded') !== 'true');
+        return;
       }
       var more = t.closest && t.closest('[data-sl-more]');
       if (more) {
@@ -980,6 +1237,7 @@
       try { el(MOUNT).scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
       if (issueKey && ensureIndex() && _index[issueKey]) renderDetail(issueKey);
     },
+    repaintForTree: repaintShelvesForTree,
     _view: function () {
       if (!ensureIndex()) return null;
       var save = { fkind: state.fkind, fkey: state.fkey, query: state.query };

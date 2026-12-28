@@ -101,6 +101,12 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001077_seed_exec_actions_wave23_trump_term2_batch6.sql",
   // Wave 24: Trump-only record completion, batch 7 — 38 second-term executive orders, EO 14362 through EO 14413.
   "netlify/database/migrations/20270101001078_seed_exec_actions_wave24_trump_term2_batch7.sql",
+  // Wave 25: Trump-only record completion, batch 8 — 28 second-term executive orders, EO 14414 through EO 14444.
+  "netlify/database/migrations/20270101001084_seed_exec_actions_wave25_trump_term2_batch8_forward.sql",
+  // Wave 26: Trump Term 1 executive actions, batch 1 — 40 first-term executive orders, EO 13769 through EO 13819.
+  "netlify/database/migrations/20270101001081_seed_exec_actions_wave26_trump_term1_batch1.sql",
+  // Wave 27: Trump Term 1 executive actions, batch 2 — 40 first-term executive orders, EO 13820 through EO 13865.
+  "netlify/database/migrations/20270101001083_seed_exec_actions_wave27_trump_term1_batch2.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -130,6 +136,22 @@ const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
 
 const ACTIONS = (SEED.actions && SEED.actions.trump) || [];
+// Routine administrative orders deliberately left unmapped (no issue, no weight).
+const UNMAPPED_ADMIN_ORDERS = new Set([
+  "Executive Order 14371", // holiday closure, December 24 and 26, 2025
+  "Executive Order 14441", // Department of Justice order of succession
+  "Executive Order 14444", // holiday closure, December 24, 2026
+]);
+{
+  const eo14371 = ACTIONS.find((a) => a.documentId === "Executive Order 14371");
+  ok(!!eo14371, "Executive Order 14371 stays on file");
+  ok(!!eo14371 && Array.isArray(eo14371.issues) && eo14371.issues.length === 0,
+    "Executive Order 14371 stays unmapped");
+  const weighted = ACTIONS.flatMap((a) => (a.issues || []).filter((m) => "weight" in m).map((m) => `${a.documentId}/${m.issueKey}`));
+  ok(weighted.length === 0, `no executive issue mapping carries a weight (${weighted.length} do)`);
+  const clientText = R("exec-action-data.js");
+  ok(!/"weight"\s*:/.test(clientText), "the generated client action data carries no mapping weight");
+}
 const PRIMARY_HOSTS = TYPES.sourceRule.primaryHosts;
 const REJECTED = TYPES.sourceRule.rejectedUrlPatterns.map((p) => new RegExp(p, "i"));
 const FORBIDDEN = new RegExp(SUMKEYS.forbidden.pattern, SUMKEYS.forbidden.flags);
@@ -186,7 +208,7 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 350, `the seed carries three hundred fifty actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 458, `the seed carries four hundred fifty-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -257,9 +279,18 @@ for (const a of ACTIONS) {
 
   // Issue mappings.
   const maps = a.issues || [];
-  ok(maps.length > 0, `${id}: maps at least one issue`);
+  // An order either maps to a canonical issue with a direction or is left unmapped.
+  // Routine administrative orders and orders no canonical issue directly covers are
+  // filed with no mapping, and must say so in their curation note.
+  if (UNMAPPED_ADMIN_ORDERS.has(id)) {
+    ok(maps.length === 0, `${id}: routine administrative order stays unmapped (got ${maps.length} mapping(s))`);
+  } else if (maps.length === 0) {
+    ok(/left unmapped/i.test(String(a._issuesNote || "")),
+      `${id}: maps no issue, and its curation note says it is left unmapped`);
+  } else {
+    ok(maps.length > 0, `${id}: maps at least one issue`);
+  }
   const primaries = maps.filter((m) => m.isPrimary);
-  const hasWeights = maps.some((m) => m.weight !== undefined);
   ok(primaries.length <= 1, `${id}: at most one primary issue (got ${primaries.length})`);
   const seenIssues = new Set();
   for (const m of maps) {
@@ -267,15 +298,12 @@ for (const a of ACTIONS) {
     ok(!seenIssues.has(m.issueKey), `${id}: issue "${m.issueKey}" mapped once`);
     seenIssues.add(m.issueKey);
     ok(!!TYPES.issueDirections[m.direction], `${id}/${m.issueKey}: direction "${m.direction}" is in the vocabulary`);
-    if (m.weight !== undefined) {
-      ok(Number.isInteger(m.weight) && m.weight > 0 && m.weight <= 100, `${id}/${m.issueKey}: weight in 1..100`);
-    }
+    // Executive action issue mappings carry no weight: an action either maps to
+    // an issue with a direction or it does not map, and every mapped action
+    // counts equally.
+    ok(!("weight" in m), `${id}/${m.issueKey}: executive mapping carries no weight`);
     ok(typeof m.rationale === "string" && m.rationale.trim().length > 20,
       `${id}/${m.issueKey}: rationale explains the mapping`);
-  }
-  if (primaries.length === 1 && hasWeights) {
-    ok(primaries[0].weight === Math.max(...maps.map((m) => m.weight || 0)),
-      `${id}: the primary issue carries the highest weight`);
   }
 }
 
@@ -683,8 +711,8 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 304 && C.directive === 28 && C.vetoed_law === 7,
-    `class split is 11 laws + 304 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 412 && C.directive === 28 && C.vetoed_law === 7,
+    `class split is 11 laws + 412 orders + 28 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -774,7 +802,8 @@ if (sum && sumAll) {
   // Batch 2 (wave 19, thirty second-term actions) closes fifteen of the seventy-one pinned holes: asylum_rules, bail_reform, cannabis_reform, edu_parental, flag_burning, free_speech, housing_first_time, immig_legal, immigrant_benefits, institutional_homebuyers, military_pay_families, pro_life, sanctuary_cities, usaid_foreign_aid, water_storage. 71 - 15 = 56, pinned by key below.
   // Batch 6 (wave 23, thirty-eight second-term executive orders) closes four pinned holes: datacenter_growth, guard_authority, retirement_savings, russia_sanctions. 36 - 4 = 32.
   // Batch 7 (wave 24, thirty-eight second-term executive orders) closes two pinned holes: medicaid, snap_benefits. 32 - 2 = 30.
-  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "daca_dreamers", "death_penalty", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "food_drug_safety", "gov_balance", "gov_services", "government_shutdowns", "health_price_transparency", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "taiwan_support"];
+  // Batch 8 (wave 25, twenty-eight second-term executive orders) closes one pinned hole: food_drug_safety, because EO 14424 directs USDA to modernize meat inspection to focus on core food safety. 30 - 1 = 29.
+  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "daca_dreamers", "death_penalty", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "gov_balance", "gov_services", "government_shutdowns", "health_price_transparency", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "taiwan_support"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
@@ -812,7 +841,7 @@ if (sum && sumAll) {
      Both were added as DEPTH on rows that were reading confident on one instrument,
      and both are revoked — which is the point. A depth pass that only found surviving
      instruments would be selecting, not reading. */
-  ok(sumAll.actions.rescinded === 17 && B.rescinded === 1,
+  ok(sumAll.actions.rescinded === 43 && B.rescinded === 1,
     `the revoked orders are reachable in the all-terms scope, and the one revoked current-term order (EO 14237) in the current scope (all ${sumAll.actions.rescinded}, current ${B.rescinded})`);
   ok(sum.allTimeTotal === ACTIONS.length, "the all-time total counts every sourced action");
   ok(sum.allTimeTotal > B.total,
@@ -825,6 +854,12 @@ if (sum && sumAll) {
 // for it there and calling the absence a failure would be testing the filter backwards.
 for (const a of ACTIONS) {
   const primary = (a.issues || []).find((m) => m.isPrimary) || (a.issues || [])[0];
+  // An intentionally unmapped order is attached to no issue, so there is no
+  // per-issue read to make for it.
+  if (!primary) {
+    ok(/left unmapped/i.test(String(a._issuesNote || "")), `${a.documentId}: has no issue mapping and its curation note says it is left unmapped`);
+    continue;
+  }
   const scope = String(a.term) === EX.currentTerm("trump") ? {} : { allTerms: true };
   const res = EX.issue("trump", primary.issueKey, scope);
   ok(res.score === null, `${primary.issueKey}: per-issue score is null`);
@@ -936,7 +971,7 @@ const fixture = (issueKey, direction, status) => ({
   actedAt: "2025-06-01", term: "47",
   sourceUrl: "https://www.federalregister.gov/documents/2025/06/01/2025-99999/synthetic-fixture",
   sourceLabel: "Fixture",
-  issues: [{ issueKey, direction, isPrimary: true, weight: 100, rationale: "Fixture." }],
+  issues: [{ issueKey, direction, isPrimary: true, rationale: "Fixture." }],
   status: status || []
 });
 

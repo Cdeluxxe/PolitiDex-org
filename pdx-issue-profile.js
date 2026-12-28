@@ -289,6 +289,31 @@
     try { if (D && fn(D._deskNode)) return !!D._deskNode(); } catch (e) {}
     return false;
   }
+  function loadFamilyTree(key) {
+    function run() {
+      var T = window.PDXIssueSubtopicTree;
+      if (T && fn(T.mountFamily)) { try { T.mountFamily(key); } catch (e) {} }
+    }
+    try { (window.__pdxIstPending = window.__pdxIstPending || []).push(['family', key]); } catch (e) {}
+    function load(src) {
+      return new Promise(function (resolve) {
+        try {
+          var s = document.createElement('script');
+          s.src = src; s.async = true;
+          s.onload = function () { resolve(true); };
+          s.onerror = function () { resolve(false); };
+          (document.head || document.documentElement).appendChild(s);
+        } catch (e) { resolve(false); }
+      });
+    }
+    var first = window.PDX_ISSUE_SUBTOPIC_DATA ? Promise.resolve(true) : load('/issue-subtopic-tree-data.js');
+    first.then(function () {
+      return window.PDXIssueSubtopicTree ? true : load('/issue-subtopic-tree.js');
+    }).then(function () {
+      setTimeout(function () { try { window.__pdxIstPending = []; } catch (e) {} run(); }, 0);
+    });
+  }
+
   function paintFamilyShelf(key, label) {
     var F = family(), D = desk();
     var kids = [];
@@ -329,6 +354,8 @@
       '<div style="display:flex;flex-wrap:wrap;gap:.6rem;">' + chips + '</div>';
     if (crawl && crawl.parentNode) crawl.parentNode.insertBefore(sec, crawl.nextSibling);
     else document.body.appendChild(sec);
+    // Issue Subtopic Tree under the shelf: this family opened, the other cores folded.
+    try { loadFamilyTree(key); } catch (e) {}
     // The edge's "See all bills on this topic" points at #pdx-issue-bills, which a
     // family has no file to hold. Point it at the shelf instead, and say so. A
     // scroll, not a hash change: a hash change fires popstate, which re-adopts.

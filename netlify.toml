@@ -1298,6 +1298,21 @@
   to = "/evidence.html"
   status = 200
 
+# /spotlights — THE SPOTLIGHTS HUB. Every Spotlight category in one room:
+# the Issue Spotlight collection (the same shelf /stances keeps at its bottom)
+# plus the Politician and Bill & Record starter sections. Exact paths only,
+# declared with the trailing-slash form for the same root-absolute reason
+# /stances/ is.
+[[redirects]]
+  from = "/spotlights"
+  to = "/spotlights.html"
+  status = 200
+
+[[redirects]]
+  from = "/spotlights/"
+  to = "/spotlights.html"
+  status = 200
+
 # THE THIRD BRANCH GETS ITS OWN DOCUMENT: /courts -> courts.html
 # ─────────────────────────────────────────────────────────────────────────────
 # WHAT THIS ADDRESS FIXES. The homepage was hosting the whole judicial branch in

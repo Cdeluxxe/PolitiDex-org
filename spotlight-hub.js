@@ -124,8 +124,10 @@
       // Each tag names an issue, so each tag wears that issue's colour
       // (issue-colors.js) — the same colour the issue carries in the Stance
       // Library and on a Word vs Action row.
+      // Kept under its own variable names so the tag does not shadow the card's
+      // --pdx-ic; the card rule below paints every tag in the card's spine colour.
       var ts = (window.PDXIssueColors && typeof window.PDXIssueColors.styleFor === 'function')
-        ? ' style="' + window.PDXIssueColors.styleFor(k) + '"' : '';
+        ? ' style="' + window.PDXIssueColors.styleFor(k).replace(/--pdx-ic/g, '--shub-tag-ic') + '"' : '';
       return '<span class="shub-tag"' + ts + '>' + esc(issueLabel(k)) + '</span>';
     }).join('');
     var hay = (sp.title + ' ' + sp.place + ' ' + (sp.searchKeywords || '') + ' ' +
@@ -334,6 +336,12 @@
       '.shub-catpill{align-self:flex-start;display:inline-flex;align-items:center;gap:.28rem;font:700 .58rem/1.1 "Barlow Condensed",sans-serif;letter-spacing:.05em;' +
         'text-transform:uppercase;color:var(--cat,#9ec8ff);background:rgba(159,180,212,.06);' +
         'border:1px solid var(--cat,rgba(159,180,212,.3));border-radius:999px;padding:.22rem .55rem;}' +
+      // The category pill on a card wears the card's own issue colour, the same
+      // colour as its left spine, so one card reads in one colour.
+      '.shub-card .shub-catpill{color:var(--pdx-ic, var(--cat,#9ec8ff));border-color:var(--pdx-ic, var(--cat,rgba(159,180,212,.3)));}' +
+      // Nested issue tags wear the card's spine colour too, so the border, the
+      // category pill and the tags on one card all read in one colour.
+      '.shub-card .shub-tag{color:var(--pdx-ic, var(--shub-tag-ic-ink, #8aa0c4));border-color:var(--pdx-ic, rgba(159,180,212,.16));}' +
       '.shub-cat{display:inline-flex;align-items:center;gap:.28rem;font:700 .58rem/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em;' +
         'text-transform:uppercase;color:var(--cat,#7d97bd);background:rgba(159,180,212,.06);' +
         'border:1px solid var(--cat,rgba(159,180,212,.28));border-radius:999px;padding:.24rem .55rem;}' +

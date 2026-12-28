@@ -892,6 +892,7 @@
       _trigger.setAttribute('aria-expanded', 'true');
       _trigger.setAttribute('aria-controls', 'pdxis-card');
     }
+    if (wasHidden) _savedScroll = readScroll();
     if (wasHidden && !_pushedHistory) {
       try {
         if (window.history && typeof window.history.pushState === 'function') {
@@ -907,8 +908,42 @@
     return true;
   }
 
+  // SCROLL POSITION. Closing pushes nothing, but it does pop the history entry
+  // open() added, and that popstate reaches the profile's jump-and-return handler,
+  // which sent the reader back to the Word vs Action card (the top of the file)
+  // whenever they had used a Jump button earlier. Remember where the reader was
+  // when the card opened and put them back there after the close, on mobile and
+  // desktop alike.
+  var _savedScroll = null;
+  function readScroll() {
+    var mb = null;
+    try { mb = document.getElementById('modal-body'); } catch (e) {}
+    return {
+      mb: mb,
+      mbTop: mb ? (mb.scrollTop || 0) : 0,
+      mbLeft: mb ? (mb.scrollLeft || 0) : 0,
+      winY: window.scrollY || window.pageYOffset || 0,
+      winX: window.scrollX || window.pageXOffset || 0
+    };
+  }
+  function restoreScroll(sv) {
+    if (!sv) return;
+    var apply = function () {
+      try {
+        if (sv.mb && sv.mb.isConnected !== false && Math.abs((sv.mb.scrollTop || 0) - sv.mbTop) > 1) sv.mb.scrollTop = sv.mbTop;
+        if (sv.mb && Math.abs((sv.mb.scrollLeft || 0) - sv.mbLeft) > 1) sv.mb.scrollLeft = sv.mbLeft;
+        if (Math.abs((window.scrollY || window.pageYOffset || 0) - sv.winY) > 1 && typeof window.scrollTo === 'function') window.scrollTo(sv.winX, sv.winY);
+      } catch (e) {}
+    };
+    apply();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(apply);
+    [0, 60, 180, 400, 800].forEach(function (ms) { setTimeout(apply, ms); });
+  }
+
   function close(restoreFocus) {
     if (!_card || _card.hidden) return;
+    var sv = _savedScroll;
+    _savedScroll = null;
     _card.classList.remove('is-open');
     _card.hidden = true;
     if (_scrim) _scrim.hidden = true;
@@ -918,10 +953,14 @@
       _pushedHistory = false;
       try {
         if (window.history && typeof window.history.back === 'function') {
+          // The popstate this causes is our own dismissal, not the reader pressing
+          // Back out of a jump, so the profile must not treat it as "return to top".
+          try { window._pdxSuppressNextJumpPop = true; } catch (eS) {}
           window.history.back();
         }
       } catch (e) {}
     }
+    restoreScroll(sv);
     if (t) {
       t.setAttribute('aria-expanded', 'false');
       t.removeAttribute('aria-controls');

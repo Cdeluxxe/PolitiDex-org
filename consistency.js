@@ -634,7 +634,7 @@
   // What a president does instead is sign or veto legislation, issue orders, and
   // direct agencies. db/exec-action-seed.json already holds those actions, mapped
   // to the SAME issue vocabulary as votes and stances, with per-issue directions
-  // and weights. This feeder converts them into the record-item shape the
+  // and no mapping weight: every mapped action counts equally. This feeder converts them into the record-item shape the
   // congressional lane already understands and hands them to the SAME summariser.
   //
   // WHY THAT IS THE WHOLE INTEGRATION. stance-helpers.js#_issueRecordSummary is
@@ -941,7 +941,8 @@
         issues.push({
           issueKey: m2.issueKey,
           supportMeaning: _EXEC_MEANING[m2.direction] || 'yea_supports',
-          weight: (typeof m2.weight === 'number') ? m2.weight : 100,
+          // No mapping weight: an executive action either maps to an issue with a
+          // direction or it does not map, and every mapped action counts equally.
           plain: m2.plain || '',
           // The curated "why this document counts on THIS issue" sentence, when the
           // seed carries one. It travels per mapping for the same reason `plain`
@@ -2638,6 +2639,16 @@
       '.pdxlg-t td{vertical-align:baseline;padding:0.3rem 0.4rem 0.3rem 0;' +
         'border-top:1px solid rgba(255,255,255,0.06);color:#c6d4ec;line-height:1.4;}' +
       '.pdxlg-t tbody tr:first-child td{border-top:none;}' +
+      // DIVIDING LINES BETWEEN ACTIONS. Each action is its own <tbody>, so the
+      // first-row rule above removed the rule between one action and the next.
+      // Draw a subtle line, with breathing room, at the top of every action after
+      // the first (desktop cells and the mobile flex rows alike).
+      '.pdxlg-t tbody + tbody > tr:first-child td{border-top:1px solid rgba(159,180,212,0.22);padding-top:0.7rem;}' +
+      '.pdxlg-t tbody > tr:last-child td{padding-bottom:0.6rem;}' +
+      '@media (max-width:600px){' +
+        '.pdxlg-t tbody + tbody > tr:first-child{border-top:1px solid rgba(159,180,212,0.24);padding-top:0.75rem;margin-top:0.2rem;}' +
+        '.pdxlg-t tbody > tr.pdxlg-reasonr{padding-bottom:0.6rem;}' +
+      '}' +
       // The effect line sits under its own row and belongs to it: no rule between them.
       '.pdxlg-t tr.pdxlg-effr td{border-top:none;padding:0 0.4rem 0.4rem 0;' +
         'color:#b8c7de;font-size:0.72rem;line-height:1.4;}' +
@@ -24937,6 +24948,7 @@
     dossierFinding: _dosFinding,
     dossierActKind: _dosActKind,
     dossierActVote: _dosActVote,
+    dossierActDir: _dosActDir,
     dossierLedgerHtml: _dosLedgerHtml,
     dossierLedgerMoreHtml: _dosLedgerMoreHtml,
     ledgerToggle: _lgToggle,
