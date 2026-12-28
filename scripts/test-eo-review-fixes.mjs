@@ -188,11 +188,11 @@ ok(R("exec.html").includes(".pdx-bill-history ol"), "exec.html carries the bill 
   ok(hits.map((t) => t.label).join(",") === "Sec. 1,Sec. 2,Sec. 3,Sec. 4", "eo-13813: touchpoints are the sections whose chip carries Lower Healthcare Costs (got " + hits.map((t) => t.label).join(",") + ")");
   const html = P.renderExecBody(eo, { issues, fr });
   const bar = html.slice(html.indexOf("data-pdx-exec-issue-summary"), html.indexOf("</section>", html.indexOf("data-pdx-exec-issue-summary")));
-  ok(bar.includes("1 issue · 4 sections"), "eo-13813: top Core Topic chip shows the multi-section count");
+  ok(bar.includes("1 issue · 4 ways"), "eo-13813: top Core Topic chip shows the multi-way count");
   ok(/data-pdx-exec-branch-touch="4"/.test(bar), "eo-13813: top chip records the touchpoint count");
   const ev = html.indexOf("<h2>Every issue this action touches</h2>");
   const card = html.slice(ev, html.indexOf("</section>", ev));
-  ok(card.includes("Touched in 4 sections"), "eo-13813: issue card shows the Touched in 4 sections badge");
+  ok(card.includes("Touched 4 ways"), "eo-13813: issue card shows the Touched 4 ways badge");
   const outline = card.slice(card.indexOf("pdx-exec-touch-list"));
   const items = [...outline.matchAll(/data-pdx-exec-touch-part="([^"]+)"/g)].map((m) => m[1]);
   ok(items.join(",") === "Sec. 1,Sec. 2,Sec. 3,Sec. 4", "eo-13813: outline lists each touching section once, in order");
@@ -209,9 +209,11 @@ ok(R("exec.html").includes(".pdx-bill-history ol"), "exec.html carries the bill 
   const oneHtml = P.renderExecBody(eo, { issues, fr: one });
   const oneHits = (P.issueTouchpoints(eo, one).get("healthcare_costs") || []).length;
   ok(oneHits === 1, "fixture: only Sec. 2 carries the issue");
-  ok(!oneHtml.includes("data-pdx-exec-touch=") && !oneHtml.includes("Touched in"), "single-section issue shows no touchpoint badge");
+  ok(!oneHtml.includes("data-pdx-exec-touch=") && !oneHtml.includes("Touched 1 way") && !oneHtml.includes("Touched in"), "single-section issue shows no touchpoint badge");
 
   const shell = R("exec.html");
+  ok(!bar.includes("4 sections") && !card.includes("Touched in"), "eo-13813: counts are worded in ways, not sections");
+  ok(card.includes('data-pdx-exec-touch-part="Sec. 1"') && card.includes('data-pdx-exec-touch-part="Sec. 4"'), "eo-13813: the in-card outline still lists Sec. 1 through Sec. 4");
   ok(shell.includes(".pdx-exec-touch-badge") && shell.includes(".pdx-exec-touch-list"), "exec.html styles the touchpoint badge and outline");
   ok(shell.includes("a[data-pdx-exec-touch-link]"), "exec.html opens the collapsed section details from an outline link");
 }

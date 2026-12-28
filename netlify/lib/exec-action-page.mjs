@@ -280,15 +280,16 @@ export function issueTouchpoints(a, fr) {
   });
   return out;
 }
+// Counted in "ways", not "sections": one issue can be touched in several
+// different ways, and those touches can run across sections that build on
+// each other (Colt, Dec 27, 2026).
 function touchCountText(list) {
-  const units = new Set(list.map((t) => t.unit));
-  const unit = units.size === 1 ? [...units][0] : "part";
-  return list.length + " " + unit + (list.length === 1 ? "" : "s");
+  return list.length + (list.length === 1 ? " way" : " ways");
 }
 function touchOutline(list) {
   if (!list || list.length < 2) return "";
   return '<div class="pdx-exec-touch" data-pdx-exec-touch="' + list.length + '">' +
-    '<p class="pdx-exec-touch-h"><span class="pdx-exec-touch-badge" data-pdx-exec-touch-badge>Touched in ' + esc(touchCountText(list)) + "</span></p>" +
+    '<p class="pdx-exec-touch-h"><span class="pdx-exec-touch-badge" data-pdx-exec-touch-badge>Touched ' + esc(touchCountText(list)) + "</span></p>" +
     '<ul class="pdx-exec-touch-list">' +
     list.map((t) => '<li data-pdx-exec-touch-part="' + esc(t.label) + '"><a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
       (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "") +
@@ -349,7 +350,7 @@ function topicsSummarySection(a, fr) {
     const n = g.keys.length;
     let count = n === 1 ? "1 issue" : n + " issues";
     // When the issues in this Core Topic are touched across several parts, the
-    // chip says how many parts, e.g. "1 issue · 4 sections".
+    // chip says how many ways, e.g. "1 issue · 4 ways".
     const hits = [];
     for (const k of g.keys) for (const t of touch.get(k) || []) hits.push(t);
     const multi = g.keys.some((k) => (touch.get(k) || []).length > 1);
