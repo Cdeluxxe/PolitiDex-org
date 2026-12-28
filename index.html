@@ -4449,7 +4449,7 @@ window.PDXLazy = (function () {
                the control is never dead. When the helper is there it takes over and
                focuses the eye in place — no scroll, because the eye is already on
                screen at every scroll position. -->
-          <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="flex items-center gap-1.5 font-condensed font-700 text-xs tracking-widest uppercase px-3 py-1.5 rounded-lg transition-all hover:scale-105" style="white-space:nowrap;color:#eaf3ff;background:linear-gradient(135deg,#1e51a8,#2f6fd0);border:1.5px solid rgba(127,180,255,0.85);box-shadow:0 0 16px rgba(59,130,246,0.45),inset 0 1px 0 rgba(255,255,255,0.22);text-shadow:0 1px 2px rgba(0,0,0,0.45);">👁️ Find the Record</a>
+          <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, and the Eye finds the voting record behind it" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="flex items-center gap-1.5 font-condensed font-700 text-xs tracking-widest uppercase px-3 py-1.5 rounded-lg transition-all hover:scale-105" style="white-space:nowrap;color:#eaf3ff;background:linear-gradient(135deg,#1e51a8,#2f6fd0);border:1.5px solid rgba(127,180,255,0.85);box-shadow:0 0 16px rgba(59,130,246,0.45),inset 0 1px 0 rgba(255,255,255,0.22);text-shadow:0 1px 2px rgba(0,0,0,0.45);">👁️ Find the Record</a>
           <a href="/ballot" title="Your ballot — the picks you are working and finalizing" class="flex items-center gap-1.5 font-condensed font-700 text-xs tracking-widest uppercase px-3 py-1.5 rounded-lg transition-all hover:scale-105" style="white-space:nowrap;color:#0a0f1e;background:linear-gradient(135deg,#fad96a,#e6b800);border:1.5px solid rgba(245,200,66,0.9);box-shadow:0 0 16px rgba(245,200,66,0.45),inset 0 1px 0 rgba(255,255,255,0.35);text-shadow:0 1px 1px rgba(255,255,255,0.25);">⭐ Your Ballot</a>
           <!-- Voter Hub, 🗳️ Your Ballot and 🔦 Local Issues used to sit here, at
                the same rank as the two doors. They are Door 2 VIEWS, so they moved
@@ -5189,17 +5189,17 @@ window.PDXLazy = (function () {
                  key — so it still behaves as a search field, not a composer. -->
             <textarea id="pdx-eye-input" class="pdx-eye-input" rows="1" role="combobox"
                    aria-expanded="false" aria-controls="pdx-eye-panel" aria-autocomplete="list"
-                   aria-label="Find the record — search the archive by name, bill number or issue, or paste a claim to check"
+                   aria-label="Find the record — search the archive by name, bill number or issue"
                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                    inputmode="search" enterkeyhint="search"
-                   placeholder="Find a name, bill, issue — or paste a claim…"></textarea>
+                   placeholder="Find a name, bill, or issue…"></textarea>
             <button id="pdx-eye-clear" class="pdx-eye-clear" type="button" aria-label="Clear search" tabindex="-1">&times;</button>
             <kbd class="pdx-eye-key" aria-hidden="true">/</kbd>
           </div>
           <div id="pdx-compass-topstrip" class="pdx-co-topstrip" data-state="idle" role="status" aria-live="polite">
             <span class="pdx-co-topstrip-dot" aria-hidden="true"></span>
             <span class="pdx-co-topstrip-who">All-Seeing Eye</span>
-            <span class="pdx-co-topstrip-line"><span id="pdx-compass-topstrip-text">Search the record: a name, a bill number, an issue, or paste a claim.</span></span>
+            <span class="pdx-co-topstrip-line"><span id="pdx-compass-topstrip-text">Search the record: a name, a bill number, or an issue.</span></span>
           </div>
           <div id="pdx-eye-panel" class="pdx-eye-panel" role="listbox" aria-label="Search results"></div>
         </div>
@@ -5279,7 +5279,7 @@ window.PDXLazy = (function () {
         <div class="mnav-lane mnav-lane--record" role="group" aria-label="See the problem">
           <div class="mnav-lane-head">See the problem</div>
           <a href="/library?mode=legislation" title="Bills &amp; measures — the Legislation library" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📜 Bills</a>
-          <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, or paste a claim and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Politicians</a>
+          <a href="#say-vs-do" title="Find the Record — search the archive by name, bill number or issue, and the Eye finds the voting record behind it" onclick="document.getElementById('mobileMenu').classList.add('hidden');if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}" class="mnav-tile mnav-tile--door">👁️ Politicians</a>
           <a href="/evidence" title="Evidence Locker — every receipt in one place" onclick="document.getElementById('mobileMenu').classList.add('hidden')" class="mnav-tile mnav-tile--door">📂 Evidence</a>
         </div>
         <div class="mnav-lane mnav-lane--solution" role="group" aria-label="See the solution">
@@ -6083,7 +6083,7 @@ window.PDXLazy = (function () {
            two labelled eye entries in the chrome are the ones the copy suite
            counts. -->
       <p class="mt-4 px-2 text-steel-300 text-sm sm:text-base leading-relaxed font-body">
-        Paste a claim and we find the vote behind it.
+        Search a name, bill, or issue and we find the record behind it.
         <button type="button" onclick="if(window.pdxOpenEye){window.pdxOpenEye();}" class="underline decoration-dotted underline-offset-4 text-gold-300 hover:text-gold-200 font-700">Search the record →</button>
       </p>
     </div>
@@ -6144,7 +6144,7 @@ window.PDXLazy = (function () {
            same addresses; grouped so the next step is always the next row. -->
       <p class="pdxdest-row-h"><span class="pdxdest-step" aria-hidden="true">1</span> See the problem</p>
       <div class="pdxdest-grid" data-pdxdest-row="problem">
-        <a class="pdxdest" href="#say-vs-do" data-compass-target="find-record" style="--pdxdest-c:#f5c842;" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}"><span class="pdxdest-ico" aria-hidden="true">👁️</span><span class="pdxdest-lb">Find the Record</span><span class="pdxdest-sub">Search the archive by name, bill number or issue, or paste a claim</span></a>
+        <a class="pdxdest" href="#say-vs-do" data-compass-target="find-record" style="--pdxdest-c:#f5c842;" onclick="if(window.pdxOpenEye){event.preventDefault();window.pdxOpenEye();}"><span class="pdxdest-ico" aria-hidden="true">👁️</span><span class="pdxdest-lb">Find the Record</span><span class="pdxdest-sub">Search the archive by name, bill number or issue</span></a>
         <a class="pdxdest" href="/stances" data-compass-target="issues-stances" style="--pdxdest-c:#f472b6;"><span class="pdxdest-ico" aria-hidden="true">🎯</span><span class="pdxdest-lb">Issues &amp; Stances</span><span class="pdxdest-sub">Browse by issue: who stands where, the receipts, and every Issue Spotlight</span></a>
         <a class="pdxdest" href="/evidence" data-compass-target="evidence-locker" style="--pdxdest-c:#9ec8ff;"><span class="pdxdest-ico" aria-hidden="true">📂</span><span class="pdxdest-lb">Evidence Locker</span><span class="pdxdest-sub">Every receipt in one place</span></a>
         <a class="pdxdest" href="/money" data-compass-target="follow-money" style="--pdxdest-c:#c9992f;"><span class="pdxdest-ico" aria-hidden="true">💰</span><span class="pdxdest-lb">Follow the Money</span><span class="pdxdest-sub">Who funds them</span></a>
@@ -6732,18 +6732,12 @@ window.PDXLazy = (function () {
             paint(function () { if (window.pdxOpenEye) window.pdxOpenEye(); });
             return;
 
-          // ── CLAIM · paste it, check it against the receipts ────────────────
-          // Same field, different job, and the field says which job it is doing.
-          // claim-check.js already splices its block into the Eye's results as
-          // soon as what is typed reads as a claim rather than a search, so the
-          // door's whole task is to put the visitor in front of that field with
-          // the claim-shaped prompt in it.
+          // ── CLAIM · checked on the Door 1 "Check a claim" desk ─────────────
+          // The search box no longer runs claim checks (they live on the Door 1
+          // desk, which door1-workspace.js opens for this mode, and in Compass),
+          // so this door no longer rewrites the search placeholder to invite a
+          // pasted claim.
           case 'claim':
-            paint(function () {
-              var i = document.getElementById('pdx-eye-input');
-              if (i) i.setAttribute('placeholder', 'Paste a claim — “X voted to gut Y”…');
-            });
-            paint(function () { if (window.pdxOpenEye) window.pdxOpenEye(); });
             return;
 
           // ── ISSUE · the ledger of where everyone stands ────────────────────

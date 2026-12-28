@@ -3713,26 +3713,6 @@
     // Question starters for the resting state — the eye teaching that it answers
     // questions, not just names. Built from the issues that actually have the most
     // documentation, so a starter never lands on an empty ranking.
-    // ── Claim check ───────────────────────────────────────────────────────
-    // The eye has always accepted a pasted sentence — there is no maxlength on
-    // the field — but it scores one as a name/keyword query, so a claim lands
-    // only via whoever it happens to name. This hands paste-shaped input to
-    // window.PDXClaimCheck (claim-check.js), which resolves it to a
-    // (politician, issue) address and renders the receipt receipt-cards.js
-    // already builds.
-    //
-    // Two properties are load-bearing and both are structural rather than
-    // conventional: it returns '' for anything that is not paste-shaped, so a
-    // short name or issue search is byte-for-byte what it was; and the whole
-    // call is guarded, so the eye behaves exactly as before if claim-check.js
-    // is absent or throws.
-    function claimBlock(q) {
-      try {
-        if (!window.PDXClaimCheck || typeof window.PDXClaimCheck.blockHtml !== 'function') return '';
-        return window.PDXClaimCheck.blockHtml(q) || '';
-      } catch (e) { return ''; }
-    }
-
     function askBlock() {
       if (!window.PDXIssueView || typeof window.PDXIssueView.coverage !== 'function') return '';
       var list = [];
@@ -4165,11 +4145,6 @@
       flat = [];
       catPrinted = 0;
       var html = '';
-      // The claim check gets the text AS TYPED. Everything below runs on the
-      // lowercased form, which is right for matching and wrong for a claim: a
-      // resolver reads "Mike Lee" better than "mike lee", and the block prints
-      // the reader's own words back to them.
-      var rawQ = String(q == null ? '' : q).trim();
       q = norm(q).trim();
       // Which lanes have not finished loading. Read ONCE per paint, so the notice,
       // the per-lane rows and the recheck timer cannot disagree about it.
@@ -4218,14 +4193,14 @@
           return flat.length;
         }
         // FIND THE RECORD, NOT "ALL POLITICIANS IN AMERICA". The eye is a search
-        // over the archive: a name, a bill number, an issue, a claim. The old
+        // over the archive: a name, a bill number, an issue. The old
         // sentence promised a roster, which is what set a reader up to read the
         // people group as the answer to every question they could type — and it
         // is the one group that is guaranteed to have rows for a query about a
         // subject, because a bio contains words. The roster is still here, still
         // complete, and reachable through All Politicians; it is not what this
         // box is for.
-        html += '<div class="pdx-eye-empty"><b>Find the Record.</b> Search the archive — a name, a bill number, an issue — or paste a claim to check.</div>';
+        html += '<div class="pdx-eye-empty"><b>Find the Record.</b> Search the archive — a name, a bill number, or an issue.</div>';
         html += askBlock();
         html += connectionsBlock();
         html += savedBlock();
@@ -4373,11 +4348,6 @@
       // issue file row; the ranked answer is a word-vs-action reading of the
       // roster. Both are answers about a record, and this lane's document has none.
       var ansHtml = (isMandate || formal) ? '' : answerBlock(q);
-      // The claim block goes ABOVE both, and is also the reason the no-match
-      // branch is no longer a dead end: a pasted claim frequently ranks nothing
-      // (every term-in-hay check fails on a sentence) while still being the one
-      // input this surface can now actually answer.
-      var claimHtml = claimBlock(rawQ);
       // The Sunlight Governance thread (see sunlightBlock). Not in the mandate
       // lane, whose only document is a proposed reform.
       var sunHtml = isMandate ? '' : sunlightBlock(q);
@@ -4420,11 +4390,10 @@
             (formal ? (!fils.length && !fams.length && !bls.length)
                     : (!spots.length && !sts.length)));
 
-      // THE ONE PLACE "FINDS NOTHING" IS ALLOWED. Nothing ranked, nothing was
-      // asked as a claim, and no lane is still loading: every lane is ready and
+      // THE ONE PLACE "FINDS NOTHING" IS ALLOWED. Nothing ranked, and no lane is still loading: every lane is ready and
       // every lane came back empty, so the record genuinely does not hold this.
       // While ANY lane is warming the same zero is reported as what it actually is.
-      if (!claimHtml && nothingElse) {
+      if (nothingElse) {
         // The toggle survives an empty lane, and it is the whole reason this is not
         // a dead end: a bill number typed in public mode lands here with "Formal
         // record 1" printed an inch above the denial.
@@ -4455,18 +4424,8 @@
       typeShown = typeEff;
       if (formal) html += typeTabBar(typeCounts, typeEff);
       // The blocks no chip owns are All-only; the issue key block is an issue row.
-      if (typeEff !== 'all') { claimHtml = ''; sunHtml = ''; }
-      html += claimHtml;
+      if (typeEff !== 'all') { sunHtml = ''; }
       html += sunHtml;
-      // A claim that ranked nothing still gets the honest note under its block,
-      // so the reader is not left wondering whether the search silently failed.
-      if (nothingElse) {
-        html += isMandate
-          ? mandateEmptyHtml()
-          : (warm.length
-            ? warmPanel(warm)
-            : '<div class="pdx-eye-empty">Nothing else matched “<b>' + esc(q) + '</b>” as a search.<br>Try a name, an office, a state, an issue, or a bill number.</div>');
-      }
       if (typeEff !== 'all' && typeEff !== 'issue') keyHtml = '';
       html += keyHtml;
       html += ansHtml;
@@ -5020,17 +4979,9 @@
     }
 
     // Enter must never insert a newline in a textarea that is really a search
-    // field. When a paste-shaped claim is sitting in the offer state, Enter runs
-    // the check — that is what the visitor came to do. Otherwise it falls through
-    // to the row/action behaviour Enter has always had.
-    function claimOffered() {
-      try {
-        if (!document.getElementById('pdx-claim-check')) return false;
-        if (!window.PDXClaimCheck || typeof window.PDXClaimCheck.check !== 'function') return false;
-        var st = window.PDXClaimCheck.state && window.PDXClaimCheck.state();
-        return !!(st && st.phase === 'offer');
-      } catch (e) { return false; }
-    }
+    // field. It falls through to the row/action behaviour Enter has always had.
+    // Claim checking no longer lives in this search box; it is handled by the
+    // Door 1 "Check a claim" desk and by Compass.
 
     // ── events ────────────────────────────────────────────────────────
     var t = null;
@@ -5119,10 +5070,6 @@
         if (actIdx >= 0) {
           var res = activeRes(), btns = actBtns(res);
           if (res && btns[actIdx]) { runAction(flat[parseInt(res.getAttribute('data-i'), 10)], btns[actIdx].getAttribute('data-act')); }
-        } else if (claimOffered()) {
-          // A 40-character, six-word paste is not somebody trying to open a
-          // profile. Checking it takes precedence over the auto-highlighted row.
-          try { window.PDXClaimCheck.check(input.value); } catch (e) {}
         } else if (active >= 0 && flat[active]) { activateEntry(flat[active]); }
       } else if (ev.key === 'Escape') {
         if (actIdx >= 0) { setActFocus(-1); }

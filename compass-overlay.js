@@ -1207,6 +1207,9 @@
 
   function appendMessage(role, text) {
     if (!ui || !ui.log || !text) return;
+    // Any new visitor message supersedes a claim check still waiting on
+    // /api/claim-resolve, so a slow receipt never lands under a newer turn.
+    if (role === 'user' && !restoringChat) claimTurnSeq++;
     var d = doc.createElement('div');
     d.className = 'pdx-co-msg pdx-co-msg-' + role;
     if (role === 'compass') {
@@ -2597,9 +2600,290 @@
     return false;
   }
 
+  /* ══ Claim → Official Record receipt, inside Compass ═══════════════════════
+     The search box no longer runs claim checks. A claim typed or spoken into
+     Compass is checked against /api/claim-resolve (the same resolver the Door 1
+     "Check a claim" desk uses). When the resolver returns a confident address
+     (resolved, confidence >= 0.72) Compass shows the sourced receipt — the
+     person's own stated position beside their own cited vote — plus a button
+     that takes the reader to that issue on the person's profile and highlights
+     it, using the existing page-navigation handoff. No Compass AI turn is sent,
+     so a guest's Compass allowance is not spent.
+
+     Anything the resolver cannot place confidently (no tracked politician, no
+     issue, low confidence, an error, a timeout) falls through silently to the
+     normal Compass turn. Compass never prints the resolver's "could not find a
+     politician" reason for an ordinary question. ═══════════════════════════ */
+  var CLAIM_RESOLVE_ENDPOINT = '/api/claim-resolve';
+  var CLAIM_CONFIDENCE_GATE = 0.72;
+  var CLAIM_MIN_CHARS = 40;
+  var CLAIM_MIN_WORDS = 6;
+  var CLAIM_MAX_CHARS = 1200;
+  var CLAIM_RESOLVE_TIMEOUT_MS = 9000;
+  var claimTurnSeq = 0;
+
+  function compassClaimInvoked(text) {
+    return /\b(check|verify|fact[- ]?check) (this |that |the )?claim\b|\bclaim check\b|\bis it true that\b|\btrue or false\b/i.test(String(text || ''));
+  }
+  // Paste-shaped, the same blunt gate claim-check.js uses, or an explicit
+  // request to check a claim. Questions (ending in "?") stay questions unless
+  // the reader explicitly asks for a claim check.
+  function compassLooksLikeClaim(text) {
+    var s = String(text || '').trim();
+    if (!s || s.length > CLAIM_MAX_CHARS) return false;
+    var invoked = compassClaimInvoked(s);
+    if (/\?\s*$/.test(s) && !invoked) return false;
+    if (/^(how|where|what|who|which|when|why|can|could|do|does|show|take|open|tell|find|list)\b/i.test(s) && !invoked) return false;
+    if (invoked) return s.split(/\s+/).filter(Boolean).length >= 4;
+    return s.length >= CLAIM_MIN_CHARS && s.split(/\s+/).filter(Boolean).length >= CLAIM_MIN_WORDS;
+  }
+
+  function compassLoadScript(src, ready) {
+    return new Promise(function (resolve) {
+      try { if (ready()) return resolve(true); } catch (e) {}
+      var sel = 'script[src="' + src + '"], script[src="' + src.replace(/^\//, '') + '"]';
+      var ex = null;
+      try { ex = doc.querySelector(sel); } catch (e) {}
+      var s = ex;
+      if (!s) {
+        s = doc.createElement('script');
+        s.src = src;
+        s.async = false;
+        (doc.head || doc.documentElement).appendChild(s);
+      }
+      var tries = 0;
+      (function poll() {
+        var ok = false;
+        try { ok = !!ready(); } catch (e) {}
+        if (ok) return resolve(true);
+        if (++tries > 60) return resolve(false);
+        setTimeout(poll, 100);
+      })();
+      s.addEventListener('error', function () { resolve(false); });
+    });
+  }
+  function compassEnsureReceiptModules() {
+    var hasCss = false;
+    try { hasCss = !!doc.querySelector('link[href*="say-vs-do.css"]'); } catch (e) {}
+    if (!hasCss) {
+      try {
+        var l = doc.createElement('link');
+        l.rel = 'stylesheet'; l.href = '/say-vs-do.css';
+        (doc.head || doc.documentElement).appendChild(l);
+      } catch (e) {}
+    }
+    return compassLoadScript('/voting-record.js', function () { return root.PDXVotingRecord && typeof root.PDXVotingRecord.fetchMember === 'function'; })
+      .then(function () { return compassLoadScript('/say-vs-do.js', function () { return root.PDXReceipts && typeof root.PDXReceipts.cardHTML === 'function'; }); })
+      .then(function () { return compassLoadScript('/receipt-cards.js', function () { return root.PDXReceiptCards && typeof root.PDXReceiptCards.find === 'function'; }); });
+  }
+
+  // Same comparison claim-check.js makes: the direction the claim asserts
+  // against the direction the record points (stated position + engine verdict).
+  function compassClaimStatus(card, direction) {
+    try {
+      if (root.PDXClaimCheck && typeof root.PDXClaimCheck.statusFor === 'function') {
+        return root.PDXClaimCheck.statusFor(card, direction) || '';
+      }
+    } catch (e) {}
+    if (!card || !card.said || !card.verdict) return '';
+    if (direction !== 'supports' && direction !== 'opposes') return '';
+    var stanceDir = card.said.word === 'Supports' ? 'supports' : card.said.word === 'Opposes' ? 'opposes' : '';
+    if (!stanceDir) return '';
+    var key = card.verdict.key;
+    if (key === 'omnibus') key = (card.saydoVerdict && card.saydoVerdict.key) || '';
+    if (key !== 'consistent' && key !== 'contradicts') return '';
+    var recordDir = key === 'consistent' ? stanceDir : (stanceDir === 'supports' ? 'opposes' : 'supports');
+    return recordDir === direction ? 'supported' : 'contradicted';
+  }
+
+  function compassClaimIssueLabel(issueKey, fallback) {
+    try {
+      var def = (root.ISSUE_MAP || {})[issueKey];
+      if (def && def.label) return String(def.label).replace(/^[\W_]+/, '').trim();
+    } catch (e) {}
+    return String(fallback || issueKey || '').replace(/_/g, ' ').trim();
+  }
+
+  function compassClaimProfileHref(pid, issueKey) {
+    var href = '/p/' + encodeURIComponent(pid);
+    if (issueKey && /^[a-z0-9_]{1,80}$/.test(issueKey)) href += '?topic=' + encodeURIComponent(issueKey);
+    return href;
+  }
+
+  function compassGoToClaimRecord(href) {
+    var safe = safeCompassNavHref(href);
+    if (!safe) return;
+    var pn = inferCompassPageNav(safe) || { kind: 'person', collapse: true };
+    dismissBlockingWelcomeForPageNav();
+    collapseCompassPanelForPageNav();
+    writeCompassPageNavHandoff(pn, safe);
+    if (compassNavIsCurrent(safe) || pageNavPath(splitCompassRoute(safe).path) === pageNavPath(root.location && root.location.pathname)) {
+      resumeCompassPageNav();
+      return;
+    }
+    scheduleCompassPageNavigation(safe, { spoken: false });
+  }
+
+  function renderCompassClaimReceipt(claim, reading, card) {
+    if (!ui || !ui.log) return;
+    var wrap = doc.createElement('div');
+    wrap.className = 'pdx-co-msg pdx-co-msg-compass pdx-co-claim-receipt';
+    wrap.setAttribute('data-compass-claim-receipt', '1');
+    var issueLabel = reading.issueLabel;
+    var dirText = reading.direction === 'opposes' ? 'oppose it' : 'support it';
+    var status = card ? compassClaimStatus(card, reading.direction) : '';
+    var statusText = status === 'supported' ? '✓ Supported by the record'
+      : status === 'contradicted' ? '⚠ Contradicted by the record'
+      : card ? 'Related record' : '';
+
+    var head = doc.createElement('div');
+    head.className = 'pdx-co-claim-head';
+    head.style.cssText = 'font-weight:700;margin:0 0 .35rem;';
+    head.textContent = '🧾 Official Record receipt';
+    wrap.appendChild(head);
+
+    var rd = doc.createElement('div');
+    rd.className = 'pdx-co-claim-reading';
+    rd.style.cssText = 'font-size:.85rem;opacity:.9;margin:0 0 .4rem;';
+    rd.textContent = 'Read as ' + reading.politician + ' · ' + issueLabel + ' · the claim says they ' + dirText + '.';
+    wrap.appendChild(rd);
+
+    if (card) {
+      if (statusText) {
+        var st = doc.createElement('div');
+        st.className = 'pdx-co-claim-status';
+        st.style.cssText = 'font-weight:700;margin:0 0 .4rem;';
+        st.textContent = statusText;
+        wrap.appendChild(st);
+      }
+      var cardHost = doc.createElement('div');
+      cardHost.className = 'pdx-co-claim-card pdxcc-card';
+      var cardHtml = '';
+      try {
+        if (root.PDXReceipts && typeof root.PDXReceipts.cardHTML === 'function') {
+          cardHtml = root.PDXReceipts.cardHTML(card, { actions: false }) || '';
+        }
+      } catch (e) { cardHtml = ''; }
+      if (cardHtml) {
+        cardHost.innerHTML = cardHtml;
+      } else {
+        var saidWord = card.said && card.said.word ? String(card.said.word) + ' ' : '';
+        cardHost.textContent = 'Stated position: ' + saidWord + issueLabel + '. ' +
+          (card.headline ? 'Cited record: ' + card.headline + '. ' : '') +
+          (card.date ? card.date + '. ' : '');
+        if (card.source && card.source.url) {
+          var src = doc.createElement('a');
+          src.href = card.source.url; src.target = '_blank'; src.rel = 'noopener';
+          src.textContent = '🔗 ' + (card.source.label || 'Official record');
+          cardHost.appendChild(src);
+        }
+      }
+      wrap.appendChild(cardHost);
+    } else {
+      var miss = doc.createElement('p');
+      miss.style.cssText = 'margin:0 0 .4rem;';
+      miss.textContent = 'No matching formal act on file yet for ' + reading.politician + ' on ' + issueLabel + ' — not the same as they never did it.';
+      wrap.appendChild(miss);
+    }
+
+    var href = compassClaimProfileHref(reading.pid, reading.issueKey);
+    var row = doc.createElement('div');
+    row.className = 'pdx-co-nav-cue';
+    row.style.cssText = 'margin-top:.5rem;';
+    var a = doc.createElement('a');
+    a.className = 'pdx-co-btn pdx-co-btn-gold pdx-co-btn-sm';
+    a.href = href;
+    a.setAttribute('data-compass-claim-goto', '1');
+    a.textContent = 'Show me on ' + reading.politician + '’s ' + issueLabel + ' record →';
+    a.addEventListener('click', function (ev) {
+      try { if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button)) return; } catch (e) {}
+      if (ev && ev.preventDefault) ev.preventDefault();
+      compassGoToClaimRecord(href);
+    });
+    row.appendChild(a);
+    wrap.appendChild(row);
+
+    var fine = doc.createElement('p');
+    fine.style.cssText = 'margin:.45rem 0 0;font-size:.75rem;opacity:.75;';
+    fine.textContent = 'One receipt, not a whole record. It cites one act on one issue.';
+    wrap.appendChild(fine);
+
+    ui.log.appendChild(wrap);
+    scrollLogToBottom();
+    saveChat();
+  }
+
+  // Returns true when the claim was answered here; false means "carry on with
+  // the normal Compass turn".
+  function tryCompassClaimReceipt(text, spoken, continueNormal) {
+    if (!compassLooksLikeClaim(text)) return false;
+    var seq = ++claimTurnSeq;
+    var claim = String(text || '').trim().slice(0, CLAIM_MAX_CHARS);
+    var settled = false;
+    var fallThrough = function () {
+      if (settled || seq !== claimTurnSeq) return;
+      settled = true;
+      try { continueNormal(); } catch (e) { handleResult({ fallback_to_manual: true }, !!spoken); }
+    };
+    var timer = setTimeout(fallThrough, CLAIM_RESOLVE_TIMEOUT_MS);
+    var ctrl = null;
+    try { if (typeof AbortController === 'function') ctrl = new AbortController(); } catch (e) {}
+    if (ctrl) setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, CLAIM_RESOLVE_TIMEOUT_MS);
+    fetch(CLAIM_RESOLVE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ claim: claim }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json().then(function (d) { return { ok: res.ok, d: d }; }, function () { return { ok: false, d: null }; });
+    }).then(function (r) {
+      var d = r.d;
+      if (!r.ok || !d || d.resolved !== true || !(Number(d.confidence) >= CLAIM_CONFIDENCE_GATE) || !d.pid || !d.issueKey) {
+        clearTimeout(timer);
+        fallThrough();
+        return null;
+      }
+      var reading = {
+        pid: String(d.pid),
+        issueKey: String(d.issueKey),
+        direction: d.direction === 'opposes' ? 'opposes' : 'supports',
+        politician: String((d.display && d.display.politician) || d.pid),
+        issueLabel: compassClaimIssueLabel(d.issueKey, d.display && d.display.issue),
+        confidence: Number(d.confidence)
+      };
+      return compassEnsureReceiptModules().then(function () {
+        var RC = root.PDXReceiptCards;
+        if (!RC || typeof RC.warm !== 'function' || typeof RC.find !== 'function') return { reading: reading, card: null };
+        return RC.warm(reading.pid).then(function () {
+          var card = null;
+          try { card = RC.find(reading.pid, reading.issueKey); } catch (e) { card = null; }
+          return { reading: reading, card: card };
+        }, function () { return { reading: reading, card: null }; });
+      });
+    }).then(function (out) {
+      if (!out) return;
+      clearTimeout(timer);
+      if (settled || seq !== claimTurnSeq) return;
+      settled = true;
+      renderCompassClaimReceipt(claim, out.reading, out.card);
+      var line = out.card
+        ? 'Here is the Official Record receipt for ' + out.reading.politician + ' on ' + out.reading.issueLabel + '. Use the button to see it on their profile.'
+        : 'I found ' + out.reading.politician + ' on ' + out.reading.issueLabel + ', but there is no matching formal act on file yet.';
+      noteCompassClientReply(line);
+      try { speak(line, spoken ? afterSpokenReply : null); } catch (e) {}
+      if (!spoken) setState('idle');
+      else if (!voiceLoop) setState('idle');
+    }).catch(function () {
+      clearTimeout(timer);
+      fallThrough();
+    });
+    return true;
+  }
+
   function sendText(text) {
     text = String(text || '').trim();
     if (!text) return;
+    claimTurnSeq++;
     if (tryHandsFreeCursorCommand(text, false)) {
       cancelActiveTourForQuery();
       return;
@@ -2633,6 +2917,7 @@
       if (pnFallback) { runClientPageNavFallback(pnFallback, false); return true; }
       return false;
     };
+    var continueNormalTurn = function () {
     ensureController().then(function (c) {
       if (!c) { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); return; }
       return c.sendTurn(text).then(function (res) {
@@ -2641,6 +2926,10 @@
         handleResult(res, false);
       });
     }).catch(function () { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }); });
+    };
+    // A confident claim is answered from the resolver with no AI turn (no guest quota).
+    if (tryCompassClaimReceipt(text, false, continueNormalTurn)) return;
+    continueNormalTurn();
   }
 
   function sunlightLocalResult(reply) {
@@ -2849,6 +3138,7 @@
   function sendVoiceTranscript(text) {
     text = String(text || '').trim();
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
+    claimTurnSeq++;
     if (tryHandsFreeCursorCommand(text, true)) {
       cancelActiveTourForQuery();
       return;
@@ -2879,6 +3169,7 @@
       if (pnFallback) { runClientPageNavFallback(pnFallback, true); return true; }
       return false;
     };
+    var continueNormalTurn = function () {
     ensureController().then(function (c) {
       if (!c) { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); return; }
       return c.sendTurn(text).then(function (res) {
@@ -2887,6 +3178,9 @@
         handleResult(res, true);
       });
     }).catch(function () { if (!pnOffline()) handleResult(sgReply ? sunlightLocalResult(sgReply) : { fallback_to_manual: true }, true); });
+    };
+    if (tryCompassClaimReceipt(text, true, continueNormalTurn)) return;
+    continueNormalTurn();
   }
 
 
@@ -8880,7 +9174,7 @@
 
   /* ══ Unified Compass + All-Seeing Eye slim sticky top strip ═══════════ */
   var TOP_LINE_KEY = 'pdx_compass_last_line_v1';
-  var DEFAULT_TOP_LINE = 'Search the record: a name, a bill number, an issue, or paste a claim.';
+  var DEFAULT_TOP_LINE = 'Search the record: a name, a bill number, or an issue.';
   var topStripBound = false;
   var lastTopStripLine = DEFAULT_TOP_LINE;
 
@@ -8947,7 +9241,7 @@
 
   // Colt (Dec 27 2026): the All-Seeing Eye caption strip is the search side
   // only. It no longer mirrors Compass greetings, replies, or karaoke captions.
-  var EYE_STRIP_LINE = 'Search the record: a name, a bill number, an issue, or paste a claim.';
+  var EYE_STRIP_LINE = 'Search the record: a name, a bill number, or an issue.';
   function setTopStripLine(text) {
     text = EYE_STRIP_LINE;
     var clean = stripCompassMarkdownLinks(text).replace(/\s+/g, ' ').trim();

@@ -759,7 +759,8 @@ section("8 · the copy says Find the Record");
   const field = (PAGE.match(/<textarea[^>]*id="pdx-eye-input"[^>]*>/) || [])[0] || "";
   must(field, "the eye's input is no longer a textarea this file can read");
   has(field, "Find the record", "the placeholder does not name what the panel does");
-  has(field, "paste a claim", "the placeholder no longer invites a pasted claim");
+  no(field.toLowerCase(), "paste a claim", "the placeholder still invites a pasted claim into search");
+  has(field, "Find a name, bill, or issue", "the placeholder does not offer a name, bill, or issue");
   has(field, 'aria-label="Find the record', "the field's accessible name is not the panel's job");
   has(EYE_SRC, "<b>Find the Record.</b>", "the empty state does not say Find the Record");
   // No roster promise anywhere in the panel or the shell around it. Read with
@@ -775,7 +776,7 @@ section("8 · the copy says Find the Record");
   // of them anchors that open the panel already in the shell.
   const navEyes = (PAGE.match(/>👁️ (?:Find the Record|Politicians)<\/a>/g) || []).length;
   eq(navEyes, 2, `the shell renders ${navEyes} eye entries — this pass adds no nav item`);
-  console.log(`      2 nav entries, both Find the Record · placeholder invites a claim · no roster promise`);
+  console.log(`      2 nav entries, both Find the Record · placeholder offers a name, bill, or issue · no roster promise`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
