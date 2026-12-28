@@ -346,7 +346,7 @@ function revokedItemsHtml(list) {
 }
 
 function touchOutline(list, a, m, ctx = {}) {
-  if (!list || list.length < 2) return "";
+  if (!list || !list.length) return "";
   const parts = (ctx.fr && ctx.fr.sections) || [];
   const lists = new Map();
   for (const part of parts) {
@@ -354,28 +354,40 @@ function touchOutline(list, a, m, ctx = {}) {
     if (items.length) lists.set(shortPartLabel(part), { part, items });
   }
   const omnibus = lists.size > 0 && !!m;
+  if (omnibus) {
+    // An omnibus revocation order touches an issue through the specific actions it
+    // revokes. The purpose section is the order's general justification, so it is
+    // dropped, and the badge counts the revoked actions on this issue rather than
+    // the sections (Colt, Dec 27, 2026).
+    const rows = [];
+    let revoked = 0;
+    for (const t of list) {
+      const listed = lists.get(t.label);
+      if (!listed) continue;
+      const matches = matchingRevokedItems(a, m, listed.part, listed.items, ctx.catalog);
+      revoked += matches.length;
+      const head = '<a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
+        (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "");
+      rows.push('<li data-pdx-exec-touch-part="' + esc(t.label) + '" data-pdx-exec-touch-revocation-list="' + listed.items.length + '">' + head +
+        (matches.length
+          ? ' <span class="pdx-exec-touch-x">' + (matches.length === 1 ? "This revoked action" : "These " + matches.length + " revoked actions") + " on this issue:</span>" + revokedItemsHtml(matches)
+          : ' <span class="pdx-exec-touch-x">Lists ' + listed.items.length + " revoked actions.</span>") +
+        "</li>");
+    }
+    if (!rows.length || !revoked) return "";
+    const badge = "Revokes " + revoked + (revoked === 1 ? " action" : " actions");
+    return '<div class="pdx-exec-touch" data-pdx-exec-touch="' + revoked + '" data-pdx-exec-touch-kind="revokes">' +
+      '<p class="pdx-exec-touch-h"><span class="pdx-exec-touch-badge" data-pdx-exec-touch-badge>' + esc(badge) + "</span></p>" +
+      '<ul class="pdx-exec-touch-list">' + rows.join("") + "</ul></div>";
+  }
+  if (list.length < 2) return "";
   return '<div class="pdx-exec-touch" data-pdx-exec-touch="' + list.length + '">' +
     '<p class="pdx-exec-touch-h"><span class="pdx-exec-touch-badge" data-pdx-exec-touch-badge>Touched ' + esc(touchCountText(list)) + "</span></p>" +
     '<ul class="pdx-exec-touch-list">' +
-    list.map((t) => {
-      const head = '<a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
-        (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "");
-      const listed = omnibus ? lists.get(t.label) : null;
-      if (listed) {
-        const matches = matchingRevokedItems(a, m, listed.part, listed.items, ctx.catalog);
-        return '<li data-pdx-exec-touch-part="' + esc(t.label) + '" data-pdx-exec-touch-revocation-list="' + listed.items.length + '">' + head +
-          (matches.length
-            ? ' <span class="pdx-exec-touch-x">Revokes ' + matches.length + (matches.length === 1 ? " action" : " actions") + " on this issue:</span>" + revokedItemsHtml(matches)
-            : ' <span class="pdx-exec-touch-x">Lists ' + listed.items.length + " revoked actions.</span>") +
-          "</li>";
-      }
-      // On an omnibus revocation order, a purpose section's opening lines are the
-      // order's general justification, not what it did on this issue.
-      const line = omnibus ? "" : t.line;
-      return '<li data-pdx-exec-touch-part="' + esc(t.label) + '">' + head +
-        (line ? ' <span class="pdx-exec-touch-x">' + (t.heading ? "— " : "") + esc(line) + "</span>" : "") +
-        "</li>";
-    }).join("") +
+    list.map((t) => '<li data-pdx-exec-touch-part="' + esc(t.label) + '"><a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
+      (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "") +
+      (t.line ? ' <span class="pdx-exec-touch-x">' + (t.heading ? "— " : "") + esc(t.line) + "</span>" : "") +
+      "</li>").join("") +
     "</ul></div>";
 }
 
@@ -854,10 +866,6 @@ function issuesSection(a, ctx) {
     return '<section class="pdx-bill-issues pdx-bill-topics-one" data-pdx-bill-issues><h2>Every issue this action touches</h2>' +
       '<p class="pdx-bill-issues-none">No issues are mapped to this action yet.</p></section>';
   }
-  const seen = new Set();
-  const chips = issues.filter((m) => /^[A-Za-z0-9_]+$/.test(m.issueKey) && (seen.has(m.issueKey) ? false : (seen.add(m.issueKey), true)))
-    .map((m) => '<a class="pdx-bill-tag" href="/i/' + esc(encodeURIComponent(m.issueKey)) + '" data-pdx-bill-tag="' + esc(m.issueKey) + '">' +
-      esc(issueLabel(m.issueKey, ctx.issues)) + "</a>").join(" ");
   const card = (m) => {
     const k = /^[A-Za-z0-9_]+$/.test(m.issueKey) ? m.issueKey : "";
     const dir = m.direction === "advances" || m.direction === "opposes" ? m.direction : "";
@@ -889,7 +897,6 @@ function issuesSection(a, ctx) {
   }).join("");
   return '<section class="pdx-bill-issues pdx-bill-topics-one" id="pdx-bill-every-topic" data-pdx-bill-issues data-pdx-bill-topics-one data-pdx-exec-issues>' +
     "<h2>Every issue this action touches</h2>" +
-    '<p class="pdx-bill-also" data-pdx-bill-also>' + chips + "</p>" +
     '<ul class="pdx-exec-coretree" data-pdx-exec-coretree="' + coreOrder.length + '">' + branches + "</ul></section>";
 }
 

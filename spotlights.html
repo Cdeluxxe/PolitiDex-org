@@ -95,6 +95,17 @@
       background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
     }
     .sph-hero > * { position: relative; z-index: 1; }
+    /* Subtle upward spotlight beam behind the hero title. Decorative only; the PDX logo is untouched. */
+    .sph-hero .sph-beam {
+      position: absolute; left: 50%; bottom: -4%; width: min(38rem, 110%); height: 118%;
+      transform: translateX(-50%); z-index: 0 !important; pointer-events: none;
+      background: conic-gradient(from 0deg at 50% 100%,
+        rgba(255, 236, 170, 0.28) 0deg, rgba(255, 236, 170, 0.14) 16deg, rgba(255, 236, 170, 0) 34deg,
+        rgba(255, 236, 170, 0) 326deg, rgba(255, 236, 170, 0.14) 344deg, rgba(255, 236, 170, 0.28) 360deg);
+      -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+      filter: blur(6px);
+    }
     .sph-eyebrow {
       display: inline-flex; align-items: center; gap: 0.45rem;
       font: 700 0.72rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.2em; text-transform: uppercase;
@@ -233,6 +244,13 @@
       border-radius: 0.45rem; padding: 0.22rem 0.45rem;
     }
     #shub-grid .sph-hooks { margin-top: 0.15rem; }
+    /* Executive Action cards: the "N issues mapped" count stands out. */
+    .sph-hook.sph-hook--count {
+      font: 800 0.82rem/1.2 'Barlow Condensed', 'Barlow', sans-serif; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #1a1303; background: linear-gradient(180deg, #ffe08a 0%, #f5c842 55%, #d9a92a 100%);
+      border: 1px solid #ffe9a8; border-radius: 999px; padding: 0.3rem 0.7rem;
+      box-shadow: 0 0 0 1px rgba(245, 200, 66, 0.35), 0 0 14px rgba(245, 200, 66, 0.45);
+    }
 
     /* Issue shelf cap: cards past the current limit stay in the grid but hidden. */
     #shub-grid .shub-card.sph-capped { display: none; }
@@ -263,6 +281,7 @@
 
   <main class="sph-main">
     <section class="sph-hero" aria-labelledby="sph-title">
+      <span class="sph-beam" aria-hidden="true"></span>
       <div class="sph-eyebrow"><span aria-hidden="true">🔦</span> PolitiDex Spotlights</div>
       <h1 class="sph-title" id="sph-title">Spotlights</h1>
       <p class="sph-sub">Deep-dive dossiers on issues, politicians, and major public records — sourced, neutral, and built to be checked.</p>

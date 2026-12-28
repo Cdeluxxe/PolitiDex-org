@@ -136,7 +136,7 @@
         (e.standingLabel ? '<span class="sph-live-status">' + esc(e.standingLabel) + '</span>' : '') + '</span>' +
       '<span class="sph-live-title">' + esc(e.title) + '</span>' +
       '<span class="sph-live-meta">' + esc([fmtDate(e.date), term].filter(Boolean).join(' · ')) + '</span>' +
-      '<span class="sph-hooks"><span class="sph-hook">🎯 ' + plural(e.issueCount, 'issue', 'issues') + ' mapped</span></span>' +
+      '<span class="sph-hooks"><span class="sph-hook sph-hook--count" data-sph-issue-count="' + Number(e.issueCount || 0) + '">🎯 ' + plural(e.issueCount, 'issue', 'issues') + ' mapped</span></span>' +
       (tags ? '<span class="sph-live-tags">' + tags + more + '</span>' : '') +
       '<span class="sph-live-cta">View executive action →</span>' +
     '</a>';

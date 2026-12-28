@@ -381,6 +381,11 @@ console.log("── issue cards on an omnibus revocation order");
     const dei = card("end_dei");
     ok(dei.includes(">EO 13985<") && dei.includes(">EO 14035<") && dei.includes(">EO 14091<"), "eo-14148: DEI card lists its own revoked orders");
     ok(!dei.includes(">EO 14008<"), "eo-14148: DEI card does not list the climate order");
+    ok(climate.includes(">Revokes 7 actions<"), "eo-14148: climate card badge counts the 7 revoked actions on that issue");
+    ok(!/Touched \d+ way/.test(climate) && !climate.includes("Purpose and Policy") && !climate.includes('data-pdx-exec-touch-part="Sec. 1"'), "eo-14148: climate card drops Touched N ways and the Sec. 1 Purpose and Policy boilerplate");
+    ok(dei.includes(">Revokes 3 actions<") && !dei.includes("Purpose and Policy"), "eo-14148: DEI card badge counts its own 3 revoked actions and drops Sec. 1");
+    ok(!html.includes("data-pdx-bill-also"), "eo-14148: the duplicate bottom issue pill list is removed");
+    ok(html.includes("data-pdx-exec-issue-summary"), "eo-14148: the top Topics this action touches list stays");
   }
 }
 
