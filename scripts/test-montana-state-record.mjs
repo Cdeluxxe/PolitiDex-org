@@ -34,7 +34,7 @@ const sitting = Object.entries(D).filter(([, r]) => r.state === "Montana" && /^M
 const isHouse = (o) => /Representative/.test(o);
 
 // ── 1. roster: all 150 seats match the official 2025 session roster ──────────
-section("1. Montana roster (Dec. 2026, 69th Legislature)");
+section("1. Montana roster (150 seats; 69th Legislature until Jan. 4, 2027, then the 70th)");
 eq(sitting.length, 150, "150 sitting Montana legislators");
 eq(sitting.filter(([, r]) => isHouse(r.office)).length, 100, "100 House members");
 eq(sitting.filter(([, r]) => !isHouse(r.office)).length, 50, "50 Senators");
@@ -44,7 +44,11 @@ ok(!sitting.some(([, r]) => r.candidate), "no incoming 2027 candidate is seated"
 const ids = Bld.MT_LEGISLATOR_IDS;
 eq(Object.keys(ids).length, 150, "150 reviewed legislator ids");
 eq(new Set(Object.values(ids)).size, 150, "each legislator id maps to its own profile");
-ok(Object.values(ids).every((pid) => sitting.some(([k]) => k === pid)), "every mapped id is a sitting Montana legislator");
+// Jan. 4, 2027 changeover (70th Legislature): a mapped 2025-session voter who left
+// office keeps the profile as "Former Montana State ...", so the 2025 votes still
+// attribute. Every mapped id must be sitting, or Former with termEnd 2027-01-03.
+const formerJan4 = (pid) => D[pid] && /^Former Montana State (Representative|Senator)$/.test(D[pid].office || "") && D[pid].termEnd === "2027-01-03";
+ok(Object.values(ids).every((pid) => sitting.some(([k]) => k === pid) || formerJan4(pid)), "every mapped id is a sitting Montana legislator, or a Former one who left on Jan. 4, 2027");
 ok(Object.keys(Bld.MT_DEPARTED).every((id) => !(id in ids)), "members who left in 2025 are not mapped");
 
 // ── 2. Open States lane: Montana bill numbers and voters ─────────────────────

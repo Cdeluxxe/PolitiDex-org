@@ -23,13 +23,13 @@
     "UT"
   ],
   "summary": {
-    "total": 950,
+    "total": 919,
     "house": 0,
-    "state_legislators": 950,
-    "priority_state_legislators": 643,
+    "state_legislators": 919,
+    "priority_state_legislators": 612,
     "remaining_state_legislators": 307,
     "by_state": {
-      "MT": 123,
+      "MT": 92,
       "ND": 136,
       "NM": 109,
       "SD": 102,
@@ -46,34 +46,23 @@
     "albus_mt",
     "beard_mt",
     "bedey_mt",
-    "bennett_mt",
     "boldman_mt",
     "brewster_mt",
     "byrne_mt",
-    "caferro_mt",
     "caleb_hinkle_mt",
     "carter_mt",
     "chip_fitzpatrick_mt",
-    "cochran_mt",
-    "cohenour_mt",
     "crowe_mt",
-    "cuffe_mt",
     "cunningham_mt",
     "curdy_mt",
-    "darling_mt",
     "demarois_mt",
     "deming_mt",
-    "duram_mt",
     "elverum_mt",
-    "emrich_mt",
-    "esp_mt",
-    "essmann_mt",
     "etchart_mt",
     "falk_mt",
     "fern_mt",
     "fielder_mt",
     "fox_mt",
-    "fuller_mt",
     "fyant_mt",
     "galt_mt",
     "george_nikolakakos_mt",
@@ -84,16 +73,13 @@
     "griffith_mt",
     "harvey_mt",
     "hawk_mt",
-    "hayman_mt",
     "hertz_mt",
     "hinkle_mt",
     "howell_mt",
     "hunter_mt",
-    "john_fitzpatrick_mt",
     "joy_mt",
     "karlen_mt",
     "kassmier_mt",
-    "keogh_mt",
     "kerr_carpenter_mt",
     "klakken_mt",
     "kmetz_mt",
@@ -102,15 +88,12 @@
     "lee_mt",
     "ler_mt",
     "loge_mt",
-    "love_mt",
     "lynch_mt",
     "mandeville_mt",
     "maness_mt",
     "manzella_mt",
-    "marler_mt",
     "matthews_mt",
     "mcgillvray_mt",
-    "mckamey_mt",
     "millett_mt",
     "miner_mt",
     "mitchell_mt",
@@ -120,9 +103,6 @@
     "nave_mt",
     "nelson_mt",
     "neumann_mt",
-    "nicastro_mt",
-    "nicol_mt",
-    "nikolakakos_mt",
     "novak_mt",
     "oblander_mt",
     "olsen_mt",
@@ -132,9 +112,7 @@
     "pope_mt",
     "powers_mt",
     "regier_mt",
-    "reksten_mt",
     "ricci_mt",
-    "romano_mt",
     "rosenzweig_mt",
     "running_wolf_mt",
     "schillinger_mt",
@@ -143,25 +121,16 @@
     "seekins_crowe_mt",
     "shane_morigeau_mt",
     "sharp_mt",
-    "smith_mt",
     "sooktis_mt",
     "sprunger_mt",
     "sue_vinton_mt",
-    "sullivan_mt",
-    "tempel_mt",
     "tezak_mt",
     "thiel_mt",
     "tilleman_mt",
-    "trebas_mt",
     "tuss_mt",
-    "usher_mt",
-    "vance_mt",
     "vinton_mt",
-    "walsh_mt",
-    "webber_mt",
     "weber_mt",
     "windy_boy_mt",
-    "wirth_mt",
     "yakawich_mt",
     "zephyr_mt",
     "zinn_mt",
@@ -1018,13 +987,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "bennett_mt",
-      "name": "Lyn Bennett",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "boldman_mt",
       "name": "Ellie Boldman",
       "state": "MT",
@@ -1041,13 +1003,6 @@
     {
       "politician_id": "byrne_mt",
       "name": "Ed Byrne",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "caferro_mt",
-      "name": "Mary Caferro",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1074,32 +1029,11 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "cochran_mt",
-      "name": "Curt Cochran",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "cohenour_mt",
-      "name": "Jill Cohenour",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "crowe_mt",
       "name": "Thedis Crowe",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "cuffe_mt",
-      "name": "Mike Cuffe",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
     },
     {
       "politician_id": "cunningham_mt",
@@ -1116,13 +1050,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "darling_mt",
-      "name": "Julie Darling",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "demarois_mt",
       "name": "Scott DeMarois",
       "state": "MT",
@@ -1137,36 +1064,8 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "duram_mt",
-      "name": "Neil Duram",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "elverum_mt",
       "name": "Pete Elverum",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "emrich_mt",
-      "name": "Daniel Emrich",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "esp_mt",
-      "name": "John Esp",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "essmann_mt",
-      "name": "Sherry Essmann",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1205,13 +1104,6 @@
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "fuller_mt",
-      "name": "John Fuller",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
     },
     {
       "politician_id": "fyant_mt",
@@ -1284,13 +1176,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "hayman_mt",
-      "name": "Denise Hayman",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "hertz_mt",
       "name": "Greg Hertz",
       "state": "MT",
@@ -1319,13 +1204,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "john_fitzpatrick_mt",
-      "name": "John Fitzpatrick",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "joy_mt",
       "name": "Denise Joy",
       "state": "MT",
@@ -1345,13 +1223,6 @@
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "keogh_mt",
-      "name": "Connie Keogh",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
     },
     {
       "politician_id": "kerr_carpenter_mt",
@@ -1410,13 +1281,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "love_mt",
-      "name": "Kathy Love",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "lynch_mt",
       "name": "Jennifer Lynch",
       "state": "MT",
@@ -1445,13 +1309,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "marler_mt",
-      "name": "Marilyn Marler",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "matthews_mt",
       "name": "Eric Matthews",
       "state": "MT",
@@ -1461,13 +1318,6 @@
     {
       "politician_id": "mcgillvray_mt",
       "name": "Tom McGillvray",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "mckamey_mt",
-      "name": "Wendy McKamey",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Senator"
@@ -1536,27 +1386,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "nicastro_mt",
-      "name": "Anthony Nicastro",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "nicol_mt",
-      "name": "Nelly Nicol",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "nikolakakos_mt",
-      "name": "Melissa Nikolakakos",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "novak_mt",
       "name": "Sara Novak",
       "state": "MT",
@@ -1620,25 +1449,11 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "reksten_mt",
-      "name": "Linda Reksten",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "ricci_mt",
       "name": "Vince Ricci",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "romano_mt",
-      "name": "Melissa Romano",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
     },
     {
       "politician_id": "rosenzweig_mt",
@@ -1697,13 +1512,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "smith_mt",
-      "name": "Frank J. Smith",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "sooktis_mt",
       "name": "Jade Sooktis",
       "state": "MT",
@@ -1720,20 +1528,6 @@
     {
       "politician_id": "sue_vinton_mt",
       "name": "Sue Vinton",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "sullivan_mt",
-      "name": "Katie Sullivan",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "tempel_mt",
-      "name": "Russel Tempel",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Senator"
@@ -1760,13 +1554,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "trebas_mt",
-      "name": "Jeremy Trebas",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "tuss_mt",
       "name": "Paul Tuss",
       "state": "MT",
@@ -1774,39 +1561,11 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "usher_mt",
-      "name": "Barry Usher",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "vance_mt",
-      "name": "Shelley Vance",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "vinton_mt",
       "name": "Mike Vinton",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "walsh_mt",
-      "name": "Ken Walsh",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "webber_mt",
-      "name": "Susan Webber",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
     },
     {
       "politician_id": "weber_mt",
@@ -1821,13 +1580,6 @@
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Senator"
-    },
-    {
-      "politician_id": "wirth_mt",
-      "name": "Zack Wirth",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
     },
     {
       "politician_id": "yakawich_mt",
