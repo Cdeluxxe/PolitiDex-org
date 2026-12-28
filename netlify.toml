@@ -464,8 +464,7 @@
 # law-119-21, veto-119-hr-185) is a page of its own, rendered by
 # netlify/functions/exec-action-page.mts into exec.html — the bill file's shell and
 # styles — from db/exec-action-seed.json. It shows the action's type, title, date,
-# president and official source, a plain-English "What this action does", the
-# Federal Register sections when they can be read, every issue the action touches,
+# president and official source, the Federal Register sections when they can be read, every issue the action touches,
 # and the president's stated positions on those same issues. An unknown slug is an
 # honest 404 page. force = true so the static exec.html never shadows the function.
 [[redirects]]

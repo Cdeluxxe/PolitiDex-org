@@ -66,7 +66,7 @@ for (const { pid, a } of seeded) {
   const html = P.renderExecPage(shell, rec, ctxFor(rec));
   const s = rec.slug;
   ok(!html.includes("data-pdx-exec-pending"), s + ": seam filled");
-  ok(html.includes("What this action does"), s + ": summary heading");
+  ok(!html.includes("What this action does") && !html.includes("data-pdx-exec-summary"), s + ": redundant What this action does section removed");
   ok((a.issues || []).every((m) => !m.plain || html.includes(P.esc(m.plain))), s + ": every plain summary line printed");
   ok((a.issues || []).every((m) => html.includes('href="/i/' + m.issueKey + '"')), s + ": every issue key chipped to /i/<key>");
   ok((a.issues || []).every((m) => html.includes('data-pdx-exec-stance-link="' + m.issueKey + '" href="/p/' + pid + "?topic=" + m.issueKey + '#stances"')), s + ": stance card link per issue");
@@ -90,7 +90,7 @@ const eo = P.resolveExecAction(index, "eo-14418");
 const offline = await T.fetchExecActionText(eo.frDocumentNumber, { fetch: async () => { throw new Error("offline"); } });
 ok(offline === null, "offline fetch returns null");
 const fallbackHtml = P.renderExecPage(shell, eo, ctxFor(eo, offline));
-ok(fallbackHtml.includes("What this action does") && !fallbackHtml.includes("data-pdx-exec-sections"), "page falls back to seeded summary without FR text");
+ok(!fallbackHtml.includes("What this action does") && !fallbackHtml.includes("data-pdx-exec-sections") && fallbackHtml.includes("Every issue this action touches"), "page renders without FR text and without the removed What this action does section");
 ok((await T.fetchExecActionText("", {})) === null, "missing doc number returns null");
 const fake = await T.fetchExecActionText("2026-00001", {
   fetch: async (u) => u.endsWith(".json")
@@ -282,7 +282,7 @@ const bidenHit = P.resolveExecAction(multi, "eo-14067");
 const bidenHtml = P.renderExecPage(shell, bidenHit, { issues: share.issues, stances, personName: people.biden.n, personOffice: people.biden.o });
 ok(bidenHtml.includes('data-pdx-exec-person href="/p/biden"') && bidenHtml.includes("Joe Biden"), "Biden action page links to Biden's profile");
 ok(bidenHtml.includes("46th President"), "Biden action page shows his term label");
-ok(bidenHtml.includes("Ordered a whole-of-government approach"), "database summary shown when no plain line is on file");
+ok(!bidenHtml.includes("data-pdx-exec-summary") && bidenHtml.includes('href="/i/crypto_cbdc"'), "database-backed action shows its issue chip without the removed What this action does section");
 ok(bidenHtml.includes('data-pdx-exec-stance-link="crypto_cbdc" href="/p/biden?topic=crypto_cbdc#stances"'), "Biden stance link points to Biden's stance card");
 ok(bidenHtml.includes('<link rel="canonical" href="https://politidex.fyi/exec/eo-14067" />'), "Biden action canonical");
 ok(!bidenHtml.includes('href="/p/trump'), "Biden action page does not link to Trump");
@@ -306,6 +306,83 @@ const onLee = mkCtx("/p/lee");
 ok(onLee.findIdent("Executive Order 14418", false) && onLee.findIdent("Executive Order 14418", false).slug === "eo-14418", "a legislator's profile still links the cited presidential action");
 const onHome = mkCtx("/");
 ok(onHome.findCited("Executive Order 14206", "").length === 1, "homepage links are not filtered");
+
+console.log("── standing: long disposition records, reverse topic tree, dual-control chips");
+{
+  const cat = index.actions;
+  const rec = P.resolveExecAction(index, "eo-14148");
+  const frText = [
+    "(a) Executive Order 13985 of January 20, 2021 (Advancing Racial Equity and Support for Underserved Communities Through the Federal Government).",
+    "(s) Executive Order 14008 of January 27, 2021 (Tackling the Climate Crisis at Home and Abroad).",
+    "(ccc) The Presidential Memorandum of March 13, 2023 (Withdrawal of Certain Areas off the United States Arctic Coast of the Outer Continental Shelf from Oil or Natural Gas Leasing).",
+  ].join(" ");
+  const fr = { structure: "sections", sections: [{ kind: "section", number: "2", heading: "Revocation", paragraphs: [frText], text: frText }] };
+  const html = P.renderExecBody(rec, { ...ctxFor(rec, fr), catalog: cat });
+  ok(!html.includes("What this action does"), "eo-14148: What this action does section is removed");
+  const st = html.slice(html.indexOf("data-pdx-exec-standing"));
+  const visible = st.slice(0, st.indexOf("<details"));
+  ok(visible.includes("Revokes 67 prior executive orders and 11 presidential memoranda."), "eo-14148: standing shows a plain count line up front");
+  ok(!visible.includes("EO 13986, January 20, 2021"), "eo-14148: the raw list of revoked orders is not dumped inline");
+  ok(st.includes("<details class=\"pdx-exec-disp\" data-pdx-exec-disp-details><summary class=\"pdx-exec-disp-toggle\">Show full Federal Register disposition record</summary>"), "eo-14148: full disposition record sits behind an expand toggle");
+  const verb = /disposition record for this document reads: '([\s\S]*?)'\./.exec(rec.status.find((x) => x.note && x.note.includes("Revokes:")).note);
+  const verbatim = (st.match(/data-pdx-exec-disp-verbatim>([\s\S]*?)<\/blockquote>/) || [])[1] || "";
+  ok(verb && verbatim === P.esc(verb[1]), "eo-14148: verbatim Federal Register disposition record is kept inside the toggle");
+  const rev = st.slice(st.indexOf('data-pdx-exec-disp-verb="Revokes"'), st.indexOf('data-pdx-exec-disp-verb="See"'));
+  const counts = [...rev.matchAll(/data-pdx-exec-revbranch="([^"]+)"[\s\S]*?pdx-exec-revbranch-n">(\d+)</g)].map((m) => [m[1], Number(m[2])]);
+  ok(counts.length >= 5, "eo-14148: revoked orders are grouped under topic branches (" + counts.map((c) => c.join(" ")).join(", ") + ")");
+  ok(counts.every((c, i) => i === 0 || counts[i - 1][1] >= c[1]), "eo-14148: reverse topic tree branches are sorted by count, largest first");
+  ok(/data-pdx-exec-revbranch="climate_energy"[^>]*data-ic="on"[^>]*--pdx-ic:#2ECC71/.test(rev), "eo-14148: reverse tree branches carry their Core Topic colour");
+  ok(rev.includes("Tackling the Climate Crisis at Home and Abroad") && rev.includes("Advancing Racial Equity"), "eo-14148: revoked orders show their titles from the official text");
+  ok(rev.includes("Withdrawal of Certain Areas off the United States Arctic Coast"), "eo-14148: revoked memoranda show their titles");
+  ok(st.includes("Other referenced orders and documents"), "eo-14148: orders with no topic on file are listed separately");
+  ok(st.includes('href="/exec/eo-14248"'), "eo-14148: a referenced order on file links to its own /exec/ page");
+  const see = st.slice(st.indexOf('data-pdx-exec-disp-verb="See"'));
+  const seeded14248 = cat.find((x) => x.slug === "eo-14248");
+  const plain14248 = ((seeded14248 && seeded14248.issues) || []).find((m) => m.isPrimary && m.plain) || ((seeded14248 && seeded14248.issues) || []).find((m) => m.plain);
+  ok(plain14248 && see.includes('data-pdx-exec-disp-desc>' + P.esc(plain14248.plain)), "eo-14148: a referenced order on file shows a one-line description from its own seeded record");
+  ok(!/<\/b>\s*\./.test(st), "eo-14148: no doubled period after the summary line");
+  const ids = [...html.matchAll(/ id="(pdx-rev-[^"]+)"/g)].map((m) => m[1]);
+  ok(ids.length === new Set(ids).size, "eo-14148: reverse tree branch ids are unique");
+
+  const short = P.resolveExecAction(index, "eo-14371");
+  const shortHtml = P.renderExecBody(short, { ...ctxFor(short), catalog: cat });
+  ok(!shortHtml.includes("data-pdx-exec-disp-details") && shortHtml.includes("See: EO 11582 of February 11, 1971"), "eo-14371: a short one-line disposition note stays inline");
+
+  const top = html.slice(html.indexOf("data-pdx-exec-issue-summary"), html.indexOf("</section>", html.indexOf("data-pdx-exec-issue-summary")));
+  const jumps = [...top.matchAll(/href="#pdx-core-([a-z_]+)" data-pdx-exec-jump/g)].map((m) => m[1]);
+  ok(jumps.length === 8 && jumps.every((c) => html.includes('id="pdx-core-' + c + '"')), "eo-14148: every top topic chip points at its own branch on this page");
+  ok(!top.includes('href="/i/') || (top.match(/class="pdx-exec-chip-out" href="\/i\//g) || []).length === (top.match(/href="\/i\//g) || []).length, "eo-14148: top chips themselves do not navigate to /i/ issue pages");
+  ok((top.match(/class="pdx-exec-chip-out"/g) || []).length === jumps.length && top.includes('aria-label="Open full issue page: Climate &amp; Energy"'), "eo-14148: each top chip has a small labelled arrow to the full issue page");
+  const climate = html.slice(html.indexOf('id="pdx-core-climate_energy"'), html.indexOf("</li>", html.indexOf('id="pdx-topic-ev_mandates"')));
+  ok(climate.includes('data-pdx-bill-issue-key="climate_action"') && climate.includes('data-pdx-bill-issue-key="ev_mandates"'), "eo-14148: the Climate & Energy branch holds its issues");
+  ok(shell.includes("a[data-pdx-exec-jump]") && shell.includes("scrollIntoView"), "exec.html smooth-scrolls chip jumps on the same page");
+}
+
+console.log("── issue cards on an omnibus revocation order");
+{
+  const rec = P.resolveExecAction(index, "eo-14148");
+  const T2 = await import(path.join(ROOT, "netlify/lib/exec-action-text.mjs"));
+  const fr = await T2.fetchExecActionText("2025-01901", { timeoutMs: 8000 }).catch(() => null);
+  if (!fr || !fr.sections || !fr.sections.length) {
+    console.log("  (Federal Register text unavailable; omnibus card checks skipped)");
+  } else {
+    const html = P.renderExecBody(rec, { ...ctxFor(rec, fr), catalog: index.actions });
+    const card = (key) => {
+      const i = html.indexOf('id="pdx-topic-' + key + '"');
+      const j = html.indexOf('<li data-pdx-bill-issue', i + 10);
+      return html.slice(i, j > 0 ? j : undefined);
+    };
+    const climate = card("climate_action");
+    ok(climate.includes("data-pdx-exec-touch-revocation-list"), "eo-14148: climate card recognises Sec. 2 as a revocation list");
+    for (const n of ["13990", "14008", "14027", "14030", "14037", "14057", "14082"]) ok(climate.includes(">EO " + n + "<"), "eo-14148: climate card lists revoked EO " + n);
+    ok(climate.includes("Tackling the Climate Crisis at Home and Abroad") && climate.includes("Strengthening American Leadership in Clean Cars and Trucks"), "eo-14148: climate card shows the revoked climate orders' titles");
+    ok(!climate.includes("EO 13985") && !climate.includes("Advancing Racial Equity"), "eo-14148: climate card no longer shows the DEI order EO 13985");
+    ok(!climate.includes("deeply unpopular, inflationary"), "eo-14148: climate card no longer quotes the Sec. 1 preamble");
+    const dei = card("end_dei");
+    ok(dei.includes(">EO 13985<") && dei.includes(">EO 14035<") && dei.includes(">EO 14091<"), "eo-14148: DEI card lists its own revoked orders");
+    ok(!dei.includes(">EO 14008<"), "eo-14148: DEI card does not list the climate order");
+  }
+}
 
 console.log("── protected files untouched");
 try {

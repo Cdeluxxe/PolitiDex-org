@@ -82,7 +82,6 @@ export function dbRowToExecAction(r, issueRows = []) {
       rationale: m.rationale || "",
     })),
     status: [],
-    _dbSummary: (r && r.summary) || "",
   };
   if (ext.executiveOrder && !action.executiveOrderNumber) action.executiveOrderNumber = Number(ext.executiveOrder) || undefined;
   if ((cls === "signed_law" || cls === "vetoed_law") && billLike) {
@@ -198,10 +197,6 @@ export function termWords(term, office = "") {
   return t ? "Term " + t : "";
 }
 
-function hostOf(u) {
-  try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
-}
-
 function stripEmoji(s) {
   return String(s || "").replace(/^[^A-Za-z0-9"'(]+\s*/, "").trim();
 }
@@ -286,21 +281,107 @@ export function issueTouchpoints(a, fr) {
 function touchCountText(list) {
   return list.length + (list.length === 1 ? " way" : " ways");
 }
-function touchOutline(list) {
+
+// ── Issue cards on an omnibus revocation order ──────────────────────────────
+// EO 14148 revokes 78 actions inside one Sec. 2, so the opening line of that
+// section (EO 13985, the racial equity order) was printed on every issue card,
+// climate included. When a touched section is a list of revoked actions, the
+// card instead lists the revoked orders and memoranda that belong to THAT
+// issue: the ones its own rationale cites by number or by subsection letter,
+// plus any revoked order on file whose own issue mappings carry that key.
+function revokedListItems(part) {
+  const text = ((part && part.paragraphs) || []).join(" ") || (part && part.text) || "";
+  const t = String(text).replace(/\s+/g, " ");
+  if (!/\brevoked\b/i.test(t)) return [];
+  const items = [];
+  const re = /\(([a-z]{1,3})\)\s+(Executive Order\s+(\d{3,5})\b[^()]*?\(([^()]{3,400})\)|(?:The\s+)?(?:Presidential\s+)?Memorand(?:um|a)\s+of\s+([^()]+?)\s*\(([^()]{3,400})\))/g;
+  for (const m of t.matchAll(re)) {
+    if (m[3]) items.push({ letter: m[1], kind: "eo", number: m[3], title: m[4].trim(), label: "EO " + m[3] });
+    else items.push({ letter: m[1], kind: "memo", number: "", title: m[6].trim(), label: "Memorandum of " + m[5].replace(/\s+/g, " ").trim() });
+  }
+  return items.length >= 3 ? items : [];
+}
+
+function rationaleLetters(rationale, sectionNumber) {
+  const out = new Set();
+  const r = String(rationale || "");
+  const n = String(sectionNumber);
+  for (const m of r.matchAll(/(?:Sections?|Sec\.)\s*(\d+)\s*\(([a-z]{1,3})\)((?:\s*(?:,|and)\s*(?:\d+\s*)?\([a-z]{1,3}\))*)/gi)) {
+    if (m[1] !== n) continue;
+    out.add(m[2].toLowerCase());
+    for (const x of (m[3] || "").matchAll(/\(([a-z]{1,3})\)/g)) out.add(x[1].toLowerCase());
+  }
+  for (const m of r.matchAll(/(?:^|[\s,])(\d+)\(([a-z]{1,3})\)/g)) if (m[1] === n) out.add(m[2].toLowerCase());
+  return out;
+}
+
+function matchingRevokedItems(a, m, part, items, catalog) {
+  const nums = rationaleEoNumbers(m.rationale);
+  const letters = rationaleLetters(m.rationale, part.number);
+  const known = eoLookup(catalog);
+  return items.filter((it) => {
+    if (letters.has(it.letter)) return true;
+    if (it.kind !== "eo") return false;
+    if (nums.has(it.number)) return true;
+    const hit = known.get(it.number);
+    return !!(hit && hit.slug !== a.slug && (hit.issues || []).some((x) => x && x.issueKey === m.issueKey));
+  }).map((it) => {
+    const hit = it.kind === "eo" ? known.get(it.number) : null;
+    return { ...it, hit: hit && hit.slug !== a.slug ? hit : null };
+  });
+}
+
+function revokedItemsHtml(list) {
+  if (!list || !list.length) return "";
+  return '<ul class="pdx-exec-touch-revoked" data-pdx-exec-touch-revoked="' + list.length + '">' + list.map((it) => {
+    const name = it.hit
+      ? '<a class="pdx-exec-disp-link" href="/exec/' + esc(encodeURIComponent(it.hit.slug)) + '">' + esc(it.label) + "</a>"
+      : '<span class="pdx-exec-disp-num">' + esc(it.label) + "</span>";
+    const title = (it.hit && it.hit.title) || it.title;
+    const desc = it.hit ? seededOneLiner(it.hit) : "";
+    return '<li data-pdx-exec-revoked-letter="' + esc(it.letter) + '">' + name +
+      (title ? ' <span class="pdx-exec-disp-title">' + esc(title) + "</span>" : "") +
+      (desc ? '<span class="pdx-exec-disp-desc" data-pdx-exec-disp-desc>' + esc(desc) + "</span>" : "") + "</li>";
+  }).join("") + "</ul>";
+}
+
+function touchOutline(list, a, m, ctx = {}) {
   if (!list || list.length < 2) return "";
+  const parts = (ctx.fr && ctx.fr.sections) || [];
+  const lists = new Map();
+  for (const part of parts) {
+    const items = revokedListItems(part);
+    if (items.length) lists.set(shortPartLabel(part), { part, items });
+  }
+  const omnibus = lists.size > 0 && !!m;
   return '<div class="pdx-exec-touch" data-pdx-exec-touch="' + list.length + '">' +
     '<p class="pdx-exec-touch-h"><span class="pdx-exec-touch-badge" data-pdx-exec-touch-badge>Touched ' + esc(touchCountText(list)) + "</span></p>" +
     '<ul class="pdx-exec-touch-list">' +
-    list.map((t) => '<li data-pdx-exec-touch-part="' + esc(t.label) + '"><a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
-      (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "") +
-      (t.line ? ' <span class="pdx-exec-touch-x">' + (t.heading ? "— " : "") + esc(t.line) + "</span>" : "") +
-      "</li>").join("") +
+    list.map((t) => {
+      const head = '<a class="pdx-exec-touch-sec" href="#' + esc(t.id) + '" data-pdx-exec-touch-link>' + esc(t.label) + "</a>" +
+        (t.heading ? ' <b class="pdx-exec-touch-t">' + esc(t.heading) + "</b>" : "");
+      const listed = omnibus ? lists.get(t.label) : null;
+      if (listed) {
+        const matches = matchingRevokedItems(a, m, listed.part, listed.items, ctx.catalog);
+        return '<li data-pdx-exec-touch-part="' + esc(t.label) + '" data-pdx-exec-touch-revocation-list="' + listed.items.length + '">' + head +
+          (matches.length
+            ? ' <span class="pdx-exec-touch-x">Revokes ' + matches.length + (matches.length === 1 ? " action" : " actions") + " on this issue:</span>" + revokedItemsHtml(matches)
+            : ' <span class="pdx-exec-touch-x">Lists ' + listed.items.length + " revoked actions.</span>") +
+          "</li>";
+      }
+      // On an omnibus revocation order, a purpose section's opening lines are the
+      // order's general justification, not what it did on this issue.
+      const line = omnibus ? "" : t.line;
+      return '<li data-pdx-exec-touch-part="' + esc(t.label) + '">' + head +
+        (line ? ' <span class="pdx-exec-touch-x">' + (t.heading ? "— " : "") + esc(line) + "</span>" : "") +
+        "</li>";
+    }).join("") +
     "</ul></div>";
 }
 
 // ── Top "Topics this action touches" bar ────────────────────────────────────
 // The bill file's top strip, on the executive action page: right under the hero
-// header and before "What this action does". One chip per Core Topic the action
+// header, ahead of the history timeline. One chip per Core Topic the action
 // touches, in the site's core order, each in its Core Topic colour with a count
 // of the specific issues inside it. The header counts the distinct issues mapped
 // to the action, the same way "Topics this bill touches (N)" counts a bill's.
@@ -355,10 +436,17 @@ function topicsSummarySection(a, fr) {
     for (const k of g.keys) for (const t of touch.get(k) || []) hits.push(t);
     const multi = g.keys.some((k) => (touch.get(k) || []).length > 1);
     if (multi) count += " · " + touchCountText(hits);
-    return '<a class="pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch"' + (multi ? ' data-pdx-exec-branch-touch="' + hits.length + '"' : "") + ' href="#pdx-bill-every-topic" data-pdx-bill-branch-chip="' + esc(g.core || "other") + '"' +
+    // Dual control (Colt, Dec 27, 2026): the chip itself jumps down this page to
+    // the matching topic branch; the small arrow beside it opens the full issue page.
+    const core = g.core || "other";
+    const outKey = g.keys.find((k) => /^[A-Za-z0-9_]+$/.test(k)) || "";
+    return '<span class="pdx-exec-chipdual"' + coreSkinAttr(g.core) + ">" +
+      '<a class="pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch"' + (multi ? ' data-pdx-exec-branch-touch="' + hits.length + '"' : "") + ' href="#pdx-core-' + esc(core) + '" data-pdx-exec-jump="' + esc(core) + '" data-pdx-bill-branch-chip="' + esc(core) + '"' +
       (g.core ? ' data-pdx-bill-tag="' + esc(g.core) + '"' : "") + ' data-pdx-bill-branch-n="' + n + '"' +
-      ' aria-label="' + esc(g.label + ": " + count + ". Jump to Every issue this action touches") + '"' + coreSkinAttr(g.core) + ">" +
-      '<span class="pdx-bill-isum-bl">' + esc(g.label) + '</span><span class="pdx-bill-isum-bn">' + count + "</span></a>";
+      ' aria-label="' + esc(g.label + ": " + count + ". Jump to this topic on this page") + '"' + coreSkinAttr(g.core) + ">" +
+      '<span class="pdx-bill-isum-bl">' + esc(g.label) + '</span><span class="pdx-bill-isum-bn">' + count + "</span></a>" +
+      (outKey ? '<a class="pdx-exec-chip-out" href="/i/' + esc(encodeURIComponent(outKey)) + '" title="Open full issue page" aria-label="' + esc("Open full issue page: " + g.label) + '">↗</a>' : "") +
+      "</span>";
   }).join("");
   return '<section class="pdx-bill-isum" data-pdx-bill-issue-summary data-pdx-exec-issue-summary data-pdx-branch-chips="1" aria-label="' + esc(head) + '">' +
     '<p class="pdx-bill-isum-h"><span class="pdx-bill-isum-k">' + esc(head) + "</span></p>" +
@@ -470,31 +558,6 @@ function historySection(a) {
     "</li>").join("");
   return '<section class="pdx-bill-history" data-pdx-bill-history data-pdx-exec-history><h2>History — from the official record</h2>' +
     '<ol class="pdx-bill-hx-main">' + lis + "</ol></section>";
-}
-
-// ── Body ───────────────────────────────────────────────────────────────────
-function summarySection(a, fr) {
-  const issues = (a.issues || []).filter((m) => m && m.issueKey);
-  const dbSummary = !issues.some((m) => m.plain) && a._dbSummary
-    ? '<p class="pdx-bill-crs-blurb" data-pdx-exec-db-summary>' + esc(a._dbSummary) + "</p>" : "";
-  const items = issues.filter((m) => m.plain).map((m) =>
-    '<li data-pdx-bill-provision data-pdx-exec-issue="' + esc(m.issueKey) + '"><p class="pdx-bill-does-t">' + esc(m.plain) + "</p>" +
-    (m.rationale
-      ? '<details class="pdx-bill-does-q"><summary>Sections relied on</summary><blockquote>' + esc(m.rationale) + "</blockquote></details>"
-      : "") +
-    "</li>").join("");
-  const abstract = fr && fr.abstract ? '<p class="pdx-bill-crs-blurb">' + esc(fr.abstract) + "</p>" : "";
-  const src = a.sourceUrl
-    ? '<p class="pdx-bill-src" data-pdx-exec-summary-src><span class="pdx-bill-k">Source</span> ' + esc(a.sourceLabel || "Official source") +
-      ' · <a href="' + esc(a.sourceUrl) + '" rel="noopener noreferrer" target="_blank">' + esc(hostOf(a.sourceUrl)) + " ↗</a></p>"
-    : "";
-  return '<section class="pdx-bill-issues pdx-bill-does" data-pdx-exec-summary>' +
-    "<h2>What this action does</h2>" + abstract +
-    dbSummary +
-    (items ? "<ul>" + items + "</ul>" : dbSummary ? "" : '<p class="pdx-bill-issues-none">No plain-language summary is on file for this action yet.</p>') +
-    src +
-    '<p class="pdx-bill-does-note">Each line says what the action did on one issue it touches, written from the official document. For the exact legal text, read the official record.</p>' +
-    "</section>";
 }
 
 // ── Section citations ──────────────────────────────────────────────────────
@@ -795,7 +858,7 @@ function issuesSection(a, ctx) {
   const chips = issues.filter((m) => /^[A-Za-z0-9_]+$/.test(m.issueKey) && (seen.has(m.issueKey) ? false : (seen.add(m.issueKey), true)))
     .map((m) => '<a class="pdx-bill-tag" href="/i/' + esc(encodeURIComponent(m.issueKey)) + '" data-pdx-bill-tag="' + esc(m.issueKey) + '">' +
       esc(issueLabel(m.issueKey, ctx.issues)) + "</a>").join(" ");
-  const cards = issues.map((m) => {
+  const card = (m) => {
     const k = /^[A-Za-z0-9_]+$/.test(m.issueKey) ? m.issueKey : "";
     const dir = m.direction === "advances" || m.direction === "opposes" ? m.direction : "";
     return '<li data-pdx-bill-issue' + (k ? ' id="pdx-topic-' + esc(k) + '" data-pdx-bill-issue-key="' + esc(k) + '"' : "") + ">" +
@@ -804,13 +867,30 @@ function issuesSection(a, ctx) {
       (dir ? ' <span class="pdx-exec-dir" data-dir="' + dir + '">' + (dir === "advances" ? "Advances" : "Cuts against") + "</span>" : "") +
       (m.isPrimary ? ' <span class="pdx-exec-read">primary</span>' : "") +
       (m.plain ? ' <span class="pdx-bill-iss-l">' + esc(m.plain) + "</span>" : "") +
-      touchOutline(touch.get(m.issueKey)) +
+      touchOutline(touch.get(m.issueKey), a, m, ctx) +
       "</li>";
+  };
+  // One branch per Core Topic, in the same order as the chips at the top, each
+  // with the id the matching top chip jumps to.
+  const byCore = new Map();
+  for (const m of issues) {
+    const c = coreOfKey(m.issueKey) || "other";
+    if (!byCore.has(c)) byCore.set(c, []);
+    byCore.get(c).push(m);
+  }
+  const coreOrder = [...Object.keys(CORE_PALETTE), "other"].filter((c) => byCore.has(c));
+  const branches = coreOrder.map((c) => {
+    const list = byCore.get(c);
+    const label = (CORE_PALETTE[c] && CORE_PALETTE[c].label) || "Other";
+    const n = new Set(list.map((m) => m.issueKey)).size;
+    return '<li class="pdx-exec-corebranch" id="pdx-core-' + esc(c) + '" data-pdx-exec-corebranch="' + esc(c) + '"' + coreSkinAttr(c === "other" ? "" : c) + ">" +
+      '<p class="pdx-exec-corebranch-h"><span class="pdx-exec-corebranch-k">' + esc(label) + '</span> <span class="pdx-exec-corebranch-n">' + n + (n === 1 ? " issue" : " issues") + "</span></p>" +
+      '<ul class="pdx-exec-corebranch-list">' + list.map(card).join("") + "</ul></li>";
   }).join("");
   return '<section class="pdx-bill-issues pdx-bill-topics-one" id="pdx-bill-every-topic" data-pdx-bill-issues data-pdx-bill-topics-one data-pdx-exec-issues>' +
     "<h2>Every issue this action touches</h2>" +
     '<p class="pdx-bill-also" data-pdx-bill-also>' + chips + "</p>" +
-    "<ul>" + cards + "</ul></section>";
+    '<ul class="pdx-exec-coretree" data-pdx-exec-coretree="' + coreOrder.length + '">' + branches + "</ul></section>";
 }
 
 function stanceSection(a, ctx) {
@@ -841,14 +921,265 @@ function stanceSection(a, ctx) {
     "</section>";
 }
 
-function standingBlock(a) {
+
+// ── Standing: long Federal Register disposition records ─────────────────────
+// A disposition record is usually one short line ("See: EO 11582 of February 11,
+// 1971"). EO 14148's lists 67 revoked executive orders and 11 memoranda, which
+// rendered as one raw wall of numbers. A long record now shows a plain-English
+// count line, and the record itself moves behind a toggle, laid out as a reverse
+// topic tree: each referenced order under the topic branch it belongs to, in
+// that topic's colour, branches sorted by count, with the verbatim record kept
+// underneath as the receipt (Colt, Dec 27, 2026).
+const DISPOSITION_QUOTE_RE = /reads(?:, in full)?:\s*([\u2018\u201c'"])([\s\S]*?)(?:\1|[\u2019\u201d])(?=[\s.,;]|$)/;
+const DISPOSITION_VERB_RE = /(?:^|\s|\/)\s*(Supersedes \(in part\)|Superseded by \(in part\)|Superseded by|Supersedes|Revoked by|Revokes|Rescinded by|Rescinds|Amended by|Amends|Continues|Continued by|Reinstates|Reinstated by|See)\s*:/g;
+const DISPOSITION_LONG_CHARS = 160;
+const DISPOSITION_LONG_REFS = 5;
+
+function dispositionRecord(note) {
+  const s = String(note || "");
+  const m = DISPOSITION_QUOTE_RE.exec(s);
+  if (!m) return null;
+  const open = m.index + m[0].indexOf(m[1], m[0].indexOf("reads"));
+  return { quote: m[2].trim(), before: s.slice(0, m.index + m[0].length - m[2].length - 1), after: s.slice(m.index + m[0].length) , openAt: open };
+}
+
+export function parseDispositionRecord(quote) {
+  const q = String(quote || "");
+  const marks = [];
+  DISPOSITION_VERB_RE.lastIndex = 0;
+  for (const m of q.matchAll(DISPOSITION_VERB_RE)) marks.push({ verb: m[1], at: m.index, bodyAt: m.index + m[0].length });
+  const groups = [];
+  for (let i = 0; i < marks.length; i++) {
+    const body = q.slice(marks[i].bodyAt, i + 1 < marks.length ? marks[i + 1].at : q.length).replace(/^\s*\/\s*|\s*\/\s*$/g, "");
+    const refs = [];
+    for (const piece of body.split(";")) {
+      const p = piece.trim().replace(/\.$/, "");
+      if (!p) continue;
+      const eos = [...p.matchAll(/\bEO\s+(\d{3,5})\b/g)].map((x) => x[1]);
+      if (eos.length) for (const n of eos) refs.push({ kind: "eo", number: n, text: "EO " + n, piece: p });
+      else refs.push({ kind: /^memo/i.test(p) || /memorandum/i.test(p) ? "memo" : /^proc/i.test(p) ? "proc" : "other", number: "", text: p, piece: p });
+    }
+    groups.push({ verb: marks[i].verb, refs });
+  }
+  return groups;
+}
+
+function refCountText(refs) {
+  const eo = refs.filter((r) => r.kind === "eo").length;
+  const memo = refs.filter((r) => r.kind === "memo").length;
+  const proc = refs.filter((r) => r.kind === "proc").length;
+  const other = refs.length - eo - memo - proc;
+  const bits = [];
+  if (eo) bits.push(eo + (eo === 1 ? " executive order" : " executive orders"));
+  if (memo) bits.push(memo + (memo === 1 ? " presidential memorandum" : " presidential memoranda"));
+  if (proc) bits.push(proc + (proc === 1 ? " proclamation" : " proclamations"));
+  if (other) bits.push(other + (other === 1 ? " other document" : " other documents"));
+  if (bits.length <= 1) return bits[0] || "nothing";
+  return bits.slice(0, -1).join(", ") + " and " + bits[bits.length - 1];
+}
+
+export function dispositionSummaryLine(groups) {
+  const phrase = {
+    "Revokes": (t) => "Revokes " + t,
+    "Rescinds": (t) => "Rescinds " + t,
+    "Amends": (t) => "Amends " + t,
+    "Supersedes": (t) => "Supersedes " + t,
+    "Supersedes (in part)": (t) => "Supersedes " + t + " in part",
+    "Continues": (t) => "Continues " + t,
+    "Reinstates": (t) => "Reinstates " + t,
+    "See": (t) => "Cross-references " + t,
+    "Amended by": (t) => "Later amended by " + t,
+    "Revoked by": (t) => "Later revoked by " + t,
+    "Rescinded by": (t) => "Later rescinded by " + t,
+    "Superseded by": (t) => "Later superseded by " + t,
+    "Superseded by (in part)": (t) => "Later superseded in part by " + t,
+    "Continued by": (t) => "Later continued by " + t,
+    "Reinstated by": (t) => "Later reinstated by " + t,
+  };
+  const parts = groups.filter((g) => g.refs.length).map((g) => {
+    const f = phrase[g.verb] || ((t) => g.verb + " " + t);
+    let t = refCountText(g.refs);
+    if (g.verb === "Revokes" || g.verb === "Rescinds") t = t.replace(/^(\d+) executive/, "$1 prior executive").replace(/^(\d+) presidential/, "$1 prior presidential");
+    return f(t, g.refs.length);
+  });
+  if (!parts.length) return "";
+  return parts.join(". ") + ".";
+}
+
+// Titles of the orders and memoranda an action revokes, read from its own
+// official Federal Register text: "Executive Order 13985 of January 20, 2021
+// (Advancing Racial Equity …)".
+export function revokedTitlesFromText(fr) {
+  const out = new Map();
+  if (!fr || !fr.sections) return out;
+  const text = fr.sections.map((s) => [s.heading || "", s.text || "", (s.paragraphs || []).join(" ")].join(" ")).join(" ").replace(/\s+/g, " ");
+  for (const m of text.matchAll(/Executive Order\s+(\d{3,5})\s+of\s+[A-Z][a-z]+\.?\s+\d{1,2},\s+\d{4}\s*,?\s*\(([^()]{3,400})\)/g)) {
+    if (!out.has("eo:" + m[1])) out.set("eo:" + m[1], m[2].trim());
+  }
+  for (const m of text.matchAll(/(?:Presidential\s+)?Memorandum\s+of\s+([A-Z][a-z]+\.?\s+\d{1,2},\s+\d{4})\s*,?\s*\(([^()]{3,400})\)/g)) {
+    const k = "memo:" + m[1].replace(/\./g, "").toLowerCase();
+    // Several memoranda can share one date, so keep them in document order.
+    if (!out.has(k)) out.set(k, []);
+    out.get(k).push(m[2].trim());
+  }
+  return out;
+}
+
+function nextMemoTitle(titles, seen, key) {
+  const list = key && titles.get(key);
+  if (!Array.isArray(list) || !list.length) return "";
+  const i = seen.get(key) || 0;
+  seen.set(key, i + 1);
+  return list[Math.min(i, list.length - 1)] || "";
+}
+
+function seededOneLiner(action) {
+  const issues = ((action && action.issues) || []).filter((m) => m && m.issueKey);
+  const p = issues.find((m) => m.isPrimary && m.plain) || issues.find((m) => m.plain);
+  let t = String((p && p.plain) || "").replace(/\s+/g, " ").trim();
+  if (t.length > 220) {
+    const cut = t.slice(0, 220);
+    const sp = cut.lastIndexOf(" ");
+    t = cut.slice(0, sp > 120 ? sp : 220).replace(/[,;:]$/, "") + "…";
+  }
+  return t;
+}
+
+function memoKeyOf(ref) {
+  const m = /of\s+([A-Z][a-z]+\.?\s+\d{1,2},\s+\d{4})/.exec(ref.text || "");
+  return m ? "memo:" + m[1].replace(/\./g, "").toLowerCase() : "";
+}
+
+// EO numbers named by one issue mapping's rationale on this action.
+function rationaleEoNumbers(text) {
+  const out = new Set();
+  const t = String(text || "");
+  for (const m of t.matchAll(/\b(?:Executive Orders?|EOs?)\s+((?:\d{3,5})(?:\s*(?:,\s*(?:and\s+)?|\s+and\s+|\s*&\s*)\d{3,5})*)/g)) {
+    for (const n of m[1].match(/\d{3,5}/g) || []) out.add(n);
+  }
+  return out;
+}
+
+function coreOfKey(k) {
+  const c = CORE_OF[k] || CORE_OF[String(k || "").toLowerCase()] || "";
+  return c && CORE_PALETTE[c] ? c : "";
+}
+
+function primaryIssueOf(action) {
+  const issues = ((action && action.issues) || []).filter((m) => m && m.issueKey);
+  return issues.find((m) => m.isPrimary) || issues[0] || null;
+}
+
+function eoLookup(catalog) {
+  const map = new Map();
+  for (const x of catalog || []) {
+    if (!x || x.actionClass !== "executive_order") continue;
+    const n = x.executiveOrderNumber || Number((/(\d{3,5})/.exec(x.documentId || "") || [])[1]);
+    if (n && !map.has(String(n))) map.set(String(n), x);
+  }
+  return map;
+}
+
+function dispositionTree(a, groups, ctx) {
+  const known = eoLookup(ctx.catalog);
+  const titles = revokedTitlesFromText(ctx.fr);
+  const memoSeen = new Map();
+  const own = new Map(); // eo number -> issue key on this action whose rationale cites it
+  const ownMemo = [];
+  for (const m of (a.issues || []).filter((x) => x && x.issueKey)) {
+    for (const n of rationaleEoNumbers(m.rationale)) if (!own.has(n)) own.set(n, m.issueKey);
+    if (/memorand/i.test(m.rationale || "")) ownMemo.push(m);
+  }
+  let html = "";
+  const idTaken = new Set();
+  for (const g of groups) {
+    if (!g.refs.length) continue;
+    const branches = new Map();
+    const other = [];
+    for (const r of g.refs) {
+      let hit = null;
+      let issueKey = "";
+      let core = "";
+      if (r.kind === "eo") {
+        hit = known.get(r.number) || null;
+        if (hit && hit.slug !== a.slug) {
+          const p = primaryIssueOf(hit);
+          if (p) { issueKey = p.issueKey; core = coreOfKey(p.issueKey); }
+        } else hit = null;
+        if (!core && own.has(r.number)) { issueKey = own.get(r.number); core = coreOfKey(issueKey); }
+      }
+      const title = (hit && hit.title) || (r.kind === "eo" ? titles.get("eo:" + r.number) : r.kind === "memo" ? nextMemoTitle(titles, memoSeen, memoKeyOf(r)) : "") || "";
+      const item = { ref: r, hit, title, issueKey };
+      if (core) {
+        if (!branches.has(core)) branches.set(core, []);
+        branches.get(core).push(item);
+      } else other.push(item);
+    }
+    const order = Object.keys(CORE_PALETTE);
+    const sorted = [...branches.entries()].sort((x, y) => y[1].length - x[1].length || order.indexOf(x[0]) - order.indexOf(y[0]));
+    const verbLabel = g.verb;
+    const itemHtml = (it) => {
+      const label = it.ref.kind === "eo" ? "EO " + it.ref.number : it.ref.text;
+      const name = it.hit
+        ? '<a class="pdx-exec-disp-link" href="/exec/' + esc(encodeURIComponent(it.hit.slug)) + '">' + esc(label) + "</a>"
+        : '<span class="pdx-exec-disp-num">' + esc(label) + "</span>";
+      // A referenced order on file gets a one-line plain description from its own
+      // seeded record (its primary issue line), so visitors see what it put in place.
+      const desc = it.hit ? seededOneLiner(it.hit) : "";
+      return "<li>" + name + (it.title ? ' <span class="pdx-exec-disp-title">' + esc(it.title) + "</span>" : "") +
+        (desc ? '<span class="pdx-exec-disp-desc" data-pdx-exec-disp-desc>' + esc(desc) + "</span>" : "") + "</li>";
+    };
+    html += '<div class="pdx-exec-disp-group" data-pdx-exec-disp-verb="' + esc(verbLabel) + '">' +
+      '<p class="pdx-exec-disp-verb">' + esc(verbLabel) + ": " + esc(refCountText(g.refs)) + "</p>";
+    if (sorted.length) {
+      html += '<ul class="pdx-exec-revtree" data-pdx-exec-revtree="' + sorted.length + '">' + sorted.map(([core, items]) => {
+        const pal = CORE_PALETTE[core] || {};
+        const firstIssue = ((a.issues || []).find((m) => m && m.issueKey && coreOfKey(m.issueKey) === core) || {}).issueKey || "";
+        const branchId = idTaken.has(core) ? "" : ' id="pdx-rev-' + esc(core) + '"';
+        idTaken.add(core);
+        return '<li class="pdx-exec-revbranch"' + branchId + ' data-pdx-exec-revbranch="' + esc(core) + '"' + coreSkinAttr(core) + ">" +
+          '<p class="pdx-exec-revbranch-h"><span class="pdx-exec-revbranch-k">' + esc(pal.label || core) + '</span> <span class="pdx-exec-revbranch-n">' + items.length + "</span>" +
+          (firstIssue ? ' <a class="pdx-exec-revbranch-i" href="/i/' + esc(encodeURIComponent(firstIssue)) + '">Issue page →</a>' : "") + "</p>" +
+          '<ul class="pdx-exec-revleaf">' + items.map(itemHtml).join("") + "</ul></li>";
+      }).join("") + "</ul>";
+    }
+    if (other.length) {
+      html += '<div class="pdx-exec-disp-other" data-pdx-exec-disp-other="' + other.length + '"><p class="pdx-exec-disp-other-h">' +
+        (sorted.length ? "Other referenced orders and documents" : "Referenced orders and documents") + " (" + other.length + ")</p>" +
+        '<ul class="pdx-exec-revleaf pdx-exec-revleaf-other">' + other.map(itemHtml).join("") + "</ul></div>";
+    }
+    html += "</div>";
+  }
+  return html;
+}
+
+function standingNoteHtml(a, s, ctx) {
+  const note = String(s.note || "");
+  const rec = dispositionRecord(note);
+  if (!rec) return '<span class="pdx-exec-stance-text">' + esc(note) + "</span>";
+  const groups = parseDispositionRecord(rec.quote);
+  const refs = groups.reduce((n, g) => n + g.refs.length, 0);
+  const long = rec.quote.length >= DISPOSITION_LONG_CHARS || refs >= DISPOSITION_LONG_REFS;
+  if (!long || !refs) return '<span class="pdx-exec-stance-text">' + esc(note) + "</span>";
+  const summary = dispositionSummaryLine(groups);
+  const before = rec.before.replace(/[\u2018\u201c'"]\s*$/, "").replace(/\s*reads(?:, in full)?:\s*$/, ":").replace(/\s*$/, " ");
+  const after = rec.after.replace(/^\s*/, "");
+  return '<span class="pdx-exec-stance-text" data-pdx-exec-disp="collapsed">' + esc(before.trim()) + " " +
+    '<b class="pdx-exec-disp-sum" data-pdx-exec-disp-summary>' + esc(summary) + "</b>" + esc(after.replace(/\s+$/, "").replace(/^\.\s*/, " ")) + "</span>" +
+    '<details class="pdx-exec-disp" data-pdx-exec-disp-details><summary class="pdx-exec-disp-toggle">Show full Federal Register disposition record</summary>' +
+    '<div class="pdx-exec-disp-body">' + dispositionTree(a, groups, ctx) +
+    '<p class="pdx-exec-disp-verbatim-h">Verbatim Federal Register disposition record</p>' +
+    '<blockquote class="pdx-exec-disp-verbatim" data-pdx-exec-disp-verbatim>' + esc(rec.quote) + "</blockquote></div></details>";
+}
+
+function standingBlock(a, ctx = {}) {
   const st = (a.status || []).filter((s) => s && s.status);
   if (!st.length) return "";
   return '<section class="pdx-bill-issues" data-pdx-exec-standing><h2>Standing</h2><ul>' +
     st.map((s) => "<li><b>" + esc(STANDING_LABEL[s.status] || s.status) + "</b>" +
       (s.effectiveAt ? " · " + esc(niceDate(s.effectiveAt)) : "") +
       (s.authority ? " · " + esc(s.authority) : "") +
-      (s.note ? '<span class="pdx-exec-stance-text">' + esc(s.note) + "</span>" : "") +
+      (s.note ? standingNoteHtml(a, s, ctx) : "") +
       (s.sourceUrl ? '<p class="pdx-bill-iss-src"><a class="pdx-bill-iss-src-link" href="' + esc(s.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(s.sourceLabel || "Source") + " ↗</a></p>" : "") +
       "</li>").join("") + "</ul></section>";
 }
@@ -904,13 +1235,12 @@ export function renderExecBody(a, ctx = {}) {
     (billFileLink(a) ? '<p class="pdx-exec-meta pdx-exec-links">' + billFileLink(a) + "</p>" : "") +
     "</header>" +
     topicsSummarySection(a, ctx.fr) +
-    summarySection(a, ctx.fr) +
     historySection(a) +
     issuesSection(a, ctx) +
     sectionsBlock(a, ctx.fr, ctx) +
     billBreakdownBlock(a, ctx) +
     stanceSection(a, ctx) +
-    standingBlock(a) +
+    standingBlock(a, ctx) +
     "</main>";
 }
 
