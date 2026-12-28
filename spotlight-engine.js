@@ -818,53 +818,191 @@
     } else { fill(); }
   }
 
+  // ── Dossier layout: hero hook + progressive unfolding ─────────────────────
+  // The Spotlight used to print every block — summary, fact box, timeline, both
+  // cases, receipts, sources, stands — as one long wall. The content is
+  // unchanged; only its arrangement is. The hero leads with the authored blurb
+  // and an at-a-glance strip, a row of jump pills lists the chapters, and each
+  // chapter is a native <details> fold. The first chapter starts open; the rest
+  // open on tap, from a jump pill, from "Open all", or from the browser's own
+  // find-in-page. Every renderer below is the original one, so every fact,
+  // source and link is still painted.
+  function topicSkin(sp) {
+    var key = (sp && sp.primaryIssueKey) || '';
+    var out = { color: '#f5c842', rgb: '245, 200, 66', ink: '#f5d77a', label: '', mapped: false };
+    try {
+      var C = window.PDXIssueColors;
+      if (C && typeof C.getIssueColor === 'function') {
+        var c = C.getIssueColor(key);
+        if (c && c.mapped !== false && c.color) {
+          out.color = c.color;
+          out.rgb = c.colorRgb || out.rgb;
+          out.ink = c.ink || c.color;
+          out.mapped = true;
+        }
+        if (typeof C.topicLabel === 'function') out.label = C.topicLabel(key) || '';
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  // The hero hook is the authored blurb. Most blurbs close with a signpost
+  // sentence ("Here is what is verified…") that describes the page rather than
+  // the issue; that sentence is moved, word for word, into the first chapter so
+  // the hook stays to the substance and nothing authored is dropped.
+  function splitBlurb(sp) {
+    var b = String((sp && sp.blurb) || '').trim();
+    if (!b) return { hook: '', tail: '' };
+    var m = b.match(/^([\s\S]*?[.!?])\s+(Here(?:'|’)s\b[\s\S]*|Here (?:is|are)\b[\s\S]*)$/);
+    if (m && m[1].trim()) return { hook: m[1].trim(), tail: m[2].trim() };
+    return { hook: b, tail: '' };
+  }
+
+  function renderHero(sp) {
+    var skin = topicSkin(sp);
+    var hook = splitBlurb(sp).hook || sp.summary || '';
+    var s = spotlightStrength(sp);
+    var nSrc = (sp.sources && sp.sources.length) || 0;
+    var style = '--pdxis-topic:' + skin.color + ';--pdxis-topic-rgb:' + skin.rgb + ';--pdxis-topic-ink:' + skin.ink + ';';
+    var glance = '<li class="pdxis-glance-i"><span aria-hidden="true">📍</span> ' + esc(sp.place) + '</li>' +
+      (sp.updated ? '<li class="pdxis-glance-i pdxis-updated">' + esc(sp.updated) + '</li>' : '') +
+      (nSrc ? '<li class="pdxis-glance-i">🧾 ' + nSrc + ' source' + (nSrc === 1 ? '' : 's') + '</li>' : '') +
+      (s.sources ? '<li class="pdxis-glance-i">🔗 ' + s.sources + ' sourced timeline event' + (s.sources === 1 ? '' : 's') + '</li>' : '') +
+      (s.receipts ? '<li class="pdxis-glance-i">🗂 ' + s.receipts + ' receipt' + (s.receipts === 1 ? '' : 's') + '</li>' : '') +
+      '<li class="pdxis-glance-i"><span class="pdxis-doc pdxis-doc-' + s.level + '" title="' +
+        esc(s.sources + ' sourced events · ' + s.receipts + ' receipts in the Evidence Locker') + '">' +
+        '📑 ' + esc(s.label) + '</span></li>';
+    return '<header class="pdxis-hero" style="' + esc(style) + '">' +
+      '<div class="pdxis-hero-tags">' +
+        '<span class="pdxis-eyebrow">🔦 ' + esc(sp.eyebrow) + '</span>' +
+        (skin.label ? '<span class="pdxis-topic">' + esc(skin.label) + '</span>' : '') +
+      '</div>' +
+      '<h1 class="pdxis-title">' + esc(sp.title) + '</h1>' +
+      (hook ? '<p class="pdxis-hook">' + esc(hook) + '</p>' : '') +
+      '<ul class="pdxis-glance" aria-label="At a glance">' + glance + '</ul>' +
+      renderStatus(sp) +
+    '</header>';
+  }
+
+  function fold(id, title, hint, body, open) {
+    if (!body) return '';
+    return '<details class="pdxis-fold" id="' + id + '"' + (open ? ' open' : '') + '>' +
+      '<summary class="pdxis-fold-s">' +
+        '<span class="pdxis-fold-t">' + esc(title) + '</span>' +
+        (hint ? '<span class="pdxis-fold-hint">' + esc(hint) + '</span>' : '') +
+        '<span class="pdxis-fold-x" aria-hidden="true"></span>' +
+      '</summary>' +
+      '<div class="pdxis-fold-b">' + body + '</div>' +
+    '</details>';
+  }
+
   function render(sp) {
     var wrap = document.getElementById('pdxis-wrap');
     if (!wrap) return;
+    var tail = splitBlurb(sp).tail;
+    var story = (tail ? '<p class="pdxis-blurb-tail">' + esc(tail) + '</p>' : '') + renderSummary(sp);
+    var chapters = [
+      { id: 'pdxis-ch-story', pill: 'The Story', title: 'The Story', hint: 'What happened and why it’s contested', body: story },
+      { id: 'pdxis-ch-facts', pill: 'Key Facts', title: 'Key Facts & Timeline', hint: 'Verified figures, what changed, how it unfolded',
+        body: renderContractsTopN(sp) + renderFactBox(sp) + renderPromiseVsDelivery(sp) + renderNotDo(sp) +
+          renderTimeline(sp) + renderWhatChanged(sp) + renderDataContext(sp) },
+      { id: 'pdxis-ch-sides', pill: 'Both Sides', title: 'Both Sides', hint: 'The strongest case for and against', body: renderCases(sp) },
+      { id: 'pdxis-ch-stands', pill: 'Who Stands Where', title: 'Who Stands Where', hint: 'Stances, say vs. do and recorded votes',
+        body: renderBoard(sp) + renderSayVsDo(sp) + renderVotingRecord(sp) + renderStandsOnIssue(sp) },
+      { id: 'pdxis-ch-receipts', pill: 'Receipts & Sources', title: 'Receipts & Primary Sources', hint: 'Evidence and sources, check them yourself',
+        body: renderEvidence(sp) + renderSources(sp) },
+      { id: 'pdxis-ch-next', pill: 'What’s Next', title: 'What to Watch & Related', hint: 'Still developing, and where to go next',
+        body: renderWhatToWatch(sp) + renderRelated(sp) + renderRelatedSpotlights(sp) + renderCommunity(sp) }
+    ].filter(function (c) { return !!c.body; });
+
+    var pills = chapters.map(function (c, i) {
+      return '<button type="button" class="pdxis-jump-pill" data-pdxis-jump="' + c.id + '">' +
+        '<span class="pdxis-jump-n" aria-hidden="true">' + (i + 1) + '</span>' + esc(c.pill) + '</button>';
+    }).join('');
+    var folds = chapters.map(function (c, i) {
+      return fold(c.id, c.title, c.hint, c.body, i === 0);
+    }).join('');
+
     wrap.innerHTML =
       '<div class="pdxis-top">' +
         '<button type="button" class="pdxis-back" id="pdxis-back">← Back</button>' +
         '<div class="pdxis-top-spacer"></div>' +
         '<button type="button" class="pdxis-share" id="pdxis-share">🔗 Share</button>' +
       '</div>' +
-      '<div class="pdxis-eyebrow">🔦 ' + esc(sp.eyebrow) + '</div>' +
-      '<h1 class="pdxis-title">' + esc(sp.title) + '</h1>' +
-      '<div class="pdxis-place">' +
-        '<span>📍 ' + esc(sp.place) + '</span>' +
-        '<span class="pdxis-dot">·</span>' +
-        '<span class="pdxis-updated">' + esc(sp.updated) + '</span>' +
-        (function () {
-          var s = spotlightStrength(sp);
-          return '<span class="pdxis-dot">·</span>' +
-            '<span class="pdxis-doc pdxis-doc-' + s.level + '" title="' +
-              esc(s.sources + ' sourced events · ' + s.receipts + ' receipts in the Evidence Locker') + '">' +
-              '📑 ' + esc(s.label) + '</span>';
-        })() +
-      '</div>' +
-      renderStatus(sp) +
-      renderSummary(sp) +
-      renderContractsTopN(sp) +
-      renderFactBox(sp) +
-      renderPromiseVsDelivery(sp) +
-      renderNotDo(sp) +
-      renderTimeline(sp) +
-      renderWhatChanged(sp) +
-      renderCases(sp) +
-      renderBoard(sp) +
-      renderSayVsDo(sp) +
-      renderVotingRecord(sp) +
-      renderEvidence(sp) +
-      renderDataContext(sp) +
-      renderWhatToWatch(sp) +
-      renderSources(sp) +
-      renderRelated(sp) +
-      renderRelatedSpotlights(sp) +
-      renderStandsOnIssue(sp) +
-      renderCommunity(sp) +
+      renderHero(sp) +
+      (chapters.length > 1
+        ? '<nav class="pdxis-jump" aria-label="Jump to a section of this Spotlight">' + pills +
+            '<button type="button" class="pdxis-jump-all" id="pdxis-expand-all" aria-pressed="false">Open all</button>' +
+          '</nav>'
+        : '') +
+      '<div class="pdxis-folds">' + folds + '</div>' +
       '<div class="pdxis-foot">PolitiDex Issue Spotlight — a calm, sourced lens over what we already track. ' +
         'Every position links to that official’s full record on the issues; every receipt links to its original source. ' +
         'Positions marked <b>Pledge</b> are campaign promises, not yet a governing record.</div>';
     wireWrap(sp);
+  }
+
+  // Jump pills, "Open all", deep links (#pdxis-ch-…) and find-in-page all have to
+  // land on content that may sit inside a closed fold, so each one opens the
+  // fold first. Nothing here observes layout.
+  function foldOf(el) {
+    while (el && el !== document.body) {
+      if (el.tagName === 'DETAILS' && el.classList && el.classList.contains('pdxis-fold')) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function scrollToFold(el) {
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { try { el.scrollIntoView(); } catch (_e) {} }
+  }
+  function openFoldForHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(h)); } catch (e) { el = document.getElementById(h); }
+    if (!el) return;
+    var f = foldOf(el);
+    if (f) f.open = true;
+    if (f || (el.classList && el.classList.contains('pdxis-fold'))) scrollToFold(f || el);
+  }
+  function syncExpandAll(wrap) {
+    var btn = document.getElementById('pdxis-expand-all');
+    if (!btn) return;
+    var folds = wrap.querySelectorAll('details.pdxis-fold');
+    var allOpen = folds.length > 0;
+    folds.forEach(function (f) { if (!f.open) allOpen = false; });
+    btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+    btn.textContent = allOpen ? 'Close all' : 'Open all';
+  }
+  function wireFolds(sp) {
+    var wrap = document.getElementById('pdxis-wrap');
+    if (!wrap) return;
+    wrap.querySelectorAll('[data-pdxis-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = document.getElementById(btn.getAttribute('data-pdxis-jump'));
+        if (!f) return;
+        f.open = true;
+        scrollToFold(f);
+        syncExpandAll(wrap);
+      });
+    });
+    var all = document.getElementById('pdxis-expand-all');
+    if (all) all.addEventListener('click', function () {
+      var open = all.getAttribute('aria-pressed') !== 'true';
+      wrap.querySelectorAll('details.pdxis-fold').forEach(function (f) { f.open = open; });
+      syncExpandAll(wrap);
+    });
+    wrap.querySelectorAll('details.pdxis-fold').forEach(function (f) {
+      f.addEventListener('toggle', function () { syncExpandAll(wrap); });
+    });
+    // Ctrl/Cmd+F in Chromium fires beforematch on hidden content inside <details>.
+    wrap.addEventListener('beforematch', function (ev) {
+      var f = foldOf(ev.target);
+      if (f) f.open = true;
+    });
+    openFoldForHash();
   }
 
   function wireWrap(sp) {
@@ -939,6 +1077,7 @@
       close({ to: '/#community-exchange' });
     };
     loadCommunityCount(sp);
+    wireFolds(sp);
   }
 
   // Show a live count of community posts tagged to this issue, if any.
@@ -1273,6 +1412,45 @@
       try { location.replace('/'); } catch (e) {}
     }
   }
+  // Topic colour for the hero accent comes from issue-colors.js, which resolves
+  // a leaf key to its core issue through the CORE_NATIONAL_ISSUES table that
+  // issue-map.js publishes. Neither is a <script> tag in spotlight.html (that
+  // document sits on a byte budget), so the engine fetches them itself, and only
+  // on the document that owns the Spotlight shell. The boot never waits on them:
+  // the hero paints in the house gold and is recoloured in place if they land
+  // after the first paint.
+  function recolorHero() {
+    var hero = document.querySelector && document.querySelector('.pdxis-hero');
+    var slug = _open;
+    var sp = slug && SPOTLIGHTS[slug];
+    if (!hero || !sp || !hero.style || typeof hero.style.setProperty !== 'function') return;
+    var skin = topicSkin(sp);
+    if (!skin.mapped) return;
+    hero.style.setProperty('--pdxis-topic', skin.color);
+    hero.style.setProperty('--pdxis-topic-rgb', skin.rgb);
+    hero.style.setProperty('--pdxis-topic-ink', skin.ink);
+    var tags = hero.querySelector && hero.querySelector('.pdxis-hero-tags');
+    if (skin.label && tags && !tags.querySelector('.pdxis-topic')) {
+      var pill = document.createElement('span');
+      pill.className = 'pdxis-topic';
+      pill.textContent = skin.label;
+      tags.appendChild(pill);
+    }
+  }
+  function loadTopicColors() {
+    if (typeof document.createElement !== 'function' || !document.querySelector) return;
+    if (!document.querySelector('script[src="/spotlight-engine.js"]')) return;
+    var add = function (src, present) {
+      if (present) return;
+      var el = document.createElement('script');
+      el.src = src; el.async = false;
+      el.onload = recolorHero;
+      (document.head || document.documentElement).appendChild(el);
+    };
+    add('/issue-map.js', !!window.CORE_NATIONAL_ISSUES);
+    add('/issue-colors.js', !!window.PDXIssueColors);
+  }
+  loadTopicColors();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootSpotlight);
   } else { bootSpotlight(); }
