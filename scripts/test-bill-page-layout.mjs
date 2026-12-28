@@ -108,6 +108,8 @@ else {
       "out.sumHead=sum?(sum.querySelector('.pdx-bill-isum-k')||{}).textContent:''; out.sumGo=!!(sum&&sum.querySelector('.pdx-bill-isum-go')); out.sumTag=sum?sum.tagName:'';" +
       "out.branchChips=sb?sb.querySelectorAll('[data-pdx-bill-branch-chip]').length:0; out.branchJumps=sc.filter(function(c){var core=c.getAttribute('data-pdx-bill-branch-chip')||'';return c.hasAttribute('data-pdx-bill-branch-chip')&&(c.getAttribute('href')||'')==='#pdx-core-'+core&&!!document.getElementById('pdx-core-'+core);}).length;" +
       "var duals=sb?[].slice.call(sb.querySelectorAll('.pdx-bill-chipdual')):[]; out.arrows=duals.filter(function(w){var c=w.querySelector('[data-pdx-bill-branch-chip]'), a=w.querySelector('a.pdx-bill-chip-out'); return c&&a&&(a.getAttribute('href')||'')==='/i/'+encodeURIComponent(c.getAttribute('data-pdx-bill-branch-chip')||'')&&/\\u2197/.test(a.textContent);}).length; out.duals=duals.length;" +
+      "out.splitLabels=duals.filter(function(w){var d=w.querySelector('.pdx-bill-chip-down'), a=w.querySelector('a.pdx-bill-chip-out'); return d&&d.textContent.trim()==='\\u2193'&&a&&/^Topic\\s*\\u2197$/.test(a.textContent.trim());}).length;" +
+      "out.splitDistinct=duals.filter(function(w){var c=w.querySelector('[data-pdx-bill-branch-chip]'), a=w.querySelector('a.pdx-bill-chip-out'); if(!c||!a) return false; var ca=getComputedStyle(c), aa=getComputedStyle(a), wr=w.getBoundingClientRect(), cr=c.getBoundingClientRect(), ar=a.getBoundingClientRect(); return ca.backgroundColor!==aa.backgroundColor&&parseFloat(aa.borderLeftWidth)>=2&&Math.abs(cr.top-ar.top)<2&&wr.right<=document.documentElement.clientWidth&&wr.left>=0;}).length;" +
       "out.badges=sc.map(function(c){var n=c.querySelector('.pdx-bill-isum-bn'); return n?n.textContent.trim():'';});" +
       "out.lowerAlso=document.querySelectorAll('[data-pdx-bill-issues] [data-pdx-bill-also]').length;" +
       "out.famHeads=[].slice.call(document.querySelectorAll('[data-pdx-bill-issues] .pdx-bill-issues-fam > h3')).map(function(h){var n=h.querySelector('.pdx-bill-fam-n'); return n?n.textContent.trim():'';});" +
@@ -165,6 +167,8 @@ else {
       // beside the chip opens the branch's full issue page (Colt, Dec 27, 2026).
       ok(o.branchChips === o.sumChips && o.branchJumps === o.sumChips, tag + ": every summary chip is a broad-branch chip that jumps to its own topic branch on this page (" + o.branchJumps + " of " + o.sumChips + ")");
       ok(o.duals === o.sumChips && o.arrows === o.sumChips, tag + ": every branch chip has a ↗ arrow to its branch issue page (" + o.arrows + " of " + o.sumChips + ")");
+      ok(o.duals === o.sumChips && o.splitLabels === o.sumChips, tag + ": every split pill shows the down arrow on the jump half and 'Topic' with the up-right arrow on the topic-page half (" + o.splitLabels + " of " + o.sumChips + ")");
+      ok(o.duals === o.sumChips && o.splitDistinct === o.sumChips, tag + ": the two halves contrast, have a divider, stay on one row and fit the screen (" + o.splitDistinct + " of " + o.sumChips + ")");
       ok((o.badges || []).length > 0 && o.badges.every(function (t, i) { var n = o.branchCounts[i]; return t === (n === 1 ? "1 issue" : n + " issues"); }), tag + ": branch chip badges read 'N issues' / '1 issue' (" + (o.badges || []).join(", ") + ")");
       ok(!o.ways, tag + ": no 'ways' count on the bill page");
       ok(o.lowerAlso === 0, tag + ": the duplicate lower topic pill strip is removed");
