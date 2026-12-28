@@ -31,6 +31,14 @@ import {
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
 import { validateCursorAction } from "./compass-handsfree-cursor.mjs";
+import {
+  detectBillExplainerRequest,
+  buildBillExplainerContext,
+  billExplainerPromptLines,
+  sanitizeClientBillContext,
+  billFromPath,
+} from "./compass-bill-explainer.mjs";
+import { COMPASS_BILL_ROWS } from "./compass-entity-bills.mjs";
 import { evaluateGuestTaste, buildGuestCapResponse, guestTasteMeta, COMPASS_USAGE_TIERS } from "./compass-guest-cap.mjs";
 import { resolveCompassSiteKnowledge } from "./compass-site-knowledge.mjs";
 import { enrichVoteNavigationTurn } from "./compass-site-knowledge-p2.mjs";
@@ -104,8 +112,9 @@ export function sanitizePageManifest(raw) {
       : null;
     targets.push({ id, label, kind, teachable, visible, ...(rect ? { rect } : {}) });
   }
-  if (!targets.length) return null;
-  const path = String(raw.path || "/").replace(/[^a-zA-Z0-9/_?#=&.-]/g, "").slice(0, 120) || "/";
+  const bill = sanitizeClientBillContext(raw.bill);
+  if (!targets.length && !bill) return null;
+  const path = String(raw.path || "/").replace(/[^a-zA-Z0-9/_?#=&.%-]/g, "").slice(0, 120) || "/";
   const title = String(raw.title || "").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
   const vp = raw.viewport && typeof raw.viewport === "object"
     ? {
@@ -113,7 +122,7 @@ export function sanitizePageManifest(raw) {
         h: Math.max(0, Math.round(Number(raw.viewport.h) || 0)),
       }
     : null;
-  return { path, ...(title ? { title } : {}), ...(vp ? { viewport: vp } : {}), targets };
+  return { path, ...(title ? { title } : {}), ...(vp ? { viewport: vp } : {}), targets, ...(bill ? { bill } : {}) };
 }
 
 export function pageManifestBlock(manifest) {
@@ -520,7 +529,7 @@ export function conversationStyleLines(prefs) {
   return lines;
 }
 
-export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pageManifest, siteKnowledge = null) {
+export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pageManifest, siteKnowledge = null, billExplainer = null) {
   const keysList = Array.isArray(issueKeys) ? issueKeys.join(", ") : "";
   const styleLines = conversationStyleLines(prefs);
   return [
@@ -590,6 +599,7 @@ export function buildThinkingSystemPrompt(issueKeys, prefs, visitorLocation, pag
     ...(visitorLocation && typeof visitorLocation === "object" ? ["", visitorLocationBlock(visitorLocation)] : []),
     ...(pageManifest && typeof pageManifest === "object" && Array.isArray(pageManifest.targets) && pageManifest.targets.length ? ["", pageManifestBlock(pageManifest)] : []),
     ...(siteKnowledge && siteKnowledge.matched && siteKnowledge.promptBlock ? ["", siteKnowledge.promptBlock] : []),
+    ...(billExplainer ? ["", ...billExplainerPromptLines(billExplainer)] : []),
   ].join("\n");
 }
 
@@ -1080,6 +1090,35 @@ async function handleAgentRequestCore(body, deps) {
     : [];
 
   const pageManifest = sanitizePageManifest(body?.pageManifest);
+  // Plain-English bill explainer: only loads db/bill-docs.json when the visitor
+  // asks for a bill explanation ("explain this bill", "explain HR 142 simply",
+  // "how does this bill affect me", or the bill-page "Explain how this affects me" chip).
+  let billExplainer = null;
+  try {
+    const rawManifest = body?.pageManifest && typeof body.pageManifest === "object" ? body.pageManifest : null;
+    const clientBill = sanitizeClientBillContext(body?.billContext) || (pageManifest && pageManifest.bill) || null;
+    let pagePath = rawManifest && typeof rawManifest.path === "string" ? rawManifest.path : "";
+    if (!billFromPath(pagePath) && clientBill) pagePath = "/b/" + clientBill.sitting + "/" + encodeURIComponent(clientBill.number);
+    const explainReq = detectBillExplainerRequest(userText, { path: pagePath });
+    if (explainReq) {
+      let billDocs = null;
+      if (deps && typeof deps.loadBillDocs === "function") {
+        try { billDocs = await deps.loadBillDocs(); } catch { billDocs = null; }
+      }
+      if (!billDocs) {
+        try { billDocs = (await import("../../db/bill-docs.json", { with: { type: "json" } })).default?.docs || null; } catch { billDocs = null; }
+      }
+      let provisions = null;
+      if (deps && typeof deps.loadBillProvisions === "function") provisions = deps.loadBillProvisions;
+      billExplainer = await buildBillExplainerContext(explainReq, {
+        billDocs: billDocs && billDocs.docs ? billDocs.docs : billDocs,
+        rows: COMPASS_BILL_ROWS,
+        clientBill,
+        path: pagePath,
+        loadProvisions: provisions,
+      });
+    }
+  } catch { billExplainer = null; }
   const entityIndex = await loadEntityIndex(deps);
   let siteKnowledge = null;
   try {
@@ -1101,7 +1140,8 @@ async function handleAgentRequestCore(body, deps) {
     body?.preferences,
     body?.visitorLocation,
     pageManifest,
-    siteKnowledge
+    siteKnowledge,
+    billExplainer
   );
 
   try {

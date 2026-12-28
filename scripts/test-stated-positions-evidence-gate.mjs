@@ -93,10 +93,11 @@ await t("an editor-reviewed item stays accepted", () => {
   assert.equal(EL.lockerItemAccepted(doc("abney_pa", PA.abney_pa), { status: "reviewed" }).ok, true);
 });
 
-await t("an attributed quote on a news page is accepted, an unattributed bio is not", () => {
+await t("an attributed quote on a news page is rejected (primary sources only), an own-site bio stays", () => {
   const quote = "“We need more police on the street,” said state Rep. Amen Brown, a Philadelphia Democrat.";
   const news = EL.lockerItemAccepted(doc("amen_brown_pa", { link: "https://www.inquirer.com/politics/x.html", excerpt: quote, topic: "public_safety" }, { source_type: "news article" }));
-  assert.equal(news.ok, true, news.reason);
+  assert.equal(news.ok, false, news.reason);
+  assert.match(news.reason, /news or media|primary source/);
   assert.equal(EL.lockerItemAccepted(doc("borowicz_pa", { link: "https://www.repstephanie.com/", excerpt: BIO, topic: "cost_living" })).ok, true, "her bio-linked site is her own page");
 });
 
@@ -141,11 +142,11 @@ await t("serve: the two PA privacy-policy cards come down; legit cards stay", as
   docs["amen_brown_pa/public_safety/1.json"] = doc("amen_brown_pa", { link: "https://www.inquirer.com/politics/x.html", excerpt: q, topic: "public_safety" }, { source_type: "news article" });
   rows.push(row("amen_brown_pa", "public_safety", { text: q, sourceUrl: "https://www.inquirer.com/politics/x.html", sourceLabel: "Source: news article" }));
   const unbacked = await SP.unbackedRows(rows, { readDoc: readerFor(docs) });
-  assert.deepEqual([...unbacked].sort(), ["abney_pa|gov_transparency", "amen_brown_pa|gov_transparency"]);
+  // primary-source-v1: the news-sourced card is not served either.
+  assert.deepEqual([...unbacked].sort(), ["abney_pa|gov_transparency", "amen_brown_pa|gov_transparency", "amen_brown_pa|public_safety"]);
   const body = SP.cardsBody(rows, {}, { unbacked });
-  assert.deepEqual(Object.keys(body.cards).sort(), ["amen_brown_pa", "jane_doe"]);
-  assert.deepEqual(body.cards.amen_brown_pa.map((c) => c.issueKey), ["public_safety"]);
-  assert.equal(body.count, 2);
+  assert.deepEqual(Object.keys(body.cards).sort(), ["jane_doe"]);
+  assert.equal(body.count, 1);
 });
 
 await t("serve: a row with no evidence keys is never served", async () => {

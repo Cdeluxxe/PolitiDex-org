@@ -2452,6 +2452,9 @@
       cancelActiveTourForQuery();
       return;
     }
+    if (tryBillJumpCommand(text, false, function () { billJumperForwardText(text); })) {
+      return;
+    }
     if (isEducationHubTourRequest(text)) {
       cancelActiveTourForQuery();
       stopMiniPageTour(true);
@@ -2696,6 +2699,9 @@
     if (!text || isNoiseFragment(text)) { afterSpokenReply(); return; }
     if (tryHandsFreeCursorCommand(text, true)) {
       cancelActiveTourForQuery();
+      return;
+    }
+    if (tryBillJumpCommand(text, true, function () { billJumperForwardVoice(text); })) {
       return;
     }
     if (isFourTabsRequest(text) && welcomeOpen() && startTour()) return;
@@ -4401,8 +4407,10 @@
       if (a.visible !== b.visible) return a.visible ? -1 : 1;
       return a.rect.y - b.rect.y;
     });
+    var billCtx = typeof collectBillPageContext === 'function' ? collectBillPageContext() : null;
     return {
       path: (root.location && root.location.pathname) ? root.location.pathname : '/',
+      bill: billCtx || undefined,
       title: (doc.title || '').slice(0, 96),
       viewport: { w: vw, h: vh },
       targets: targets.slice(0, 24)
@@ -6705,6 +6713,7 @@
     setTimeout(resumeCompassPageNav, 350);
     setTimeout(resumeGuidedWalkthrough, 480);
     setTimeout(resumeHandsFreeCursor, 650);
+    mountBillExplainerChip();
     setTimeout(speakCarriedReplyOnArrival, 500);
     watchWelcomeExtras();
     return ui.root;
@@ -9098,6 +9107,8 @@ var HANDSFREE_CURSOR_TOUR_OPS = ['next', 'back', 'stop'];
 var HANDSFREE_CURSOR_UNSAFE_RE = /\b(save|saved|confirm|submit|delete|remove|logout|log\s*out|sign\s*out|sign\s*in|log\s*in|publish|send|post|pay|checkout|purchase|buy|donate|revoke|disconnect|deactivate|clear\s*all|reset|unfollow|unsubscribe|download)\b/i;
 var HANDSFREE_CURSOR_SELECTOR_RE = /^(?:\[data-compass-target="[a-z0-9-]{1,60}"\]|#[a-zA-Z][a-zA-Z0-9_-]{0,60}|\[data-pdx-sj="[a-z0-9_-]{1,60}"\]|\[data-pdxtree-issue="[a-z0-9_]{1,80}"\])$/;
 var HANDSFREE_CURSOR_PATH_RE = /^\/(?:p\/[a-z0-9_]+|academy|education|learn|[a-z0-9-]+(?:\/[a-z0-9._-]+)*)?$/i;
+// Bill files (/b/<sitting>/<number>) percent-encode the space in the number, e.g. /b/119/H.R.%20142.
+var HANDSFREE_CURSOR_BILL_PATH_RE = /^\/b\/(?:1\d{2}|20\d{2}[a-z]{2})\/[a-z0-9._%\-]+$/i;
 
 function handsFreeCursorNorm(text) {
   return String(text || '')
@@ -9232,7 +9243,7 @@ function validateHandsFreeCursorSpec(raw) {
   if (raw.action !== undefined && String(raw.action) !== 'glide_click') return null;
   if (raw.path !== undefined && raw.path !== null && raw.path !== '') {
     var p = String(raw.path).trim();
-    if (p.length > 120 || !HANDSFREE_CURSOR_PATH_RE.test(p.split(/[?#]/)[0].replace(/\.html$/i, '')) || /\.\.|\/\//.test(p)) return null;
+    if (p.length > 120 || !(HANDSFREE_CURSOR_PATH_RE.test(p.split(/[?#]/)[0].replace(/\.html$/i, '')) || HANDSFREE_CURSOR_BILL_PATH_RE.test(p.split(/[?#]/)[0])) || /\.\.|\/\//.test(p)) return null;
     out.path = handsFreeCursorPath(p);
   }
   if (raw.section !== undefined && raw.section !== null && raw.section !== '') {
@@ -9840,6 +9851,408 @@ function validateCursorAction(raw, verifyPath) {
     if (!clean) return false;
     return glideAndClickTarget(clean, { spoken: !!lastInputWasVoice });
   }
+
+
+  /* Bill jumper: browser mirror of netlify/lib/compass-bill-explainer.mjs */
+  // "BILL-JUMPER-PURE-BEGIN" and "BILL-JUMPER-PURE-END";
+// BILL-JUMPER-PURE-BEGIN
+var BILL_JUMPER_TYPES = [
+  ['house joint resolution', 'hjres'], ['h j res', 'hjres'], ['hj res', 'hjres'], ['hjres', 'hjres'], ['hjr', 'hjres'],
+  ['senate joint resolution', 'sjres'], ['s j res', 'sjres'], ['sj res', 'sjres'], ['sjres', 'sjres'], ['sjr', 'sjres'],
+  ['house concurrent resolution', 'hconres'], ['h con res', 'hconres'], ['hconres', 'hconres'], ['hcr', 'hconres'],
+  ['senate concurrent resolution', 'sconres'], ['s con res', 'sconres'], ['sconres', 'sconres'], ['scr', 'sconres'],
+  ['house resolution', 'hres'], ['h res', 'hres'], ['hres', 'hres'],
+  ['senate resolution', 'sres'], ['s res', 'sres'], ['sres', 'sres'],
+  ['house amendment', 'hamdt'], ['h amdt', 'hamdt'], ['hamdt', 'hamdt'],
+  ['senate amendment', 'samdt'], ['s amdt', 'samdt'], ['samdt', 'samdt'],
+  ['utah house bill', 'hb'], ['h b', 'hb'], ['hb', 'hb'],
+  ['utah senate bill', 'sb'], ['s b', 'sb'], ['sb', 'sb'],
+  ['house bill', 'hr'], ['h r', 'hr'], ['hr', 'hr'],
+  ['senate bill', 's'], ['s', 's']
+];
+var BILL_JUMPER_TYPE_LABEL = { hr: 'H.R.', s: 'S.', hjres: 'H.J.Res.', sjres: 'S.J.Res.', hconres: 'H.Con.Res.', sconres: 'S.Con.Res.', hres: 'H.Res.', sres: 'S.Res.', hamdt: 'H.Amdt.', samdt: 'S.Amdt.', hb: 'H.B.', sb: 'S.B.' };
+var BILL_JUMPER_NAV_RE = /^(?:take me to|take me|go to|bring me to|bring me|navigate to|navigate me to|head to|jump to|jump|send me to|get me to|show me|show|open|pull up|pull|see|view|find|load|look up)\b/;
+var BILL_JUMPER_QUESTION_RE = /\b(?:explain|how|why|what|who|when|whether|affect|affects|mean|means|vote|voted|votes|support|supports|oppose|opposes|sponsor|sponsored|cost|costs)\b/;
+// Nicknames people actually say. A list with more than one bill asks which one.
+var BILL_JUMPER_NICKNAMES = {
+  'reins act': [['119', 'H.R. 142', 'REINS Act (House)'], ['119', 'S. 485', 'REINS Act (Senate companion)']],
+  'reins': [['119', 'H.R. 142', 'REINS Act (House)'], ['119', 'S. 485', 'REINS Act (Senate companion)']],
+  'reins act of 2025': [['119', 'H.R. 142', 'REINS Act (House)'], ['119', 'S. 485', 'REINS Act (Senate companion)']],
+  'big beautiful': [['119', 'H.R. 1', 'One Big Beautiful Bill Act']],
+  'big beautiful bill': [['119', 'H.R. 1', 'One Big Beautiful Bill Act']],
+  'one big beautiful bill': [['119', 'H.R. 1', 'One Big Beautiful Bill Act']],
+  'one big beautiful bill act': [['119', 'H.R. 1', 'One Big Beautiful Bill Act']],
+  'obbb': [['119', 'H.R. 1', 'One Big Beautiful Bill Act']],
+  'obbba': [['119', 'H.R. 1', 'One Big Beautiful Bill Act']],
+  'farm bill': [['119', 'H.R. 11270', 'Farm, Food, and National Security Act of 2026']],
+  '2026 farm bill': [['119', 'H.R. 11270', 'Farm, Food, and National Security Act of 2026']],
+  'epstein files': [['119', 'H.R. 4405', 'Epstein Files Transparency Act']],
+  'epstein files transparency act': [['119', 'H.R. 4405', 'Epstein Files Transparency Act']],
+  'infrastructure bill': [['117', 'H.R. 3684', 'Infrastructure Investment and Jobs Act']],
+  'bipartisan infrastructure law': [['117', 'H.R. 3684', 'Infrastructure Investment and Jobs Act']],
+  'chips act': [['117', 'H.R. 4346', 'CHIPS and Science Act']],
+  'chips and science act': [['117', 'H.R. 4346', 'CHIPS and Science Act']],
+  'inflation reduction act': [['117', 'H.R. 5376', 'Inflation Reduction Act of 2022']],
+  'respect for marriage act': [['117', 'H.R. 8404', 'Respect for Marriage Act']]
+};
+
+function billJumperStripLead(t) {
+  return String(t || '').replace(/^(?:(?:hey|ok|okay|hi|yo)\s+)?(?:compass\s+)?(?:(?:please|can you|could you|would you|will you|i want to|i wanna|i would like to|id like to|lets|let us|now)\s+)*(?:please\s+)?/, '');
+}
+
+/** Lowercase, drop punctuation, keep word boundaries. "H.J.Res. 10" -> "h j res 10". */
+function billJumperNorm(text) {
+  var t = String(text || '').replace(/[\u2019\u2018\u0060]/g, "'").toLowerCase();
+  t = t.replace(/\blet's\b/g, 'lets');
+  t = t.replace(/&/g, ' and ');
+  t = t.replace(/[^a-z0-9'\s]/g, ' ');
+  t = t.replace(/'s(?=\s|$)/g, ' ').replace(/'/g, '');
+  t = t.replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z])/g, '$1 $2');
+  return t.replace(/\s+/g, ' ').trim();
+}
+
+function billJumperTypeOfNumber(number) {
+  var m = /^(.+?)\s*\d+\s*$/.exec(String(number || '').trim());
+  if (!m) return '';
+  var t = m[1].toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+  for (var i = 0; i < BILL_JUMPER_TYPES.length; i++) if (BILL_JUMPER_TYPES[i][0] === t) return BILL_JUMPER_TYPES[i][1];
+  return '';
+}
+
+/** Find a bill citation in normalized text. Returns { type, num, raw } or null. */
+function billJumperFindCitation(norm) {
+  var t = ' ' + String(norm || '') + ' ';
+  for (var i = 0; i < BILL_JUMPER_TYPES.length; i++) {
+    var re = new RegExp('\\b' + BILL_JUMPER_TYPES[i][0] + ' (\\d+)\\b');
+    var m = re.exec(t);
+    if (m) return { type: BILL_JUMPER_TYPES[i][1], num: String(Number(m[1])), raw: m[0].trim() };
+  }
+  return null;
+}
+
+function billJumperCongress(norm) {
+  var m = /\b(\d{3})(?: st| nd| rd| th)? congress\b/.exec(norm) || /\bcongress (\d{3})\b/.exec(norm);
+  if (m) return m[1];
+  var u = /\b(20\d{2}) (?:utah )?(?:general session|gs)\b/.exec(norm);
+  return u ? u[1] + 'GS' : '';
+}
+
+function billJumperRoute(sitting, number) {
+  var s = String(sitting || ''), n = String(number || '');
+  if (!/^(?:1\d{2}|20\d{2}[A-Z]{2})$/.test(s) || !n || n.length > 80) return '';
+  return '/b/' + s + '/' + encodeURIComponent(n);
+}
+
+function billJumperSittingLabel(s) {
+  s = String(s || '');
+  if (/^\d+$/.test(s)) {
+    var n = Number(s), suf = 'th';
+    if (n % 100 < 11 || n % 100 > 13) suf = n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th';
+    return s + suf + ' Congress';
+  }
+  var u = /^(20\d{2})GS$/.exec(s);
+  return u ? 'Utah ' + u[1] + ' General Session' : s;
+}
+
+function billJumperRow(r) {
+  if (!Array.isArray(r) || r.length < 3) return null;
+  var route = billJumperRoute(r[0], r[1]);
+  if (!route) return null;
+  return { sitting: String(r[0]), number: String(r[1]), title: String(r[2] || ''), status: String(r[3] || ''), route: route, type: billJumperTypeOfNumber(r[1]) };
+}
+
+function billJumperTitleNorm(t) {
+  return billJumperNorm(t).replace(/^(?:the|a|an)\s+/, '').trim();
+}
+function billJumperTitleCore(t) {
+  return billJumperTitleNorm(t).replace(/\s+(?:of )?(?:19|20) \d{2}$/, '').replace(/\s+(?:of )?(?:19|20)\d{2}$/, '').trim();
+}
+
+function billJumperFind(rows, sitting, number) {
+  for (var i = 0; i < rows.length; i++) {
+    var b = billJumperRow(rows[i]);
+    if (b && b.sitting === String(sitting) && b.number === String(number)) return b;
+  }
+  return null;
+}
+
+function billJumperNewestFirst(list) {
+  return list.slice().sort(function (a, b) { return String(b.sitting).localeCompare(String(a.sitting)); });
+}
+
+function billJumperDedupe(list) {
+  var out = [], seen = {};
+  for (var i = 0; i < list.length; i++) if (list[i] && !seen[list[i].route]) { seen[list[i].route] = 1; out.push(list[i]); }
+  return out;
+}
+
+/**
+ * Parse a voice/text bill-jump command.
+ * Returns null, or { kind: 'bill_jump', citation?, congress, title?, bare }.
+ */
+function parseBillJumpCommand(text) {
+  var raw = String(text || '').trim();
+  if (!raw || raw.length > 200) return null;
+  var norm = billJumperNorm(raw);
+  var t = billJumperStripLead(norm);
+  if (!t) return null;
+  if (BILL_JUMPER_QUESTION_RE.test(t)) return null;
+  var verb = BILL_JUMPER_NAV_RE.test(t);
+  var congress = billJumperCongress(t);
+  var body = t.replace(BILL_JUMPER_NAV_RE, '').replace(/^(?:to\s+)?/, '').trim();
+  body = body.replace(/\s+(?:please|for me|now|thanks|thank you)$/, '').trim();
+  var citation = billJumperFindCitation(body);
+  if (citation) {
+    // The citation must be essentially the whole target ("hr 142", "the bill hr 142",
+    // "hr 142 bill page", "hr 142 in the 119th congress"), not a sentence about it.
+    var rest = (' ' + body + ' ').replace(' ' + citation.raw + ' ', ' ')
+      .replace(/\b\d{3}(?: st| nd| rd| th)? congress\b|\bcongress \d{3}\b|\b20\d{2} (?:utah )?(?:general session|gs)\b/g, ' ')
+      .replace(/\b(?:the|a|bill|page|file|of|in|from|for)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (rest) return null;
+    return { kind: 'bill_jump', citation: citation, congress: congress, bare: !verb };
+  }
+  if (!verb) return null;
+  var title = body.replace(/^(?:the\s+)?(?:bill\s+(?:called\s+|named\s+)?)?/, '').replace(/\s+(?:bill\s+)?(?:page|file)$/, '').trim();
+  title = title.replace(/\b\d{3}(?: st| nd| rd| th)? congress\b|\bcongress \d{3}\b/g, ' ').replace(/\s+/g, ' ').trim();
+  title = title.replace(/^(?:the|a|an)\s+/, '').trim();
+  if (!title || title.split(' ').length > 16) return null;
+  var nick = Object.prototype.hasOwnProperty.call(BILL_JUMPER_NICKNAMES, title);
+  if (!nick && !/\b(?:act|bill|resolution|law)$/.test(title)) return null;
+  return { kind: 'bill_jump', title: title, congress: congress, bare: false };
+}
+
+/**
+ * Resolve a parsed jump against bill-search-index.js rows.
+ * Returns { status: 'one', bill } | { status: 'many', bills, labels? } | { status: 'none', label }.
+ */
+function resolveBillJump(cmd, rows) {
+  rows = Array.isArray(rows) ? rows : [];
+  if (!cmd || cmd.kind !== 'bill_jump') return { status: 'none', label: '' };
+  if (cmd.citation) {
+    var c = cmd.citation;
+    var hits = [];
+    for (var i = 0; i < rows.length; i++) {
+      var b = billJumperRow(rows[i]);
+      if (!b || b.type !== c.type) continue;
+      var n = /(\d+)\s*$/.exec(b.number);
+      if (!n || String(Number(n[1])) !== c.num) continue;
+      if (cmd.congress && b.sitting !== cmd.congress) continue;
+      hits.push(b);
+    }
+    hits = billJumperNewestFirst(billJumperDedupe(hits));
+    var label = (BILL_JUMPER_TYPE_LABEL[c.type] || c.type) + ' ' + c.num;
+    if (hits.length === 1) return { status: 'one', bill: hits[0] };
+    if (hits.length > 1) return { status: 'many', bills: hits };
+    return { status: 'none', label: label };
+  }
+  var want = String(cmd.title || '');
+  if (Object.prototype.hasOwnProperty.call(BILL_JUMPER_NICKNAMES, want)) {
+    var list = BILL_JUMPER_NICKNAMES[want], found = [], labels = [];
+    for (var j = 0; j < list.length; j++) {
+      var hit = billJumperFind(rows, list[j][0], list[j][1]);
+      if (hit && (!cmd.congress || hit.sitting === cmd.congress)) { found.push(hit); labels.push(list[j][2]); }
+    }
+    if (found.length === 1) return { status: 'one', bill: found[0] };
+    if (found.length > 1) return { status: 'many', bills: found, labels: labels };
+    return { status: 'none', label: want };
+  }
+  var w = billJumperTitleCore(want);
+  var wNoAct = w.replace(/\s+(?:act|bill|law)$/, '');
+  var pool = [];
+  for (var k = 0; k < rows.length; k++) {
+    var rb = billJumperRow(rows[k]);
+    if (rb && (!cmd.congress || rb.sitting === cmd.congress)) pool.push(rb);
+  }
+  var exact = pool.filter(function (b) { return billJumperTitleNorm(b.title) === w || billJumperTitleCore(b.title) === w || billJumperTitleCore(b.title).replace(/\s+act$/, '') === wNoAct; });
+  var matches = billJumperDedupe(exact);
+  if (!matches.length && w.split(' ').length >= 2) {
+    var re = new RegExp('\\b' + w.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&') + '\\b');
+    var reNoAct = new RegExp('\\b' + wNoAct.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&') + '\\b');
+    matches = billJumperDedupe(pool.filter(function (b) { var tn = billJumperNorm(b.title); return re.test(tn) || (wNoAct.split(' ').length >= 2 && reNoAct.test(tn)); }));
+  }
+  matches = billJumperNewestFirst(matches);
+  if (matches.length === 1) return { status: 'one', bill: matches[0] };
+  if (matches.length > 1) return { status: 'many', bills: matches };
+  return { status: 'none', label: want };
+}
+
+/** Short spoken/printed reply for a resolution. */
+function billJumpReply(res) {
+  if (!res) return '';
+  if (res.status === 'one') return 'Taking you to ' + res.bill.number + (res.bill.title ? ', ' + res.bill.title.replace(/\.$/, '') : '') + ' (' + billJumperSittingLabel(res.bill.sitting) + '). Watch the Compass.';
+  if (res.status === 'many') {
+    var parts = res.bills.slice(0, 4).map(function (b, i) { return (res.labels && res.labels[i] ? res.labels[i] + ', ' : '') + b.number + ' ' + b.title.replace(/\.$/, '') + ' (' + billJumperSittingLabel(b.sitting) + ')'; });
+    return 'More than one bill file matches: ' + parts.join('; ') + '. Which one should I open? You can say the bill number or the Congress.';
+  }
+  return 'I couldn\'t find a PolitiDex bill file for "' + (res.label || 'that bill') + '", so I won\'t open a page that may not exist. You can browse bills in the Legislation library.';
+}
+// BILL-JUMPER-PURE-END
+
+  /* ── Voice-driven bill jumper + bill-page explainer chip ───────────────── */
+  function billJumperEnsureIndex(cb) {
+    if (Array.isArray(root.PDX_BILL_SEARCH) && root.PDX_BILL_SEARCH.length) { cb(true); return; }
+    try {
+      var s = doc.createElement('script');
+      s.src = '/bill-search-index.js';
+      s.async = true;
+      s.onload = function () { cb(!!(Array.isArray(root.PDX_BILL_SEARCH) && root.PDX_BILL_SEARCH.length)); };
+      s.onerror = function () { cb(false); };
+      doc.head.appendChild(s);
+    } catch (e) { cb(false); }
+  }
+
+  function billJumperCurrentRoute() {
+    try {
+      var p = String((root.location && root.location.pathname) || '');
+      var m = /^\/(?:b|bill)\/([^\/]+)\/([^\/]+)\/?$/i.exec(p);
+      if (!m) return '';
+      return '/b/' + decodeURIComponent(m[1]) + '/' + encodeURIComponent(decodeURIComponent(m[2]).replace(/\s+/g, ' '));
+    } catch (e) { return ''; }
+  }
+
+  function billJumperGo(bill, spoken) {
+    var spec = { action: 'glide_click', path: bill.route, selector: '#pdx-bill-doc', click: false };
+    var packed = serializeHandsFreeCursorHandoff(spec);
+    var here = billJumperCurrentRoute();
+    if (here && here.toLowerCase() === bill.route.toLowerCase()) {
+      handsFreeSay('You are already on ' + bill.number + (bill.title ? ', ' + bill.title.replace(/\.$/, '') : '') + '. Watch the Compass.', spoken);
+      glideAndClickTarget(spec, { spoken: spoken });
+      return;
+    }
+    handsFreeSay(billJumpReply({ status: 'one', bill: bill }), spoken);
+    try { if (packed) ss() && ss().setItem(HANDSFREE_CURSOR_HANDOFF_KEY, packed); } catch (e) {}
+    try { collapseCompassPanelForPageNav(); } catch (e) {}
+    scheduleCompassPageNavigation(bill.route, { spoken: !!spoken });
+  }
+
+  function billJumperFinish(cmd, text, spoken, forward) {
+    var res = resolveBillJump(cmd, root.PDX_BILL_SEARCH || []);
+    if (res.status === 'none' && cmd.bare) { forward(); return; }
+    if (!(spoken && inPlaceVoice && ui && ui.chat.hidden)) appendMessage('user', text);
+    if (ui && ui.input) { try { ui.input.value = ''; autoGrowInput(); } catch (e) {} }
+    if (res.status === 'one') { billJumperGo(res.bill, spoken); return; }
+    if (res.status === 'many') {
+      var reply = billJumpReply(res);
+      var links = res.bills.slice(0, 4).map(function (b, i) { return (i + 1) + '. [' + b.number + (res.labels && res.labels[i] ? ' (' + res.labels[i] + ')' : '') + '](' + b.route + ')'; }).join('\n');
+      handsFreeSay(reply + '\n' + links, spoken);
+      return;
+    }
+    handsFreeSay(billJumpReply(res), spoken);
+  }
+
+  /**
+   * Voice/text entry point for "take me to HR 142" style commands.
+   * Returns true when handled locally. forward() continues the normal send path
+   * when the bill index cannot load or a bare citation matches nothing.
+   */
+  function tryBillJumpCommand(text, spoken, forward) {
+    var cmd = null;
+    try { cmd = parseBillJumpCommand(text); } catch (e) { cmd = null; }
+    if (!cmd) return false;
+    cancelActiveTourForQuery();
+    billJumperEnsureIndex(function (ok) {
+      if (!ok) { forward(); return; }
+      try { billJumperFinish(cmd, text, spoken, forward); } catch (e) { forward(); }
+    });
+    return true;
+  }
+
+  function billJumperForwardText(text) {
+    cancelActiveTourForQuery();
+    stopMiniPageTour(true);
+    appendMessage('user', text);
+    if (ui && ui.input) { ui.input.value = ''; autoGrowInput(); }
+    rememberGuidedTurn(text, null);
+    lastInputWasVoice = false;
+    if (voiceLoop) stopVoiceLoop();
+    var navIntent = detectClientNavigationIntent(text);
+    if (navIntent) { executeClientNavigation(navIntent, false); return; }
+    setState('thinking');
+    ensureController().then(function (c) {
+      if (!c) { handleResult({ fallback_to_manual: true }, false); return; }
+      return c.sendTurn(text).then(function (res) { handleResult(res, false); });
+    }).catch(function () { handleResult({ fallback_to_manual: true }, false); });
+  }
+
+  function billJumperForwardVoice(text) {
+    cancelActiveTourForQuery();
+    stopMiniPageTour(true);
+    if (inPlaceVoice && ui && ui.chat.hidden) setGlimpse('You: "' + text + '"', 'thinking');
+    appendMessage('user', text);
+    rememberGuidedTurn(text, null);
+    lastInputWasVoice = true;
+    var navIntent = detectClientNavigationIntent(text);
+    if (navIntent) { executeClientNavigation(navIntent, true); return; }
+    setState('thinking');
+    ensureController().then(function (c) {
+      if (!c) { handleResult({ fallback_to_manual: true }, true); return; }
+      return c.sendTurn(text).then(function (res) { handleResult(res, true); });
+    }).catch(function () { handleResult({ fallback_to_manual: true }, true); });
+  }
+
+  function billExplainerText(el) {
+    if (!el) return '';
+    return String(el.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  /** Bill details read straight off the bill page the visitor is on. */
+  function collectBillPageContext() {
+    try {
+      var main = doc.querySelector('[data-pdx-bill-doc][data-sitting][data-number]');
+      if (!main) return null;
+      var sitting = String(main.getAttribute('data-sitting') || '').trim();
+      var number = String(main.getAttribute('data-number') || '').replace(/\s+/g, ' ').trim();
+      if (!sitting || !number) return null;
+      var statusEl = main.querySelector('[data-pdx-bill-status]');
+      var status = billExplainerText(statusEl).replace(/^Status\s*/i, '');
+      var issues = [];
+      var lis = main.querySelectorAll('[data-pdx-bill-issue]');
+      for (var i = 0; i < lis.length && issues.length < 24; i++) {
+        var lab = billExplainerText(lis[i].querySelector('.pdx-bill-iss-i') || lis[i].querySelector('a'));
+        var line = billExplainerText(lis[i].querySelector('.pdx-bill-iss-l'));
+        if (lab) issues.push({ label: lab.slice(0, 120), line: line.slice(0, 300) });
+      }
+      if (!issues.length) {
+        var chips = main.querySelectorAll('[data-pdx-bill-issue-summary] [data-pdx-bill-tag]');
+        for (var c = 0; c < chips.length && issues.length < 24; c++) { var cl = billExplainerText(chips[c]); if (cl) issues.push({ label: cl.slice(0, 120), line: '' }); }
+      }
+      var provisions = [];
+      var pts = main.querySelectorAll('[data-pdx-bill-provision] .pdx-bill-does-t');
+      for (var k = 0; k < pts.length && provisions.length < 10; k++) { var pt = billExplainerText(pts[k]); if (pt) provisions.push(pt.slice(0, 400)); }
+      return {
+        sitting: sitting,
+        number: number,
+        title: billExplainerText(main.querySelector('.pdx-bill-title')).slice(0, 300),
+        status: status.slice(0, 120),
+        summary: billExplainerText(main.querySelector('.pdx-bill-crs-blurb')).slice(0, 900),
+        summaryMore: billExplainerText(main.querySelector('.pdx-bill-crs-more p')).slice(0, 1800),
+        provisions: provisions,
+        issues: issues
+      };
+    } catch (e) { return null; }
+  }
+
+  var BILL_EXPLAIN_CHIP_TEXT = 'Explain how this affects me';
+  function mountBillExplainerChip() {
+    try {
+      if (!ui || !ui.root || !billJumperCurrentRoute()) return;
+      if (ui.root.querySelector('[data-co-bill-explain]')) return;
+      var form = ui.root.querySelector('.pdx-co-form');
+      if (!form || !form.parentNode) return;
+      var wrap = doc.createElement('div');
+      wrap.className = 'pdx-co-bill-explain';
+      wrap.setAttribute('aria-label', 'Bill quick actions');
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pdx-co-chip pdx-co-bill-explain-chip';
+      btn.setAttribute('data-co-bill-explain', '1');
+      btn.textContent = BILL_EXPLAIN_CHIP_TEXT;
+      btn.addEventListener('click', function () { sendText(BILL_EXPLAIN_CHIP_TEXT); });
+      wrap.appendChild(btn);
+      form.parentNode.insertBefore(wrap, form);
+    } catch (e) {}
+  }
+
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();
