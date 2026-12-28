@@ -133,7 +133,7 @@ check("first-visit weave no longer starts the Compass hello as Welcome appears",
   !/onWelcomeShown\(\)[\s\S]{0,400}playWelcomeVoiceIntro\(\);/.test(js) &&
   /setOverWelcome\(true\);\s*\/\/ Only one welcome at a time[\s\S]{0,300}waitForWelcomeDismissal\(\);/.test(js));
 check("floating dock mini-controls hidden while the Compass hello is open",
-  /var heroShowing = !!\(heroActive && heroEl && !heroEl\.hidden/.test(js) && /!inTopStrip && !heroShowing;/.test(js));
+  /var heroShowing = !!\(heroActive && heroEl && !heroEl\.hidden/.test(js) && /!ui.root.hidden && !heroShowing;/.test(js) && !/!inTopStrip && !heroShowing;/.test(js));
 check("dock controls re-placed when the Compass hello opens and closes",
   /function dockHero\(immediate\) \{[\s\S]{0,200}placeDockControls\(\)/.test(js) &&
   /ensureDockControls\(\);\s*try \{ placeDockControls\(\); \} catch \(e\) \{\}/.test(js));

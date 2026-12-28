@@ -863,8 +863,7 @@
           '<span class="pdx-co-badge pdx-co-wordmark">Compass</span>' +
           '<span id="pdx-co-jarvis-wave" class="pdx-co-jarvis-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '<div class="pdx-co-head-actions">' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-voice-mute pdx-co-write-only" data-co="voice-mute" aria-pressed="false" aria-label="Write only — Compass writes replies and does not speak" title="Write only (Compass writes, no speaking)">&#9997;&#65039; Write only</button>' +
-            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-wt-toggle" data-co="walkthroughs" aria-expanded="false" title="Guided Walkthroughs">Walkthroughs</button>' +
+            '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-wt-toggle" data-co="walkthroughs" aria-expanded="false" title="Tutorial: guided walkthroughs of PolitiDex" aria-label="Tutorial">Tutorial</button>' +
             '<button type="button" class="pdx-co-btn pdx-co-btn-sm pdx-co-profile-toggle" data-co="profile" aria-pressed="false" title="Open Compass Profile">Profile</button>' +
             '<button type="button" class="pdx-co-x" data-co="quiet" aria-label="Close conversation">&times;</button>' +
           '</div>' +
@@ -7762,10 +7761,10 @@
     }).join(' ') + '</span>';
     el.innerHTML = html;
     // The top strip is the caption for live replies; without it, use the bubble.
-    el.hidden = !!doc.getElementById('pdx-compass-topstrip-text');
+    el.hidden = false; // captions stay with Compass, not the All-Seeing Eye strip
     if (!el.hidden) placeKaraoke();
     el.setAttribute('data-clip', 'andrew-live');
-    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    var txtEl = null; // Eye strip no longer carries Compass captions
     if (txtEl && karaokeWords.length) {
       txtEl.innerHTML = karaokeWords.map(function (w, i) {
         return '<span class="pdx-co-kw" data-w="' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
@@ -7781,7 +7780,7 @@
     if (!andrewKaraoke) return;
     andrewKaraoke = null;
     karaokeProgress(1);
-    var txtEl = doc.getElementById('pdx-compass-topstrip-text');
+    var txtEl = null; // Eye strip no longer carries Compass captions
     if (txtEl && txtEl.getAttribute('data-karaoke') === 'live') {
       txtEl.removeAttribute('data-karaoke');
       var plain = karaokeWords.join(' ');
@@ -8406,11 +8405,13 @@
       return;
     }
     if (tuckTabEl) tuckTabEl.hidden = true;
-    var inTopStrip = typeof hasUnifiedEyeBar === 'function' && hasUnifiedEyeBar() && typeof isCompassActiveSurface === 'function' && !isCompassActiveSurface() && !compassMinimized();
+    // Colt (Dec 27 2026): the mic left the top All-Seeing Eye bar, so the
+    // bottom-right dock controls (mic, connect, tuck) stay attached to the
+    // corner Compass even while it idles on the unified top-strip surface.
     var heroShowing = !!(heroActive && heroEl && !heroEl.hidden && !heroEl.classList.contains('is-docking'));
     // The floating mini-controls overlapped "Not right now" on the Compass hello
     // on phones, so they stay hidden while that welcome is open.
-    var show = readSettings().floating && ui.root && !ui.root.hidden && !inTopStrip && !heroShowing;
+    var show = readSettings().floating && ui.root && !ui.root.hidden && !heroShowing;
     dockCtlEl.hidden = !show;
     if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
     var dims = viewportDims();
@@ -8421,10 +8422,15 @@
     try { r = ui.orb.getBoundingClientRect(); } catch (e) { return; }
     var w = Math.min(dockCtlEl.offsetWidth || 104, Math.max(80, vw - pad * 2));
     var h = dockCtlEl.offsetHeight || 36;
-    if (away) {
+    // Colt (Dec 27 2026): with the chat drawer open the corner orb is hidden
+    // (0x0 box at 0,0), which parked the mic/connect/tuck pill at the top-right
+    // of the screen. Keep it attached to the bottom-right Compass corner.
+    var orbHidden = !r || !r.width || !r.height;
+    if (away || orbHidden) {
       // Orb is busy elsewhere (hero intro, tour, roaming): keep the controls parked by the corner home spot.
       dockCtlEl.classList.add('is-parked');
       var home = tourActive ? tourHome : cornerHomeRect();
+      if (orbHidden && !away) home = cornerHomeRect();
       var homeLeft = Math.max(pad, Math.min(vw - (home.width || 56) - pad, home.left));
       var pl = homeLeft - w - 6;
       var pt = home.top + home.height / 2 - h / 2;
@@ -8772,6 +8778,7 @@
   }
   function endTour(skip) {
     if (!tourActive) return;
+    try { markTutorialDone(); } catch (e) {}
     if (skip) { finishTourReturn(); return; }
     tourOutro();
   }
@@ -8873,7 +8880,7 @@
 
   /* ══ Unified Compass + All-Seeing Eye slim sticky top strip ═══════════ */
   var TOP_LINE_KEY = 'pdx_compass_last_line_v1';
-  var DEFAULT_TOP_LINE = 'Bound by Truth — search the record or ask Compass anything.';
+  var DEFAULT_TOP_LINE = 'Search the record: a name, a bill number, an issue, or paste a claim.';
   var topStripBound = false;
   var lastTopStripLine = DEFAULT_TOP_LINE;
 
@@ -8938,7 +8945,11 @@
       .replace(/\*\*([^*\n]+)\*\*/g, '$1');
   }
 
+  // Colt (Dec 27 2026): the All-Seeing Eye caption strip is the search side
+  // only. It no longer mirrors Compass greetings, replies, or karaoke captions.
+  var EYE_STRIP_LINE = 'Search the record: a name, a bill number, an issue, or paste a claim.';
   function setTopStripLine(text) {
+    text = EYE_STRIP_LINE;
     var clean = stripCompassMarkdownLinks(text).replace(/\s+/g, ' ').trim();
     if (!clean) return;
     if (clean.length > 220) clean = clean.slice(0, 217).trimEnd() + '…';
@@ -9054,9 +9065,7 @@
       '<div id="pdx-compass-topstrip" class="pdx-co-topstrip" data-state="idle" role="status" aria-live="polite">' +
         '<span class="pdx-co-topstrip-dot" aria-hidden="true"></span>' +
         '<span class="pdx-co-topstrip-who">All-Seeing Eye</span>' +
-        '<button type="button" class="pdx-co-topstrip-line" data-co-bar="ask" title="Open Compass full screen"><span id="pdx-compass-topstrip-text"></span></button>' +
-        '<button type="button" class="pdx-co-topstrip-tour" data-co-bar="ask" aria-label="Open Compass full screen" title="Open Compass full screen">Full screen</button>' +
-        '<button type="button" class="pdx-co-topstrip-tour" data-co-bar="tour" aria-label="Guided tour of PolitiDex" title="Take a guided tour">Tour</button>' +
+        '<span class="pdx-co-topstrip-line"><span id="pdx-compass-topstrip-text"></span></span>' +
       '</div>';
     var hdr = doc.querySelector('header.pdx-sh-bar, body > header');
     if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(wrap, hdr.nextSibling);
@@ -9085,7 +9094,43 @@
     wrap.setAttribute('data-pdx-hidden-issue', '1');
   }
 
+  // Tutorial button (formerly "Walkthroughs"): shown for a visitor's first
+  // 3 visits only, and hidden for good once they finish or skip the guided tour.
+  var TUTORIAL_VISITS_KEY = 'pdx_tutorial_visits_v1';
+  var TUTORIAL_VISIT_SESSION_KEY = 'pdx_tutorial_visit_counted_v1';
+  var TUTORIAL_DONE_KEY = 'pdx_tutorial_done_v1';
+  var tutorialVisitsCache = null;
+  function tutorialVisitCount() {
+    if (tutorialVisitsCache != null) return tutorialVisitsCache;
+    var n = 0;
+    try { n = parseInt((ls() && ls().getItem(TUTORIAL_VISITS_KEY)) || '0', 10) || 0; } catch (e) { n = 0; }
+    var counted = false;
+    try { counted = !!(ss() && ss().getItem(TUTORIAL_VISIT_SESSION_KEY) === '1'); } catch (e) {}
+    if (!counted) {
+      n += 1;
+      try { if (ls()) ls().setItem(TUTORIAL_VISITS_KEY, String(n)); } catch (e) {}
+      try { if (ss()) ss().setItem(TUTORIAL_VISIT_SESSION_KEY, '1'); } catch (e) {}
+    }
+    tutorialVisitsCache = n;
+    return n;
+  }
+  function markTutorialDone() {
+    try { if (ls()) ls().setItem(TUTORIAL_DONE_KEY, '1'); } catch (e) {}
+    syncTutorialButton();
+  }
+  function tutorialButtonHidden() {
+    try { if (ls() && ls().getItem(TUTORIAL_DONE_KEY) === '1') return true; } catch (e) {}
+    return tutorialVisitCount() > 3;
+  }
+  function syncTutorialButton() {
+    if (!ui || !ui.wtToggle) return;
+    var hide = tutorialButtonHidden();
+    ui.wtToggle.hidden = hide;
+    if (hide && ui.wtPicker) ui.wtPicker.hidden = true;
+  }
+
   function bindUnifiedTopStrip() {
+    try { syncTutorialButton(); } catch (e) {}
     if (topStripBound) return;
     try { ensureStandaloneTopStrip(); } catch (e) {}
     var eye = doc.getElementById('pdx-eye') || doc.getElementById('pdx-compass-standalone-strip');

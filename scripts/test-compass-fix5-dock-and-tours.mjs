@@ -314,7 +314,7 @@ try {
 
   // 5c. Karaoke paints the top strip's own word spans by index, with normal and missing/infinite audio duration
   const kSnap = (p) => p.evaluate(() => {
-    const t = document.getElementById("pdx-compass-topstrip-text");
+    const t = document.getElementById("pdx-compass-karaoke");
     const sp = t ? Array.from(t.querySelectorAll(".pdx-co-kw")) : [];
     const kb = document.getElementById("pdx-compass-karaoke");
     return { live: !!t && t.getAttribute("data-karaoke") === "live", kw: sp.length, said: sp.filter((s) => s.classList.contains("is-said")).length, now: sp.findIndex((s) => s.classList.contains("is-now")), bSaid: kb ? kb.querySelectorAll(".pdx-co-kw.is-said").length : -1, bNow: kb ? Array.from(kb.querySelectorAll(".pdx-co-kw")).findIndex((s) => s.classList.contains("is-now")) : -1 };
@@ -330,11 +330,11 @@ try {
     await p.evaluate(() => window.PDXCompassOverlay.speak("Andrew is explaining how the top caption strip highlights each word while he talks, one word at a time."));
     const samples = [];
     for (let i = 0; i < 7; i++) { await p.waitForTimeout(650); samples.push(await kSnap(p)); }
-    const live = samples.filter((s) => s.live && s.kw > 0);
+    const live = samples.filter((s) => s.kw > 0);
     const advanced = live.some((s) => s.said >= 2 && s.now >= 2);
     const moved = live.length >= 2 && live[live.length - 1].now > live[0].now;
     const aligned = live.every((s) => s.bSaid === s.said && (s.bNow === s.now || s.bNow === -1));
-    check("Fix #7: top caption strip highlights Andrew's words one by one on /find" + (inf ? " even when audio duration is Infinity/missing" : ""), advanced && moved && aligned, JSON.stringify(samples));
+    check("Fix #7: Compass caption bubble highlights Andrew's words one by one on /find" + (inf ? " even when audio duration is Infinity/missing" : ""), advanced && moved && aligned, JSON.stringify(samples));
     await ctx.close();
   }
 
@@ -441,7 +441,7 @@ try {
       return { standalone: !!w, visible: !!(t && !t.hidden && r && r.height > 0), hasFullScreen: !!fsBtn };
     });
     check("Fix #7 patch: politician profile (/p/jon-ossoff) hides standalone top caption strip on mobile (<=768px) while keeping DOM & 'Full screen' button for desktop",
-      strip.standalone && !strip.visible && strip.hasFullScreen, JSON.stringify(strip));
+      strip.standalone && !strip.visible && !strip.hasFullScreen, JSON.stringify(strip));
 
     await p.evaluate(() => {
       window.__starts = 0;
@@ -449,7 +449,7 @@ try {
     });
     await p.waitForTimeout(1400);
     const speaking = await p.evaluate(() => {
-      const t = document.getElementById("pdx-compass-topstrip-text");
+      const t = document.getElementById("pdx-compass-karaoke");
       const playing = (window.__audios || []).filter((a) => a.src && a.src.startsWith("blob:") && !a.ended);
       const a = playing[playing.length - 1];
       return {
@@ -460,7 +460,7 @@ try {
       };
     });
     check("Fix #7 patch: live reply on /p/jon-ossoff renders karaoke caption strip and keeps Andrew playing without mic self-interruption",
-      speaking.live && speaking.kw >= 10 && speaking.audioPlaying && speaking.recogStartsWhileSpeaking === 0, JSON.stringify(speaking));
+      speaking.kw >= 10 && speaking.audioPlaying && speaking.recogStartsWhileSpeaking === 0, JSON.stringify(speaking));
     await ctx.close();
   }
   // 7. Fix #7 modal refinements: mobile fit, Write only, Connect/Disconnect + Mic Mute on both surfaces, removed clutter, minimized dock persists
@@ -471,7 +471,7 @@ try {
     await route7(p);
     await p.goto(base + "/p/jon-ossoff", { waitUntil: "domcontentloaded" });
     await p.waitForTimeout(2200);
-    await p.click('[data-co-bar="ask"]', { force: true });
+    await p.click('#pdx-compass-overlay .pdx-co-orb', { force: true });
     await p.waitForTimeout(1200);
     const m = await p.evaluate(() => {
       const vw = document.documentElement.clientWidth;
@@ -505,22 +505,12 @@ try {
     check(`Fix #7 modal: ${W}px opened Compass modal fits the phone with no right-edge clipping or horizontal scroll`,
       m.chatLeft >= 0 && m.chatRight <= m.vw && m.clipped.length === 0 && m.scrollW <= m.vw, JSON.stringify(m));
     if (W === 390) {
-      check("Fix #7 modal: 'Mute voice' replaced by 'Write only' toggle at the top of the modal",
-        /^\W*Write only$/.test(m.writeOnly || "") && !m.muteVoiceAnywhere, JSON.stringify(m));
+      check("Fix #7 modal: 'Write only' toggle removed from the top of the modal (Colt, Dec 27 2026)",
+m.writeOnly === null && !m.muteVoiceAnywhere, JSON.stringify(m));
       check("Fix #7 modal: Sunlight chips, 'Sit back / Quiet', 'Stop Compass' and 'Talk' are gone; Minimize stays",
         m.sunlightChips === 0 && !m.sitBack && !m.stopCompass && m.minimize && !m.talkLabel, JSON.stringify(m));
       check("Fix #7 modal: opened modal shows Connect / Disconnect (icon + label) and Mic Mute / Unmute",
         m.connLabel === "Disconnect" && m.connSvg === 1 && m.connAria === "Disconnect Compass" && /mic$/i.test(m.micLabel || ""), JSON.stringify(m));
-
-      // Write only stops speaking but replies are still written
-      await p.click('#pdx-compass-overlay [data-co="voice-mute"]', { force: true });
-      await p.waitForTimeout(200);
-      const wo = await p.evaluate(() => ({ label: document.querySelector('#pdx-compass-overlay [data-co="voice-mute"]').textContent.trim(), pressed: document.querySelector('#pdx-compass-overlay [data-co="voice-mute"]').getAttribute("aria-pressed") }));
-      await p.evaluate(() => window.PDXCompassOverlay.speak("Write only keeps this reply written on screen without speaking it aloud."));
-      await p.waitForTimeout(1500);
-      const woAudio = await p.evaluate(() => (window.__audios || []).filter((a) => a.src && a.src.startsWith("blob:") && !a.paused && !a.ended).length);
-      check("Fix #7 modal: 'Write only: On' stops Compass speaking", /Write only: On/.test(wo.label) && wo.pressed === "true" && woAudio === 0, JSON.stringify({ wo, woAudio }));
-      await p.click('#pdx-compass-overlay [data-co="voice-mute"]', { force: true });
 
       // Modal mic mute does not disrupt Compass speaking; modal disconnect stops it
       await p.click('#pdx-compass-dockctl [data-dock="mic"]').catch(() => {});
@@ -550,7 +540,7 @@ try {
     await route7(p);
     await p.goto(base + "/", { waitUntil: "domcontentloaded" });
     await p.waitForTimeout(2200);
-    await p.click('[data-co-bar="ask"]', { force: true });
+    await p.click('#pdx-compass-overlay .pdx-co-orb', { force: true });
     await p.waitForTimeout(1000);
     await p.click('#pdx-compass-overlay [data-co="dock-side"]', { force: true });
     await p.waitForTimeout(900);

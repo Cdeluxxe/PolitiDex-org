@@ -16,7 +16,7 @@
   'use strict';
   if (window.PDXEyeSitewide) return;
 
-  var EYE_MARKUP = "    <div class=\"pdx-eye-row\">\n      <div class=\"pdx-eye-shell max-w-7xl mx-auto px-4\">\n        <div id=\"pdx-eye\" class=\"pdx-eye-box\" role=\"search\" data-compass-target=\"search-eye\">\n          <div class=\"pdx-eye-field\">\n            <button type=\"button\" id=\"pdx-eye-compass-btn\" class=\"pdx-eye-glyph pdx-co-bar-emblem\" data-co-bar=\"ask\" aria-label=\"Open Compass assistant\" title=\"Compass \u2014 Bound by Truth\">\n              <picture aria-hidden=\"true\">\n                <source srcset=\"/assets/compass-truth-north.webp\" type=\"image/webp\" />\n                <img src=\"/assets/compass-truth-north.png\" alt=\"\" width=\"28\" height=\"28\" decoding=\"async\" />\n              </picture>\n            </button>\n            <!-- A one-line-tall TEXTAREA, not an <input>. The field has always\n                 accepted a pasted sentence (there was never a maxlength) but it\n                 showed only the tail of one, so pasting a claim looked like the\n                 box had eaten it. A textarea that starts at exactly one line and\n                 grows to at most four (see growField() in all-seeing-eye.js)\n                 keeps the resting shape identical while making a paste visible.\n                 Enter never inserts a newline \u2014 the keydown handler owns that\n                 key \u2014 so it still behaves as a search field, not a composer. -->\n            <textarea id=\"pdx-eye-input\" class=\"pdx-eye-input\" rows=\"1\" role=\"combobox\"\n                   aria-expanded=\"false\" aria-controls=\"pdx-eye-panel\" aria-autocomplete=\"list\"\n                   aria-label=\"Find the record \u2014 search the archive by name, bill number or issue, or paste a claim to check\"\n                   autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\"\n                   inputmode=\"search\" enterkeyhint=\"search\"\n                   placeholder=\"Find a name, bill, issue \u2014 or paste a claim\u2026\"></textarea>\n            <button id=\"pdx-eye-clear\" class=\"pdx-eye-clear\" type=\"button\" aria-label=\"Clear search\" tabindex=\"-1\">&times;</button>\n            <kbd class=\"pdx-eye-key\" aria-hidden=\"true\">/</kbd>\n            <div class=\"pdx-co-bar-controls\" role=\"group\" aria-label=\"Compass controls\">\n              <button type=\"button\" class=\"pdx-co-bar-ask\" data-co-bar=\"ask\" aria-label=\"Open Compass full screen\" title=\"Open Compass full screen\">Full screen</button>\n              <button type=\"button\" class=\"pdx-co-bar-btn\" data-co-bar=\"mic\" aria-pressed=\"false\" aria-label=\"Mute mic \u2014 stop listening\" title=\"Mute mic (stop listening)\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z\" fill=\"currentColor\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n              <button type=\"button\" class=\"pdx-co-bar-btn\" data-co-bar=\"voice\" aria-pressed=\"false\" aria-label=\"Mute voice \u2014 turn Compass spoken audio off\" title=\"Mute voice (audio off)\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\" fill=\"currentColor\"/><path d=\"M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>\n            </div>\n          </div>\n          <div id=\"pdx-eye-panel\" class=\"pdx-eye-panel\" role=\"listbox\" aria-label=\"Search results\"></div>\n        </div>\n      </div>\n    </div>\n";
+  var EYE_MARKUP = "    <div class=\"pdx-eye-row\">\n      <div class=\"pdx-eye-shell max-w-7xl mx-auto px-4\">\n        <div id=\"pdx-eye\" class=\"pdx-eye-box\" role=\"search\" data-compass-target=\"search-eye\">\n          <div class=\"pdx-eye-field\">\n            <button type=\"button\" id=\"pdx-eye-compass-btn\" class=\"pdx-eye-glyph pdx-co-bar-emblem\" data-co-bar=\"ask\" aria-label=\"Open Compass assistant\" title=\"Compass \u2014 Bound by Truth\">\n              <picture aria-hidden=\"true\">\n                <source srcset=\"/assets/compass-truth-north.webp\" type=\"image/webp\" />\n                <img src=\"/assets/compass-truth-north.png\" alt=\"\" width=\"28\" height=\"28\" decoding=\"async\" />\n              </picture>\n            </button>\n            <!-- A one-line-tall TEXTAREA, not an <input>. The field has always\n                 accepted a pasted sentence (there was never a maxlength) but it\n                 showed only the tail of one, so pasting a claim looked like the\n                 box had eaten it. A textarea that starts at exactly one line and\n                 grows to at most four (see growField() in all-seeing-eye.js)\n                 keeps the resting shape identical while making a paste visible.\n                 Enter never inserts a newline \u2014 the keydown handler owns that\n                 key \u2014 so it still behaves as a search field, not a composer. -->\n            <textarea id=\"pdx-eye-input\" class=\"pdx-eye-input\" rows=\"1\" role=\"combobox\"\n                   aria-expanded=\"false\" aria-controls=\"pdx-eye-panel\" aria-autocomplete=\"list\"\n                   aria-label=\"Find the record \u2014 search the archive by name, bill number or issue, or paste a claim to check\"\n                   autocomplete=\"off\" autocorrect=\"off\" autocapitalize=\"off\" spellcheck=\"false\"\n                   inputmode=\"search\" enterkeyhint=\"search\"\n                   placeholder=\"Find a name, bill, issue \u2014 or paste a claim\u2026\"></textarea>\n            <button id=\"pdx-eye-clear\" class=\"pdx-eye-clear\" type=\"button\" aria-label=\"Clear search\" tabindex=\"-1\">&times;</button>\n            <kbd class=\"pdx-eye-key\" aria-hidden=\"true\">/</kbd>\n          </div>\n          <div id=\"pdx-eye-panel\" class=\"pdx-eye-panel\" role=\"listbox\" aria-label=\"Search results\"></div>\n        </div>\n      </div>\n    </div>\n";
 
   var doc = document;
   var overlay = null, mounted = false, loading = null, lastFocus = null;
@@ -389,24 +389,14 @@
           profEl.insertAdjacentHTML('afterend', '<div class="pdx-eyesw-global-h" data-eyesw-global-h>Across PolitiDex</div>');
         }
       }
-      // Pin "Ask Compass" in the dialog footer, outside the scrolling results,
-      // so it stays one tap away no matter how long the result list is.
-      var ask = (foot && foot.querySelector('[data-eyesw-ask]')) || null;
-      var stray = panel.querySelector('[data-eyesw-ask]');
-      if (stray && stray.parentNode) stray.parentNode.removeChild(stray);
-      var label = 'Ask Compass about \u2018' + q + '\u2019';
-      if (!ask) {
-        var btn = doc.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pdx-eyesw-ask';
-        btn.innerHTML = '<img src="/assets/compass-truth-north.png" alt="" width="22" height="22" decoding="async"><span></span>';
-        (foot || panel).appendChild(btn);
-        ask = btn;
-      }
-      if (foot) foot.hidden = false;
-      ask.setAttribute('data-eyesw-ask', q);
-      var sp = ask.querySelector('span');
-      if (sp && sp.textContent !== label) sp.textContent = label;
+      // Colt (Dec 27 2026): the All-Seeing Eye is the search side only. No
+      // "Ask Compass" handoff button is offered from the Eye; Compass lives in
+      // its own bottom-right overlay. Clear any stale handoff button.
+      var oldAskBtn = (foot && foot.querySelector('[data-eyesw-ask]')) || null;
+      if (oldAskBtn && oldAskBtn.parentNode) oldAskBtn.parentNode.removeChild(oldAskBtn);
+      var strayAsk = panel.querySelector('[data-eyesw-ask]');
+      if (strayAsk && strayAsk.parentNode) strayAsk.parentNode.removeChild(strayAsk);
+      if (foot) foot.hidden = true;
     } catch (e) {
     } finally {
       decorating = false;
