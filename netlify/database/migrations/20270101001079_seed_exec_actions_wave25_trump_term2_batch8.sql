@@ -92,25 +92,25 @@ BEGIN
   IF m_executive_order_14414 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14414 AND issue_key = 'rural_ag') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14414, 'rural_ag', true, 'yea_supports',
+        (m_executive_order_14414, 'rural_ag', 85, true, 'yea_supports',
          'Section 1 makes it the policy of the United States to significantly increase Federal investment in regenerative agriculture practices, research, and education. Section 3(a) directs the Secretary of Agriculture to maximize the funding of the current Regenerative Pilot Program and evaluate ways to expand its reach, including through public-private partnerships.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14414 AND issue_key = 'pesticide_rules') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14414, 'pesticide_rules', false, 'yea_supports',
+        (m_executive_order_14414, 'pesticide_rules', 55, false, 'yea_supports',
          'Section 2(a) directs the EPA Administrator to prioritize registration actions for substances that can be used as alternatives to older active ingredients, while completing human health and ecological risk assessments as required by statute. Section 2(b) directs review of registered pre-harvest desiccation uses for alignment with safety and environmental standards, including accurate labeling. Section 2(c) directs a research framework for cumulative exposure across chemical classes in the food supply.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14414 AND issue_key = 'gov_regulation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14414, 'gov_regulation', false, 'yea_supports',
+        (m_executive_order_14414, 'gov_regulation', 35, false, 'yea_supports',
          'Section 1 states the policy of spurring private-sector innovation in farm modernization by reducing red tape and strengthening public-private partnerships.', u);
     END IF;
 
@@ -169,17 +169,17 @@ BEGIN
   IF m_executive_order_14415 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14415 AND issue_key = 'strong_defense') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14415, 'strong_defense', true, 'yea_supports',
+        (m_executive_order_14415, 'strong_defense', 90, true, 'yea_supports',
          'Section 2(a) directs that on January 1, 2027, the Secretary of War and the military departments cease issuing waivers under 10 U.S.C. 4872(c)(1) except under a formal mitigation plan. Section 3 requires contractors to map critical supply chains and submit an indentured Bill of Materials. Section 4 requires contractors relying on unreliable foreign suppliers to qualify and use alternative sources.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14415 AND issue_key = 'econ_trade') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14415, 'econ_trade', false, 'yea_supports',
+        (m_executive_order_14415, 'econ_trade', 50, false, 'yea_supports',
          'Section 1 states the policy that finished military equipment and the critical materials and components needed to manufacture, maintain, sustain, and repair it are sourced domestically or from allied nations.', u);
     END IF;
 
@@ -238,17 +238,17 @@ BEGIN
   IF m_executive_order_14416 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14416 AND issue_key = 'civics_education') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14416, 'civics_education', true, 'yea_supports',
+        (m_executive_order_14416, 'civics_education', 80, true, 'yea_supports',
          'Section 1 cites the Domestic Policy Council report on the National Museum of American History and sets the policy of restoring trust in the Smithsonian. Section 2 directs named officials to use available authorities to encourage correction of the issues in the report. Section 3 directs temporary signage and exhibits on National Park Service walkways informing visitors of the report and that exhibits should be renovated.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14416 AND issue_key = 'end_dei') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14416, 'end_dei', false, 'yea_supports',
+        (m_executive_order_14416, 'end_dei', 45, false, 'yea_supports',
          'Section 1 says the report demonstrates that Smithsonian leadership views American history as a prime tool to advance ideas of social justice and the radical transformation of society, and sets the policy of addressing the issues identified in the report.', u);
     END IF;
 
@@ -307,17 +307,17 @@ BEGIN
   IF m_executive_order_14417 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14417 AND issue_key = 'military_pay_families') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14417, 'military_pay_families', true, 'yea_supports',
+        (m_executive_order_14417, 'military_pay_families', 85, true, 'yea_supports',
          'Section 2 establishes the President''s Military Spouse Commission. Section 3 directs it to develop policies addressing challenges faced by military spouses in housing, employment, healthcare, education, and deployment-related support, and to recommend actions to improve their quality of life.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14417 AND issue_key = 'strong_defense') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14417, 'strong_defense', false, 'yea_supports',
+        (m_executive_order_14417, 'strong_defense', 40, false, 'yea_supports',
          'Section 1 says military spouses are linked to the good order, readiness, and retention of the military, and that thriving military families mean a more resilient fighting force.', u);
     END IF;
 
@@ -376,25 +376,25 @@ BEGIN
   IF m_executive_order_14420 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14420 AND issue_key = 'medical_freedom') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14420, 'medical_freedom', true, 'yea_supports',
+        (m_executive_order_14420, 'medical_freedom', 85, true, 'yea_supports',
          'Section 2(a) declares Gold Standard Childhood Vaccine Recommendations in three categories, including immunizations based on shared clinical decision-making such as influenza and COVID-19. Section 2(b) supports separate single-disease MMR shots. Section 1 states that federal programs and funding should support maximal parental choice over childhood vaccines.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14420 AND issue_key = 'edu_parental') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14420, 'edu_parental', false, 'yea_supports',
+        (m_executive_order_14420, 'edu_parental', 60, false, 'yea_supports',
          'Section 4(a) directs the Attorney General to further meritorious legal actions challenging State laws that conflict with obligations related to parental authority, including obligations to provide religious and medical exemptions from childhood and adolescent immunization requirements. Section 2(d) advises states to review laws defining immunization requirements for school enrollment.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14420 AND issue_key = 'religious_liberty') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14420, 'religious_liberty', false, 'yea_supports',
+        (m_executive_order_14420, 'religious_liberty', 50, false, 'yea_supports',
          'Section 4(b) directs the Departments of Justice, Education, and HHS to ensure contractors and grantees, including States and localities, comply with obligations related to religious freedom, including obligations to provide religious exemptions from childhood and adolescent immunization requirements.', u);
     END IF;
 
@@ -453,17 +453,17 @@ BEGIN
   IF m_executive_order_14421 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14421 AND issue_key = 'grid_reliability') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14421, 'grid_reliability', true, 'yea_supports',
+        (m_executive_order_14421, 'grid_reliability', 90, true, 'yea_supports',
          'Section 1 declares a national emergency with respect to the foreign supply of bulk-power system electric equipment. Section 2(a) prohibits transactions in such equipment tied to a Covered Foreign Entity where the Secretary of Energy finds undue risk. Section 2(b) allows conditions on equipment installed earlier, including requirements to secure, replace, or remove it, while considering reliability.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14421 AND issue_key = 'cybersecurity') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14421, 'cybersecurity', false, 'yea_supports',
+        (m_executive_order_14421, 'cybersecurity', 60, false, 'yea_supports',
          'Section 1 says foreign-produced bulk-power equipment might have digital backdoors that allow a foreign country to access that equipment remotely. Section 2(a)(ii) covers transactions posing an undue risk of sabotage, subversion, unauthorized access, or malicious remote action.', u);
     END IF;
 
@@ -522,17 +522,17 @@ BEGIN
   IF m_executive_order_14422 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14422 AND issue_key = 'america_first') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14422, 'america_first', true, 'yea_supports',
+        (m_executive_order_14422, 'america_first', 70, true, 'yea_supports',
          'Section 2(b) directs the Secretary of the Interior, with the Board on Geographic Names, to rename Lake Ontario as Lake America and update federal references. Section 1 cites United States security and investment in the Great Lakes.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14422 AND issue_key = 'civics_education') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14422, 'civics_education', false, 'yea_supports',
+        (m_executive_order_14422, 'civics_education', 40, false, 'yea_supports',
          'Section 1 restates the policy announced in Executive Order 14172 of recognizing the contributions of the American people and the heritage of the Nation''s history by naming great natural landmarks for shared achievements.', u);
     END IF;
 
@@ -591,17 +591,17 @@ BEGIN
   IF m_executive_order_14423 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14423 AND issue_key = 'tech_innovation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14423, 'tech_innovation', true, 'yea_supports',
+        (m_executive_order_14423, 'tech_innovation', 75, true, 'yea_supports',
          'Section 2 establishes the Presidential Commission on the United States Space Academy. Section 3 directs the commission to propose a governance framework, curriculum, location, and implementation strategy for a NASA-led Federal academy.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14423 AND issue_key = 'strong_defense') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14423, 'strong_defense', false, 'yea_supports',
+        (m_executive_order_14423, 'strong_defense', 50, false, 'yea_supports',
          'Section 1 says the Nation must prepare the next generation, including warfighters, to secure and defend national interests in space. Section 3(b)(iii) asks for recommendations on service obligations for graduates, including service in the Armed Forces.', u);
     END IF;
 
@@ -660,41 +660,41 @@ BEGIN
   IF m_executive_order_14424 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14424 AND issue_key = 'rural_ag') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14424, 'rural_ag', true, 'yea_supports',
+        (m_executive_order_14424, 'rural_ag', 85, true, 'yea_supports',
          'Section 2 directs expanded investigations under the Packers and Stockyards Act. Section 3 directs steps to expand interstate shipment of eligible meat products and a Strengthening Processing for U.S. Ranchers guaranteed loan program for small and regional beef processors.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14424 AND issue_key = 'econ_corp_account') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14424, 'econ_corp_account', false, 'yea_supports',
+        (m_executive_order_14424, 'econ_corp_account', 60, false, 'yea_supports',
          'Section 1 names monopolistic practices by meat processors. Section 2(a) directs prioritized investigations of unfair, unjustly discriminatory, or deceptive practices and practices that restrain commerce or manipulate prices, and coordination with the DOJ Antitrust Division.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14424 AND issue_key = 'econ_smallbiz') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14424, 'econ_smallbiz', false, 'yea_supports',
+        (m_executive_order_14424, 'econ_smallbiz', 50, false, 'yea_supports',
          'Section 3(a)(ii) directs technical assistance and training programs for small and very small meat processors. Section 3(d) directs a guaranteed loan program for small and regional beef processors.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14424 AND issue_key = 'gov_regulation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14424, 'gov_regulation', false, 'yea_supports',
+        (m_executive_order_14424, 'gov_regulation', 45, false, 'yea_supports',
          'Section 3(a)(v) directs removing unnecessary Food Safety Inspection Service inspection reporting requirements and overly prescriptive requirements that do not advance essential food safety needs.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14424 AND issue_key = 'food_drug_safety') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14424, 'food_drug_safety', false, 'yea_supports',
+        (m_executive_order_14424, 'food_drug_safety', 40, false, 'yea_supports',
          'Section 3(a)(iv) directs modernizing meat inspection to sharpen focus on core food safety, boost processing efficiency and technology, and lower costs.', u);
     END IF;
 
@@ -753,17 +753,17 @@ BEGIN
   IF m_executive_order_14425 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14425 AND issue_key = 'rural_ag') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14425, 'rural_ag', true, 'yea_supports',
+        (m_executive_order_14425, 'rural_ag', 85, true, 'yea_supports',
          'Section 2 orders a report assessing agency regulations affecting ranchers. Section 3 directs determinations on delisting or downlisting gray wolves and Mexican wolves and review of depredation compensation. Section 4 directs review of authority for mandatory country-of-origin labeling for beef.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14425 AND issue_key = 'cost_living') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14425, 'cost_living', false, 'yea_supports',
+        (m_executive_order_14425, 'cost_living', 40, false, 'yea_supports',
          'Section 5 directs the head of each agency to take steps so that the measures in the order and other food production and supply measures benefit American consumers in the form of lower prices to the maximum extent possible.', u);
     END IF;
 
@@ -822,17 +822,17 @@ BEGIN
   IF m_executive_order_14426 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14426 AND issue_key = 'veterans') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14426, 'veterans', true, 'yea_supports',
+        (m_executive_order_14426, 'veterans', 90, true, 'yea_supports',
          'Section 2 directs ongoing sharing of Official Military Personnel Files and Service Treatment Records, immediate sharing at discharge, and new digital tools to streamline veterans'' applications for benefits.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14426 AND issue_key = 'econ_workers') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14426, 'econ_workers', false, 'yea_supports',
+        (m_executive_order_14426, 'econ_workers', 45, false, 'yea_supports',
          'Section 3 directs updates to the Transition Assistance Program and other workforce programs so every separating service member is connected to specific open jobs or enrolled in career and technical education, employment training, or a registered apprenticeship.', u);
     END IF;
 
@@ -891,17 +891,17 @@ BEGIN
   IF m_executive_order_14427 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14427 AND issue_key = 'energy_production') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14427, 'energy_production', true, 'yea_supports',
+        (m_executive_order_14427, 'energy_production', 65, true, 'yea_supports',
          'Section 2 amends Executive Order 13603 to add the Secretary of the Interior alongside the Secretary of Energy for delegated authority over all forms of energy under their purview and over energy production and construction, distribution and use, and to delegate section 101(c) authorities to the Interior, Commerce, and Energy Secretaries.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14427 AND issue_key = 'strong_defense') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14427, 'strong_defense', false, 'yea_supports',
+        (m_executive_order_14427, 'strong_defense', 45, false, 'yea_supports',
          'Section 1 states the order amends Executive Order 13603, which delegates presidential authorities under the Defense Production Act. Section 2 sends energy disputes that implicate national defense infrastructure or military operations to both the National Energy Dominance Council and the National Security Council.', u);
     END IF;
 
@@ -960,17 +960,17 @@ BEGIN
   IF m_executive_order_14428 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14428 AND issue_key = 'water') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14428, 'water', true, 'yea_supports',
+        (m_executive_order_14428, 'water', 80, true, 'yea_supports',
          'Section 2 revokes Executive Order 13508. Section 3(a) directs agencies to prioritize funding for projects that directly reduce nutrient and sediment run-off into the Chesapeake Bay and its tributaries, using measurable indicators such as sediment, phosphorus, and nitrogen reductions.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14428 AND issue_key = 'cost_living') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14428, 'cost_living', false, 'yea_supports',
+        (m_executive_order_14428, 'cost_living', 45, false, 'yea_supports',
          'Section 1 says localities imposed stormwater management fees, commonly referred to as rain taxes, that burden residents and small businesses. Section 3(b) directs the EPA to assess those burdens and encourage repeal or rescission of stormwater management fees.', u);
     END IF;
 
@@ -1029,25 +1029,25 @@ BEGIN
   IF m_executive_order_14429 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14429 AND issue_key = 'travel_tourism') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14429, 'travel_tourism', true, 'yea_supports',
+        (m_executive_order_14429, 'travel_tourism', 70, true, 'yea_supports',
          'Section 2(a) directs the Secretary of the Interior to allow hunting of non-listed species within Castle Mountains National Monument and Craters of the Moon National Monument and Preserve. Section 2(b) directs agencies to propose changes that expand Federal hunting, fishing, shooting, and other land access opportunities, generally allowing hunting unless a specific closure is justified.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14429 AND issue_key = 'gov_regulation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14429, 'gov_regulation', false, 'yea_supports',
+        (m_executive_order_14429, 'gov_regulation', 50, false, 'yea_supports',
          'Section 1 says hunting opportunities declined due to regulatory overreach, confusing access policies, and restrictions on hunter education. Section 2(b) directs proposed modifications to policies or regulations that prohibit or restrict access.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14429 AND issue_key = 'veterans') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14429, 'veterans', false, 'yea_supports',
+        (m_executive_order_14429, 'veterans', 35, false, 'yea_supports',
          'Section 3(c) directs the Department of Veterans Affairs to prioritize, to the extent permitted by law, grants to support outdoor hunting and fishing opportunities in its Adaptive Sports Grant Program.', u);
     END IF;
 
@@ -1106,33 +1106,33 @@ BEGIN
   IF m_executive_order_14430 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14430 AND issue_key = 'travel_tourism') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14430, 'travel_tourism', true, 'yea_supports',
+        (m_executive_order_14430, 'travel_tourism', 70, true, 'yea_supports',
          'Section 1 sets the policy of shifting from restricting recreational access to fishing toward empowering affiliated industries and coastal communities. Section 2(a) directs agencies to eliminate unnecessary restrictions that burden charter fishing businesses and limit public access. Section 6 streamlines artificial reef permitting.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14430 AND issue_key = 'gov_regulation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14430, 'gov_regulation', false, 'yea_supports',
+        (m_executive_order_14430, 'gov_regulation', 55, false, 'yea_supports',
          'Section 5(a) directs the Interior, Agriculture, and Commerce departments and the Army Corps to initiate action to suspend, revise, or rescind regulations that overly burden boaters, anglers, and outdoor businesses.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14430 AND issue_key = 'permitting_reform') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14430, 'permitting_reform', false, 'yea_supports',
+        (m_executive_order_14430, 'permitting_reform', 50, false, 'yea_supports',
          'Section 5(c) directs evaluation of permitting authorities to transition to multi-year permit terms of a minimum of 3 years with a standard presumption of renewal. Section 5(d) directs a unified interagency Special Use Permit application and a One-Stop joint permit portal.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14430 AND issue_key = 'rural_ag') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14430, 'rural_ag', false, 'yea_supports',
+        (m_executive_order_14430, 'rural_ag', 40, false, 'yea_supports',
          'Section 4(d) directs a 5-year plan so that the economic impact and value of recreational fishing, including for-hire fisheries and shoreside support industries, is fully accounted for in Federal fishery management decisions.', u);
     END IF;
 
@@ -1191,7 +1191,7 @@ BEGIN
   IF m_executive_order_14431 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14431 AND issue_key = 'h1b_visas') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
         (m_executive_order_14431, 'h1b_visas', 85, true, 'yea_opposes',
          'Section 1 says the H-1B program has been abused to undercut skilled United States labor. Section 3(a) directs the Secretaries of State, Labor, and Homeland Security to take into account whether the employer sponsor engaged in layoffs within the previous year or plans layoffs affecting similarly situated United States workers. Section 3(b) directs review of previously submitted labor condition applications.', u);
@@ -1199,9 +1199,9 @@ BEGIN
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14431 AND issue_key = 'econ_workers') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14431, 'econ_workers', false, 'yea_supports',
+        (m_executive_order_14431, 'econ_workers', 60, false, 'yea_supports',
          'Section 1 says abuse of the H-1B program harmed the wages, working conditions, and job opportunities of skilled American workers, and states the policy that agencies protect American workers from abuse of the H-1B program.', u);
     END IF;
 
@@ -1260,17 +1260,17 @@ BEGIN
   IF m_executive_order_14432 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14432 AND issue_key = 'tech_innovation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14432, 'tech_innovation', true, 'yea_supports',
+        (m_executive_order_14432, 'tech_innovation', 70, true, 'yea_supports',
          'Section 1 directs establishment of America.gov as the unified digital front door to the Federal Government. Section 4 directs the General Services Administration to establish and operate it and integrate Login.gov.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14432 AND issue_key = 'privacy_rights') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14432, 'privacy_rights', false, 'yea_supports',
+        (m_executive_order_14432, 'privacy_rights', 50, false, 'yea_supports',
          'Section 2(c) directs that unifying access not create a centralized Federal system of records concerning the American people. Section 2(d) directs protection of personal information through data minimization, secure authentication, and auditable authorization.', u);
     END IF;
 
@@ -1329,25 +1329,25 @@ BEGIN
   IF m_executive_order_14433 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14433 AND issue_key = 'healthcare') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14433, 'healthcare', true, 'yea_supports',
+        (m_executive_order_14433, 'healthcare', 70, true, 'yea_supports',
          'Section 3(a) directs a campaign across DC to reduce invasive mosquito populations by 90 percent and tick populations by 50 percent by 2028. Section 3(c) directs prize competitions or research for rapid diagnostics, prophylactics, and therapeutics for tick- and mosquito-borne diseases, and review of immunotherapy for alpha-gal syndrome.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14433 AND issue_key = 'tech_innovation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14433, 'tech_innovation', false, 'yea_supports',
+        (m_executive_order_14433, 'tech_innovation', 45, false, 'yea_supports',
          'Section 2(a) prioritizes advanced technologies including sterile insect techniques and insect control tools developed with safe and effective biotechnologies. Section 3(b) directs a regulatory framework for development and release of advanced tick and mosquito control technologies.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14433 AND issue_key = 'travel_tourism') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14433, 'travel_tourism', false, 'yea_supports',
+        (m_executive_order_14433, 'travel_tourism', 35, false, 'yea_supports',
          'Section 1 says reducing these pests enhances enjoyment of the great outdoors. Section 2(c) calls for reducing invasive tick and mosquito populations without negative effects on the natural beauty of parks, waterways, and recreational areas.', u);
     END IF;
 
@@ -1406,9 +1406,9 @@ BEGIN
   IF m_executive_order_14434 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14434 AND issue_key = 'tech_innovation') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14434, 'tech_innovation', true, 'yea_supports',
+        (m_executive_order_14434, 'tech_innovation', 60, true, 'yea_supports',
          'Section 1 sets the policy that the executive branch use Super Intelligence and SI in place of Artificial Intelligence and AI. Section 2 directs agencies to do so in official correspondence, websites, reports, and other non-statutory documents. Section 3(b) directs proposed legislative language for a Federal definition.', u);
     END IF;
 
@@ -1467,25 +1467,25 @@ BEGIN
   IF m_executive_order_14435 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14435 AND issue_key = 'cost_living') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14435, 'cost_living', true, 'yea_supports',
+        (m_executive_order_14435, 'cost_living', 80, true, 'yea_supports',
          'Section 1 cites rising diesel prices hitting farmers and truckers. Section 2 directs the Secretary of the Treasury, if authorized, to defer payment of specified diesel excise taxes incurred from October 5, 2026, through December 31, 2026, without penalties or interest.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14435 AND issue_key = 'lower_taxes') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14435, 'lower_taxes', false, 'yea_supports',
+        (m_executive_order_14435, 'lower_taxes', 60, false, 'yea_supports',
          'Section 2 defers specified diesel excise tax payments and directs the IRS not to impose penalties on dyed diesel used on highways during the period. Section 4 directs the Secretary to explore avenues, including legislation, to eliminate the obligation to pay the deferred amounts.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14435 AND issue_key = 'rural_ag') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14435, 'rural_ag', false, 'yea_supports',
+        (m_executive_order_14435, 'rural_ag', 50, false, 'yea_supports',
          'Section 7 directs the Secretary of Agriculture to coordinate with agricultural cooperatives, rural fuel distributors, and farm supply organizations to ensure adequate distribution of dyed diesel for their use in high-demand areas.', u);
     END IF;
 
@@ -1544,9 +1544,9 @@ BEGIN
   IF m_executive_order_14436 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14436 AND issue_key = 'russia_sanctions') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14436, 'russia_sanctions', true, 'yea_opposes',
+        (m_executive_order_14436, 'russia_sanctions', 75, true, 'yea_opposes',
          'Section 2 sets increases in duties on goods from the Russian Federation and certain other countries. Section 4(a) waives the application of any duties provided for in sections 112 and 113 of the Graham Act or this order, and sections 4(b) and 4(c) waive listed sanctions provisions, while stating that earlier executive orders addressing harmful activities of the Russian Federation are unaffected.', u);
     END IF;
 
@@ -1605,17 +1605,17 @@ BEGIN
   IF m_executive_order_14437 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14437 AND issue_key = 'healthcare') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14437, 'healthcare', true, 'yea_supports',
+        (m_executive_order_14437, 'healthcare', 85, true, 'yea_supports',
          'Section 2 directs establishment of a Women''s Health Division within NIH to coordinate research on women''s health conditions. Section 3 establishes the White House Women''s Health Task Force, and section 4 directs it to advance research and speed translation of women''s health research into clinical practice.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14437 AND issue_key = 'cancer_screening') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14437, 'cancer_screening', false, 'yea_supports',
+        (m_executive_order_14437, 'cancer_screening', 40, false, 'yea_supports',
          'Section 1 lists cancer among critical aspects of women''s health needing more research. Section 4(a)(i) directs strengthening research to improve prevention, early detection, diagnosis, and treatment for women and girls.', u);
     END IF;
 
@@ -1674,9 +1674,9 @@ BEGIN
   IF m_executive_order_14439 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14439 AND issue_key = 'congress_oversight') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14439, 'congress_oversight', true, 'yea_opposes',
+        (m_executive_order_14439, 'congress_oversight', 80, true, 'yea_opposes',
          'Section 1 states the policy of preventing uncoordinated disclosures of information pursuant to congressional requests. Section 2 requires contractors to notify the White House and contracting agencies of congressional requests and abide by instructions related to withholding communications determined to be protected by executive privilege. Section 4 allows contract termination or debarment for noncompliance.', u);
     END IF;
 
@@ -1735,9 +1735,9 @@ BEGIN
   IF m_executive_order_14440 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14440 AND issue_key = 'america_first') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14440, 'america_first', true, 'yea_supports',
+        (m_executive_order_14440, 'america_first', 65, true, 'yea_supports',
          'Section 1(a) renames the San Bernardino National Forest as John Wayne National Forest. Section 1(b) directs the Secretary of the Interior to rename Santiago Peak as John Wayne Peak.', u);
     END IF;
 
@@ -1794,8 +1794,13 @@ BEGIN
   END IF;
 
   IF m_executive_order_14441 IS NOT NULL THEN
-    -- Left unmapped on purpose: a routine administrative order. Executive action
-    -- issue mappings carry no weight, and a routine administrative order does not map.
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14441 AND issue_key = 'civil_service_control') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_executive_order_14441, 'civil_service_control', 30, true, 'yea_supports',
+         'Section 1 lists Department of Justice officials, starting with the Deputy Attorney General, who shall act as Attorney General during any period in which the Attorney General has died, resigned, or otherwise become unable to perform the duties of the office.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
@@ -1852,17 +1857,17 @@ BEGIN
   IF m_executive_order_14442 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14442 AND issue_key = 'border_security') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14442, 'border_security', true, 'yea_supports',
+        (m_executive_order_14442, 'border_security', 80, true, 'yea_supports',
          'Section 3 directs the Secretary of State to ensure consular officers consider whether an alien has engaged in, advocated, or expressed support for listed conduct, and whether immigrant visa applicants bear animus toward the citizens, culture, Government, institutions, or founding principles of the United States.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14442 AND issue_key = 'immig_legal') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14442, 'immig_legal', false, 'yea_opposes',
+        (m_executive_order_14442, 'immig_legal', 55, false, 'yea_opposes',
          'Section 1 says the Nation should not welcome aliens likely to take hostile actions. Section 4 directs U.S. Citizenship and Immigration Services to adjust its guidance under the Immigration and Nationality Act provisions on adjustment of status to further the objectives of the order.', u);
     END IF;
 
@@ -1921,25 +1926,25 @@ BEGIN
   IF m_executive_order_14443 IS NOT NULL THEN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14443 AND issue_key = 'tough_on_crime') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14443, 'tough_on_crime', true, 'yea_supports',
+        (m_executive_order_14443, 'tough_on_crime', 90, true, 'yea_supports',
          'Section 2 directs the Attorney General to establish the Compact. Section 3 directs model State legislation including a mandatory minimum of 30 years for listed violent offenses, life imprisonment without parole for a third serious felony, and pretrial detention of certain repeat offenders.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14443 AND issue_key = 'back_police') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14443, 'back_police', false, 'yea_supports',
+        (m_executive_order_14443, 'back_police', 60, false, 'yea_supports',
          'Section 4 directs plans to eradicate criminal gangs with federal, state, and local coordination. Section 5 directs prioritized assistance to participating states, including discretionary grants, deployment of Federal law enforcement personnel, joint task forces, and training.', u);
     END IF;
 
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14443 AND issue_key = 'school_safety') THEN
       INSERT INTO vr_measure_issues
-        (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
       VALUES
-        (m_executive_order_14443, 'school_safety', false, 'yea_supports',
+        (m_executive_order_14443, 'school_safety', 40, false, 'yea_supports',
          'Section 3(a)(vii) directs model legislation requiring that minors who commit violent offenses on school grounds or in school-sponsored activities are expelled following appropriate disciplinary proceedings.', u);
     END IF;
 
@@ -1996,8 +2001,13 @@ BEGIN
   END IF;
 
   IF m_executive_order_14444 IS NOT NULL THEN
-    -- Left unmapped on purpose: a routine administrative order. Executive action
-    -- issue mappings carry no weight, and a routine administrative order does not map.
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_executive_order_14444 AND issue_key = 'econ_workers') THEN
+      INSERT INTO vr_measure_issues
+        (measure_id, issue_key, weight, is_primary, support_meaning, rationale, source_url)
+      VALUES
+        (m_executive_order_14444, 'econ_workers', 40, true, 'yea_supports',
+         'Section 1 closes executive departments and agencies and excuses their employees from duty on December 24, 2026. Section 3 provides that the day falls within the scope of Executive Order 11582 and of 5 U.S.C. 5546 and 6103(b) as they relate to the pay and leave of employees.', u);
+    END IF;
 
     INSERT INTO vr_positions
       (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
