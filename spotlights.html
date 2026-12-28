@@ -234,6 +234,18 @@
     }
     #shub-grid .sph-hooks { margin-top: 0.15rem; }
 
+    /* Issue shelf cap: cards past the current limit stay in the grid but hidden. */
+    #shub-grid .shub-card.sph-capped { display: none; }
+    .sph-more-wrap { display: flex; justify-content: center; margin: 1.2rem 0 0.4rem; }
+    .sph-more-wrap[hidden] { display: none; }
+    .sph-show-more {
+      cursor: pointer; font: 700 0.82rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #f5d77a; background: rgba(245, 200, 66, 0.12); border: 1px solid rgba(245, 200, 66, 0.55);
+      border-radius: 999px; padding: 0.7rem 1.3rem;
+    }
+    .sph-show-more:hover { background: rgba(245, 200, 66, 0.2); }
+    .sph-show-more:focus-visible { outline: 2px solid #f5d77a; outline-offset: 2px; }
+
     .sph-note { max-width: 40rem; margin: 2.5rem auto; padding: 0 1.1rem; color: #9fb4d4; line-height: 1.6; }
     .sph-note a { color: #f5d77a; }
   </style>
@@ -270,7 +282,7 @@
 
     <!-- ISSUE SPOTLIGHTS — the same shelf markup /stances carries, so
          spotlight-hub.js paints it unchanged: scope chips (All / National /
-         Utah & Local), category-colored topic chips, search, and the grid. -->
+         State & Local, with a state dropdown), category-colored topic chips, search, and the grid. -->
     <section class="sph-section" id="sph-issues" data-sph-cat="issues" aria-label="Issue Spotlights">
       <div id="all-spotlights">
         <div class="shub-head">

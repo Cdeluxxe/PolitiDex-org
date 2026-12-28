@@ -3,6 +3,8 @@
    scripts/gen-spotlights-live.mjs from real repo and live data). Nothing here
    invents a number: a hook or card with no data is simply not drawn.
 
+   • Issue Spotlight shelf: shows 15 matching cards at first, with a "Show more"
+     button that says how many remain; filters and search keep working.
    • Issue Spotlight cards: adds a row of real hooks (politicians with a stated
      position on the Spotlight's main issue, bills on file and executive actions
      on file that touch its issues) above each card's footer.
@@ -148,6 +150,77 @@
     if (c) c.textContent = String(rows.length);
   }
 
+
+  // ── Issue Spotlight shelf: show 15 at first, then "Show more" ───────────
+  // Only on /spotlights. Cards the scope, topic or search filters hide
+  // (shub-hidden) are not counted; the cap applies to the cards that match.
+  var CAP = 15;
+  var _limit = CAP;
+  var _filterKey = null;
+
+  function currentFilterKey() {
+    var scope = document.querySelector('#shub-scope-chips .is-active');
+    var cat = document.querySelector('#shub-cat-chips .is-active');
+    var q = document.getElementById('sh-search');
+    var st = document.getElementById('shub-state');
+    return [scope ? scope.textContent : '', cat ? cat.getAttribute('data-cat') : '', q ? q.value : '', st ? st.value : ''].join('|');
+  }
+
+  function applyCap() {
+    var grid = document.getElementById('shub-grid');
+    if (!grid) return;
+    var key = currentFilterKey();
+    if (_filterKey === null) _filterKey = key;
+    else if (key !== _filterKey) { _filterKey = key; _limit = CAP; }
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.shub-card'));
+    var matching = cards.filter(function (c) { return !c.classList.contains('shub-hidden'); });
+    cards.forEach(function (c) { c.classList.remove('sph-capped'); });
+    matching.forEach(function (c, i) { if (i >= _limit) c.classList.add('sph-capped'); });
+    var shown = Math.min(_limit, matching.length);
+    var remain = matching.length - shown;
+    var btn = document.getElementById('sph-show-more');
+    if (!btn) {
+      var wrap = document.createElement('div');
+      wrap.className = 'sph-more-wrap';
+      wrap.innerHTML = '<button type="button" class="sph-show-more" id="sph-show-more" aria-controls="shub-grid"></button>';
+      grid.insertAdjacentElement('afterend', wrap);
+      btn = document.getElementById('sph-show-more');
+      btn.addEventListener('click', function () {
+        _limit += CAP;
+        applyCap();
+        var first = grid.querySelectorAll('.shub-card:not(.shub-hidden)')[shown];
+        if (first && typeof first.focus === 'function') { try { first.focus({ preventScroll: true }); } catch (e) {} }
+      });
+    }
+    btn.parentNode.hidden = remain <= 0;
+    btn.textContent = 'Show more (' + remain + ' more)';
+    var count = document.getElementById('shub-count');
+    if (count && matching.length) {
+      count.textContent = remain > 0
+        ? ('Showing ' + shown + ' of ' + matching.length + ' spotlights')
+        : (matching.length === cards.length ? ('Showing all ' + cards.length + ' spotlights') : ('Showing ' + matching.length + ' of ' + cards.length + ' spotlights'));
+    }
+  }
+
+  function watchShelf(grid) {
+    var pending = false;
+    var schedule = function () {
+      if (pending) return;
+      pending = true;
+      setTimeout(function () { pending = false; applyCap(); }, 0);
+    };
+    new MutationObserver(schedule).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    var input = document.getElementById('sh-search');
+    if (input) input.addEventListener('input', schedule);
+    var sel = document.getElementById('shub-state');
+    if (sel) sel.addEventListener('change', schedule);
+    ['shub-scope-chips', 'shub-cat-chips', 'shub-empty'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', schedule);
+    });
+    applyCap();
+  }
+
   function boot(tries) {
     var data = window.PDX_SPOTLIGHTS_LIVE;
     if (!data) {
@@ -159,7 +232,7 @@
     fill('sph-exec-grid', data.exec, function (e) { return execCard(e, data); }, 'sph-exec-n');
 
     (function waitGrid(n) {
-      if (decorateIssues(data)) return;
+      if (decorateIssues(data)) { watchShelf(document.getElementById('shub-grid')); return; }
       if (n > 60) return;
       setTimeout(function () { waitGrid(n + 1); }, 150);
     })(0);

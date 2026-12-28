@@ -58,10 +58,26 @@ ok(live.includes("/exec/' + encodeURIComponent(e.slug)"), 'executive cards link 
 const keys = [...d.bills.flatMap((b) => b.issues), ...d.exec.flatMap((e) => e.issues.map((i) => i.k))];
 ok(keys.every((k) => d.labels[k]), 'every shown issue key has a label');
 
+
 // Page wiring.
 const html = R('spotlights.html');
 ok(/\/assets\/spotlights-hero\.webp/.test(html), 'hero image kept');
 ok(/src="\/assets\/pdx-mark-header\.png"/.test(html), 'PDX mark kept');
+
+// Issue shelf cap: 15 at first, Show more reveals 15 more, filters untouched.
+ok(/var CAP = 15;/.test(live), 'issue shelf capped at 15');
+ok(live.includes("'Show more (' + remain + ' more)'"), 'Show more button says how many remain');
+ok(/#shub-grid \.shub-card\.sph-capped \{ display: none; \}/.test(html), 'capped cards hidden by CSS');
+ok(!/sph-capped|sph-show-more/.test(R('spotlight-hub.js')), 'shared shelf script (also on /stances) unchanged');
+ok(!/sph-capped|spotlights-live/.test(R('stances.html')), '/stances shelf not capped by this change');
+
+// Scope chip renamed and state dropdown added in the shared shelf.
+const hub = R('spotlight-hub.js');
+ok(!/Utah & Local/.test(hub + html), 'no hardcoded Utah & Local label left');
+ok(/label: '📍 State & Local'/.test(hub), 'scope chip reads State & Local');
+ok(/id="shub-state"/.test(hub) && /STATES\.map/.test(hub), 'state dropdown built from the 50 states');
+ok((hub.match(/'[A-Z][a-z]+(?: [A-Z][a-z]+)?'/g) || []).length >= 50, 'state list present');
+
 
 console.log((fail ? '✗' : '✓') + ' spotlights live: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
