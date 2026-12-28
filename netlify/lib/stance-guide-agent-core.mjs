@@ -30,6 +30,7 @@ import {
   verifyCompassDetailRoute,
 } from "./compass-entity-resolver.mjs";
 import { validateCompassInpageAction } from "./compass-inpage-actions.mjs";
+import { issueGuidePromptBlock } from "./compass-issue-guide.mjs";
 import { validateCursorAction } from "./compass-handsfree-cursor.mjs";
 import {
   detectBillExplainerRequest,
@@ -1135,7 +1136,7 @@ async function handleAgentRequestCore(body, deps) {
     siteKnowledge = null;
   }
 
-  const systemPrompt = buildThinkingSystemPrompt(
+  let systemPrompt = buildThinkingSystemPrompt(
     issueKeys,
     body?.preferences,
     body?.visitorLocation,
@@ -1143,6 +1144,12 @@ async function handleAgentRequestCore(body, deps) {
     siteKnowledge,
     billExplainer
   );
+  // Issue Guide: when the visitor names a canonical issue, ground Compass in
+  // that issue's locked definition, directions and family.
+  try {
+    const guide = issueGuidePromptBlock(userText);
+    if (guide) systemPrompt += "\n" + guide;
+  } catch {}
 
   try {
     const callArgs = {
