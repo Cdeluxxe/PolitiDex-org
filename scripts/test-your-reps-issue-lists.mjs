@@ -536,6 +536,35 @@ section("7 · compact row subtitle prints each seat once");
   ok(R("door1-workspace.js").indexOf("stateOfOffice(r.office)") >= 0, "state filter attribute still reads the raw office");
 }
 
+
+// ═════════════════════════════════════════════════════════════════════════════
+section("8 · candidate and nominee subtitles print the race and state once");
+{
+  const C = boot().PDXCompactOffice;
+  const cases = [
+    ["U.S. Senate — 2026 Republican Nominee (Georgia) · Georgia — U.S. Senate · Georgia", "2026 U.S. Senate Nominee · Georgia", "Mike Collins"],
+    ["U.S. Senate — 2026 Republican Candidate (Texas) · Texas — U.S. Senate · Texas", "2026 U.S. Senate Candidate · Texas", "John Cornyn"],
+    ["U.S. Senate — 2026 Democratic Nominee (Ohio Special Election) · Ohio — U.S. Senate (Special) · Ohio", "2026 U.S. Senate Nominee · Ohio", "Sherrod Brown"],
+    ["U.S. Senate — 2026 Democratic Nominee (Texas) · Texas — U.S. Senate · Texas", "2026 U.S. Senate Nominee · Texas", "Senate nominee Texas"],
+    ["U.S. Senate Candidate · Tennessee", "U.S. Senate Candidate · Tennessee", "plain Senate candidate unchanged"],
+    ["Former U.S. Senate Candidate · Utah", "Former U.S. Senate Candidate · Utah", "former Senate candidate keeps Former"],
+    ["U.S. House — 2026 Democratic Nominee (Oklahoma 2nd District) · Oklahoma — 2nd District · Oklahoma", "2026 U.S. House Nominee · OK-02 · Oklahoma", "House nominee"],
+    ["U.S. House — 2026 Democratic Nominee (Pennsylvania PA-07) · PA-07 · Pennsylvania", "2026 U.S. House Nominee · PA-07 · Pennsylvania", "House nominee with code"],
+    ["U.S. House Candidate (TX-03) · 3 · Texas", "U.S. House Candidate · TX-03 · Texas", "House candidate unchanged"],
+    ["Utah State Senate — 2026 Candidate (Senate District 19) · Senate District 19 · Utah", "2026 Utah State Senate Candidate · District 19 · Utah", "Utah Senate candidate"],
+    ["Utah House of Representatives — 2026 Candidate (House District 61) · House District 61 (Utah County) · Utah", "2026 Utah State House Candidate · District 61 · Utah", "Utah House candidate"],
+    ["Vermont State Senate Candidate (District Washington) · Washington · Vermont", "Vermont State Senate Candidate · District Washington · Vermont", "Vermont named district kept"],
+    ["Davis County Commissioner (candidate, Utah House District 16) · 16 · Utah", "Davis County Commissioner (candidate, Utah House District 16) · 16 · Utah", "sitting commissioner not relabeled"],
+  ];
+  for (const [inp, want, label] of cases) eq(C(inp), want, label + ": " + JSON.stringify(inp) + " => " + JSON.stringify(C(inp)));
+  for (const [inp] of cases) {
+    const out = C(inp);
+    const parts = out.split(" · ").map((x) => x.trim().toLowerCase());
+    ok(new Set(parts).size === parts.length, "no repeated part: " + out);
+    ok(!/—/.test(out) || !/nominee|candidate/i.test(inp) || /commissioner/i.test(inp), "no dash-joined repeat: " + out);
+  }
+}
+
 console.log(`\n${failures.length ? "✗" : "✓"} your reps issue lists: ${failures.length} failure(s), ${passed} passed`);
 for (const f of failures) console.log("   · " + f);
 process.exit(failures.length ? 1 : 0);

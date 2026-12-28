@@ -4984,10 +4984,100 @@
       return s.split(/\s*·\s*|\s+[—–]\s+|\s+-\s+/).map(function (p) { return p.trim(); }).filter(Boolean);
     }
 
+    // Candidate and nominee spellings that repeat the seat or the state:
+    //   "U.S. Senate — 2026 Republican Nominee (Georgia) · Georgia — U.S. Senate · Georgia"
+    //   "Utah State Senate — 2026 Candidate (Senate District 4) · Senate District 4 · Utah"
+    //   "Candidate, Utah House District 12 (2026) · 12 · Utah"
+    // Each becomes the race once, plus the district when there is one, plus the state once.
+    function candidateCompact(orig) {
+      var s = clean(orig);
+      if (!/\b(candidates?|nominee)\b/i.test(s)) return null;
+      // Only when being a candidate or nominee is what the row says the person is.
+      // "Davis County Commissioner (candidate, Utah House District 16)" is a commissioner.
+      var headPart = s.split(/\s*·\s*|\s*;\s*|\s+\(/)[0];
+      if (!/\b(candidates?|nominee)\b/i.test(headPart)) return null;
+      var former = /^former\b/i.test(s);
+      if (/;/.test(s)) return null;
+      var year = (s.match(/\b(20\d\d)\b/) || [])[1] || '';
+      var withdrawn = /\bwithdrawn\b/i.test(s);
+      var state = '';
+      var parts = s.split(/\s*·\s*/);
+      for (var i = parts.length - 1; i >= 0 && !state; i--) state = wholeState(parts[i]);
+      if (!state) {
+        for (var n = 0; n < NAMES.length && !state; n++) {
+          if (new RegExp('\\b' + NAMES[n] + '\\b').test(s.replace(/County/g, ''))) state = NAMES[n];
+        }
+      }
+      var yr = (former ? 'Former ' : '') + (year ? year + ' ' : '');
+      var wd = withdrawn ? ' (withdrawn)' : '';
+      if (/\bU\.?S\.?\s+Senate\b/i.test(s) && !/\bstate\b/i.test(s)) {
+        var kind = /\bnominee\b/i.test(s) ? 'Nominee' : 'Candidate';
+        return yr + 'U.S. Senate ' + kind + wd + (state ? ' · ' + state : '');
+      }
+      if ((/\bU\.?S\.?\s+House\b/i.test(s) || /\bcongressional\s+candidate\b/i.test(s)) && !/\bstate\b/i.test(s)) {
+        var kindH = /\bnominee\b/i.test(s) ? 'Nominee' : 'Candidate';
+        var code = s.match(/\b([A-Z]{2})-(\d{1,2}|AL)\b/);
+        var num = '';
+        if (code) num = /^al$/i.test(code[2]) ? 'AL' : pad(code[2]);
+        else {
+          var m = s.match(/\b(\d{1,2})(?:st|nd|rd|th)\s+(?:congressional\s+)?district\b/i) || s.match(/\bdistrict\s+(\d{1,2})\b/i);
+          if (m) num = pad(m[1]);
+          else if (/\bat[-\s]?large\b/i.test(s)) num = 'AL';
+        }
+        if (!state && code && BY_ABBR[code[1]]) state = BY_ABBR[code[1]];
+        var out = [yr + 'U.S. House ' + kindH + wd];
+        if (state && num) out.push(ABBR[state] + '-' + num);
+        if (state) out.push(state);
+        return out.join(' · ');
+      }
+      var leg = s.match(/\b(?:(Utah|UT|[A-Z][a-z]+)\s+)?(?:State\s+)?(House(?:\s+of\s+Representatives)?|Senate)\b/i);
+      var isStateLegCand = /\b(utah|state)\b/i.test(s) && /\b(house|senate)\b/i.test(s) && !/\bU\.?S\.?\b/.test(s);
+      if (isStateLegCand && leg) {
+        var chamber = /senate/i.test(leg[2]) ? 'State Senate' : 'State House';
+        var stName = state || 'Utah';
+        var dm = s.match(/\b(?:house\s+|senate\s+)?district\s+(\d{1,3}[A-Za-z]?)\b/i) || s.match(/\bdist\.\s*(\d{1,3})\b/i);
+        var dn = dm ? dm[1] : '';
+        if (!dn) {
+          var named = s.match(/\bdistrict\s+([A-Za-z][A-Za-z0-9\- ]*?)\s*(?:\(|\)|·|$)/i);
+          if (named && !/^(district)$/i.test(named[1].trim())) dn = named[1].trim();
+        }
+        if (!dn) {
+          var letter = parts.slice(1).map(function (p) { return p.trim(); }).find(function (p) { return /^[A-Z]$/.test(p); });
+          if (letter) dn = letter;
+        }
+        if (!dn) {
+          var tailNum = parts.slice(1).map(function (p) { return p.trim(); }).find(function (p) { return /^\d{1,3}[A-Za-z]?$/.test(p); });
+          if (tailNum) dn = tailNum;
+        }
+        var kindS = /\bnominee\b/i.test(s) ? 'Nominee' : 'Candidate';
+        var o = [yr + stName + ' ' + chamber + ' ' + kindS + wd];
+        if (dn) o.push('District ' + dn);
+        o.push(stName);
+        return o.join(' · ');
+      }
+      // Local candidate / nominee rows the branches above leave alone: drop a
+      // trailing state the row already names, and a repeated office phrase.
+      var lp = orig.split(/\s*·\s*/).map(function (p) { return p.trim(); }).filter(Boolean);
+      if (lp.length > 1) {
+        var last = wholeState(lp[lp.length - 1]);
+        var earlier = lp.slice(0, -1).join(' · ');
+        if (last && new RegExp(',\\s*' + last + '\\b').test(earlier)) lp = lp.slice(0, -1);
+        var office = clean(lp[0]).replace(/^candidate\s*[—–-]\s*/i, '').trim().toLowerCase();
+        if (office && lp.length > 1 && lp[1].toLowerCase().indexOf(office) === 0 && /^[^A-Za-z]*candidate\b/i.test(lp[0])) {
+          lp = ['Candidate for ' + clean(lp[0]).replace(/^candidate\s*[—–-]\s*/i, '')].concat(lp.slice(1));
+        }
+        var joined = lp.join(' · ');
+        if (joined !== orig.trim()) return joined;
+      }
+      return null;
+    }
+
     function compact(raw) {
       var orig = String(raw == null ? '' : raw);
       var s = clean(orig);
       if (!s) return orig;
+      var cand = candidateCompact(orig);
+      if (cand) return cand;
       var lead = orig.slice(0, orig.indexOf(s.charAt(0)) >= 0 ? orig.indexOf(s.charAt(0)) : 0);
       // Parentheticals: a district code or district name is kept as its own part,
       // a party note stays, an area description is dropped.
