@@ -618,10 +618,138 @@
     }, 3500 + Math.random() * 3500);
   }
 
+  /* ── Minimized Compass: working animation + unread reply alert ──────────
+     Colt's Dec 27 screen recording: after sending a question and minimizing
+     the Compass drawer, the minimized side dock gave no sign Compass was
+     still working, and the reply arrived silently. While a turn is pending
+     and the drawer is closed, the floating Compass button spins its emblem
+     inside a glowing pulsing ring and says "Compass is working…". When the
+     reply lands while the drawer is still closed, the button shows an unread
+     badge and a small "Compass answered — tap to read" pill until opened. */
+  var compassTurnPending = false;
+  var compassUnreadReply = false;
+  var compassBaseOrbLabel = '';
+
+  function compassDrawerClosed() {
+    if (!ui || !ui.chat) return false;
+    return ui.chat.hidden !== false;
+  }
+
+  function ensureCompassAlertBits() {
+    if (!ui || !ui.orbWrap) return;
+    if (!ui.workRing) {
+      var ring = doc.createElement('span');
+      ring.className = 'pdx-co-work-ring';
+      ring.setAttribute('aria-hidden', 'true');
+      ui.orbWrap.insertBefore(ring, ui.orbWrap.firstChild);
+      ui.workRing = ring;
+    }
+    if (!ui.unreadBadge) {
+      var badge = doc.createElement('span');
+      badge.className = 'pdx-co-unread-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = '1';
+      badge.hidden = true;
+      ui.orbWrap.appendChild(badge);
+      ui.unreadBadge = badge;
+    }
+    if (!ui.replyPill) {
+      var pill = doc.createElement('button');
+      pill.type = 'button';
+      pill.className = 'pdx-co-reply-pill';
+      pill.hidden = true;
+      pill.setAttribute('aria-live', 'polite');
+      pill.textContent = 'Compass answered — tap to read';
+      pill.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        try { if (isCompassTucked()) setCompassTucked(false); } catch (e) {}
+        showChat({ focus: false });
+      });
+      ui.orbWrap.appendChild(pill);
+      ui.replyPill = pill;
+    }
+    if (!ui.workStatus) {
+      var st = doc.createElement('span');
+      st.className = 'pdx-co-sr-status';
+      st.setAttribute('role', 'status');
+      st.setAttribute('aria-live', 'polite');
+      ui.orbWrap.appendChild(st);
+      ui.workStatus = st;
+    }
+  }
+
+  function syncCompassMinimizedActivity() {
+    if (!ui || !ui.root) return;
+    try { ensureCompassAlertBits(); } catch (e) {}
+    var closed = compassDrawerClosed();
+    var working = !!(compassTurnPending && closed && state === 'thinking');
+    var unread = !!(compassUnreadReply && closed && !working);
+    ui.root.setAttribute('data-compass-working', working ? 'true' : 'false');
+    ui.root.setAttribute('data-compass-unread', unread ? 'true' : 'false');
+    if (ui.orb) {
+      if (!compassBaseOrbLabel) compassBaseOrbLabel = ui.orb.getAttribute('aria-label') || 'Compass — open your guide';
+      var roamDock = ui.root.getAttribute('data-roam-mode') === 'dock';
+      var base = roamDock ? 'Compass (side-docked) — click to wake' : 'Compass — open your guide';
+      var label = working ? 'Compass is working on your question — open to see the reply'
+        : unread ? 'Compass answered — 1 unread reply, tap to read'
+        : base;
+      if (ui.orb.getAttribute('aria-label') !== label) ui.orb.setAttribute('aria-label', label);
+      if (working) ui.orb.setAttribute('aria-busy', 'true'); else ui.orb.removeAttribute('aria-busy');
+    }
+    if (ui.unreadBadge) ui.unreadBadge.hidden = !unread;
+    if (ui.replyPill) ui.replyPill.hidden = !unread;
+    if (ui.workStatus) {
+      var msg = working ? 'Compass is working on your question.' : unread ? 'Compass answered. Tap Compass to read the reply.' : '';
+      if (ui.workStatus.textContent !== msg) ui.workStatus.textContent = msg;
+    }
+    try {
+      if (tuckTabEl) {
+        tuckTabEl.classList.toggle('is-compass-working', working);
+        tuckTabEl.classList.toggle('is-compass-unread', unread);
+        if (working) tuckTabEl.setAttribute('aria-label', 'Restore Compass — Compass is working on your question');
+        else if (unread) tuckTabEl.setAttribute('aria-label', 'Restore Compass — Compass answered, tap to read');
+        else tuckTabEl.setAttribute('aria-label', 'Restore Compass');
+      }
+    } catch (e) {}
+  }
+
+  function markCompassTurnStarted() {
+    compassTurnPending = true;
+    compassUnreadReply = false;
+    syncCompassMinimizedActivity();
+  }
+
+  function markCompassTurnFinished(hasReply) {
+    var wasPending = compassTurnPending;
+    compassTurnPending = false;
+    if (wasPending && hasReply && compassDrawerClosed()) compassUnreadReply = true;
+    syncCompassMinimizedActivity();
+  }
+
+  // Client-side replies (navigation confirmations, page-nav fallbacks, hands-free
+  // cursor answers) are inserted without handleResult. If the drawer is closed
+  // when one lands, raise the same unread alert.
+  function noteCompassClientReply(reply) {
+    try {
+      if (!reply) return;
+      compassTurnPending = false;
+      if (compassDrawerClosed()) compassUnreadReply = true;
+      syncCompassMinimizedActivity();
+    } catch (e) {}
+  }
+
+  function clearCompassUnreadReply() {
+    if (!compassUnreadReply) { syncCompassMinimizedActivity(); return; }
+    compassUnreadReply = false;
+    syncCompassMinimizedActivity();
+  }
+
   function setState(next) {
     var target = next || 'idle';
     var changed = target !== state;
     state = target;
+    if (target === 'thinking' && changed) { compassTurnPending = true; compassUnreadReply = false; }
     if (ui && ui.root && ui.root.getAttribute('data-state') !== state) {
       ui.root.setAttribute('data-state', state);
     }
@@ -635,6 +763,7 @@
     }
     if (changed && typeof syncDockControls === 'function') syncDockControls();
     if (changed && typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
+    try { syncCompassMinimizedActivity(); } catch (e) {}
   }
 
   function clearIntroTimers() {
@@ -1150,6 +1279,7 @@
     ui.chat.hidden = false;
     inPlaceVoice = false;
     if (glimpseEl) glimpseEl.hidden = true;
+    try { clearCompassUnreadReply(); } catch (e) {}
     setDrawerView(opts.view === 'profile' ? 'profile' : 'chat');
     ui.root.setAttribute('data-mode', 'chat');
     ui.orb.setAttribute('aria-expanded', 'true');
@@ -1189,9 +1319,12 @@
     } else {
       stopMic(true);
       stopVoiceLoop();
-      if (!andrewActive && !andrewIsPlaying() && !clipIsPlaying()) setState('idle');
+      // Minimizing while Compass is still working keeps the thinking state so
+      // the minimized button can show its working animation.
+      if (!andrewActive && !andrewIsPlaying() && !clipIsPlaying() && !(compassTurnPending && state === 'thinking')) setState('idle');
     }
     try { ensureDockControls(); syncDockControls(); } catch (e) {}
+    try { syncCompassMinimizedActivity(); } catch (e) {}
     syncDrawerToViewport();
     if (typeof syncUnifiedSurface === 'function') syncUnifiedSurface();
     try { placeDockControls(); } catch (e) {}
@@ -1870,14 +2003,19 @@
     return card;
   }
 
+  function finishCompassTurnForResult(res) {
+    try { markCompassTurnFinished(Boolean(res && (res.reply || res.fallback_to_manual || res.mode === 'manual' || res.interrupted))); } catch (e) {}
+  }
+
   function handleResult(res, spoken) {
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
-    if (!res) { setState('idle'); return; }
+    if (!res) { setState('idle'); finishCompassTurnForResult(res); return; }
     if (res.transcript) appendMessage('user', res.transcript);
     if (res.interrupted) {
       appendMessage('system', 'Stopped and reverted.');
       clearHighlight();
       setState('idle');
+      finishCompassTurnForResult(res);
       return;
     }
     if (isGuestCapResult(res)) {
@@ -1885,6 +2023,7 @@
       renderGuestCapCard(res);
       setState('idle');
       if (voiceLoop && !micMuted()) { try { syncDockControls(); } catch (e) {} }
+      finishCompassTurnForResult(res);
       return;
     }
     if (res.fallback_to_manual || res.mode === 'manual') {
@@ -1895,6 +2034,7 @@
       // left on; keep the voice conversation listening until they tap mute.
       if (voiceLoop && micMuted()) stopVoiceLoop('Compass AI is resting — voice conversation paused.');
       else if (voiceLoop) { try { syncDockControls(); } catch (e) {} afterSpokenReply(); }
+      finishCompassTurnForResult(res);
       return;
     }
     if (res.visitor_location && res.visitor_location.zip) {
@@ -1920,6 +2060,7 @@
       ui.orb.setAttribute('aria-expanded', 'false');
     }
     finishCompassPageNavTurn(res);
+    finishCompassTurnForResult(res);
   }
 
   /* ── Sunlight Governance solution grounding (client side) ─────────────────
@@ -2009,8 +2150,19 @@
     return SET_STANCES_HOWTO.test(t) ? SET_STANCES_HOWTO_REPLY : null;
   }
   // Offline / fallback reply: site how-to first, then the Sunlight solution answer.
+  // Executive-order questions (a named order, or any question asked on an
+  // /exec/... page) never fall back to the canned Sunlight Governance answer.
+  function isExecOrderQuestion(text) {
+    var t = String(text || '');
+    if (/\bsunlight\b/i.test(t)) return false;
+    if (/\b(?:executive\s+orders?|exec\.?\s+orders?|e\.?\s?o\.?)\s*(?:no\.?\s*|number\s*|#\s*)?\d{4,5}\b/i.test(t)) return true;
+    try { return /^\/exec\/[a-z0-9]/i.test(currentPath()); } catch (e) { return false; }
+  }
   function buildLocalCompassReply(text) {
-    return buildSetStancesHowToReply(text) || buildSunlightSolutionReply(text);
+    var howto = buildSetStancesHowToReply(text);
+    if (howto) return howto;
+    if (isExecOrderQuestion(text)) return null;
+    return buildSunlightSolutionReply(text);
   }
 
   /* ── PolitiDex site map for full-site navigation ─────────────────────────
@@ -2396,6 +2548,7 @@
     if (!nav || !nav.route) return false;
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
     appendMessage('compass', nav.reply);
+    noteCompassClientReply(nav.reply);
     if (keepCompact) setGlimpse('Compass: ' + nav.reply, 'reply');
     if (nav.tile && welcomeOpen()) {
       var tileBtn = doc.querySelector('#pdx-first-visit-coach [data-pdxfc-tile="' + nav.tile + '"]');
@@ -5185,6 +5338,7 @@
   function runClientPageNavFallback(fb, spoken) {
     var keepCompact = !!(spoken && inPlaceVoice && ui && ui.chat.hidden);
     appendMessage('compass', fb.reply);
+    noteCompassClientReply(fb.reply);
     if (keepCompact) setGlimpse('Compass: ' + fb.reply, 'reply');
     executeStageDirections(fb.stage_directions);
     finishCompassPageNavTurn(fb);
@@ -5627,9 +5781,10 @@
       started = true;
       wovenWelcomes = true;
       setOverWelcome(true);
-      // Big Compass hello + spoken intro + tab tour right as Welcome appears.
-      playWelcomeVoiceIntro();
+      // Only one welcome at a time: the Compass hello waits until the main
+      // PolitiDex welcome is dismissed, then plays on its own.
       watchWelcomeClose();
+      waitForWelcomeDismissal();
     }
     if (welcomeOpen()) { onWelcomeShown(); return; }
     var poll = setInterval(function () {
@@ -6189,6 +6344,7 @@
   function dockHero(immediate) {
     if (!heroActive && !heroEl) return;
     heroActive = false;
+    try { if (dockCtlEl) placeDockControls(); } catch (e) {}
     clearHeroTimers();
     clearTourSpots();
     if (ui) ui.root.removeAttribute('data-hero-intro');
@@ -6220,6 +6376,12 @@
     if (!ui || heroActive) return;
     var s = readSettings();
     if (!s.floating || !s.welcome || s.defaultMode === 'quiet') return;
+    // Only one welcome at a time: never open the Compass "Hey, I'm Compass"
+    // hello while the main PolitiDex welcome is on screen. Wait for it to close.
+    if (welcomeOpen()) {
+      try { waitForWelcomeDismissal(); } catch (e) {}
+      return;
+    }
     heroActive = true;
     markWelcomed(true);
     ui.root.setAttribute('data-hero-intro', 'active');
@@ -6227,6 +6389,7 @@
     buildHero();
     requestAnimationFrame(function () { requestAnimationFrame(function () { if (heroEl) heroEl.classList.add('is-in'); }); });
     ensureDockControls();
+    try { placeDockControls(); } catch (e) {}
     // First welcome: mic starts muted and locked until the welcome intro finishes.
     lockFirstIntroMic();
     if (opts && opts.fromGesture) {
@@ -8244,7 +8407,10 @@
     }
     if (tuckTabEl) tuckTabEl.hidden = true;
     var inTopStrip = typeof hasUnifiedEyeBar === 'function' && hasUnifiedEyeBar() && typeof isCompassActiveSurface === 'function' && !isCompassActiveSurface() && !compassMinimized();
-    var show = readSettings().floating && ui.root && !ui.root.hidden && !inTopStrip;
+    var heroShowing = !!(heroActive && heroEl && !heroEl.hidden && !heroEl.classList.contains('is-docking'));
+    // The floating mini-controls overlapped "Not right now" on the Compass hello
+    // on phones, so they stay hidden while that welcome is open.
+    var show = readSettings().floating && ui.root && !ui.root.hidden && !inTopStrip && !heroShowing;
     dockCtlEl.hidden = !show;
     if (!show) { if (dockGhostEl) dockGhostEl.hidden = true; return; }
     var dims = viewportDims();
@@ -9714,6 +9880,7 @@ function validateCursorAction(raw, verifyPath) {
 
   function handsFreeSay(reply, spoken) {
     appendMessage('compass', reply);
+    noteCompassClientReply(reply);
     try { speak(reply, spoken ? afterSpokenReply : null); } catch (e) {}
     if (!spoken) setState('idle');
   }
