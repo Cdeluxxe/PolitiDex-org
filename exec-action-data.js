@@ -16385,7 +16385,6 @@
             "issueKey": "rural_ag",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 85,
             "plain": "Set a policy of putting more federal money into regenerative farming practices, research, and education, and told USDA to fully fund and look at expanding its Regenerative Pilot Program.",
             "rationale": "Section 1 makes it the policy of the United States to significantly increase Federal investment in regenerative agriculture practices, research, and education. Section 3(a) directs the Secretary of Agriculture to maximize the funding of the current Regenerative Pilot Program and evaluate ways to expand its reach, including through public-private partnerships."
           },
@@ -16393,7 +16392,6 @@
             "issueKey": "pesticide_rules",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 55,
             "plain": "Told the EPA to speed up review of newer pesticide ingredients, recheck the safety and labeling of chemicals used to dry crops before harvest, and study the combined health risks of chemicals in food.",
             "rationale": "Section 2(a) directs the EPA Administrator to prioritize registration actions for substances that can be used as alternatives to older active ingredients, while completing human health and ecological risk assessments as required by statute. Section 2(b) directs review of registered pre-harvest desiccation uses for alignment with safety and environmental standards, including accurate labeling. Section 2(c) directs a research framework for cumulative exposure across chemical classes in the food supply."
           },
@@ -16401,7 +16399,6 @@
             "issueKey": "gov_regulation",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 35,
             "plain": "Said it would spur private-sector farm modernization by reducing red tape.",
             "rationale": "Section 1 states the policy of spurring private-sector innovation in farm modernization by reducing red tape and strengthening public-private partnerships."
           }
@@ -16435,7 +16432,6 @@
             "issueKey": "strong_defense",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 90,
             "plain": "Cracked down on waivers that let defense contractors buy sensitive materials from adversary nations, and ordered contractors to trace defense supply chains back to raw materials and switch away from unreliable foreign suppliers.",
             "rationale": "Section 2(a) directs that on January 1, 2027, the Secretary of War and the military departments cease issuing waivers under 10 U.S.C. 4872(c)(1) except under a formal mitigation plan. Section 3 requires contractors to map critical supply chains and submit an indentured Bill of Materials. Section 4 requires contractors relying on unreliable foreign suppliers to qualify and use alternative sources."
           },
@@ -16443,7 +16439,6 @@
             "issueKey": "econ_trade",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Made it national policy that military equipment and the critical materials and parts needed to build and repair it come from the United States or allied nations.",
             "rationale": "Section 1 states the policy that finished military equipment and the critical materials and components needed to manufacture, maintain, sustain, and repair it are sourced domestically or from allied nations."
           }
@@ -16477,7 +16472,6 @@
             "issueKey": "civics_education",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 80,
             "plain": "Directed officials to use available tools to address a Domestic Policy Council report criticizing how the Smithsonian's National Museum of American History presents American history, and ordered signs outside the museum telling visitors the exhibits should be renovated.",
             "rationale": "Section 1 cites the Domestic Policy Council report on the National Museum of American History and sets the policy of restoring trust in the Smithsonian. Section 2 directs named officials to use available authorities to encourage correction of the issues in the report. Section 3 directs temporary signage and exhibits on National Park Service walkways informing visitors of the report and that exhibits should be renovated."
           },
@@ -16485,7 +16479,6 @@
             "issueKey": "end_dei",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 45,
             "plain": "Said Smithsonian leadership treats American history as a tool for social justice and radical social change, and set out to correct that approach.",
             "rationale": "Section 1 says the report demonstrates that Smithsonian leadership views American history as a prime tool to advance ideas of social justice and the radical transformation of society, and sets the policy of addressing the issues identified in the report."
           }
@@ -16519,7 +16512,6 @@
             "issueKey": "military_pay_families",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 85,
             "plain": "Created the President's Military Spouse Commission to advise on the housing, jobs, health care, education, and deployment support that military spouses and families need.",
             "rationale": "Section 2 establishes the President's Military Spouse Commission. Section 3 directs it to develop policies addressing challenges faced by military spouses in housing, employment, healthcare, education, and deployment-related support, and to recommend actions to improve their quality of life."
           },
@@ -16527,7 +16519,6 @@
             "issueKey": "strong_defense",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 40,
             "plain": "Tied support for military spouses to military readiness and keeping service members in the force.",
             "rationale": "Section 1 says military spouses are linked to the good order, readiness, and retention of the military, and that thriving military families mean a more resilient fighting force."
           }
@@ -16561,7 +16552,6 @@
             "issueKey": "medical_freedom",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 85,
             "plain": "Set Gold Standard Childhood Vaccine Recommendations that sort childhood shots into those for all children, those for high-risk groups, and those left to shared doctor and parent decisions, and backed single-disease shots and parental choice.",
             "rationale": "Section 2(a) declares Gold Standard Childhood Vaccine Recommendations in three categories, including immunizations based on shared clinical decision-making such as influenza and COVID-19. Section 2(b) supports separate single-disease MMR shots. Section 1 states that federal programs and funding should support maximal parental choice over childhood vaccines."
           },
@@ -16569,7 +16559,6 @@
             "issueKey": "edu_parental",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 60,
             "plain": "Told the Justice Department to pursue meritorious legal challenges to state laws that conflict with parental authority over childhood shots, including religious and medical exemptions from school vaccine rules.",
             "rationale": "Section 4(a) directs the Attorney General to further meritorious legal actions challenging State laws that conflict with obligations related to parental authority, including obligations to provide religious and medical exemptions from childhood and adolescent immunization requirements. Section 2(d) advises states to review laws defining immunization requirements for school enrollment."
           },
@@ -16577,7 +16566,6 @@
             "issueKey": "religious_liberty",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Directed federal agencies to make sure states and other grantees meet their obligations to offer religious exemptions from childhood vaccine requirements.",
             "rationale": "Section 4(b) directs the Departments of Justice, Education, and HHS to ensure contractors and grantees, including States and localities, comply with obligations related to religious freedom, including obligations to provide religious exemptions from childhood and adolescent immunization requirements."
           }
@@ -16611,7 +16599,6 @@
             "issueKey": "grid_reliability",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 90,
             "plain": "Declared a national emergency over foreign-made equipment for the bulk power grid and allowed the Energy Secretary to ban risky purchases of that equipment or require older equipment to be secured, replaced, or removed.",
             "rationale": "Section 1 declares a national emergency with respect to the foreign supply of bulk-power system electric equipment. Section 2(a) prohibits transactions in such equipment tied to a Covered Foreign Entity where the Secretary of Energy finds undue risk. Section 2(b) allows conditions on equipment installed earlier, including requirements to secure, replace, or remove it, while considering reliability."
           },
@@ -16619,7 +16606,6 @@
             "issueKey": "cybersecurity",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 60,
             "plain": "Targeted foreign grid equipment that could carry hidden digital backdoors letting a foreign country reach it remotely, and equipment that poses a risk of sabotage or unauthorized access.",
             "rationale": "Section 1 says foreign-produced bulk-power equipment might have digital backdoors that allow a foreign country to access that equipment remotely. Section 2(a)(ii) covers transactions posing an undue risk of sabotage, subversion, unauthorized access, or malicious remote action."
           }
@@ -16653,7 +16639,6 @@
             "issueKey": "america_first",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 70,
             "plain": "Directed the Interior Department and the Board on Geographic Names to rename Lake Ontario as Lake America, citing the United States role in protecting and investing in the Great Lakes.",
             "rationale": "Section 2(b) directs the Secretary of the Interior, with the Board on Geographic Names, to rename Lake Ontario as Lake America and update federal references. Section 1 cites United States security and investment in the Great Lakes."
           },
@@ -16661,7 +16646,6 @@
             "issueKey": "civics_education",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 40,
             "plain": "Continued the policy of naming major natural landmarks to honor American history and shared achievements.",
             "rationale": "Section 1 restates the policy announced in Executive Order 14172 of recognizing the contributions of the American people and the heritage of the Nation's history by naming great natural landmarks for shared achievements."
           }
@@ -16695,7 +16679,6 @@
             "issueKey": "tech_innovation",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 75,
             "plain": "Created a presidential commission to plan a NASA-led United States Space Academy to train future astronauts, scientists, engineers, and space workers.",
             "rationale": "Section 2 establishes the Presidential Commission on the United States Space Academy. Section 3 directs the commission to propose a governance framework, curriculum, location, and implementation strategy for a NASA-led Federal academy."
           },
@@ -16703,7 +16686,6 @@
             "issueKey": "strong_defense",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Included future warfighters in the space workforce the academy would train, and asked the commission to address graduate service in the Armed Forces.",
             "rationale": "Section 1 says the Nation must prepare the next generation, including warfighters, to secure and defend national interests in space. Section 3(b)(iii) asks for recommendations on service obligations for graduates, including service in the Armed Forces."
           }
@@ -16737,7 +16719,6 @@
             "issueKey": "rural_ag",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 85,
             "plain": "Ordered stronger enforcement against unfair meatpacker practices, easier interstate sales of state-inspected meat, and a guaranteed loan program for small and regional beef processors.",
             "rationale": "Section 2 directs expanded investigations under the Packers and Stockyards Act. Section 3 directs steps to expand interstate shipment of eligible meat products and a Strengthening Processing for U.S. Ranchers guaranteed loan program for small and regional beef processors."
           },
@@ -16745,7 +16726,6 @@
             "issueKey": "econ_corp_account",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 60,
             "plain": "Directed USDA to investigate meatpackers for unfair, deceptive, or monopolistic practices and price manipulation, and to refer cases to the Justice Department's antitrust division.",
             "rationale": "Section 1 names monopolistic practices by meat processors. Section 2(a) directs prioritized investigations of unfair, unjustly discriminatory, or deceptive practices and practices that restrain commerce or manipulate prices, and coordination with the DOJ Antitrust Division."
           },
@@ -16753,7 +16733,6 @@
             "issueKey": "econ_smallbiz",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Set up training and technical help for small and very small meat processors and a loan program to help small and regional processors keep operating and grow.",
             "rationale": "Section 3(a)(ii) directs technical assistance and training programs for small and very small meat processors. Section 3(d) directs a guaranteed loan program for small and regional beef processors."
           },
@@ -16761,7 +16740,6 @@
             "issueKey": "gov_regulation",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 45,
             "plain": "Told USDA to remove unnecessary meat inspection reporting and overly detailed requirements that do not serve core food safety.",
             "rationale": "Section 3(a)(v) directs removing unnecessary Food Safety Inspection Service inspection reporting requirements and overly prescriptive requirements that do not advance essential food safety needs."
           },
@@ -16769,7 +16747,6 @@
             "issueKey": "food_drug_safety",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 40,
             "plain": "Directed USDA to modernize meat inspection so it focuses more sharply on core food safety.",
             "rationale": "Section 3(a)(iv) directs modernizing meat inspection to sharpen focus on core food safety, boost processing efficiency and technology, and lower costs."
           }
@@ -16803,7 +16780,6 @@
             "issueKey": "rural_ag",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 85,
             "plain": "Ordered a review of federal rules affecting ranchers, steps toward delisting gray wolves and Mexican wolves that prey on livestock, faster payment of predator loss claims, and a review of mandatory country-of-origin labels for beef.",
             "rationale": "Section 2 orders a report assessing agency regulations affecting ranchers. Section 3 directs determinations on delisting or downlisting gray wolves and Mexican wolves and review of depredation compensation. Section 4 directs review of authority for mandatory country-of-origin labeling for beef."
           },
@@ -16811,7 +16787,6 @@
             "issueKey": "cost_living",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 40,
             "plain": "Told every agency to make sure the ranching measures, and other food supply actions, help American consumers through lower prices as much as possible.",
             "rationale": "Section 5 directs the head of each agency to take steps so that the measures in the order and other food production and supply measures benefit American consumers in the form of lower prices to the maximum extent possible."
           }
@@ -16845,7 +16820,6 @@
             "issueKey": "veterans",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 90,
             "plain": "Required the Defense Department and VA to share military personnel and medical records right away when a service member leaves, and to build digital tools that speed up veterans' benefit applications.",
             "rationale": "Section 2 directs ongoing sharing of Official Military Personnel Files and Service Treatment Records, immediate sharing at discharge, and new digital tools to streamline veterans' applications for benefits."
           },
@@ -16853,7 +16827,6 @@
             "issueKey": "econ_workers",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 45,
             "plain": "Updated transition programs so service members leaving active duty are connected to open jobs or enrolled in training or apprenticeships before they separate.",
             "rationale": "Section 3 directs updates to the Transition Assistance Program and other workforce programs so every separating service member is connected to specific open jobs or enrolled in career and technical education, employment training, or a registered apprenticeship."
           }
@@ -16887,7 +16860,6 @@
             "issueKey": "energy_production",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 65,
             "plain": "Gave the Interior Secretary the same Defense Production Act energy powers as the Energy Secretary, so either can act on energy production, construction, and distribution.",
             "rationale": "Section 2 amends Executive Order 13603 to add the Secretary of the Interior alongside the Secretary of Energy for delegated authority over all forms of energy under their purview and over energy production and construction, distribution and use, and to delegate section 101(c) authorities to the Interior, Commerce, and Energy Secretaries."
           },
@@ -16895,7 +16867,6 @@
             "issueKey": "strong_defense",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 45,
             "plain": "Adjusted which cabinet secretaries hold delegated Defense Production Act powers over national defense resources.",
             "rationale": "Section 1 states the order amends Executive Order 13603, which delegates presidential authorities under the Defense Production Act. Section 2 sends energy disputes that implicate national defense infrastructure or military operations to both the National Energy Dominance Council and the National Security Council."
           }
@@ -16929,7 +16900,6 @@
             "issueKey": "water",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 80,
             "plain": "Revoked the 2009 Chesapeake Bay order and told agencies to focus Chesapeake Bay funding on projects that directly cut nutrient and sediment runoff and improve water quality.",
             "rationale": "Section 2 revokes Executive Order 13508. Section 3(a) directs agencies to prioritize funding for projects that directly reduce nutrient and sediment run-off into the Chesapeake Bay and its tributaries, using measurable indicators such as sediment, phosphorus, and nitrogen reductions."
           },
@@ -16937,7 +16907,6 @@
             "issueKey": "cost_living",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 45,
             "plain": "Directed the EPA to work with Chesapeake Bay states to encourage repeal of local stormwater fees, called rain taxes, that add costs for residents.",
             "rationale": "Section 1 says localities imposed stormwater management fees, commonly referred to as rain taxes, that burden residents and small businesses. Section 3(b) directs the EPA to assess those burdens and encourage repeal or rescission of stormwater management fees."
           }
@@ -16971,7 +16940,6 @@
             "issueKey": "travel_tourism",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 70,
             "plain": "Opened two national monuments to hunting and told federal land agencies to expand hunting, fishing, and shooting access on federal lands, generally allowing hunting unless a closure is justified.",
             "rationale": "Section 2(a) directs the Secretary of the Interior to allow hunting of non-listed species within Castle Mountains National Monument and Craters of the Moon National Monument and Preserve. Section 2(b) directs agencies to propose changes that expand Federal hunting, fishing, shooting, and other land access opportunities, generally allowing hunting unless a specific closure is justified."
           },
@@ -16979,7 +16947,6 @@
             "issueKey": "gov_regulation",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Said hunting access had been limited by federal regulatory overreach and confusing access rules, and ordered changes to policies that restrict access.",
             "rationale": "Section 1 says hunting opportunities declined due to regulatory overreach, confusing access policies, and restrictions on hunter education. Section 2(b) directs proposed modifications to policies or regulations that prohibit or restrict access."
           },
@@ -16987,7 +16954,6 @@
             "issueKey": "veterans",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 35,
             "plain": "Told the VA to prioritize grants that support outdoor hunting and fishing in its Adaptive Sports Grant Program.",
             "rationale": "Section 3(c) directs the Department of Veterans Affairs to prioritize, to the extent permitted by law, grants to support outdoor hunting and fishing opportunities in its Adaptive Sports Grant Program."
           }
@@ -17021,7 +16987,6 @@
             "issueKey": "travel_tourism",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 70,
             "plain": "Shifted federal ocean policy toward recreational saltwater fishing, directing agencies to remove unnecessary limits on anglers, boaters, and charter businesses and to speed up permits for reefs and fishing access.",
             "rationale": "Section 1 sets the policy of shifting from restricting recreational access to fishing toward empowering affiliated industries and coastal communities. Section 2(a) directs agencies to eliminate unnecessary restrictions that burden charter fishing businesses and limit public access. Section 6 streamlines artificial reef permitting."
           },
@@ -17029,7 +16994,6 @@
             "issueKey": "gov_regulation",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 55,
             "plain": "Ordered agencies to suspend, revise, or rescind rules that overly burden boaters, anglers, and outdoor businesses.",
             "rationale": "Section 5(a) directs the Interior, Agriculture, and Commerce departments and the Army Corps to initiate action to suspend, revise, or rescind regulations that overly burden boaters, anglers, and outdoor businesses."
           },
@@ -17037,7 +17001,6 @@
             "issueKey": "permitting_reform",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Told agencies to consider multi-year fishing and boating permits of at least three years with a presumption of renewal, and to build a single one-stop permit portal.",
             "rationale": "Section 5(c) directs evaluation of permitting authorities to transition to multi-year permit terms of a minimum of 3 years with a standard presumption of renewal. Section 5(d) directs a unified interagency Special Use Permit application and a One-Stop joint permit portal."
           },
@@ -17045,7 +17008,6 @@
             "issueKey": "rural_ag",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 40,
             "plain": "Directed that the economic value of recreational fishing, including charter and shoreside businesses, be fully counted in federal fishery decisions.",
             "rationale": "Section 4(d) directs a 5-year plan so that the economic impact and value of recreational fishing, including for-hire fisheries and shoreside support industries, is fully accounted for in Federal fishery management decisions."
           }
@@ -17079,7 +17041,6 @@
             "issueKey": "h1b_visas",
             "direction": "opposes",
             "isPrimary": true,
-            "weight": 85,
             "plain": "Told visa and labor agencies to weigh whether an H-1B employer recently laid off similar American workers, and ordered a Labor Department review of past H-1B wage filings for possible enforcement.",
             "rationale": "Section 1 says the H-1B program has been abused to undercut skilled United States labor. Section 3(a) directs the Secretaries of State, Labor, and Homeland Security to take into account whether the employer sponsor engaged in layoffs within the previous year or plans layoffs affecting similarly situated United States workers. Section 3(b) directs review of previously submitted labor condition applications."
           },
@@ -17087,7 +17048,6 @@
             "issueKey": "econ_workers",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 60,
             "plain": "Set a policy of protecting American workers from H-1B abuse that the order says pushes down pay and replaces laid-off American workers.",
             "rationale": "Section 1 says abuse of the H-1B program harmed the wages, working conditions, and job opportunities of skilled American workers, and states the policy that agencies protect American workers from abuse of the H-1B program."
           }
@@ -17121,7 +17081,6 @@
             "issueKey": "tech_innovation",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 70,
             "plain": "Ordered the creation of America.gov as one secure online front door where people can sign in, ask questions in plain language, and complete federal services without visiting the websites of several agencies.",
             "rationale": "Section 1 directs establishment of America.gov as the unified digital front door to the Federal Government. Section 4 directs the General Services Administration to establish and operate it and integrate Login.gov."
           },
@@ -17129,7 +17088,6 @@
             "issueKey": "privacy_rights",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Required America.gov to protect personal information through data minimization and secure sign-in, and to avoid creating one central federal database about Americans.",
             "rationale": "Section 2(c) directs that unifying access not create a centralized Federal system of records concerning the American people. Section 2(d) directs protection of personal information through data minimization, secure authentication, and auditable authorization."
           }
@@ -17163,7 +17121,6 @@
             "issueKey": "healthcare",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 70,
             "plain": "Ordered a campaign to cut invasive mosquitoes and ticks in Washington, D.C., and directed research prizes for faster tests, prevention, and treatments for diseases they spread, such as Lyme disease.",
             "rationale": "Section 3(a) directs a campaign across DC to reduce invasive mosquito populations by 90 percent and tick populations by 50 percent by 2028. Section 3(c) directs prize competitions or research for rapid diagnostics, prophylactics, and therapeutics for tick- and mosquito-borne diseases, and review of immunotherapy for alpha-gal syndrome."
           },
@@ -17171,7 +17128,6 @@
             "issueKey": "tech_innovation",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 45,
             "plain": "Pushed non-chemical pest control technologies, such as sterile insect methods and safe biotechnology tools, and a framework for developing and releasing them.",
             "rationale": "Section 2(a) prioritizes advanced technologies including sterile insect techniques and insect control tools developed with safe and effective biotechnologies. Section 3(b) directs a regulatory framework for development and release of advanced tick and mosquito control technologies."
           },
@@ -17179,7 +17135,6 @@
             "issueKey": "travel_tourism",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 35,
             "plain": "Aimed the pest control effort at making parks, waterways, and outdoor recreation areas more enjoyable.",
             "rationale": "Section 1 says reducing these pests enhances enjoyment of the great outdoors. Section 2(c) calls for reducing invasive tick and mosquito populations without negative effects on the natural beauty of parks, waterways, and recreational areas."
           }
@@ -17213,7 +17168,6 @@
             "issueKey": "tech_innovation",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 60,
             "plain": "Directed federal agencies to use the terms Super Intelligence and SI instead of Artificial Intelligence and AI in official communications, and ordered draft legislative language for a federal definition.",
             "rationale": "Section 1 sets the policy that the executive branch use Super Intelligence and SI in place of Artificial Intelligence and AI. Section 2 directs agencies to do so in official correspondence, websites, reports, and other non-statutory documents. Section 3(b) directs proposed legislative language for a Federal definition."
           }
@@ -17247,7 +17201,6 @@
             "issueKey": "cost_living",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 80,
             "plain": "Directed the Treasury to defer certain diesel fuel excise tax payments from October 5 through December 31, 2026, without penalties or interest, to ease high diesel prices for farmers and truckers.",
             "rationale": "Section 1 cites rising diesel prices hitting farmers and truckers. Section 2 directs the Secretary of the Treasury, if authorized, to defer payment of specified diesel excise taxes incurred from October 5, 2026, through December 31, 2026, without penalties or interest."
           },
@@ -17255,7 +17208,6 @@
             "issueKey": "lower_taxes",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 60,
             "plain": "Paused diesel fuel tax payments and related penalties for a set period, and told the Treasury to look for ways, including legislation, to forgive the deferred amounts.",
             "rationale": "Section 2 defers specified diesel excise tax payments and directs the IRS not to impose penalties on dyed diesel used on highways during the period. Section 4 directs the Secretary to explore avenues, including legislation, to eliminate the obligation to pay the deferred amounts."
           },
@@ -17263,7 +17215,6 @@
             "issueKey": "rural_ag",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 50,
             "plain": "Told USDA to work with farm cooperatives and rural fuel distributors so dyed diesel reaches farmers in high-demand areas.",
             "rationale": "Section 7 directs the Secretary of Agriculture to coordinate with agricultural cooperatives, rural fuel distributors, and farm supply organizations to ensure adequate distribution of dyed diesel for their use in high-demand areas."
           }
@@ -17297,7 +17248,6 @@
             "issueKey": "russia_sanctions",
             "direction": "opposes",
             "isPrimary": true,
-            "weight": 75,
             "plain": "Waived the new duties and sanctions in the Graham Act aimed at Russia, including a 500 percent duty on Russian goods, while leaving earlier Russia sanctions orders in place.",
             "rationale": "Section 2 sets increases in duties on goods from the Russian Federation and certain other countries. Section 4(a) waives the application of any duties provided for in sections 112 and 113 of the Graham Act or this order, and sections 4(b) and 4(c) waive listed sanctions provisions, while stating that earlier executive orders addressing harmful activities of the Russian Federation are unaffected."
           }
@@ -17331,7 +17281,6 @@
             "issueKey": "healthcare",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 85,
             "plain": "Created a Women's Health Division at the National Institutes of Health and a White House Women's Health Task Force to expand research on conditions that affect women and turn that research into better care.",
             "rationale": "Section 2 directs establishment of a Women's Health Division within NIH to coordinate research on women's health conditions. Section 3 establishes the White House Women's Health Task Force, and section 4 directs it to advance research and speed translation of women's health research into clinical practice."
           },
@@ -17339,7 +17288,6 @@
             "issueKey": "cancer_screening",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 40,
             "plain": "Named cancer among the women's health conditions needing more research, and directed the task force to push early detection and prevention.",
             "rationale": "Section 1 lists cancer among critical aspects of women's health needing more research. Section 4(a)(i) directs strengthening research to improve prevention, early detection, diagnosis, and treatment for women and girls."
           }
@@ -17373,7 +17321,6 @@
             "issueKey": "congress_oversight",
             "direction": "opposes",
             "isPrimary": true,
-            "weight": 80,
             "plain": "Required federal contractors and subcontractors to notify the White House and their contracting agency of any congressional request about their work with the executive branch, and to follow instructions to withhold material claimed as privileged.",
             "rationale": "Section 1 states the policy of preventing uncoordinated disclosures of information pursuant to congressional requests. Section 2 requires contractors to notify the White House and contracting agencies of congressional requests and abide by instructions related to withholding communications determined to be protected by executive privilege. Section 4 allows contract termination or debarment for noncompliance."
           }
@@ -17407,7 +17354,6 @@
             "issueKey": "america_first",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 65,
             "plain": "Renamed the San Bernardino National Forest as John Wayne National Forest and directed the Interior Secretary to rename Santiago Peak in California as John Wayne Peak.",
             "rationale": "Section 1(a) renames the San Bernardino National Forest as John Wayne National Forest. Section 1(b) directs the Secretary of the Interior to rename Santiago Peak as John Wayne Peak."
           }
@@ -17436,16 +17382,7 @@
         "frCitation": "91 FR 82639",
         "frDocumentNumber": "2026-25444",
         "publishedAt": "2026-12-14",
-        "issues": [
-          {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": true,
-            "weight": 30,
-            "plain": "Set the order of Justice Department officials who would serve as acting Attorney General if the Attorney General dies, resigns, or cannot serve.",
-            "rationale": "Section 1 lists Department of Justice officials, starting with the Deputy Attorney General, who shall act as Attorney General during any period in which the Attorney General has died, resigned, or otherwise become unable to perform the duties of the office."
-          }
-        ],
+        "issues": [],
         "status": [
           {
             "status": "in_force",
@@ -17475,7 +17412,6 @@
             "issueKey": "border_security",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 80,
             "plain": "Told consular officers to consider whether visa applicants have supported crimes such as sex crimes, trafficking, or violence against police, or shown hostility toward Americans, when deciding whether to issue a visa.",
             "rationale": "Section 3 directs the Secretary of State to ensure consular officers consider whether an alien has engaged in, advocated, or expressed support for listed conduct, and whether immigrant visa applicants bear animus toward the citizens, culture, Government, institutions, or founding principles of the United States."
           },
@@ -17483,7 +17419,6 @@
             "issueKey": "immig_legal",
             "direction": "opposes",
             "isPrimary": false,
-            "weight": 55,
             "plain": "Tightened screening of visa applicants and told immigration services to adjust guidance on green card applications to carry out the order.",
             "rationale": "Section 1 says the Nation should not welcome aliens likely to take hostile actions. Section 4 directs U.S. Citizenship and Immigration Services to adjust its guidance under the Immigration and Nationality Act provisions on adjustment of status to further the objectives of the order."
           }
@@ -17517,7 +17452,6 @@
             "issueKey": "tough_on_crime",
             "direction": "advances",
             "isPrimary": true,
-            "weight": 90,
             "plain": "Created a National Compact to Defeat Violent Crime and ordered model state laws with 30-year minimum sentences for serious violent crimes, life without parole for a third serious felony, and pretrial detention for repeat felony offenders.",
             "rationale": "Section 2 directs the Attorney General to establish the Compact. Section 3 directs model State legislation including a mandatory minimum of 30 years for listed violent offenses, life imprisonment without parole for a third serious felony, and pretrial detention of certain repeat offenders."
           },
@@ -17525,7 +17459,6 @@
             "issueKey": "back_police",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 60,
             "plain": "Promised participating states priority for federal grants, federal law enforcement deployments, joint task forces, and training to dismantle criminal gangs.",
             "rationale": "Section 4 directs plans to eradicate criminal gangs with federal, state, and local coordination. Section 5 directs prioritized assistance to participating states, including discretionary grants, deployment of Federal law enforcement personnel, joint task forces, and training."
           },
@@ -17533,7 +17466,6 @@
             "issueKey": "school_safety",
             "direction": "advances",
             "isPrimary": false,
-            "weight": 40,
             "plain": "Included in the model state laws a requirement that minors who commit violent offenses on school grounds or at school activities be expelled.",
             "rationale": "Section 3(a)(vii) directs model legislation requiring that minors who commit violent offenses on school grounds or in school-sponsored activities are expelled following appropriate disciplinary proceedings."
           }
@@ -17562,16 +17494,7 @@
         "frCitation": "91 FR 83711",
         "frDocumentNumber": "2026-25792",
         "publishedAt": "2026-12-17",
-        "issues": [
-          {
-            "issueKey": "econ_workers",
-            "direction": "advances",
-            "isPrimary": true,
-            "weight": 40,
-            "plain": "Closed federal executive departments and agencies on December 24, 2026, and excused employees from duty that day, with holiday pay and leave rules applying.",
-            "rationale": "Section 1 closes executive departments and agencies and excuses their employees from duty on December 24, 2026. Section 3 provides that the day falls within the scope of Executive Order 11582 and of 5 U.S.C. 5546 and 6103(b) as they relate to the pay and leave of employees."
-          }
-        ],
+        "issues": [],
         "status": [
           {
             "status": "in_force",
