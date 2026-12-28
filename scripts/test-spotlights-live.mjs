@@ -54,8 +54,25 @@ ok(d.exec.every((e) => { const a = bySlug.get(e.slug); return a && a.actionClass
 ok(d.exec.every((e) => e.issueCount > 0 && e.issues.length > 0 && e.issues.every((i) => ['advances', 'opposes'].includes(i.d))), 'executive spotlights carry real issue mappings');
 ok(live.includes("/exec/' + encodeURIComponent(e.slug)"), 'executive cards link to /exec/<slug>');
 
+// Politician cards: top topic pills from real stated-position and record data.
+ok(d.politicians.every((p) => Array.isArray(p.issues) && p.issues.length > 0 && p.issues.length <= 4), 'every politician spotlight carries up to 4 top issues');
+ok(d.politicians.every((p) => new Set(p.issues).size === p.issues.length && p.issues.length <= p.statedIssues), 'politician top issues are distinct and within the stated-issue count');
+ok(live.includes('sph-pol-card') && live.includes("topicPills(p.issues, p.statedIssues, data)"), 'politician cards render their top topic pills');
+ok(live.includes('data-sph-stated-issues'), 'politician cards carry the gold hero stat');
+ok(!/Stated positions on ' \+ plural/.test(live), 'old bare stated-positions pill replaced on politician cards');
+
+// Bill cards: one gold issues-touched pill; mapped provisions only when different; enacted date from bill history.
+ok(live.includes("b.provisions !== b.issueCount"), 'bill cards drop the mapped-provisions pill when it repeats the issues-touched count');
+ok(d.bills.every((b) => b.status !== 'enacted' || /^\d{4}-\d{2}-\d{2}$/.test(b.enactedDate || '')), 'every enacted bill spotlight carries its enacted date');
+ok(d.bills.every((b) => { const h = (docs[b.congress + '|' + b.number] || {}).h || []; return h.some((x) => x.d === b.enactedDate && /^(Became law|Signed by the President)/i.test(String(x.a || ''))); }), 'bill enacted dates come from the bill history');
+ok(live.includes('📅 Enacted '), 'bill cards show the enacted date');
+
+// One gold hero stat style across all three tabs.
+ok((live.match(/sph-hook sph-hook--count/g) || []).length >= 3, 'politician, bill and executive cards all use the gold hero stat pill');
+ok(/Gold hero stat, shared by Politician, Bill and Executive Action cards\./.test(R('spotlights.html')), 'gold hero stat documented as shared across tabs');
+
 // Labels exist for every key shown.
-const keys = [...d.bills.flatMap((b) => b.issues), ...d.exec.flatMap((e) => e.issues.map((i) => i.k))];
+const keys = [...d.politicians.flatMap((p) => p.issues || []), ...d.bills.flatMap((b) => b.issues), ...d.exec.flatMap((e) => e.issues.map((i) => i.k))];
 ok(keys.every((k) => d.labels[k]), 'every shown issue key has a label');
 
 

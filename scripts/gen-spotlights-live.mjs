@@ -19,6 +19,12 @@
 //   • Politician Spotlights — the 12 politicians with the most distinct issues
 //     carrying a stated position (same union as above), with record depth from
 //     db/spotlights-record-depth-snapshot.json (voting-record API summaries).
+//     Each also carries its top 4 issues: ranked by stated-position cards on
+//     that issue (static stance files + live pipeline cards counted in
+//     db/spotlights-politician-topics-snapshot.json), ties broken by the number
+//     of official record items mapped to the issue (same snapshot), then key.
+//   • Bill Spotlights also carry the enacted date, read from the bill's own
+//     history in db/bill-docs.json ("Became law", else "Signed by the President").
 //   • Bill Spotlights — landmark federal bills: enacted first, then passed by a
 //     chamber, full bills (H.R. / S.) ahead of joint resolutions such as CRA
 //     disapprovals, 119th Congress ahead of earlier ones, ranked by distinct
@@ -62,6 +68,7 @@ export function build() {
   const issueMap = w.ISSUE_MAP || {};
   const live = J('db/stated-positions-live-keys-snapshot.json');
   const depth = J('db/spotlights-record-depth-snapshot.json');
+  const topics = J('db/spotlights-politician-topics-snapshot.json');
 
   const personKeys = new Map();
   const add = (pid, k) => { if (!k) return; if (!personKeys.has(pid)) personKeys.set(pid, new Set()); personKeys.get(pid).add(k); };
@@ -121,6 +128,18 @@ export function build() {
     const p = roster[pid];
     const d = depth.summaries[pid] || null;
     if (!d) throw new Error('no record-depth snapshot for ' + pid);
+    const t = topics.politicians[pid];
+    if (!t) throw new Error('no politician-topics snapshot for ' + pid);
+    const statedCards = {};
+    for (const c of staticStances[pid] || []) if (c && c.issueKey) statedCards[c.issueKey] = (statedCards[c.issueKey] || 0) + 1;
+    for (const [k, n] of Object.entries(t.liveStatedCards || {})) statedCards[k] = (statedCards[k] || 0) + n;
+    const recordByIssue = t.recordByIssue || {};
+    const topIssues = [...personKeys.get(pid)]
+      .sort((a, b) =>
+        (statedCards[b] || 0) - (statedCards[a] || 0) ||
+        (recordByIssue[b] || 0) - (recordByIssue[a] || 0) ||
+        a.localeCompare(b))
+      .slice(0, 4);
     return {
       pid,
       name: p.name,
@@ -129,6 +148,7 @@ export function build() {
       photo: p.photo || '',
       statedIssues: n,
       record: { total: d.totalRecords, votes: d.votes, mappedIssues: d.mappedIssues },
+      issues: topIssues,
     };
   });
 
@@ -143,6 +163,11 @@ export function build() {
     b.all.length - a.all.length ||
     b.provisions - a.provisions ||
     a.key.localeCompare(b.key));
+  const enactedDate = (key) => {
+    const h = (docs[key] && docs[key].h) || [];
+    const law = h.find((x) => /^Became law/i.test(String(x.a || ''))) || h.find((x) => /^Signed by the President/i.test(String(x.a || '')));
+    return law && /^\d{4}-\d{2}-\d{2}$/.test(String(law.d || '')) ? law.d : '';
+  };
   const billCards = billPool.slice(0, 12).map((b) => ({
     congress: b.congress,
     number: b.number,
@@ -150,6 +175,7 @@ export function build() {
     title: b.title,
     status: b.status,
     statusLabel: b.statusLabel,
+    enactedDate: b.status === 'enacted' ? enactedDate(b.key) : '',
     issueCount: b.all.length,
     provisions: b.provisions,
     issues: b.all.slice(0, 4),
@@ -173,6 +199,7 @@ export function build() {
   const labels = {};
   const want = new Set();
   billCards.forEach((b) => b.issues.forEach((k) => want.add(k)));
+  politicians.forEach((p) => p.issues.forEach((k) => want.add(k)));
   execCards.forEach((e) => e.issues.forEach((i) => want.add(i.k)));
   Object.values(issues).forEach((h) => h.primary && want.add(h.primary));
   for (const k of [...want].sort()) {
@@ -184,6 +211,7 @@ export function build() {
     generatedFrom: {
       liveStanceSnapshot: live.fetchedAt,
       recordDepthSnapshot: depth.fetchedAt,
+      politicianTopicsSnapshot: topics.fetchedAt,
     },
     totals: {
       issueSpotlights: index.length,

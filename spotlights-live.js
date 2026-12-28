@@ -9,7 +9,13 @@
      position on the Spotlight's main issue, bills on file and executive actions
      on file that touch its issues) above each card's footer.
    • Politician Spotlights: featured politicians, deepest stated-position record
-     first, each linking to /p/<pid>.
+     first, each linking to /p/<pid>. Each card carries a gold hero stat
+     (stated issues and recorded votes or official actions), the issues mapped
+     in the record, and its top topic pills.
+   • Bill Spotlights: one gold hero stat (issues touched); the mapped-provisions
+     pill only appears when it differs from the issues touched, and the enacted
+     date is shown when the bill history has it.
+   • Every tab uses the same gold hero stat pill (sph-hook--count).
    • Bill Spotlights: landmark enacted bills, each linking to /b/<congress>/<number>.
    • Executive Action Spotlights: seeded executive orders, each linking to /exec/<slug>. */
 (function () {
@@ -64,29 +70,41 @@
   }
 
   // ── Politician Spotlights ────────────────────────────────────────────────
-  function recordLine(p) {
+  // Gold hero stat: stated-position depth plus the official record (recorded
+  // votes, or official actions on file when the person casts no votes).
+  function politicianHero(p) {
     var r = p.record || {};
-    var parts = [];
-    if (r.votes > 0) parts.push(plural(r.votes, 'recorded vote', 'recorded votes'));
-    else if (r.total > 0) parts.push(plural(r.total, 'official action', 'official actions') + ' on file');
-    if (r.mappedIssues > 0) parts.push(plural(r.mappedIssues, 'issue', 'issues') + ' mapped in the record');
+    var parts = [plural(p.statedIssues, 'stated issue', 'stated issues')];
+    if (r.votes > 0) parts.push(plural(r.votes, 'vote', 'votes'));
+    else if (r.total > 0) parts.push(plural(r.total, 'official action', 'official actions'));
     return parts.join(' · ');
   }
 
-  function politicianCard(p) {
+  function topicPills(keys, total, data) {
+    var shown = keys || [];
+    var tags = shown.map(function (k) {
+      return '<span class="sph-live-tag"' + tagStyle(k) + '>' + esc(label(k, data)) + '</span>';
+    }).join('');
+    var more = total > shown.length ? '<span class="sph-live-tag sph-live-tag--more">+' + (total - shown.length) + ' more</span>' : '';
+    return tags ? '<span class="sph-live-tags">' + tags + more + '</span>' : '';
+  }
+
+  function politicianCard(p, data) {
     var where = [p.office, p.state].filter(Boolean).join(' · ');
     var photo = p.photo
       ? '<img class="sph-pol-photo" src="' + esc(p.photo) + '" alt="" loading="lazy" decoding="async" width="64" height="64" />'
       : '<span class="sph-pol-photo sph-pol-photo--empty" aria-hidden="true">🏛️</span>';
-    var rec = recordLine(p);
+    var r = p.record || {};
+    var mapped = r.mappedIssues > 0
+      ? '<span class="sph-hook">🗳️ ' + plural(r.mappedIssues, 'issue', 'issues') + ' mapped in the record</span>'
+      : '';
     return '<a class="sph-live-card sph-pol-card" href="/p/' + encodeURIComponent(p.pid) + '" aria-label="Open the profile of ' + esc(p.name) + '">' +
       '<span class="sph-pol-top">' + photo +
         '<span class="sph-pol-id"><span class="sph-live-title">' + esc(p.name) + '</span>' +
         (where ? '<span class="sph-live-meta">' + esc(where) + '</span>' : '') + '</span></span>' +
-      '<span class="sph-hooks">' +
-        '<span class="sph-hook">🗣️ Stated positions on ' + plural(p.statedIssues, 'issue', 'issues') + '</span>' +
-        (rec ? '<span class="sph-hook">🗳️ ' + esc(rec) + '</span>' : '') +
-      '</span>' +
+      '<span class="sph-hooks"><span class="sph-hook sph-hook--count" data-sph-stated-issues="' + Number(p.statedIssues || 0) + '">🗣️ ' + esc(politicianHero(p)) + '</span>' +
+        mapped + '</span>' +
+      topicPills(p.issues, p.statedIssues, data) +
       '<span class="sph-live-cta">View profile →</span>' +
     '</a>';
   }
@@ -108,8 +126,9 @@
       '<span class="sph-live-top"><span class="sph-live-kicker">' + esc(b.number) + ' · ' + esc(b.congress) + 'th Congress</span>' +
         (b.statusLabel ? '<span class="sph-live-status">' + esc(b.statusLabel) + '</span>' : '') + '</span>' +
       '<span class="sph-live-title">' + esc(billTitle(b)) + '</span>' +
-      '<span class="sph-hooks"><span class="sph-hook">🎯 ' + plural(b.issueCount, 'issue', 'issues') + ' touched</span>' +
-        (b.provisions > 0 ? '<span class="sph-hook">📑 ' + plural(b.provisions, 'mapped provision', 'mapped provisions') + '</span>' : '') + '</span>' +
+      '<span class="sph-hooks"><span class="sph-hook sph-hook--count" data-sph-issue-count="' + Number(b.issueCount || 0) + '">🎯 ' + plural(b.issueCount, 'issue', 'issues') + ' touched</span>' +
+        (b.provisions > 0 && b.provisions !== b.issueCount ? '<span class="sph-hook">📑 ' + plural(b.provisions, 'mapped provision', 'mapped provisions') + '</span>' : '') +
+        (b.enactedDate ? '<span class="sph-hook">📅 Enacted ' + esc(fmtDate(b.enactedDate)) + '</span>' : '') + '</span>' +
       (tags ? '<span class="sph-live-tags">' + tags + more + '</span>' : '') +
       '<span class="sph-live-cta">View bill →</span>' +
     '</a>';
@@ -227,7 +246,7 @@
       if (tries > 40) return;
       return setTimeout(function () { boot(tries + 1); }, 150);
     }
-    fill('sph-pol-grid', data.politicians, politicianCard, 'sph-pol-n');
+    fill('sph-pol-grid', data.politicians, function (p) { return politicianCard(p, data); }, 'sph-pol-n');
     fill('sph-bill-grid', data.bills, function (b) { return billCard(b, data); }, 'sph-bill-n');
     fill('sph-exec-grid', data.exec, function (e) { return execCard(e, data); }, 'sph-exec-n');
 

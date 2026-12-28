@@ -10,7 +10,8 @@
   window.PDX_SPOTLIGHTS_LIVE = {
  "generatedFrom": {
   "liveStanceSnapshot": "2026-12-27",
-  "recordDepthSnapshot": "2026-12-27"
+  "recordDepthSnapshot": "2026-12-27",
+  "politicianTopicsSnapshot": "2026-12-27"
  },
  "totals": {
   "issueSpotlights": 60,
@@ -49,11 +50,13 @@
   "enviro_energy": "Energy Independence",
   "family_support": "Help Families with Kids",
   "financial_regulation": "Bank & Financial Rules",
+  "foreign_balance": "Strategic Engagement",
   "free_speech": "Free Speech Protections",
   "gov_regulation": "Cut Federal Red Tape",
   "gov_services": "Invest in Public Services",
   "gov_transparency": "Transparency & Anti-Corruption",
   "gov_waste": "Cut Waste, Not Services",
+  "gun_rights": "Protect Gun Rights",
   "gun_safety": "Stronger Gun Safety Laws",
   "health_balance": "Lower Costs, Keep Coverage",
   "health_drug_prices": "Lower Prescription Drug Prices",
@@ -70,6 +73,8 @@
   "immigration_reform": "Pathways to Citizenship",
   "infrastructure": "Rebuild Roads & Bridges",
   "institutional_homebuyers": "Big Investors Buying Homes",
+  "israel_support": "Support for Israel",
+  "justice_reform": "Criminal Justice Reform",
   "lands_energy": "Energy & Resource Development",
   "lgbtq_rights": "Protect LGBTQ+ Rights",
   "lower_taxes": "Cut Income & Business Taxes",
@@ -82,11 +87,14 @@
   "property_rights": "Private Property Rights",
   "property_tax": "Lower Property Taxes (Housing)",
   "public_schools": "Invest in Public Schools",
+  "restraint": "Diplomacy & Restraint",
   "rural_ag": "Farmers & Rural Communities",
   "sanctuary_cities": "End Sanctuary Cities",
   "school_choice": "School Choice & Education Freedom",
   "social_security": "Protect Social Security & Medicare",
+  "states_federal_power": "Whose Rule Governs: State or Federal",
   "strong_defense": "Peace Through Strength",
+  "taiwan_support": "Support for Taiwan",
   "tariffs_authority": "Tariffs & Trade Authority",
   "tariffs_china": "Tariffs on China & Unfair Trade",
   "tariffs_growth": "Tariffs & American Industry",
@@ -472,7 +480,13 @@
     "total": 357,
     "votes": 343,
     "mappedIssues": 174
-   }
+   },
+   "issues": [
+    "privacy_rights",
+    "cut_spending",
+    "gov_transparency",
+    "gun_rights"
+   ]
   },
   {
    "pid": "trump",
@@ -485,7 +499,13 @@
     "total": 458,
     "votes": 0,
     "mappedIssues": 156
-   }
+   },
+   "issues": [
+    "cut_spending",
+    "privacy_rights",
+    "medical_freedom",
+    "lower_taxes"
+   ]
   },
   {
    "pid": "angus_king",
@@ -498,7 +518,13 @@
     "total": 266,
     "votes": 266,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "strong_defense",
+    "energy_production",
+    "climate_action",
+    "foreign_balance"
+   ]
   },
   {
    "pid": "thune",
@@ -511,7 +537,13 @@
     "total": 266,
     "votes": 266,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "national_debt",
+    "cut_spending",
+    "immig_fentanyl",
+    "lower_taxes"
+   ]
   },
   {
    "pid": "cantwell",
@@ -524,7 +556,13 @@
     "total": 262,
     "votes": 262,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "energy_production",
+    "tech_innovation",
+    "infrastructure",
+    "econ_trade"
+   ]
   },
   {
    "pid": "booker",
@@ -537,7 +575,13 @@
     "total": 266,
     "votes": 266,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "israel_support",
+    "healthcare",
+    "immigration_reform",
+    "justice_reform"
+   ]
   },
   {
    "pid": "crapo",
@@ -550,7 +594,13 @@
     "total": 262,
     "votes": 262,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "national_debt",
+    "gov_regulation",
+    "health_drug_prices",
+    "lower_taxes"
+   ]
   },
   {
    "pid": "kaine",
@@ -563,7 +613,13 @@
     "total": 266,
     "votes": 266,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "strong_defense",
+    "israel_support",
+    "restraint",
+    "healthcare"
+   ]
   },
   {
    "pid": "durbin",
@@ -576,7 +632,13 @@
     "total": 266,
     "votes": 266,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "israel_support",
+    "healthcare",
+    "health_drug_prices",
+    "gun_safety"
+   ]
   },
   {
    "pid": "mike_johnson",
@@ -589,7 +651,13 @@
     "total": 283,
     "votes": 283,
     "mappedIssues": 166
-   }
+   },
+   "issues": [
+    "border_security",
+    "national_debt",
+    "cut_spending",
+    "lower_taxes"
+   ]
   },
   {
    "pid": "cruz",
@@ -602,7 +670,13 @@
     "total": 266,
     "votes": 266,
     "mappedIssues": 142
-   }
+   },
+   "issues": [
+    "energy_production",
+    "border_security",
+    "israel_support",
+    "states_federal_power"
+   ]
   },
   {
    "pid": "vance",
@@ -615,7 +689,13 @@
     "total": 48,
     "votes": 48,
     "mappedIssues": 47
-   }
+   },
+   "issues": [
+    "israel_support",
+    "immig_fentanyl",
+    "privacy_rights",
+    "taiwan_support"
+   ]
   }
  ],
  "bills": [
@@ -626,6 +706,7 @@
    "title": "H.R. 1 — One Big Beautiful Bill Act (reconciliation, title II of H. Con. Res. 14)",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2025-07-04",
    "issueCount": 32,
    "provisions": 32,
    "issues": [
@@ -642,6 +723,7 @@
    "title": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2025-11-12",
    "issueCount": 30,
    "provisions": 30,
    "issues": [
@@ -658,6 +740,7 @@
    "title": "Farm, Food, and National Security Act of 2026",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2026-12-23",
    "issueCount": 26,
    "provisions": 26,
    "issues": [
@@ -674,6 +757,7 @@
    "title": "Consolidated Appropriations Act, 2026",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2026-02-03",
    "issueCount": 26,
    "provisions": 26,
    "issues": [
@@ -690,6 +774,7 @@
    "title": "National Defense Authorization Act for Fiscal Year 2026",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2025-12-18",
    "issueCount": 13,
    "provisions": 13,
    "issues": [
@@ -706,6 +791,7 @@
    "title": "21st Century ROAD to Housing Act",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2026-07-11",
    "issueCount": 12,
    "provisions": 12,
    "issues": [
@@ -722,6 +808,7 @@
    "title": "Full-Year Continuing Appropriations and Extensions Act, 2025",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2025-03-15",
    "issueCount": 10,
    "provisions": 10,
    "issues": [
@@ -738,6 +825,7 @@
    "title": "Rescissions Act of 2025",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2025-07-24",
    "issueCount": 9,
    "provisions": 9,
    "issues": [
@@ -754,6 +842,7 @@
    "title": "SUPPORT for Patients and Communities Reauthorization Act",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2025-12-01",
    "issueCount": 6,
    "provisions": 6,
    "issues": [
@@ -770,6 +859,7 @@
    "title": "Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act)",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2025-07-18",
    "issueCount": 5,
    "provisions": 5,
    "issues": [
@@ -786,6 +876,7 @@
    "title": "Secure America Act",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2026-06-10",
    "issueCount": 4,
    "provisions": 4,
    "issues": [
@@ -802,6 +893,7 @@
    "title": "Crow Tribe Water Rights Settlement Amendments Act of 2025",
    "status": "enacted",
    "statusLabel": "Enacted — became law",
+   "enactedDate": "2026-10-15",
    "issueCount": 4,
    "provisions": 4,
    "issues": [
