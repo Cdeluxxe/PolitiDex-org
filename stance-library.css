@@ -711,3 +711,10 @@ html.ig-drawer-open, html.ig-drawer-open body { overflow: hidden; }
 .sl-sec-empty { padding: 0.6rem 0; color: #8ea4c6; font-size: 0.86rem; }
 .sl-polfilter-empty { margin: -0.2rem 0 0.6rem; color: #9fb4d4; font-size: 0.86rem; }
 .sl-polfilter-empty[hidden] { display: none !important; }
+
+/* "Your Rep" — the visitor's own representatives, floated to the top of each
+   Supported / Opposed / Mixed group. Same quiet pill as the bill roll call. */
+.sl-pol-name .pdx-your-rep { display: inline-block; vertical-align: middle; margin-left: 0.35rem; white-space: nowrap; font: 700 0.58rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: #7dd3fc; background: rgba(125, 211, 252, 0.12); border: 1px solid rgba(125, 211, 252, 0.3); border-radius: 999px; padding: 0.14rem 0.4rem; }
+
+/* Stance cards: the office line stays on one line and ends in an ellipsis rather than wrapping. */
+.sl-pol-office { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }

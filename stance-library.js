@@ -615,10 +615,28 @@
     if (meta.photo) return '<img class="sl-pol-photo" src="' + esc(meta.photo) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
     return '<span class="sl-pol-ph-fallback" aria-hidden="true">' + esc(meta.icon || '🏛') + '</span>';
   }
+  // The "Your Rep" badge, same quiet pill the bill roll call prints (bd-rel).
+  function yourRepBadge(pid) {
+    try {
+      var YR = G('PDXYourReps');
+      return (YR && typeof YR.badge === 'function') ? (YR.badge(pid) || '') : '';
+    } catch (e) { return ''; }
+  }
+
   function polCardHtml(p, issueKey) {
     var meta = polMeta(p.id);
     var name = polName(p.id);
     var office = [meta.office, meta.district].filter(Boolean).join(' · ');
+    try {
+      var CO = G('PDXCompactOffice');
+      if (office && typeof CO === 'function') {
+        // Same seat, printed once: add the state only when neither field names it.
+        var withState = office;
+        if (meta.state && office.toLowerCase().indexOf(String(meta.state).toLowerCase()) < 0) withState += ' · ' + meta.state;
+        office = CO(withState) || office;
+        if (office === withState && withState !== [meta.office, meta.district].filter(Boolean).join(' · ')) office = [meta.office, meta.district].filter(Boolean).join(' · ');
+      }
+    } catch (e) {}
     var PS = G('PDXStance');
     var pill = (PS && typeof PS.stancePill === 'function') ? PS.stancePill(p.stance) : '';
     var texts = p.cards.map(function (card) {
@@ -634,8 +652,8 @@
     return '<div class="sl-pol" data-sl-find="' + esc(find) + '">' +
       '<div class="sl-pol-top">' + polPhoto(p.id, meta) +
         '<div class="sl-pol-id">' +
-          '<div class="sl-pol-name">' + esc(name) + partyTag(meta.party) + '</div>' +
-          (office ? '<div class="sl-pol-office">' + esc(office) + '</div>' : '') +
+          '<div class="sl-pol-name">' + esc(name) + partyTag(meta.party) + yourRepBadge(p.id) + '</div>' +
+          (office ? '<div class="sl-pol-office" title="' + esc(office) + '">' + esc(office) + '</div>' : '') +
         '</div>' +
       '</div>' +
       '<div class="sl-pol-sig">' + pill + '</div>' +
@@ -765,6 +783,17 @@
         return polName(a.id).localeCompare(polName(b2.id));
       });
     });
+    // YOUR REPS FIRST. With saved reps or a location, the visitor's own
+    // representatives lead each stance group; the group's own order is kept
+    // within the reps and within everyone else (stable partition).
+    try {
+      var YR = G('PDXYourReps');
+      if (YR && typeof YR.prioritize === 'function') {
+        Object.keys(buckets).forEach(function (bk) {
+          buckets[bk] = YR.prioritize(buckets[bk], function (p) { return p.id; });
+        });
+      }
+    } catch (eYr) {}
 
     var jnav = STANCE_ORDER.map(function (s) {
       var n = buckets[s.key].length;
@@ -780,8 +809,7 @@
           '<span class="sl-sec-title">' + esc(s.label) + '</span>' +
           '<span class="sl-sec-n">' + list.length + '</span></div>' +
         '<div class="sl-polgrid">' + list.map(function (p) { return polCardHtml(p, issueKey); }).join('') + '</div>' +
-        (list.length > POL_PAGE ? '<button type="button" class="sl-more" data-sl-more="' + s.key + '">Show more (' +
-          (list.length - POL_PAGE) + ' remaining)</button>' : '') +
+        (list.length > POL_PAGE ? '<button type="button" class="sl-more" data-sl-more="' + s.key + '">Show all ' + list.length + '</button>' : '') +
         '<div class="sl-sec-empty" hidden>No politicians in this group match your filter.</div>' +
       '</section>';
     }).join('');
@@ -886,9 +914,12 @@
       });
       var more = sec.querySelector('[data-sl-more]');
       if (more) {
-        var remaining = matched - visible;
-        more.hidden = remaining <= 0;
-        more.textContent = 'Show more (' + remaining + ' remaining)';
+        // 15 cards by default; "Show all N" opens the whole group (N is the
+        // count matching the quick filter) and flips to "Show fewer".
+        var expanded = shown > POL_PAGE && visible > POL_PAGE;
+        more.hidden = matched <= POL_PAGE && !expanded;
+        more.textContent = expanded ? 'Show fewer' : ('Show all ' + matched);
+        more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
       }
       var empty = sec.querySelector('.sl-sec-empty');
       if (empty) empty.hidden = !(terms.length && matched === 0);
@@ -1105,7 +1136,8 @@
         var msec = moreBtn.closest('.sl-sec');
         if (msec) {
           var cur = parseInt(msec.getAttribute('data-sl-shown') || POL_PAGE, 10) || POL_PAGE;
-          msec.setAttribute('data-sl-shown', String(cur + POL_PAGE));
+          // One tap opens the whole group; the next folds it back to 15.
+          msec.setAttribute('data-sl-shown', String(cur > POL_PAGE ? POL_PAGE : 1000000));
           applyPolLimits(false);
         }
         return;
@@ -1238,6 +1270,12 @@
       if (issueKey && ensureIndex() && _index[issueKey]) renderDetail(issueKey);
     },
     repaintForTree: repaintShelvesForTree,
+    // _detailHtml(key) is for the test harness: the issue detail markup, including
+    // the Supported / Opposed / Mixed groups, without needing a mounted document.
+    _detailHtml: function (issueKey) {
+      if (!ensureIndex() || !_index[issueKey]) return '';
+      return detailHtml(issueKey);
+    },
     _view: function () {
       if (!ensureIndex()) return null;
       var save = { fkind: state.fkind, fkey: state.fkey, query: state.query };
