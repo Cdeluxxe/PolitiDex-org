@@ -4,7 +4,8 @@
 // of another district
 // ─────────────────────────────────────────────────────────────────────────────
 // The Key Races row for a curated Utah area is one race per COUNTY: Weber's
-// State House race is HD-9 (Jake Sawyer), Davis's is HD-15 (Ariel Defay). A
+// State House race is HD-9 (Angela Choberka from Jan. 1, 2027; Jake Sawyer
+// before that), Davis's is HD-15 (Ariel Defay). A
 // North Ogden reader whose address is in HD-7 was told "Holds this seat now:
 // Jake Sawyer" under "Utah · District 7", and the HD-7 member and Republican
 // nominee, Ryan D. Wilcox, was dropped from the race list. A Layton reader in
@@ -91,13 +92,15 @@ const noDesk = desk(NO), laDesk = desk(LA);
 eq(role(noDesk, "ryan_d_wilcox"), "incumbent", "HD-7: Ryan D. Wilcox is on the race as its member");
 eq(role(noDesk, "bianca_mittendorf"), "candidate", "HD-7: Bianca Mittendorf is a candidate");
 eq(role(noDesk, "jake_sawyer"), null, "HD-7: Jake Sawyer is not on the race");
-eq(role(laDesk, "stewart_e_barlow"), "incumbent", "HD-17: Stewart E. Barlow is on the race as its member");
-eq(role(laDesk, "lili_bitner"), "candidate", "HD-17: Lili Bitner is a candidate");
+// Jan. 1, 2027 changeover: certified winner Lili Bitner holds HD-17; Stewart E. Barlow left the seat.
+eq(role(laDesk, "lili_bitner"), "incumbent", "HD-17: Lili Bitner is on the race as its member");
+ok(role(laDesk, "stewart_e_barlow") !== "incumbent", "HD-17: Stewart E. Barlow is not the sitting member");
 eq(role(laDesk, "eric_last"), "candidate", "HD-17: Eric Last is a candidate");
 eq(role(laDesk, "defay_h15"), null, "HD-17: Ariel Defay is not on the race");
 
 console.log("   ── 3 · the county race still answers for its own district");
-eq(holder(boot({ state: "Utah", city: "Ogden", county: "Weber County", district: "1", stateSenateDistrict: "5", stateHouseDistrict: "9" })).pid, "jake_sawyer", "Weber HD-9: Jake Sawyer");
+// Jan. 1, 2027 changeover: certified winner Angela Choberka holds Weber HD-9.
+eq(holder(boot({ state: "Utah", city: "Ogden", county: "Weber County", district: "1", stateSenateDistrict: "5", stateHouseDistrict: "9" })).pid, "angela_choberka", "Weber HD-9: Angela Choberka");
 eq(holder(boot({ state: "Utah", city: "Kaysville", county: "Davis County", district: "2", stateSenateDistrict: "6", stateHouseDistrict: "15" })).pid, "defay_h15", "Davis HD-15: Ariel Defay");
 
 if (failures.length) {

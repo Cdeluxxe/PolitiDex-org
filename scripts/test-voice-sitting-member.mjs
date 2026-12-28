@@ -316,8 +316,11 @@ const RET_SRC = (() => {
 // strings are the roster's own two dialects: "Utah · District 2" for a member of
 // Congress and "UT District 16" for a state legislator.
 const PEOPLE = {
-  tlee: { name: "Trevor Lee", office: "Utah State Representative", state: "UT District 16", party: "R" },
-  sadams: { name: "Stuart Adams", office: "Utah State Senator", state: "UT District 7", party: "R" },
+  tlee: { name: "Trevor Lee", office: "Former Utah State Representative", state: "UT District 16", party: "R" },
+  sadams: { name: "Stuart Adams", office: "Former Utah State Senator", state: "UT District 7", party: "R" },
+  // Jan. 1, 2027 changeover: certified winners for Layton HD-16 and SD-7.
+  bob_j_stevenson_ut: { name: "Bob J Stevenson", office: "Utah State Representative", state: "UT District 16", party: "R" },
+  stephanie_hollist: { name: "Stephanie Hollist", office: "Utah State Senator", state: "UT District 7", party: "R" },
   maloy: { name: "Celeste Maloy", office: "U.S. Representative", state: "Utah · District 2", party: "R" },
   chew_h68: { name: "Scott Chew", office: "Utah State Representative", state: "UT District 68", party: "R" },
   mo_rep5: { name: "Emanuel Cleaver", office: "U.S. Representative", state: "Missouri · MO-5", party: "D" },
@@ -339,8 +342,8 @@ const LAYTON = {
   // seat key → [district number, pid, display name, board alias]
   cards: {
     house: ["2", "maloy", "Celeste Maloy", "ut-cd-2"],
-    statesenate: ["7", "sadams", "Stuart Adams", "ut-sd-7"],
-    statehouse: ["16", "tlee", "Trevor Lee", "ut-hd-16"],
+    statesenate: ["7", "stephanie_hollist", "Stephanie Hollist", "ut-sd-7"],
+    statehouse: ["16", "bob_j_stevenson_ut", "Bob J Stevenson", "ut-hd-16"],
   },
 };
 const KC = {
@@ -658,7 +661,7 @@ section("6 · a seat the roster holds nobody for stays empty, and says so plainl
   // gate says so in those words — so the two legislative pids stand and the
   // reader gets a working door to each person's file instead of a false vacancy.
   has(cardFor(ch, "State House", "16"),
-    'The member who holds this seat is on file. <a class="pdxvr-name" href="/p/tlee">Open the person file</a>',
+    'The member who holds this seat is on file. <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Open the person file</a>',
     "cold index: HD-16's card reads as a vacancy while the people index is still empty. An index with no\n" +
     "    rows is a page mid-load, not a seat whose member resigned, and the pid resolved fine");
   // …AND THE CONGRESSIONAL CARD IS THE REAL EMPTY FILE. _pdxUsHouseSeat reads the
@@ -677,13 +680,13 @@ section("6 · a seat the roster holds nobody for stays empty, and says so plainl
   // ONE SEAT NAMED, ITS NEIGHBOURS NOT. The live index holds Trevor Lee's row and
   // nobody else's: HD-16 prints the name, SD-7 falls to the middle sentence, and
   // CD-2 falls to the empty one. A loaded name in one card fills no other card.
-  const partial = voiceCtx(LAYTON, { live: { tlee: PEOPLE.tlee } });
+  const partial = voiceCtx(LAYTON, { live: { bob_j_stevenson_ut: PEOPLE.bob_j_stevenson_ut } });
   partial.paint();
   const ph = partial.list();
-  has(cardFor(ph, "State House", "16"), 'Sitting member: <a class="pdxvr-name" href="/p/tlee">Trevor Lee</a>',
+  has(cardFor(ph, "State House", "16"), 'Sitting member: <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Bob J Stevenson</a>',
     "partial index: the one seat the index can name lost its name because its neighbours could not be named");
   has(cardFor(ph, "State Senate", "7"),
-    'The member who holds this seat is on file. <a class="pdxvr-name" href="/p/sadams">Open the person file</a>',
+    'The member who holds this seat is on file. <a class="pdxvr-name" href="/p/stephanie_hollist">Open the person file</a>',
     "partial index: SD-7's card does not fall to the on-file sentence. Its pid resolved and the index holds\n" +
     "    no row to name them — that is neither a name nor a vacancy, and the printer has a third sentence\n" +
     "    for exactly it");
@@ -874,7 +877,9 @@ section("8 · the card's key rules the pid: mismatch dropped, thin row improved"
 // pages in one visit disagreeing about who the reader's senator is, with the
 // louder one wrong.
 const SLATE_PEOPLE = Object.assign({}, PEOPLE, {
-  jstevenson: { name: "Jerry Stevenson", office: "Utah State Senator", state: "UT District 6", party: "R" },
+  jstevenson: { name: "Jerry Stevenson", office: "Former Utah State Senator", state: "UT District 6", party: "R" },
+  // Jan. 1, 2027 changeover: certified SD-6 winner.
+  tamara_tran_kaysville: { name: "Tamara Tran", office: "Utah State Senator", state: "UT District 6", party: "R" },
   // THE LITE ROW, AND IT IS A REAL SHAPE: the live index lists people it has not
   // merged a display name onto yet. This one also belongs to another district.
   defay: { office: "Utah State Representative", state: "UT District 15", party: "R" },
@@ -908,7 +913,7 @@ const DAVIS_SLATE = {
   eq(lvl(reps, "statehouse").district, "16", "slate: the reader's own pinned HD-16 was overwritten by the county's slate");
 
   // AND THE HALLWAY CORRECTS BOTH, FROM THE TABLE KEYED ON THIS CARD'S NUMBER.
-  const seats = { house: ["2", "maloy", "Celeste Maloy", "ut-cd-2"], statesenate: ["7", "sadams", "Stuart Adams", "ut-sd-7"], statehouse: ["16", "tlee", "Trevor Lee", "ut-hd-16"] };
+  const seats = { house: ["2", "maloy", "Celeste Maloy", "ut-cd-2"], statesenate: ["7", "stephanie_hollist", "Stephanie Hollist", "ut-sd-7"], statehouse: ["16", "bob_j_stevenson_ut", "Bob J Stevenson", "ut-hd-16"] };
   v.paint();
   const html = v.list();
   for (const key of Object.keys(seats)) {
@@ -972,11 +977,11 @@ const DAVIS_SLATE = {
   const v = voiceCtx(LAYTON, { live: SLATE_PEOPLE, pid: { statesenate: "jstevenson" } });
   v.paint();
   const html = v.list();
-  eq(seatOf(v.win, "statesenate").pid, "sadams",
+  eq(seatOf(v.win, "statesenate").pid, "stephanie_hollist",
     "pinned pid: a remembered District 6 pid still sits on the District 7 card when no slate is on the\n" +
     "    page — the correction is the card's key, not the absence of a county slate");
-  has(cardFor(html, "State Senate", "7"), 'Sitting member: <a class="pdxvr-name" href="/p/sadams">Stuart Adams</a>',
-    "pinned pid: the SD-7 card does not name Stuart Adams");
+  has(cardFor(html, "State Senate", "7"), 'Sitting member: <a class="pdxvr-name" href="/p/stephanie_hollist">Stephanie Hollist</a>',
+    "pinned pid: the SD-7 card does not name Stephanie Hollist");
   no(html, "Jerry Stevenson", "pinned pid: Jerry Stevenson is named on a card keyed to District 7");
   has(cardFor(html, "State Senate", "7"), 'href="/district/ut-sd-7"',
     "pinned pid: the SD-7 door closed because the resolver's pid was dropped — the board is the seat's");
@@ -1001,11 +1006,11 @@ const DAVIS_SLATE = {
   const v = voiceCtx(LAYTON, { live, pid: { statehouse: "hd16_lite" } });
   v.paint();
   const card = cardFor(v.list(), "State House", "16");
-  eq(seatOf(v.win, "statehouse").pid, "tlee",
+  eq(seatOf(v.win, "statehouse").pid, "bob_j_stevenson_ut",
     "thin row: HD-16 keeps a pid this page cannot print as a name while the table's pid for the same\n" +
     "    chamber and number has one");
-  has(card, 'Sitting member: <a class="pdxvr-name" href="/p/tlee">Trevor Lee</a>',
-    "thin row: the HD-16 card reads as on-file rather than naming Trevor Lee");
+  has(card, 'Sitting member: <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Bob J Stevenson</a>',
+    "thin row: the HD-16 card reads as on-file rather than naming Bob J Stevenson");
   no(card, "The member who holds this seat is on file",
     "thin row: the HD-16 card still prints the on-file sentence with a named member available");
 }
@@ -1079,9 +1084,9 @@ const DAVIS_SLATE = {
     "  a record claims the seat a card is keyed to");
   [
     // the ordinary case, and both roster dialects for an office
-    ["sadams", "ut-statesenate-7", "7", "match", "Adams's record says District 7 and his office says Senate"],
-    ["tlee", "ut-statehouse-16", "16", "match", "Lee's record says District 16 and his office says the House"],
-    ["tlee", "ut-statehouse-016", "016", "match", "a leading zero is the same district number"],
+    ["stephanie_hollist", "ut-statesenate-7", "7", "match", "Hollist's record says District 7 and her office says Senate"],
+    ["bob_j_stevenson_ut", "ut-statehouse-16", "16", "match", "Stevenson's record says District 16 and his office says the House"],
+    ["bob_j_stevenson_ut", "ut-statehouse-016", "016", "match", "a leading zero is the same district number"],
     ["chew_h68", "ut-statehouse-68", "68", "match", "HD-68 is Scott Chew, whose state string carries a city tail"],
     ["maloy", "ut-house-2", "2", "match", "Maloy's record says Utah · District 2"],
     // the number disagrees
@@ -1089,16 +1094,16 @@ const DAVIS_SLATE = {
     ["defay", "ut-statehouse-16", "16", "mismatch", "Defay's row says District 15, and this card is District 16"],
     ["maloy", "ut-house-3", "3", "mismatch", "Maloy holds UT-2, and this card is UT-3"],
     // the chamber disagrees, and the number agreeing does not save it
-    ["sadams", "ut-statehouse-7", "7", "mismatch",
+    ["stephanie_hollist", "ut-statehouse-7", "7", "mismatch",
       "a senator was cleared to sit on the House card with the same number — both chambers write 'UT\n" +
       "    District 7', which is exactly why the chamber has to come from the office string"],
     ["maloy", "ut-statesenate-2", "2", "mismatch", "a member of Congress does not hold a state senate district"],
-    ["sadams", "ut-house-7", "7", "mismatch", "a state senator does not hold a U.S. House district"],
+    ["stephanie_hollist", "ut-house-7", "7", "mismatch", "a state senator does not hold a U.S. House district"],
     // and silence is not disagreement
     ["nobody_at_all", "ut-statesenate-7", "7", "unknown", "there is no record for this pid, which is a loading fact"],
     ["hd16_lite", "ut-statehouse-16", "16", "match", "a row with no display name still claims a district legibly"],
-    ["sadams", "", "7", "unknown", "no chamber was named, so there is nothing to check a claim against"],
-    ["sadams", "ut-statesenate-7", "", "unknown", "no number was named, so there is nothing to check a claim against"],
+    ["stephanie_hollist", "", "7", "unknown", "no chamber was named, so there is nothing to check a claim against"],
+    ["stephanie_hollist", "ut-statesenate-7", "", "unknown", "no number was named, so there is nothing to check a claim against"],
     ["", "ut-statesenate-7", "7", "unknown", "no pid was named"],
   ].forEach(([pid, key, n, want, why]) => eq(claim(pid, key, n), want,
     `claim: pdxSeatClaim(${JSON.stringify(pid)}, ${JSON.stringify(key)}, ${JSON.stringify(n)}) — ${why}`));
@@ -1180,7 +1185,7 @@ section("9 · Davis Detect: SD-6 names Jerry Stevenson and opens its board; SD-7
 const DAVIS_DETECT = { who: "Davis", loc: { state: "Utah", city: "Layton", county: "Davis County", district: "2" } };
 const DETECT_SLATE = JSON.parse(JSON.stringify(DAVIS_SLATE));
 DETECT_SLATE.vb.districts = { house: 2, senate: 6, lower: 15 };
-const SD6_CARD = 'Sitting member: <a class="pdxvr-name" href="/p/jstevenson">Jerry Stevenson</a>';
+const SD6_CARD = 'Sitting member: <a class="pdxvr-name" href="/p/tamara_tran_kaysville">Tamara Tran</a>';
 
 function sd6Faults(v) {
   v.paint();
@@ -1190,15 +1195,15 @@ function sd6Faults(v) {
   const f = [];
   if (!card) return ["no State Senate District 6 card"];
   if (!s || s.seatKey !== "ut-statesenate-6") f.push(`seat key ${s && s.seatKey}`);
-  if (!s || s.pid !== "jstevenson") f.push(`pid ${s && s.pid}`);
-  if (card.indexOf(SD6_CARD) < 0) f.push("card does not name Jerry Stevenson");
+  if (!s || s.pid !== "tamara_tran_kaysville") f.push(`pid ${s && s.pid}`);
+  if (card.indexOf(SD6_CARD) < 0) f.push("card does not name Tamara Tran");
   if (card.indexOf('href="/district/ut-sd-6"') < 0) f.push("no door to /district/ut-sd-6");
   if (card.indexOf(">Open board</a>") < 0) f.push("door is not labelled Open board");
   if (card.indexOf('data-pdxvr-board="on"') < 0) f.push("card does not say it has a board");
   for (const t of ["this room is not open", "Board not on hand for this seat", "is on file"]) {
     if (card.indexOf(t) >= 0) f.push(`card still says "${t}"`);
   }
-  for (const t of ["Stuart Adams", "/p/sadams", "/district/ut-sd-7"]) {
+  for (const t of ["Stuart Adams", "/p/sadams", "Stephanie Hollist", "/p/stephanie_hollist", "/district/ut-sd-7"]) {
     if (card.indexOf(t) >= 0) f.push(`SD-7's ${t} is on the SD-6 card`);
   }
   return f;
@@ -1216,14 +1221,14 @@ function sd6Faults(v) {
   // THE FRONT-PAGE BAND ASKS THE SAME WALK. who-represents-me.js's seatPid() is
   // window.PDXVoice.seatPidFor(lv, reps.state) — pinned in section 8 — so the
   // exact call it makes must answer Stevenson for this level too.
-  eq(v.win.PDXVoice.seatPidFor(lvl(reps, "statesenate"), reps.state), "jstevenson",
-    "sd-6: the walk who-represents-me.js asks does not name Stevenson on SD-6");
+  eq(v.win.PDXVoice.seatPidFor(lvl(reps, "statesenate"), reps.state), "tamara_tran_kaysville",
+    "sd-6: the walk who-represents-me.js asks does not name Tamara Tran on SD-6");
 }
 
 // (b) THE SAME CARD WITH THE RESOLVER'S PID PINNED, ON A DOCUMENT WITH NO SLATE.
 {
   const SD6_READER = { who: "Davis", loc: Object.assign({}, DAVIS_DETECT.loc, { stateSenateDistrict: "6" }) };
-  const v = voiceCtx(SD6_READER, { live: SLATE_PEOPLE, pid: { statesenate: "jstevenson" } });
+  const v = voiceCtx(SD6_READER, { live: SLATE_PEOPLE, pid: { statesenate: "tamara_tran_kaysville" } });
   eq(sd6Faults(v).join("; "), "", "sd-6 pinned: the SD-6 card is Sitting member + Open board with no slate");
 }
 
@@ -1232,19 +1237,19 @@ function sd6Faults(v) {
 // back. If sd6Faults() ever passes with sadams in the seat, it is not checking.
 {
   const SD6_READER = { who: "Davis", loc: Object.assign({}, DAVIS_DETECT.loc, { stateSenateDistrict: "6" }) };
-  const v = voiceCtx(SD6_READER, { live: SLATE_PEOPLE, pid: { statesenate: "sadams" } });
+  const v = voiceCtx(SD6_READER, { live: SLATE_PEOPLE, pid: { statesenate: "stephanie_hollist" } });
   eq(sd6Faults(v).join("; "), "", "sd-6 mutation: SD-7's pid sat on the SD-6 card");
-  eq(v.win.pdxSeatClaim("sadams", "ut-statesenate-6", "6"), "mismatch",
-    "sd-6 mutation: pdxSeatClaim no longer says Adams's record disagrees with District 6");
+  eq(v.win.pdxSeatClaim("stephanie_hollist", "ut-statesenate-6", "6"), "mismatch",
+    "sd-6 mutation: pdxSeatClaim no longer says Hollist's record disagrees with District 6");
   // AND THE CHECK ITSELF CAN FAIL: a card forced to carry sadams is caught.
-  const forced = { paint: v.paint, list: () => v.list().replace(/\/p\/jstevenson">Jerry Stevenson/g, '/p/sadams">Stuart Adams'), win: v.win };
-  ok(sd6Faults(forced).some((f) => f.indexOf("Stuart Adams") >= 0),
-    "sd-6 mutation: a card naming Stuart Adams on District 6 passed the SD-6 check");
+  const forced = { paint: v.paint, list: () => v.list().replace(/\/p\/tamara_tran_kaysville">Tamara Tran/g, '/p/stephanie_hollist">Stephanie Hollist'), win: v.win };
+  ok(sd6Faults(forced).some((f) => f.indexOf("Stephanie Hollist") >= 0),
+    "sd-6 mutation: a card naming Stephanie Hollist on District 6 passed the SD-6 check");
   // AND WITH A CLAIM READ THAT RUBBER-STAMPS EVERY PID, SD-7's PID STAYS — so
   // (c) passes because pdxSeatClaim says 'mismatch', not for some other reason.
-  const stamped = voiceCtx(SD6_READER, { live: SLATE_PEOPLE, pid: { statesenate: "sadams" } });
+  const stamped = voiceCtx(SD6_READER, { live: SLATE_PEOPLE, pid: { statesenate: "stephanie_hollist" } });
   stamped.win.pdxSeatClaim = () => "match";
-  ok(sd6Faults(stamped).some((f) => f === "pid sadams"),
+  ok(sd6Faults(stamped).some((f) => f === "pid stephanie_hollist"),
     "sd-6 mutation: with pdxSeatClaim rubber-stamping, the SD-7 pid was still corrected — the claim\n" +
     "    read is not what keeps it off the SD-6 card");
 }
@@ -1254,8 +1259,8 @@ function sd6Faults(v) {
   const v = voiceCtx(LAYTON, { live: SLATE_PEOPLE, slate: DAVIS_SLATE });
   v.paint();
   const card = cardFor(v.list(), "State Senate", "7");
-  has(card, 'Sitting member: <a class="pdxvr-name" href="/p/sadams">Stuart Adams</a>',
-    "sd-7: the Layton SD-7 card no longer names Stuart Adams");
+  has(card, 'Sitting member: <a class="pdxvr-name" href="/p/stephanie_hollist">Stephanie Hollist</a>',
+    "sd-7: the Layton SD-7 card no longer names Stephanie Hollist");
   has(card, 'href="/district/ut-sd-7"', "sd-7: the SD-7 door moved");
   no(card, "Jerry Stevenson", "sd-7: Stevenson is on the SD-7 card");
   no(card, "/district/ut-sd-6", "sd-7: the SD-7 card offers SD-6's board");

@@ -1697,7 +1697,7 @@
 # rules here and therefore no address: HD-17 and every other unnamed seat stays
 # a 404, and /voice keeps saying its room is not open.
 # @generated district-boards begin — scripts/gen-district-boards.mjs writes every line up to the end marker, do not edit by hand
-# Utah House District 4 — auxier_h4
+# Utah House District 4 — zane_woolstenhulme
 [[redirects]]
   from = "/district/ut-hd-4"
   to = "/district-ut-hd-4.html"
@@ -1739,7 +1739,7 @@
   to = "/district-ut-hd-6.html"
   status = 200
 
-# Utah House District 9 — jake_sawyer
+# Utah House District 9 — angela_choberka
 [[redirects]]
   from = "/district/ut-hd-9"
   to = "/district-ut-hd-9.html"
@@ -1753,7 +1753,7 @@
   to = "/district-ut-hd-9.html"
   status = 200
 
-# Utah House District 10 — koford_h10
+# Utah House District 10 — rosemary_lesser
 [[redirects]]
   from = "/district/ut-hd-10"
   to = "/district-ut-hd-10.html"
@@ -1795,7 +1795,7 @@
   to = "/district-ut-hd-12.html"
   status = 200
 
-# Utah House District 14 — lisonbee_h14
+# Utah House District 14 — john_taylor
 [[redirects]]
   from = "/district/ut-hd-14"
   to = "/district-ut-hd-14.html"
@@ -1823,7 +1823,7 @@
   to = "/district-ut-hd-19.html"
   status = 200
 
-# Utah House District 21 — hollins_h24
+# Utah House District 21 — stephen_otterstrom
 [[redirects]]
   from = "/district/ut-hd-21"
   to = "/district-ut-hd-21.html"
@@ -1907,7 +1907,7 @@
   to = "/district-ut-hd-28.html"
   status = 200
 
-# Utah House District 29 — bolinder_h68
+# Utah House District 29 — sheldon_birch
 [[redirects]]
   from = "/district/ut-hd-29"
   to = "/district-ut-hd-29.html"
@@ -1963,7 +1963,7 @@
   to = "/district-ut-hd-33.html"
   status = 200
 
-# Utah House District 34 — carol_spackman_moss
+# Utah House District 34 — julie_jackson
 [[redirects]]
   from = "/district/ut-hd-34"
   to = "/district-ut-hd-34.html"
@@ -1977,7 +1977,7 @@
   to = "/district-ut-hd-34.html"
   status = 200
 
-# Utah House District 36 — james_dunnigan
+# Utah House District 36 — blake_townsend
 [[redirects]]
   from = "/district/ut-hd-36"
   to = "/district-ut-hd-36.html"
@@ -2005,7 +2005,7 @@
   to = "/district-ut-hd-37.html"
   status = 200
 
-# Utah House District 39 — ivory_h39
+# Utah House District 39 — drew_howells
 [[redirects]]
   from = "/district/ut-hd-39"
   to = "/district-ut-hd-39.html"
@@ -2033,7 +2033,7 @@
   to = "/district-ut-hd-41.html"
   status = 200
 
-# Utah House District 42 — clinton_okerlund
+# Utah House District 42 — iva_williams
 [[redirects]]
   from = "/district/ut-hd-42"
   to = "/district-ut-hd-42.html"
@@ -2047,7 +2047,7 @@
   to = "/district-ut-hd-42.html"
   status = 200
 
-# Utah House District 43 — eliason_h45
+# Utah House District 43 — ofa_matagi
 [[redirects]]
   from = "/district/ut-hd-43"
   to = "/district-ut-hd-43.html"
@@ -2061,7 +2061,7 @@
   to = "/district-ut-hd-43.html"
   status = 200
 
-# Utah House District 44 — teuscher_h44
+# Utah House District 44 — jess_birtcher
 [[redirects]]
   from = "/district/ut-hd-44"
   to = "/district-ut-hd-44.html"
@@ -2201,7 +2201,7 @@
   to = "/district-ut-hd-56.html"
   status = 200
 
-# Utah House District 59 — kohler_h59
+# Utah House District 59 — celeste_johnson
 [[redirects]]
   from = "/district/ut-hd-59"
   to = "/district-ut-hd-59.html"
@@ -2299,7 +2299,7 @@
   to = "/district-ut-hd-66.html"
   status = 200
 
-# Utah House District 67 — christine_watkins
+# Utah House District 67 — jr_bird
 [[redirects]]
   from = "/district/ut-hd-67"
   to = "/district-ut-hd-67.html"
@@ -2439,7 +2439,7 @@
   to = "/district-ut-sd-4.html"
   status = 200
 
-# Utah Senate District 5 — amillner
+# Utah Senate District 5 — christina_cj_hernandez
 [[redirects]]
   from = "/district/ut-sd-5"
   to = "/district-ut-sd-5.html"
@@ -2495,7 +2495,7 @@
   to = "/district-ut-sd-10.html"
   status = 200
 
-# Utah Senate District 11 — emily_buss
+# Utah Senate District 11 — brooks_benson
 [[redirects]]
   from = "/district/ut-sd-11"
   to = "/district-ut-sd-11.html"
@@ -2523,7 +2523,7 @@
   to = "/district-ut-sd-12.html"
   status = 200
 
-# Utah Senate District 13 — blouin_s13
+# Utah Senate District 13 — silvia_catten
 [[redirects]]
   from = "/district/ut-sd-13"
   to = "/district-ut-sd-13.html"
@@ -2593,7 +2593,7 @@
   to = "/district-ut-sd-17.html"
   status = 200
 
-# Utah Senate District 18 — mccay_s11
+# Utah Senate District 18 — doug_fiefia
 [[redirects]]
   from = "/district/ut-sd-18"
   to = "/district-ut-sd-18.html"
@@ -2607,7 +2607,7 @@
   to = "/district-ut-sd-18.html"
   status = 200
 
-# Utah Senate District 19 — kcullimore
+# Utah Senate District 19 — shana_anderson
 [[redirects]]
   from = "/district/ut-sd-19"
   to = "/district-ut-sd-19.html"
@@ -17657,20 +17657,6 @@
   to = "/district-mi-hd-24.html"
   status = 200
 
-# Michigan Senate District 29 — winnie_brinks
-[[redirects]]
-  from = "/district/mi-sd-29"
-  to = "/district-mi-sd-29.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-29/"
-  to = "/district-mi-sd-29.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-29.html"
-  to = "/district-mi-sd-29.html"
-  status = 200
-
 # Michigan House District 42 — matt_hall
 [[redirects]]
   from = "/district/mi-hd-42"
@@ -17683,48 +17669,6 @@
 [[redirects]]
   from = "/district/mi-hd-42.html"
   to = "/district-mi-hd-42.html"
-  status = 200
-
-# Michigan Senate District 20 — aric_nesbitt
-[[redirects]]
-  from = "/district/mi-sd-20"
-  to = "/district-mi-sd-20.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-20/"
-  to = "/district-mi-sd-20.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-20.html"
-  to = "/district-mi-sd-20.html"
-  status = 200
-
-# Michigan Senate District 7 — jeremy_moss
-[[redirects]]
-  from = "/district/mi-sd-7"
-  to = "/district-mi-sd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-7/"
-  to = "/district-mi-sd-7.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-7.html"
-  to = "/district-mi-sd-7.html"
-  status = 200
-
-# Michigan Senate District 8 — mallory_mcmorrow
-[[redirects]]
-  from = "/district/mi-sd-8"
-  to = "/district-mi-sd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-8/"
-  to = "/district-mi-sd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-8.html"
-  to = "/district-mi-sd-8.html"
   status = 200
 
 # Michigan Senate District 18 — albert_mi
@@ -17755,20 +17699,6 @@
   to = "/district-mi-sd-21.html"
   status = 200
 
-# Michigan Senate District 13 — bayer_mi
-[[redirects]]
-  from = "/district/mi-sd-13"
-  to = "/district-mi-sd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-13/"
-  to = "/district-mi-sd-13.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-13.html"
-  to = "/district-mi-sd-13.html"
-  status = 200
-
 # Michigan Senate District 16 — bellino_mi
 [[redirects]]
   from = "/district/mi-sd-16"
@@ -17781,20 +17711,6 @@
 [[redirects]]
   from = "/district/mi-sd-16.html"
   to = "/district-mi-sd-16.html"
-  status = 200
-
-# Michigan Senate District 32 — bumstead_mi
-[[redirects]]
-  from = "/district/mi-sd-32"
-  to = "/district-mi-sd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-32/"
-  to = "/district-mi-sd-32.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-32.html"
-  to = "/district-mi-sd-32.html"
   status = 200
 
 # Michigan Senate District 4 — camilleri_mi
@@ -17825,20 +17741,6 @@
   to = "/district-mi-sd-6.html"
   status = 200
 
-# Michigan Senate District 3 — chang_mi
-[[redirects]]
-  from = "/district/mi-sd-3"
-  to = "/district-mi-sd-3.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-3/"
-  to = "/district-mi-sd-3.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-3.html"
-  to = "/district-mi-sd-3.html"
-  status = 200
-
 # Michigan Senate District 27 — cherry_mi
 [[redirects]]
   from = "/district/mi-sd-27"
@@ -17853,20 +17755,6 @@
   to = "/district-mi-sd-27.html"
   status = 200
 
-# Michigan Senate District 26 — daley_mi
-[[redirects]]
-  from = "/district/mi-sd-26"
-  to = "/district-mi-sd-26.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-26/"
-  to = "/district-mi-sd-26.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-26.html"
-  to = "/district-mi-sd-26.html"
-  status = 200
-
 # Michigan Senate District 37 — damoose_mi
 [[redirects]]
   from = "/district/mi-sd-37"
@@ -17879,20 +17767,6 @@
 [[redirects]]
   from = "/district/mi-sd-37.html"
   to = "/district-mi-sd-37.html"
-  status = 200
-
-# Michigan Senate District 1 — geiss_mi
-[[redirects]]
-  from = "/district/mi-sd-1"
-  to = "/district-mi-sd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-1/"
-  to = "/district-mi-sd-1.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-1.html"
-  to = "/district-mi-sd-1.html"
   status = 200
 
 # Michigan Senate District 35 — chedrick_greene_mi
@@ -17951,48 +17825,6 @@
   to = "/district-mi-sd-36.html"
   status = 200
 
-# Michigan Senate District 30 — huizenga_mi
-[[redirects]]
-  from = "/district/mi-sd-30"
-  to = "/district-mi-sd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-30/"
-  to = "/district-mi-sd-30.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-30.html"
-  to = "/district-mi-sd-30.html"
-  status = 200
-
-# Michigan Senate District 15 — irwin_mi
-[[redirects]]
-  from = "/district/mi-sd-15"
-  to = "/district-mi-sd-15.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-15/"
-  to = "/district-mi-sd-15.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-15.html"
-  to = "/district-mi-sd-15.html"
-  status = 200
-
-# Michigan Senate District 24 — johnson_mi
-[[redirects]]
-  from = "/district/mi-sd-24"
-  to = "/district-mi-sd-24.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-24/"
-  to = "/district-mi-sd-24.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-24.html"
-  to = "/district-mi-sd-24.html"
-  status = 200
-
 # Michigan Senate District 11 — klinefelt_mi
 [[redirects]]
   from = "/district/mi-sd-11"
@@ -18005,20 +17837,6 @@
 [[redirects]]
   from = "/district/mi-sd-11.html"
   to = "/district-mi-sd-11.html"
-  status = 200
-
-# Michigan Senate District 25 — lauwers_mi
-[[redirects]]
-  from = "/district/mi-sd-25"
-  to = "/district-mi-sd-25.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-25/"
-  to = "/district-mi-sd-25.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-25.html"
-  to = "/district-mi-sd-25.html"
   status = 200
 
 # Michigan Senate District 17 — lindsey_mi
@@ -18035,74 +17853,18 @@
   to = "/district-mi-sd-17.html"
   status = 200
 
-# Michigan Senate District 38 — mcbroom_mi
+# Michigan Senate District 8 — polehanki_mi
 [[redirects]]
-  from = "/district/mi-sd-38"
-  to = "/district-mi-sd-38.html"
+  from = "/district/mi-sd-8"
+  to = "/district-mi-sd-8.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-sd-38/"
-  to = "/district-mi-sd-38.html"
+  from = "/district/mi-sd-8/"
+  to = "/district-mi-sd-8.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-sd-38.html"
-  to = "/district-mi-sd-38.html"
-  status = 200
-
-# Michigan Senate District 33 — rick_outman_mi
-[[redirects]]
-  from = "/district/mi-sd-33"
-  to = "/district-mi-sd-33.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-33/"
-  to = "/district-mi-sd-33.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-33.html"
-  to = "/district-mi-sd-33.html"
-  status = 200
-
-# Michigan Senate District 5 — polehanki_mi
-[[redirects]]
-  from = "/district/mi-sd-5"
-  to = "/district-mi-sd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-5/"
-  to = "/district-mi-sd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-5.html"
-  to = "/district-mi-sd-5.html"
-  status = 200
-
-# Michigan Senate District 23 — runestad_mi
-[[redirects]]
-  from = "/district/mi-sd-23"
-  to = "/district-mi-sd-23.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-23/"
-  to = "/district-mi-sd-23.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-23.html"
-  to = "/district-mi-sd-23.html"
-  status = 200
-
-# Michigan Senate District 2 — santana_mi
-[[redirects]]
-  from = "/district/mi-sd-2"
-  to = "/district-mi-sd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-2/"
-  to = "/district-mi-sd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-2.html"
-  to = "/district-mi-sd-2.html"
+  from = "/district/mi-sd-8.html"
+  to = "/district-mi-sd-8.html"
   status = 200
 
 # Michigan Senate District 14 — shink_mi
@@ -18117,76 +17879,6 @@
 [[redirects]]
   from = "/district/mi-sd-14.html"
   to = "/district-mi-sd-14.html"
-  status = 200
-
-# Michigan Senate District 28 — singh_mi
-[[redirects]]
-  from = "/district/mi-sd-28"
-  to = "/district-mi-sd-28.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-28/"
-  to = "/district-mi-sd-28.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-28.html"
-  to = "/district-mi-sd-28.html"
-  status = 200
-
-# Michigan Senate District 22 — theis_mi
-[[redirects]]
-  from = "/district/mi-sd-22"
-  to = "/district-mi-sd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-22/"
-  to = "/district-mi-sd-22.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-22.html"
-  to = "/district-mi-sd-22.html"
-  status = 200
-
-# Michigan Senate District 31 — victory_mi
-[[redirects]]
-  from = "/district/mi-sd-31"
-  to = "/district-mi-sd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-31/"
-  to = "/district-mi-sd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-31.html"
-  to = "/district-mi-sd-31.html"
-  status = 200
-
-# Michigan Senate District 9 — webber_mi
-[[redirects]]
-  from = "/district/mi-sd-9"
-  to = "/district-mi-sd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-9/"
-  to = "/district-mi-sd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-9.html"
-  to = "/district-mi-sd-9.html"
-  status = 200
-
-# Michigan Senate District 10 — wojno_mi
-[[redirects]]
-  from = "/district/mi-sd-10"
-  to = "/district-mi-sd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-10/"
-  to = "/district-mi-sd-10.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-sd-10.html"
-  to = "/district-mi-sd-10.html"
   status = 200
 
 # Michigan House District 98 — alexander_mi
@@ -18245,32 +17937,18 @@
   to = "/district-mi-hd-96.html"
   status = 200
 
-# Michigan House District 97 — bierlein_mi
+# Michigan Senate District 26 — bierlein_mi
 [[redirects]]
-  from = "/district/mi-hd-97"
-  to = "/district-mi-hd-97.html"
+  from = "/district/mi-sd-26"
+  to = "/district-mi-sd-26.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-97/"
-  to = "/district-mi-hd-97.html"
+  from = "/district/mi-sd-26/"
+  to = "/district-mi-sd-26.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-97.html"
-  to = "/district-mi-hd-97.html"
-  status = 200
-
-# Michigan House District 109 — bohnak_mi
-[[redirects]]
-  from = "/district/mi-hd-109"
-  to = "/district-mi-hd-109.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-109/"
-  to = "/district-mi-hd-109.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-109.html"
-  to = "/district-mi-hd-109.html"
+  from = "/district/mi-sd-26.html"
+  to = "/district-mi-sd-26.html"
   status = 200
 
 # Michigan House District 49 — bollin_mi
@@ -18343,20 +18021,6 @@
   to = "/district-mi-hd-106.html"
   status = 200
 
-# Michigan House District 86 — deboer_mi
-[[redirects]]
-  from = "/district/mi-hd-86"
-  to = "/district-mi-hd-86.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-86/"
-  to = "/district-mi-hd-86.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-86.html"
-  to = "/district-mi-hd-86.html"
-  status = 200
-
 # Michigan House District 29 — desana_mi
 [[redirects]]
   from = "/district/mi-hd-29"
@@ -18383,34 +18047,6 @@
 [[redirects]]
   from = "/district/mi-hd-107.html"
   to = "/district-mi-hd-107.html"
-  status = 200
-
-# Michigan House District 101 — fox_mi
-[[redirects]]
-  from = "/district/mi-hd-101"
-  to = "/district-mi-hd-101.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-101/"
-  to = "/district-mi-hd-101.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-101.html"
-  to = "/district-mi-hd-101.html"
-  status = 200
-
-# Michigan House District 44 — frisbie_mi
-[[redirects]]
-  from = "/district/mi-hd-44"
-  to = "/district-mi-hd-44.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-44/"
-  to = "/district-mi-hd-44.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-44.html"
-  to = "/district-mi-hd-44.html"
   status = 200
 
 # Michigan House District 67 — green_mi
@@ -18483,18 +18119,18 @@
   to = "/district-mi-hd-34.html"
   status = 200
 
-# Michigan House District 78 — johnsen_mi
+# Michigan Senate District 33 — johnsen_mi
 [[redirects]]
-  from = "/district/mi-hd-78"
-  to = "/district-mi-hd-78.html"
+  from = "/district/mi-sd-33"
+  to = "/district-mi-sd-33.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-78/"
-  to = "/district-mi-hd-78.html"
+  from = "/district/mi-sd-33/"
+  to = "/district-mi-sd-33.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-78.html"
-  to = "/district-mi-hd-78.html"
+  from = "/district/mi-sd-33.html"
+  to = "/district-mi-sd-33.html"
   status = 200
 
 # Michigan House District 93 — kelly_mi
@@ -18509,20 +18145,6 @@
 [[redirects]]
   from = "/district/mi-hd-93.html"
   to = "/district-mi-hd-93.html"
-  status = 200
-
-# Michigan House District 57 — kuhn_mi
-[[redirects]]
-  from = "/district/mi-hd-57"
-  to = "/district-mi-hd-57.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-57/"
-  to = "/district-mi-hd-57.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-57.html"
-  to = "/district-mi-hd-57.html"
   status = 200
 
 # Michigan House District 100 — kunse_mi
@@ -18553,20 +18175,6 @@
   to = "/district-mi-hd-45.html"
   status = 200
 
-# Michigan House District 27 — linting_mi
-[[redirects]]
-  from = "/district/mi-hd-27"
-  to = "/district-mi-hd-27.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-27/"
-  to = "/district-mi-hd-27.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-27.html"
-  to = "/district-mi-hd-27.html"
-  status = 200
-
 # Michigan House District 51 — maddock_mi
 [[redirects]]
   from = "/district/mi-hd-51"
@@ -18593,34 +18201,6 @@
 [[redirects]]
   from = "/district/mi-hd-110.html"
   to = "/district-mi-hd-110.html"
-  status = 200
-
-# Michigan House District 68 — martin_mi
-[[redirects]]
-  from = "/district/mi-hd-68"
-  to = "/district-mi-hd-68.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-68/"
-  to = "/district-mi-hd-68.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-68.html"
-  to = "/district-mi-hd-68.html"
-  status = 200
-
-# Michigan House District 89 — meerman_mi
-[[redirects]]
-  from = "/district/mi-hd-89"
-  to = "/district-mi-hd-89.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-89/"
-  to = "/district-mi-hd-89.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-89.html"
-  to = "/district-mi-hd-89.html"
   status = 200
 
 # Michigan House District 72 — mueller_mi
@@ -18693,32 +18273,18 @@
   to = "/district-mi-hd-64.html"
   status = 200
 
-# Michigan House District 90 — posthumus_mi
+# Michigan Senate District 38 — prestin_mi
 [[redirects]]
-  from = "/district/mi-hd-90"
-  to = "/district-mi-hd-90.html"
+  from = "/district/mi-sd-38"
+  to = "/district-mi-sd-38.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-90/"
-  to = "/district-mi-hd-90.html"
+  from = "/district/mi-sd-38/"
+  to = "/district-mi-sd-38.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-90.html"
-  to = "/district-mi-hd-90.html"
-  status = 200
-
-# Michigan House District 108 — prestin_mi
-[[redirects]]
-  from = "/district/mi-hd-108"
-  to = "/district-mi-hd-108.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-108/"
-  to = "/district-mi-hd-108.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-108.html"
-  to = "/district-mi-hd-108.html"
+  from = "/district/mi-sd-38.html"
+  to = "/district-mi-sd-38.html"
   status = 200
 
 # Michigan House District 79 — rigas_mi
@@ -18735,20 +18301,6 @@
   to = "/district-mi-hd-79.html"
   status = 200
 
-# Michigan House District 58 — robinson_mi
-[[redirects]]
-  from = "/district/mi-hd-58"
-  to = "/district-mi-hd-58.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-58/"
-  to = "/district-mi-hd-58.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-58.html"
-  to = "/district-mi-hd-58.html"
-  status = 200
-
 # Michigan House District 104 — roth_mi
 [[redirects]]
   from = "/district/mi-hd-104"
@@ -18761,20 +18313,6 @@
 [[redirects]]
   from = "/district/mi-hd-104.html"
   to = "/district-mi-hd-104.html"
-  status = 200
-
-# Michigan House District 46 — schmaltz_mi
-[[redirects]]
-  from = "/district/mi-hd-46"
-  to = "/district-mi-hd-46.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-46/"
-  to = "/district-mi-hd-46.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-46.html"
-  to = "/district-mi-hd-46.html"
   status = 200
 
 # Michigan House District 66 — schriver_mi
@@ -18847,46 +18385,18 @@
   to = "/district-mi-hd-62.html"
   status = 200
 
-# Michigan House District 54 — steele_mi
+# Michigan Senate District 23 — steele_mi
 [[redirects]]
-  from = "/district/mi-hd-54"
-  to = "/district-mi-hd-54.html"
+  from = "/district/mi-sd-23"
+  to = "/district-mi-sd-23.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-54/"
-  to = "/district-mi-hd-54.html"
+  from = "/district/mi-sd-23/"
+  to = "/district-mi-sd-23.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-54.html"
-  to = "/district-mi-hd-54.html"
-  status = 200
-
-# Michigan House District 28 — thompson_mi
-[[redirects]]
-  from = "/district/mi-hd-28"
-  to = "/district-mi-hd-28.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-28/"
-  to = "/district-mi-hd-28.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-28.html"
-  to = "/district-mi-hd-28.html"
-  status = 200
-
-# Michigan House District 55 — tisdel_mi
-[[redirects]]
-  from = "/district/mi-hd-55"
-  to = "/district-mi-hd-55.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-55/"
-  to = "/district-mi-hd-55.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-55.html"
-  to = "/district-mi-hd-55.html"
+  from = "/district/mi-sd-23.html"
+  to = "/district-mi-sd-23.html"
   status = 200
 
 # Michigan House District 102 — vanderwall_mi
@@ -18959,18 +18469,18 @@
   to = "/district-mi-hd-35.html"
   status = 200
 
-# Michigan House District 59 — wozniak_mi
+# Michigan Senate District 24 — wozniak_mi
 [[redirects]]
-  from = "/district/mi-hd-59"
-  to = "/district-mi-hd-59.html"
+  from = "/district/mi-sd-24"
+  to = "/district-mi-sd-24.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-59/"
-  to = "/district-mi-hd-59.html"
+  from = "/district/mi-sd-24/"
+  to = "/district-mi-sd-24.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-59.html"
-  to = "/district-mi-hd-59.html"
+  from = "/district/mi-sd-24.html"
+  to = "/district-mi-sd-24.html"
   status = 200
 
 # Michigan House District 38 — andrews_mi
@@ -19027,20 +18537,6 @@
 [[redirects]]
   from = "/district/mi-hd-73.html"
   to = "/district-mi-hd-73.html"
-  status = 200
-
-# Michigan House District 15 — byrnes_mi
-[[redirects]]
-  from = "/district/mi-hd-15"
-  to = "/district-mi-hd-15.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-15/"
-  to = "/district-mi-hd-15.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-15.html"
-  to = "/district-mi-hd-15.html"
   status = 200
 
 # Michigan House District 53 — brenda_carter_mi
@@ -19169,18 +18665,18 @@
   to = "/district-mi-hd-33.html"
   status = 200
 
-# Michigan House District 84 — glanville_mi
+# Michigan Senate District 30 — glanville_mi
 [[redirects]]
-  from = "/district/mi-hd-84"
-  to = "/district-mi-hd-84.html"
+  from = "/district/mi-sd-30"
+  to = "/district-mi-sd-30.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-84/"
-  to = "/district-mi-hd-84.html"
+  from = "/district/mi-sd-30/"
+  to = "/district-mi-sd-30.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-84.html"
-  to = "/district-mi-hd-84.html"
+  from = "/district/mi-sd-30.html"
+  to = "/district-mi-sd-30.html"
   status = 200
 
 # Michigan House District 82 — grant_mi
@@ -19211,60 +18707,32 @@
   to = "/district-mi-hd-25.html"
   status = 200
 
-# Michigan House District 74 — hope_mi
+# Michigan Senate District 7 — hoskins_mi
 [[redirects]]
-  from = "/district/mi-hd-74"
-  to = "/district-mi-hd-74.html"
+  from = "/district/mi-sd-7"
+  to = "/district-mi-sd-7.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-74/"
-  to = "/district-mi-hd-74.html"
+  from = "/district/mi-sd-7/"
+  to = "/district-mi-sd-7.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-74.html"
-  to = "/district-mi-hd-74.html"
-  status = 200
-
-# Michigan House District 18 — hoskins_mi
-[[redirects]]
-  from = "/district/mi-hd-18"
-  to = "/district-mi-hd-18.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-18/"
-  to = "/district-mi-hd-18.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-18.html"
-  to = "/district-mi-hd-18.html"
+  from = "/district/mi-sd-7.html"
+  to = "/district-mi-sd-7.html"
   status = 200
 
-# Michigan House District 22 — koleszar_mi
+# Michigan Senate District 5 — koleszar_mi
 [[redirects]]
-  from = "/district/mi-hd-22"
-  to = "/district-mi-hd-22.html"
+  from = "/district/mi-sd-5"
+  to = "/district-mi-sd-5.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-22/"
-  to = "/district-mi-hd-22.html"
+  from = "/district/mi-sd-5/"
+  to = "/district-mi-sd-5.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-22.html"
-  to = "/district-mi-hd-22.html"
-  status = 200
-
-# Michigan House District 2 — liberati_mi
-[[redirects]]
-  from = "/district/mi-hd-2"
-  to = "/district-mi-hd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-2/"
-  to = "/district-mi-hd-2.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-2.html"
-  to = "/district-mi-hd-2.html"
+  from = "/district/mi-sd-5.html"
+  to = "/district-mi-sd-5.html"
   status = 200
 
 # Michigan House District 40 — longjohn_mi
@@ -19335,20 +18803,6 @@
 [[redirects]]
   from = "/district/mi-hd-61.html"
   to = "/district-mi-hd-61.html"
-  status = 200
-
-# Michigan House District 31 — miller_mi
-[[redirects]]
-  from = "/district/mi-hd-31"
-  to = "/district-mi-hd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-31/"
-  to = "/district-mi-hd-31.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-31.html"
-  to = "/district-mi-hd-31.html"
   status = 200
 
 # Michigan House District 23 — morgan_mi
@@ -19435,18 +18889,18 @@
   to = "/district-mi-hd-17.html"
   status = 200
 
-# Michigan House District 6 — price_mi
+# Michigan Senate District 10 — price_mi
 [[redirects]]
-  from = "/district/mi-hd-6"
-  to = "/district-mi-hd-6.html"
+  from = "/district/mi-sd-10"
+  to = "/district-mi-sd-10.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-6/"
-  to = "/district-mi-hd-6.html"
+  from = "/district/mi-sd-10/"
+  to = "/district-mi-sd-10.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-6.html"
-  to = "/district-mi-hd-6.html"
+  from = "/district/mi-sd-10.html"
+  to = "/district-mi-sd-10.html"
   status = 200
 
 # Michigan House District 47 — rheingans_mi
@@ -19463,46 +18917,18 @@
   to = "/district-mi-hd-47.html"
   status = 200
 
-# Michigan House District 41 — rogers_mi
+# Michigan Senate District 19 — rogers_mi
 [[redirects]]
-  from = "/district/mi-hd-41"
-  to = "/district-mi-hd-41.html"
+  from = "/district/mi-sd-19"
+  to = "/district-mi-sd-19.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-41/"
-  to = "/district-mi-hd-41.html"
+  from = "/district/mi-sd-19/"
+  to = "/district-mi-sd-19.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-41.html"
-  to = "/district-mi-hd-41.html"
-  status = 200
-
-# Michigan House District 8 — scott_mi
-[[redirects]]
-  from = "/district/mi-hd-8"
-  to = "/district-mi-hd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-8/"
-  to = "/district-mi-hd-8.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-8.html"
-  to = "/district-mi-hd-8.html"
-  status = 200
-
-# Michigan House District 80 — skaggs_mi
-[[redirects]]
-  from = "/district/mi-hd-80"
-  to = "/district-mi-hd-80.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-80/"
-  to = "/district-mi-hd-80.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-80.html"
-  to = "/district-mi-hd-80.html"
+  from = "/district/mi-sd-19.html"
+  to = "/district-mi-sd-19.html"
   status = 200
 
 # Michigan House District 87 — snyder_mi
@@ -19533,20 +18959,6 @@
   to = "/district-mi-hd-19.html"
   status = 200
 
-# Michigan House District 9 — tate_mi
-[[redirects]]
-  from = "/district/mi-hd-9"
-  to = "/district-mi-hd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-9/"
-  to = "/district-mi-hd-9.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-9.html"
-  to = "/district-mi-hd-9.html"
-  status = 200
-
 # Michigan House District 75 — tsernoglou_mi
 [[redirects]]
   from = "/district/mi-hd-75"
@@ -19573,20 +18985,6 @@
 [[redirects]]
   from = "/district/mi-hd-26.html"
   to = "/district-mi-hd-26.html"
-  status = 200
-
-# Michigan House District 5 — weiss_mi
-[[redirects]]
-  from = "/district/mi-hd-5"
-  to = "/district-mi-hd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-5/"
-  to = "/district-mi-hd-5.html"
-  status = 200
-[[redirects]]
-  from = "/district/mi-hd-5.html"
-  to = "/district-mi-hd-5.html"
   status = 200
 
 # Michigan House District 32 — wilson_mi
@@ -19659,7 +19057,203 @@
   to = "/district-mi-hd-16.html"
   status = 200
 
-# Michigan House District 4 — whitsett_mi
+# Michigan Senate District 1 — justin_onwenu
+[[redirects]]
+  from = "/district/mi-sd-1"
+  to = "/district-mi-sd-1.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-1/"
+  to = "/district-mi-sd-1.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-1.html"
+  to = "/district-mi-sd-1.html"
+  status = 200
+
+# Michigan Senate District 2 — abbas_alawieh
+[[redirects]]
+  from = "/district/mi-sd-2"
+  to = "/district-mi-sd-2.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-2/"
+  to = "/district-mi-sd-2.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-2.html"
+  to = "/district-mi-sd-2.html"
+  status = 200
+
+# Michigan Senate District 3 — john_conyers
+[[redirects]]
+  from = "/district/mi-sd-3"
+  to = "/district-mi-sd-3.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-3/"
+  to = "/district-mi-sd-3.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-3.html"
+  to = "/district-mi-sd-3.html"
+  status = 200
+
+# Michigan Senate District 9 — theresa_brooks
+[[redirects]]
+  from = "/district/mi-sd-9"
+  to = "/district-mi-sd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-9/"
+  to = "/district-mi-sd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-9.html"
+  to = "/district-mi-sd-9.html"
+  status = 200
+
+# Michigan Senate District 13 — sean_carlson
+[[redirects]]
+  from = "/district/mi-sd-13"
+  to = "/district-mi-sd-13.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-13/"
+  to = "/district-mi-sd-13.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-13.html"
+  to = "/district-mi-sd-13.html"
+  status = 200
+
+# Michigan Senate District 15 — felicia_brabec
+[[redirects]]
+  from = "/district/mi-sd-15"
+  to = "/district-mi-sd-15.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-15/"
+  to = "/district-mi-sd-15.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-15.html"
+  to = "/district-mi-sd-15.html"
+  status = 200
+
+# Michigan Senate District 20 — chris_moraitis
+[[redirects]]
+  from = "/district/mi-sd-20"
+  to = "/district-mi-sd-20.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-20/"
+  to = "/district-mi-sd-20.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-20.html"
+  to = "/district-mi-sd-20.html"
+  status = 200
+
+# Michigan Senate District 22 — mike_murphy
+[[redirects]]
+  from = "/district/mi-sd-22"
+  to = "/district-mi-sd-22.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-22/"
+  to = "/district-mi-sd-22.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-22.html"
+  to = "/district-mi-sd-22.html"
+  status = 200
+
+# Michigan Senate District 25 — andrew_beeler
+[[redirects]]
+  from = "/district/mi-sd-25"
+  to = "/district-mi-sd-25.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-25/"
+  to = "/district-mi-sd-25.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-25.html"
+  to = "/district-mi-sd-25.html"
+  status = 200
+
+# Michigan Senate District 28 — rashida_harrison
+[[redirects]]
+  from = "/district/mi-sd-28"
+  to = "/district-mi-sd-28.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-28/"
+  to = "/district-mi-sd-28.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-28.html"
+  to = "/district-mi-sd-28.html"
+  status = 200
+
+# Michigan Senate District 29 — abbie_groff_blaszak
+[[redirects]]
+  from = "/district/mi-sd-29"
+  to = "/district-mi-sd-29.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-29/"
+  to = "/district-mi-sd-29.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-29.html"
+  to = "/district-mi-sd-29.html"
+  status = 200
+
+# Michigan Senate District 31 — john_wetzel
+[[redirects]]
+  from = "/district/mi-sd-31"
+  to = "/district-mi-sd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-31/"
+  to = "/district-mi-sd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-31.html"
+  to = "/district-mi-sd-31.html"
+  status = 200
+
+# Michigan Senate District 32 — rebecca_amidon
+[[redirects]]
+  from = "/district/mi-sd-32"
+  to = "/district-mi-sd-32.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-32/"
+  to = "/district-mi-sd-32.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-sd-32.html"
+  to = "/district-mi-sd-32.html"
+  status = 200
+
+# Michigan House District 2 — joanna_whaley
+[[redirects]]
+  from = "/district/mi-hd-2"
+  to = "/district-mi-hd-2.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-2/"
+  to = "/district-mi-hd-2.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-2.html"
+  to = "/district-mi-hd-2.html"
+  status = 200
+
+# Michigan House District 4 — regina_ross
 [[redirects]]
   from = "/district/mi-hd-4"
   to = "/district-mi-hd-4.html"
@@ -19673,7 +19267,273 @@
   to = "/district-mi-hd-4.html"
   status = 200
 
-# Michigan House District 63 — jay_deboyer
+# Michigan House District 5 — candace_calloway
+[[redirects]]
+  from = "/district/mi-hd-5"
+  to = "/district-mi-hd-5.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-5/"
+  to = "/district-mi-hd-5.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-5.html"
+  to = "/district-mi-hd-5.html"
+  status = 200
+
+# Michigan House District 6 — melanie_macey
+[[redirects]]
+  from = "/district/mi-hd-6"
+  to = "/district-mi-hd-6.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-6/"
+  to = "/district-mi-hd-6.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-6.html"
+  to = "/district-mi-hd-6.html"
+  status = 200
+
+# Michigan House District 8 — chris_gilmer_hill
+[[redirects]]
+  from = "/district/mi-hd-8"
+  to = "/district-mi-hd-8.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-8/"
+  to = "/district-mi-hd-8.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-8.html"
+  to = "/district-mi-hd-8.html"
+  status = 200
+
+# Michigan House District 9 — willie_burton
+[[redirects]]
+  from = "/district/mi-hd-9"
+  to = "/district-mi-hd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-9/"
+  to = "/district-mi-hd-9.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-9.html"
+  to = "/district-mi-hd-9.html"
+  status = 200
+
+# Michigan House District 11 — kimberly_fisher
+[[redirects]]
+  from = "/district/mi-hd-11"
+  to = "/district-mi-hd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-11/"
+  to = "/district-mi-hd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-11.html"
+  to = "/district-mi-hd-11.html"
+  status = 200
+
+# Michigan House District 15 — jalal_abdallah
+[[redirects]]
+  from = "/district/mi-hd-15"
+  to = "/district-mi-hd-15.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-15/"
+  to = "/district-mi-hd-15.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-15.html"
+  to = "/district-mi-hd-15.html"
+  status = 200
+
+# Michigan House District 18 — kelly_garrett
+[[redirects]]
+  from = "/district/mi-hd-18"
+  to = "/district-mi-hd-18.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-18/"
+  to = "/district-mi-hd-18.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-18.html"
+  to = "/district-mi-hd-18.html"
+  status = 200
+
+# Michigan House District 22 — lisa_mcintyre
+[[redirects]]
+  from = "/district/mi-hd-22"
+  to = "/district-mi-hd-22.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-22/"
+  to = "/district-mi-hd-22.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-22.html"
+  to = "/district-mi-hd-22.html"
+  status = 200
+
+# Michigan House District 27 — jaime_churches
+[[redirects]]
+  from = "/district/mi-hd-27"
+  to = "/district-mi-hd-27.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-27/"
+  to = "/district-mi-hd-27.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-27.html"
+  to = "/district-mi-hd-27.html"
+  status = 200
+
+# Michigan House District 28 — sherry_berecz
+[[redirects]]
+  from = "/district/mi-hd-28"
+  to = "/district-mi-hd-28.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-28/"
+  to = "/district-mi-hd-28.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-28.html"
+  to = "/district-mi-hd-28.html"
+  status = 200
+
+# Michigan House District 31 — shannon_wayne
+[[redirects]]
+  from = "/district/mi-hd-31"
+  to = "/district-mi-hd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-31/"
+  to = "/district-mi-hd-31.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-31.html"
+  to = "/district-mi-hd-31.html"
+  status = 200
+
+# Michigan House District 41 — jen_strebs
+[[redirects]]
+  from = "/district/mi-hd-41"
+  to = "/district-mi-hd-41.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-41/"
+  to = "/district-mi-hd-41.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-41.html"
+  to = "/district-mi-hd-41.html"
+  status = 200
+
+# Michigan House District 44 — jim_haadsma
+[[redirects]]
+  from = "/district/mi-hd-44"
+  to = "/district-mi-hd-44.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-44/"
+  to = "/district-mi-hd-44.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-44.html"
+  to = "/district-mi-hd-44.html"
+  status = 200
+
+# Michigan House District 46 — jan_maino
+[[redirects]]
+  from = "/district/mi-hd-46"
+  to = "/district-mi-hd-46.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-46/"
+  to = "/district-mi-hd-46.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-46.html"
+  to = "/district-mi-hd-46.html"
+  status = 200
+
+# Michigan House District 54 — sarah_pounds
+[[redirects]]
+  from = "/district/mi-hd-54"
+  to = "/district-mi-hd-54.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-54/"
+  to = "/district-mi-hd-54.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-54.html"
+  to = "/district-mi-hd-54.html"
+  status = 200
+
+# Michigan House District 55 — alex_hawkins
+[[redirects]]
+  from = "/district/mi-hd-55"
+  to = "/district-mi-hd-55.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-55/"
+  to = "/district-mi-hd-55.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-55.html"
+  to = "/district-mi-hd-55.html"
+  status = 200
+
+# Michigan House District 57 — tom_turner
+[[redirects]]
+  from = "/district/mi-hd-57"
+  to = "/district-mi-hd-57.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-57/"
+  to = "/district-mi-hd-57.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-57.html"
+  to = "/district-mi-hd-57.html"
+  status = 200
+
+# Michigan House District 58 — katrina_manetta
+[[redirects]]
+  from = "/district/mi-hd-58"
+  to = "/district-mi-hd-58.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-58/"
+  to = "/district-mi-hd-58.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-58.html"
+  to = "/district-mi-hd-58.html"
+  status = 200
+
+# Michigan House District 59 — sylvia_grot
+[[redirects]]
+  from = "/district/mi-hd-59"
+  to = "/district-mi-hd-59.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-59/"
+  to = "/district-mi-hd-59.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-59.html"
+  to = "/district-mi-hd-59.html"
+  status = 200
+
+# Michigan House District 63 — pamela_hornberger
 [[redirects]]
   from = "/district/mi-hd-63"
   to = "/district-mi-hd-63.html"
@@ -19687,32 +19547,172 @@
   to = "/district-mi-hd-63.html"
   status = 200
 
-# Michigan Senate District 19 — sean_mccann
+# Michigan House District 68 — matt_schlinker
 [[redirects]]
-  from = "/district/mi-sd-19"
-  to = "/district-mi-sd-19.html"
+  from = "/district/mi-hd-68"
+  to = "/district-mi-hd-68.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-sd-19/"
-  to = "/district-mi-sd-19.html"
+  from = "/district/mi-hd-68/"
+  to = "/district-mi-hd-68.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-sd-19.html"
-  to = "/district-mi-sd-19.html"
+  from = "/district/mi-hd-68.html"
+  to = "/district-mi-hd-68.html"
   status = 200
 
-# Michigan House District 11 — donavan_mckinney
+# Michigan House District 74 — harold_pope
 [[redirects]]
-  from = "/district/mi-hd-11"
-  to = "/district-mi-hd-11.html"
+  from = "/district/mi-hd-74"
+  to = "/district-mi-hd-74.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-11/"
-  to = "/district-mi-hd-11.html"
+  from = "/district/mi-hd-74/"
+  to = "/district-mi-hd-74.html"
   status = 200
 [[redirects]]
-  from = "/district/mi-hd-11.html"
-  to = "/district-mi-hd-11.html"
+  from = "/district/mi-hd-74.html"
+  to = "/district-mi-hd-74.html"
+  status = 200
+
+# Michigan House District 78 — brandon_strong
+[[redirects]]
+  from = "/district/mi-hd-78"
+  to = "/district-mi-hd-78.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-78/"
+  to = "/district-mi-hd-78.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-78.html"
+  to = "/district-mi-hd-78.html"
+  status = 200
+
+# Michigan House District 80 — lily_cheng_schulting
+[[redirects]]
+  from = "/district/mi-hd-80"
+  to = "/district-mi-hd-80.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-80/"
+  to = "/district-mi-hd-80.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-80.html"
+  to = "/district-mi-hd-80.html"
+  status = 200
+
+# Michigan House District 84 — khristian_silvis
+[[redirects]]
+  from = "/district/mi-hd-84"
+  to = "/district-mi-hd-84.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-84/"
+  to = "/district-mi-hd-84.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-84.html"
+  to = "/district-mi-hd-84.html"
+  status = 200
+
+# Michigan House District 86 — joseph_mcclusky
+[[redirects]]
+  from = "/district/mi-hd-86"
+  to = "/district-mi-hd-86.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-86/"
+  to = "/district-mi-hd-86.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-86.html"
+  to = "/district-mi-hd-86.html"
+  status = 200
+
+# Michigan House District 89 — joe_moss
+[[redirects]]
+  from = "/district/mi-hd-89"
+  to = "/district-mi-hd-89.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-89/"
+  to = "/district-mi-hd-89.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-89.html"
+  to = "/district-mi-hd-89.html"
+  status = 200
+
+# Michigan House District 90 — lynn_afendoulis
+[[redirects]]
+  from = "/district/mi-hd-90"
+  to = "/district-mi-hd-90.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-90/"
+  to = "/district-mi-hd-90.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-90.html"
+  to = "/district-mi-hd-90.html"
+  status = 200
+
+# Michigan House District 97 — briar_bearss
+[[redirects]]
+  from = "/district/mi-hd-97"
+  to = "/district-mi-hd-97.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-97/"
+  to = "/district-mi-hd-97.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-97.html"
+  to = "/district-mi-hd-97.html"
+  status = 200
+
+# Michigan House District 101 — jaxon_deur
+[[redirects]]
+  from = "/district/mi-hd-101"
+  to = "/district-mi-hd-101.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-101/"
+  to = "/district-mi-hd-101.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-101.html"
+  to = "/district-mi-hd-101.html"
+  status = 200
+
+# Michigan House District 108 — larry_johnson
+[[redirects]]
+  from = "/district/mi-hd-108"
+  to = "/district-mi-hd-108.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-108/"
+  to = "/district-mi-hd-108.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-108.html"
+  to = "/district-mi-hd-108.html"
+  status = 200
+
+# Michigan House District 109 — anna_rink
+[[redirects]]
+  from = "/district/mi-hd-109"
+  to = "/district-mi-hd-109.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-109/"
+  to = "/district-mi-hd-109.html"
+  status = 200
+[[redirects]]
+  from = "/district/mi-hd-109.html"
+  to = "/district-mi-hd-109.html"
   status = 200
 
 # Minnesota Senate District 64 — erin_murphy
@@ -28479,104 +28479,6 @@
   to = "/district-nv-sd-5.html"
   status = 200
 
-# New York Senate District 43 — ashby_ny
-[[redirects]]
-  from = "/district/ny-sd-43"
-  to = "/district-ny-sd-43.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-43/"
-  to = "/district-ny-sd-43.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-43.html"
-  to = "/district-ny-sd-43.html"
-  status = 200
-
-# New York Senate District 39 — rolison_ny
-[[redirects]]
-  from = "/district/ny-sd-39"
-  to = "/district-ny-sd-39.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-39/"
-  to = "/district-ny-sd-39.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-39.html"
-  to = "/district-ny-sd-39.html"
-  status = 200
-
-# New York Senate District 44 — tedisco_ny
-[[redirects]]
-  from = "/district/ny-sd-44"
-  to = "/district-ny-sd-44.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-44/"
-  to = "/district-ny-sd-44.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-44.html"
-  to = "/district-ny-sd-44.html"
-  status = 200
-
-# New York Senate District 38 — weber_ny
-[[redirects]]
-  from = "/district/ny-sd-38"
-  to = "/district-ny-sd-38.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-38/"
-  to = "/district-ny-sd-38.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-sd-38.html"
-  to = "/district-ny-sd-38.html"
-  status = 200
-
-# New York Assembly District 107 — bendett_ny
-[[redirects]]
-  from = "/district/ny-hd-107"
-  to = "/district-ny-hd-107.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-hd-107/"
-  to = "/district-ny-hd-107.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-hd-107.html"
-  to = "/district-ny-hd-107.html"
-  status = 200
-
-# New York Assembly District 46 — brook_krasny_ny
-[[redirects]]
-  from = "/district/ny-hd-46"
-  to = "/district-ny-hd-46.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-hd-46/"
-  to = "/district-ny-hd-46.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-hd-46.html"
-  to = "/district-ny-hd-46.html"
-  status = 200
-
-# New York Assembly District 143 — chludzinski_ny
-[[redirects]]
-  from = "/district/ny-hd-143"
-  to = "/district-ny-hd-143.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-hd-143/"
-  to = "/district-ny-hd-143.html"
-  status = 200
-[[redirects]]
-  from = "/district/ny-hd-143.html"
-  to = "/district-ny-hd-143.html"
-  status = 200
-
 # New York Assembly District 21 — griffin_ny
 [[redirects]]
   from = "/district/ny-hd-21"
@@ -28605,32 +28507,102 @@
   to = "/district-ny-hd-97.html"
   status = 200
 
-# North Carolina Senate District 7 — michael_lee_nc
+# New York Senate District 38 — joe_rand
 [[redirects]]
-  from = "/district/nc-sd-7"
-  to = "/district-nc-sd-7.html"
+  from = "/district/ny-sd-38"
+  to = "/district-ny-sd-38.html"
   status = 200
 [[redirects]]
-  from = "/district/nc-sd-7/"
-  to = "/district-nc-sd-7.html"
+  from = "/district/ny-sd-38/"
+  to = "/district-ny-sd-38.html"
   status = 200
 [[redirects]]
-  from = "/district/nc-sd-7.html"
-  to = "/district-nc-sd-7.html"
+  from = "/district/ny-sd-38.html"
+  to = "/district-ny-sd-38.html"
   status = 200
 
-# North Carolina Senate District 11 — barnes_nc
+# New York Senate District 44 — sarah_rogerson
 [[redirects]]
-  from = "/district/nc-sd-11"
-  to = "/district-nc-sd-11.html"
+  from = "/district/ny-sd-44"
+  to = "/district-ny-sd-44.html"
   status = 200
 [[redirects]]
-  from = "/district/nc-sd-11/"
-  to = "/district-nc-sd-11.html"
+  from = "/district/ny-sd-44/"
+  to = "/district-ny-sd-44.html"
   status = 200
 [[redirects]]
-  from = "/district/nc-sd-11.html"
-  to = "/district-nc-sd-11.html"
+  from = "/district/ny-sd-44.html"
+  to = "/district-ny-sd-44.html"
+  status = 200
+
+# New York Assembly District 46 — chris_mccreight
+[[redirects]]
+  from = "/district/ny-hd-46"
+  to = "/district-ny-hd-46.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-hd-46/"
+  to = "/district-ny-hd-46.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-hd-46.html"
+  to = "/district-ny-hd-46.html"
+  status = 200
+
+# New York Assembly District 107 — chloe_pierce
+[[redirects]]
+  from = "/district/ny-hd-107"
+  to = "/district-ny-hd-107.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-hd-107/"
+  to = "/district-ny-hd-107.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-hd-107.html"
+  to = "/district-ny-hd-107.html"
+  status = 200
+
+# New York Senate District 39 — lisa_kaul_ny
+[[redirects]]
+  from = "/district/ny-sd-39"
+  to = "/district-ny-sd-39.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-sd-39/"
+  to = "/district-ny-sd-39.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-sd-39.html"
+  to = "/district-ny-sd-39.html"
+  status = 200
+
+# New York Senate District 43 — devin_r_lander_ny
+[[redirects]]
+  from = "/district/ny-sd-43"
+  to = "/district-ny-sd-43.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-sd-43/"
+  to = "/district-ny-sd-43.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-sd-43.html"
+  to = "/district-ny-sd-43.html"
+  status = 200
+
+# New York Assembly District 143 — ryan_j_taughrin_ny
+[[redirects]]
+  from = "/district/ny-hd-143"
+  to = "/district-ny-hd-143.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-hd-143/"
+  to = "/district-ny-hd-143.html"
+  status = 200
+[[redirects]]
+  from = "/district/ny-hd-143.html"
+  to = "/district-ny-hd-143.html"
   status = 200
 
 # North Carolina Senate District 42 — bradley_nc
@@ -28661,34 +28633,6 @@
   to = "/district-nc-sd-18.html"
   status = 200
 
-# North Carolina House District 25 — chesser_nc
-[[redirects]]
-  from = "/district/nc-hd-25"
-  to = "/district-nc-hd-25.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-hd-25/"
-  to = "/district-nc-hd-25.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-hd-25.html"
-  to = "/district-nc-hd-25.html"
-  status = 200
-
-# North Carolina House District 105 — cotham_nc
-[[redirects]]
-  from = "/district/nc-hd-105"
-  to = "/district-nc-hd-105.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-hd-105/"
-  to = "/district-nc-hd-105.html"
-  status = 200
-[[redirects]]
-  from = "/district/nc-hd-105.html"
-  to = "/district-nc-hd-105.html"
-  status = 200
-
 # North Carolina House District 98 — helfrich_nc
 [[redirects]]
   from = "/district/nc-hd-98"
@@ -28703,7 +28647,35 @@
   to = "/district-nc-hd-98.html"
   status = 200
 
-# North Carolina House District 37 — pare_nc
+# North Carolina Senate District 7 — jessica_bichler
+[[redirects]]
+  from = "/district/nc-sd-7"
+  to = "/district-nc-sd-7.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-sd-7/"
+  to = "/district-nc-sd-7.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-sd-7.html"
+  to = "/district-nc-sd-7.html"
+  status = 200
+
+# North Carolina House District 25 — lorenza_wilkins
+[[redirects]]
+  from = "/district/nc-hd-25"
+  to = "/district-nc-hd-25.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-hd-25/"
+  to = "/district-nc-hd-25.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-hd-25.html"
+  to = "/district-nc-hd-25.html"
+  status = 200
+
+# North Carolina House District 37 — winn_decker
 [[redirects]]
   from = "/district/nc-hd-37"
   to = "/district-nc-hd-37.html"
@@ -28715,6 +28687,34 @@
 [[redirects]]
   from = "/district/nc-hd-37.html"
   to = "/district-nc-hd-37.html"
+  status = 200
+
+# North Carolina House District 105 — ken_mccool
+[[redirects]]
+  from = "/district/nc-hd-105"
+  to = "/district-nc-hd-105.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-hd-105/"
+  to = "/district-nc-hd-105.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-hd-105.html"
+  to = "/district-nc-hd-105.html"
+  status = 200
+
+# North Carolina Senate District 11 — james_d_gailliard_nc
+[[redirects]]
+  from = "/district/nc-sd-11"
+  to = "/district-nc-sd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-sd-11/"
+  to = "/district-nc-sd-11.html"
+  status = 200
+[[redirects]]
+  from = "/district/nc-sd-11.html"
+  to = "/district-nc-sd-11.html"
   status = 200
 
 # Ohio Senate District 29 — timken_oh
@@ -28745,7 +28745,7 @@
   to = "/district-oh-hd-10.html"
   status = 200
 
-# Ohio House District 17 — dovilla_oh
+# Ohio House District 17 — megan_coy
 [[redirects]]
   from = "/district/oh-hd-17"
   to = "/district-oh-hd-17.html"
@@ -28759,7 +28759,7 @@
   to = "/district-oh-hd-17.html"
   status = 200
 
-# Ohio House District 36 — andrea_white_oh
+# Ohio House District 36 — rose_lounsbury
 [[redirects]]
   from = "/district/oh-hd-36"
   to = "/district-oh-hd-36.html"
@@ -28773,7 +28773,7 @@
   to = "/district-oh-hd-36.html"
   status = 200
 
-# Ohio House District 60 — lorenz_oh
+# Ohio House District 60 — shelby_kimball
 [[redirects]]
   from = "/district/oh-hd-60"
   to = "/district-oh-hd-60.html"

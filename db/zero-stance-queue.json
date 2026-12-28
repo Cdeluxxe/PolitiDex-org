@@ -23,15 +23,15 @@
     "UT"
   ],
   "summary": {
-    "total": 958,
+    "total": 948,
     "house": 0,
-    "state_legislators": 958,
-    "priority_state_legislators": 666,
+    "state_legislators": 948,
+    "priority_state_legislators": 656,
     "remaining_state_legislators": 292,
     "by_state": {
       "MT": 146,
       "ND": 136,
-      "NM": 109,
+      "NM": 99,
       "SD": 102,
       "AZ": 84,
       "WY": 89,
@@ -348,12 +348,10 @@
     "chandler_nm",
     "charley_nm",
     "chatfield_nm",
-    "cullen_nm",
     "david_gallegos_nm",
     "de_la_cruz_nm",
     "dixon_nm",
     "doreen_gallegos_nm",
-    "dow_nm",
     "duhigg_nm",
     "duncan_nm",
     "eleanor_chavez_nm",
@@ -373,7 +371,6 @@
     "john_block_nm",
     "johnson_nm",
     "jones_nm",
-    "joseph_hernandez_nm",
     "joseph_sanchez_nm",
     "josh_hernandez_nm",
     "joshua_sanchez_nm",
@@ -388,15 +385,10 @@
     "lundstrom_nm",
     "maestas_nm",
     "martha_garcia_nm",
-    "mason_nm",
-    "matthews_nm",
-    "mcqueen_nm",
     "mejia_nm",
     "miguel_garcia_nm",
     "montoya_nm",
-    "moya_nm",
     "munoz_nm",
-    "murphy_nm",
     "nava_nm",
     "nicole_chavez_nm",
     "omalley_nm",
@@ -422,7 +414,6 @@
     "stefanics_nm",
     "steinborn_nm",
     "szczepanski_nm",
-    "terrazas_nm",
     "thomson_nm",
     "thornton_nm",
     "tobiassen_nm",
@@ -433,7 +424,6 @@
     "wilson_nm",
     "woods_nm",
     "yolanda_jaramillo_nm",
-    "zamora_nm",
     "andera_sd",
     "arlint_sd",
     "auch_sd",
@@ -3140,13 +3130,6 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "cullen_nm",
-      "name": "Catherine Cullen",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "david_gallegos_nm",
       "name": "David Gallegos",
       "state": "NM",
@@ -3170,13 +3153,6 @@
     {
       "politician_id": "doreen_gallegos_nm",
       "name": "Doreen Gallegos",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "dow_nm",
-      "name": "Rebecca Dow",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"
@@ -3315,13 +3291,6 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "joseph_hernandez_nm",
-      "name": "Joseph Hernandez",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "joseph_sanchez_nm",
       "name": "Joseph Sanchez",
       "state": "NM",
@@ -3420,27 +3389,6 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "mason_nm",
-      "name": "Jimmy Mason",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "matthews_nm",
-      "name": "Marian Matthews",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "mcqueen_nm",
-      "name": "Matthew McQueen",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "mejia_nm",
       "name": "Angelita Mejia",
       "state": "NM",
@@ -3462,25 +3410,11 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "moya_nm",
-      "name": "Tanya Moya",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "munoz_nm",
       "name": "George Muñoz",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Senator"
-    },
-    {
-      "politician_id": "murphy_nm",
-      "name": "Mark Murphy",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
     },
     {
       "politician_id": "nava_nm",
@@ -3658,13 +3592,6 @@
       "office": "New Mexico State Representative"
     },
     {
-      "politician_id": "terrazas_nm",
-      "name": "Luis Terrazas",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
       "politician_id": "thomson_nm",
       "name": "Liz Thomson",
       "state": "NM",
@@ -3730,13 +3657,6 @@
     {
       "politician_id": "yolanda_jaramillo_nm",
       "name": "Yolanda Jaramillo",
-      "state": "NM",
-      "priority_state": true,
-      "office": "New Mexico State Representative"
-    },
-    {
-      "politician_id": "zamora_nm",
-      "name": "Martin R. Zamora",
       "state": "NM",
       "priority_state": true,
       "office": "New Mexico State Representative"

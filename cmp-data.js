@@ -1544,12 +1544,14 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Economic Development"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "tamara_tran_kaysville": {
   "name": "Tamara Tran",
   "photo": "https://www.kaysville.gov/ImageRepository/Document?documentID=6792",
-  "office": "Mayor, Kaysville",
-  "state": "Utah",
-  "party": "",
+  "office": "Utah State Senator",
+  "state": "UT District 6",
+  "party": "R",
   "score": 59,
   "kept": 0,
   "broken": 0,
@@ -1559,7 +1561,10 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Property Taxes",
    "Municipal Power",
    "Growth"
-  ]
+  ],
+  "district": "SD 6",
+  "candidate": false,
+  "termStart": "2027-01-01"
  },
  "tammy_pearson_beaver": {
   "name": "Tammy Pearson",
@@ -4932,10 +4937,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Redistricting"
   ]
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "rob_mccolley": {
   "name": "Rob McColley",
   "photo": "https://www.ohiosenate.gov/assets/people/rob-mccolley/headshots/thumbnails/medium/rob-mccolley-march-2025-headshot_medium.jpg",
-  "office": "State Senate President",
+  "office": "Former State Senate President",
   "state": "Ohio",
   "district": "SD 1",
   "party": "R",
@@ -4949,7 +4956,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Property Tax",
    "Marijuana & Hemp",
    "Energy"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "lisa_demuth": {
   "name": "Lisa Demuth",
@@ -5160,10 +5168,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Minimum Wage"
   ]
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "winnie_brinks": {
   "name": "Winnie Brinks",
   "photo": "https://www.senate.michigan.gov/media/5jqbbfz3/brinks.png?v=1dbd6c3cf22e920",
-  "office": "State Senate Majority Leader",
+  "office": "Former State Senate Majority Leader",
   "state": "Michigan",
   "district": "SD 29",
   "party": "D",
@@ -5177,7 +5187,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Gun Safety",
    "Labor",
    "Clean Energy"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "don_harmon": {
   "name": "Don Harmon",
@@ -5275,10 +5286,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Energy"
   ]
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "phil_berger": {
   "name": "Phil Berger",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Senator_Phil_Berger_2023-25_Legislative_Portrait.jpg/500px-Senator_Phil_Berger_2023-25_Legislative_Portrait.jpg",
-  "office": "State Senate President pro Tempore",
+  "office": "Former State Senate President pro Tempore",
   "state": "North Carolina",
   "district": "SD 26",
   "party": "R",
@@ -5292,7 +5305,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Abortion",
    "School Choice",
    "Redistricting"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "robin_vos": {
   "name": "Robin Vos",
@@ -9848,10 +9862,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "City Budget"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "jstevenson": {
   "name": "Jerry Stevenson",
   "photo": "https://le.utah.gov/images/legislator/STEVEJ.jpg",
-  "office": "Utah State Senator",
+  "office": "Former Utah State Senator",
   "state": "UT District 6",
   "party": "R",
   "termStart": "2010",
@@ -9865,12 +9881,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Water Policy",
    "State Budget",
    "Davis County"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "tlee": {
   "name": "Trevor Lee",
   "photo": "https://le.utah.gov/images/legislator/LEETR.jpg",
-  "office": "UT State Representative",
+  "office": "Former UT State Representative",
   "state": "UT District 16",
   "party": "R",
   "termStart": "2023-01",
@@ -9884,7 +9903,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Government Neutrality",
    "Income Tax Cuts",
    "Limited Government"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "kgrover": {
   "name": "Keith Grover",
@@ -9924,10 +9944,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Water Conservation"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "amillner": {
   "name": "Ann Millner",
   "photo": "https://le.utah.gov/images/legislator/MILLNA.jpg",
-  "office": "Utah State Senator",
+  "office": "Former Utah State Senator",
   "state": "UT District 5",
   "party": "R",
   "termStart": "2015-01",
@@ -9941,7 +9963,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Workforce Development",
    "Healthcare",
    "Ogden / Weber Co."
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "lisa_shepherd": {
   "name": "Lisa Shepherd",
@@ -9962,10 +9985,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Election Integrity"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "jake_sawyer": {
   "name": "Jake Sawyer",
   "photo": "https://le.utah.gov/images/legislator/SAWYEJ.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 9 (Ogden / Weber Co.)",
   "party": "R",
   "termStart": "2025",
@@ -9979,7 +10004,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Ogden / Weber Co.",
    "Roads & Infrastructure",
    "Housing Affordability"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "lorene_kamalu": {
   "name": "Lorene Kamalu",
@@ -10574,10 +10600,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Board Governance"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "sadams": {
   "name": "Stuart Adams",
   "photo": "https://le.utah.gov/images/legislator/ADAMSJS.jpg",
-  "office": "Utah Senate President",
+  "office": "Former Utah Senate President",
   "state": "UT District 7 (Layton, Davis County)",
   "party": "R",
   "termStart": "2009",
@@ -10591,7 +10619,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Transportation",
    "State Budget",
    "Legislative Leadership"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "boebert": {
   "name": "Lauren Boebert",
@@ -10829,10 +10858,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Public Health"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "kcullimore": {
   "name": "Kirk Cullimore",
   "photo": "https://le.utah.gov/images/legislator/CULLIMK.jpg",
-  "office": "UT State Senator",
+  "office": "Former UT State Senator",
   "state": "UT District 19 (Sandy / Draper / Cottonwood Heights)",
   "party": "R",
   "termStart": "2019-01",
@@ -10846,7 +10877,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Business Law",
    "Tech Regulation",
    "Economic Development"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "aromero": {
   "name": "Angela Romero",
@@ -11024,10 +11056,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Workforce"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "blouin_s13": {
   "name": "Nate Blouin",
   "photo": "https://le.utah.gov/images/legislator/BLOUIN.jpg",
-  "office": "Utah State Senator",
+  "office": "Former Utah State Senator",
   "state": "UT District 13 (Millcreek / Salt Lake City)",
   "party": "D",
   "termStart": "2023-01",
@@ -11041,12 +11075,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Clean Energy",
    "Air Quality",
    "Housing"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "mccay_s11": {
   "name": "Daniel McCay",
   "photo": "https://le.utah.gov/images/legislator/MCCAYD.jpg",
-  "office": "Utah State Senator",
+  "office": "Former Utah State Senator",
   "state": "UT District 18 (Riverton / Herriman)",
   "party": "R",
   "termStart": "2019-01",
@@ -11060,7 +11097,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Tax Policy",
    "Transportation",
    "State Budget"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "harper_s16": {
   "name": "Wayne Harper",
@@ -11126,10 +11164,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Business"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "hollins_h24": {
   "name": "Sandra Hollins",
   "photo": "https://upload.wikimedia.org/wikipedia/commons/8/87/Sandra_Hollins%2C_2025-04-16%2C_Official_2025_Representative_Image.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 21 (Salt Lake City)",
   "party": "D",
   "termStart": "2015-01",
@@ -11143,7 +11183,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Homelessness",
    "Equity",
    "Public Health"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "fitisemanu_h30": {
   "name": "Jake Fitisemanu",
@@ -11164,10 +11205,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Housing"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "eliason_h45": {
   "name": "Steve Eliason",
   "photo": "https://le.utah.gov/images/legislator/ELIASS.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 43 (Sandy, Salt Lake County)",
   "party": "R",
   "termStart": "2011-01",
@@ -11181,12 +11224,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Mental Health",
    "Suicide Prevention",
    "School Safety"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "ivory_h39": {
   "name": "Ken Ivory",
   "photo": "https://le.utah.gov/images/legislator/IVORYK.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 39 (West Jordan)",
   "party": "R",
   "termStart": "2021-11",
@@ -11200,12 +11246,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Public Lands",
    "Property Rights",
    "Limited Government"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "teuscher_h44": {
   "name": "Jordan Teuscher",
   "photo": "https://le.utah.gov/images/legislator/TEUSCHJ.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 44 (South Jordan)",
   "party": "R",
   "termStart": "2021-01",
@@ -11219,7 +11268,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Online Child Safety",
    "Business Law",
    "Education"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "valpeterson_h56": {
   "name": "Val Peterson",
@@ -11278,10 +11328,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Agriculture"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "bolinder_h68": {
   "name": "Bridger Bolinder",
   "photo": "https://le.utah.gov/images/legislator/BOLINB.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 29 (Tooele / Grantsville)",
   "party": "R",
   "termStart": "2023-01",
@@ -11295,12 +11347,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Rural Growth",
    "Water",
    "Agriculture"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "lisonbee_h14": {
   "name": "Karianne Lisonbee",
   "photo": "https://le.utah.gov/images/legislator/LISONK.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 14 (Clearfield / Syracuse)",
   "party": "R",
   "termStart": "2017-01",
@@ -11314,7 +11369,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Elections",
    "Family Policy",
    "Public Safety"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "hall_h11": {
   "name": "Katy Hall",
@@ -11442,10 +11498,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    }
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "koford_h10": {
   "name": "Jill Koford",
   "photo": "https://le.utah.gov/images/legislator/KOFORJ.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 10 (South Ogden, Weber County)",
   "party": "R",
   "termStart": "2025-01",
@@ -11459,7 +11517,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Small Business",
    "Education",
    "Local Government"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "cory_maloy_h52": {
   "name": "Cory Maloy",
@@ -11519,10 +11578,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Rural Growth"
   ]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "auxier_h4": {
   "name": "Tiara Auxier",
   "photo": "https://le.utah.gov/images/legislator/AUXIET.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 4 (Morgan / Summit / Rich County)",
   "party": "R",
   "termStart": "2025-01",
@@ -11536,12 +11597,15 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Property Taxes",
    "Land Use",
    "Rural Communities"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "kohler_h59": {
   "name": "Mike Kohler",
   "photo": "https://le.utah.gov/images/legislator/KOHLEM.jpg",
-  "office": "Utah State Representative",
+  "office": "Former Utah State Representative",
   "state": "UT District 59 (Heber City, Wasatch / Summit County)",
   "party": "R",
   "termStart": "2021-01",
@@ -11555,7 +11619,8 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Water",
    "Agriculture",
    "Growth"
-  ]
+  ],
+  "termEnd": "2026-12-31"
  },
  "shelley_h66": {
   "name": "Troy Shelley",
@@ -11906,10 +11971,27 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "SD 2", "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": ["Senate Majority Leader", "Voter ID", "Taxes", "NW Ohio"]
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "nickie_antonio": {
-  "name": "Nickie Antonio", "photo": "https://www.ohiosenate.gov/assets/people/nickie-j-antonio/headshots/thumbnails/medium/nickie-j-antonio-march-2025-headshot_medium.jpg", "office": "Ohio State Senator", "state": "Ohio",
-  "district": "SD 23", "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Senate Minority Leader", "First LGBTQ Legislator", "Health", "Cleveland Area"]
+  "name": "Nickie Antonio",
+  "photo": "https://www.ohiosenate.gov/assets/people/nickie-j-antonio/headshots/thumbnails/medium/nickie-j-antonio-march-2025-headshot_medium.jpg",
+  "office": "Former Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 23",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Senate Minority Leader",
+   "First LGBTQ Legislator",
+   "Health",
+   "Cleveland Area"
+  ],
+  "termEnd": "2026-12-31"
  },
 // ── STATE SENATE wave 3 — Georgia, North Carolina, Michigan (July 2026).
 //    (Winnie Brinks, Phil Berger and Mallory McMorrow already have curated
@@ -11931,10 +12013,27 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "SD 22", "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": ["Senate Democratic Leader", "Justice Reform", "Medicaid Expansion", "Augusta"]
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "michael_lee_nc": {
-  "name": "Michael Lee", "photo": "https://www.ncleg.gov/Members/MemberImage/S/387/Low", "office": "North Carolina State Senator", "state": "North Carolina",
-  "district": "SD 7", "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Senate Majority Leader", "School Vouchers", "Income-Tax Cuts", "Wilmington"]
+  "name": "Michael Lee",
+  "photo": "https://www.ncleg.gov/Members/MemberImage/S/387/Low",
+  "office": "Former North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 7",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Senate Majority Leader",
+   "School Vouchers",
+   "Income-Tax Cuts",
+   "Wilmington"
+  ],
+  "termEnd": "2026-12-31"
  },
  "sydney_batch": {
   "name": "Sydney Batch", "photo": "https://www.ncleg.gov/Members/MemberImage/S/434/Low", "office": "North Carolina State Senator", "state": "North Carolina",
@@ -11946,20 +12045,71 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "SD 47", "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": ["Redistricting Architect", "Deputy Pro Tem", "Taxes", "Western NC"]
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "aric_nesbitt": {
-  "name": "Aric Nesbitt", "photo": "https://senate.michigan.gov/media/rf5fkiul/nesbitt.png", "office": "Michigan State Senator", "state": "Michigan",
-  "district": "SD 20", "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Senate GOP Leader", "Running for Governor", "Taxes & Roads", "SW Michigan"]
+  "name": "Aric Nesbitt",
+  "photo": "https://senate.michigan.gov/media/rf5fkiul/nesbitt.png",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 20",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Senate GOP Leader",
+   "Running for Governor",
+   "Taxes & Roads",
+   "SW Michigan"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jeremy_moss": {
-  "name": "Jeremy Moss", "photo": "https://senate.michigan.gov/media/g2xdobl4/moss.png", "office": "Michigan State Senator", "state": "Michigan",
-  "district": "SD 7", "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Senate President pro Tem", "First Openly Gay MI Senator", "Transparency", "Southfield"]
+  "name": "Jeremy Moss",
+  "photo": "https://senate.michigan.gov/media/g2xdobl4/moss.png",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 7",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Senate President pro Tem",
+   "First Openly Gay MI Senator",
+   "Transparency",
+   "Southfield"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "mallory_mcmorrow": {
-  "name": "Mallory McMorrow", "photo": "https://senate.michigan.gov/media/eeij4q4b/mcmorrow.png", "office": "Michigan State Senator", "state": "Michigan",
-  "district": "SD 8", "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Majority Whip", "2022 Viral Speech", "Ran for U.S. Senate", "Oakland County"]
+  "name": "Mallory McMorrow",
+  "photo": "https://senate.michigan.gov/media/eeij4q4b/mcmorrow.png",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 8",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Majority Whip",
+   "2022 Viral Speech",
+   "Ran for U.S. Senate",
+   "Oakland County"
+  ],
+  "termEnd": "2026-12-31"
  },
 // ── STATE SENATE wave 4 — New Jersey, Virginia, Arizona, Washington (July 2026).
 //    (Nicholas Scutari and Warren Petersen already exist with curated stances and
@@ -12325,24 +12475,68 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": ["Parental Rights & Curriculum", "Homeschool Freedom", "Drugs in Schools", "Limited Government"]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "james_dunnigan": {
-  "name": "James Dunnigan", "office": "Utah State Representative",
+  "name": "James Dunnigan",
+  "office": "Former Utah State Representative",
   "photo": "https://le.utah.gov/images/legislator/DUNNIGJ.jpg",
   "state": "UT District 36 (Taylorsville, Salt Lake County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Child Online Safety", "Housing Affordability", "Courts & Civil Law", "Prescription Drug Pricing"]
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Child Online Safety",
+   "Housing Affordability",
+   "Courts & Civil Law",
+   "Prescription Drug Pricing"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "clinton_okerlund": {
-  "name": "Clinton Okerlund", "photo": "https://le.utah.gov/images/legislator/OKERLC.jpg", "office": "Utah State Representative",
+  "name": "Clinton Okerlund",
+  "photo": "https://le.utah.gov/images/legislator/OKERLC.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 42 (Sandy, Salt Lake County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["State Parks & Recreation", "Fiscal Accountability", "Little Cottonwood Transportation", "Clean Air & Emissions"]
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "State Parks & Recreation",
+   "Fiscal Accountability",
+   "Little Cottonwood Transportation",
+   "Clean Air & Emissions"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "christine_watkins": {
-  "name": "Christine Watkins", "photo": "https://le.utah.gov/images/legislator/WATKICF.jpg", "office": "Utah State Representative",
+  "name": "Christine Watkins",
+  "photo": "https://le.utah.gov/images/legislator/WATKICF.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 67 (Price, Carbon County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Public Safety & Crime", "Climate & Clean Energy", "Child Welfare & Families", "Grid & Transmission"]
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Public Safety & Crime",
+   "Climate & Clean Energy",
+   "Child Welfare & Families",
+   "Grid & Transmission"
+  ],
+  "termEnd": "2026-12-31"
  },
  "logan_monson": {
   "name": "Logan Monson", "photo": "https://le.utah.gov/images/legislator/MONSOL.jpg", "office": "Utah State Representative",
@@ -12473,12 +12667,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // sitting member through the end of her term in January 2027 and therefore gets
  // NO `termEnd` — 10g rejects one on a pid the info map wires to a live seat, and
  // rightly: a retirement announcement is not a vacancy.
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "carol_spackman_moss": {
-  "name": "Carol Spackman Moss", "photo": "https://le.utah.gov/images/legislator/MOSSCS.jpg", "office": "Utah State Representative",
+  "name": "Carol Spackman Moss",
+  "photo": "https://le.utah.gov/images/legislator/MOSSCS.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 34 (Holladay, Salt Lake County)",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2001-01",
-  "issues": ["Public Schools", "Air Quality", "Gun Safety", "Opioid & Overdose Response", "Affordable Housing"]
+  "issues": [
+   "Public Schools",
+   "Air Quality",
+   "Gun Safety",
+   "Opioid & Overdose Response",
+   "Affordable Housing"
+  ],
+  "termEnd": "2026-12-31"
  },
  "john_arthur": {
   "name": "John Arthur", "photo": "https://le.utah.gov/images/legislator/ARTHUJ.jpg", "office": "Utah State Representative",
@@ -12540,12 +12750,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Appointed Dec 12, 2025 and seated Dec 17 to fill the vacancy left when Daniel
  // Thatcher resigned; Thatcher holds nothing, which is what the "Former" in his
  // office and his `termEnd` say.
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "emily_buss": {
-  "name": "Emily Buss", "photo": "https://le.utah.gov/images/legislator/BUSSEM.jpg", "office": "Utah State Senator",
+  "name": "Emily Buss",
+  "photo": "https://le.utah.gov/images/legislator/BUSSEM.jpg",
+  "office": "Former Utah State Senator",
   "state": "UT District 11 (Eagle Mountain / Tooele, Utah County)",
-  "party": "F", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "F",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2025-12",
-  "issues": ["Public Schools", "Government Transparency", "Roads & Transportation Funding", "Local Control of Growth", "Open, Nonpartisan Elections"]
+  "issues": [
+   "Public Schools",
+   "Government Transparency",
+   "Roads & Transportation Funding",
+   "Local Control of Growth",
+   "Open, Nonpartisan Elections"
+  ],
+  "termEnd": "2026-12-31"
  },
  // She served Utah House District 40 before winning this Senate seat in 2022, so
  // her Spotlight cards have to be read carefully: the one that still called her a
@@ -12727,12 +12953,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "termStart": "2021-01",
   "issues": ["Election Integrity", "Transparency & Accountability", "Religious Liberty", "Property Rights", "Income Taxes"]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "jason_thompson": {
-  "name": "Jason E. Thompson", "photo": "https://le.utah.gov/images/legislator/THOMJA.jpg", "office": "Utah State Representative",
+  "name": "Jason E. Thompson",
+  "photo": "https://le.utah.gov/images/legislator/THOMJA.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 3 (Cache County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2025-01",
-  "issues": ["Child Care", "Opioids & Overdose", "Small Business & Licensing", "Higher Education", "Overdose Recognition"]
+  "issues": [
+   "Child Care",
+   "Opioids & Overdose",
+   "Small Business & Licensing",
+   "Higher Education",
+   "Overdose Recognition"
+  ],
+  "termEnd": "2026-12-31"
  },
  "ryan_d_wilcox": {
   "name": "Ryan D. Wilcox", "photo": "https://le.utah.gov/images/legislator/WILCORD.jpg", "office": "Utah State Representative",
@@ -12741,26 +12983,74 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "termStart": "2021-01",
   "issues": ["Child Online Safety", "School Safety & Student Health", "Limited Government", "Public Safety & Crime", "Gun Rights"]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "jason_b_kyle": {
-  "name": "Jason B. Kyle", "photo": "https://le.utah.gov/images/legislator/KYLEJB.jpg", "office": "Utah State Representative",
+  "name": "Jason B. Kyle",
+  "photo": "https://le.utah.gov/images/legislator/KYLEJB.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 8 (Morgan / Weber County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2023-01",
-  "issues": ["Gun Rights", "Addiction Recovery", "Higher Education", "Property & Farmland Taxes", "Election Integrity"]
+  "issues": [
+   "Gun Rights",
+   "Addiction Recovery",
+   "Higher Education",
+   "Property & Farmland Taxes",
+   "Election Integrity"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "karen_m_peterson": {
-  "name": "Karen M. Peterson", "photo": "https://le.utah.gov/images/legislator/PETERK.jpg", "office": "Utah State Representative",
+  "name": "Karen M. Peterson",
+  "photo": "https://le.utah.gov/images/legislator/PETERK.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 13 (Davis County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2022-01",
-  "issues": ["Public Schools", "Roads & Infrastructure", "Economic Development & Innovation", "Higher-Ed Workforce Alignment", "Local Government"]
+  "issues": [
+   "Public Schools",
+   "Roads & Infrastructure",
+   "Economic Development & Innovation",
+   "Higher-Ed Workforce Alignment",
+   "Local Government"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "stewart_e_barlow": {
-  "name": "Stewart E. Barlow", "photo": "https://le.utah.gov/images/legislator/BARLOSE.jpg", "office": "Utah State Representative",
+  "name": "Stewart E. Barlow",
+  "photo": "https://le.utah.gov/images/legislator/BARLOSE.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 17 (Davis County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2011-09",
-  "issues": ["Healthcare Workforce", "Mental Health Access", "Public Health Authority", "Medical Workforce Pipeline", "Cultural & Antiquities Preservation"]
+  "issues": [
+   "Healthcare Workforce",
+   "Mental Health Access",
+   "Public Health Authority",
+   "Medical Workforce Pipeline",
+   "Cultural & Antiquities Preservation"
+  ],
+  "termEnd": "2026-12-31"
  },
  "paul_a_cutler": {
   "name": "Paul A. Cutler", "photo": "https://le.utah.gov/images/legislator/CUTLEP.jpg", "office": "Utah State Representative",
@@ -12769,26 +13059,74 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "termStart": "2023-01",
   "issues": ["Roads & Infrastructure", "Transparency & Accountability", "Election Integrity", "Courts & Civil Law", "Artificial Intelligence Policy"]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "mballard": {
-  "name": "Melissa G. Ballard", "photo": "https://le.utah.gov/images/legislator/BALLAMG.jpg", "office": "Utah State Representative",
+  "name": "Melissa G. Ballard",
+  "photo": "https://le.utah.gov/images/legislator/BALLAMG.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 20 (Davis County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2019-01",
-  "issues": ["Higher Education", "Criminal-Justice Reform", "Child Labor Protections", "Clean-Vehicle Incentives", "Government Efficiency"]
+  "issues": [
+   "Higher Education",
+   "Criminal-Justice Reform",
+   "Child Labor Protections",
+   "Clean-Vehicle Incentives",
+   "Government Efficiency"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "matt_macpherson": {
-  "name": "Matt MacPherson", "photo": "https://le.utah.gov/images/legislator/MACPHM.jpg", "office": "Utah State Representative",
+  "name": "Matt MacPherson",
+  "photo": "https://le.utah.gov/images/legislator/MACPHM.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 26 (Salt Lake County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2023-10",
-  "issues": ["Gun Rights", "Small Business & Licensing", "Student Data Security", "School Safety", "Limited Government"]
+  "issues": [
+   "Gun Rights",
+   "Small Business & Licensing",
+   "Student Data Security",
+   "School Safety",
+   "Limited Government"
+  ],
+  "termEnd": "2026-12-31"
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "anthony_loubet": {
-  "name": "Anthony E. Loubet", "photo": "https://le.utah.gov/images/legislator/LOUBEA.jpg", "office": "Utah State Representative",
+  "name": "Anthony E. Loubet",
+  "photo": "https://le.utah.gov/images/legislator/LOUBEA.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 27 (Salt Lake County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2023-01",
-  "issues": ["Transparency & Open Records", "Public Safety & Policing", "Child Safety", "Workers' Compensation & Costs", "Courts & Civil Law"]
+  "issues": [
+   "Transparency & Open Records",
+   "Public Safety & Policing",
+   "Child Safety",
+   "Workers' Compensation & Costs",
+   "Courts & Civil Law"
+  ],
+  "termEnd": "2026-12-31"
  },
  "sahara_hayes": {
   "name": "Sahara Hayes", "photo": "https://le.utah.gov/images/legislator/HAYESS.jpg", "office": "Utah State Representative",
@@ -12804,12 +13142,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "termStart": "2025-01",
   "issues": ["Transparency & Accountability", "Housing Affordability", "Renewable Energy & Water", "Families in Need", "Women's Health"]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "cheryl_acton": {
-  "name": "Cheryl K. Acton", "photo": "https://le.utah.gov/images/legislator/ACTONCK.jpg", "office": "Utah State Representative",
+  "name": "Cheryl K. Acton",
+  "photo": "https://le.utah.gov/images/legislator/ACTONCK.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 38 (Salt Lake County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2017-09",
-  "issues": ["Agriculture & Rural Communities", "Public Schools", "Transparency & Accountability", "Disability & Person-Centered Services", "Child Welfare & Kinship Placement"]
+  "issues": [
+   "Agriculture & Rural Communities",
+   "Public Schools",
+   "Transparency & Accountability",
+   "Disability & Person-Centered Services",
+   "Child Welfare & Kinship Placement"
+  ],
+  "termEnd": "2026-12-31"
  },
  "andrew_stoddard": {
   "name": "Andrew Stoddard", "photo": "https://le.utah.gov/images/legislator/STODDA.jpg", "office": "Utah State Representative",
@@ -12825,12 +13179,29 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "termStart": "2019-01",
   "issues": ["Public Safety", "School Fees", "Children & Families", "Consumer Protection", "Medical Freedom"]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "doug_fiefia": {
-  "name": "Doug Fiefia", "photo": "https://le.utah.gov/images/legislator/FIEFID.jpg", "office": "Utah State Representative",
-  "state": "UT District 48 (Salt Lake County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "termStart": "2025-01",
-  "issues": ["Children in State Care", "Data Ownership & Privacy", "Faster Election Results", "Frontier AI Transparency", "Inmate Healthcare Costs"]
+  "name": "Doug Fiefia",
+  "photo": "https://le.utah.gov/images/legislator/FIEFID.jpg",
+  "office": "Utah State Senator",
+  "state": "UT District 18",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "termStart": "2027-01-01",
+  "issues": [
+   "Children in State Care",
+   "Data Ownership & Privacy",
+   "Faster Election Results",
+   "Frontier AI Transparency",
+   "Inmate Healthcare Costs"
+  ],
+  "district": "SD 18",
+  "candidate": false
  },
  "kristen_chevrier": {
   "name": "Kristen Chevrier", "photo": "https://le.utah.gov/images/legislator/CHEVRK.jpg", "office": "Utah State Representative",
@@ -12853,12 +13224,28 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "termStart": "2025-01",
   "issues": ["Agriculture & Rural Communities", "Roads & Infrastructure", "Privacy & Surveillance", "Water Conservation", "Energy Efficiency"]
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "nthurston": {
-  "name": "Norman K Thurston", "photo": "https://le.utah.gov/images/legislator/THURSNK.jpg", "office": "Utah State Representative",
+  "name": "Norman K Thurston",
+  "photo": "https://le.utah.gov/images/legislator/THURSNK.jpg",
+  "office": "Former Utah State Representative",
   "state": "UT District 62 (Utah County)",
-  "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
   "termStart": "2015-01",
-  "issues": ["Prescription Drug Costs", "Income Taxes", "Public Safety & Crime", "Election Integrity", "Health Workforce Access"]
+  "issues": [
+   "Prescription Drug Costs",
+   "Income Taxes",
+   "Public Safety & Crime",
+   "Election Integrity",
+   "Health Workforce Access"
+  ],
+  "termEnd": "2026-12-31"
  },
  "joseph_elison": {
   "name": "Joseph Elison", "photo": "https://le.utah.gov/images/legislator/ELISOJ.jpg", "office": "Utah State Representative",
@@ -12994,11 +13381,24 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": ["Utah House District 23"]
  },
  // Seated 2023 & 2024; House District 10.
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "rosemary_lesser": {
-  "name": "Rosemary T. Lesser", "photo": "https://le.utah.gov/images/legislator/LESSER.jpg", "office": "Former UT State Representative",
+  "name": "Rosemary T. Lesser",
+  "photo": "https://le.utah.gov/images/legislator/LESSER.jpg",
+  "office": "Utah State Representative",
   "state": "UT District 10",
-  "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": ["Utah House District 10"]
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [
+   "Utah House District 10"
+  ],
+  "candidate": false,
+  "termStart": "2027-01-01"
  },
  // Seated 2023 & 2024; House District 66.
  "steven_lund": {
@@ -16378,12 +16778,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-3 · Unaffiliated
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "patrick_belmont": {
-  "name": "Patrick Belmont", "office": "Utah State House Candidate (District 3)",
-  "state": "Utah", "district": "3",
-  "party": "Unaffiliated", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Patrick Belmont",
+  "office": "Utah State Representative",
+  "state": "UT District 3",
+  "party": "Unaffiliated",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-23 · Forward
  "cabot_nelson": {
@@ -16458,12 +16867,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-38 · Unaffiliated
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "sergio_sotelo": {
-  "name": "Sergio Sotelo", "office": "Utah State House Candidate (District 38)",
-  "state": "Utah", "district": "38",
-  "party": "Unaffiliated", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sergio Sotelo",
+  "office": "Utah State Representative",
+  "state": "UT District 38",
+  "party": "Unaffiliated",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-61 · Constitution
  "jennifer_doud": {
@@ -17278,12 +17696,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SD-5 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "christina_cj_hernandez": {
-  "name": "Christina “CJ” Hernandez", "office": "Utah State Senate Candidate (District 5)",
-  "state": "Utah", "district": "5",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Christina “CJ” Hernandez",
+  "office": "Utah State Senator",
+  "state": "UT District 5",
+  "district": "SD 5",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // SD-6 · Democratic
  "jared_neal": {
@@ -17302,12 +17731,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SD-7 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "stephanie_hollist": {
-  "name": "Stephanie Hollist", "office": "Utah State Senate Candidate (District 7)",
-  "state": "Utah", "district": "7",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stephanie Hollist",
+  "office": "Utah State Senator",
+  "state": "UT District 7",
+  "district": "SD 7",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // SD-9 · Republican
  "thaddeus_a_evans": {
@@ -17318,12 +17758,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SD-11 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "brooks_benson": {
-  "name": "Brooks Benson", "office": "Utah State Senate Candidate (District 11)",
-  "state": "Utah", "district": "11",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brooks Benson",
+  "office": "Utah State Senator",
+  "state": "UT District 11",
+  "district": "SD 11",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // SD-12 · Republican
  "deidre_tyler": {
@@ -17342,12 +17793,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SD-13 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "silvia_catten": {
-  "name": "Silvia Catten", "office": "Utah State Senate Candidate (District 13)",
-  "state": "Utah", "district": "13",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Silvia Catten",
+  "office": "Utah State Senator",
+  "state": "UT District 13",
+  "district": "SD 13",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // SD-18 · Democratic
  "a_dane_anderson": {
@@ -17358,12 +17820,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SD-19 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "shana_anderson": {
-  "name": "Shana Anderson", "office": "Utah State Senate Candidate (District 19)",
-  "state": "Utah", "district": "19",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Shana Anderson",
+  "office": "Utah State Senator",
+  "state": "UT District 19",
+  "district": "SD 19",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // SD-21 · Democratic
  "kandee_myers": {
@@ -17406,12 +17879,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-4 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "zane_woolstenhulme": {
-  "name": "Zane Woolstenhulme", "office": "Utah State House Candidate (District 4)",
-  "state": "Utah", "district": "4",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Zane Woolstenhulme",
+  "office": "Utah State Representative",
+  "state": "UT District 4",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-5 · Democratic
  "kendra_penry": {
@@ -17430,20 +17913,40 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-8 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "kim_james": {
-  "name": "Kim James", "office": "Utah State House Candidate (District 8)",
-  "state": "Utah", "district": "8",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kim James",
+  "office": "Utah State Representative",
+  "state": "UT District 8",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-9 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "angela_choberka": {
-  "name": "Angela Choberka", "office": "Utah State House Candidate (District 9)",
-  "state": "Utah", "district": "9",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Angela Choberka",
+  "office": "Utah State Representative",
+  "state": "UT District 9",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-10 · Republican
  "jim_alvey": {
@@ -17470,12 +17973,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-13 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "erik_r_craythorne": {
-  "name": "Erik R. Craythorne", "office": "Utah State House Candidate (District 13)",
-  "state": "Utah", "district": "13",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Erik R. Craythorne",
+  "office": "Utah State Representative",
+  "state": "UT District 13",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-13 · Democratic
  "jeffrey_anderson": {
@@ -17494,12 +18007,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-14 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "john_taylor": {
-  "name": "John Taylor", "office": "Utah State House Candidate (District 14)",
-  "state": "Utah", "district": "14",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "John Taylor",
+  "office": "Utah State Representative",
+  "state": "UT District 14",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-15 · Democratic
  "anne_berbert": {
@@ -17526,12 +18049,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-17 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "lili_bitner": {
-  "name": "Lili Bitner", "office": "Utah State House Candidate (District 17)",
-  "state": "Utah", "district": "17",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lili Bitner",
+  "office": "Utah State Representative",
+  "state": "UT District 17",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-18 · Democratic
  "scott_troxel": {
@@ -17542,20 +18075,40 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-20 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "phil_graves": {
-  "name": "Phil Graves", "office": "Utah State House Candidate (District 20)",
-  "state": "Utah", "district": "20",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Phil Graves",
+  "office": "Utah State Representative",
+  "state": "UT District 20",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-21 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "stephen_otterstrom": {
-  "name": "Stephen Otterstrom", "office": "Utah State House Candidate (District 21)",
-  "state": "Utah", "district": "21",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stephen Otterstrom",
+  "office": "Utah State Representative",
+  "state": "UT District 21",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-22 · Republican
  "char_varga": {
@@ -17590,20 +18143,40 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-26 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "michael_finch": {
-  "name": "Michael E. Finch", "office": "Utah State House Candidate (District 26)",
-  "state": "Utah", "district": "26",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Michael E. Finch",
+  "office": "Utah State Representative",
+  "state": "UT District 26",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-27 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "liz_oates": {
-  "name": "Liz Oates", "office": "Utah State House Candidate (District 27)",
-  "state": "Utah", "district": "27",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Liz Oates",
+  "office": "Utah State Representative",
+  "state": "UT District 27",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-28 · Democratic
  "anita_dalrymple": {
@@ -17622,12 +18195,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-29 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "sheldon_birch": {
-  "name": "Sheldon Birch", "office": "Utah State House Candidate (District 29)",
-  "state": "Utah", "district": "29",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sheldon Birch",
+  "office": "Utah State Representative",
+  "state": "UT District 29",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-30 · Republican
  "dave_parke": {
@@ -17662,12 +18245,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-34 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "julie_jackson": {
-  "name": "Julie Jackson", "office": "Utah State House Candidate (District 34)",
-  "state": "Utah", "district": "34",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Julie Jackson",
+  "office": "Utah State Representative",
+  "state": "UT District 34",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-35 · Republican
  "monique_ketcham": {
@@ -17678,12 +18271,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-36 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "blake_townsend": {
-  "name": "Blake Townsend", "office": "Utah State House Candidate (District 36)",
-  "state": "Utah", "district": "36",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Blake Townsend",
+  "office": "Utah State Representative",
+  "state": "UT District 36",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-37 · Republican
  "casey_saxton": {
@@ -17702,12 +18305,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-39 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "drew_howells": {
-  "name": "Drew Howells", "office": "Utah State House Candidate (District 39)",
-  "state": "Utah", "district": "39",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Drew Howells",
+  "office": "Utah State Representative",
+  "state": "UT District 39",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-41 · Republican
  "darren_croft": {
@@ -17718,28 +18331,58 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-42 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "iva_williams": {
-  "name": "Iva Williams", "office": "Utah State House Candidate (District 42)",
-  "state": "Utah", "district": "42",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Iva Williams",
+  "office": "Utah State Representative",
+  "state": "UT District 42",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-43 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "ofa_matagi": {
-  "name": "Ofa Matagi", "office": "Utah State House Candidate (District 43)",
-  "state": "Utah", "district": "43",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ofa Matagi",
+  "office": "Utah State Representative",
+  "state": "UT District 43",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-44 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "jess_birtcher": {
-  "name": "Jess Birtcher", "office": "Utah State House Candidate (District 44)",
-  "state": "Utah", "district": "44",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jess Birtcher",
+  "office": "Utah State Representative",
+  "state": "UT District 44",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-45 · Democratic
  "rod_moser": {
@@ -17766,12 +18409,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-48 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "jake_hunsaker": {
-  "name": "Jake Hunsaker", "office": "Utah State House Candidate (District 48)",
-  "state": "Utah", "district": "48",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jake Hunsaker",
+  "office": "Utah State Representative",
+  "state": "UT District 48",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-49 · Democratic
  "lillian_bowles": {
@@ -17846,12 +18499,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-59 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "celeste_johnson": {
-  "name": "Celeste T. Johnson", "office": "Utah State House Candidate (District 59)",
-  "state": "Utah", "district": "59",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Celeste T. Johnson",
+  "office": "Utah State Representative",
+  "state": "UT District 59",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-61 · Democratic
  "alan_jimenez": {
@@ -17862,12 +18525,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-62 · Democratic
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "david_chappell": {
-  "name": "David Chappell", "office": "Utah State House Candidate (District 62)",
-  "state": "Utah", "district": "62",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "David Chappell",
+  "office": "Utah State Representative",
+  "state": "UT District 62",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-63 · Democratic
  "mark_youngquist": {
@@ -17894,12 +18567,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // HD-67 · Republican
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026). Score, stances and votes are untouched.
  "jr_bird": {
-  "name": "JR Bird", "office": "Utah State House Candidate (District 67)",
-  "state": "Utah", "district": "67",
-  "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "JR Bird",
+  "office": "Utah State Representative",
+  "state": "UT District 67",
+  "party": "R",
+  "partyFiled": "Republican",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // HD-69 · Democratic
  "tracie_yellowman_tso": {
@@ -20550,11 +21233,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "ashby_ny": {
-  "name": "Jacob Ashby", "office": "New York State Senator",
-  "state": "New York", "district": "SD 43", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jacob Ashby",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 43",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "jamaal_bailey_ny": {
   "name": "Jamaal T. Bailey", "office": "New York State Senator",
@@ -20598,17 +21291,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "canzoneri_fitzpatrick_ny": {
-  "name": "Patricia Canzoneri-Fitzpatrick", "office": "New York State Senator",
-  "state": "New York", "district": "SD 9", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Patricia Canzoneri-Fitzpatrick",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 9",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "chan_ny": {
-  "name": "Stephen T. Chan", "office": "New York State Senator",
-  "state": "New York", "district": "SD 17", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stephen T. Chan",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 17",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "cleare_ny": {
   "name": "Cordell Cleare", "office": "New York State Senator",
@@ -20688,11 +21401,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "kavanagh_ny": {
-  "name": "Brian Kavanagh", "office": "New York State Senator",
-  "state": "New York", "district": "SD 27", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brian Kavanagh",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 27",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "krueger_ny": {
   "name": "Liz Krueger", "office": "New York State Senator",
@@ -20718,11 +21441,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "martins_ny": {
-  "name": "Jack M. Martins", "office": "New York State Senator",
-  "state": "New York", "district": "SD 7", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jack M. Martins",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 7",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "mattera_ny": {
   "name": "Mario R. Mattera", "office": "New York State Senator",
@@ -20760,11 +21493,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "palumbo_ny": {
-  "name": "Anthony H. Palumbo", "office": "New York State Senator",
-  "state": "New York", "district": "SD 1", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Anthony H. Palumbo",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 1",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "parker_ny": {
   "name": "Kevin S. Parker", "office": "New York State Senator",
@@ -20778,11 +21521,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "jessica_ramos_ny": {
-  "name": "Jessica Ramos", "office": "New York State Senator",
-  "state": "New York", "district": "SD 13", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jessica Ramos",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 13",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "rhoads_ny": {
   "name": "Steven D. Rhoads", "office": "New York State Senator",
@@ -20796,11 +21549,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "rolison_ny": {
-  "name": "Rob Rolison", "office": "New York State Senator",
-  "state": "New York", "district": "SD 39", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rob Rolison",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 39",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "ryan_ny": {
   "name": "Christopher J. Ryan", "office": "New York State Senator",
@@ -20862,11 +21625,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "tedisco_ny": {
-  "name": "Mr. James Tedisco", "office": "New York State Senator",
-  "state": "New York", "district": "SD 44", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mr. James Tedisco",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 44",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "walczyk_ny": {
   "name": "Mark Walczyk", "office": "New York State Senator",
@@ -20880,23 +21653,53 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "weber_ny": {
-  "name": "Bill Weber", "office": "New York State Senator",
-  "state": "New York", "district": "SD 38", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bill Weber",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 38",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "weik_ny": {
-  "name": "Alexis Weik", "office": "New York State Senator",
-  "state": "New York", "district": "SD 8", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Alexis Weik",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 8",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "zellner_ny": {
-  "name": "Jeremy J. Zellner", "office": "New York State Senator",
-  "state": "New York", "district": "SD 61", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jeremy J. Zellner",
+  "office": "Former New York State Senator",
+  "state": "New York",
+  "district": "SD 61",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "alvarez_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/078/headshot/078.jpg",
@@ -20926,12 +21729,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "barclay_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/120/headshot/120.jpg",
-  "name": "William A. Barclay", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 120", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "William A. Barclay",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 120",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "barrett_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/106/headshot/106.jpg",
@@ -20947,12 +21760,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "bendett_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/107/headshot/107.jpg",
-  "name": "Scott Bendett", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 107", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Scott Bendett",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 107",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "benedetto_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/082/headshot/082.jpg",
@@ -20975,19 +21798,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "blankenbush_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/117/headshot/117.jpg",
-  "name": "Ken Blankenbush", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 117", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ken Blankenbush",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 117",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "blumencranz_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/015/headshot/015.jpg",
-  "name": "Jake Blumencranz", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 15", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jake Blumencranz",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 7",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "bologna_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/144/headshot/144.jpg",
@@ -20996,12 +21839,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "bores_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/073/headshot/073.jpg",
-  "name": "Alex Bores", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 73", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Alex Bores",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 73",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "brabenec_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/098/headshot/098.jpg",
@@ -21024,12 +21877,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "brook_krasny_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/046/headshot/046.jpg",
-  "name": "Alec Brook-Krasny", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 46", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Alec Brook-Krasny",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 46",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "ari_brown_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/020/headshot/020.jpg",
@@ -21038,12 +21901,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "keith_brown_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/012/headshot/012.jpg",
-  "name": "Keith P. Brown", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 12", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Keith P. Brown",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 12",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "burdick_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/093/headshot/093.jpg",
@@ -21066,12 +21939,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "buttenschon_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/119/headshot/119.jpg",
-  "name": "Marianne Buttenschon", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 119", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Marianne Buttenschon",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 119",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "patrick_carroll_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/096/headshot/096.jpg",
@@ -21101,19 +21984,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "chang_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/049/headshot/049.jpg",
-  "name": "Lester Chang", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 49", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lester Chang",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 49",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "chludzinski_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/143/headshot/143.jpg",
-  "name": "Patrick J. Chludzinski", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 143", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Patrick J. Chludzinski",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 143",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "clark_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/136/headshot/136.jpg",
@@ -21136,12 +22039,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "cook_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/032/headshot/032.jpg",
-  "name": "Vivian E. Cook", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 32", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Vivian E. Cook",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 32",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "cruz_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/039/headshot/039.jpg",
@@ -21178,19 +22091,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "destefano_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/003/headshot/003.jpg",
-  "name": "Joe DeStefano", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 3", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joe DeStefano",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 3",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "dilan_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/054/headshot/054.jpg",
-  "name": "Erik M. Dilan", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 54", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Erik M. Dilan",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 54",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "dinowitz_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/081/headshot/081.jpg",
@@ -21262,26 +22195,56 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "gallahan_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/131/headshot/131.jpg",
-  "name": "Jeff Gallahan", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 131", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jeff Gallahan",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 131",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "gandolfo_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/007/headshot/007.jpg",
-  "name": "Jarett Gandolfo", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 7", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jarett Gandolfo",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 8",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "gibbs_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/068/headshot/068.jpg",
-  "name": "Edward Gibbs", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 68", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Edward Gibbs",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 68",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "giglio_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/002/headshot/002.jpg",
@@ -21290,19 +22253,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "glick_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/066/headshot/066.jpg",
-  "name": "Deborah J. Glick", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 66", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Deborah J. Glick",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 66",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "gonzalez_rojas_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/034/headshot/034.jpg",
-  "name": "Jessica González-Rojas", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 34", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jessica González-Rojas",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 13",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "gray_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/116/headshot/116.jpg",
@@ -21409,19 +22392,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "lee_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/065/headshot/065.jpg",
-  "name": "Grace Lee", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 65", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Grace Lee",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 27",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "lemondes_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/126/headshot/126.jpg",
-  "name": "John Lemondes", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 126", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "John Lemondes",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 126",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "levenberg_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/095/headshot/095.jpg",
@@ -21444,19 +22447,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "lupardo_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/123/headshot/123.jpg",
-  "name": "Donna A. Lupardo", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 123", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Donna A. Lupardo",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 123",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "magnarelli_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/129/headshot/129.jpg",
-  "name": "William B. Magnarelli", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 129", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "William B. Magnarelli",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 129",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "maher_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/101/headshot/101.jpg",
@@ -21465,12 +22488,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "manktelow_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/130/headshot/130.jpg",
-  "name": "Brian Manktelow", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 130", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brian Manktelow",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 130",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "mcdonald_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/108/headshot/108.jpg",
@@ -21479,12 +22512,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "mcdonough_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/014/headshot/014.jpg",
-  "name": "David G. McDonough", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 14", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "David G. McDonough",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 14",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "mcmahon_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/146/headshot/146.jpg",
@@ -21535,26 +22578,56 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "morinello_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/145/headshot/145.jpg",
-  "name": "Angelo J. Morinello", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 145", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Angelo J. Morinello",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 145",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "norber_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/016/headshot/016.jpg",
-  "name": "Daniel J. Norber", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 16", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Daniel J. Norber",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 16",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "novakhov_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/045/headshot/045.jpg",
-  "name": "Michael Novakhov", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 45", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Michael Novakhov",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 45",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "opharrow_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/011/headshot/011.jpg",
@@ -21584,19 +22657,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "peoples_stokes_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/141/headshot/141.jpg",
-  "name": "Crystal D. Peoples-Stokes", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 141", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Crystal D. Peoples-Stokes",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 141",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "amato_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/023/headshot/023.jpg",
-  "name": "Stacey Pheffer Amato", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 23", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stacey Pheffer Amato",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 23",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "pirozzolo_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/063/headshot/063.jpg",
@@ -21626,19 +22719,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "raga_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/030/headshot/030.jpg",
-  "name": "Steven Raga", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 30", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Steven Raga",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 30",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "rajkumar_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/038/headshot/038.jpg",
-  "name": "Jenifer Rajkumar", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 38", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jenifer Rajkumar",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 38",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "phil_ramos_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/006/headshot/006.jpg",
@@ -21661,12 +22774,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "jonathan_rivera_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/149/headshot/149.jpg",
-  "name": "Jonathan Rivera", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 149", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jonathan Rivera",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 61",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "romero_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/109/headshot/109.jpg",
@@ -21696,11 +22819,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "sayegh_ny": {
-  "name": "Nader J. Sayegh", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 90", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Nader J. Sayegh",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 90",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "schiavoni_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/001/headshot/001.jpg",
@@ -21779,12 +22912,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "smullen_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/118/headshot/118.jpg",
-  "name": "Robert Smullen", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 118", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Robert Smullen",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 118",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "solages_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/022/headshot/022.jpg",
@@ -21814,12 +22957,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "tague_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/102/headshot/102.jpg",
-  "name": "Chris Tague", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 102", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris Tague",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 51",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "tannousis_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/064/headshot/064.jpg",
@@ -21919,12 +23072,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "zinerman_ny": {
   "photo": "https://nyassembly.gov/write/upload/member_files/056/headshot/056.jpg",
-  "name": "Stefani Zinerman", "office": "New York State Assembly Member",
-  "state": "New York", "district": "District 56", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stefani Zinerman",
+  "office": "Former New York State Assembly Member",
+  "state": "New York",
+  "district": "District 56",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  // Pennsylvania — https://www.palegis.us/senate/members · https://www.palegis.us/house/members
  "argall_pa": {
@@ -24665,11 +25828,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // record already carries (db/roster-state-legislators-oh-ga-nc-2026-oct.json is the
 // record of all three), so those seats keep reading "no member on file yet".
  // Ohio — https://www.ohiosenate.gov/senators · https://ohiohouse.gov/members/directory
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "reynolds_oh": {
-  "name": "Michele Reynolds", "office": "Ohio State Senator",
-  "state": "Ohio", "district": "SD 3", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Michele Reynolds",
+  "office": "Former Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 3",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "lang_oh": {
   "name": "George F. Lang", "office": "Ohio State Senator",
@@ -24677,11 +25850,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "stephen_huffman_oh": {
-  "name": "Stephen A. Huffman", "office": "Ohio State Senator",
-  "state": "Ohio", "district": "SD 5", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stephen A. Huffman",
+  "office": "Former Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 5",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "blackshear_oh": {
   "name": "Willis E. Blackshear, Jr.", "office": "Ohio State Senator",
@@ -24689,11 +25872,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "wilson_oh": {
-  "name": "Steve Wilson", "office": "Ohio State Senator",
-  "state": "Ohio", "district": "SD 7", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Steve Wilson",
+  "office": "Former Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 7",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "blessing_oh": {
   "name": "Louis W. Blessing, III", "office": "Ohio State Senator",
@@ -24731,11 +25924,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "hearcel_craig_oh": {
-  "name": "Hearcel F. Craig", "office": "Ohio State Senator",
-  "state": "Ohio", "district": "SD 15", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Hearcel F. Craig",
+  "office": "Former Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 15",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "liston_oh": {
   "name": "Beth Liston", "office": "Ohio State Senator",
@@ -24755,11 +25958,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "brenner_oh": {
-  "name": "Andrew O. Brenner", "office": "Ohio State Senator",
-  "state": "Ohio", "district": "SD 19", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Andrew O. Brenner",
+  "office": "Former Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 19",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "schaffer_oh": {
   "name": "Tim Schaffer", "office": "Ohio State Senator",
@@ -24797,11 +26010,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "roegner_oh": {
-  "name": "Kristina D. Roegner", "office": "Ohio State Senator",
-  "state": "Ohio", "district": "SD 27", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kristina D. Roegner",
+  "office": "Former Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 27",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "weinstein_oh": {
   "name": "Casey Weinstein", "office": "Ohio State Senator",
@@ -24845,11 +26068,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "humphrey_oh": {
-  "name": "Latyna M. Humphrey", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 2", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Latyna M. Humphrey",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 15",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "mohamed_oh": {
   "name": "Ismail Mohamed", "office": "Ohio State Representative",
@@ -24875,11 +26108,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "russo_oh": {
-  "name": "C. Allison Russo", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 7", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "C. Allison Russo",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 7",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "somani_oh": {
   "name": "Anita Somani", "office": "Ohio State Representative",
@@ -24929,35 +26172,85 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "sweeney_oh": {
-  "name": "Bride Rose Sweeney", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 16", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bride Rose Sweeney",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 23",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "dovilla_oh": {
-  "name": "Michael D. Dovilla", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 17", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Michael D. Dovilla",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 17",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "brent_oh": {
-  "name": "Juanita O. Brent", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 18", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Juanita O. Brent",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 18",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "robinson_oh": {
-  "name": "Phillip M. Robinson, Jr.", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 19", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Phillip M. Robinson, Jr.",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 19",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "upchurch_oh": {
-  "name": "Terrence Upchurch", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 20", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Terrence Upchurch",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 20",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "synenberg_oh": {
   "name": "Eric Synenberg", "office": "Ohio State Representative",
@@ -25007,11 +26300,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "abrams_oh": {
-  "name": "Cindy Abrams", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 29", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Cindy Abrams",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 29",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "odioso_oh": {
   "name": "Mike Odioso", "office": "Ohio State Representative",
@@ -25019,11 +26322,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "roemer_oh": {
-  "name": "Bill Roemer", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 31", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bill Roemer",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 31",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "daniels_oh": {
   "name": "Jack K. Daniels", "office": "Ohio State Representative",
@@ -25043,23 +26356,53 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "demetriou_oh": {
-  "name": "Steve Demetriou", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 35", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Steve Demetriou",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 35",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "andrea_white_oh": {
-  "name": "Andrea White", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 36", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Andrea White",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 36",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "young_oh": {
-  "name": "Tom Young", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 37", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Tom Young",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 37",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "tims_oh": {
   "name": "Desiree Tims", "office": "Ohio State Representative",
@@ -25067,11 +26410,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "plummer_oh": {
-  "name": "Phil Plummer", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 39", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Phil Plummer",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 5",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "creech_oh": {
   "name": "Rodney Creech", "office": "Ohio State Representative",
@@ -25097,11 +26450,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "williams_oh": {
-  "name": "Josh Williams", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 44", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Josh Williams",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 44",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "gross_oh": {
   "name": "Jennifer Gross", "office": "Ohio State Representative",
@@ -25121,17 +26484,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "oelslager_oh": {
-  "name": "Scott Oelslager", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 48", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Scott Oelslager",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 48",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "jim_thomas_oh": {
-  "name": "Jim Thomas", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 49", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jim Thomas",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 49",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "kishman_oh": {
   "name": "Matthew Kishman", "office": "Ohio State Representative",
@@ -25145,17 +26528,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "manning_oh": {
-  "name": "Gayle Manning", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 52", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Gayle Manning",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 13",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "joseph_miller_oh": {
-  "name": "Joseph A. Miller, III", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 53", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joseph A. Miller, III",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 53",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "deeter_oh": {
   "name": "Kellie Deeter", "office": "Ohio State Representative",
@@ -25175,17 +26578,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "callender_oh": {
-  "name": "Jamie Callender", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 57", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jamie Callender",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 57",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "mcnally_oh": {
-  "name": "Lauren McNally", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 58", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lauren McNally",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 58",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "fischer_oh": {
   "name": "Tex Fischer", "office": "Ohio State Representative",
@@ -25193,17 +26616,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "lorenz_oh": {
-  "name": "Brian Lorenz", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 60", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brian Lorenz",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 60",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "lear_oh": {
-  "name": "Beth Lear", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 61", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Beth Lear",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 61",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "schmidt_oh": {
   "name": "Jean Schmidt", "office": "Ohio State Representative",
@@ -25283,11 +26726,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "ghanbari_oh": {
-  "name": "Haraz N. Ghanbari", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 75", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Haraz N. Ghanbari",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 75",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "john_oh": {
   "name": "Marilyn John", "office": "Ohio State Representative",
@@ -25313,11 +26766,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "hoops_oh": {
-  "name": "James M. Hoops", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 81", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "James M. Hoops",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 81",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "klopfenstein_oh": {
   "name": "Roy Klopfenstein", "office": "Ohio State Representative",
@@ -25343,17 +26806,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "richardson_oh": {
-  "name": "Tracy M. Richardson", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 86", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Tracy M. Richardson",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 86",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "mcclain_oh": {
-  "name": "Riordan T. McClain", "office": "Ohio State Representative",
-  "state": "Ohio", "district": "HD 87", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Riordan T. McClain",
+  "office": "Former Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 87",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "click_oh": {
   "name": "Gary Click", "office": "Ohio State Representative",
@@ -26782,12 +28265,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "barnes_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/S/427/Low",
-  "name": "Lisa S. Barnes", "office": "North Carolina State Senator",
-  "state": "North Carolina", "district": "SD 11", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lisa S. Barnes",
+  "office": "Former North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 11",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "blue_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/S/268/Low",
@@ -26964,12 +28457,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "measmer_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/S/455/Low",
-  "name": "Chris Measmer", "office": "North Carolina State Senator",
-  "state": "North Carolina", "district": "SD 34", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris Measmer",
+  "office": "Former North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 34",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "moffitt_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/S/438/Low",
@@ -26992,12 +28495,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "newton_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/S/443/Low",
-  "name": "Buck Newton", "office": "North Carolina State Senator",
-  "state": "North Carolina", "district": "SD 4", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Buck Newton",
+  "office": "Former North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 4",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "overcash_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/S/444/Low",
@@ -27097,12 +28610,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "almond_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/843/Low",
-  "name": "Jonathan L. Almond", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 73", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jonathan L. Almond",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 73",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "alston_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/765/Low",
@@ -27167,26 +28690,56 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "branson_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/821/Low",
-  "name": "Alan Branson", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 59", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Alan Branson",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 59",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "brisson_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/558/Low",
-  "name": "William D. Brisson", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 22", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "William D. Brisson",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 22",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "brody_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/663/Low",
-  "name": "Mark Brody", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 55", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mark Brody",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 55",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "gloristine_brown_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/794/Low",
@@ -27265,12 +28818,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "chesser_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/799/Low",
-  "name": "Allen Chesser", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 25", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Allen Chesser",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 25",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "clark_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/822/Low",
@@ -27300,12 +28863,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "cotham_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/817/Low",
-  "name": "Tricia Ann Cotham", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 105", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Tricia Ann Cotham",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 105",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "crawford_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/800/Low",
@@ -27314,12 +28887,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "cunningham_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/642/Low",
-  "name": "Carla D. Cunningham", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 106", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Carla D. Cunningham",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 106",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "dahle_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/740/Low",
@@ -27328,12 +28911,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "davis_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/637/Low",
-  "name": "Ted Davis, Jr.", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 20", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ted Davis, Jr.",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 20",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "dew_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/836/Low",
@@ -27349,12 +28942,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "echevarria_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/828/Low",
-  "name": "Brian Echevarria", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 82", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brian Echevarria",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 82",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "eddins_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/825/Low",
@@ -27363,12 +28966,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "ferguson_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/1003/Low",
-  "name": "Anna Ferguson", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 119", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Anna Ferguson",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 119",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "gable_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/837/Low",
@@ -27419,12 +29032,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "hastings_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/618/Low",
-  "name": "Kelly E. Hastings", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 110", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kelly E. Hastings",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 110",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "hawkins_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/742/Low",
@@ -27510,12 +29133,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "kidwell_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/749/Low",
-  "name": "Keith Kidwell", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 79", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Keith Kidwell",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 79",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "kiger_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/1004/Low",
@@ -27524,12 +29157,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "lambeth_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/646/Low",
-  "name": "Donny Lambeth", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 75", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Donny Lambeth",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 75",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "liu_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/806/Low",
@@ -27538,12 +29181,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "loftis_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/788/Low",
-  "name": "Donnie Loftis", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 109", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Donnie Loftis",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 109",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "lofton_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/751/Low",
@@ -27580,12 +29233,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "majeed_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/752/Low",
-  "name": "Nasif Majeed", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 99", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Nasif Majeed",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 99",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "mcneely_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/761/Low",
@@ -27615,12 +29278,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "pare_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/770/Low",
-  "name": "Erin Paré", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 37", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Erin Paré",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 37",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "penny_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/768/Low",
@@ -27629,12 +29302,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "pickett_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/772/Low",
-  "name": "Ray Pickett", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 93", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ray Pickett",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 93",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "garland_pierce_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/497/Low",
@@ -27664,12 +29347,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "pless_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/773/Low",
-  "name": "Mark Pless", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 118", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mark Pless",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 118",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "potts_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/724/Low",
@@ -27692,12 +29385,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "pyrtle_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/787/Low",
-  "name": "A. Reece Pyrtle, Jr.", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 65", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "A. Reece Pyrtle, Jr.",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 65",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "quick_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/725/Low",
@@ -27706,12 +29409,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "reeder_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/811/Low",
-  "name": "Timothy Reeder", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 9", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Timothy Reeder",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 9",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "reives_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/684/Low",
@@ -27727,12 +29440,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "riddell_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/665/Low",
-  "name": "Dennis Riddell", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 64", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Dennis Riddell",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 64",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "roberson_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/786/Low",
@@ -27741,12 +29464,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "ross_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/812/Low",
-  "name": "Stephen M. Ross", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 63", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stephen M. Ross",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 63",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "rubin_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/844/Low",
@@ -27755,19 +29488,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "sauls_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/393/Low",
-  "name": "John Sauls", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 51", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "John Sauls",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 51",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "schietzelt_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/840/Low",
-  "name": "Mike Schietzelt", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 35", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mike Schietzelt",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 35",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "scott_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/841/Low",
@@ -27839,19 +29592,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "ward_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/816/Low",
-  "name": "Bill Ward", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 5", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bill Ward",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 5",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "warren_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/630/Low",
-  "name": "Harry Warren", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 76", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Harry Warren",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 76",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "watford_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/687/Low",
@@ -27860,26 +29633,56 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "wheatley_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/785/Low",
-  "name": "Diane Wheatley", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 43", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Diane Wheatley",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 43",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "white_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/728/Low",
-  "name": "Donna McDowell White", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 26", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Donna McDowell White",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 26",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "willingham_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/700/Low",
-  "name": "Shelly Willingham", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 23", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Shelly Willingham",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 23",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "willis_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/779/Low",
@@ -27888,19 +29691,39 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "winslow_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/776/Low",
-  "name": "Matthew Winslow", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 7", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Matthew Winslow",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 7",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "zenger_nc": {
   "photo": "https://www.ncleg.gov/Members/MemberImage/H/775/Low",
-  "name": "Jeff Zenger", "office": "North Carolina State Representative",
-  "state": "North Carolina", "district": "HD 74", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jeff Zenger",
+  "office": "Former North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 74",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
 // ── Sitting state legislators, Michigan, New Jersey and Virginia — roster shells (Oct 2026)
 // One row per member the chamber's own official roster lists as seated in that
@@ -27927,11 +29750,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "bayer_mi": {
-  "name": "Rosemary Bayer", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 13", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rosemary Bayer",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 13",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "bellino_mi": {
   "name": "Joseph N Bellino Jr.", "office": "Michigan State Senator",
@@ -27939,11 +29772,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "bumstead_mi": {
-  "name": "Jon C Bumstead", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 32", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jon C Bumstead",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 32",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "camilleri_mi": {
   "name": "Darrin Camilleri", "office": "Michigan State Senator",
@@ -27957,11 +29800,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "chang_mi": {
-  "name": "Stephanie Chang", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 3", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stephanie Chang",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 3",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "cherry_mi": {
   "name": "John Cherry", "office": "Michigan State Senator",
@@ -27969,11 +29822,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "daley_mi": {
-  "name": "Kevin Daley", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 26", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kevin Daley",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 26",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "damoose_mi": {
   "name": "John N Damoose", "office": "Michigan State Senator",
@@ -27981,11 +29844,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "geiss_mi": {
-  "name": "Erika Geiss", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 1", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Erika Geiss",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 1",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "chedrick_greene_mi": {
   "name": "Chedrick Greene", "office": "Michigan State Senator",
@@ -28011,23 +29884,53 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "huizenga_mi": {
-  "name": "Mark E Huizenga", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 30", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mark E Huizenga",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 30",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "irwin_mi": {
-  "name": "Jeff Irwin", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 15", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jeff Irwin",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 15",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "johnson_mi": {
-  "name": "Ruth A Johnson", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 24", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ruth A Johnson",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 24",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "klinefelt_mi": {
   "name": "Veronica Klinefelt", "office": "Michigan State Senator",
@@ -28035,11 +29938,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "lauwers_mi": {
-  "name": "Dan Lauwers", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 25", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Dan Lauwers",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 25",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "lindsey_mi": {
   "name": "Jonathan Lindsey", "office": "Michigan State Senator",
@@ -28047,35 +29960,85 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "mcbroom_mi": {
-  "name": "Edward W McBroom", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 38", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Edward W McBroom",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 38",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "rick_outman_mi": {
-  "name": "Rick Outman", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 33", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rick Outman",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 33",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "polehanki_mi": {
-  "name": "Dayna Polehanki", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 5", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Dayna Polehanki",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 8",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "runestad_mi": {
-  "name": "Jim Runestad", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 23", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jim Runestad",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 23",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "santana_mi": {
-  "name": "Sylvia A Santana", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 2", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sylvia A Santana",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 2",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "shink_mi": {
   "name": "Sue Shink", "office": "Michigan State Senator",
@@ -28083,35 +30046,85 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "singh_mi": {
-  "name": "Sam Singh", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 28", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sam Singh",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 28",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "theis_mi": {
-  "name": "Lana Theis", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 22", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lana Theis",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 22",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "victory_mi": {
-  "name": "Roger Victory", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 31", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Roger Victory",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 31",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "webber_mi": {
-  "name": "Michael Webber", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 9", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Michael Webber",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 9",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "wojno_mi": {
-  "name": "Paul Wojno", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 10", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Paul Wojno",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 10",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "alexander_mi": {
   "name": "Gregory Alexander", "office": "Michigan State Representative",
@@ -28137,17 +30150,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "bierlein_mi": {
-  "name": "Matthew Bierlein", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 97", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Matthew Bierlein",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 26",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "bohnak_mi": {
-  "name": "Karl Bohnak", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 109", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Karl Bohnak",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 109",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "bollin_mi": {
   "name": "Ann M. Bollin", "office": "Michigan State Representative",
@@ -28179,11 +30212,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "deboer_mi": {
-  "name": "Nancy DeBoer", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 86", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Nancy DeBoer",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 86",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "desana_mi": {
   "name": "James DeSana", "office": "Michigan State Representative",
@@ -28197,17 +30240,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "fox_mi": {
-  "name": "Joseph Fox", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 101", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joseph Fox",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 101",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "frisbie_mi": {
-  "name": "Steve Frisbie", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 44", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Steve Frisbie",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 44",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "green_mi": {
   "name": "Phil Green", "office": "Michigan State Representative",
@@ -28239,11 +30302,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "johnsen_mi": {
-  "name": "Gina Johnsen", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 78", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Gina Johnsen",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 33",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "kelly_mi": {
   "name": "Tim Kelly", "office": "Michigan State Representative",
@@ -28251,11 +30324,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "kuhn_mi": {
-  "name": "Thomas Kuhn", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 57", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Thomas Kuhn",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 57",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "kunse_mi": {
   "name": "Tom Kunse", "office": "Michigan State Representative",
@@ -28269,11 +30352,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "linting_mi": {
-  "name": "Rylee Linting", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 27", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rylee Linting",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 27",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "maddock_mi": {
   "name": "Matt Maddock", "office": "Michigan State Representative",
@@ -28287,17 +30380,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "martin_mi": {
-  "name": "David W. Martin", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 68", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "David W. Martin",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 68",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "meerman_mi": {
-  "name": "Luke Meerman", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 89", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Luke Meerman",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 89",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "mueller_mi": {
   "name": "Mike Mueller", "office": "Michigan State Representative",
@@ -28329,17 +30442,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "posthumus_mi": {
-  "name": "Bryan Posthumus", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 90", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bryan Posthumus",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 90",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "prestin_mi": {
-  "name": "David Prestin", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 108", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "David Prestin",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 38",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "rigas_mi": {
   "name": "Angela Rigas", "office": "Michigan State Representative",
@@ -28347,11 +30480,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "robinson_mi": {
-  "name": "Ron Robinson", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 58", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ron Robinson",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 58",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "roth_mi": {
   "name": "John R. Roth", "office": "Michigan State Representative",
@@ -28359,11 +30502,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "schmaltz_mi": {
-  "name": "Kathy Schmaltz", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 46", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kathy Schmaltz",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 46",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "schriver_mi": {
   "name": "Josh Schriver", "office": "Michigan State Representative",
@@ -28395,23 +30548,53 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "steele_mi": {
-  "name": "Donni Steele", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 54", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Donni Steele",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 23",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "thompson_mi": {
-  "name": "Jamie Thompson", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 28", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jamie Thompson",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 28",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "tisdel_mi": {
-  "name": "Mark A Tisdel", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 55", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mark A Tisdel",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 55",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "vanderwall_mi": {
   "name": "Curtis S VanderWall", "office": "Michigan State Representative",
@@ -28443,11 +30626,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "wozniak_mi": {
-  "name": "Douglas C Wozniak", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 59", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Douglas C Wozniak",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 24",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "andrews_mi": {
   "name": "Joey Andrews", "office": "Michigan State Representative",
@@ -28473,11 +30666,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "byrnes_mi": {
-  "name": "Erin Byrnes", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 15", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Erin Byrnes",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 15",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "brenda_carter_mi": {
   "name": "Brenda Carter", "office": "Michigan State Representative",
@@ -28533,11 +30736,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "glanville_mi": {
-  "name": "Carol Glanville", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 84", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Carol Glanville",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 30",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "grant_mi": {
   "name": "Kristian Grant", "office": "Michigan State Representative",
@@ -28551,29 +30764,69 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "hope_mi": {
-  "name": "Kara Hope", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 74", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kara Hope",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 74",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "hoskins_mi": {
-  "name": "Jason M Hoskins", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 18", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jason M Hoskins",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 7",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "koleszar_mi": {
-  "name": "Matt Koleszar", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 22", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Matt Koleszar",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 5",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "liberati_mi": {
-  "name": "Tullio Liberati Jr.", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 2", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Tullio Liberati Jr.",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 2",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "longjohn_mi": {
   "name": "Matt Longjohn", "office": "Michigan State Representative",
@@ -28605,11 +30858,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "miller_mi": {
-  "name": "Reggie Miller", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 31", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Reggie Miller",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 31",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "morgan_mi": {
   "name": "Jason Morgan", "office": "Michigan State Representative",
@@ -28647,11 +30910,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "price_mi": {
-  "name": "Natalie Price", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 6", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Natalie Price",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 10",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "rheingans_mi": {
   "name": "Carrie Rheingans", "office": "Michigan State Representative",
@@ -28659,23 +30932,53 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "rogers_mi": {
-  "name": "Julie M. Rogers", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 41", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Julie M. Rogers",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 19",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "scott_mi": {
-  "name": "Helena Scott", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 8", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Helena Scott",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 8",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "skaggs_mi": {
-  "name": "Phil Skaggs", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 80", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Phil Skaggs",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 80",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "snyder_mi": {
   "name": "Will Snyder", "office": "Michigan State Representative",
@@ -28689,11 +30992,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "tate_mi": {
-  "name": "Joseph Tate", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 9", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joseph Tate",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 9",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "tsernoglou_mi": {
   "name": "Penelope Tsernoglou", "office": "Michigan State Representative",
@@ -28707,11 +31020,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "weiss_mi": {
-  "name": "Regina Weiss", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 5", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Regina Weiss",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 5",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "wilson_mi": {
   "name": "Jimmie Wilson Jr", "office": "Michigan State Representative",
@@ -28743,11 +31066,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "whitsett_mi": {
-  "name": "Karen Whitsett", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 4", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Karen Whitsett",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 4",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  // New Jersey — https://www.njleg.state.nj.us/legislative-roster (Senate)
  "amato_nj": {
@@ -55026,11 +57359,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "joseph_hernandez_nm": {
-  "name": "Joseph Hernandez", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 4", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joseph Hernandez",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 4",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "johnson_nm": {
   "name": "Wonda Johnson", "office": "New Mexico State Representative",
@@ -55044,11 +57387,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "moya_nm": {
-  "name": "Tanya Moya", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 7", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Tanya Moya",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 7",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "baca_nm": {
   "name": "Brian Baca", "office": "New Mexico State Representative",
@@ -55164,11 +57517,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "matthews_nm": {
-  "name": "Marian Matthews", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 27", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Marian Matthews",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 27",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "herndon_nm": {
   "name": "Pamelya Herndon", "office": "New Mexico State Representative",
@@ -55224,17 +57587,37 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "dow_nm": {
-  "name": "Rebecca Dow", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 38", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rebecca Dow",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 38",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "terrazas_nm": {
-  "name": "Luis Terrazas", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 39", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Luis Terrazas",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 39",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "joseph_sanchez_nm": {
   "name": "Joseph Sanchez", "office": "New Mexico State Representative",
@@ -55290,11 +57673,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "mcqueen_nm": {
-  "name": "Matthew McQueen", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 50", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Matthew McQueen",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 50",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "john_block_nm": {
   "name": "John Block", "office": "New Mexico State Representative",
@@ -55332,11 +57725,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "cullen_nm": {
-  "name": "Catherine Cullen", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 57", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Catherine Cullen",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 57",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "mejia_nm": {
   "name": "Angelita Mejia", "office": "New Mexico State Representative",
@@ -55344,11 +57747,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "murphy_nm": {
-  "name": "Mark Murphy", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 59", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mark Murphy",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 59",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "josh_hernandez_nm": {
   "name": "Josh Hernandez", "office": "New Mexico State Representative",
@@ -55374,11 +57787,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "mason_nm": {
-  "name": "Jimmy Mason", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 66", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jimmy Mason",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 66",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "chatfield_nm": {
   "name": "Jack Chatfield", "office": "New Mexico State Representative",
@@ -57641,12 +60064,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // code where the source names a Republican or Democratic nomination first.
 // `candidate: true` on every row, so no seat lookup names one as a sitting member.
  // Michigan — https://mi-boe.entellitrak.com/etk-mi-boe-prod/page.request.do?page=page.miboePublicReport&electionType=GEN&electionYear=2026
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "justin_onwenu": {
-  "name": "Justin Onwenu", "office": "Michigan State Senate Candidate (District 1)",
-  "state": "Michigan", "district": "1",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Justin Onwenu",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 1",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "patrick_o_connell": {
   "name": "Patrick O'Connell", "office": "Michigan State Senate Candidate (District 1)",
@@ -57655,12 +60089,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "abbas_alawieh": {
-  "name": "Abbas Alawieh", "office": "Michigan State Senate Candidate (District 2)",
-  "state": "Michigan", "district": "2",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Abbas Alawieh",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 2",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "harry_sawicki": {
   "name": "Harry Sawicki", "office": "Michigan State Senate Candidate (District 2)",
@@ -57676,12 +60121,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "john_conyers": {
-  "name": "John Conyers III", "office": "Michigan State Senate Candidate (District 3)",
-  "state": "Michigan", "district": "3",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "John Conyers III",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 3",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "mark_price": {
   "name": "Mark Ashley Price", "office": "Michigan State Senate Candidate (District 3)",
@@ -57746,12 +60202,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "theresa_brooks": {
-  "name": "Theresa Brooks", "office": "Michigan State Senate Candidate (District 9)",
-  "state": "Michigan", "district": "9",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Theresa Brooks",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 9",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "jacob_schodowski": {
   "name": "Jacob R. Schodowski", "office": "Michigan State Senate Candidate (District 9)",
@@ -57788,12 +60255,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "sean_carlson": {
-  "name": "Sean Carlson", "office": "Michigan State Senate Candidate (District 13)",
-  "state": "Michigan", "district": "13",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sean Carlson",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 13",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "ryan_berman": {
   "name": "Ryan Berman", "office": "Michigan State Senate Candidate (District 13)",
@@ -57809,12 +60287,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "felicia_brabec": {
-  "name": "Felicia Brabec", "office": "Michigan State Senate Candidate (District 15)",
-  "state": "Michigan", "district": "15",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Felicia Brabec",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 15",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "jason_rogers": {
   "name": "Jason Rogers", "office": "Michigan State Senate Candidate (District 15)",
@@ -57858,12 +60347,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "chris_moraitis": {
-  "name": "Chris Moraitis", "office": "Michigan State Senate Candidate (District 20)",
-  "state": "Michigan", "district": "20",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris Moraitis",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 20",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "shamara_clay": {
   "name": "Shamara Clay", "office": "Michigan State Senate Candidate (District 20)",
@@ -57886,12 +60386,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "mike_murphy": {
-  "name": "Mike Murphy", "office": "Michigan State Senate Candidate (District 22)",
-  "state": "Michigan", "district": "22",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Mike Murphy",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 22",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "greg_hill": {
   "name": "Greg Hill", "office": "Michigan State Senate Candidate (District 23)",
@@ -57914,12 +60425,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "andrew_beeler": {
-  "name": "Andrew Beeler", "office": "Michigan State Senate Candidate (District 25)",
-  "state": "Michigan", "district": "25",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Andrew Beeler",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 25",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "brendan_johnson": {
   "name": "Brendan J. Johnson", "office": "Michigan State Senate Candidate (District 26)",
@@ -57935,12 +60457,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "rashida_harrison": {
-  "name": "Rashida Harrison", "office": "Michigan State Senate Candidate (District 28)",
-  "state": "Michigan", "district": "28",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rashida Harrison",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 28",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "julie_derose": {
   "name": "Julie L. DeRose", "office": "Michigan State Senate Candidate (District 28)",
@@ -57963,12 +60496,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "abbie_groff_blaszak": {
-  "name": "Abbie Groff-Blaszak", "office": "Michigan State Senate Candidate (District 29)",
-  "state": "Michigan", "district": "29",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Abbie Groff-Blaszak",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 29",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "brady_middleton": {
   "name": "Brady A. Middleton", "office": "Michigan State Senate Candidate (District 29)",
@@ -57984,19 +60528,41 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "john_wetzel": {
-  "name": "John Wetzel", "office": "Michigan State Senate Candidate (District 31)",
-  "state": "Michigan", "district": "31",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "John Wetzel",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 31",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "rebecca_amidon": {
-  "name": "Rebecca Amidon", "office": "Michigan State Senate Candidate (District 32)",
-  "state": "Michigan", "district": "32",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rebecca Amidon",
+  "office": "Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 32",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "kim_cole": {
   "name": "Kim Cole", "office": "Michigan State Senate Candidate (District 32)",
@@ -58068,12 +60634,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "joanna_whaley": {
-  "name": "Joanna Whaley", "office": "Michigan State House Candidate (District 2)",
-  "state": "Michigan", "district": "2",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joanna Whaley",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 2",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "ron_kokinda": {
   "name": "Ron Kokinda", "office": "Michigan State House Candidate (District 2)",
@@ -58089,12 +60666,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "regina_ross": {
-  "name": "Regina Ross", "office": "Michigan State House Candidate (District 4)",
-  "state": "Michigan", "district": "4",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Regina Ross",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 4",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "everett_davis": {
   "name": "Everett Davis", "office": "Michigan State House Candidate (District 4)",
@@ -58103,12 +60691,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "candace_calloway": {
-  "name": "Candace Calloway", "office": "Michigan State House Candidate (District 5)",
-  "state": "Michigan", "district": "5",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Candace Calloway",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 5",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "chris_venable": {
   "name": "Chris Venable", "office": "Michigan State House Candidate (District 5)",
@@ -58117,12 +60716,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "melanie_macey": {
-  "name": "Melanie Macey", "office": "Michigan State House Candidate (District 6)",
-  "state": "Michigan", "district": "6",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Melanie Macey",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 6",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "mike_steger": {
   "name": "Mike Steger", "office": "Michigan State House Candidate (District 6)",
@@ -58138,12 +60748,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "chris_gilmer_hill": {
-  "name": "Chris Gilmer-Hill", "office": "Michigan State House Candidate (District 8)",
-  "state": "Michigan", "district": "8",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris Gilmer-Hill",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 8",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "bruce_langran": {
   "name": "Bruce P. Langran", "office": "Michigan State House Candidate (District 8)",
@@ -58159,12 +60780,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "willie_burton": {
-  "name": "Willie Burton", "office": "Michigan State House Candidate (District 9)",
-  "state": "Michigan", "district": "9",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Willie Burton",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 9",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "michele_lundgren": {
   "name": "Michele Lundgren", "office": "Michigan State House Candidate (District 9)",
@@ -58201,12 +60833,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "kimberly_fisher": {
-  "name": "Kimberly Fisher", "office": "Michigan State House Candidate (District 11)",
-  "state": "Michigan", "district": "11",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kimberly Fisher",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 11",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "matthew_stafford": {
   "name": "Matthew Stafford", "office": "Michigan State House Candidate (District 11)",
@@ -58243,12 +60886,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jalal_abdallah": {
-  "name": "Jalal Abdallah", "office": "Michigan State House Candidate (District 15)",
-  "state": "Michigan", "district": "15",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jalal Abdallah",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 15",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "hassan_nehme": {
   "name": "Hassan H Nehme", "office": "Michigan State House Candidate (District 15)",
@@ -58271,12 +60925,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "kelly_garrett": {
-  "name": "Kelly Garrett", "office": "Michigan State House Candidate (District 18)",
-  "state": "Michigan", "district": "18",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kelly Garrett",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 18",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "ryan_foster": {
   "name": "Ryan Foster", "office": "Michigan State House Candidate (District 18)",
@@ -58306,12 +60971,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "lisa_mcintyre": {
-  "name": "Lisa McIntyre", "office": "Michigan State House Candidate (District 22)",
-  "state": "Michigan", "district": "22",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lisa McIntyre",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 22",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "casey_noce": {
   "name": "Casey J. Noce", "office": "Michigan State House Candidate (District 22)",
@@ -58355,19 +61031,41 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jaime_churches": {
-  "name": "Jaime Churches", "office": "Michigan State House Candidate (District 27)",
-  "state": "Michigan", "district": "27",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jaime Churches",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 27",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "sherry_berecz": {
-  "name": "Sherry A. Berecz", "office": "Michigan State House Candidate (District 28)",
-  "state": "Michigan", "district": "28",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sherry A. Berecz",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 28",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "darian_counts": {
   "name": "Darian Counts", "office": "Michigan State House Candidate (District 29)",
@@ -58383,12 +61081,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "shannon_wayne": {
-  "name": "Shannon Dare Wayne", "office": "Michigan State House Candidate (District 31)",
-  "state": "Michigan", "district": "31",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Shannon Dare Wayne",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 31",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "laura_perry": {
   "name": "Laura M. Perry", "office": "Michigan State House Candidate (District 31)",
@@ -58488,12 +61197,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jen_strebs": {
-  "name": "Jen Strebs", "office": "Michigan State House Candidate (District 41)",
-  "state": "Michigan", "district": "41",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jen Strebs",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 41",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "nicole_sabel": {
   "name": "Nicole C. Sabel", "office": "Michigan State House Candidate (District 41)",
@@ -58523,12 +61243,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jim_haadsma": {
-  "name": "Jim Haadsma", "office": "Michigan State House Candidate (District 44)",
-  "state": "Michigan", "district": "44",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jim Haadsma",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 44",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "randy_davis": {
   "name": "Randy Davis", "office": "Michigan State House Candidate (District 45)",
@@ -58537,12 +61268,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jan_maino": {
-  "name": "Jan Maino", "office": "Michigan State House Candidate (District 46)",
-  "state": "Michigan", "district": "46",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jan Maino",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 46",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "justin_griffis": {
   "name": "Justin Griffis", "office": "Michigan State House Candidate (District 47)",
@@ -58600,12 +61342,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "sarah_pounds": {
-  "name": "Sarah Pounds", "office": "Michigan State House Candidate (District 54)",
-  "state": "Michigan", "district": "54",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sarah Pounds",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 54",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "roman_gaskey": {
   "name": "Roman Gaskey", "office": "Michigan State House Candidate (District 54)",
@@ -58614,12 +61367,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "alex_hawkins": {
-  "name": "Alex Hawkins", "office": "Michigan State House Candidate (District 55)",
-  "state": "Michigan", "district": "55",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Alex Hawkins",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 55",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "ashok_baddi": {
   "name": "Ashok Baddi", "office": "Michigan State House Candidate (District 56)",
@@ -58628,19 +61392,41 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "tom_turner": {
-  "name": "Tom Turner", "office": "Michigan State House Candidate (District 57)",
-  "state": "Michigan", "district": "57",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Tom Turner",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 57",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "katrina_manetta": {
-  "name": "Katrina Manetta", "office": "Michigan State House Candidate (District 58)",
-  "state": "Michigan", "district": "58",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Katrina Manetta",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 58",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "jason_robbins": {
   "name": "Jason Robbins", "office": "Michigan State House Candidate (District 59)",
@@ -58649,12 +61435,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "sylvia_grot": {
-  "name": "Sylvia Grot", "office": "Michigan State House Candidate (District 59)",
-  "state": "Michigan", "district": "59",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sylvia Grot",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 59",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "amy_gray": {
   "name": "Amy Gray", "office": "Michigan State House Candidate (District 60)",
@@ -58684,12 +61481,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "pamela_hornberger": {
-  "name": "Pamela Hornberger", "office": "Michigan State House Candidate (District 63)",
-  "state": "Michigan", "district": "63",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Pamela Hornberger",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 63",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "ken_heuvelman": {
   "name": "Ken Heuvelman", "office": "Michigan State House Candidate (District 64)",
@@ -58719,12 +61527,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "matt_schlinker": {
-  "name": "Matt Schlinker", "office": "Michigan State House Candidate (District 68)",
-  "state": "Michigan", "district": "68",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Matt Schlinker",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 68",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "deanna_martin": {
   "name": "Deanna L Martin", "office": "Michigan State House Candidate (District 68)",
@@ -58782,12 +61601,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "harold_pope": {
-  "name": "Harold A. Pope", "office": "Michigan State House Candidate (District 74)",
-  "state": "Michigan", "district": "74",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Harold A. Pope",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 74",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "clinton_tarver": {
   "name": "Clinton Tarver", "office": "Michigan State House Candidate (District 74)",
@@ -58831,12 +61661,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "brandon_strong": {
-  "name": "Brandon L. Strong", "office": "Michigan State House Candidate (District 78)",
-  "state": "Michigan", "district": "78",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Brandon L. Strong",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 78",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "ben_dejong": {
   "name": "Ben DeJong", "office": "Michigan State House Candidate (District 78)",
@@ -58852,12 +61693,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "lily_cheng_schulting": {
-  "name": "Lily Cheng-Schulting", "office": "Michigan State House Candidate (District 80)",
-  "state": "Michigan", "district": "80",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lily Cheng-Schulting",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 80",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "doug_lee": {
   "name": "Doug Lee", "office": "Michigan State House Candidate (District 80)",
@@ -58887,12 +61739,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "khristian_silvis": {
-  "name": "Khristian Silvis", "office": "Michigan State House Candidate (District 84)",
-  "state": "Michigan", "district": "84",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Khristian Silvis",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 84",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "drew_robbins": {
   "name": "Drew Jake Robbins", "office": "Michigan State House Candidate (District 84)",
@@ -58908,12 +61771,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "joseph_mcclusky": {
-  "name": "Joseph McClusky", "office": "Michigan State House Candidate (District 86)",
-  "state": "Michigan", "district": "86",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joseph McClusky",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 86",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "cody_chipman": {
   "name": "Cody A. Chipman", "office": "Michigan State House Candidate (District 87)",
@@ -58936,12 +61810,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "joe_moss": {
-  "name": "Joe Moss", "office": "Michigan State House Candidate (District 89)",
-  "state": "Michigan", "district": "89",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joe Moss",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 89",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "rachel_crowther": {
   "name": "Rachel Crowther", "office": "Michigan State House Candidate (District 90)",
@@ -58950,12 +61835,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "lynn_afendoulis": {
-  "name": "Lynn Afendoulis", "office": "Michigan State House Candidate (District 90)",
-  "state": "Michigan", "district": "90",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lynn Afendoulis",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 90",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "frank_lafata": {
   "name": "Frank Lafata", "office": "Michigan State House Candidate (District 91)",
@@ -59006,12 +61902,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "briar_bearss": {
-  "name": "Briar Bearss", "office": "Michigan State House Candidate (District 97)",
-  "state": "Michigan", "district": "97",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Briar Bearss",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 97",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "keith_brusseau": {
   "name": "Keith Brusseau", "office": "Michigan State House Candidate (District 98)",
@@ -59048,12 +61955,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jaxon_deur": {
-  "name": "Jaxon Deur", "office": "Michigan State House Candidate (District 101)",
-  "state": "Michigan", "district": "101",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jaxon Deur",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 101",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "angel_coon": {
   "name": "Angel Coon", "office": "Michigan State House Candidate (District 102)",
@@ -59132,19 +62050,41 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "larry_johnson": {
-  "name": "Larry Johnson", "office": "Michigan State House Candidate (District 108)",
-  "state": "Michigan", "district": "108",
-  "party": "R", "partyFiled": "Republican Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Larry Johnson",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 108",
+  "party": "R",
+  "partyFiled": "Republican Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Michigan Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "anna_rink": {
-  "name": "Anna Aho Rink", "office": "Michigan State House Candidate (District 109)",
-  "state": "Michigan", "district": "109",
-  "party": "D", "partyFiled": "Democratic Party", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Anna Aho Rink",
+  "office": "Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 109",
+  "party": "D",
+  "partyFiled": "Democratic Party",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  "brian_irizarry": {
   "name": "Brian Irizarry", "office": "Michigan State House Candidate (District 110)",
@@ -60969,55 +63909,132 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
 // `candidate: true` on every row, so no seat lookup names one as a sitting member
 // and the sitting member's row, the board and the ballot file are unchanged.
  // New York
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "joe_rand": {
-  "name": "Joe Rand", "office": "New York State Senate Candidate (District 38)",
-  "state": "New York", "district": "38",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Joe Rand",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 38",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "sarah_rogerson": {
-  "name": "Sarah Rogerson", "office": "New York State Senate Candidate (District 44)",
-  "state": "New York", "district": "44",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sarah Rogerson",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 44",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "chris_mccreight": {
-  "name": "Chris McCreight", "office": "New York State Assembly Candidate (District 46)",
-  "state": "New York", "district": "46",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris McCreight",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 46",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026). Score, stances and votes are untouched.
  "chloe_pierce": {
-  "name": "Chloe Pierce", "office": "New York State Assembly Candidate (District 107)",
-  "state": "New York", "district": "107",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chloe Pierce",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 107",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // Ohio
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "megan_coy": {
-  "name": "Megan Coy", "office": "Ohio State House Candidate (District 17)",
-  "state": "Ohio", "district": "17",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Megan Coy",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 17",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "rose_lounsbury": {
-  "name": "Rose Lounsbury", "office": "Ohio State House Candidate (District 36)",
-  "state": "Ohio", "district": "36",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Rose Lounsbury",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 36",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx). Score, stances and votes are untouched.
  "shelby_kimball": {
-  "name": "Shelby Kimball", "office": "Ohio State House Candidate (District 60)",
-  "state": "Ohio", "district": "60",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Shelby Kimball",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 60",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // Pennsylvania
  "mark_pinsley": {
@@ -61183,33 +64200,77 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // North Carolina
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "jessica_bichler": {
-  "name": "Jessica Bichler", "office": "North Carolina State Senate Candidate (District 7)",
-  "state": "North Carolina", "district": "7",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jessica Bichler",
+  "office": "North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 7",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "lorenza_wilkins": {
-  "name": "Lorenza Wilkins", "office": "North Carolina State House Candidate (District 25)",
-  "state": "North Carolina", "district": "25",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lorenza Wilkins",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 25",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "winn_decker": {
-  "name": "Winn Decker", "office": "North Carolina State House Candidate (District 37)",
-  "state": "North Carolina", "district": "37",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Winn Decker",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 37",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification). Score, stances and votes are untouched.
  "ken_mccool": {
-  "name": "Ken McCool", "office": "North Carolina State House Candidate (District 105)",
-  "state": "North Carolina", "district": "105",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ken McCool",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 105",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
  },
  // Georgia
  "laura_murvartian": {
@@ -64431,13 +67492,26 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Sitting Iowa HD 20 representative (legis.iowa.gov roster); the display office stays the candidacy row,
  // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
  // the Iowa seat held today (as for the Louisiana crossovers in #1907), so the Iowa State record finds him.
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
  "josh_turek": {
-  "name": "Josh Turek", "office": "U.S. Senate Candidate",
-  "heldOffice": "Iowa State Representative", "heldDistrict": "HD 20",
+  "name": "Josh Turek",
+  "office": "Former U.S. Senate Candidate",
+  "heldOffice": "Iowa State Representative",
+  "heldDistrict": "HD 20",
   "state": "Iowa",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": true,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  // Governor · Democratic
  "rob_sand": {
@@ -64484,13 +67558,27 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  // Sitting Iowa HD 71 representative (legis.iowa.gov roster); the display office stays the candidacy row,
  // so the candidate listings and board are unchanged. heldOffice / heldDistrict name
  // the Iowa seat held today (as for the Louisiana crossovers in #1907), so the Iowa State record finds her.
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
  "lindsay_james": {
-  "name": "Lindsay James", "office": "U.S. House Candidate (IA-2)",
-  "heldOffice": "Iowa State Representative", "heldDistrict": "HD 71",
-  "state": "Iowa", "district": "2",
-  "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lindsay James",
+  "office": "Former U.S. House Candidate (IA-2)",
+  "heldOffice": "Iowa State Representative",
+  "heldDistrict": "HD 71",
+  "state": "Iowa",
+  "district": "2",
+  "party": "D",
+  "partyFiled": "Democratic",
+  "candidate": true,
+  "candidacyStatus": "active",
+  "nextElection": "2026-11-03",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  // IA-3 · Democratic
  // Sitting Iowa SD 14 senator (legis.iowa.gov roster); the display office stays the candidacy row,
@@ -65236,12 +68324,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Lieutenant Governor · Republican Party
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "jay_deboyer": {
-  "name": "Jay DeBoyer", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 63",
-  "party": "R", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jay DeBoyer",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 63",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  // Lieutenant Governor · U.S. Taxpayers Party
  "robert_cowper": {
@@ -65420,12 +68518,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-4 · Democratic Party
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "sean_mccann": {
-  "name": "Sean McCann", "office": "Michigan State Senator",
-  "state": "Michigan", "district": "SD 19",
-  "party": "D", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Sean McCann",
+  "office": "Former Michigan State Senator",
+  "state": "Michigan",
+  "district": "SD 19",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  // MI-4 · Green Party
  "shafina_barnett": {
@@ -65708,12 +68816,22 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MI-13 · Democratic Party
+ // == Michigan Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Michigan Secretary of State official certified 2026 General Election results (mvic.sos.state.mi.us, Nov. 23, 2026). Score, stances and votes are untouched.
  "donavan_mckinney": {
-  "name": "Donavan McKinney", "office": "Michigan State Representative",
-  "state": "Michigan", "district": "HD 11",
-  "party": "D", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Donavan McKinney",
+  "office": "Former Michigan State Representative",
+  "state": "Michigan",
+  "district": "HD 11",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  // MI-13 · Green Party
  "raelyn_light": {
@@ -69672,11 +72790,21 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov). Score, stances and votes are untouched.
  "zamora_nm": {
-  "name": "Martin R. Zamora", "office": "New Mexico State Representative",
-  "state": "New Mexico", "district": "District 63", "candidate": false,
-  "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Martin R. Zamora",
+  "office": "Former New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 63",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
 
 // ── Roster changeover gaps (coverage audit gap 8), Dec 2026 ───────────────────
@@ -70428,19 +73556,115 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "jason_schultz_ia": {"name": "Jason Schultz", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 6", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "kevin_alons_ia": {"name": "Kevin Alons", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 7", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "mark_costello_ia": {"name": "Mark Costello", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 8", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "tom_shipley_ia": {"name": "Tom Shipley", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 9", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "tom_shipley_ia": {
+  "name": "Tom Shipley",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 9",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "dan_dawson_ia": {"name": "Dan Dawson", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 10", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "amy_sinclair_ia": {"name": "Amy Sinclair", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 12", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "cherielynn_westrich_ia": {"name": "Cherielynn Westrich", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 13", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "cherielynn_westrich_ia": {
+  "name": "Cherielynn Westrich",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 13",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "tony_bisignano_ia": {"name": "Tony Bisignano", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 15", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "renee_hardman_ia": {"name": "Renee Hardman", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 16", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "izaah_knox_ia": {"name": "Izaah Knox", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 17", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "izaah_knox_ia": {
+  "name": "Izaah Knox",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 17",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "janet_petersen_ia": {"name": "Janet Petersen", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 18", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "ken_rozenboom_ia": {"name": "Ken Rozenboom", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 19", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "ken_rozenboom_ia": {
+  "name": "Ken Rozenboom",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 19",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "mike_pike_ia": {"name": "Mike Pike", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 20", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "mike_bousselot_ia": {"name": "Mike Bousselot", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 21", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "mike_bousselot_ia": {
+  "name": "Mike Bousselot",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 21",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "matt_blake_ia": {"name": "Matt Blake", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 22", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "jack_whitver_ia": {"name": "Jack Whitver", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 23", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "jack_whitver_ia": {
+  "name": "Jack Whitver",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 23",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "jesse_green_ia": {"name": "Jesse Green", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 24", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "herman_c_quirmbach_ia": {"name": "Herman C. Quirmbach", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 25", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "kara_warme_ia": {"name": "Kara Warme", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 26", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
@@ -70448,11 +73672,43 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "dennis_guth_ia": {"name": "Dennis Guth", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 28", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "sandy_salmon_ia": {"name": "Sandy Salmon", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 29", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "doug_campbell_ia": {"name": "Doug Campbell", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 30", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "william_a_dotzler_jr_ia": {"name": "William A. Dotzler Jr.", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 31", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "william_a_dotzler_jr_ia": {
+  "name": "William A. Dotzler Jr.",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 31",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "mike_klimesh_ia": {"name": "Mike Klimesh", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 32", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "carrie_koelker_ia": {"name": "Carrie Koelker", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 33", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "dan_zumbach_ia": {"name": "Dan Zumbach", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 34", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "mike_zimmer_ia": {"name": "Mike Zimmer", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 35", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "mike_zimmer_ia": {
+  "name": "Mike Zimmer",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 35",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "thomas_townsend_ia": {"name": "Thomas Townsend", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 36", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "molly_donahue_ia": {"name": "Molly Donahue", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 37", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "dave_sires_ia": {"name": "Dave Sires", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 38", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
@@ -70460,20 +73716,100 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "art_staed_ia": {"name": "Art Staed", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 40", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "kerry_gruenhagen_ia": {"name": "Kerry Gruenhagen", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 41", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "charlie_mcclintock_ia": {"name": "Charlie McClintock", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 42", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "zach_wahls_ia": {"name": "Zach Wahls", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 43", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "zach_wahls_ia": {
+  "name": "Zach Wahls",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 43",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "adrian_dickey_ia": {"name": "Adrian Dickey", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 44", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "janice_weiner_ia": {"name": "Janice Weiner", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 45", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "dawn_driscoll_ia": {"name": "Dawn Driscoll", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 46", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "scott_webster_ia": {"name": "Scott Webster", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 47", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "scott_webster_ia": {
+  "name": "Scott Webster",
+  "office": "Former Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 47",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "mark_s_lofgren_ia": {"name": "Mark S. Lofgren", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 48", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "cindy_winckler_ia": {"name": "Cindy Winckler", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 49", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "jeff_reichman_ia": {"name": "Jeff Reichman", "office": "Iowa State Senator", "state": "Iowa", "district": "SD 50", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  // Iowa House of Representatives
- "j_d_scholten_ia": {"name": "J.D. Scholten", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 1", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "j_d_scholten_ia": {
+  "name": "J.D. Scholten",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 1",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "bob_henderson_ia": {"name": "Bob Henderson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 2", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "thomas_m_jeneary_ia": {"name": "Thomas M. Jeneary", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 3", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "thomas_m_jeneary_ia": {
+  "name": "Thomas M. Jeneary",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 3",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "skyler_wheeler_ia": {"name": "Skyler Wheeler", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 4", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "zach_dieken_ia": {"name": "Zach Dieken", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 5", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "zach_dieken_ia": {
+  "name": "Zach Dieken",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 5",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "megan_jones_ia": {"name": "Megan Jones", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 6", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "wendy_larson_ia": {"name": "Wendy Larson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 7", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "ann_meyer_ia": {"name": "Ann Meyer", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 8", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
@@ -70483,7 +73819,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "steven_c_holt_ia": {"name": "Steven C. Holt", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 12", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "travis_m_sitzmann_ia": {"name": "Travis M. Sitzmann", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 13", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "jacob_bossman_ia": {"name": "Jacob Bossman", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 14", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "matt_w_windschitl_ia": {"name": "Matt W. Windschitl", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 15", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "matt_w_windschitl_ia": {
+  "name": "Matt W. Windschitl",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 15",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "david_sieck_ia": {"name": "David Sieck", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 16", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "devon_wood_ia": {"name": "Devon Wood", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 17", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "thomas_jay_moore_ia": {"name": "Thomas Jay Moore", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 18", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
@@ -70495,38 +73847,294 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "hans_c_wilz_ia": {"name": "Hans C. Wilz", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 25", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "austin_harris_ia": {"name": "Austin Harris", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 26", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "kenan_judge_ia": {"name": "Kenan Judge", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 27", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "david_e_young_ia": {"name": "David E. Young", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 28", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "david_e_young_ia": {
+  "name": "David E. Young",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 28",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "brian_meyer_ia": {"name": "Brian Meyer", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 29", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "megan_l_srinivas_ia": {"name": "Megan L. Srinivas", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 30", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "mary_lee_madison_ia": {"name": "Mary Lee Madison", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 31", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "jennifer_konfrst_ia": {"name": "Jennifer Konfrst", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 32", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "ruth_ann_gaines_ia": {"name": "Ruth Ann Gaines", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 33", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "jennifer_konfrst_ia": {
+  "name": "Jennifer Konfrst",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 32",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "ruth_ann_gaines_ia": {
+  "name": "Ruth Ann Gaines",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 33",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "rob_johnson_ia": {"name": "Rob Johnson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 34", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "sean_bagniewski_ia": {"name": "Sean Bagniewski", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 35", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "austin_baeth_ia": {"name": "Austin Baeth", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 36", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "barb_kniff_mcculla_ia": {"name": "Barb Kniff McCulla", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 37", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "rick_l_olson_ia": {"name": "Rick L. Olson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 39", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "bill_gustoff_ia": {"name": "Bill Gustoff", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 40", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "ryan_weldon_ia": {"name": "Ryan Weldon", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 41", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "heather_matson_ia": {"name": "Heather Matson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 42", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "eddie_andrews_ia": {"name": "Eddie Andrews", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 43", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "barb_kniff_mcculla_ia": {
+  "name": "Barb Kniff McCulla",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 19",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "rick_l_olson_ia": {
+  "name": "Rick L. Olson",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 39",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "bill_gustoff_ia": {
+  "name": "Bill Gustoff",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 40",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "ryan_weldon_ia": {
+  "name": "Ryan Weldon",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 41",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "heather_matson_ia": {
+  "name": "Heather Matson",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 21",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "eddie_andrews_ia": {
+  "name": "Eddie Andrews",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 43",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "larry_mcburney_ia": {"name": "Larry McBurney", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 44", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "brian_k_lohse_ia": {"name": "Brian K. Lohse", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 45", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "dan_gehlbach_ia": {"name": "Dan Gehlbach", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 46", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "brian_k_lohse_ia": {
+  "name": "Brian K. Lohse",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 45",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "dan_gehlbach_ia": {
+  "name": "Dan Gehlbach",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 46",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "carter_f_nordman_ia": {"name": "Carter F. Nordman", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 47", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "chad_behn_ia": {"name": "Chad Behn", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 48", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "beth_wessel_kroeschell_ia": {"name": "Beth Wessel-Kroeschell", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 49", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "ross_wilburn_ia": {"name": "Ross Wilburn", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 50", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "brett_barker_ia": {"name": "Brett Barker", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 51", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "david_l_blom_ia": {"name": "David L. Blom", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 52", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "david_l_blom_ia": {
+  "name": "David L. Blom",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 52",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "dean_fisher_ia": {"name": "Dean Fisher", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 53", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "joshua_meggers_ia": {"name": "Joshua Meggers", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 54", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "shannon_latham_ia": {"name": "Shannon Latham", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 55", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "shannon_latham_ia": {
+  "name": "Shannon Latham",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 55",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "mark_i_thompson_ia": {"name": "Mark I. Thompson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 56", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "charley_thomson_ia": {"name": "Charley Thomson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 58", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "christian_a_hermanson_ia": {"name": "Christian A. Hermanson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 59", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "jane_bloomingdale_ia": {"name": "Jane Bloomingdale", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 60", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "timi_m_brown_powers_ia": {"name": "Timi M. Brown-Powers", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 61", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "christian_a_hermanson_ia": {
+  "name": "Christian A. Hermanson",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 59",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "jane_bloomingdale_ia": {
+  "name": "Jane Bloomingdale",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 60",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (chamber move) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "timi_m_brown_powers_ia": {
+  "name": "Timi M. Brown-Powers",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 31",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termStart": "2027-01-01"
+ },
  "jerome_amos_jr_ia": {"name": "Jerome Amos Jr.", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 62", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "michael_r_bergan_ia": {"name": "Michael R. Bergan", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 63", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "jason_gearhart_ia": {"name": "Jason Gearhart", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 64", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
@@ -70534,13 +74142,77 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "steven_p_bradley_ia": {"name": "Steven P. Bradley", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 66", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "craig_p_johnson_ia": {"name": "Craig P. Johnson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 67", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "chad_ingels_ia": {"name": "Chad Ingels", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 68", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "tom_determann_ia": {"name": "Tom Determann", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 69", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "tom_determann_ia": {
+  "name": "Tom Determann",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 69",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "norlin_g_mommsen_ia": {"name": "Norlin G. Mommsen", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 70", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "jennifer_j_smith_ia": {"name": "Jennifer J. Smith", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 72", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "jennifer_j_smith_ia": {
+  "name": "Jennifer J. Smith",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 72",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "elizabeth_wilson_ia": {"name": "Elizabeth Wilson", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 73", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "eric_j_gjerde_ia": {"name": "Eric J. Gjerde", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 74", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "bob_kressig_ia": {"name": "Bob Kressig", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 75", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "derek_wulf_ia": {"name": "Derek Wulf", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 76", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "bob_kressig_ia": {
+  "name": "Bob Kressig",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 75",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "derek_wulf_ia": {
+  "name": "Derek Wulf",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 76",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "jeff_cooling_ia": {"name": "Jeff Cooling", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 77", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "angel_ramirez_ia": {"name": "Angel Ramirez", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 78", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "tracy_a_ehlert_ia": {"name": "Tracy A. Ehlert", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 79", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
@@ -70560,10 +74232,74 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  "gary_m_mohr_ia": {"name": "Gary M. Mohr", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 93", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "mike_vondran_ia": {"name": "Mike Vondran", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 94", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  "taylor_r_collins_ia": {"name": "Taylor R. Collins", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 95", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "mark_cisneros_ia": {"name": "Mark Cisneros", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 96", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "ken_croken_ia": {"name": "Ken Croken", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 97", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "monica_kurth_ia": {"name": "Monica Kurth", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 98", "party": "D", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
- "matthew_rinker_ia": {"name": "Matthew Rinker", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 99", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "mark_cisneros_ia": {
+  "name": "Mark Cisneros",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 96",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "ken_croken_ia": {
+  "name": "Ken Croken",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 97",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "monica_kurth_ia": {
+  "name": "Monica Kurth",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 98",
+  "party": "D",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026). Score, stances and votes are untouched.
+ "matthew_rinker_ia": {
+  "name": "Matthew Rinker",
+  "office": "Former Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 99",
+  "party": "R",
+  "candidate": false,
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
+ },
  "blaine_c_watkins_ia": {"name": "Blaine C. Watkins", "office": "Iowa State Representative", "state": "Iowa", "district": "HD 100", "party": "R", "candidate": false, "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛", "issues": []},
  // Kansas Legislature, sitting 2025-2026 members (roster-only shells): https://data.openstates.org/people/current/ks.csv,
  // cross-checked member by member against the official kslegislature.gov member pages (chamber, district, party).
@@ -71701,10 +75437,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "SD 5", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "tichenor_ky": {
-  "name": "Lindsey Tichenor", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate106.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
-  "district": "SD 6", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Lindsey Tichenor",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate106.jpg",
+  "office": "Former Kentucky State Senator",
+  "state": "Kentucky",
+  "district": "SD 6",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "reed_ky": {
   "name": "Aaron Reed", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate107.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
@@ -71741,10 +75490,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "SD 13", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "higdon_ky": {
-  "name": "Jimmy Higdon", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate114.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
-  "district": "SD 14", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jimmy Higdon",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate114.jpg",
+  "office": "Former Kentucky State Senator",
+  "state": "Kentucky",
+  "district": "SD 14",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "girdler_ky": {
   "name": "Rick Girdler", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate115.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
@@ -71836,10 +75598,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "SD 35", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "adams_ky": {
-  "name": "Julie Adams", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate136.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
-  "district": "SD 36", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Julie Adams",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate136.jpg",
+  "office": "Former Kentucky State Senator",
+  "state": "Kentucky",
+  "district": "SD 36",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "clemons_ky": {
   "name": "Gary Clemons", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/senate137.jpg", "office": "Kentucky State Senator", "state": "Kentucky",
@@ -71911,15 +75686,41 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 12", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "johnson_ky": {
-  "name": "DJ Johnson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house13.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 13", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "DJ Johnson",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house13.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 13",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "scott_lewis_ky": {
-  "name": "Scott Lewis", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house14.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 14", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Scott Lewis",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house14.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 14",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "raymer_ky": {
   "name": "Rebecca Raymer", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house15.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -71981,40 +75782,118 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 26", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "tate_ky": {
-  "name": "Nancy Tate", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house27.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 27", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Nancy Tate",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house27.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 27",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "bauman_ky": {
-  "name": "Jared Bauman", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house28.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 28", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jared Bauman",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house28.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 28",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "chris_lewis_ky": {
-  "name": "Chris Lewis", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house29.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 29", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Chris Lewis",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house29.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 29",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "grossberg_ky": {
-  "name": "Daniel Grossberg", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house30.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 30", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Daniel Grossberg",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house30.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 30",
+  "candidate": false,
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "witten_ky": {
-  "name": "Susan Witten", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house31.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 31", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Susan Witten",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house31.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 31",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "bojanowski_ky": {
   "name": "Tina Bojanowski", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house32.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
   "district": "HD 32", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "jason_nemes_ky": {
-  "name": "Jason Nemes", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house33.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 33", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Jason Nemes",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house33.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 33",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "stalker_ky": {
   "name": "Sarah Stalker", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house34.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72041,10 +75920,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 38", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "lockett_ky": {
-  "name": "Matt Lockett", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house39.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 39", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Matt Lockett",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house39.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 39",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "kulkarni_ky": {
   "name": "Nima Kulkarni", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house40.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72061,15 +75953,41 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 42", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "stevenson_ky": {
-  "name": "Pamela Stevenson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house43.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 43", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Pamela Stevenson",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house43.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 43",
+  "candidate": false,
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "chesterburton_ky": {
-  "name": "Beverly Chester-Burton", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house44.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 44", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Beverly Chester-Burton",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house44.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 44",
+  "candidate": false,
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "moore_ky": {
   "name": "Adam Moore", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house45.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72086,10 +76004,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 47", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "fleming_ky": {
-  "name": "Ken Fleming", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house48.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 48", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ken Fleming",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house48.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 48",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "huff_ky": {
   "name": "Thomas Huff", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house49.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72106,10 +76037,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 51", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "upchurch_ky": {
-  "name": "Ken Upchurch", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house52.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 52", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ken Upchurch",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house52.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 52",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "tipton_ky": {
   "name": "James Tipton", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house53.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72161,20 +76105,46 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 62", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "banta_ky": {
-  "name": "Kim Banta", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house63.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 63", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Kim Banta",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house63.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 63",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "moser_ky": {
   "name": "Kim Moser", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house64.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
   "district": "HD 64", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "dietz_ky": {
-  "name": "Stephanie Dietz", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house65.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 65", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Stephanie Dietz",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house65.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 65",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "roberts_ky": {
   "name": "T.J. Roberts", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house66.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72196,10 +76166,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 69", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "william_lawrence_ky": {
-  "name": "William Lawrence", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house70.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 70", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "William Lawrence",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house70.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 70",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "bray_ky": {
   "name": "Josh Bray", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house71.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72211,15 +76194,41 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 72", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "dotson_ky": {
-  "name": "Ryan Dotson", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house73.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 73", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ryan Dotson",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house73.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 73",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "hale_ky": {
-  "name": "David Hale", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house74.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 74", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "David Hale",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house74.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 74",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "burke_ky": {
   "name": "Lindsey Burke", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house75.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72301,10 +76310,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 90", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "wesley_ky": {
-  "name": "Bill Wesley", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house91.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 91", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Bill Wesley",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house91.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 91",
+  "candidate": false,
+  "party": "R",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "blanton_ky": {
   "name": "John Blanton", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house92.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72321,10 +76343,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 94", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (outgoing member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov). Score, stances and votes are untouched.
  "laferty_ky": {
-  "name": "Ashley Laferty", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house95.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
-  "district": "HD 95", "candidate": false, "party": "D", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
-  "issues": []
+  "name": "Ashley Laferty",
+  "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house95.jpg",
+  "office": "Former Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 95",
+  "candidate": false,
+  "party": "D",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": [],
+  "termEnd": "2026-12-31"
  },
  "flannery_ky": {
   "name": "Patrick Flannery", "photo": "https://legislature.ky.gov/Legislator%20Head%20shots/house96.jpg", "office": "Kentucky State Representative", "state": "Kentucky",
@@ -72351,6 +76386,3065 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "district": "HD 100", "candidate": false, "party": "R", "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // == Utah Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Utah Lt. Gov. / electionresults.utah.gov official certified 2026 General Election results (as of Dec. 7, 2026).
+ "bob_j_stevenson_ut": {
+  "name": "Bob J Stevenson",
+  "office": "Utah State Representative",
+  "state": "UT District 16",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "heather_scott_ellison_nm": {
+  "name": "Heather Scott Ellison",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 4",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "rickie_allen_gonzales_nm": {
+  "name": "Rickie Allen Gonzales II",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 7",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "abby_christine_foster_nm": {
+  "name": "Abby Christine Foster",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 27",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "david_l_mooney_nm": {
+  "name": "David L Mooney",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 38",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "raul_s_turrieta_nm": {
+  "name": "Raul S Turrieta",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 39",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "sarah_boses_nm": {
+  "name": "Sarah Boses",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 50",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "chriselle_verene_martinez_nm": {
+  "name": "Chriselle Verene Martinez",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 57",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "stephen_ryan_dodson_nm": {
+  "name": "Stephen Ryan Dodson",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 59",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "seth_h_martin_nm": {
+  "name": "Seth H Martin",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 63",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "andrea_r_reeb_nm": {
+  "name": "Andrea R Reeb",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 64",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New Mexico Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New Mexico Secretary of State official certified 2026 General Election results (electionresults.sos.nm.gov).
+ "leanne_gandy_nm": {
+  "name": "Leanne Gandy",
+  "office": "New Mexico State Representative",
+  "state": "New Mexico",
+  "district": "District 66",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "steve_baier_ia": {
+  "name": "Steve Baier",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 9",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "hollie_arlene_zajicek_ia": {
+  "name": "Hollie Arlene Zajicek",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 11",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "jeff_kulmatycki_ia": {
+  "name": "Jeff Kulmatycki",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 13",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "samy_el_baroudi_ia": {
+  "name": "Samy El-Baroudi",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 17",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "wes_enos_ia": {
+  "name": "Wes Enos",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 23",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "joe_stutting_ia": {
+  "name": "Joe Stutting",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 35",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "meghann_foster_ia": {
+  "name": "Meghann Foster",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 43",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "nikhil_wagle_ia": {
+  "name": "Nikhil Wagle",
+  "office": "Iowa State Senator",
+  "state": "Iowa",
+  "district": "SD 47",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "shawn_olorundami_ia": {
+  "name": "Shawn Olorundami",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 1",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "robert_driesen_ia": {
+  "name": "Robert Driesen",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 3",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "keith_glienke_ia": {
+  "name": "Keith Glienke",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 5",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "jason_sherer_ia": {
+  "name": "Jason Sherer",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 15",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "eric_armstrong_ia": {
+  "name": "Eric Armstrong",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 20",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "tom_walton_ia": {
+  "name": "Tom Walton",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 28",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "mike_jones_ia": {
+  "name": "Mike Jones",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 32",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "ivette_muhammad_ia": {
+  "name": "Ivette Muhammad",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 33",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "jason_sandholdt_ia": {
+  "name": "Jason Sandholdt",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 37",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "matthew_oleson_ia": {
+  "name": "Matthew Oleson",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 38",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "nate_boulton_ia": {
+  "name": "Nate Boulton",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 39",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "heather_sievers_ia": {
+  "name": "Heather Sievers",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 40",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "molly_buck_ia": {
+  "name": "Molly Buck",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 41",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "amy_tagliareni_ia": {
+  "name": "Amy Tagliareni",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 42",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "jill_alesch_ia": {
+  "name": "Jill Alesch",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 43",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "austin_stubbs_ia": {
+  "name": "Austin Stubbs",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 45",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "mandy_newton_rosenow_ia": {
+  "name": "Mandy Newton Rosenow",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 46",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "mike_tupper_ia": {
+  "name": "Mike Tupper",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 52",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "beau_klaver_ia": {
+  "name": "Beau Klaver",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 55",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "jacob_welper_ia": {
+  "name": "Jacob Welper",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 59",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "dani_ollenburg_ia": {
+  "name": "Dani Ollenburg",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 60",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "vincent_collis_ia": {
+  "name": "Vincent Collis",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 61",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "randy_meier_ia": {
+  "name": "Randy Meier",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 69",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "sam_wooden_ia": {
+  "name": "Sam Wooden",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 71",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "matt_robinson_ia": {
+  "name": "Matt Robinson",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 72",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "drew_stensland_ia": {
+  "name": "Drew Stensland",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 75",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "matt_reisetter_ia": {
+  "name": "Matt Reisetter",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 76",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "nick_salazar_ia": {
+  "name": "Nick Salazar",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 96",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "adam_peters_ia": {
+  "name": "Adam Peters",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 97",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "andrew_fitzgerald_ia": {
+  "name": "Andrew Fitzgerald",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 98",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Iowa Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Iowa Secretary of State official 2026 General Election Winner List (sos.iowa.gov, Dec. 2026).
+ "jennifer_kirkman_ia": {
+  "name": "Jennifer Kirkman",
+  "office": "Iowa State Representative",
+  "state": "Iowa",
+  "district": "HD 99",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "christian_furman_ky": {
+  "name": "Christian Furman",
+  "office": "Kentucky State Senator",
+  "state": "Kentucky",
+  "district": "SD 6",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "ben_mudd_ky": {
+  "name": "Ben Mudd",
+  "office": "Kentucky State Senator",
+  "state": "Kentucky",
+  "district": "SD 14",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "sarah_cole_mcintosh_ky": {
+  "name": "Sarah Cole McINTOSH",
+  "office": "Kentucky State Senator",
+  "state": "Kentucky",
+  "district": "SD 36",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "d_j_johnson_ky": {
+  "name": "D. J. Johnson",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 13",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "wes_pate_ky": {
+  "name": "Wes Pate",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 14",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "joseph_redmon_ky": {
+  "name": "Joseph Redmon",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 27",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "almaria_baker_ky": {
+  "name": "Almaria Baker",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 28",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "cassie_blausey_ky": {
+  "name": "Cassie Blausey",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 29",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "mitra_subedi_ky": {
+  "name": "Mitra Subedi",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 30",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "tim_hall_ky": {
+  "name": "Tim Hall",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 31",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "jennifer_hardin_ky": {
+  "name": "Jennifer Hardin",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 33",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "ryan_stanford_ky": {
+  "name": "Ryan Stanford",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 39",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "robert_levertis_bell_ky": {
+  "name": "Robert LeVertis Bell",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 43",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "kenya_wade_ky": {
+  "name": "Kenya Wade",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 44",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "suhas_kulkarni_ky": {
+  "name": "Suhas Kulkarni",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 48",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "kevin_g_jones_ky": {
+  "name": "Kevin G. Jones",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 52",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "cole_cuzick_ky": {
+  "name": "Cole Cuzick",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 63",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "aaron_john_currin_ky": {
+  "name": "Aaron John Currin",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 65",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "mike_fisher_ky": {
+  "name": "Mike Fisher",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 70",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "daniel_konstantopoulos_ky": {
+  "name": "Daniel Konstantopoulos",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 73",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "david_f_charles_ky": {
+  "name": "David F. Charles",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 74",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "darrell_billings_ky": {
+  "name": "Darrell Billings",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 91",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Kentucky Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Kentucky State Board of Elections official 2026 General Certification of Vote Totals Final (elect.ky.gov).
+ "tanner_hesterberg_ky": {
+  "name": "Tanner Hesterberg",
+  "office": "Kentucky State Representative",
+  "state": "Kentucky",
+  "district": "HD 95",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "ian_baltutis_nc": {
+  "name": "Ian Baltutis",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 63",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "levon_barnes_nc": {
+  "name": "LeVon Barnes",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 64",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "charlie_wallin_nc": {
+  "name": "Charlie Wallin",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 93",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "clancy_baucom_nc": {
+  "name": "Clancy Baucom",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 55",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "darren_armstrong_nc": {
+  "name": "Darren Armstrong",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 79",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "patricia_smith_nc": {
+  "name": "Patricia Smith",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 23",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "wellie_jackson_nc": {
+  "name": "Wellie Jackson",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 22",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "thomas_j_monks_nc": {
+  "name": "Thomas J. Monks",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 73",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "chris_bishopp_nc": {
+  "name": "Chris Bishopp",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 82",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "april_cook_nc": {
+  "name": "April Cook",
+  "office": "North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 34",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "sam_davis_nc": {
+  "name": "Sam Davis III",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 5",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "caroline_eason_nc": {
+  "name": "Caroline Eason",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 110",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "janene_ackles_nc": {
+  "name": "Janene Ackles",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 43",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "amy_taylor_north_nc": {
+  "name": "Amy Taylor North",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 74",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "jen_wiles_nc": {
+  "name": "Jen Wiles",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 75",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "mark_speed_nc": {
+  "name": "Mark Speed",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 7",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "james_d_gailliard_nc": {
+  "name": "James D. Gailliard",
+  "office": "North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 11",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "mark_d_carver_nc": {
+  "name": "Mark D. Carver",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 109",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "jessica_jess_rivera_nc": {
+  "name": "Jessica (Jess) Rivera",
+  "office": "North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 4",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "elma_hairston_nc": {
+  "name": "Elma Hairston",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 59",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "sam_page_nc": {
+  "name": "Sam Page",
+  "office": "North Carolina State Senator",
+  "state": "North Carolina",
+  "district": "SD 26",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "james_m_jimmy_rogers_nc": {
+  "name": "James M. (Jimmy) Rogers",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 118",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "jake_johnson_nc": {
+  "name": "Jake Johnson",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 113",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "lynne_russo_nc": {
+  "name": "Lynne Russo",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 117",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "mark_burrows_nc": {
+  "name": "Mark Burrows",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 119",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "lbertrice_solomon_nc": {
+  "name": "L'Bertrice Solomon",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 26",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "april_montgomery_nc": {
+  "name": "April Montgomery",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 51",
+  "party": "I",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "veleria_m_levy_nc": {
+  "name": "Veleria M. Levy",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 99",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "rodney_sadler_nc": {
+  "name": "Rodney Sadler",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 106",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "tim_merrick_nc": {
+  "name": "Tim Merrick",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 20",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "claire_kempner_nc": {
+  "name": "Claire Kempner",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 9",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "seth_woodall_nc": {
+  "name": "Seth Woodall",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 65",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "greg_edds_nc": {
+  "name": "Greg Edds",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 76",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == North Carolina Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // North Carolina State Board of Elections official certified 2026 General Election results (dl.ncsbe.gov; HD 62 held pending recount certification).
+ "evonne_s_hopkins_nc": {
+  "name": "Evonne S. Hopkins",
+  "office": "North Carolina State Representative",
+  "state": "North Carolina",
+  "district": "HD 35",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "e_christopher_murray_ny": {
+  "name": "E. Christopher Murray",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 1",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "lisa_malkie_vider_ny": {
+  "name": "Lisa Malkie Vider",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 9",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "aber_kawas_ny": {
+  "name": "Aber Kawas",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 12",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "larry_he_ny": {
+  "name": "Larry He",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 17",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "lisa_kaul_ny": {
+  "name": "Lisa Kaul",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 39",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "devin_r_lander_ny": {
+  "name": "Devin R. Lander",
+  "office": "New York State Senator",
+  "state": "New York",
+  "district": "SD 43",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "joshua_p_slaughter_ny": {
+  "name": "Joshua P. Slaughter",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 3",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "dawn_marie_d_kuhn_ny": {
+  "name": "Dawn Marie D. Kuhn",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 7",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "craig_g_herskowitz_ny": {
+  "name": "Craig G. Herskowitz",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 12",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "shannon_r_fredericks_ny": {
+  "name": "Shannon R. Fredericks",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 14",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "paolo_a_pironi_ny": {
+  "name": "Paolo A. Pironi",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 15",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "kim_keiserman_ny": {
+  "name": "Kim Keiserman",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 16",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "pesach_osina_ny": {
+  "name": "Pesach Osina",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 23",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "patrick_martinez_ny": {
+  "name": "Patrick Martinez",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 30",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "nathaniel_hezekiah_ny": {
+  "name": "Nathaniel Hezekiah III",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 32",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "brian_romero_ny": {
+  "name": "Brian Romero",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 34",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "samantha_kattan_ny": {
+  "name": "Samantha Kattan",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 37",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "david_orkin_ny": {
+  "name": "David Orkin",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 38",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "joey_cohen_saban_ny": {
+  "name": "Joey Cohen-Saban",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 45",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "joyce_xiaoqiong_xie_ny": {
+  "name": "Joyce Xiaoqiong Xie",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 49",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "christian_celeste_tate_ny": {
+  "name": "Christian Celeste Tate",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 54",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "eon_huntley_ny": {
+  "name": "Eon Huntley",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 56",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "illapa_sairitupac_ny": {
+  "name": "Illapa Sairitupac",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 65",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "david_siffert_ny": {
+  "name": "David Siffert",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 66",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "diana_i_ayala_ny": {
+  "name": "Diana I. Ayala",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 68",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "eli_northrup_ny": {
+  "name": "Eli Northrup",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 69",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "vanessa_aronson_ny": {
+  "name": "Vanessa Aronson",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 73",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "frank_jereis_ny": {
+  "name": "Frank Jereis",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 90",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "marcus_molinaro_ny": {
+  "name": "Marcus Molinaro",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 102",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "tammie_nabywaniec_ny": {
+  "name": "Tammie Nabywaniec",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 117",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "heather_a_scribner_ny": {
+  "name": "Heather A. Scribner",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 118",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "michael_c_gentile_ny": {
+  "name": "Michael C. Gentile",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 119",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "jim_weatherup_ny": {
+  "name": "Jim Weatherup",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 120",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "dan_norton_ny": {
+  "name": "Dan Norton",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 123",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "ian_phillips_ny": {
+  "name": "Ian Phillips",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 126",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "maurice_mo_brown_ny": {
+  "name": "Maurice Mo Brown",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 129",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "george_dobbins_ny": {
+  "name": "George Dobbins",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 130",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "mark_benjamin_ny": {
+  "name": "Mark Benjamin",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 131",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "leah_m_halton_pope_ny": {
+  "name": "Leah M. Halton-Pope",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 141",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "ryan_j_taughrin_ny": {
+  "name": "Ryan J. Taughrin",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 143",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "becky_wydysh_ny": {
+  "name": "Becky Wydysh",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 145",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == New York Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // New York State Board of Elections certified November 3, 2026 General Election results (2026_GE_Accessible_Results_CERTIFIED_12092026.xlsx, certified Dec. 9, 2026).
+ "adam_l_bojak_ny": {
+  "name": "Adam L. Bojak",
+  "office": "New York State Assembly Member",
+  "state": "New York",
+  "district": "District 149",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "craig_s_riedel_oh": {
+  "name": "Craig S. Riedel",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 1",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "stacie_a_baker_oh": {
+  "name": "Stacie A. Baker",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 3",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "zac_haines_oh": {
+  "name": "Zac Haines",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 7",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "ryan_rivers_oh": {
+  "name": "Ryan Rivers",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 19",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "mike_roberto_oh": {
+  "name": "Mike Roberto",
+  "office": "Ohio State Senator",
+  "state": "Ohio",
+  "district": "SD 27",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "charity_martin_king_oh": {
+  "name": "Charity Martin King",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 2",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "ukeme_awakessien_jeter_oh": {
+  "name": "Ukeme Awakessien Jeter",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 7",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "scott_dimauro_oh": {
+  "name": "Scott DiMauro",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 16",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "davida_russell_oh": {
+  "name": "Davida Russell",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 18",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "nicole_sigurdson_oh": {
+  "name": "Nicole Sigurdson",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 19",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "eugene_miller_oh": {
+  "name": "Eugene Miller",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 20",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "jonathan_r_bradner_oh": {
+  "name": "Jonathan R. Bradner",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 29",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "j_noah_spinner_oh": {
+  "name": "J. Noah Spinner",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 31",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "samantha_salamon_oh": {
+  "name": "Samantha Salamon",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 35",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "tom_herner_oh": {
+  "name": "Tom Herner",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 37",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "daquan_neal_oh": {
+  "name": "Daquan Neal",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 39",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "david_j_fournier_oh": {
+  "name": "David J. Fournier",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 44",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "christina_m_hagan_oh": {
+  "name": "Christina M. Hagan",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 48",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "krista_l_allison_oh": {
+  "name": "Krista L Allison",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 49",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "mike_baker_oh": {
+  "name": "Mike Baker",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 52",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "matt_lundy_oh": {
+  "name": "Matt Lundy",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 53",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "jesse_styles_oh": {
+  "name": "Jesse Styles",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 57",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "john_a_boccieri_oh": {
+  "name": "John A Boccieri",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 58",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "shawn_stevens_oh": {
+  "name": "Shawn Stevens",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 61",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "richard_j_rettig_oh": {
+  "name": "Richard J. Rettig",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 75",
+  "party": "D",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "patti_rockey_oh": {
+  "name": "Patti Rockey",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 81",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "ben_weber_oh": {
+  "name": "Ben Weber",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 86",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "jeffrey_a_mcclain_oh": {
+  "name": "Jeffrey A. McClain",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 87",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "caleb_stidham_oh": {
+  "name": "Caleb Stidham",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 89",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
+ // == Ohio Legislature changeover, Jan. 1, 2027 (incoming member) ==
+ // Ohio Secretary of State November 3, 2026 General Official Canvass, General Assembly sheet (statewide-races-summary.xlsx).
+ "mark_johnson_oh": {
+  "name": "Mark Johnson",
+  "office": "Ohio State Representative",
+  "state": "Ohio",
+  "district": "HD 92",
+  "party": "R",
+  "candidate": false,
+  "termStart": "2027-01-01",
+  "score": null,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ }
 });
 /* Sitting officeholders who are 2026 nominees for a different office (Oct 2026)
    Each key is the person's existing roster id; the row above it is untouched.
@@ -72381,12 +79475,14 @@ window.CMP_CANDIDACIES = {
  "andy_barr": { "office": "U.S. Senate Candidate", "state": "Kentucky", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // LA U.S. Senate · Republican
  "julia_letlow": { "office": "U.S. Senate Candidate", "state": "Louisiana", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ // MI Lieutenant Governor · Democratic Party
+ "winnie_brinks": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
+ // MI Lieutenant Governor · Republican Party
+ "jay_deboyer": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Secretary of State · Democratic Party
  "garlin_gilchrist": { "office": "Secretary of State Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Governor · Democratic Party
  "jocelyn_benson": { "office": "Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI Lieutenant Governor · Democratic Party
- "winnie_brinks": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI-11 · Democratic Party
  "jeremy_moss": { "office": "U.S. House Candidate (MI-11)", "state": "Michigan", "district": "11", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI Governor · Republican Party
@@ -72430,36 +79526,12 @@ window.CMP_CANDIDACIES = {
  "sean_mccann": { "office": "U.S. House Candidate (MI-4)", "state": "Michigan", "district": "4", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // MI-13 · Democratic Party
  "donavan_mckinney": { "office": "U.S. House Candidate (MI-13)", "state": "Michigan", "district": "13", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI Lieutenant Governor · Republican Party
- "jay_deboyer": { "office": "Lieutenant Governor Candidate", "state": "Michigan", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // TN-9 · Republican
  "brent_taylor": { "office": "U.S. House Candidate (TN-9)", "state": "Tennessee", "district": "9", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // TN-6 · Republican
  "johnny_garrett": { "office": "U.S. House Candidate (TN-6)", "state": "Tennessee", "district": "6", "partyFiled": "Republican", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // TN-9 · Democratic
  "justin_pearson": { "office": "U.S. House Candidate (TN-9)", "state": "Tennessee", "district": "9", "partyFiled": "Democratic", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 5 · Democratic Party
- "koleszar_mi": { "office": "Michigan State Senate Candidate (District 5)", "state": "Michigan", "district": "5", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 7 · Democratic Party
- "hoskins_mi": { "office": "Michigan State Senate Candidate (District 7)", "state": "Michigan", "district": "7", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 8 · Democratic Party
- "polehanki_mi": { "office": "Michigan State Senate Candidate (District 8)", "state": "Michigan", "district": "8", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 10 · Democratic Party
- "price_mi": { "office": "Michigan State Senate Candidate (District 10)", "state": "Michigan", "district": "10", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 19 · Democratic Party
- "rogers_mi": { "office": "Michigan State Senate Candidate (District 19)", "state": "Michigan", "district": "19", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 23 · Republican Party
- "steele_mi": { "office": "Michigan State Senate Candidate (District 23)", "state": "Michigan", "district": "23", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 24 · Republican Party
- "wozniak_mi": { "office": "Michigan State Senate Candidate (District 24)", "state": "Michigan", "district": "24", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 26 · Republican Party
- "bierlein_mi": { "office": "Michigan State Senate Candidate (District 26)", "state": "Michigan", "district": "26", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 30 · Democratic Party
- "glanville_mi": { "office": "Michigan State Senate Candidate (District 30)", "state": "Michigan", "district": "30", "partyFiled": "Democratic Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 33 · Republican Party
- "johnsen_mi": { "office": "Michigan State Senate Candidate (District 33)", "state": "Michigan", "district": "33", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
- // MI State Senate District 38 · Republican Party
- "prestin_mi": { "office": "Michigan State Senate Candidate (District 38)", "state": "Michigan", "district": "38", "partyFiled": "Republican Party", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // VT State Senate District Chittenden North · REPUBLICAN
  "bartley_vt": { "office": "Vermont State Senate Candidate (District Chittenden North)", "state": "Vermont", "district": "Chittenden North", "partyFiled": "REPUBLICAN", "candidacyStatus": "active", "nextElection": "2026-11-03" },
  // VT State Senate District Orange · DEM/PROG
