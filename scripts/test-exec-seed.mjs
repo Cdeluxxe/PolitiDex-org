@@ -102,7 +102,7 @@ const MIGRATION_RELS = [
   // Wave 24: Trump-only record completion, batch 7 — 38 second-term executive orders, EO 14362 through EO 14413.
   "netlify/database/migrations/20270101001078_seed_exec_actions_wave24_trump_term2_batch7.sql",
   // Wave 25: Trump-only record completion, batch 8 — 28 second-term executive orders, EO 14414 through EO 14444.
-  "netlify/database/migrations/20270101001079_seed_exec_actions_wave25_trump_term2_batch8.sql",
+  "netlify/database/migrations/20270101001084_seed_exec_actions_wave25_trump_term2_batch8_forward.sql",
   // Wave 26: Trump Term 1 executive actions, batch 1 — 40 first-term executive orders, EO 13769 through EO 13819.
   "netlify/database/migrations/20270101001081_seed_exec_actions_wave26_trump_term1_batch1.sql",
   // Wave 27: Trump Term 1 executive actions, batch 2 — 40 first-term executive orders, EO 13820 through EO 13865.
