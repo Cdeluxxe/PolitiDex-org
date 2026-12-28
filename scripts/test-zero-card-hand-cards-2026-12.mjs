@@ -137,6 +137,9 @@ if (base) {
   // Federal Word vs Action gap backfill Batch 3 (Dec 26, 2026) adds curated cards on voted topics for these five House members on purpose (first curated cards for Burlison, Subramanyam and Randall).
   const FED_WVA_B3 = ["eric_burlison", "suhas_subramanyam", "emily_randall", "erin_houchin", "marlin_stutzman"];
   for (const k of FED_WVA_B3) mine.add(k);
+  // Zero-stance daily coverage (Dec 28, 2026) adds first cards for these eighteen House members on purpose.
+  const DAILY_DEC28 = ["everton_blair_jr","stephen_lynch","william_keating","johnny_olszewski","hillary_scholten","john_james","shri_thanedar","tom_barrett","brad_finstad","michelle_fischbach","ann_wagner","emanuel_cleaver","mark_alford","wesley_bell","ryan_zinke","charles_chuck_edwards","tim_moore","analilia_mejia"];
+  for (const k of DAILY_DEC28) mine.add(k);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
   const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];

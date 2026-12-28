@@ -23,8 +23,8 @@
     "UT"
   ],
   "summary": {
-    "total": 1036,
-    "house": 78,
+    "total": 1018,
+    "house": 60,
     "state_legislators": 958,
     "priority_state_legislators": 666,
     "remaining_state_legislators": 292,
@@ -43,26 +43,8 @@
     }
   },
   "queue": [
-    "everton_blair_jr",
-    "stephen_lynch",
-    "william_keating",
-    "johnny_olszewski",
-    "hillary_scholten",
-    "john_james",
-    "shri_thanedar",
-    "tom_barrett",
-    "brad_finstad",
     "kelly_morrison",
-    "michelle_fischbach",
-    "ann_wagner",
-    "emanuel_cleaver",
-    "mark_alford",
-    "wesley_bell",
-    "ryan_zinke",
-    "charles_chuck_edwards",
-    "tim_moore",
     "chris_pappas",
-    "analilia_mejia",
     "chris_smith",
     "herbert_conaway",
     "jefferson_van_drew",
@@ -1082,123 +1064,15 @@
   ],
   "house": [
     {
-      "politician_id": "everton_blair_jr",
-      "name": "Everton Blair Jr.",
-      "state": "Georgia · GA-13",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "stephen_lynch",
-      "name": "Stephen F. Lynch",
-      "state": "MA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "william_keating",
-      "name": "William R. Keating",
-      "state": "MA",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "johnny_olszewski",
-      "name": "Johnny Olszewski, Jr.",
-      "state": "MD",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "hillary_scholten",
-      "name": "Hillary J. Scholten",
-      "state": "MI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "john_james",
-      "name": "John James",
-      "state": "MI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "shri_thanedar",
-      "name": "Shri Thanedar",
-      "state": "MI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "tom_barrett",
-      "name": "Tom Barrett",
-      "state": "MI",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "brad_finstad",
-      "name": "Brad Finstad",
-      "state": "MN",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "kelly_morrison",
       "name": "Kelly Morrison",
       "state": "MN",
       "office": "U.S. Representative"
     },
     {
-      "politician_id": "michelle_fischbach",
-      "name": "Michelle Fischbach",
-      "state": "MN",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "ann_wagner",
-      "name": "Ann Wagner",
-      "state": "MO",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "emanuel_cleaver",
-      "name": "Emanuel Cleaver",
-      "state": "MO",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "mark_alford",
-      "name": "Mark Alford",
-      "state": "MO",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "wesley_bell",
-      "name": "Wesley Bell",
-      "state": "MO",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "ryan_zinke",
-      "name": "Ryan K. Zinke",
-      "state": "MT",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "charles_chuck_edwards",
-      "name": "Chuck Edwards",
-      "state": "NC",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "tim_moore",
-      "name": "Tim Moore",
-      "state": "NC",
-      "office": "U.S. Representative"
-    },
-    {
       "politician_id": "chris_pappas",
       "name": "Chris Pappas",
       "state": "NH",
-      "office": "U.S. Representative"
-    },
-    {
-      "politician_id": "analilia_mejia",
-      "name": "Analilia Mejia",
-      "state": "NJ",
       "office": "U.S. Representative"
     },
     {
