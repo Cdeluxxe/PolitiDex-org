@@ -279,6 +279,22 @@ section("1 · the reader");
   Y = mk({ politidex_voter_location: J({ state: "KY", district: "4", src: "set" }) });
   ok(Y.isRep("massie"), "KY-04 stored as state abbreviation matches Massie");
 
+  // Office strings decorated with a leading emoji (as /i/* serves them).
+  {
+    const store = { politidex_voter_location: J(ut) };
+    const win = { localStorage: { getItem: (k) => (k in store ? store[k] : null) } };
+    win.window = win;
+    const ctx = vm.createContext(win);
+    vm.runInContext(R("cmp-data.js"), ctx);
+    vm.runInContext(R("stance-helpers.js"), ctx);
+    win.CMP_DATA.cox.office = "🦅 Governor";
+    win.CMP_DATA.lee.office = "🏛 U.S. Senator";
+    win.CMP_DATA.maloy.office = "🏛 U.S. Representative";
+    ok(win.PDXYourReps.isRep("cox"), "emoji-prefixed Governor office still counts as the visitor's governor");
+    ok(win.PDXYourReps.isRep("lee"), "emoji-prefixed U.S. Senator office still counts");
+    ok(win.PDXYourReps.isRep("maloy"), "emoji-prefixed U.S. Representative office still counts");
+  }
+
   Y = mk({ politidex_voter_location: J({ state: "Texas", stateHouseDistrict: "", src: "set" }) });
 }
 

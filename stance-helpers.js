@@ -4879,7 +4879,9 @@
     }
 
     function seatKind(office) {
-      var o = String(office || '').toLowerCase();
+      // Some documents decorate the office with a leading emoji ("🦅 Governor",
+      // "🏛 U.S. Senator"), so drop anything before the first letter first.
+      var o = String(office || '').toLowerCase().replace(/^[^a-z]+/, '');
       if (!o) return '';
       if (/\bcandidate\b|\bformer\b|\bnominee\b|\bretired\b/.test(o)) return '';
       if (/u\.?s\.? senator|united states senator/.test(o) || (/senator/.test(o) && !/state/.test(o) && /u\.?s\.?\b/.test(o))) return 'ussenate';
