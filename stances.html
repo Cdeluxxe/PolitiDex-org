@@ -219,6 +219,17 @@
       font: 400 1rem/1.6 'Barlow', system-ui, sans-serif; color: #9fb4d4;
     }
     .pdx-stx-note a { color: #f5d77a; }
+
+    /* The door from this shelf to the standalone Spotlights hub (/spotlights).
+       The shelf itself stays here; this is only a link to the room that holds
+       every Spotlight category. */
+    .shub-all-link {
+      display: inline-block; margin-top: 0.7rem;
+      font: 700 0.74rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #f5d77a; text-decoration: none; border-bottom: 1px solid rgba(245, 215, 122, 0.45);
+      padding-bottom: 0.1rem;
+    }
+    .shub-all-link:hover, .shub-all-link:focus-visible { color: #fff3c4; }
   </style>
 
   <!-- ══ COPIED VERBATIM FROM index.html LINES 12874–12898 ═══════════════════
@@ -341,6 +352,7 @@
           <div class="shub-head-eyebrow"><span aria-hidden="true">📌</span> The Full Collection</div>
           <h3 class="shub-head-title">Explore Every Issue Spotlight</h3>
           <p class="shub-head-sub">Neutral, sourced deep-dives on the fights shaping 2026 — national and local. Filter by scope or topic, or search to jump straight to one.</p>
+          <a class="shub-all-link" href="/spotlights">All Spotlights &rarr;</a>
         </div>
         <div class="shub-controls">
           <div class="shub-chips" id="shub-scope-chips" role="group" aria-label="Filter spotlights by scope"></div>
