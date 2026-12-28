@@ -24475,6 +24475,6589 @@
             "note": "Signed January 19, 2021 and published January 25, 2021 at 86 FR 6837. The register's disposition record for this document reads: 'Amends: EO 13694, April 1, 2015 / See: EO 14144, January 16, 2025; EO 14306, June 6, 2025; Notice of March 24, 2026 (91 FR 15511)'. None of those entries revokes or supersedes it, so it stands as published by later presidential action. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9645",
+        "title": "Enhancing Vetting Capabilities and Processes for Detecting Attempted Entry Into the United States by Terrorists or Other Public-Safety Threats",
+        "actedAt": "2017-09-24",
+        "publishedAt": "2017-09-27",
+        "term": "45",
+        "frCitation": "82 FR 45161",
+        "frDocumentNumber": "2017-20899",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/09/27/2017-20899/enhancing-vetting-capabilities-and-processes-for-detecting-attempted-entry-into-the-united-states-by",
+        "sourceLabel": "Federal Register — Proclamation 9645, 82 FR 45161",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Restricted entry for nationals of eight countries, including Chad, Iran, Libya, North Korea, Syria, Venezuela, Yemen and Somalia, after a worldwide review found their screening and information sharing fell short.",
+            "rationale": "Section 2 suspends or limits immigrant and nonimmigrant entry for nationals of Chad, Iran, Libya, North Korea, Syria, Venezuela, Yemen and Somalia, following the worldwide review ordered by Executive Order 13780. Proclamation 9723 later lifted the restrictions on Chad, and Proclamation 10141 revoked this proclamation on January 20, 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Suspended immigrant and visitor entry for nationals of the eight listed countries, limiting travel to the United States from them.",
+            "rationale": "The suspensions in section 2 cover immigrants and, for several listed countries, nonimmigrants on business and tourist visas, which restricts travel to the United States from those countries."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-09-27",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9645 document record, 82 FR 45161",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/09/27/2017-20899/enhancing-vetting-capabilities-and-processes-for-detecting-attempted-entry-into-the-united-states-by",
+            "note": "Signed September 24, 2017 and published September 27, 2017 at 82 FR 45161. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-20",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10141, Ending Discriminatory Bans on Entry to the United States, 86 FR 7005",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01749/ending-discriminatory-bans-on-entry-to-the-united-states",
+            "note": "Proclamation 10141 revokes Executive Order 13780 and \"Proclamation 9645 of September 24, 2017\" and the related entry proclamations, ending the entry restrictions this proclamation imposed. Read from Proclamation 10141 itself, signed January 20, 2021 and published January 25, 2021 at 86 FR 7005. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9681",
+        "title": "Modifying the Bears Ears National Monument",
+        "actedAt": "2017-12-04",
+        "publishedAt": "2017-12-08",
+        "term": "45",
+        "frCitation": "82 FR 58081",
+        "frDocumentNumber": "2017-26709",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/12/08/2017-26709/modifying-the-bears-ears-national-monument",
+        "sourceLabel": "Federal Register — Proclamation 9681, 82 FR 58081",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cut Bears Ears National Monument from about 1.35 million acres to about 201,876 acres and opened the excluded federal land to mining claims and mineral leasing 60 days later.",
+            "rationale": "The proclamation reduces the monument to the Indian Creek and Shash Jaa units, cumulatively approximately 201,876 acres, and provides that excluded lands shall be open to entry, location and disposition under the public land and mining laws and to mineral and geothermal leasing 60 days after signature, subject to valid existing rights. Proclamation 10285 restored the monument's boundaries in October 2021."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Removed monument protection from more than 1.1 million acres of Bears Ears that President Obama had reserved in 2016.",
+            "rationale": "Proclamation 9558 reserved approximately 1.35 million acres; this proclamation excludes the lands outside the new boundaries, leaving approximately 201,876 acres reserved."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-12-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9681 document record, 82 FR 58081",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/12/08/2017-26709/modifying-the-bears-ears-national-monument",
+            "note": "Signed December 4, 2017 and published December 8, 2017 at 82 FR 58081. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-10-08",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10285, Bears Ears National Monument, 86 FR 57321",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/10/15/2021-22672/bears-ears-national-monument",
+            "note": "Proclamation 10285 \"confirms, restores, and supplements the boundaries and protections provided by Proclamation 9558\" for Bears Ears National Monument, reversing the reduction made by this proclamation. Read from Proclamation 10285 itself, signed October 8, 2021 and published October 15, 2021 at 86 FR 57321. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9682",
+        "title": "Modifying the Grand Staircase-Escalante National Monument",
+        "actedAt": "2017-12-04",
+        "publishedAt": "2017-12-08",
+        "term": "45",
+        "frCitation": "82 FR 58089",
+        "frDocumentNumber": "2017-26714",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/12/08/2017-26714/modifying-the-grand-staircase-escalante-national-monument",
+        "sourceLabel": "Federal Register — Proclamation 9682, 82 FR 58089",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cut Grand Staircase-Escalante National Monument to about 1,003,863 acres and opened the excluded public land to mining claims and mineral leasing 60 days later.",
+            "rationale": "The proclamation divides the monument into the Grand Staircase, Kaiparowits and Escalante Canyons units, cumulatively approximately 1,003,863 acres, and opens excluded lands to the public land and mining laws and mineral and geothermal leasing 60 days after signature, subject to valid existing rights. Proclamation 10286 restored the earlier boundaries in October 2021."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Removed monument protection from roughly 860,000 acres of Grand Staircase-Escalante that had been reserved since 1996.",
+            "rationale": "Lands reserved by Proclamation 6920 but outside the new boundaries are excluded from the monument; Proclamation 10286 later described the reduction as over 860,000 acres."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-12-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9682 document record, 82 FR 58089",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/12/08/2017-26714/modifying-the-grand-staircase-escalante-national-monument",
+            "note": "Signed December 4, 2017 and published December 8, 2017 at 82 FR 58089. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-10-08",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10286, Grand Staircase-Escalante National Monument, 86 FR 57335",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/10/15/2021-22673/grand-staircase-escalante-national-monument",
+            "note": "Proclamation 10286 restores the Grand Staircase-Escalante National Monument boundaries as they stood on December 3, 2017, reversing the reduction made by this proclamation. Read from Proclamation 10286 itself, signed October 8, 2021 and published October 15, 2021 at 86 FR 57335. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9683",
+        "title": "Recognizing Jerusalem as the Capital of the State of Israel and Relocating the United States Embassy to Israel to Jerusalem",
+        "actedAt": "2017-12-06",
+        "publishedAt": "2017-12-11",
+        "term": "45",
+        "frCitation": "82 FR 58331",
+        "frDocumentNumber": "2017-26832",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/12/11/2017-26832/recognizing-jerusalem-as-the-capital-of-the-state-of-israel-and-relocating-the-united-states-embassy",
+        "sourceLabel": "Federal Register — Proclamation 9683, 82 FR 58331",
+        "issues": [
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Officially recognized Jerusalem as Israel's capital and directed that the U.S. Embassy to Israel move there.",
+            "rationale": "The operative clause proclaims that the United States recognizes Jerusalem as the capital of the State of Israel and that the United States Embassy to Israel will be relocated to Jerusalem as soon as practicable."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-12-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9683 document record, 82 FR 58331",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/12/11/2017-26832/recognizing-jerusalem-as-the-capital-of-the-state-of-israel-and-relocating-the-united-states-embassy",
+            "note": "Signed December 6, 2017 and published December 11, 2017 at 82 FR 58331. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9693",
+        "title": "To Facilitate Positive Adjustment to Competition From Imports of Certain Crystalline Silicon Photovoltaic Cells (Whether or Not Partially or Fully Assembled Into Other Products) and for Other Purposes",
+        "actedAt": "2018-01-23",
+        "publishedAt": "2018-01-25",
+        "term": "45",
+        "frCitation": "83 FR 3541",
+        "frDocumentNumber": "2018-01592",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/01/25/2018-01592/to-facilitate-positive-adjustment-to-competition-from-imports-of-certain-crystalline-silicon",
+        "sourceLabel": "Federal Register — Proclamation 9693, 83 FR 3541",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Imposed a safeguard tariff and tariff-rate quota on imported solar cells and panels for four years, after the trade commission found imports were seriously injuring U.S. producers.",
+            "rationale": "Acting under section 203 of the Trade Act of 1974 after the International Trade Commission's injury finding, the proclamation establishes increases in duty and a tariff-rate quota on crystalline silicon photovoltaic products for a period of 4 years, with exclusions for certain developing countries."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a time-limited safeguard tariff to give U.S. solar manufacturers breathing room from import competition.",
+            "rationale": "The measure is a safeguard under section 201 of the Trade Act, imposed to facilitate positive adjustment to competition from imports of CSPV cells and modules."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported solar cells and panels for the four years of the safeguard.",
+            "rationale": "The proclamation establishes increases in duty on CSPV products, which raises the landed cost of imported solar cells and modules."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9693 document record, 83 FR 3541",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/01/25/2018-01592/to-facilitate-positive-adjustment-to-competition-from-imports-of-certain-crystalline-silicon",
+            "note": "Signed January 23, 2018 and published January 25, 2018 at 83 FR 3541. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9694",
+        "title": "To Facilitate Positive Adjustment to Competition From Imports of Large Residential Washers",
+        "actedAt": "2018-01-23",
+        "publishedAt": "2018-01-25",
+        "term": "45",
+        "frCitation": "83 FR 3553",
+        "frDocumentNumber": "2018-01604",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/01/25/2018-01604/to-facilitate-positive-adjustment-to-competition-from-imports-of-large-residential-washers",
+        "sourceLabel": "Federal Register — Proclamation 9694, 83 FR 3553",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Imposed a safeguard tariff-rate quota on imported large residential washers for three years to protect U.S. washer makers, while exempting washers from Canada.",
+            "rationale": "Acting under section 203 of the Trade Act of 1974, the proclamation establishes increases in duty and a tariff-rate quota on large residential washers and covered parts for a period of 3 years, and excludes products of Canada."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a safeguard tariff to shield domestic washer manufacturing from import competition.",
+            "rationale": "The measure is a safeguard imposed to facilitate positive adjustment to competition from imports of large residential washers."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported washers above the quota for the three years of the safeguard.",
+            "rationale": "The proclamation establishes increases in duty on washers and covered washer parts."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9694 document record, 83 FR 3553",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/01/25/2018-01604/to-facilitate-positive-adjustment-to-competition-from-imports-of-large-residential-washers",
+            "note": "Signed January 23, 2018 and published January 25, 2018 at 83 FR 3553. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9704",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2018-03-08",
+        "publishedAt": "2018-03-15",
+        "term": "45",
+        "frCitation": "83 FR 11619",
+        "frDocumentNumber": "2018-05477",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/03/15/2018-05477/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9704, 83 FR 11619",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put an extra 10 percent tariff on imported aluminum to protect U.S. aluminum producers on national security grounds.",
+            "rationale": "Under section 232 of the Trade Expansion Act of 1962, imports of aluminum articles specified in the Annex are subject to an additional 10 percent ad valorem rate of duty."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a national security tariff on aluminum imports to support domestic aluminum capacity.",
+            "rationale": "The proclamation adjusts imports of aluminum articles under section 232, citing national security."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported aluminum for U.S. manufacturers that buy it.",
+            "rationale": "The additional 10 percent duty is in addition to any other duties applicable to imported aluminum articles."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-03-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9704 document record, 83 FR 11619",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/03/15/2018-05477/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed March 8, 2018 and published March 15, 2018 at 83 FR 11619. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9705",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2018-03-08",
+        "publishedAt": "2018-03-15",
+        "term": "45",
+        "frCitation": "83 FR 11625",
+        "frDocumentNumber": "2018-05478",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/03/15/2018-05478/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9705, 83 FR 11625",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put an extra 25 percent tariff on imported steel to protect U.S. steel producers on national security grounds.",
+            "rationale": "Under section 232 of the Trade Expansion Act of 1962, imports of steel articles specified in the Annex are subject to an additional 25 percent ad valorem rate of duty."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a national security tariff on steel imports to support domestic steel capacity.",
+            "rationale": "The proclamation adjusts imports of steel articles under section 232, citing national security."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported steel for U.S. manufacturers and builders that buy it.",
+            "rationale": "The additional 25 percent duty is in addition to any other duties applicable to imported steel articles."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-03-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9705 document record, 83 FR 11625",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/03/15/2018-05478/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed March 8, 2018 and published March 15, 2018 at 83 FR 11625. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9710",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2018-03-22",
+        "publishedAt": "2018-03-28",
+        "term": "45",
+        "frCitation": "83 FR 13355",
+        "frDocumentNumber": "2018-06420",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/03/28/2018-06420/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9710, 83 FR 13355",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Temporarily exempted aluminum from Canada, Mexico, Australia, Argentina, South Korea and the European Union from the new 10 percent aluminum tariff while talks continued.",
+            "rationale": "Clause 1 exempts aluminum articles from the listed countries from the duty established in Proclamation 9704 until May 1, 2018, and amends clause 2 of Proclamation 9704 to reflect those exemptions."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Held the 10 percent aluminum tariff off imports from several major trading partners for a limited time.",
+            "rationale": "The exemption keeps the section 232 aluminum duty from applying to imports from the listed countries until May 1, 2018."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-03-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9710 document record, 83 FR 13355",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/03/28/2018-06420/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed March 22, 2018 and published March 28, 2018 at 83 FR 13355. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9711",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2018-03-22",
+        "publishedAt": "2018-03-28",
+        "term": "45",
+        "frCitation": "83 FR 13361",
+        "frDocumentNumber": "2018-06425",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/03/28/2018-06425/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9711, 83 FR 13361",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Temporarily exempted steel from several trading partners, including Canada, Mexico and the European Union, from the 25 percent steel tariff while talks continued.",
+            "rationale": "Clause 1 exempts steel articles from the listed countries from the duty established in Proclamation 9705 until May 1, 2018, and amends clause 2 of Proclamation 9705."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Held the 25 percent steel tariff off imports from several major trading partners for a limited time.",
+            "rationale": "The exemption keeps the section 232 steel duty from applying to imports from the listed countries until May 1, 2018."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-03-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9711 document record, 83 FR 13361",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/03/28/2018-06425/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed March 22, 2018 and published March 28, 2018 at 83 FR 13361. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9723",
+        "title": "Maintaining Enhanced Vetting Capabilities and Processes for Detecting Attempted Entry Into the United States by Terrorists or Other Public-Safety Threats",
+        "actedAt": "2018-04-10",
+        "publishedAt": "2018-04-13",
+        "term": "45",
+        "frCitation": "83 FR 15937",
+        "frDocumentNumber": "2018-07864",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/04/13/2018-07864/maintaining-enhanced-vetting-capabilities-and-processes-for-detecting-attempted-entry-into-the",
+        "sourceLabel": "Federal Register — Proclamation 9723, 83 FR 15937",
+        "issues": [
+          {
+            "issueKey": "travel_tourism",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Reopened immigrant and visitor travel from Chad by removing Chad from the travel restrictions.",
+            "rationale": "Removing Chad from section 2 of Proclamation 9645 restores immigrant and B-1/B-2 nonimmigrant travel from Chad."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-04-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9723 document record, 83 FR 15937",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/04/13/2018-07864/maintaining-enhanced-vetting-capabilities-and-processes-for-detecting-attempted-entry-into-the",
+            "note": "Signed April 10, 2018 and published April 13, 2018 at 83 FR 15937. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-20",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10141, Ending Discriminatory Bans on Entry to the United States, 86 FR 7005",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01749/ending-discriminatory-bans-on-entry-to-the-united-states",
+            "note": "Section 1 of Proclamation 10141 provides that 'Executive Order 13780, and Proclamations 9645, 9723, and 9983 are hereby revoked.' Read from Proclamation 10141 itself, signed January 20, 2021 and published January 25, 2021 at 86 FR 7005. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9739",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2018-04-30",
+        "publishedAt": "2018-05-07",
+        "term": "45",
+        "frCitation": "83 FR 20677",
+        "frDocumentNumber": "2018-09840",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/05/07/2018-09840/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9739, 83 FR 20677",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Permanently exempted aluminum from Argentina and Australia, and later Brazil, from the 10 percent aluminum tariff, and extended the exemption for Canada, Mexico and the EU to June 1, 2018.",
+            "rationale": "Clause 1 exempts aluminum articles from Argentina, Australia and Brazil from the duty in Proclamation 9704, as amended, and extends the exemption for Canada, Mexico and EU member countries until June 1, 2018."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Kept the aluminum tariff off imports from Argentina, Australia and Brazil.",
+            "rationale": "Exempting those countries removes the section 232 aluminum duty on their aluminum articles."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-05-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9739 document record, 83 FR 20677",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/05/07/2018-09840/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed April 30, 2018 and published May 7, 2018 at 83 FR 20677. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9740",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2018-04-30",
+        "publishedAt": "2018-05-07",
+        "term": "45",
+        "frCitation": "83 FR 20683",
+        "frDocumentNumber": "2018-09841",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/05/07/2018-09841/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9740, 83 FR 20683",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Exempted steel from Argentina, Australia, Brazil and South Korea from the 25 percent steel tariff, and extended the exemption for Canada, Mexico and the EU to June 1, 2018.",
+            "rationale": "Clause 1 exempts steel articles from Argentina, Australia, Brazil and South Korea from the duty in Proclamation 9705, as amended, and extends the exemption for Canada, Mexico and EU member countries until June 1, 2018."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Kept the steel tariff off imports from Argentina, Australia, Brazil and South Korea.",
+            "rationale": "Exempting those countries removes the section 232 steel duty on their steel articles."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-05-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9740 document record, 83 FR 20683",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/05/07/2018-09841/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed April 30, 2018 and published May 7, 2018 at 83 FR 20683. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9758",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2018-05-31",
+        "publishedAt": "2018-06-05",
+        "term": "45",
+        "frCitation": "83 FR 25849",
+        "frDocumentNumber": "2018-12137",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/06/05/2018-12137/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9758, 83 FR 25849",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put aluminum from Argentina under annual quotas instead of the 10 percent tariff, while Brazil, Canada, Mexico and the EU lost their exemption and faced the tariff from June 1, 2018.",
+            "rationale": "Clause 2 implements quota treatment on aluminum articles imports from Argentina. The amended clause 2 of Proclamation 9704 provides that from June 1, 2018 the additional 10 percent duty applies to aluminum from all countries except Argentina and Australia, and clause 3 deletes Brazil, Canada, Mexico and the EU from the exempt article description."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Kept a limit on Argentine aluminum through quotas and brought Brazilian, Canadian, Mexican and EU aluminum back under the tariff.",
+            "rationale": "Argentina is subject to quantitative limitations, and the countries dropped from the exemption list become subject to the additional duty."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-06-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9758 document record, 83 FR 25849",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/06/05/2018-12137/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed May 31, 2018 and published June 5, 2018 at 83 FR 25849. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9759",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2018-05-31",
+        "publishedAt": "2018-06-05",
+        "term": "45",
+        "frCitation": "83 FR 25857",
+        "frDocumentNumber": "2018-12140",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/06/05/2018-12140/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9759, 83 FR 25857",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set annual quotas for steel from Argentina and Brazil in place of the 25 percent steel tariff.",
+            "rationale": "The proclamation sets annual aggregate limits for Argentina and Brazil for subheadings 9903.80.05 through 9903.80.58, starting with calendar year 2018."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Managed steel imports from Argentina and Brazil with quotas instead of the tariff, keeping a limit on those imports.",
+            "rationale": "Quantitative limitations apply to steel articles from Argentina and Brazil."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-06-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9759 document record, 83 FR 25857",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/06/05/2018-12140/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed May 31, 2018 and published June 5, 2018 at 83 FR 25857. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9772",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2018-08-10",
+        "publishedAt": "2018-08-15",
+        "term": "45",
+        "frCitation": "83 FR 40429",
+        "frDocumentNumber": "2018-17703",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/08/15/2018-17703/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9772, 83 FR 40429",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Doubled the steel tariff on imports from Turkey to 50 percent.",
+            "rationale": "The proclamation establishes increases in the duty rate on steel articles from Turkey, and steel articles from Turkey are subject to a 50 percent ad valorem rate of duty."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Raised the steel tariff on Turkey as a trade pressure measure.",
+            "rationale": "Clause 2 of Proclamation 9705 is amended to apply a 50 percent duty to steel articles from Turkey."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of steel imported from Turkey.",
+            "rationale": "A 50 percent additional duty increases the cost of Turkish steel imports."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-08-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9772 document record, 83 FR 40429",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/08/15/2018-17703/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed August 10, 2018 and published August 15, 2018 at 83 FR 40429. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9776",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2018-08-29",
+        "publishedAt": "2018-09-04",
+        "term": "45",
+        "frCitation": "83 FR 45019",
+        "frDocumentNumber": "2018-19283",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/09/04/2018-19283/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9776, 83 FR 45019",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let the Commerce Secretary grant relief from the quotas on aluminum imports from countries under quota deals, including when the aluminum is not produced in the U.S. in sufficient quantity.",
+            "rationale": "Clause 1 authorizes the Secretary to provide relief from the quantitative limitations on aluminum articles for any article determined not to be produced in the United States in a sufficient and reasonably available amount or of a satisfactory quality, and on national security grounds."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Opened a path for importers to get out of the aluminum quotas that replaced the tariff for some countries.",
+            "rationale": "Authorizing relief from quantitative limitations loosens the quota limits on aluminum imports."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-09-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9776 document record, 83 FR 45019",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/09/04/2018-19283/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed August 29, 2018 and published September 4, 2018 at 83 FR 45019. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9777",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2018-08-29",
+        "publishedAt": "2018-09-04",
+        "term": "45",
+        "frCitation": "83 FR 45025",
+        "frDocumentNumber": "2018-19284",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/09/04/2018-19284/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9777, 83 FR 45025",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let the Commerce Secretary grant relief from the quotas on steel imports from countries under quota deals, including when the steel is not produced in the U.S. in sufficient quantity.",
+            "rationale": "Clause 1 authorizes the Secretary to provide relief from the quantitative limitations on steel articles for any article determined not to be produced in the United States in a sufficient and reasonably available amount or of a satisfactory quality, and on national security grounds."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Opened a path for importers to get out of the steel quotas that replaced the tariff for some countries.",
+            "rationale": "Authorizing relief from quantitative limitations loosens the quota limits on steel imports."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-09-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9777 document record, 83 FR 45025",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/09/04/2018-19284/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed August 29, 2018 and published September 4, 2018 at 83 FR 45025. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9811",
+        "title": "Establishment of the Camp Nelson National Monument",
+        "actedAt": "2018-10-26",
+        "publishedAt": "2018-10-31",
+        "term": "45",
+        "frCitation": "83 FR 54845",
+        "frDocumentNumber": "2018-24027",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/10/31/2018-24027/establishment-of-the-camp-nelson-national-monument",
+        "sourceLabel": "Federal Register — Proclamation 9811, 83 FR 54845",
+        "issues": [
+          {
+            "issueKey": "lands_preserve",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created Camp Nelson National Monument on about 380 acres in Kentucky, protecting the Civil War site and withdrawing it from mining and mineral leasing.",
+            "rationale": "The proclamation establishes Camp Nelson National Monument, reserving approximately 380 acres, and withdraws the federal lands from disposition under the public land laws, the mining laws, and mineral and geothermal leasing laws."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-10-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9811 document record, 83 FR 54845",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/10/31/2018-24027/establishment-of-the-camp-nelson-national-monument",
+            "note": "Signed October 26, 2018 and published October 31, 2018 at 83 FR 54845. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9822",
+        "title": "Addressing Mass Migration Through the Southern Border of the United States",
+        "actedAt": "2018-11-09",
+        "publishedAt": "2018-11-15",
+        "term": "45",
+        "frCitation": "83 FR 57661",
+        "frDocumentNumber": "2018-25117",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/11/15/2018-25117/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9822, 83 FR 57661",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Suspended entry of migrants who cross the southern border illegally, so they could not claim asylum unless they came through a port of entry, for 90 days.",
+            "rationale": "Section 1 suspends and limits the entry of any alien across the international boundary between the United States and Mexico, expiring 90 days after the proclamation or when an agreement permits removal to Mexico, whichever is earlier; aliens entering at a port of entry were exempted. Proclamation 9842 later extended the suspension."
+          },
+          {
+            "issueKey": "asylum_rules",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Tied asylum eligibility at the southern border to entering at an official port of entry.",
+            "rationale": "The proclamation addresses the mass migration of aliens and the asylum system, and exempts aliens who entered at a port of entry and presented for inspection."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-11-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9822 document record, 83 FR 57661",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/11/15/2018-25117/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+            "note": "Signed November 9, 2018 and published November 15, 2018 at 83 FR 57661. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "expired",
+            "effectiveAt": "2019-02-07",
+            "authority": "By the terms of the proclamation itself",
+            "basis": "register_continuation",
+            "sourceLabel": "Federal Register — Proclamation 9822 document record, 83 FR 57661",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/11/15/2018-25117/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+            "note": "Section 1 provides that the suspension \"shall expire 90 days after the date of this proclamation or the date on which an agreement permits the United States to remove aliens to Mexico ... whichever is earlier.\" Proclamation 9842 of February 7, 2019 then extended the suspension for a further 90 days under its own terms. This row reads the document's own timetable; it says nothing about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9842",
+        "title": "Addressing Mass Migration Through the Southern Border of the United States",
+        "actedAt": "2019-02-07",
+        "publishedAt": "2019-02-12",
+        "term": "45",
+        "frCitation": "84 FR 3665",
+        "frDocumentNumber": "2019-02303",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/02/12/2019-02303/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9842, 84 FR 3665",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended for another 90 days the suspension of entry for migrants crossing the southern border illegally, first imposed in November 2018.",
+            "rationale": "The proclamation extends the suspension and limitation on entry established by Proclamation 9822, for 90 days after its date or until an agreement permits removal to Mexico, whichever is earlier."
+          },
+          {
+            "issueKey": "asylum_rules",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Kept in place the rule that migrants crossing the southern border between ports of entry could not claim asylum.",
+            "rationale": "The proclamation continues the suspension established by Proclamation 9822, which exempted aliens entering at ports of entry."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-02-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9842 document record, 84 FR 3665",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/02/12/2019-02303/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+            "note": "Signed February 7, 2019 and published February 12, 2019 at 84 FR 3665. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "expired",
+            "effectiveAt": "2019-05-08",
+            "authority": "By the terms of the proclamation itself",
+            "basis": "register_continuation",
+            "sourceLabel": "Federal Register — Proclamation 9842 document record, 84 FR 3665",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/02/12/2019-02303/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+            "note": "Section 1 provides that the extended suspension \"shall expire 90 days after the date of this proclamation or the date on which an agreement permits the United States to remove aliens to Mexico ... whichever is earlier.\" Proclamation 9880 of May 8, 2019 then continued the suspension. This row reads the document's own timetable; it says nothing about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9852",
+        "title": "Recognizing the Golan Heights as Part of the State of Israel",
+        "actedAt": "2019-03-25",
+        "publishedAt": "2019-03-28",
+        "term": "45",
+        "frCitation": "84 FR 11875",
+        "frDocumentNumber": "2019-06199",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/03/28/2019-06199/recognizing-the-golan-heights-as-part-of-the-state-of-israel",
+        "sourceLabel": "Federal Register — Proclamation 9852, 84 FR 11875",
+        "issues": [
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Officially recognized the Golan Heights as part of Israel.",
+            "rationale": "The operative clause proclaims that the United States recognizes that the Golan Heights are part of the State of Israel."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-03-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9852 document record, 84 FR 11875",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/03/28/2019-06199/recognizing-the-golan-heights-as-part-of-the-state-of-israel",
+            "note": "Signed March 25, 2019 and published March 28, 2019 at 84 FR 11875. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9880",
+        "title": "Addressing Mass Migration Through the Southern Border of the United States",
+        "actedAt": "2019-05-08",
+        "publishedAt": "2019-05-13",
+        "term": "45",
+        "frCitation": "84 FR 21229",
+        "frDocumentNumber": "2019-09992",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/13/2019-09992/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9880, 84 FR 21229",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended again the suspension of entry for migrants crossing the southern border illegally, first imposed in November 2018.",
+            "rationale": "Section 1 suspends and limits entry across the southern border, continuing the suspension established by Proclamations 9822 and 9842. Executive Order 14010 revoked this proclamation on February 2, 2021."
+          },
+          {
+            "issueKey": "asylum_rules",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Kept the southern border asylum limits tied to entering at a port of entry.",
+            "rationale": "The proclamation continues the suspension established by Proclamations 9822 and 9842."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9880 document record, 84 FR 21229",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/13/2019-09992/addressing-mass-migration-through-the-southern-border-of-the-united-states",
+            "note": "Signed May 8, 2019 and published May 13, 2019 at 84 FR 21229. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-02-02",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14010, Creating a Comprehensive Regional Framework To Address the Causes of Migration, To Manage Migration Throughout North and Central America, and To Provide Safe and Orderly Processing of Asylum Seekers at the United States Border, 86 FR 8267",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/02/05/2021-02561/creating-a-comprehensive-regional-framework-to-address-the-causes-of-migration-to-manage-migration",
+            "note": "Executive Order 14010 lists among the presidential documents revoked \"Proclamation 9880 of May 8, 2019 (Addressing Mass Migration Through the Southern Border of the United States)\". Read from Executive Order 14010 itself, signed February 2, 2021 and published February 5, 2021 at 86 FR 8267. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9886",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2019-05-16",
+        "publishedAt": "2019-05-21",
+        "term": "45",
+        "frCitation": "84 FR 23421",
+        "frDocumentNumber": "2019-10759",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/21/2019-10759/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9886, 84 FR 23421",
+        "issues": [
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Lowered the steel tariff on imports from Turkey from 50 percent back to 25 percent, the rate charged on steel from nearly all other countries.",
+            "rationale": "The proclamation removes the higher tariff on steel imports from Turkey imposed by Proclamation 9772 and instead imposes a 25 percent tariff, commensurate with the tariff on steel from nearly all other countries, from May 21, 2019, while maintaining the 25 percent tariff on steel from nearly all other countries."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Halved the extra steel tariff that had applied to Turkish steel since August 2018.",
+            "rationale": "Steel imports from Turkey return from the 50 percent rate set by Proclamation 9772 to the 25 percent rate."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9886 document record, 84 FR 23421",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/21/2019-10759/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed May 16, 2019 and published May 21, 2019 at 84 FR 23421. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9888",
+        "title": "Adjusting Imports of Automobiles and Automobile Parts Into the United States",
+        "actedAt": "2019-05-17",
+        "publishedAt": "2019-05-21",
+        "term": "45",
+        "frCitation": "84 FR 23433",
+        "frDocumentNumber": "2019-10774",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/21/2019-10774/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9888, 84 FR 23433",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found imported cars and auto parts threaten national security and ordered trade talks with the European Union, Japan and others instead of immediate tariffs.",
+            "rationale": "Clause 1 directs the Trade Representative to pursue negotiation of agreements to address the threatened impairment of national security from imported automobiles and certain automobile parts, and to report within 180 days."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Set up possible auto tariffs by finding imports of cars and parts a national security threat, while pursuing negotiated deals first.",
+            "rationale": "The proclamation acts under section 232 and directs negotiations, leaving tariffs as a possible later remedy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9888 document record, 84 FR 23433",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/21/2019-10774/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states",
+            "note": "Signed May 17, 2019 and published May 21, 2019 at 84 FR 23433. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9893",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2019-05-19",
+        "publishedAt": "2019-05-23",
+        "term": "45",
+        "frCitation": "84 FR 23983",
+        "frDocumentNumber": "2019-10999",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/23/2019-10999/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9893, 84 FR 23983",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Lifted the 10 percent aluminum tariff on imports from Canada and Mexico.",
+            "rationale": "Clause 1 amends clause 2 of Proclamation 9704 so that from May 20, 2019 the aluminum duty applies from all countries except Argentina, Australia, Canada and Mexico."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Ended the aluminum tariff on Canadian and Mexican aluminum.",
+            "rationale": "Adding Canada and Mexico to the excepted countries removes the section 232 aluminum duty on their aluminum."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9893 document record, 84 FR 23983",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/23/2019-10999/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed May 19, 2019 and published May 23, 2019 at 84 FR 23983. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9894",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2019-05-19",
+        "publishedAt": "2019-05-23",
+        "term": "45",
+        "frCitation": "84 FR 23987",
+        "frDocumentNumber": "2019-11002",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/23/2019-11002/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 9894, 84 FR 23987",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Confirmed the end of the 25 percent steel tariff on imports from Canada and Mexico.",
+            "rationale": "The proclamation revises clause 2 of Proclamation 9705, as amended, regarding the countries excepted from the steel duty, following the agreements with Canada and Mexico."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Kept Canadian and Mexican steel outside the steel tariff.",
+            "rationale": "Steel from Canada and Mexico remains excepted from the section 232 steel duty."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9894 document record, 84 FR 23987",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/23/2019-11002/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed May 19, 2019 and published May 23, 2019 at 84 FR 23987. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9931",
+        "title": "Suspension of Entry as Immigrants and Nonimmigrants of Persons Responsible for Policies or Actions That Threaten Venezuela's Democratic Institutions",
+        "actedAt": "2019-09-25",
+        "publishedAt": "2019-09-30",
+        "term": "45",
+        "frCitation": "84 FR 51931",
+        "frDocumentNumber": "2019-21398",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/09/30/2019-21398/suspension-of-entry-as-immigrants-and-nonimmigrants-of-persons-responsible-for-policies-or-actions",
+        "sourceLabel": "Federal Register — Proclamation 9931, 84 FR 51931",
+        "issues": [
+          {
+            "issueKey": "venezuela_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred senior Maduro regime officials, vice minister level and above, from entering the United States.",
+            "rationale": "Section 1 suspends immigrant and nonimmigrant entry of members of the regime of Nicolas Maduro at the level of Vice Minister, or equivalent, and above, as identified by the Secretary of State."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Suspended entry of senior Venezuelan regime officials as part of pressure on the Maduro government.",
+            "rationale": "The proclamation suspends entry of listed Venezuelan regime members under the immigration entry-suspension authority."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-09-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9931 document record, 84 FR 51931",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/09/30/2019-21398/suspension-of-entry-as-immigrants-and-nonimmigrants-of-persons-responsible-for-policies-or-actions",
+            "note": "Signed September 25, 2019 and published September 30, 2019 at 84 FR 51931. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9932",
+        "title": "Suspension of Entry as Immigrants and Nonimmigrants of Senior Officials of the Government of Iran",
+        "actedAt": "2019-09-25",
+        "publishedAt": "2019-09-30",
+        "term": "45",
+        "frCitation": "84 FR 51935",
+        "frDocumentNumber": "2019-21400",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/09/30/2019-21400/suspension-of-entry-as-immigrants-and-nonimmigrants-of-senior-officials-of-the-government-of-iran",
+        "sourceLabel": "Federal Register — Proclamation 9932, 84 FR 51935",
+        "issues": [
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred senior Iranian government officials and their immediate families from entering the United States.",
+            "rationale": "Section 1 suspends immigrant and nonimmigrant entry of senior officials of the Government of Iran and their immediate family members, as identified by the Secretary of State."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-09-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9932 document record, 84 FR 51935",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/09/30/2019-21400/suspension-of-entry-as-immigrants-and-nonimmigrants-of-senior-officials-of-the-government-of-iran",
+            "note": "Signed September 25, 2019 and published September 30, 2019 at 84 FR 51935. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9945",
+        "title": "Suspension of Entry of Immigrants Who Will Financially Burden the United States Healthcare System, in Order To Protect the Availability of Healthcare Benefits for Americans",
+        "actedAt": "2019-10-04",
+        "publishedAt": "2019-10-09",
+        "term": "45",
+        "frCitation": "84 FR 53991",
+        "frDocumentNumber": "2019-22225",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/10/09/2019-22225/suspension-of-entry-of-immigrants-who-will-financially-burden-the-united-states-healthcare-system-in",
+        "sourceLabel": "Federal Register — Proclamation 9945, 84 FR 53991",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Blocked immigrants from getting visas unless they would have approved health insurance within 30 days of arrival or could pay their own medical costs.",
+            "rationale": "Section 1 suspends immigrant entry of aliens who will financially burden the United States healthcare system, meaning those who will not be covered by approved health insurance within 30 days of entry or lack the financial resources to pay for reasonably foreseeable medical costs. Proclamation 10209 revoked this proclamation on May 14, 2021."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to keep new immigrants from adding uncompensated costs to the U.S. healthcare system.",
+            "rationale": "The proclamation is titled to protect the availability of healthcare benefits for Americans and conditions immigrant entry on health coverage or ability to pay."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-10-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9945 document record, 84 FR 53991",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/10/09/2019-22225/suspension-of-entry-of-immigrants-who-will-financially-burden-the-united-states-healthcare-system-in",
+            "note": "Signed October 4, 2019 and published October 9, 2019 at 84 FR 53991. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-05-14",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10209, Revoking Proclamation 9945, 86 FR 27015",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/05/19/2021-10686/revoking-proclamation-9945",
+            "note": "Proclamation 10209, titled Revoking Proclamation 9945, ends the suspension of immigrant entry imposed by this proclamation. Read from Proclamation 10209 itself, signed May 14, 2021 and published May 19, 2021 at 86 FR 27015. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9979",
+        "title": "To Further Facilitate Positive Adjustment to Competition From Imports of Large Residential Washers",
+        "actedAt": "2020-01-23",
+        "publishedAt": "2020-01-28",
+        "term": "45",
+        "frCitation": "85 FR 5125",
+        "frDocumentNumber": "2020-01650",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/01/28/2020-01650/to-further-facilitate-positive-adjustment-to-competition-from-imports-of-large-residential-washers",
+        "sourceLabel": "Federal Register — Proclamation 9979, 85 FR 5125",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Split the yearly quota for imported washers into quarterly amounts so imports could not all arrive at once.",
+            "rationale": "Clause 1 modifies the quantitative limitations on washers by allocating the within-quota quantities for the third quota year on a quarterly basis."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Kept the washer safeguard limits in place and tightened how the quota is spread across the year.",
+            "rationale": "The safeguard measure on large residential washers continues, with quarterly allocation of the within-quota quantity."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-01-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9979 document record, 85 FR 5125",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/01/28/2020-01650/to-further-facilitate-positive-adjustment-to-competition-from-imports-of-large-residential-washers",
+            "note": "Signed January 23, 2020 and published January 28, 2020 at 85 FR 5125. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9980",
+        "title": "Adjusting Imports of Derivative Aluminum Articles and Derivative Steel Articles Into the United States",
+        "actedAt": "2020-01-24",
+        "publishedAt": "2020-01-29",
+        "term": "45",
+        "frCitation": "85 FR 5281",
+        "frDocumentNumber": "2020-01806",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/01/29/2020-01806/adjusting-imports-of-derivative-aluminum-articles-and-derivative-steel-articles-into-the-united",
+        "sourceLabel": "Federal Register — Proclamation 9980, 85 FR 5281",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended the aluminum and steel tariffs to certain derivative products, such as nails and car bumpers, at 10 percent for aluminum derivatives and 25 percent for steel derivatives.",
+            "rationale": "Imports of derivative aluminum articles in Annex I are subject to an additional 10 percent ad valorem duty, and derivative steel articles in Annex II to an additional 25 percent duty, from February 8, 2020."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Closed a gap that let imported products made from steel and aluminum avoid the metal tariffs.",
+            "rationale": "The proclamation extends section 232 duties to derivative articles."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported products made from aluminum and steel.",
+            "rationale": "The additional duties on derivative articles raise their landed cost."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-01-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9980 document record, 85 FR 5281",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/01/29/2020-01806/adjusting-imports-of-derivative-aluminum-articles-and-derivative-steel-articles-into-the-united",
+            "note": "Signed January 24, 2020 and published January 29, 2020 at 85 FR 5281. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9983",
+        "title": "Improving Enhanced Vetting Capabilities and Processes for Detecting Attempted Entry Into the United States by Terrorists or Other Public-Safety Threats",
+        "actedAt": "2020-01-31",
+        "publishedAt": "2020-02-05",
+        "term": "45",
+        "frCitation": "85 FR 6699",
+        "frDocumentNumber": "2020-02422",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02422/improving-enhanced-vetting-capabilities-and-processes-for-detecting-attempted-entry-into-the-united",
+        "sourceLabel": "Federal Register — Proclamation 9983, 85 FR 6699",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Added immigrant visa bans for nationals of Burma, Eritrea, Kyrgyzstan, Nigeria, Sudan and Tanzania, citing inadequate identity checks and information sharing.",
+            "rationale": "Section 1 suspends entry of nationals of Burma (Myanmar), Eritrea, Kyrgyzstan, Nigeria, Sudan and Tanzania as immigrants, while keeping the suspensions of Proclamation 9645 in force. Proclamation 10141 revoked this proclamation on January 20, 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Restricted travel to the United States for nationals of six more countries.",
+            "rationale": "The suspensions limit entry of nationals of the six listed countries."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-02-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9983 document record, 85 FR 6699",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02422/improving-enhanced-vetting-capabilities-and-processes-for-detecting-attempted-entry-into-the-united",
+            "note": "Signed January 31, 2020 and published February 5, 2020 at 85 FR 6699. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-20",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10141, Ending Discriminatory Bans on Entry to the United States, 86 FR 7005",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01749/ending-discriminatory-bans-on-entry-to-the-united-states",
+            "note": "Proclamation 10141 revokes \"Proclamation 9983 of January 31, 2020\" along with Proclamation 9645, ending the immigrant entry suspensions this proclamation added. Read from Proclamation 10141 itself, signed January 20, 2021 and published January 25, 2021 at 86 FR 7005. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9984",
+        "title": "Suspension of Entry as Immigrants and Nonimmigrants of Persons Who Pose a Risk of Transmitting 2019 Novel Coronavirus and Other Appropriate Measures To Address This Risk",
+        "actedAt": "2020-01-31",
+        "publishedAt": "2020-02-05",
+        "term": "45",
+        "frCitation": "85 FR 6709",
+        "frDocumentNumber": "2020-02424",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02424/suspension-of-entry-as-immigrants-and-nonimmigrants-of-persons-who-pose-a-risk-of-transmitting-2019",
+        "sourceLabel": "Federal Register — Proclamation 9984, 85 FR 6709",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred entry of foreign nationals who had been in mainland China in the prior 14 days, to slow the spread of the new coronavirus.",
+            "rationale": "Section 1 suspends entry of immigrants and nonimmigrants who were physically present within the People's Republic of China, excluding Hong Kong and Macau, during the 14-day period before entry, with exceptions. Proclamation 10294 revoked this proclamation in October 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Shut off travel to the United States from mainland China during the early COVID outbreak.",
+            "rationale": "The suspension covers immigrants and nonimmigrants recently present in China."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-02-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9984 document record, 85 FR 6709",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/05/2020-02424/suspension-of-entry-as-immigrants-and-nonimmigrants-of-persons-who-pose-a-risk-of-transmitting-2019",
+            "note": "Signed January 31, 2020 and published February 5, 2020 at 85 FR 6709. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-10-25",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10294, Advancing the Safe Resumption of Global Travel During the COVID-19 Pandemic, 86 FR 59603",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/10/28/2021-23645/advancing-the-safe-resumption-of-global-travel-during-the-covid-19-pandemic",
+            "note": "Proclamation 10294 revokes the COVID-19 entry suspensions, including Proclamation 9984, as part of resuming global travel. Read from Proclamation 10294 itself, signed October 25, 2021 and published October 28, 2021 at 86 FR 59603. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9992",
+        "title": "Suspension of Entry as Immigrants and Nonimmigrants of Certain Additional Persons Who Pose a Risk of Transmitting 2019 Novel Coronavirus",
+        "actedAt": "2020-02-29",
+        "publishedAt": "2020-03-04",
+        "term": "45",
+        "frCitation": "85 FR 12855",
+        "frDocumentNumber": "2020-04595",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/04/2020-04595/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+        "sourceLabel": "Federal Register — Proclamation 9992, 85 FR 12855",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred entry of foreign nationals who had been in Iran in the prior 14 days, to slow the spread of the coronavirus.",
+            "rationale": "The proclamation suspends entry of persons who were physically present in Iran during the 14 days before entry. Proclamation 10294 revoked this proclamation in October 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Shut off travel to the United States from Iran during the COVID outbreak.",
+            "rationale": "The suspension covers immigrants and nonimmigrants recently present in Iran."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9992 document record, 85 FR 12855",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/04/2020-04595/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+            "note": "Signed February 29, 2020 and published March 4, 2020 at 85 FR 12855. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-10-25",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10294, Advancing the Safe Resumption of Global Travel During the COVID-19 Pandemic, 86 FR 59603",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/10/28/2021-23645/advancing-the-safe-resumption-of-global-travel-during-the-covid-19-pandemic",
+            "note": "Proclamation 10294 revokes the COVID-19 entry suspensions, including Proclamation 9992, as part of resuming global travel. Read from Proclamation 10294 itself, signed October 25, 2021 and published October 28, 2021 at 86 FR 59603. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9993",
+        "title": "Suspension of Entry as Immigrants and Nonimmigrants of Certain Additional Persons Who Pose a Risk of Transmitting 2019 Novel Coronavirus",
+        "actedAt": "2020-03-11",
+        "publishedAt": "2020-03-16",
+        "term": "45",
+        "frCitation": "85 FR 15045",
+        "frDocumentNumber": "2020-05578",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/16/2020-05578/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+        "sourceLabel": "Federal Register — Proclamation 9993, 85 FR 15045",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred entry of foreign nationals who had been in Europe's Schengen Area in the prior 14 days, to slow the spread of the coronavirus.",
+            "rationale": "The proclamation suspends entry of persons physically present in the Schengen Area during the 14 days before entry. Proclamation 10138 terminated it effective January 26, 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Shut off travel to the United States from 26 European countries during the COVID outbreak.",
+            "rationale": "The suspension covers immigrants and nonimmigrants recently present in the Schengen Area."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9993 document record, 85 FR 15045",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/16/2020-05578/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+            "note": "Signed March 11, 2020 and published March 16, 2020 at 85 FR 15045. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-18",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10138, Terminating Suspensions of Entry Into the United States of Aliens Who Have Been Physically Present in the Schengen Area, the United Kingdom, the Republic of Ireland, and the Federative Republic of Brazil, 86 FR 6799",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01634/terminating-suspensions-of-entry-into-the-united-states-of-aliens-who-have-been-physically-present",
+            "note": "Proclamation 10138 terminates Proclamation 9993, Proclamation 9996 and Proclamation 10041, effective January 26, 2021. Read from Proclamation 10138 itself, signed January 18, 2021 and published January 22, 2021 at 86 FR 6799. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9994",
+        "title": "Declaring a National Emergency Concerning the Novel Coronavirus Disease (COVID-19) Outbreak",
+        "actedAt": "2020-03-13",
+        "publishedAt": "2020-03-18",
+        "term": "45",
+        "frCitation": "85 FR 15337",
+        "frDocumentNumber": "2020-05794",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/18/2020-05794/declaring-a-national-emergency-concerning-the-novel-coronavirus-disease-covid-19-outbreak",
+        "sourceLabel": "Federal Register — Proclamation 9994, 85 FR 15337",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Declared COVID-19 a national emergency starting March 1, 2020, unlocking federal emergency powers and disaster aid.",
+            "rationale": "The proclamation declares that the COVID-19 outbreak in the United States constitutes a national emergency, beginning March 1, 2020, and directs emergency authorities."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Declared a national emergency for COVID-19 so states could get federal emergency help.",
+            "rationale": "The declaration makes emergency authorities available to respond to the outbreak."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9994 document record, 85 FR 15337",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/18/2020-05794/declaring-a-national-emergency-concerning-the-novel-coronavirus-disease-covid-19-outbreak",
+            "note": "Signed March 13, 2020 and published March 18, 2020 at 85 FR 15337. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 9996",
+        "title": "Suspension of Entry as Immigrants and Nonimmigrants of Certain Additional Persons Who Pose a Risk of Transmitting 2019 Novel Coronavirus",
+        "actedAt": "2020-03-14",
+        "publishedAt": "2020-03-18",
+        "term": "45",
+        "frCitation": "85 FR 15341",
+        "frDocumentNumber": "2020-05797",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/18/2020-05797/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+        "sourceLabel": "Federal Register — Proclamation 9996, 85 FR 15341",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended the COVID travel ban to people who had been in the United Kingdom or Ireland in the prior 14 days.",
+            "rationale": "The proclamation suspends entry of persons physically present in the United Kingdom or Ireland during the 14 days before entry. Proclamation 10138 terminated it effective January 26, 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Shut off travel to the United States from the UK and Ireland during the COVID outbreak.",
+            "rationale": "The suspension covers immigrants and nonimmigrants recently present in the UK or Ireland."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 9996 document record, 85 FR 15341",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/18/2020-05797/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+            "note": "Signed March 14, 2020 and published March 18, 2020 at 85 FR 15341. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-18",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10138, Terminating Suspensions of Entry Into the United States of Aliens Who Have Been Physically Present in the Schengen Area, the United Kingdom, the Republic of Ireland, and the Federative Republic of Brazil, 86 FR 6799",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01634/terminating-suspensions-of-entry-into-the-united-states-of-aliens-who-have-been-physically-present",
+            "note": "Proclamation 10138 terminates Proclamation 9993, Proclamation 9996 and Proclamation 10041, effective January 26, 2021. Read from Proclamation 10138 itself, signed January 18, 2021 and published January 22, 2021 at 86 FR 6799. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10014",
+        "title": "Suspension of Entry of Immigrants Who Present a Risk to the United States Labor Market During the Economic Recovery Following the 2019 Novel Coronavirus Outbreak",
+        "actedAt": "2020-04-22",
+        "publishedAt": "2020-04-27",
+        "term": "45",
+        "frCitation": "85 FR 23441",
+        "frDocumentNumber": "2020-09068",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/04/27/2020-09068/suspension-of-entry-of-immigrants-who-present-a-risk-to-the-united-states-labor-market-during-the",
+        "sourceLabel": "Federal Register — Proclamation 10014, 85 FR 23441",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Paused new green cards for 60 days during the COVID economic shutdown, citing the risk to American jobs.",
+            "rationale": "Section 1 suspends entry of certain immigrants who present a risk to the United States labor market during the economic recovery following the COVID-19 outbreak. Proclamation 10149 revoked this proclamation on February 24, 2021."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Paused immigrant entries to protect jobs for U.S. workers during the COVID downturn.",
+            "rationale": "The proclamation cites the risk immigrants present to the United States labor market during the economic recovery."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-04-27",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10014 document record, 85 FR 23441",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/04/27/2020-09068/suspension-of-entry-of-immigrants-who-present-a-risk-to-the-united-states-labor-market-during-the",
+            "note": "Signed April 22, 2020 and published April 27, 2020 at 85 FR 23441. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-02-24",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10149, Revoking Proclamation 10014, 86 FR 11847",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/03/01/2021-04279/revoking-proclamation-10014",
+            "note": "Proclamation 10149 provides: \"Proclamation 10014, section 1 of Proclamation 10052, and section 1 of Proclamation 10131 are revoked.\" Read from Proclamation 10149 itself, signed February 24, 2021 and published March 1, 2021 at 86 FR 11847. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10041",
+        "title": "Suspension of Entry as Immigrants and Nonimmigrants of Certain Additional Persons Who Pose a Risk of Transmitting 2019 Novel Coronavirus",
+        "actedAt": "2020-05-24",
+        "publishedAt": "2020-05-28",
+        "term": "45",
+        "frCitation": "85 FR 31933",
+        "frDocumentNumber": "2020-11616",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/05/28/2020-11616/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+        "sourceLabel": "Federal Register — Proclamation 10041, 85 FR 31933",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred entry of foreign nationals who had been in Brazil in the prior 14 days, to slow the spread of the coronavirus.",
+            "rationale": "The proclamation suspends entry of persons physically present in Brazil during the 14 days before entry. Proclamation 10138 terminated it effective January 26, 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Shut off travel to the United States from Brazil during the COVID outbreak.",
+            "rationale": "The suspension covers immigrants and nonimmigrants recently present in Brazil."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-05-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10041 document record, 85 FR 31933",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/05/28/2020-11616/suspension-of-entry-as-immigrants-and-nonimmigrants-of-certain-additional-persons-who-pose-a-risk-of",
+            "note": "Signed May 24, 2020 and published May 28, 2020 at 85 FR 31933. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-18",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10138, Terminating Suspensions of Entry Into the United States of Aliens Who Have Been Physically Present in the Schengen Area, the United Kingdom, the Republic of Ireland, and the Federative Republic of Brazil, 86 FR 6799",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01634/terminating-suspensions-of-entry-into-the-united-states-of-aliens-who-have-been-physically-present",
+            "note": "Proclamation 10138 terminates Proclamation 9993, Proclamation 9996 and Proclamation 10041, effective January 26, 2021. Read from Proclamation 10138 itself, signed January 18, 2021 and published January 22, 2021 at 86 FR 6799. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10042",
+        "title": "Amendment to Proclamation of May 24, 2020, Suspending Entry as Immigrants and Nonimmigrants of Certain Additional Persons Who Pose a Risk of Transmitting 2019 Novel Coronavirus",
+        "actedAt": "2020-05-25",
+        "publishedAt": "2020-05-28",
+        "term": "45",
+        "frCitation": "85 FR 32291",
+        "frDocumentNumber": "2020-11670",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/05/28/2020-11670/amendment-to-proclamation-of-may-24-2020-suspending-entry-as-immigrants-and-nonimmigrants-of-certain",
+        "sourceLabel": "Federal Register — Proclamation 10042, 85 FR 32291",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Fixed a wording problem in the Brazil COVID travel ban issued the day before, so the suspension applied as intended.",
+            "rationale": "The proclamation amends the Proclamation of May 24, 2020 suspending entry of persons who pose a risk of transmitting 2019 novel coronavirus. Proclamation 10138 terminated Proclamation 10041."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-05-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10042 document record, 85 FR 32291",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/05/28/2020-11670/amendment-to-proclamation-of-may-24-2020-suspending-entry-as-immigrants-and-nonimmigrants-of-certain",
+            "note": "Signed May 25, 2020 and published May 28, 2020 at 85 FR 32291. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-18",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10138, Terminating Suspensions of Entry Into the United States of Aliens Who Have Been Physically Present in the Schengen Area, the United Kingdom, the Republic of Ireland, and the Federative Republic of Brazil, 86 FR 6799",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01634/terminating-suspensions-of-entry-into-the-united-states-of-aliens-who-have-been-physically-present",
+            "note": "This proclamation amended Proclamation 10041, and Proclamation 10138 terminates Proclamation 10041 effective January 26, 2021. Read from Proclamation 10138 itself, signed January 18, 2021 and published January 22, 2021 at 86 FR 6799. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10043",
+        "title": "Suspension of Entry as Nonimmigrants of Certain Students and Researchers From the People's Republic of China",
+        "actedAt": "2020-05-29",
+        "publishedAt": "2020-06-04",
+        "term": "45",
+        "frCitation": "85 FR 34353",
+        "frDocumentNumber": "2020-12217",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/06/04/2020-12217/suspension-of-entry-as-nonimmigrants-of-certain-students-and-researchers-from-the-peoples-republic",
+        "sourceLabel": "Federal Register — Proclamation 10043, 85 FR 34353",
+        "issues": [
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred entry of Chinese graduate students and researchers tied to China's military-civil fusion strategy.",
+            "rationale": "Section 1 suspends entry as nonimmigrants of certain graduate students and researchers from the People's Republic of China connected to entities that support military-civil fusion."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Suspended visas for certain Chinese students and researchers seen as a security risk.",
+            "rationale": "The proclamation suspends and limits entry of the described nonimmigrants."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-06-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10043 document record, 85 FR 34353",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/04/2020-12217/suspension-of-entry-as-nonimmigrants-of-certain-students-and-researchers-from-the-peoples-republic",
+            "note": "Signed May 29, 2020 and published June 4, 2020 at 85 FR 34353. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10049",
+        "title": "Modifying the Northeast Canyons and Seamounts Marine National Monument",
+        "actedAt": "2020-06-05",
+        "publishedAt": "2020-06-11",
+        "term": "45",
+        "frCitation": "85 FR 35793",
+        "frDocumentNumber": "2020-12823",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/06/11/2020-12823/modifying-the-northeast-canyons-and-seamounts-marine-national-monument",
+        "sourceLabel": "Federal Register — Proclamation 10049, 85 FR 35793",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Reopened the Northeast Canyons and Seamounts Marine National Monument to commercial fishing.",
+            "rationale": "The proclamation removes the commercial fishing prohibition in Proclamation 9496, stating that nothing in the prohibition shall be deemed to apply to commercial fishing carried out under Magnuson-Stevens and other applicable laws."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Let commercial fishermen work again inside the Atlantic marine monument.",
+            "rationale": "Commercial fishing is permitted within the monument under applicable fishery laws."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-06-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10049 document record, 85 FR 35793",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/11/2020-12823/modifying-the-northeast-canyons-and-seamounts-marine-national-monument",
+            "note": "Signed June 5, 2020 and published June 11, 2020 at 85 FR 35793. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-10-08",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10287, Northeast Canyons and Seamounts Marine National Monument, 86 FR 57349",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/10/15/2021-22674/northeast-canyons-and-seamounts-marine-national-monument",
+            "note": "Proclamation 10287 provides that management of the Northeast Canyons and Seamounts Marine National Monument \"shall be governed by the management provisions of Proclamation 9496,\" including the prohibition on commercial fishing, reversing this proclamation. Read from Proclamation 10287 itself, signed October 8, 2021 and published October 15, 2021 at 86 FR 57349. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          },
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-06",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11009, Unleashing American Commercial Fishing in the Atlantic, 91 FR 6489",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02812/unleashing-american-commercial-fishing-in-the-atlantic",
+            "note": "Proclamation 11009 provides that \"Proclamation 10287 is revoked and the Northeast Canyons and Seamounts Marine National Monument shall be managed in accordance with Proclamation 10049, which allows for commercial fishing within the monument.\" Read from Proclamation 11009 itself, signed February 6, 2026 and published February 11, 2026 at 91 FR 6489. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10052",
+        "title": "Suspension of Entry of Immigrants and Nonimmigrants Who Present a Risk to the United States Labor Market During the Economic Recovery Following the 2019 Novel Coronavirus Outbreak",
+        "actedAt": "2020-06-22",
+        "publishedAt": "2020-06-25",
+        "term": "45",
+        "frCitation": "85 FR 38263",
+        "frDocumentNumber": "2020-13888",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/06/25/2020-13888/suspension-of-entry-of-immigrants-and-nonimmigrants-who-present-a-risk-to-the-united-states-labor",
+        "sourceLabel": "Federal Register — Proclamation 10052, 85 FR 38263",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended the pause on new green cards through the end of 2020 and added a pause on H-1B, H-2B, J and L work visas during the COVID downturn.",
+            "rationale": "The proclamation continues the suspension in Proclamation 10014 and suspends entry of certain nonimmigrants, including H-1B, H-2B, J and L visa holders, through December 31, 2020. Proclamation 10149 revoked section 1 of this proclamation."
+          },
+          {
+            "issueKey": "h1b_visas",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Paused new H-1B work visas through the end of 2020.",
+            "rationale": "Section 2 suspends entry of certain H-1B nonimmigrants."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Paused several work visa categories to protect U.S. jobs during the COVID downturn.",
+            "rationale": "The proclamation cites the risk to the United States labor market during the economic recovery."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-06-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10052 document record, 85 FR 38263",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/25/2020-13888/suspension-of-entry-of-immigrants-and-nonimmigrants-who-present-a-risk-to-the-united-states-labor",
+            "note": "Signed June 22, 2020 and published June 25, 2020 at 85 FR 38263. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-02-24",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10149, Revoking Proclamation 10014, 86 FR 11847",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/03/01/2021-04279/revoking-proclamation-10014",
+            "note": "Proclamation 10149 provides: \"Proclamation 10014, section 1 of Proclamation 10052, and section 1 of Proclamation 10131 are revoked.\" Section 1 carried the suspension of immigrant entry. Read from Proclamation 10149 itself, signed February 24, 2021 and published March 1, 2021 at 86 FR 11847. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10053",
+        "title": "To Take Certain Actions Under the United States- Mexico-Canada Agreement Implementation Act and for Other Purposes",
+        "actedAt": "2020-06-29",
+        "publishedAt": "2020-07-01",
+        "term": "45",
+        "frCitation": "85 FR 39821",
+        "frDocumentNumber": "2020-14448",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/07/01/2020-14448/to-take-certain-actions-under-the-united-states--mexico-canada-agreement-implementation-act-and-for",
+        "sourceLabel": "Federal Register — Proclamation 10053, 85 FR 39821",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put the USMCA trade deal into effect, setting the tariff rules for goods traded with Mexico and Canada.",
+            "rationale": "The proclamation modifies the Harmonized Tariff Schedule to implement the United States-Mexico-Canada Agreement, including preferential tariff treatment and tariff-rate quotas for certain originating goods of Canada."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-07-01",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10053 document record, 85 FR 39821",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/07/01/2020-14448/to-take-certain-actions-under-the-united-states--mexico-canada-agreement-implementation-act-and-for",
+            "note": "Signed June 29, 2020 and published July 1, 2020 at 85 FR 39821. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10054",
+        "title": "Amendment to Proclamation 10052",
+        "actedAt": "2020-06-29",
+        "publishedAt": "2020-07-02",
+        "term": "45",
+        "frCitation": "85 FR 40085",
+        "frDocumentNumber": "2020-14510",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/07/02/2020-14510/amendment-to-proclamation-10052",
+        "sourceLabel": "Federal Register — Proclamation 10054, 85 FR 40085",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Clarified which visa holders were covered by the June 2020 pause on work visas.",
+            "rationale": "Section 1 amends section 3(a)(ii) of Proclamation 10052, which suspended entry of certain nonimmigrants."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-07-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10054 document record, 85 FR 40085",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/07/02/2020-14510/amendment-to-proclamation-10052",
+            "note": "Signed June 29, 2020 and published July 2, 2020 at 85 FR 40085. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10060",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2020-08-06",
+        "publishedAt": "2020-08-14",
+        "term": "45",
+        "frCitation": "85 FR 49921",
+        "frDocumentNumber": "2020-17977",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/14/2020-17977/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10060, 85 FR 49921",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put the 10 percent aluminum tariff back on non-alloyed unwrought aluminum from Canada.",
+            "rationale": "Clause 1 applies the additional 10 percent duty to imports of non-alloyed unwrought aluminum from Canada from August 16, 2020."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Reimposed the aluminum tariff on a category of Canadian aluminum after a surge in imports.",
+            "rationale": "The proclamation adjusts imports of aluminum from Canada."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of that Canadian aluminum for U.S. buyers.",
+            "rationale": "The additional 10 percent duty raises the cost of the covered Canadian aluminum."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10060 document record, 85 FR 49921",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/14/2020-17977/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed August 6, 2020 and published August 14, 2020 at 85 FR 49921. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10064",
+        "title": "Adjusting Imports of Steel Into the United States",
+        "actedAt": "2020-08-28",
+        "publishedAt": "2020-09-02",
+        "term": "45",
+        "frCitation": "85 FR 54877",
+        "frDocumentNumber": "2020-19595",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/09/02/2020-19595/adjusting-imports-of-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10064, 85 FR 54877",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Lowered Brazil's 2020 quota for a category of steel imports.",
+            "rationale": "Clause 1 sets the annual aggregate limit for Brazil under subheading 9903.80.57 for calendar year 2020, reverting to the prior limit in later years."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-09-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10064 document record, 85 FR 54877",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/09/02/2020-19595/adjusting-imports-of-steel-into-the-united-states",
+            "note": "Signed August 28, 2020 and published September 2, 2020 at 85 FR 54877. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10101",
+        "title": "To Further Facilitate Positive Adjustment to Competition From Imports of Certain Crystalline Silicon Photovoltaic Cells (Whether or Not Partially or Fully Assembled Into Other Products)",
+        "actedAt": "2020-10-10",
+        "publishedAt": "2020-10-16",
+        "term": "45",
+        "frCitation": "85 FR 65639",
+        "frDocumentNumber": "2020-23108",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/16/2020-23108/to-further-facilitate-positive-adjustment-to-competition-from-imports-of-certain-crystalline-silicon",
+        "sourceLabel": "Federal Register — Proclamation 10101, 85 FR 65639",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Applied the solar safeguard tariff to imported bifacial solar panels, which had been excluded, and set the tariff at 18 percent for the fourth year of the safeguard.",
+            "rationale": "The proclamation finds that the exclusion of bifacial panels impaired the effectiveness of the safeguard proclaimed in Proclamation 9693, revokes that exclusion, and adjusts the duty rate of the safeguard tariff for the fourth year of the safeguard measure to 18 percent."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported bifacial solar panels by bringing them under the solar safeguard tariff.",
+            "rationale": "Bifacial panels become subject to the safeguard tariff."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10101 document record, 85 FR 65639",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/16/2020-23108/to-further-facilitate-positive-adjustment-to-competition-from-imports-of-certain-crystalline-silicon",
+            "note": "Signed October 10, 2020 and published October 16, 2020 at 85 FR 65639. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10106",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2020-10-27",
+        "publishedAt": "2020-10-30",
+        "term": "45",
+        "frCitation": "85 FR 68709",
+        "frDocumentNumber": "2020-24200",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/10/30/2020-24200/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10106, 85 FR 68709",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Removed the 10 percent aluminum tariff on non-alloyed unwrought aluminum from Canada that had been reimposed in August 2020.",
+            "rationale": "Clause 2 removes the additional duty on imports of non-alloyed unwrought aluminum from Canada, retroactive to September 1, 2020."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lowered the cost of that Canadian aluminum for U.S. buyers.",
+            "rationale": "Removing the additional duty lowers the cost of the covered Canadian aluminum."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-10-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10106 document record, 85 FR 68709",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/10/30/2020-24200/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed October 27, 2020 and published October 30, 2020 at 85 FR 68709. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10126",
+        "title": "Recognizing the Sovereignty of the Kingdom of Morocco Over the Western Sahara",
+        "actedAt": "2020-12-04",
+        "publishedAt": "2020-12-15",
+        "term": "45",
+        "frCitation": "85 FR 81329",
+        "frDocumentNumber": "2020-27738",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/15/2020-27738/recognizing-the-sovereignty-of-the-kingdom-of-morocco-over-the-western-sahara",
+        "sourceLabel": "Federal Register — Proclamation 10126, 85 FR 81329",
+        "issues": [
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Officially recognized Morocco's sovereignty over the entire Western Sahara.",
+            "rationale": "The operative clause proclaims that the United States recognizes that the entire Western Sahara territory is part of the Kingdom of Morocco."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10126 document record, 85 FR 81329",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/15/2020-27738/recognizing-the-sovereignty-of-the-kingdom-of-morocco-over-the-western-sahara",
+            "note": "Signed December 4, 2020 and published December 15, 2020 at 85 FR 81329. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10131",
+        "title": "Suspension of Entry of Immigrants and Nonimmigrants Who Continue To Present a Risk to the United States Labor Market During the Economic Recovery Following the 2019 Novel Coronavirus Outbreak",
+        "actedAt": "2020-12-31",
+        "publishedAt": "2021-01-06",
+        "term": "45",
+        "frCitation": "86 FR 417",
+        "frDocumentNumber": "2021-00039",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/06/2021-00039/suspension-of-entry-of-immigrants-and-nonimmigrants-who-continue-to-present-a-risk-to-the-united",
+        "sourceLabel": "Federal Register — Proclamation 10131, 86 FR 417",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended the pause on new green cards and on several work visas through March 31, 2021.",
+            "rationale": "The proclamation continues the suspensions in Proclamations 10014 and 10052. Proclamation 10149 revoked section 1 of this proclamation on February 24, 2021."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Kept the COVID-era pause on immigrant and work visa entries in place to protect U.S. jobs.",
+            "rationale": "The proclamation cites the continuing risk to the United States labor market."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10131 document record, 86 FR 417",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/06/2021-00039/suspension-of-entry-of-immigrants-and-nonimmigrants-who-continue-to-present-a-risk-to-the-united",
+            "note": "Signed December 31, 2020 and published January 6, 2021 at 86 FR 417. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-02-24",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10149, Revoking Proclamation 10014, 86 FR 11847",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/03/01/2021-04279/revoking-proclamation-10014",
+            "note": "Proclamation 10149 provides: \"Proclamation 10014, section 1 of Proclamation 10052, and section 1 of Proclamation 10131 are revoked.\" Section 1 carried the continued suspension. Read from Proclamation 10149 itself, signed February 24, 2021 and published March 1, 2021 at 86 FR 11847. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10133",
+        "title": "To Continue Facilitating Positive Adjustment to Competition From Imports of Large Residential Washers",
+        "actedAt": "2021-01-14",
+        "publishedAt": "2021-01-21",
+        "term": "45",
+        "frCitation": "86 FR 6541",
+        "frDocumentNumber": "2021-01466",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/21/2021-01466/to-continue-facilitating-positive-adjustment-to-competition-from-imports-of-large-residential",
+        "sourceLabel": "Federal Register — Proclamation 10133, 86 FR 6541",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended the safeguard tariffs and quota on imported washers for two more years.",
+            "rationale": "Clause 1 extends the measure applicable to imports of washers and covered parts, modifying the tariff schedule."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Kept the washer safeguard tariffs in place longer.",
+            "rationale": "Extending the safeguard continues the additional duties on imported washers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10133 document record, 86 FR 6541",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/21/2021-01466/to-continue-facilitating-positive-adjustment-to-competition-from-imports-of-large-residential",
+            "note": "Signed January 14, 2021 and published January 21, 2021 at 86 FR 6541. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10138",
+        "title": "Terminating Suspensions of Entry Into the United States of Aliens Who Have Been Physically Present in the Schengen Area, the United Kingdom, the Republic of Ireland, and the Federative Republic of Brazil",
+        "actedAt": "2021-01-18",
+        "publishedAt": "2021-01-22",
+        "term": "45",
+        "frCitation": "86 FR 6799",
+        "frDocumentNumber": "2021-01634",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01634/terminating-suspensions-of-entry-into-the-united-states-of-aliens-who-have-been-physically-present",
+        "sourceLabel": "Federal Register — Proclamation 10138, 86 FR 6799",
+        "issues": [
+          {
+            "issueKey": "travel_tourism",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ended the COVID travel bans on people coming from Europe's Schengen Area, the UK, Ireland and Brazil, effective January 26, 2021.",
+            "rationale": "Section 1 terminates Proclamations 9993, 9996 and 10041 effective January 26, 2021, finding unrestricted entry from those places no longer detrimental."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Lifted the COVID entry bans on travelers from Europe, the UK, Ireland and Brazil before leaving office.",
+            "rationale": "The proclamation terminates the COVID-related suspensions of entry."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10138 document record, 86 FR 6799",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/22/2021-01634/terminating-suspensions-of-entry-into-the-united-states-of-aliens-who-have-been-physically-present",
+            "note": "Signed January 18, 2021 and published January 22, 2021 at 86 FR 6799. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10139",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2021-01-19",
+        "publishedAt": "2021-01-25",
+        "term": "45",
+        "frCitation": "86 FR 6825",
+        "frDocumentNumber": "2021-01711",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01711/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10139, 86 FR 6825",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Exempted aluminum from the United Arab Emirates from the 10 percent aluminum tariff.",
+            "rationale": "Clause 1 amends clause 2 of Proclamation 9704 so that from February 3, 2021 the aluminum duty applies from all countries except Argentina, Australia, Canada, Mexico and the United Arab Emirates. Proclamation 10144 revoked this proclamation on February 1, 2021, before it took effect."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10139 document record, 86 FR 6825",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01711/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed January 19, 2021 and published January 25, 2021 at 86 FR 6825. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-02-01",
+            "authority": "President of the United States, by later proclamation",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10144, Adjusting Imports of Aluminum Into the United States, 86 FR 8265",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/02/04/2021-02490/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Proclamation 10144 states that \"Proclamation 10139, including the Annex, is revoked,\" before its February 3, 2021 effective date. Read from Proclamation 10144 itself, signed February 1, 2021 and published February 4, 2021 at 86 FR 8265. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10887",
+        "title": "Granting Pardons and Commutation of Sentences for Certain Offenses Relating to the Events at or Near the United States Capitol on January 6, 2021",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-29",
+        "term": "47",
+        "frCitation": "90 FR 8331",
+        "frDocumentNumber": "2025-01950",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-01950/granting-pardons-and-commutation-of-sentences-for-certain-offenses-relating-to-the-events-at-or-near",
+        "sourceLabel": "Federal Register — Proclamation 10887, 90 FR 8331",
+        "issues": [
+          {
+            "issueKey": "pardon_power",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Pardoned nearly everyone convicted of offenses tied to January 6, 2021 at the Capitol, and commuted the sentences of 14 others to time served.",
+            "rationale": "The proclamation commutes the sentences of named individuals, including Stewart Rhodes, to time served, and grants a full, complete and unconditional pardon to all other individuals convicted of offenses related to events at or near the United States Capitol on January 6, 2021."
+          },
+          {
+            "issueKey": "justice_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used clemency to wipe out convictions tied to January 6, which the proclamation calls a grave national injustice.",
+            "rationale": "The proclamation states it ends a grave national injustice and grants pardons and commutations."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10887 document record, 90 FR 8331",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-01950/granting-pardons-and-commutation-of-sentences-for-certain-offenses-relating-to-the-events-at-or-near",
+            "note": "Signed January 20, 2025 and published January 29, 2025 at 90 FR 8331. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10895",
+        "title": "Adjusting Imports of Aluminum Into the United States",
+        "actedAt": "2025-02-10",
+        "publishedAt": "2025-02-18",
+        "term": "47",
+        "frCitation": "90 FR 9807",
+        "frDocumentNumber": "2025-02832",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/18/2025-02832/adjusting-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10895, 90 FR 9807",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ended the country exemptions and quota deals on aluminum and restored the aluminum tariff for all countries, raising it to 25 percent.",
+            "rationale": "The proclamation makes ineffective the arrangements for aluminum from Argentina, Australia, Canada, Mexico, the European Union and the United Kingdom, and increases the aluminum duty."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Closed the exemptions that had let partner countries ship aluminum without the tariff.",
+            "rationale": "Country arrangements displacing the section 232 aluminum duty are ended."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the aluminum tariff and applied it across all countries, raising costs for U.S. buyers of aluminum.",
+            "rationale": "The restored and increased duty raises the cost of imported aluminum."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10895 document record, 90 FR 9807",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/18/2025-02832/adjusting-imports-of-aluminum-into-the-united-states",
+            "note": "Signed February 10, 2025 and published February 18, 2025 at 90 FR 9807. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10908",
+        "title": "Adjusting Imports of Automobiles and Automobile Parts Into the United States",
+        "actedAt": "2025-03-26",
+        "publishedAt": "2025-04-03",
+        "term": "47",
+        "frCitation": "90 FR 14705",
+        "frDocumentNumber": "2025-05930",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/04/03/2025-05930/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10908, 90 FR 14705",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put a 25 percent tariff on imported cars and certain auto parts on national security grounds.",
+            "rationale": "Imports of automobiles and parts in Annex I are subject to a 25 percent tariff from April 3, 2025 for automobiles and no later than May 3, 2025 for parts."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a national security tariff on autos to support U.S. car manufacturing.",
+            "rationale": "The proclamation adjusts imports of automobiles and automobile parts under section 232."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported cars and auto parts.",
+            "rationale": "The 25 percent tariff raises the cost of imported automobiles and parts."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-04-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10908 document record, 90 FR 14705",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/04/03/2025-05930/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states",
+            "note": "Signed March 26, 2025 and published April 3, 2025 at 90 FR 14705. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10914",
+        "title": "Regulatory Relief for Certain Stationary Sources To Promote American Energy",
+        "actedAt": "2025-04-08",
+        "publishedAt": "2025-04-21",
+        "term": "47",
+        "frCitation": "90 FR 16777",
+        "frDocumentNumber": "2025-06936",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/04/21/2025-06936/regulatory-relief-for-certain-stationary-sources-to-promote-american-energy",
+        "sourceLabel": "Federal Register — Proclamation 10914, 90 FR 16777",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gave coal-fired power plants a two-year exemption from the EPA's stricter mercury and air toxics limits.",
+            "rationale": "The proclamation exempts listed stationary sources from the 2024 MATS rule for two years, through July 8, 2029, finding the technology to implement the rule is not available and the exemption is in the national security interest."
+          },
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Delayed stricter mercury and air toxics limits for listed power plants by two years.",
+            "rationale": "During the exemption the sources remain subject to the MATS requirements as they existed before the 2024 rule."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-04-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10914 document record, 90 FR 16777",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/04/21/2025-06936/regulatory-relief-for-certain-stationary-sources-to-promote-american-energy",
+            "note": "Signed April 8, 2025 and published April 21, 2025 at 90 FR 16777. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10918",
+        "title": "Unleashing American Commercial Fishing in the Pacific",
+        "actedAt": "2025-04-17",
+        "publishedAt": "2025-04-22",
+        "term": "47",
+        "frCitation": "90 FR 16987",
+        "frDocumentNumber": "2025-07060",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/04/22/2025-07060/unleashing-american-commercial-fishing-in-the-pacific",
+        "sourceLabel": "Federal Register — Proclamation 10918, 90 FR 16987",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Opened parts of the Pacific Remote Islands Marine National Monument to commercial fishing by U.S. vessels.",
+            "rationale": "The proclamation replaces the management language of Proclamation 9173 and allows commercial fishing in the monument expansion area."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Let U.S. commercial fishermen work in Pacific monument waters that had been closed to them.",
+            "rationale": "The proclamation is titled to unleash American commercial fishing in the Pacific."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-04-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10918 document record, 90 FR 16987",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/04/22/2025-07060/unleashing-american-commercial-fishing-in-the-pacific",
+            "note": "Signed April 17, 2025 and published April 22, 2025 at 90 FR 16987. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10925",
+        "title": "Amendments to Adjusting Imports of Automobiles and Automobile Parts Into the United States",
+        "actedAt": "2025-04-29",
+        "publishedAt": "2025-05-02",
+        "term": "47",
+        "frCitation": "90 FR 18899",
+        "frDocumentNumber": "2025-07833",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/02/2025-07833/amendments-to-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10925, 90 FR 18899",
+        "issues": [
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gave U.S. automakers a credit against the new auto parts tariffs, worth 15 percent of a U.S.-assembled car's value in the first year and 10 percent in the second.",
+            "rationale": "The proclamation modifies Proclamation 10908 by providing an import adjustment offset for automobile parts used in automobiles assembled in the United States."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lowered the effective tariff cost of imported parts for cars assembled in the United States.",
+            "rationale": "The offset reduces duties assessed on automobile parts for U.S.-assembled vehicles."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10925 document record, 90 FR 18899",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/02/2025-07833/amendments-to-adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states",
+            "note": "Signed April 29, 2025 and published May 2, 2025 at 90 FR 18899. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10935",
+        "title": "Establishing Project Homecoming",
+        "actedAt": "2025-05-09",
+        "publishedAt": "2025-05-14",
+        "term": "47",
+        "frCitation": "90 FR 20357",
+        "frDocumentNumber": "2025-08673",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/05/14/2025-08673/establishing-project-homecoming",
+        "sourceLabel": "Federal Register — Proclamation 10935, 90 FR 20357",
+        "issues": [
+          {
+            "issueKey": "deportations",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created Project Homecoming, offering illegal immigrants free government-paid flights and help to leave the country voluntarily.",
+            "rationale": "Section 1 directs the creation of processes for illegal aliens to rapidly depart the United States, including through the CBP Home application, with flights funded by the Federal Government for those voluntarily and permanently departing."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-05-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10935 document record, 90 FR 20357",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/05/14/2025-08673/establishing-project-homecoming",
+            "note": "Signed May 9, 2025 and published May 14, 2025 at 90 FR 20357. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10947",
+        "title": "Adjusting Imports of Aluminum and Steel Into the United States",
+        "actedAt": "2025-06-03",
+        "publishedAt": "2025-06-09",
+        "term": "47",
+        "frCitation": "90 FR 24199",
+        "frDocumentNumber": "2025-10524",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/09/2025-10524/adjusting-imports-of-aluminum-and-steel-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10947, 90 FR 24199",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Doubled the steel and aluminum tariffs from 25 percent to 50 percent.",
+            "rationale": "Clause 1 increases the tariff rates proclaimed under the steel and aluminum proclamations from an additional 25 percent to an additional 50 percent, effective June 4, 2025."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Raised the metal tariffs to push more steel and aluminum production into the United States.",
+            "rationale": "The proclamation adjusts imports of aluminum and steel."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported steel and aluminum for U.S. manufacturers and builders.",
+            "rationale": "Doubling the duty raises the cost of imported steel and aluminum."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10947 document record, 90 FR 24199",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/09/2025-10524/adjusting-imports-of-aluminum-and-steel-into-the-united-states",
+            "note": "Signed June 3, 2025 and published June 9, 2025 at 90 FR 24199. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10948",
+        "title": "Enhancing National Security by Addressing Risks at Harvard University",
+        "actedAt": "2025-06-04",
+        "publishedAt": "2025-06-10",
+        "term": "47",
+        "frCitation": "90 FR 24493",
+        "frDocumentNumber": "2025-10668",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/10/2025-10668/enhancing-national-security-by-addressing-risks-at-harvard-university",
+        "sourceLabel": "Federal Register — Proclamation 10948, 90 FR 24493",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Suspended entry of foreign students and exchange visitors coming to study at Harvard University for six months.",
+            "rationale": "Section 1 suspends entry of aliens coming to pursue a course of study at Harvard University on F or M visas or as J exchange visitors, expiring after 6 months absent extension."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-10",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10948 document record, 90 FR 24493",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/10/2025-10668/enhancing-national-security-by-addressing-risks-at-harvard-university",
+            "note": "Signed June 4, 2025 and published June 10, 2025 at 90 FR 24493. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10956",
+        "title": "Regulatory Relief for Certain Stationary Sources To Further Promote American Energy",
+        "actedAt": "2025-07-17",
+        "publishedAt": "2025-07-23",
+        "term": "47",
+        "frCitation": "90 FR 34583",
+        "frDocumentNumber": "2025-13883",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13883/regulatory-relief-for-certain-stationary-sources-to-further-promote-american-energy",
+        "sourceLabel": "Federal Register — Proclamation 10956, 90 FR 34583",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended regulatory relief from the stricter mercury and air toxics limits for certain power plants.",
+            "rationale": "The proclamation grants listed stationary sources a two-year exemption from the 2024 MATS rule compliance obligations."
+          },
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Kept listed power plants on the older mercury and air toxics standards for two more years.",
+            "rationale": "During the exemption the sources remain subject to MATS as it existed before the rule."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10956 document record, 90 FR 34583",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13883/regulatory-relief-for-certain-stationary-sources-to-further-promote-american-energy",
+            "note": "Signed July 17, 2025 and published July 23, 2025 at 90 FR 34583. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10957",
+        "title": "Regulatory Relief for Certain Stationary Sources To Promote American Chemical Manufacturing Security",
+        "actedAt": "2025-07-17",
+        "publishedAt": "2025-07-23",
+        "term": "47",
+        "frCitation": "90 FR 34587",
+        "frDocumentNumber": "2025-13890",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13890/regulatory-relief-for-certain-stationary-sources-to-promote-american-chemical-manufacturing-security",
+        "sourceLabel": "Federal Register — Proclamation 10957, 90 FR 34587",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Gave certain chemical plants a two-year exemption from stricter hazardous air pollutant limits.",
+            "rationale": "The exemption extends compliance deadlines under the HON Rule by 2 years for listed sources, which remain subject to the standards in effect before that rule."
+          },
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Delayed stricter air toxics limits for listed chemical plants by two years.",
+            "rationale": "Listed sources remain subject to the pre-HON Rule standards during the exemption."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10957 document record, 90 FR 34587",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13890/regulatory-relief-for-certain-stationary-sources-to-promote-american-chemical-manufacturing-security",
+            "note": "Signed July 17, 2025 and published July 23, 2025 at 90 FR 34587. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10958",
+        "title": "Regulatory Relief for Certain Stationary Sources To Promote American Iron Ore Processing Security",
+        "actedAt": "2025-07-17",
+        "publishedAt": "2025-07-23",
+        "term": "47",
+        "frCitation": "90 FR 34743",
+        "frDocumentNumber": "2025-13923",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13923/regulatory-relief-for-certain-stationary-sources-to-promote-american-iron-ore-processing-security",
+        "sourceLabel": "Federal Register — Proclamation 10958, 90 FR 34743",
+        "issues": [
+          {
+            "issueKey": "mine_cleanup",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Gave taconite iron ore plants a two-year delay on stricter air pollution compliance deadlines.",
+            "rationale": "The exemption extends compliance deadlines under the Taconite Rule by 2 years."
+          },
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Delayed stricter air pollution limits for taconite iron ore processing plants.",
+            "rationale": "Listed sources remain subject to the standards in effect before the Taconite Rule during the exemption."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10958 document record, 90 FR 34743",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13923/regulatory-relief-for-certain-stationary-sources-to-promote-american-iron-ore-processing-security",
+            "note": "Signed July 17, 2025 and published July 23, 2025 at 90 FR 34743. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10959",
+        "title": "Regulatory Relief for Certain Stationary Sources To Promote American Security With Respect to Sterile Medical Equipment",
+        "actedAt": "2025-07-17",
+        "publishedAt": "2025-07-23",
+        "term": "47",
+        "frCitation": "90 FR 34747",
+        "frDocumentNumber": "2025-13924",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13924/regulatory-relief-for-certain-stationary-sources-to-promote-american-security-with-respect-to",
+        "sourceLabel": "Federal Register — Proclamation 10959, 90 FR 34747",
+        "issues": [
+          {
+            "issueKey": "food_drug_safety",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gave sterilizers of medical equipment a two-year delay on stricter ethylene oxide emission limits, citing supply of sterile medical equipment.",
+            "rationale": "The exemption extends compliance deadlines under the EtO Rule by 2 years for listed sources."
+          },
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Delayed stricter ethylene oxide emission limits for listed medical sterilization facilities.",
+            "rationale": "During the exemption the sources remain subject to the standards in effect before the EtO Rule."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10959 document record, 90 FR 34747",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/23/2025-13924/regulatory-relief-for-certain-stationary-sources-to-promote-american-security-with-respect-to",
+            "note": "Signed July 17, 2025 and published July 23, 2025 at 90 FR 34747. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10962",
+        "title": "Adjusting Imports of Copper Into the United States",
+        "actedAt": "2025-07-30",
+        "publishedAt": "2025-08-05",
+        "term": "47",
+        "frCitation": "90 FR 37727",
+        "frDocumentNumber": "2025-14893",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/05/2025-14893/adjusting-imports-of-copper-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10962, 90 FR 37727",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put a 50 percent tariff on imported semi-finished copper products and copper-intensive goods.",
+            "rationale": "Imports of semi-finished copper products and intensive copper derivative products are subject to a 50 percent tariff from August 1, 2025."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a national security tariff on copper to support U.S. copper production.",
+            "rationale": "The proclamation adjusts imports of copper under section 232."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported copper products.",
+            "rationale": "The 50 percent tariff raises the cost of imported copper products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10962 document record, 90 FR 37727",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/05/2025-14893/adjusting-imports-of-copper-into-the-united-states",
+            "note": "Signed July 30, 2025 and published August 5, 2025 at 90 FR 37727. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10973",
+        "title": "Restriction on Entry of Certain Nonimmigrant Workers",
+        "actedAt": "2025-09-19",
+        "publishedAt": "2025-09-24",
+        "term": "47",
+        "frCitation": "90 FR 46027",
+        "frDocumentNumber": "2025-18601",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/24/2025-18601/restriction-on-entry-of-certain-nonimmigrant-workers",
+        "sourceLabel": "Federal Register — Proclamation 10973, 90 FR 46027",
+        "issues": [
+          {
+            "issueKey": "h1b_visas",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Required a $100,000 payment for new H-1B worker petitions, restricting entry of H-1B workers without it for 12 months.",
+            "rationale": "Section 1 restricts entry of H-1B specialty occupation nonimmigrants except where the petition is accompanied by a payment of $100,000, expiring after 12 months absent extension."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Made employers pay $100,000 to bring in new H-1B workers, aiming to curb replacement of American workers.",
+            "rationale": "The proclamation says the H-1B program has been exploited to replace American workers and imposes the payment requirement."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10973 document record, 90 FR 46027",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/24/2025-18601/restriction-on-entry-of-certain-nonimmigrant-workers",
+            "note": "Signed September 19, 2025 and published September 24, 2025 at 90 FR 46027. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10976",
+        "title": "Adjusting Imports of Timber, Lumber, and Their Derivative Products Into the United States",
+        "actedAt": "2025-09-29",
+        "publishedAt": "2025-10-06",
+        "term": "47",
+        "frCitation": "90 FR 48127",
+        "frDocumentNumber": "2025-19482",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/06/2025-19482/adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10976, 90 FR 48127",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put a 10 percent tariff on imported softwood lumber and 25 percent on upholstered wooden furniture, kitchen cabinets and vanities.",
+            "rationale": "Imports of softwood timber and lumber are subject to a 10 percent duty, and upholstered wooden products and kitchen cabinets and vanities to 25 percent."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used national security tariffs on wood products to support U.S. timber and furniture makers.",
+            "rationale": "The proclamation adjusts imports of timber, lumber and derivative products."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported lumber, wooden furniture and cabinets.",
+            "rationale": "The new duties raise the cost of the covered imported wood products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10976 document record, 90 FR 48127",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/06/2025-19482/adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united-states",
+            "note": "Signed September 29, 2025 and published October 6, 2025 at 90 FR 48127. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10984",
+        "title": "Adjusting Imports of Medium- and Heavy-Duty Vehicles, Medium- and Heavy-Duty Vehicle Parts, and Buses Into the United States",
+        "actedAt": "2025-10-17",
+        "publishedAt": "2025-10-22",
+        "term": "47",
+        "frCitation": "90 FR 48451",
+        "frDocumentNumber": "2025-19639",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/10/22/2025-19639/adjusting-imports-of-medium--and-heavy-duty-vehicles-medium--and-heavy-duty-vehicle-parts-and-buses",
+        "sourceLabel": "Federal Register — Proclamation 10984, 90 FR 48451",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put a 25 percent tariff on imported medium and heavy trucks and truck parts, and 10 percent on buses.",
+            "rationale": "Imports of MHDVs and specified parts are subject to a 25 percent duty, and buses to 10 percent, from November 1, 2025."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported heavy trucks, truck parts and buses.",
+            "rationale": "The new duties raise the cost of the covered imported vehicles."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-10-22",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10984 document record, 90 FR 48451",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/10/22/2025-19639/adjusting-imports-of-medium--and-heavy-duty-vehicles-medium--and-heavy-duty-vehicle-parts-and-buses",
+            "note": "Signed October 17, 2025 and published October 22, 2025 at 90 FR 48451. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10987",
+        "title": "Regulatory Relief for Certain Stationary Sources To Promote American Mineral Security",
+        "actedAt": "2025-10-24",
+        "publishedAt": "2025-11-03",
+        "term": "47",
+        "frCitation": "90 FR 49211",
+        "frDocumentNumber": "2025-19775",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/03/2025-19775/regulatory-relief-for-certain-stationary-sources-to-promote-american-mineral-security",
+        "sourceLabel": "Federal Register — Proclamation 10987, 90 FR 49211",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gave copper smelters a two-year exemption from stricter air pollution compliance deadlines.",
+            "rationale": "The exemption extends compliance deadlines under the Copper Rule by 2 years for listed sources."
+          },
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Delayed stricter air pollution limits for listed copper smelters.",
+            "rationale": "Listed sources remain subject to the standards in effect before the Copper Rule during the exemption."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10987 document record, 90 FR 49211",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/03/2025-19775/regulatory-relief-for-certain-stationary-sources-to-promote-american-mineral-security",
+            "note": "Signed October 24, 2025 and published November 3, 2025 at 90 FR 49211. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10989",
+        "title": "Granting Pardons for Certain Offenses Related to the 2020 Presidential Election",
+        "actedAt": "2025-11-07",
+        "publishedAt": "2025-11-14",
+        "term": "47",
+        "frCitation": "90 FR 51071",
+        "frDocumentNumber": "2025-19928",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/14/2025-19928/granting-pardons-for-certain-offenses-related-to-the-2020-presidential-election",
+        "sourceLabel": "Federal Register — Proclamation 10989, 90 FR 51071",
+        "issues": [
+          {
+            "issueKey": "pardon_power",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Pardoned people accused or convicted over alternate elector slates and efforts to contest the 2020 presidential election results.",
+            "rationale": "The proclamation grants a full, complete, and unconditional pardon to all United States citizens for conduct relating to slates of Presidential electors in connection with the 2020 Presidential Election and efforts to expose election fraud and vulnerabilities in the 2020 Presidential Election."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10989 document record, 90 FR 51071",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/14/2025-19928/granting-pardons-for-certain-offenses-related-to-the-2020-presidential-election",
+            "note": "Signed November 7, 2025 and published November 14, 2025 at 90 FR 51071. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10993",
+        "title": "Regulatory Relief for Certain Stationary Sources To Promote American Coke Oven Processing Security",
+        "actedAt": "2025-11-21",
+        "publishedAt": "2025-11-26",
+        "term": "47",
+        "frCitation": "90 FR 54517",
+        "frDocumentNumber": "2025-21418",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/11/26/2025-21418/regulatory-relief-for-certain-stationary-sources-to-promote-american-coke-oven-processing-security",
+        "sourceLabel": "Federal Register — Proclamation 10993, 90 FR 54517",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Gave coke oven plants a two-year delay on stricter air pollution compliance deadlines.",
+            "rationale": "The exemption extends compliance deadlines under the Coke Oven Rule by 2 years for listed sources."
+          },
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Delayed stricter air pollution limits for listed coke oven plants.",
+            "rationale": "Listed sources remain subject to the standards in effect before the Coke Oven Rule during the exemption."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-11-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10993 document record, 90 FR 54517",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/11/26/2025-21418/regulatory-relief-for-certain-stationary-sources-to-promote-american-coke-oven-processing-security",
+            "note": "Signed November 21, 2025 and published November 26, 2025 at 90 FR 54517. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10998",
+        "title": "Restricting and Limiting the Entry of Foreign Nationals To Protect the Security of the United States",
+        "actedAt": "2025-12-16",
+        "publishedAt": "2025-12-19",
+        "term": "47",
+        "frCitation": "90 FR 59717",
+        "frDocumentNumber": "2025-23570",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23570/restricting-and-limiting-the-entry-of-foreign-nationals-to-protect-the-security-of-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 10998, 90 FR 59717",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Expanded the travel restrictions on foreign nationals from countries with inadequate screening and vetting.",
+            "rationale": "The proclamation restricts and limits entry of nationals of listed countries, citing deficiencies in screening, vetting and information sharing."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Restricted travel to the United States from the listed countries.",
+            "rationale": "The restrictions limit immigrant and nonimmigrant entry from listed countries."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-12-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10998 document record, 90 FR 59717",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/12/19/2025-23570/restricting-and-limiting-the-entry-of-foreign-nationals-to-protect-the-security-of-the-united-states",
+            "note": "Signed December 16, 2025 and published December 19, 2025 at 90 FR 59717. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 10999",
+        "title": "To Implement the United States-Israel Agreement on Trade in Agricultural Products and for Other Purposes",
+        "actedAt": "2025-12-29",
+        "publishedAt": "2026-01-08",
+        "term": "47",
+        "frCitation": "91 FR 889",
+        "frDocumentNumber": "2026-00245",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/08/2026-00245/to-implement-the-united-states-israel-agreement-on-trade-in-agricultural-products-and-for-other",
+        "sourceLabel": "Federal Register — Proclamation 10999, 91 FR 889",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended tariff commitments under the U.S.-Israel agricultural trade agreement through the end of 2026.",
+            "rationale": "Clause 1 modifies the tariff schedule to implement tariff commitments under the 2004 Agreement through December 31, 2026."
+          },
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Kept preferential farm trade terms with Israel in place through 2026.",
+            "rationale": "The proclamation implements the United States-Israel Agreement on Trade in Agricultural Products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-08",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 10999 document record, 91 FR 889",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/08/2026-00245/to-implement-the-united-states-israel-agreement-on-trade-in-agricultural-products-and-for-other",
+            "note": "Signed December 29, 2025 and published January 8, 2026 at 91 FR 889. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11000",
+        "title": "Amendments to Adjusting Imports of Timber, Lumber, and Their Derivative Products Into the United States",
+        "actedAt": "2025-12-31",
+        "publishedAt": "2026-01-09",
+        "term": "47",
+        "frCitation": "91 FR 1039",
+        "frDocumentNumber": "2026-00327",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/09/2026-00327/amendments-to-adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united",
+        "sourceLabel": "Federal Register — Proclamation 11000, 91 FR 1039",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Scheduled higher wood product tariffs for January 1, 2027, raising upholstered furniture to 30 percent and cabinets to 50 percent.",
+            "rationale": "Proclamation 10976 is amended so that effective January 1, 2027 the duty in clause 2 increases to 30 percent and the duty in clause 3 to 50 percent, except for countries with agreements."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Set future tariff increases on imported wooden furniture and cabinets.",
+            "rationale": "The scheduled increases raise the cost of the covered imported products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11000 document record, 91 FR 1039",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/09/2026-00327/amendments-to-adjusting-imports-of-timber-lumber-and-their-derivative-products-into-the-united",
+            "note": "Signed December 31, 2025 and published January 9, 2026 at 91 FR 1039. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11001",
+        "title": "Adjusting Imports of Processed Critical Minerals and Their Derivative Products Into The United States",
+        "actedAt": "2026-01-14",
+        "publishedAt": "2026-01-20",
+        "term": "47",
+        "frCitation": "91 FR 2439",
+        "frDocumentNumber": "2026-01045",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/20/2026-01045/adjusting-imports-of-processed-critical-minerals-and-their-derivative-products-into-the-united",
+        "sourceLabel": "Federal Register — Proclamation 11001, 91 FR 2439",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered trade talks on critical mineral imports, including possible price floors, instead of immediate tariffs.",
+            "rationale": "Clause 1 directs the Secretary and the Trade Representative to pursue agreements on imports of processed critical minerals and derivative products, considering price floors and other measures."
+          },
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Pushed to secure supplies of critical minerals the U.S. relies on imports for.",
+            "rationale": "The proclamation notes U.S. net-import reliance for critical minerals and seeks to address it."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11001 document record, 91 FR 2439",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/20/2026-01045/adjusting-imports-of-processed-critical-minerals-and-their-derivative-products-into-the-united",
+            "note": "Signed January 14, 2026 and published January 20, 2026 at 91 FR 2439. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11002",
+        "title": "Adjusting Imports of Semiconductors, Semiconductor Manufacturing Equipment, and Their Derivative Products Into the United States",
+        "actedAt": "2026-01-14",
+        "publishedAt": "2026-01-20",
+        "term": "47",
+        "frCitation": "91 FR 2443",
+        "frDocumentNumber": "2026-01052",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/20/2026-01052/adjusting-imports-of-semiconductors-semiconductor-manufacturing-equipment-and-their-derivative",
+        "sourceLabel": "Federal Register — Proclamation 11002, 91 FR 2443",
+        "issues": [
+          {
+            "issueKey": "chips_manufacturing",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put a 25 percent tariff on certain advanced computing chips and ordered trade talks on semiconductor imports.",
+            "rationale": "The proclamation imposes a 25 percent ad valorem duty on certain advanced computing chips and derivative products and directs negotiations on semiconductor imports."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a chip tariff and trade talks to push semiconductor production into the United States.",
+            "rationale": "The proclamation adjusts imports of semiconductors under section 232."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11002 document record, 91 FR 2443",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/20/2026-01052/adjusting-imports-of-semiconductors-semiconductor-manufacturing-equipment-and-their-derivative",
+            "note": "Signed January 14, 2026 and published January 20, 2026 at 91 FR 2443. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11009",
+        "title": "Unleashing American Commercial Fishing in the Atlantic",
+        "actedAt": "2026-02-06",
+        "publishedAt": "2026-02-11",
+        "term": "47",
+        "frCitation": "91 FR 6489",
+        "frDocumentNumber": "2026-02812",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02812/unleashing-american-commercial-fishing-in-the-atlantic",
+        "sourceLabel": "Federal Register — Proclamation 11009, 91 FR 6489",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Reopened the Northeast Canyons and Seamounts Marine National Monument to commercial fishing.",
+            "rationale": "The proclamation provides that commercial fishing is allowed in the monument, in line with Proclamation 10049."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Let commercial fishermen work again in the Atlantic marine monument.",
+            "rationale": "The proclamation is titled to unleash American commercial fishing in the Atlantic."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11009 document record, 91 FR 6489",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/11/2026-02812/unleashing-american-commercial-fishing-in-the-atlantic",
+            "note": "Signed February 6, 2026 and published February 11, 2026 at 91 FR 6489. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11014",
+        "title": "Ratepayer Protection Pledge",
+        "actedAt": "2026-03-04",
+        "publishedAt": "2026-03-09",
+        "term": "47",
+        "frCitation": "91 FR 11439",
+        "frDocumentNumber": "2026-04645",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/03/09/2026-04645/ratepayer-protection-pledge",
+        "sourceLabel": "Federal Register — Proclamation 11014, 91 FR 11439",
+        "issues": [
+          {
+            "issueKey": "datacenter_power",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Got seven leading tech companies to pledge that their data centers will pay for their own power and grid upgrades so household electricity bills don't rise.",
+            "rationale": "The proclamation states that seven leading technology companies accepted the Ratepayer Protection Pledge, under which they will build, bring or buy the generation needed for their data centers and pay for new power delivery infrastructure."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to keep the data center boom from raising household electricity costs.",
+            "rationale": "The pledge is meant to protect American households against increasing energy costs."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-03-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11014 document record, 91 FR 11439",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/03/09/2026-04645/ratepayer-protection-pledge",
+            "note": "Signed March 4, 2026 and published March 9, 2026 at 91 FR 11439. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11021",
+        "title": "Strengthening Actions Taken To Adjust Imports of Aluminum, Steel, and Copper Into the United States",
+        "actedAt": "2026-04-02",
+        "publishedAt": "2026-04-09",
+        "term": "47",
+        "frCitation": "91 FR 18201",
+        "frDocumentNumber": "2026-06960",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/04/09/2026-06960/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 11021, 91 FR 18201",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Applied the steel, aluminum and copper tariffs to the full value of imported products, not just the metal content.",
+            "rationale": "Clause 1 applies the section 232 duties on aluminum, steel and copper articles and derivatives to the full customs value of the imported product, regardless of metal content, from April 6, 2026."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the tariff paid on imported products that contain steel, aluminum or copper.",
+            "rationale": "Applying the duty to full customs value increases the duty collected on covered products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-04-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11021 document record, 91 FR 18201",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/04/09/2026-06960/strengthening-actions-taken-to-adjust-imports-of-aluminum-steel-and-copper-into-the-united-states",
+            "note": "Signed April 2, 2026 and published April 9, 2026 at 91 FR 18201. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11032",
+        "title": "Further Adjusting the Tariff Regimes for Imports of Aluminum, Steel, and Copper Into the United States",
+        "actedAt": "2026-06-01",
+        "publishedAt": "2026-06-04",
+        "term": "47",
+        "frCitation": "91 FR 34085",
+        "frDocumentNumber": "2026-11314",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/04/2026-11314/further-adjusting-the-tariff-regimes-for-imports-of-aluminum-steel-and-copper-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 11032, 91 FR 34085",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Changed which products are covered by the steel, aluminum and copper tariffs and adjusted their rates.",
+            "rationale": "The proclamation modifies the tariff schedule and the product lists of Proclamation 11021 effective June 8, 2026."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Adjusted the metal tariff regimes for steel, aluminum and copper imports.",
+            "rationale": "The proclamation further adjusts the tariff regimes for imports of aluminum, steel and copper."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11032 document record, 91 FR 34085",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/04/2026-11314/further-adjusting-the-tariff-regimes-for-imports-of-aluminum-steel-and-copper-into-the-united-states",
+            "note": "Signed June 1, 2026 and published June 4, 2026 at 91 FR 34085. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11035",
+        "title": "Restoring American Commercial Fishing in the Pacific",
+        "actedAt": "2026-06-11",
+        "publishedAt": "2026-06-17",
+        "term": "47",
+        "frCitation": "91 FR 36741",
+        "frDocumentNumber": "2026-12283",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/06/17/2026-12283/restoring-american-commercial-fishing-in-the-pacific",
+        "sourceLabel": "Federal Register — Proclamation 11035, 91 FR 36741",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Opened parts of the Mariana Trench, Papahanaumokuakea and Rose Atoll marine monuments to commercial fishing by U.S. vessels.",
+            "rationale": "The proclamation allows commercial fishing by United States flagged vessels in listed monument areas, in line with fishery management plans."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Let U.S. commercial fishermen work in Pacific monument waters.",
+            "rationale": "The proclamation is titled to restore American commercial fishing in the Pacific."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-06-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11035 document record, 91 FR 36741",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/06/17/2026-12283/restoring-american-commercial-fishing-in-the-pacific",
+            "note": "Signed June 11, 2026 and published June 17, 2026 at 91 FR 36741. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11040",
+        "title": "Adjusting Imports of Commercial Aircraft, Jet Engines, and Aircraft and Engine Parts Into the United States",
+        "actedAt": "2026-07-09",
+        "publishedAt": "2026-07-15",
+        "term": "47",
+        "frCitation": "91 FR 43507",
+        "frDocumentNumber": "2026-14334",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/15/2026-14334/adjusting-imports-of-commercial-aircraft-jet-engines-and-aircraft-and-engine-parts-into-the-united",
+        "sourceLabel": "Federal Register — Proclamation 11040, 91 FR 43507",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found imports of commercial aircraft, jet engines and parts a national security concern and ordered trade talks.",
+            "rationale": "Clause 1 directs the Secretary and the Trade Representative to pursue negotiations to address the threatened impairment of national security from these imports."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-15",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11040 document record, 91 FR 43507",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/15/2026-14334/adjusting-imports-of-commercial-aircraft-jet-engines-and-aircraft-and-engine-parts-into-the-united",
+            "note": "Signed July 9, 2026 and published July 15, 2026 at 91 FR 43507. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11044",
+        "title": "Modifying the Grand Staircase-Escalante National Monument",
+        "actedAt": "2026-07-13",
+        "publishedAt": "2026-07-17",
+        "term": "47",
+        "frCitation": "91 FR 45179",
+        "frDocumentNumber": "2026-14549",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/17/2026-14549/modifying-the-grand-staircase-escalante-national-monument",
+        "sourceLabel": "Federal Register — Proclamation 11044, 91 FR 45179",
+        "issues": [
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Cut Grand Staircase-Escalante National Monument to about 181,541 acres and reopened excluded land to mining and mineral leasing.",
+            "rationale": "The proclamation reduces the monument to approximately 181,541 acres and opens excluded lands to public land and mining laws and mineral leasing 60 days later, subject to valid existing rights."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Removed monument protection from nearly all of Grand Staircase-Escalante.",
+            "rationale": "Lands reserved by earlier proclamations but outside the new boundaries are excluded from the monument."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-17",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11044 document record, 91 FR 45179",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/17/2026-14549/modifying-the-grand-staircase-escalante-national-monument",
+            "note": "Signed July 13, 2026 and published July 17, 2026 at 91 FR 45179. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11045",
+        "title": "Further Strengthening Actions Taken To Adjust Imports of Aluminum Into the United States",
+        "actedAt": "2026-07-20",
+        "publishedAt": "2026-07-23",
+        "term": "47",
+        "frCitation": "91 FR 46635",
+        "frDocumentNumber": "2026-14990",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14990/further-strengthening-actions-taken-to-adjust-imports-of-aluminum-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 11045, 91 FR 46635",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a program letting aluminum makers that commit to build or expand U.S. primary aluminum plants get tariff relief.",
+            "rationale": "Clause 1 authorizes the Secretary to establish a program to incentivize new investment in U.S. primary aluminum production, accepting onshoring plans with construction starting by January 20, 2029."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11045 document record, 91 FR 46635",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14990/further-strengthening-actions-taken-to-adjust-imports-of-aluminum-into-the-united-states",
+            "note": "Signed July 20, 2026 and published July 23, 2026 at 91 FR 46635. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11046",
+        "title": "Imposing Additional Duties To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Alcoholic Beverages",
+        "actedAt": "2026-07-20",
+        "publishedAt": "2026-07-23",
+        "term": "47",
+        "frCitation": "91 FR 46639",
+        "frDocumentNumber": "2026-14991",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14991/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+        "sourceLabel": "Federal Register — Proclamation 11046, 91 FR 46639",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put an extra 50 percent duty on certain Canadian products over Canada's treatment of U.S. alcoholic beverages.",
+            "rationale": "Certain products of Canada in Annex II are subject to an additional 50 percent duty from August 19, 2026, later moved to August 22, 2026."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of the covered Canadian imports.",
+            "rationale": "The additional 50 percent duty raises the cost of the covered Canadian products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11046 document record, 91 FR 46639",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14991/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+            "note": "Signed July 20, 2026 and published July 23, 2026 at 91 FR 46639. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11047",
+        "title": "Imposing Additional Duties To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Dairy",
+        "actedAt": "2026-07-20",
+        "publishedAt": "2026-07-23",
+        "term": "47",
+        "frCitation": "91 FR 46653",
+        "frDocumentNumber": "2026-14992",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14992/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+        "sourceLabel": "Federal Register — Proclamation 11047, 91 FR 46653",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put an extra 50 percent duty on certain Canadian products over Canada's dairy trade practices.",
+            "rationale": "Certain products of Canada in Annex II are subject to an additional 50 percent duty, later replaced for some products by an import ban under Proclamation 11062."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used tariffs to push back on Canadian dairy rules that disadvantage U.S. dairy farmers.",
+            "rationale": "The proclamation responds to Canadian discrimination with respect to dairy."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of the covered Canadian imports.",
+            "rationale": "The additional 50 percent duty raises the cost of the covered Canadian products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11047 document record, 91 FR 46653",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14992/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+            "note": "Signed July 20, 2026 and published July 23, 2026 at 91 FR 46653. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11048",
+        "title": "Imposing Additional Duties To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Motor Vehicles",
+        "actedAt": "2026-07-20",
+        "publishedAt": "2026-07-23",
+        "term": "47",
+        "frCitation": "91 FR 46663",
+        "frDocumentNumber": "2026-14997",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14997/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+        "sourceLabel": "Federal Register — Proclamation 11048, 91 FR 46663",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put an extra 50 percent duty on certain Canadian products over Canada's treatment of U.S. motor vehicles.",
+            "rationale": "Certain products of Canada in Annex II are subject to an additional 50 percent duty, later modified by Proclamations 11063, 11065 and 11076."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of the covered Canadian imports.",
+            "rationale": "The additional 50 percent duty raises the cost of the covered Canadian products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11048 document record, 91 FR 46663",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/23/2026-14997/imposing-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of-the-united",
+            "note": "Signed July 20, 2026 and published July 23, 2026 at 91 FR 46663. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11051",
+        "title": "To Facilitate Positive Adjustment to Competition From Imports of Quartz Surface Products",
+        "actedAt": "2026-07-31",
+        "publishedAt": "2026-08-05",
+        "term": "47",
+        "frCitation": "91 FR 50645",
+        "frDocumentNumber": "2026-15975",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/05/2026-15975/to-facilitate-positive-adjustment-to-competition-from-imports-of-quartz-surface-products",
+        "sourceLabel": "Federal Register — Proclamation 11051, 91 FR 50645",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Imposed a safeguard measure on imported quartz surface products to protect U.S. producers.",
+            "rationale": "The proclamation acts under the safeguard provisions to facilitate positive adjustment to competition from imports of quartz surface products."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-05",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11051 document record, 91 FR 50645",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/05/2026-15975/to-facilitate-positive-adjustment-to-competition-from-imports-of-quartz-surface-products",
+            "note": "Signed July 31, 2026 and published August 5, 2026 at 91 FR 50645. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11052",
+        "title": "Adjusting Imports of Polysilicon and Its Derivatives Into the United States",
+        "actedAt": "2026-08-06",
+        "publishedAt": "2026-08-11",
+        "term": "47",
+        "frCitation": "91 FR 51975",
+        "frDocumentNumber": "2026-16400",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/11/2026-16400/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 11052, 91 FR 51975",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set minimum import prices for polysilicon and solar products, including $21 per kilogram for polysilicon, to protect U.S. producers.",
+            "rationale": "Clause 1 sets minimum import prices of $21 per kilogram for polysilicon, $100 per kilogram for ingots and wafers, $0.22 per watt for solar cells and $0.38 per watt for solar modules."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Put a price floor under imported polysilicon and solar products.",
+            "rationale": "Minimum import prices raise the effective cost of covered imports sold below those prices."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-11",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11052 document record, 91 FR 51975",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/11/2026-16400/adjusting-imports-of-polysilicon-and-its-derivatives-into-the-united-states",
+            "note": "Signed August 6, 2026 and published August 11, 2026 at 91 FR 51975. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11055",
+        "title": "Adjusting Imports of Unmanned Aircraft Systems and Unmanned Aircraft Systems Components Into the United States",
+        "actedAt": "2026-08-13",
+        "publishedAt": "2026-08-19",
+        "term": "47",
+        "frCitation": "91 FR 53699",
+        "frDocumentNumber": "2026-16979",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/19/2026-16979/adjusting-imports-of-unmanned-aircraft-systems-and-unmanned-aircraft-systems-components-into-the",
+        "sourceLabel": "Federal Register — Proclamation 11055, 91 FR 53699",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Put tariffs of up to 100 percent on imported drones and critical drone components.",
+            "rationale": "From September 3, 2026, the duty on UAS and critical components in Annex I is 100 percent, unless an exception applies."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used drone tariffs to build domestic drone manufacturing for security.",
+            "rationale": "The proclamation adjusts imports of unmanned aircraft systems under section 232."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of imported drones and drone parts.",
+            "rationale": "The new duties raise the cost of imported UAS and components."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11055 document record, 91 FR 53699",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/19/2026-16979/adjusting-imports-of-unmanned-aircraft-systems-and-unmanned-aircraft-systems-components-into-the",
+            "note": "Signed August 13, 2026 and published August 19, 2026 at 91 FR 53699. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11056",
+        "title": "Temporary Suspension of Additional Duties To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Alcoholic Beverages, Dairy, and Motor Vehicles",
+        "actedAt": "2026-08-18",
+        "publishedAt": "2026-08-24",
+        "term": "47",
+        "frCitation": "91 FR 54789",
+        "frDocumentNumber": "2026-17294",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/24/2026-17294/temporary-suspension-of-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of",
+        "sourceLabel": "Federal Register — Proclamation 11056, 91 FR 54789",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Delayed the start of the 50 percent duties on Canadian products by three days, to August 22, 2026.",
+            "rationale": "Clause 1 moves the effective date of the duties in Proclamations 11046, 11047 and 11048 from August 19 to August 22, 2026."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-24",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11056 document record, 91 FR 54789",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/24/2026-17294/temporary-suspension-of-additional-duties-to-offset-canadian-discrimination-against-the-commerce-of",
+            "note": "Signed August 18, 2026 and published August 24, 2026 at 91 FR 54789. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11059",
+        "title": "Further Ensuring Affordable Beef for the American Consumer",
+        "actedAt": "2026-08-26",
+        "publishedAt": "2026-08-31",
+        "term": "47",
+        "frCitation": "91 FR 55989",
+        "frDocumentNumber": "2026-17842",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/08/31/2026-17842/further-ensuring-affordable-beef-for-the-american-consumer",
+        "sourceLabel": "Federal Register — Proclamation 11059, 91 FR 55989",
+        "issues": [
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let an extra 300,000 metric tons of lean beef trimmings enter at the lower in-quota tariff in 2026 to help keep beef prices down.",
+            "rationale": "Clause 1 increases the 2026 in-quota quantity by 300,000 metric tons for lean beef trimmings."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Opened more lower-tariff room for imported beef trimmings, adding competition for U.S. cattle producers.",
+            "rationale": "The increased quota allows more imported lean beef trimmings at the lower rate."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-08-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11059 document record, 91 FR 55989",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/08/31/2026-17842/further-ensuring-affordable-beef-for-the-american-consumer",
+            "note": "Signed August 26, 2026 and published August 31, 2026 at 91 FR 55989. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11061",
+        "title": "Excluding Certain Canadian Products From Importation Into the United States in Response to Continued Discrimination Against the Commerce of the United States With Respect to Alcoholic Beverages",
+        "actedAt": "2026-09-08",
+        "publishedAt": "2026-09-14",
+        "term": "47",
+        "frCitation": "91 FR 58311",
+        "frDocumentNumber": "2026-18835",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18835/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued",
+        "sourceLabel": "Federal Register — Proclamation 11061, 91 FR 58311",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Banned imports of certain Canadian alcoholic beverages starting September 29, 2026, over Canada's treatment of U.S. alcohol.",
+            "rationale": "Clause 1 excludes certain alcoholic beverages that are products of Canada from importation from September 29, 2026."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11061 document record, 91 FR 58311",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18835/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued",
+            "note": "Signed September 8, 2026 and published September 14, 2026 at 91 FR 58311. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11062",
+        "title": "Excluding Certain Canadian Products From Importation Into the United States in Response to Continued Discrimination Against the Commerce of the United States With Respect to Dairy",
+        "actedAt": "2026-09-08",
+        "publishedAt": "2026-09-14",
+        "term": "47",
+        "frCitation": "91 FR 58319",
+        "frDocumentNumber": "2026-18836",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18836/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued",
+        "sourceLabel": "Federal Register — Proclamation 11062, 91 FR 58319",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Banned imports of certain Canadian products starting September 29, 2026, over Canada's dairy trade practices.",
+            "rationale": "Clause 1 excludes certain products of Canada from importation from September 29, 2026."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Escalated from tariffs to an import ban to push back on Canadian dairy rules.",
+            "rationale": "The proclamation responds to continued Canadian discrimination with respect to dairy."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11062 document record, 91 FR 58319",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18836/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued",
+            "note": "Signed September 8, 2026 and published September 14, 2026 at 91 FR 58319. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11063",
+        "title": "Excluding Certain Canadian Products From Importation Into the United States in Response to Continued Discrimination Against the Commerce of the United States With Respect to Motor Vehicles",
+        "actedAt": "2026-09-08",
+        "publishedAt": "2026-09-14",
+        "term": "47",
+        "frCitation": "91 FR 58325",
+        "frDocumentNumber": "2026-18837",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18837/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued",
+        "sourceLabel": "Federal Register — Proclamation 11063, 91 FR 58325",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Banned imports of certain Canadian products starting September 29, 2026, over Canada's treatment of U.S. motor vehicles.",
+            "rationale": "Clause 1 excludes certain products of Canada from importation from September 29, 2026."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11063 document record, 91 FR 58325",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18837/excluding-certain-canadian-products-from-importation-into-the-united-states-in-response-to-continued",
+            "note": "Signed September 8, 2026 and published September 14, 2026 at 91 FR 58325. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11064",
+        "title": "Modifying the Scope of Products of Canada Subject to the Additional Duties Imposed To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Alcoholic Beverages",
+        "actedAt": "2026-09-08",
+        "publishedAt": "2026-09-14",
+        "term": "47",
+        "frCitation": "91 FR 58331",
+        "frDocumentNumber": "2026-18838",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18838/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
+        "sourceLabel": "Federal Register — Proclamation 11064, 91 FR 58331",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Changed which Canadian products face the 50 percent duty tied to alcoholic beverages, adding some and removing others.",
+            "rationale": "Clause 1 adds products in Annex I Part A to the 50 percent duty under Proclamation 11046 and removes products in Part B."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11064 document record, 91 FR 58331",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18838/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
+            "note": "Signed September 8, 2026 and published September 14, 2026 at 91 FR 58331. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11065",
+        "title": "Modifying the Scope of Products of Canada Subject to the Additional Duties Imposed To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Motor Vehicles",
+        "actedAt": "2026-09-08",
+        "publishedAt": "2026-09-14",
+        "term": "47",
+        "frCitation": "91 FR 58339",
+        "frDocumentNumber": "2026-18839",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18839/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
+        "sourceLabel": "Federal Register — Proclamation 11065, 91 FR 58339",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Changed which Canadian products face the 50 percent duty tied to motor vehicles, adding some and removing others.",
+            "rationale": "Clause 1 adds products in Annex I Part A to the 50 percent duty under Proclamation 11048 and removes products in Part B."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11065 document record, 91 FR 58339",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/14/2026-18839/modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
+            "note": "Signed September 8, 2026 and published September 14, 2026 at 91 FR 58339. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11069",
+        "title": "Restriction on Entry of Certain Nonimmigrant Workers",
+        "actedAt": "2026-09-18",
+        "publishedAt": "2026-09-23",
+        "term": "47",
+        "frCitation": "91 FR 60497",
+        "frDocumentNumber": "2026-19554",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/23/2026-19554/restriction-on-entry-of-certain-nonimmigrant-workers",
+        "sourceLabel": "Federal Register — Proclamation 11069, 91 FR 60497",
+        "issues": [
+          {
+            "issueKey": "h1b_visas",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Extended the $100,000 payment requirement for new H-1B worker petitions for another 12 months.",
+            "rationale": "Section 1 continues the restriction on H-1B entry except where the petition carries a $100,000 payment, noting the restrictions of Proclamation 10973 and extending them."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Kept the $100,000 H-1B payment in place to protect American workers.",
+            "rationale": "The proclamation extends the H-1B restriction adopted to address program abuses."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11069 document record, 91 FR 60497",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/23/2026-19554/restriction-on-entry-of-certain-nonimmigrant-workers",
+            "note": "Signed September 18, 2026 and published September 23, 2026 at 91 FR 60497. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11074",
+        "title": "Adjusting Imports of Wind Turbines and Their Parts and Components Into the United States",
+        "actedAt": "2026-10-22",
+        "publishedAt": "2026-10-28",
+        "term": "47",
+        "frCitation": "91 FR 68001",
+        "frDocumentNumber": "2026-22049",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/10/28/2026-22049/adjusting-imports-of-wind-turbines-and-their-parts-and-components-into-the-united-states",
+        "sourceLabel": "Federal Register — Proclamation 11074, 91 FR 68001",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found imports of wind turbines and parts a national security concern and ordered trade talks.",
+            "rationale": "Clause 1 directs the Secretary and the Trade Representative to pursue negotiations to address the national security threat found in the proclamation."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11074 document record, 91 FR 68001",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/10/28/2026-22049/adjusting-imports-of-wind-turbines-and-their-parts-and-components-into-the-united-states",
+            "note": "Signed October 22, 2026 and published October 28, 2026 at 91 FR 68001. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11076",
+        "title": "Further Modifying the Scope of Products of Canada Subject to the Additional Duties Imposed To Offset Canadian Discrimination Against the Commerce of the United States With Respect to Motor Vehicles",
+        "actedAt": "2026-10-23",
+        "publishedAt": "2026-10-30",
+        "term": "47",
+        "frCitation": "91 FR 68861",
+        "frDocumentNumber": "2026-22292",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/10/30/2026-22292/further-modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
+        "sourceLabel": "Federal Register — Proclamation 11076, 91 FR 68861",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Changed again which Canadian products face the 50 percent duty tied to motor vehicles.",
+            "rationale": "Clause 1 removes some products from, and adds others to, the 50 percent duty under Proclamation 11048."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11076 document record, 91 FR 68861",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/10/30/2026-22292/further-modifying-the-scope-of-products-of-canada-subject-to-the-additional-duties-imposed-to-offset",
+            "note": "Signed October 23, 2026 and published October 30, 2026 at 91 FR 68861. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11077",
+        "title": "Adjusting Imports of Robotics, Industrial Machinery, and Their Parts and Components Into the United States",
+        "actedAt": "2026-10-28",
+        "publishedAt": "2026-11-02",
+        "term": "47",
+        "frCitation": "91 FR 69199",
+        "frDocumentNumber": "2026-22385",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/11/02/2026-22385/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united",
+        "sourceLabel": "Federal Register — Proclamation 11077, 91 FR 69199",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Found imports of robotics and industrial machinery a national security concern and ordered trade talks, leaving tariffs as a possible later step.",
+            "rationale": "Clause 1 directs negotiations and says tariffs, quotas or investment incentives may be considered later."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-11-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11077 document record, 91 FR 69199",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/11/02/2026-22385/adjusting-imports-of-robotics-industrial-machinery-and-their-parts-and-components-into-the-united",
+            "note": "Signed October 28, 2026 and published November 2, 2026 at 91 FR 69199. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11079",
+        "title": "The American Declaration of Freedom in Space",
+        "actedAt": "2026-11-03",
+        "publishedAt": "2026-11-06",
+        "term": "47",
+        "frCitation": "91 FR 70767",
+        "frDocumentNumber": "2026-22789",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/11/06/2026-22789/the-american-declaration-of-freedom-in-space",
+        "sourceLabel": "Federal Register — Proclamation 11079, 91 FR 70767",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Declared that outer space is open to exploration, development and permanent presence by Americans, in line with U.S. law and treaty obligations.",
+            "rationale": "The operative clause proclaims that the solar system and outer space are open to exploration, development, use, and the establishment of a permanent presence by American citizens."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-11-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11079 document record, 91 FR 70767",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/11/06/2026-22789/the-american-declaration-of-freedom-in-space",
+            "note": "Signed November 3, 2026 and published November 6, 2026 at 91 FR 70767. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Proclamation 11080",
+        "title": "Establishment of the Oval Office National Monument",
+        "actedAt": "2026-11-05",
+        "publishedAt": "2026-11-12",
+        "term": "47",
+        "frCitation": "91 FR 73135",
+        "frDocumentNumber": "2026-23113",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/11/12/2026-23113/establishment-of-the-oval-office-national-monument",
+        "sourceLabel": "Federal Register — Proclamation 11080, 91 FR 73135",
+        "issues": [
+          {
+            "issueKey": "lands_preserve",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Made the Oval Office a national monument, putting its preservation under the National Park Service.",
+            "rationale": "The proclamation establishes the Oval Office National Monument and directs the Secretary of the Interior, through the National Park Service, to manage it to protect its historic character."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-11-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Proclamation 11080 document record, 91 FR 73135",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/11/12/2026-23113/establishment-of-the-oval-office-national-monument",
+            "note": "Signed November 5, 2026 and published November 12, 2026 at 91 FR 73135. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8495",
+        "title": "The Mexico City Policy",
+        "actedAt": "2017-01-23",
+        "publishedAt": "2017-01-25",
+        "term": "45",
+        "frCitation": "82 FR 8495",
+        "frDocumentNumber": "2017-01843",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/25/2017-01843/the-mexico-city-policy",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 23, 2017, 82 FR 8495",
+        "issues": [
+          {
+            "issueKey": "pro_life",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Brought back the Mexico City Policy, barring U.S. family planning aid to foreign groups that perform or promote abortion, and extended it to global health aid across all agencies.",
+            "rationale": "The memorandum revokes the Presidential Memorandum of January 23, 2009 and reinstates the Presidential Memorandum of January 22, 2001 restoring the Mexico City Policy, and directs the Secretary of State to extend its requirements to global health assistance furnished by all departments or agencies. A January 28, 2021 memorandum revoked it."
+          },
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Tied U.S. foreign health aid to a ban on funding groups that support abortion.",
+            "rationale": "The memorandum directs that U.S. taxpayer dollars not fund organizations or programs that support or participate in the management of a program of coercive abortion or involuntary sterilization, and applies the policy across global health assistance."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 8495 document record, 82 FR 8495",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/25/2017-01843/the-mexico-city-policy",
+            "note": "Signed January 23, 2017 and published January 25, 2017 at 82 FR 8495. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-28",
+            "authority": "President of the United States, by later presidential memorandum",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of January 28, 2021, Protecting Women's Health at Home and Abroad, 86 FR 33077",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/06/24/2021-13638/protecting-womens-health-at-home-and-abroad",
+            "note": "The Presidential Memorandum of January 28, 2021, Protecting Women's Health at Home and Abroad, states: \"The Presidential Memorandum of January 23, 2017 (The Mexico City Policy), is revoked.\" A January 2025 memorandum later reinstated the policy under its own terms. Read from Presidential Memorandum of January 28, 2021 itself, signed January 28, 2021 and published June 24, 2021 at 86 FR 33077. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8659",
+        "title": "Construction of American Pipelines",
+        "actedAt": "2017-01-24",
+        "publishedAt": "2017-01-30",
+        "term": "45",
+        "frCitation": "82 FR 8659",
+        "frDocumentNumber": "2017-02031",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02031/construction-of-american-pipelines",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 24, 2017, 82 FR 8659",
+        "issues": [
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered a plan so that new, repaired or expanded pipelines in the U.S. use American-made materials and equipment wherever possible.",
+            "rationale": "The Secretary of Commerce shall develop a plan under which all new pipelines, as well as retrofitted, repaired, or expanded pipelines, inside the United States use materials and equipment produced in the United States, to the maximum extent possible, and submit it within 180 days."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Pushed pipeline builders to buy American steel and equipment.",
+            "rationale": "The plan covers pipelines and defines produced in the United States to require that all manufacturing processes for iron or steel products occurred in the United States."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 8659 document record, 82 FR 8659",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02031/construction-of-american-pipelines",
+            "note": "Signed January 24, 2017 and published January 30, 2017 at 82 FR 8659. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8661",
+        "title": "Construction of the Dakota Access Pipeline",
+        "actedAt": "2017-01-24",
+        "publishedAt": "2017-01-30",
+        "term": "45",
+        "frCitation": "82 FR 8661",
+        "frDocumentNumber": "2017-02032",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02032/construction-of-the-dakota-access-pipeline",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 24, 2017, 82 FR 8661",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Told the Army Corps of Engineers to quickly review and approve the remaining approvals for the Dakota Access Pipeline.",
+            "rationale": "Section 2 directs the Secretary of the Army to instruct the Army Corps of Engineers to review and approve in an expedited manner, to the extent permitted by law and as warranted, requests for approvals to construct and operate the Dakota Access Pipeline."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Sped up federal approval of the Dakota Access Pipeline's remaining permits and easements.",
+            "rationale": "The directive covers easements to cross federal areas, Clean Water Act permits and Rivers and Harbors Act approvals."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 8661 document record, 82 FR 8661",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02032/construction-of-the-dakota-access-pipeline",
+            "note": "Signed January 24, 2017 and published January 30, 2017 at 82 FR 8661. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8667",
+        "title": "Streamlining Permitting and Reducing Regulatory Burdens for Domestic Manufacturing",
+        "actedAt": "2017-01-24",
+        "publishedAt": "2017-01-30",
+        "term": "45",
+        "frCitation": "82 FR 8667",
+        "frDocumentNumber": "2017-02044",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02044/streamlining-permitting-and-reducing-regulatory-burdens-for-domestic-manufacturing",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 24, 2017, 82 FR 8667",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered agencies to speed up permits for building or expanding U.S. factories and to cut regulations that burden domestic manufacturers.",
+            "rationale": "Section 1 directs agencies to support the expansion of manufacturing in the United States through expedited reviews of and approvals for proposals to construct or expand manufacturing facilities and through reductions in regulatory burdens affecting domestic manufacturing."
+          },
+          {
+            "issueKey": "econ_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to make it faster and easier to build and expand factories in the United States.",
+            "rationale": "The memorandum supports expansion of manufacturing through faster approvals and fewer regulatory burdens."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 8667 document record, 82 FR 8667",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/01/30/2017-02044/streamlining-permitting-and-reducing-regulatory-burdens-for-domestic-manufacturing",
+            "note": "Signed January 24, 2017 and published January 30, 2017 at 82 FR 8667. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 8983",
+        "title": "Rebuilding the U.S. Armed Forces",
+        "actedAt": "2017-01-27",
+        "publishedAt": "2017-02-01",
+        "term": "45",
+        "frCitation": "82 FR 8983",
+        "frDocumentNumber": "2017-02282",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/02/01/2017-02282/rebuilding-the-us-armed-forces",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 27, 2017, 82 FR 8983",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered a 30-day review of military readiness and a 2017 budget amendment to rebuild the armed forces.",
+            "rationale": "Section 2 directs the Secretary of Defense to conduct a 30-day Readiness Review covering training, equipment maintenance, munitions, modernization and infrastructure, and with OMB to develop a fiscal year 2017 budget amendment for military readiness."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-02-01",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 8983 document record, 82 FR 8983",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/02/01/2017-02282/rebuilding-the-us-armed-forces",
+            "note": "Signed January 27, 2017 and published February 1, 2017 at 82 FR 8983. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 9675",
+        "title": "Fiduciary Duty Rule",
+        "actedAt": "2017-02-03",
+        "publishedAt": "2017-02-07",
+        "term": "45",
+        "frCitation": "82 FR 9675",
+        "frDocumentNumber": "2017-02656",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/02/07/2017-02656/fiduciary-duty-rule",
+        "sourceLabel": "Federal Register — Presidential Memorandum of February 3, 2017, 82 FR 9675",
+        "issues": [
+          {
+            "issueKey": "financial_regulation",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Ordered the Labor Department to review the fiduciary rule for retirement advisers to see whether it limited Americans' access to retirement advice.",
+            "rationale": "Section 1 directs the Secretary of Labor to examine the Fiduciary Duty Rule to determine whether it may adversely affect the ability of Americans to gain access to retirement information and financial advice, and to prepare an updated economic and legal analysis."
+          },
+          {
+            "issueKey": "retirement_savings",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Questioned whether the fiduciary rule hurt savers by reducing their access to retirement products and advice.",
+            "rationale": "The review must consider whether the rule has harmed or is likely to harm investors due to a reduction of access to retirement savings offerings, information or related financial advice."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-02-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 9675 document record, 82 FR 9675",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/02/07/2017-02656/fiduciary-duty-rule",
+            "note": "Signed February 3, 2017 and published February 7, 2017 at 82 FR 9675. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 16279",
+        "title": "Implementing Immediate Heightened Screening and Vetting of Applications for Visas and Other Immigration Benefits, Ensuring Enforcement of All Laws for Entry Into the United States, and Increasing Transparency Among Departments and Agencies of the Federal Government and for the American People",
+        "actedAt": "2017-03-06",
+        "publishedAt": "2017-04-03",
+        "term": "45",
+        "frCitation": "82 FR 16279",
+        "frDocumentNumber": "2017-06702",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/04/03/2017-06702/implementing-immediate-heightened-screening-and-vetting-of-applications-for-visas-and-other",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 6, 2017, 82 FR 16279",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered tougher screening and vetting of visa and immigration benefit applicants to keep out people who might commit terrorist acts.",
+            "rationale": "Section 1 states that to avert the entry of foreign nationals who may aid, support, or commit violent, criminal, or terrorist acts, it is critical to enhance the screening and vetting protocols for granting visas, admission, or other benefits. Executive Order 14013 revoked this memorandum on February 4, 2021."
+          },
+          {
+            "issueKey": "travel_tourism",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Tightened checks on people applying to travel or immigrate to the United States.",
+            "rationale": "The memorandum directs heightened screening and vetting of applications for visas and other immigration benefits."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-04-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 16279 document record, 82 FR 16279",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/04/03/2017-06702/implementing-immediate-heightened-screening-and-vetting-of-applications-for-visas-and-other",
+            "note": "Signed March 6, 2017 and published April 3, 2017 at 82 FR 16279. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-02-04",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14013, Rebuilding and Enhancing Programs To Resettle Refugees and Planning for the Impact of Climate Change on Migration, 86 FR 8839",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/02/09/2021-02804/rebuilding-and-enhancing-programs-to-resettle-refugees-and-planning-for-the-impact-of-climate-change",
+            "note": "Executive Order 14013 revokes \"The Presidential Memorandum of March 6, 2017 (Implementing Immediate Heightened Screening and Vetting of Applications for Visas and Other Immigration Benefits...)\". Read from Executive Order 14013 itself, signed February 4, 2021 and published February 9, 2021 at 86 FR 8839. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 27965",
+        "title": "Effective Date in Executive Order 13780",
+        "actedAt": "2017-06-14",
+        "publishedAt": "2017-06-19",
+        "term": "45",
+        "frCitation": "82 FR 27965",
+        "frDocumentNumber": "2017-12901",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/06/19/2017-12901/effective-date-in-executive-order-13780",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 14, 2017, 82 FR 27965",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set the start of the revised travel restrictions at 72 hours after courts lifted injunctions against them.",
+            "rationale": "The memorandum directs the agencies to begin implementation of each relevant provision of sections 2 and 6 of Executive Order 13780 72 hours after all applicable injunctions are lifted or stayed, while allowing visas to be issued and eligible aliens admitted without regard to those sections before then."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-06-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 27965 document record, 82 FR 27965",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/06/19/2017-12901/effective-date-in-executive-order-13780",
+            "note": "Signed June 14, 2017 and published June 19, 2017 at 82 FR 27965. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 39953",
+        "title": "Elevation of U.S. Cyber Command to a Unified Combatant Command",
+        "actedAt": "2017-08-15",
+        "publishedAt": "2017-08-23",
+        "term": "45",
+        "frCitation": "82 FR 39953",
+        "frDocumentNumber": "2017-17947",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/08/23/2017-17947/elevation-of-us-cyber-command-to-a-unified-combatant-command",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 15, 2017, 82 FR 39953",
+        "issues": [
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Made U.S. Cyber Command a full unified combatant command, taking over cyber responsibilities from Strategic Command.",
+            "rationale": "The memorandum directs that U.S. Cyber Command be established as a Unified Combatant Command and assigns it the cyberspace-related responsibilities previously assigned to the Commander, U.S. Strategic Command."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Elevated military cyber operations to a top-level command.",
+            "rationale": "Cyber Command receives the general responsibilities of a Unified Combatant Command."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-08-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 39953 document record, 82 FR 39953",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/08/23/2017-17947/elevation-of-us-cyber-command-to-a-unified-combatant-command",
+            "note": "Signed August 15, 2017 and published August 23, 2017 at 82 FR 39953. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 41319",
+        "title": "Military Service by Transgender Individuals",
+        "actedAt": "2017-08-25",
+        "publishedAt": "2017-08-30",
+        "term": "45",
+        "frCitation": "82 FR 41319",
+        "frDocumentNumber": "2017-18544",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/08/30/2017-18544/military-service-by-transgender-individuals",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 25, 2017, 82 FR 41319",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Returned the military to its pre-June 2016 policy on transgender service and stopped military funding of sex-reassignment surgery, with limited exceptions.",
+            "rationale": "Section 1(b) directs a return to the longstanding policy and practice on military service by transgender individuals that was in place prior to June 2016, and section 2(b) halts use of DoD or DHS resources to fund sex-reassignment surgical procedures except to protect the health of someone already in treatment. The March 23, 2018 memorandum revoked this one."
+          },
+          {
+            "issueKey": "lgbtq_rights",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Restored limits on transgender people serving in the military.",
+            "rationale": "The memorandum reverses the policy that permitted transgender individuals to serve openly."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-08-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 41319 document record, 82 FR 41319",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/08/30/2017-18544/military-service-by-transgender-individuals",
+            "note": "Signed August 25, 2017 and published August 30, 2017 at 82 FR 41319. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2018-03-23",
+            "authority": "President of the United States, by later presidential memorandum",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of March 23, 2018, Military Service by Transgender Individuals, 83 FR 13367",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/03/28/2018-06426/military-service-by-transgender-individuals",
+            "note": "The Presidential Memorandum of March 23, 2018, Military Service by Transgender Individuals, states: \"I hereby revoke my memorandum of August 25, 2017, 'Military Service by Transgender Individuals'.\" Executive Order 14004 later noted that it \"remains revoked.\" Read from Presidential Memorandum of March 23, 2018 itself, signed March 23, 2018 and published March 28, 2018 at 83 FR 13367. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 45417",
+        "title": "Increasing Access to High-Quality Science, Technology, Engineering, and Mathematics (STEM) Education",
+        "actedAt": "2017-09-25",
+        "publishedAt": "2017-09-28",
+        "term": "45",
+        "frCitation": "82 FR 45417",
+        "frDocumentNumber": "2017-21032",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/09/28/2017-21032/increasing-access-to-high-quality-science-technology-engineering-and-mathematics-stem-education",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 25, 2017, 82 FR 45417",
+        "issues": [
+          {
+            "issueKey": "public_schools",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Made STEM and computer science education a Department of Education priority, with a goal of at least $200 million a year in grants.",
+            "rationale": "Section 2 directs the Secretary of Education to establish promotion of high-quality STEM education, with a particular focus on Computer Science, as a priority and to establish a goal of devoting at least $200 million in grant funds per year to it."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Steered education grant money toward computer science and STEM skills.",
+            "rationale": "The memorandum ties STEM skills to high-paying jobs and American ingenuity."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-09-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 45417 document record, 82 FR 45417",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/09/28/2017-21032/increasing-access-to-high-quality-science-technology-engineering-and-mathematics-stem-education",
+            "note": "Signed September 25, 2017 and published September 28, 2017 at 82 FR 45417. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 82 FR 50301",
+        "title": "Unmanned Aircraft Systems Integration Pilot Program",
+        "actedAt": "2017-10-25",
+        "publishedAt": "2017-10-30",
+        "term": "45",
+        "frCitation": "82 FR 50301",
+        "frDocumentNumber": "2017-23746",
+        "sourceUrl": "https://www.federalregister.gov/documents/2017/10/30/2017-23746/unmanned-aircraft-systems-integration-pilot-program",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 25, 2017, 82 FR 50301",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created a pilot program letting state, local and tribal governments test drone operations in U.S. airspace.",
+            "rationale": "Section 2 directs the Secretary of Transportation to establish a UAS Integration Pilot Program within 90 days to test the further integration of unmanned aircraft systems into the national airspace in selected jurisdictions."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2017-10-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 82 FR 50301 document record, 82 FR 50301",
+            "sourceUrl": "https://www.federalregister.gov/documents/2017/10/30/2017-23746/unmanned-aircraft-systems-integration-pilot-program",
+            "note": "Signed October 25, 2017 and published October 30, 2017 at 82 FR 50301. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 1511",
+        "title": "Supporting Broadband Tower Facilities in Rural America on Federal Properties Managed by the Department of the Interior",
+        "actedAt": "2018-01-08",
+        "publishedAt": "2018-01-12",
+        "term": "45",
+        "frCitation": "83 FR 1511",
+        "frDocumentNumber": "2018-00628",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/01/12/2018-00628/supporting-broadband-tower-facilities-in-rural-america-on-federal-properties-managed-by-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 8, 2018, 83 FR 1511",
+        "issues": [
+          {
+            "issueKey": "broadband",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered a plan to open Interior Department lands and towers to rural broadband equipment.",
+            "rationale": "Section 2 directs the Secretary of the Interior to develop a plan to support rural broadband development and adoption by increasing access to tower facilities and other infrastructure assets managed by the department."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to speed up affordable high-speed internet for rural homes, farms and communities.",
+            "rationale": "Section 1 makes it policy to accelerate deployment of affordable, reliable broadband in rural America."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-01-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 83 FR 1511 document record, 83 FR 1511",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/01/12/2018-00628/supporting-broadband-tower-facilities-in-rural-america-on-federal-properties-managed-by-the",
+            "note": "Signed January 8, 2018 and published January 12, 2018 at 83 FR 1511. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 13367",
+        "title": "Military Service by Transgender Individuals",
+        "actedAt": "2018-03-23",
+        "publishedAt": "2018-03-28",
+        "term": "45",
+        "frCitation": "83 FR 13367",
+        "frDocumentNumber": "2018-06426",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/03/28/2018-06426/military-service-by-transgender-individuals",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 23, 2018, 83 FR 13367",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let the Defense Department put in place its policy disqualifying people with a history or diagnosis of gender dysphoria from military service.",
+            "rationale": "The memorandum revokes the August 25, 2017 memorandum and provides that the Secretary of Defense and the Secretary of Homeland Security may implement any appropriate policies concerning military service by transgender individuals, noting the Defense Department policies disqualify transgender persons with a history or diagnosis of gender dysphoria except under limited circumstances. Executive Order 14004 revoked this memorandum on January 25, 2021."
+          },
+          {
+            "issueKey": "lgbtq_rights",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cleared the way for limits on transgender military service.",
+            "rationale": "The Defense Department policies described in the memorandum disqualify transgender persons with a history or diagnosis of gender dysphoria except under certain limited circumstances."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-03-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 83 FR 13367 document record, 83 FR 13367",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/03/28/2018-06426/military-service-by-transgender-individuals",
+            "note": "Signed March 23, 2018 and published March 28, 2018 at 83 FR 13367. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-25",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 14004, Enabling All Qualified Americans To Serve Their Country in Uniform, 86 FR 7471",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/28/2021-02034/enabling-all-qualified-americans-to-serve-their-country-in-uniform",
+            "note": "Executive Order 14004 states: \"The Presidential Memorandum of March 23, 2018 (Military Service by Transgender Individuals), is hereby revoked.\" Read from Executive Order 14004 itself, signed January 25, 2021 and published January 28, 2021 at 86 FR 7471. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 16761",
+        "title": "Promoting Domestic Manufacturing and Job CreationPolicies and Procedures Relating to Implementation of Air Quality Standards",
+        "actedAt": "2018-04-12",
+        "publishedAt": "2018-04-16",
+        "term": "45",
+        "frCitation": "83 FR 16761",
+        "frDocumentNumber": "2018-08094",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/04/16/2018-08094/promoting-domestic-manufacturing-and-job-creationpolicies-and-procedures-relating-to-implementation",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 12, 2018, 83 FR 16761",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Told EPA to act on state air quality plans within 18 months and to help states replace federal regional haze plans with their own.",
+            "rationale": "Section 1 directs the Administrator to endeavor to take final action on state implementation plans within 18 months of submission, and section 2 directs review of regional haze federal implementation plans to develop options to replace them with approvable state plans. Executive Order 13990 revoked this memorandum on January 20, 2021."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Gave states more room to run their own air quality and regional haze plans.",
+            "rationale": "The memorandum promotes replacing federal plans with approvable state plans."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-04-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 83 FR 16761 document record, 83 FR 16761",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/04/16/2018-08094/promoting-domestic-manufacturing-and-job-creationpolicies-and-procedures-relating-to-implementation",
+            "note": "Signed April 12, 2018 and published April 16, 2018 at 83 FR 16761. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-20",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13990, Protecting Public Health and the Environment and Restoring Science To Tackle the Climate Crisis, 86 FR 7037",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01765/protecting-public-health-and-the-environment-and-restoring-science-to-tackle-the-climate-crisis",
+            "note": "Executive Order 13990 states that \"The Presidential Memorandum of April 12, 2018 (Promoting Domestic Manufacturing and Job Creation Policies and Procedures Relating to Implementation of Air Quality Standards)\" and two water memoranda \"are hereby revoked.\" Read from Executive Order 13990 itself, signed January 20, 2021 and published January 25, 2021 at 86 FR 7037. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 47791",
+        "title": "Modernizing the Monetary Reimbursement Model for the Delivery of Goods Through the International Postal System and Enhancing the Security and Safety of International Mail",
+        "actedAt": "2018-08-23",
+        "publishedAt": "2018-09-20",
+        "term": "45",
+        "frCitation": "83 FR 47791",
+        "frDocumentNumber": "2018-20667",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/09/20/2018-20667/modernizing-the-monetary-reimbursement-model-for-the-delivery-of-goods-through-the-international",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 23, 2018, 83 FR 47791",
+        "issues": [
+          {
+            "issueKey": "postal_service",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Pushed to reform international postal rates so foreign packages aren't delivered in the U.S. at discounted rates, and to collect customs data on international mail.",
+            "rationale": "Section 3 directs the United States to seek reforms to the Universal Postal Union providing fair and nondiscriminatory rates and terminal dues that cover costs, and the memorandum addresses collection of advance electronic customs data, noting self-declared rates as a possible step."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Sought fairer international postal fees for packages shipped into the United States.",
+            "rationale": "The memorandum aims at a system of fair and nondiscriminatory rates for goods."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-09-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 83 FR 47791 document record, 83 FR 47791",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/09/20/2018-20667/modernizing-the-monetary-reimbursement-model-for-the-delivery-of-goods-through-the-international",
+            "note": "Signed August 23, 2018 and published September 20, 2018 at 83 FR 47791. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 53961",
+        "title": "Promoting the Reliable Supply and Delivery of Water in the West",
+        "actedAt": "2018-10-19",
+        "publishedAt": "2018-10-25",
+        "term": "45",
+        "frCitation": "83 FR 53961",
+        "frDocumentNumber": "2018-23519",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/10/25/2018-23519/promoting-the-reliable-supply-and-delivery-of-water-in-the-west",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 19, 2018, 83 FR 53961",
+        "issues": [
+          {
+            "issueKey": "water",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered faster federal reviews of western water projects so water reaches farms and communities more reliably.",
+            "rationale": "Section 2 directs the Secretaries of the Interior and Commerce to streamline western water infrastructure regulatory processes and remove unnecessary burdens. Executive Order 13990 revoked this memorandum on January 20, 2021."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to improve water deliveries for western farms.",
+            "rationale": "Section 1 notes federal water infrastructure provides reliable water supplies for farms, families and businesses."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-10-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 83 FR 53961 document record, 83 FR 53961",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/10/25/2018-23519/promoting-the-reliable-supply-and-delivery-of-water-in-the-west",
+            "note": "Signed October 19, 2018 and published October 25, 2018 at 83 FR 53961. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-20",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13990, Protecting Public Health and the Environment and Restoring Science To Tackle the Climate Crisis, 86 FR 7037",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01765/protecting-public-health-and-the-environment-and-restoring-science-to-tackle-the-climate-crisis",
+            "note": "Executive Order 13990 states that \"the Presidential Memorandum of October 19, 2018 (Promoting the Reliable Supply and Delivery of Water in the West)\" is among those that \"are hereby revoked.\" Read from Executive Order 13990 itself, signed January 20, 2021 and published January 25, 2021 at 86 FR 7037. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 54513",
+        "title": "Developing a Sustainable Spectrum Strategy for America's Future",
+        "actedAt": "2018-10-25",
+        "publishedAt": "2018-10-30",
+        "term": "45",
+        "frCitation": "83 FR 54513",
+        "frDocumentNumber": "2018-23839",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/10/30/2018-23839/developing-a-sustainable-spectrum-strategy-for-americas-future",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 25, 2018, 83 FR 54513",
+        "issues": [
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered a national strategy for managing radio spectrum to support wireless broadband and other needs.",
+            "rationale": "The memorandum directs development of a National Spectrum Strategy and agency reports on spectrum use. A November 13, 2023 memorandum revoked it."
+          },
+          {
+            "issueKey": "broadband",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Planned spectrum use to support growing mobile broadband.",
+            "rationale": "Section 1 notes the growth of mobile wireless broadband connectivity."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-10-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 83 FR 54513 document record, 83 FR 54513",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/10/30/2018-23839/developing-a-sustainable-spectrum-strategy-for-americas-future",
+            "note": "Signed October 25, 2018 and published October 30, 2018 at 83 FR 54513. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2023-11-13",
+            "authority": "President of the United States, by later presidential memorandum",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum of November 13, 2023, Modernizing United States Spectrum Policy and Establishing a National Spectrum Strategy, 88 FR 80079",
+            "sourceUrl": "https://www.federalregister.gov/documents/2023/11/17/2023-25627/modernizing-united-states-spectrum-policy-and-establishing-a-national-spectrum-strategy",
+            "note": "The Presidential Memorandum of November 13, 2023 states: \"The Presidential Memorandum of October 25, 2018 (Developing a Sustainable Spectrum Strategy for America's Future), is hereby revoked.\" Read from Presidential Memorandum of November 13, 2023 itself, signed November 13, 2023 and published November 17, 2023 at 88 FR 80079. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 83 FR 65483",
+        "title": "Establishment of United States Space Command as a Unified Combatant Command",
+        "actedAt": "2018-12-18",
+        "publishedAt": "2018-12-21",
+        "term": "45",
+        "frCitation": "83 FR 65483",
+        "frDocumentNumber": "2018-27953",
+        "sourceUrl": "https://www.federalregister.gov/documents/2018/12/21/2018-27953/establishment-of-united-states-space-command-as-a-unified-combatant-command",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 18, 2018, 83 FR 65483",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Created U.S. Space Command as a unified combatant command for military space operations.",
+            "rationale": "The memorandum directs the establishment of United States Space Command as a functional Unified Combatant Command and assigns it the space-related responsibilities previously assigned to Strategic Command."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2018-12-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 83 FR 65483 document record, 83 FR 65483",
+            "sourceUrl": "https://www.federalregister.gov/documents/2018/12/21/2018-27953/establishment-of-united-states-space-command-as-a-unified-combatant-command",
+            "note": "Signed December 18, 2018 and published December 21, 2018 at 83 FR 65483. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 84 FR 3961",
+        "title": "Decision on the United States Consulate General in Jerusalem",
+        "actedAt": "2019-01-08",
+        "publishedAt": "2019-02-13",
+        "term": "45",
+        "frCitation": "84 FR 3961",
+        "frDocumentNumber": "2019-02461",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/02/13/2019-02461/decision-on-the-united-states-consulate-general-in-jerusalem",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 8, 2019, 84 FR 3961",
+        "issues": [
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Closed the United States Consulate General in Jerusalem and merged its work into the United States Embassy to Israel.",
+            "rationale": "The memorandum authorizes the Secretary of State to take the steps necessary to close the United States Consulate General in Jerusalem and to merge its functions into the United States Embassy to Israel."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-02-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 84 FR 3961 document record, 84 FR 3961",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/02/13/2019-02461/decision-on-the-united-states-consulate-general-in-jerusalem",
+            "note": "Signed January 8, 2019 and published February 13, 2019 at 84 FR 3961. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 84 FR 12479",
+        "title": "Federal Housing Finance Reform",
+        "actedAt": "2019-03-27",
+        "publishedAt": "2019-04-01",
+        "term": "45",
+        "frCitation": "84 FR 12479",
+        "frDocumentNumber": "2019-06441",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/04/01/2019-06441/federal-housing-finance-reform",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 27, 2019, 84 FR 12479",
+        "issues": [
+          {
+            "issueKey": "housing",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered a Treasury plan to end the government conservatorships of Fannie Mae and Freddie Mac and reform housing finance.",
+            "rationale": "Section 1 directs the Secretary of the Treasury to develop a plan for administrative and legislative reforms to end the conservatorships of the GSEs upon completion of specified reforms, facilitate competition, and safeguard safety and soundness."
+          },
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Pushed reforms to oversight of Fannie Mae and Freddie Mac.",
+            "rationale": "The plan goals include establishing regulation of the GSEs that safeguards their safety and soundness."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-04-01",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 84 FR 12479 document record, 84 FR 12479",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/01/2019-06441/federal-housing-finance-reform",
+            "note": "Signed March 27, 2019 and published April 1, 2019 at 84 FR 12479. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 84 FR 12867",
+        "title": "Extension of Deferred Enforced Departure for Liberians",
+        "actedAt": "2019-03-28",
+        "publishedAt": "2019-04-02",
+        "term": "45",
+        "frCitation": "84 FR 12867",
+        "frDocumentNumber": "2019-06556",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/04/02/2019-06556/extension-of-deferred-enforced-departure-for-liberians",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 28, 2019, 84 FR 12867",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let Liberians covered by Deferred Enforced Departure stay and work in the U.S. for another year, through March 30, 2020, while that protection wound down.",
+            "rationale": "The memorandum extends the wind-down period for Liberian DED beneficiaries for an additional 12 months, through March 30, 2020."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-04-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 84 FR 12867 document record, 84 FR 12867",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/02/2019-06556/extension-of-deferred-enforced-departure-for-liberians",
+            "note": "Signed March 28, 2019 and published April 2, 2019 at 84 FR 12867. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "expired",
+            "effectiveAt": "2020-03-30",
+            "authority": "By the terms of the memorandum itself",
+            "basis": "register_continuation",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 84 FR 12867 document record, 84 FR 12867",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/04/02/2019-06556/extension-of-deferred-enforced-departure-for-liberians",
+            "note": "The memorandum extends the wind-down period for Liberian Deferred Enforced Departure beneficiaries \"for an additional 12 months, through March 30, 2020.\" The March 30, 2020 memorandum then continued the wind-down. This row reads the document's own timetable; it says nothing about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 84 FR 19853",
+        "title": "Combating High Nonimmigrant Overstay Rates",
+        "actedAt": "2019-04-22",
+        "publishedAt": "2019-05-07",
+        "term": "45",
+        "frCitation": "84 FR 19853",
+        "frDocumentNumber": "2019-09470",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/05/07/2019-09470/combating-high-nonimmigrant-overstay-rates",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 22, 2019, 84 FR 19853",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered action against countries whose visitors overstay U.S. visas at high rates, including possible limits on their tourist and business visas.",
+            "rationale": "Section 2 directs the Secretary of State to engage governments of countries with a B-1/B-2 overstay rate greater than 10 percent, and lists possible measures such as suspending or limiting entry of B-1 or B-2 visa holders and targeted suspension of visa issuance."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-05-07",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 84 FR 19853 document record, 84 FR 19853",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/05/07/2019-09470/combating-high-nonimmigrant-overstay-rates",
+            "note": "Signed April 22, 2019 and published May 7, 2019 at 84 FR 19853. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 84 FR 37555",
+        "title": "Reforming Developing-Country Status in the World Trade Organization",
+        "actedAt": "2019-07-26",
+        "publishedAt": "2019-07-31",
+        "term": "45",
+        "frCitation": "84 FR 37555",
+        "frDocumentNumber": "2019-16497",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/07/31/2019-16497/reforming-developing-country-status-in-the-world-trade-organization",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 26, 2019, 84 FR 37555",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed the trade representative to stop wealthy countries from claiming developing-country status at the World Trade Organization to get special treatment.",
+            "rationale": "Section 2 directs the USTR to use all available means to secure changes at the WTO that would prevent self-declared developing countries from availing themselves of flexibilities not justified by economic indicators, and to publish a list of such countries."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-07-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 84 FR 37555 document record, 84 FR 37555",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/07/31/2019-16497/reforming-developing-country-status-in-the-world-trade-organization",
+            "note": "Signed July 26, 2019 and published July 31, 2019 at 84 FR 37555. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 84 FR 44677",
+        "title": "Discharging the Federal Student Loan Debt of Totally and Permanently Disabled Veterans",
+        "actedAt": "2019-08-21",
+        "publishedAt": "2019-08-26",
+        "term": "45",
+        "frCitation": "84 FR 44677",
+        "frDocumentNumber": "2019-18520",
+        "sourceUrl": "https://www.federalregister.gov/documents/2019/08/26/2019-18520/discharging-the-federal-student-loan-debt-of-totally-and-permanently-disabled-veterans",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 21, 2019, 84 FR 44677",
+        "issues": [
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered a faster, simpler process to wipe out federal student loan debt for totally and permanently disabled veterans.",
+            "rationale": "Section 2 directs the Secretary of Education to develop a process to facilitate the swift and effective discharge of the Federal student loan debt of totally and permanently disabled veterans."
+          },
+          {
+            "issueKey": "student_debt_college_access",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Made it easier for disabled veterans to have their federal student loans discharged.",
+            "rationale": "Section 1 makes it policy to facilitate discharge of this debt in a quick, efficient and minimally burdensome manner."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2019-08-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 84 FR 44677 document record, 84 FR 44677",
+            "sourceUrl": "https://www.federalregister.gov/documents/2019/08/26/2019-18520/discharging-the-federal-student-loan-debt-of-totally-and-permanently-disabled-veterans",
+            "note": "Signed August 21, 2019 and published August 26, 2019 at 84 FR 44677. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 11273",
+        "title": "Developing and Delivering More Water Supplies to California",
+        "actedAt": "2020-02-19",
+        "publishedAt": "2020-02-26",
+        "term": "45",
+        "frCitation": "85 FR 11273",
+        "frDocumentNumber": "2020-04089",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/02/26/2020-04089/developing-and-delivering-more-water-supplies-to-california",
+        "sourceLabel": "Federal Register — Presidential Memorandum of February 19, 2020, 85 FR 11273",
+        "issues": [
+          {
+            "issueKey": "water",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Backed a new operations plan for California's Central Valley water projects meant to deliver more water to communities.",
+            "rationale": "Section 2 notes the new Plan and Record of Decision are expected to deliver more water to communities while protecting affected species and habitats. Executive Order 13990 revoked this memorandum on January 20, 2021."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to send more water to California farms and communities.",
+            "rationale": "The memorandum is titled to develop and deliver more water supplies to California."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-02-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 11273 document record, 85 FR 11273",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/02/26/2020-04089/developing-and-delivering-more-water-supplies-to-california",
+            "note": "Signed February 19, 2020 and published February 26, 2020 at 85 FR 11273. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-20",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13990, Protecting Public Health and the Environment and Restoring Science To Tackle the Climate Crisis, 86 FR 7037",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01765/protecting-public-health-and-the-environment-and-restoring-science-to-tackle-the-climate-crisis",
+            "note": "Executive Order 13990 states that \"the Presidential Memorandum of February 19, 2020 (Developing and Delivering More Water Supplies in California)\" is among those that \"are hereby revoked.\" Read from Executive Order 13990 itself, signed January 20, 2021 and published January 25, 2021 at 86 FR 7037. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 15049",
+        "title": "Making General Use Respirators Available",
+        "actedAt": "2020-03-11",
+        "publishedAt": "2020-03-16",
+        "term": "45",
+        "frCitation": "85 FR 15049",
+        "frDocumentNumber": "2020-05580",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/16/2020-05580/making-general-use-respirators-available",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 11, 2020, 85 FR 15049",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed steps to make general use respirators available for emergency use by health care workers during COVID-19.",
+            "rationale": "The memorandum directs the Secretary of Health and Human Services to take all appropriate steps with respect to general use respirators to facilitate their emergency use by healthcare personnel."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 15049 document record, 85 FR 15049",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/16/2020-05580/making-general-use-respirators-available",
+            "note": "Signed March 11, 2020 and published March 16, 2020 at 85 FR 15049. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 15335",
+        "title": "Expanding State-Approved Diagnostic Tests",
+        "actedAt": "2020-03-13",
+        "publishedAt": "2020-03-18",
+        "term": "45",
+        "frCitation": "85 FR 15335",
+        "frDocumentNumber": "2020-05793",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/03/18/2020-05793/expanding-state-approved-diagnostic-tests",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 13, 2020, 85 FR 15335",
+        "issues": [
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Let states approve their own COVID-19 diagnostic tests, following New York's example, to expand testing.",
+            "rationale": "The memorandum directs the Secretary of Health and Human Services to facilitate state requests to approve diagnostic tests, noting FDA allowed New York flexibility."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-03-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 15335 document record, 85 FR 15335",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/03/18/2020-05793/expanding-state-approved-diagnostic-tests",
+            "note": "Signed March 13, 2020 and published March 18, 2020 at 85 FR 15335. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 18849",
+        "title": "Extending the Wind-Down Period for Deferred Enforced Departure for Liberians",
+        "actedAt": "2020-03-30",
+        "publishedAt": "2020-04-02",
+        "term": "45",
+        "frCitation": "85 FR 18849",
+        "frDocumentNumber": "2020-07092",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/04/02/2020-07092/extending-the-wind-down-period-for-deferred-enforced-departure-for-liberians",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 30, 2020, 85 FR 18849",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended the wind-down of Deferred Enforced Departure for Liberians through January 10, 2021, letting them stay and work.",
+            "rationale": "The memorandum directs continuation of the DED wind-down period through January 10, 2021, with continued employment authorization."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-04-02",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 18849 document record, 85 FR 18849",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/04/02/2020-07092/extending-the-wind-down-period-for-deferred-enforced-departure-for-liberians",
+            "note": "Signed March 30, 2020 and published April 2, 2020 at 85 FR 18849. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "expired",
+            "effectiveAt": "2021-01-10",
+            "authority": "By the terms of the memorandum itself",
+            "basis": "register_continuation",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 18849 document record, 85 FR 18849",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/04/02/2020-07092/extending-the-wind-down-period-for-deferred-enforced-departure-for-liberians",
+            "note": "The memorandum directs \"a continuation of the DED wind-down period through January 10, 2021\" for Liberian beneficiaries, an end date the document sets for itself. This row reads the document's own timetable; it says nothing about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 35171",
+        "title": "Protecting United States Investors From Significant Risks From Chinese Companies",
+        "actedAt": "2020-06-04",
+        "publishedAt": "2020-06-09",
+        "term": "45",
+        "frCitation": "85 FR 35171",
+        "frDocumentNumber": "2020-12585",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/06/09/2020-12585/protecting-united-states-investors-from-significant-risks-from-chinese-companies",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 4, 2020, 85 FR 35171",
+        "issues": [
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered recommendations to protect U.S. investors from Chinese companies whose audits U.S. regulators could not inspect.",
+            "rationale": "Section 3 directs the President's Working Group on Financial Markets to recommend actions to protect investors from the failure of the Chinese government to allow PCAOB-registered audit firms to comply with U.S. securities laws."
+          },
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Pushed for tougher audit oversight of Chinese companies listed in the U.S.",
+            "rationale": "The report is to recommend inspection or enforcement actions for audit firms that fail to provide requested working papers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-06-09",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 35171 document record, 85 FR 35171",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/06/09/2020-12585/protecting-united-states-investors-from-significant-risks-from-chinese-companies",
+            "note": "Signed June 4, 2020 and published June 9, 2020 at 85 FR 35171. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 44679",
+        "title": "Excluding Illegal Aliens From the Apportionment Base Following the 2020 Census",
+        "actedAt": "2020-07-21",
+        "publishedAt": "2020-07-23",
+        "term": "45",
+        "frCitation": "85 FR 44679",
+        "frDocumentNumber": "2020-16216",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/07/23/2020-16216/excluding-illegal-aliens-from-the-apportionment-base-following-the-2020-census",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 21, 2020, 85 FR 44679",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Set a policy of leaving out immigrants without legal status when dividing House seats among states after the 2020 census.",
+            "rationale": "Section 2 states that for reapportionment following the 2020 census, it is the policy of the United States to exclude from the apportionment base aliens who are not in a lawful immigration status, to the maximum extent feasible. Executive Order 13986 revoked this memorandum on January 20, 2021."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-07-23",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 44679 document record, 85 FR 44679",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/07/23/2020-16216/excluding-illegal-aliens-from-the-apportionment-base-following-the-2020-census",
+            "note": "Signed July 21, 2020 and published July 23, 2020 at 85 FR 44679. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "superseded",
+            "effectiveAt": "2021-01-20",
+            "authority": "President of the United States, by later executive order",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Executive Order 13986, Ensuring a Lawful and Accurate Enumeration and Apportionment Pursuant to the Decennial Census, 86 FR 7015",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01755/ensuring-a-lawful-and-accurate-enumeration-and-apportionment-pursuant-to-the-decennial-census",
+            "note": "Executive Order 13986 states that \"the Presidential Memorandum of July 21, 2020 (Excluding Illegal Aliens From the Apportionment Base Following the 2020 Census)\" is among those that \"are hereby revoked.\" Read from Executive Order 13986 itself, signed January 20, 2021 and published January 25, 2021 at 86 FR 7015. The register leaves disposition notes empty for proclamations and memoranda, so the later document is cited directly. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 49585",
+        "title": "Continued Student Loan Payment Relief During the COVID-19 Pandemic",
+        "actedAt": "2020-08-08",
+        "publishedAt": "2020-08-13",
+        "term": "45",
+        "frCitation": "85 FR 49585",
+        "frDocumentNumber": "2020-17897",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/08/13/2020-17897/continued-student-loan-payment-relief-during-the-covid-19-pandemic",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 8, 2020, 85 FR 49585",
+        "issues": [
+          {
+            "issueKey": "student_debt_college_access",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Extended the COVID pause on federal student loan payments and interest waiver through December 31, 2020.",
+            "rationale": "The memorandum directs the Secretary of Education to continue the temporary cessation of payments and the waiver of all interest on student loans held by the Department of Education until December 31, 2020."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-08-13",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 49585 document record, 85 FR 49585",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/13/2020-17897/continued-student-loan-payment-relief-during-the-covid-19-pandemic",
+            "note": "Signed August 8, 2020 and published August 13, 2020 at 85 FR 49585. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          },
+          {
+            "status": "expired",
+            "effectiveAt": "2020-12-31",
+            "authority": "By the terms of the memorandum itself",
+            "basis": "register_continuation",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 49585 document record, 85 FR 49585",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/08/13/2020-17897/continued-student-loan-payment-relief-during-the-covid-19-pandemic",
+            "note": "The memorandum directs continued cessation of payments and waiver of interest on student loans held by the Department of Education \"until December 31, 2020,\" an end date the document sets for itself. This row reads the document's own timetable; it says nothing about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 70039",
+        "title": "Protecting Jobs, Economic Opportunities, and National Security for All Americans by Ensuring Appropriate Support of Innovative Technologies for Using Our Domestic Natural Resources",
+        "actedAt": "2020-10-31",
+        "publishedAt": "2020-11-04",
+        "term": "45",
+        "frCitation": "85 FR 70039",
+        "frDocumentNumber": "2020-24601",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/04/2020-24601/protecting-jobs-economic-opportunities-and-national-security-for-all-americans-by-ensuring",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 31, 2020, 85 FR 70039",
+        "issues": [
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed officials to weigh the job and energy impacts before restricting fracking and other technologies for using domestic resources.",
+            "rationale": "Section 4 directs assessment of the domestic and economic impacts of undermining hydraulic fracturing and other technologies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 70039 document record, 85 FR 70039",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/04/2020-24601/protecting-jobs-economic-opportunities-and-national-security-for-all-americans-by-ensuring",
+            "note": "Signed October 31, 2020 and published November 4, 2020 at 85 FR 70039. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 71219",
+        "title": "Presidential Determination on Refugee Admissions for Fiscal Year 2021",
+        "actedAt": "2020-10-27",
+        "publishedAt": "2020-11-06",
+        "term": "45",
+        "frCitation": "85 FR 71219",
+        "frDocumentNumber": "2020-24912",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/11/06/2020-24912/presidential-determination-on-refugee-admissions-for-fiscal-year-2021",
+        "sourceLabel": "Federal Register — Presidential Memorandum of October 27, 2020, 85 FR 71219",
+        "issues": [
+          {
+            "issueKey": "immig_legal",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Set the fiscal year 2021 refugee admissions ceiling at up to 15,000.",
+            "rationale": "The determination authorizes the admission of up to 15,000 refugees to the United States in fiscal year 2021."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-11-06",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 71219 document record, 85 FR 71219",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/11/06/2020-24912/presidential-determination-on-refugee-admissions-for-fiscal-year-2021",
+            "note": "Signed October 27, 2020 and published November 6, 2020 at 85 FR 71219. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 85 FR 81755",
+        "title": "The National Space Policy",
+        "actedAt": "2020-12-09",
+        "publishedAt": "2020-12-16",
+        "term": "45",
+        "frCitation": "85 FR 81755",
+        "frDocumentNumber": "2020-27892",
+        "sourceUrl": "https://www.federalregister.gov/documents/2020/12/16/2020-27892/the-national-space-policy",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 9, 2020, 85 FR 81755",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Issued a new National Space Policy replacing the 2010 policy, backing U.S. leadership and commercial space growth.",
+            "rationale": "Section 1 states this directive supersedes Presidential Policy Directive-4 of June 29, 2010, and section 2 commits to a robust, innovative and competitive commercial space sector."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Set national space policy supporting a competitive commercial space industry.",
+            "rationale": "The principles emphasize growth of a domestic commercial space sector."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2020-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 85 FR 81755 document record, 85 FR 81755",
+            "sourceUrl": "https://www.federalregister.gov/documents/2020/12/16/2020-27892/the-national-space-policy",
+            "note": "Signed December 9, 2020 and published December 16, 2020 at 85 FR 81755. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 86 FR 6845",
+        "title": "Deferred Enforced Departure for Certain Venezuelans",
+        "actedAt": "2021-01-19",
+        "publishedAt": "2021-01-25",
+        "term": "45",
+        "frCitation": "86 FR 6845",
+        "frDocumentNumber": "2021-01718",
+        "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01718/deferred-enforced-departure-for-certain-venezuelans",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 19, 2021, 86 FR 6845",
+        "issues": [
+          {
+            "issueKey": "venezuela_policy",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Deferred deportation of Venezuelans in the U.S. for 18 months, citing the Maduro regime's abuses.",
+            "rationale": "The memorandum directs the deferral for 18 months of the removal of Venezuelan nationals present in the United States as of January 20, 2021, with exceptions."
+          },
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Let Venezuelans stay and avoid removal for 18 months.",
+            "rationale": "Removal is deferred for 18 months for eligible Venezuelans."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2021-01-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 86 FR 6845 document record, 86 FR 6845",
+            "sourceUrl": "https://www.federalregister.gov/documents/2021/01/25/2021-01718/deferred-enforced-departure-for-certain-venezuelans",
+            "note": "Signed January 19, 2021 and published January 25, 2021 at 86 FR 6845. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8249",
+        "title": "Regulatory Freeze Pending Review",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-28",
+        "term": "47",
+        "frCitation": "90 FR 8249",
+        "frDocumentNumber": "2025-01906",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01906/regulatory-freeze-pending-review",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8249",
+        "issues": [
+          {
+            "issueKey": "gov_regulation",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Froze new federal rules until a Trump-appointed agency head reviewed and approved them.",
+            "rationale": "The memorandum orders agencies not to propose or issue any rule until a department or agency head appointed or designated by the President after noon on January 20, 2025, reviews and approves it."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8249 document record, 90 FR 8249",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01906/regulatory-freeze-pending-review",
+            "note": "Signed January 20, 2025 and published January 28, 2025 at 90 FR 8249. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8251",
+        "title": "Return to In-Person Work",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-28",
+        "term": "47",
+        "frCitation": "90 FR 8251",
+        "frDocumentNumber": "2025-01907",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01907/return-to-in-person-work",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8251",
+        "issues": [
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered federal agencies to end remote work and bring employees back to the office full time, with necessary exemptions.",
+            "rationale": "Agency heads shall take all necessary steps to terminate remote work arrangements and require employees to return to work in person on a full-time basis, with exemptions they deem necessary."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8251 document record, 90 FR 8251",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/28/2025-01907/return-to-in-person-work",
+            "note": "Signed January 20, 2025 and published January 28, 2025 at 90 FR 8251. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8363",
+        "title": "Temporary Withdrawal of All Areas on the Outer Continental Shelf From Offshore Wind Leasing and Review of the Federal Government's Leasing and Permitting Practices for Wind Projects",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-29",
+        "term": "47",
+        "frCitation": "90 FR 8363",
+        "frDocumentNumber": "2025-01966",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-01966/temporary-withdrawal-of-all-areas-on-the-outer-continental-shelf-from-offshore-wind-leasing-and",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8363",
+        "issues": [
+          {
+            "issueKey": "offshore_drilling",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Stopped all new offshore wind leasing in federal waters and ordered a review of wind project permitting.",
+            "rationale": "The memorandum withdraws from disposition for wind energy leasing all areas within the Outer Continental Shelf, effective January 21, 2025, until revoked."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Closed federal offshore waters to new wind energy leases.",
+            "rationale": "All OCS areas are withdrawn from wind energy leasing."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-29",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8363 document record, 90 FR 8363",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/29/2025-01966/temporary-withdrawal-of-all-areas-on-the-outer-continental-shelf-from-offshore-wind-leasing-and",
+            "note": "Signed January 20, 2025 and published January 29, 2025 at 90 FR 8363. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8479",
+        "title": "Putting People Over Fish: Stopping Radical Environ mentalism To Provide Water to Southern California",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-30",
+        "term": "47",
+        "frCitation": "90 FR 8479",
+        "frDocumentNumber": "2025-02041",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02041/putting-people-over-fish-stopping-radical-environ-mentalism-to-provide-water-to-southern-california",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8479",
+        "issues": [
+          {
+            "issueKey": "water",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered agencies to restart work on sending more water from California's Sacramento-San Joaquin Delta to other parts of the state.",
+            "rationale": "The memorandum directs the Secretaries of Commerce and the Interior to restart work to route more water from the Sacramento-San Joaquin Delta to other parts of the state."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8479 document record, 90 FR 8479",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02041/putting-people-over-fish-stopping-radical-environ-mentalism-to-provide-water-to-southern-california",
+            "note": "Signed January 20, 2025 and published January 30, 2025 at 90 FR 8479. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8481",
+        "title": "Restoring Accountability for Career Senior Executives",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-30",
+        "term": "47",
+        "frCitation": "90 FR 8481",
+        "frDocumentNumber": "2025-02042",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02042/restoring-accountability-for-career-senior-executives",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8481",
+        "issues": [
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Tightened accountability for career Senior Executive Service officials, including new performance plans and reassignments.",
+            "rationale": "The memorandum directs issuance of SES Performance Plans agencies must adopt and says agency heads shall reassign SES members as necessary and appropriate."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8481 document record, 90 FR 8481",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02042/restoring-accountability-for-career-senior-executives",
+            "note": "Signed January 20, 2025 and published January 30, 2025 at 90 FR 8481. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8483",
+        "title": "The Organization for Economic Co-Operation and Development (OECD) Global Tax Deal (Global Tax Deal)",
+        "actedAt": "2025-01-20",
+        "publishedAt": "2025-01-30",
+        "term": "47",
+        "frCitation": "90 FR 8483",
+        "frDocumentNumber": "2025-02043",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02043/the-organization-for-economic-co-operation-and-development-oecd-global-tax-deal-global-tax-deal",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 20, 2025, 90 FR 8483",
+        "issues": [
+          {
+            "issueKey": "lower_taxes",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Declared the OECD global tax deal has no force in the U.S. unless Congress adopts it, and ordered options against foreign taxes that target American companies.",
+            "rationale": "Section 1 directs notice to the OECD that commitments made by the prior administration on the Global Tax Deal have no force or effect within the United States absent an act of Congress, and section 2 directs investigation of discriminatory foreign tax measures."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Rejected the prior administration's commitment to the OECD global minimum tax deal.",
+            "rationale": "The memorandum says the deal limits the nation's ability to enact tax policies serving American businesses and workers."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-30",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8483 document record, 90 FR 8483",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/30/2025-02043/the-organization-for-economic-co-operation-and-development-oecd-global-tax-deal-global-tax-deal",
+            "note": "Signed January 20, 2025 and published January 30, 2025 at 90 FR 8483. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8651",
+        "title": "Keeping Americans Safe in Aviation",
+        "actedAt": "2025-01-21",
+        "publishedAt": "2025-01-31",
+        "term": "47",
+        "frCitation": "90 FR 8651",
+        "frDocumentNumber": "2025-02099",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02099/keeping-americans-safe-in-aviation",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 21, 2025, 90 FR 8651",
+        "issues": [
+          {
+            "issueKey": "end_dei",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered the FAA to end DEI hiring practices and return to merit-based hiring of air traffic staff.",
+            "rationale": "The Secretary of Transportation and FAA Administrator are ordered to return to non-discriminatory, merit-based hiring, and all DEI initiatives shall be rescinded."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8651 document record, 90 FR 8651",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02099/keeping-americans-safe-in-aviation",
+            "note": "Signed January 21, 2025 and published January 31, 2025 at 90 FR 8651. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 8653",
+        "title": "Federal Recognition of the Lumbee Tribe of North Carolina",
+        "actedAt": "2025-01-23",
+        "publishedAt": "2025-01-31",
+        "term": "47",
+        "frCitation": "90 FR 8653",
+        "frDocumentNumber": "2025-02124",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02124/federal-recognition-of-the-lumbee-tribe-of-north-carolina",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 23, 2025, 90 FR 8653",
+        "issues": [
+          {
+            "issueKey": "tribal_consultation",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Declared support for full federal recognition of the Lumbee Tribe of North Carolina and ordered a plan to achieve it.",
+            "rationale": "Section 1 makes it U.S. policy to support full federal recognition of the Lumbee Tribe, and section 2 directs the Interior Secretary to submit a plan within 90 days."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-01-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 8653 document record, 90 FR 8653",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02124/federal-recognition-of-the-lumbee-tribe-of-north-carolina",
+            "note": "Signed January 23, 2025 and published January 31, 2025 at 90 FR 8653. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 9581",
+        "title": "Limiting Lame-Duck Collective Bargaining Agreements That Improperly Attempt To Constrain the New President",
+        "actedAt": "2025-01-31",
+        "publishedAt": "2025-02-14",
+        "term": "47",
+        "frCitation": "90 FR 9581",
+        "frDocumentNumber": "2025-02729",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02729/limiting-lame-duck-collective-bargaining-agreements-that-improperly-attempt-to-constrain-the-new",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 31, 2025, 90 FR 9581",
+        "issues": [
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Barred agencies from signing or changing union contracts in the 30 days before a change of presidential administration.",
+            "rationale": "Section 2 provides that no agency shall make a collective bargaining agreement in the 30 days prior to a change in administrations that creates new obligations, makes substantive changes, or extends an agreement."
+          },
+          {
+            "issueKey": "union_rights",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Limited last-minute federal union contracts before a new president takes office.",
+            "rationale": "The memorandum restricts lame-duck collective bargaining agreements."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 9581 document record, 90 FR 9581",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/14/2025-02729/limiting-lame-duck-collective-bargaining-agreements-that-improperly-attempt-to-constrain-the-new",
+            "note": "Signed January 31, 2025 and published February 14, 2025 at 90 FR 9581. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 9837",
+        "title": "Reciprocal Trade and Tariffs",
+        "actedAt": "2025-02-13",
+        "publishedAt": "2025-02-19",
+        "term": "47",
+        "frCitation": "90 FR 9837",
+        "frDocumentNumber": "2025-02872",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/19/2025-02872/reciprocal-trade-and-tariffs",
+        "sourceLabel": "Federal Register — Presidential Memorandum of February 13, 2025, 90 FR 9837",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Launched a plan to set reciprocal tariffs matching the trade barriers other countries impose on U.S. goods.",
+            "rationale": "Section 2 announces the Fair and Reciprocal Plan, under which the Administration will determine the equivalent of a reciprocal tariff for each foreign trading partner."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Aimed to cut the U.S. goods trade deficit by countering non-reciprocal trade practices.",
+            "rationale": "The policy is to reduce the large and persistent annual trade deficit in goods."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 9837 document record, 90 FR 9837",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/19/2025-02872/reciprocal-trade-and-tariffs",
+            "note": "Signed February 13, 2025 and published February 19, 2025 at 90 FR 9837. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 10685",
+        "title": "Defending American Companies and Innovators From Overseas Extortion and Unfair Fines and Penalties",
+        "actedAt": "2025-02-21",
+        "publishedAt": "2025-02-26",
+        "term": "47",
+        "frCitation": "90 FR 10685",
+        "frDocumentNumber": "2025-03188",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/02/26/2025-03188/defending-american-companies-and-innovators-from-overseas-extortion-and-unfair-fines-and-penalties",
+        "sourceLabel": "Federal Register — Presidential Memorandum of February 21, 2025, 90 FR 10685",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Promised tariffs and other responses when foreign governments impose discriminatory fines, penalties or taxes on American companies.",
+            "rationale": "Section 2 states that where a foreign government imposes a discriminatory or disproportionate fine, penalty, tax or burden on American companies, the Administration will act, imposing tariffs and taking other responsive actions."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Pledged to defend American companies from overseas fines and penalties.",
+            "rationale": "The memorandum targets foreign measures designed to transfer funds or intellectual property from American companies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-02-26",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 10685 document record, 90 FR 10685",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/02/26/2025-03188/defending-american-companies-and-innovators-from-overseas-extortion-and-unfair-fines-and-penalties",
+            "note": "Signed February 21, 2025 and published February 26, 2025 at 90 FR 10685. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 13683",
+        "title": "Strengthening the Suitability and Fitness of the Federal Workforce",
+        "actedAt": "2025-03-20",
+        "publishedAt": "2025-03-25",
+        "term": "47",
+        "frCitation": "90 FR 13683",
+        "frDocumentNumber": "2025-05217",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/03/25/2025-05217/strengthening-the-suitability-and-fitness-of-the-federal-workforce",
+        "sourceLabel": "Federal Register — Presidential Memorandum of March 20, 2025, 90 FR 13683",
+        "issues": [
+          {
+            "issueKey": "civil_service_control",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gave the Office of Personnel Management power to make final suitability decisions and order removal of federal employees based on conduct after hiring.",
+            "rationale": "Section 1 delegates to the OPM Director authority to make final suitability determinations and take suitability actions based on post-appointment conduct, including directing an agency to remove an employee."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-03-25",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 13683 document record, 90 FR 13683",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/03/25/2025-05217/strengthening-the-suitability-and-fitness-of-the-federal-workforce",
+            "note": "Signed March 20, 2025 and published March 25, 2025 at 90 FR 13683. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 16451",
+        "title": "Preventing Illegal Aliens From Obtaining Social Security Act Benefits",
+        "actedAt": "2025-04-15",
+        "publishedAt": "2025-04-18",
+        "term": "47",
+        "frCitation": "90 FR 16451",
+        "frDocumentNumber": "2025-06840",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/04/18/2025-06840/preventing-illegal-aliens-from-obtaining-social-security-act-benefits",
+        "sourceLabel": "Federal Register — Presidential Memorandum of April 15, 2025, 90 FR 16451",
+        "issues": [
+          {
+            "issueKey": "immigrant_benefits",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered steps to stop illegal immigrants from getting Social Security Act benefits.",
+            "rationale": "The memorandum builds on Executive Order 14218 and directs that taxpayer-funded benefits be provided only to eligible persons."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-04-18",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 16451 document record, 90 FR 16451",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/04/18/2025-06840/preventing-illegal-aliens-from-obtaining-social-security-act-benefits",
+            "note": "Signed April 15, 2025 and published April 18, 2025 at 90 FR 16451. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 23851",
+        "title": "Presidential Waiver of Statutory Requirements Pursuant to Section 303 of the Defense Production Act of 1950: Reviving the Manufacturing and Defense Industrial Base for Munitions and Minerals",
+        "actedAt": "2025-05-23",
+        "publishedAt": "2025-06-04",
+        "term": "47",
+        "frCitation": "90 FR 23851",
+        "frDocumentNumber": "2025-10322",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/06/04/2025-10322/presidential-waiver-of-statutory-requirements-pursuant-to-section-303-of-the-defense-production-act",
+        "sourceLabel": "Federal Register — Presidential Memorandum of May 23, 2025, 90 FR 23851",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Waived Defense Production Act requirements to speed up production of munitions, missiles and critical minerals.",
+            "rationale": "The President determines action is necessary to increase production capacity of munitions, missiles and associated equipment, and minerals, and waives requirements of section 303(a)(2) through (a)(6)."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-04",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 23851 document record, 90 FR 23851",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/06/04/2025-10322/presidential-waiver-of-statutory-requirements-pursuant-to-section-303-of-the-defense-production-act",
+            "note": "Signed May 23, 2025 and published June 4, 2025 at 90 FR 23851. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 36099",
+        "title": "Revoking PPD-6 on U.S. Global Development Policy",
+        "actedAt": "2025-07-15",
+        "publishedAt": "2025-07-31",
+        "term": "47",
+        "frCitation": "90 FR 36099",
+        "frDocumentNumber": "2025-14587",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/07/31/2025-14587/revoking-ppd-6-on-us-global-development-policy",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 15, 2025, 90 FR 36099",
+        "issues": [
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Revoked the 2010 Presidential Policy Directive on U.S. global development policy.",
+            "rationale": "The memorandum states that Presidential Policy Directive-6 of September 22, 2010, on U.S. Global Development Policy, is hereby revoked."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Ended the 2010 global development policy as contrary to America First foreign policy orders.",
+            "rationale": "The memorandum cites inconsistency with Executive Order 14150 and other orders."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-31",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 36099 document record, 90 FR 36099",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/07/31/2025-14587/revoking-ppd-6-on-us-global-development-policy",
+            "note": "Signed July 15, 2025 and published July 31, 2025 at 90 FR 36099. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 38913",
+        "title": "Reissuance of and Amendments to National Security Presidential Memorandum 5 on Strengthening the Policy of the United States Toward Cuba",
+        "actedAt": "2025-06-30",
+        "publishedAt": "2025-08-12",
+        "term": "47",
+        "frCitation": "90 FR 38913",
+        "frDocumentNumber": "2025-15338",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15338/reissuance-of-and-amendments-to-national-security-presidential-memorandum-5-on-strengthening-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of June 30, 2025, 90 FR 38913",
+        "issues": [
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Reissued and amended the Cuba policy memo to cut economic practices that benefit the Cuban government and enforce the ban on tourism to Cuba.",
+            "rationale": "Section 2 makes it policy to end economic practices that disproportionately benefit the Cuban government or its military and to ensure adherence to the statutory ban on tourism to Cuba."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-08-12",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 38913 document record, 90 FR 38913",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15338/reissuance-of-and-amendments-to-national-security-presidential-memorandum-5-on-strengthening-the",
+            "note": "Signed June 30, 2025 and published August 12, 2025 at 90 FR 38913. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 90 FR 42691",
+        "title": "Use of Appropriated Funds for Illegal Lobbying and Partisan Political Activity by Federal Grantees",
+        "actedAt": "2025-08-28",
+        "publishedAt": "2025-09-03",
+        "term": "47",
+        "frCitation": "90 FR 42691",
+        "frDocumentNumber": "2025-16935",
+        "sourceUrl": "https://www.federalregister.gov/documents/2025/09/03/2025-16935/use-of-appropriated-funds-for-illegal-lobbying-and-partisan-political-activity-by-federal-grantees",
+        "sourceLabel": "Federal Register — Presidential Memorandum of August 28, 2025, 90 FR 42691",
+        "issues": [
+          {
+            "issueKey": "lobbying_revolving_door",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered the Attorney General to investigate federal grant money used for illegal lobbying or partisan political activity.",
+            "rationale": "Section 1 directs investigation into the use of federal grant funds for lobbying or political activity and a report within 180 days."
+          },
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Targeted taxpayer grant money spent on political advocacy.",
+            "rationale": "The memorandum describes such spending as wasteful and potentially fraudulent."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-09-03",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 90 FR 42691 document record, 90 FR 42691",
+            "sourceUrl": "https://www.federalregister.gov/documents/2025/09/03/2025-16935/use-of-appropriated-funds-for-illegal-lobbying-and-partisan-political-activity-by-federal-grantees",
+            "note": "Signed August 28, 2025 and published September 3, 2025 at 90 FR 42691. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 1659",
+        "title": "Denial of Presidential Permit for the Kickapoo Traditional Tribe of Texas",
+        "actedAt": "2025-12-16",
+        "publishedAt": "2026-01-14",
+        "term": "47",
+        "frCitation": "91 FR 1659",
+        "frDocumentNumber": "2026-00697",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/14/2026-00697/denial-of-presidential-permit-for-the-kickapoo-traditional-tribe-of-texas",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 16, 2025, 91 FR 1659",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Denied the Kickapoo Traditional Tribe of Texas a permit for a new international bridge crossing at Eagle Pass.",
+            "rationale": "The President determined the project is not in the United States national interest and denied the requested Presidential Permit."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-14",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 1659 document record, 91 FR 1659",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/14/2026-00697/denial-of-presidential-permit-for-the-kickapoo-traditional-tribe-of-texas",
+            "note": "Signed December 16, 2025 and published January 14, 2026 at 91 FR 1659. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 2281",
+        "title": "Withdrawing the United States From International Organizations, Conventions, and Treaties That Are Contrary to the Interests of the United States",
+        "actedAt": "2026-01-07",
+        "publishedAt": "2026-01-16",
+        "term": "47",
+        "frCitation": "91 FR 2281",
+        "frDocumentNumber": "2026-00976",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/01/16/2026-00976/withdrawing-the-united-states-from-international-organizations-conventions-and-treaties-that-are",
+        "sourceLabel": "Federal Register — Presidential Memorandum of January 7, 2026, 91 FR 2281",
+        "issues": [
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed the U.S. to withdraw from dozens of international organizations, conventions and treaties found contrary to U.S. interests.",
+            "rationale": "Section 2 lists non-United Nations organizations from which the United States shall withdraw, following the review ordered by Executive Order 14199."
+          },
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Ended U.S. participation in listed international bodies.",
+            "rationale": "The memorandum directs withdrawal from the listed organizations."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-01-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 2281 document record, 91 FR 2281",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/01/16/2026-00976/withdrawing-the-united-states-from-international-organizations-conventions-and-treaties-that-are",
+            "note": "Signed January 7, 2026 and published January 16, 2026 at 91 FR 2281. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 8063",
+        "title": "Presidential Waiver of Statutory Requirements Pursuant to Section 303 of the Defense Production Act of 1950, as Amended",
+        "actedAt": "2026-02-13",
+        "publishedAt": "2026-02-19",
+        "term": "47",
+        "frCitation": "91 FR 8063",
+        "frDocumentNumber": "2026-03380",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/02/19/2026-03380/presidential-waiver-of-statutory-requirements-pursuant-to-section-303-of-the-defense-production-act",
+        "sourceLabel": "Federal Register — Presidential Memorandum of February 13, 2026, 91 FR 8063",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Waived Defense Production Act requirements to shore up defense supply chains.",
+            "rationale": "The President determines action is necessary to avert shortfalls in critical defense supply chains and waives section 303(a)(2) through (a)(6) requirements."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-19",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 8063 document record, 91 FR 8063",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/02/19/2026-03380/presidential-waiver-of-statutory-requirements-pursuant-to-section-303-of-the-defense-production-act",
+            "note": "Signed February 13, 2026 and published February 19, 2026 at 91 FR 8063. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 45619",
+        "title": "Action by the United States in the Investigation Under Section 301 of the Trade Act of 1974 of Brazil's Acts, Policies, and Practices Related to Digital Trade and Electronic Payment Services; Unfair, Preferential Tariffs; Anti-Corruption Enforcement; Intellectual Property Protection; Ethanol Market Access; and Illegal Deforestation",
+        "actedAt": "2026-07-15",
+        "publishedAt": "2026-07-20",
+        "term": "47",
+        "frCitation": "91 FR 45619",
+        "frDocumentNumber": "2026-14654",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/20/2026-14654/action-by-the-united-states-in-the-investigation-under-section-301-of-the-trade-act-of-1974-of",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 15, 2026, 91 FR 45619",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered a 25 percent tariff on goods from Brazil, with exemptions for listed products, after a trade investigation found Brazilian practices unfair.",
+            "rationale": "Section 1 directs the Trade Representative to impose a tariff of 25 percent on all goods of Brazil, exempting products in the Annex."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used a trade investigation tariff to respond to Brazil's practices on digital trade, tariffs and other issues.",
+            "rationale": "The action follows the section 301 investigation into Brazil."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of non-exempt goods imported from Brazil.",
+            "rationale": "A 25 percent tariff raises the cost of covered Brazilian goods."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-20",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 45619 document record, 91 FR 45619",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/20/2026-14654/action-by-the-united-states-in-the-investigation-under-section-301-of-the-trade-act-of-1974-of",
+            "note": "Signed July 15, 2026 and published July 20, 2026 at 91 FR 45619. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 47717",
+        "title": "Actions by the United States in the Investigations Under Section 301 of the Trade Act of 1974 of the Acts, Policies, and Practices of 60 Economies Related to the Failure of Each Economy To Impose and Effectively Enforce a Prohibition on the Importation of Goods Produced With Forced Labor",
+        "actedAt": "2026-07-23",
+        "publishedAt": "2026-07-28",
+        "term": "47",
+        "frCitation": "91 FR 47717",
+        "frDocumentNumber": "2026-15274",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/07/28/2026-15274/actions-by-the-united-states-in-the-investigations-under-section-301-of-the-trade-act-of-1974-of-the",
+        "sourceLabel": "Federal Register — Presidential Memorandum of July 23, 2026, 91 FR 47717",
+        "issues": [
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered tariffs of 10 to 12.5 percent on goods from dozens of economies found not to effectively ban imports made with forced labor, with exemptions.",
+            "rationale": "Section 1 directs a 10 percent tariff on goods of listed economies and adjusted rates for the EU, Taiwan, Japan, Korea and Switzerland, with Annex exemptions."
+          },
+          {
+            "issueKey": "econ_workers",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Used tariffs to pressure trading partners to block goods made with forced labor.",
+            "rationale": "The investigations examined failures to prohibit imports made with forced labor."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raised the cost of goods imported from the covered economies.",
+            "rationale": "The section 301 tariffs raise the cost of covered imports."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-28",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 47717 document record, 91 FR 47717",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/07/28/2026-15274/actions-by-the-united-states-in-the-investigations-under-section-301-of-the-trade-act-of-1974-of-the",
+            "note": "Signed July 23, 2026 and published July 28, 2026 at 91 FR 47717. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 59979",
+        "title": "Restoring Reciprocity in Government Procurement",
+        "actedAt": "2026-09-16",
+        "publishedAt": "2026-09-21",
+        "term": "47",
+        "frCitation": "91 FR 59979",
+        "frDocumentNumber": "2026-19336",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/09/21/2026-19336/restoring-reciprocity-in-government-procurement",
+        "sourceLabel": "Federal Register — Presidential Memorandum of September 16, 2026, 91 FR 59979",
+        "issues": [
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Ordered steps to remove Canadian products from federal purchasing where warranted, after Canada limited U.S. companies' access to its government contracts.",
+            "rationale": "Section 2 directs OMB and the Trade Representative to identify Canadian origin items in federal civil procurement that can be removed or made non-available for purchase."
+          },
+          {
+            "issueKey": "america_first",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Pushed back on Canada's Buy Canadian procurement preferences.",
+            "rationale": "The memorandum responds to Canadian barriers to U.S. companies."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-21",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 59979 document record, 91 FR 59979",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/09/21/2026-19336/restoring-reciprocity-in-government-procurement",
+            "note": "Signed September 16, 2026 and published September 21, 2026 at 91 FR 59979. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 76953",
+        "title": "Expeditious Enforcement of Capital Sentences and the Pursuit of Justice for Victims of Heinous Crimes",
+        "actedAt": "2026-11-23",
+        "publishedAt": "2026-11-27",
+        "term": "47",
+        "frCitation": "91 FR 76953",
+        "frDocumentNumber": "2026-24236",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/11/27/2026-24236/expeditious-enforcement-of-capital-sentences-and-the-pursuit-of-justice-for-victims-of-heinous",
+        "sourceLabel": "Federal Register — Presidential Memorandum of November 23, 2026, 91 FR 76953",
+        "issues": [
+          {
+            "issueKey": "death_penalty",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Directed the Justice Department to seek the death penalty for more heinous federal crimes, including murder of a minor, and to carry out sentences promptly.",
+            "rationale": "Section 2 directs the Attorney General to pursue federal jurisdiction and seek the death penalty for particularly heinous federal capital crimes, including murder in the first degree of a minor."
+          },
+          {
+            "issueKey": "tough_on_crime",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Pushed for faster enforcement of capital sentences.",
+            "rationale": "Section 1 says prolonged delay in carrying out a death sentence denies victims' families closure."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-11-27",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 76953 document record, 91 FR 76953",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/11/27/2026-24236/expeditious-enforcement-of-capital-sentences-and-the-pursuit-of-justice-for-victims-of-heinous",
+            "note": "Signed November 23, 2026 and published November 27, 2026 at 91 FR 76953. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Memorandum, 91 FR 83173",
+        "title": "Authorizing the General Services Administration To Construct, Maintain, and Operate the Douglas Commercial Land Port of Entry",
+        "actedAt": "2026-12-11",
+        "publishedAt": "2026-12-16",
+        "term": "47",
+        "frCitation": "91 FR 83173",
+        "frDocumentNumber": "2026-25681",
+        "sourceUrl": "https://www.federalregister.gov/documents/2026/12/16/2026-25681/authorizing-the-general-services-administration-to-construct-maintain-and-operate-the-douglas",
+        "sourceLabel": "Federal Register — Presidential Memorandum of December 11, 2026, 91 FR 83173",
+        "issues": [
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Authorized the General Services Administration to build, maintain and operate a new commercial port of entry at Douglas, Arizona.",
+            "rationale": "The permit grants permission to the General Services Administration to construct, maintain, and operate the Douglas Commercial Land Port of Entry between Agua Prieta, Mexico, and Douglas."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-16",
+            "authority": "Issued by the President and published in the Federal Register",
+            "basis": "register_disposition",
+            "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 83173 document record, 91 FR 83173",
+            "sourceUrl": "https://www.federalregister.gov/documents/2026/12/16/2026-25681/authorizing-the-general-services-administration-to-construct-maintain-and-operate-the-douglas",
+            "note": "Signed December 11, 2026 and published December 16, 2026 at 91 FR 83173. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   };
