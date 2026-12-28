@@ -82,7 +82,6 @@ function vrFromSeed(a, i, overrides) {
     issues: (a.issues || []).map((m) => ({
       issueKey: m.issueKey,
       supportMeaning: m.direction === "opposes" ? "yea_opposes" : "yea_supports",
-      weight: typeof m.weight === "number" ? m.weight : 100,
     })),
     source: { url: a.sourceUrl, label: a.sourceLabel || "Federal Register" },
   };
