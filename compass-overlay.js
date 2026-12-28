@@ -1050,7 +1050,14 @@
       if (fab) {
         var cs = root.getComputedStyle(fab);
         var r = fab.getBoundingClientRect();
-        if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 &&
+        // Only a launcher that is actually floating in the viewport's bottom-right
+        // corner lifts the Compass. The homepage #align-fab is position: relative
+        // and sits in the page flow, so its rect can be far below the fold while
+        // still passing the old right/bottom test, which lifted the resting
+        // Compass ~56px too high on phones.
+        var floating = cs.position === 'fixed' || cs.position === 'sticky';
+        var inView = r.top < root.innerHeight && r.bottom > 0;
+        if (floating && inView && cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 &&
             r.right > root.innerWidth - 260 && r.bottom > root.innerHeight - 200) {
           lift = Math.min(Math.ceil(r.height + 12), 56);
         }

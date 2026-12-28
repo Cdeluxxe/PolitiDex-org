@@ -3710,34 +3710,9 @@
       if (typeof window._pdxOpenEvidenceLocker === 'function' && coreKey) { window._pdxOpenEvidenceLocker({ issue: coreKey }); return; }
       var ht = document.getElementById('hot-topics'); if (ht) ht.scrollIntoView({ behavior: 'smooth' });
     }
-    // Question starters for the resting state — the eye teaching that it answers
-    // questions, not just names. Built from the issues that actually have the most
-    // documentation, so a starter never lands on an empty ranking.
-    function askBlock() {
-      if (!window.PDXIssueView || typeof window.PDXIssueView.coverage !== 'function') return '';
-      var list = [];
-      try {
-        (window.CORE_NATIONAL_ISSUES || []).forEach(function (ci) {
-          if (!ci || !ci.key) return;
-          var cov = window.PDXIssueView.coverage(ci.key);
-          if (!cov || !cov.checked) return;
-          list.push({ key: ci.key, label: stripEmoji(ci.label) || ci.label, n: cov.checked });
-        });
-      } catch (e) { return ''; }
-      if (!list.length) return '';
-      list.sort(function (a, b) { return b.n - a.n; });
-      var qs = [];
-      if (list[0]) qs.push('Who actually backs ' + list[0].label.toLowerCase() + '?');
-      if (list[1]) qs.push("Who's contradictory on " + list[1].label.toLowerCase() + '?');
-      if (list[2]) qs.push('Who delivers on ' + list[2].label.toLowerCase() + '?');
-      var chips = qs.map(function (q) {
-        return '<button type="button" class="pdx-eye-ask-chip" data-ask="' + esc(q) + '">' +
-          '<span class="pdx-eye-ask-ico" aria-hidden="true">❓</span>' + esc(q) + '</button>';
-      }).join('');
-      return '<div class="pdx-eye-cat" data-cat="ask"><div class="pdx-eye-cat-h">' +
-        '<span class="pdx-eye-cat-dot" style="background:#f5c842;"></span>Ask a question</div>' +
-        '<div class="pdx-eye-ask">' + chips + '</div></div>';
-    }
+    // The "Ask a question" starter chips were removed from the resting state
+    // (Colt, Dec 28 2026): the resting panel goes straight from the invitation
+    // to the saved collection and Explore Hot Topics.
     function runAnswerAction(id) {
       var a = lastAnswer;
       if (!a) return;
@@ -4201,7 +4176,6 @@
         // complete, and reachable through All Politicians; it is not what this
         // box is for.
         html += '<div class="pdx-eye-empty"><b>Find the Record.</b> Search the archive — a name, a bill number, or an issue.</div>';
-        html += askBlock();
         html += connectionsBlock();
         html += savedBlock();
         html += teamBlock();
@@ -4682,17 +4656,6 @@
       panel.querySelectorAll('[data-ans-act]').forEach(function (el) {
         el.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
         el.addEventListener('click', function (ev) { ev.stopPropagation(); runAnswerAction(el.getAttribute('data-ans-act')); });
-      });
-      // Question starters — fill the box and answer immediately.
-      panel.querySelectorAll('[data-ask]').forEach(function (el) {
-        el.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
-        el.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          input.value = el.getAttribute('data-ask') || '';
-          try { input.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { render(input.value); }
-          try { input.focus(); } catch (e) {}
-          setActive(-1);
-        });
       });
       // Related connection chips — navigate to the linked person / issue / spotlight.
       panel.querySelectorAll('.pdx-eye-rel-chip').forEach(function (el) {
