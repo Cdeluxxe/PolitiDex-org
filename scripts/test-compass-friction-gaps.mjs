@@ -371,5 +371,126 @@ await test("public form kinds map to user_submitted reasons", () => {
     assert.equal(clean.page, "/p/massie");
   }
 });
+// ── Read-only token for GET /api/admin/compass-friction-gaps ──
+{
+  const crypto = await import("node:crypto");
+  const mod = await import("../netlify/functions/admin-compass-friction-gaps.mts");
+  const { handle } = mod;
+  const URL_ = "https://politidex.fyi/api/admin/compass-friction-gaps";
+  const READ = "read-only-test-token-0123456789abcdef";
+  const envOn = { COMPASS_FRICTION_READ_TOKEN: READ };
+
+  const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const KID = "test-kid";
+  const auth = await import("../netlify/lib/admin-auth.mjs");
+  const authOpts = { getCerts: async () => ({ [KID]: publicKey.export({ type: "spki", format: "pem" }) }) };
+  const fbToken = (claims = {}) => {
+    const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+    const now = Math.floor(Date.now() / 1000);
+    const body = `${enc({ alg: "RS256", kid: KID, typ: "JWT" })}.${enc({ aud: auth.FIREBASE_PROJECT_ID, iss: `https://securetoken.google.com/${auth.FIREBASE_PROJECT_ID}`, sub: "uid1", exp: now + 600, email: auth.ADMIN_EMAILS[0], ...claims })}`;
+    return `${body}.${crypto.sign("RSA-SHA256", Buffer.from(body), privateKey).toString("base64url")}`;
+  };
+  const call = (method, headers, deps = {}) =>
+    handle(new Request(URL_ + (method === "DELETE" ? "?key=nope" : ""), { method, headers }), {
+      store: createMemoryGapStore(),
+      auth: authOpts,
+      env: envOn,
+      ...deps,
+    });
+
+  await test("read-only token: valid Bearer on GET succeeds when env is set", async () => {
+    const res = await call("GET", { authorization: `Bearer ${READ}` });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.ok, true);
+  });
+
+  await test("read-only token: valid X-Compass-Read-Token on GET succeeds", async () => {
+    const res = await call("GET", { "x-compass-read-token": READ });
+    assert.equal(res.status, 200);
+  });
+
+  await test("read-only token: env value is trimmed before comparing", async () => {
+    const res = await call("GET", { authorization: `Bearer ${READ}` }, { env: { COMPASS_FRICTION_READ_TOKEN: `  ${READ}  \n` } });
+    assert.equal(res.status, 200);
+  });
+
+  await test("read-only token: reads process.env when no env dep is passed", async () => {
+    const prev = process.env.COMPASS_FRICTION_READ_TOKEN;
+    try {
+      process.env.COMPASS_FRICTION_READ_TOKEN = READ;
+      const ok = await handle(new Request(URL_, { headers: { authorization: `Bearer ${READ}` } }), { store: createMemoryGapStore(), auth: authOpts });
+      assert.equal(ok.status, 200);
+      const bad = await handle(new Request(URL_, { headers: { authorization: "Bearer wrong-token-wrong-token-wrong" } }), { store: createMemoryGapStore(), auth: authOpts });
+      assert.equal(bad.status, 401);
+    } finally {
+      if (prev === undefined) delete process.env.COMPASS_FRICTION_READ_TOKEN;
+      else process.env.COMPASS_FRICTION_READ_TOKEN = prev;
+    }
+  });
+
+  await test("read-only token: wrong, short, longer, or empty token on GET is rejected with 401", async () => {
+    for (const t of ["wrong-token-wrong-token-wrong-xx", READ.slice(0, -1), READ + "x", READ.toUpperCase(), ""]) {
+      const res = await call("GET", { authorization: `Bearer ${t}` });
+      assert.equal(res.status, 401, JSON.stringify(t));
+      const res2 = await call("GET", { "x-compass-read-token": t || " " });
+      assert.equal(res2.status, 401, "alt " + JSON.stringify(t));
+    }
+    const none = await call("GET", {});
+    assert.equal(none.status, 401);
+  });
+
+  await test("read-only token: unset, blank, or short COMPASS_FRICTION_READ_TOKEN never grants access", async () => {
+    const short = "short-token-123";
+    for (const env of [{}, { COMPASS_FRICTION_READ_TOKEN: "" }, { COMPASS_FRICTION_READ_TOKEN: "   " }, { COMPASS_FRICTION_READ_TOKEN: short }, { COMPASS_FRICTION_READ_TOKEN: "  " + "x".repeat(23) + "  " }]) {
+      for (const presented of [short, "", "x".repeat(23), READ]) {
+        const res = await call("GET", { authorization: `Bearer ${presented}` }, { env });
+        assert.equal(res.status, 401, JSON.stringify({ env, presented }));
+        const res2 = await call("GET", { "x-compass-read-token": presented || "x" }, { env });
+        assert.equal(res2.status, 401, "alt " + JSON.stringify({ env, presented }));
+      }
+    }
+    // Exactly 24 chars is allowed.
+    const exact = "y".repeat(24);
+    const ok = await call("GET", { authorization: `Bearer ${exact}` }, { env: { COMPASS_FRICTION_READ_TOKEN: exact } });
+    assert.equal(ok.status, 200);
+  });
+
+  await test("read-only token: non-GET requests with the valid read-only token are rejected", async () => {
+    for (const method of ["DELETE", "POST", "PATCH", "PUT"]) {
+      const res = await call(method, { authorization: `Bearer ${READ}` });
+      assert.equal(res.status, 401, method);
+      const res2 = await call(method, { "x-compass-read-token": READ });
+      assert.equal(res2.status, 401, "alt " + method);
+      assert.equal(mod.hasReadOnlyToken(new Request(URL_, { method, headers: { authorization: `Bearer ${READ}` } }), envOn), false, method);
+    }
+  });
+
+  await test("read-only token: Firebase curator auth stays intact", async () => {
+    // Curator GET and DELETE still work, with or without the read token configured.
+    for (const env of [envOn, {}]) {
+      const g = await call("GET", { authorization: `Bearer ${fbToken()}` }, { env });
+      assert.equal(g.status, 200);
+      const d = await call("DELETE", { authorization: `Bearer ${fbToken()}` }, { env });
+      assert.notEqual(d.status, 401);
+      assert.notEqual(d.status, 403);
+    }
+    // Signed-in non-curator is still 403, even when presenting the read token in the alt header on DELETE.
+    const other = await call("GET", { authorization: `Bearer ${fbToken({ email: "someone@example.com" })}` });
+    assert.equal(other.status, 403);
+    const otherDel = await call("DELETE", { authorization: `Bearer ${fbToken({ email: "someone@example.com" })}`, "x-compass-read-token": READ });
+    assert.equal(otherDel.status, 403);
+    // Expired curator token is still 401.
+    const expired = await call("GET", { authorization: `Bearer ${fbToken({ exp: Math.floor(Date.now() / 1000) - 10 })}` });
+    assert.equal(expired.status, 401);
+    // Curator DELETE with only the read token is rejected.
+    const del = await call("DELETE", { authorization: `Bearer ${READ}` });
+    assert.equal(del.status, 401);
+    // A wrong read token alongside a valid curator Bearer still works on GET.
+    const mixed = await call("GET", { authorization: `Bearer ${fbToken()}`, "x-compass-read-token": "nope" });
+    assert.equal(mixed.status, 200);
+  });
+}
+
 console.log((failed ? "✗" : "✓") + " compass friction gaps: " + passed + " passed, " + failed + " failed");
 if (failed) process.exit(1);

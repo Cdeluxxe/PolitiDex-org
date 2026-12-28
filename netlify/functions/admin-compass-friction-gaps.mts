@@ -2,9 +2,15 @@
 // GET / DELETE /api/admin/compass-friction-gaps — Compass Friction & Gap summary
 // ─────────────────────────────────────────────────────────────────────────────
 // Curator-only (same Firebase curator auth as /api/admin/compass-gaps).
+// GET also accepts a read-only bearer token (COMPASS_FRICTION_READ_TOKEN) so the
+// weekly Compass Gap & Friction Review routine can read the queue headlessly.
+// Send it as `Authorization: Bearer <token>` or `X-Compass-Read-Token: <token>`.
+// The read-only token is ignored for every non-GET method, and it is disabled
+// when the env var is unset or shorter than 24 characters.
 // GET  ?category=<category>&limit=<n>  -> totals plus top gaps by category and frequency
 // DELETE ?key=<key>                   -> mark one logged gap resolved
 
+import crypto from "node:crypto";
 import type { Config } from "@netlify/functions";
 import { requireAdmin } from "../lib/admin-auth.mjs";
 import {
@@ -25,10 +31,43 @@ const json = (status: number, body: unknown) =>
 export type Deps = {
   auth?: any;
   store?: any;
+  env?: Record<string, string | undefined>;
 };
 
+export const READ_TOKEN_MIN_LENGTH = 24;
+
+const sha256 = (s: string) => crypto.createHash("sha256").update(s, "utf8").digest();
+
+/** Constant-time equality over SHA-256 digests, so length never leaks or throws. */
+function digestEqual(a: string, b: string): boolean {
+  return crypto.timingSafeEqual(sha256(a), sha256(b));
+}
+
+/**
+ * True only for a GET that presents the configured read-only token.
+ * Never true for other methods, and never true when the env var is unset,
+ * blank, or shorter than READ_TOKEN_MIN_LENGTH.
+ */
+export function hasReadOnlyToken(req: Request, env: Record<string, string | undefined> = process.env): boolean {
+  if (req.method !== "GET") return false;
+  const expected = String(env.COMPASS_FRICTION_READ_TOKEN ?? "").trim();
+  if (expected.length < READ_TOKEN_MIN_LENGTH) return false;
+  const candidates: string[] = [];
+  const header = (req.headers.get("authorization") || "").trim();
+  const m = header.match(/^Bearer\s+(.+)$/i);
+  if (m) candidates.push(m[1].trim());
+  const alt = (req.headers.get("x-compass-read-token") || "").trim();
+  if (alt) candidates.push(alt);
+  let matched = false;
+  for (const c of candidates) {
+    if (c && digestEqual(c, expected)) matched = true;
+  }
+  return matched;
+}
+
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
-  const who = await requireAdmin(req, deps.auth);
+  const readOnly = hasReadOnlyToken(req, deps.env ?? process.env);
+  const who = readOnly ? { ok: true as const, status: 200 } : await requireAdmin(req, deps.auth);
   if (!who.ok) {
     return json(who.status, {
       error: who.status === 401 ? "sign in required" : "not the curator account",
