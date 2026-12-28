@@ -41,7 +41,7 @@ const eq = (a, b, m) => ok(a === b, m + " (got " + JSON.stringify(a) + ", want "
     kind: "position", chamber: "executive", measureType: "executive_order", actionType: "executive_order",
     number: "EO " + n, title: "Executive Order " + n, date: "2025-0" + ((n % 9) + 1) + "-10", position: "issued",
     source: { url: "https://example.test/eo" + n, label: "Federal Register" },
-    issues: [{ issueKey: issue, weight: 100, isPrimary: true, supportMeaning: "yea_supports" }],
+    issues: [{ issueKey: issue, isPrimary: true, supportMeaning: "yea_supports" }],
   });
   const one = stated[0], three = stated[1];
   win.PDXVotingRecord._records[PID] = [eo(1, one), eo(2, three), eo(3, three), eo(4, three)];
@@ -131,14 +131,14 @@ const eq = (a, b, m) => ok(a === b, m + " (got " + JSON.stringify(a) + ", want "
       position: "yea", isProcedural: false, title: "One Big Beautiful Bill Act",
       source: { url: "https://www.congress.gov/roll-call-vote/11", label: "Congress.gov" },
       issues: [
-        { issueKey: ISSUE, weight: 100, isPrimary: true, supportMeaning: "yea_supports" },
-        { issueKey: "healthcare", weight: 60, isPrimary: false, supportMeaning: "yea_opposes" },
-        { issueKey: "border_security", weight: 40, isPrimary: false, supportMeaning: "yea_supports" },
+        { issueKey: ISSUE, isPrimary: true, supportMeaning: "yea_supports" },
+        { issueKey: "healthcare", isPrimary: false, supportMeaning: "yea_opposes" },
+        { issueKey: "border_security", isPrimary: false, supportMeaning: "yea_supports" },
       ] },
     { kind: "vote", rollcallId: 9, measureId: 109, number: "H.R. 9", date: "2025-03-11", action: "On Passage",
       position: "yea", isProcedural: false, title: "Taxpayer Relief Act",
       source: { url: "https://www.congress.gov/roll-call-vote/9", label: "Congress.gov" },
-      issues: [{ issueKey: ISSUE, weight: 90, isPrimary: true, supportMeaning: "yea_supports" }] },
+      issues: [{ issueKey: ISSUE, isPrimary: true, supportMeaning: "yea_supports" }] },
   ];
   ctx.PDXVotingRecord._records[EMPTY] = [];
   const C = ctx.window.PDXConsistency;
