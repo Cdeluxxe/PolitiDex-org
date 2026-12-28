@@ -7477,6 +7477,40 @@
   // clause and the per-class inventory — is an all-terms count, and a block whose
   // heading says "80 across 37 issues" over rows counted from one term hands the
   // reader two denominators and calls them one.
+  // Normalised document key for lens matching: trimmed, lower-cased, single spaces.
+  function _stExecLensKey(s) {
+    return String(s == null ? '' : s).trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+  // The documents the active lens keeps for this figure, or null when no lens
+  // filter applies (All Actions, no lens API, or records not loaded yet).
+  function _stExecLensKeep(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (!VR || typeof VR.billFocusLens !== 'function' || typeof VR.memberRecords !== 'function') return null;
+      var lens = VR.billFocusLens() || 'all';
+      if (lens !== 'focused' && lens !== 'bundled') return null;
+      var recs = VR.memberRecords(pid);
+      if (!recs || typeof recs.length !== 'number') return null;
+      var keep = { nums: Object.create(null), urls: Object.create(null) };
+      for (var i = 0; i < recs.length; i++) {
+        var rec = recs[i];
+        if (!rec) continue;
+        var n = _stExecLensKey(rec.number);
+        if (n) keep.nums[n] = 1;
+        var u = _stExecLensKey(rec.source && rec.source.url);
+        if (u) keep.urls[u] = 1;
+      }
+      return keep;
+    } catch (e) { return null; }
+  }
+  function _stExecInLens(a, keep) {
+    if (!a || !keep) return true;
+    var n = _stExecLensKey(a.documentId);
+    if (n && keep.nums[n]) return true;
+    var u = _stExecLensKey(a.sourceUrl);
+    if (u && keep.urls[u]) return true;
+    return false;
+  }
   function _stExecDisplayIndex(r, opts) {
     try {
       if (!r || r.lane !== 'exec' || !r.pid || !r.key) return null;
@@ -7484,6 +7518,20 @@
       if (!XR || typeof XR.issue !== 'function') return null;
       var res = XR.issue(r.pid, r.key, opts || null) || {};
       var acts = res.actions || [];
+      // THE LENS APPLIES TO THE DISPLAY COUNTS TOO. The score, the verdict and the
+      // evidence count on an executive row are read off PDXVotingRecord.memberRecords(),
+      // which narrows to the active Focused / Bundled lens. This index read the whole
+      // seeded action list regardless, so under Focused a card could print
+      // "Backed up · 100% (16/16 actions)" beside "10 advanced · 6 against". Keep only
+      // the actions whose document is in the lens-filtered records, so counts, depth,
+      // percentage and verdict all describe the same set. A signed or vetoed law is
+      // "Public Law 119-21" in the seed and "H.R. 1" in the records, so a document
+      // matches on its document ID OR its source URL. All Actions is untouched, and so
+      // is every lens while the records have not loaded (memberRecords returns null).
+      var lensKeep = _stExecLensKeep(r.pid);
+      if (lensKeep) {
+        acts = acts.filter(function (a) { return _stExecInLens(a, lensKeep); });
+      }
       var idx = { issueKey: r.key, token: 'record_exec', lead: null,
                   characterised: false, counted: false,
                   judged: 0, advances: 0, opposes: 0, advanceScore: 0, opposeScore: 0,
