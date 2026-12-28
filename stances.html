@@ -845,7 +845,7 @@
        remove or sync pull; other tabs arrive through the storage event; and a
        pageshow covers a back/forward restore. Clicking it goes to the Issue
        Guide intro on the browse view (opening it), or to the open issue's own
-       "Set your stance" block when an issue is open, so a reader at 0 can
+       "Adopt this stance" card when an issue is open, so a reader at 0 can
        start right away.
        ═══════════════════════════════════════════════════════════════════ -->
   <script>
@@ -926,7 +926,8 @@
       try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
     }
     chip.addEventListener('click', function () {
-      var detail = document.querySelector('#sl-body .sl-detail [data-ig-stance]') ||
+      var detail = document.querySelector('#sl-body .sl-detail [data-sl-adoptwrap]') ||
+        document.querySelector('#sl-body .sl-detail [data-ig-stance]') ||
         document.querySelector('#sl-body .sl-detail [data-ig-guide]');
       if (detail) { scrollToEl(detail); return; }
       var intro = document.getElementById('ig-intro');

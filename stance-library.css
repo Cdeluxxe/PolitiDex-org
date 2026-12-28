@@ -167,6 +167,31 @@
 .sl-bar-sup { background: #2dd4a4; }
 .sl-bar-opp { background: #f8715a; }
 .sl-bar-mix { background: #f5c142; }
+/* Stance split percentages (support / oppose / mixed), same colours as the bar. */
+.sl-split--card { margin-bottom: 0.5rem; }
+.sl-split--card .sl-bar { margin-bottom: 0.3rem; }
+.sl-split-legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.35rem;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.74rem; letter-spacing: 0.02em;
+  color: #9fb4d4; line-height: 1.3;
+}
+.sl-split-item { display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+.sl-split-item b { font-weight: 700; }
+.sl-split-dot { display: inline-block; width: 0.45rem; height: 0.45rem; border-radius: 50%; flex: none; }
+.sl-split-sep { color: #5f7396; }
+.sl-split-sup, .sl-split-sup b { color: #4fd6b3; }
+.sl-split-opp, .sl-split-opp b { color: #ff9d84; }
+.sl-split-mix, .sl-split-mix b { color: #f5c142; }
+.sl-split--empty { font-family: 'Barlow Condensed', sans-serif; font-size: 0.74rem; color: #8ea4c6; margin-bottom: 0.5rem; }
+.sl-split--detail { margin-top: 0.6rem; max-width: 34rem; }
+.sl-bar--detail { height: 9px; border-radius: 5px; margin-bottom: 0.4rem; }
+.sl-split--detail .sl-split-legend { font-size: 0.86rem; gap: 0.2rem 0.5rem; }
+.sl-split--detail .sl-split-dot { width: 0.55rem; height: 0.55rem; }
+.sl-split-n { color: #8ea4c6; font-weight: 400; }
+.sl-split-note { margin-top: 0.2rem; font-size: 0.74rem; color: #7f93b6; }
+.sl-split-note b { color: #c4d5f0; font-weight: 600; }
+.sl-split--detail.sl-split--empty { margin-bottom: 0; font-size: 0.82rem; }
+.sl-split--detail.sl-split--empty b { color: #c4d5f0; }
 .sl-card-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; color: #9fb4d4;
@@ -260,10 +285,37 @@
 }
 .sl-dhead-title {
   font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 1.5rem;
-  color: #eef4ff; line-height: 1.15; margin: 0.1rem 0 0.35rem;
+  /* The big issue title wears its topic colour; --pdx-ic-ink is the issue-colors.js
+     text tone already lifted for contrast on the dark navy background. */
+  color: var(--pdx-ic-ink, #eef4ff); line-height: 1.15; margin: 0.1rem 0 0.35rem;
 }
 .sl-dhead-sub { color: #9fb4d4; font-size: 0.9rem; }
 .sl-dhead-sub strong { color: #eaf1ff; }
+/* Stance-coloured counts in the detail summary (same hues as the split bar). */
+.sl-dhead-sub .sl-cnt, .sl-dhead-sub .sl-cnt strong { font-weight: 600; }
+.sl-dhead-sub .sl-split-sup, .sl-dhead-sub .sl-split-sup strong { color: #4fd6b3; }
+.sl-dhead-sub .sl-split-opp, .sl-dhead-sub .sl-split-opp strong { color: #ff9d84; }
+.sl-dhead-sub .sl-split-mix, .sl-dhead-sub .sl-split-mix strong { color: #f5c142; }
+.sl-dhead-sub .sl-cnt-none, .sl-dhead-sub .sl-cnt-none strong { color: #9fb4d4; }
+/* Topic colour on the issue detail header, from the same --pdx-ic tokens the cards use. */
+.sl-dhead {
+  border-color: var(--pdx-ic-soft, rgba(96, 165, 250, 0.16));
+  border-left: 4px solid var(--pdx-ic, rgba(96, 165, 250, 0.55));
+  background:
+    linear-gradient(120deg, var(--pdx-ic-wash, rgba(96, 165, 250, 0.06)), transparent 60%),
+    linear-gradient(160deg, rgba(18, 28, 48, 0.85), rgba(11, 18, 33, 0.92));
+  box-shadow: inset 0 1px 0 var(--pdx-ic-soft, transparent), 0 0 28px -14px var(--pdx-ic, transparent);
+}
+.sl-dhead-topic {
+  display: inline-block; vertical-align: middle;
+  color: var(--pdx-ic-ink, #a5b8da);
+  background: var(--pdx-ic-soft, rgba(96, 165, 250, 0.1));
+  border: 1px solid var(--pdx-ic, rgba(96, 165, 250, 0.22));
+  border-radius: 999px; padding: 0.05rem 0.5rem; letter-spacing: 0.06em;
+}
+.sl-dhead-ico {
+  filter: drop-shadow(0 0 10px var(--pdx-ic-soft, transparent));
+}
 .sl-dactions { display: flex; flex-direction: column; gap: 0.45rem; flex: none; }
 .sl-btn {
   cursor: pointer; border-radius: 0.55rem; padding: 0.5rem 0.85rem;
@@ -409,11 +461,19 @@
    Sits under the issue detail header. Turns "where THEY stand" into "where YOU
    stand" in one tap. Position colors reuse the app's four-state vocabulary.
    ═══════════════════════════════════════════════════════════════════════════ */
+/* Adopt-this-stance hero card: elevated, gold + topic accent, subtle glow. */
 .sl-adopt {
-  background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), rgba(96, 165, 250, 0.05));
-  border: 1px solid rgba(250, 204, 21, 0.28); border-radius: 0.9rem;
-  padding: 0.9rem 1rem; margin: 0 0 1.25rem;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem;
+  position: relative;
+  background:
+    linear-gradient(120deg, rgba(250, 204, 21, 0.12), transparent 55%),
+    linear-gradient(300deg, var(--pdx-ic-wash, rgba(96, 165, 250, 0.08)), transparent 60%),
+    linear-gradient(160deg, rgba(20, 30, 52, 0.96), rgba(11, 18, 33, 0.98));
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  border-left: 4px solid var(--pdx-ic, #fcd34d);
+  border-radius: 1rem;
+  padding: 1.05rem 1.15rem; margin: 0 0 1.35rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.1rem;
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.85), 0 0 26px -12px rgba(250, 204, 21, 0.45);
 }
 .sl-adopt.is-set { border-color: rgba(74, 222, 128, 0.4); background: linear-gradient(135deg, rgba(74, 222, 128, 0.09), rgba(13, 21, 38, 0.4)); }
 .sl-adopt-lead { display: flex; flex-direction: column; gap: 0.1rem; margin-right: 0.35rem; }
@@ -423,6 +483,22 @@
 }
 .sl-adopt-q { font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; color: #eef4ff; }
 .sl-adopt-q em { font-style: normal; color: #fcd34d; }
+.sl-adopt-q { font-size: 1.3rem; font-weight: 700; }
+.sl-adopt-issue {
+  flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem;
+  padding: 0.45rem 0.8rem; border-radius: 0.7rem;
+  background: var(--pdx-ic-soft, rgba(96, 165, 250, 0.08));
+  border: 1px solid var(--pdx-ic, rgba(96, 165, 250, 0.25));
+}
+.sl-adopt-issue-lbl {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 0.66rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: #9fb4d4;
+}
+.sl-adopt-issue-name {
+  font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 1.08rem; line-height: 1.2;
+  color: var(--pdx-ic-ink, #eef4ff);
+}
+.sl-adopt-issue-sub { font-size: 0.8rem; color: #b9c8e0; line-height: 1.35; }
 .sl-adopt-btns { display: inline-flex; gap: 0.4rem; flex-wrap: wrap; }
 .sl-adopt-btn {
   cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
@@ -431,6 +507,10 @@
   font-family: 'Barlow', sans-serif; font-size: 0.9rem; font-weight: 600;
   transition: transform 0.12s, border-color 0.12s, background 0.12s, color 0.12s;
 }
+/* Stance buttons wear their standard colours before they are picked. */
+.sl-adopt-btn.is-support { background: rgba(74, 222, 128, 0.1); border-color: rgba(74, 222, 128, 0.55); color: #86efac; }
+.sl-adopt-btn.is-oppose { background: rgba(248, 113, 113, 0.1); border-color: rgba(248, 113, 113, 0.55); color: #fca5a5; }
+.sl-adopt-btn.is-mixed { background: rgba(250, 204, 21, 0.1); border-color: rgba(250, 204, 21, 0.55); color: #fde68a; }
 .sl-adopt-btn:hover { transform: translateY(-1px); color: #fff; border-color: rgba(255, 255, 255, 0.3); }
 .sl-adopt-btn.is-support.is-on { background: rgba(74, 222, 128, 0.2); border-color: #4ade80; color: #bbf7d0; }
 .sl-adopt-btn.is-oppose.is-on { background: rgba(248, 113, 113, 0.2); border-color: #f87171; color: #fecaca; }
@@ -574,7 +654,7 @@
 .ig-crumb.is-here { color: #f4f7ff; font-weight: 600; }
 .ig-fam-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.45rem; }
 .ig-fam-lbl { font: 700 0.7rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #f0a35e; margin-right: 0.2rem; }
-.ig-fam-pill { cursor: pointer; padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid rgba(159,180,212,0.25); background: rgba(255,255,255,0.03); color: #d5e0f2; font-size: 0.78rem; }
+.ig-fam-pill { cursor: pointer; padding: 0.25rem 0.55rem; border-radius: 999px; border: 1px solid var(--pdx-ic, rgba(159,180,212,0.25)); background: var(--pdx-ic-soft, rgba(255,255,255,0.03)); color: var(--pdx-ic-ink, #d5e0f2); font-size: 0.78rem; }
 .ig-fam-pill:hover { border-color: rgba(241,207,106,0.5); }
 .ig-picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
 .ig-pick { cursor: pointer; min-height: 40px; padding: 0.4rem 0.8rem; border-radius: 0.6rem; border: 1px solid rgba(159,180,212,0.28); background: rgba(255,255,255,0.04); color: #e6eefc; font: 700 0.86rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.04em; }
@@ -606,3 +686,28 @@ html.ig-drawer-open, html.ig-drawer-open body { overflow: hidden; }
 .ig-cardwrap { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
 .ig-cardwrap > .sl-card { flex: 1 1 auto; width: 100%; }
 .ig-cardwrap > .ig-btn { align-self: flex-end; margin-left: 0; min-height: 30px; }
+
+/* Politician list quick filter + Show more */
+.sl-polfilter {
+  display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem;
+  padding: 0.4rem 0.7rem; border-radius: 0.65rem;
+  border: 1px solid rgba(96, 165, 250, 0.22); background: rgba(13, 21, 38, 0.7); color: #8ea4c6;
+}
+.sl-polfilter:focus-within { border-color: rgba(96, 165, 250, 0.55); }
+.sl-polfilter-input {
+  flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+  color: #eaf1ff; font: 500 0.9rem/1.3 'Barlow', sans-serif;
+}
+.sl-polfilter-input::placeholder { color: #6f84a8; }
+.sl-polfilter-n { flex: none; font-family: 'Barlow Condensed', sans-serif; font-size: 0.78rem; color: #9fb4d4; }
+.sl-more {
+  display: block; margin: 0.8rem auto 0.2rem; cursor: pointer;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  border: 1px solid rgba(241, 207, 106, 0.5); background: rgba(241, 207, 106, 0.1); color: #f6dc8a;
+  font: 700 0.84rem/1 'Barlow Condensed', sans-serif; letter-spacing: 0.04em;
+}
+.sl-more:hover { background: rgba(241, 207, 106, 0.18); color: #fff3c4; }
+.sl-more[hidden], .sl-pol[hidden], .sl-sec[hidden], .sl-sec-empty[hidden] { display: none !important; }
+.sl-sec-empty { padding: 0.6rem 0; color: #8ea4c6; font-size: 0.86rem; }
+.sl-polfilter-empty { margin: -0.2rem 0 0.6rem; color: #9fb4d4; font-size: 0.86rem; }
+.sl-polfilter-empty[hidden] { display: none !important; }
