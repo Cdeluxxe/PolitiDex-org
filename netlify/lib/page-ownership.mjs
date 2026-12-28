@@ -1,3 +1,4 @@
+import { primarySourceRejection } from "./primary-source-gate.mjs";
 // ─────────────────────────────────────────────────────────────────────────────
 // page-ownership.mjs — is this item THEIRS? (locker-own-v1 + locker-attrib-v1)
 // ─────────────────────────────────────────────────────────────────────────────
@@ -567,6 +568,22 @@ function hawaiiMemberId(link) {
 }
 
 export function pageOwnership(args = {}, opts = {}) {
+  const result = pageOwnershipCore(args, opts);
+  // primary-source-v1: news, reference pages, "in the news" reposts, letters to
+  // the editor, missing URLs and generic indexes are never stance sources,
+  // including when an attributed quote would otherwise have accepted them.
+  const why = primarySourceRejection({
+    link: args.link,
+    sourceType: args.sourceType,
+    attribution: args.attribution,
+    sourceLabel: args.sourceLabel,
+    title: args.title,
+  }, { ownKind: result.own ? result.kind : "" });
+  if (why) return { own: false, kind: "not_primary_source", reason: why };
+  return result;
+}
+
+function pageOwnershipCore(args = {}, opts = {}) {
   // A Wayback Machine copy is judged as the page it copies (see archivedOriginal).
   const orig = archivedOriginal(args.link);
   if (orig) {
