@@ -65,7 +65,7 @@ t("other positions and ordinary issue keys keep their meaning", () => {
   assert.equal(check("tariffs_prices", "oppose", "Tariff Relief", "I oppose tariff relief."), null);
 });
 t("audit migration is limited to unchanged Pipeline Two cards", () => {
-  const sql = fs.readFileSync(new URL("../netlify/database/migrations/20270101001094_pipeline_two_summary_audit.sql", import.meta.url), "utf8");
+  const sql = fs.readFileSync(new URL("../netlify/database/migrations/20270101001105_pipeline_two_summary_audit.sql", import.meta.url), "utf8");
   const statements = sql.split("--> statement-breakpoint");
   assert.equal(statements.length, 4);
   for (const s of statements) {
