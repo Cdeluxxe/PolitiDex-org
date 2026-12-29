@@ -180,7 +180,7 @@ const index = P.buildExecIndex(seed);
   ok(byDoc("Public Law 119-21").issues.some(m => m.issueKey === "insurer_subsidy_distortion" && m.direction === "advances"), "7: Public Law 119-21 advances insurer_subsidy_distortion");
   ok(byDoc("Public Law 119-21").issues.some(m => m.issueKey === "aca_subsidies" && m.direction === "opposes"), "7: Public Law 119-21 opposes aca_subsidies");
 
-  const mig = R("netlify/database/migrations/20270101001089_insurer_subsidy_distortion_add_mappings.sql");
+  const mig = R("netlify/database/migrations/20270101001095_insurer_subsidy_distortion_add_mappings.sql");
   ok(mig.includes("'H.R. 1319', 'H.R. 5376'") && mig.includes("'H.R. 191', 'S.J.Res. 197'") && mig.includes("'insurer_subsidy_distortion'"),
     "7: migration maps qualifying ACA subsidy bills/votes to insurer_subsidy_distortion");
 }
