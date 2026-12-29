@@ -339,6 +339,15 @@
             "<div class=\"mb-note\">" + esc(sourceLabel(row)) + (row.raisedCycle ? " · " + esc(row.raisedCycle) + " cycle" : "") + "</div>";
         }
       }
+      node.querySelectorAll("span").forEach(function (badge) {
+        var txt = badge.textContent || "";
+        if (badge.children.length === 0 && /RAISED\s*$/.test(txt)) {
+          badge.textContent = "💰 " + money(row.raised) + " raised" + (row.raisedCycle ? " · " + row.raisedCycle + " cycle" : "");
+        } else if (badge.children.length === 0 && /BY FUNDING\s*$/.test(txt)) {
+          badge.hidden = true;
+          badge.style.display = "none";
+        }
+      });
       if (href) { node.setAttribute("role", "link"); node.setAttribute("tabindex", "0"); }
       return "<div class=\"mb-rich\">" + node.outerHTML + "</div>";
     }
@@ -485,13 +494,13 @@
     st.id = "mb-css";
     st.textContent = "#pdx-money-browser{max-width:72rem;margin:0 auto 1.5rem;padding:0}" +
       ".mb-tabs{display:flex;gap:.4rem;position:sticky;top:0;z-index:5;background:#07111f;padding:.6rem 0}" +
-      ".mb-tab,.mb-chip,.mb-tile,.mb-more{min-height:44px;border-radius:999px;border:1px solid rgba(201,153,47,.45);background:transparent;color:#e3c176;font:700 .78rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;cursor:pointer}" +
+      ".mb-quick{flex-wrap:nowrap;overflow-x:auto}.mb-tab,.mb-chip,.mb-tile,.mb-more{min-height:44px;border-radius:999px;border:1px solid rgba(201,153,47,.45);background:transparent;color:#e3c176;font:700 .78rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;cursor:pointer}" +
       ".mb-chip{flex:0 0 auto;white-space:nowrap}.mb-filters label{min-width:0}.mb-filters .mb-chips{grid-column:1/-1}#follow-the-money{padding-top:1.5rem!important}#follow-the-money>.text-center{margin-bottom:1rem!important}.mb-tab{flex:1 1 0;padding-left:.3rem;padding-right:.3rem;letter-spacing:.02em}" +
       ".mb-tab[aria-selected=true],.mb-chip[aria-pressed=true]{background:rgba(201,153,47,.2)}" +
       ".mb-quick,.mb-chips,.mb-views{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem 0;-webkit-overflow-scrolling:touch}" +
       ".mb-quick span{align-self:center;color:#9fb4d4;font:700 .7rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}" +
-      ".mb-tile{border-radius:.8rem;white-space:nowrap}" +
-      ".mb-filters{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.4rem 0}" +
+      ".mb-tile{border-radius:.8rem;white-space:nowrap;flex:0 0 auto}" +
+      ".mb-filters{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.4rem 0}.mb-filters>label:first-child{grid-column:1/-1}" +
       ".mb-filters label{display:flex;flex-direction:column;gap:.2rem;color:#9fb4d4;font:600 .72rem 'Barlow',sans-serif}" +
       ".mb-filters input,.mb-filters select{min-height:44px;border-radius:.6rem;border:1px solid rgba(159,180,212,.35);background:#0c1a2e;color:#e8eef8;padding:.4rem .6rem;font-size:16px}" +
       ".mb-count{color:#e3c176;font:700 .85rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}" +
