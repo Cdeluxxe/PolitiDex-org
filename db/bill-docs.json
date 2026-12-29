@@ -7208,7 +7208,7 @@
     }
    ],
    "st": "adopted",
-   "sl": "Adopted",
+   "sl": "Adopted (doesn't go to the president)",
    "o": {
     "c": "house",
     "d": "2025-02-18"
@@ -7280,7 +7280,7 @@
     }
    ],
    "st": "adopted",
-   "sl": "Adopted",
+   "sl": "Adopted (doesn't go to the president)",
    "o": {
     "c": "house",
     "d": "2026-04-20"
@@ -7330,7 +7330,7 @@
     {
      "i": "Congress and War Powers",
      "k": "war_powers",
-     "l": "Would have ended Iran hostilities absent congressional authorization; the House agreed to it 214-208, then the Senate rejected it.",
+     "l": "Would end Iran hostilities absent congressional authorization; the House agreed to it 214-208, then the Senate rejected it.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89"
     },
@@ -7607,7 +7607,7 @@
     }
    ],
    "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "sl": "Passed House",
    "o": {
     "c": "house",
     "d": "2026-07-18"
@@ -7652,7 +7652,7 @@
     }
    ],
    "st": "passed_house",
-   "sl": "Passed the House — not law",
+   "sl": "Passed House",
    "o": {
     "c": "house",
     "d": "2026-11-10"
@@ -65131,7 +65131,7 @@
     }
    ],
    "st": "vetoed",
-   "sl": "Failed — vetoed by the Governor",
+   "sl": "Passed the Legislature, vetoed",
    "o": {
     "c": "house",
     "d": "2025-01-23"
@@ -70661,7 +70661,7 @@
     }
    ],
    "st": "vetoed",
-   "sl": "Failed — vetoed by the Governor",
+   "sl": "Passed the Legislature, vetoed",
    "o": {
     "c": "senate",
     "d": "2025-02-19"

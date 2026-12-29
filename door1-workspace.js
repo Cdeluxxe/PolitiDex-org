@@ -1114,6 +1114,10 @@
         var mean = mm ? String(mm.supportMeaning || '') : '';
         if (mean) s.meaning = (s.meaning && s.meaning !== mean) ? 'both_sides' : mean;
         s.key = key;
+        if (!s.status && it.status) s.status = String(it.status);
+        if (!s.measureType && it.measureType) s.measureType = String(it.measureType);
+        if (!s.chamber && it.chamber) s.chamber = String(it.chamber);
+        if (it.execAction && !s.status && it.actionClass && it.actionClass !== 'signed_law' && it.actionClass !== 'vetoed_law') { s.status = 'issued'; s.measureType = s.measureType || 'executive_action'; }
         s.seen = true;
         if (it.isProcedural) s.proc = true; else s.subst = true;
         addName(side === true ? s.adv : side === false ? s.opp : s.none, r.name);
@@ -2140,13 +2144,15 @@
   var LAW_LABEL = {
     enacted: 'Enacted',
     failed: 'Did not pass',
-    vetoed: 'Vetoed',
+    vetoed: 'Passed Congress, vetoed',
     passed_house: 'Passed House',
     passed_senate: 'Passed Senate',
     passed_both: 'Passed House and Senate',
     pending: 'Pending',
     introduced: 'Introduced',
     adopted: 'Adopted',
+    agreed_to: 'Adopted',
+    issued: 'Issued',
     confirmed: 'Confirmed'
   };
   function billStatusIndex() {
@@ -2167,8 +2173,45 @@
     } catch (e) {}
     return map;
   }
-  function lawOf(status) {
+  function plainStatus(st, m) {
+    st = String(st || ''); m = m || {};
+    var num = String(m.number || m.n || ''), type = String(m.measureType || m.type || ''), ch = String(m.chamber || m.c || '').toLowerCase();
+    var sit = String(m.sit || m.sitting || m.congress || m.s || '');
+    if (st === 'vetoed') return (ch && !/^(house|senate|joint|executive)$/.test(ch)) || (sit && !/^\d+$/.test(sit)) ? 'Passed the Legislature, vetoed' : 'Passed Congress, vetoed';
+    if ((st === 'enacted' || st === 'issued') && (ch === 'executive' || /^(executive_order|proclamation|memorandum|directive|executive_action)$/.test(type))) return 'Issued';
+    if (/^[HS]\.?\s*Con\.?\s*Res/i.test(num)) {
+      if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return "Adopted (doesn't go to the president)";
+      if (st === 'passed_house') return 'Passed House';
+      if (st === 'passed_senate') return 'Passed Senate';
+    }
+    if (st === 'agreed_to' || st === 'adopted') return 'Adopted';
+    return '';
+  }
+  // A concurrent resolution that cleared one chamber and then stalled in the
+  // other says both, off its official history.
+  function stalledConRes(id) {
+    if (!/\|[HS]\.?\s*Con\.?\s*Res/i.test(id)) return '';
+    try {
+      var d = _official && _official.docs && _official.docs[id];
+      var h = d && Array.isArray(d.h) ? d.h : [], won = '', lost = '';
+      h.forEach(function (x) {
+        var a = String((x && x[1]) || ''), p = /^Passed the (House|Senate)\b/i.exec(a), f = /^Failed on the (House|Senate) floor/i.exec(a);
+        if (p) won = p[1];
+        if (f) lost = f[1];
+      });
+      if (!won) return '';
+      return 'Passed ' + won + (lost && lost !== won ? ', failed in ' + lost : ', not in ' + (won === 'House' ? 'Senate' : 'House'));
+    } catch (e) { return ''; }
+  }
+  function lawOf(status, m) {
     var st = String(status || '');
+    var plain = m ? plainStatus(st, m) : '';
+    if (plain === 'Issued') return { group: 'not', kind: 'issued', label: plain };
+    if (plain) return { group: 'not', kind: /^Adopted/.test(plain) ? 'adopted' : st.replace(/[^a-z_]/g, ''), label: plain };
+    if (st === 'failed' && m) {
+      var both = stalledConRes(String(m.sit || '') + '|' + String(m.number || ''));
+      if (both) return { group: 'not', kind: 'failed', label: both };
+    }
     if (st === 'enacted') return { group: 'law', kind: 'enacted', label: LAW_LABEL.enacted };
     if (!st) return { group: 'not', kind: 'unknown', label: 'Not enacted' };
     return { group: 'not', kind: st.replace(/[^a-z_]/g, ''), label: LAW_LABEL[st] || 'Not enacted' };
@@ -2176,7 +2219,7 @@
   function billLawStatus(m) {
     var map = billStatusIndex();
     var k = String((m && m.sit) || '') + '|' + String((m && m.number) || '');
-    return lawOf(map[k] || '');
+    return lawOf(map[k] || (m && m.status) || '', m);
   }
   function lawFilterHtml(led) {
     var law = 0, not = 0;
@@ -2371,8 +2414,10 @@
     var pills = document.querySelectorAll('[data-pdx-law-pill]');
     for (var i = 0; i < pills.length; i++) {
       var p = pills[i];
-      var raw = map[p.getAttribute('data-pdx-law-pill')] || '';
-      var st = lawOf(raw);
+      var pid = String(p.getAttribute('data-pdx-law-pill') || ''), bar = pid.indexOf('|');
+      var raw = map[pid] || p.getAttribute('data-pdx-law-raw') || '';
+      var st = lawOf(raw, { sit: bar >= 0 ? pid.slice(0, bar) : '', number: pid.slice(bar + 1),
+        measureType: p.getAttribute('data-pdx-law-type') || '', chamber: p.getAttribute('data-pdx-law-ch') || '' });
       if (raw === 'pending' && pendingIsIntroduced(p.getAttribute('data-pdx-law-pill'))) {
         st = { group: 'not', kind: 'introduced', label: LAW_LABEL.introduced };
       }
@@ -2761,7 +2806,10 @@
         // reader about one step rather than about the bill. It now says whether
         // the bill itself became law, off the bill index's own status.
         '<span class="d1-led-law is-' + esc(st.group) + (st.kind ? ' is-' + esc(st.kind) : '') + '"' +
-          ' data-pdx-law-pill="' + esc(bid) + '">' + esc(st.label) + '</span>' +
+          ' data-pdx-law-pill="' + esc(bid) + '"' +
+          (m.status ? ' data-pdx-law-raw="' + esc(m.status) + '"' : '') +
+          (m.measureType ? ' data-pdx-law-type="' + esc(m.measureType) + '"' : '') +
+          (m.chamber ? ' data-pdx-law-ch="' + esc(m.chamber) + '"' : '') + '>' + esc(st.label) + '</span>' +
         (function () {
           var tn = topicTouchCount(_official, bid, led.key || '');
           var mst = stanceOfMeasure(m, led.key || '');

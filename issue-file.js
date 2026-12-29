@@ -1096,10 +1096,10 @@
     return map;
   }
   var UNIFY_LABEL = {
-    enacted: 'Enacted', failed: 'Did not pass', vetoed: 'Vetoed',
+    enacted: 'Enacted', failed: 'Did not pass', vetoed: 'Passed Congress, vetoed',
     passed_house: 'Passed House', passed_senate: 'Passed Senate',
     passed_both: 'Passed House and Senate', pending: 'Pending',
-    introduced: 'Introduced', adopted: 'Adopted', confirmed: 'Confirmed'
+    introduced: 'Introduced', adopted: 'Adopted', agreed_to: 'Adopted', issued: 'Issued', confirmed: 'Confirmed'
   };
   function unifyStatus(id, map, official) {
     var st = map[id] || '';
@@ -1109,6 +1109,20 @@
       if (last && /^Introduced/i.test(String(last[1] || last[2] || ''))) st = 'introduced';
     }
     var label = st === 'enacted' ? 'Enacted' : (!st ? 'Status not on file' : (UNIFY_LABEL[st] || 'Pending'));
+    if (st === 'vetoed' && !/^\d+\|/.test(id)) label = 'Passed the Legislature, vetoed';
+    if (/\|[HS]\.?\s*Con\.?\s*Res/i.test(id)) {
+      if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return { group: 'not', kind: 'adopted', label: "Adopted (doesn't go to the president)" };
+      var hh = st === 'failed' && official && official.docs && official.docs[id] ? official.docs[id].h : null;
+      if (Array.isArray(hh)) {
+        var won = '', lost = '';
+        hh.forEach(function (x) {
+          var a = String((x && x[1]) || ''), p = /^Passed the (House|Senate)\b/i.exec(a), f = /^Failed on the (House|Senate) floor/i.exec(a);
+          if (p) won = p[1];
+          if (f) lost = f[1];
+        });
+        if (won) label = 'Passed ' + won + (lost && lost !== won ? ', failed in ' + lost : ', not in ' + (won === 'House' ? 'Senate' : 'House'));
+      }
+    }
     return { group: st === 'enacted' ? 'law' : 'not', kind: st ? st.replace(/[^a-z_]/g, '') : 'unknown', label: label };
   }
   function unifyBillLists(key) {
