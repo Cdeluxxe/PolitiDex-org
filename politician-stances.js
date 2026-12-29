@@ -3501,6 +3501,114 @@
         sources:[
           { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: tax plan, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155208id_/https://www.donaldjtrump.com/policies/tax-plan/", excerpt:"The Trump Plan would offer spending rebates for childcare expenses to certain low-income taxpayers through the Earned Income Tax Credit (EITC). The rebate would be equal to 7.65 percent of remaining eligible childcare expenses, subject to a cap of half of the payroll taxes paid by the taxpayer (based on the lower-earning parent in a two-earner household)." }
         ] },
+      // ── Trump ledger: PolitiFact first-term #164, tax carried interest as ordinary income (2016 campaign tax plan) ──
+      { topic:"Carried Interest Loophole", icon:"📊", pos:"support", issueKey:"wealth_inequality_tax_fairness", issueStance:"support", claim:'campaign',
+        text:"Proposed taxing carried interest, the share of investment profits paid to fund managers, as ordinary income. His 2016 campaign tax plan said, \"Carried interest will be taxed as ordinary income,\" and added, \"we will eliminate the Carried Interest Deduction and other special interest loopholes that have been so good for Wall Street investors, and people like me, but unfair to American workers.\"",
+        evidence:"2016 campaign website, tax plan (archived Sept. 29, 2016).",
+        detail:"Stated position, not a vote — DonaldJTrump.com 2016 tax plan (archived)",
+        source:{label:"DonaldJTrump.com (archived) — 2016 campaign website: tax plan, Sep. 29, 2016", url:"https://web.archive.org/web/20160929155208id_/https://www.donaldjtrump.com/policies/tax-plan/"},
+        sources:[
+          { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: tax plan, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155208id_/https://www.donaldjtrump.com/policies/tax-plan/", excerpt:"Carried interest will be taxed as ordinary income. ... As part of this reform, we will eliminate the Carried Interest Deduction and other special interest loopholes that have been so good for Wall Street investors, and people like me, but unfair to American workers." }
+        ] },
+      // ── Trump ledger: PolitiFact first-term #169, repeal the estate tax (2016 campaign tax plan) ──
+      { topic:"Estate Tax", icon:"🏛", pos:"oppose", issueKey:"estate_tax", issueStance:"oppose", claim:'campaign',
+        text:"Proposed repealing the federal estate tax, which he called the death tax. His 2016 campaign tax plan said, \"The Trump Plan will repeal the death tax, but capital gains held until death and valued over $10 million will be subject to tax to exempt small businesses and family farms.\"",
+        evidence:"2016 campaign website, tax plan (archived Sept. 29, 2016).",
+        detail:"Stated position, not a vote — DonaldJTrump.com 2016 tax plan (archived)",
+        source:{label:"DonaldJTrump.com (archived) — 2016 campaign website: tax plan, Sep. 29, 2016", url:"https://web.archive.org/web/20160929155208id_/https://www.donaldjtrump.com/policies/tax-plan/"},
+        sources:[
+          { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: tax plan, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155208id_/https://www.donaldjtrump.com/policies/tax-plan/", excerpt:"Death Tax. The Trump Plan will repeal the death tax, but capital gains held until death and valued over $10 million will be subject to tax to exempt small businesses and family farms." }
+        ] },
+      // ── Trump ledger: PolitiFact first-term #174, nominate a justice of similar views to replace Antonin Scalia (2016 campaign website) ──
+      { topic:"Originalist Judges", icon:"📜", pos:"support", issueKey:"originalist_judges", issueStance:"support", claim:'campaign',
+        text:"Pledged to appoint Supreme Court justices who would uphold the Constitution, and to replace Justice Antonin Scalia with someone of similar views. His 2016 campaign issues page on the Constitution and the Second Amendment said, \"Appoint justices to the United States Supreme Court who will uphold our laws and our Constitution. The replacement for Justice Scalia will be a person of similar views and principles who will preserve the very core of our country and make it greater than ever before.\"",
+        evidence:"2016 campaign website, Constitution and Second Amendment issues page (archived Sept. 29, 2016).",
+        detail:"Stated position, not a vote — DonaldJTrump.com 2016 issues page (archived)",
+        source:{label:"DonaldJTrump.com (archived) — 2016 campaign website: constitution and second amendment, Sep. 29, 2016", url:"https://web.archive.org/web/20160929155041id_/https://www.donaldjtrump.com/policies/constitution-and-second-amendment/"},
+        sources:[
+          { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — 2016 campaign website: constitution and second amendment, Sep. 29, 2016", date:"2016-09-29", link:"https://web.archive.org/web/20160929155041id_/https://www.donaldjtrump.com/policies/constitution-and-second-amendment/", excerpt:"Appoint justices to the United States Supreme Court who will uphold our laws and our Constitution. The replacement for Justice Scalia will be a person of similar views and principles who will preserve the very core of our country and make it greater than ever before" }
+        ] },
+      // ── Trump ledger: PolitiFact MAGA #26, death penalty for trafficking children across the border (Agenda47, July 21, 2023) ──
+      { topic:"Death Penalty for Child Traffickers", icon:"⚖️", pos:"support", issueKey:"death_penalty", issueStance:"support", claim:'campaign',
+        text:"Called for the death penalty for anyone caught trafficking children across the border. In his July 21, 2023 Agenda47 policy video he said, \"I will urge Congress to ensure that anyone caught trafficking children across our border receives the death penalty immediately and that includes also for women, because women as you know are number one in trafficking.\"",
+        evidence:"Agenda47 campaign page, \"President Trump Calls for Death Penalty for Human Traffickers,\" July 21, 2023 (archived).",
+        detail:"Stated position, not a vote — DonaldJTrump.com Agenda47 (archived)",
+        source:{label:"DonaldJTrump.com (archived) — Agenda47: President Trump Calls for Death Penalty for Human Traffickers, July 21, 2023", url:"https://web.archive.org/web/20230721233259id_/https://www.donaldjtrump.com/agenda47/agenda47-president-trump-calls-for-death-penalty-for-human-traffickers"},
+        sources:[
+          { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47: President Trump Calls for Death Penalty for Human Traffickers, July 21, 2023", date:"2023-07-21", link:"https://web.archive.org/web/20230721233259id_/https://www.donaldjtrump.com/agenda47/agenda47-president-trump-calls-for-death-penalty-for-human-traffickers", excerpt:"I will urge Congress to ensure that anyone caught trafficking children across our border receives the death penalty immediately and that includes also for women, because women as you know are number one in trafficking." }
+        ] },
+      // ── Trump ledger: PolitiFact MAGA #27, death penalty for drug smugglers and traffickers (Agenda47, Jan. 5, 2023) ──
+      { topic:"Death Penalty for Drug Smugglers and Traffickers", icon:"⚖️", pos:"support", issueKey:"death_penalty", issueStance:"support", claim:'campaign',
+        text:"Called for the death penalty for drug smugglers and human traffickers. His Jan. 5, 2023 Agenda47 plan on the cartels listed, \"Ask Congress to ensure drug smugglers and traffickers can receive the Death Penalty,\" and said, \"Finally, as I have said before, I will ask Congress to pass legislation ensuring that drug smugglers and human traffickers receive the Death Penalty.\"",
+        evidence:"Agenda47 campaign page, \"President Donald J. Trump Declares War on Cartels,\" Jan. 5, 2023 (archived).",
+        detail:"Stated position, not a vote — DonaldJTrump.com Agenda47 (archived)",
+        source:{label:"DonaldJTrump.com (archived) — Agenda47: President Donald J. Trump Declares War on Cartels, Jan. 5, 2023", url:"https://web.archive.org/web/20230520142221id_/https://www.donaldjtrump.com/agenda47/president-donald-j-trump-declares-war-on-cartels"},
+        sources:[
+          { type:"campaign website (Donald J. Trump campaign, archived)", label:"DonaldJTrump.com (archived) — Agenda47: President Donald J. Trump Declares War on Cartels, Jan. 5, 2023", date:"2023-01-05", link:"https://web.archive.org/web/20230520142221id_/https://www.donaldjtrump.com/agenda47/president-donald-j-trump-declares-war-on-cartels", excerpt:"Ask Congress to ensure drug smugglers and traffickers can receive the Death Penalty ... Finally, as I have said before, I will ask Congress to pass legislation ensuring that drug smugglers and human traffickers receive the Death Penalty." }
+        ] },
+      // ── Trump ledger: PolitiFact MAGA #61, transgender military service ban (tweets, July 26, 2017) ──
+      { topic:"Transgender Military Service", icon:"🏳️‍🌈", pos:"oppose", issueKey:"lgbtq_rights", issueStance:"oppose",
+        text:"Announced that the U.S. military would not allow transgender individuals to serve. In tweets on July 26, 2017, he wrote, \"After consultation with my Generals and military experts please be advised that the United States Government will not accept or allow Transgender individuals to serve in any capacity in the U.S. Military,\" adding that the military \"cannot be burdened with the tremendous medical costs and disruption that transgender in the military would entail.\"",
+        evidence:"Tweets of July 26, 2017, The American Presidency Project.",
+        detail:"Stated position, not a vote — American Presidency Project, July 26, 2017",
+        source:{label:"The American Presidency Project — Tweets of July 26, 2017", url:"https://www.presidency.ucsb.edu/documents/tweets-july-26-2017"},
+        sources:[
+          { type:"social media posts (own tweets, The American Presidency Project)", label:"The American Presidency Project — Tweets of July 26, 2017", date:"2017-07-26", link:"https://www.presidency.ucsb.edu/documents/tweets-july-26-2017", excerpt:"After consultation with my Generals and military experts please be advised that the United States Government will not accept or allow...... ....Transgender individuals to serve in any capacity in the U.S. Military. Our military must be focused on decisive and overwhelming..... ....victory and cannot be burdened with the tremendous medical costs and disruption that transgender in the military would entail. Thank you" }
+        ] },
+      // ── Trump ledger: PolitiFact first-term #125, plan within 30 days to defeat ISIS (Philadelphia, Sept. 7, 2016) ──
+      { topic:"Plan to Defeat ISIS", icon:"🛡️", pos:"support", issueKey:"counterterrorism", issueStance:"support", claim:'campaign',
+        text:"Promised that right after taking office he would ask his generals for a plan within 30 days to defeat and destroy ISIS. In his Sept. 7, 2016 speech at the Union League of Philadelphia he said, \"Immediately after taking office, I will ask my generals to present to me a plan within 30 days to defeat and destroy ISIS.\"",
+        evidence:"Remarks at the Union League of Philadelphia, Sept. 7, 2016, The American Presidency Project transcript.",
+        detail:"Stated position, not a vote — American Presidency Project, Sept. 7, 2016",
+        source:{label:"The American Presidency Project — Remarks at the Union League of Philadelphia in Philadelphia, Pennsylvania, Sept. 7, 2016", url:"https://www.presidency.ucsb.edu/documents/remarks-the-union-league-philadelphia-philadelphia-pennsylvania"},
+        sources:[
+          { type:"campaign speech transcript (The American Presidency Project)", label:"The American Presidency Project — Remarks at the Union League of Philadelphia in Philadelphia, Pennsylvania, Sept. 7, 2016", date:"2016-09-07", link:"https://www.presidency.ucsb.edu/documents/remarks-the-union-league-philadelphia-philadelphia-pennsylvania", excerpt:"Immediately after taking office, I will ask my generals to present to me a plan within 30 days to defeat and destroy ISIS." }
+        ] },
+      // ── Trump ledger: PolitiFact first-term #128, funding for historically Black colleges and universities (Latrobe, Sept. 3, 2020) ──
+      { topic:"Historically Black Colleges and Universities", icon:"🎓", pos:"support", issueKey:"hbcu_funding", issueStance:"support",
+        text:"Said he delivered permanent funding for historically Black colleges and universities. At his Sept. 3, 2020 rally in Latrobe, Pennsylvania, he said he \"delivered permanent funding for historically Black colleges and universities that Obama would never do.\"",
+        evidence:"Remarks at a \"Make America Great Again\" Rally in Latrobe, Pa., Sept. 3, 2020, The American Presidency Project transcript.",
+        detail:"Stated position, not a vote — American Presidency Project, Sept. 3, 2020",
+        source:{label:"The American Presidency Project — Remarks at a \"Make America Great Again\" Rally in Latrobe, Pennsylvania, Sept. 3, 2020", url:"https://www.presidency.ucsb.edu/documents/remarks-make-america-great-again-rally-latrobe-pennsylvania"},
+        sources:[
+          { type:"presidential rally transcript (The American Presidency Project)", label:"The American Presidency Project — Remarks at a \"Make America Great Again\" Rally in Latrobe, Pennsylvania, Sept. 3, 2020", date:"2020-09-03", link:"https://www.presidency.ucsb.edu/documents/remarks-make-america-great-again-rally-latrobe-pennsylvania", excerpt:"Passed criminal justice reform, delivered permanent funding for historically Black colleges and universities that Obama would never do" }
+        ] },
+      // ── Trump ledger: PolitiFact first-term #131, hiring freeze on federal employees (Gettysburg, Oct. 22, 2016) ──
+      { topic:"Federal Hiring Freeze", icon:"✂️", pos:"support", issueKey:"federal_workforce_cuts", issueStance:"support", claim:'campaign',
+        text:"Promised a hiring freeze on federal employees to shrink the federal workforce through attrition, with exceptions for the military, public safety and public health. In his Oct. 22, 2016 contract speech in Gettysburg he said, \"SECOND, a hiring freeze on all federal employees to reduce federal workforce through attrition exempting military, public safety, and public health.\"",
+        evidence:"Remarks on Proposals for the First 100 Days in Office, Gettysburg, Pa., Oct. 22, 2016, The American Presidency Project transcript.",
+        detail:"Stated position, not a vote — American Presidency Project, Oct. 22, 2016",
+        source:{label:"The American Presidency Project — Remarks on Proposals for the First 100 Days in Office at the Eisenhower Complex in Gettysburg, Pennsylvania, Oct. 22, 2016", url:"https://www.presidency.ucsb.edu/documents/remarks-proposals-for-the-first-100-days-office-the-eisenhower-complex-gettysburg"},
+        sources:[
+          { type:"campaign speech transcript (The American Presidency Project)", label:"The American Presidency Project — Remarks on Proposals for the First 100 Days in Office at the Eisenhower Complex in Gettysburg, Pennsylvania, Oct. 22, 2016", date:"2016-10-22", link:"https://www.presidency.ucsb.edu/documents/remarks-proposals-for-the-first-100-days-office-the-eisenhower-complex-gettysburg", excerpt:"SECOND, a hiring freeze on all federal employees to reduce federal workforce through attrition exempting military, public safety, and public health." }
+        ] },
+      // ── Trump ledger: PolitiFact first-term #151, restore the name Mount McKinley (inaugural address, Jan. 20, 2025) ──
+      { topic:"Restoring the Name Mount McKinley", icon:"🗿", pos:"support", issueKey:"national_monuments_heritage", issueStance:"support",
+        text:"Said his administration would restore the name Mount McKinley. In his inaugural address on Jan. 20, 2025, he said, \"we will restore the name of a great president, William McKinley, to Mount McKinley, where it should be and where it belongs.\"",
+        evidence:"The Inaugural Address, Jan. 20, 2025, The White House.",
+        detail:"Stated position, not a vote — The White House, Jan. 20, 2025",
+        source:{label:"The White House — The Inaugural Address, Jan. 20, 2025", url:"https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/"},
+        sources:[
+          { type:"inaugural address (The White House)", label:"The White House — The Inaugural Address, Jan. 20, 2025", date:"2025-01-20", link:"https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/", excerpt:"A short time from now, we are going to be changing the name of the Gulf of Mexico to the Gulf of America — (applause) — and we will restore the name of a great president, William McKinley, to Mount McKinley, where it should be and where it belongs." }
+        ] },
+      // ── Trump ledger: PolitiFact first-term #160, keep the Guantanamo Bay detention facilities open (State of the Union, Jan. 30, 2018) ──
+      { topic:"Keeping Guantanamo Bay Open", icon:"⛓️", pos:"support", issueKey:"guantanamo_detention", issueStance:"support",
+        text:"Said he was keeping the detention facilities at Guantanamo Bay open. In his State of the Union address on Jan. 30, 2018, he said, \"So today I'm keeping another promise. I just signed, prior to walking in, an order directing Secretary Mattis ... to reexamine our military detention policy and to keep open the detention facilities in Guantanamo Bay.\"",
+        evidence:"Address Before a Joint Session of the Congress on the State of the Union, Jan. 30, 2018, The American Presidency Project transcript.",
+        detail:"Stated position, not a vote — American Presidency Project, Jan. 30, 2018",
+        source:{label:"The American Presidency Project — Address Before a Joint Session of the Congress on the State of the Union, Jan. 30, 2018", url:"https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-the-state-the-union-25"},
+        sources:[
+          { type:"presidential address (The American Presidency Project)", label:"The American Presidency Project — Address Before a Joint Session of the Congress on the State of the Union, Jan. 30, 2018", date:"2018-01-30", link:"https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-the-state-the-union-25", excerpt:"So today I'm keeping another promise. I just signed, prior to walking in, an order directing Secretary Mattis—who is doing a great job, thank you—to reexamine our military detention policy and to keep open the detention facilities in Guantanamo Bay." }
+        ] },
+      // ── Trump ledger: Action Tracker tracker-4557, ban money transfers (remittances) to Somalia (Truth Social, Dec. 27, 2026) ──
+      { topic:"Ban on Money Transfers to Somalia", icon:"💸", pos:"support", issueKey:"remittance_restrictions", issueStance:"support",
+        text:"Said he was directing his administration to ban money transfers, known as remittances, from the United States to Somalia. In a Truth Social post on Dec. 27, 2026, he wrote, \"To stop these scammers, and protect American National Security, I am directing my Administration to institute a BAN on these money transfers from the United States to Somalia known as 'remittances.'\"",
+        evidence:"Truth Social post, Dec. 27, 2026 (archived by Trump's Truth).",
+        detail:"Stated position, not a vote — Truth Social, Dec. 27, 2026",
+        source:{label:"Trump's Truth — Truth Social post, Dec. 27, 2026", url:"https://www.trumpstruth.org/statuses/44088"},
+        sources:[
+          { type:"social media post (own Truth Social account, @realDonaldTrump, archived by Trump's Truth)", label:"Trump's Truth — Truth Social post, Dec. 27, 2026", date:"2026-12-27", link:"https://www.trumpstruth.org/statuses/44088", excerpt:"To stop these scammers, and protect American National Security, I am directing my Administration to institute a BAN on these money transfers from the United States to Somalia known as “remittances.”" }
+        ] },
       // ── Trump ledger: lobbying ban promise, Oct. 17, 2016 Green Bay ethics reform speech ──
       { topic:"Lobbying Revolving Door", icon:"🚪", pos:"support", issueKey:"lobbying_revolving_door", issueStance:"support", claim:'campaign',
         text:"Promised a five-year lobbying ban for former executive branch officials. In his ethics reform speech in Green Bay on Oct. 17, 2016, he said, \"I am going to re-institute a 5-year ban on all executive branch officials lobbying the government for 5 years after they leave government service.\" He added, \"I am going to ask Congress to pass this ban into law so that it cannot be lifted by executive order.\"",
