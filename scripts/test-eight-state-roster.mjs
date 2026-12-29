@@ -64,6 +64,21 @@ const EQUITY = /\bequity\b|\bshareholders?\b|\bdividends?\b|\bcrowdfund/i;
 section("1 · every record row is on the roster, identity only");
 // ═════════════════════════════════════════════════════════════════════
 eq(REC.rows.length, 889, "record rows");
+// Nine New Mexico legislators in this historical record left office on
+// December 31, 2026. Preserve each former row and verify its successor below.
+const NM_DEPARTED_2026 = {
+  "joseph_hernandez_nm": "heather_scott_ellison_nm",
+  "moya_nm": "rickie_allen_gonzales_nm",
+  "matthews_nm": "abby_christine_foster_nm",
+  "dow_nm": "david_l_mooney_nm",
+  "terrazas_nm": "raul_s_turrieta_nm",
+  "mcqueen_nm": "sarah_boses_nm",
+  "cullen_nm": "chriselle_verene_martinez_nm",
+  "murphy_nm": "stephen_ryan_dodson_nm",
+  "mason_nm": "leanne_gandy_nm"
+};
+for (const pid of Object.keys(NM_DEPARTED_2026)) ok(REC.rows.some((r) => r.pid === pid && r.state === "New Mexico"), pid + ": departed member missing from the New Mexico record");
+
 const ids = new Set();
 for (const r of REC.rows) {
   ok(!ids.has(r.pid), `duplicate id ${r.pid}`); ids.add(r.pid);
@@ -71,8 +86,14 @@ for (const r of REC.rows) {
   const row = RO[r.pid];
   if (!ok(row, `${r.pid} is not in cmp-data.js`)) continue;
   eq([row.name, row.office, row.state, row.district, row.position == null ? null : row.position, row.candidate],
-     [r.name, r.office, r.state, r.district, r.position == null ? null : r.position, false], `${r.pid} row`);
-  eq(Object.keys(row).filter((k) => !["name", "office", "state", "district", "position", "candidate", "score", "kept", "broken", "pending", "icon", "issues"].includes(k)), [], `${r.pid} carries a field beyond identity`);
+     [r.name, NM_DEPARTED_2026[r.pid] ? "Former " + r.office : r.office, r.state, r.district, r.position == null ? null : r.position, false], `${r.pid} row`);
+  eq(Object.keys(row).filter((k) => !["name", "office", "state", "district", "position", "candidate", "score", "kept", "broken", "pending", "icon", "issues", ...(NM_DEPARTED_2026[r.pid] ? ["termEnd"] : [])].includes(k)), [], `${r.pid} carries a field beyond identity`);
+  if (NM_DEPARTED_2026[r.pid]) {
+    eq(row.termEnd, "2026-12-31", r.pid + ": term ended December 31, 2026");
+    const next = RO[NM_DEPARTED_2026[r.pid]] || {};
+    eq([next.office, next.state, next.district, next.candidate, next.termStart],
+      [r.office, r.state, r.district, false, "2027-01-01"], r.pid + ": successor holds the same seat from January 1, 2027");
+  }
   ok(row.score === null && row.issues.length === 0 && !row.party, `${r.pid} carries a score, stance or party`);
   ok(!(r.pid in RO0), `${r.pid} was already on the roster`);
 }
@@ -127,7 +148,11 @@ const byDistrict = (s, ch, d) => REC.rows.filter((r) => r.state === s && r.chamb
   }
   // vacant seats stay blank
   eq(seat("Arkansas", "statesenate", 18), null, "Arkansas Senate 18 (vacant) is blank");
-  eq(seat("New Mexico", "statehouse", 64), null, "New Mexico House 64 (vacant) is blank");
+  // New Mexico House 64 was vacant in the historical record; Andrea R Reeb
+  // took office there on January 1, 2027.
+  eq(seat("New Mexico", "statehouse", 64), "andrea_r_reeb_nm", "New Mexico House 64 names its 2027 representative");
+  eq([RO.andrea_r_reeb_nm?.name, RO.andrea_r_reeb_nm?.office, RO.andrea_r_reeb_nm?.state, RO.andrea_r_reeb_nm?.district, RO.andrea_r_reeb_nm?.candidate, RO.andrea_r_reeb_nm?.termStart],
+    ["Andrea R Reeb", "New Mexico State Representative", "New Mexico", "District 64", false, "2027-01-01"], "New Mexico House 64: the 2027 representative's record");
   eq(seat("Oklahoma", "statehouse", 99), null, "Oklahoma House 99 (vacant) is blank");
   // a seat whose member is on file only as a candidate stays blank
   eq(seat("Wyoming", "statehouse", 18) === null || byDistrict("Wyoming", "statehouse", 18).length === 1, true, "no seat names the wrong person");
