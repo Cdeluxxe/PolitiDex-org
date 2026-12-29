@@ -548,14 +548,29 @@
     return out;
   }
 
-  // Comparison shows the same published All Votes score as the legislator's profile.
+  // The lens a comparison uses (Colt, Dec 29 2026): executives are compared on
+  // Bills Signed or Vetoed, falling back to All Actions only when that lane has
+  // no published score. Everyone else keeps All Votes.
+  function comparisonLens(pid) {
+    try {
+      if (!executiveLenses(pid)) return 'all';
+      var counts = root.PDXVotingRecord.billFocusCounts(pid);
+      if (!counts || !(counts.bundled > 0)) return 'all';
+      var r = readForLens(pid, 'bundled');
+      if (!r || !r.publishable || typeof r.pct !== 'number') return 'all';
+      var e = lensScores(pid).bundled;
+      return e && typeof e.pct === 'number' ? 'bundled' : 'all';
+    } catch (err) { return 'all'; }
+  }
+  // Comparison shows the published score of comparisonLens(pid).
   function comparisonRead(pid, r) {
+    if (executiveLenses(pid) && comparisonLens(pid) === 'bundled') r = readForLens(pid, 'bundled') || r;
     if (!r || !r.publishable || typeof r.pct !== 'number' || !r.verdict) return r;
     if (r.verdict.key === 'flag') return r;
     try {
       var VR = root.PDXVotingRecord;
       if (!VR || typeof VR.billFocusCounts !== 'function' || !VR.billFocusCounts(pid)) return r;
-      var e = lensScores(pid).all;
+      var e = lensScores(pid)[comparisonLens(pid)];
       if (!e || typeof e.pct !== 'number' || !isFinite(e.pct)) return r;
       var out = Object.assign({}, r, { pct: e.pct });
       if (typeof root._pdxHeadlineDescriptor === 'function') out.verdict = root._pdxHeadlineDescriptor(r.verdict, e.pct);
@@ -563,7 +578,8 @@
     } catch (err) { return r; }
   }
 
-  // Compare and tray cells: both executive scores, each read from its own view.
+  // Compare and tray cells: both executive scores, each read from its own view,
+  // with the default (Bills Signed or Vetoed) first.
   function executiveCompareHtml(pid) {
     if (!executiveLenses(pid)) return null;
     var VR = root.PDXVotingRecord;
@@ -579,8 +595,8 @@
     var office = '';
     try { var p = root.CMP_DATA && root.CMP_DATA[pid]; office = p ? String(p.office || p.title || '') : ''; } catch (e2) {}
     var body = /governor/i.test(office) ? 'the state legislature' : 'Congress';
-    var any = false;
-    var html = ['all', 'bundled'].map(function (id) {
+    var any = false, lead = comparisonLens(pid);
+    var html = [lead, lead === 'all' ? 'bundled' : 'all'].map(function (id) {
       var r = null;
       try { r = readForLens(pid, id); } catch (e3) {}
       var e = ls[id], big = '—', word = 'Not enough record yet', color = '#9fb4d4';
@@ -600,7 +616,7 @@
       var explain = id === 'all'
         ? 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.'
         : 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
-      return '<div class="pdx-exec-compare-item" data-pdx-exec-compare="' + id + '" title="' + escape(explain) + '" style="text-align:center;overflow-wrap:break-word;white-space:normal;">' +
+      return '<div class="pdx-exec-compare-item" data-pdx-exec-compare="' + id + '"' + (id === lead ? ' data-pdx-exec-default="1"' : '') + ' title="' + escape(explain) + '" style="text-align:center;overflow-wrap:break-word;white-space:normal;">' +
         '<div class="pdx-exec-compare-lbl" style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">' + (id === 'all' ? escape(label) : label) + '</div>' +
         '<div class="cmp-score-val" style="font-size:1.15rem;color:' + escape(color) + ';">' + escape(big) + '</div>' +
         '<div style="font-size:0.65rem;color:' + escape(color) + ';">' + escape(word) + '</div></div>';
@@ -793,6 +809,7 @@
     lensScores: lensScores,
     executiveCompareHtml: executiveCompareHtml,
     comparisonRead: comparisonRead,
+    comparisonLens: comparisonLens,
     topicRamps: topicRamps,
     bundledDropBills: bundledDropBills
   };

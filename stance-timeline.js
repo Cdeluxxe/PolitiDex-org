@@ -458,8 +458,13 @@
     var BF = window.PDXBranchFair;
     if (!BF || typeof BF.groupScore !== 'function') return null;
     var keys = {}; keys[parent] = 1;
-    resultChildren(pid, parent).forEach(function (t) { keys[t.key] = 1; });
+    var kids = resultChildren(pid, parent);
+    if (!kids.some(resultInScope)) return null;
+    kids.forEach(function (t) { keys[t.key] = 1; });
     try { return BF.groupScore(pid, function (k) { return !!keys[k]; }); } catch (e) { return null; }
+  }
+  function resultScopeNote(kids) {
+    return kids.some(resultInScope) ? '' : 'These results count in the All Actions score, not in this view.';
   }
   function resultsHtml(pid, parent) {
     var kids = resultChildren(pid, parent);
@@ -467,7 +472,7 @@
     ensureCss();
     var g = resultRollup(pid, parent);
     return '<section class="pdxrc" data-pdxrc-parent="' + esc(parent) + '"><div class="pdxgap-sec-h" data-pdxgap-sec="results">Results promised</div>' +
-      (g && typeof g.pct === 'number' ? '<p class="pdxrc-basis">' + esc(kids[0].parentLabel) + ' overall, with these results: ' + resultPctHtml(g.pct) + '</p>' : '') +
+      (g && typeof g.pct === 'number' ? '<p class="pdxrc-basis">' + esc(kids[0].parentLabel) + ' overall, with these results: ' + resultPctHtml(g.pct) + '</p>' : (resultScopeNote(kids) ? '<p class="pdxrc-basis">' + resultScopeNote(kids) + '</p>' : '')) +
       kids.map(function (t) { return resultTopicHtml(pid, t); }).join('') + '</section>';
   }
   // Compact child rows under the parent in the topic tree.
@@ -477,7 +482,7 @@
     ensureCss();
     var g = resultRollup(pid, parent);
     return '<div class="pdxrc-kids" data-pdxrc-kids="' + esc(parent) + '">' +
-      (g && typeof g.pct === 'number' ? '<div class="pdxrc-note">' + esc(kids[0].parentLabel) + ' overall, with results: ' + resultPctHtml(g.pct) + '</div>' : '') +
+      (g && typeof g.pct === 'number' ? '<div class="pdxrc-note">' + esc(kids[0].parentLabel) + ' overall, with results: ' + resultPctHtml(g.pct) + '</div>' : (resultScopeNote(kids) ? '<div class="pdxrc-note">' + resultScopeNote(kids) + '</div>' : '')) +
       kids.map(function (t) {
         var s = resultScore(pid, t.key);
         var done = (t.checkpoints || []).filter(function (c) { return c.status !== 'too_early'; });

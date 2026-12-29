@@ -4338,6 +4338,7 @@
   // unless the visitor tapped a scope pill themselves, in which case the card
   // follows their choice. With no published Focused score (executives without
   // narrow actions, members with no focused votes) it falls back to All Votes.
+  // Dec 29, 2026: executives default to Bills Signed or Vetoed the same way.
   function profileIsExec(pid) {
     try { return typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec'; } catch (e) { return false; }
   }
@@ -4382,9 +4383,10 @@
     if (execVR && typeof execVR.usesExecutiveLenses === 'function' && execVR.usesExecutiveLenses(pid)) {
       try {
         var execCW = window.PDXCompactWva;
-        if (execCW && typeof execCW.lensChosenByUser === 'function' && execCW.lensChosenByUser(pid) &&
-            typeof execVR.billFocusLens === 'function' && execVR.billFocusLens() === 'bundled' &&
-            profileLensPublished(profileLensEntry(pid, 'bundled'))) return 'bundled';
+        var execChosen = !!(execCW && typeof execCW.lensChosenByUser === 'function' && execCW.lensChosenByUser(pid));
+        if (execChosen && typeof execVR.billFocusLens === 'function' && execVR.billFocusLens() !== 'bundled') return 'all';
+        var execCounts = typeof execVR.billFocusCounts === 'function' ? execVR.billFocusCounts(pid) : null;
+        if (!(execCounts && execCounts.bundled === 0) && profileLensPublished(profileLensEntry(pid, 'bundled'))) return 'bundled';
       } catch (e) {}
       return 'all';
     }
@@ -4854,7 +4856,7 @@
     var earlyNote = '';
     try {
       var CSe = window.PDXConsistency;
-      if (rec.pid && rec.wva.pct !== null && CSe && typeof CSe.earlyRecordNote === 'function') earlyNote = CSe.earlyRecordNote(rec.pid) || '';
+      if (rec.pid && rec.wva.pct !== null && CSe && typeof CSe.earlyRecordNote === 'function') earlyNote = CSe.earlyRecordNote(rec.pid, rec.wva.scope) || '';
     } catch (eE) { earlyNote = ''; }
     var shareSub = [rec.wva.sub, earlyNote, changedN ? 'Changed stances: ' + changedN : ''].filter(Boolean).join(' · ');
     if (shareSub) text(shareSub, wx, oy + 134, '500 20px ' + SANS, changedN ? '#f5c842' : '#9fb4d4');
