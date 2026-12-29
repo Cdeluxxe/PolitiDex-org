@@ -818,7 +818,11 @@ if (sum && sumAll) {
   // Batch 7 (wave 24, thirty-eight second-term executive orders) closes two pinned holes: medicaid, snap_benefits. 32 - 2 = 30.
   // Batch 8 (wave 25, twenty-eight second-term executive orders) closes one pinned hole: food_drug_safety, because EO 14424 directs USDA to modernize meat inspection to focus on core food safety. 30 - 1 = 29.
   // Single-key audit (Dec 28, 2026): audited mappings close three pinned holes: border_wall, fisa_surveillance and nuclear_weapons. 29 - 3 = 26.
-  const NO_ACTION_FOUND_KEYS = ["child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "gov_balance", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_tax_on_tips", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
+  // Sides review (Dec 29, 2026): EO 14339 was the only executive action mapped to
+  // guard_authority. It creates a D.C. Guard unit and a federally organized force
+  // coordinated with adjutants general, which takes no clear side on keeping the
+  // Guard under the governor, so that mapping was removed and the hole reopens. 25 + 1 = 26.
+  const NO_ACTION_FOUND_KEYS = ["guard_authority", "child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "gov_balance", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_tax_on_tips", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
