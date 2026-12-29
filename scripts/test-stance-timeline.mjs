@@ -377,6 +377,8 @@ test("Trump issue sheets agree across header, Changed stance block and Quick Pro
   assert.match(ep, /data-pdxtl-scored="support"/);
   assert.match(ep, /They ran on the earlier position/);
   assert.match(ep, /1 of 2 actions backs the earlier position\./);
+  assert.match(ep, /twice\. It weighs three times as much as one action, so this topic reads/);
+  assert.equal(((/<p class="pdxtl-sheetflip-why">([^<]*)<\/p>/.exec(ep) || [])[1].match(/It weighs/g) || []).length, 1);
   assert.match(ep, /Scored against the earlier position: Wants the files released/);
   assert.match(lead(ep), /Yeah\. Yeah, I would\./);
   assert.doesNotMatch(ep, /No quote of their own words/);

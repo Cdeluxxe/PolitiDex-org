@@ -594,7 +594,6 @@
     // The owner counts the flip twice on purpose: it weighs FLIP_WEIGHT inside the
     // topic and the topic itself counts FLIP_HEADLINE_WEIGHT in the overall score.
     var s = (f.promise && f.promise.campaign ? 'They ran on the earlier position' : 'They took the earlier position first') + ', so the changed stance counts against them twice. ';
-    s += 'It weighs ' + w + ' as much as one action inside this topic, so this topic ' + reads;
     if (opts.noteAbove) {
       // Inside the sheet the Position line above already names the side.
       var count = judged <= 0 ? '' : backs === judged
@@ -604,6 +603,7 @@
       return s + 'It weighs ' + w + ' as much as one action' + (tierWord ? ', so this topic reads ' + tierWord : '') + count + '. ' +
         lc + ' and can rate no higher than Mixed record (' + FLIP_SCORE_CAP + '%).';
     }
+    s += 'It weighs ' + w + ' as much as one action inside this topic, so this topic ' + reads;
     if (judged > 0 && backs === judged) {
       s += ' even though ' + (judged === 1 ? 'the one action on file backs ' : 'all ' + judged + ' actions back ') + cur + ', and ' + overall + '.';
     } else if (judged > 0) {
