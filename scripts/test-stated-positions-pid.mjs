@@ -69,5 +69,120 @@ await t("client: a person file asks ?pid= with its id and alias forms; other pag
   assert.match(src, /PIPELINE_ENDPOINT \+ '\?pid=' \+ ids\.map\(encodeURIComponent\)\.join\(','\)/);
 });
 
+
+await t("endpoint: cached full, pid, cold pid, pipeline and keys responses preserve supporting evidence", async () => {
+  const { build } = await import("esbuild");
+  const { createRequire } = await import("node:module");
+  const store = new Map();
+  let supportReads = 0;
+  const support = [
+    { politician_id: "roger_williams", issue_key: "china_policy", stance: "support", quote: "Another supporting quote.", source_url: "https://williams.house.gov/support" },
+    { politician_id: "tony_wied", issue_key: "econ_smallbiz", stance: "support", quote: "Curated supporting quote.", source_url: "https://wied.house.gov/support" },
+  ];
+  const makeRows = [
+    row("roger_williams", "china_policy", { pipelineLabel: "other" }),
+    row("roger_williams", "china_policy", { pipelineLabel: "pipeline_two", sourceUrl: "https://example.com/second" }),
+  ];
+  const db = { select: () => ({ from: () => ({ where: async () => makeRows }) }) };
+  const mocks = {
+    "../../db/index.js": { db },
+    "../../db/schema.js": { pdxStatedPositions: { status: "status", politicianId: "politicianId" } },
+    "@netlify/blobs": { getStore: () => ({
+      get: async (k) => store.has(k) ? structuredClone(store.get(k)) : null,
+      setJSON: async (k, v) => { store.set(k, structuredClone(v)); },
+    }) },
+    "../lib/rate-limit.js": { limitPublicRead: async () => null },
+    "../lib/public-cdn-cache.mjs": { publicCdnHeaders: () => ({}) },
+  };
+  const endpoint = path.join(root, "netlify/functions/stated-positions.mts");
+  const actualSupport = await import(pathToFileURL(path.join(root, "netlify/lib/pipeline-two-supporting.mjs")).href);
+  globalThis.__pdxSupportTest = {
+    loadSupportingCandidates: async () => { supportReads++; return support; },
+    selectSupporting: (x) => x,
+    applySupportingEvidence: actualSupport.applySupportingEvidence,
+  };
+  const cardBody = (list) => ({
+    cards: { roger_williams: list.map((r) => ({
+      issueKey: r.issueKey, pos: r.stance, issueStance: r.stance, text: r.text,
+      source: { label: r.sourceLabel, url: r.sourceUrl }, pipelineLabel: r.pipelineLabel,
+    })) },
+    count: list.length, version: 1,
+  });
+  globalThis.__pdxCoreTest = {
+    ...SP, cardsBody: cardBody, unbackedRows: async () => new Set(),
+  };
+  const exportModule = (ns, names) => names.map((n) => "export const " + n + " = globalThis." + ns + "." + n + ";").join("\n");
+  const result = await build({
+    entryPoints: [endpoint], bundle: true, write: false, platform: "node", format: "cjs", logLevel: "silent",
+    plugins: [{ name: "mock-endpoint-services", setup(b) {
+      b.onResolve({ filter: /.*/ }, (args) => {
+        if (args.importer !== endpoint) return;
+        const known = Object.keys(mocks);
+        if (known.includes(args.path)) return { path: args.path, namespace: "mock" };
+        if (args.path === "../lib/stated-positions-core.mjs" || args.path === "../lib/pipeline-two-supporting.mjs")
+          return { path: args.path, namespace: "mock" };
+      });
+      b.onLoad({ filter: /.*/, namespace: "mock" }, (args) => {
+        if (args.path === "../lib/stated-positions-core.mjs")
+          return { contents: exportModule("__pdxCoreTest", ["cardsBody","keysBody","unbackedRows","rowAtRisk","rowId"]) };
+        if (args.path === "../lib/pipeline-two-supporting.mjs")
+          return { contents: exportModule("__pdxSupportTest", ["loadSupportingCandidates","selectSupporting","applySupportingEvidence"]) };
+        globalThis.__pdxMocks ??= {};
+        globalThis.__pdxMocks[args.path] = mocks[args.path];
+        return { contents: Object.keys(mocks[args.path]).map((n) =>
+          "export const " + n + " = globalThis.__pdxMocks[" + JSON.stringify(args.path) + "][" + JSON.stringify(n) + "];").join("\n") };
+      });
+    } }],
+  });
+  const load = () => {
+    const module = { exports: {} };
+    new Function("require","module","exports",result.outputFiles[0].text)(createRequire(endpoint),module,module.exports);
+    return module.exports.default;
+  };
+  const get = async (handler, q = "") => {
+    const pending = [];
+    const res = await handler(new Request("https://example.com/api/stated-positions" + q), { waitUntil: (p) => pending.push(p) });
+    assert.equal(res.status, 200, q);
+    const body = await res.json();
+    await Promise.all(pending);
+    return body;
+  };
+  try {
+    let h = load();
+    const coldPid = await get(h, "?pid=tony_wied");
+    assert.equal(coldPid.count, makeRows.length);
+    assert.deepEqual(Object.keys(coldPid.supportingEvidence || {}), ["tony_wied"]);
+
+    store.clear(); h = load();
+    const full = await get(h);
+    assert.equal(full.cards.roger_williams[0].sources.at(-1).excerpt, "Another supporting quote.");
+    assert.equal(full.cards.roger_williams[0].text, makeRows[0].text);
+    assert.deepEqual(Object.keys(full.supportingEvidence).sort(), ["roger_williams","tony_wied"]);
+    const reads = supportReads;
+
+    const fresh = load(); // Read the stored copy, without warm module memory.
+    const pid = await get(fresh, "?pid=roger_williams");
+    assert.deepEqual(pid.cards.roger_williams, full.cards.roger_williams);
+    assert.deepEqual(Object.keys(pid.supportingEvidence), ["roger_williams"]);
+    const filtered = await get(fresh, "?pid=roger_williams&pipeline=pipeline_two");
+    assert.equal(filtered.cards.roger_williams.length, 1);
+    assert.equal(filtered.cards.roger_williams[0].sources.at(-1).excerpt, "Another supporting quote.");
+    const other = await get(fresh, "?pipeline=other");
+    assert.equal(other.supportingEvidence, undefined);
+    assert.equal(other.cards.roger_williams[0].sources, undefined);
+    const keys = await get(fresh, "?view=keys");
+    assert.equal(keys.supportingEvidence, undefined);
+    assert.deepEqual(keys.keys.roger_williams, ["china_policy"]);
+    assert.equal((await get(fresh, "?pid=")).supportingEvidence, undefined);
+    assert.equal(supportReads, reads);
+  } finally {
+    delete globalThis.__pdxSupportTest;
+    delete globalThis.__pdxCoreTest;
+    delete globalThis.__pdxMocks;
+  }
+});
+
+
+
 console.log(`${pass} passed, ${fails.length} failed`);
 if (fails.length) process.exit(1);

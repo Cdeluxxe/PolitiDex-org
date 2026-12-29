@@ -43,12 +43,12 @@ async function liveRows() {
     await client.connect();
     await client.query("SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY");
     const existingRows = new Map();
-    for (const r of (await client.query("SELECT politician_id, issue_key, source_url, status, pipeline_label FROM pdx_stated_positions")).rows) {
-      existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, status: r.status, pipelineLabel: r.pipeline_label });
+    for (const r of (await client.query("SELECT politician_id, issue_key, source_url, source_label, status, pipeline_label, stance, text, quote FROM pdx_stated_positions")).rows) {
+      existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, sourceLabel: r.source_label, status: r.status, pipelineLabel: r.pipeline_label, stance: r.stance, text: r.text, quote: r.quote, date: null });
     }
     const intakeRows = new Map();
     try {
-      for (const r of (await client.query("SELECT politician_id, issue_key, source_url, decision FROM pdx_pipeline_two_intake WHERE decision IN ('published','review') AND review_status <> 'rejected'")).rows) {
+      for (const r of (await client.query("SELECT politician_id, issue_key, source_url, decision FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected'")).rows) {
         const k = `${r.politician_id}|${r.issue_key}`;
         if (!intakeRows.has(k)) intakeRows.set(k, []);
         intakeRows.get(k).push({ sourceUrl: r.source_url, decision: r.decision });
@@ -85,7 +85,7 @@ for (const f of files) {
   for (const x of r.results) all.push({ file: f, ...x });
 }
 if (!post) {
-  const counts = { total: all.length, published: 0, review: 0, rejected: 0, duplicate: 0 };
+  const counts = { total: all.length, published: 0, attached: 0, review: 0, rejected: 0, duplicate: 0 };
   for (const r of all) counts[r.decision]++;
   console.log(JSON.stringify({ dryRun: true, liveDb: live.note, counts, perFile: Object.fromEntries(Object.entries(perFile).map(([f, v]) => [f, v.summary])) }, null, 2));
   for (const r of all.filter((r) => r.decision !== "published")) console.log(`${r.decision}\t${r.personId}|${r.issueKey}\t${r.lane}\t${r.reasons.join("; ")}`);

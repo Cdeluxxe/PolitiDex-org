@@ -15,6 +15,16 @@
       return u ? await u.getIdToken() : null;
     } catch (e) { return null; }
   }
+  function conflictHtml(c) {
+    if (!c || !Array.isArray(c.existing) || !c.incoming) return '';
+    function side(label, x) {
+      return '<p class="text-xs text-steel-300 mt-1"><strong>' + esc(label) + ' (' + esc(x.stance) + ')</strong>: “' +
+        esc(x.quote || '') + '” <a class="underline" href="' + esc(/^https?:\/\//.test(String(x.sourceUrl || '')) ? x.sourceUrl : '#') +
+        '" target="_blank" rel="noopener">' + esc(x.sourceLabel || 'Source') + '</a> · ' + esc(x.date || 'date not recorded') + '</p>';
+    }
+    return '<div class="mt-2"><p class="text-xs text-amber-300">Recorded direction conflict</p>' +
+      c.existing.map(function (x) { return side('Existing card', x); }).join('') + side('New quote', c.incoming) + '</div>';
+  }
   async function load() {
     var t = await token();
     if (!t) { root.innerHTML = '<p class="text-steel-300">Sign in as the curator to see the Pipeline Two queue.</p>'; return; }
@@ -24,7 +34,7 @@
     var body = await res.json();
     var counts = (body.counts || []).map(function (c) { return esc(c.decision) + ' / ' + esc(c.source_lane) + ': ' + c.n; }).join(' · ');
     var html = '<p class="text-sm text-steel-300 mb-3">' + (counts || 'No Pipeline Two cards yet.') + '</p>';
-    html += '<div class="flex flex-wrap gap-2 mb-4">' + ['review', 'published', 'rejected', 'duplicate'].map(function (d) {
+    html += '<div class="flex flex-wrap gap-2 mb-4">' + ['review', 'attached', 'published', 'rejected', 'duplicate'].map(function (d) {
       return '<button data-p2-decision="' + d + '" class="px-3 py-1 rounded border border-white/20 text-sm ' + (state.decision === d ? 'bg-white/20 text-white' : 'text-steel-300') + '">' + d + '</button>';
     }).join('') + '<select data-p2-lane class="bg-navy-900 text-sm text-steel-200 border border-white/20 rounded px-2">' + ['', 'govinfo_hearing', 'youtube', 'x', 'speech'].map(function (l) {
       return '<option value="' + l + '"' + (state.lane === l ? ' selected' : '') + '>' + (l || 'all lanes') + '</option>';
@@ -39,6 +49,7 @@
         '<p class="text-sm text-steel-300 mt-1">“' + esc(r.quote) + '”</p>' +
         '<p class="text-xs mt-1"><a class="underline text-steel-200" href="' + esc(r.source_url) + '" target="_blank" rel="noopener">' + esc(r.source_label || r.source_url) + '</a></p>' +
         (reasons.length ? '<p class="text-xs text-amber-300 mt-1">' + esc(reasons.join('; ')) + '</p>' : '') +
+        conflictHtml(r.conflict) +
         (r.decision === 'review' && r.review_status === 'pending' ? '<div class="mt-2 flex gap-2"><button data-p2-act="approve" data-id="' + r.id + '" class="px-3 py-1 rounded bg-emerald-600 text-white text-sm">Approve</button><button data-p2-act="reject" data-id="' + r.id + '" class="px-3 py-1 rounded bg-crimson-600 text-white text-sm">Reject</button></div>' : '') +
         '</div>';
     });

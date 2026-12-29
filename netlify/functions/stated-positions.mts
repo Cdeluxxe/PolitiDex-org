@@ -55,7 +55,9 @@ import { pdxStatedPositions } from "../../db/schema.js";
 import { cardsBody, keysBody, unbackedRows, rowAtRisk, rowId } from "../lib/stated-positions-core.mjs";
 import { ISSUE_TOPIC_LABELS } from "../lib/stance-topic-vocab.mjs";
 import { applyLiveStanceExtraQuotes } from "../lib/live-stance-extra-quotes.mjs";
+import { loadSupportingCandidates, selectSupporting, applySupportingEvidence } from "../lib/pipeline-two-supporting.mjs";
 import { loadReviewFlags, reviewFor, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
+import shareIndex from "../../db/share-index.json" with { type: "json" };
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
 import { limitPublicRead } from "../lib/rate-limit.js";
 import { publicCdnHeaders } from "../lib/public-cdn-cache.mjs";
@@ -84,14 +86,46 @@ async function unbackedFor(rows: any[], flags: any, t: Timing = {}): Promise<Set
 
 // ── Built copy ───────────────────────────────────────────────────────────────
 export const SNAPSHOT_STORE_NAME = "stated-positions-built";
-const SNAPSHOT_KEY = "cards-v1";
+const SNAPSHOT_KEY = "cards-v2";
 const SNAPSHOT_FRESH_MS = 5 * 60 * 1000;
 // A copy older than this is not served: the request rebuilds inline instead, so a
 // stalled background refresh can never keep serving an old evidence verdict.
 const SNAPSHOT_MAX_AGE_MS = 60 * 60 * 1000;
 const REBUILD_LOCK_MS = 2 * 60 * 1000;
 
-type Snapshot = { at: number; body: any };
+type Snapshot = { at: number; body: any; supporting?: any[] };
+// Supporting Pipeline Two quotes are kept beside the built copy and applied
+// after the pid and pipeline filters. Every rebuild rechecks current directions.
+const supportingBodies = new WeakMap<object, any[]>();
+const supportingFailed = new WeakSet<object>();
+const enrichedBodies = new WeakMap<object, any>();
+
+function supportingIds(pids: string[]): Set<string> {
+  const aliases: Record<string, string> = (shareIndex as any).personAliases || {};
+  const ids = new Set(pids);
+  const canonical = new Set<string>();
+  for (const id of pids) {
+    const target = Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id] : id;
+    canonical.add(target);
+    ids.add(target);
+  }
+  for (const [alias, target] of Object.entries(aliases)) if (canonical.has(target)) ids.add(alias);
+  return ids;
+}
+
+async function keepSupporting(body: any, t: Timing, pids?: string[]): Promise<void> {
+  try {
+    let selected: any[] = await timed(t, "support", async () => selectSupporting(await loadSupportingCandidates(db)));
+    if (pids) {
+      const ids = supportingIds(pids);
+      selected = selected.filter((r) => ids.has(r.politician_id));
+    }
+    supportingBodies.set(body, selected);
+  } catch (e: any) {
+    supportingFailed.add(body);
+    console.log("stated-positions: supporting evidence skipped " + String(e?.message || e));
+  }
+}
 let memo: Snapshot | null = null;
 let rebuilding: Promise<void> | null = null;
 
@@ -112,13 +146,14 @@ async function buildFullBody(t: Timing): Promise<any> {
   // Extra verbatim quotes registered for live-only cards (sidecar, zero migrations).
   // Appends to text/sources only; primary source, direction and keys are untouched.
   const withExtras = applyLiveStanceExtraQuotes(body);
+  await keepSupporting(withExtras, t);
   t.build = (t.build || 0) + (Date.now() - s);
   return withExtras;
 }
 
 async function rebuildAndStore(t: Timing): Promise<any> {
   const body = await buildFullBody(t);
-  const snap: Snapshot = { at: Date.now(), body };
+  const snap: Snapshot = { at: supportingFailed.has(body) ? Date.now() - SNAPSHOT_FRESH_MS : Date.now(), body, supporting: supportingBodies.get(body) || [] };
   memo = snap;
   try {
     await timed(t, "snap", () => snapshotStore().setJSON(SNAPSHOT_KEY, snap));
@@ -133,7 +168,10 @@ async function readSnapshot(t: Timing): Promise<Snapshot | null> {
   try {
     const snap = await timed(t, "blob", () => snapshotStore().get(SNAPSHOT_KEY, { type: "json" })) as Snapshot | null;
     if (snap && snap.body && typeof snap.at === "number") {
-      if (!memo || snap.at > memo.at) memo = snap;
+      if (!memo || snap.at > memo.at) {
+        memo = snap;
+        supportingBodies.set(snap.body, snap.supporting || []);
+      }
       return memo;
     }
   } catch (e: any) {
@@ -172,6 +210,7 @@ async function buildPidBody(pids: string[], t: Timing): Promise<any> {
   const unbacked = await unbackedFor(active, flags, t).catch((e: any) => { console.log(`stated-positions: evidence check skipped ${e?.message || e}`); return null; });
   const s = Date.now();
   const out = applyLiveStanceExtraQuotes(cardsBody(active, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked }));
+  await keepSupporting(out, t, pids);
   t.build = (t.build || 0) + (Date.now() - s);
   return out;
 }
@@ -232,6 +271,7 @@ export default async (req: Request, context?: Context): Promise<Response> => {
     // ?pipeline=pipeline_two: only the cards Pipeline Two published (from main).
     // Pipeline Two cards carry pipelineLabel on the served card, so the filter
     // applies to the built copy the same way it applied to the rows.
+    const supporting = supportingBodies.get(full || out) || [];
     const pipelineFilter = url.searchParams.get("pipeline");
     if (pipelineFilter) {
       const cards: Record<string, any> = {};
@@ -241,6 +281,19 @@ export default async (req: Request, context?: Context): Promise<Response> => {
         if (kept.length) { cards[pid] = kept; count += kept.length; }
       }
       out = { ...out, cards, count };
+    }
+    if (!keysView && (!pipelineFilter || pipelineFilter === "pipeline_two") && supporting.length) {
+      try {
+        const ids = pids ? supportingIds(pids) : null;
+        const selected = ids ? supporting.filter((r) => ids.has(r.politician_id)) : supporting;
+        if (pids || pipelineFilter) out = applySupportingEvidence(out, selected);
+        else {
+          if (!enrichedBodies.has(out)) enrichedBodies.set(out, applySupportingEvidence(out, selected));
+          out = enrichedBodies.get(out);
+        }
+      } catch (e: any) {
+        console.log("stated-positions: supporting evidence skipped " + String(e?.message || e));
+      }
     }
     if (keysView) out = keysBody(out);
     const s = Date.now();

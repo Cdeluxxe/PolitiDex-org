@@ -186,12 +186,24 @@ await t("confirmed own campaign hosts (db/own-campaign-hosts.json) are their own
   const direct = JSON.parse(readFileSync(path.join(root, "db/raw-ingest-direct-cited-2026-11.json"), "utf8"));
   assert.ok(conf.william_lawrence && conf.vinny_spotleson, "the two Nov. 3 winners are listed");
   for (const [pid, list] of Object.entries(conf)) for (const { host } of list) {
-    assert.ok((direct.own_hosts[pid] || []).includes(host), `${host} reached the generated trusted file for ${pid}`);
+    // The generated file records only confirmed hosts that a cited page uses.
+    // Every matching cited page must reach it, and it must never list a host
+    // for someone else.
+    const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; } };
+    const cited = (direct.politicians[pid] || []).some((page) => hostOf(page.url) === host && page.own_host === "confirmed");
+    const generated = (direct.own_hosts[pid] || []).includes(host);
+    if (cited) assert.ok(generated, host + " reached the generated trusted file for " + pid);
+    if (generated) assert.ok(cited, host + " is generated for " + pid + " only from a cited page");
+    for (const [other, hosts] of Object.entries(direct.own_hosts)) {
+      if (other !== pid) assert.ok(!hosts.includes(host), host + " is not generated as " + other + "'s site");
+    }
     const o = own(`https://${host}/`, pid, "campaign issues page");
     assert.equal(o.own, true, `${host} is ${pid}'s own page`);
     assert.equal(o.kind, "campaign_site");
     assert.equal(own(`https://${host}/`, "angus_king", "campaign issues page").own, false, `${host} is not another politician's page`);
   }
+  assert.ok((direct.own_hosts.william_lawrence || []).includes("wewill2026.com"), "the cited confirmed host reached the generated trusted file for William Lawrence");
+  assert.ok((direct.own_hosts.vinny_spotleson || []).includes("winwithvin.org"), "the cited confirmed host reached the generated trusted file for Vinny Spotleson");
 });
 
 await t("a Wayback Machine copy counts as their own page only when the original page would (PR #1594 pages)", async () => {
