@@ -17171,6 +17171,7 @@
       // Nothing is reworded either way — what prints is always a prefix of what
       // the curator wrote.
       var why = solo ? _dosClipSentences(g.why, 1) : '';
+      if (why && _dosInternalNote(why)) why = '';
       if (why.length > 220) why = why.slice(0, 220).replace(/\s+\S*$/, '') + '…';
       var ttl = g.title && g.title.toLowerCase() !== g.ident.toLowerCase() ? g.title : '';
       if (ttl.length > 78) ttl = ttl.slice(0, 78).replace(/\s+\S*$/, '') + '…';
@@ -17351,8 +17352,10 @@
   // that the measure carried several issues — in three words rather than in a
   // paragraph written to fill the slot. Nothing here is generated, and nothing is
   // scraped: no field is read that the row was not already carrying.
-  function _dosWhySentence(d) {
+  function _dosWhySentence(d, issueKey) {
     var raw = String((d && d.rationale) || '').trim();
+    // An internal mapping note is never shown as the row's explanation.
+    if (raw && _dosInternalNote(raw)) raw = _dosNotePlain(d, issueKey || '', raw);
     if (!raw) {
       var t = String((d && d.title) || '').trim();
       if (t) return /[.!?]$/.test(t) ? t : t + '.';
@@ -17500,8 +17503,141 @@
   // A bill's official long title ("To provide for reconciliation pursuant to…",
   // "An act to…") is legal boilerplate, not a description of what it did on an
   // issue. It never stands in for the plain summary.
-  var _DOS_BOILER_TITLE = /^(?:to\s|an act|a bill|an original bill|making appropriations|providing for|joint resolution|concurrent resolution)|to provide for reconciliation|pursuant to (?:titles?|sections?)|concurrent resolution on the budget/i;
+  var _DOS_BOILER_TITLE = /^(?:to\s|an act\b|a bill\b|an original bill\b|making appropriations\b|providing for\b|joint resolution\b|concurrent resolution\b)|\bto provide for reconciliation\b|\bpursuant to (?:titles?|sections?)\b|\bconcurrent resolution on the budget\b/i;
   function _dosBoilerTitle(t) { return _DOS_BOILER_TITLE.test(String(t || '').trim()); }
+  // ── INTERNAL MAPPING NOTES NEVER REACH A READER ─────────────────────────────
+  // Some measure_issues rationales are audit trail, not description: the
+  // auto-approver's confidence line, the veto note "The direction recorded here
+  // describes the MEASURE…", and the rider audit's "Rider audit wave…" note.
+  // Where a row has no plain summary or effect line, the Formal Record fell back
+  // to that rationale and printed the note. These helpers recognise such a note
+  // and return the plain outcome instead: the outcome sentences the note itself
+  // carries, else the measure's stored summary, else a short neutral line built
+  // from the bill's own title. The stored rationale is left as it is.
+  // Only the three audit-note openings. Ordinary curated rationales often say
+  // "yea_supports" or "secondary" further in, and those must keep their text.
+  var _DOS_INTERNAL_NOTE = /auto-approved|audit wave|direction recorded here/i;
+  function _dosInternalNote(s) { return _DOS_INTERNAL_NOTE.test(String(s || '')); }
+  // The stored summary of each measure whose mapping note is internal and whose
+  // note carries no plain outcome of its own, written from the summary served by
+  // /api/voting-record/measure-ref/<sitting>/<number>. Keyed number|sitting|issue,
+  // the same key as _DOS_EFFECT. Display only.
+  var _DOS_NOTE_SUMMARY = {
+    'H.R. 1520|119|veterans':
+      'Stopgap funding law that keeps most of the government funded through March 19, 2027, with full-year 2027 funding for military construction and veterans programs.',
+    'H.R. 2140|119|climate_action':
+      'Extends through 2029 an EPA program of grants, rebates and loans for replacing diesel engines or adding pollution controls to them.',
+    'H.R. 5348|119|social_security':
+      'The Social Security Child Protection Act of 2025, which lets Social Security give a new number to a child whose number was compromised.',
+    'H.Res. 1247|119|veterans':
+      'Set the rules for House debate on the Major Richard Star Act, which lets veterans with combat-related disabilities receive their retirement pay and disability compensation at the same time.',
+    'H.R. 131|119|rural_ag':
+      'Reduces payments Arkansas River Valley communities owe the Bureau of Reclamation for the Arkansas Valley Conduit by removing interest payments and extending repayment to 100 years.',
+    'H.R. 131|119|water_storage':
+      'Reduces payments Arkansas River Valley communities owe the Bureau of Reclamation for the Arkansas Valley Conduit by removing interest payments and extending repayment to 100 years.',
+    'H.R. 504|119|disaster_resilience':
+      'Expands the Miccosukee Reserved Area to include the Osceola Camp in Everglades National Park and directs flood protection for structures there, in consultation with the Miccosukee Tribe.',
+    'H.R. 504|119|tribal_consultation':
+      'Expands the Miccosukee Reserved Area to include the Osceola Camp in Everglades National Park and directs flood protection for structures there, in consultation with the Miccosukee Tribe.',
+    'H.R. 7148|119|healthcare':
+      'Full-year 2026 funding law whose Division J, Health Care Extenders, extends health care programs.',
+    'H.R. 815|118|israel_support':
+      'Emergency supplemental funding whose Division A is the Israel Security Supplemental Appropriations Act, 2024.',
+    'S.Amdt. 5813|119|border_security':
+      'Proposed making funds available for timely processing of DACA renewal applications.',
+    'H.B. 364|2023GS|housing':
+      'Modifies provisions relating to affordable housing and services related to affordable housing.',
+    'H.B. 68|2024GS|justice_reform':
+      'Addresses sentencing for a person convicted of distributing illegal drugs in certain circumstances.',
+    'H.B. 273|2024GS|justice_reform':
+      'Modifies provisions on negligently operating a vehicle resulting in death and on who may become an ignition interlock restricted driver.',
+    'S.B. 194|2024GS|tech_balance':
+      'Enacts provisions on age assurance and protecting minors in the Utah Minor Protection in Social Media Act.',
+    'S.B. 208|2024GS|dev_district_finance':
+      'Amends provisions related to housing and transit reinvestment zones.',
+    'S.B. 224|2024GS|enviro_energy':
+      'Modifies planning and cost recovery for certain energy resource decisions and lets a large-scale electric utility set up a Utah fire fund.',
+    'H.B. 562|2025GS|back_police':
+      'Modifies provisions related to law enforcement and criminal justice.',
+    'S.B. 262|2025GS|housing_support':
+      'Amends provisions related to affordable housing.',
+    'S.B. 26|2025GS|housing':
+      'Amends provisions relating to the Housing and Transit Reinvestment Zone Act.',
+    'S.B. 26|2025GS|transit':
+      'Amends provisions relating to the Housing and Transit Reinvestment Zone Act.'
+  };
+  function _dosNoteKey(d, issueKey) {
+    var it = (d && d.item) || null;
+    var k = it ? _dosEffectKey(it, issueKey) : '';
+    if (k) return k;
+    var num = String((it && it.number) || (d && (d.billNum || d.ident)) || '').trim();
+    var sit = String((d && d.billSit) || '').trim();
+    return (num && sit && issueKey) ? num + '|' + sit + '|' + issueKey : '';
+  }
+  function _dosNoteSummary(d, issueKey) {
+    var k = _dosNoteKey(d, issueKey);
+    if (!k) return '';
+    if (_DOS_NOTE_SUMMARY[k]) return _DOS_NOTE_SUMMARY[k];
+    // Same measure, another issue's line is still about this measure only when
+    // the key names the same number and sitting and the bill is single-subject;
+    // otherwise do not borrow it.
+    return '';
+  }
+  function _dosCap(s) {
+    s = String(s || '').trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  }
+  function _dosStop(s) {
+    s = String(s || '').trim().replace(/[;,\s]+$/, '');
+    if (!s) return '';
+    return /[.!?…]$/.test(s) ? s : s + '.';
+  }
+  // The plain outcome an internal note carries after its audit wording, or ''.
+  function _dosNoteOutcome(raw) {
+    var r = String(raw || '').replace(/\s+/g, ' ').trim();
+    var out = '';
+    if (/^The direction recorded here describes the \w+/i.test(r)) {
+      out = r.replace(/^The direction recorded here describes the \w+(?:,? not the action taken against it)?\.\s*/i, '');
+      out = out.replace(/[;,]?\s*(?:and )?the record engine inverts[\s\S]*$/i, '');
+      // Drop a leading bill cite ("H.R. 131 reduces…") so the sentence leads with the outcome.
+      out = out.replace(/^(?:H\.R\.|S\.|H\.J\.\s?Res\.|S\.J\.\s?Res\.|H\.Res\.|S\.Res\.)\s*\d+\s+(?=[a-z])/i, '');
+    } else if (/audit wave/i.test(r)) {
+      var m = r.match(/\bprimary;\s*([\s\S]+)$/i);
+      out = m ? m[1] : '';
+      out = out.replace(/[,;]\s*so a (?:yea|nay)\b[\s\S]*$/i, '');
+      out = out.replace(/;\s*(?:this key|the stored text|the spending caps|the act's existing|a \*_balance)[\s\S]*$/i, '');
+      if (/stored text|not a direction|reads the way|carries no pole|no side is read/i.test(out)) out = '';
+    }
+    out = _dosStop(_dosCap(out));
+    if (!out || out.length < 20 || _dosInternalNote(out) || _dosBoilerTitle(out)) return '';
+    if (out.length > 220) out = out.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+    return out;
+  }
+  // A short neutral line from the bill's own title, never the note.
+  function _dosNoteTitleLine(d) {
+    var t = String((d && d.title) || '').replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '');
+    t = t.replace(/^(?:H\.R\.|S\.|H\.B\.|S\.B\.|H\.J\.Res\.|S\.J\.Res\.|H\.Res\.|S\.Res\.|H\.Amdt\.|S\.Amdt\.)\s*\d+\s*[—–-]\s*/i, '');
+    var name = String((d && (d.billNum || d.ident)) || '').trim();
+    var it = (d && d.item) || {};
+    var signed = /sign/i.test(String(it.actionType || it.position || '')) || /sign/i.test(String((d && d.act) || ''));
+    var noun = _dosPlainNoun(d);
+    if (t && !_dosBoilerTitle(t) && !/^providing for consideration/i.test(t) && !/^(?:H\.R\.|S\.|H\.B\.|S\.B\.)\s*\d+$/i.test(t)) {
+      if (signed) return 'Signed ' + name + ', ' + t + '.';
+      return (name ? name + ', ' : '') + t + '.';
+    }
+    if (!name) return '';
+    return signed ? 'Signed ' + name + '.' : 'This was a vote on ' + name + '.';
+  }
+  function _dosNotePlain(d, issueKey, raw) {
+    var s = _dosNoteOutcome(raw) || _dosNoteSummary(d, issueKey) || _dosNoteTitleLine(d);
+    if (s && _dosInternalNote(s)) s = '';
+    return s;
+  }
+  function _dosRowRationale(d, issueKey) {
+    var m = null;
+    try { m = d && d.item ? _dosMapping(d.item, issueKey || '') : null; } catch (e) { m = null; }
+    return String((m && m.rationale) || (d && d.rationale) || '').replace(/\s+/g, ' ').trim();
+  }
   // The curator's rationale often opens with the section it was read from
   // ("sec 20001: Opens the ANWR…"). The sentence after that cite is the outcome.
   function _dosRationaleOutcome(d) {
@@ -17520,8 +17656,9 @@
       if (cite[1]) { var nick = cite[1].replace(/[,\s]+$/, ''); if (!new RegExp(nick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(rest)) rest = nick.charAt(0).toUpperCase() + nick.slice(1) + ': ' + rest; }
       if (rest.length >= 20) r = rest;
     }
-    if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)/i.test(r)) return '';
+    if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)\b/i.test(r) || _dosInternalNote(r)) return '';
     var f = _dosFirstSentence(r);
+    if (f && _dosInternalNote(f)) return '';
     if (!f || f.length < 20) return '';
     if (f.length > 220) f = f.slice(0, 217).replace(/\s+\S*$/, '') + '…';
     return f;
@@ -17536,7 +17673,18 @@
   }
   function _dosPlainDid(d, issueKey) {
     var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && d.seedPlain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
-    if (s && !_dosBoilerTitle(s) && !/^Took executive action on/i.test(s)) return s;
+    if (s && _dosInternalNote(s)) s = '';
+    if (s && !_dosBoilerTitle(s) && !/^Took executive action on\b/i.test(s)) return s;
+    var noteRaw = _dosRowRationale(d, issueKey);
+    if (noteRaw && _dosInternalNote(noteRaw)) {
+      var np = _dosNotePlain(d, issueKey, noteRaw);
+      if (np) {
+        var nlead = _dosActLead(d);
+        var nexec = _dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct));
+        var nname = String((d && (d.billNum || d.ident)) || '').trim();
+        return (nlead && nexec ? nlead + ' ' + (nname ? nname + ': ' : '') : '') + np;
+      }
+    }
     var out = _dosRationaleOutcome(d);
     var t = String((d && d.title) || '').trim().replace(/[.!?]+$/, '');
     var exec = _dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct));
@@ -17730,7 +17878,7 @@
       // lane stays out: it has no number to door and no act word to print.
       if (!d || d.held || (d.lane !== 'record' && d.lane !== 'exec')) continue;
       var k = _dosActKind(d), dir = _dosActDir(d);
-      t.rows.push({ d: d, i: i, kind: k, dir: dir, vote: _dosActVote(d), why: _dosWhySentence(d) });
+      t.rows.push({ d: d, i: i, kind: k, dir: dir, vote: _dosActVote(d), why: _dosWhySentence(d, issueKey) });
       t.acts++;
       // Direction counts are filled after the loop, one point per bill, so they
       // match the chip (_recordDirectionIndex). Inventory (`acts`) stays every row.

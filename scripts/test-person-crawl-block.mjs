@@ -634,7 +634,7 @@ section("6 · the copy walls the block ships under");
     const formalEnd = /(formal voting record|formal executive record) on PolitiDex$$/;
     if (!formalEnd.test(line)) offenders.push(`${pid}: meta line does not end on the formal line`);
     const officeHead = line.split(" · ")[0] || "";
-    const isExecOffice = /(president|governor)/i.test(officeHead) && !/vice[ -]president|lieutenant/i.test(officeHead);
+    const isExecOffice = /\b(president|governor)\b/i.test(officeHead) && !/vice[ -]president|lieutenant/i.test(officeHead);
     if (isExecOffice && !line.endsWith("formal executive record on PolitiDex")) offenders.push(`${pid}: executive office still says voting record (${line})`);
     if (!isExecOffice && line.endsWith("formal executive record on PolitiDex")) offenders.push(`${pid}: legislator says executive record (${line})`);
   }
