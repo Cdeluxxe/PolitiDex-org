@@ -334,6 +334,8 @@ test("issue sheet and topic row render the Changed stance block from the timelin
   const tlSrc = R("stance-timeline.js");
   assert.match(tlSrc, /body\.insertAdjacentHTML\('afterbegin', sheetFlipHtml\(pid, key\)\)/);
   assert.match(tlSrc, /sumPills\.insertAdjacentHTML\('beforeend', flipPillHtml\(pid, key\)\)/);
+  assert.match(tlSrc, /issue\.insertAdjacentHTML\('beforeend', flipPillHtml\(pid, key\)\)/);
+  assert.match(tlSrc, /pdxtl-sheetflip\{order:19/);
 });
 
 console.log((process.exitCode ? "✗" : "✓") + " stance timeline: " + passed + " tests passed");

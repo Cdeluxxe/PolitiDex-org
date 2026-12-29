@@ -633,7 +633,22 @@
   function put(el, text) {
     if (el && el.textContent !== text) el.textContent = text;
   }
+  // Profile Word vs Action topic rows (word-action.js li.pdxwa-oc-li): a flipped
+  // topic gets the same Changed stance pill the stance card and issue sheet show.
+  function decorateTopicRows(root) {
+    root.querySelectorAll('li.pdxwa-oc-li[data-pdxwa-issue]').forEach(function (li) {
+      if (li.querySelector('[data-pdxtl-flip-pill]')) return;
+      var btn = li.querySelector('[data-pdxwa-dos-pid]');
+      var pid = (btn && btn.getAttribute('data-pdxwa-dos-pid')) || pidFromPage();
+      var key = li.getAttribute('data-pdxwa-issue');
+      if (!pid || !key || !flipFor(pid, key)) return;
+      var issue = li.querySelector('.pdxwa-oc-issue');
+      if (issue) issue.insertAdjacentHTML('beforeend', flipPillHtml(pid, key));
+    });
+  }
+
   function decorateLeafRows(root) {
+    decorateTopicRows(root);
     root.querySelectorAll('.pdxtree-leaf[data-pdxtree-issue]').forEach(function (el) {
       var face = el.querySelector('[data-pdxtree-pid]');
       var tree = el.closest('[data-pdxtree-pid]');
@@ -785,6 +800,10 @@
     '.pdxtl-sheetflip-why{margin:.4rem 0 0;padding-top:.35rem;border-top:1px solid rgba(251,191,36,.25);color:#f1e6c2}' +
     '.pdxtl-flip-pill{display:inline-flex;align-items:center;gap:.2rem;margin-left:.35rem;padding:.04rem .45rem;border-radius:999px;border:1px solid rgba(251,191,36,.6);background:rgba(251,191,36,.14);color:#fcd34d;font-size:.66rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}' +
     '.pdxlg-find .pdxtl-flip-pill{margin-left:.4rem}' +
+    // The sheet grid gives every body child order 30, which dropped this block
+    // under the FORMAL RECORD heading. Sit it above that heading (order 20),
+    // after the stated stance and quick proof.
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip{order:19;grid-column:1 / -1}' +
     '.pdxtl-cmp{margin-top:.35rem;font-size:.74rem;text-align:left;color:#b9cae3}.pdxtl-cmp>summary{cursor:pointer}';
 
   function deepLink() {
