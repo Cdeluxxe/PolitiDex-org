@@ -174,6 +174,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Higher Education"
   ]
  },
+// Indiana Lieutenant Governor (December 2026)
+ "micah_beckwith": {
+  "name": "Micah Beckwith",
+  "photo": "https://www.in.gov/dA/ec7de489d4/LG-Headshot-26.jpg",
+  "office": "Lieutenant Governor",
+  "state": "Indiana",
+  "party": "R",
+  "score": 53,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
 // National — state Secretaries of State (SoS wave 2, July 2026)
  "shirley_weber": {
   "name": "Shirley Weber",
@@ -10593,14 +10607,23 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Legislative Leadership"
   ]
  },
+ // Identity-only office correction, Dec 2026. Lauren Boebert announced her
+ // immediate resignation from the United States Congress on the House floor on
+ // Dec. 21, 2026. Source: Congressional Record, Vol. 172, No. 196, Dec. 21,
+ // 2026, House, Page H8155, "MY RESIGNATION FROM THE UNITED STATES CONGRESS":
+ // "Today, after much prayer and reflection and with a grateful heart, I am
+ // announcing immediately my resignation from the United States Congress."
+ // https://www.govinfo.gov/content/pkg/CREC-2026-12-21/html/CREC-2026-12-21-pt1-PgH8155.htm
+ // Same move as jimmy_gomez: not a merge and not a deletion. Only identity
+ // fields move; score, issue chips, stances and votes are untouched.
  "boebert": {
   "name": "Lauren Boebert",
   "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/B000825.jpg",
-  "office": "U.S. Representative",
+  "office": "Former U.S. Representative",
   "state": "Colorado",
-  "district": "CO-4",
   "party": "R",
   "termStart": "2021-01",
+  "termEnd": "2026-12-21",
   "score": 54,
   "kept": 16,
   "broken": 12,

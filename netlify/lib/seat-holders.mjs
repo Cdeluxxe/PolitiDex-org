@@ -167,7 +167,7 @@ export const SEAT_HOLDERS = {
   "co-house-1": {"pid":"diana_degette","name":"Diana DeGette","previous":[]},
   "co-house-2": {"pid":"neguse","name":"Joe Neguse","previous":[]},
   "co-house-3": {"pid":"jeff_hurd","name":"Jeff Hurd","previous":[]},
-  "co-house-4": {"pid":"boebert","name":"Lauren Boebert","previous":[]},
+  "co-house-4": {"pid":null,"name":null,"previous":[{"pid":"boebert","name":"Lauren Boebert"}]},
   "co-house-5": {"pid":"jeff_crank","name":"Jeff Crank","previous":[]},
   "co-house-6": {"pid":"jason_crow","name":"Jason Crow","previous":[]},
   "co-house-7": {"pid":"brittany_pettersen","name":"Brittany Pettersen","previous":[]},

@@ -14,7 +14,6 @@
     "benavidez_co": {"name":"Adrienne Benavidez","office":"Colorado State Senator","state":"Colorado","district":"SD 21"},
     "bennet": {"name":"Michael Bennet","office":"U.S. Senator","state":"Colorado","party":"D"},
     "bob_marshall_co": {"name":"Bob Marshall","office":"Colorado State Representative","state":"Colorado","district":"HD 43"},
-    "boebert": {"name":"Lauren Boebert","office":"U.S. Representative","state":"Colorado","district":"CO-4","party":"R"},
     "boesenecker_co": {"name":"Andy Boesenecker","office":"Colorado State Representative","state":"Colorado","district":"HD 53"},
     "bottoms_co": {"name":"Scott Bottoms","office":"Colorado State Representative","state":"Colorado","district":"HD 15"},
     "bradfield_co": {"name":"Mary Bradfield","office":"Colorado State Representative","state":"Colorado","district":"HD 21"},
