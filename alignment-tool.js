@@ -3166,12 +3166,19 @@
     // The politician-side input for record mode: { issueKey → signal }, built
     // once per politician per derivation epoch (PDXDataEpoch bumps the moment a
     // vote pack lands, so this can never serve a stale read of a warm record).
+    function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
     var _armCache = {}, _armEpoch = -1;
     function _alignRecordSideMap(pid) {
       var ep = 0;
       try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
       if (ep !== _armEpoch) { _armCache = {}; _armEpoch = ep; }
-      var k = String(pid == null ? '' : pid);
+      var k = String(pid == null ? '' : pid) + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_armCache, k)) return _armCache[k];
       var out = { sides: {}, rows: 0, read: 0, warm: _alignRecordWarm(pid) };
       try {
@@ -4938,7 +4945,8 @@
     // Plain-language label for the 0–100 consistency score. Neutral wording that
     // describes the RECORD-vs-WORDS relationship, never a political judgment.
     function _consistLabel(s) {
-      return s >= 80 ? 'Backs it up' : s >= 60 ? 'Mostly consistent' : s >= 40 ? 'Mixed record' : 'Often contradicts';
+      if (typeof window._pdxHeadlineVerdict === 'function') { var h = window._pdxHeadlineVerdict(s); if (h) return h.label; }
+      return s >= 85 ? 'Backed up' : s >= 70 ? 'Mostly backs it up' : s >= 50 ? 'Mixed record' : s >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
     }
     // A short verb phrase used in aria/tooltips so the number reads as a sentence.
     function _consistPhrase(s) {
@@ -4986,7 +4994,7 @@
         // stated at all → omit (the Match bar already stands on its own).
         return c.stated > 0 ? _consistShellHtml(pid, 'limited', c) : '';
       }
-      var col = _alignScoreColor(c.score);
+      var col = (typeof window._pdxHeadlineVerdict === 'function' && window._pdxHeadlineVerdict(c.score)) ? window._pdxHeadlineVerdict(c.score).color : _alignScoreColor(c.score);
       var label = _consistLabel(c.score);
       var hasContra = c.contradictions > 0;
       var flag = _consistFlag(c);

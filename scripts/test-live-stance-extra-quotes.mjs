@@ -183,7 +183,15 @@ section("4 · wiring");
   const fn = R("netlify/functions/stated-positions.mts");
   ok(fn.includes('from "../lib/live-stance-extra-quotes.mjs"'), "stated-positions.mts imports the sidecar");
   ok(/applyLiveStanceExtraQuotes\(body\)/.test(fn), "stated-positions.mts applies the sidecar to the served body");
-  ok(/keysBody\(withExtras\) : withExtras/.test(fn), "both views are built from the enriched body");
+  const fullBuild = fn.slice(fn.indexOf("async function buildFullBody"), fn.indexOf("async function rebuildAndStore"));
+  const pidBuild = fn.slice(fn.indexOf("async function buildPidBody"), fn.indexOf("function slicePids"));
+  ok(/const withExtras = applyLiveStanceExtraQuotes\(body\);/.test(fullBuild)
+    && /return withExtras;/.test(fullBuild)
+    && /const body = await buildFullBody\(t\);\s*const snap: Snapshot = \{[^\n]*\bbody,/.test(fn)
+    && /applyLiveStanceExtraQuotes\(cardsBody\(active,/.test(pidBuild)
+    && /full = snap\.body;/.test(fn)
+    && /if \(keysView\) out = keysBody\(out\);\s*const s = Date\.now\(\);\s*const res = Response\.json\(out,/.test(fn),
+    "both views are built from the enriched body");
 }
 
 section("5 · client ingest");

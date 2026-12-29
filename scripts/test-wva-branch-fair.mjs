@@ -279,7 +279,7 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
             number: "H.R. 2882",
             title: "Further Consolidated Appropriations Act",
             date: "2024-03-22",
-            issues: [{ issueKey: "gun_rights" }, { issueKey: "foreign_aid" }, { issueKey: "federal_spending" }]
+            issues: [{ issueKey: "gun_rights" }, { issueKey: "foreign_aid" }, { issueKey: "federal_spending" }, { issueKey: "border_security" }]
           }
         ]
       },
@@ -338,7 +338,7 @@ console.log("\n── 3 · Interactive Word vs Action Header DOM Integration ─
   eq(deckCards(hm.innerHTML).length, 3, "deck renders 3 cards");
   ok(hm.innerHTML.includes('class="pdxv3-lens-bar pdxv3-deck"'), "lens bar is the rotating deck");
   eq([slotOf(hm.innerHTML, "all"), slotOf(hm.innerHTML, "focused"), slotOf(hm.innerHTML, "bundled")], ["left", "front", "right"], "Focused default: Focused front, All Votes peeking left, Omnibus peeking right");
-  eq([scoreOf(hm.innerHTML, "all"), scoreOf(hm.innerHTML, "focused"), scoreOf(hm.innerHTML, "bundled")], ["43%", "79%", "36%"], "each deck card shows its own score (All Votes 43%, Focused 79%, Omnibus 36%)");
+  eq([scoreOf(hm.innerHTML, "all"), scoreOf(hm.innerHTML, "focused"), scoreOf(hm.innerHTML, "bundled")], ["62%", "79%", "36%"], "each deck card shows its own score (All Votes 62% = action-weighted blend of Focused 79% and Omnibus 36%, Focused 79%, Omnibus 36%)");
   ok(!hm.innerHTML.includes("pdxv3-ghost-row") && !hm.innerHTML.includes("Compare:</span>"), "no separate compare score row under the deck");
   ok(!hm.innerHTML.includes('class="pdxv3-bench"'), "Branch Benchmark peer-average bar is omitted from profile header");
 

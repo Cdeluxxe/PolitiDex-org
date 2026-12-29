@@ -308,6 +308,8 @@
     try {
       var wa = window.PDXWordAction;
       if (wa && isFn(wa.read)) r = wa.read(pid, d);
+      var bf = window.PDXBranchFair;
+      if (bf && isFn(bf.comparisonRead)) r = bf.comparisonRead(pid, r);
     } catch (e) {}
     if (r && r.publishable && r.verdict && r.verdict.label) {
       return r.verdict.label + ((r.few && r.few.label) ? ' · ' + r.few.label : '');
@@ -351,6 +353,11 @@
         return '<button type="button" class="pdx-cs-with-opt" data-cs-pair="' + esc(pid) + '|' + esc(o) + '">' +
           esc(nameOf(pid)) + ' vs ' + esc(nameOf(o)) + '</button>';
       }).join('');
+      var execCompare = null;
+      try {
+        var execBF = window.PDXBranchFair;
+        if (execBF && typeof execBF.executiveCompareHtml === 'function') execCompare = execBF.executiveCompareHtml(pid);
+      } catch (e) {}
       return '<div class="pdx-cs-row" role="row" data-pid="' + esc(pid) + '">' +
         '<div class="pdx-cs-cell pdx-cs-who" role="cell">' +
           '<span class="pdx-cs-name">' + esc(d.name || pid) + '</span>' +
@@ -359,7 +366,7 @@
         '<div class="pdx-cs-cell pdx-cs-match" role="cell"><span class="pdx-cs-lbl">Match</span>' +
           (m === null ? '<span class="pdx-cs-muted">—</span>' : '<b>' + m + '%</b>') + '</div>' +
         '<div class="pdx-cs-cell pdx-cs-als" role="cell"><span class="pdx-cs-lbl">Your issues</span>' + alHtml + '</div>' +
-        '<div class="pdx-cs-cell pdx-cs-wa" role="cell"><span class="pdx-cs-lbl">⚖️ Word vs Action</span>' + esc(waLineOf(pid)) + (window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '') + '</div>' +
+        '<div class="pdx-cs-cell pdx-cs-wa" role="cell"><span class="pdx-cs-lbl">⚖️ Word vs Action</span>' + (execCompare || esc(waLineOf(pid))) + (window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '') + '</div>' +
         '<div class="pdx-cs-cell pdx-cs-act" role="cell">' +
           '<button type="button" class="pdx-cs-with" aria-expanded="false" data-cs-with="' + esc(pid) + '">View with…</button>' +
           '<div class="pdx-cs-with-menu" hidden>' + withMenu + '</div>' +

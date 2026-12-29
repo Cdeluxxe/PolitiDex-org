@@ -3099,6 +3099,34 @@
             "isPrimary": true,
             "plain": "Signed the law setting the federal rules for payment stablecoins: who may issue them, which banking regulator supervises each class of issuer, and what reserves and disclosures they must carry.",
             "rationale": "Creates the federal regulatory regime for payment stablecoins — who may issue them, which federal banking agency supervises each class of issuer, and what reserve and disclosure obligations attach."
+          },
+          {
+            "issueKey": "financial_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the GENIUS Act. Eased certain balance-sheet rules for banks that hold stablecoin reserves or store customers' digital assets.",
+            "rationale": "Eased certain balance-sheet rules for banks that hold stablecoin reserves or store customers' digital assets."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the GENIUS Act. Let stablecoin issuers with $10 billion or less choose regulation by their state instead of federal supervision.",
+            "rationale": "Let stablecoin issuers with $10 billion or less choose regulation by their state instead of federal supervision."
+          },
+          {
+            "issueKey": "tech_balance",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the GENIUS Act. Allowed payment stablecoins under federal and state oversight, with reserve and disclosure safeguards.",
+            "rationale": "Allowed payment stablecoins under federal and state oversight, with reserve and disclosure safeguards."
+          },
+          {
+            "issueKey": "tech_innovation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the GENIUS Act. Created the first federal legal framework for payment stablecoins, setting conditions under which companies can issue them.",
+            "rationale": "Created the first federal legal framework for payment stablecoins, setting conditions under which companies can issue them."
           }
         ],
         "status": [
@@ -3132,6 +3160,62 @@
             "plain": "Signed the law cancelling appropriated money that had not yet been obligated, account by account, on the President's own rescission request — foreign assistance and public broadcasting among them.",
             "counts": "Rescission is the one instrument that takes back money Congress has already appropriated. This law does exactly that, account by account, which lands directly on whether federal spending goes down.",
             "rationale": "Cancels unobligated balances of budget authority already appropriated, item by item, on the President's own rescission request — foreign assistance and public-broadcasting accounts among them."
+          },
+          {
+            "issueKey": "america_first",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Cancelled about $7.9 billion in unspent foreign-aid and State Department funds, accounting for about $7.9 billion of the roughly $9 billion rescinded.",
+            "rationale": "Cancelled about $7.9 billion in unspent foreign-aid and State Department funds, accounting for about $7.9 billion of the roughly $9 billion rescinded."
+          },
+          {
+            "issueKey": "america_first_fp",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Took back roughly $7.9 billion that had been set aside for foreign assistance, including development, refugee, disaster and global health programs.",
+            "rationale": "Took back roughly $7.9 billion that had been set aside for foreign assistance, including development, refugee, disaster and global health programs."
+          },
+          {
+            "issueKey": "audit_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Wrote the administration's proposed spending cuts into law, taking back money Congress had already approved.",
+            "rationale": "Wrote the administration's proposed spending cuts into law, taking back money Congress had already approved."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Ended federal funding for the Corporation for Public Broadcasting, which supports NPR and PBS member stations.",
+            "rationale": "Ended federal funding for the Corporation for Public Broadcasting, which supports NPR and PBS member stations."
+          },
+          {
+            "issueKey": "gov_services",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Cut funding for public-media and international programs.",
+            "rationale": "Cut funding for public-media and international programs."
+          },
+          {
+            "issueKey": "gov_waste",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Cancelled roughly $9 billion in previously approved funding that the administration had identified as spending to eliminate.",
+            "rationale": "Cancelled roughly $9 billion in previously approved funding that the administration had identified as spending to eliminate."
+          },
+          {
+            "issueKey": "national_debt",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Cancelled about $9 billion in approved spending, reducing the federal money available to be spent.",
+            "rationale": "Cancelled about $9 billion in approved spending, reducing the federal money available to be spent."
+          },
+          {
+            "issueKey": "usaid_foreign_aid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Signed the Rescissions Act of 2025. Cancelled foreign aid money, including USAID operating expenses and $2.5 billion in development assistance.",
+            "rationale": "Cancelled foreign aid money, including USAID operating expenses and $2.5 billion in development assistance."
           }
         ],
         "status": [

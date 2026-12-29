@@ -152,11 +152,29 @@ const row = (key, label, patLabel, extra = {}) => Object.assign({ key, label, pa
   ok(rec.wva.scope === "bundled" && rec.wva.scopeLabel === "OMNIBUS BILLS" && rec.wva.pct === 61, "visitor-chosen Omnibus card shows OMNIBUS BILLS 61 — got " + rec.wva.scopeLabel + " " + rec.wva.pct);
 }
 {
-  // Executive with a Focused score → FOCUSED ACTIONS.
-  const win = makeWin({ pid: "trump", exec: true, lensScores: { focused: 79, all: 75 }, coverage: { focused: [50, 101] }, counts: { all: 89, focused: 69, bundled: 20 } });
+  // Executive default → ALL ACTIONS.
+  const win = makeWin({ pid: "trump", exec: true, lensScores: { focused: 79, all: 75, bundled: 62 }, coverage: { all: [50, 101] }, counts: { all: 89, focused: 89, bundled: 20 } });
+  win.PDXVotingRecord.usesExecutiveLenses = pid => pid === "trump";
   const rec = win.PDXShareRecordImage.profileRecord("trump");
-  ok(rec.wva.scopeLabel === "FOCUSED ACTIONS" && rec.wva.pct === 79, "executive card shows FOCUSED ACTIONS 79 — got " + rec.wva.scopeLabel + " " + rec.wva.pct);
-  ok(rec.votingRecord.votesLabel === "Focused actions", "executive tile says Focused actions — got " + rec.votingRecord.votesLabel);
+  ok(rec.wva.scopeLabel === "ALL ACTIONS" && rec.wva.pct === 75, "executive card shows ALL ACTIONS 75 — got " + rec.wva.scopeLabel + " " + rec.wva.pct);
+  ok(rec.votingRecord.votesLabel === "All actions", "executive tile says All actions — got " + rec.votingRecord.votesLabel);
+}
+{
+  const win = makeWin({ pid: "trump", exec: true, chosen: true, active: "bundled", lensScores: { all: 75, bundled: 62 }, counts: { all: 89, focused: 89, bundled: 20 } });
+  win.PDXVotingRecord.usesExecutiveLenses = pid => pid === "trump";
+  const rec = win.PDXShareRecordImage.profileRecord("trump");
+  ok(rec.wva.scope === "bundled" && rec.wva.scopeLabel === "BILLS SIGNED OR VETOED" && rec.wva.pct === 62, "chosen executive bills card shows BILLS SIGNED OR VETOED 62");
+  ok(rec.votingRecord.votesLabel === "Bills Signed or Vetoed", "executive bills tile is labeled Bills Signed or Vetoed");
+  // Measure with wide fallback fonts as well as the usual condensed font.
+  for (const width of [0.48, 0.7, 1.0]) {
+    const wide = (t, f) => String(t).length * parseInt(/(\d+)px/.exec(f)[1], 10) * width;
+    const plan = win.PDXShareRecordImage.plan(rec, wide);
+    const label = plan.ops.find(o => o.op === "text" && o.t === "BILLS SIGNED OR VETOED");
+    const pill = label && plan.ops.find(o => o.op === "pill" && o.h === 32 && Math.abs(o.x + o.w / 2 - label.x) < 1);
+    ok(!!pill && pill.x + pill.w <= 1080 - 56, "executive bills scope label fits on the share card (font width " + width + ")");
+    ok(!!pill && wide(label.t, label.font) + (label.ls || 0) * label.t.length <= pill.w, "executive bills scope text fits inside its label (font width " + width + ")");
+  }
+  ok(win.__lens() === "bundled", "executive bills card restores the selected page lens");
 }
 {
   // Executive without a Focused score → ALL ACTIONS.
