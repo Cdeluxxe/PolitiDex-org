@@ -629,6 +629,70 @@
       '<p class="pdxtl-sheetflip-why">' + esc(flipSentence(pid, key, f, opts)) + '</p>' +
     '</section>';
   }
+  // ── FLIPPED TOPIC: STATED STANCE LABEL SHOWS BOTH POSITIONS ───────────────
+  // On a flipped topic the stated stance label used to show only the scored
+  // side ("Supports"), which hid that the position changed. The label now names
+  // the earlier and the later position with their years, and one short line
+  // under it says which position the score is measured against. Display only.
+  // Past-tense form of a direction phrase for the "Was ..." half of the label.
+  function wasWords(key, direction) {
+    if (!hasPhrase(key)) return direction === 'support' ? 'supporting' : 'against';
+    var p = phrase(key, direction);
+    var m = /^(Backs|Supports|Wants)\s+(.*)$/.exec(p);
+    if (m && m[1] !== 'Wants') return ({ Backs: 'backing ', Supports: 'supporting ' })[m[1]] + m[2];
+    // "Wants ..." reads naturally in the past as "Wanted ...".
+    if (m) return 'wanted ' + m[2];
+    if (/^Against\s/.test(p)) return 'against ' + p.slice(8);
+    return null;
+  }
+  function nowWords(key, direction) {
+    if (!hasPhrase(key)) return direction === 'support' ? 'supports' : 'opposes';
+    var p = phrase(key, direction);
+    return p.charAt(0).toLowerCase() + p.slice(1);
+  }
+  function flipStanceLabel(pid, key) {
+    var f = flipFor(pid, key);
+    if (!f || !f.promise) return '';
+    var ey = yearOf(f.promise.date), ly = yearOf(f.date);
+    var w = wasWords(key, f.promise.direction);
+    var a, b;
+    if (w === null) {
+      var pw = phrase(key, f.promise.direction);
+      w = pw.charAt(0).toLowerCase() + pw.slice(1);
+    }
+    // A past-tense verb phrase ("Wanted ...") stands on its own without "Was".
+    a = /^wanted\b/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : 'Was ' + w;
+    b = 'now ' + nowWords(key, f.direction);
+    // When the later half repeats the same object ("the files"), use a pronoun.
+    if (/\bthe files\b/.test(w) && /\bthe files\b/.test(b)) b = b.replace(/\bthe files\b/, 'them');
+    return a + (ey ? ' (' + ey + ')' : '') + ', ' + b + (ly ? ' (' + ly + ')' : '');
+  }
+  // The statement the score is measured against: the anchor entry when it is on
+  // the scored side, otherwise the latest clear statement on the scored side.
+  function scoredEntry(pid, key) {
+    var inf = info(pid, key);
+    if (!inf) return null;
+    var side = scoredSide(pid, key);
+    if (inf.anchorEntry && (!DIR[side] || inf.anchorEntry.direction === side)) return inf.anchorEntry;
+    var same = (inf.timeline || []).filter(function (e) { return usable(e) && e.direction === side; });
+    return same.length ? same[same.length - 1] : (inf.anchorEntry || null);
+  }
+  function flipBasisText(pid, key) {
+    if (!flipFor(pid, key)) return '';
+    var e = scoredEntry(pid, key);
+    if (e && e.campaign) {
+      var y = yearOf(e.date);
+      return 'Scored against the ' + (y ? y + ' ' : '') + 'campaign promise';
+    }
+    return 'Scored against the first stated position';
+  }
+  function flipBasisHtml(pid, key) {
+    var t = flipBasisText(pid, key);
+    if (!t) return '';
+    ensureCss();
+    return '<span class="pdxtl-flip-basis" data-pdxtl-flip-basis="' + esc(pid + '|' + key) + '">' + esc(t) + '</span>';
+  }
+
   // Ties the sheet's Position line to the side of the flip it is scored against.
   function positionNote(pid, key, side) {
     var f = flipFor(pid, key);
@@ -725,13 +789,23 @@
   // topic gets the same Changed stance pill the stance card and issue sheet show.
   function decorateTopicRows(root) {
     root.querySelectorAll('li.pdxwa-oc-li[data-pdxwa-issue]').forEach(function (li) {
-      if (li.querySelector('[data-pdxtl-flip-pill]')) return;
       var btn = li.querySelector('[data-pdxwa-dos-pid]');
       var pid = (btn && btn.getAttribute('data-pdxwa-dos-pid')) || pidFromPage();
       var key = li.getAttribute('data-pdxwa-issue');
       if (!pid || !key || !flipFor(pid, key)) return;
       var issue = li.querySelector('.pdxwa-oc-issue');
-      if (issue) issue.insertAdjacentHTML('beforeend', flipPillHtml(pid, key));
+      if (issue && !li.querySelector('[data-pdxtl-flip-pill]')) issue.insertAdjacentHTML('beforeend', flipPillHtml(pid, key));
+      // The row's stated stance wording ("Stated: Supports") names both positions.
+      var said = li.querySelector('.pdxwa-oc-said');
+      var label = flipStanceLabel(pid, key);
+      if (said && label && !said.hasAttribute('data-pdxtl-flip-label')) {
+        var txt = said.textContent.replace(/\s+/g, ' ').trim();
+        var m = /^(.*?):\s*(.+)$/.exec(txt);
+        said.setAttribute('data-pdxtl-flip-label', txt);
+        said.classList.add('pdxtl-flip-label');
+        said.textContent = (m ? m[1] + ': ' : '') + label;
+        if (!li.querySelector('[data-pdxtl-flip-basis]')) said.insertAdjacentHTML('afterend', flipBasisHtml(pid, key));
+      }
     });
   }
 
@@ -908,6 +982,11 @@
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-pos{padding:.2rem 0}' +
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-why{margin:.2rem 0 0;padding-top:.25rem}' +
     '@media (max-width:640px){#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig{margin-top:.3rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-h2>.pdxgap-id{padding:.4rem .6rem;margin-bottom:.45rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-face{width:3.4rem;height:3.4rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-stance{padding:.4rem .6rem .15rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-cov{padding:0 .6rem .35rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip{margin:.3rem 0 .35rem;font-size:.76rem;line-height:1.35}#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-quote{line-height:1.35}}' +
+    '.pdxtl-flip-basis{display:block;flex-basis:100%;width:100%;margin:.18rem 0 0;font-family:system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.3;letter-spacing:0;color:#e6cf86;white-space:normal;text-align:left}' +
+    '.pdxor-stance.pdxtl-flip-label,.pdxgap-locker-said.pdxtl-flip-label,.pdx-stance-line.pdxtl-flip-label{white-space:normal;flex-wrap:wrap;max-width:100%;border-radius:.7rem;text-align:left}' +
+    '.pdxgap-hmeta .pdxgap-stance .pdxor-stance.pdxtl-flip-label{font-size:.98rem;line-height:1.2}' +
+    '.pdxwa-oc-said.pdxtl-flip-label{white-space:normal;overflow-wrap:anywhere}' +
+    '.pdxwa-oc-main>.pdxtl-flip-basis{font-size:.7rem}' +
     '.pdxtl-cmp{margin-top:.35rem;font-size:.74rem;text-align:left;color:#b9cae3}.pdxtl-cmp>summary{cursor:pointer}';
 
   function deepLink() {
@@ -993,6 +1072,7 @@
     timelineHtml: timelineHtml, decorate: decorate, wrapPositionMap: wrapPositionMap,
     STRENGTH_WORDS: STRENGTH_WORDS, flipHtml: flipHtml, sheetFlipHtml: sheetFlipHtml, flipPillHtml: flipPillHtml, counterHtml: counterHtml,
     positionNote: positionNote,
+    flipStanceLabel: flipStanceLabel, flipBasisText: flipBasisText, flipBasisHtml: flipBasisHtml,
     proofFor: proofFor, sourcesForSide: sourcesForSide, scoredSide: scoredSide, cardBacksSide: cardBacksSide, isCampaign: isCampaign,
     counterListHtml: counterListHtml, ruleText: ruleText, hasPhrase: hasPhrase, badgeHtml: badgeHtml
   };

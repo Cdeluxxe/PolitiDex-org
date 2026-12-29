@@ -23249,7 +23249,31 @@
       inner = _orStanceChip(pid, issueKey, _GAP_STANCE_LEAD, pc) +
         (pc ? '<span class="pdx-stance-sep" aria-hidden="true"> · </span>' : '') + statedStanceNoteHtml(s, pc);
     }
-    return '<span class="pdxgap-stance"' + statedStanceAttrs(s) + '>' + inner + '</span>' + covLine;
+    // FLIPPED TOPIC: the stated stance label names both positions with years
+    // ("Was: … (2019), now: … (2024)"), and one short line under it says which
+    // position the score is measured against. Display only; scores unchanged.
+    var flipBasis = '';
+    try {
+      var TLf = window.PDXStanceTimeline;
+      if (TLf && typeof TLf.flipStanceLabel === 'function' && typeof TLf.flipFor === 'function' && TLf.flipFor(pid, issueKey)) {
+        var fl = TLf.flipStanceLabel(pid, issueKey);
+        var sideTxt = esc(s.sideLabel || '');
+        if (fl && sideTxt && inner.indexOf(sideTxt) >= 0) {
+          inner = inner.replace(sideTxt, esc(fl));
+          inner = inner.replace(/class="(pdxor-stance|pdxgap-locker-said|pdx-stance-line)([ "])/, 'class="$1 pdxtl-flip-label$2');
+          if (typeof TLf.flipBasisHtml === 'function') flipBasis = TLf.flipBasisHtml(pid, issueKey) || '';
+          // Directly under the label itself, ahead of the source note.
+          var chipEnd = /<span class="(?:pdxor-stance|pdxgap-locker-said|pdx-stance-line) pdxtl-flip-label[\s\S]*?<\/span>/.exec(inner);
+          if (flipBasis && chipEnd) {
+            var at = chipEnd.index + chipEnd[0].length;
+            inner = inner.slice(0, at) + flipBasis + inner.slice(at);
+            flipBasis = '';
+            var placed = true;
+          }
+        }
+      }
+    } catch (eF) { flipBasis = ''; }
+    return '<span class="pdxgap-stance"' + statedStanceAttrs(s) + '>' + inner + flipBasis + '</span>' + covLine;
   }
   // ── THE DRAWER, AS A SOURCED STORY ──────────────────────────────────────────
   // The drawer runs top to bottom in one order: the header row (issue, stated
@@ -23302,7 +23326,11 @@
     var bits = [s.signalLabel];
     var note = '';
     try { if (pid && window.PDXStanceTimeline && window.PDXStanceTimeline.positionNote) note = window.PDXStanceTimeline.positionNote(pid, issueKey, s.side); } catch (e) { note = ''; }
-    if (note) bits = [note];
+    // On a flipped topic the line under the stated stance already says what the
+    // score is measured against, so the Position line does not repeat it.
+    var flippedHere = false;
+    try { flippedHere = !!(pid && window.PDXStanceTimeline && typeof window.PDXStanceTimeline.flipFor === 'function' && window.PDXStanceTimeline.flipFor(pid, issueKey)); } catch (e3) { flippedHere = false; }
+    if (note && !flippedHere) bits = [note];
     if (s.source === 'pipeline' && s.note) bits.push(s.note);
     return '<div class="pdxgap-sig" data-pdxgap-sec="connections" data-pdxgap-sig="' + escAttr(s.signal) + '">' +
       '<span class="pdxgap-sec-k">Position</span> ' +
