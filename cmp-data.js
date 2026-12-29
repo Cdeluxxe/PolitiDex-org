@@ -174,6 +174,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
    "Higher Education"
   ]
  },
+// Indiana Lieutenant Governor (December 2026)
+ "micah_beckwith": {
+  "name": "Micah Beckwith",
+  "photo": "https://www.in.gov/dA/ec7de489d4/LG-Headshot-26.jpg",
+  "office": "Lieutenant Governor",
+  "state": "Indiana",
+  "party": "R",
+  "score": 53,
+  "kept": 0,
+  "broken": 0,
+  "pending": 0,
+  "icon": "🏛",
+  "issues": []
+ },
 // National — state Secretaries of State (SoS wave 2, July 2026)
  "shirley_weber": {
   "name": "Shirley Weber",
