@@ -44,13 +44,9 @@
   // A topic with a flip away from the promise can rate no higher than Mixed record.
   var FLIP_SCORE_CAP = 69;
   // One completed result check (a missed or met deadline, or one yearly price
-  // check) counts as this many actions inside its topic: between a normal
-  // contradiction (1x) and a flip (FLIP_WEIGHT, 3x). Change this to tune it.
-  // The extra weight offsets executive orders, so it applies only in an
-  // executive's All Actions lens (Colt, Dec 29 2026).
-  var RESULT_CHECK_WEIGHT = 2;
-  // Every bill lens (Bills Signed or Vetoed, and legislators' bill votes).
-  var RESULT_CHECK_WEIGHT_DEFAULT = 1;
+  // check) counts as this many actions inside its topic, the same in every
+  // lens, All Actions included (Colt, Dec 29 2026). Change this to tune it.
+  var RESULT_CHECK_WEIGHT = 1;
 
   var DIR = { support: 1, oppose: 1 };
   function esc(s) {
@@ -360,16 +356,8 @@
   }
   // Weighted inside the topic exactly like actions: each completed checkpoint
   // is `weight` units, and a flip adds FLIP_WEIGHT against.
-  function resultCheckWeight(pid) {
-    try {
-      var VR = window.PDXVotingRecord;
-      if (!VR || typeof VR.billFocusLens !== 'function') return RESULT_CHECK_WEIGHT;
-      if (typeof VR.usesExecutiveLenses === 'function' && !VR.usesExecutiveLenses(pid)) return RESULT_CHECK_WEIGHT_DEFAULT;
-      return VR.billFocusLens() === 'bundled' ? RESULT_CHECK_WEIGHT_DEFAULT : RESULT_CHECK_WEIGHT;
-    } catch (e) { return RESULT_CHECK_WEIGHT; }
-  }
-  function scoreResultChecks(checkpoints, flipped, weight) {
-    var w = weight || RESULT_CHECK_WEIGHT;
+  function scoreResultChecks(checkpoints, flipped) {
+    var w = RESULT_CHECK_WEIGHT;
     var c = 0, x = 0, n = 0;
     (checkpoints || []).forEach(function (cp) {
       if (cp.status === 'delivered') { c += w; n++; }
@@ -383,7 +371,7 @@
     var t = resultTopic(pid, key);
     if (!t) return null;
     var f = !!flipFor(pid, key);
-    var s = scoreResultChecks(t.checkpoints, f, resultCheckWeight(pid));
+    var s = scoreResultChecks(t.checkpoints, f);
     if (s) s.flip = f;
     return s;
   }
@@ -458,7 +446,7 @@
         } else h += '<span>' + esc(cp.label) + ' average: not yet available</span></div>';
       }
       if (cp.text) h += '<p class="pdxrc-note">' + esc(cp.text) + '</p><div class="pdxtl-srcline">' + (cp.sources || []).map(function (x) { return resultLink(x.label, x.url); }).join(' · ') + '</div>';
-      if (cp.status !== 'too_early') h += '<div class="pdxrc-note">Counts ' + resultCheckWeight(pid) + '× ' + (cp.status === 'delivered' ? 'for' : 'against') + '.</div>';
+      if (cp.status !== 'too_early') h += '<div class="pdxrc-note">Counts ' + RESULT_CHECK_WEIGHT + '× ' + (cp.status === 'delivered' ? 'for' : 'against') + '.</div>';
       else if (cp.start) h += '<div class="pdxrc-note">This year is still in progress, so it is not scored.</div>';
       h += '</div>';
     });
@@ -1363,7 +1351,7 @@
   }
 
   window.PDXStanceTimeline = {
-    RESULT_CHECK_WEIGHT: RESULT_CHECK_WEIGHT, RESULT_CHECK_WEIGHT_DEFAULT: RESULT_CHECK_WEIGHT_DEFAULT, resultCheckWeight: resultCheckWeight, resultTopics: resultTopics, resultScore: resultScore, resultTests: resultTests,
+    RESULT_CHECK_WEIGHT: RESULT_CHECK_WEIGHT, resultTopics: resultTopics, resultScore: resultScore, resultTests: resultTests,
     scoreResultChecks: scoreResultChecks, resultsHtml: resultsHtml, resultTreeHtml: resultTreeHtml, resultRollup: resultRollup,
     FLIP_WEIGHT: FLIP_WEIGHT, FLIP_HEADLINE_WEIGHT: FLIP_HEADLINE_WEIGHT, FLIP_SCORE_CAP: FLIP_SCORE_CAP,
     flipOf: flipOf, flipFor: flipFor, flipsFor: flipsFor, applyFlip: applyFlip,

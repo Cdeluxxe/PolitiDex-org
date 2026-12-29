@@ -3029,6 +3029,13 @@
             "isPrimary": false,
             "plain": "Raises the federal debt limit by $5 trillion (section 72001), allowing $5 trillion more borrowing instead of balancing the budget.",
             "rationale": "Section 72001: the limitation under section 3101(b) of title 31, United States Code, is increased by $5,000,000,000,000."
+          },
+          {
+            "issueKey": "child_tax_credit",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the larger child tax credit from expiring after 2025 and raises it from $2,000 to $2,200 per child, with yearly inflation increases.",
+            "rationale": "Sec. 70104 of Public Law 119-21 removes the 2025 expiry of the expanded child tax credit, raises it from $2,000 to $2,200 and indexes it to inflation; it also requires a Social Security number for at least one parent."
           }
         ],
         "status": [
@@ -3368,6 +3375,90 @@
             "plain": "Signed the funding law that bars federal funds from being used for any reduction in force, voids the reductions taken since October 1, 2025, and orders those employees reinstated with back pay. Signing it stopped workforce cuts rather than making them.",
             "counts": "Shrinking the federal payroll is a spending cut, and this issue counts it. This law bars reductions in force, voids the ones already taken and orders those employees reinstated with back pay.",
             "rationale": "Section 120(a) provides that no federal funds may be used to initiate, carry out, implement or otherwise notice a reduction in force to reduce the number of employees within any department, agency or office of the Federal Government, and section 120(b) applies that to all civilian positions without regard to the source of their funding. Section 120(e) provides that any reduction in force taken by an Executive Agency between October 1, 2025 and enactment \"shall have no force or effect\", requires each notice to be rescinded, returns the employee to employment status as of September 30, 2025 without interruption, and directs back pay."
+          },
+          {
+            "issueKey": "snap_benefits",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds SNAP food assistance for fiscal year 2026 with $107.5 billion.",
+            "rationale": "Div. B, Title IV appropriates $107,481,218,000 for the Supplemental Nutrition Assistance Program."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds food help for mothers and young children through WIC with $8.2 billion, and school meals and other child nutrition programs with $37.8 billion.",
+            "rationale": "Div. B, Title IV appropriates $8,200,000,000 for WIC and $37,841,674,000 for child nutrition programs."
+          },
+          {
+            "issueKey": "farm_programs",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the 2018 farm bill's programs running through September 2026.",
+            "rationale": "Div. E, Sec. 5002 extends the authorities of the Agriculture Improvement Act of 2018 until at least September 30, 2026."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps community health centers funded and Medicare telehealth visits from home available through January 2026.",
+            "rationale": "Div. F, Sec. 6101 extends community health center funding and Sec. 6208 extends Medicare telehealth flexibilities through January 30, 2026."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues extra Medicare payments for small rural hospitals through January 2026.",
+            "rationale": "Div. F, Sec. 6202 extends the Medicare-Dependent Hospital program."
+          },
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends Medicare telehealth coverage and other Medicare payment programs through January 2026.",
+            "rationale": "Div. F, Title II, including Secs. 6202 and 6208, extends Medicare programs."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends national health security and preparedness programs.",
+            "rationale": "Div. F, Sec. 6103 extends Public Health Service Act health security authorities."
+          },
+          {
+            "issueKey": "homeless",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues treatment and housing help for homeless veterans, including $660 million for services that keep very low-income veteran families housed.",
+            "rationale": "Div. G, Secs. 7301 to 7304 extend homeless veteran programs; Sec. 7303 provides $660,000,000 for fiscal year 2026."
+          },
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds veterans' medical care for fiscal year 2026 and extends expiring VA programs.",
+            "rationale": "Div. D, Title II funds VA medical services and Div. G extends VA authorities."
+          },
+          {
+            "issueKey": "housing_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $1.7 billion in rental assistance for low-income rural renters.",
+            "rationale": "Div. B, Title III appropriates $1,715,000,000 for the rural rental assistance program."
+          },
+          {
+            "issueKey": "cannabis_reform",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Narrows what counts as legal hemp, so intoxicating hemp products above a tight THC limit become illegal a year after enactment.",
+            "rationale": "Div. B, Sec. 781 redefines hemp to count total THC and excludes final products with more than 0.4 milligrams of total THC per container."
+          },
+          {
+            "issueKey": "gmo_rules",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Requires the market name of genetically engineered salmon to include the words genetically engineered.",
+            "rationale": "Div. B, Sec. 761 requires that wording for engineered animals approved before February 19, 2019."
           }
         ],
         "status": [
@@ -32017,6 +32108,996 @@
             "sourceLabel": "Truth Social — President Trump's statement on the strike in Nigeria, December 25, 2025",
             "sourceUrl": "https://truthsocial.com/@realDonaldTrump/115782683955516402",
             "note": "Announced by the President in a statement posted to his own account on December 25, 2025. This records that he reported ordering the strike; no War Powers letter for it is on file here. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-155",
+        "measureNumber": "H.R. 2347",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Bipartisan American Affordability and Jobs Act of 2026",
+        "actedAt": "2026-12-03",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
+        "sourceLabel": "Congress.gov: H.R. 2347, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gives federal agencies two years for a full environmental review and one year for a shorter one, and limits lawsuits over permits to 150 days.",
+            "rationale": "Sec. 1106 sets deadlines for environmental reviews and Sec. 1110 limits judicial review of them to 150 days."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the cost of powering new data centers off household electric bills by making the data centers pay it themselves.",
+            "counts": "Utility prices are named in this issue, and this provision is aimed at keeping new grid costs out of other customers' rates.",
+            "rationale": "Sec. 2107 (Ratepayer Protection) requires data center customers to bear the transmission costs they cause and provides that no portion of the retail incremental cost may be allocated to, or recovered in the rates of, any other customer."
+          },
+          {
+            "issueKey": "datacenter_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Makes data centers pay the full cost of the power and grid upgrades built to serve them.",
+            "rationale": "Sec. 2107 directs FERC to revise its transmission pricing policy so computational load customers pay the costs of serving them."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lets more power projects move ahead by protecting permits already issued, dropping some federal drilling permits and opening wholesale markets to on-site generators.",
+            "rationale": "Sec. 1401 keeps issued federal permits in place, Sec. 2211 removes the federal drilling permit for certain wells on non-federal land, and Sec. 2108 opens markets to dispatchable behind-the-meter resources."
+          },
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Opens more federal land to energy and mining work, with yearly geothermal lease sales and more sites for mining operations.",
+            "rationale": "Sec. 2223 moves geothermal lease sales to every year and Sec. 2215 lets a mining claimant locate the mill sites reasonably necessary."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Shortens endangered species reviews and lets the government grant rights-of-way inside protected offshore areas.",
+            "rationale": "Sec. 1302 shortens Endangered Species Act consultation timelines and Sec. 2251 allows rights-of-way inside certain protected offshore areas."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Narrows what states can demand when they certify water permits and lets federal regulators approve interstate power lines over state objections.",
+            "rationale": "Sec. 1202 limits state Clean Water Act certifications and Sec. 2101 widens FERC authority to permit interstate transmission lines."
+          },
+          {
+            "issueKey": "judicial_check",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Stops courts from cancelling or halting a project permit over a flawed environmental review, except in narrow cases.",
+            "rationale": "Sec. 1110 makes remand without vacatur or an injunction the remedy for a NEPA violation, with a narrow exception."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Clears a faster path for building interstate power lines by giving federal regulators more power to approve them.",
+            "rationale": "Sec. 2101 directs FERC to issue construction permits for interstate transmission facilities found to be in the national interest."
+          },
+          {
+            "issueKey": "enviro_balance",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds cleanup of polluted industrial sites so they can be used again.",
+            "rationale": "Sec. 1602 expands and reauthorizes EPA brownfield revitalization grants."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Puts the status of federal project reviews on a public tracker and adds reporting on data center power use.",
+            "rationale": "Sec. 1132 creates a public environmental review and permitting tracker and Sec. 2114 requires collection of data on computational load."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Makes it easier to run controlled burns that reduce wildfire fuel by keeping their smoke out of air quality compliance counts.",
+            "rationale": "Sec. 1601 treats prescribed fire as an exceptional event for air quality data."
+          },
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lets nuclear reactors be licensed without a hearing when nobody asks for one, and lets uranium enrichment plants be built before licensing.",
+            "rationale": "Sec. 1501 drops mandatory hearings for uncontested reactor licenses and Sec. 1502 allows construction of enrichment facilities before a license issues."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-03",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: H.R. 2347 enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+            "note": "Enacted as Public Law 119-155, approved December 3, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-16",
+        "measureNumber": "H.J.Res. 88",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Disapproving the EPA waiver for California's Advanced Clean Cars II rule",
+        "actedAt": "2025-06-12",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88",
+        "sourceLabel": "Congress.gov: H.J.Res. 88, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "ev_mandates",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Ended the federal approval behind California's rule that a growing share of new cars sold had to be electric or other zero-emission vehicles.",
+            "rationale": "Disapproves the EPA waiver for California's Advanced Clean Cars II regulations (90 Fed. Reg. 642), which set a rising zero-emission sales requirement."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lifted the zero-emission sales quota in states that followed California, so buyers there keep a wider choice of new gas and electric vehicles.",
+            "rationale": "Disapproving the Advanced Clean Cars II waiver (90 Fed. Reg. 642) removes the rising zero-emission sales requirement in the adopting states, leaving the mix of new vehicles offered to the market. Same reading this resolution carries in the congressional record."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps gasoline-powered cars on sale in states that had adopted California's phase-out schedule.",
+            "rationale": "Disapproving the waiver (90 Fed. Reg. 642) keeps internal-combustion vehicles saleable in those markets."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Struck down the approval behind California's rule phasing new car sales toward zero-emission vehicles.",
+            "rationale": "Disapproves the EPA waiver for Advanced Clean Cars II (90 Fed. Reg. 642), a state vehicle climate rule."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancelled a federal approval that let stricter vehicle rules take effect.",
+            "rationale": "Uses the Congressional Review Act to disapprove the EPA waiver at 90 Fed. Reg. 642."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Took away California's permission to set its own stricter car emission rules.",
+            "rationale": "Disapproves the waiver of federal preemption (90 Fed. Reg. 642) that let California enforce its own vehicle standards."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-12",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-16, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ16/html/PLAW-119publ16.htm",
+            "note": "Enacted as Public Law 119-16, approved June 12, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-17",
+        "measureNumber": "H.J.Res. 89",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Disapproving the EPA waiver for California's Omnibus Low NOx truck rule",
+        "actedAt": "2025-06-12",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89",
+        "sourceLabel": "Congress.gov: H.J.Res. 89, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Ended the federal approval for California's stricter smog limits on new truck and bus engines.",
+            "rationale": "Disapproves the EPA waiver for California's Omnibus Low NOx Regulation (90 Fed. Reg. 643), which set nitrogen oxide limits for new medium- and heavy-duty engines."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Freed truck buyers in states following California from having to buy engines built to its stricter smog standards.",
+            "rationale": "Disapproving the waiver (90 Fed. Reg. 643) ends the requirement that new medium- and heavy-duty engines meet California's Omnibus Low NOx standards. Same reading this resolution carries in the congressional record."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Removed California's stricter exhaust limits on new diesel truck engines.",
+            "rationale": "Disapproves the EPA waiver for the Omnibus Low NOx Regulation (90 Fed. Reg. 643)."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Struck down the approval for a California rule limiting emissions from new trucks.",
+            "rationale": "Disapproves the EPA waiver for the Omnibus Low NOx Regulation (90 Fed. Reg. 643)."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancelled a federal approval that let stricter truck engine rules take effect.",
+            "rationale": "Uses the Congressional Review Act to disapprove the EPA waiver at 90 Fed. Reg. 643."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Took away California's permission to set its own stricter truck emission rules.",
+            "rationale": "Disapproves the waiver of federal preemption (90 Fed. Reg. 643) that let California enforce its own engine standards."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-12",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-17, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ17/html/PLAW-119publ17.htm",
+            "note": "Enacted as Public Law 119-17, approved June 12, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-78",
+        "measureNumber": "H.J.Res. 142",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Disapproving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025",
+        "actedAt": "2026-02-18",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/142",
+        "sourceLabel": "Congress.gov: H.J.Res. 142, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "dc_home_rule",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Cancelled a tax law passed by Washington, D.C.'s elected council.",
+            "rationale": "Disapproves D.C. Act 26-217 under section 602(c)(1) of the District of Columbia Home Rule Act."
+          },
+          {
+            "issueKey": "no_tax_on_tips",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Restored the deduction for tips on Washington, D.C. income taxes after the city council had blocked it.",
+            "rationale": "Disapproving D.C. Act 26-217, which decoupled D.C. from parts of the 2025 federal tax law, restores conformity with the federal deduction for qualified tips (Congressional Research Service summary)."
+          },
+          {
+            "issueKey": "tax_middle_class",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Restored the higher standard deduction and the deductions for overtime, seniors and car loan interest on Washington, D.C. income taxes.",
+            "rationale": "Disapproving D.C. Act 26-217 restores D.C. conformity with the federal standard deduction and the deductions for seniors, overtime and car loan interest (Congressional Research Service summary)."
+          },
+          {
+            "issueKey": "child_tax_credit",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cancelled the local child tax credit that Washington, D.C.'s council had restored in the same tax law.",
+            "rationale": "Disapproving D.C. Act 26-217 also negates its restoration of the D.C. child tax credit (Congressional Research Service summary: the D.C. legislation restored the D.C. child tax credit and the joint resolution negates these changes)."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-18",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-78, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm",
+            "note": "Enacted as Public Law 119-78, approved February 18, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-111",
+        "measureNumber": "H.R. 5334",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+        "actedAt": "2026-09-18",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5334",
+        "sourceLabel": "Congress.gov: H.R. 5334, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "russia_sanctions",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Requires sanctions on Russian leaders, banks and state companies and bans new American investment in Russia.",
+            "rationale": "Secs. 102 to 111 impose sanctions on persons tied to the Russian government and bar investment in Russia."
+          },
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the Iran sanctions law in force through 2031 instead of letting it expire in 2026.",
+            "rationale": "Sec. 201 extends the Iran Sanctions Act of 1996 from 2026 to 2031."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Uses tariffs of up to 100 percent on the biggest buyers of Russian oil and gas as leverage against Russia.",
+            "rationale": "Sec. 113 requires duties of up to 100 percent on goods from the largest importers of Russian crude oil or natural gas and from countries facilitating sanctions evasion; Sec. 112 requires duties of up to 500 percent on Russian goods."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Adds tariffs on all goods imported from the biggest buyers of Russian oil and gas, with no relief for the households and businesses buying them.",
+            "rationale": "Sec. 113(a) requires an increased duty on all goods imported from covered countries, and Sec. 112(b) stacks the Russia duty on top of other duties."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-18",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-111, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ111/html/PLAW-119publ111.htm",
+            "note": "Enacted as Public Law 119-111, approved September 18, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-31",
+        "measureNumber": "H.R. 1815",
+        "congress": 119,
+        "chamber": "house",
+        "title": "VA Home Loan Program Reform Act",
+        "actedAt": "2025-07-30",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1815",
+        "sourceLabel": "Congress.gov: H.R. 1815, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gives veterans who fall behind on a VA home loan new help to avoid foreclosure.",
+            "rationale": "Sec. 2 lets the VA pay what is needed to avoid foreclosure on a guaranteed loan and Sec. 3 creates a partial claim program."
+          },
+          {
+            "issueKey": "homeless",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Raises the funding authorized for housing and services for homeless veterans to $344 million a year for 2025 and 2026.",
+            "rationale": "Sec. 5 increases the authorization of appropriations for comprehensive service programs for homeless veterans to $344,000,000 for each of fiscal years 2025 and 2026 and $257,700,000 thereafter through 2030."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-30",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-31, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ31/html/PLAW-119publ31.htm",
+            "note": "Enacted as Public Law 119-31, approved July 30, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-124",
+        "measureNumber": "S. 2403",
+        "congress": 119,
+        "chamber": "senate",
+        "title": "Retire through Ownership Act",
+        "actedAt": "2026-10-15",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2403",
+        "sourceLabel": "Congress.gov: S. 2403, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "retirement_savings",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Makes it simpler to run employee stock ownership retirement plans by letting them rely on an independent appraiser's value for company shares.",
+            "rationale": "Sec. 2 amends ERISA section 3(18) so an employee stock ownership plan fiduciary may rely in good faith on a valuation by an independent appraiser."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-15",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-124, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ124/html/PLAW-119publ124.htm",
+            "note": "Enacted as Public Law 119-124, approved October 15, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-75",
+        "measureNumber": "H.R. 7148",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Consolidated Appropriations Act, 2026",
+        "actedAt": "2026-02-03",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7148",
+        "sourceLabel": "Congress.gov: H.R. 7148, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Funds the Defense Department for all of fiscal year 2026.",
+            "rationale": "Div. A, Titles I to VIII, is the fiscal year 2026 Department of Defense appropriation."
+          },
+          {
+            "issueKey": "housing_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds housing vouchers and other rental aid for low-income renters, plus $1.25 billion for the HOME affordable housing program.",
+            "rationale": "Div. D, Title II appropriates $34,438,557,000 for tenant-based rental assistance, $18,143,000,000 for project-based rental assistance and $1,250,000,000 for the HOME Investment Partnerships Program."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $4 billion to help low-income households pay their heating and cooling bills.",
+            "counts": "Utility prices are named in this issue, and this money goes directly toward household energy bills.",
+            "rationale": "Div. B, Title II appropriates $4,045,000,000 for Low Income Home Energy Assistance. Utility assistance is read on this key as it is for H.R. 1319 (117th Congress)."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $2.4 billion for highway projects in fiscal year 2026.",
+            "rationale": "Div. D, Title I provides $2,395,880,591 for Highway Infrastructure Programs."
+          },
+          {
+            "issueKey": "transit",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $1.7 billion to build and expand public transit lines, on top of regular transit grants.",
+            "rationale": "Div. D, Title I appropriates $1,700,000,000 for Capital Investment Grants and funds Transit Formula Grants."
+          },
+          {
+            "issueKey": "homeless",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $4.4 billion in grants for homeless housing and services.",
+            "rationale": "Div. D, Title II provides $4,417,000,000 for Homeless Assistance Grants."
+          },
+          {
+            "issueKey": "child_care",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds the child care block grant with $8.8 billion and Head Start with $12.4 billion.",
+            "rationale": "Div. B, Title II provides $8,831,387,000 for the Child Care and Development Block Grant and $12,356,820,000 for Head Start."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps cash assistance for needy families running through December 2026.",
+            "rationale": "Div. J, Sec. 6304 continues Temporary Assistance for Needy Families through December 31, 2026."
+          },
+          {
+            "issueKey": "health_drug_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Requires pharmacy benefit managers to pass all drug rebates through to health plans.",
+            "rationale": "Div. J, Sec. 6702 requires a pharmacy benefit manager to pass 100 percent of rebates through to the plan."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps community health centers funded and extends Medicare telehealth.",
+            "rationale": "Div. J, Sec. 6401 extends community health center funding and Sec. 6209 extends Medicare telehealth flexibilities."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancels scheduled cuts to Medicaid payments for safety-net hospitals and continues help for small rural hospitals.",
+            "rationale": "Div. J, Sec. 6105(b) eliminates scheduled Medicaid disproportionate share hospital reductions."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lets working adults with disabilities age 65 and older buy into Medicaid.",
+            "rationale": "Div. J, Sec. 6102 removes the under-65 age limit on Medicaid buy-in groups."
+          },
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends Medicare telehealth coverage through 2027 along with other Medicare programs.",
+            "rationale": "Div. J, Title II, Secs. 6201 to 6228, including Sec. 6209."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends national health security programs through December 2026.",
+            "rationale": "Div. J, Sec. 6403 extends several Public Health Service Act programs."
+          },
+          {
+            "issueKey": "opioid_crisis",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds addiction treatment, including state opioid response grants.",
+            "rationale": "Div. B, Title II funds substance use treatment programs, including State Opioid Response Grants."
+          },
+          {
+            "issueKey": "public_schools",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $19.1 billion for schools serving low-income students.",
+            "rationale": "Div. B, Title III provides $19,127,790,000 under Education for the Disadvantaged."
+          },
+          {
+            "issueKey": "military_pay_families",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds military pay, allowances and moves for fiscal year 2026.",
+            "rationale": "Div. A, Title I funds military personnel accounts."
+          },
+          {
+            "issueKey": "taiwan_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Sets aside $1 billion for security cooperation with Taiwan.",
+            "rationale": "Div. A, Sec. 8143 provides $1,000,000,000 for the Taiwan Security Cooperation Initiative."
+          },
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $500 million for Israeli missile defense programs.",
+            "rationale": "Div. A, Sec. 8071 appropriates $500,000,000 for Israeli Cooperative Programs."
+          },
+          {
+            "issueKey": "israel_military_aid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides at least $3.3 billion in military financing grants for Israel.",
+            "rationale": "Div. F, Sec. 7041(c) makes not less than $3,300,000,000 in Foreign Military Financing available for Israel."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides at least $1.8 billion for the Indo-Pacific strategy and funds efforts to counter China's influence.",
+            "rationale": "Div. F, Sec. 7043(b) funds the Indo-Pacific Strategy and a Countering PRC Influence Fund."
+          },
+          {
+            "issueKey": "ukraine_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Bars aid to governments that back Russia's annexation of Ukrainian territory.",
+            "rationale": "Div. F, Sec. 7047(b) bars such aid and any recognition of Russian sovereignty there."
+          },
+          {
+            "issueKey": "russia_sanctions",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Bars U.S. aid to Russia's central government.",
+            "rationale": "Div. F, Sec. 7047(a) bars funds for assistance to the central Government of the Russian Federation."
+          },
+          {
+            "issueKey": "foreign_balance",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds diplomacy, allied military financing and international peacekeeping.",
+            "rationale": "Div. F, Titles I, IV and V fund diplomatic programs, Foreign Military Financing and multilateral institutions."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Bars the IRS from targeting people or groups for their speech or beliefs.",
+            "rationale": "Div. E, Secs. 106 and 107 bar such targeting."
+          },
+          {
+            "issueKey": "pro_life",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the standing bans on using federal health funds for abortion, with limited exceptions.",
+            "rationale": "Div. B, Secs. 506 and 507 bar Labor-HHS funds for abortion, with life, rape and incest exceptions."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends the National Flood Insurance Program through September 2026.",
+            "rationale": "Div. I, Sec. 5004 extends the program through September 30, 2026."
+          },
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends cyber threat information sharing and cybersecurity grants for state and local governments.",
+            "rationale": "Div. I, Secs. 5007 to 5009 extend these cybersecurity authorities."
+          },
+          {
+            "issueKey": "e_verify",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends the E-Verify work eligibility system through September 2026.",
+            "rationale": "Div. I, Sec. 5014 extends E-Verify through September 30, 2026."
+          },
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends visas for religious workers and allows extra seasonal work visas.",
+            "rationale": "Div. I, Secs. 5015 and 5016 extend the religious worker program and allow additional H-2B visas."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-03",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-75, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm",
+            "note": "Enacted as Public Law 119-75, approved February 3, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-4",
+        "measureNumber": "H.R. 1968",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Full-Year Continuing Appropriations and Extensions Act, 2025",
+        "actedAt": "2025-03-15",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+        "sourceLabel": "Congress.gov: H.R. 1968, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "gov_services",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Keeps federal agencies and services funded through the end of fiscal year 2025.",
+            "rationale": "Div. A, Sec. 1101 continues appropriations for the remainder of fiscal year 2025."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $7.6 billion for WIC, which helps mothers and young children buy food.",
+            "rationale": "Div. A, Sec. 1202(2) sets $7,597,000,000 for WIC."
+          },
+          {
+            "issueKey": "housing_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $32 billion for housing vouchers that help low-income renters pay rent.",
+            "rationale": "Div. A, Sec. 11303(4) sets $32,041,000,000 for Tenant-Based Rental Assistance."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps community health centers funded and Medicare telehealth from home available through September 2025.",
+            "rationale": "Div. B, Secs. 2101 and 2207 extend these authorities."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Delays scheduled cuts to Medicaid payments for hospitals serving low-income patients.",
+            "rationale": "Div. B, Sec. 2401 delays Medicaid disproportionate share hospital reductions."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues extra Medicare payments for small rural hospitals.",
+            "rationale": "Div. B, Sec. 2202 extends the Medicare-Dependent Hospital program."
+          },
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends Medicare telehealth coverage and other Medicare programs through September 2025.",
+            "rationale": "Div. B, Title II, including Secs. 2202 and 2207, extends Medicare programs."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends national health security and preparedness programs through September 2025.",
+            "rationale": "Div. B, Sec. 2103 extends Public Health Service Act health security authorities."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps fentanyl-related substances banned as a class through September 2025.",
+            "rationale": "Div. C, Sec. 3105 extends the temporary scheduling order for fentanyl-related substances."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides about $10 billion for immigration enforcement operations.",
+            "rationale": "Div. A, Sec. 1701(1) sets $9,986,542,000 for ICE Operations and Support."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds the Defense Department for fiscal year 2025 above the prior year's level.",
+            "rationale": "Div. A, Title IV sets fiscal year 2025 defense appropriations; the direction follows the existing congressional mapping."
+          },
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds the government for the rest of 2025 at levels that trimmed some domestic programs.",
+            "rationale": "Div. A sets full-year levels for fiscal year 2025; the direction follows the existing congressional mapping."
+          },
+          {
+            "issueKey": "national_debt",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Continues federal spending for the full year at levels that run a deficit.",
+            "rationale": "Div. A continues full-year appropriations; the direction follows the existing congressional mapping."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-03-15",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-4, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm",
+            "note": "Enacted as Public Law 119-4, approved March 15, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "H.R. 11270 (119th Congress)",
+        "measureNumber": "H.R. 11270",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Farm, Food, and National Security Act of 2026",
+        "actedAt": "2026-12-23",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+        "sourceLabel": "Congress.gov: H.R. 11270, 119th Congress",
+        "publicLawPending": true,
+        "issues": [
+          {
+            "issueKey": "farm_programs",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Renews farm commodity programs and crop insurance through 2031.",
+            "rationale": "Title I (Commodities) and Title XI (Crop Insurance) renew USDA farm programs through fiscal year 2031.",
+            "circularWithStance": true,
+            "circularNote": "Declared. The only farm_programs stance card on file is his backing of this same five-year farm bill, so signing it cannot independently test that card."
+          },
+          {
+            "issueKey": "snap_benefits",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Delays by two years, to 2030, the date states must start paying part of SNAP benefit costs.",
+            "rationale": "Sec. 4102 moves the start of the state cost share from fiscal year 2028 to fiscal year 2030."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews federal food assistance programs, including fresh produce for schools.",
+            "rationale": "Title IV renews nutrition programs, including Sec. 4303 on fresh fruits and vegetables for schools."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews loans and grants for farm towns, including water, internet and community facilities.",
+            "rationale": "Title VI renews USDA rural development programs."
+          },
+          {
+            "issueKey": "child_care",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Expands federal support for child care in rural communities.",
+            "rationale": "Sec. 6305 (Improving Childcare in Rural America) supports rural child care programs."
+          },
+          {
+            "issueKey": "broadband",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews and updates the ReConnect program that brings internet to rural areas.",
+            "rationale": "Secs. 6201 and 6504 update the ReConnect program and last mile broadband deployment."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews grants and loans for rural water and sewer systems.",
+            "rationale": "Secs. 6401 and 6429 cover rural water, waste disposal and wastewater grants and loans."
+          },
+          {
+            "issueKey": "water",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues watershed protection and water source protection programs.",
+            "rationale": "Secs. 2403 and 8203 continue watershed and water source protection programs."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Supports rural hospitals, rural health facilities and telemedicine.",
+            "rationale": "Secs. 6102, 6417 and 6437 cover telemedicine, rural health facilities and rural hospital revitalization."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Opens the way for year-round sales of E15 ethanol gasoline and supports biofuel production.",
+            "rationale": "Sec. 12808 applies the vapor pressure allowance to 10 to 15 percent ethanol blends in summer, and Sec. 9005 covers advanced biofuels."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues the Rural Energy for America Program for renewable energy and efficiency projects.",
+            "rationale": "Sec. 9007 continues the Rural Energy for America Program."
+          },
+          {
+            "issueKey": "enviro_balance",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues conservation programs on working farmland.",
+            "rationale": "Title II continues working-lands conservation programs."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews conservation programs that protect farmland, wetlands and wildlife habitat.",
+            "rationale": "Title II renews USDA conservation programs."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds wildfire fuel reduction on federal land and continues emergency conservation help after disasters.",
+            "rationale": "Sec. 8202 authorizes hazardous fuel reduction and Sec. 2404 covers emergency conservation programs."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Waives new environmental reviews for some broadband projects on national forest land already reviewed.",
+            "rationale": "Sec. 8508 exempts certain communications use authorizations from NEPA review."
+          },
+          {
+            "issueKey": "tribal_consultation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Expands tribal forest management projects and tribal self-determination pilots.",
+            "rationale": "Secs. 8418 and 12206 cover tribal forest protection and self-determination pilot projects."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues and updates programs that promote American farm exports abroad.",
+            "rationale": "Sec. 3201 updates agricultural trade promotion and facilitation programs."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Tightens reporting on farmland held by China and other foreign adversaries.",
+            "rationale": "Secs. 12401 to 12404 expand foreign farmland disclosure and review."
+          },
+          {
+            "issueKey": "foreign_farmland_ownership",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Tightens reporting of farmland owned or leased by foreign buyers.",
+            "rationale": "Secs. 12401 to 12404 expand AFIDA reporting and information sharing with CFIUS."
+          },
+          {
+            "issueKey": "food_drug_safety",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Supports food safety training and agricultural inspection programs.",
+            "rationale": "Secs. 7301 and 10217 cover food safety training and agriculture quarantine and inspection."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Stops regulating low-risk plant biostimulants as pesticides.",
+            "rationale": "Sec. 10201 excludes plant biostimulants from pesticide regulation."
+          },
+          {
+            "issueKey": "gmo_rules",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Exempts certain pest-fighting substances grown inside plants from pesticide registration.",
+            "rationale": "Sec. 10201 provides exemptions for certain plant-incorporated protectants."
+          },
+          {
+            "issueKey": "pesticide_rules",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Gives EPA five more years, until 2031, to finish its first round of pesticide reviews.",
+            "rationale": "Sec. 10204 moves the registration review deadline from 2026 to 2031."
+          },
+          {
+            "issueKey": "cannabis_reform",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Counts total THC when testing hemp crops, which narrows what qualifies as legal hemp.",
+            "rationale": "Sec. 10005(a) changes hemp testing from delta-9 THC to total THC."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Bars states from setting their own labeling rules for the term natural cheese.",
+            "rationale": "Sec. 12627(d) adds the natural cheese labeling rule to federal national uniformity."
+          },
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancels some unspent agriculture funds, including $200 million for biorefineries.",
+            "rationale": "Sec. 12632 rescinds $200,000,000 in biorefinery assistance and other unobligated balances; the direction follows the existing congressional mapping."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-23",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: H.R. 11270 enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+            "note": "Signed into law on December 23, 2026, per Congress.gov; no public law number has been published yet. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
           }
         ]
       }

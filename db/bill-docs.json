@@ -9118,18 +9118,30 @@
    "t": "Disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025.",
    "m": [
     {
+     "i": "Child Tax Credit",
+     "k": "child_tax_credit",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
+    },
+    {
      "i": "D.C. Self-Rule (Home Rule)",
      "k": "dc_home_rule",
      "l": "Nullifies tax legislation enacted by the District of Columbia Council; passed the Senate 49-47.",
      "d": "o",
-     "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres142.xml"
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
+    },
+    {
+     "i": "Middle-Class Tax Relief",
+     "k": "tax_middle_class",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
     },
     {
      "i": "No Tax on Tips",
      "k": "no_tax_on_tips",
      "l": "Reinstates D.C. tax conformity to federal provisions including tipped-wage tax relief and the standard deduction; passed the Senate 49-47.",
      "d": "s",
-     "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres142.xml"
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
     }
    ],
    "st": "enacted",
@@ -9408,6 +9420,13 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm#:~:text=SEC.%2090001.",
      "r": "Sec. 90001"
+    },
+    {
+     "i": "Child Tax Credit",
+     "k": "child_tax_credit",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm#:~:text=SEC.%2070104.",
+     "r": "Sec. 70104"
     },
     {
      "i": "Climate Action & Clean Energy",
@@ -16304,6 +16323,82 @@
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1772"
   },
+  "119|H.R. 1815": {
+   "s": "119",
+   "n": "H.R. 1815",
+   "c": "house",
+   "t": "VA Home Loan Program Reform Act",
+   "m": [
+    {
+     "i": "Fund Homeless Housing and Services",
+     "k": "homeless",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ31/html/PLAW-119publ31.htm#:~:text=SEC.%205.",
+     "r": "Sec. 5"
+    },
+    {
+     "i": "Take Care of Veterans",
+     "k": "veterans",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ31/html/PLAW-119publ31.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-03-03"
+   },
+   "sp": {
+    "s": [
+     "derrick_van_orden"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-03",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2025-05-19",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Veterans' Affairs. H. Rept. 119-104."
+    },
+    {
+     "d": "2025-05-19",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H2126-2127)"
+    },
+    {
+     "d": "2025-07-15",
+     "a": "Discharged from Senate committee",
+     "x": "Senate Committee on Veterans' Affairs discharged by Unanimous Consent."
+    },
+    {
+     "d": "2025-07-15",
+     "a": "Passed the Senate",
+     "x": "Passed Senate without amendment by Voice Vote."
+    },
+    {
+     "d": "2025-07-18",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2025-07-30",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2025-07-30",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-31."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1815"
+  },
   "119|H.R. 1846": {
    "s": "119",
    "n": "H.R. 1846",
@@ -17005,6 +17100,13 @@
    "t": "Full-Year Continuing Appropriations and Extensions Act, 2025",
    "m": [
     {
+     "i": "Affordable Housing & Renters",
+     "k": "housing_support",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%2011303.",
+     "r": "Sec. 11303(4)"
+    },
+    {
      "i": "Cut Federal Spending & Waste",
      "k": "cut_spending",
      "l": "Funded the government through FY2025 at levels that trimmed some domestic programs; the House passed it 217-213.",
@@ -17025,11 +17127,25 @@
      "r": "Sec. 2101"
     },
     {
+     "i": "Help Families with Kids",
+     "k": "family_support",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%201202.",
+     "r": "Sec. 1202(2)"
+    },
+    {
      "i": "Invest in Public Services",
      "k": "gov_services",
      "l": "Funded the federal government through the end of FY2025, averting a shutdown; the House passed it 217-213.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/1968"
+    },
+    {
+     "i": "Pandemic Preparedness",
+     "k": "pandemic_preparedness",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%202103.",
+     "r": "Sec. 2103"
     },
     {
      "i": "Peace Through Strength",
@@ -17045,6 +17161,13 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr1968enr/html/BILLS-119hr1968enr.htm#:~:text=SEC.%202401.",
      "r": "Sec. 2401"
+    },
+    {
+     "i": "Protect Medicare",
+     "k": "medicare",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%202202.",
+     "r": "Sec. 2202"
     },
     {
      "i": "Protect Rural Hospitals",
@@ -17863,6 +17986,163 @@
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2304"
+  },
+  "119|H.R. 2347": {
+   "s": "119",
+   "n": "H.R. 2347",
+   "c": "house",
+   "t": "Bipartisan American Affordability and Jobs Act of 2026",
+   "m": [
+    {
+     "i": "Court Orders on the Executive",
+     "k": "judicial_check",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201110.",
+     "r": "Sec. 1110"
+    },
+    {
+     "i": "Energy & Resource Development",
+     "k": "lands_energy",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202223.",
+     "r": "Sec. 2223"
+    },
+    {
+     "i": "Expand Domestic Energy Production",
+     "k": "energy_production",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201401.",
+     "r": "Sec. 1401"
+    },
+    {
+     "i": "Faster Permits & Reviews",
+     "k": "permitting_reform",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201106.",
+     "r": "Sec. 1106"
+    },
+    {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201202.",
+     "r": "Sec. 1202"
+    },
+    {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202107.",
+     "r": "Sec. 2107"
+    },
+    {
+     "i": "Nuclear Power",
+     "k": "nuclear_power",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201501.",
+     "r": "Sec. 1501"
+    },
+    {
+     "i": "Practical Stewardship",
+     "k": "enviro_balance",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201602.",
+     "r": "Sec. 1602"
+    },
+    {
+     "i": "Protect Public Lands",
+     "k": "lands_preserve",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201302.",
+     "r": "Sec. 1302"
+    },
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202101.",
+     "r": "Sec. 2101"
+    },
+    {
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202107.",
+     "r": "Sec. 2107"
+    },
+    {
+     "i": "Transparency & Anti-Corruption",
+     "k": "gov_transparency",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201132.",
+     "r": "Sec. 1132"
+    },
+    {
+     "i": "Wildfire & Disaster Resilience",
+     "k": "disaster_resilience",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201601.",
+     "r": "Sec. 1601"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — became law",
+   "o": {
+    "c": "house",
+    "d": "2025-03-25"
+   },
+   "sp": {
+    "s": [
+     "lloyd_smucker"
+    ],
+    "c": [
+     "gwen_moore",
+     "meeks",
+     "claudia_tenney"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-03-25",
+     "a": "Introduced in the House",
+     "x": "Introduced in House"
+    },
+    {
+     "d": "2026-04-09",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-599."
+    },
+    {
+     "d": "2026-04-27",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H3110)"
+    },
+    {
+     "d": "2026-11-19",
+     "a": "Passed the Senate",
+     "x": "Passed Senate with an amendment by Yea-Nay Vote. 62 - 33. Record Vote Number: 270."
+    },
+    {
+     "d": "2026-12-01",
+     "a": "Both chambers agreed to one text",
+     "x": "On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 249 - 176 (Roll no. 332). (text: CR H6379)"
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Presented to the President",
+     "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Signed by the President",
+     "x": "Signed by President."
+    },
+    {
+     "d": "2026-12-03",
+     "a": "Became law",
+     "x": "Became Public Law No: 119-155."
+    }
+   ],
+   "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2347"
   },
   "119|H.R. 2352": {
    "s": "119",
@@ -22910,6 +23190,20 @@
      "l": "Imposes new sanctions and economic penalties on the Russian Federation; passed the Senate 86-11.",
      "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5334.xml"
+    },
+    {
+     "i": "Shield Households From Tariff Price Increases",
+     "k": "tariffs_prices",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ111/html/PLAW-119publ111.htm#:~:text=SEC.%20113.",
+     "r": "Sec. 113(a)"
+    },
+    {
+     "i": "Use Tariffs to Protect American Industry",
+     "k": "tariffs_growth",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ111/html/PLAW-119publ111.htm#:~:text=SEC.%20113.",
+     "r": "Sec. 113"
     }
    ],
    "st": "enacted",
@@ -25568,6 +25862,13 @@
      "r": "Title II"
     },
     {
+     "i": "Affordable Housing & Renters",
+     "k": "housing_support",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20II",
+     "r": "Title II"
+    },
+    {
      "i": "Aid to Ukraine and Sanctions on Russia",
      "k": "ukraine_policy",
      "l": "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there.",
@@ -25720,6 +26021,20 @@
      "r": "Sec. 6105(b)"
     },
     {
+     "i": "Public Transit & Transportation",
+     "k": "transit",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20I",
+     "r": "Title I"
+    },
+    {
+     "i": "Rebuild Roads & Bridges",
+     "k": "infrastructure",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20I",
+     "r": "Title I"
+    },
+    {
      "i": "Sanctions on Russia",
      "k": "russia_sanctions",
      "l": "Barred aid to Russia's central government.",
@@ -25749,6 +26064,13 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm#:~:text=SEC.%208143.",
      "r": "Sec. 8143"
+    },
+    {
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20II",
+     "r": "Title II"
     },
     {
      "i": "U.S. Military Support for Israel",

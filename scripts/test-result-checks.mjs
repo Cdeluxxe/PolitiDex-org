@@ -62,26 +62,31 @@ const TL = w.PDXStanceTimeline, WA = w.PDXWordAction, BF = w.PDXBranchFair, T = 
 WA.scoreHold = () => false;
 const read = WA.read("trump");
 
-test("RESULT_CHECK_WEIGHT is 2, between an action and a flip", () => {
-  assert.equal(TL.RESULT_CHECK_WEIGHT, 2);
-  assert.ok(TL.RESULT_CHECK_WEIGHT > 1 && TL.RESULT_CHECK_WEIGHT < TL.FLIP_WEIGHT);
+test("RESULT_CHECK_WEIGHT is 1, the same as one action", () => {
+  assert.equal(TL.RESULT_CHECK_WEIGHT, 1);
+  assert.ok(TL.RESULT_CHECK_WEIGHT < TL.FLIP_WEIGHT);
   const s = TL.scoreResultChecks([{ status: "delivered" }, { status: "not_delivered" }, { status: "too_early" }], false);
-  assert.deepEqual([s.consistent, s.contradicts, s.pct], [2, 2, 50]);
+  assert.deepEqual([s.consistent, s.contradicts, s.pct], [1, 1, 50]);
   assert.equal(TL.scoreResultChecks([{ status: "too_early" }], false), null);
-  assert.equal(TL.scoreResultChecks([{ status: "delivered" }], true).pct, 40);
+  assert.equal(TL.scoreResultChecks([{ status: "delivered" }], true).pct, 25);
 });
 test("completed checks are scored in the headline read", () => {
   for (const t of doc.topics) {
     const it = read.tested.find((x) => x.issueKey === t.key);
     assert.ok(it, t.key);
-    assert.equal(it.test.judged, 2 * t.checkpoints.filter((c) => c.status !== "too_early").length);
+    assert.equal(it.test.judged, t.checkpoints.filter((c) => c.status !== "too_early").length);
   }
   assert.equal(TL.resultTests("lee").length, 0);
 });
-test("result checks also count, at 1x, in the default Bills Signed or Vetoed lens", () => {
-  assert.equal(TL.RESULT_CHECK_WEIGHT_DEFAULT, 1);
-  assert.equal(TL.resultCheckWeight("trump"), 2);
-  assert.equal(TL.resultCheckWeight("lee"), 1);
+test("result checks count at 1x in every lens, including the default Bills Signed or Vetoed lens", () => {
+  assert.equal(TL.RESULT_CHECK_WEIGHT_DEFAULT, undefined);
+  assert.equal(TL.resultCheckWeight, undefined);
+  w.PDXVotingRecord.withBillFocusLens("all", () => {
+    const all = WA.read("trump");
+    for (const t of doc.topics) assert.equal(all.tested.find((x) => x.issueKey === t.key).test.judged, t.checkpoints.filter((c) => c.status !== "too_early").length);
+    assert.match(TL.resultsHtml("trump", "cost_living"), /Counts 1×/);
+    assert.doesNotMatch(TL.resultsHtml("trump", "cost_living"), /Counts 2×/);
+  });
   assert.deepEqual([TL.FLIP_WEIGHT, TL.FLIP_SCORE_CAP, TL.FLIP_HEADLINE_WEIGHT], [3, 69, 4]);
   w.PDXVotingRecord.withBillFocusLens("bundled", () => {
     const bills = WA.read("trump");

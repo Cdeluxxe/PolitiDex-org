@@ -115,10 +115,11 @@ console.log("\n── 1 · Trump cost of living: All Actions / Focused / Bundled
   const all = read("all");
   eq(all.row.lane, "exec", "cost of living row is on the executive lane");
   eq(all.rec.label, "Mostly backs it up", "All Actions uses the five-tier verdict");
-  eq(all.rec.pct, 71, "All Actions percentage is 71");
-  eq(depthN(all.rec), 24, "All Actions depth is 24 actions");
-  eq(all.rec.counts, "17 advanced · 7 against", "All Actions counts are 17 advanced · 7 against");
-  eq(all.lensRecords, 24, "All Actions lens holds 24 records on cost of living");
+  // Wave 35 added four signed laws on cost of living.
+  eq(all.rec.pct, 75, "All Actions percentage is 75");
+  eq(depthN(all.rec), 28, "All Actions depth is 28 actions");
+  eq(all.rec.counts, "21 advanced · 7 against", "All Actions counts are 21 advanced · 7 against");
+  eq(all.lensRecords, 28, "All Actions lens holds 28 records on cost of living");
 
   const legacy = read("focused");
   eq(legacy.lensRecords, all.lensRecords, "a legacy Focused selection shows all executive actions");
@@ -126,18 +127,20 @@ console.log("\n── 1 · Trump cost of living: All Actions / Focused / Bundled
   eq(legacy.rec.counts, all.rec.counts, "a legacy Focused selection shows the All Actions counts");
 
   const bun = read("bundled");
-  eq(bun.lensRecords || 0, 0, "cost of living has no signed or vetoed bills");
-  eq(depthN(bun.rec), 0, "the bills view does not borrow executive orders for cost of living");
-  eq(bun.rec.pct, null, "a topic without bills has no bills score");
+  eq(bun.lensRecords || 0, 4, "cost of living has four signed bills");
+  eq(depthN(bun.rec), 4, "the bills view does not borrow executive orders for cost of living");
+  eq(bun.rec.pct, 100, "the bills score reads only those four bills");
+  const none = leafRecord(win, "trump", "institutional_homebuyers");
+  ok(!none || none.pct == null, "a topic without bills has no bills score");
 
   const ep = leafRecord(win, "trump", "epstein_files_transparency");
   eq(depthN(ep), 2, "Epstein bills view holds one signing and one veto");
   eq(ep.counts, "1 advanced · 1 against", "Epstein bills counts match the two bill decisions");
 
   const back = read("all");
-  eq(back.rec.pct, 71, "returning to All Actions restores 71%");
-  eq(depthN(back.rec), 24, "returning to All Actions restores 24 actions");
-  eq(back.rec.counts, "17 advanced · 7 against", "returning to All Actions restores 17 advanced · 7 against");
+  eq(back.rec.pct, 75, "returning to All Actions restores 75%");
+  eq(depthN(back.rec), 28, "returning to All Actions restores 28 actions");
+  eq(back.rec.counts, "21 advanced · 7 against", "returning to All Actions restores 21 advanced · 7 against");
 }
 
 console.log("\n── 2 · every executive card's depth matches its lens-filtered records ──");
