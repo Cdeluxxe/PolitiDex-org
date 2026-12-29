@@ -614,6 +614,7 @@
       items = split.kept;
       this._records[key] = items.slice();
       if (this._breadthCache) delete this._breadthCache[key];
+      if (this._execLensIndex) delete this._execLensIndex[key];
       if (this._lensFilteredCache) this._lensFilteredCache = {};
       // Provenance travels with the rows, so a later payload can be judged against
       // what is actually held rather than against arrival order alone.
@@ -726,6 +727,43 @@
     // 1–3 distinct topics is Focused; 4 or more is Multi-Topic / Omnibus.
     // The one shared constant; other files read PDXVotingRecord.focusedMaxTopics.
     focusedMaxTopics: 3,
+    // Classify a curated executive action exactly as the lens counts classify its
+    // loaded live record. Fall back to the curated mappings before records load.
+    execActionLens: function (id, a) {
+      if (!a) return '';
+      var key = canonPid(id);
+      var raw = this._records[key] || null;
+      var n = null;
+      if (raw && raw.length) {
+        if (!this._execLensIndex) this._execLensIndex = {};
+        var idx = this._execLensIndex[key];
+        if (!idx || idx.raw !== raw || idx.len !== raw.length) {
+          idx = { raw: raw, len: raw.length, byNumber: Object.create(null) };
+          for (var i = 0; i < raw.length; i++) {
+            var rn = raw[i] && raw[i].number;
+            if (!rn) continue;
+            rn = String(rn);
+            if (!idx.byNumber[rn]) idx.byNumber[rn] = [];
+            idx.byNumber[rn].push(raw[i]);
+          }
+          this._execLensIndex[key] = idx;
+        }
+        var found = null;
+        var direct = a.documentId ? idx.byNumber[String(a.documentId)] : null;
+        var list = direct || (a.measureNumber ? idx.byNumber[String(a.measureNumber)] : null) || [];
+        for (var j = 0; j < list.length; j++) {
+          var r = list[j];
+          if (!direct && a.congress != null && r.congress != null && Number(a.congress) !== Number(r.congress)) continue;
+          if (!direct && (a.congress == null || r.congress == null) && a.actedAt && r.date &&
+              String(r.date).slice(0, 10) !== String(a.actedAt).slice(0, 10)) continue;
+          found = r; break;
+        }
+        if (found) n = this.measureTopicCount(found, id);
+      }
+      if (n === null) n = this._distinctIssueCount(a);
+      if (n < 1) return '';
+      return n <= this.focusedMaxTopics ? 'focused' : 'bundled';
+    },
     billFocusLens: function () { return this._billFocusLens || 'all'; },
     billFocusCounts: function (id) {
       var key = canonPid(id);

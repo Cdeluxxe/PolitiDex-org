@@ -894,6 +894,24 @@
         if (all[j] && all[j].issueKey === issueKey) { mapping = all[j]; break; }
       }
       if (!mapping) continue;
+      // Each lens scores only its own actions, including when this curated lane
+      // supplies a topic that has no live records in the selected lens.
+      var lensVR = window.PDXVotingRecord;
+      var lensNow = lensVR && typeof lensVR.billFocusLens === 'function' ? lensVR.billFocusLens() : 'all';
+      if (lensNow === 'focused' || lensNow === 'bundled') {
+        var actionLens = '';
+        if (typeof lensVR.execActionLens === 'function') actionLens = lensVR.execActionLens(pid, a);
+        else {
+          var topicKeys = Object.create(null), topicN = 0;
+          for (var ti = 0; ti < all.length; ti++) {
+            var tk = all[ti] && all[ti].issueKey;
+            if (tk && !topicKeys[tk]) { topicKeys[tk] = true; topicN++; }
+          }
+          var maxTopics = lensVR.focusedMaxTopics || 3;
+          actionLens = topicN < 1 ? '' : (topicN <= maxTopics ? 'focused' : 'bundled');
+        }
+        if (actionLens !== lensNow) continue;
+      }
       out.touched++;
       // A held action is still real, sourced record — the surfaces list it with its
       // reason so a thin row says why it is thin. Flattened to the same citation
@@ -1025,9 +1043,19 @@
     var raw = _erfRaw(pid);
     var k = norm(pid) + '||' + String(issueKey || '') + '||' + execTermScope().key + '||' + _pdxLensTag();
     var hit = _erfCache[k];
-    if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1)) return hit.val;
+    var liveVR = window.PDXVotingRecord, live = null;
+    try {
+      if (liveVR && liveVR._records) {
+        live = liveVR._records[norm(pid)] || null;
+      }
+    } catch (e) { live = null; }
+    var liveMax = liveVR ? liveVR.focusedMaxTopics : null;
+    var liveIndex = liveVR && liveVR._execLensIndex ? liveVR._execLensIndex[norm(pid)] : null;
+    if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1) && hit.live === live &&
+        hit.liveMax === liveMax && (!hit.liveIndex || hit.liveIndex === liveIndex)) return hit.val;
     var v = execRecordsFor(pid, issueKey);
-    _erfCache[k] = { raw: raw, len: (raw ? raw.length : -1), val: v };
+    _erfCache[k] = { raw: raw, len: (raw ? raw.length : -1), val: v, live: live, liveMax: liveMax,
+      liveIndex: liveVR && liveVR._execLensIndex ? liveVR._execLensIndex[norm(pid)] : null };
     return v;
   }
 
