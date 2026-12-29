@@ -255,7 +255,7 @@
     adapter: {
       load: function () {
         return getJson("/api/money-index?tab=wealth").then(function (d) {
-          return { rows: d.rows || [], note: "The wealth board uses hand-entered estimates for people who have them. A disclosure document on file is listed without a growth figure, because the forms do not print a net-worth total. Net worth change alone does not prove integrity or corruption." };
+          return { rows: d.rows || [], note: "These are estimated net worth figures, and a change in wealth alone does not show wrongdoing.", details: "The wealth board uses hand-entered estimates for people who have them. A disclosure document on file is listed without a growth figure, because the forms do not print a net-worth total. Net worth change alone does not prove integrity or corruption." };
         });
       }
     },
@@ -285,7 +285,7 @@
             bills: (d.bills && d.bills.bills) || [],
             peopleMeta: d.people || {},
             billMeta: d.bills || {},
-            note: "By politician: LD-2 reports listing a lobbyist whose covered position was in that member's office. That is a revolving-door tie in the filing, not money to the member. By bill: lobbying reports whose issue text names the bill. LDA filings do not show every contact, and a missing record is missing data, not a finding of zero."
+            note: "Follow the connections between lawmakers, bills, and the organizations lobbying on them.", details: "By politician: lobbying reports that name a lobbyist whose covered position was in that member's office. This shows a connection in the filing, not money to the member. By bill: lobbying reports whose issue text names the bill. These filings do not show every contact, and a missing record is missing data, not proof of zero lobbying."
           };
         });
       }
@@ -554,7 +554,7 @@
     root.innerHTML = "<div class=\"mb-tabs\" role=\"tablist\">" + tabs + "</div>" + views + legend + 
       "<div class=\"mb-quick\"><span>Quick views</span>" + quick + "</div>" + filters +
       "<p class=\"mb-count\" id=\"mb-count\">" + count + "</p>" +
-      (data.note ? "<p class=\"mb-note\">" + esc(data.note) + "</p>" : "") +
+      (data.note ? "<div class=\"mb-note\"><p style=\"margin:0\">" + esc(data.note) + "</p>" + (data.details ? "<details class=\"mb-how\"><summary>How this works</summary><p>" + esc(data.details) + "</p></details>" : "") + "</div>" : "") +
       "<div class=\"mb-grid\" id=\"mb-grid\">" + (cards || "<p class=\"mb-note\">No matches.</p>") + "</div>" + more;
   }
 
@@ -662,7 +662,7 @@
       "@media(min-width:720px){.mb-filters{grid-template-columns:2fr 1fr 1fr 1fr}.mb-grid{grid-template-columns:1fr 1fr}.mb-rich{grid-column:1/-1}}" +
       "@media(min-width:1040px){.mb-grid{grid-template-columns:1fr 1fr 1fr}.mb-rich{grid-column:1/-1}}" +
       "#follow-the-money .mb-old,#wealth-leaderboard.mb-old,#wealth-leaderboard .mb-old,#pdx-money-coverage.mb-old{display:none!important}" +
-      ".mb-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;margin:.35rem 0 .55rem}" +
+      ".mb-how{margin:.2rem 0 .55rem}.mb-how summary{display:inline-block;cursor:pointer;color:#c9d8ee;font-size:.75rem;text-decoration:underline;text-underline-offset:2px;padding:.25rem 0}.mb-how p{margin:.35rem 0 0;line-height:1.45}.mb-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;margin:.35rem 0 .55rem}" +
       ".mb-legend span{display:inline-flex;align-items:center;gap:.35rem;color:#9fb4d4;font:700 .68rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}" +
       ".mb-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:999px}" +
       ".mb-lobby-count{color:#d5e2f4;font:500 .92rem/1.35 'Barlow',sans-serif;margin:.15rem 0 .55rem}" +
@@ -730,27 +730,39 @@
     });
     captureRich();
     loadTab("funding");
+    var refreshTimer = null;
     function refreshRich() {
       if (state.tab !== "funding" && state.tab !== "wealth") return;
       if (document.activeElement && document.activeElement.id === "mb-q") return;
+      if (!state.cache[state.tab]) return;
       render();
+    }
+    // Several hidden source grids can change during startup. Draw the visible tab once.
+    function scheduleRefresh(tab) {
+      if (state.tab !== tab) return;
+      if (refreshTimer) return;
+      refreshTimer = setTimeout(function () {
+        refreshTimer = null;
+        refreshRich();
+      }, 80);
     }
     var gridWatch = document.getElementById("wl-grid");
     if (gridWatch && window.MutationObserver) {
-      new MutationObserver(function () { refreshRich(); }).observe(gridWatch, { childList: true, subtree: true });
+      new MutationObserver(function () { scheduleRefresh("wealth"); }).observe(gridWatch, { childList: true, subtree: true });
     }
     var fundWatch = document.getElementById("ftm-grid");
     if (fundWatch && window.MutationObserver) {
-      new MutationObserver(function () { refreshRich(); }).observe(fundWatch, { childList: true, subtree: true });
+      new MutationObserver(function () { scheduleRefresh("funding"); }).observe(fundWatch, { childList: true, subtree: true });
     }
     var tries = 0;
     var waitWealth = setInterval(function () {
       tries += 1;
       if (window.PDXWealthCards || tries > 40) {
         clearInterval(waitWealth);
-        if (window.PDXWealthCards) refreshRich();
+        if (window.PDXWealthCards && state.tab === "wealth" && !wealthReadyAtMount) refreshRich();
       }
     }, 150);
+    var wealthReadyAtMount = !!window.PDXWealthCards;
     var lastRich = richSignature();
     [400, 1500, 3500, 7000].forEach(function (ms) {
       setTimeout(function () {
