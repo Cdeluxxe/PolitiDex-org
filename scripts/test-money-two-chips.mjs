@@ -262,7 +262,7 @@ console.log(`   two chips: ${SEED_IDS.length} filings · ${Object.keys(ROSTER).l
     ["PDXWordAction.compactBadgeMount", "the ⚖️ chip"],
     [MG, "the 💰 FEC chip"],
     [AT, "the AIPAC Tracker chip"],
-    ['<span class="profile-party">', "the party pill"],
+    ['<!-- No party label on a person page (site rule). p.party stays in the data. -->', "the end of the letterhead pill row"],
   ];
   let last = -1, lastWhat = "the top of the letterhead";
   for (const [needle, what] of order) {
@@ -270,6 +270,22 @@ console.log(`   two chips: ${SEED_IDS.length} filings · ${Object.keys(ROSTER).l
     ok(at > 0, `the letterhead renders ${what}`);
     ok(at > last, `${what} comes after ${lastWhat}`);
     last = at; lastWhat = what;
+  }
+{
+    // Person pages intentionally show no party label. Check containment in the
+    // identity block and its pill row, rather than relying on a party pill.
+    const identityStart = PFF.indexOf('<div class="profile-hero-id">');
+    const rowStart = identityStart < 0 ? -1 : PFF.indexOf('<div class="profile-meta">', identityStart);
+    const rowEnd = rowStart < 0 ? -1 : PFF.indexOf('</div>', rowStart);
+    const identityEnd = rowEnd < 0 ? -1 : PFF.indexOf('</div>', rowEnd + 6);
+    const mgAt = PFF.indexOf('PDXMoneyGlance.chipMount(id)');
+    const atAt = PFF.indexOf('PDXAipac.trackerChipMount(id)');
+    const nameAt = identityStart < 0 ? -1 : PFF.indexOf('<h2 class="profile-name">', identityStart);
+    ok(identityStart >= 0 && nameAt > identityStart && rowStart > nameAt && rowEnd > rowStart && identityEnd > rowEnd
+      && PFF.slice(rowEnd + 6, identityEnd).trim() === ''
+      && mgAt > rowStart && mgAt < rowEnd && atAt > mgAt && atAt < rowEnd,
+      "both money chips are inside the identity pill row");
+    ok(!/class="[^"\n]*\bprofile-party\b/.test(PFF), "the person page shows no party label (site rule)");
   }
   {
     const at = PFF.indexOf(MG);

@@ -387,6 +387,16 @@
     renderWealthLeaderboard();
   };
 
+  window.PDXWealthCards = {
+    list: function () { return WEALTH_DATA.slice(); },
+    html: function (p, rank) { return buildWealthCard(p, rank); },
+    ranked: function () {
+      return WEALTH_DATA.slice().sort(function (a, b) {
+        return normalizeForDollarSort(b) - normalizeForDollarSort(a);
+      });
+    }
+  };
+
   window.setWealthFilter = function(mode) {
     currentTab = mode;
     renderWealthLeaderboard();
