@@ -63,6 +63,20 @@ const bootOH = (loc, over) => {
   for (const f of BALLOTS) vm.runInContext(R(f), W, { filename: f });
   return W;
 };
+// oh-ballot-2026.js records the November 2026 election. Preserve its original
+// checks against the roster before the January 1, 2027 changeover, and check the
+// current holders separately.
+let pre2027 = null;
+const historicalOH = (loc) => {
+  if (!pre2027) {
+    pre2027 = {};
+    for (const f of ["cmp-data.js", "voter-hub-location.js", "compare-hub.js", "seat-field.js", "ballot-breakdown.js", "who-represents-me.js"]) {
+      pre2027[f] = execFileSync("git", ["show", "d85efd9fd:" + f], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+      must(!!pre2027[f], "no pre-2027 " + f);
+    }
+  }
+  return bootOH(loc, pre2027);
+};
 const N = (() => { const w = {}; w.window = w; vm.runInContext(R("oh-ballot-2026.js"), vm.createContext(w)); return w.PDXOhBallot; })();
 must(N && N.RACES && N.RACES.length >= 4, "oh-ballot-2026.js published no races");
 const actBlocks = (out) => out.split('<div class="pdxpa-seat"').slice(1);
@@ -73,7 +87,18 @@ section("1 · an Ohio location in a contested seat names the member and an act")
 // ═════════════════════════════════════════════════════════════════════════════
 {
   // A location placed in Senate 29 and House 36, both contested.
-  const W = bootOH(at("Kettering", "Montgomery County", "10", "29", "36"));
+  const now = bootOH(at("Kettering", "Montgomery County", "10", "29", "36"));
+  const current = band(now);
+  eq((levelOf(now, "statehouse") || {}).pid, "rose_lounsbury", "HD 36: the holder from January 1, 2027");
+  eq((now.CMP_DATA["rose_lounsbury"] || {}).termStart, "2027-01-01", "HD 36: the winner's term start");
+  has(current, "Rose Lounsbury", "HD 36: the 2027 holder is on the card");
+  lacks(current, "District 36 — no member on file yet", "HD 36: the filled seat no longer says nobody is on file");
+  lacks(current, "data-pdxoh-pid=\"andrea_white_oh\"", "HD 36: the former member's acts are not shown under the new holder");
+  eq((now.CMP_DATA["andrea_white_oh"] || {}).termEnd, "2026-12-31", "HD 36: the former member's term ended December 31, 2026");
+  eq((levelOf(now, "statesenate") || {}).pid, "timken_oh", "SD 29: Jane M. Timken remains the sitting senator in 2027");
+  has(current, "data-pdxoh-pid=\"timken_oh\"", "SD 29: the returning senator keeps the formal-record block");
+
+  const W = historicalOH(at("Kettering", "Montgomery County", "10", "29", "36"));
   eq(levelOf(W, "statesenate").pid, "timken_oh", "SD 29: the sitting senator");
   eq(levelOf(W, "statehouse").pid, "andrea_white_oh", "HD 36: the sitting representative");
   const out = band(W);
@@ -99,11 +124,19 @@ section("2 · a vacant or uncontested seat");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const loc = at("Columbus", "Franklin County", "3", "12", "89");
+  const now = bootOH(loc);
+  const current = band(now);
+  eq((levelOf(now, "statehouse") || {}).pid, "caleb_stidham_oh", "HD 89: the holder from January 1, 2027");
+  eq((now.CMP_DATA["caleb_stidham_oh"] || {}).termStart, "2027-01-01", "HD 89: the winner's term start");
+  has(current, "Caleb Stidham", "HD 89: the 2027 holder is on the card");
+  lacks(current, "District 89 — no member on file yet", "HD 89: the filled seat no longer says nobody is on file");
+  const previous = historicalOH(loc);
+  eq(levelOf(previous, "statehouse").pid, null, "HD 89: no member is named before 2027");
+  has(band(previous), "District 89 — no member on file yet", "HD 89: the row says nobody is on file before 2027");
+
   const W = bootOH(loc);
   eq(levelOf(W, "statesenate").pid, "manchester_oh", "SD 12: the sitting member");
-  eq(levelOf(W, "statehouse").pid, null, "HD 89: no member is named");
   const out = band(W);
-  has(out, "District 89 — no member on file yet", "HD 89: the row says nobody is on file");
   has(out, "Susan Manchester", "SD 12: the sitting member is on the card");
   eq(actBlocks(out).length, 0, "a seat with no act on file carries no act block");
   const was = band(boot(loc, { "who-represents-me.js": HEAD("who-represents-me.js") }));
@@ -125,6 +158,12 @@ section("3 · the data: acts, sources, seats and effect lines");
 // ═════════════════════════════════════════════════════════════════════════════
 const W0 = bootOH(at("Columbus", "Franklin County", "3", "12", "89"));
 const RO = W0.CMP_DATA;
+const W2026 = historicalOH(at("Columbus", "Franklin County", "3", "12", "89"));
+const WINNERS_2027 = {
+  "oh-statehouse-17": "megan_coy",
+  "oh-statehouse-36": "rose_lounsbury",
+  "oh-statehouse-60": "shelby_kimball"
+};
 const KEY_OFFICE = { "@west": "Representative" };
 {
   const inRace = new Set();
@@ -134,7 +173,14 @@ const KEY_OFFICE = { "@west": "Representative" };
     ok(/^https:\/\//.test(r.source), `${r.seat}: who-is-running source`);
     const inc = r.field.filter((c) => c.incumbent);
     eq(inc.length, 1, `${r.seat}: exactly one incumbent`);
-    eq(inc[0] && inc[0].pid, W0._pdxStateLegSeat("Ohio", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(inc[0] && inc[0].pid, W2026._pdxStateLegSeat("Ohio", r.chamber, r.district), `${r.seat}: the incumbent is the member the resolver seats`);
+    eq(W0._pdxStateLegSeat("Ohio", r.chamber, r.district), WINNERS_2027[r.seat] || (inc[0] && inc[0].pid), r.seat + ": the resolver seats the 2027 holder");
+    if (WINNERS_2027[r.seat]) {
+      const former = RO[inc[0] && inc[0].pid] || {};
+      eq(former.termEnd, "2026-12-31", r.seat + ": the 2026 incumbent's term ended December 31, 2026");
+      ok(/^Former /.test(former.office || ""), r.seat + ": the 2026 incumbent is marked former");
+      eq((RO[WINNERS_2027[r.seat]] || {}).termStart, "2027-01-01", r.seat + ": the winner's term started January 1, 2027");
+    }
     ok(r.field.length >= 2, `${r.seat}: a race has more than one name`);
     for (const c of r.field) {
       ok(/^[RDGLI]$/.test(c.party), `${r.seat} ${c.name}: party letter`);
@@ -144,7 +190,7 @@ const KEY_OFFICE = { "@west": "Representative" };
       inRace.add(c.pid);
       ok(RO[c.pid] && RO[c.pid].state === "Ohio", `${c.pid}: an Ohio roster record`);
       ok(N.actsFor(c.pid).length >= 1, `${c.pid}: at least one formal act on file`);
-      if (c.incumbent) ok(W0.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
+      if (c.incumbent) ok(W2026.pdxSeatClaim(c.pid, r.chamber, r.district) !== "mismatch", `${c.pid}: the record contradicts ${r.seat}`);
     }
   }
   for (const [m, what, date, path, votes] of N.ACTS) {
