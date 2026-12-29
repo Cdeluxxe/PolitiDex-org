@@ -20,6 +20,10 @@ import { db } from "../../db/index.js";
 import { runIntake } from "../lib/pipeline-two-intake-core.mjs";
 import { loadExisting, dbStore } from "../lib/pipeline-two-db.mjs";
 import { persistLegacyCuratedConflicts } from "../lib/pipeline-two-conflicts.mjs";
+import { getStore } from "@netlify/blobs";
+import { LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
+import { backfillConflictDates, storeWithConflictDates, fillConflictDates } from "../lib/pipeline-two-conflict-dates.mjs";
+import { sql } from "drizzle-orm";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
@@ -56,7 +60,38 @@ export default async (req: Request) => {
       try { await persistLegacyCuratedConflicts(db); }
       catch (e: any) { console.log("pipeline-two: legacy conflict backfill skipped " + String(e?.message || e)); }
     }
-    const out = await runIntake(body, { ...existing, dryRun, store: dryRun ? null : dbStore(db), lane: body?.lane || null });
+    let cache = new Map<string, Promise<any>>();
+    const readDoc = (key: string) => {
+      if (!cache.has(key)) cache.set(key, (async () => await getStore(LOCKER_STORE_NAME).get(key, { type: "json" }))());
+      return cache.get(key) as Promise<any>;
+    };
+    const fillDates = async () => {
+      try { await backfillConflictDates(db, readDoc); }
+      catch (e: any) { console.log("pipeline-two: conflict date backfill skipped " + String(e?.message || e)); }
+    };
+    if (!dryRun) await fillDates();
+    let store: any = null;
+    if (!dryRun) {
+      store = storeWithConflictDates(db, dbStore(db), readDoc);
+    }
+    const out = await runIntake(body, { ...existing, dryRun, store, lane: body?.lane || null });
+    if (!dryRun) {
+      for (const r of out.results as any[]) {
+        if (r.conflict?.existing?.some((e: any) => e.kind === "pipeline" && !e.date)) {
+          try {
+            const filled = await fillConflictDates(db, { ...r.conflict, issueKey: r.issueKey }, readDoc);
+            if (JSON.stringify(filled.existing) !== JSON.stringify(r.conflict.existing)) {
+              await db.execute(sql`UPDATE pdx_pipeline_two_intake SET conflict = ${JSON.stringify(filled)}::jsonb, updated_at = now() WHERE card_hash = ${r.cardHash}`);
+              r.conflict = filled;
+            }
+          } catch (e: any) { console.log("pipeline-two: conflict date update skipped " + String(e?.message || e)); }
+        }
+      }
+    } else {
+      for (const r of out.results as any[]) {
+        if (r.conflict) r.conflict = await fillConflictDates(db, { ...r.conflict, issueKey: r.issueKey }, readDoc);
+      }
+    }
     return json({ ...out, liveDb });
   } catch (e: any) {
     return json({ error: "intake failed", detail: String(e?.cause?.message || e?.message || e).slice(0, 300) }, 500);

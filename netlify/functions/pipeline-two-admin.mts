@@ -13,6 +13,9 @@ import { db } from "../../db/index.js";
 import { listIntake, intakeCounts, reviewIntake } from "../lib/pipeline-two-db.mjs";
 import { loadSupportingCandidates, selectSupporting, effectiveAdminRows } from "../lib/pipeline-two-supporting.mjs";
 import { legacyCuratedConflicts } from "../lib/pipeline-two-conflicts.mjs";
+import { fillConflictDates } from "../lib/pipeline-two-conflict-dates.mjs";
+import { getStore } from "@netlify/blobs";
+import { LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
@@ -52,6 +55,19 @@ export default async (req: Request) => {
         }
       });
       rows = rows.map((r: any) => (!r.conflict && legacyCuratedConflicts(r)) ? { ...r, conflict: legacyCuratedConflicts(r) } : r);
+      const cache = new Map<string, Promise<any>>();
+      const readDoc = (key: string) => {
+        if (!cache.has(key)) cache.set(key, (async () => await getStore(LOCKER_STORE_NAME).get(key, { type: "json" }))());
+        return cache.get(key) as Promise<any>;
+      };
+      const deadline = Date.now() + 5000;
+      for (let n = 0; n < rows.length; n++) {
+        const r = rows[n];
+        if (Date.now() > deadline) break;
+        if (r.conflict?.existing?.some((e: any) => e.kind === "pipeline" && !e.date)) {
+          rows[n] = { ...r, conflict: await fillConflictDates(db, { ...r.conflict, issueKey: r.issue_key }, readDoc) };
+        }
+      }
       return json({ pipeline: "pipeline_two", counts: counts.filter((c) => c.n > 0), rows });
     }
     if (req.method === "POST") {

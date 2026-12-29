@@ -445,6 +445,7 @@ export function evaluateCard(card, ctx = {}) {
       if (row && row.status !== "withdrawn" && DIRECTIONS.includes(row.stance) && row.stance !== stance) {
         existing.push({
           kind: row.pipelineLabel === "pipeline_two" ? "pipeline_two" : "pipeline",
+          ...(Array.isArray(row.evidence) && row.evidence.length ? { evidenceKeys: row.evidence } : {}),
           personId: pid, stance: row.stance,
           quote: row.quote || row.text || "",
           sourceUrl: row.sourceUrl || null, sourceLabel: row.sourceLabel || null,
@@ -453,6 +454,7 @@ export function evaluateCard(card, ctx = {}) {
       }
       if (existing.length) conflict = {
         type: "direction_conflict",
+        issueKey: key,
         existing,
         incoming: {
           kind: "pipeline_two", personId: pid, stance, quote,

@@ -70,7 +70,17 @@ export async function runIntake(body, { fetchImpl = fetch, existingRows = new Ma
       if (r.decision === "published") {
         const p = await store.publish(r);
         if (p?.published) writes.published++;
-        else writes.publishSkipped.push({ personId: r.personId, issueKey: r.issueKey, reason: p?.reason || "not published" });
+        else {
+          writes.publishSkipped.push({ personId: r.personId, issueKey: r.issueKey, reason: p?.reason || "not published" });
+          if (saved?.inserted && store.markSkipped) {
+            const moved = await store.markSkipped(saved.id);
+            if (moved) {
+              r.decision = "review";
+              r.reasons = Array.isArray(moved.reasons) ? moved.reasons : JSON.parse(moved.reasons || "[]");
+              r.conflict = moved.conflict || null;
+            }
+          }
+        }
       }
     }
   }

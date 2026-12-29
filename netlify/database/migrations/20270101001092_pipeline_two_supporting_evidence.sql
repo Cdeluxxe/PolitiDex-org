@@ -12,6 +12,7 @@ CREATE INDEX "pdx_pipeline_two_intake_conflict_idx" ON "pdx_pipeline_two_intake"
 UPDATE pdx_pipeline_two_intake i
 SET conflict = jsonb_build_object(
   'type', 'direction_conflict',
+  'issueKey', i.issue_key,
   'existing', jsonb_build_array(jsonb_build_object(
     'kind', CASE WHEN s.pipeline_label = 'pipeline_two' THEN 'pipeline_two' ELSE 'pipeline' END,
     'personId', s.politician_id,
@@ -42,16 +43,19 @@ WHERE s.politician_id = i.politician_id AND s.issue_key = i.issue_key
   AND i.stance <> s.stance
   AND i.conflict IS NULL;
 --> statement-breakpoint
--- Cards logged as published that hit an existing withdrawn row were never published.
+-- Cards logged as published that hit an existing row were never published.
 -- Put those cards into the review queue.
 UPDATE pdx_pipeline_two_intake i
 SET decision = 'review',
     review_status = 'pending',
-    reasons = jsonb_build_array('a withdrawn card already covers ' || i.politician_id || '|' || i.issue_key || '; not published over it'),
+    reasons = jsonb_build_array(CASE WHEN s.status = 'withdrawn'
+      THEN 'a withdrawn card already covers ' || i.politician_id || '|' || i.issue_key || '; not published over it'
+      WHEN s.stance = i.stance
+      THEN 'a live pipeline card already covers ' || i.politician_id || '|' || i.issue_key || ' from another source; not overwritten'
+      ELSE 'an existing database card already covers ' || i.politician_id || '|' || i.issue_key || '; not published over it' END),
     updated_at = now()
 FROM pdx_stated_positions s
 WHERE s.politician_id = i.politician_id AND s.issue_key = i.issue_key
-  AND s.status = 'withdrawn'
   AND i.pipeline_label = 'pipeline_two'
   AND i.decision = 'published'
   AND i.stated_position_id IS NULL;

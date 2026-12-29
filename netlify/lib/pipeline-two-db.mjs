@@ -8,12 +8,12 @@ const rowsOf = (res) => (Array.isArray(res) ? res : res?.rows ?? []);
 
 export async function loadExisting(db) {
   const existingRows = new Map();
-  for (const r of rowsOf(await db.execute(sql`SELECT s.politician_id, s.issue_key, s.source_url, s.source_label, s.status, s.pipeline_label, s.stance, s.text, s.quote, d.source_date
+  for (const r of rowsOf(await db.execute(sql`SELECT s.politician_id, s.issue_key, s.source_url, s.source_label, s.status, s.pipeline_label, s.stance, s.text, s.quote, s.evidence, d.source_date
     FROM pdx_stated_positions s
     LEFT JOIN (SELECT DISTINCT ON (stated_position_id) stated_position_id, source_date
                FROM pdx_pipeline_two_intake WHERE stated_position_id IS NOT NULL
                ORDER BY stated_position_id, id) d ON d.stated_position_id = s.id`))) {
-    existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, sourceLabel: r.source_label, status: r.status, pipelineLabel: r.pipeline_label, stance: r.stance, text: r.text, quote: r.quote, date: r.source_date });
+    existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, sourceLabel: r.source_label, status: r.status, pipelineLabel: r.pipeline_label, stance: r.stance, text: r.text, quote: r.quote, date: r.source_date, evidence: r.evidence });
   }
   const intakeRows = new Map();
   for (const r of rowsOf(await db.execute(sql`SELECT politician_id, issue_key, source_url, decision, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected'`))) {
@@ -37,6 +37,42 @@ export function dbStore(db) {
         ON CONFLICT (card_hash) DO NOTHING
         RETURNING id`));
       return { inserted: res.length > 0, id: res[0]?.id ?? null };
+    },
+    /** Move an intake card to review when publishing it was blocked by an existing row. */
+    async markSkipped(id) {
+      if (id == null) return null;
+      const [row] = rowsOf(await db.execute(sql`
+        UPDATE pdx_pipeline_two_intake i
+        SET decision = 'review', review_status = 'pending',
+            reasons = jsonb_build_array(
+              CASE WHEN s.status = 'withdrawn'
+                THEN 'a withdrawn card already covers ' || i.politician_id || '|' || i.issue_key || '; not published over it'
+                WHEN s.stance = i.stance
+                THEN 'a live pipeline card already covers ' || i.politician_id || '|' || i.issue_key || ' from another source; not overwritten'
+                ELSE 'an existing database card already covers ' || i.politician_id || '|' || i.issue_key || '; not published over it'
+              END),
+            conflict = COALESCE(i.conflict,
+              CASE WHEN s.status = 'active' AND s.stance <> i.stance THEN jsonb_build_object(
+                'type', 'direction_conflict', 'issueKey', i.issue_key,
+                'existing', jsonb_build_array(jsonb_build_object(
+                  'kind', CASE WHEN s.pipeline_label = 'pipeline_two' THEN 'pipeline_two' ELSE 'pipeline' END,
+                  'personId', s.politician_id, 'stance', s.stance,
+                  'quote', COALESCE(NULLIF(s.quote, ''), s.text, ''),
+                  'sourceUrl', s.source_url, 'sourceLabel', s.source_label,
+                  'date', (SELECT p.source_date FROM pdx_pipeline_two_intake p WHERE p.stated_position_id = s.id ORDER BY p.id LIMIT 1)
+                )),
+                'incoming', jsonb_build_object(
+                  'kind', 'pipeline_two', 'personId', i.politician_id, 'stance', i.stance,
+                  'quote', i.quote, 'sourceUrl', i.source_url, 'sourceLabel', i.source_label,
+                  'date', i.source_date, 'sourceLane', i.source_lane
+                )
+              ) ELSE NULL END),
+            updated_at = now()
+        FROM pdx_stated_positions s
+        WHERE i.id = ${id} AND i.decision = 'published' AND i.stated_position_id IS NULL
+          AND s.politician_id = i.politician_id AND s.issue_key = i.issue_key
+        RETURNING i.*`));
+      return row || null;
     },
     /** Insert a published card. Never overwrites an existing row for the person and key. */
     async publish(r) {
