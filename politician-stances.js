@@ -8993,20 +8993,13 @@
           { type:"interview (YouTube, This Past Weekend w/ Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #702, Dec. 19, 2026 (at 1:15:32)", date:"2026-12-19", link:"https://youtu.be/sRqkUKovHFA?t=4532", excerpt:"\"Look, the reason Maduro is in jail in the United States is we went and kidnapped him without a a declaration of war from Congress and then the president admits we did it to take their oil.\"" },
         ] },
       // ── Thomas Massie Wave 1 YouTube stances (Dec 20, 2026): verbatim quotes from long-form interviews, podcasts and town halls ──
-      { topic:"Data Centers & AI Growth", icon:"🖥", pos:"oppose", issueKey:"datacenter_growth", issueStance:"oppose", claim:'campaign',
-        text:"Describing provisions he blocked with Marjorie Taylor Greene on the Tucker Carlson show (May 7, 2026), he said, “So twice I have seen and stopped special provisions from being inserted into US law to help data centers over all other types of businesses.” — noting the language would have given data centers “immunity ... from state law” and reached down to local planning and zoning.",
-        evidence:"Rep. Thomas Massie: Battling the Treachery of Trump’s Republican Party, AIPAC, and the Epstein Class (May 7, 2026), at 2:21:35.",
-        detail:"Stated position, not a vote — YouTube — Rep. Thomas Massie: Battling the Treachery of Trump’s Republican Party, AIPAC, and the Epstein Class, May 7, 2026 (at 2:21:35).",
-        source:{label:"YouTube — Rep. Thomas Massie: Battling the Treachery of Trump’s Republican Party, AIPAC, and the Epstein Class, May 7, 2026 (at 2:21:35)", url:"https://youtu.be/5BAH56ecbE4?t=8495"},
-        sources:[
-          { type:"interview (YouTube, Tucker Carlson)", label:"YouTube — Rep. Thomas Massie: Battling the Treachery of Trump’s Republican Party, AIPAC, and the Epstein Class, May 7, 2026 (at 2:21:35)", date:"2026-05-07", link:"https://youtu.be/5BAH56ecbE4?t=8495", excerpt:"\"So twice I have seen and stopped special provisions from being inserted into US law to help data centers over all other types of businesses.\"" },
-        ] },
       { topic:"Data Centers, Power & Ratepayers", icon:"⚡", pos:"support", issueKey:"datacenter_power", issueStance:"support", claim:'campaign',
-        text:"Criticizing a provision in the big beautiful bill on This Past Weekend with Theo Von (#592, June 24, 2025), he said, “They're trying to say that these corporations can override local zoning laws, that the local zoning board should take a backseat and let this big information center show up in your backyard that uses all kinds of water and all kinds of power.”",
+        text:"Blocked a provision giving data centers immunity from state law and local zoning. Criticizing a provision in the big beautiful bill on This Past Weekend with Theo Von (#592, June 24, 2025), he said, “They're trying to say that these corporations can override local zoning laws, that the local zoning board should take a backseat and let this big information center show up in your backyard that uses all kinds of water and all kinds of power.”",
         evidence:"Thomas Massie | This Past Weekend w/ Theo Von #592 (June 24, 2025), at 35:18.",
         detail:"Stated position, not a vote — YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 35:18).",
         source:{label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 35:18)", url:"https://youtu.be/26s5N2Y_IZg?t=2118"},
         sources:[
+          { type:"interview (YouTube, Tucker Carlson)", label:"YouTube — Rep. Thomas Massie: Battling the Treachery of Trump’s Republican Party, AIPAC, and the Epstein Class, May 7, 2026 (at 2:21:35)", date:"2026-05-07", link:"https://youtu.be/5BAH56ecbE4?t=8495", excerpt:"\"So twice I have seen and stopped special provisions from being inserted into US law to help data centers over all other types of businesses.\"" },
           { type:"interview (YouTube, Theo Von)", label:"YouTube — Thomas Massie | This Past Weekend w/ Theo Von #592, Jun. 24, 2025 (at 35:18)", date:"2025-06-24", link:"https://youtu.be/26s5N2Y_IZg?t=2118", excerpt:"\"They're trying to say that these corporations can override local zoning laws, that the local zoning board should take a backseat and let this big information center show up in your backyard that uses all kinds of water and all kinds of power\"" },
         ] },
       { topic:"Term Limits for Congress", icon:"⏳", pos:"support", issueKey:"term_limits", issueStance:"support", claim:'campaign',
