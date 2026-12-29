@@ -1117,7 +1117,9 @@
         if (!s.status && it.status) s.status = String(it.status);
         if (!s.measureType && it.measureType) s.measureType = String(it.measureType);
         if (!s.chamber && it.chamber) s.chamber = String(it.chamber);
-        if (it.execAction && !s.status && it.actionClass && it.actionClass !== 'signed_law' && it.actionClass !== 'vetoed_law') { s.status = 'issued'; s.measureType = s.measureType || 'executive_action'; }
+        if (it.execAction && it.actionClass === 'signed_law') { if (!s.status) s.status = 'enacted'; }
+        else if (it.execAction && it.actionClass === 'vetoed_law') { if (!s.status) s.status = 'vetoed'; }
+        else if (it.execAction) s.exec = true;
         s.seen = true;
         if (it.isProcedural) s.proc = true; else s.subst = true;
         addName(side === true ? s.adv : side === false ? s.opp : s.none, r.name);
@@ -2203,10 +2205,20 @@
       return 'Passed ' + won + (lost && lost !== won ? ', failed in ' + lost : ', not in ' + (won === 'House' ? 'Senate' : 'House'));
     } catch (e) { return ''; }
   }
+  // An order, proclamation or memorandum the executive issued: not a bill, so
+  // it is neither enacted nor "not enacted" and gets a filter of its own.
+  function isExecAction(st, m) {
+    if (!m || st === 'vetoed') return false;
+    var type = String(m.measureType || ''), ch = String(m.chamber || '').toLowerCase(), num = String(m.number || '');
+    if (m.exec || st === 'issued') return true;
+    if (/^(executive_order|exec_order|proclamation|memorandum|memo|directive|executive_action|executive|exec|notice|determination)$/.test(type)) return true;
+    if (/^(executive order|e\.?o\.? ?\d|proclamation|presidential|memorandum|national security (presidential )?memorandum|nspm|directive)\b/i.test(num)) return true;
+    return ch === 'executive' && !/^(bill|resolution|amendment)$/.test(type);
+  }
   function lawOf(status, m) {
     var st = String(status || '');
+    if (isExecAction(st, m)) return { group: 'exec', kind: 'issued', label: LAW_LABEL.issued };
     var plain = m ? plainStatus(st, m) : '';
-    if (plain === 'Issued') return { group: 'not', kind: 'issued', label: plain };
     if (plain) return { group: 'not', kind: /^Adopted/.test(plain) ? 'adopted' : st.replace(/[^a-z_]/g, ''), label: plain };
     if (st === 'failed' && m) {
       var both = stalledConRes(String(m.sit || '') + '|' + String(m.number || ''));
@@ -2222,9 +2234,10 @@
     return lawOf(map[k] || (m && m.status) || '', m);
   }
   function lawFilterHtml(led) {
-    var law = 0, not = 0;
+    var law = 0, not = 0, ex = 0;
     (led.measures || []).forEach(function (m) {
-      if (billLawStatus(m).group === 'law') law++; else not++;
+      var g = billLawStatus(m).group;
+      if (g === 'law') law++; else if (g === 'exec') ex++; else not++;
     });
     function tab(id, lb, n) {
       return '<button type="button" class="d1-led-lawtab' + (id === 'all' ? ' is-on' : '') + '"' +
@@ -2240,6 +2253,7 @@
       tab('all', 'All', (led.measures || []).length) +
       tab('law', 'Enacted (In Law)', law) +
       tab('not', 'Not Enacted', not) +
+      (ex ? tab('exec', 'Executive actions', ex) : '') +
     '</div>' +
     // STANCE FILTERS, back beside the law filter. Supported / Opposed / Neutral
     // is the bill's curated reading on THIS topic (the Supports / Opposes /
@@ -2417,7 +2431,7 @@
       var pid = String(p.getAttribute('data-pdx-law-pill') || ''), bar = pid.indexOf('|');
       var raw = map[pid] || p.getAttribute('data-pdx-law-raw') || '';
       var st = lawOf(raw, { sit: bar >= 0 ? pid.slice(0, bar) : '', number: pid.slice(bar + 1),
-        measureType: p.getAttribute('data-pdx-law-type') || '', chamber: p.getAttribute('data-pdx-law-ch') || '' });
+        measureType: p.getAttribute('data-pdx-law-type') || '', exec: p.getAttribute('data-pdx-law-exec') === '1', chamber: p.getAttribute('data-pdx-law-ch') || '' });
       if (raw === 'pending' && pendingIsIntroduced(p.getAttribute('data-pdx-law-pill'))) {
         st = { group: 'not', kind: 'introduced', label: LAW_LABEL.introduced };
       }
@@ -2431,13 +2445,16 @@
   }
   function recountLaw(sec) {
     var cards = sec.querySelectorAll('li.d1-led-b');
-    var law = 0;
-    for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute('data-pdx-law') === 'law') law++;
+    var law = 0, ex = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var g = cards[i].getAttribute('data-pdx-law');
+      if (g === 'law') law++; else if (g === 'exec') ex++;
+    }
     var tabs = sec.querySelectorAll('[data-d1-lawf]');
     for (var t = 0; t < tabs.length; t++) {
       var id = tabs[t].getAttribute('data-d1-lawf');
       var n = tabs[t].querySelector('.d1-led-lawtabn');
-      if (n) n.textContent = String(id === 'all' ? cards.length : id === 'law' ? law : cards.length - law);
+      if (n) n.textContent = String(id === 'all' ? cards.length : id === 'law' ? law : id === 'exec' ? ex : cards.length - law - ex);
     }
     applyLawFilter(sec);
   }
@@ -2513,7 +2530,7 @@
     // within the active stance filter, so each pill's number is what tapping it
     // would show.
     var sc = { all: 0, supported: 0, opposed: 0, neutral: 0 };
-    var lc = { all: 0, law: 0, not: 0 };
+    var lc = { all: 0, law: 0, not: 0, exec: 0 };
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
       var st = stanceOfCard(card);
@@ -2521,7 +2538,7 @@
       var lawOk = f === 'all' || card.getAttribute('data-pdx-law') === f;
       var stOk = sf === 'all' || st === sf;
       if (lawOk) { sc.all++; sc[st]++; }
-      if (stOk) { lc.all++; if (card.getAttribute('data-pdx-law') === 'law') lc.law++; else lc.not++; }
+      if (stOk) { lc.all++; var lg = card.getAttribute('data-pdx-law'); if (lg === 'law') lc.law++; else if (lg === 'exec') lc.exec++; else lc.not++; }
       var ok = lawOk && stOk;
       card.hidden = !ok;
       if (ok) shown++;
@@ -2830,6 +2847,7 @@
         '<span class="d1-led-law is-' + esc(st.group) + (st.kind ? ' is-' + esc(st.kind) : '') + '"' +
           ' data-pdx-law-pill="' + esc(bid) + '"' +
           (m.status ? ' data-pdx-law-raw="' + esc(m.status) + '"' : '') +
+          (m.exec ? ' data-pdx-law-exec="1"' : '') +
           (m.measureType ? ' data-pdx-law-type="' + esc(m.measureType) + '"' : '') +
           (m.chamber ? ' data-pdx-law-ch="' + esc(m.chamber) + '"' : '') + '>' + esc(st.label) + '</span>' +
         (function () {

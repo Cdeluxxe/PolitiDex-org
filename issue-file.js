@@ -1221,13 +1221,16 @@
     var all = sec.querySelectorAll('li.d1-led-b');
     var n = sec.querySelector('.d1-led-bn');
     if (n) n.textContent = String(all.length);
-    var lawN = 0;
-    for (var q = 0; q < all.length; q++) if (all[q].getAttribute('data-pdx-law') === 'law') lawN++;
+    var lawN = 0, exN = 0;
+    for (var q = 0; q < all.length; q++) {
+      var gq = all[q].getAttribute('data-pdx-law');
+      if (gq === 'law') lawN++; else if (gq === 'exec') exN++;
+    }
     var tabs = sec.querySelectorAll('[data-d1-lawf]');
     for (var t = 0; t < tabs.length; t++) {
       var tid = tabs[t].getAttribute('data-d1-lawf');
       var tn = tabs[t].querySelector('.d1-led-lawtabn');
-      if (tn) tn.textContent = String(tid === 'all' ? all.length : tid === 'law' ? lawN : all.length - lawN);
+      if (tn) tn.textContent = String(tid === 'all' ? all.length : tid === 'law' ? lawN : tid === 'exec' ? exN : all.length - lawN - exN);
     }
     // The topic list's Share image button moves into the one header.
     var head = sec.querySelector('.d1-led-billsh');
