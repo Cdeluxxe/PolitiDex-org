@@ -23529,7 +23529,7 @@
         }
       }
     } catch (eP2) {}
-    return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
+    return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxfp-stance="' + escAttr(issueKey) + '" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
         p2Summary +
