@@ -2973,7 +2973,7 @@
         if (label.querySelector('.pm-info-tip')) return;
         var tip = document.createElement('span');
         tip.className = 'pm-info-tip';
-        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every tracked promise, stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
+        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
         label.appendChild(tip);
       });
     }

@@ -423,7 +423,6 @@
     var cov = d && d.coverage;
     if (!cov) return '';
     var bits = [cov.stances + ' stance' + (cov.stances === 1 ? '' : 's')];
-    if (cov.pledges) bits.push(cov.pledges + ' tracked pledge' + (cov.pledges === 1 ? '' : 's'));
     if (cov.votes !== null && cov.votes !== undefined) {
       bits.push(cov.votes + ' mapped vote' + (cov.votes === 1 ? '' : 's') + ' on record');
     }

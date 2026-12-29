@@ -363,12 +363,6 @@
         action: 'Nothing on the floor has tested ' + (byReason.no_action_yet === 1 ? 'it' : 'them') + ' — so nothing here counts for or against them.'
       });
     }
-    if (byReason.unresolved) {
-      out.push({
-        title: byReason.unresolved + ' tracked pledge' + (byReason.unresolved === 1 ? '' : 's') + ' still open',
-        action: 'Not yet settled either way, so ' + (byReason.unresolved === 1 ? 'it is' : 'they are') + ' held against no one.'
-      });
-    }
     if (byReason.not_issue_linked) {
       out.push({
         title: byReason.not_issue_linked + ' signature issue' + (byReason.not_issue_linked === 1 ? '' : 's') + ' with no issue mapping',
@@ -378,7 +372,7 @@
     if (byReason.spoken_for) {
       out.push({
         title: byReason.spoken_for + ' position' + (byReason.spoken_for === 1 ? '' : 's') + ' already spoken for by a stronger claim',
-        action: 'A tracked pledge on the same issue is carrying the score, so this is not counted twice.'
+        action: 'Another statement on the same issue is carrying the score, so this is not counted twice.'
       });
     }
     if (byReason.record_derived) {
@@ -1024,7 +1018,6 @@
       // already in the breakdown above, pooled with every other tested statement.
       var cov = d.coverage;
       var covBits = [cov.stances + ' stance' + (cov.stances === 1 ? '' : 's')];
-      if (cov.pledges) covBits.push(cov.pledges + ' pledge' + (cov.pledges === 1 ? '' : 's'));
       covBits.push(cov.votes === null ? 'votes still loading'
                                      : cov.votes + ' mapped vote' + (cov.votes === 1 ? '' : 's'));
       covBits.push(cov.tested + ' of ' + cov.scorable + ' testable');
@@ -1144,7 +1137,6 @@
     }
     var cov = d.coverage;
     L.push('Coverage: ' + cov.stances + ' stance' + (cov.stances === 1 ? '' : 's') +
-      (cov.pledges ? ' · ' + cov.pledges + ' tracked pledge' + (cov.pledges === 1 ? '' : 's') : '') +
       (cov.votes === null ? '' : ' · ' + cov.votes + ' mapped vote' + (cov.votes === 1 ? '' : 's') + ' on record') +
       ' · ' + cov.tested + ' of ' + cov.scorable + ' testable');
     // No pledge-receipts line. It was here, and it was the same mistake as the band

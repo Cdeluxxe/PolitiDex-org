@@ -543,22 +543,15 @@ ok(!/pledge:\s*pledgeLedger/.test(PF),
 //     the score and a reader must be able to audit it — but it lives in the collapsed
 //     drawers, reached from the score's own feeds list, not mounted as a peer lane.
 {
-  // The ledger is no longer a drawer or a section. Its items read as "Statements
-  // checked against the record", one closed fold inside Word vs Action, built once.
-  eq((PF.match(/const statementsHtml =/g) || []).length, 1, "the statements fold is built more than once");
+  // The separate pledge tracker is retired (December 2026).
+  eq((PF.match(/const statementsHtml =/g) || []).length, 0, "the retired statements fold is back");
   ok(!/\{ id: 'promises', stage: 'drawers'/.test(PF), "the promises drawer is back");
   ok(!/id="pdx-promise-section"/.test(PF), "the separate Promises section is back");
   ok(!/_renderFollowThrough\(/.test(BODY), "the pledge-ledger panel is mounted in the profile body again");
-  ok(/id="pdxsec-statements"[\s\S]{0,400}id="pdxsec-score"/.test(PF),
-    "the #pdxsec-score anchor did not travel into the statements fold — the score's feeds list and\n" +
-    "    the controversies jump would both land nowhere");
-  ok(/Statements checked against the record/.test(PF), "the fold lost its name");
-  // The score still names the lane as an input, and still routes to it — but by what
-  // the lane IS, not by the name of the retired peer product. "Promise receipts" in a
-  // methodology list is the product coming back through the back door of an input row.
+  ok(/targetId === 'pdxsec-score'[^\n]*targetId = 'pdxsec-wordaction'/.test(PF), "old #pdxsec-score jumps do not land on Word vs Action");
+  ok(!/label="Statements checked against the record/.test(PF), "the retired statements fold is named again");
   const feeds = WA.feedsHtml ? WA.feedsHtml(PRES, PP) : "";
-  has(feeds, "Pledges kept and broken",
-    "the score's feeds panel no longer names the pledge lane — demoting an input must not hide it");
+  lacks(feeds, "Pledges kept and broken", "the feeds panel names the retired pledge lane");
   lacks(feeds, "Promise receipts",
     "the feeds panel names the retired 🤝 Promise Receipts product again — an input row is allowed\n" +
     "    to name the pledge lane, but not to re-mint it as a second product on the way past");

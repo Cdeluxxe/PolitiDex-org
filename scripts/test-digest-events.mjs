@@ -103,7 +103,7 @@ const RECORD_CODE = strip(RECORD_SRC);
 // The in-app record helpers, lifted from index.html and run for real.
 const APP_HELPERS = (() => {
   const s = INDEX.indexOf("var RECORD_KICKER");
-  const e = INDEX.indexOf("function verdictLabel", s);
+  const e = INDEX.indexOf("function render()", s);
   must(s > 0 && e > s, "could not locate the in-app record helpers in index.html");
   return INDEX.slice(s, e);
 })();
@@ -671,13 +671,13 @@ eq(app.fmt("2026-03-04"), app.fmt("2026-03-04T00:00:00.000Z"), "date-only and fu
 // The client wiring, in the file that ships it.
 has(INDEX, "topicRecord: true", "the client's default prefs turn the group on");
 has(INDEX, "p.topicRecord !== false", "prefs saved before the group existed still get it");
-has(INDEX, "record: rc, total: ev + co + pr + tm + rc", "the group counts toward the badge");
+has(INDEX, "record: rc, total: ev + co + tm + rc", "the group counts toward the badge");
 has(INDEX, "toggleRow('topicRecord', 'Record updates'", "and it has its own settings switch");
 has(INDEX, "group('On The Record'", "the panel renders the group");
 has(INDEX, "_digest.record = []", "marking the digest read clears it");
 const APP_GROUP = (() => {
   const s = INDEX.indexOf("// ── On the record (server) ─");
-  const e = INDEX.indexOf("// Promise updates (client)", s);
+  const e = INDEX.indexOf("// New evidence (server)", s);
   must(s > 0 && e > s, "could not locate the in-app record group in index.html");
   return INDEX.slice(s, e);
 })();

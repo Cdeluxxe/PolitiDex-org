@@ -75,7 +75,7 @@ check("7: rep cards introduce the rep with Known-for stance tags + Record & stan
 check("3: Word vs. Action mini-block renders an explicit % sign", read("who-represents-me.js").includes('class="wrm-wva-pct">%</small>'));
 check("1: chat sheet resets the app.css section 3.5rem top padding", /section\.pdx-co-card\.pdx-co-chat[\s\S]{0,120}padding-top: 0\.6rem !important/.test(css));
 const wrm = read("who-represents-me.js");
-check("7: Word vs. Action mini-stats use cmp-data.js score/kept/broken", /function seatWva\(pid\)/.test(wrm) && wrm.includes("seatWva(pid) +") && /d\.score/.test(wrm) && /d\.kept/.test(wrm));
+check("7: Word vs. Action mini-block uses the score and no kept/broken counts", /function seatWva\(pid\)/.test(wrm) && wrm.includes("seatWva(pid) +") && /d\.score/.test(wrm) && !/d\.kept/.test(wrm));
 
 // vm: formatForSpeech
 {

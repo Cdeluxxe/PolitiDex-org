@@ -651,7 +651,7 @@
     } else if (ctx.teamPids.length) {
       body = '<p class="mp-sub">No word-vs-record contradictions flagged on your team yet. You\'ve reviewed <strong style="color:#cfe0fb">' + reviewed + '</strong> ' + plural(reviewed, 'piece') + ' of evidence. Open the Evidence Locker to dig into the receipts behind every stance.</p>';
     } else {
-      body = emptyState('🧾', 'Evidence and receipts tie every claim to a source. Add politicians to your team and their sourced record — promises kept, votes, and contradictions — shows up here.', '/evidence', 'Open the Evidence Locker', false);
+      body = emptyState('🧾', 'Evidence and receipts tie every claim to a source. Add politicians to your team and their sourced record — votes and contradictions — shows up here.', '/evidence', 'Open the Evidence Locker', false);
     }
     // /evidence, not #evidence-locker. The locker is its own document now, and
     // this desk is its own document too (/me), so the old hash was a fragment of

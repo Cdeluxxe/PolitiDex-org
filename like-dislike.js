@@ -956,73 +956,6 @@
     }, 200);
   };
 
-  window._pdxPromiseInfo = function(ev, pid) {
-    if (ev && ev.stopPropagation) ev.stopPropagation();
-    var ov = document.getElementById('pdx-pinfo-overlay');
-    if (!ov) {
-      ov = document.createElement('div');
-      ov.id = 'pdx-pinfo-overlay';
-      ov.className = 'pdx-pinfo-overlay';
-      ov.addEventListener('click', function(e) { if (e.target === ov) window._pdxClosePromiseInfo(); });
-      document.body.appendChild(ov);
-    }
-
-    // When we know which politician was tapped, show their own counts so the
-    // explanation is concrete rather than abstract.
-    //
-    // COUNTS ONLY, FOR EVERY RECORD. This used to branch: a counts-only record got
-    // its counts, and an itemized one got the division worked out longhand ("27 ÷
-    // (27 + 8) = 77% raw") plus the weighted published figure underneath. Both of
-    // those printed the retired score in the one place a reader came looking for a
-    // number, which is the worst possible place for it to survive. There is now a
-    // single path, and it ends at the counts.
-    var calcLine = '';
-    try {
-      var p = (pid && typeof PROFILES !== 'undefined') ? PROFILES[pid] : null;
-      var itemized = (typeof window._pdxHasItemizedPledges !== 'function') || !p || window._pdxHasItemizedPledges(p);
-      if (p && typeof p.kept === 'number' && typeof p.broken === 'number' && (p.kept + p.broken) > 0) {
-        calcLine = '<div class="pdx-pinfo-calc">' +
-          (p.name ? String(p.name).split(' ').slice(-1)[0] : 'This official') + ': ' +
-          '<span style="color:#4ade80;font-weight:700;">' + (p.kept || 0) + ' kept</span> · ' +
-          '<span style="color:#f87171;font-weight:700;">' + (p.broken || 0) + ' broken</span>' +
-          ((typeof p.pending === 'number' && p.pending > 0) ? '<span style="color:#8aa3c4;font-weight:600;"> · ' + p.pending + ' pending (held against no one)</span>' : '') +
-          '<div style="margin-top:0.35rem;color:#9fb4d4;font-weight:600;">' +
-            (itemized
-              ? 'Each of those pledges is listed on the profile with its own verdict and source, so you can read the record rather than a number derived from it.'
-              : 'Those counts are on file, but the individual pledges behind them are not itemized yet.') +
-          '</div>' +
-          '</div>';
-      }
-    } catch (e) {}
-
-    ov.innerHTML =
-      '<div class="pdx-pinfo-card" role="dialog" aria-modal="true" aria-label="How the pledge ledger works">' +
-        '<div class="pdx-pinfo-head">' +
-          '<div class="pdx-pinfo-title">🤝 How the <span>pledge ledger</span> works</div>' +
-          '<button class="pdx-pinfo-close" onclick="window._pdxClosePromiseInfo()" aria-label="Close">✕</button>' +
-        '</div>' +
-        '<div class="pdx-pinfo-formula">' +
-          '<div class="pdx-pinfo-formula-eq"><span class="k">Kept</span> · <span class="b">Broken</span> · Pending — counted, never averaged</div>' +
-          '<p style="font-size:0.76rem;color:#9fb4d4;line-height:1.55;margin:0;">Every promise is judged on its own and listed with its receipt. ' +
-            '<strong style="color:#f5c842;">Pending</strong> promises are shown separately and count for or against no one until they play out. ' +
-            '<strong style="color:#cbd9ec;">No follow-through percentage is published</strong> — not here, not on any profile.</p>' +
-          calcLine +
-        '</div>' +
-        '<div class="pdx-pinfo-row">' +
-          '<span class="pdx-pinfo-row-ico">📜</span>' +
-          '<p>Every promise is drawn from <strong>official public records</strong> — le.utah.gov bills &amp; votes, campaign statements, and reported news — with sources linked on each profile.</p>' +
-        '</div>' +
-        '<div class="pdx-pinfo-row">' +
-          '<span class="pdx-pinfo-row-ico">⚖️</span>' +
-          '<p>Kept and broken pledges feed the one read PolitiDex publishes — <strong>Word vs Action</strong>, "does what they say match what they do?" — where every promise, position and campaign issue counts the same. There is no separate promise grade to compare it against.</p>' +
-        '</div>' +
-        '<p class="pdx-pinfo-note">Verdicts update after each legislative session as pending promises resolve. Judgements built from public records — not official government findings.</p>' +
-      '</div>';
-
-    document.body.style.overflow = 'hidden';
-    requestAnimationFrame(function() { ov.classList.add('open'); });
-  };
-
   // Plain-language explainer for the ONE read: does what they say match what they
   // do? Opened from the "What's the difference?" link on the dual-signal scorecard.
   // Reuses the same pinfo overlay/close machinery as the receipts explainer.
@@ -1052,17 +985,12 @@
     try {
       var d = (pid && typeof CMP_DATA !== 'undefined') ? CMP_DATA[pid] : null;
       var svd = (pid && typeof window._calcConsistencyScore === 'function') ? window._calcConsistencyScore(pid) : null;
-      var kc = (d && typeof d.kept === 'number') ? d.kept : 0;
-      var bc = (d && typeof d.broken === 'number') ? d.broken : 0;
-      var pTxt = (kc + bc) > 0
-        ? '<b style="color:#f5c842;">' + kc + ' kept · ' + bc + ' broken</b>'
-        : '<span style="color:#8aa3c4;">no pledges on file yet</span>';
       var aTxt = (svd && typeof svd.score === 'number')
         ? '<b style="color:#6ee7a0;">' + svd.score + '%</b>'
         : '<span style="color:#8aa3c4;">' + (svd && svd.pending ? 'checking record' : (svd && svd.stated > 0 ? 'limited record' : 'set your stances')) + '</span>';
       if (d) {
         var nm = (d.name ? String(d.name).split(' ').slice(-1)[0] : 'This official');
-        liveLine = '<div class="pdx-pinfo-calc">' + nm + ' today: 🤝 Pledges ' + pTxt + ' · ⚖️ Say-vs-Do ' + aTxt + '</div>';
+        liveLine = '<div class="pdx-pinfo-calc">' + nm + ' today: ⚖️ Say-vs-Do ' + aTxt + '</div>';
       }
     } catch (e) {}
 
@@ -1077,8 +1005,8 @@
         '<div class="pdx-pinfo-cmp">' +
           '<div class="pdx-pinfo-cmp-col" style="border-color:rgba(245,200,66,0.3);">' +
             '<div class="pdx-pinfo-cmp-h" style="color:#f5c842;">🤝 What counts as their word</div>' +
-            '<div class="pdx-pinfo-cmp-sub">Pledges · positions · signature issues</div>' +
-            '<p>Explicit <strong>promises</strong> are each listed with a kept, broken or pending verdict and its source. Sourced positions and the issues they campaign on count too. Every promise, position and campaign issue counts the same. <em>Counted, never averaged into a grade of their own.</em></p>' +
+            '<div class="pdx-pinfo-cmp-sub">Positions · signature issues</div>' +
+            '<p>Their <strong>sourced positions</strong> and the issues they campaign on. Every position and campaign issue counts the same. <em>Counted, never averaged into a grade of their own.</em></p>' +
           '</div>' +
           '<div class="pdx-pinfo-cmp-col" style="border-color:rgba(110,231,160,0.32);">' +
             '<div class="pdx-pinfo-cmp-h" style="color:#6ee7a0;">⚖️ What counts as their action</div>' +

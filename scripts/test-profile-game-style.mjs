@@ -28,7 +28,6 @@ const win = {};
 vm.runInNewContext(
   grab(PF, "  function _pdxHyEsc(v) {", "\n  }") + "\n" +
   grab(PF, "  var _PDX_GUIDE = [", "\n  ];") + "\n" +
-  grab(PF, "  window._pdxPromiseTally = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxGuideItems = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxGuideHtml = function", "\n  };") + "\n" + GM, { window: win });
 

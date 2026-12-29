@@ -59,8 +59,8 @@ has(DIGEST, "DEFAULT_WINDOW_MS = 14 * 24 * 60 * 60 * 1000",
   "the server still has a 14-day default window (used only when since is missing)");
 ok(!/if \(!signedIn\(\)\) \{ var ls = readJSON\(LAST_SEEN_KEY, 0\); if \(ls\) body\.since = ls; \}/.test(CODE),
   "the old signed-out-only since gate (which skipped since on first visit) is gone");
-ok(/if \(pids\.length\) writeJSON\(PROMISE_SNAP_KEY/.test(CODE),
-  "promise snapshots are not seeded empty before interests load");
+ok(!/PROMISE_SNAP_KEY|_promiseChanges/.test(CODE),
+  "the retired pledge tracker adds no promise updates to the bell");
 ok(/if \(pids\.length\) writeJSON\(TEAM_SNAP_KEY/.test(CODE),
   "team snapshots are not seeded empty before interests load");
 

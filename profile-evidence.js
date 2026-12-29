@@ -727,14 +727,6 @@
                  : (id && window.ACCT_ALIAS && window.ACCT_ALIAS[id]) ? window.ACCT_ALIAS[id] : id;
       var curatedSl = (_slKey && window.ACCT_SPOTLIGHT && Array.isArray(window.ACCT_SPOTLIGHT[_slKey])) ? window.ACCT_SPOTLIGHT[_slKey] : [];
       curatedSl.forEach(pushDriver);
-      // (3) The formal promise ledger rounds out the picture (kept/broken).
-      var proms = Array.isArray(p.promises) ? p.promises : [];
-      proms.filter(function(r){ return r && r.verdict === 'broken'; }).slice(0, 2).forEach(function(r){
-        out.push({ kind:'broken', impact:'negative', headline:r.title, date:r.date || '', category:'promise', body:r.detail || '', source:r.source || null, badge:'⚠ Promise Broken' });
-      });
-      proms.filter(function(r){ return r && r.verdict === 'kept'; }).slice(0, 2).forEach(function(r){
-        out.push({ kind:'kept', impact:'positive', headline:r.title, date:r.date || '', category:'promise', body:r.detail || '', source:r.source || null, badge:'✅ Promise Kept' });
-      });
       return out;
     };
 

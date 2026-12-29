@@ -430,7 +430,7 @@
       document.getElementById('verify-error').classList.add('hidden');
     }
 
-    // opts: { politician, office, claim, promises:[{title}], showPoliticianInput }
+    // opts: { politician, office, claim, showPoliticianInput }
     window.openMultiAIVerify = function(opts) {
       opts = opts || {};
       var overlay = document.getElementById('verify-overlay');
@@ -465,28 +465,8 @@
 
       claimInput.value = opts.claim || '';
 
-      // Quick-pick chips from a profile's promises
       chips.innerHTML = '';
-      var list = (opts.promises || []).filter(function(p) { return p && p.title; }).slice(0, 8);
-      if (list.length) {
-        var lbl = document.createElement('div');
-        lbl.style.cssText = 'width:100%;font-family:\'Barlow Condensed\',sans-serif;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;margin-bottom:0.1rem;';
-        lbl.textContent = 'Quick-pick a tracked promise to verify:';
-        chips.appendChild(lbl);
-        list.forEach(function(p) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.textContent = p.title;
-          b.style.cssText = 'text-align:left;background:rgba(59,130,246,0.1);border:1px solid rgba(99,179,237,0.25);color:#bfdbfe;font-family:\'Barlow\',sans-serif;font-size:0.72rem;line-height:1.3;padding:0.3rem 0.6rem;border-radius:999px;cursor:pointer;transition:all 0.15s;';
-          b.onmouseover = function() { b.style.background = 'rgba(59,130,246,0.2)'; };
-          b.onmouseout = function() { b.style.background = 'rgba(59,130,246,0.1)'; };
-          b.onclick = function() { claimInput.value = p.title; claimInput.focus(); };
-          chips.appendChild(b);
-        });
-        chips.style.display = 'flex';
-      } else {
-        chips.style.display = 'none';
-      }
+      chips.style.display = 'none';
 
       overlay.style.display = 'flex';
       overlay.style.alignItems = 'center';
@@ -520,7 +500,6 @@
       window.openMultiAIVerify({
         politician: p.name,
         office: (p.office || '') + (p.state ? ' · ' + p.state : ''),
-        promises: p.promises || [],
         claim: ''
       });
     };
