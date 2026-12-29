@@ -169,7 +169,7 @@ ok(/function profileCardButtonHtml/.test(sl) && /data-pdx-pcard/.test(sl) && /AP
   vm.runInContext(read("issue-colors.js"), ctx2);
   vm.runInContext(read("share-record-image.js"), ctx2);
   const C = win2.PDXIssueColors, R2 = win2.PDXShareRecordImage;
-  ok(Array.isArray(win2.CORE_NATIONAL_ISSUES) && win2.CORE_NATIONAL_ISSUES.length === 13 && C && typeof C.getIssueColor === "function",
+  ok(Array.isArray(win2.CORE_NATIONAL_ISSUES) && win2.CORE_NATIONAL_ISSUES.length === 14 && C && typeof C.getIssueColor === "function",
     "fixture: the real CORE_NATIONAL_ISSUES taxonomy and PDXIssueColors load");
 
   // Same issues as the approved Massie card, fed OUT of tree order on purpose.

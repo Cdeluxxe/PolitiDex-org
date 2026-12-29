@@ -520,7 +520,7 @@ export function topicBillsForDoc(
 // The SAID half, keyed "<rosterId>|<issueKey>" (see scripts/gen-share-index.mjs).
 // t=position text, w=support/oppose/mixed, h=topic headline, s=source label.
 // There is deliberately no date field: the stance data has none.
-type SaidRec = { t: string; w?: string; h?: string; s?: string };
+type SaidRec = { t: string; w?: string; h?: string; s?: string; q?: string; p?: string };
 const SAID = (shareStances as unknown as { stances: Record<string, SaidRec> }).stances || {};
 
 // ── Positions on file: the count the person file prints ──────────────────────
@@ -581,6 +581,8 @@ export type Said = {
   text: string;
   topic: string;
   source: string;
+  strength?: string;
+  changedStances?: number;
 };
 export type Did = {
   // "Voted Yea" / "Voted Nay" / "Co-sponsored" — read off the record, never derived.
@@ -1045,10 +1047,14 @@ function saidFor(pid: string, issue: string): Said | undefined {
   const rec = SAID[`${pid}|${issue}`];
   if (!rec || !rec.t) return undefined;
   return {
-    word: SAID_WORD[String(rec.w || "").toLowerCase()] || "",
+    word: rec.p || SAID_WORD[String(rec.w || "").toLowerCase()] || "",
     text: rec.t,
     topic: rec.h || "",
     source: rec.s || "",
+    strength: rec.q === "solid" ? "Solid: said the same thing more than once"
+      : rec.q === "changed" ? "Changed position"
+      : rec.q === "thin" ? "Thin: one statement on file" : "",
+    changedStances: Number(((shareStances as any).changedStances || {})[pid]) || 0,
   };
 }
 

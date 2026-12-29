@@ -4589,6 +4589,11 @@
       if (!side || (bucket === 'against' && !/oppos|against/i.test(side)) || (bucket === 'mixed' && !/split|both ways|mixed/i.test(side))) {
         side = bucket === 'mixed' ? 'Split' : (bucket === 'against' ? 'Opposes' : 'Supports');
       }
+      if (window.PDXIssueScope && typeof window.PDXIssueScope.directionPhrase === 'function') {
+        var plainSide = side === 'Supports' ? window.PDXIssueScope.directionPhrase(k, 'support')
+          : side === 'Opposes' ? window.PDXIssueScope.directionPhrase(k, 'oppose') : '';
+        if (plainSide) side = plainSide;
+      }
       var detail = '';
       if (typeof x.votes === 'number' && typeof x.bills === 'number' && x.votes > 0) {
         detail = x.votes + ' vote' + (x.votes === 1 ? '' : 's') + ' on ' + x.bills + ' bill' + (x.bills === 1 ? '' : 's');
@@ -4778,7 +4783,9 @@
     if (rec.wva.pct !== null) {
       ops.push({ op: 'profile_xp', x: wx, y: oy + 98, w: ww, h: 12, pct: rec.wva.pct, fill: rec.wva.tone.bar, gap: rec.wva.tone.gap });
     }
-    if (rec.wva.sub) text(rec.wva.sub, wx, oy + 134, '500 20px ' + SANS, '#9fb4d4');
+    var changedN = window.PDXStanceTimeline && rec.pid ? window.PDXStanceTimeline.flipsFor(rec.pid).length : 0;
+    var shareSub = [rec.wva.sub, changedN ? 'Changed stances: ' + changedN : ''].filter(Boolean).join(' · ');
+    if (shareSub) text(shareSub, wx, oy + 134, '500 20px ' + SANS, changedN ? '#f5c842' : '#9fb4d4');
     oy += stH + 14;
 
     // By topic + Evidence tiles

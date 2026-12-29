@@ -359,7 +359,7 @@
         '<div class="pdx-cs-cell pdx-cs-match" role="cell"><span class="pdx-cs-lbl">Match</span>' +
           (m === null ? '<span class="pdx-cs-muted">—</span>' : '<b>' + m + '%</b>') + '</div>' +
         '<div class="pdx-cs-cell pdx-cs-als" role="cell"><span class="pdx-cs-lbl">Your issues</span>' + alHtml + '</div>' +
-        '<div class="pdx-cs-cell pdx-cs-wa" role="cell"><span class="pdx-cs-lbl">⚖️ Word vs Action</span>' + esc(waLineOf(pid)) + '</div>' +
+        '<div class="pdx-cs-cell pdx-cs-wa" role="cell"><span class="pdx-cs-lbl">⚖️ Word vs Action</span>' + esc(waLineOf(pid)) + (window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '') + '</div>' +
         '<div class="pdx-cs-cell pdx-cs-act" role="cell">' +
           '<button type="button" class="pdx-cs-with" aria-expanded="false" data-cs-with="' + esc(pid) + '">View with…</button>' +
           '<div class="pdx-cs-with-menu" hidden>' + withMenu + '</div>' +

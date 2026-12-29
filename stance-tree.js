@@ -1571,8 +1571,8 @@
         } catch (eF) { famBy = {}; }
       }
       var topicsLead = '<div class="pdxtree-topics-lead">' +
-        (gs.length === 13
-          ? '13 core topics — pick a topic to dive into'
+        (gs.length === 14
+          ? '14 core topics — pick a topic to dive into'
           : (gs.length + ' core ' + (gs.length === 1 ? 'topic' : 'topics') + ' — pick a topic to dive into')) +
         '</div>';
       body = topicsLead + gs.map(function (g) {

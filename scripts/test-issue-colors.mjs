@@ -155,7 +155,7 @@ const SOFT = {
 };
 {
   const { IC } = load();
-  eq(Object.keys(IC.CORE_ISSUE_COLORS).length, 13, 'the palette must carry exactly the 13 Core National Issues');
+  eq(Object.keys(IC.CORE_ISSUE_COLORS).length, 14, 'the palette must carry exactly the 14 Core National Issues');
   Object.keys(PUBLISHED).forEach((k) => {
     const t = IC.CORE_ISSUE_COLORS[k];
     ok(!!t, `${k} must be in CORE_ISSUE_COLORS`);
@@ -168,7 +168,7 @@ const SOFT = {
   // getIssueColor and the map must be the same object, not a copy that can drift.
   ok(IC.getIssueColor('healthcare') === IC.CORE_ISSUE_COLORS.healthcare,
     'getIssueColor must return the map entry itself, not a rebuilt copy');
-  eq(IC.all().length, 13, 'all() must list the 13 core issues');
+  eq(IC.all().length, 14, 'all() must list the 14 core issues');
   eq(IC.all()[0].key, 'economy_cost_of_living', 'all() must preserve the published salience order');
 
   // Two tokens named explicitly in the change request, pinned so a future edit

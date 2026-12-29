@@ -84,7 +84,7 @@ ok(CS && WA && T && IC, "the engines did not boot");
 
 section("1. the shared helper: one order, one tint");
 const order = T.TOPICS().map((t) => t.key).filter(Boolean);
-ok(order.length === 13, `13 core topics (got ${order.length})`);
+ok(order.length === 14, `14 core topics (got ${order.length})`);
 ok(order.every((k, i) => IC.topicRank(k) === i), "topicRank is the topic tree's own order");
 ok(IC.topicRank("no_such_issue_key") >= 1e5, "an unowned key ranks last");
 const mixed = ["foreign_policy_defense", "no_such_issue_key", "healthcare", "economy_cost_of_living", "guns"];

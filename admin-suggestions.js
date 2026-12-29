@@ -72,7 +72,7 @@
     economy_cost_of_living: 'Economy, Cost of Living & Infrastructure', immigration_border: 'Immigration & Border Security',
     healthcare: 'Healthcare Costs & Access', spending_debt_waste: 'Government Spending, Debt & Waste',
     abortion_repro: 'Abortion / Reproductive Rights', guns: 'Gun Rights & Gun Control', climate_energy: 'Climate, Energy & Land',
-    crime_safety: 'Crime & Public Safety', election_integrity: 'Election Integrity', checks_and_balances: 'Checks, Balances & Government Reform',
+    crime_safety: 'Crime & Public Safety', election_integrity: 'Election Integrity', checks_and_balances: 'Checks, Balances & Government Reform', transparency_ethics: 'Transparency & Ethics',
     education_parental: 'Education & Parental Rights', civil_rights_culture: 'Civil Rights, Culture & DEI', foreign_policy_defense: 'Foreign Policy & National Security'
   };
   function familyName(id) { return id ? (FAMILY[id] || String(id).replace(/_/g, ' ')) : ''; }

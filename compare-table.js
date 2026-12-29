@@ -1068,6 +1068,7 @@
       const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
           <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
           <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;">${sub}</span>
+          ${(window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '')}
         </div>`;
       if (r && r.publishable && typeof r.pct === 'number') {
         const v = r.verdict || {};

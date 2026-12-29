@@ -89,7 +89,7 @@ ok(snap.birthright_citizenship === "immigration_reform", "birthright_citizenship
 
 // 2. relationships
 const roots = T.roots();
-ok(roots.length === 13, "thirteen core roots, got " + roots.length);
+ok(roots.length === 14, "fourteen core roots, got " + roots.length);
 ok(roots.every((k) => D.rows.find((r) => r[0] === k)[2] === 0), "every root is depth 0");
 const nonRoots = D.rows.filter((r) => r[2] > 0);
 ok(nonRoots.every((r) => r[1] && T.node(r[1])), "every non-root node has a parent in the tree");
@@ -108,7 +108,7 @@ ok(reach.size === D.rows.length, `every node reachable from a root (${reach.size
 const hub = T.hubHtml({});
 const links = [...hub.matchAll(/<a href="\/i\/([^"?]+)"/g)].map((m) => decodeURIComponent(m[1]));
 ok(nonRoots.every((r) => links.includes(r[0])), "hub links every issue and subtopic to /i/<key>");
-ok((hub.match(/<details class="pdx-ist-core"/g) || []).length === 13, "hub has one folded root per core");
+ok((hub.match(/<details class="pdx-ist-core"/g) || []).length === 14, "hub has one folded root per core");
 ok(!/<details class="pdx-ist-core"[^>]* open/.test(hub), "hub roots start folded");
 const fam = T.hubHtml({ openCore: "spending_debt_waste" });
 ok(/data-pdx-ist-core="spending_debt_waste" open/.test(fam), "family view opens its own core");
