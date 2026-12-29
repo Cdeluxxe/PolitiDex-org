@@ -97,7 +97,24 @@ section("1 · the name table is generated, current, on /voice and precached");
 eq(RN, render(buildRows()),
   "roster-names.js is not what scripts/gen-roster-names.mjs writes — re-run the generator, never hand-edit");
 eq(NAMES.maloy, "Celeste Maloy", "names: maloy is not Celeste Maloy");
-eq(NAMES.tlee, "Trevor Lee", "names: tlee is not Trevor Lee");
+// Trevor Lee left office on December 31, 2026. The shipped table lists seat
+// holders, so HD-16 now contributes Bob J Stevenson. The historical alias checks
+// below retain Trevor Lee through a fixture built from his retained roster row.
+const ROSTER = (() => {
+  const ctx = { window: {} };
+  ctx.window.window = ctx.window;
+  vm.createContext(ctx);
+  vm.runInContext(R("cmp-data.js"), ctx);
+  return ctx.window.CMP_DATA;
+})();
+ok(!("tlee" in NAMES), "names: former member tlee is still listed among seat holders");
+eq(ROSTER.tlee && ROSTER.tlee.office, "Former UT State Representative", "names: Trevor Lee is retained as a former member");
+eq(ROSTER.tlee && ROSTER.tlee.name, "Trevor Lee", "names: tlee is not Trevor Lee");
+eq(NAMES.bob_j_stevenson_ut, "Bob J Stevenson", "names: HD-16 does not name Bob J Stevenson");
+eq(ROSTER.bob_j_stevenson_ut.termStart, "2027-01-01", "names: Bob J Stevenson's term starts January 1, 2027");
+const HIST_RN = RN.replace("    bob_j_stevenson_ut: 'Bob J Stevenson',", "    tlee: " + JSON.stringify(ROSTER.tlee.name) + ",");
+must(HIST_RN !== RN, "could not build the historical HD-16 fixture");
+const HIST_NAMES = lift(HIST_RN, "window.PDX_ROSTER_NAMES = window.PDX_ROSTER_NAMES || {");
 eq(NAMES.defay_h15, "Ariel Defay", "names: defay_h15 is not Ariel Defay");
 ok(!("celeste_maloy" in NAMES) && !("trevor_lee" in NAMES) && !("ariel_defay" in NAMES),
   "names: a display-name slug is listed as a roster row of its own");
@@ -136,6 +153,7 @@ const LIVE = {
   celeste_maloy: { name: "Celeste Maloy", office: "U.S. Representative", state: "Utah · District 2", party: "R" },
   trevor_lee: { name: "Trevor Lee", office: "Utah State Representative", state: "UT District 16", party: "R" },
   ariel_defay: { name: "Ariel Defay", office: "Utah State Representative", state: "UT District 15", party: "R" },
+  bob_j_stevenson: { name: "Bob J Stevenson", office: "Utah State Representative", state: "UT District 16", party: "R" },
   sadams: { name: "Stuart Adams", office: "Utah State Senator", state: "UT District 7", party: "R" },
   jstevenson: { name: "Jerry Stevenson", office: "Utah State Senator", state: "UT District 6", party: "R" },
 };
@@ -182,7 +200,7 @@ const ON_FILE = "The member who holds this seat is on file";
 
 const CASES = [
   { reader: READERS[0], label: "U.S. House District 2", pid: "maloy", slug: "celeste_maloy", name: "Celeste Maloy" },
-  { reader: READERS[0], label: "State House District 16", pid: "tlee", slug: "trevor_lee", name: "Trevor Lee" },
+  { reader: READERS[0], label: "State House District 16", pid: "bob_j_stevenson_ut", slug: "bob_j_stevenson", name: "Bob J Stevenson" },
   { reader: READERS[1], label: "State House District 15", pid: "defay_h15", slug: "ariel_defay", name: "Ariel Defay" },
 ];
 const faults = (html, c) => {
@@ -191,7 +209,7 @@ const faults = (html, c) => {
   if (!card) return [`no ${c.label} card`];
   if (card.indexOf(`Sitting member: <a class="pdxvr-name" href="/p/${c.pid}">${c.name}</a>`) < 0)
     f.push(`the card does not print Sitting member: ${c.name} at /p/${c.pid}`);
-  if (card.indexOf(`/p/${c.slug}`) >= 0) f.push(`the card advertises /p/${c.slug}`);
+    if (card.indexOf('href="/p/'+c.slug+'"') >= 0 || (!c.pid.startsWith(c.slug) && card.indexOf('/p/'+c.slug) >= 0)) f.push("the card advertises /p/" + c.slug);
   if (card.indexOf(EMPTY) >= 0) f.push("the card prints the empty sentence");
   if (card.indexOf(ON_FILE) >= 0) f.push("the card prints the on-file sentence");
   return f;
@@ -209,6 +227,12 @@ eq(voiceCtx(READERS[0].loc).win._pdxUsHouseSeat("Utah", "2"), "maloy",
   "the congressional join seats celeste_maloy instead of the roster id maloy");
 
 // ═════════════════════════════════════════════════════════════════════════════
+{
+  const historical = voiceCtx(READERS[0].loc, { names: HIST_RN });
+  eq(historical.win.pdxRosterRec("tlee") && historical.win.pdxRosterRec("tlee").name, "Trevor Lee",
+    "historical fixture: the gate's published read cannot name tlee from the document under trevor_lee");
+}
+
 section("3 · a slug two roster rows share names nobody; no last-name merge");
 {
   // A second roster row with the same display name: two people, one slug.
@@ -237,8 +261,8 @@ section("3 · a slug two roster rows share names nobody; no last-name merge");
   const v4 = voiceCtx(READERS[0].loc, { live: { ...LIVE, jjohnson: { name: "Jen Johnson", office: "x", state: "UT" } } });
   eq(v4.win.pdxRosterRec("john_johnson"), null, "johnson: john_johnson was joined to another Johnson");
   // AND A SLUG THAT IS ANOTHER ROSTER ROW'S OWN ID IS THAT PERSON'S FILE.
-  const swapped = RN.replace("    tlee: 'Trevor Lee',", "    tlee: 'Stuart Adams',");
-  must(swapped !== RN, "the id-collision fixture found no tlee row");
+  const swapped = HIST_RN.replace('    tlee: "Trevor Lee",', "    tlee: 'Stuart Adams',");
+  must(swapped !== HIST_RN, "the id-collision fixture found no tlee row");
   const v5 = voiceCtx(READERS[0].loc, { names: swapped, live: { ...LIVE, stuart_adams: LIVE.sadams } });
   ok(v5.win.pdxRosterRec("tlee") === null || v5.win.pdxRosterRec("tlee").name !== "Stuart Adams",
     "id collision: tlee was named off a document another roster row's name slug owns");
@@ -282,7 +306,8 @@ section("5 · /p/<display-name slug> redirects to /p/<roster id>");
     eq(r.status, "301", `redirect: /p/${slug} is served (status ${r.status}) rather than redirected — a second file`);
     eq(r.force, "true", `redirect: /p/${slug} is not forced`);
     eq(ACCT[slug], pid, `redirect: /p/${slug} → /p/${pid} is not a pair ACCT_ALIAS holds`);
-    eq(NAMES[pid] && NAMES[pid].toLowerCase().replace(/[^a-z0-9]+/g, "_"), slug,
+    const redirectNames = pid === "tlee" ? HIST_NAMES : NAMES;
+    eq(redirectNames[pid] && redirectNames[pid].toLowerCase().replace(/[^a-z0-9]+/g, "_"), slug,
       `redirect: ${slug} is not the slug of ${pid}'s own display name`);
   }
   // The roster address itself is still the served person file.
