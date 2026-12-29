@@ -111,16 +111,47 @@
       "<div class=\"mb-sub\">" + esc(row.office || "") + (row.state ? " · " + esc(row.state) : "") + "</div>" + body + "</a>";
   }
 
+  function lobbyBars(items, labelKey, valueKey, color) {
+    var rows = (items || []).slice(0, 3);
+    if (!rows.length) return "";
+    var max = 0;
+    rows.forEach(function (it) {
+      var v = Number(it[valueKey]);
+      if (isFinite(v) && v > max) max = v;
+    });
+    if (!max) max = 1;
+    return "<div class=\"mb-bars\">" + rows.map(function (it) {
+      var v = Number(it[valueKey]);
+      if (!isFinite(v)) v = 0;
+      var pctw = Math.max(8, Math.round((v / max) * 100));
+      var shown = v ? v.toLocaleString("en-US") : "";
+      return "<div class=\"mb-bar\"><span class=\"mb-bar-name\">" + esc(it[labelKey] || "") + "</span>" +
+        "<span class=\"mb-bar-track\"><span class=\"mb-bar-fill\" style=\"width:" + pctw + "%;background:" + color + "\"></span></span>" +
+        "<span class=\"mb-bar-val\">" + esc(shown) + "</span></div>";
+    }).join("") + "</div>";
+  }
+
   function compactLobbyPerson(row) {
     var href = personHref(row.pid);
-    var clients = (row.clients || []).slice(0, 3).map(function (c) { return esc(c.name); }).join(" · ");
-    var issues = (row.issues || []).slice(0, 3).map(function (c) { return esc(c.label); }).join(" · ");
-    return "<a class=\"mb-card\" href=\"" + esc(href ? href + "#money" : "#") + "\"><div class=\"mb-card-top\"><strong>" + esc(row.name) + "</strong></div>" +
+    var n = Number(row.reports);
+    var count = isFinite(n) ? n.toLocaleString("en-US") : "0";
+    var noun = n === 1 ? "lobbying report names" : "lobbying reports name";
+    var clients = row.clients || [];
+    var clientBars = lobbyBars(clients.map(function (c) {
+      return { name: c.name, value: c.reports != null ? c.reports : c.amount };
+    }), "name", "value", "#7aa2ff");
+    var issueBars = lobbyBars(row.issues || [], "label", "reports", "#c9992f");
+    var topIssue = (row.issues || [])[0];
+    var story = topIssue && topIssue.label
+      ? esc(topIssue.label) + " is the issue listed most often on these reports."
+      : "These reports name lobbyists whose covered position was in this office.";
+    return "<a class=\"mb-card mb-lobby\" href=\"" + esc(href ? href + "#money" : "#") + "\">" +
+      "<div class=\"mb-card-top\"><strong>" + esc(row.name) + "</strong></div>" +
       "<div class=\"mb-sub\">" + esc(row.office || "") + (row.state ? " · " + esc(row.state) : "") + "</div>" +
-      "<div class=\"mb-fig\"><b>" + esc(row.reports) + "</b><span>LD-2 reports listing a lobbyist whose covered position was in this office</span></div>" +
-      (clients ? "<p class=\"mb-note\">Top clients: " + clients + "</p>" : "") +
-      (issues ? "<p class=\"mb-note\">Issues most often listed: " + issues + "</p>" : "") +
-      "<p class=\"mb-note\">Amounts on those reports are lobbying income or spending for the client, not money to the member.</p></a>";
+      "<p class=\"mb-lobby-count\"><b>" + esc(count) + "</b> " + noun + " a lobbyist whose covered position was in this office</p>" +
+      (clientBars ? "<div class=\"mb-bar-label\">Top clients</div>" + clientBars : "") +
+      (issueBars ? "<div class=\"mb-bar-label\">Top issues</div>" + issueBars : "") +
+      "<p class=\"mb-story\">" + story + "</p></a>";
   }
 
   function compactLobbyBill(row) {
@@ -587,7 +618,17 @@
       "#follow-the-money .mb-old,#wealth-leaderboard .mb-old{display:none!important}" +
       ".mb-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;margin:.35rem 0 .55rem}" +
       ".mb-legend span{display:inline-flex;align-items:center;gap:.35rem;color:#9fb4d4;font:700 .68rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}" +
-      ".mb-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:999px}";
+      ".mb-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:999px}" +
+      ".mb-lobby-count{color:#d5e2f4;font:500 .92rem/1.35 'Barlow',sans-serif;margin:.15rem 0 .55rem}" +
+      ".mb-lobby-count b{color:#b9ccff;font:400 1.55rem 'Bebas Neue',sans-serif;margin-right:.2rem}" +
+      ".mb-bar-label{color:#9fb4d4;font:700 .62rem 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:.35rem 0 .2rem}" +
+      ".mb-bars{display:flex;flex-direction:column;gap:.28rem}" +
+      ".mb-bar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:.4rem;align-items:center}" +
+      ".mb-bar-name{color:#e8eef8;font:600 .72rem/1.2 'Barlow',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      ".mb-bar-track{display:block;height:.48rem;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}" +
+      ".mb-bar-fill{display:block;height:100%;border-radius:999px}" +
+      ".mb-bar-val{color:#9fb4d4;font:700 .68rem 'Barlow Condensed',sans-serif;min-width:1.6rem;text-align:right}" +
+      ".mb-story{color:#c9d8ee;font:500 .8rem/1.4 'Barlow',sans-serif;margin:.55rem 0 0}";
     document.head.appendChild(st);
   }
 
