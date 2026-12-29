@@ -396,6 +396,49 @@ console.log("── issue cards on an omnibus revocation order");
   }
 }
 
+console.log("── split-pill topic chips match the bill page (PR #2005)");
+{
+  // The exec shell carries the bill page's split-pill CSS block verbatim, with
+  // only the chip class prefix changed (pdx-bill-chip* -> pdx-exec-chip*).
+  const billShell = read("bill.html");
+  const styleOf = (h) => [...h.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
+  const blockOf = (css, startMark, endMark) => {
+    const i = css.indexOf(startMark);
+    const j = i < 0 ? -1 : css.indexOf(endMark, i);
+    return i < 0 || j < 0 ? "" : css.slice(i, j);
+  };
+  const norm = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").trim();
+  const billBlock = blockOf(styleOf(billShell), "/* Split-pill topic chips (Colt, Dec 27, 2026)", "/* Topic branch headers below");
+  const execBlock = blockOf(styleOf(shell), "/* Split-pill topic chips, the same design as the bill page", "/* Every issue this action touches");
+  ok(billBlock.length > 0, "bill page split-pill CSS block found");
+  const wantExec = billBlock.replace(/pdx-bill-chipdual/g, "pdx-exec-chipdual").replace(/pdx-bill-chip-down/g, "pdx-exec-chip-down").replace(/pdx-bill-chip-out/g, "pdx-exec-chip-out");
+  ok(execBlock.length > 0 && norm(execBlock) === norm(wantExec), "exec split-pill CSS matches the bill page rules declaration for declaration" + (norm(execBlock) === norm(wantExec) ? "" : "\n    bill: " + norm(wantExec) + "\n    exec: " + norm(execBlock)));
+  ok(shell.includes("a[data-pdx-exec-jump]") && shell.includes('behavior: reduce ? "auto" : "smooth"'), "exec.html smooth-scrolls the left half's jump");
+
+  for (const slug of ["eo-14159", "proc-9683", "eo-14148"]) {
+    const rec = P.resolveExecAction(index, slug);
+    if (!rec) { ok(false, slug + ": action resolves"); continue; }
+    const html = P.renderExecBody(rec, { ...ctxFor(rec), catalog: index.actions });
+    const i0 = html.indexOf("data-pdx-exec-issue-summary");
+    const top = i0 < 0 ? "" : html.slice(i0, html.indexOf("</section>", i0));
+    const duals = top.split('<span class="pdx-exec-chipdual"').slice(1);
+    const groups = P.coreTopicGroups(rec.issues || []).groups;
+    ok(groups.length > 0 && duals.length === groups.length, slug + ": one split-pill chip per Core Topic (" + duals.length + " of " + groups.length + ")");
+    duals.forEach((d, gi) => {
+      const g = groups[gi] || { core: "", keys: [], label: "" };
+      const core = g.core || "other";
+      ok(d.includes('<a class="pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch"') && d.includes('href="#pdx-core-' + core + '" data-pdx-exec-jump="' + core + '"'), slug + ": " + g.label + " left half jumps to its branch on this page");
+      ok(d.includes('<span class="pdx-exec-chip-down" aria-hidden="true">\u2193</span><span class="pdx-bill-isum-bl">'), slug + ": " + g.label + " left half starts with the down arrow");
+      const want = g.core && /^[A-Za-z0-9_]+$/.test(g.core) ? g.core : (g.keys.find((k) => /^[A-Za-z0-9_]+$/.test(k)) || "");
+      ok(d.includes('<a class="pdx-exec-chip-out" href="/i/' + encodeURIComponent(want) + '"'), slug + ": " + g.label + " Topic half opens /i/" + want);
+      ok(d.includes('<span>Topic</span><span class="pdx-exec-chip-out-a" aria-hidden="true">\u2197</span></a>'), slug + ": " + g.label + " right half reads Topic with the up-right arrow");
+    });
+    ok(!html.includes("data-pdx-bill-also"), slug + ": no duplicate lower topic pill strip");
+    ok(html.includes("<h2>Every issue this action touches</h2>") && html.includes("data-pdx-exec-corebranch="), slug + ": issue breakdown branches stay");
+    ok(html.includes("data-pdx-exec-history"), slug + ": status history stays");
+  }
+}
+
 console.log("── protected files untouched");
 try {
   const changed = execFileSync("git", ["diff", "--name-only", "origin/main"], { cwd: ROOT }).toString().trim().split("\n").filter(Boolean);

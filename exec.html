@@ -1101,17 +1101,37 @@
       font-size: 0.74rem; letter-spacing: 0.02em; text-transform: none; white-space: nowrap;
     }
   
-    /* Dual-control topic chips: the chip jumps down this page, the arrow opens the issue page */
+    /* Split-pill topic chips, the same design as the bill page (PR #2005, Colt,
+       Dec 27, 2026): the two halves stay joined but read as two choices. Left
+       half "↓ TOPIC  5 issues" jumps down this page; right half "Topic ↗" opens
+       the topic page. A bright divider and a contrasting right half separate them. */
     .pdx-exec-chipdual { display: inline-flex; align-items: stretch; max-width: 100%; }
-    .pdx-exec-chipdual > .pdx-bill-isum-chip { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-    .pdx-exec-chip-out {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; padding: 0 0.5rem;
-      border: 1px solid var(--pdx-ic, rgba(148,163,184,.55)); border-left: 0; border-radius: 0 999px 999px 0;
-      background: var(--pdx-ic-soft, rgba(148,163,184,.12)); color: var(--pdx-ic-ink, #cbd5e1);
-      font-size: 0.9rem; font-weight: 800; line-height: 1; text-decoration: none;
+    .pdx-exec-chipdual > .pdx-bill-isum-chip { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right-width: 0; }
+    .pdx-bill-isum .pdx-exec-chipdual > .pdx-bill-isum-branch { padding-left: 0.5rem; }
+    .pdx-exec-chip-down {
+      flex: none; font-size: 1.05em; font-weight: 800; line-height: 1; opacity: 0.95;
+      color: inherit;
     }
-    .pdx-exec-chip-out:hover, .pdx-exec-chip-out:focus-visible { background: var(--pdx-ic-wash, rgba(148,163,184,.24)); outline: 2px solid var(--pdx-ic, #f5c842); outline-offset: 1px; }
-    @media (max-width: 640px) { .pdx-exec-chip-out { min-width: 2.4rem; min-height: 2.2rem; } }
+    .pdx-exec-chip-out {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.2rem; flex: none;
+      padding: 0 0.6rem 0 0.55rem; white-space: nowrap;
+      border: 1px solid var(--pdx-ic, rgba(148,163,184,.55));
+      border-left: 2px solid var(--pdx-ic-ink, rgba(226,232,240,.85));
+      border-radius: 0 999px 999px 0;
+      background: var(--pdx-ic, rgba(148,163,184,.55)); color: #0b1220;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; text-decoration: none;
+    }
+    .pdx-exec-chip-out .pdx-exec-chip-out-a { font-size: 0.95rem; font-weight: 900; }
+    .pdx-exec-chip-out:hover, .pdx-exec-chip-out:focus-visible { filter: brightness(1.15); outline: 2px solid #f5c842; outline-offset: 1px; }
+    @media (max-width: 640px) {
+      .pdx-exec-chip-out { min-height: 2.2rem; padding: 0 0.55rem 0 0.5rem; }
+      .pdx-bill-isum .pdx-exec-chipdual > .pdx-bill-isum-branch { min-height: 2.2rem; }
+    }
+    @media (max-width: 400px) {
+      .pdx-bill-isum .pdx-exec-chipdual > .pdx-bill-isum-branch { font-size: 0.8rem; gap: 0.3rem; padding-right: 0.3rem; }
+      .pdx-bill-isum .pdx-exec-chipdual .pdx-bill-isum-bn { padding: 0.05rem 0.32rem; font-size: 0.7rem; }
+    }
 
     /* Every issue this action touches, grouped into Core Topic branches */
     .pdx-exec-coretree { list-style: none; margin: 0; padding: 0; }
@@ -1642,7 +1662,7 @@
   <script>
   /* Top topic chips on an executive action page: the chip jumps down this same
      page to the matching Core Topic branch (opening any collapsed section around
-     it) and highlights it. The small arrow beside the chip opens the issue page. */
+     it) and highlights it. The "Topic ↗" half beside the chip opens the topic page. */
   (function () {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function jump(core, updateHash) {

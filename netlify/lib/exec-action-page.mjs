@@ -456,16 +456,21 @@ function topicsSummarySection(a, fr) {
     for (const k of g.keys) for (const t of touch.get(k) || []) hits.push(t);
     const multi = g.keys.some((k) => (touch.get(k) || []).length > 1);
     count += coreWaysSuffix(g.keys, touch);
-    // Dual control (Colt, Dec 27, 2026): the chip itself jumps down this page to
-    // the matching topic branch; the small arrow beside it opens the full issue page.
+    // Split pill (Colt, Dec 27, 2026, same as the bill page in PR #2005): the left
+    // half starts with a down arrow and jumps down this page to the matching topic
+    // branch; the contrasting right half reads "Topic ↗" and opens the topic page.
     const core = g.core || "other";
-    const outKey = g.keys.find((k) => /^[A-Za-z0-9_]+$/.test(k)) || "";
+    // The "Topic ↗" half opens the chip's own topic page, as on the bill page:
+    // the broad branch page (/i/<core>), or for an "Other" chip the first
+    // specific issue page.
+    const outKey = g.core && /^[A-Za-z0-9_]+$/.test(g.core) ? g.core : (g.keys.find((k) => /^[A-Za-z0-9_]+$/.test(k)) || "");
     return '<span class="pdx-exec-chipdual"' + coreSkinAttr(g.core) + ">" +
       '<a class="pdx-bill-tag pdx-bill-isum-chip pdx-bill-isum-branch"' + (multi ? ' data-pdx-exec-branch-touch="' + hits.length + '"' : "") + ' href="#pdx-core-' + esc(core) + '" data-pdx-exec-jump="' + esc(core) + '" data-pdx-bill-branch-chip="' + esc(core) + '"' +
       (g.core ? ' data-pdx-bill-tag="' + esc(g.core) + '"' : "") + ' data-pdx-bill-branch-n="' + n + '"' +
       ' aria-label="' + esc(g.label + ": " + count + ". Jump to this topic on this page") + '"' + coreSkinAttr(g.core) + ">" +
+      '<span class="pdx-exec-chip-down" aria-hidden="true">\u2193</span>' +
       '<span class="pdx-bill-isum-bl">' + esc(g.label) + '</span><span class="pdx-bill-isum-bn">' + count + "</span></a>" +
-      (outKey ? '<a class="pdx-exec-chip-out" href="/i/' + esc(encodeURIComponent(outKey)) + '" title="Open full issue page" aria-label="' + esc("Open full issue page: " + g.label) + '">↗</a>' : "") +
+      (outKey ? '<a class="pdx-exec-chip-out" href="/i/' + esc(encodeURIComponent(outKey)) + '" title="Open topic page" aria-label="' + esc("Open full issue page: " + g.label) + '"><span>Topic</span><span class="pdx-exec-chip-out-a" aria-hidden="true">\u2197</span></a>' : "") +
       "</span>";
   }).join("");
   return '<section class="pdx-bill-isum" data-pdx-bill-issue-summary data-pdx-exec-issue-summary data-pdx-branch-chips="1" aria-label="' + esc(head) + '">' +
