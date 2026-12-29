@@ -9120,28 +9120,34 @@
     {
      "i": "Child Tax Credit",
      "k": "child_tax_credit",
+     "l": "Cancels the local law that brought back the Washington, DC child tax credit, so families there lose that credit.",
      "d": "o",
-     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm#:~:text=That%20the%20Congress%20disapproves",
+     "r": "Resolving clause"
     },
     {
      "i": "D.C. Self-Rule (Home Rule)",
      "k": "dc_home_rule",
      "l": "Nullifies tax legislation enacted by the District of Columbia Council; passed the Senate 49-47.",
      "d": "o",
-     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm#:~:text=That%20the%20Congress%20disapproves",
+     "r": "Resolving clause"
     },
     {
      "i": "Middle-Class Tax Relief",
      "k": "tax_middle_class",
+     "l": "Restores Washington, DC income tax deductions for overtime pay, car loan interest and seniors, plus the larger standard deduction.",
      "d": "s",
-     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm#:~:text=That%20the%20Congress%20disapproves",
+     "r": "Resolving clause"
     },
     {
      "i": "No Tax on Tips",
      "k": "no_tax_on_tips",
      "l": "Reinstates D.C. tax conformity to federal provisions including tipped-wage tax relief and the standard deduction; passed the Senate 49-47.",
      "d": "s",
-     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm"
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm#:~:text=That%20the%20Congress%20disapproves",
+     "r": "Resolving clause"
     }
    ],
    "st": "enacted",
@@ -9424,6 +9430,7 @@
     {
      "i": "Child Tax Credit",
      "k": "child_tax_credit",
+     "l": "Makes the expanded child tax credit permanent, raises it from $2,000 to $2,200 per child and ties later increases to inflation.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm#:~:text=SEC.%2070104.",
      "r": "Sec. 70104"
@@ -16332,6 +16339,7 @@
     {
      "i": "Fund Homeless Housing and Services",
      "k": "homeless",
+     "l": "Raises authorized funding for programs that serve homeless veterans to $344 million a year for fiscal years 2025 and 2026.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ31/html/PLAW-119publ31.htm#:~:text=SEC.%205.",
      "r": "Sec. 5"
@@ -16339,6 +16347,7 @@
     {
      "i": "Take Care of Veterans",
      "k": "veterans",
+     "l": "Lets the VA pay lenders to stop foreclosure on veterans' home loans and creates a partial claim program to cover missed payments.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ31/html/PLAW-119publ31.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
@@ -17102,6 +17111,7 @@
     {
      "i": "Affordable Housing & Renters",
      "k": "housing_support",
+     "l": "Provides about $32 billion for rental vouchers that help low-income tenants pay their rent.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%2011303.",
      "r": "Sec. 11303(4)"
@@ -17129,6 +17139,7 @@
     {
      "i": "Help Families with Kids",
      "k": "family_support",
+     "l": "Provides about $7.6 billion for WIC, which helps pregnant women, infants and young children buy nutritious food.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%201202.",
      "r": "Sec. 1202(2)"
@@ -17143,6 +17154,7 @@
     {
      "i": "Pandemic Preparedness",
      "k": "pandemic_preparedness",
+     "l": "Keeps federal health emergency and medical countermeasure authorities in place through September 30, 2025.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%202103.",
      "r": "Sec. 2103"
@@ -17165,6 +17177,7 @@
     {
      "i": "Protect Medicare",
      "k": "medicare",
+     "l": "Extends Medicare telehealth access and extra payments to hospitals that rely heavily on Medicare through September 2025.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm#:~:text=SEC.%202202.",
      "r": "Sec. 2202"
@@ -17996,6 +18009,7 @@
     {
      "i": "Court Orders on the Executive",
      "k": "judicial_check",
+     "l": "Generally stops courts from cancelling or halting a project approval over a flawed environmental review and sends it back for fixes.",
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201110.",
      "r": "Sec. 1110"
@@ -18003,6 +18017,7 @@
     {
      "i": "Energy & Resource Development",
      "k": "lands_energy",
+     "l": "Requires geothermal lease sales on federal land every year instead of every two years, with replacement sales if one is cancelled.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202223.",
      "r": "Sec. 2223"
@@ -18010,6 +18025,7 @@
     {
      "i": "Expand Domestic Energy Production",
      "k": "energy_production",
+     "l": "Generally bars federal agencies from revoking or suspending permits for fully approved projects, including energy projects.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201401.",
      "r": "Sec. 1401"
@@ -18017,6 +18033,7 @@
     {
      "i": "Faster Permits & Reviews",
      "k": "permitting_reform",
+     "l": "Puts federal environmental reviews on one shared document and timeline, with lawsuits against approvals limited to 150 days.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201106.",
      "r": "Sec. 1106"
@@ -18024,6 +18041,7 @@
     {
      "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
+     "l": "Limits when states can deny or attach conditions to water quality approvals for federally permitted projects.",
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201202.",
      "r": "Sec. 1202"
@@ -18031,6 +18049,7 @@
     {
      "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
+     "l": "Requires data center owners and operators to pay the full cost of the electricity and infrastructure needed to serve them.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202107.",
      "r": "Sec. 2107"
@@ -18038,6 +18057,7 @@
     {
      "i": "Nuclear Power",
      "k": "nuclear_power",
+     "l": "Drops required hearings for uncontested nuclear reactor licenses and lets uranium enrichment plants start building before licensing.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201501.",
      "r": "Sec. 1501"
@@ -18045,12 +18065,14 @@
     {
      "i": "Practical Stewardship",
      "k": "enviro_balance",
+     "l": "Raises EPA grants for cleaning up contaminated brownfield sites to $1 million per site and renews the program through 2031.",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201602.",
      "r": "Sec. 1602"
     },
     {
      "i": "Protect Public Lands",
      "k": "lands_preserve",
+     "l": "Cuts the usual period for Endangered Species Act consultation on a federal project from 90 days to 60 days.",
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201302.",
      "r": "Sec. 1302"
@@ -18058,6 +18080,7 @@
     {
      "i": "Rebuild Roads & Bridges",
      "k": "infrastructure",
+     "l": "Lets federal regulators issue permits to build or upgrade interstate power lines found necessary in the national interest.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202101.",
      "r": "Sec. 2101"
@@ -18065,6 +18088,7 @@
     {
      "i": "Tackle the Cost of Living",
      "k": "cost_living",
+     "l": "Keeps the cost of power and grid upgrades built for data centers off the electric bills of households and other customers.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%202107.",
      "r": "Sec. 2107"
@@ -18072,6 +18096,7 @@
     {
      "i": "Transparency & Anti-Corruption",
      "k": "gov_transparency",
+     "l": "Creates an online tracker showing the status of federal environmental reviews and permits for covered projects.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201132.",
      "r": "Sec. 1132"
@@ -18079,6 +18104,7 @@
     {
      "i": "Wildfire & Disaster Resilience",
      "k": "disaster_resilience",
+     "l": "Lets smoke from planned burns meant to prevent wildfires be treated as an exceptional event in air quality readings.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm#:~:text=SEC.%201601.",
      "r": "Sec. 1601"
@@ -23194,6 +23220,7 @@
     {
      "i": "Shield Households From Tariff Price Increases",
      "k": "tariffs_prices",
+     "l": "Raises import duties on all goods from covered countries and stacks the new tariff on Russian goods on top of existing duties.",
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ111/html/PLAW-119publ111.htm#:~:text=SEC.%20113.",
      "r": "Sec. 113(a)"
@@ -23201,6 +23228,7 @@
     {
      "i": "Use Tariffs to Protect American Industry",
      "k": "tariffs_growth",
+     "l": "Requires tariffs of up to 500% on Russian goods and up to 100% on goods from the biggest buyers of Russian oil and gas.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ111/html/PLAW-119publ111.htm#:~:text=SEC.%20113.",
      "r": "Sec. 113"
@@ -25864,6 +25892,7 @@
     {
      "i": "Affordable Housing & Renters",
      "k": "housing_support",
+     "l": "Provides about $34.4 billion for rental vouchers, $18.1 billion for subsidized apartments and $1.25 billion for HOME housing grants.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20II",
      "r": "Title II"
@@ -26023,6 +26052,7 @@
     {
      "i": "Public Transit & Transportation",
      "k": "transit",
+     "l": "Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20I",
      "r": "Title I"
@@ -26030,6 +26060,7 @@
     {
      "i": "Rebuild Roads & Bridges",
      "k": "infrastructure",
+     "l": "Provides about $2.4 billion for highway infrastructure programs in fiscal year 2026.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20I",
      "r": "Title I"
@@ -26068,6 +26099,7 @@
     {
      "i": "Tackle the Cost of Living",
      "k": "cost_living",
+     "l": "Provides about $4 billion to help low-income households pay heating and cooling bills.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm#:~:text=TITLE%20II",
      "r": "Title II"

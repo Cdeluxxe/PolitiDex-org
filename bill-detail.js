@@ -490,6 +490,8 @@
         break;
       }
     }
+    // Single-clause joint resolutions, in step with netlify/lib/bill-section-link.mjs.
+    if (base === 'https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm') cite = { label: 'Resolving clause', frag: 'That the Congress disapproves' };
     var url = isText && cite && raw.indexOf('#') === -1 ? raw + '#:~:text=' + encodeURIComponent(cite.frag) : raw;
     var label = isText ? (cite ? 'Read ' + cite.label + ' in bill text' : 'Read in bill text')
       : (cite ? 'View official source (' + cite.label + ')' : 'View official source');

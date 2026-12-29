@@ -22715,6 +22715,63 @@
       'Would make it lawful to bypass access controls, and to provide the tools, to diagnose, maintain or repair digital electronic equipment.',
     'H.R. 11387|119|cybersecurity':
       'Would make it lawful to bypass access controls on digital electronic equipment for good-faith testing or correction of a security flaw.',
+    // COST OF LIVING LAWS SLICE 1 (v667). Lines are from each law's own text on GovInfo and, for H.J.Res. 142, its CRS summary.
+    'H.J.Res. 142|119|tax_middle_class':
+      'Restores Washington, DC income tax deductions for overtime pay, car loan interest and seniors, plus the larger standard deduction.',
+    'H.J.Res. 142|119|child_tax_credit':
+      'Cancels the local law that brought back the Washington, DC child tax credit, so families there lose that credit.',
+    'H.R. 1|119|child_tax_credit':
+      'Makes the expanded child tax credit permanent, raises it from $2,000 to $2,200 per child and ties later increases to inflation.',
+    'H.R. 1815|119|veterans':
+      'Lets the VA pay lenders to stop foreclosure on veterans\' home loans and creates a partial claim program to cover missed payments.',
+    'H.R. 1815|119|homeless':
+      'Raises authorized funding for programs that serve homeless veterans to $344 million a year for fiscal years 2025 and 2026.',
+    'H.R. 1968|119|family_support':
+      'Provides about $7.6 billion for WIC, which helps pregnant women, infants and young children buy nutritious food.',
+    'H.R. 1968|119|housing_support':
+      'Provides about $32 billion for rental vouchers that help low-income tenants pay their rent.',
+    'H.R. 1968|119|medicare':
+      'Extends Medicare telehealth access and extra payments to hospitals that rely heavily on Medicare through September 2025.',
+    'H.R. 1968|119|pandemic_preparedness':
+      'Keeps federal health emergency and medical countermeasure authorities in place through September 30, 2025.',
+    'H.R. 2347|119|permitting_reform':
+      'Puts federal environmental reviews on one shared document and timeline, with lawsuits against approvals limited to 150 days.',
+    'H.R. 2347|119|cost_living':
+      'Keeps the cost of power and grid upgrades built for data centers off the electric bills of households and other customers.',
+    'H.R. 2347|119|datacenter_power':
+      'Requires data center owners and operators to pay the full cost of the electricity and infrastructure needed to serve them.',
+    'H.R. 2347|119|energy_production':
+      'Generally bars federal agencies from revoking or suspending permits for fully approved projects, including energy projects.',
+    'H.R. 2347|119|lands_energy':
+      'Requires geothermal lease sales on federal land every year instead of every two years, with replacement sales if one is cancelled.',
+    'H.R. 2347|119|lands_preserve':
+      'Cuts the usual period for Endangered Species Act consultation on a federal project from 90 days to 60 days.',
+    'H.R. 2347|119|states_federal_power':
+      'Limits when states can deny or attach conditions to water quality approvals for federally permitted projects.',
+    'H.R. 2347|119|judicial_check':
+      'Generally stops courts from cancelling or halting a project approval over a flawed environmental review and sends it back for fixes.',
+    'H.R. 2347|119|infrastructure':
+      'Lets federal regulators issue permits to build or upgrade interstate power lines found necessary in the national interest.',
+    'H.R. 2347|119|enviro_balance':
+      'Raises EPA grants for cleaning up contaminated brownfield sites to $1 million per site and renews the program through 2031.',
+    'H.R. 2347|119|gov_transparency':
+      'Creates an online tracker showing the status of federal environmental reviews and permits for covered projects.',
+    'H.R. 2347|119|disaster_resilience':
+      'Lets smoke from planned burns meant to prevent wildfires be treated as an exceptional event in air quality readings.',
+    'H.R. 2347|119|nuclear_power':
+      'Drops required hearings for uncontested nuclear reactor licenses and lets uranium enrichment plants start building before licensing.',
+    'H.R. 5334|119|tariffs_growth':
+      'Requires tariffs of up to 500% on Russian goods and up to 100% on goods from the biggest buyers of Russian oil and gas.',
+    'H.R. 5334|119|tariffs_prices':
+      'Raises import duties on all goods from covered countries and stacks the new tariff on Russian goods on top of existing duties.',
+    'H.R. 7148|119|housing_support':
+      'Provides about $34.4 billion for rental vouchers, $18.1 billion for subsidized apartments and $1.25 billion for HOME housing grants.',
+    'H.R. 7148|119|cost_living':
+      'Provides about $4 billion to help low-income households pay heating and cooling bills.',
+    'H.R. 7148|119|infrastructure':
+      'Provides about $2.4 billion for highway infrastructure programs in fiscal year 2026.',
+    'H.R. 7148|119|transit':
+      'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
   };
   var _DOS_EFFECT_METHOD = /\b(?:precedent|mirror|discriminator|primary row|secondary row|vocabulary (?:carries|has) no|coded|chip|mapped|filed as|weighted)\b/i;
   // THE KEY IS THE MEASURE'S OWN IDENTITY: number, sitting, issue. The sitting is

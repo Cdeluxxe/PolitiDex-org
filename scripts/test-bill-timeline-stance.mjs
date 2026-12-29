@@ -434,6 +434,11 @@ section("10 · topic card section deep-links & visual divider");
   eq(cGuard.ref, "", "does not mistake amended statute sections/titles for bill sections");
   eq(cGuard.url, govUrl, "falls back cleanly to base text URL when no bill section is cited");
 
+  const clauseUrl = "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm";
+  const cClause = SL.buildSectionDeepLink(clauseUrl, "Disapproves D.C. Act 26-217 under section 602(c)(1) of the District of Columbia Home Rule Act.");
+  eq(cClause.ref, "Resolving clause", "a single-clause joint resolution cites its resolving clause");
+  eq(cClause.url, clauseUrl + "#:~:text=That%20the%20Congress%20disapproves", "deep-links to the operative words of that clause");
+
   const cOverview = SL.buildSectionDeepLink("https://www.congress.gov/bill/119th-congress/house-bill/29", "Section 2 establishes requirements.");
   eq(cOverview.url, "https://www.congress.gov/bill/119th-congress/house-bill/29", "does not append text fragment to non-text overview URL");
   eq(SL.sourceLinkLabel(cOverview.ref, cOverview.isText), "View official source (Sec. 2)", "non-text label says View official source");

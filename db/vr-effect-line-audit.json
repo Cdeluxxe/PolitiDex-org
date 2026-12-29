@@ -504,6 +504,34 @@
     "rescinded"
    ],
    "why": "Audited after v387 against the enrolled text. Sec. 50104(b)(1) requires not fewer than 4 area-wide lease sales on the Coastal Plain in addition to those Public Law 115-97 required: four more. Sec. 50304 rescinds the unobligated balances of Inflation Reduction Act secs. 50221 and 50222, both National Parks and Public Lands Conservation appropriations for NPS and BLM lands, and sec. 50223 (NPS employees). The line names the two conservation sections and not the staffing one, so it is narrower than the bill, never broader. The 218-214 is the House's July 3, 2025 vote to concur, which cleared the act."
+  },
+  {
+   "key": "H.R. 2347|119|energy_production",
+   "decision": "kept",
+   "line": "Generally bars federal agencies from revoking or suspending permits for fully approved projects, including energy projects.",
+   "source": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+   "quotes": [
+    "For covered projects or actions, a Federal department or agency shall not take any new action that would revoke, rescind, withdraw, terminate, suspend, vacate, remand, reopen, materially amend, or materially alter a Federal authorization or permit in effect on or after November 6, 2026, or take any other action to interfere with or prevent the construction or operation at normal capacity of a project that has secured all necessary Federal authorizations and permits, unless-- (A) the Federal department or agency takes such action in response to an order by a court of competent jurisdiction; (B) the holder of the Federal authorization or permit has materially breached the terms of the Federal authorization or permit or otherwise materially violated applicable law; (C) the Federal authorization or permit was obtained through fraud, intentional concealment, or material misrepresentation; (D) such action is necessary",
+    "SEC. 2251. OFFSHORE ENERGY."
+   ],
+   "terms": [
+    "projects"
+   ],
+   "why": "Audited after v387 against the enrolled text. Sec. 1401(b)(1) bars federal agencies from revoking or suspending permits for projects that hold all necessary federal permits, with exceptions such as court orders, breach, fraud and urgent harm, which is why the line says generally. The rule covers projects of every kind, energy projects among them."
+  },
+  {
+   "key": "H.R. 2347|119|lands_preserve",
+   "decision": "kept",
+   "line": "Cuts the usual period for Endangered Species Act consultation on a federal project from 90 days to 60 days.",
+   "source": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+   "quotes": [
+    "SEC. 1302. TIMELINE FOR SECTION 7 CONSULTATIONS. Section 7(b)(1) of the Endangered Species Act of 1973 (16 U.S.C. 1536(b)(1)) is amended-- (1) in subparagraph (A), by striking ``90-day'' and inserting ``60-day''; (2) in subparagraph (B)-- (A) in the matter preceding clause (i)-- (i) by striking ``90 days'' and inserting ``60 days"
+   ],
+   "terms": [
+    "Endangered Species Act",
+    "60 days"
+   ],
+   "why": "Audited after v387 against the enrolled text. Sec. 1302 replaces the 90-day consultation period in section 7(b)(1) of the Endangered Species Act with 60 days. Extensions remain possible, so the line calls it the usual period."
   }
  ],
  "_comment_later": "Lines that began printing on the four audited issues after v387 are audited the same way and recorded under `later`, not `rows`: `rows` is the v387 audit's own record of the 48 lines it read, and its counts and HEAD comparisons are facts about that pass. A `later` row is either `kept` (byte for byte, with the bill text it was checked against) or names a reason it was excluded."
