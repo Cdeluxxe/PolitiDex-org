@@ -52,3 +52,4 @@ jobs:
             node scripts/reset-automation-preview-db.mjs "$branch" || failed=1
           done
           exit "$failed"
+          # Recreate both preview databases through the documented delete and create endpoints.

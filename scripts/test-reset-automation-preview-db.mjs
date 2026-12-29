@@ -7,23 +7,38 @@ const branch = "automation/generator-freshness";
 const secret = "postgres://private-connection";
 function world(opts = {}) {
   const calls = [], logs = [];
-  let polls = 0;
+  const target = opts.branch || branch;
+  let state = opts.absent ? "absent" : "ready";
+  let removalPolls = 0, creationPolls = 0;
   const fetchImpl = async (url, init) => {
-    calls.push({ url, method: init.method || "GET", body: init.body, auth: init.headers.Authorization });
+    const method = init.method || "GET";
+    calls.push({ url, method, body: init.body, auth: init.headers.Authorization });
     if (url.endsWith("/database/branches")) {
       if (opts.listStatus) return new Response(secret, { status: opts.listStatus });
       if (opts.malformed) return Response.json({});
-      const target = opts.branch || branch;
-      const state = polls++ === 0 ? "ready" : (opts.stuck || polls === 2 ? "resetting" : "ready");
+      if (state === "removing" && !opts.stuckRemoval && removalPolls++ > 0) state = "absent";
+      const shown = state;
+      if (state === "creating" && !opts.stuck && creationPolls++ > 0) state = "ready";
       return Response.json({ branches: [
         { branch_id: "production", state: "ready", connection_string: secret },
-        ...(opts.absent ? [] : [{ branch_id: target, state, connection_string: secret }]),
+        ...(shown === "absent" ? [] : [{ branch_id: target, state: shown, connection_string: secret }]),
       ] });
     }
-    return Response.json({ reset: true, connection_string: secret }, { status: opts.resetStatus || 200 });
+    if (method === "DELETE") {
+      if (opts.deleteStatus) return new Response(secret, { status: opts.deleteStatus });
+      state = "removing";
+      return new Response(null, { status: 204 });
+    }
+    if (method === "POST") {
+      assert.equal(state, "absent", "create only after the old database is gone");
+      if (opts.createStatus) return Response.json({ connection_string: secret }, { status: opts.createStatus });
+      state = "creating";
+      return Response.json({ connection_string: secret }, { status: 201 });
+    }
+    throw new Error("Unexpected request");
   };
   const run = (extra = {}) => resetPreviewDatabase({
-    branch: opts.branch || branch, site: "site-id", token: "private-token",
+    branch: target, site: "site-id", token: "private-token",
     fetchImpl, sleep: async () => {}, log: (m) => logs.push(m), pollAttempts: 3, ...extra,
   });
   return { calls, logs, run };
@@ -31,17 +46,15 @@ function world(opts = {}) {
 
 assert.deepEqual([...AUTOMATION_BRANCHES], [
   "automation/generator-freshness", "automation/mandate-bill-suggestions",
-  "automation/money-refresh", "automation/most-talked-about", "automation/trending-coverage",
 ]);
 
-// Only exact allowlisted names can make any request.
-for (const b of ["production", "main", "master", "", undefined, "../production", "automation/other", "automation/generator-freshness/../production", "Production"]) {
-  const w = world();
+for (const b of ["production", "main", "master", "", undefined, "../production", "automation/other", "automation/money-refresh", "automation/generator-freshness/../production", "Production"]) {
+  const calls = [];
   await assert.rejects(resetPreviewDatabase({
     branch: b, site: "site-id", token: "private-token",
-    fetchImpl: async () => { w.calls.push("unexpected"); throw new Error("unexpected"); },
+    fetchImpl: async () => { calls.push("unexpected"); throw new Error("unexpected"); },
   }), /Refusing to reset/);
-  assert.equal(w.calls.length, 0);
+  assert.equal(calls.length, 0);
 }
 
 {
@@ -53,12 +66,15 @@ for (const b of ["production", "main", "master", "", undefined, "../production",
 for (const b of AUTOMATION_BRANCHES) {
   const w = world({ branch: b });
   assert.deepEqual(await w.run(), { status: "reset" });
-  const posts = w.calls.filter((c) => c.method === "POST");
-  assert.equal(posts.length, 1);
-  assert.equal(posts[0].url, "https://api.netlify.com/api/v1/sites/site-id/database/branch/" + encodeURIComponent(b) + "/reset?force=true");
-  assert.deepEqual(JSON.parse(posts[0].body), { source_branch_id: "production" });
-  assert.equal(posts[0].auth, "Bearer private-token");
-  assert.equal(w.calls.length, 4, "waits until the reset branch is ready");
+  const writes = w.calls.filter((c) => c.method !== "GET");
+  assert.equal(writes.length, 2);
+  assert.equal(writes[0].method, "DELETE");
+  assert.equal(writes[0].url, "https://api.netlify.com/api/v1/sites/site-id/database/branch/" + encodeURIComponent(b));
+  assert.equal(writes[1].method, "POST");
+  assert.equal(writes[1].url, "https://api.netlify.com/api/v1/sites/site-id/database/branch");
+  assert.deepEqual(JSON.parse(writes[1].body), { branch_id: b, parent_branch_id: "production" });
+  assert.ok(w.calls.every((c) => c.auth === "Bearer private-token"));
+  assert.equal(w.calls.length, 8, "waits for removal and then for the new branch");
   assert.ok(!w.logs.join("\n").includes(secret) && !w.logs.join("\n").includes("private-token"));
 }
 {
@@ -71,12 +87,15 @@ for (const b of AUTOMATION_BRANCHES) {
   assert.deepEqual(await w.run({ dryRun: true }), { status: "dry-run" });
   assert.equal(w.calls.length, 1);
 }
-for (const [opts, pattern, count] of [
-  [{ listStatus: 403 }, /HTTP 403/, 1],
-  [{ malformed: true }, /no list/, 1],
-  [{ resetStatus: 401 }, /HTTP 401/, 2],
-  [{ resetStatus: 500 }, /HTTP 500/, 2],
-  [{ stuck: true }, /did not become ready/, 6],
+for (const [opts, pattern] of [
+  [{ listStatus: 403 }, /HTTP 403/],
+  [{ malformed: true }, /no list/],
+  [{ deleteStatus: 401 }, /HTTP 401/],
+  [{ deleteStatus: 500 }, /HTTP 500/],
+  [{ stuckRemoval: true }, /not removed/],
+  [{ createStatus: 200 }, /HTTP 200/],
+  [{ createStatus: 500 }, /HTTP 500/],
+  [{ stuck: true }, /did not become ready/],
 ]) {
   const w = world(opts);
   await assert.rejects(w.run(), (e) => {
@@ -84,27 +103,7 @@ for (const [opts, pattern, count] of [
     assert.ok(!e.message.includes(secret));
     return true;
   });
-  assert.equal(w.calls.length, count);
-}
-
-// Fallback for an API router that does not accept encoded slashes.
-for (const literalWorks of [true, false]) {
-  const calls = [];
-  const fetchImpl = async (url, init) => {
-    calls.push({ url, method: init.method || "GET" });
-    if (url.endsWith("/database/branches")) return Response.json({ branches: [{ branch_id: branch, state: "ready" }] });
-    if (url.includes("%2F")) return Response.json({ message: "not found" }, { status: 404 });
-    if (!init.method || init.method === "GET") return new Response(secret, { status: literalWorks ? 200 : 404 });
-    return Response.json({ reset: true, connection_string: secret });
-  };
-  const run = resetPreviewDatabase({ branch, site: "site-id", token: "private-token", fetchImpl, sleep: async () => {}, log: () => {} });
-  if (literalWorks) {
-    assert.deepEqual(await run, { status: "reset" });
-    assert.equal(calls.filter((c) => c.method === "POST").at(-1).url, "https://api.netlify.com/api/v1/sites/site-id/database/branch/automation/generator-freshness/reset?force=true");
-  } else {
-    await assert.rejects(run, /HTTP 404.*not found/);
-    assert.equal(calls.filter((c) => c.method === "POST").length, 1);
-  }
+  if (!opts.createStatus && !opts.stuck) assert.equal(w.calls.filter((c) => c.method === "POST").length, 0);
 }
 
 for (const [file, b] of [
