@@ -217,7 +217,12 @@ section("3 · every seat in all six chambers names the record's pid or nobody");
     const office = ended && rec.office.startsWith("Former ") ? rec.office.slice(7) : rec.office;
     if (ended) ok(rec.office.startsWith("Former "), `shell: ${r.pid} ended a term but is not marked former`);
     ok(/\bstate\b/i.test(office) && office.indexOf(r.state) === 0, `shell: ${r.pid}'s office (${rec.office}) does not name its state chamber`);
-    if (moved) ok(W._pdxStateLegSeat(moved[0], moved[1], moved[2]) === r.pid && W.pdxSeatClaim(r.pid, moved[1], moved[2]) === "match", `shell: ${r.pid} does not hold the new 2027 seat`);
+    if (moved) {
+      ok(W._pdxStateLegSeat(moved[0], moved[1], moved[2]) === r.pid, "shell: " + r.pid + " does not hold the new 2027 seat");
+      eq(rec.office, moved[1] === "statesenate" ? "New York State Senator" : "New York State Assembly Member", "shell: " + r.pid + "'s 2027 office");
+      ok(W.pdxSeatClaim(r.pid, moved[1], moved[2]) !== "mismatch", "shell: " + r.pid + " contradicts its new 2027 seat");
+      if (CH[r.chamber] !== moved[1]) eq(W.pdxSeatClaim(r.pid, CH[r.chamber], r.district), "mismatch", "shell: " + r.pid + " still claims its former chamber");
+    }
     eq(String(rec.district).replace(/[^0-9]/g, ""), String(moved ? moved[2] : r.district), `shell: ${r.pid}'s district`);
     eq(rec.score, null, `shell: ${r.pid} carries a score`);
     eq(rec.issues.length, 0, `shell: ${r.pid} carries issues`);
