@@ -881,6 +881,22 @@ export const TIER0_APPLIED = POOL_EXPANSION_APPLIED && tier0FromEnv(typeof proce
 export const TIER0_RANK = new Map(ZERO_STANCE_QUEUE_PIDS.map((pid, idx) => [pid, idx]));
 
 // The 13 politicians the rotation covered before the roster-priority pass.
+// Generated stance flags keep fixed and requested roster rows current when new
+// stance cards arrive. Tiers are left as configured.
+if (POOL_EXPANSION_APPLIED) {
+  const flags = new Map(Object.entries(POOL_EXPANSION.stance_flags || {}));
+  for (const r of ROSTER) {
+    if (flags.has(r.politician_id)) {
+      const flag = flags.get(r.politician_id);
+      if (r.has_stances !== flag) {
+        const i = ROSTER.indexOf(r);
+        // Do not mutate the imported source modules' objects.
+        ROSTER[i] = { ...r, has_stances: flag };
+      }
+    }
+  }
+}
+
 export const PREVIOUS_ROSTER = [
   "greg_abbott", "john_cornyn", "chip_roy", "crockett", "aoc", "maloy", "cox",
   "james_talarico", "ken_paxton", "lloyd_doggett", "casar", "dan_patrick", "gina_hinojosa",

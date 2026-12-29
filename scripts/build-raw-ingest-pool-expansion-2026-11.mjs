@@ -320,6 +320,12 @@ for (const m of read("db/newly-elected-stated-2026-11.json").members || []) {
   if (keys.length) person_pairs[m.pid] = keys;
 }
 
+// Rows that were already rotating keep their configured pages and tier, but
+// their stance flag follows the current stance data on every regeneration.
+const stance_flags = Object.fromEntries([...core.ROSTER]
+  .map((r) => [r.politician_id, hasStances(r.politician_id)])
+  .sort(([a], [b]) => a.localeCompare(b)));
+
 const pages = politicians.reduce((n, r) => n + r.sources.length, 0);
 const allTier2 = [...politicians.flatMap((r) => r.sources), ...Object.values(extra_sources).flat()].filter((s) => s.source_tier === 2);
 const byClass = (list) => list.reduce((o, s) => ((o[s.source_class] = (o[s.source_class] || 0) + 1), o), {});
@@ -343,6 +349,7 @@ const doc = {
   extra_sources,
   issue_pairs,
   person_pairs,
+  stance_flags,
 };
 const text = JSON.stringify(doc, null, 1) + "\n";
 if (process.argv.includes("--check")) {
