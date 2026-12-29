@@ -23141,6 +23141,28 @@
       }
       add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '', pl.stated_date || '');
     });
+    // Pipeline Two supporting evidence on the merged card (only agreeing directions).
+    try {
+      var supportList = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      supportList.forEach(function (c) {
+        if (!c || c.issueKey !== issueKey || (c.issueStance || c.pos || 'mixed') !== s.side) return;
+        (Array.isArray(c.sources) ? c.sources : []).forEach(function (x) {
+          if (!x || x.pipelineLabel !== 'pipeline_two' || !_gapHttp(x.url || x.link)) return;
+          var u = String(x.url || x.link);
+          var norm = function (v) { return String(v || '').replace(/^[“"']+|[”"']+$/g, '').replace(/…$/, '').replace(/\s+/g, ' ').trim(); };
+          var quote = norm(x.excerpt), clipped = norm(_gapClip(x.excerpt));
+          if (out.some(function (e) {
+            if (e.url !== u) return false;
+            var shown = norm(e.summary);
+            return shown === quote || shown === clipped;
+          })) return;
+          var item = { url: u, label: String(x.label || 'Source'), summary: _gapClip(x.excerpt), from: 'stance' };
+          if (x.date) item.date = String(x.date);
+          out.push(item);
+        });
+      });
+    } catch (eSupport) {}
     return out;
   }
   // WHEN, IN PLAIN WORDS. A Locker item's `date` is the day it was CAPTURED, not
@@ -23462,9 +23484,24 @@
           '<div class="pdxgap-qp-full-b">' + fullBody + '</div>' +
         '</details>'
       : '';
+    // Pipeline Two leads with its plain-language summary; the verbatim quote follows as evidence.
+    var p2Summary = '';
+    try {
+      var p2list = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      for (var p2i = 0; p2i < p2list.length; p2i++) {
+        var p2c = p2list[p2i];
+        if (p2c && p2c.issueKey === issueKey && p2c.pipelineLabel === 'pipeline_two' && p2c.text &&
+            (!st || !st.side || st.side === (p2c.issueStance || p2c.pos))) {
+          p2Summary = '<p class="pdxgap-qp-p2-summary" data-pdxgap-p2-summary="1" style="margin:0 0 10px;font-weight:600;">' + esc(p2c.text) + '</p>';
+          break;
+        }
+      }
+    } catch (eP2) {}
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
+        p2Summary +
         evHtml +
         full +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
