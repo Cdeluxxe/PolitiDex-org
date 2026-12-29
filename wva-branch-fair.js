@@ -501,7 +501,7 @@
           var hvDiff = root._pdxHeadlineVerdict(pct);
           if (hvDiff) word = hvDiff.label;
         } else {
-          word = pct >= 95 ? 'Backs it up' : (pct >= 65 ? 'Mixed record' : 'Says one thing, does another');
+          word = Math.round(pct) >= 85 ? 'Backed up' : Math.round(pct) >= 70 ? 'Mostly backs it up' : Math.round(pct) >= 50 ? 'Mixed record' : Math.round(pct) >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
         }
       } else if (r.publishable && typeof r.pct === 'number' && pct === r.pct &&
           typeof root._pdxHeadlineVerdict === 'function') {

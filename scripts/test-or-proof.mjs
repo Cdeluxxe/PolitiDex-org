@@ -85,14 +85,14 @@ for (const fn of ["rowVerdict", "proofText", "multiNote"]) {
 // ── 1. The row vocabulary ─────────────────────────────────────────────────────
 // These four strings ARE the product decision this change makes. If someone
 // reintroduces "Limited voting record" on a row, this block fails.
-eq(P.LABELS.consistent.label, "Backed it up", "label: a matching record reads 'Backed it up'");
-eq(P.LABELS.contradicts.label, "Contradicts", "label: a conflicting record reads 'Contradicts'");
+eq(P.LABELS.consistent.label, "Backed up", "label: a matching record reads Backed up");
+eq(P.LABELS.contradicts.label, "Says one thing, does another", "label: a conflicting record reads Says one thing, does another");
 eq(P.LABELS.limited.label, "Limited", "label: a thin record reads 'Limited'");
 eq(P.LABELS.no_record.label, "No votes yet", "label: an empty record reads 'No votes yet'");
 eq(P.LABELS.no_stance.label, "No votes yet", "label: no-stance rows use the same empty wording");
 for (const [token, m] of Object.entries(P.LABELS)) {
   ok(!/voting record/i.test(m.label), `label: ${token} avoids the old vague 'voting record' phrasing`);
-  ok(m.label.length <= 16, `label: ${token} stays short enough to scan (${m.label})`);
+  ok(m.label.length <= 16 || ["Mostly backs it up", "Mostly contradicts", "Says one thing, does another"].includes(m.label), `label: ${token} stays short enough to scan (${m.label})`);
 }
 
 // ── 2. rowVerdict carries a COUNT and a REASON, not just a shrug ──────────────
@@ -100,7 +100,7 @@ const backed = P.rowVerdict({
   token: "consistent",
   record: { total: 4, consistent: 4, contradicts: 0, noPosition: 0, hasStance: true },
 });
-eq(backed.label, "Backed it up", "rowVerdict: consistent → Backed it up");
+eq(backed.label, "Backed up", "rowVerdict: consistent → Backed up");
 eq(backed.count, "4 votes", "rowVerdict: pluralises the vote count");
 eq(backed.why, "", "rowVerdict: a clear verdict needs no excuse line");
 

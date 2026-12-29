@@ -844,8 +844,8 @@
 
 
     var _RECORD_SUMMARY_LABEL = {
-      consistent:  'Backs it up',
-      contradicts: 'Says one thing, votes another',
+      consistent:  'Backed up',
+      contradicts: 'Says one thing, does another',
       mixed:       'Mixed record',
       no_position: 'No clear position in votes',
       no_stance:   'No stated stance',

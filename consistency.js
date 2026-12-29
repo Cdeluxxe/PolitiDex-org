@@ -120,7 +120,7 @@
   // unified signal looks native everywhere it lands.
   var FRAME = { icon: '⚖️', label: 'Say-vs-Do', question: 'Do their actions match their words?' };
   var VERDICTS = {
-    consistent:  { key: 'consistent',  ico: '✓', label: 'Backs it up',                 short: 'Their record backs up what they say.',                              tone: 'good',  color: '#6ee7a0', cls: 'consistent' },
+    consistent:  { key: 'consistent',  ico: '✓', label: 'Backed up',                 short: 'Their record backs up what they say.',                              tone: 'good',  color: '#6ee7a0', cls: 'consistent' },
     contradicts: { key: 'contradicts', ico: '⚠', label: 'Says one thing, does another', short: 'Their voting record runs against what they say.',                           tone: 'bad',   color: '#f89b9b', cls: 'contradicts' },
     mixed:       { key: 'mixed',       ico: '◑', label: 'Mixed record',                short: 'Their record cuts both ways on this.',                              tone: 'warn',  color: '#93c5fd', cls: 'mixed' },
     flag:        { key: 'flag',        ico: '⚑', label: 'Red flag on record',          short: 'A documented red flag on their record.',                            tone: 'bad',   color: '#f89b9b', cls: 'flag' },
@@ -1182,6 +1182,16 @@
   }
 
   // ── the core reconciler: ONE verdict for (pid, issueKey) ────────────────────
+  function scopedTierVerdict(scope, token, score) {
+    var base = scopeVerdict(scope, token);
+    var t = topicTierOf(token, score);
+    if (!t) return base;
+    var out = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    out.label = t.label; out.ico = t.ico; out.color = t.color; out.tone = t.tone; out.tier = t.tier;
+    return out;
+  }
+
   function issueVerdict(pid, issueKey) {
     var rec = recordSummary(pid, issueKey);           // voting engine (null = none warm)
     var cur = curatedFor(pid, issueKey);              // curated receipts
@@ -1581,8 +1591,9 @@
     // pooled by evidence volume and held to a higher floor so a whole-profile read
     // never rests on one or two items. The gateway card still shows a verdict chip only.
     var sdScore = (scope === 'saydo') ? saydoScore(sdSup, sdCon, MIN_SAYDO_EVIDENCE + 1) : null;
+    var overallScore = (scope === 'saydo') ? (sdScore ? sdScore.pct : null) : (wN ? Math.round(wSum / wN) : null);
     return {
-      scope: scope, token: token, verdict: scopeVerdict(scope, token),
+      scope: scope, token: token, verdict: scopedTierVerdict(scope, token, overallScore),
       // Official/combined = the vote-based average, WEIGHTED BY JUDGED VOTES so an
       // issue decided by one vote no longer counts as much as one decided by ten.
       // (Say-vs-Do keeps its own pooled public-record integrity % — never blended.)
@@ -3697,7 +3708,7 @@
       ? '<span class="pdxc-flag" title="' + v.contradictions + ' contradiction' + (v.contradictions === 1 ? '' : 's') + ' on record">⚑' + v.contradictions + '</span>'
       : '';
     var title = FRAME.label + ' — ' + m.short + (v.sources.length ? ' (' + v.sources.join(' + ') + ')' : '');
-    return '<span class="pdxc-chip pdxc-' + m.cls + '" title="' + esc(title) + '" aria-label="' + esc(FRAME.label + ': ' + m.label) + '">' + frame + body + flag + '</span>';
+    return '<span class="pdxc-chip pdxc-' + m.cls + '"' + (m.tier ? ' style="color:' + esc(m.color) + '"' : '') + ' title="' + esc(title) + '" aria-label="' + esc(FRAME.label + ': ' + m.label) + '">' + frame + body + flag + '</span>';
   }
 
   // Comparison-board dot. Maps the unified token onto the app's existing vrdot
@@ -3741,7 +3752,7 @@
     // that competed with the profile's one primary score a screen above. These cards
     // are doors into the evidence, so they say what the evidence adds up to in words
     // and leave the arithmetic to the sections they open.
-    return '<span class="pdxc-chip pdxc-' + m.cls + '">' + (ov.token === 'pending' ? '<span class="pdxc-spin"></span>' : m.ico + ' ') + esc(m.label) + '</span>';
+    return '<span class="pdxc-chip pdxc-' + m.cls + '"' + (m.tier ? ' style="color:' + esc(m.color) + '"' : '') + '>' + (ov.token === 'pending' ? '<span class="pdxc-spin"></span>' : m.ico + ' ') + esc(m.label) + '</span>';
   }
   // One scope's copy, in the vocabulary of the lane the figure actually acts in.
   // Falls back to the legislative wording for everyone off the executive gate, so
@@ -4453,9 +4464,9 @@
   // row still names its own lane, which is what made the strip redundant prose
   // rather than load-bearing markup.
   var _OR_ROW = {
-    consistent:  { ico: '✓', label: 'Backed it up',   cls: 'consistent' },
-    contradicts: { ico: '⚠', label: 'Contradicts',    cls: 'contradicts' },
-    mixed:       { ico: '◑', label: 'Cuts both ways', cls: 'mixed' },
+    consistent:  { ico: '✓', label: 'Backed up',      cls: 'consistent' },
+    contradicts: { ico: '⚠', label: 'Says one thing, does another', cls: 'contradicts' },
+    mixed:       { ico: '◑', label: 'Mixed record',   cls: 'mixed' },
     limited:     { ico: '…', label: 'Limited',        cls: 'limited' },
     // The 🏛️ wording, which is also the default. On the ✒️ lane _orRowVerdict swaps
     // these two for _LANE_NOUN.exec.none — they are the only labels in this map that
@@ -4718,9 +4729,11 @@
         'nothing to test ' + (total === 1 ? 'it' : 'them') + ' against. ' +
         'That is our coverage, not a verdict.';
     }
+    var rowTier = topicTierOf(token, ov && ov.score);
+    if (rowTier) label = rowTier.label;
     return {
-      key: token, ico: m.ico, label: label,
-      cls: m.cls, why: why, total: total,
+      key: token, ico: rowTier ? rowTier.ico : m.ico, label: label,
+      cls: m.cls, why: why, total: total, color: rowTier ? rowTier.color : null, tier: rowTier ? rowTier.tier : null,
       // Additive. `ledger` is the standing; the two strings ride with it so a caller
       // never has to reach for _LED itself and never has to phrase it again.
       ledger: led, ledgerStatus: _LED.status, ledgerFull: _LED.full,
@@ -4751,7 +4764,7 @@
     }
     var tail = (rv.key === 'limited' && rv.count) ? ' · ' + rv.count : '';
     var tip = rv.why || 'What their formal record shows on this issue, checked against the position they state.';
-    return '<span class="pdxc-chip pdxc-' + rv.cls + ' pdxor-recchip" title="' + escAttr(tip) + '">' +
+    return '<span class="pdxc-chip pdxc-' + rv.cls + ' pdxor-recchip"' + (rv.color ? ' style="color:' + escAttr(rv.color) + '"' : '') + ' title="' + escAttr(tip) + '">' +
       rv.ico + ' Record: ' + esc(rv.label) + esc(tail) + '</span>';
   }
   // "What they say", with an honest fallback. When there is no stated position but
@@ -6624,8 +6637,8 @@
     // statement, and scopedOverall() still computes the number for the primary read
     // and for the per-issue rows below.
     var overallHtml = (typeof overall.score === 'number')
-      ? overallComp + '<span class="pdxc-chip pdxc-' + om.cls + '">' + om.ico + ' ' + esc(om.label) + '</span>'
-      : '<span class="pdxc-chip pdxc-' + om.cls + '">' + (overall.token === 'pending' ? '<span class="pdxc-spin"></span>' : om.ico + ' ') + esc(om.label) + '</span>';
+      ? overallComp + '<span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + om.ico + ' ' + esc(om.label) + '</span>'
+      : '<span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + (overall.token === 'pending' ? '<span class="pdxc-spin"></span>' : om.ico + ' ') + esc(om.label) + '</span>';
 
     // ── The header, in two lines ───────────────────────────────────────────
     // It used to be six stacked blocks before the first issue row: title, overall
@@ -6713,7 +6726,8 @@
       var grp = byCat[ck];
       var rowArr = grp.items.map(function (s) {
         var v = s.ov.verdict;
-        var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + v.color + '">' + s.ov.score + '%</span>' : '';
+        var pctTier = topicTierOf(s.ov.token, s.ov.score);
+        var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + (pctTier ? pctTier.color : v.color) + '">' + s.ov.score + '%</span>' : '';
         // Depth/composition of the record behind that %, immediately after it.
         var comp = _orCompositionHtml(pid, s.key, s.ov);
         // A row whose ENTIRE record is one or two votes shows both up front — those
@@ -6924,7 +6938,7 @@
   // these rows stay exactly as unscored as they were.
   var _ST_GRP = [
     { id: 'tension', tiers: [0], label: 'Tested — and the record pushes back' },
-    { id: 'tested',  tiers: [1], label: 'Tested — and the record backs it up',
+    { id: 'tested',  tiers: [1], label: 'Tested — and the record aligns',
       fold: 'the record backs up' },
     { id: 'held',    tiers: [1], label: 'On the formal record — no stated position yet',
       fold: 'with a formal record and no stated position' },
@@ -8957,7 +8971,7 @@
   function _pubBits(count, against, backs, flags) {
     if (!count) return [PUB_EMPTY];
     var bits = [against + (against === 1 ? ' cuts against' : ' cut against'),
-                backs + (backs === 1 ? ' backs it up' : ' back it up')];
+                backs + (backs === 1 ? ' aligns' : ' align')];
     if (flags) bits.push(flags + ' red flag' + (flags === 1 ? '' : 's'));
     return bits;
   }
@@ -9082,7 +9096,7 @@
     // ── the formal record went one way and the public record went the other ──
     formal_against_public_backs: {
       head: 'Why both of these can be true',
-      lead: 'The formal record cut against this position; the public record backs it up. ' +
+      lead: 'The formal record cut against this position; the public record aligns with this position. ' +
         'Both readings can hold at once — what was said and defended in public is not what the signed instruments did.',
       chip: 'Two records, two readings'
     },
@@ -12020,7 +12034,7 @@
   // everything on file, and printing it beside a single item would let one receipt
   // read as the issue's conclusion. The direction word is the item-level claim.
   var _SD_DIR = {
-    consistent:  { word: 'Backs it up',  say: 'runs WITH the position they stated on ' },
+    consistent:  { word: 'Aligns',       say: 'runs WITH the position they stated on ' },
     contradicts: { word: 'Cuts against', say: 'runs AGAINST the position they stated on ' },
     flag:        { word: 'Context only', say: '' }
   };
@@ -12215,7 +12229,7 @@
       '<div class="pdxor-head"><span class="pdxor-title"><span aria-hidden="true">🧾</span> ' +
           LT('saydo', 'Say-vs-Do') + '</span>' +
         LHOWTO('say-vs-do', 'How to read this') +
-        '<span class="pdxor-overall"><span class="pdxc-chip pdxc-' + om.cls + '">' + om.ico + ' ' + esc(om.label) + '</span></span></div>' +
+        '<span class="pdxor-overall"><span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + om.ico + ' ' + esc(om.label) + '</span></span></div>' +
       '<div class="pdxor-q">“Does the full public picture match what they claim?”</div>' +
       '<div class="pdxor-method">Receipts, not a rating: each stance below shows what the public record — statements, coverage, filings, events — does and does not back up, with a per-stance percentage where there are ' + MIN_SAYDO_EVIDENCE + '+ checkable items. None of it is folded into ⚖️ Word vs Action, which is built from formal actions only. ' +
         LT('norecord', 'Why some of these show “—”') + '</div>' +
@@ -12246,13 +12260,13 @@
       var grp = byCat[ck];
       grp.items.sort(function (a, b) { return (rank[a.ov.token] || 9) - (rank[b.ov.token] || 9); });
       var rows = grp.items.map(function (s) {
-        var v = s.ov.verdict;
+        var v = topicTierOf(s.ov.token, s.ov.score) ? scopedTierVerdict('saydo', s.ov.token, s.ov.score) : s.ov.verdict;
         var skin = _icSkin(s.key);
         return '<div class="pdxor-issue' + skin.cls + '" style="' + skin.style + '">' +
             '<div class="pdxor-issue-top">' +
               '<span class="pdxor-issue-lbl">' + _icDot(skin) + esc(_issueLabel(s.key)) + '</span>' +
               _orStanceChip(pid, s.key) +
-              '<span class="pdxc-chip pdxc-' + v.cls + '">' + v.ico + ' ' + esc(v.label) + '</span>' +
+              '<span class="pdxc-chip pdxc-' + v.cls + '"' + (v.tier ? ' style="color:' + esc(v.color) + '"' : '') + '>' + v.ico + ' ' + esc(v.label) + '</span>' +
               _sdPctHtml(s.ov.scoreMeta, v.color, { showDash: true }) +
               _sdCounts(s.ov.curated) +
             '</div>' + _sdEvidenceHtml(s.ov.curated) + _gapLinkHtml(pid, s.key) +
@@ -16576,6 +16590,12 @@
     try {
       var WA = window.PDXWordAction;
       if (!WA) return null;
+      var dt = topicTierOf(tok, r.verdict.score);
+      if (dt && typeof WA.outcomeFor === 'function') {
+        var dso = WA.outcomeFor(dt.tier);
+        // Keep the underlying token for callers that group issues by bucket.
+        if (dso) return { token: tok, tier: dt.tier, label: dso.label, short: dso.label, col: dt.color, sub: dso.sub };
+      }
       if (typeof WA.outcomeFor === 'function') return WA.outcomeFor(tok) || null;
       var list = WA.OUTCOMES || [];
       for (var i = 0; i < list.length; i++) if (list[i].token === tok) return list[i];
@@ -16610,7 +16630,7 @@
     var o = _dosBucket(r);
     if (!o) return '';
     var filed = _filedToken(r);
-    if (filed && filed !== o.token) {
+    if (filed && filed !== o.token && filed !== o.tier) {
       try { o = window.PDXWordAction.outcomeFor(filed) || o; } catch (e) {}
     }
     var one = _oneInstrumentVoiceRow(r);

@@ -913,10 +913,10 @@
         // data and the kept/broken/pending logic are untouched and still published on
         // each profile beside their own disclosure.
         const WA_PHRASE = {
-          consistent:  ['backs it up', 'back it up'],
-          contradicts: ['contradicts', 'contradict'],
-          mixed:       ['mixed record', 'mixed records'],
-          flag:        ['red flag on record', 'red flags on record']
+          consistent:  'Backed up',
+          contradicts: 'Says one thing, does another',
+          mixed:       'Mixed record',
+          flag:        'Red flag on record'
         };
         const waReads = pids.map(pid => {
           const p = sc(pid);
@@ -932,15 +932,19 @@
         if (sayable.length) {
           const seen = new Map();
           sayable.forEach(x => {
-            const k = x.r.verdict.key;
-            if (!seen.has(k)) seen.set(k, { v: x.r.verdict, n: 0 });
-            seen.get(k).n++;
+            const v = x.r.verdict;
+            const h = v.key !== 'flag' && typeof x.r.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function'
+              ? window._pdxHeadlineVerdict(x.r.pct) : null;
+            const label = h ? h.label : WA_PHRASE[v.key];
+            if (!seen.has(label)) seen.set(label, { color: h ? h.color : v.color, n: 0 });
+            seen.get(label).n++;
           });
-          const bits = ['consistent', 'mixed', 'contradicts', 'flag']
+          const order = ['Backed up', 'Mostly backs it up', 'Mixed record', 'Mostly contradicts', 'Says one thing, does another', 'Red flag on record'];
+          const bits = order
             .filter(k => seen.has(k))
             .map(k => {
               const e = seen.get(k);
-              return `<span style="color:${e.v.color};">${e.n} ${WA_PHRASE[k][e.n === 1 ? 0 : 1]}</span>`;
+              return '<span style="color:' + e.color + ';">' + e.n + ' ' + k + '</span>';
             })
             .join(' · ');
           const unread = pids.length - sayable.length;

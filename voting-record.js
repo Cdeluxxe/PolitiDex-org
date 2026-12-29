@@ -1379,6 +1379,13 @@
   }
   window._vrItemAlignment = itemAlignmentToken;
 
+  // Display the same five-tier word as the Official Record row for this summary.
+  function vrSummaryTier(summary) {
+    if (!summary || ['consistent', 'mixed', 'contradicts'].indexOf(summary.netVerdict) < 0) return null;
+    var judged = (summary.consistent || 0) + (summary.contradicts || 0);
+    if (!judged || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    return window._pdxHeadlineVerdict(Math.round(100 * (summary.consistent || 0) / judged)) || null;
+  }
   function filterItemsByAlignment(items, alignment, positionMap, scopedIssueKey) {
     if (!alignment) return items || [];
     return (items || []).filter(function (it) {
@@ -2184,7 +2191,8 @@
               (summary.netVerdict === 'consistent' ? 'vr-v-consistent'
                 : summary.netVerdict === 'contradicts' ? 'vr-v-contradicts'
                 : summary.netVerdict === 'mixed' ? 'vr-v-mixed' : 'vr-v-neutral') +
-              '">' + esc(summary.label) + '</span>'
+              (vrSummaryTier(summary) ? '" style="color:' + escAttr(vrSummaryTier(summary).color) : '') +
+              '">' + esc(vrSummaryTier(summary) ? vrSummaryTier(summary).label : summary.label) + '</span>'
           : '') +
         depthNote +
         '</div>';
@@ -2306,9 +2314,9 @@
     };
     var alignSel = '<select class="vr-select" data-vr-filter="alignment" aria-label="Alignment">' +
       opt('', 'Any alignment', f.alignment) +
-      opt('consistent', 'Backed it up', f.alignment) +
-      opt('contradicts', 'Contradicted', f.alignment) +
-      opt('mixed', 'Mixed', f.alignment) + '</select>';
+      opt('consistent', 'Backed up', f.alignment) +
+      opt('contradicts', 'Says one thing, does another', f.alignment) +
+      opt('mixed', 'Mixed record', f.alignment) + '</select>';
     var chamberSel = '<select class="vr-select" data-vr-filter="chamber" aria-label="Chamber">' +
       opt('', 'Any chamber', f.chamber) +
       facets.chambers.map(function (c) { return opt(c, titleCase(c), f.chamber); }).join('') + '</select>';

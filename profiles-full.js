@@ -7940,7 +7940,7 @@
           // Record vocabulary, matching the Official Record's row chips — never the
           // promise-grade "Kept / Broken" pair, which is the other product this pass
           // retired.
-          ? { kept:'✓ Backs it up', broken:'⚠ Contradicts', partial:'◑ Cuts both ways' }
+          ? { kept:'✓ Backed up', broken:'⚠ Says one thing, does another', partial:'◑ Mixed record' }
           : { kept:'✓ Kept', broken:'✗ Broken', partial:'~ Partial' };
         // The badge counts the formal actions actually on file (window.EXEC_ACTIONS,
         // the same pool behind the Word vs Action lens tabs), not the short curated

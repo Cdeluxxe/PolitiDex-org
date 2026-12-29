@@ -2456,11 +2456,11 @@
   // bucket, drawn quieter, and ordered last — because a reader scanning results
   // should not have to work out which pile is a result.
   var OUTCOMES = [
-    { token: 'contradicts', label: 'Says one thing, does another', short: 'Contradicted', col: '#f89b9b',
+    { token: 'contradicts', label: 'Says one thing, does another', short: 'Says one thing, does another', col: '#f87171',
       sub: 'The record pushes back on what they said.' },
     { token: 'mixed',       label: 'Mixed record',                 short: 'Mixed record', col: '#f5c842',
       sub: 'The record goes both ways on this one.' },
-    { token: 'consistent',  label: 'Backed it up',                 short: 'Backed up',    col: '#6ee7a0',
+    { token: 'consistent',  label: 'Backed up',                    short: 'Backed up',    col: '#6ee7a0',
       sub: 'The record points the same way as the word.' },
     { token: 'limited',     label: 'Not enough record yet',        short: 'Not enough on file',  col: '#9fb4d4',
       secondary: true, sub: 'Stated, but nothing on file yet can test it. Coverage, not a result.' },
