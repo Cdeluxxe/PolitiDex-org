@@ -350,7 +350,8 @@
   // discarded. Returns the same object so it can wrap an assignment inline.
   function _pdxFixPhoto(id, obj) {
     try { if (obj && PDX_PHOTO_FIX[id]) obj.photo = PDX_PHOTO_FIX[id]; } catch (e) {}
-    return _pdxOverlayPledges(id, _pdxFixPromiseWording(obj));
+    _pdxOverlayPledges(id, obj);
+    return _pdxFixPromiseWording(obj);
   }
   window._pdxFixPhoto = _pdxFixPhoto;
 

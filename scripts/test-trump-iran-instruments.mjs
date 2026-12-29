@@ -174,7 +174,7 @@ section("4 · every new pair has its line");
   const EFFECT = vm.runInNewContext("(" + src.slice(at + "var _DOS_EXEC_EFFECT = ".length, src.indexOf("\n  };", at) + 4) + ")");
   for (const id of ADDED) {
     for (const m of doc(id).issues) {
-      const k = `${id}|${m.issueKey}`, v = EFFECT[k];
+      const k = `${id}|${m.issueKey}`, v = EFFECT[k] || (m.issueKey === "no_new_wars" ? m.plain : undefined); // wave 32 pairs print the seed's plain line
       ok(!!v, `${k}: no effect line`);
       if (!v) continue;
       ok(v.length <= 140, `${k}: ${v.length} characters`);

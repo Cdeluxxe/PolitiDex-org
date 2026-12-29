@@ -16202,7 +16202,9 @@
     [/^https:\/\/(?:www\.)?whitehouse\.gov\//i, 'WhiteHouse.gov'],
     [/^https:\/\/[a-z0-9-]+whitehouse\.archives\.gov\//i, 'the White House archive'],
     [/^https:\/\/(?:www\.)?govinfo\.gov\//i, 'GovInfo'],
-    [/^https:\/\/(?:www\.)?congress\.gov\/bill\//i, 'Congress.gov']
+    [/^https:\/\/(?:www\.)?congress\.gov\/bill\//i, 'Congress.gov'],
+    // The one post approved by exec-record.js's reported-action gate.
+    [/^https:\/\/truthsocial\.com\/@realDonaldTrump\/117862674195337436$/, 'Truth Social']
   ];
   function _dosOfficialHost(u) {
     var s = String(u == null ? '' : u).trim();
@@ -18902,7 +18904,7 @@
     'S.J.Res. 90|119|strong_defense':
       'Would have pulled U.S. forces from unauthorized Venezuela hostilities, save self-defense; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|strong_defense':
-      'Would pull U.S. forces from unauthorized Venezuela hostilities, save self-defense; the Senate voted 52-47 to discharge it.',
+      'Would have pulled U.S. forces from unauthorized Venezuela hostilities; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 104|119|strong_defense':
       'Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-53.',
     'S.J.Res. 184|119|strong_defense':
@@ -18983,7 +18985,7 @@
     'S.J.Res. 90|119|restraint':
       'Would have directed an end to U.S. hostilities against Venezuela absent Congress’s approval; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|restraint':
-      'Would direct the President to end U.S. hostilities against Venezuela absent Congress’s approval; the Senate voted 52-47 to discharge it.',
+      'Would have ended U.S. hostilities against Venezuela absent Congress’s approval; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 104|119|restraint':
       'Would have directed the President to end U.S. hostilities against Iran absent Congress’s approval; the Senate refused to discharge it 47-53.',
     'S.J.Res. 184|119|restraint':
@@ -20988,7 +20990,7 @@
     'S.J.Res. 90|119|venezuela_policy':
       'Would have ordered U.S. forces out of hostilities against Venezuela Congress had not authorized; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|venezuela_policy':
-      'Would order U.S. forces out of hostilities against Venezuela that Congress has not authorized; the Senate voted 52-47 to discharge it.',
+      'Would have ordered U.S. forces out of unauthorized hostilities against Venezuela; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 83|119|cartel_strikes':
       "Would have ended U.S. force against drug cartels that Congress had not authorized; the Senate refused to discharge it 48-51.",
     // BLANK ROWS SLICE 6 (v366). The next highest-volume pairs that printed
@@ -22726,8 +22728,6 @@
       'Directed that goods from any country buying from Iran may face added duties, finding the Iran emergency still in effect.',
     'Presidential Letter, DCPD-202500715|war_powers':
       'Directed a strike on three Iranian nuclear facilities on his own constitutional authority, citing no congressional authorization.',
-    'Presidential Letter, DCPD-202500715|no_new_wars':
-      'Bombed three Iranian nuclear facilities on June 21, 2025, opening direct U.S. military strikes inside Iran.',
     'Presidential Letter, DCPD-202500715|iran_policy':
       'Directed the June 21, 2025 U.S. strike on three Iranian nuclear facilities, reporting it to Congress two days later.',
     // TARIFF ORDERS SLICE 2 (v361). Every pair on the six tariff and trade keys

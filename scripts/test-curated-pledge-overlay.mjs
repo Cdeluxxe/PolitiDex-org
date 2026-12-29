@@ -14,7 +14,7 @@ const src = R("firebase-boot.js");
 const a = src.indexOf("var PDX_CURATED_PLEDGES"), b = src.indexOf("window._pdxOverlayPledges = _pdxOverlayPledges;");
 assert.ok(a > 0 && b > a, "overlay block present");
 vm.runInNewContext(src.slice(a, b) + "window._pdxOverlayPledges = _pdxOverlayPledges;", w);
-assert.match(src, /return _pdxOverlayPledges\(id, _pdxFixPromiseWording\(obj\)\);/);
+assert.match(src, /_pdxOverlayPledges\(id, obj\);\s*return _pdxFixPromiseWording\(obj\);/);
 const plain = (v) => JSON.parse(JSON.stringify(v));
 for (const [id, list] of Object.entries(w.PDX_CURATED_PLEDGES)) for (const c of list) {
   const bundled = w.CMP_DATA[id].promises.find((p) => p.title === c.pledge.title);

@@ -16,8 +16,8 @@
  },
  "totals": {
   "issueSpotlights": 60,
-  "executiveOrders": 412,
-  "billsWithPages": 689
+  "executiveOrders": 518,
+  "billsWithPages": 698
  },
  "labels": {
   "aca_subsidies": "ACA Premium Tax Credits",
@@ -46,7 +46,7 @@
   "chips_manufacturing": "CHIPS & Factory Incentives",
   "civics_education": "Civics Education",
   "civil_asset_forfeiture": "Civil Asset Forfeiture",
-  "civil_service_control": "Control of the Civil Service",
+  "civil_service_control": "Presidential Control of the Civil Service",
   "climate_action": "Climate Action & Clean Energy",
   "congress_accountability": "Congressional Accountability",
   "congress_oversight": "Congressional Oversight",
@@ -54,13 +54,13 @@
   "contraception_access": "Contraception Access",
   "corporate_tax_rate": "Raise Corporate Taxes",
   "cost_living": "Tackle the Cost of Living",
-  "crypto_cbdc": "Cryptocurrency Rules & Digital Dollar",
+  "crypto_cbdc": "Back Private Crypto and Block a Digital Dollar",
   "cut_spending": "Cut Federal Spending & Waste",
   "cybersecurity": "Cybersecurity",
   "daca_dreamers": "DACA & Dreamers",
   "datacenter_growth": "Data Centers & AI Growth",
-  "datacenter_power": "Data Centers, Power & Ratepayers",
-  "datacenter_water": "Data Centers & Water",
+  "datacenter_power": "Make Data Centers Pay for Their Power",
+  "datacenter_water": "Limit Data Center Water Use",
   "daylight_saving_time": "Permanent Daylight Saving Time",
   "dc_home_rule": "D.C. Self-Rule (Home Rule)",
   "death_penalty": "Death Penalty",
@@ -112,7 +112,7 @@
   "gov_waste": "Cut Waste, Not Services",
   "government_shutdowns": "Government Shutdowns",
   "grid_reliability": "Power Grid Reliability",
-  "guard_authority": "Who Commands the National Guard",
+  "guard_authority": "Keep the National Guard Under the Governor",
   "gun_balance": "Rights + Common-Sense Safety",
   "gun_rights": "Protect Gun Rights",
   "gun_safety": "Stronger Gun Safety Laws",
@@ -125,7 +125,7 @@
   "healthcare": "Expand Healthcare Access",
   "healthcare_costs": "Lower Healthcare Costs",
   "healthcare_market": "Market-Based Healthcare",
-  "homeless": "Homelessness Policy",
+  "homeless": "Fund Homeless Housing and Services",
   "housing": "Housing Affordability",
   "housing_build": "Build More Housing",
   "housing_first_time": "Help First-Time Buyers",
@@ -140,7 +140,7 @@
   "infrastructure": "Rebuild Roads & Bridges",
   "institutional_homebuyers": "Big Investors Buying Homes",
   "iran_hostilities": "Congress Must Authorize Hostilities with Iran",
-  "iran_policy": "Iran",
+  "iran_policy": "Pressure on Iran’s Government",
   "irs_funding": "IRS Funding",
   "israel_military_aid": "U.S. Military Support for Israel",
   "israel_support": "Support for Israel",
@@ -221,15 +221,15 @@
   "social_security": "Protect Social Security & Medicare",
   "sound_money": "Gold & Sound Money",
   "state_standing": "States Suing Washington",
-  "states_federal_power": "Whose Rule Governs: State or Federal",
+  "states_federal_power": "Let the State’s Rule Stand",
   "stock_trading_ban": "Ban Congressional Stock Trading",
   "strong_defense": "Peace Through Strength",
   "student_debt_college_access": "Student Debt & College Access",
   "taiwan_support": "Support for Taiwan",
-  "tariffs_authority": "Tariffs & Trade Authority",
+  "tariffs_authority": "Congress Controls Tariffs",
   "tariffs_china": "Tariffs on China & Unfair Trade",
-  "tariffs_growth": "Tariffs & American Industry",
-  "tariffs_prices": "Tariffs & Household Prices",
+  "tariffs_growth": "Use Tariffs to Protect American Industry",
+  "tariffs_prices": "Shield Households From Tariff Price Increases",
   "tax_middle_class": "Middle-Class Tax Relief",
   "tech_balance": "Smart Tech Guardrails",
   "tech_innovation": "Innovation & Light Rules",
@@ -242,10 +242,10 @@
   "tribal_consultation": "Tribal Consultation & Rights",
   "tribal_water_rights": "Tribal Water Rights Settlements",
   "ukraine_aid": "Further U.S. Aid to Ukraine",
-  "ukraine_policy": "Ukraine",
+  "ukraine_policy": "Aid to Ukraine and Sanctions on Russia",
   "union_rights": "Union & Bargaining Rights",
   "usaid_foreign_aid": "USAID & Foreign Aid Cuts",
-  "venezuela_policy": "Venezuela",
+  "venezuela_policy": "Pressure on Venezuela’s Government",
   "veterans": "Take Care of Veterans",
   "voter_id": "Voter ID & Election Integrity",
   "voting_access": "Expand Voting Access",
@@ -253,368 +253,368 @@
   "water": "Water Conservation",
   "water_storage": "Water Storage & Infrastructure",
   "wealth_inequality_tax_fairness": "Wealth Inequality & Tax Fairness",
-  "yemen_policy": "Yemen"
+  "yemen_policy": "Military Action and Pressure Against the Houthis"
  },
  "issues": {
   "government-contracting-influence-waste": {
    "primary": "gov_waste",
-   "politicians": 260,
-   "bills": 121,
-   "exec": 80
+   "politicians": 263,
+   "bills": 125,
+   "exec": 106
   },
   "trust-institutions-social-capital-2026": {
    "primary": "gov_transparency",
-   "politicians": 567,
-   "bills": 59,
-   "exec": 23
+   "politicians": 569,
+   "bills": 62,
+   "exec": 31
   },
   "infrastructure-maintenance-crisis-2026": {
    "primary": "infrastructure",
-   "politicians": 633,
+   "politicians": 634,
    "bills": 36,
-   "exec": 29
+   "exec": 41
   },
   "trade-policy-reshoring-supply-chain-2026": {
    "primary": "econ_trade",
    "politicians": 143,
-   "bills": 18,
-   "exec": 75
+   "bills": 19,
+   "exec": 156
   },
   "food-security-farming-future-2026": {
    "primary": "rural_ag",
-   "politicians": 560,
-   "bills": 29,
-   "exec": 76
+   "politicians": 567,
+   "bills": 31,
+   "exec": 146
   },
   "veterans-military-readiness-recruitment-2026": {
    "primary": "veterans",
-   "politicians": 577,
+   "politicians": 586,
    "bills": 49,
-   "exec": 28
+   "exec": 43
   },
   "raising-a-family-child-care-cost-2026": {
    "primary": "family_support",
-   "politicians": 81,
+   "politicians": 82,
    "bills": 26,
-   "exec": 8
+   "exec": 10
   },
   "rural-healthcare-hospital-closures-2026": {
    "primary": "health_rural",
-   "politicians": 125,
+   "politicians": 129,
    "bills": 22,
-   "exec": 19
+   "exec": 31
   },
   "water-security-western-scarcity-2026": {
    "primary": "water",
-   "politicians": 178,
-   "bills": 34,
-   "exec": 41
+   "politicians": 185,
+   "bills": 35,
+   "exec": 71
   },
   "fentanyl-addiction-overdose-crisis-2026": {
    "primary": "immig_fentanyl",
-   "politicians": 137,
-   "bills": 37,
-   "exec": 54
+   "politicians": 138,
+   "bills": 39,
+   "exec": 78
   },
   "digital-privacy-surveillance-2026": {
    "primary": "privacy_rights",
    "politicians": 237,
-   "bills": 55,
-   "exec": 30
+   "bills": 60,
+   "exec": 42
   },
   "congressional-reform-corruption-trust-2026": {
    "primary": "gov_transparency",
-   "politicians": 567,
-   "bills": 63,
-   "exec": 33
+   "politicians": 569,
+   "bills": 66,
+   "exec": 44
   },
   "energy-abundance-grid-reliability-2026": {
    "primary": "energy_production",
-   "politicians": 305,
+   "politicians": 312,
    "bills": 65,
-   "exec": 29
+   "exec": 39
   },
   "learning-crisis-student-achievement-2026": {
    "primary": "public_schools",
-   "politicians": 691,
+   "politicians": 696,
    "bills": 17,
-   "exec": 6
+   "exec": 9
   },
   "reindustrialization-supply-chains-critical-minerals-2026": {
    "primary": "econ_trade",
    "politicians": 143,
-   "bills": 30,
-   "exec": 98
+   "bills": 31,
+   "exec": 183
   },
   "permitting-reform-infrastructure-abundance-2026": {
    "primary": "infrastructure",
-   "politicians": 633,
+   "politicians": 634,
    "bills": 45,
-   "exec": 66
+   "exec": 91
   },
   "utah-bears-ears-grand-staircase-monument-reductions": {
    "primary": "lands_energy",
    "politicians": 112,
    "bills": 21,
-   "exec": 21
+   "exec": 40
   },
   "utah-wildfires-public-lands-management-2026": {
    "primary": "disaster_resilience",
-   "politicians": 196,
+   "politicians": 200,
    "bills": 27,
-   "exec": 28
+   "exec": 47
   },
   "tariffs-cost-of-living-inflation": {
    "primary": "cost_living",
-   "politicians": 1475,
-   "bills": 18,
-   "exec": 73
+   "politicians": 1479,
+   "bills": 19,
+   "exec": 144
   },
   "mass-deportations-immigration-enforcement-2026": {
    "primary": "border_security",
-   "politicians": 484,
-   "bills": 31,
-   "exec": 46
+   "politicians": 487,
+   "bills": 33,
+   "exec": 66
   },
   "housing-affordability-crisis-2026": {
    "primary": "housing_build",
-   "politicians": 212,
+   "politicians": 213,
    "bills": 23,
-   "exec": 29
+   "exec": 34
   },
   "government-spending-debt-entitlement-reform": {
    "primary": "national_debt",
    "politicians": 135,
-   "bills": 48,
-   "exec": 38
+   "bills": 50,
+   "exec": 45
   },
   "abortion-rights-state-vs-federal-2026": {
    "primary": "pro_life",
-   "politicians": 269,
+   "politicians": 270,
    "bills": 14,
-   "exec": 3
+   "exec": 5
   },
   "us-israel-iran-conflict-2026": {
    "primary": "strong_defense",
-   "politicians": 478,
-   "bills": 71,
-   "exec": 77
+   "politicians": 480,
+   "bills": 72,
+   "exec": 104
   },
   "us-israel-relations-foreign-aid-partnership-2026": {
    "primary": "strong_defense",
-   "politicians": 478,
-   "bills": 72,
-   "exec": 70
+   "politicians": 480,
+   "bills": 73,
+   "exec": 93
   },
   "ukraine-russia-war-us-aid-peace-2026": {
    "primary": "america_first_fp",
-   "politicians": 61,
-   "bills": 64,
-   "exec": 68
+   "politicians": 62,
+   "bills": 65,
+   "exec": 91
   },
   "voter-id-election-integrity-2026": {
    "primary": "election_integrity",
-   "politicians": 129,
+   "politicians": 130,
    "bills": 20,
    "exec": 9
   },
   "china-taiwan-tensions-us-defense-2026": {
    "primary": "strong_defense",
-   "politicians": 478,
-   "bills": 68,
-   "exec": 82
+   "politicians": 480,
+   "bills": 69,
+   "exec": 106
   },
   "big-tech-censorship-free-speech-2026": {
    "primary": "free_speech",
    "politicians": 82,
-   "bills": 41,
-   "exec": 73
+   "bills": 44,
+   "exec": 103
   },
   "federal-reserve-inflation-control-2026": {
    "primary": "cost_living",
-   "politicians": 1475,
-   "bills": 31,
-   "exec": 54
+   "politicians": 1479,
+   "bills": 32,
+   "exec": 89
   },
   "transgender-rights-sports-youth-care-2026": {
    "primary": "lgbtq_rights",
-   "politicians": 96,
+   "politicians": 97,
    "bills": 17,
-   "exec": 13
+   "exec": 17
   },
   "electric-vehicles-mandates-energy-2026": {
    "primary": "enviro_energy",
    "politicians": 185,
    "bills": 41,
-   "exec": 36
+   "exec": 63
   },
   "ai-regulation-job-displacement-2026": {
    "primary": "tech_balance",
    "politicians": 91,
-   "bills": 80,
-   "exec": 74
+   "bills": 81,
+   "exec": 108
   },
   "social-security-medicare-solvency-2026": {
    "primary": "social_security",
-   "politicians": 217,
+   "politicians": 220,
    "bills": 29,
-   "exec": 13
+   "exec": 24
   },
   "border-security-asylum-reform-2026": {
    "primary": "border_security",
-   "politicians": 484,
-   "bills": 31,
-   "exec": 46
+   "politicians": 487,
+   "bills": 33,
+   "exec": 66
   },
   "cryptocurrency-regulation-cbdc-debate-2026": {
    "primary": "crypto_cbdc",
    "politicians": 69,
-   "bills": 42,
-   "exec": 77
+   "bills": 45,
+   "exec": 104
   },
   "school-choice-education-reform-parental-rights-2026": {
    "primary": "school_choice",
-   "politicians": 183,
+   "politicians": 184,
    "bills": 23,
-   "exec": 15
+   "exec": 20
   },
   "prescription-drug-prices-pharmaceutical-reform-2026": {
    "primary": "health_drug_prices",
-   "politicians": 101,
+   "politicians": 103,
    "bills": 25,
-   "exec": 19
+   "exec": 28
   },
   "mental-health-gun-violence-prevention-2026": {
    "primary": "gun_safety",
-   "politicians": 245,
-   "bills": 33,
-   "exec": 18
+   "politicians": 251,
+   "bills": 35,
+   "exec": 29
   },
   "universal-basic-income-ai-job-displacement-2026": {
    "primary": "econ_workers",
-   "politicians": 621,
-   "bills": 80,
-   "exec": 74
+   "politicians": 624,
+   "bills": 81,
+   "exec": 108
   },
   "crime-criminal-justice-reform-urban-safety-2026": {
    "primary": "back_police",
-   "politicians": 574,
-   "bills": 40,
-   "exec": 38
+   "politicians": 575,
+   "bills": 41,
+   "exec": 46
   },
   "campus-free-speech-university-protests-2026": {
    "primary": "free_speech",
    "politicians": 82,
    "bills": 23,
-   "exec": 42
+   "exec": 49
   },
   "pandemic-preparedness-gain-of-function-2026": {
    "primary": "medical_freedom",
    "politicians": 104,
    "bills": 42,
-   "exec": 54
+   "exec": 77
   },
   "nuclear-energy-revival-renewable-mandates-2026": {
    "primary": "energy_production",
-   "politicians": 305,
+   "politicians": 312,
    "bills": 78,
-   "exec": 36
+   "exec": 59
   },
   "declining-birth-rates-family-formation-2026": {
    "primary": "family_support",
-   "politicians": 81,
+   "politicians": 82,
    "bills": 24,
-   "exec": 7
+   "exec": 8
   },
   "obesity-chronic-disease-healthcare-costs-2026": {
    "primary": "healthcare_costs",
-   "politicians": 498,
+   "politicians": 500,
    "bills": 22,
-   "exec": 21
+   "exec": 31
   },
   "social-media-youth-mental-health-2026": {
    "primary": "health_mental",
-   "politicians": 362,
-   "bills": 48,
-   "exec": 54
+   "politicians": 363,
+   "bills": 51,
+   "exec": 75
   },
   "administrative-state-regulatory-power-2026": {
    "primary": "gov_regulation",
-   "politicians": 313,
-   "bills": 97,
-   "exec": 72
+   "politicians": 315,
+   "bills": 101,
+   "exec": 94
   },
   "student-loan-debt-higher-education-cost-2026": {
    "primary": "edu_college_cost",
-   "politicians": 213,
+   "politicians": 216,
    "bills": 27,
-   "exec": 27
+   "exec": 43
   },
   "high-skilled-immigration-h1b-visas-2026": {
    "primary": "immigration_reform",
-   "politicians": 108,
-   "bills": 29,
-   "exec": 82
+   "politicians": 111,
+   "bills": 31,
+   "exec": 126
   },
   "jeffrey-epstein-case-accountability-2026": {
    "primary": "gov_transparency",
-   "politicians": 567,
-   "bills": 47,
-   "exec": 20
+   "politicians": 569,
+   "bills": 50,
+   "exec": 27
   },
   "one-big-beautiful-bill-hr1": {
    "primary": "lower_taxes",
-   "politicians": 243,
-   "bills": 61,
-   "exec": 63
+   "politicians": 246,
+   "bills": 63,
+   "exec": 89
   },
   "box-elder-stratos-data-center": {
    "primary": "property_rights",
    "politicians": 81,
-   "bills": 57,
-   "exec": 18
+   "bills": 60,
+   "exec": 27
   },
   "utah-county-alpine-school-district-split": {
    "primary": "public_schools",
-   "politicians": 691,
+   "politicians": 696,
    "bills": 12,
-   "exec": 32
+   "exec": 40
   },
   "utah-county-saratoga-springs-public-safety-tax": {
    "primary": "property_tax",
    "politicians": 132,
-   "bills": 49,
-   "exec": 31
+   "bills": 52,
+   "exec": 39
   },
   "utah-county-vineyard-spending-scandal": {
    "primary": "gov_transparency",
-   "politicians": 567,
-   "bills": 57,
-   "exec": 40
+   "politicians": 569,
+   "bills": 60,
+   "exec": 51
   },
   "utah-county-eagle-mountain-data-centers": {
    "primary": "water",
-   "politicians": 178,
-   "bills": 62,
-   "exec": 22
+   "politicians": 185,
+   "bills": 65,
+   "exec": 33
   },
   "maha-food-system-additives-2026": {
    "primary": "health_balance",
    "politicians": 18,
-   "bills": 47,
-   "exec": 67
+   "bills": 48,
+   "exec": 103
   },
   "pesticides-liability-regulation-2026": {
    "primary": "enviro_balance",
-   "politicians": 80,
-   "bills": 38,
-   "exec": 57
+   "politicians": 82,
+   "bills": 39,
+   "exec": 87
   },
   "pfas-forever-chemicals-2026": {
    "primary": "enviro_balance",
-   "politicians": 80,
+   "politicians": 82,
    "bills": 34,
-   "exec": 48
+   "exec": 68
   }
  },
  "politicians": [
@@ -624,7 +624,7 @@
    "office": "U.S. Representative",
    "state": "KY-04",
    "photo": "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001184.jpg",
-   "statedIssues": 131,
+   "statedIssues": 130,
    "record": {
     "total": 357,
     "votes": 343,
@@ -661,7 +661,6 @@
     "cost_living",
     "crypto_cbdc",
     "cut_spending",
-    "datacenter_growth",
     "datacenter_power",
     "daylight_saving_time",
     "dc_home_rule",
@@ -783,17 +782,17 @@
    "office": "45th & 47th President",
    "state": "U.S.",
    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Donald_Trump_official_portrait.jpg/500px-Donald_Trump_official_portrait.jpg",
-   "statedIssues": 126,
+   "statedIssues": 130,
    "record": {
     "total": 458,
     "votes": 0,
     "mappedIssues": 156
    },
    "issues": [
+    "lower_taxes",
+    "border_security",
     "cut_spending",
-    "privacy_rights",
-    "medical_freedom",
-    "lower_taxes"
+    "privacy_rights"
    ],
    "issueKeys": [
     "aca_subsidies",
@@ -813,6 +812,7 @@
     "civics_education",
     "civil_service_control",
     "climate_action",
+    "corporate_tax_rate",
     "cost_living",
     "crypto_cbdc",
     "cut_spending",
@@ -822,8 +822,10 @@
     "death_penalty",
     "debt_ceiling",
     "deportations",
+    "econ_growth",
     "econ_smallbiz",
     "econ_trade",
+    "econ_workers",
     "edu_college_cost",
     "edu_parental",
     "election_integrity",
@@ -915,6 +917,7 @@
     "tech_innovation",
     "tough_on_crime",
     "trans_athletes",
+    "ukraine_policy",
     "usaid_foreign_aid",
     "venezuela_policy",
     "veterans",
@@ -2238,9 +2241,9 @@
    "provisions": 26,
    "issues": [
     "child_care",
+    "ukraine_policy",
     "china_policy",
-    "cybersecurity",
-    "e_verify"
+    "cybersecurity"
    ],
    "issueKeys": [
     "child_care",
@@ -2285,8 +2288,8 @@
    "issues": [
     "child_care",
     "china_policy",
-    "datacenter_water",
-    "datacenter_power"
+    "end_dei",
+    "ukraine_aid"
    ],
    "issueKeys": [
     "child_care",
@@ -2317,9 +2320,9 @@
    "provisions": 12,
    "issues": [
     "housing_support",
+    "crypto_cbdc",
     "institutional_homebuyers",
-    "housing_build",
-    "congress_oversight"
+    "housing_build"
    ],
    "issueKeys": [
     "congress_oversight",
@@ -2433,10 +2436,10 @@
    "issueCount": 5,
    "provisions": 5,
    "issues": [
-    "financial_regulation",
     "crypto_cbdc",
+    "financial_regulation",
     "tech_innovation",
-    "tech_balance"
+    "states_federal_power"
    ],
    "issueKeys": [
     "crypto_cbdc",
@@ -2505,7 +2508,7 @@
    "term": "47",
    "standing": "in_force",
    "standingLabel": "In force",
-   "issueCount": 18,
+   "issueCount": 17,
    "issues": [
     {
      "k": "end_dei",
@@ -2537,7 +2540,6 @@
     "healthcare",
     "immig_legal",
     "lgbtq_rights",
-    "medical_freedom",
     "offshore_drilling",
     "pandemic_preparedness",
     "police_reform",
@@ -2695,43 +2697,6 @@
    ]
   },
   {
-   "slug": "eo-14299",
-   "doc": "Executive Order 14299",
-   "title": "Deploying Advanced Nuclear Reactor Technologies for National Security",
-   "date": "2025-05-23",
-   "term": "47",
-   "standing": "in_force",
-   "standingLabel": "In force",
-   "issueCount": 7,
-   "issues": [
-    {
-     "k": "nuclear_power",
-     "d": "advances"
-    },
-    {
-     "k": "strong_defense",
-     "d": "advances"
-    },
-    {
-     "k": "datacenter_power",
-     "d": "advances"
-    },
-    {
-     "k": "permitting_reform",
-     "d": "advances"
-    }
-   ],
-   "issueKeys": [
-    "datacenter_power",
-    "econ_trade",
-    "energy_production",
-    "grid_reliability",
-    "nuclear_power",
-    "permitting_reform",
-    "strong_defense"
-   ]
-  },
-  {
    "slug": "eo-14300",
    "doc": "Executive Order 14300",
    "title": "Ordering the Reform of the Nuclear Regulatory Commission",
@@ -2880,43 +2845,6 @@
    ]
   },
   {
-   "slug": "eo-14252",
-   "doc": "Executive Order 14252",
-   "title": "Making the District of Columbia Safe and Beautiful",
-   "date": "2025-03-27",
-   "term": "47",
-   "standing": "in_force",
-   "standingLabel": "In force",
-   "issueCount": 7,
-   "issues": [
-    {
-     "k": "tough_on_crime",
-     "d": "advances"
-    },
-    {
-     "k": "back_police",
-     "d": "advances"
-    },
-    {
-     "k": "deportations",
-     "d": "advances"
-    },
-    {
-     "k": "sanctuary_cities",
-     "d": "advances"
-    }
-   ],
-   "issueKeys": [
-    "back_police",
-    "bail_reform",
-    "deportations",
-    "gun_rights",
-    "homeless",
-    "sanctuary_cities",
-    "tough_on_crime"
-   ]
-  },
-  {
    "slug": "eo-14413",
    "doc": "Executive Order 14413",
    "title": "Ushering in the Next Frontier of Quantum Innovation",
@@ -2950,6 +2878,78 @@
     "econ_workers",
     "strong_defense",
     "tech_innovation"
+   ]
+  },
+  {
+   "slug": "eo-14388",
+   "doc": "Executive Order 14388",
+   "title": "Continuing the Suspension of Duty-Free De Minimis Treatment for All Countries",
+   "date": "2026-02-20",
+   "term": "47",
+   "standing": "in_force",
+   "standingLabel": "In force",
+   "issueCount": 6,
+   "issues": [
+    {
+     "k": "tariffs_growth",
+     "d": "advances"
+    },
+    {
+     "k": "immig_fentanyl",
+     "d": "advances"
+    },
+    {
+     "k": "tariffs_prices",
+     "d": "opposes"
+    },
+    {
+     "k": "tariffs_authority",
+     "d": "opposes"
+    }
+   ],
+   "issueKeys": [
+    "cost_living",
+    "econ_trade",
+    "immig_fentanyl",
+    "tariffs_authority",
+    "tariffs_growth",
+    "tariffs_prices"
+   ]
+  },
+  {
+   "slug": "eo-14377",
+   "doc": "Executive Order 14377",
+   "title": "Addressing State and Local Failures To Rebuild Los Angeles After Wildfire Disasters",
+   "date": "2026-01-23",
+   "term": "47",
+   "standing": "in_force",
+   "standingLabel": "In force",
+   "issueCount": 6,
+   "issues": [
+    {
+     "k": "disaster_resilience",
+     "d": "advances"
+    },
+    {
+     "k": "permitting_reform",
+     "d": "advances"
+    },
+    {
+     "k": "states_federal_power",
+     "d": "opposes"
+    },
+    {
+     "k": "housing_build",
+     "d": "advances"
+    }
+   ],
+   "issueKeys": [
+    "audit_spending",
+    "disaster_resilience",
+    "econ_smallbiz",
+    "housing_build",
+    "permitting_reform",
+    "states_federal_power"
    ]
   }
  ]

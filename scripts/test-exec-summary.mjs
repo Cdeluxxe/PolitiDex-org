@@ -165,7 +165,8 @@ eq(A.actions.inForce + A.actions.partlyBlocked + A.actions.blocked + A.actions.s
 for (const k of Object.keys(SUMKEYS.buckets.actions.keys)) {
   ok(typeof A.actions[k] === "number", `Axis B bucket ${k} is declared in the keys file but absent from the summary`);
 }
-eq(Object.keys(SUMKEYS.buckets.actions.keys).length, 10,
+// 11 since reported_action joined (wave 32, December 2026).
+eq(Object.keys(SUMKEYS.buckets.actions.keys).length, 11,
   "the Axis B vocabulary changed size — invariant 2's explicit sum must be updated with it");
 eq(A.byClass.signed_law + A.byClass.vetoed_law + A.byClass.executive_order + A.byClass.directive,
   A.actions.total + A.unstatedStanding, "invariant 3: class counts do not sum to the actions on file");

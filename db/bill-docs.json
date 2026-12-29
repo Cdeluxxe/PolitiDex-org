@@ -45593,21 +45593,21 @@
     {
      "i": "Diplomacy & Restraint",
      "k": "restraint",
-     "l": "Would direct the President to end U.S. hostilities against Venezuela absent Congress’s approval; the Senate voted 52-47 to discharge it.",
+     "l": "Would have ended U.S. hostilities against Venezuela absent Congress’s approval; the Senate voted 52-47 to discharge it, then blocked it.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/98"
     },
     {
      "i": "Peace Through Strength",
      "k": "strong_defense",
-     "l": "Would pull U.S. forces from unauthorized Venezuela hostilities, save self-defense; the Senate voted 52-47 to discharge it.",
+     "l": "Would have pulled U.S. forces from unauthorized Venezuela hostilities; the Senate voted 52-47 to discharge it, then blocked it.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/98"
     },
     {
      "i": "Pressure on Venezuela’s Government",
      "k": "venezuela_policy",
-     "l": "Would order U.S. forces out of hostilities against Venezuela that Congress has not authorized; the Senate voted 52-47 to discharge it.",
+     "l": "Would have ordered U.S. forces out of unauthorized hostilities against Venezuela; the Senate voted 52-47 to discharge it, then blocked it.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/98"
     }
