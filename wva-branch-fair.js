@@ -487,7 +487,10 @@
   }
 
   function lensScores(pid) {
-    var lenses = executiveLenses(pid) ? ['all', 'bundled'] : ['focused', 'all', 'bundled'];
+    // Executives show only All Actions and Bills Signed or Vetoed, but the
+    // Focused read is still computed so lens readers (and the flip-weight
+    // check on every lens) keep a Focused figure. The executive UI never lists it.
+    var lenses = ['focused', 'all', 'bundled'];
     var out = { focused: null, all: null, bundled: null, dropDelta: null };
     for (var i = 0; i < lenses.length; i++) {
       var l = lenses[i];
@@ -538,7 +541,6 @@
     out.all = combineLensScore(pid, out);
     if (executiveLenses(pid)) {
       out.executive = true;
-      out.focused = null;
       out.dropDelta = null;
     } else if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
       out.dropDelta = Math.round(out.focused.pct - out.all.pct);
