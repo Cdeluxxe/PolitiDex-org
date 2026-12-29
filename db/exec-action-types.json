@@ -130,8 +130,8 @@
     "reportedActionSources": {
       "_why": "Wave 32 (December 2026). A narrow exception for military action the President directed, admitted only for directive rows whose standing is reported_action. It does not add any host to primaryHosts or to a class's sourceHosts.",
       "actionClass": "directive",
-      "houseDocumentPattern": "^https://www\\.govinfo\\.gov/content/pkg/CDOC-\\d{2,3}hdoc\\d+/html/CDOC-\\d{2,3}hdoc\\d+\\.htm$",
-      "_houseDocumentWhy": "A War Powers letter from the President that GPO printed as a House document rather than in the Daily Compilation.",
+      "houseDocumentPattern": "^https://www\\.govinfo\\.gov/content/pkg/CDOC-\\d{2,3}hdoc\\d+/(?:html/CDOC-\\d{2,3}hdoc\\d+\\.htm|pdf/CDOC-\\d{2,3}hdoc\\d+\\.pdf)$",
+      "_houseDocumentWhy": "A War Powers letter from the President that GPO printed as a House document rather than in the Daily Compilation. Wave 33 admits the PDF copy of the same document, because some HTML copies carry no letter text.",
       "approvedPosts": [
         "https://truthsocial.com/@realDonaldTrump/117862674195337436"
       ],

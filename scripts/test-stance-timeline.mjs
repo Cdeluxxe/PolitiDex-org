@@ -296,7 +296,7 @@ test("a flipped topic counts four times in the headline of every lens", () => {
   assert.ok(r.pct < base.pct);
 });
 
-test("Trump No New Wars: 2024 promise, March 2025 flip, five contradicting strikes", () => {
+test("Trump No New Wars: 2024 promise, March 2025 flip, six contradicting strikes", () => {
   const TL = withFlip.PDXStanceTimeline, k = "no_new_wars";
   const inf = TL.info("trump", k);
   assert.equal(inf.flip.promise.date, "2024-08-17");
@@ -308,7 +308,7 @@ test("Trump No New Wars: 2024 promise, March 2025 flip, five contradicting strik
   assert.match(TL.flipStanceLabel("trump", "epstein_files_transparency"), /\(2024\), now .*\(2026\)$/);
   const ov = withFlip.PDXConsistency.officialRecord("trump", k);
   const rec = ov.record || ov.officialActions;
-  assert.equal(rec.actionContradicts, 5);
+  assert.equal(rec.actionContradicts, 6);
   assert.ok(ov.score <= TL.FLIP_SCORE_CAP);
 });
 

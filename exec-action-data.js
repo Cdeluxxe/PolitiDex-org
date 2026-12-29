@@ -4669,16 +4669,7 @@
         "frCitation": "90 FR 10451",
         "frDocumentNumber": "2025-03064",
         "publishedAt": "2025-02-24",
-        "issues": [
-          {
-            "issueKey": "ivf_access",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Set a policy of reliable access to IVF and directed recommendations to lower its cost and ease barriers to treatment.",
-            "counts": "This issue is about protecting access to IVF and helping families afford it, which is the policy the order states.",
-            "rationale": "Section 1 states: 'it is the policy of my Administration to ensure reliable access to IVF treatment, including by easing unnecessary statutory or regulatory burdens to make IVF treatment drastically more affordable.' Section 2 directs the Assistant to the President for Domestic Policy to submit recommendations within 90 days."
-          }
-        ],
+        "issues": [],
         "status": [
           {
             "status": "in_force",
@@ -31966,6 +31957,36 @@
             "sourceLabel": "Truth Social — President Trump's statement on the strike against Cuba, December 28, 2026",
             "sourceUrl": "https://truthsocial.com/@realDonaldTrump/117862674195337436",
             "note": "Announced by the President in a statement posted to his own account on December 28, 2026. This records that he reported ordering the strike; no War Powers letter for it is on file here. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, CDOC-119hdoc139",
+        "title": "Letter Informing Congress of Military Action Taken Against Iran on February 28, 2026 (Operation Epic Fury)",
+        "actedAt": "2026-03-02",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc139/pdf/CDOC-119hdoc139.pdf",
+        "sourceLabel": "GovInfo — House Document 119-139 (letter of March 2, 2026)",
+        "cdocNumber": "CDOC-119hdoc139",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Started a war with Iran on February 28, 2026, called Operation Epic Fury, striking missile sites, air defenses and military command targets across the country.",
+            "rationale": "The letter states that “at my direction, on February 28, 2026, United States forces conducted precision strikes against numerous targets within Iran including ballistic missile sites, maritime mining capabilities, air defenses, and command and control capabilities” and that “it is not possible at this time to know the full scope and duration of military operations that may be necessary.” Announcing it the same day, he said “A short time ago, the United States military began major combat operations in Iran.” Mapped opposes on no_new_wars because it opened an open-ended military campaign. This is separate from the June 2025 strike on nuclear sites, which the letter names as Operation Midnight Hammer."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2026-03-02",
+            "authority": "Printed by the U.S. Government Publishing Office as a House document",
+            "basis": "reported_action",
+            "sourceLabel": "GovInfo — House Document 119-139 (letter of March 2, 2026)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc139/pdf/CDOC-119hdoc139.pdf",
+            "note": "The President's War Powers letter of March 2, 2026, printed as House Document 119-139. This records that the military action was reported to Congress. This is not a statement about any challenge to it."
           }
         ]
       }
