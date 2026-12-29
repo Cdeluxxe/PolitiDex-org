@@ -1,0 +1,34 @@
+# Manual recovery for the two automation preview databases only. This never
+# changes either Git branch. Retry the Deploy Previews after it finishes.
+name: Reset automation preview databases
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reset-automation-preview-databases
+  cancel-in-progress: false
+
+jobs:
+  reset_previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reset the generator and mandate preview databases
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          node scripts/test-reset-automation-preview-db.mjs
+          failed=0
+          for branch in automation/generator-freshness automation/mandate-bill-suggestions; do
+            node scripts/reset-automation-preview-db.mjs "$branch" || failed=1
+          done
+          exit "$failed"

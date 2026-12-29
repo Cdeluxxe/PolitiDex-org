@@ -3860,7 +3860,9 @@
     // See PARENT-ONLY FALLBACK below. Only when there is a stance to test.
     if (!on.length && stance) on = parentRecords(recs, issueKey);
     if (!on.length) return null;
-    return window._issueRecordSummary(issueKey, stance, on);
+    var sum = window._issueRecordSummary(issueKey, stance, on);
+    var TL = window.PDXStanceTimeline;
+    return TL && typeof TL.applyFlip === 'function' ? TL.applyFlip(pid, issueKey, sum) : sum;
   };
 
   // ── PARENT-ONLY FALLBACK ────────────────────────────────────────────────────
@@ -3879,12 +3881,26 @@
       return (par && par !== issueKey && M[par]) ? par : '';
     } catch (e2) { return ''; }
   }
+  function isExecRecordItem(it) {
+    if (!it) return false;
+    var mt = String(it.measureType || '').toLowerCase();
+    var at = String(it.actionType || '').toLowerCase();
+    var ch = String(it.chamber || '').toLowerCase();
+    var num = String(it.number || it.documentId || '').toLowerCase();
+    if (ch === 'executive' || at === 'issued') return true;
+    if (/^(?:executive_order|proclamation|directive|presidential_memorandum|memorandum|signed_law|vetoed_law)$/.test(mt)) return true;
+    if (/^(?:executive order|proclamation|presidential memorandum|memorandum)\b/.test(num)) return true;
+    return false;
+  }
   function parentRecords(recs, issueKey) {
     var par = parentKeyOf(issueKey);
     if (!par) return [];
     var out = [];
     (recs || []).forEach(function (it) {
       if (!it || !it.issues) return;
+      // Executive orders, proclamations, and directives are specific acts: never
+      // borrow broad parent-issue orders onto a narrow child issue they do not touch.
+      if (isExecRecordItem(it)) return;
       var ms = it.issues.filter(function (m) { return m && m.issueKey === par; });
       if (!ms.length) return;
       out.push(Object.assign({}, it, {

@@ -417,6 +417,20 @@ function resolveStanceList(id, p) {
 // shipped and clipped mid-glyph by whichever platform renders it.
 const SAID_MAX = 180;
 
+const timelineWindow = loadDataGlobals(["stance-timeline.js"]);
+const TL = timelineWindow.PDXStanceTimeline;
+const DIRECTION_PHRASES = evalLiteral(
+  extractLiteral(
+    readFileSync(join(ROOT, "issue-scope.js"), "utf8"),
+    /var\s+DIRECTION_PHRASES\s*=\s*/,
+    "{",
+    "}",
+    "DIRECTION_PHRASES"
+  ),
+  "the DIRECTION_PHRASES table"
+);
+const changedStances = {};
+
 const stances = {};
 let stancePeople = 0;
 for (const id of Object.keys(roster).sort()) {
@@ -443,10 +457,20 @@ for (const id of Object.keys(roster).sort()) {
     // not invent when — a plausible guessed date is the exact failure this file's
     // honesty rules exist to prevent.
     if (s.source && s.source.label) rec.s = trim(s.source.label, 40);
+    const strength = TL.strength(TL.timelineOf(s));
+    if (strength) rec.q = strength;
+    const plain = DIRECTION_PHRASES[s.issueKey] && DIRECTION_PHRASES[s.issueKey][word];
+    if (plain) rec.p = plain;
     stances[key] = rec;
     got++;
   }
   if (got) stancePeople++;
+  const flips = [];
+  for (const s of list) {
+    if (!s || !Array.isArray(s.timeline) || !s.timeline.length) continue;
+    if (TL.flipOf(TL.timelineOf(s))) flips.push(s.issueKey);
+  }
+  if (flips.length) changedStances[id] = flips.length;
 }
 
 // ── positions on file (the page's own count) ─────────────────────────────────
@@ -478,9 +502,10 @@ for (const id of Object.keys(roster).sort()) {
 const stancePayload = {
   _generatedBy: `scripts/gen-share-index.mjs (from cmp-data.js and ${STANCE_FILES.length} stance bundles)`,
   _note:
-    "The SAID half of a Word-vs-Action share preview: a politician's stated position on one issue, keyed '<rosterId>|<issueKey>'. Facts only — the sourced position and who reported it. No verdict, no score: the DID half is fetched live from the voting-record API at preview time and the reader draws the conclusion. Fields: t=position text, w=support/oppose/mixed, h=topic headline, s=source label. There is no date field because the stance data has none; do not synthesise one.",
+    "The SAID half of a Word-vs-Action share preview: a politician's stated position on one issue, keyed '<rosterId>|<issueKey>'. Facts only — the sourced position and who reported it. No verdict, no score: the DID half is fetched live from the voting-record API at preview time and the reader draws the conclusion. Fields: t=position text, w=support/oppose/mixed, h=topic headline, s=source label, q=strength (thin, solid, changed), p=plain-language position for issues that have one. There is no date field because the stance data has none; do not synthesise one.",
   counts: { people: stancePeople, pairs: Object.keys(stances).length, positions: Object.keys(positions).length },
   stances,
+  changedStances,
   _positionsNote:
     "positions: roster id → the curated half of the person file's own position count. n = curated positions the page lists, k = their issue keys (a pipeline position on one of these is not shown, so the edge does not count it), a = other ids a pipeline card may be filed under. The edge adds the pipeline positions live (GET /api/stated-positions?view=keys) so a share card and the crawl block print the count the page prints.",
   positions,

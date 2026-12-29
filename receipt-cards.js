@@ -1496,7 +1496,7 @@
       // present-but-blank block would print a label and an empty quote. Every
       // other card in this file passes a real stance and is unaffected.
       said: stance
-        ? { text: stance.text || stance.topic || '', word: stanceWord(stance.stance) }
+        ? { text: stance.text || stance.topic || '', word: (window.PDXIssueScope && typeof window.PDXIssueScope.directionPhrase === 'function' && window.PDXIssueScope.directionPhrase(issueKey, stance.stance)) || stanceWord(stance.stance) }
         : null,
       // ── Chronology honesty ────────────────────────────────────────────────
       // Stance blocks carry no date — not one of the 5,041 in the corpus does. A

@@ -568,7 +568,7 @@
     'ai & tech': 'economy_cost_of_living', 'tech & ai': 'economy_cost_of_living', 'technology': 'economy_cost_of_living', 'artificial intelligence policy': 'economy_cost_of_living',
     'mental health': 'healthcare', 'social security': 'healthcare', 'parental rights': 'education_parental',
     'tariffs & trade': 'economy_cost_of_living', 'trade & tariffs': 'economy_cost_of_living', 'tariffs': 'economy_cost_of_living', 'trade': 'economy_cost_of_living', 'china & trade': 'economy_cost_of_living',
-    'transparency': 'checks_and_balances', 'transparency & accountability': 'checks_and_balances', 'government accountability': 'checks_and_balances', 'campaign finance': 'checks_and_balances', 'term limits': 'checks_and_balances',
+    'transparency': 'transparency_ethics', 'transparency & accountability': 'transparency_ethics', 'government accountability': 'checks_and_balances', 'campaign finance': 'transparency_ethics', 'term limits': 'checks_and_balances',
     'national security': 'foreign_policy_defense', 'china': 'foreign_policy_defense', 'china & ccp': 'foreign_policy_defense', 'china & ai': 'foreign_policy_defense',
     'state fiscal sovereignty': 'spending_debt_waste',
     'minimum wage': 'economy_cost_of_living', 'roads & infrastructure': 'economy_cost_of_living', 'water & drought': 'climate_energy', 'water rights': 'climate_energy', 'western water rights': 'climate_energy',

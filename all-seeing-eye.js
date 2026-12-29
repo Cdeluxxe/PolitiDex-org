@@ -456,7 +456,7 @@
 
     // ── TWO MODES, ONE BOX ────────────────────────────────────────────────
     // WHAT WAS WRONG. One list called "Issues & Hot Topics" held four different
-    // kinds of thing at once: /i/<key> issue files, the thirteen core bundles,
+    // kinds of thing at once: /i/<key> issue files, the fourteen core bundles,
     // Spotlights, and whatever names happened to fuzzy-match. Typed "land pres",
     // a reader asking what the RECORD says about public lands got a wildfire
     // Spotlight first, because a deep local investigation and a formal issue file
@@ -972,7 +972,7 @@
     // ── build the search index (people + issues), memoized ────────────
     var index = null, indexKey = '', relCache = {};
     function buildIndex() {
-      // `issues` is Spotlights only now. The thirteen bundles are `families` and
+      // `issues` is Spotlights only now. The fourteen bundles are `families` and
       // the register's own keys are `files`, because the toggle above renders
       // them as three separate answers and one mixed array cannot be ordered
       // three ways at once.
@@ -1105,7 +1105,7 @@
       // ── THE ISSUE FILES, REACHABLE AS THEMSELVES ────────────────────────
       // `lands_preserve` is a published key with a label, a chip and mapped
       // measures, and it had no row in this index at all: the eye only ever
-      // scanned the thirteen bundles, so a query that named a key got whichever
+      // scanned the fourteen bundles, so a query that named a key got whichever
       // bundle's curated keywords happened to contain the word. Every published
       // ISSUE_MAP key is a row here, filed under `file`, and the row's address is
       // the key's own /i/<key>.
@@ -3454,7 +3454,7 @@
     // Three things were wrong at once and only one of them was the fuzzy match:
     //   · `lands_preserve` IS a tracked key, with a label, a chip and formal acts
     //     filed against it. It was unreachable as itself, because the issue search
-    //     only scans the thirteen bundles and their member keys and no bundle
+    //     only scans the fourteen bundles and their member keys and no bundle
     //     lists it.
     //   · the ranking that DID answer is the word-vs-action lane. A person with no
     //     stated position on an issue cannot be inconsistent about it, so ordering
@@ -3574,7 +3574,7 @@
       try { m = (typeof D.issueMeasures === 'function' ? (D.issueMeasures(key) || []) : []).length; } catch (e) { m = 0; }
       var lens = keyIsBundle
         ? esc(key) + ' · one of the thirteen' + (inside ? ' · ' + inside + ' keys inside it' : '')
-        : esc(key) + (parent ? ' · inside ' + esc(parent) : ' · in none of the thirteen bundles');
+        : esc(key) + (parent ? ' · inside ' + esc(parent) : ' · in none of the fourteen bundles');
       var say = keyIsBundle
         ? 'A bundle, not a single key. The desk opens its inventory and the keys ' +
           'filed under it; pick one and the record on it is read out — who advanced ' +

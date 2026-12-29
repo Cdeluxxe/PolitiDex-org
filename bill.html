@@ -338,7 +338,7 @@
       border-color: var(--pdx-ic); background: var(--pdx-ic-wash, transparent); color: var(--pdx-ic-ink, #eef4ff);
     }
     .pdx-bill-tag:hover, .pdx-bill-tag:focus-visible { border-color: #9fdbff; outline: none; }
-    /* Also touches, grouped under the 13 core families in family colour order. */
+    /* Also touches, grouped under the 14 core families in family colour order. */
     .pdx-bill-also { align-items: flex-start; }
     .pdx-bill-also-fams { display: flex; flex-direction: column; gap: 0.4rem; flex: 1 1 100%; min-width: 0; width: 100%; }
     .pdx-bill-also-fam {
@@ -1671,6 +1671,7 @@
        each, read from /mandate-bills.json when the section nears the viewport
        (bill-mandates.js). Only a bill that file lists gets a section. -->
   <script defer src="/bill-mandates.js"></script>
+  <script defer src="/bill-fine-print.js"></script>
   <!-- "What's next": the record, the reforms, your rep (pdx-loop.js). -->
   <script defer src="/mandate-items.js"></script>
   <script defer src="/pdx-loop.js"></script>
@@ -1679,7 +1680,7 @@
   // Tint each "Also touches" chip, and each row of "Every topic this act touches",
   // with its core family's colour, read from the key the edge wrote on it. A key the
   // colour table does not hold stays plain. Group those chips (and the topic lists)
-  // under the 13 core families in family colour order. Then wire the chip → row
+  // under the 14 core families in family colour order. Then wire the chip → row
   // scroll, the #pdx-topic-<key> arrival highlight and the row's "Quick look" door.
   (function () {
     var KEY_RE = /^[A-Za-z0-9_]+$/;

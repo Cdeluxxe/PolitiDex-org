@@ -38,6 +38,7 @@ import { pdxStatedPositions } from "../../db/schema.js";
 import { cardsBody, keysBody, unbackedRows, rowAtRisk, rowId } from "../lib/stated-positions-core.mjs";
 import { ISSUE_TOPIC_LABELS } from "../lib/stance-topic-vocab.mjs";
 import { applyLiveStanceExtraQuotes } from "../lib/live-stance-extra-quotes.mjs";
+import { loadSupportingCandidates, selectSupporting, applySupportingEvidence } from "../lib/pipeline-two-supporting.mjs";
 import { loadReviewFlags, reviewFor, LOCKER_STORE_NAME } from "../lib/evidence-locker-core.mjs";
 import reviewFile from "../../db/evidence-locker-review.json" with { type: "json" };
 import { limitPublicRead } from "../lib/rate-limit.js";
@@ -76,7 +77,16 @@ export default async (req: Request): Promise<Response> => {
     const body = cardsBody(scoped, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked });
     // Extra verbatim quotes registered for live-only cards (sidecar, zero migrations).
     // Appends to text/sources only; primary source, direction and keys are untouched.
-    const withExtras = applyLiveStanceExtraQuotes(body);
+    let withExtras: any = applyLiveStanceExtraQuotes(body);
+    // Supporting Pipeline Two quotes: added to existing cards' sources only.
+    const view = new URL(req.url).searchParams.get("view");
+    if (view !== "keys" && (!pipelineFilter || pipelineFilter === "pipeline_two")) {
+      try {
+        withExtras = applySupportingEvidence(withExtras, selectSupporting(await loadSupportingCandidates(db)));
+      } catch (e: any) {
+        console.log("stated-positions: supporting evidence skipped " + String(e?.message || e));
+      }
+    }
     // ?view=keys — the same served set as issue keys only, for the edge (the
     // sitemap's floor merge and the person share preview / crawl block).
     const out = new URL(req.url).searchParams.get("view") === "keys" ? keysBody(withExtras) : withExtras;

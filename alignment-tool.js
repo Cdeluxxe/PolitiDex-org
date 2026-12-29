@@ -699,7 +699,15 @@
       // stays on healthcare / healthcare_market; Medicaid expansion is medicaid.
       // POLARITY: 'support' = extend or widen the credits. 'oppose' = let them lapse or
       // narrow them. No `lean`.
-      aca_subsidies: { label: '🧾 ACA Premium Tax Credits', chip: 'Extend the enhanced Affordable Care Act premium tax credits that lower monthly premiums for marketplace plans', cat: 'health', parent: 'healthcare_costs', stanceKeys: [], keywords: ['premium tax credit','premium tax credits','aca subsidies','obamacare subsidies','enhanced premium tax credits','marketplace subsidies'] },
+      aca_subsidies: { label: '🧾 ACA Premium Tax Credits', chip: 'Extend the enhanced Affordable Care Act premium tax credits for eligible households buying marketplace plans; Treasury pays the credit straight to their insurer to lower the monthly premium (it does not go to doctors)', cat: 'health', stanceKeys: [], keywords: ['premium tax credit','premium tax credits','aca subsidies','obamacare subsidies','enhanced premium tax credits','marketplace subsidies'] },
+      // SCOPE (insurer_subsidy_distortion): the market-distortion side of federal ACA
+      // premium subsidies — the concern that sending taxpayer-funded premium subsidies
+      // straight to health insurers props up or inflates premiums and distorts the
+      // insurance market rather than lowering underlying care costs.
+      // POLARITY: 'support' = curb, narrow, or replace insurer-paid premium subsidies
+      // to reduce premium inflation and market distortion. 'oppose' = extend or expand
+      // insurer-paid premium subsidies. No `lean`, no `parent`.
+      insurer_subsidy_distortion: { label: '📉 Insurer Subsidy Market Distortion', chip: 'Curb or reform federal premium subsidies paid straight to health insurers out of concern that they prop up or inflate premiums and distort the insurance market', cat: 'health', stanceKeys: [], keywords: ['insurer subsidies','insurer subsidy','subsidy market distortion','inflate premiums','premium inflation','payments to insurance companies','give money directly to the people','aca subsidy distortion'] },
       // SCOPE (healthcare): whether covered care actually REACHES the patient — who is
       // eligible, what is covered, and the plan procedures between the two. The
       // instruments on file are Medicaid and state wraparound benefits for people with
@@ -2187,7 +2195,7 @@
         keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits'] },
       { key: 'healthcare', label: '🏥 Healthcare Costs & Access',
         blurb: 'Coverage, premiums, drug prices, rural care, mental health, senior benefits, and the rules on tobacco and nicotine products.',
-        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety','disability_services','cancer_screening','health_price_transparency','gmo_rules','prior_auth_reform','pharma_liability'] },
+        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insurer_subsidy_distortion','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety','disability_services','cancer_screening','health_price_transparency','gmo_rules','prior_auth_reform','pharma_liability'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
         keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','snap_nutrition_rules','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge','balanced_budget_amendment'] },
@@ -2207,8 +2215,11 @@
         blurb: 'Election security, voter ID, ballot access, and the integrity of the vote.',
         keys: ['election_integrity','election_security','democracy_balance','voting_access','voter_id','redistricting_gerrymandering','proof_of_citizenship','mail_voting','electoral_college','dc_statehood','dc_home_rule','puerto_rico_status','ranked_choice_voting','foreign_election_interference','ai_deepfakes_elections'] },
       { key: 'checks_and_balances', label: '⚖️ Checks, Balances & Government Reform',
-        blurb: 'War powers, the power of the purse, congressional oversight, court orders and court structure, the line between federal and state authority, control of the career civil service, and the rules that hold officeholders to account — term limits, ethics, disclosure, stock trading and money in politics.',
-        keys: ['checks_balances','war_powers','judicial_check','power_of_purse','congress_oversight','states_federal_power','state_standing','guard_authority','civil_service_control','scotus_reform','term_limits','stock_trading_ban','gov_transparency','campaign_finance','reform_balance','epstein_files_transparency','fed_independence','senate_filibuster','congress_pay','scotus_ethics','lobbying_revolving_door','pardon_power','line_item_veto','one_subject_rule','congress_accountability'] },
+        blurb: 'War powers, the power of the purse, congressional oversight, court orders and court structure, the line between federal and state authority, control of the career civil service, term limits, and the rules that decide who holds power and on what terms.',
+        keys: ['checks_balances','war_powers','judicial_check','power_of_purse','congress_oversight','states_federal_power','state_standing','guard_authority','civil_service_control','scotus_reform','term_limits','reform_balance','fed_independence','senate_filibuster','congress_pay','pardon_power','line_item_veto','congress_accountability'] },
+      { key: 'transparency_ethics', label: '🔍 Transparency & Ethics',
+        blurb: 'Opening government records to the public, releasing the Epstein files, money in politics, the revolving door between office and lobbying, stock trading by members of Congress, ethics rules for Supreme Court justices, and keeping each bill to one subject.',
+        keys: ['gov_transparency','epstein_files_transparency','campaign_finance','lobbying_revolving_door','stock_trading_ban','scotus_ethics','one_subject_rule'] },
       { key: 'education_parental', label: '🎓 Education & Parental Rights',
         blurb: 'Public schools, school choice, college and trade costs, and parents’ role in schools.',
         keys: ['school_choice','edu_balance','public_schools','edu_college_cost','edu_parental','student_debt_college_access','school_library_books','school_safety','civics_education'] },

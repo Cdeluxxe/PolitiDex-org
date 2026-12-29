@@ -645,8 +645,8 @@ ok(!/pdxwa-htally-host/.test(CSS) || /DORMANT/.test(CSS),
   const CORES = (read('alignment-tool.js')
     .match(/var CORE_NATIONAL_ISSUES\s*=\s*\[[\s\S]*?\n\s*\];/) || [''])[0]
     .match(/\{\s*key:\s*'/g) || [];
-  ok(CORES.length === 13,
-    `tree: the core national issue set is ${CORES.length}, not the 13 the map is sized for`);
+  ok(CORES.length === 14,
+    `tree: the core national issue set is ${CORES.length}, not the 14 the map is sized for`);
   const TREE_CSS = read('stance-tree.css');
   const face = /\.pdxtree-bface\s*\{([^}]*)\}/.exec(TREE_CSS);
   must(face, 'the branch face rule moved out of stance-tree.css');

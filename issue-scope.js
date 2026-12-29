@@ -604,7 +604,8 @@
     // More keys pass (Dec 2026): the 26 keys added to the register.
     medicare: "Whether Medicare benefits and eligibility for seniors and people with disabilities should be protected from cuts or privatization.",
     medicaid: "Whether Medicaid and CHIP funding and eligibility for low-income families, children, seniors and people with disabilities should be kept or widened.",
-    aca_subsidies: "Whether to extend the enhanced premium tax credits that lower the monthly cost of Affordable Care Act marketplace plans.",
+    aca_subsidies: "Whether to extend the enhanced Affordable Care Act premium tax credits for eligible households buying marketplace plans; Treasury pays the credit straight to the household’s insurer to lower the monthly premium, not to doctors.",
+    insurer_subsidy_distortion: "Whether federal premium subsidies paid straight to health insurers prop up or inflate premiums and distort the insurance market, and should be curbed or replaced.",
     ivf_access: "Whether in vitro fertilization (IVF) and other fertility treatment should be legally protected and easier to afford.",
     minimum_wage: "Whether to raise the federal or state minimum wage, including the minimum for tipped workers.",
     union_rights: "Whether workers’ rights to form unions and bargain collectively should be protected or widened.",
@@ -1097,6 +1098,19 @@
     return { ok: !bad.length, problems: bad, keys: Object.keys(SCOPE).length };
   }
 
+  // ── PLAIN-LANGUAGE DIRECTION PHRASES, PER KEY ─────────────────────────────
+  // A bare "Supports" or "Opposes" can confuse: on Epstein Files Transparency,
+  // "Opposes" reads as opposing the files themselves. A key listed here gets a
+  // plain phrase for each direction instead, on its stance timeline and wherever
+  // the timeline shows a direction. Add a key here to extend the pattern.
+  var DIRECTION_PHRASES = {
+    epstein_files_transparency: { support: 'Wants the files released', oppose: 'Against forcing the files out' }
+  };
+  function directionPhrase(key, direction) {
+    var e = key && DIRECTION_PHRASES[key];
+    return (e && e[direction]) || '';
+  }
+
   window.PDXIssueScope = {
     // `cardHtml` is published for the same reason pdx-learn.js publishes its markup
     // primitives: the copy in it is the deliverable, and a test that can only reach
@@ -1105,7 +1119,7 @@
       var r = read(key);
       return r ? cardHtml(r) : '';
     }, open: open, close: close,
-    SCOPE: SCOPE, DEFS: DEFS, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
+    SCOPE: SCOPE, DEFS: DEFS, DIRECTION_PHRASES: DIRECTION_PHRASES, directionPhrase: directionPhrase, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
     POLE_DEFAULT: POLE_DEFAULT, POLE_BALANCE: POLE_BALANCE, POLE_NONE: POLE_NONE,
     selfTest: selfTest
   };

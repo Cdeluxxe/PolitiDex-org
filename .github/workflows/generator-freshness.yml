@@ -120,12 +120,16 @@ jobs:
         if: steps.fix.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add -A
           git commit -m "${{ steps.fix.outputs.title }}" -m "$(cat "$RUNNER_TEMP/freshness.md")"
+          # Rebuild the automation preview before the push starts a deploy.
+          node scripts/reset-automation-preview-db.mjs "$BRANCH"
           git push --force origin "$BRANCH"
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
             gh pr edit "$BRANCH" --title "${{ steps.fix.outputs.title }}" --body-file "$RUNNER_TEMP/freshness.md"

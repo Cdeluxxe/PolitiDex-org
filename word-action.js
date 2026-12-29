@@ -618,7 +618,14 @@
 
     if (typeof ov.score === 'number') {
       var j = judgedOf(ov);
+      var TLW = window.PDXStanceTimeline;
+      if (ov.flip && TLW) {
+        var frW = ov.record || ov.officialActions;
+        j = frW && frW.actionJudged > 0 ? frW.actionJudged : 1;
+      }
       return {
+        flip: !!ov.flip,
+        flipPid: ov.flip ? pid : undefined,
         state: 'tested', score: ov.score,
         token: ov.token === 'contradicts' ? 'contradicts'
              : ov.token === 'consistent' ? 'consistent'
@@ -926,8 +933,9 @@
         else if (tk === 'contradicts') sc = 0;
       }
       if (sc === null) continue;
-      sum += Math.max(0, Math.min(100, sc));
-      n++;
+      var fw = (t.flip && window.PDXStanceTimeline) ? window.PDXStanceTimeline.FLIP_HEADLINE_WEIGHT : 1;
+      sum += Math.max(0, Math.min(100, sc)) * fw;
+      n += fw;
     }
     return n ? Math.round(sum / n) : null;
   }
@@ -939,7 +947,7 @@
   }
 
   // ── FAMILY SCORES · FOR READING ONLY ──────────────────────────────────────
-  // One figure per core topic family (the thirteen in CORE_NATIONAL_ISSUES), made
+  // One figure per core topic family (the fourteen in CORE_NATIONAL_ISSUES), made
   // from the issues THIS read already tested and filed under that family. Same
   // formula as the headline — round(100 × (Backed up + ½ Mixed) ÷ tested) — and
   // the same two floors, applied inside the family: MIN_TESTED_ITEMS tested issues
@@ -1020,6 +1028,7 @@
       if (t.state === 'tested') {
         tested.push(it);
         var w = it.weight * (t.evidence || 1);
+        if (t.flip && window.PDXStanceTimeline) w *= window.PDXStanceTimeline.FLIP_HEADLINE_WEIGHT;
         it.appliedWeight = w;
         wN += w;
         if (t.token === 'consistent') consW += w;
@@ -2731,6 +2740,13 @@
     var v = r.verdict || {};
     var score = (typeof v.score === 'number' && isFinite(v.score)) ? v.score : TOKEN_SCORE[v.token];
     var basis = (r.lane === 'exec') ? 'exec-actions' : ((r.ov && r.ov.sources && r.ov.sources[0]) || 'record');
+    if (r.ov && r.ov.flip && window.PDXStanceTimeline) {
+      var fr = r.ov.record || r.ov.officialActions || {};
+      var n = fr.actionJudged > 0 ? fr.actionJudged : 1;
+      return { state: 'tested', score: score, token: v.token,
+               evidence: Math.max(1, Math.min(Math.round(n), EVIDENCE_CAP)),
+               judged: n, basis: basis, issueRow: true, flip: true };
+    }
     return { state: 'tested', score: score, token: v.token, evidence: evidenceOf(r.ov),
              judged: judgedOf(r.ov), basis: basis, issueRow: true };
   }

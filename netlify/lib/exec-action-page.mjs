@@ -925,7 +925,8 @@ function stanceSection(a, ctx) {
     const st = stances[pid + "|" + k] || null;
     const said = st && st.w ? String(st.w) : "";
     const reading = wordActionReading(said, m.direction);
-    return '<li data-pdx-exec-stance="' + esc(k) + '">' +
+    const core = coreOfKey(k);
+    return '<li data-pdx-exec-stance="' + esc(k) + '"' + coreSkinAttr(core) + '>' +
       '<a class="pdx-bill-iss-i pdx-bill-iss-link" href="/i/' + esc(encodeURIComponent(k)) + '">' + esc(issueLabel(k, ctx.issues)) + "</a>" +
       (said ? ' <span class="pdx-exec-said" data-said="' + esc(said) + '">' + esc(SAID_LABEL[said] || said) + "</span>" : "") +
       (m.direction ? ' <span class="pdx-exec-dir" data-dir="' + esc(m.direction) + '">Action: ' + (m.direction === "advances" ? "advances" : "cuts against") + "</span>" : "") +
@@ -1102,8 +1103,100 @@ function eoLookup(catalog) {
   return map;
 }
 
+function actionLookup(catalog) {
+  const map = new Map();
+  for (const x of catalog || []) {
+    if (!x) continue;
+    const doc = String(x.documentId || "").trim();
+    if (doc) map.set("doc:" + doc.toLowerCase(), x);
+    if (x.actionClass === "executive_order" || /^Executive Order\s+\d/i.test(doc)) {
+      const n = x.executiveOrderNumber || Number((/(\d{3,5})/.exec(doc) || [])[1]);
+      if (n && !map.has("eo:" + n)) map.set("eo:" + n, x);
+    } else if (/^Proclamation\s+\d/i.test(doc)) {
+      const n = Number((/(\d{3,5})/.exec(doc) || [])[1]);
+      if (n && !map.has("proc:" + n)) map.set("proc:" + n, x);
+    }
+  }
+  return map;
+}
+
+function officialActionFallbackUrl(kind, num, fallbackUrl) {
+  if (fallbackUrl && /^https:\/\/(?:www\.)?(?:federalregister\.gov|govinfo\.gov)\//i.test(fallbackUrl)) {
+    return fallbackUrl;
+  }
+  if (kind === "eo") return "https://www.federalregister.gov/executive-orders/" + encodeURIComponent(String(num));
+  if (kind === "proc") return "https://www.federalregister.gov/documents/search?conditions%5Bterm%5D=Proclamation+" + encodeURIComponent(String(num));
+  return "";
+}
+
+const ACTION_REF_RE = /\b(?:Executive Orders?\s+(\d{3,5})|EO\s+(\d{3,5})|Proclamations?\s+(\d{3,5}))\b/g;
+
+export function linkActionRefs(text, currentAction, ctx = {}, fallbackUrl = "") {
+  const raw = String(text || "");
+  if (!raw) return "";
+  const known = actionLookup(ctx.catalog);
+  const selfSlug = currentAction && currentAction.slug ? String(currentAction.slug) : "";
+  const selfDoc = currentAction && currentAction.documentId ? String(currentAction.documentId).toLowerCase() : "";
+  let out = "";
+  let last = 0;
+  for (const m of raw.matchAll(ACTION_REF_RE)) {
+    const idx = m.index ?? 0;
+    out += esc(raw.slice(last, idx));
+    const full = m[0];
+    const kind = m[3] ? "proc" : "eo";
+    const num = m[1] || m[2] || m[3];
+    const hit = known.get(kind + ":" + num) || null;
+    const isSelf = (hit && selfSlug && hit.slug === selfSlug) || (selfDoc && (
+      (kind === "eo" && selfDoc === "executive order " + num) ||
+      (kind === "proc" && selfDoc === "proclamation " + num)
+    ));
+    if (isSelf) {
+      out += esc(full);
+    } else if (hit && hit.slug) {
+      out += '<a class="pdx-exec-disp-link" data-pdx-exec-ref="local" href="/exec/' + esc(encodeURIComponent(hit.slug)) + '">' + esc(full) + "</a>";
+    } else {
+      const ext = officialActionFallbackUrl(kind, num, fallbackUrl);
+      if (ext) {
+        out += '<a class="pdx-exec-disp-link" data-pdx-exec-ref="official" href="' + esc(ext) + '" target="_blank" rel="noopener noreferrer">' + esc(full) + " ↗</a>";
+      } else {
+        out += esc(full);
+      }
+    }
+    last = idx + full.length;
+  }
+  out += esc(raw.slice(last));
+  return out;
+}
+
+function actionsSupersededBy(a, catalog) {
+  if (!a || !Array.isArray(catalog) || !catalog.length) return [];
+  const doc = String(a.documentId || "").trim();
+  if (!doc) return [];
+  const eoM = /^Executive Order\s+(\d{3,5})$/i.exec(doc);
+  const prM = /^Proclamation\s+(\d{3,5})$/i.exec(doc);
+  if (!eoM && !prM) return [];
+  const num = (eoM && eoM[1]) || (prM && prM[1]);
+  const re = eoM
+    ? new RegExp("\\b(?:Executive Order|EO)\\s+" + num + "\\b", "i")
+    : new RegExp("\\bProclamation\\s+" + num + "\\b", "i");
+  const out = [];
+  const seen = new Set();
+  for (const other of catalog) {
+    if (!other || !other.slug || other.slug === a.slug || seen.has(other.slug)) continue;
+    const hit = (other.status || []).find((s) =>
+      s && /^(?:superseded|revoked|rescinded|amended)$/i.test(String(s.status || "")) &&
+      (re.test(String(s.note || "")) || re.test(String(s.authority || "")))
+    );
+    if (hit) {
+      seen.add(other.slug);
+      out.push({ action: other, status: String(hit.status || "").toLowerCase() });
+    }
+  }
+  return out;
+}
+
 function dispositionTree(a, groups, ctx) {
-  const known = eoLookup(ctx.catalog);
+  const known = actionLookup(ctx.catalog);
   const titles = revokedTitlesFromText(ctx.fr);
   const memoSeen = new Map();
   const own = new Map(); // eo number -> issue key on this action whose rationale cites it
@@ -1122,8 +1215,8 @@ function dispositionTree(a, groups, ctx) {
       let hit = null;
       let issueKey = "";
       let core = "";
-      if (r.kind === "eo") {
-        hit = known.get(r.number) || null;
+      if (r.kind === "eo" || r.kind === "proc") {
+        hit = known.get(r.kind + ":" + r.number) || null;
         if (hit && hit.slug !== a.slug) {
           const p = primaryIssueOf(hit);
           if (p) { issueKey = p.issueKey; core = coreOfKey(p.issueKey); }
@@ -1142,9 +1235,12 @@ function dispositionTree(a, groups, ctx) {
     const verbLabel = g.verb;
     const itemHtml = (it) => {
       const label = it.ref.kind === "eo" ? "EO " + it.ref.number : it.ref.text;
+      const extUrl = !it.hit && (it.ref.kind === "eo" || it.ref.kind === "proc") ? officialActionFallbackUrl(it.ref.kind, it.ref.number, "") : "";
       const name = it.hit
-        ? '<a class="pdx-exec-disp-link" href="/exec/' + esc(encodeURIComponent(it.hit.slug)) + '">' + esc(label) + "</a>"
-        : '<span class="pdx-exec-disp-num">' + esc(label) + "</span>";
+        ? '<a class="pdx-exec-disp-link" data-pdx-exec-ref="local" href="/exec/' + esc(encodeURIComponent(it.hit.slug)) + '">' + esc(label) + "</a>"
+        : (extUrl
+          ? '<a class="pdx-exec-disp-link" data-pdx-exec-ref="official" href="' + esc(extUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + " ↗</a>"
+          : '<span class="pdx-exec-disp-num">' + esc(label) + "</span>");
       // A referenced order on file gets a one-line plain description from its own
       // seeded record (its primary issue line), so visitors see what it put in place.
       const desc = it.hit ? seededOneLiner(it.hit) : "";
@@ -1178,11 +1274,12 @@ function dispositionTree(a, groups, ctx) {
 function standingNoteHtml(a, s, ctx) {
   const note = String(s.note || "");
   const rec = dispositionRecord(note);
-  if (!rec) return '<span class="pdx-exec-stance-text">' + esc(note) + "</span>";
+  const refFallback = /^(?:superseded|revoked|rescinded|amended)$/i.test(String(s.status || "")) ? (s.sourceUrl || "") : "";
+  if (!rec) return '<span class="pdx-exec-stance-text">' + linkActionRefs(note, a, ctx, refFallback) + "</span>";
   const groups = parseDispositionRecord(rec.quote);
   const refs = groups.reduce((n, g) => n + g.refs.length, 0);
   const long = rec.quote.length >= DISPOSITION_LONG_CHARS || refs >= DISPOSITION_LONG_REFS;
-  if (!long || !refs) return '<span class="pdx-exec-stance-text">' + esc(note) + "</span>";
+  if (!long || !refs) return '<span class="pdx-exec-stance-text">' + linkActionRefs(note, a, ctx, refFallback) + "</span>";
   const summary = dispositionSummaryLine(groups);
   const before = rec.before.replace(/[\u2018\u201c'"]\s*$/, "").replace(/\s*reads(?:, in full)?:\s*$/, ":").replace(/\s*$/, " ");
   const after = rec.after.replace(/^\s*/, "");
@@ -1196,14 +1293,24 @@ function standingNoteHtml(a, s, ctx) {
 
 function standingBlock(a, ctx = {}) {
   const st = (a.status || []).filter((s) => s && s.status);
-  if (!st.length) return "";
+  const reverse = actionsSupersededBy(a, ctx.catalog);
+  if (!st.length && !reverse.length) return "";
+  const rows = st.map((s) => "<li><b>" + esc(STANDING_LABEL[s.status] || s.status) + "</b>" +
+    (s.effectiveAt ? " · " + esc(niceDate(s.effectiveAt)) : "") +
+    (s.authority ? " · " + linkActionRefs(s.authority, a, ctx, /^(?:superseded|revoked|rescinded|amended)$/i.test(String(s.status || "")) ? (s.sourceUrl || "") : "") : "") +
+    (s.note ? standingNoteHtml(a, s, ctx) : "") +
+    (s.sourceUrl ? '<p class="pdx-bill-iss-src"><a class="pdx-bill-iss-src-link" href="' + esc(s.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(s.sourceLabel || "Source") + " ↗</a></p>" : "") +
+    "</li>");
+  if (reverse.length) {
+    rows.push('<li data-pdx-exec-supersedes="' + reverse.length + '"><b>Supersedes or revokes earlier ' + (reverse.length === 1 ? "action" : "actions") + ' on file</b>' +
+      '<span class="pdx-exec-stance-text">' + reverse.map((r) => {
+        const verb = r.status === "revoked" || r.status === "rescinded" ? "Revoked" : r.status === "amended" ? "Amended" : "Superseded";
+        return verb + ' <a class="pdx-exec-disp-link" data-pdx-exec-ref="local" href="/exec/' + esc(encodeURIComponent(r.action.slug)) + '">' + esc(r.action.documentId) + "</a>" +
+          (r.action.title ? " (" + esc(r.action.title) + ")" : "");
+      }).join(" · ") + "</span></li>");
+  }
   return '<section class="pdx-bill-issues" data-pdx-exec-standing><h2>Standing</h2><ul>' +
-    st.map((s) => "<li><b>" + esc(STANDING_LABEL[s.status] || s.status) + "</b>" +
-      (s.effectiveAt ? " · " + esc(niceDate(s.effectiveAt)) : "") +
-      (s.authority ? " · " + esc(s.authority) : "") +
-      (s.note ? standingNoteHtml(a, s, ctx) : "") +
-      (s.sourceUrl ? '<p class="pdx-bill-iss-src"><a class="pdx-bill-iss-src-link" href="' + esc(s.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(s.sourceLabel || "Source") + " ↗</a></p>" : "") +
-      "</li>").join("") + "</ul></section>";
+    rows.join("") + "</ul></section>";
 }
 
 function billFileLink(a) {

@@ -92,6 +92,7 @@ import SHARE_INDEX from "../../db/share-index.json" with { type: "json" };
 import BIO_SITES from "../../db/official-bio-sites.json" with { type: "json" };
 import OFFICIAL_CITED from "../../db/raw-ingest-official-cited-2026-11.json" with { type: "json" };
 import DIRECT_CITED from "../../db/raw-ingest-direct-cited-2026-11.json" with { type: "json" };
+import CONFIRMED_CAMPAIGN_HOSTS from "../../db/own-campaign-hosts.json" with { type: "json" };
 // The campaign-pages file (the discovery job's matches, folded in at build time)
 // — read only by the discovery-match rule below, for cp- pages.
 import DISCOVERED from "../../db/raw-ingest-discovered-2026-11.json" with { type: "json" };
@@ -128,6 +129,19 @@ function citedHosts() {
   return { byPid, shared };
 }
 const CITED = citedHosts();
+const CONFIRMED = new Map();
+for (const [pid, list] of Object.entries((CONFIRMED_CAMPAIGN_HOSTS && CONFIRMED_CAMPAIGN_HOSTS.hosts) || {})) {
+  for (const x of list || []) {
+    const h = String((x && x.host) || "").toLowerCase().replace(/^www\d?\./, "");
+    if (!h) continue;
+    if (!CONFIRMED.has(h)) CONFIRMED.set(h, new Set());
+    CONFIRMED.get(h).add(ALIASES[pid] || pid);
+  }
+}
+const confirmedOnlyFor = (host, pid) => {
+  const owners = CONFIRMED.get(host);
+  return Boolean(owners && owners.size === 1 && owners.has(ALIASES[pid] || pid) && !CITED.shared.has(host));
+};
 /** Is `host` cited in the curated data for this politician and nobody else? */
 export const citedOnlyFor = (host, pid) => Boolean(CITED.byPid.get(pid)?.has(host)) && !CITED.shared.has(host);
 
@@ -952,6 +966,7 @@ function ruleOwnership({ link, politicianId, sourceType = "", quotes = [], title
   if (michiganCaucusMemberPage(host, link, t, people)) return { own: true, kind: "legislature_member_page", reason: `${host} is the official Michigan caucus member page naming them` };
   // Campaign / personal site.
   if (hostNames(host, t)) return { own: true, kind: "campaign_site", reason: `${host} names them` };
+  if (confirmedOnlyFor(host, pid)) return { own: true, kind: "campaign_site", reason: host + " is on file as their own confirmed campaign site" };
   if (citedOnlyFor(host, pid)) return { own: true, kind: "campaign_site", reason: `${host} is on file as their own site` };
   if (/\bcampaign\b.*\b(?:own|the politician's own)\b|\(the politician's own\)/i.test(st)) return { own: true, kind: "campaign_site", reason: `${host} was verified as their own campaign site when it was added` };
   if (named()) return { own: true, kind: "named_speaker", reason: `${host} is not their site, but the quote is attributed to them` };

@@ -1034,6 +1034,8 @@
     var sum;
     try { sum = window._issueRecordSummary(issueKey, stance, pool.items); } catch (e) { return null; }
     if (!sum) return null;
+    var TL = window.PDXStanceTimeline;
+    if (TL && typeof TL.applyFlip === 'function') sum = TL.applyFlip(pid, issueKey, sum);
     sum.execPool = pool;
     return sum;
   }
@@ -1257,7 +1259,30 @@
   // president casts no votes and a member issues no orders — but the ordering is
   // declared rather than left to chance, because the day a former member becomes
   // president is the day an undeclared precedence starts double-counting.
+  // Lanes 1 and 2 add a documented flip inside their record summaries. This covers
+  // curated formal actions and topics where the flip is the only scored entry.
   function officialIssue(pid, issueKey) {
+    var ov = officialIssueBase(pid, issueKey);
+    var TL = window.PDXStanceTimeline;
+    if (!ov || !TL || typeof TL.flipFor !== 'function') return ov;
+    var f = TL.flipFor(pid, issueKey);
+    if (!f) return ov;
+    ov.flip = f;
+    if ((ov.record && ov.record.flip) || ov.pending) return ov;
+    var act = ov.officialActions || { consistent: 0, contradicts: 0, total: 0 };
+    var fa = TL.applyFlip(pid, issueKey, act);
+    var tok = TL.band(fa.flipScore);
+    ov.token = tok;
+    ov.verdict = laneVerdict('official', tok, ov.lane === 'exec' ? 'exec' : null);
+    ov.score = fa.flipScore;
+    ov.officialActions = fa;
+    ov.contradictions = fa.contradicts;
+    ov.hasStance = true;
+    if (!ov.sources || !ov.sources.length) ov.sources = ['stance-flip'];
+    return ov;
+  }
+
+  function officialIssueBase(pid, issueKey) {
     var rec = recordSummary(pid, issueKey);
     var warm = recordsWarm(pid);
     var stance = positionStance(pid, issueKey);
@@ -1490,6 +1515,10 @@
         // issue is never silently excluded from its own member's number.
         var w = judgedCountOf(v);
         if (!(typeof w === 'number' && w > 0)) w = 1;
+        if (scope === 'official' && v.flip && window.PDXStanceTimeline) {
+          var fr = v.record || v.officialActions;
+          w = (fr && fr.actionJudged > 0 ? fr.actionJudged : 1) * window.PDXStanceTimeline.FLIP_HEADLINE_WEIGHT;
+        }
         wSum += v.score * w; wN += w;
       }
       if (scope === 'saydo' && v.curated) { sdSup += v.curated.consistent || 0; sdCon += v.curated.contradicts || 0; }
@@ -16322,7 +16351,8 @@
         : (ov.lane === 'exec'
             ? 'No qualifying executive action on this issue is on file yet.'
             : 'No qualifying ' + n.many + ' on this issue are on file yet.');
-      return '<div class="pdxdos-recs" data-pdxdos-empty="1" data-pdxgap-record="empty">' +
+      return ((window.PDXStanceTimeline && ov && ov.flip) ? window.PDXStanceTimeline.flipHtml(pid, issueKey) : '') +
+        '<div class="pdxdos-recs" data-pdxdos-empty="1" data-pdxgap-record="empty">' +
         '<div class="pdxdos-empty">' + esc(empty) + '</div></div>';
     }
     var cov = _dosCoverage(pid, issueKey, ov, items);
@@ -16431,7 +16461,8 @@
     // be asked to stop at it. Same hook shape as the 🧾 column's, an attribute rather
     // than an id, because a dossier is rendered as one HTML string and a duplicated
     // id is a silent scroll to the wrong panel.
-    return '<details class="pdxdos-recs" data-pdxgap-record="items">' +
+    return ((window.PDXStanceTimeline && ov && ov.flip) ? window.PDXStanceTimeline.flipHtml(pid, issueKey) : '') +
+      '<details class="pdxdos-recs" data-pdxgap-record="items">' +
         '<summary><span aria-hidden="true">🏛️</span> ' + esc(sum) +
           ' <span aria-hidden="true">▾</span>' +
           '<span class="pdxdos-recs-list">' + esc(enumTxt) + '</span></summary>' +
@@ -17340,12 +17371,27 @@
     if (/res/.test(mt)) return 'resolution';
     return 'bill';
   }
+  function _dosExecLead(d) {
+    var it = (d && d.item) || {};
+    var ac = String(it.actionClass || '').toLowerCase();
+    var mt = String(it.measureType || '').toLowerCase();
+    var id = String((d && d.ident) || it.documentId || it.number || '').toLowerCase();
+    if (ac === 'vetoed_law' || (d && d.power && d.power.blocks)) return 'Vetoed ';
+    if (ac === 'signed_law' || /^public law\b/.test(id)) return 'Signed into law: ';
+    if (ac === 'proclamation' || mt === 'proclamation' || /^proclamation\b/.test(id)) return 'Issued a proclamation that addresses ';
+    if (ac === 'directive' || /memorand|directive/.test(mt) || /memorand|directive/.test(id)) return 'Issued a presidential directive on ';
+    if (ac === 'executive_order' || mt === 'executive_order' || /^(?:executive order|eo)\b/.test(id)) return 'Signed an order on ';
+    return 'Took executive action on ';
+  }
   function _dosPlainDid(d) {
     var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
     if (s) return s;
-    var t = String((d && d.title) || '').trim();
-    if (t) return 'This was a vote on ' + t.replace(/[.!?]+$/, '') + '.';
-    return '';
+    var t = String((d && d.title) || '').trim().replace(/[.!?]+$/, '');
+    if (!t) return '';
+    if (_dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct))) {
+      return _dosExecLead(d) + t + '.';
+    }
+    return 'This was a vote on ' + t + '.';
   }
   function _dosPlainWhy(d, issueKey) {
     var name = '“' + _dosPlainIssueName(issueKey) + '”';
@@ -18125,14 +18171,20 @@
         '</tr>';
       out += _xlRowHtml(pid, d, p.i);
       var eff = d.effLine || '';
-      var rsn = _dosOneLineReason(d, issueKey, p.vote && p.vote.word, p.kind && p.kind.word, p.dir);
+      var plainDid = _dosPlainDid(d);
+      var rsn = plainDid || _dosOneLineReason(d, issueKey, p.vote && p.vote.word, p.kind && p.kind.word, p.dir);
       out += '<tr class="pdxlg-reasonr" data-pdxlg-reasonr="' + p.i + '">' +
         '<td colspan="5" class="pdxlg-reason" data-pdxlg-reason="1">' + esc(rsn) + '</td></tr>';
-      if (eff) {
+      var effNorm = String(eff).replace(/\s+/g, ' ').trim();
+      var rsnNorm = String(rsn).replace(/\s+/g, ' ').trim();
+      var effAddsDetail = effNorm && rsnNorm.indexOf(effNorm) !== 0 && effNorm.indexOf(rsnNorm.replace(/…$/, '')) !== 0;
+      if (effAddsDetail) {
         out += '<tr class="pdxlg-effr" data-pdxlg-effr="' + p.i + '">' +
           '<td colspan="5" class="pdxlg-eff" data-pdxlg-eff="1">' + esc(eff) + '</td></tr>';
         out += _dosRelRowHtml(pid, issueKey, d, p.i);
-      } else if (d.ptrLine) {
+      } else if (eff) {
+        out += _dosRelRowHtml(pid, issueKey, d, p.i);
+      } else if (d.ptrLine && rsnNorm !== String(d.ptrLine).replace(/\s+/g, ' ').trim()) {
         out += '<tr class="pdxlg-ptrr" data-pdxlg-ptrr="' + p.i + '">' +
           '<td colspan="5" class="pdxlg-ptr" data-pdxlg-ptr="1">' + esc(d.ptrLine) + '</td></tr>';
       }
@@ -23120,6 +23172,28 @@
       }
       add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '', pl.stated_date || '');
     });
+    // Pipeline Two supporting evidence on the merged card (only agreeing directions).
+    try {
+      var supportList = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      supportList.forEach(function (c) {
+        if (!c || c.issueKey !== issueKey || (c.issueStance || c.pos || 'mixed') !== s.side) return;
+        (Array.isArray(c.sources) ? c.sources : []).forEach(function (x) {
+          if (!x || x.pipelineLabel !== 'pipeline_two' || !_gapHttp(x.url || x.link)) return;
+          var u = String(x.url || x.link);
+          var norm = function (v) { return String(v || '').replace(/^[“"']+|[”"']+$/g, '').replace(/…$/, '').replace(/\s+/g, ' ').trim(); };
+          var quote = norm(x.excerpt), clipped = norm(_gapClip(x.excerpt));
+          if (out.some(function (e) {
+            if (e.url !== u) return false;
+            var shown = norm(e.summary);
+            return shown === quote || shown === clipped;
+          })) return;
+          var item = { url: u, label: String(x.label || 'Source'), summary: _gapClip(x.excerpt), from: 'stance' };
+          if (x.date) item.date = String(x.date);
+          out.push(item);
+        });
+      });
+    } catch (eSupport) {}
     return out;
   }
   // WHEN, IN PLAIN WORDS. A Locker item's `date` is the day it was CAPTURED, not
@@ -23237,6 +23311,76 @@
   // reads, sums or scores anything the drawer does not already show; it selects
   // and clips. '' when there is neither evidence nor a vote on file.
   var _GAP_QP_CLIP = 150;
+  // Detect raw floor-procedure / Congressional Record / bill-history jargon that
+  // should never be shown as Quick Proof of what a politician said.
+  var _GAP_QP_PROC_RE = /(?:^Latest Action:\s*|^Became Public Law\b|^Passed (?:the )?(?:Senate|House)\b|^Introduced in the (?:Senate|House)\b|^Referred to the Committee\b|^Reported (?:by|from) the Committee\b|^Motion to (?:reconsider|table|proceed|recommit)\b|\b(?:Senate|House)\s+(?:agreed to|concurred in|passed|rejected|adopted|tabled|invoked cloture)\s+(?:the\s+)?(?:House|Senate|conference|amendment|resolution|bill|H\.|S\.)|\bby Unanimous Consent\b|\bby Voice Vote\b|\bwithout amendment\b|\bpursuant to H\.\s*Res\.\s*\d+|\bS\.\s*Amdt\.\s*\d+\b|\bRecord Vote Number:\s*\d+|\bRoll Call\s*#?\d+\b|\bpassed (?:the )?(?:House|Senate) \d+\s*[–-]\s*\d+)/i;
+  var _GAP_QP_ALLCAPS_HEAD_RE = /^[“"']?[A-Z][A-Z0-9\s'’&,/\-]{10,}:\s+/;
+
+  function _gapQpIsJargon(t) {
+    var s = String(t || '').replace(/\s+/g, ' ').trim();
+    if (!s) return false;
+    return _GAP_QP_PROC_RE.test(s);
+  }
+  function _gapQpCleanSnippet(t) {
+    var s = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    // Strip shouting ALL-CAPS press-release lead headers ("INVESTING IN AMERICA'S...: ")
+    if (_GAP_QP_ALLCAPS_HEAD_RE.test(s)) {
+      var hadOpen = /^[“"']/.test(s);
+      s = s.replace(_GAP_QP_ALLCAPS_HEAD_RE, '').trim();
+      if (hadOpen && /[”"']$/.test(s)) s = s.replace(/[”"']$/, '').trim();
+    }
+    if (_gapQpIsJargon(s)) return '';
+    return s;
+  }
+  function _gapQpExtractQuote(raw) {
+    var s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    // Look for an explicit quoted span inside the stance text ("..." or “...”)
+    var m = /[“"]([^“”"]{18,320})[”"]/.exec(s);
+    if (m && m[1]) {
+      var q = _gapQpCleanSnippet(m[1]);
+      if (q && q.length >= 16) return q;
+    }
+    return '';
+  }
+  function _gapQpLeadHtml(pid, issueKey, st, ev) {
+    if (!st) return '';
+    var row = null;
+    try { row = _dosRowFor(pid, issueKey); } catch (e) { row = null; }
+    var stObj = (row && row.stance) || {};
+    var plainText = String(stObj.text || st.text || '').replace(/\s+/g, ' ').trim();
+    // Look for an explicit quote on the curated stance card first, then in clean evidence excerpts
+    var quote = '';
+    if (st.quote) quote = _gapQpCleanSnippet(st.quote);
+    if (!quote && plainText) quote = _gapQpExtractQuote(plainText);
+    if (!quote && Array.isArray(ev)) {
+      for (var i = 0; i < ev.length; i++) {
+        var c = _gapQpCleanSnippet(ev[i] && ev[i].summary);
+        if (!c) continue;
+        var q2 = _gapQpExtractQuote(c);
+        if (q2) { quote = q2; break; }
+        if (/^[“"]/.test(String(ev[i].summary || '').trim()) && !_GAP_QP_ALLCAPS_HEAD_RE.test(String(ev[i].summary || '').trim())) {
+          quote = c.replace(/^[“"]+|[”"]+$/g, '').trim();
+          break;
+        }
+      }
+    }
+    var explain = plainText && !_gapQpIsJargon(plainText) ? _gapQpCleanSnippet(plainText) : '';
+    if (!quote && !explain) return '';
+    var quoteNorm = quote.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    var expNorm = explain.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    var showExplain = explain && (!quote || (expNorm !== quoteNorm && quoteNorm.indexOf(expNorm) < 0));
+    var out = '<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1">';
+    if (quote) {
+      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1">“' + esc(_gapQpClip(quote)) + '”</blockquote>';
+    }
+    if (showExplain) {
+      out += '<p class="pdxgap-qp-explain" data-pdxgap-qp-explain="1">' + esc(_gapQpClip(explain)) + '</p>';
+    }
+    out += '</div>';
+    return out;
+  }
   function _gapQpClip(t) {
     t = String(t == null ? '' : t).replace(/\s+/g, ' ').trim();
     if (t.length <= _GAP_QP_CLIP) return t;
@@ -23312,21 +23456,24 @@
     var evCount = !evTotal ? '' : (evShown < evTotal
       ? 'Showing ' + evShown + ' of ' + evTotal
       : evTotal + (evTotal === 1 ? ' source' : ' sources'));
+    var leadHtml = _gapQpLeadHtml(pid, issueKey, st, ev);
     var evHtml = ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
+          leadHtml +
           '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
-            if (x.summary && _gapQpClip(x.summary) !== String(x.summary).replace(/\s+/g, ' ').trim()) qpClipped = true;
+            var clean = _gapQpCleanSnippet(x.summary);
+            if (clean && _gapQpClip(clean) !== clean) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
                 (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
-              (x.summary ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(x.summary)) + '</span> ' : '') +
+              (clean ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(clean)) + '</span> ' : '') +
               '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
                 (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
               (_gapDateText(x) ? ' <span class="pdxgap-qp-date">· ' + esc(_gapDateText(x)) + '</span>' : '') + '</li>';
           }).join('') + '</ul>' +
         '</div>'
-      : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>');
+      : (leadHtml ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' + leadHtml + '</div>' : (st ? '' : '<p class="pdxgap-qp-none" data-pdxgap-qp-none="1">No stated position found yet · voting record only</p>'));
     // LATEST MEASURES now sit under the Formal record table (see _gapLatestMeasuresHtml),
     // not inside Quick proof above it.
     var vl = acts ? _gapQpVoteLines(t) : [];
@@ -23368,9 +23515,24 @@
           '<div class="pdxgap-qp-full-b">' + fullBody + '</div>' +
         '</details>'
       : '';
-    return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxgap-qp-ev-n="' + ev.length + '"' +
+    // Pipeline Two leads with its plain-language summary; the verbatim quote follows as evidence.
+    var p2Summary = '';
+    try {
+      var p2list = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      for (var p2i = 0; p2i < p2list.length; p2i++) {
+        var p2c = p2list[p2i];
+        if (p2c && p2c.issueKey === issueKey && p2c.pipelineLabel === 'pipeline_two' && p2c.text &&
+            (!st || !st.side || st.side === (p2c.issueStance || p2c.pos))) {
+          p2Summary = '<p class="pdxgap-qp-p2-summary" data-pdxgap-p2-summary="1" style="margin:0 0 10px;font-weight:600;">' + esc(p2c.text) + '</p>';
+          break;
+        }
+      }
+    } catch (eP2) {}
+    return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxfp-stance="' + escAttr(issueKey) + '" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
+        p2Summary +
         evHtml +
         full +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +

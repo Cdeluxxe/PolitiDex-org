@@ -42,6 +42,8 @@
 // Multi-key is allowed: one source can yield several cards, one per key.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { plainSummary } from "./pipeline-two-summary.mjs";
+import { canonicalPolarityMismatch } from "./pipeline-two-polarity.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
 
@@ -157,53 +159,13 @@ export function punctuationDashes(text) {
   return hits;
 }
 
-// ── Summary ─────────────────────────────────────────────────────────────────
-
-const LEAD_VERB = /^(supports|support|opposes|oppose|backs|defends|favou?rs|rejects|calls for|wants|urges|pushes for|advocates|criticizes|condemns|praises|champions|cosponsors|sponsors)\b/i;
-const LEAD_DIR = { supports: "support", support: "support", backs: "support", defends: "support", favors: "support", favours: "support", champions: "support", cosponsors: "support", sponsors: "support", opposes: "oppose", oppose: "oppose", rejects: "oppose", criticizes: "oppose", condemns: "oppose" };
-
-const lowerFirst = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
-
-function cleanTitle(title) {
-  return String(title ?? "").replace(/\s+/g, " ").trim()
-    .replace(/\s*[\u2012-\u2015]\s*/g, ", ")
-    .replace(/\s+-{1,}\s+/g, ", ")
-    .replace(/[,;:]+$/, "");
-}
-
-/**
- * The plain-outcome summary a Pipeline Two card leads with, and whether it is
- * good enough to publish. Built from the politician, the direction and the
- * drip's short title (the outcome the card is about):
- *   "Roger Williams supports countering Chinese IP theft."
- *   "Pete Stauber opposes DOGE cuts at USPTO."
- */
+/** The plain-outcome summary a Pipeline Two card leads with. */
 export function buildSummary(card, { name = null, issueLabel = null } = {}) {
-  const who = String(name || card?.politician || "").replace(/\s*"[^"]*"\s*|\s*“[^”]*”\s*/g, " ").replace(/\s+/g, " ").trim();
-  const stance = String(card?.polarity || card?.stance || "").toLowerCase();
-  let title = cleanTitle(card?.title);
-  const reasons = [];
-  let lead = null, leadWord = null;
-  const m = LEAD_VERB.exec(title);
-  if (m) {
-    leadWord = m[1].toLowerCase();
-    lead = LEAD_DIR[leadWord] || null;
-    title = title.slice(m[0].length).trim();
-  }
-  if (lead && (stance === "support" || stance === "oppose") && lead !== stance) reasons.push("the title's direction disagrees with the card's direction");
-  if (!title && issueLabel) title = String(issueLabel).replace(/^[^\p{L}\p{N}]+/u, "").trim();
-  if (!who) reasons.push("no politician name for the summary");
-  if (!title) reasons.push("no title or issue label to state the outcome");
-  if (!DIRECTIONS.includes(stance)) reasons.push("no direction for the summary");
-  const phrase = lowerFirst(title);
-  let summary = "";
-  if (who && title && DIRECTIONS.includes(stance)) {
-    if (stance === "mixed") summary = who + " takes a mixed position on " + phrase + ".";
-    else if (leadWord && lead === null) summary = who + " " + leadWord + " " + phrase + ".";
-    else summary = who + (stance === "support" ? " supports " : " opposes ") + phrase + ".";
-  }
-  summary = summary.replace(/\s+/g, " ").trim();
+  const built = plainSummary(card, { name, issueLabel });
+  const summary = built.summary;
+  const reasons = [...built.reasons];
   if (summary) {
+    const title = String(card?.title || "").replace(/\s+/g, " ").trim();
     if (summary.split(" ").length < 4) reasons.push("the summary is too short to state an outcome");
     if (summary.length > 220) reasons.push("the summary is too long to be a plain outcome");
     const q = String(card?.quote || "").replace(/\s+/g, " ").trim();
@@ -407,6 +369,16 @@ export function evaluateCard(card, ctx = {}) {
   if (!sum.ok) review.push(...sum.reasons.map((r) => "summary: " + r));
   gates.dashes = punctuationDashes(sum.summary).length ? "review" : "pass";
 
+  const polarity = canonicalPolarityMismatch({
+    issueKey: key, stance, title: card?.title,
+    summary: typeof card?.summary === "string" ? card.summary : "",
+    quote, name: people[pid]?.n || card?.politician,
+  });
+  if (polarity) {
+    gates.direction = "review";
+    review.push(polarity);
+  }
+
   let gt = null;
   const gtIndex = ctx.groundTruth || LOCKED_GROUND_TRUTH_INDEX;
   if (pidOk && keyOk) {
@@ -418,22 +390,71 @@ export function evaluateCard(card, ctx = {}) {
   }
 
   let duplicate = null;
+  let attaching = false;
+  let conflict = null;
   const nurl = normalizeSourceUrl(url);
   const pk = pid + "|" + key;
   if (pidOk && keyOk) {
     const aliasIds = [pid, rawPid, ...Object.entries(aliases).filter(([, v]) => v === pid).map(([a]) => a)];
     const curated = !!ctx.curatedPairs && aliasIds.some((a) => ctx.curatedPairs.has(a + "|" + key));
     const row = ctx.existingRows?.get(pk);
-    const prior = (ctx.intakeRows?.get(pk) || []).filter((r) => r.decision === "published" || r.decision === "review");
+    const prior = (ctx.intakeRows?.get(pk) || []).filter((r) => r.decision === "published" || r.decision === "review" || r.decision === "attached");
     const batch = ctx.batchSeen?.get(pk) || [];
+    const curatedIds = curated ? [...new Set(aliasIds)].filter((a) => ctx.curatedPairs.has(a + "|" + key)) : [];
+    const curatedDirs = curatedIds.map((a) => ctx.curatedDirections?.get(a + "|" + key) || null);
+    const existingDirection = curated
+      ? (curatedDirs.length && curatedDirs.every((d) => d && d === curatedDirs[0]) ? curatedDirs[0] : null)
+      : (row?.stance || null);
+
+    // Keep both receipts when verified statements disagree. Private admin data only.
+    if (!reasons.length && DIRECTIONS.includes(stance)) {
+      const existing = [];
+      for (const a of curatedIds) {
+        const list = ctx.curatedEvidence?.get(a + "|" + key) || [];
+        for (const e of list) if (DIRECTIONS.includes(e.stance) && e.stance !== stance)
+          existing.push({ kind: "curated", personId: a, ...e });
+      }
+      if (row && row.status !== "withdrawn" && DIRECTIONS.includes(row.stance) && row.stance !== stance) {
+        existing.push({
+          kind: row.pipelineLabel === "pipeline_two" ? "pipeline_two" : "pipeline",
+          ...(Array.isArray(row.evidence) && row.evidence.length ? { evidenceKeys: row.evidence } : {}),
+          personId: pid, stance: row.stance,
+          quote: row.quote || row.text || "",
+          sourceUrl: row.sourceUrl || null, sourceLabel: row.sourceLabel || null,
+          date: row.date || null,
+        });
+      }
+      if (existing.length) conflict = {
+        type: "direction_conflict",
+        issueKey: key,
+        existing,
+        incoming: {
+          kind: "pipeline_two", personId: pid, stance, quote,
+          sourceUrl: url, sourceLabel: card?.sourceLabel || null,
+          date: card?.date || null, sourceLane: lane,
+        },
+      };
+    }
+
     if (row && normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl) duplicate = "already a live card from the same source";
     else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl)) duplicate = "already taken in by Pipeline Two from the same source";
     else if (batch.includes(nurl)) duplicate = "duplicate within this batch (same person, key and source)";
-    else if (curated) review.push("a curated card already covers " + pk + "; not published over it");
-    else if (row && row.status !== "withdrawn") review.push("a live pipeline card already covers " + pk + " from another source; not overwritten");
+    else if (curated || (row && row.status !== "withdrawn")) {
+      if (existingDirection && existingDirection === stance) attaching = true;
+      else {
+        const base = curated
+          ? "a curated card already covers " + pk + "; not published over it"
+          : "a live pipeline card already covers " + pk + " from another source; not overwritten";
+        const detail = existingDirection && existingDirection !== stance
+          ? "; direction conflict: existing " + existingDirection + ", new " + stance
+          : conflict ? "; direction conflict with another existing card" : "";
+        review.push(base + detail);
+      }
+    }
+    else if (row && row.status === "withdrawn") review.push("a withdrawn card already covers " + pk + "; not published over it");
     else if (prior.length) review.push("Pipeline Two already holds " + pk + " from another source");
     else if (batch.length) review.push("this batch already has " + pk + " from another source");
-    gates.dedupe = duplicate ? "duplicate" : review.some((r) => /already/.test(r)) ? "review" : "pass";
+    gates.dedupe = duplicate ? "duplicate" : review.some((r) => /already/.test(r)) ? "review" : attaching ? "attach" : "pass";
   }
 
   let confidence = 0.95;
@@ -448,9 +469,10 @@ export function evaluateCard(card, ctx = {}) {
   else if (duplicate) decision = "duplicate";
   else if (review.length) decision = "review";
   else if (confidence < AUTO_PUBLISH_MIN) { decision = "review"; review.push("confidence " + confidence + " is below the auto-publish minimum " + AUTO_PUBLISH_MIN); }
+  else if (attaching) decision = "attached";
   else decision = "published";
 
-  if ((decision === "published" || decision === "review") && ctx.batchSeen) {
+  if ((decision === "published" || decision === "review" || decision === "attached") && ctx.batchSeen) {
     const arr = ctx.batchSeen.get(pk) || [];
     arr.push(nurl);
     ctx.batchSeen.set(pk, arr);
@@ -462,6 +484,7 @@ export function evaluateCard(card, ctx = {}) {
     date: card?.date || null, confidence, decision,
     reasons: decision === "duplicate" ? [duplicate] : [...reasons, ...review],
     gates, speaker, groundTruth: gt, cardHash: cardHash(pid, key, url, quote),
+    conflict: decision === "rejected" ? null : conflict,
   };
 }
 
