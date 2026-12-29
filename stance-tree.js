@@ -509,12 +509,19 @@
   // The measure names and titles behind one leaf, off the drawer's own list.
   // Memoised on the house epoch idiom; any throw answers with no titles, so the
   // failure mode is a row the label alone must find, never an invented hit.
+  function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
   var _findTitleCache = {}, _findTitleEpoch = -1;
   function measureTextsOf(pid, key) {
     var ep = 0;
     try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
     if (_findTitleEpoch !== ep) { _findTitleCache = {}; _findTitleEpoch = ep; }
-    var ck = String(pid || '') + '||' + String(key || '');
+    var ck = String(pid || '') + '||' + String(key || '') + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_findTitleCache, ck)) return _findTitleCache[ck];
     var out = [];
     try {
@@ -560,7 +567,7 @@
     var ep = 0;
     try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
     if (_findSubjEpoch !== ep) { _findSubjCache = {}; _findSubjEpoch = ep; }
-    var ck = String(pid || '') + '||' + String(key || '') + '||' + subj;
+    var ck = String(pid || '') + '||' + String(key || '') + '||' + subj + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_findSubjCache, ck)) return _findSubjCache[ck];
     var yes = false;
     try {

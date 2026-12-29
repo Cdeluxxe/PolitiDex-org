@@ -233,7 +233,7 @@
       var pipe = _pipelineFor(id, p);
       if (!pipe) return curated;
       if (_mergeEpoch !== _epoch) { _mergeCache = {}; _mergeEpoch = _epoch; }
-      var mk = String(id == null ? '' : id) + '||' + String((p && p.name) || '');
+      var mk = String(id == null ? '' : id) + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_mergeCache, mk) && _mergeCache[mk].c === curated) return _mergeCache[mk].v;
       var taken = {};
       (curated || []).forEach(function (s) { if (s && s.issueKey) taken[s.issueKey] = 1; });
@@ -442,13 +442,20 @@
     // in the app reads `pm[issueKey].stance` and nothing writes — and the shared
     // reference is what makes the memo worth having.
     var _pmCache = {}, _pmEpoch = 0;
+    function _pdxLensTag() {
+      try {
+        var VR = window.PDXVotingRecord;
+        if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+      } catch (e) {}
+      return 'all';
+    }
     function _polPositionMapMemo(id, p) {
       var ep = _epoch;
       if (_pmEpoch !== ep) { _pmCache = {}; _pmEpoch = ep; }
       // The name is part of the key: _resolveStanceList falls back to a slug of the
       // display name, so the same id with a different profile can resolve a
       // different list. Cheap to include, and it removes the one way this could lie.
-      var k = String(id == null ? '' : id) + '||' + String((p && p.name) || '');
+      var k = String(id == null ? '' : id) + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_pmCache, k)) return _pmCache[k];
       var v = _polPositionMap(id, p);
       _pmCache[k] = v;
@@ -1093,6 +1100,9 @@
       return o;
     }
     window._pdxHeadlineVerdict = _pdxHeadlineVerdict;
+    // One shared list of the five Word vs Action tier words, so no surface restates them.
+    window._PDX_WVA_TIER_LABELS = _HEADLINE_TIERS.map(function (t) { return t.label; });
+    window._pdxWvaTierLabel = function (pct) { var h = _pdxHeadlineVerdict(pct); return h ? h.label : ''; };
     window._pdxHeadlineDescriptor = _pdxHeadlineDescriptor;
     window._PDX_MATCH_BACKED_MIN = _MATCH_BACKED_MIN;
     window._PDX_MATCH_MIXED_MIN = _MATCH_MIXED_MIN;

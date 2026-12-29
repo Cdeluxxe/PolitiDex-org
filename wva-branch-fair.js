@@ -40,29 +40,41 @@
     return String(id || '').trim().toLowerCase();
   }
 
+  // THE SLOT VALUE IS THE TOPIC'S ACTUAL MATCH PERCENTAGE (Colt, Dec 28 2026:
+  // "We got rid of that and it should be the actual"). A topic used to be
+  // snapped to its label: consistent 1, mixed 0.5, contradicts 0. Trump's
+  // states_federal_power is 83% matched in Focused but labelled mixed, so it
+  // counted 0.5. Now the slot is the topic's own score: test.score / 100, then
+  // aligned / total, then pct. The label is only the fallback when the topic
+  // carries no numeric score, and it still names the bucket and the word.
+  function bucketFromToken(tk) {
+    if (tk === 'consistent' || tk === 'backed' || tk === 'aligned') return 'consistent';
+    if (tk === 'mixed') return 'mixed';
+    if (tk === 'contradicts' || tk === 'contradicted' || tk === 'opposed') return 'contradicts';
+    return '';
+  }
+  function bucketFromRatio(v) {
+    return v >= 0.8 ? 'consistent' : (v >= 0.4 ? 'mixed' : 'contradicts');
+  }
   function slotValueFromEntry(entry) {
     if (!entry || typeof entry !== 'object') return null;
     var tk = (entry.test && entry.test.token) || entry.token || entry.outcome || '';
     tk = String(tk).toLowerCase();
-    if (tk === 'consistent' || tk === 'backed' || tk === 'aligned') {
-      return { value: 1, bucket: 'consistent' };
+    var bucket = bucketFromToken(tk);
+    var value = null;
+    if (entry.test && typeof entry.test.score === 'number' && isFinite(entry.test.score)) {
+      value = clamp(entry.test.score / 100, 0, 1);
+    } else if (typeof entry.score === 'number' && isFinite(entry.score)) {
+      value = clamp(entry.score / 100, 0, 1);
+    } else if (typeof entry.aligned === 'number' && typeof entry.total === 'number' && entry.total > 0) {
+      value = clamp(entry.aligned / entry.total, 0, 1);
+    } else if (typeof entry.pct === 'number' && isFinite(entry.pct)) {
+      value = clamp(entry.pct / 100, 0, 1);
     }
-    if (tk === 'mixed') {
-      return { value: 0.5, bucket: 'mixed' };
-    }
-    if (tk === 'contradicts' || tk === 'contradicted' || tk === 'opposed') {
-      return { value: 0, bucket: 'contradicts' };
-    }
-    if (typeof entry.aligned === 'number' && typeof entry.total === 'number' && entry.total > 0) {
-      var ratio = clamp(entry.aligned / entry.total, 0, 1);
-      var b = ratio >= 0.8 ? 'consistent' : (ratio >= 0.4 ? 'mixed' : 'contradicts');
-      return { value: ratio, bucket: b };
-    }
-    if (typeof entry.pct === 'number' && isFinite(entry.pct)) {
-      var p = clamp(entry.pct / 100, 0, 1);
-      var pb = p >= 0.8 ? 'consistent' : (p >= 0.4 ? 'mixed' : 'contradicts');
-      return { value: p, bucket: pb };
-    }
+    if (value !== null) return { value: value, bucket: bucket || bucketFromRatio(value) };
+    if (bucket === 'consistent') return { value: 1, bucket: 'consistent' };
+    if (bucket === 'mixed') return { value: 0.5, bucket: 'mixed' };
+    if (bucket === 'contradicts') return { value: 0, bucket: 'contradicts' };
     return null;
   }
 
@@ -424,15 +436,17 @@
   // ── ALL ACTIONS / ALL VOTES: HOW THE COMBINED SCORE IS CHOSEN ─────────────
   // The one place the combined lens's headline is decided, so switching the rule
   // is a change here only.
-  //   'pooled' (current): the ramped topic score of the whole record, as before.
-  //   'weighted': the action-count-weighted average of the Focused and
-  //               Multi-Topic / Omnibus scores (falls back to pooled when either
-  //               subgroup has no published score).
-  // The pooled score can land outside the two subgroup scores because a topic's
+  //   'pooled': the ramped topic score of the whole record.
+  //   'weighted' (current, Colt approved Dec 28 2026): the action-count-weighted
+  //               average of the Focused and Multi-Topic / Omnibus scores,
+  //               All = (F * nF + M * nM) / (nF + nM), so All always falls
+  //               between the two lens scores. Falls back to pooled when either
+  //               subgroup has no published score.
+  // The pooled score could land outside the two subgroup scores because a topic's
   // evidence weight is capped at 1.0 once it has 4+ actions: a topic in both
   // subgroups carries its weight in each of them but only once, capped, in the
-  // pooled score. Left as 'pooled' until the owner decides.
-  var ALL_LENS_RULE = 'pooled';
+  // pooled score.
+  var ALL_LENS_RULE = 'weighted';
   function combineLensScore(pid, out) {
     var pooled = out.all;
     if (ALL_LENS_RULE !== 'weighted') return pooled;
@@ -581,7 +595,7 @@
         var rec = raw[k];
         if (!rec) continue;
         var topicCount = typeof VR.measureTopicCount === 'function' ? VR.measureTopicCount(rec, pid) : 0;
-        if (topicCount < 3) continue;
+        if (topicCount <= ((VR && VR.focusedMaxTopics) || 3)) continue;
         var mk = typeof VR._measureKey === 'function' ? VR._measureKey(rec) : String(rec.number || rec.measureId || k);
         if (seenMeasure[mk]) continue;
         var issueKeys = [];

@@ -4362,8 +4362,8 @@
           // 70–84 Mostly backs it up · 50–69 Mixed · 30–49 Mostly contradicts ·
           // <30 Contradicted); the three-way token word is only the fallback.
           var waHv = (typeof wa.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') ? window._pdxHeadlineVerdict(wa.pct) : null;
-          var waWord = waHv ? ({ backed_up: 'Backed up', mostly_backed: 'Mostly backs it up', mixed: 'Mixed', mostly_contradicts: 'Mostly contradicts', contradicted: 'Contradicted' }[waHv.tier] || '')
-            : ({ consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' }[wa.token] || '');
+          var waWord = waHv ? (waHv.label || '')
+            : ({ consistent: 'Backed up', mixed: 'Mixed record', contradicts: 'Says one thing, does another' }[wa.token] || '');
           out.wordaction = {
             value: (wa.pct !== null) ? (wa.pct + '%' + (waWord ? ' · ' + waWord : ''))
               : (waWarm ? _NAV_PEND : (wa.coverage.tested ? 'Not enough on file' : 'Untested')),

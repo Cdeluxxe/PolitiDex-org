@@ -3155,12 +3155,19 @@
     // The politician-side input for record mode: { issueKey → signal }, built
     // once per politician per derivation epoch (PDXDataEpoch bumps the moment a
     // vote pack lands, so this can never serve a stale read of a warm record).
+    function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
     var _armCache = {}, _armEpoch = -1;
     function _alignRecordSideMap(pid) {
       var ep = 0;
       try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
       if (ep !== _armEpoch) { _armCache = {}; _armEpoch = ep; }
-      var k = String(pid == null ? '' : pid);
+      var k = String(pid == null ? '' : pid) + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_armCache, k)) return _armCache[k];
       var out = { sides: {}, rows: 0, read: 0, warm: _alignRecordWarm(pid) };
       try {

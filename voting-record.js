@@ -669,12 +669,12 @@
       } catch (e) {}
       return true;
     },
-    // ── BILL-FOCUS LENS (All votes | Focused 1–2 | Bundled 3+) ────────────────
+    // ── BILL-FOCUS LENS (All votes | Focused 1–3 | Bundled 4+) ────────────────
     // Read-time view over a member's kept records by distinct topic breadth per
     // measure. NO WEIGHTS EVER: every distinct issueKey on a measure counts as 1.
     //   · 'all'     (default) — every kept record, identical to unfiltered scoring
     //   · 'focused'           — mapped measures covering 1 or 2 distinct topics
-    //   · 'bundled'           — mapped measures covering 3 or more distinct topics
+    //   · 'bundled'           — mapped measures covering 4 or more distinct topics
     // Switching the lens invalidates derivation caches via PDXDataChanged() and
     // notifies UI surfaces with 'pdx-bill-focus-changed'.
     BILL_FOCUS_LENSES: ['all', 'focused', 'bundled'],
@@ -722,6 +722,10 @@
       var entry = bmap[this._measureKey(r)];
       return entry && entry.count > localN ? entry.count : localN;
     },
+    // THE FOCUSED / MULTI-TOPIC LINE (Colt, Dec 28 2026): a measure mapped to
+    // 1–3 distinct topics is Focused; 4 or more is Multi-Topic / Omnibus.
+    // The one shared constant; other files read PDXVotingRecord.focusedMaxTopics.
+    focusedMaxTopics: 3,
     billFocusLens: function () { return this._billFocusLens || 'all'; },
     billFocusCounts: function (id) {
       var key = canonPid(id);
@@ -736,7 +740,7 @@
         var b = entry && entry.count > localN ? entry.count : localN;
         if (b >= 1) {
           all++;
-          if (b <= 2) focused++;
+          if (b <= this.focusedMaxTopics) focused++;
           else bundled++;
         }
       }
@@ -761,13 +765,15 @@
       if (next === prev) return fn();
       this._billFocusLens = next;
       this._lensFilteredCache = {};
-      try { if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged(); } catch (e) {}
+      // A temporary lens read is not a data change. Bumping the derivation epoch
+      // here threw away every memoized row model twice per lens, and lensScores
+      // reads three lenses, so one headline recomputed the whole profile over and
+      // over. Caches that depend on the lens put the lens in their own key instead.
       try {
         return fn();
       } finally {
         this._billFocusLens = prev;
         this._lensFilteredCache = {};
-        try { if (typeof window.PDXDataChanged === 'function') window.PDXDataChanged(); } catch (e) {}
       }
     },
     memberRecords: function (id) {
@@ -785,7 +791,7 @@
         var entry = bmap[this._measureKey(r)];
         var localN = this._distinctIssueCount(r);
         var b = entry && entry.count > localN ? entry.count : localN;
-        if (lens === 'focused' ? (b >= 1 && b <= 2) : (b >= 3)) out.push(r);
+        if (lens === 'focused' ? (b >= 1 && b <= this.focusedMaxTopics) : (b > this.focusedMaxTopics)) out.push(r);
       }
       this._lensFilteredCache[ck] = out;
       return out;
@@ -1814,7 +1820,7 @@
     var n = vrBillTopicCount(item, pid);
     if (n <= 0) return '';
     var ex = rwItemIsExec(item);
-    if (n >= 3) {
+    if (n > ((PDXVotingRecord && PDXVotingRecord.focusedMaxTopics) || 3)) {
       var lbl = ex ? ('Multi-action · ' + n + ' topics') : ('Omnibus · ' + n + ' topics');
       var tip = (ex ? 'Broad multi-topic executive action' : 'Omnibus / multi-action bill') + ' covering ' + n + ' distinct issues.';
       return '<span class="vr-tag vr-omni-tag vr-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">' +
@@ -3446,21 +3452,29 @@
     var n = res.tested.length;
     res.publishable = n >= minItems && res.weight >= minWeight;
     if (res.publishable) {
-      res.pct = typeof WA.directionPct === 'function' ? WA.directionPct(res.counts, n)
-        : Math.round(100 * ((res.counts.consistent || 0) + (res.counts.mixed || 0) / 2) / n);
+      // Average each tested topic's own match percentage (score), not its label.
+      // A topic with no numeric score falls back to its label's value.
+      var sSum = 0, sN = 0;
+      res.tested.forEach(function (t) {
+        var sc = (typeof t.score === 'number' && isFinite(t.score)) ? t.score
+          : (t.token === 'consistent' ? 100 : (t.token === 'mixed' ? 50 : (t.token === 'contradicts' ? 0 : null)));
+        if (sc === null) return;
+        sSum += Math.max(0, Math.min(100, sc)); sN++;
+      });
+      res.pct = sN ? Math.round(sSum / sN) : null;
       res.token = (typeof window._pdxMatchBand === 'function' && window._pdxMatchBand(res.pct)) || null;
     }
     return res;
   }
 
-  var SR_TOKEN_WORD = { consistent: 'Backed up', mixed: 'Mixed', contradicts: 'Contradicted' };
+  var SR_TOKEN_WORD = { consistent: 'Backed up', mixed: 'Mixed record', contradicts: 'Says one thing, does another' };
   // Overall state-record headline word on the five-tier ladder (≥85 Backed up ·
   // 70–84 Mostly backs it up · 50–69 Mixed · 30–49 Mostly contradicts · <30
   // Contradicted). Per-topic words stay SR_TOKEN_WORD.
   function srHeadlineWord(r) {
     if (r && typeof r.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') {
       var hv = window._pdxHeadlineVerdict(r.pct);
-      if (hv) return { backed_up: 'Backed up', mostly_backed: 'Mostly backs it up', mixed: 'Mixed', mostly_contradicts: 'Mostly contradicts', contradicted: 'Contradicted' }[hv.tier] || '';
+      if (hv) return hv.label || '';
     }
     return (r && r.token && SR_TOKEN_WORD[r.token]) || '';
   }
@@ -3873,7 +3887,7 @@
   // read under changes. A key with no `parent` behaves exactly as before.
   // PARENT BORROW IS DECIDED ON THE FULL RECORD. A specific key borrows its
   // parent's actions only when the person has NO actions of its own on that key
-  // anywhere in the record. The bill-focus lens (Focused 1–2 / Bundled 3+) filters
+  // anywhere in the record. The bill-focus lens (Focused 1–3 / Bundled 4+) filters
   // memberRecords, so asking the filtered list alone let a subgroup borrow parent
   // actions that the All view, which saw the key's own action, did not count.
   // Now every lens asks the same question of the unfiltered record.

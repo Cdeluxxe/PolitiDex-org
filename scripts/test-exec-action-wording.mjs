@@ -112,7 +112,7 @@ for (const page of ["index.html", "person.html"]) {
 }
 
 console.log("\n── 3b · executive action scope: Filter by action scope / Multi-Topic / callout / consistency");
-for (const s of ["(ex ? 'Filter by action scope' : 'Filter by bill type')", "label: ex ? 'Multi-Topic' : 'Omnibus Bills'", "sub: ex ? '1\\u20132 topics' : 'non-omnibus'", "(ex ? 'Multi-Topic Action Callout' : 'Omnibus Packaging Callout')", "data-pdxv3-deck-exec", "execOnly(pid) ? 'Multi-topic score drop' : 'Omnibus score drop'", "(exH ? 'Multi-Topic Score' : 'Omnibus Score')"]) {
+for (const s of ["(ex ? 'Filter by action scope' : 'Filter by bill type')", "label: ex ? 'Multi-Topic' : 'Omnibus Bills'", "sub: ex ? '1\\u20133 topics' : 'non-omnibus'", "(ex ? 'Multi-Topic Action Callout' : 'Omnibus Packaging Callout')", "data-pdxv3-deck-exec", "execOnly(pid) ? 'Multi-topic score drop' : 'Omnibus score drop'", "(exH ? 'Multi-Topic Score' : 'Omnibus Score')"]) {
   ok(v3.includes(s), "compact-wva-v3.js carries " + s);
 }
 ok(/Broad executive orders can cover several unrelated issues at once, and multi-topic bills reach a president or governor/.test(v3), "executive callout copy is tailored to the executive branch");

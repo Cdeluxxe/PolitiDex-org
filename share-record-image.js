@@ -4647,7 +4647,7 @@
         recordVal: onRecN !== null ? (onRecN + ' issues') : 'On file',
         recordSub: 'have a formal record on file' + (wva.tested !== undefined ? ' · ' + wva.tested + ' of ' + wva.scorable + ' tested by Direction Match' : ''),
         votesVal: votesAll !== null ? (votesAll + ' votes') : (actsN !== null ? actsN + ' acts' : 'On file'),
-        votesSub: scope === 'focused' ? (profileIsExec(pid) ? 'focused 1–2 topic actions on file' : 'focused non-omnibus votes on file')
+        votesSub: scope === 'focused' ? (profileIsExec(pid) ? 'focused 1–3 topic actions on file' : 'focused non-omnibus votes on file')
           : scope === 'bundled' ? (profileIsExec(pid) ? 'multi-topic actions on file' : 'omnibus bill votes on file')
           : 'every roll-call vote on file',
         votesLabel: scope === 'focused' ? (profileIsExec(pid) ? 'Focused actions' : 'Focused votes')

@@ -1008,6 +1008,13 @@
   // different question with a different answer, and the current-term slice sits
   // directly beside the all-time figure it is compared against. A cache blind to
   // the scope publishes the all-time number under the current-term heading.
+  function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
   var _erfCache = {}, _erfEpoch = 0;
   function _erfRaw(pid) {
     try { return (window.EXEC_ACTIONS || {})[norm(pid)] || null; } catch (e) { return null; }
@@ -1016,7 +1023,7 @@
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_erfEpoch !== ep) { _erfCache = {}; _erfEpoch = ep; }
     var raw = _erfRaw(pid);
-    var k = norm(pid) + '||' + String(issueKey || '') + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + String(issueKey || '') + '||' + execTermScope().key + '||' + _pdxLensTag();
     var hit = _erfCache[k];
     if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1)) return hit.val;
     var v = execRecordsFor(pid, issueKey);
@@ -1136,9 +1143,41 @@
   // row prints a count share. Where the two disagree (a procedural vote weighs
   // less than it counts), the verdict follows the printed percentage, so nothing
   // under 95% can read as Backed up. Only a directional token is re-banded.
+  // FIVE-TIER TOPIC BUCKET (Colt, Dec 28 2026). A topic's bucket now follows the
+  // same five-tier ladder as the headline (_pdxHeadlineVerdict), applied to the
+  // topic's actual percentage, and the three buckets group those tiers:
+  //   85–100 Backed up            -> consistent
+  //   70–84  Mostly backs it up   -> consistent
+  //   50–69  Mixed record         -> mixed
+  //   30–49  Mostly contradicts   -> contradicts
+  //    0–29  Says one thing, does another -> contradicts
+  // So 63% is Mixed record (it used to read Contradicted) and 88% is Backed up
+  // (it used to read Mixed). The word itself comes from topicTierLabel().
+  function tierBucket(score) {
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    var h = window._pdxHeadlineVerdict(score);
+    if (!h) return null;
+    if (h.tier === 'backed_up' || h.tier === 'mostly_backed') return 'consistent';
+    if (h.tier === 'mixed') return 'mixed';
+    return 'contradicts';
+  }
+  // The full five-tier descriptor (label, icon, colour) for a directional topic.
+  function topicTierOf(tok, score) {
+    if (tok !== 'consistent' && tok !== 'mixed' && tok !== 'contradicts') return null;
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    return window._pdxHeadlineVerdict(score) || null;
+  }
+  function topicTierLabel(score) {
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    var h = window._pdxHeadlineVerdict(score);
+    return h ? h.label : null;
+  }
   function bandToken(tok, score) {
     if (tok !== 'consistent' && tok !== 'mixed' && tok !== 'contradicts') return tok;
-    if (typeof score !== 'number' || typeof window._pdxMatchBand !== 'function') return tok;
+    if (typeof score !== 'number') return tok;
+    var tb = tierBucket(score);
+    if (tb) return tb;
+    if (typeof window._pdxMatchBand !== 'function') return tok;
     return window._pdxMatchBand(score) || tok;
   }
 
@@ -6282,7 +6321,8 @@
       // ── VERDICT ── one per issue, and `basis` names which record produced it, so a
       // surface can say "tested by the formal record" or "tested by the public record"
       // instead of leaving a reader to guess which engine spoke.
-      verdict: { token: tok, label: v.label, cls: v.cls, ico: v.ico, color: v.color, score: score, basis: basis,
+      verdict: { token: tok, label: ((tok === 'consistent' || tok === 'mixed' || tok === 'contradicts') && topicTierLabel(score)) || v.label, cls: v.cls, ico: (topicTierOf(tok, score) || v).ico, color: (topicTierOf(tok, score) || v).color, score: score, basis: basis,
+        tier: ((tok === 'consistent' || tok === 'mixed' || tok === 'contradicts') && typeof score === 'number' && typeof window._pdxHeadlineVerdict === 'function' && window._pdxHeadlineVerdict(score)) ? window._pdxHeadlineVerdict(score).tier : null,
         strengthTag: (ov.record && ov.record.strengthTag) || '',
         judgedBills: (ov.record && ov.record.judgedBills) || 0 },
       // ── the public record, as an input ──
@@ -6356,7 +6396,7 @@
     // pool lands — which recomputes the rows off data that now exists.
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_rowsEpoch !== ep) { _rowsCache = {}; _rowsEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key + '||' + _rowsExecFp(pid);
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _rowsExecFp(pid) + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_rowsCache, k)) return _rowsCache[k];
     var v = issuesWithSignal(pid, 'combined').map(function (x) { return issueRow(pid, x); });
     _rowsCache[k] = v;
@@ -6518,7 +6558,7 @@
   function profileCounts(pid, p) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_pcEpoch !== ep) { _pcCache = {}; _pcEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_pcCache, k)) return _pcCache[k];
     var v = _profileCountsBuild(pid, p);
     if (!v.warming) _pcCache[k] = v;
@@ -8170,14 +8210,20 @@
     // the vocabulary is unreachable, so the row still states a result either way.
     var bucket = _dosBucket(r);
     var word = (bucket && bucket.short) ? bucket.short : v.label;
+    // The topic's word is the headline's five-tier word for its own percentage.
+    if (r && r.tested && (tok === 'consistent' || tok === 'mixed' || tok === 'contradicts')) {
+      var tl = topicTierLabel(v.score);
+      if (tl) word = tl;
+    }
     // The metric's NAME travels with the lane that produced it. "Direction match"
     // is ⚖️ Word vs Action's name for formal-record agreement and it is reserved for
     // exactly that; a row the public record decided says so instead of borrowing a
     // name for arithmetic it did not do.
     var metric = pubBasis ? 'Public-record match' : 'Direction match';
     if (r && r.tested && typeof v.score === 'number') {
-      return { state: 'tested', pct: v.score, metric: metric, label: word, ico: v.ico,
-               color: v.color, cls: v.cls, why: '', bucket: bucket,
+      var tt = topicTierOf(tok, v.score);
+      return { state: 'tested', pct: v.score, metric: metric, label: word, ico: (tt || v).ico,
+               color: (tt || v).color, cls: v.cls, why: '', bucket: bucket, tier: tt ? tt.tier : null,
                shape: 'tested', held: _stHeld(r), invite: null,
                strengthTag: v.strengthTag || '', judgedBills: v.judgedBills || 0 };
     }
@@ -10151,7 +10197,7 @@
   function baselineRows(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_blEpoch !== ep) { _blCache = {}; _blMerged = {}; _blEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_blCache, k)) return _blCache[k];
     var out = [];
     try {
@@ -10188,7 +10234,7 @@
   function baselinePositions(pid, p) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_blEpoch !== ep) { _blCache = {}; _blMerged = {}; _blEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key + '||' + String((p && p.name) || '');
+    var k = norm(pid) + '||' + execTermScope().key + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_blMerged, k)) return _blMerged[k];
     var out = {};
     var stated = {};
@@ -12674,7 +12720,8 @@
       }
       if (n <= 0) return '';
       var isExec = !!(d.lane === 'exec' || (it.kind && /exec|order|sign|veto/i.test(String(it.kind))));
-      if (n >= 3) {
+      var focusMax = (window.PDXVotingRecord && window.PDXVotingRecord.focusedMaxTopics) || 3;
+      if (n > focusMax) {
         var lbl = isExec ? 'Multi-action' : 'Omnibus';
         var tip = (isExec ? 'Broad multi-action executive measure' : 'Omnibus / multi-issue bill') + ' covering ' + n + ' topics';
         return '<span class="pdxdos-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">🧩 ' + lbl + '</span>';
@@ -14536,7 +14583,7 @@
     if (_insSprEpoch !== ep) { _insSprCache = {}; _insSprEpoch = ep; }
     var sc = '';
     try { sc = execTermScope().key; } catch (e) { sc = ''; }
-    var k = norm(pid) + '||' + String(issueKey || '') + '||' + sc;
+    var k = norm(pid) + '||' + String(issueKey || '') + '||' + sc + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_insSprCache, k)) return _insSprCache[k];
     var v = _insSpreadRaw(pid, issueKey, ov);
     _insSprCache[k] = v;

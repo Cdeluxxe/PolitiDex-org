@@ -34,11 +34,11 @@ const itemsIn = (w, lens) => inLens(w, lens, () => (w._pdxRecordIssueItems(PID, 
 
 eq(boot().ISSUE_MAP[CHILD].parent, PARENT, "border_wall declares border_security as its parent");
 
-// 1 · the child has its own action, but only in the Multi-Topic group (3 topics).
+// 1 · the child has its own action, but only in the Multi-Topic group (4 topics).
 //     Focused must NOT borrow the parent's Focused actions.
 {
   const w = setup([
-    vote(1, [CHILD, "deportations", "immig_legal"]),          // own, bundled
+    vote(1, [CHILD, "deportations", "immig_legal", "immig_workers"]), // own, multi-topic (4 topics)
     vote(2, [PARENT]), vote(3, [PARENT]), vote(4, [PARENT], "nay"), // parent, focused
   ]);
   const all = sumIn(w, "all");
@@ -54,7 +54,7 @@ eq(boot().ISSUE_MAP[CHILD].parent, PARENT, "border_wall declares border_security
 {
   const w = setup([
     vote(1, [CHILD]),
-    vote(2, [PARENT, "deportations", "immig_legal"]), vote(3, [PARENT, "deportations", "immig_legal"]),
+    vote(2, [PARENT, "deportations", "immig_legal", "immig_workers"]), vote(3, [PARENT, "deportations", "immig_legal", "immig_workers"]),
   ]);
   const bun = sumIn(w, "bundled");
   ok(!bun || bun.total === 0, `Multi-Topic does not borrow parent actions when the child has its own elsewhere (got ${bun && bun.total})`);
@@ -66,7 +66,7 @@ eq(boot().ISSUE_MAP[CHILD].parent, PARENT, "border_wall declares border_security
 {
   const w = setup([
     vote(2, [PARENT]), vote(3, [PARENT]),
-    vote(4, [PARENT, "deportations", "immig_legal"]),
+    vote(4, [PARENT, "deportations", "immig_legal", "immig_workers"]),
   ]);
   eq((sumIn(w, "all") || {}).total, 3, "All borrows all three parent actions");
   eq((sumIn(w, "focused") || {}).total, 2, "Focused borrows the two focused parent actions");

@@ -65,13 +65,13 @@
       return VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null;
     } catch (e) { return null; }
   }
-  // ── PROFILE DEFAULT LENS: Focused (1–2) ──────────────────────────────────
+  // ── PROFILE DEFAULT LENS: Focused (1–3) ──────────────────────────────────
   // The engine (PDXVotingRecord) keeps 'all' as its own default, so /compare,
   // the homepage and every non-profile reader of memberRecords() stay
   // unfiltered. Only the profile's compact Word vs Action header opts in to
   // 'focused' as the landing lens, once per member, and only while the visitor
   // has not tapped a pill themselves. A member with mapped votes but 0 Focused
-  // (1–2) votes lands on 'all' so no profile opens on an empty view.
+  // (1–3) votes lands on 'all' so no profile opens on an empty view.
   // Dec 22, 2026: profiles now land on 'all' (All Actions / All Votes combined).
   // Dec 26, 2026: lawmakers land on 'focused' (Focused bills, non-omnibus) with
   // the deck one tap away from All Votes. Executive officials keep their
@@ -115,7 +115,7 @@
     if (isFirstTipSeen()) return '';
     if (ex) {
       return '<div class="pdxv3-first-tip pdxv3-deck-tip" data-pdxv3-first-tip="1" role="note">' +
-        '<b>Why are these numbers different?</b> Each card scores a different set of executive actions — narrow 1–2 topic actions versus broad 3+ topic executive orders and multi-topic bills signed or vetoed. ' +
+        '<b>Why are these numbers different?</b> Each card scores a different set of executive actions — narrow 1–3 topic actions versus broad 4+ topic executive orders and multi-topic bills signed or vetoed. ' +
         'Tap a card to switch the score.' +
       '</div>';
     }
@@ -133,8 +133,8 @@
     var ex = execOnly(pid);
     var pills = [
       { id: 'all',     label: ex ? 'All Actions' : 'All Votes', sub: 'combined', n: lc.all },
-      { id: 'focused', label: 'Focused',       sub: ex ? '1\u20132 topics' : 'non-omnibus', n: lc.focused },
-      { id: 'bundled', label: ex ? 'Multi-Topic' : 'Omnibus Bills', sub: '3+ topics', n: lc.bundled }
+      { id: 'focused', label: 'Focused',       sub: ex ? '1\u20133 topics' : 'non-omnibus', n: lc.focused },
+      { id: 'bundled', label: ex ? 'Multi-Topic' : 'Omnibus Bills', sub: '4+ topics', n: lc.bundled }
     ];
     var btns = '';
     // 3-card rotating deck. Ring order All Votes -> Focused -> Omnibus Bills:
@@ -174,12 +174,12 @@
     }
     deckFromSlots = null;
     var note = lens === 'focused'
-      ? (ex ? '<b>Focused:</b> Narrow 1–2 topic executive actions that show this executive&#39;s true position without broad multi-topic packages.'
-            : '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.')
+      ? (ex ? '<b>Focused:</b> Narrow 1–3 topic executive actions that show this executive&#39;s true position without broad multi-topic packages.'
+            : '<b>Focused:</b> Non-omnibus bills — narrow 1–3 topic votes that show this politician&#39;s true position without bundled add-ons.')
       : lens === 'bundled'
-      ? (ex ? '<b>Multi-Topic:</b> Broad 3+ topic executive orders and multi-topic bills signed or vetoed as a whole.'
-            : '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote.')
-      : (ex ? '<b>All Actions:</b> The combined average of every mapped action — narrow 1–2 topic actions and broad 3+ topic actions together.'
+      ? (ex ? '<b>Multi-Topic:</b> Broad 4+ topic executive orders and multi-topic bills signed or vetoed as a whole.'
+            : '<b>Omnibus Bills:</b> 4+ topic packages bundled into a single yes-or-no vote.')
+      : (ex ? '<b>All Actions:</b> The combined average of every mapped action — narrow 1–3 topic actions and broad 4+ topic actions together.'
             : '<b>All Votes:</b> The combined average of every mapped vote — narrow bills and omnibus packages together.');
     var open = !!lensExplainOpen;
     return '<div class="pdxv3-lens-wrap">' +
@@ -194,11 +194,11 @@
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
             (ex
-            ? '<p><b>Why three views?</b> A president or governor acts through narrow 1–2 topic executive actions, and also through broad 3+ topic executive orders and multi-topic bills they sign or veto as a whole. ' +
-              '<b>All Actions</b> is the combined average of every mapped action. <b>Focused</b> shows only narrow 1–2 topic executive actions, and <b>Multi-Topic</b> shows only broad 3+ topic executive orders and multi-topic bills signed or vetoed. ' +
+            ? '<p><b>Why three views?</b> A president or governor acts through narrow 1–3 topic executive actions, and also through broad 4+ topic executive orders and multi-topic bills they sign or veto as a whole. ' +
+              '<b>All Actions</b> is the combined average of every mapped action. <b>Focused</b> shows only narrow 1–3 topic executive actions, and <b>Multi-Topic</b> shows only broad 4+ topic executive orders and multi-topic bills signed or vetoed. ' +
               'Compare them to see if the score changes when broad multi-topic actions are separated out. Every action still counts equally.</p>'
             : '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
-              '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote. ' +
+              '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–3 topic votes), and <b>Omnibus Bills</b> shows only 4+ topic packages bundled into one yes-or-no vote. ' +
               'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>') +
           '</div>'
         : '') +
@@ -486,7 +486,7 @@
       (ocOpen ? '<div class="pdxv3-oc-body">' : '<div class="pdxv3-oc-body" hidden>') +
       (ex
         ? '<p>' + lead + 'Broad executive orders can cover several unrelated issues at once, and multi-topic bills reach a president or governor as one package to sign or veto as a whole. ' +
-          'PolitiDex separates Focused 1–2 topic actions from Multi-Topic actions so voters can see each clearly.</p>'
+          'PolitiDex separates Focused 1–3 topic actions from Multi-Topic actions so voters can see each clearly.</p>'
         : '<p>' + lead + 'Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote across competing issues. ' +
           'PolitiDex separates Focused bills from Omnibus packages so voters can see the practice clearly.</p>') +
       billsHtml +
@@ -582,6 +582,7 @@
       try {
         var r = window.PDXWordAction && window.PDXWordAction.read ? window.PDXWordAction.read(pid) : null;
         out.chips = r && r.counts ? r.counts : null;
+        out.tierChips = r && r.tierCounts ? r.tierCounts : null;
       } catch (e2) { out.chips = null; }
     };
     var VR = window.PDXVotingRecord;
@@ -727,13 +728,24 @@
     if (lensActionN === null) lensActionN = actionTotal;
     var topicWordA = actionTotal === 1 ? ' topic' : ' topics';
     var counts = lr.chips;
+    var tierCounts = lr.tierChips;
     var tone = TONE[verdictTone(fig.pct, fig.word)];
     var chips = '';
-    if (counts) {
+    if (tierCounts && typeof window._pdxHeadlineVerdict === 'function') {
+      // Five-tier chips, one per tier, each in that tier's own colour.
+      var tierChip = function (pct, key) {
+        var h = window._pdxHeadlineVerdict(pct);
+        return '<span class="pdxv3-tier pdxv3-tier-' + h.tier + '" style="color:' + h.color + '">' + (+tierCounts[key] || 0) + ' ' + esc(h.label) + '</span>';
+      };
+      chips = '<div class="pdxv3-chips pdxv3-tier-chips">' +
+        tierChip(100, 'backed_up') + tierChip(75, 'mostly_backed') + tierChip(60, 'mixed') +
+        tierChip(40, 'mostly_contradicts') + tierChip(10, 'contradicted') +
+      '</div>';
+    } else if (counts) {
       chips = '<div class="pdxv3-chips">' +
         '<span class="g">' + (+counts.consistent || 0) + ' Backed up</span>' +
-        '<span class="y">' + (+counts.mixed || 0) + ' Mixed</span>' +
-        '<span class="r">' + (+counts.contradicts || 0) + ' Contradicted</span>' +
+        '<span class="y">' + (+counts.mixed || 0) + ' Mixed record</span>' +
+        '<span class="r">' + (+counts.contradicts || 0) + ' Says one thing, does another</span>' +
       '</div>';
     }
     var pctTxt = fig.pct === null ? '—' : (Math.round(fig.pct * 10) / 10) + '%';
@@ -1050,7 +1062,9 @@
     var rec = lf && lf.record;
     if (rec && rec.state === 'scored') {
       var lab = rec.label || '';
-      var cls = /backed/i.test(lab) ? 'g' : /contradict/i.test(lab) ? 'r' : /mixed/i.test(lab) ? 'y' : 'n';
+      // Five-tier topic words: "Mostly backs it up" is green, "Mixed record" gold,
+      // "Mostly contradicts" and "Says one thing, does another" red.
+      var cls = /backed/i.test(lab) ? 'g' : (/contradict/i.test(lab) || /says one thing/i.test(lab)) ? 'r' : /mixed/i.test(lab) ? 'y' : 'n';
       var ico = cls === 'g' ? '✓ ' : cls === 'r' ? '✕ ' : cls === 'y' ? '~ ' : '';
       return { text: ico + lab, pct: typeof rec.pct === 'number' ? rec.pct : null, cls: cls,
         leg: cls === 'g' ? '#6fdc9a' : cls === 'r' ? '#f08a7a' : cls === 'y' ? '#f5c842' : '#9fb4d4' };

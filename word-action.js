@@ -973,6 +973,8 @@
       f.weight += (typeof it.appliedWeight === 'number') ? it.appliedWeight : 0;
       if (f.counts[tk] === undefined) f.counts[tk] = 0;
       f.counts[tk]++;
+      f.items = f.items || [];
+      f.items.push(it);
       f.issues.push({ issueKey: it.issueKey, token: tk });
     });
     var out = [];
@@ -980,7 +982,11 @@
       var f = byCore[c && c.key];
       if (!f) return;
       f.publishable = !!r.publishable && f.tested >= FULL_READ_ITEMS && f.weight >= FULL_READ_WEIGHT;
-      f.pct = f.publishable ? directionPct(f.counts, f.tested) : null;
+      // Actual per-topic percentages, the same arithmetic as the headline
+      // (exactTopicPct). The Backed up / Mixed / Contradicted counts stay as the
+      // bucket labels only.
+      f.pct = f.publishable ? exactTopicPct(f.items || []) : null;
+      delete f.items;
       f.floors = { items: MIN_TESTED_ITEMS, weight: MIN_TESTED_WEIGHT };
       out.push(f);
     });
@@ -991,6 +997,8 @@
     var items = wordLedger(pid, p);
     var tested = [], untested = [];
     var counts = { consistent: 0, contradicts: 0, mixed: 0, limited: 0 };
+    // Five-tier counts of the tested topics, by each topic's own percentage.
+    var tierCounts = { backed_up: 0, mostly_backed: 0, mixed: 0, mostly_contradicts: 0, contradicted: 0 };
     var wN = 0, warming = false, issueLinked = 0, derived = 0, scorable = 0;
     var trackedPledges = 0;
     // Weight on each side of the ledger, kept apart from wN so the overall
@@ -1027,6 +1035,10 @@
         bucket.tested++; bucket.weight += w;
         if (counts[t.token] === undefined) counts[t.token] = 0;
         counts[t.token]++;
+        if (typeof t.score === 'number' && typeof window._pdxHeadlineVerdict === 'function') {
+          var ht = window._pdxHeadlineVerdict(t.score);
+          if (ht && tierCounts[ht.tier] !== undefined) tierCounts[ht.tier]++;
+        }
       } else {
         untested.push(it);
         if (t.reason === 'warming') warming = true;
@@ -1140,7 +1152,7 @@
       // able to say what it counts.
       termScope: scopeOf(want),
       items: items, tested: tested, untested: untested,
-      counts: counts, tiers: tiers,
+      counts: counts, tierCounts: tierCounts, tiers: tiers,
       testedWeight: wN,
       pledgeAggregate: pledgeAggregate(p),
       pledgeRemainder: pledgeRemainder(p, trackedPledges),
@@ -2060,12 +2072,19 @@
       return (X && typeof X.scope === 'function' && (X.scope() || {}).key) || '';
     } catch (e) { return ''; }
   }
+  function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
   function rankedRows(pid) {
     var CS = window.PDXConsistency;
     if (!CS || typeof CS.issueRows !== 'function' || typeof CS.rankIssueRows !== 'function') return null;
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_rrEpoch !== ep) { _rrCache = {}; _rrEpoch = ep; }
-    var k = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var k = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     var hit = _rrCache[k];
     if (hit && hit.src === CS.issueRows && hit.rank === CS.rankIssueRows) return hit.val;
     var v;
@@ -2512,7 +2531,7 @@
   function formalKeySet(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_fkEpoch !== ep) { _fkCache = {}; _fkEpoch = ep; }
-    var ck = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var ck = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     if (_fkCache.hasOwnProperty(ck)) return _fkCache[ck];
     var out = null;
     try {
@@ -2561,7 +2580,7 @@
   function outcomeBuckets(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_obEpoch !== ep) { _obCache = {}; _obEpoch = ep; }
-    var ck = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var ck = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     var ranked = rankedRows(pid);
     if (!ranked) return null;
     // Keyed on the row set it grouped, not just the politician: rankedRows above
@@ -2902,7 +2921,7 @@
   function recordDepth(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_rdEpoch !== ep) { _rdCache = {}; _rdEpoch = ep; }
-    var ck = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var ck = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     if (_rdCache[ck]) return _rdCache[ck];
     var out = { issues: 0, read: 0 };
     try {
@@ -3718,6 +3737,7 @@
     // arithmetic; anything else came from a lane that is outside this section.
     if (res.metric !== 'Direction match') return { html: '', aria: '' };
     return {
+      pct: res.pct,
       // Spoken in full, because a bare "78%" read out after an issue name is the
       // one form of this that COULD be heard as the profile's score.
       aria: ' · Formal Direction Match on this issue alone: ' + res.pct + '%',
@@ -3795,6 +3815,13 @@
     // consistency.js, which must build the same string.
     var rid = 'pdxwa-oc-' + _idPart(r.pid) + '-' + _idPart(r.key);
     var pct = judged ? _outcomePct(r) : { html: '', aria: '' };
+    // The row's verdict cue is the five-tier word for this topic's own percentage,
+    // in that tier's colour (shared ladder: window._pdxHeadlineVerdict).
+    var cueO = o;
+    if (judged && typeof pct.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') {
+      var cueH = window._pdxHeadlineVerdict(pct.pct);
+      if (cueH) cueO = { short: cueH.label, col: cueH.color };
+    }
     var scored = judged && !!pct.html;
     // STATED OR VOTING PATTERN, on every row in every bucket — consistency.js's
     // stanceCoverage, so the index, the stance rows and the drawer agree.
@@ -3814,7 +3841,7 @@
     else if (r && r.stance && typeof r.stance.evidenceCount === 'number' && r.stance.evidenceCount > 0) evN = r.stance.evidenceCount;
     var evBadge = (said && evN > 0) ? '<span class="pdxwa-oc-ev">' + evN + ' evidence</span>' : '';
     var aria = 'Open the issue dossier: ' + r.label +
-      (o ? ' — ' + o.short : '') + (said ? ' · ' + said : '') + (cov ? ' · ' + cov.label : '') + pct.aria;
+      ((cueO || o) ? ' — ' + (cueO || o).short : '') + (said ? ' · ' + said : '') + (cov ? ' · ' + cov.label : '') + pct.aria;
     return '<li class="pdxwa-oc-li" id="' + esc(rid) + '" data-pdxwa-issue="' + esc(r.key) + '">' +
         '<button type="button" class="pdxwa-oc-row' + skin.cls + friction + '" style="' + skin.style + '"' +
           ' data-pdxwa-dos="' + esc(r.key) + '" data-pdxwa-dos-pid="' + esc(String(r.pid)) + '"' +
@@ -3835,8 +3862,8 @@
           (o || pct.html || rcptTxt || actTxt
             ? '<span class="pdxwa-oc-res">' +
                 '<span class="pdxwa-oc-pair pdxwa-oc-pair-l">' +
-                  (o ? '<span class="pdxwa-oc-cue" style="color:' + o.col + ';border-color:' + o.col + '55;">' +
-                         esc(o.short) + '</span>' : '') +
+                  (o ? '<span class="pdxwa-oc-cue" style="color:' + (cueO || o).col + ';border-color:' + (cueO || o).col + '55;">' +
+                         esc((cueO || o).short) + '</span>' : '') +
                   (rcptTxt ? '<span class="pdxwa-oc-meta pdxwa-oc-meta-rcpt">' + esc(rcptTxt) + '</span>' : '') +
                 '</span>' +
                 '<span class="pdxwa-oc-pair pdxwa-oc-pair-r">' +
@@ -5122,10 +5149,11 @@
   function statedFindIndex(pid) {
     var ep = 0;
     try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
-    if (_fidx.pid === pid && _fidx.ep === ep && _fidx.rows.length) return _fidx.rows;
+    var lens = _pdxLensTag();
+    if (_fidx.pid === pid && _fidx.ep === ep && _fidx.lens === lens && _fidx.rows.length) return _fidx.rows;
     var rows = [];
     try { rows = statedRows(pid); } catch (e2) { rows = []; }
-    _fidx = { pid: pid, ep: ep, rows: rows };
+    _fidx = { pid: pid, ep: ep, lens: lens, rows: rows };
     return rows;
   }
   function statedFindMatches(pid, q) {

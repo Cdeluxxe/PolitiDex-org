@@ -76,8 +76,8 @@ console.log("\n── 1 · engine breadth, counts & lens filtering ──");
   eq(VR.billFocusLens(), "all", "engine default lens stays 'all' (non-profile readers unfiltered)");
 
   // Construct deterministic, weight-free test records on Massie's real stated stances:
-  // Focused bills (1–2 topics): align with Massie's stated positions
-  // Bundled bills (3+ topics): contradict Massie's stated positions
+  // Focused bills (1–3 topics): align with Massie's stated positions
+  // Bundled bills (4+ topics): contradict Massie's stated positions
   // Also include 1 unmapped bill (0 topics) and 2 rollcalls of the same bill
   // whose combined distinct topics = 3 (testing measure-key union).
   const items = [
@@ -151,8 +151,8 @@ console.log("\n── 1 · engine breadth, counts & lens filtering ──");
   const counts = VR.billFocusCounts(pid);
   eq(counts.total, 6, "total kept records = 6");
   eq(counts.all, 5, "all mapped records = 5 (excludes unmapped post-office bill)");
-  eq(counts.focused, 3, "focused (1–2 topics) = 3");
-  eq(counts.bundled, 2, "bundled (3+ topics) = 2");
+  eq(counts.focused, 4, "focused (1–3 topics) = 4, including the 3-topic H.R. 200");
+  eq(counts.bundled, 1, "bundled (4+ topics) = 1");
 
   eq(VR.measureTopicCount(items[0], pid), 1, "H.R. 101 has 1 distinct topic");
   eq(VR.measureTopicCount(items[1], pid), 2, "H.R. 102 has 2 distinct topics");
@@ -175,15 +175,15 @@ console.log("\n── 1 · engine breadth, counts & lens filtering ──");
   ok(VR.setBillFocusLens("focused"), "setBillFocusLens('focused') returns true on change");
   eq(VR.billFocusLens(), "focused", "active lens is 'focused'");
   eq(firedLens, "focused", "pdx-bill-focus-changed event fired with lens='focused'");
-  eq(VR.memberRecords(pid).length, 3, "focused lens returns only the 3 focused records");
-  eq(VR.billFocusCounts(pid).bundled, 2, "billFocusCounts stays invariant while focused lens is active");
+  eq(VR.memberRecords(pid).length, 4, "focused lens returns only the 4 focused records (1–3 topics)");
+  eq(VR.billFocusCounts(pid).bundled, 1, "billFocusCounts stays invariant while focused lens is active");
   const focRead = WA.read(pid, win.CMP_DATA[pid]);
   ok(focRead.pct !== null && focRead.pct > allRead.pct,
     "focused score (" + focRead.pct + "%) rises above all-votes score (" + allRead.pct + "%)");
 
   // Switch to Bundled (3+)
   ok(VR.setBillFocusLens("bundled"), "setBillFocusLens('bundled') returns true on change");
-  eq(VR.memberRecords(pid).length, 2, "bundled lens returns only the 2 bundled records");
+  eq(VR.memberRecords(pid).length, 1, "bundled lens returns only the 1 bundled record (4+ topics)");
   const bunRead = WA.read(pid, win.CMP_DATA[pid]);
   ok(bunRead.pct !== null && bunRead.pct < focRead.pct,
     "bundled score (" + bunRead.pct + "%) drops below focused score (" + focRead.pct + "%)");
@@ -416,8 +416,8 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
     const ifo = h.indexOf('lb">Focused<');
     const ib = h.indexOf('lb">Omnibus Bills<');
     ok(ia >= 0 && ifo > ia && ib > ifo, "pill order is All Votes | Focused | Omnibus Bills (Focused centered)");
-    ok(h.includes('lb">Focused</span><span class="sb">non-omnibus</span>') && h.includes('lb">Omnibus Bills</span><span class="sb">3+ topics</span>') && h.includes('lb">All Votes</span><span class="sb">combined</span>'),
-      "pill subtitles: All Votes 'combined', Focused 'non-omnibus', Omnibus Bills '3+ topics'");
+    ok(h.includes('lb">Focused</span><span class="sb">non-omnibus</span>') && h.includes('lb">Omnibus Bills</span><span class="sb">4+ topics</span>') && h.includes('lb">All Votes</span><span class="sb">combined</span>'),
+      "pill subtitles: All Votes 'combined', Focused 'non-omnibus', Omnibus Bills '4+ topics'");
     ok(!h.includes("Focused (1–2)") && !h.includes("Bundled"), "old pill names 'Focused (1–2)' / 'Bundled' are gone from the toggle");
   }
   ok(hm.innerHTML.includes('class="pdxv3-lens-k">Filter by bill type<') && hm.innerHTML.includes("What&#39;s the difference?"),
@@ -476,7 +476,7 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   ok(!hm.innerHTML.includes('stances tested across'), "middle column drops the redundant 'N stances tested across M' line");
   ok(hm.innerHTML.includes('22 Backed up'), "middle column keeps the result pills after the lens switch");
   ok(!hm.innerHTML.includes("<small>of 48</small>"), "middle box does not print 'of 48'");
-  ok(hm.innerHTML.includes("<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes"),
+  ok(hm.innerHTML.includes("<b>Focused:</b> Non-omnibus bills — narrow 1–3 topic votes"),
     "helper caption updated for Focused lens with plain-English description");
 
   // Check stance card refreshed for 0-vote issue in Focused lens
@@ -546,14 +546,14 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   listeners.click.forEach(fn => fn({ target: focBtn, preventDefault() {} }));
   eq(activeLens, "focused", "Focused (1–2) selectable while explainer is open");
   ok(hm.innerHTML.includes('class="pdxv3-lens-explain"'), "explainer stays open after switching to Focused");
-  ok(hm.innerHTML.includes("<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons."),
+  ok(hm.innerHTML.includes("<b>Focused:</b> Non-omnibus bills — narrow 1–3 topic votes that show this politician&#39;s true position without bundled add-ons."),
     "Focused caption is plain English");
   ok(!/weight/i.test(lensWrapHtml()), "Focused toggle UI has zero 'weight' text");
   ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="focused"/.test(hm.innerHTML), "Focused pill is marked active");
 
   listeners.click.forEach(fn => fn({ target: bunBtn, preventDefault() {} }));
   eq(activeLens, "bundled", "Bundled (3+) selectable while explainer is open");
-  ok(hm.innerHTML.includes("<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote."),
+  ok(hm.innerHTML.includes("<b>Omnibus Bills:</b> 4+ topic packages bundled into a single yes-or-no vote."),
     "Bundled caption is plain English");
   ok(!/weight/i.test(lensWrapHtml()), "Bundled toggle UI has zero 'weight' text");
   ok(/class="pdxv3-lens-btn is-active"[^>]*data-pdxv3-lens="bundled"/.test(hm.innerHTML), "Bundled pill is marked active");
@@ -590,7 +590,7 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
 
 {
   const src = R("compact-wva-v3.js");
-  ok(src.includes("<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote."),
+  ok(src.includes("<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–3 topic votes), and <b>Omnibus Bills</b> shows only 4+ topic packages bundled into one yes-or-no vote."),
     "explainer names the three views All Votes, Focused, Omnibus Bills");
   const fn = src.slice(src.indexOf("function lensControlsHtml"), src.indexOf("function headerFigure"));
   ok(!/Bundled|Focused \(1–2\)|All votes/.test(fn), "lens UI copy uses only the new names (no 'Bundled', 'Focused (1–2)', 'All votes')");

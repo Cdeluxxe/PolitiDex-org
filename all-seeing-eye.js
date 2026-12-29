@@ -690,7 +690,9 @@
       // The measures lane and the roster arrive outside the epoch's knowledge, so
       // the index key rides with it: a rebuild is exactly when a cached zero has
       // to be re-asked.
-      var ck = id + '||' + ep + '||' + indexKey;
+      var lens = 'all';
+      try { var VR = window.PDXVotingRecord; if (VR && typeof VR.billFocusLens === 'function') lens = VR.billFocusLens() || 'all'; } catch (eL) {}
+      var ck = id + '||' + ep + '||' + indexKey + '||' + lens;
       if (_rdEpoch !== ep) { _rdCache = {}; _rdEpoch = ep; }
       if (_rdCache[ck]) return _rdCache[ck];
       var out = { acts: 0, issues: 0, chars: 0, answered: false };
