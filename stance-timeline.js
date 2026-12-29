@@ -614,11 +614,74 @@
     s += ' A topic with a changed stance can rate no higher than Mixed record (' + FLIP_SCORE_CAP + '%).';
     return s;
   }
+  // The scoring explanation stays folded until the reader asks for it.
+  function howScoredHtml(pid, key, f, opts) {
+    return '<details class="pdxtl-sheetflip-how" data-pdxtl-how="1"><summary>How this is scored <span class="pdxtl-caret" aria-hidden="true">▾</span></summary>' +
+      '<p class="pdxtl-sheetflip-why">' + esc(flipSentence(pid, key, f, opts)) + '</p></details>';
+  }
+  // The earlier and later positions as the first items of the sheet's Quick proof.
+  function flipProofHtml(pid, key, opts) {
+    var f = flipFor(pid, key);
+    if (!f) return '';
+    ensureCss();
+    opts = opts || {};
+    var basis = basisOf(pid, key, f, opts);
+    var item = function (e, label) {
+      if (!e) return '';
+      var y = yearOf(e.date), scored = basis === e.direction;
+      var q = String(e.quote || '').replace(/\s+/g, ' ').trim();
+      if (q && !/[“”"]/.test(q)) q = '“' + q + '”';
+      var when = plainDate(e.date);
+      var dated = !!when && String(e.sourceLabel || '').indexOf(when) >= 0;
+      return '<div class="pdxtl-sheetflip-pos" data-pdxtl-sheetflip-pos="' + esc(label) + '"' + (scored ? ' data-pdxtl-scored="' + esc(e.direction) + '"' : '') + '>' +
+        '<div class="pdxtl-head"><span class="pdxtl-sheetflip-k">' + esc(label) + (y ? ' · ' + esc(y) : '') + '</span>' +
+          (e.direction ? '<span class="pdxtl-dir d-' + esc(e.direction) + '">' + esc(phrase(key, e.direction)) + '</span>' : '') + '</div>' +
+        (q ? '<blockquote class="pdxtl-quote"' + (scored ? ' data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1"' : ' data-pdxtl-flip-quote="1"') + '>' + esc(q) + '</blockquote>' : '') +
+        '<div class="pdxtl-srcline">' + (e.date && !dated ? '<span class="pdxtl-type">' + esc(when) + ' · </span>' : '') + sourceLink(e) + '</div>' +
+      '</div>';
+    };
+    return '<div class="pdxgap-qp-lead pdxtl-flipproof" data-pdxgap-qp-lead="1" data-pdxtl-flipproof="' + esc(pid + '|' + key) + '">' +
+      '<div class="pdxtl-flipproof-h"><div class="pdxgap-qp-gh">Evidence' + (opts.countHtml ? ' ' + opts.countHtml : '') + '</div>' +
+        '<span role="button" tabindex="0" class="pdxtl-sheetflip-more" data-pdxtl-more="1" aria-expanded="false">Full quotes ▾</span></div>' +
+      '<div class="pdxtl-sheetflip-pair">' + item(f.promise, 'Earlier position') + item(f, 'Later position') + '</div>' +
+    '</div>';
+  }
+  // True when another piece of evidence repeats one of the two flip quotes.
+  function repeatsFlipQuote(pid, key, url, text) {
+    var f = flipFor(pid, key);
+    if (!f) return false;
+    var norm = function (v) { return String(v || '').toLowerCase().replace(/&[#a-z0-9]+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var t = norm(text);
+    return [f.promise, f].some(function (e) {
+      if (!e) return false;
+      if (url && e.sourceUrl === url) return true;
+      var q = norm(e.quote);
+      if (q.length < 12 || t.length < 12) return false;
+      if (t.indexOf(q) >= 0 || (t.length >= 30 && q.indexOf(t) >= 0)) return true;
+      // A shortened or re-cut copy: any run of eight words in common.
+      var words = q.split(' ');
+      for (var i = 0; i + 8 <= words.length; i += 4) if ((' ' + t + ' ').indexOf(' ' + words.slice(i, i + 8).join(' ') + ' ') >= 0) return true;
+      return false;
+    });
+  }
   function sheetFlipHtml(pid, key, opts) {
     var f = flipFor(pid, key);
     if (!f) return '';
     ensureCss();
     var basis = basisOf(pid, key, f, opts), onSheet = !!(opts && DIR[opts.basis]);
+    if (opts && opts.compact) {
+      // Issue sheet: one compact card. The quotes live in Quick proof.
+      var label = flipStanceLabel(pid, key);
+      return '<section class="pdxtl-sheetflip pdxtl-sheetflip-compact" data-pdxtl-sheetflip="' + esc(pid + '|' + key) + '" aria-label="Changed stance">' +
+        '<div class="pdxtl-sheetflip-h"><span><span aria-hidden="true">↻</span> Changed stance</span></div>' +
+        '<div class="pdxgap-stance pdxtl-sheetflip-stance"' + (opts.stanceAttrs || '') + '>' +
+          (label ? '<span class="pdxtl-flip-label">' + esc((opts.lead || 'Stated:') + ' ' + label) + '</span>' : '') +
+          flipBasisHtml(pid, key) +
+          (opts.extraHtml ? '<div class="pdxtl-sheetflip-extra">' + opts.extraHtml + '</div>' : '') +
+        '</div>' +
+        howScoredHtml(pid, key, f, opts) +
+      '</section>';
+    }
     return '<section class="pdxtl-sheetflip" data-pdxtl-sheetflip="' + esc(pid + '|' + key) + '" aria-label="Changed stance">' +
       '<div class="pdxtl-sheetflip-h"><span><span aria-hidden="true">↻</span> Changed stance</span>' +
         '<span role="button" tabindex="0" class="pdxtl-sheetflip-more" data-pdxtl-more="1" aria-expanded="false">Full quotes ▾</span></div>' +
@@ -626,7 +689,7 @@
         positionLine(key, f.promise, 'Earlier position', basis === f.promise.direction, onSheet) +
         positionLine(key, f, 'Later position', basis === f.direction, onSheet) +
       '</div>' +
-      '<p class="pdxtl-sheetflip-why">' + esc(flipSentence(pid, key, f, opts)) + '</p>' +
+      howScoredHtml(pid, key, f, opts) +
     '</section>';
   }
   // ── FLIPPED TOPIC: STATED STANCE LABEL SHOWS BOTH POSITIONS ───────────────
@@ -963,25 +1026,46 @@
     '.pdxtl-flip-pill{display:inline-flex;align-items:center;gap:.2rem;margin-left:.35rem;padding:.04rem .45rem;border-radius:999px;border:1px solid rgba(251,191,36,.6);background:rgba(251,191,36,.14);color:#fcd34d;font-size:.66rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}' +
     '.pdxlg-find .pdxtl-flip-pill{margin-left:.4rem}' +
     '.pdxtl-sheetflip-more:focus-visible{outline:2px solid #fff}.pdxtl-sheetflip-more{display:none;border:0;background:none;padding:.1rem 0 .1rem .4rem;font:inherit;font-size:.7rem;letter-spacing:0;text-transform:none;color:#93c5fd;cursor:pointer;white-space:nowrap}' +
-    // On the issue sheet this block sits right under the stated stance and the
-    // Position line (order 8), above Words vs. action (10), Quick proof (14) and
-    // Formal record (20). Only sheets that hold the block are rearranged. Quotes
-    // show two lines until opened.
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip{order:9;grid-column:1 / -1;margin:.4rem 0 .45rem;padding:.4rem .6rem;line-height:1.4}' +
+    // On the issue sheet this compact card sits under the issue (order 9), above
+    // Words vs. action (10) and Quick proof (14), which opens with both quotes.
+    // Only sheets that hold the card are rearranged.
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-stance,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-cov,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-qp{grid-column:1 / -1;grid-row:auto}' +
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-qp{order:14}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));column-gap:1rem}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-pos{min-width:0}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-quote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin:.15rem 0 .05rem}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-srcline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.72rem}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.is-open .pdxtl-quote{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.is-open .pdxtl-srcline{white-space:normal}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.15rem}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-more{display:inline-block;min-height:0;min-width:0;height:auto;width:auto;margin:0;padding:2px 0 2px 8px;position:relative}#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-more::after{content:"";position:absolute;inset:-10px -6px}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxlg-find .pdxtl-flip-pill{display:none}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-head{gap:.2rem .35rem}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-pos{padding:.2rem 0}' +
-    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-sheetflip-why{margin:.2rem 0 0;padding-top:.25rem}' +
-    '@media (max-width:640px){#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig{margin-top:.3rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-h2>.pdxgap-id{padding:.4rem .6rem;margin-bottom:.45rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-face{width:3.4rem;height:3.4rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-stance{padding:.4rem .6rem .15rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-cov{padding:0 .6rem .35rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip{margin:.3rem 0 .35rem;font-size:.76rem;line-height:1.35}#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip .pdxtl-quote{line-height:1.35}}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig{order:15;margin-top:.45rem}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxlg-find .pdxtl-flip-pill{display:none}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact:not(#hero){margin:.35rem 0 .45rem;padding:.4rem .6rem .45rem !important;line-height:1.35}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-h{margin:0 0 .15rem;min-height:1.3rem;line-height:1.3rem;padding-right:8.2rem}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-stance{margin:0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-stance .pdxtl-flip-label{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.08rem;font-weight:800;line-height:1.2;color:#f8f4e6;letter-spacing:.01em}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-flip-basis{margin:.12rem 0 0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-extra{margin-top:.2rem;font-size:.68rem;color:#9fb4d4}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact{position:relative}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-how{margin:0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-how>summary{position:absolute;top:.4rem;right:.6rem;min-height:1.3rem;line-height:1.3rem;padding:0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-how>summary::after{content:"";position:absolute;inset:-8px -6px}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-why{margin:.35rem 0 0;padding-top:.3rem}' +
+    '.pdxtl-sheetflip-how{margin:.3rem 0 0}' +
+    '.pdxtl-sheetflip-how>summary{position:relative;display:inline-block;list-style:none;cursor:pointer;font-size:.74rem;font-weight:700;color:#93c5fd;white-space:nowrap}' +
+    '.pdxtl-sheetflip-how>summary::-webkit-details-marker{display:none}' +
+    '.pdxtl-sheetflip-how>summary::marker{content:""}' +
+    '.pdxtl-sheetflip-how>summary:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+    '.pdxtl-sheetflip-how .pdxtl-caret{display:inline-block;transition:transform .15s}' +
+    '.pdxtl-sheetflip-how[open] .pdxtl-caret{transform:rotate(180deg)}' +
+    '.pdxtl-sheetflip-how .pdxtl-sheetflip-why{margin-top:.25rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof{margin:0 0 .4rem;font-size:.8rem;line-height:1.4;color:#dbe5f5;text-align:left;overflow-wrap:anywhere}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-flipproof-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:0 0 .15rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-flipproof-h .pdxgap-qp-gh{margin:0}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-more{display:inline-block;position:relative;padding:2px 0 2px 8px}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-more::after{content:"";position:absolute;inset:-10px -6px}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.4rem .8rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-pos{min-width:0;padding:.1rem 0 .1rem .55rem;border-top:0;border-left:3px solid rgba(251,191,36,.7)}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-head{gap:.2rem .4rem;font-size:.74rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-dir{font-size:.7rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof blockquote.pdxtl-quote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin:.2rem 0 .1rem;padding:0;border:0;background:none;font-size:.84rem;font-style:normal;line-height:1.4;color:#e8eefc;cursor:pointer}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-srcline{font-size:.72rem;line-height:1.35}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-src{color:#7fb4ff;font-weight:600;text-decoration:none}' +
+    '#pdxc-gap-back .pdxtl-flipproof.is-open blockquote.pdxtl-quote{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}' +
+    '@media (max-width:640px){#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-h2>.pdxgap-id{padding:.4rem .6rem;margin-bottom:.45rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-face{width:3.4rem;height:3.4rem}}' +
     '.pdxtl-flip-basis{display:block;flex-basis:100%;width:100%;margin:.18rem 0 0;font-family:system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.3;letter-spacing:0;color:#e6cf86;white-space:normal;text-align:left}' +
     '.pdxor-stance.pdxtl-flip-label,.pdxgap-locker-said.pdxtl-flip-label,.pdx-stance-line.pdxtl-flip-label{white-space:normal;flex-wrap:wrap;max-width:100%;border-radius:.7rem;text-align:left}' +
     '.pdxgap-hmeta .pdxgap-stance .pdxor-stance.pdxtl-flip-label{font-size:.98rem;line-height:1.2}' +
@@ -1035,8 +1119,8 @@
       });
       document.addEventListener('click', function (ev) {
         var t = ev.target && ev.target.closest ? ev.target : null;
-        var hitEl = t && (t.closest('[data-pdxtl-more]') || t.closest('#pdxc-gap-back .pdxtl-sheetflip .pdxtl-quote'));
-        var blk = hitEl && hitEl.closest('[data-pdxtl-sheetflip]');
+        var hitEl = t && (t.closest('[data-pdxtl-more]') || t.closest('#pdxc-gap-back .pdxtl-flipproof .pdxtl-quote'));
+        var blk = hitEl && hitEl.closest('[data-pdxtl-flipproof], [data-pdxtl-sheetflip]');
         if (!blk) return;
         var open = blk.classList.toggle('is-open');
         var more = blk.querySelector('[data-pdxtl-more]');
@@ -1070,7 +1154,7 @@
     timelineOf: timelineOf, cardFor: cardFor, info: info, strength: strength,
     changed: changed, anchorFor: anchorFor, current: current, phrase: phrase,
     timelineHtml: timelineHtml, decorate: decorate, wrapPositionMap: wrapPositionMap,
-    STRENGTH_WORDS: STRENGTH_WORDS, flipHtml: flipHtml, sheetFlipHtml: sheetFlipHtml, flipPillHtml: flipPillHtml, counterHtml: counterHtml,
+    STRENGTH_WORDS: STRENGTH_WORDS, flipHtml: flipHtml, sheetFlipHtml: sheetFlipHtml, flipProofHtml: flipProofHtml, repeatsFlipQuote: repeatsFlipQuote, flipPillHtml: flipPillHtml, counterHtml: counterHtml,
     positionNote: positionNote,
     flipStanceLabel: flipStanceLabel, flipBasisText: flipBasisText, flipBasisHtml: flipBasisHtml,
     proofFor: proofFor, sourcesForSide: sourcesForSide, scoredSide: scoredSide, cardBacksSide: cardBacksSide, isCampaign: isCampaign,

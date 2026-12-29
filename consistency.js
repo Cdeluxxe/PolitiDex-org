@@ -3752,6 +3752,19 @@
       '.pdxgap-branch-dot{width:0.5rem;height:0.5rem;border-radius:50%;background:var(--pdx-ic,#94A3B8);box-shadow:0 0 6px var(--pdx-ic,#94A3B8);}' +
       '.pdxgap-sheet .pdxgap-hrow>.pdxgap-title,.pdxgap-sheet .pdxgap-hrow>.pdxgap-titlerow{order:4;grid-column:1 / -1;margin:0 0 0.45rem;}' +
       '.pdxgap-sheet .pdxgap-title{color:#f8f4e6;}' +
+      // Core topic above, the issue branching off it below (Dec 29, 2026).
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-branch.pdxgap-tree{display:flex;justify-self:stretch;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:0.86rem;font-weight:700;letter-spacing:0;text-transform:none;color:#e8eefc;}' +
+      '.pdxgap-tree-core{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.25rem 0.45rem;min-height:1.75rem;max-width:100%;color:#e8eefc;text-decoration:none;line-height:1.25;}' +
+      '.pdxgap-tree .pdxgap-branch-dot{flex:none;width:0.7rem;height:0.7rem;margin-left:0.15rem;}' +
+      '.pdxgap-tree-name{font-family:"Barlow",system-ui,sans-serif;}' +
+      'a.pdxgap-tree-core:hover .pdxgap-tree-name,a.pdxgap-tree-core:focus-visible .pdxgap-tree-name{text-decoration:underline;}' +
+      'a.pdxgap-tree-core:focus-visible,a.pdxgap-coretag:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:0.3rem;}' +
+      '.pdxgap-coretag{display:inline-flex;align-items:center;gap:0.2rem;padding:0.08rem 0.5rem;border-radius:999px;border:1px solid var(--pdx-ic,#94A3B8);background:var(--pdx-ic-soft,rgba(148,163,184,0.14));color:var(--pdx-ic-ink,#cbd5e1);font-family:"Barlow Condensed",sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;line-height:1.25;text-transform:uppercase;text-decoration:none;white-space:nowrap;}' +
+      'a.pdxgap-tree-core:hover .pdxgap-coretag,a.pdxgap-coretag:hover{background:var(--pdx-ic-wash,rgba(148,163,184,0.26));}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-branch.pdxgap-tree-self{margin:0 0 0.3rem;padding:0;border:0;background:none;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-titlerow,.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title{position:relative;margin:0.3rem 0 0.6rem 1.6rem;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-titlerow::before,.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title::before{content:"";position:absolute;left:calc(-1.1rem - 1px);top:-0.6rem;width:1rem;height:calc(50% + 0.6rem);box-sizing:border-box;border-left:2px solid var(--pdx-ic,#94A3B8);border-bottom:2px solid var(--pdx-ic,#94A3B8);border-bottom-left-radius:0.55rem;pointer-events:none;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title::before{left:calc(-1.1rem - 5px);}' +
       '.pdxgap-sheet .pdxgap-title.pdxc-ic{border-left-color:var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,transparent),transparent 70%);}' +
       '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:10;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
       '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:11;}' +
@@ -23899,15 +23912,25 @@
         }).join('') + '</ul>' +
       '</section>';
   }
+  // FLIPPED TOPICS. Quick proof opens with the earlier and later positions, and
+  // those two quotes are not repeated anywhere else in the block.
+  function _gapFlipTL(pid, issueKey) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!pid || !issueKey || !TL || typeof TL.flipProofHtml !== 'function' || typeof TL.repeatsFlipQuote !== 'function' || typeof TL.flipFor !== 'function') return null;
+      return TL.flipFor(pid, issueKey) ? TL : null;
+    } catch (e) { return null; }
+  }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
+    var flipTL = _gapFlipTL(pid, issueKey);
     try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
     // Votes are the formal record's: the table under this block lists them, and
     // Quick proof carries only a door down to it — never a vote line of its own.
     var acts = (t && t.acts) || 0;
     var hasTlProof = false;
     if (!ev.length && !acts && st) { try { hasTlProof = !!(window.PDXStanceTimeline && window.PDXStanceTimeline.proofFor && window.PDXStanceTimeline.proofFor(pid, issueKey, st.side)); } catch (eT) {} }
-    if (!ev.length && !acts && !hasTlProof) return '';
+    if (!ev.length && !acts && !hasTlProof && !flipTL) return '';
     // Every non-vote item the Evidence section lists, in the same order. With no
     // stated stance the group is the official statements ON THIS TOPIC, said so;
     // with none at all, one plain line says the votes are all there is.
@@ -23926,7 +23949,31 @@
     ev = _gapQpUseTimeline(pid, issueKey, st, ev);
     var leadHtml = _gapQpLeadHtml(pid, issueKey, st, ev);
     var folded = !!(ev.timelineRest && ev.length - 1 > ev.timelineRest.length);
-    var evHtml = ev.length
+    var flipLead = '', flipRest = null, flipShown = [];
+    if (flipTL) {
+      try {
+        var fSide = (st && (st.side === 'support' || st.side === 'oppose')) ? st.side : positionStance(pid, issueKey);
+        flipLead = flipTL.flipProofHtml(pid, issueKey, { basis: fSide,
+          countHtml: evCount ? '<span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span>' : '' }) || '';
+        if (flipLead) {
+          var fresh = function (x) { return x && !x.timelineSaid && !flipTL.repeatsFlipQuote(pid, issueKey, x.url, x.summary); };
+          var others = ev.filter(fresh);
+          flipShown = (ev.timelineRest || others.filter(function (x) { return _gapQpIsStatement(x); })).filter(fresh).slice(0, 1);
+          flipRest = others.filter(function (x) { return flipShown.indexOf(x) < 0 || _gapQpClip(_gapQpCleanSnippet(x.summary)) !== _gapQpCleanSnippet(x.summary); });
+        }
+      } catch (eF) { flipLead = ''; flipRest = null; }
+    }
+    var evHtml = flipLead
+      ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' + flipLead +
+          (flipShown.length ? '<ul class="pdxgap-qp-list">' + flipShown.map(function (x) {
+            var clean = _gapQpCleanSnippet(x.summary);
+            return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' + (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
+              (clean ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(clean)) + '</span> ' : '') +
+              '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+                (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
+              (_gapDateText(x) ? ' <span class="pdxgap-qp-date">· ' + esc(_gapDateText(x)) + '</span>' : '') + '</li>';
+          }).join('') + '</ul>' : '') + '</div>'
+      : ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
@@ -23969,7 +24016,18 @@
     // clipped, so the quote is on the sheet once.
     var saidFull = _lgOnFor(pid, issueKey) ? _dosSaidHtml(_dosRowFor(pid, issueKey)) : '';
     var fullBody = '';
-    if (qpClipped || folded) {
+    if (flipLead) {
+      // The card's own summary usually retells both quotes.
+      var fRow = saidFull ? _dosRowFor(pid, issueKey) : null;
+      var fSaid = fRow && fRow.stance ? String(fRow.stance.text || '') : '';
+      if (!fSaid || /^\s*changed (position|stance)/i.test(fSaid) || flipTL.repeatsFlipQuote(pid, issueKey, '', fSaid)) saidFull = '';
+      if (flipRest.length) fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + flipRest.map(function (x) {
+        return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
+          (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
+          '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+            (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
+      }).join('') + '</ul>';
+    } else if (qpClipped || folded) {
       fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.filter(function (x) { return !x.timelineSaid; }).map(function (x) {
         return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
           (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
@@ -23977,7 +24035,7 @@
             (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
       }).join('') + '</ul>';
     }
-    var sxFull = st ? _gapQpStatement(ev) : null;
+    var sxFull = st && !flipLead ? _gapQpStatement(ev) : null;
     if (sxFull) {
       fullBody = '<div class="pdxgap-qp-said-full" data-pdxgap-qp-said-full="1"><div class="pdxlg-said-k">In their own words</div>' +
         '<blockquote class="pdxgap-qp-quote">' + _gapQpQuoted(sxFull, _gapQpQuoteText(sxFull)) + '</blockquote>' +
@@ -24007,8 +24065,7 @@
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxfp-stance="' + escAttr(issueKey) + '" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
-        p2Summary +
-        evHtml +
+        (flipLead ? evHtml + p2Summary : p2Summary + evHtml) +
         full +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
@@ -24077,7 +24134,7 @@
   // share card is the same branch, in the same colour, as everywhere else on the
   // site. Display only. An unmapped key gets the neutral "Other issue" pill
   // rather than a borrowed branch.
-  function _gapBranchPillHtml(issueKey) {
+  function _gapBranchPillHtml(issueKey, pid, lbl) {
     var IC = window.PDXIssueColors;
     if (!IC || typeof IC.getIssueColor !== 'function' || !issueKey) return '';
     var t = null;
@@ -24085,10 +24142,29 @@
     if (!t || !t.label) return '';
     var style = '';
     try { style = IC.styleFor(issueKey) || ''; } catch (e2) { style = ''; }
-    return '<span class="pdxgap-branch' + (t.mapped ? ' pdxc-ic' : ' pdxgap-branch-other') + '"' +
+    // HIERARCHY. The core topic sits on top with a "Core Topic" tag that opens
+    // its page, and the issue title branches off it below. A sheet that IS the
+    // core topic carries only the tag.
+    var core = !!(t.mapped && t.key);
+    var href = '';
+    if (core) {
+      try {
+        var F = window.PDXIssueFamily;
+        if (F && typeof F.isCore === 'function' && F.isCore(t.key)) href = _issueFileHref(t.key, pid);
+      } catch (e3) { href = ''; }
+    }
+    var bare = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var self = core && issueKey === t.key && (!lbl || bare(lbl) === bare(t.label) || bare(lbl) === bare(t.key));
+    var open = '<span class="pdxgap-branch' + (t.mapped ? ' pdxc-ic' : ' pdxgap-branch-other') + (core ? (self ? ' pdxgap-tree-self' : ' pdxgap-tree') : '') + '"' +
       ' data-pdxgap-branch="' + escAttr(t.key || 'other') + '"' +
-      (style ? ' style="' + style + '"' : '') + '>' +
-      '<span class="pdxgap-branch-dot" aria-hidden="true"></span>' + esc(t.label) + '</span>';
+      (style ? ' style="' + style + '"' : '') + '>';
+    var dot = '<span class="pdxgap-branch-dot" aria-hidden="true"></span>';
+    if (!core) return open + dot + esc(t.label) + '</span>';
+    var link = href ? ' href="' + escAttr(href) + '" data-pdxgap-core="' + escAttr(t.key) + '" title="' + escAttr('Open the core topic ' + t.label) + '"' : '';
+    var tag = 'Core Topic' + (href ? ' <span aria-hidden="true">›</span>' : '');
+    if (self) return open + (href ? '<a class="pdxgap-coretag"' + link + '>' + tag + '</a>' : '<span class="pdxgap-coretag">' + tag + '</span>') + '</span>';
+    var inner = dot + '<span class="pdxgap-tree-name">' + esc(t.label) + '</span><span class="pdxgap-coretag">' + tag + '</span>';
+    return open + (href ? '<a class="pdxgap-tree-core"' + link + '>' + inner + '</a>' : '<span class="pdxgap-tree-core">' + inner + '</span>') + '</span>';
   }
   // The sheet itself (.pdxgap-sheet) sits OUTSIDE the HTML _gapViewHtml returns,
   // and custom properties only inherit downwards. So the card's branch colour
@@ -24138,6 +24214,18 @@
         opts.backs = (opts.basis || f.direction) === 'oppose' ? opp : adv;
         opts.judged = adv + opp;
       }
+      if (_gapFlipTL(pid, issueKey)) {
+        opts.compact = true;
+        opts.lead = _GAP_STANCE_LEAD;
+        if (st) {
+          opts.stanceAttrs = statedStanceAttrs(st);
+          // The source is in Quick proof; keep the note only when it adds something.
+          var extra = '';
+          if (st.source !== 'pipeline' && st.note && !(st.url && TL.repeatsFlipQuote(pid, issueKey, st.url, ''))) extra = statedStanceNoteHtml(st, true);
+          else if (st.consistency) extra = _consistencyChip(st.consistency) || '';
+          opts.extraHtml = extra;
+        }
+      }
       return TL.sheetFlipHtml(pid, issueKey, opts) || '';
     } catch (e) { return ''; }
   }
@@ -24151,6 +24239,8 @@
     // same entry the person-file "Said" list and Word vs Action print, with the
     // same side, signal and source note. No entry → no stance in this slot.
     var stance = _gapStanceHtml(pid, issueKey);
+    // On a flipped topic the compact Changed stance card carries the stated stance.
+    if (_gapFlipTL(pid, issueKey) && statedStance(pid, issueKey)) stance = '';
     // The row model, resolved once for this whole sheet. Everything the dossier says
     // about the verdict, the depth, the composition and where the issue lands in the
     // profile score is read off this — the sheet computes no opinion of its own.
@@ -24308,7 +24398,7 @@
       '<div class="pdxgap-h pdxgap-h2">' +
         _gapBrandHtml() +
         '<div class="pdxgap-hrow" data-pdxgap-sec="header">' +
-          _gapBranchPillHtml(issueKey) +
+          _gapBranchPillHtml(issueKey, pid, lbl) +
           _issueTitleHtml(issueKey, lbl, _titleAttr, pid) +
           '<div class="pdxgap-meta pdxgap-hmeta"' + (_noSide ? ' data-pdxgap-noside="1"' : '') + '>' + _metaHtml + '</div>' +
         '</div>' +

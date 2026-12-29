@@ -211,9 +211,8 @@
       // Compact toggles (Dec 29, 2026): the description lives only in the one
       // "Showing:" line below, which follows the selected toggle.
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +
-        '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span></div>' +
-        '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div>' +
-        executiveInfoHtml(pid) + '</div>' +
+        '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span>' + executiveInfoHtml(pid) + '</div>' +
+        '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div></div>' +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' +
         (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) +
         lensEarlyHtml(pid, selected, true, selected === 'bundled' && !lc.bundled) + '</p></div>';
