@@ -153,12 +153,15 @@ await test("1.3 sortByCanonicalBranch uses canonical branch order, not alphabeti
 });
 
 // ── 2. Grounded Word vs Action (WvA) verdict lookup ──────────────────────────
-await test("2.1 classifyWvaScore matches exact PolitiDex cutoffs (>=95 backed_up, 65-94 mixed, <65 contradicted)", () => {
+await test("2.1 classifyWvaScore matches the five-tier ladder (85, 70, 50, 30)", () => {
   assert.equal(classifyWvaScore(10, 0).token, "backed_up");
   assert.equal(classifyWvaScore(19, 1).token, "backed_up"); // 95%
-  assert.equal(classifyWvaScore(8, 2).token, "mixed");      // 80%
-  assert.equal(classifyWvaScore(13, 7).token, "mixed");     // 65%
-  assert.equal(classifyWvaScore(6, 4).token, "contradicted"); // 60%
+  assert.equal(classifyWvaScore(17, 3).label, "Backed up"); // 85%
+  assert.equal(classifyWvaScore(8, 2).label, "Mostly backs it up"); // 80%
+  assert.equal(classifyWvaScore(13, 7).label, "Mixed record"); // 65%
+  assert.equal(classifyWvaScore(6, 4).token, "mixed"); // 60%
+  assert.equal(classifyWvaScore(2, 3).label, "Mostly contradicts"); // 40%
+  assert.equal(classifyWvaScore(1, 4).token, "contradicted"); // 20%
   assert.equal(classifyWvaScore(0, 0).score, null);
 });
 

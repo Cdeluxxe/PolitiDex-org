@@ -453,7 +453,7 @@
       var isMixed = d.lowlightKind === 'mixed';
       one(isMixed ? 'mixed' : 'bad',
           isMixed ? '&#9689;' : '&#9888;',
-          isMixed ? 'Cuts both ways' : 'Record contradicts them',
+          isMixed ? 'Mixed record' : 'Record contradicts them',
           d.lowlights[0]);
     } else if ((d.gaps || []).length) {
       one('gap', '&#8212;', 'Still missing', d.gaps[0]);

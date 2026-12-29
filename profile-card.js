@@ -1149,7 +1149,7 @@
       L.push('✓ Record backs them: ' + d.highlights[0].title + (d.highlights[0].action ? ' — ' + d.highlights[0].action : ''));
     }
     if ((d.lowlights || []).length) {
-      L.push((d.lowlightKind === 'mixed' ? '◑ Cuts both ways: ' : '⚠ Record contradicts them: ') +
+      L.push((d.lowlightKind === 'mixed' ? '◑ Mixed record: ' : '⚠ Record contradicts them: ') +
         d.lowlights[0].title + (d.lowlights[0].action ? ' — ' + d.lowlights[0].action : ''));
     } else if ((d.gaps || []).length) {
       L.push('— Still missing: ' + d.gaps[0].title);
