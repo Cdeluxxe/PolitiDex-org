@@ -95,14 +95,23 @@ function fileFace(pid, { profiles = LIVE(), before = false } = {}) {
   return url || "mark:" + w.pdxPortraitMark(pid);
 }
 // The district board's band 1.
-function boardFace(alias, pid, { profiles = LIVE(), before = false } = {}) {
+function boardFace(alias, pid, { profiles = LIVE(), before = false, historical = true } = {}) {
   const w = makeSandbox();
   w.__PDX_DISTRICT_BOARD_SEAT = alias;
   w.PROFILES = deepCopy(profiles);
   const ctx = vm.createContext(w);
   for (const f of ["cmp-data.js", "roster-portrait.js", "issue-map.js"]) vm.runInContext(R(f), ctx, { filename: f });
   if (before) unswept(ctx, pid);
-  vm.runInContext(R("district-board.js"), ctx, { filename: "district-board.js" });
+  // Jan. 1, 2027: John Taylor replaced Karianne Lisonbee in HD 14. The original
+  // portrait regression is still exercised against the pre-2027 holder in this
+  // isolated fixture; section 1 separately checks the actual 2027 board.
+  let boardSrc = R("district-board.js");
+  if (historical && alias === "ut-hd-14" && pid === "lisonbee_h14") {
+    const from = "'ut-statehouse-14': { seat: 'ut-statehouse-14', composer: true, alias: 'ut-hd-14', route: '/district/ut-hd-14', pid: 'john_taylor',";
+    must(boardSrc.includes(from), "the 2027 HD 14 board is held by John Taylor");
+    boardSrc = boardSrc.replace(from, from.replace("pid: 'john_taylor'", "pid: 'lisonbee_h14'"));
+  }
+  vm.runInContext(boardSrc, ctx, { filename: "district-board.js" });
   const html = w.PDXDistrictBoard.seatHtml();
   const m = /<img class="pdxdb-seat-photo" src="([^"]*)"/.exec(html);
   return m ? m[1].replace(/&amp;/g, "&") : "mark:" + w.pdxPortraitMark(pid);
@@ -140,6 +149,10 @@ section("1 · lisonbee_h14 paints one face on the file, the board and the search
 // ═════════════════════════════════════════════════════════════════════════════
 {
   eq(rosterRow("lisonbee_h14").photo, LISONK, "her roster field holds the URL the search row reached on politicians/klisonbee");
+  // Jan. 1, 2027 changeover: preserve her portrait without carrying it to her successor.
+  eq(rosterRow("lisonbee_h14").office, "Former Utah State Representative", "Lisonbee left HD 14 at the end of 2026");
+  eq(rosterRow("john_taylor").photo, undefined, "John Taylor has no bundled portrait");
+  eq(boardFace("ut-hd-14", "john_taylor", { historical: false }), "mark:🏛", "/district/ut-hd-14 does not paint the former holder's portrait on John Taylor");
   const s = three("lisonbee_h14", "ut-hd-14");
   eq(s.file, LISONK, "/p/lisonbee_h14 paints her portrait");
   eq(s.board, LISONK, "/district/ut-hd-14 band 1 paints her portrait");
