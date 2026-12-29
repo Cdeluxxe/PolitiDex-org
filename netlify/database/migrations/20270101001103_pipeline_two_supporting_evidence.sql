@@ -1,13 +1,15 @@
+-- Renumbered from 20270101001092, which production never applied.
+-- Safe to rerun on preview databases that ran the original migration.
 -- Pipeline Two: attach agreeing quotes to an existing card as supporting evidence,
 -- and keep a private structured record when two verified statements disagree.
-ALTER TABLE "pdx_pipeline_two_intake" DROP CONSTRAINT "pdx_pipeline_two_intake_decision_check";
+ALTER TABLE "pdx_pipeline_two_intake" DROP CONSTRAINT IF EXISTS "pdx_pipeline_two_intake_decision_check";
 --> statement-breakpoint
 ALTER TABLE "pdx_pipeline_two_intake" ADD CONSTRAINT "pdx_pipeline_two_intake_decision_check"
   CHECK ("decision" in ('published', 'attached', 'review', 'rejected', 'duplicate'));
 --> statement-breakpoint
-ALTER TABLE "pdx_pipeline_two_intake" ADD COLUMN "conflict" jsonb;
+ALTER TABLE "pdx_pipeline_two_intake" ADD COLUMN IF NOT EXISTS "conflict" jsonb;
 --> statement-breakpoint
-CREATE INDEX "pdx_pipeline_two_intake_conflict_idx" ON "pdx_pipeline_two_intake" ("id") WHERE "conflict" IS NOT NULL;
+CREATE INDEX IF NOT EXISTS "pdx_pipeline_two_intake_conflict_idx" ON "pdx_pipeline_two_intake" ("id") WHERE "conflict" IS NOT NULL;
 --> statement-breakpoint
 UPDATE pdx_pipeline_two_intake i
 SET conflict = jsonb_build_object(

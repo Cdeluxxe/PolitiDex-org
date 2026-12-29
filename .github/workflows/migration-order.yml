@@ -1,0 +1,35 @@
+name: Migration order
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - "netlify/database/migrations/**"
+      - "scripts/test-migration-unique-prefixes.mjs"
+      - ".github/workflows/migration-order.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migration-order-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  migration-order:
+    name: Migration order
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check unique migration numbers and order against current main
+        run: |
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+          MIGRATION_BASE_REF=origin/main node scripts/test-migration-unique-prefixes.mjs
