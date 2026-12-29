@@ -118,6 +118,11 @@ const MIGRATION_RELS = [
   // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
   "netlify/database/migrations/20270101001095_insurer_subsidy_distortion_add_mappings.sql",
   "netlify/database/migrations/20270101001108_rescissions_genius_curated_mapping_parity.sql",
+  // Trump promise ledger: Public Law 119-21 mapped to medicaid and gov_balance as opposing actions.
+  "netlify/database/migrations/20270101001111_trump_ledger_pl119_21_medicaid_budget.sql",
+  // Trump promise ledger: existing executive actions mapped to the new stated-card keys
+  // (national monuments, chronic disease, Guantanamo, HBCUs, Cuba). 1113 is left for the formal-notes fix.
+  "netlify/database/migrations/20270101001114_trump_ledger_exec_action_new_keys.sql",
   // Wave 32: four Trump military strikes, plus a no_new_wars mapping on the Iran letter.
   "netlify/database/migrations/20270101001118_seed_exec_actions_wave32_trump_strikes_no_new_wars.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
@@ -683,7 +688,7 @@ for (const a of ACTIONS) {
 // signed omnibus would read as a clean win in the 🏛️ lane and a mixed one here.
 const hr1 = ACTIONS.find((a) => a.documentId === "Public Law 119-21");
 const hr1Opposes = (hr1.issues || []).filter((m) => m.direction === "opposes").map((m) => m.issueKey);
-ok(hr1Opposes.length === 5, `H.R. 1 carries five opposing mappings (${hr1Opposes.join(", ")})`);
+ok(hr1Opposes.length === 7, `H.R. 1 carries seven opposing mappings (${hr1Opposes.join(", ")})`);
 for (const k of hr1Opposes) {
   ok(new RegExp(`'${k}',\\s*(?:\\d+,\\s*)?(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
     `H.R. 1/${k}: recorded as yea_opposes in the migration`);
@@ -845,11 +850,21 @@ if (sum && sumAll) {
   // Batch 7 (wave 24, thirty-eight second-term executive orders) closes two pinned holes: medicaid, snap_benefits. 32 - 2 = 30.
   // Batch 8 (wave 25, twenty-eight second-term executive orders) closes one pinned hole: food_drug_safety, because EO 14424 directs USDA to modernize meat inspection to focus on core food safety. 30 - 1 = 29.
   // Single-key audit (Dec 28, 2026): audited mappings close three pinned holes: border_wall, fisa_surveillance and nuclear_weapons. 29 - 3 = 26.
+  // Trump promise ledger (Dec 28, 2026): the Bitcoin & crypto adoption card adds bitcoin_crypto_support
+  // with no executive action on file, and Public Law 119-21 is now mapped to medicaid and gov_balance,
+  // closing those two holes: 26 + 1 - 2 = 25, pinned by key below.
+  // Trump promise ledger after merging #2021 (Dec 28, 2026): the new stated cards add
+  // keys with no current-term executive action on file. Migration 1114 maps current-term
+  // actions to national_monuments_heritage, chronic_disease_research, hbcu_funding and
+  // cuba_policy, and maps EO 14233, EO 14178, EO 14330 and EO 14405 to
+  // bitcoin_crypto_support, so those are tested. guantanamo_detention stays here because
+  // its only mapped action, EO 13823, is from the first term, and this pin counts
+  // current-term actions only. The true count is 38, pinned by key below.
   // Sides review (Dec 29, 2026): EO 14339 was the only executive action mapped to
   // guard_authority. It creates a D.C. Guard unit and a federally organized force
   // coordinated with adjutants general, which takes no clear side on keeping the
-  // Guard under the governor, so that mapping was removed and the hole reopens. 25 + 1 = 26.
-  const NO_ACTION_FOUND_KEYS = ["guard_authority", "child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "gov_balance", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_tax_on_tips", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
+  // Guard under the governor, so that mapping was removed and the hole reopens. 38 + 1 = 39 after merging #2030.
+  const NO_ACTION_FOUND_KEYS = ["guard_authority", "child_care", "child_tax_credit", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "farm_programs", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "health_rural", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "remittance_restrictions", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "syria_policy", "taiwan_support", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&

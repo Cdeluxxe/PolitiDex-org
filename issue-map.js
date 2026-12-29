@@ -347,6 +347,10 @@
       // POLARITY: 'support' = bar or narrow public benefits by immigration status. 'oppose' = widen or
       // restore eligibility. No `lean`.
       immigrant_benefits: { label: '🧾 Immigrant Benefit Eligibility', chip: 'Keep federal benefits, such as housing aid, from people who are in the U.S. unlawfully', cat: 'immig', stanceKeys: [], keywords: ['benefits for illegal immigrants','benefits for undocumented immigrants','public benefits for immigrants','immigrant eligibility','housing assistance for illegal aliens','housing assistance for illegal immigrants','public charge','welfare for illegal immigrants','taxpayer-funded benefits'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (remittance_restrictions): Whether to restrict or ban money transfers (remittances) sent from the United States to certain foreign countries.
+      // POLARITY: 'support' = restrict or ban such transfers. 'oppose' = keep them unrestricted. No lean.
+      remittance_restrictions: { label: '💸 Money Transfers Abroad', chip: 'Restrict money transfers sent from the U.S. to certain foreign countries', cat: 'immig', stanceKeys: [], keywords: ['remittance','remittances','money transfers abroad'] },
       immig_legal:        { label: '📋 Modernize Legal Immigration', chip: 'Expand and speed up merit-based and employment work visas', cat: 'immig', stanceKeys: [], keywords: ['legal immigration','work visa','h-1b','merit','green card','skilled worker','guest worker','visa backlog','employment','agriculture labor'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
       // SCOPE (h1b_visas): the H-1B program — its yearly cap, fees, lottery and wage rules. Wage
@@ -503,6 +507,14 @@
       // SCOPE (civics_education): requiring, funding or expanding civics and American history teaching, in K-12 or college. Curriculum fights over other subjects stay on edu_parental and public_schools.
       // POLARITY: 'support' = require, fund or expand civics education. 'oppose' = cut or drop civics requirements or funding. No `lean`.
       civics_education: { label: '🏛 Civics Education', chip: 'Teach more civics and American history in schools and colleges', cat: 'edu', stanceKeys: [], keywords: ['civics','civics education','civic literacy','american history','constitution education','naturalization test','civics test','civic engagement'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (law_school_accreditation): Whether to change who accredits law schools, including removing the American Bar Association's role as the accreditor.
+      // POLARITY: 'support' = change or remove that accreditor role. 'oppose' = keep it. No lean.
+      law_school_accreditation: { label: '⚖️ Law School Accreditation', chip: 'Change who accredits law schools, including the American Bar Association\'s role', cat: 'edu', stanceKeys: [], keywords: ['law school accreditation','american bar association','aba accreditation'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (hbcu_funding): Whether to keep and increase federal funding and support for historically Black colleges and universities (HBCUs).
+      // POLARITY: 'support' = keep or increase that funding. 'oppose' = cut it. No lean.
+      hbcu_funding: { label: '🎓 Historically Black Colleges & Universities', chip: 'Keep and increase federal funding for historically Black colleges and universities', cat: 'edu', stanceKeys: [], keywords: ['hbcu','hbcus','historically black colleges','historically black colleges and universities'] },
       // SCOPE (public_schools): the money and staffing of the DISTRICT system — funding
       // formulas, teacher compensation, levy protection, and duties the state imposes on
       // and resources through local education agencies. The instruments on file are the
@@ -521,6 +533,10 @@
       // Scrutiny of a programme is NOT coded as a cut — a review bill that reduces no
       // funding line is filed as secondary support.
       public_schools:     { label: '🍎 Invest in Public Schools', chip: 'Raise teacher pay and fund public schools and classrooms', cat: 'edu', lean: 'D', stanceKeys: [], keywords: ['public education','public school','teacher pay','teacher','school funding','education funding','student welfare','classroom'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (teacher_tenure): Whether public school teachers should keep tenure protections, or tenure should be ended so schools can remove low-performing teachers and reward good ones with merit pay.
+      // POLARITY: 'support' = keep teacher tenure. 'oppose' = abolish or weaken teacher tenure. No lean.
+      teacher_tenure: { label: '👩‍🏫 Teacher Tenure', chip: 'Keep teacher tenure protections for public school teachers', cat: 'edu', parent: 'public_schools', stanceKeys: [], keywords: ['teacher tenure','merit pay for teachers','abolish teacher tenure'] },
       edu_college_cost:   { label: '🎓 Lower College & Trade Costs', chip: 'Make college and trade school affordable and cut student debt', cat: 'edu', stanceKeys: [], keywords: ['college cost','tuition','student debt','student loan','trade school','apprenticeship','community college','pell grant','higher education','workforce training','affordable'] },
       // FAMILY & ECONOMIC FAIRNESS KEYS PASS (Nov 2026; keys only — no position is seeded).
       // SCOPE (student_debt_college_access): relief on student debt already owed and
@@ -1078,6 +1094,10 @@
       // SCOPE (congress_accountability): rules on how Congress holds its own members, staff and offices to account: criminal background checks for congressional staff, disclosure of staff ties to and payments from foreign governments, and House or Senate rules that apply checks and standards to Congress itself. Member pay stays on congress_pay; member stock trading and wider ethics and disclosure law on gov_transparency and stock_trading_ban; Congress checking the executive on congress_oversight.
       // POLARITY: 'support' = add, keep or tighten checks, disclosure or rules that apply to Congress, its members or its staff. 'oppose' = drop, loosen or block them. Standalone: support here does not read as support on gov_transparency. No `lean`.
       congress_accountability: { label: '🏛️ Congressional Accountability', chip: 'Hold Congress, its members and its staff to clear checks, disclosure and rules of their own', cat: 'reform', stanceKeys: [], keywords: ['congressional accountability','congress accountability','house rules','rules of the house','house employees','congressional staff','staff background checks','background checks for staff','foreign ties disclosure','payments from foreign governments'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (originalist_judges): Whether to appoint federal judges and Supreme Court justices who interpret the Constitution as originally understood, such as justices in the mold of Antonin Scalia.
+      // POLARITY: 'support' = appoint such judges. 'oppose' = oppose appointing them. No lean.
+      originalist_judges: { label: '📜 Originalist Judges', chip: 'Appoint judges who interpret the Constitution as originally understood', cat: 'reform', stanceKeys: [], keywords: ['originalist','originalism','constitutionalist judges','judicial nominations','justice scalia'] },
       // Prior Authorization Reform key (Dec 16, 2026, PD-339); added at the owner's request. Bills are mapped in migration 20270101001039.
       // SCOPE (prior_auth_reform): rules on how health plans, including Medicare Advantage, Medicaid managed care and private insurers, require approval before they cover care: electronic request systems, decision deadlines, public reporting of approval and denial rates, and limits on denials made by software or artificial intelligence without a clinician's review. Premium tax credits stay on aca_subsidies; the size and benefits of Medicare on medicare; drug prices on health_drug_prices; posting prices on health_price_transparency; general rules for AI on ai_regulation.
       // POLARITY: 'support' = add, keep or tighten rules on how plans use prior authorization (faster decisions, public reporting, clinician review of denials). 'oppose' = repeal, loosen or block those rules. Standalone: support here does not read as support on medicare or healthcare_costs. No `lean`.
@@ -1086,6 +1106,10 @@
       // SCOPE (pharma_liability): federal liability shields, lawsuit immunity, damages caps and state tort preemption covering pharmaceutical, vaccine and medical-product manufacturers, distributors or prescribers (PREP Act, 1986 VICP civil-lawsuit bar, COVID-19 vaccine immunity, FDA-approved medical product liability shields).
       // POLARITY: 'support' = end, repeal or narrow pharmaceutical, vaccine or medical-product liability shields and restore patients' right to sue in court. 'oppose' = preserve, expand or add those liability shields, damages caps or tort preemption. Standalone: support here does not read as support on any other key.
       pharma_liability: { label: '⚖️ Drug & Vaccine Liability', chip: 'End or narrow federal lawsuit shields for pharmaceutical, vaccine and medical-product makers so injured patients can sue in court', cat: 'health', stanceKeys: [], keywords: ['prep act','prep repeal','vaccine liability','vaccine carveout','pharmaceutical liability','drug manufacturer immunity','vicp','vaccine injury compensation','failure to warn','product liability','medical product liability','liable act'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (chronic_disease_research): Whether the federal government should investigate and address the causes of rising chronic illness, including chronic childhood illness, autism, autoimmune disorders and obesity.
+      // POLARITY: 'support' = fund or launch federal efforts to find and address those causes. 'oppose' = cut or block them. No lean.
+      chronic_disease_research: { label: '🧬 Chronic Disease Research', chip: 'Find and address the causes of rising chronic illness', cat: 'health', stanceKeys: [], keywords: ['chronic disease','chronic illness','chronic childhood illness','make america healthy again'] },
       disaster_resilience:{ label: '🔥 Wildfire & Disaster Resilience', chip: 'Prepare for wildfires, floods and droughts and speed up disaster recovery', cat: 'enviro', stanceKeys: [], keywords: ['wildfire','fire','drought','flood','flooding','disaster','fema','emergency','resilience','mitigation','recovery','natural disaster','preparedness'] },
       // SCOPE, deliberately narrow. Split out of gov_regulation (August 2026). The
       // measures under it are a coherent cluster the parent key could not describe:
@@ -1239,6 +1263,10 @@
       // POLARITY: 'support' = end or phase out private prison and detention contracts. 'oppose' = keep
       // them. No `lean`.
       private_prisons: { label: '🔒 Private Prisons', chip: 'End federal contracts with private prisons and detention centers', cat: 'justice', parent: 'justice_reform', stanceKeys: [], keywords: ['private prisons','for-profit prisons','private detention','prison privatization'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (counter_extremism): Whether the federal government should identify and counter radical extremist ideology and radicalization inside the United States, including commissions that explain extremist beliefs and expose networks that support radicalization.
+      // POLARITY: 'support' = create or fund such efforts. 'oppose' = end or block them. No lean.
+      counter_extremism: { label: '🧭 Countering Radical Extremism', chip: 'Identify and counter radical extremist ideology and radicalization at home', cat: 'justice', stanceKeys: [], keywords: ['radical islam','radicalization','violent extremism','countering violent extremism'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
       // SCOPE (police_reform): rules on how police use force and answer for misconduct — chokehold and
       // no-knock limits, misconduct databases, body cameras and qualified immunity.
@@ -1353,6 +1381,10 @@
       // here says nothing about a side there.
       // POLARITY: 'support' = ban or prosecute it. 'oppose' = protect it as speech. No `lean`.
       flag_burning: { label: '🚩 Flag Burning', chip: 'Make burning the U.S. flag illegal', cat: 'rights', stanceKeys: [], keywords: ['flag burning','burn the flag','flag desecration','flag protection amendment','burning the american flag'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (national_monuments_heritage): Whether to honor American history with national monuments, memorials and statues, such as a National Garden of American Heroes, and to keep or restore historic names of national landmarks, such as Mount McKinley.
+      // POLARITY: 'support' = build such monuments or restore historic names. 'oppose' = remove them or drop historic names. No lean.
+      national_monuments_heritage: { label: '🗿 National Monuments & Heritage', chip: 'Honor American history with national monuments, memorials and historic names', cat: 'rights', stanceKeys: [], keywords: ['national garden of american heroes','national monument','mount mckinley','mount denali','historic names'] },
 
       // ── Foreign Policy & Defense ──
       // SCOPE (strong_defense): what the armed forces are authorised, funded and
@@ -1386,6 +1418,26 @@
       // POLARITY: 'support' = use or authorize military force against cartels. 'oppose' = bar or limit
       // it, or require Congress to approve it. No `lean`.
       cartel_strikes: { label: '🎯 Military Strikes on Cartels', chip: 'Use U.S. military force against drug cartels, including strikes at sea and abroad', cat: 'foreign', stanceKeys: [], keywords: ['cartel strikes','strikes on cartels','boat strikes','cartels as terrorist organizations','narco-terrorist','military force against cartels'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (interrogation_policy): Whether the United States should allow harsh interrogation methods, such as waterboarding, for terrorism suspects.
+      // POLARITY: 'support' = allow such methods. 'oppose' = ban them. No lean.
+      interrogation_policy: { label: '🚨 Harsh Interrogation', chip: 'Allow harsh interrogation methods such as waterboarding for terrorism suspects', cat: 'foreign', stanceKeys: [], keywords: ['waterboarding','enhanced interrogation','harsh interrogation'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (syria_policy): Whether to protect Syrian civilians, including by building safe zones for refugees in the region, and how far the United States should be involved in Syria.
+      // POLARITY: 'support' = back safe zones and protection for Syrian civilians. 'oppose' = oppose them. No lean.
+      syria_policy: { label: '🇸🇾 Syria Policy', chip: 'Protect Syrian civilians, including through safe zones for refugees', cat: 'foreign', stanceKeys: [], keywords: ['syria','syrian refugees','safe zones','safe zone'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (cuba_policy): Whether to keep pressure on Cuba's government, including sanctions and limits on travel and business, and reverse openings toward it.
+      // POLARITY: 'support' = keep or increase pressure. 'oppose' = ease pressure or open relations. No lean.
+      cuba_policy: { label: '🇨🇺 Cuba Policy', chip: 'Keep pressure on Cuba\'s government and reverse openings toward it', cat: 'foreign', stanceKeys: [], keywords: ['cuba','cuban regime','castro regime','cuba sanctions'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (guantanamo_detention): Whether to keep the detention center at U.S. Naval Station Guantanamo Bay open for terrorism suspects.
+      // POLARITY: 'support' = keep it open. 'oppose' = close it. No lean.
+      guantanamo_detention: { label: '⛓️ Guantanamo Bay Detention', chip: 'Keep the Guantanamo Bay detention center open for terrorism suspects', cat: 'foreign', stanceKeys: [], keywords: ['guantanamo','guantanamo bay','gitmo','detention of terrorists'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (counterterrorism): Whether to defeat ISIS and other terrorist groups, including plans, international coalitions and efforts to stop terrorists from using the internet to recruit.
+      // POLARITY: 'support' = pursue defeating those groups and cutting off recruiting. 'oppose' = pull back from those efforts. No lean.
+      counterterrorism: { label: '🎯 Counterterrorism & ISIS', chip: 'Defeat ISIS and other terrorist groups and cut off their recruiting', cat: 'foreign', stanceKeys: [], keywords: ['isis','islamic state','counterterrorism','defeat isis','terrorist recruiting'] },
       // More keys pass, batch 2 (Dec 2026); keys only, no position seeded.
       // SCOPE (cybersecurity): defending computer networks — federal systems, power, water and hospitals, incident
       // reporting and information-sharing laws, and CISA funding. Privacy and surveillance stay on
@@ -1619,7 +1671,11 @@
       // POLARITY: 'support' = keep or widen these incentives. 'oppose' = end them or repeal the
       // law. No `lean`.
       chips_manufacturing: { label: '🔧 CHIPS & Factory Incentives', chip: 'Keep public subsidies and tax credits that bring chip and other advanced factories to the U.S.', cat: 'tech', stanceKeys: [], keywords: ['chips act','chips and science act','semiconductor manufacturing','semiconductor','chip plants','advanced manufacturing credit'] },
-      crypto_cbdc:        { label: '🪙 Back Private Crypto and Block a Digital Dollar', chip: 'Back private cryptocurrency with clear federal rules and block a government digital dollar', cat: 'tech', stanceKeys: [], keywords: ['cryptocurrency','crypto','bitcoin','digital asset','stablecoin','genius act','clarity act','blockchain','central bank digital currency','cbdc','digital dollar','financial privacy'] },
+      crypto_cbdc:        { label: '🪙 Back Private Crypto and Block a Digital Dollar', chip: 'Back private cryptocurrency with clear federal rules and block a government digital dollar', cat: 'tech', stanceKeys: [], keywords: ['digital asset','stablecoin','genius act','clarity act','blockchain','central bank digital currency','cbdc','digital dollar','financial privacy'] },
+      // Trump promise ledger key (Dec 28, 2026).
+      // SCOPE (bitcoin_crypto_support): Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve. Rules for digital-asset markets and a government digital dollar stay on Cryptocurrency Rules & Digital Dollar.
+      // POLARITY: 'support' = back Bitcoin and crypto and support their adoption. 'oppose' = oppose Bitcoin and crypto or work against their adoption. No lean.
+      bitcoin_crypto_support: { label: '₿ Bitcoin & Crypto Adoption', chip: 'Back Bitcoin and crypto and support their use and growth in the U.S.', cat: 'tech', parent: 'crypto_cbdc', stanceKeys: [], keywords: ['bitcoin','crypto','cryptocurrency','crypto adoption','bitcoin mining','strategic bitcoin reserve'] },
       tech_balance:       { label: '⚖️ Smart Tech Guardrails', chip: 'Let tech innovate but require data-privacy, online-safety and age-verification rules', cat: 'tech', stanceKeys: ['dataCenters'], keywords: ['technology','ai','guardrails','regulation','innovation','safety','age verification','social media','consumer protection','balanced','modernization'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
       // SCOPE (ai_regulation): rules on how AI systems are built and used — safety testing, disclosure,
@@ -2122,13 +2178,13 @@
     var CORE_NATIONAL_ISSUES = [
       { key: 'economy_cost_of_living', label: '💵 Economy, Cost of Living & Infrastructure',
         blurb: 'Jobs, wages, inflation, taxes on households, housing, the cost of raising children, money and digital assets, the rules the tech and AI industries build under, and the public works — roads, transit, broadband — the rest of it runs on.',
-        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','housing_long_term_mortgages','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation'] },
+        keys: ['cost_living','tax_middle_class','prop_tax','econ_growth','econ_smallbiz','econ_trade','econ_balance','econ_workers','econ_corp_account','rural_ag','farm_programs','housing','housing_build','housing_support','housing_first_time','housing_long_term_mortgages','homeless','property_tax','tariffs_china','tariffs_growth','tariffs_prices','tariffs_authority','crypto_cbdc','sound_money','dev_district_finance','child_care','paid_leave','family_support','infrastructure','transit','broadband','tech_innovation','tech_balance','minimum_wage','union_rights','ai_regulation','kids_online_safety','section_230','child_tax_credit','federal_childcare_role','antitrust_big_tech','chips_manufacturing','retirement_savings','no_tax_on_tips','ai_jobs_automation','right_to_repair','noncompete_agreements','gig_worker_rights','institutional_homebuyers','net_neutrality','ai_content_labels','daylight_saving_time','travel_tourism','financial_regulation','bitcoin_crypto_support'] },
       { key: 'immigration_border', label: '🛡 Immigration & Border Security',
         blurb: 'Border enforcement, legal immigration, asylum, and fentanyl trafficking.',
-        keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits'] },
+        keys: ['border_security','immig_legal','immig_balance','immigration_reform','immig_fentanyl','deportations','birthright_citizenship','daca_dreamers','asylum_rules','h1b_visas','border_wall','sanctuary_cities','e_verify','immigrant_benefits','remittance_restrictions'] },
       { key: 'healthcare', label: '🏥 Healthcare Costs & Access',
         blurb: 'Coverage, premiums, drug prices, rural care, mental health, senior benefits, and the rules on tobacco and nicotine products.',
-        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety','disability_services','cancer_screening','health_price_transparency','gmo_rules','prior_auth_reform','pharma_liability'] },
+        keys: ['healthcare_market','health_drug_prices','health_balance','healthcare','health_mental','health_rural','medical_freedom','social_security','healthcare_costs','tobacco_nicotine','public_health_vs_chemical_liability','safety_net_work_requirements','medicare','medicaid','aca_subsidies','insulin_costs','opioid_crisis','food_safety','medical_debt','long_term_care','pandemic_preparedness','pesticide_rules','food_drug_safety','disability_services','cancer_screening','health_price_transparency','gmo_rules','prior_auth_reform','pharma_liability','chronic_disease_research'] },
       { key: 'spending_debt_waste', label: '🧾 Government Spending, Debt & Waste',
         blurb: 'Federal spending, the national debt, balanced budgets, rooting out waste, and the case for funding public services instead.',
         keys: ['lower_taxes','gov_waste','gov_balance','national_debt','audit_spending','end_fed','gov_regulation','cut_spending','gov_services','wealth_inequality_tax_fairness','debt_ceiling','snap_benefits','snap_nutrition_rules','postal_service','federal_workforce_cuts','estate_tax','corporate_tax_rate','irs_funding','government_shutdowns','doge','balanced_budget_amendment'] },
@@ -2143,25 +2199,25 @@
         keys: ['climate_action','enviro_energy','enviro_balance','lands_energy','lands_preserve','lands_keep_public','lands_balance','lands_local','property_rights','datacenter_growth','datacenter_water','datacenter_power','disaster_resilience','water','great_salt_lake','water_storage','energy_production','permitting_reform','tribal_consultation','mine_cleanup','nuclear_power','nuclear_waste_storage','ev_mandates','offshore_drilling','building_appliance_efficiency','tribal_water_rights','illegal_fishing','grid_reliability','air_quality'] },
       { key: 'crime_safety', label: '👮 Crime & Public Safety',
         blurb: 'Policing, violent crime, sentencing and justice reform, and public safety.',
-        keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime','death_penalty','police_reform','bail_reform','civil_asset_forfeiture','private_prisons'] },
+        keys: ['back_police','justice_balance','justice_reform','cannabis_reform','tough_on_crime','death_penalty','police_reform','bail_reform','civil_asset_forfeiture','private_prisons','counter_extremism'] },
       { key: 'election_integrity', label: '🗳 Election Integrity',
         blurb: 'Election security, voter ID, ballot access, and the integrity of the vote.',
         keys: ['election_integrity','election_security','democracy_balance','voting_access','voter_id','redistricting_gerrymandering','proof_of_citizenship','mail_voting','electoral_college','dc_statehood','dc_home_rule','puerto_rico_status','ranked_choice_voting','foreign_election_interference','ai_deepfakes_elections'] },
       { key: 'checks_and_balances', label: '⚖️ Checks, Balances & Government Reform',
         blurb: 'War powers, the power of the purse, congressional oversight, court orders and court structure, the line between federal and state authority, control of the career civil service, term limits, and the rules that decide who holds power and on what terms.',
-        keys: ['checks_balances','war_powers','judicial_check','power_of_purse','congress_oversight','states_federal_power','state_standing','guard_authority','civil_service_control','scotus_reform','term_limits','reform_balance','fed_independence','senate_filibuster','congress_pay','pardon_power','line_item_veto','congress_accountability'] },
+        keys: ['checks_balances','war_powers','judicial_check','power_of_purse','congress_oversight','states_federal_power','state_standing','guard_authority','civil_service_control','scotus_reform','term_limits','reform_balance','fed_independence','senate_filibuster','congress_pay','pardon_power','line_item_veto','congress_accountability','originalist_judges'] },
       { key: 'transparency_ethics', label: '🔍 Transparency & Ethics',
         blurb: 'Opening government records to the public, releasing the Epstein files, money in politics, the revolving door between office and lobbying, stock trading by members of Congress, ethics rules for Supreme Court justices, and keeping each bill to one subject.',
         keys: ['gov_transparency','epstein_files_transparency','campaign_finance','lobbying_revolving_door','stock_trading_ban','scotus_ethics','one_subject_rule'] },
       { key: 'education_parental', label: '🎓 Education & Parental Rights',
         blurb: 'Public schools, school choice, college and trade costs, and parents’ role in schools.',
-        keys: ['school_choice','edu_balance','public_schools','edu_college_cost','edu_parental','student_debt_college_access','school_library_books','school_safety','civics_education'] },
+        keys: ['school_choice','edu_balance','public_schools','edu_college_cost','edu_parental','student_debt_college_access','school_library_books','school_safety','civics_education','teacher_tenure','hbcu_funding','law_school_accreditation'] },
       { key: 'civil_rights_culture', label: '⚖️ Civil Rights, Culture & DEI',
         blurb: 'Equal treatment and civil rights, religious liberty, free speech, personal privacy and surveillance, and the debate over DEI.',
-        keys: ['religious_liberty','rights_balance','lgbtq_rights','free_speech','end_dei','privacy_rights','trans_athletes','same_sex_marriage','english_official_language','flag_burning','fisa_surveillance'] },
+        keys: ['religious_liberty','rights_balance','lgbtq_rights','free_speech','end_dei','privacy_rights','trans_athletes','same_sex_marriage','english_official_language','flag_burning','fisa_surveillance','national_monuments_heritage'] },
       { key: 'foreign_policy_defense', label: '🦅 Foreign Policy & National Security',
         blurb: 'National defense, alliances and diplomacy, America First priorities, support for Israel, U.S. policy toward Iran, Ukraine, Yemen and Venezuela, and support for veterans.',
-        keys: ['strong_defense','foreign_balance','restraint','no_new_wars','america_first','america_first_fp','israel_support','iran_policy','ukraine_policy','yemen_policy','venezuela_policy','veterans','ukraine_aid','iran_hostilities','israel_military_aid','china_policy','taiwan_support','tiktok_ban','russia_sanctions','nato_commitment','usaid_foreign_aid','cartel_strikes','cybersecurity','north_korea_policy','military_draft','foreign_farmland_ownership','military_pay_families','nuclear_weapons','military_cyber_ai'] },
+        keys: ['strong_defense','foreign_balance','restraint','no_new_wars','america_first','america_first_fp','israel_support','iran_policy','ukraine_policy','yemen_policy','venezuela_policy','veterans','ukraine_aid','iran_hostilities','israel_military_aid','china_policy','taiwan_support','tiktok_ban','russia_sanctions','nato_commitment','usaid_foreign_aid','cartel_strikes','cybersecurity','north_korea_policy','military_draft','foreign_farmland_ownership','military_pay_families','nuclear_weapons','military_cyber_ai','counterterrorism','guantanamo_detention','cuba_policy','syria_policy','interrogation_policy'] },
     ];
     try { window.CORE_NATIONAL_ISSUES = CORE_NATIONAL_ISSUES; } catch (e) {}
 

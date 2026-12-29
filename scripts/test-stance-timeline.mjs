@@ -196,8 +196,35 @@ test("both issue maps have the same 14 core topics", () => {
   const moved = ["gov_transparency", "epstein_files_transparency", "campaign_finance", "lobbying_revolving_door", "stock_trading_ban", "scotus_ethics", "one_subject_rule"];
   assert.deepEqual(Array.from(t.keys), moved);
   const checks = a.find((c) => c.key === "checks_and_balances");
-  assert.equal(checks.keys.length, 18);
+  assert.equal(checks.keys.length, 19);
   for (const k of moved) assert.equal(checks.keys.includes(k), false);
+});
+
+test("Bitcoin 2019 oppose followed by a 2024 campaign support is a flip even though the anchor is the later statement", () => {
+  const oppose2019 = s("2019-07-11", "oppose", "I am not a fan of Bitcoin and other Cryptocurrencies, which are not money.", { sourceUrl: "https://x.com/realDonaldTrump/status/1149472282584072192", sourceType: "X post" });
+  const support2024 = s("2024-07-27", "support", "This afternoon, I'm laying out my plan to ensure that the United States will be the crypto capital of the planet and the bitcoin superpower of the world.", { campaign: true, sourceUrl: "https://rollcall.com/factbase/trump/transcript/donald-trump-speech-bitcoin-conference-nashville-july-27-2024/", sourceType: "speech transcript" });
+  const t = tl([support2024, oppose2019]);
+  assert.equal(TL.anchorFor(t, null).date, "2024-07-27");
+  const f = TL.flipOf(t);
+  assert.ok(f, "later opposite statement counts as a flip regardless of the anchor");
+  assert.equal(f.promise.date, "2019-07-11");
+  assert.equal(f.promise.direction, "oppose");
+  assert.equal(f.date, "2024-07-27");
+  assert.equal(f.direction, "support");
+  assert.equal(f.weight, 3);
+  const pid = put([support2024, oppose2019], "bitcoin_crypto_support");
+  assert.equal(TL.flipsFor(pid).length, 1);
+  assert.equal(TL.headlineMultiplier(pid, "bitcoin_crypto_support"), 4);
+  const out = TL.applyFlip(pid, "bitcoin_crypto_support", { consistent: 30, contradicts: 0 });
+  assert.equal(out.flipScore, 69);
+});
+
+test("executive orders and signed laws on a timeline are actions, not flips", () => {
+  const said = s("2017-01-28", "support", "Appointees will not lobby their former agency for five years.");
+  const eo = s("2021-01-19", "oppose", "Executive Order 13983 revokes the ethics commitments.", { sourceType: "executive order", sourceUrl: "https://www.federalregister.gov/documents/2021/01/25/2021-01713/revocation-of-executive-order-13770" });
+  assert.equal(TL.flipOf(tl([said, eo])), null);
+  const law = s("2025-07-04", "oppose", "The law cuts Medicaid.", { kind: "signed_law" });
+  assert.equal(TL.flipOf(tl([said, law])), null);
 });
 
 test("methodology explains the changed-stance penalty", () => {
@@ -229,14 +256,15 @@ test("Trump Epstein topic scores 20%: one backing action, one contradiction, one
   assert.equal(ov.score, 20);
   assert.equal(withFlip.PDXStanceTimeline.tier(ov.score).label, "Says one thing, does another");
   assert.equal(noFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 50);
-  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 2/);
+  // Epstein, the Bitcoin & crypto adoption flip (2019 oppose, 2024 support) and No New Wars.
+  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 3/);
   const inf = withFlip.PDXStanceTimeline.info("trump", "epstein_files_transparency");
   assert.equal(inf.flip.date, "2026-02-03");
   assert.equal(inf.timeline.length, 7);
   assert.equal(inf.timeline.find((e) => e.date === "2025-07-08").unclear, true);
   assert.match(withFlip.PDXStanceTimeline.timelineHtml(inf), /Are you still talking about Jeffrey Epstein/);
-  // The No New Wars flip (December 2026) is the one left once Epstein's is removed.
-  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 1/);
+  // With the Epstein change removed, the Bitcoin and No New Wars flips still count.
+  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 2/);
 });
 
 test("a flipped topic counts four times in the headline of every lens", () => {
@@ -282,6 +310,225 @@ test("Trump No New Wars: 2024 promise, March 2025 flip, five contradicting strik
   const rec = ov.record || ov.officialActions;
   assert.equal(rec.actionContradicts, 5);
   assert.ok(ov.score <= TL.FLIP_SCORE_CAP);
+});
+
+test("issue sheet Changed stance block shows both positions and explains the flip penalty", () => {
+  const oppose2019 = s("2019-07-11", "oppose", "I am not a fan of Bitcoin and other Cryptocurrencies, which are not money.", { sourceUrl: "https://x.com/realDonaldTrump/status/1149472282584072192", sourceType: "X post", sourceLabel: "His own X post, July 11, 2019" });
+  const support2024 = s("2024-07-27", "support", "This afternoon, I'm laying out my plan to ensure that the United States will be the crypto capital of the planet.", { campaign: true, sourceUrl: "https://www.youtube.com/watch?v=9UxAUryUKXM&t=880s", sourceType: "video of campaign speech", sourceLabel: "Bitcoin 2024 Keynote Speech, July 27, 2024" });
+  const pid = put([oppose2019, support2024], "bitcoin_crypto_support");
+  const html = TL.sheetFlipHtml(pid, "bitcoin_crypto_support", { backs: 4, judged: 4, score: 57 });
+  assert.match(html, /data-pdxtl-sheetflip=/);
+  assert.match(html, /Changed stance/);
+  assert.match(html, /Earlier position · 2019/);
+  assert.match(html, /Against Bitcoin and crypto/);
+  assert.match(html, /I am not a fan of Bitcoin/);
+  assert.match(html, /His own X post, July 11, 2019/);
+  assert.match(html, /Later position · 2024/);
+  assert.match(html, /Backs Bitcoin and crypto/);
+  // The 2019 post was not a campaign statement, so the sentence does not say "ran on".
+  assert.match(html, /They took the earlier position first, so the changed stance counts against them twice\./);
+  assert.doesNotMatch(html, /ran on/);
+  assert.match(html, /It weighs three times as much as one action inside this topic, so this topic reads Mixed record even though all 4 actions back the current stance \(Backs Bitcoin and crypto\), and the topic counts four times as much in their overall score\./);
+  assert.doesNotMatch(html, /promise/i);
+  assert.match(html, /no higher than Mixed record \(69%\)/);
+  assert.ok(html.indexOf("Earlier position") < html.indexOf("Later position"));
+  const pill = TL.flipPillHtml(pid, "bitcoin_crypto_support");
+  assert.match(pill, /Changed stance/);
+  // Not flipped: nothing is added.
+  const plain = put([support2024], "bitcoin_crypto_support");
+  assert.equal(TL.sheetFlipHtml(plain, "bitcoin_crypto_support"), "");
+  assert.equal(TL.flipPillHtml(plain, "bitcoin_crypto_support"), "");
+  // Split record: the sentence does not claim every action backs the stance.
+  const split = TL.sheetFlipHtml(pid, "bitcoin_crypto_support", { backs: 1, judged: 3, score: 20 });
+  assert.match(split, /1 of 3 actions backs the current stance/);
+  assert.doesNotMatch(split, /all 3/);
+});
+
+test("the earlier position is the earliest clear primary statement of the original direction", () => {
+  const before = [
+    s("2023-01-01", "support", "Reported remark.", { sourceType: "news article" }),
+    s("2023-02-01", "support", "Signed into law.", { kind: "signed_law" }),
+    s("2023-03-01", "support", "Maybe.", { vague: true }),
+  ];
+  const f = TL.flipOf(tl([C, B, ...before, A, s("2025-06-01", "support", "Release them after all.")]));
+  assert.equal(f.promise.date, A.date);
+  assert.equal(f.date, C.date);
+  assert.equal(f.reversals, 2);
+  assert.equal(f.weight, 3);
+});
+
+test("'ran on' is used only when the earlier position was a campaign statement", () => {
+  const o = { advances: 3, opposes: 0, score: 50 };
+  assert.match(TL.sheetFlipHtml(put([{ ...A, campaign: true }, B, C]), "gov_transparency", o), /They ran on the earlier position, so the changed stance counts against them twice\./);
+  assert.match(TL.sheetFlipHtml(put([{ ...A, sourceType: "campaign website" }, C]), "gov_transparency", o), /They ran on the earlier position/);
+  const plain = TL.sheetFlipHtml(put([{ ...A, sourceLabel: "Campaign finance hearing" }, C]), "gov_transparency", o);
+  assert.match(plain, /They took the earlier position first, so the changed stance counts against them twice\./);
+  assert.doesNotMatch(plain, /ran on/);
+});
+
+test("the Changed stance block counts actions against the scored side", () => {
+  const early = put([{ ...A, campaign: true }, C]);
+  assert.equal(TL.scoredSide(early, "gov_transparency"), "support");
+  const h = TL.sheetFlipHtml(early, "gov_transparency", { basis: "support", advances: 2, opposes: 1, score: 29 });
+  assert.match(h, /2 of 3 actions back the earlier position \(Supports\)/);
+  assert.doesNotMatch(h, /current stance/);
+  assert.ok(h.indexOf('data-pdxtl-scored="support"') < h.indexOf("Later position"));
+  const late = put([s("2020-01-01", "oppose", "Keep these records closed."), { ...B, campaign: true }]);
+  assert.match(TL.sheetFlipHtml(late, "gov_transparency", { advances: 2, opposes: 1, score: 29 }), /2 of 3 actions back the current stance \(Supports\)/);
+  const returned = put([{ ...A, campaign: true }, s("2020-01-01", "oppose", "Keep these records closed."), C]);
+  assert.match(TL.sheetFlipHtml(returned, "gov_transparency", { advances: 2, opposes: 1, score: 29 }), /2 of 3 actions back the later position \(Supports\)/);
+  assert.equal(TL.proofFor(early, "gov_transparency", "support").quote, A.quote);
+  assert.equal(TL.proofFor(early, "gov_transparency", "oppose").quote, C.quote);
+  assert.equal(TL.proofFor(put([A, B]), "gov_transparency", "support").quote, A.quote);
+  cards.nocardtimeline = [{ issueKey: "gov_transparency", pos: "support", text: "Open the records." }];
+  assert.equal(TL.proofFor("nocardtimeline", "gov_transparency", "support"), null);
+});
+
+test("Trump issue sheets agree across header, Changed stance block and Quick Proof", () => {
+  const lead = (h) => (/data-pdxgap-qp-quote="1"[^>]*>([\s\S]*?)<\/blockquote>/.exec(h) || [])[1] || "";
+  const ep = withFlip.PDXConsistency.gapViewHtml("trump", "epstein_files_transparency");
+  assert.match(ep, /Stated: Wanted the files released \(2024\), now against forcing them out \(2026\)/);
+  assert.doesNotMatch(ep, /Stated: Supports/);
+  assert.match(ep, /Earlier position · 2024/);
+  assert.match(ep, /data-pdxtl-scored="support"/);
+  assert.match(ep, /They ran on the earlier position/);
+  assert.match(ep, /1 of 2 actions backs the earlier position\./);
+  assert.match(ep, /twice\. It weighs three times as much as one action, so this topic reads/);
+  assert.equal(((/<p class="pdxtl-sheetflip-why">([^<]*)<\/p>/.exec(ep) || [])[1].match(/It weighs/g) || []).length, 1);
+  assert.match(ep, /Scored against the 2024 campaign promise/);
+  assert.doesNotMatch(ep, /Scored against the earlier position/);
+  assert.match(lead(ep), /Yeah\. Yeah, I would\./);
+  assert.doesNotMatch(ep, /No quote of their own words/);
+  const bt = withFlip.PDXConsistency.gapViewHtml("trump", "bitcoin_crypto_support");
+  assert.match(bt, /data-pdxtl-scored="support"/);
+  assert.match(lead(bt), /crypto capital of the planet/);
+  assert.doesNotMatch(lead(bt), /not a fan of Bitcoin/);
+});
+
+test("issue sheet and topic row render the Changed stance block from the timeline", () => {
+  const c = R("consistency.js");
+  assert.match(c, /_gapSignalHtml\(_st, pid, issueKey\) \+\s*(\/\/[^\n]*\n\s*)*_gapChangedStanceHtml\(pid, issueKey, _dosRow, _lgT\)/);
+  assert.match(c, /_gapFlipPillHtml\(r && r\.pid, r && r\.key\)/);
+  const tlSrc = R("stance-timeline.js");
+  assert.match(tlSrc, /body\.insertAdjacentHTML\('afterbegin', sheetFlipHtml\(pid, key\)\)/);
+  assert.match(tlSrc, /sumPills\.insertAdjacentHTML\('beforeend', flipPillHtml\(pid, key\)\)/);
+  assert.match(tlSrc, /issue\.insertAdjacentHTML\('beforeend', flipPillHtml\(pid, key\)\)/);
+  assert.match(tlSrc, /pdxtl-sheetflip\{order:9;grid-column/);
+});
+
+test("flipped topic label names both positions with years; unflipped topics are unchanged", () => {
+  const oppose2019 = s("2019-07-11", "oppose", "I am not a fan of Bitcoin and other Cryptocurrencies.", { sourceUrl: "https://x.com/realDonaldTrump/status/1149472282584072192", sourceType: "X post" });
+  const support2024 = s("2024-07-27", "support", "The crypto capital of the planet.", { campaign: true });
+  const btc = put([oppose2019, support2024], "bitcoin_crypto_support");
+  assert.equal(TL.flipStanceLabel(btc, "bitcoin_crypto_support"), "Was against Bitcoin and crypto (2019), now backs Bitcoin and crypto (2024)");
+  assert.equal(TL.flipBasisText(btc, "bitcoin_crypto_support"), "Scored against the 2024 campaign promise");
+  // Generic wording when the issue has no plain direction phrase.
+  const gen = put([s("2019-07-11", "oppose", "Not a fan."), { ...s("2024-07-27", "support", "Now I back it."), campaign: true }]);
+  assert.equal(TL.flipStanceLabel(gen, "gov_transparency"), "Was against (2019), now supports (2024)");
+  assert.equal(TL.flipBasisText(gen, "gov_transparency"), "Scored against the 2024 campaign promise");
+  const back = put([{ ...s("2018-01-01", "support", "Open them."), campaign: true }, s("2021-01-01", "oppose", "Keep them closed.")]);
+  assert.equal(TL.flipStanceLabel(back, "gov_transparency"), "Was supporting (2018), now opposes (2021)");
+  assert.equal(TL.flipBasisText(back, "gov_transparency"), "Scored against the 2018 campaign promise");
+  // No campaign statement: scored against the first stated position.
+  const first = put([s("2019-07-11", "oppose", "Not a fan."), s("2024-07-27", "support", "Now I back it.")]);
+  assert.equal(TL.flipBasisText(first, "gov_transparency"), "Scored against the first stated position");
+  assert.doesNotMatch(TL.flipBasisText(first, "gov_transparency"), /\b(his|her)\b/);
+  // Not flipped: nothing changes.
+  const plain = put([support2024], "bitcoin_crypto_support");
+  assert.equal(TL.flipStanceLabel(plain, "bitcoin_crypto_support"), "");
+  assert.equal(TL.flipBasisText(plain, "bitcoin_crypto_support"), "");
+  assert.equal(TL.flipBasisHtml(plain, "bitcoin_crypto_support"), "");
+});
+
+test("Trump issue sheet header shows both positions on flipped topics only", () => {
+  assert.ok(withFlip);
+  const T = withFlip.PDXStanceTimeline;
+  assert.equal(T.flipStanceLabel("trump", "bitcoin_crypto_support"), "Was against Bitcoin and crypto (2019), now backs Bitcoin and crypto (2024)");
+  assert.equal(T.flipBasisText("trump", "bitcoin_crypto_support"), "Scored against the 2024 campaign promise");
+  assert.equal(T.flipStanceLabel("trump", "epstein_files_transparency"), "Wanted the files released (2024), now against forcing them out (2026)");
+  assert.equal(T.flipBasisText("trump", "epstein_files_transparency"), "Scored against the 2024 campaign promise");
+  const bt = withFlip.PDXConsistency.gapViewHtml("trump", "bitcoin_crypto_support");
+  assert.match(bt, /Was against Bitcoin and crypto \(2019\), now backs Bitcoin and crypto \(2024\)/);
+  assert.match(bt, /pdxtl-flip-label/);
+  assert.match(bt, /Scored against the 2024 campaign promise/);
+  const blk = (/<section class="pdxtl-sheetflip[^"]*"[\s\S]*?<\/section>/.exec(bt) || [""])[0];
+  assert.ok(blk.indexOf("pdxtl-flip-label") > 0 && blk.indexOf("pdxtl-flip-label") < blk.indexOf("pdxtl-flip-basis"), "basis line sits under the label inside the Changed stance card");
+  const ep = withFlip.PDXConsistency.gapViewHtml("trump", "epstein_files_transparency");
+  assert.equal((ep.match(/Scored against the 2024 campaign promise/g) || []).length, 1);
+  // A topic with no flip keeps its plain stated stance.
+  assert.equal(T.flipStanceLabel("trump", "no_tax_on_tips"), "");
+  const tips = withFlip.PDXConsistency.gapViewHtml("trump", "no_tax_on_tips");
+  assert.doesNotMatch(tips, /pdxtl-flip-label|pdxtl-flip-basis/);
+  assert.equal(withFlip.PDXConsistency.officialRecord("trump", "bitcoin_crypto_support").score, 57);
+  assert.equal(withFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 20);
+});
+
+test("compact Changed stance card holds the label and a folded explanation, not the quotes", () => {
+  const pid = put([{ ...A, campaign: true }, C]);
+  const h = TL.sheetFlipHtml(pid, "gov_transparency", { compact: true, basis: "support", noteAbove: true, advances: 2, opposes: 1, score: 29 });
+  assert.match(h, /pdxtl-sheetflip-compact/);
+  assert.match(h, /Changed stance/);
+  assert.match(h, /Stated: Was supporting \(2024\), now opposes \(2025\)/);
+  assert.match(h, /Scored against the 2024 campaign promise/);
+  assert.match(h, /<details class="pdxtl-sheetflip-how" data-pdxtl-how="1"><summary>How this is scored/);
+  assert.doesNotMatch(h, /<details[^>]* open/);
+  assert.match(h, /<details[\s\S]*They ran on the earlier position[\s\S]*<\/details>/);
+  assert.ok(!h.includes(A.quote) && !h.includes(C.quote));
+  assert.match(TL.sheetFlipHtml(pid, "gov_transparency"), /data-pdxtl-how="1"/);
+});
+
+test("Quick proof flip items carry both positions with dates, pills and sources", () => {
+  const pid = put([{ ...A, campaign: true }, C]);
+  const h = TL.flipProofHtml(pid, "gov_transparency", { basis: "support" });
+  assert.ok(h.indexOf("Earlier position · 2024") > 0 && h.indexOf("Earlier position · 2024") < h.indexOf("Later position · 2025"));
+  assert.match(h, /pdxtl-dir d-support/);
+  assert.match(h, /pdxtl-dir d-oppose/);
+  assert.ok(h.includes(A.sourceUrl) && h.includes(C.sourceUrl));
+  assert.match(h, /Jan\. 10, 2024/);
+  assert.match(h, /data-pdxgap-qp-quote="1"[^>]*>“The government should release all of these records\.”/);
+  assert.equal((h.match(/data-pdxgap-qp-quote="1"/g) || []).length, 1);
+  const plain = put([A, B]);
+  assert.equal(TL.flipProofHtml(plain, "gov_transparency"), "");
+  assert.equal(TL.repeatsFlipQuote(plain, "gov_transparency", A.sourceUrl, A.quote), false);
+});
+
+test("repeatsFlipQuote spots copies of either flip quote", () => {
+  const long = s("2025-02-10", "oppose", "I think these records must stay sealed for the safety of everyone involved in this matter.");
+  const pid = put([{ ...A, campaign: true }, long]);
+  const rep = (u, t) => TL.repeatsFlipQuote(pid, "gov_transparency", u, t);
+  assert.equal(rep(A.sourceUrl, ""), true);
+  assert.equal(rep("", "He said: “The government should release all of these records.”"), true);
+  assert.equal(rep("", "Later: these records must stay sealed for the safety of everyone…"), true);
+  assert.equal(rep(B.sourceUrl, B.quote), false);
+});
+
+test("Trump flipped sheets show each flip quote once, inside Quick proof", () => {
+  const qp = (h) => (/<section class="pdxgap-qp"[\s\S]*?<!--\/pdxgap-qp-->/.exec(h) || [""])[0];
+  for (const [key, bits] of [["bitcoin_crypto_support", ["not a fan of Bitcoin", "crypto capital of the planet"]], ["epstein_files_transparency", ["Yeah, I would", "really time for the country"]]]) {
+    const h = withFlip.PDXConsistency.gapViewHtml("trump", key);
+    const q = qp(h);
+    assert.match(q, /Quick proof<\/div><div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence"><div class="pdxgap-qp-lead pdxtl-flipproof"/);
+    for (const b of bits) assert.equal(q.split(b).length - 1, 1, key + ": " + b);
+    const blk = (/<section class="pdxtl-sheetflip[^"]*"[\s\S]*?<\/section>/.exec(h) || [""])[0];
+    assert.doesNotMatch(blk, /pdxtl-quote/);
+    assert.equal((h.match(/class="pdxgap-stance/g) || []).length, 1);
+  }
+  const tips = withFlip.PDXConsistency.gapViewHtml("trump", "no_tax_on_tips");
+  assert.doesNotMatch(tips, /pdxtl-flipproof|pdxtl-sheetflip|data-pdxtl-how/);
+  assert.match(tips, /<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1"><blockquote class="pdxgap-qp-quote"/);
+});
+
+test("issue sheet header shows the core topic above the issue", () => {
+  const win = makeSandbox();
+  const sb = vm.createContext(win);
+  for (const f of [...FILES, "issue-map.js", "issue-colors.js", "pdx-issue-family.js"]) vm.runInContext(R(f), sb, { filename: f });
+  const h = win.PDXConsistency.gapViewHtml("trump", "epstein_files_transparency");
+  assert.match(h, /<span class="pdxgap-branch pdxc-ic pdxgap-tree" data-pdxgap-branch="transparency_ethics"[^>]*><a class="pdxgap-tree-core" href="\/i\/transparency_ethics/);
+  assert.ok(h.indexOf("Core Topic") > 0 && h.indexOf("Core Topic") < h.indexOf('class="pdxgap-title'));
+  assert.match(R("consistency.js"), /\.pdxgap-tree\+\.pdxgap-titlerow::before/);
+  const self = win.PDXConsistency.gapViewHtml("trump", "election_integrity");
+  assert.match(self, /pdxgap-tree-self/);
+  assert.doesNotMatch(self, /pdxgap-tree-name/);
 });
 
 console.log((process.exitCode ? "✗" : "✓") + " stance timeline: " + passed + " tests passed");

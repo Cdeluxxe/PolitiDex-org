@@ -1,6 +1,6 @@
 {
   "_generatedBy": "scripts/gen-issue-keys.mjs (from ISSUE_MAP in alignment-tool.js)",
-  "count": 256,
+  "count": 270,
   "keys": [
     "aca_subsidies",
     "ai_content_labels",
@@ -17,6 +17,7 @@
     "bail_reform",
     "balanced_budget_amendment",
     "birthright_citizenship",
+    "bitcoin_crypto_support",
     "border_security",
     "border_wall",
     "broadband",
@@ -30,6 +31,7 @@
     "child_tax_credit",
     "china_policy",
     "chips_manufacturing",
+    "chronic_disease_research",
     "civics_education",
     "civil_asset_forfeiture",
     "civil_service_control",
@@ -40,7 +42,10 @@
     "contraception_access",
     "corporate_tax_rate",
     "cost_living",
+    "counter_extremism",
+    "counterterrorism",
     "crypto_cbdc",
+    "cuba_policy",
     "cut_spending",
     "cybersecurity",
     "daca_dreamers",
@@ -104,11 +109,13 @@
     "government_shutdowns",
     "great_salt_lake",
     "grid_reliability",
+    "guantanamo_detention",
     "guard_authority",
     "gun_balance",
     "gun_rights",
     "gun_safety",
     "h1b_visas",
+    "hbcu_funding",
     "health_balance",
     "health_drug_prices",
     "health_mental",
@@ -133,6 +140,7 @@
     "institutional_homebuyers",
     "insulin_costs",
     "insurer_subsidy_distortion",
+    "interrogation_policy",
     "iran_hostilities",
     "iran_policy",
     "irs_funding",
@@ -148,6 +156,7 @@
     "lands_keep_public",
     "lands_local",
     "lands_preserve",
+    "law_school_accreditation",
     "lgbtq_rights",
     "line_item_veto",
     "lobbying_revolving_door",
@@ -165,6 +174,7 @@
     "mine_cleanup",
     "minimum_wage",
     "national_debt",
+    "national_monuments_heritage",
     "nato_commitment",
     "net_neutrality",
     "no_new_wars",
@@ -177,6 +187,7 @@
     "offshore_drilling",
     "one_subject_rule",
     "opioid_crisis",
+    "originalist_judges",
     "paid_leave",
     "pandemic_preparedness",
     "pardon_power",
@@ -202,6 +213,7 @@
     "redistricting_gerrymandering",
     "reform_balance",
     "religious_liberty",
+    "remittance_restrictions",
     "repro_balance",
     "restraint",
     "retirement_savings",
@@ -228,12 +240,14 @@
     "stock_trading_ban",
     "strong_defense",
     "student_debt_college_access",
+    "syria_policy",
     "taiwan_support",
     "tariffs_authority",
     "tariffs_china",
     "tariffs_growth",
     "tariffs_prices",
     "tax_middle_class",
+    "teacher_tenure",
     "tech_balance",
     "tech_innovation",
     "term_limits",
@@ -409,6 +423,14 @@
       "citizenship clause",
       "born on u.s. soil"
     ],
+    "bitcoin_crypto_support": [
+      "bitcoin",
+      "crypto",
+      "cryptocurrency",
+      "crypto adoption",
+      "bitcoin mining",
+      "strategic bitcoin reserve"
+    ],
     "border_security": [
       "border",
       "border security",
@@ -540,6 +562,12 @@
       "chip plants",
       "advanced manufacturing credit"
     ],
+    "chronic_disease_research": [
+      "chronic disease",
+      "chronic illness",
+      "chronic childhood illness",
+      "make america healthy again"
+    ],
     "civics_education": [
       "civics",
       "civics education",
@@ -658,10 +686,20 @@
       "middle class",
       "utilities"
     ],
+    "counter_extremism": [
+      "radical islam",
+      "radicalization",
+      "violent extremism",
+      "countering violent extremism"
+    ],
+    "counterterrorism": [
+      "isis",
+      "islamic state",
+      "counterterrorism",
+      "defeat isis",
+      "terrorist recruiting"
+    ],
     "crypto_cbdc": [
-      "cryptocurrency",
-      "crypto",
-      "bitcoin",
       "digital asset",
       "stablecoin",
       "genius act",
@@ -671,6 +709,12 @@
       "cbdc",
       "digital dollar",
       "financial privacy"
+    ],
+    "cuba_policy": [
+      "cuba",
+      "cuban regime",
+      "castro regime",
+      "cuba sanctions"
     ],
     "cut_spending": [
       "federal spending",
@@ -1387,6 +1431,12 @@
       "bulk-power system",
       "electric reliability"
     ],
+    "guantanamo_detention": [
+      "guantanamo",
+      "guantanamo bay",
+      "gitmo",
+      "detention of terrorists"
+    ],
     "guard_authority": [
       "national guard",
       "title 32",
@@ -1467,6 +1517,12 @@
       "h-1b visa",
       "h-1b visas",
       "specialty occupation"
+    ],
+    "hbcu_funding": [
+      "hbcu",
+      "hbcus",
+      "historically black colleges",
+      "historically black colleges and universities"
     ],
     "health_balance": [
       "healthcare",
@@ -1768,6 +1824,11 @@
       "give money directly to the people",
       "aca subsidy distortion"
     ],
+    "interrogation_policy": [
+      "waterboarding",
+      "enhanced interrogation",
+      "harsh interrogation"
+    ],
     "iran_hostilities": [
       "unauthorized hostilities against iran",
       "hostilities against iran"
@@ -1953,6 +2014,11 @@
       "forest",
       "environment"
     ],
+    "law_school_accreditation": [
+      "law school accreditation",
+      "american bar association",
+      "aba accreditation"
+    ],
     "lgbtq_rights": [
       "lgbtq",
       "lgbt",
@@ -2111,6 +2177,13 @@
       "spending",
       "fiscal"
     ],
+    "national_monuments_heritage": [
+      "national garden of american heroes",
+      "national monument",
+      "mount mckinley",
+      "mount denali",
+      "historic names"
+    ],
     "nato_commitment": [
       "nato",
       "north atlantic treaty organization",
@@ -2212,6 +2285,13 @@
       "narcan",
       "opioid treatment",
       "overdose deaths"
+    ],
+    "originalist_judges": [
+      "originalist",
+      "originalism",
+      "constitutionalist judges",
+      "judicial nominations",
+      "justice scalia"
     ],
     "paid_leave": [
       "paid leave",
@@ -2480,6 +2560,11 @@
       "first amendment",
       "parental rights",
       "free exercise"
+    ],
+    "remittance_restrictions": [
+      "remittance",
+      "remittances",
+      "money transfers abroad"
     ],
     "repro_balance": [
       "abortion",
@@ -2751,6 +2836,12 @@
       "student loan forgiveness",
       "college access"
     ],
+    "syria_policy": [
+      "syria",
+      "syrian refugees",
+      "safe zones",
+      "safe zone"
+    ],
     "taiwan_support": [
       "taiwan",
       "taiwanese",
@@ -2833,6 +2924,11 @@
       "tax relief",
       "standard deduction",
       "cost of living"
+    ],
+    "teacher_tenure": [
+      "teacher tenure",
+      "merit pay for teachers",
+      "abolish teacher tenure"
     ],
     "tech_balance": [
       "technology",

@@ -267,7 +267,22 @@
     "prior_auth_reform": "healthcare",
     "pharma_liability": "healthcare",
     "federal_childcare_role": "economy_cost_of_living",
-    "insurer_subsidy_distortion": "healthcare"
+    "insurer_subsidy_distortion": "healthcare",
+    "bitcoin_crypto_support": "economy_cost_of_living",
+    "national_monuments_heritage": "civil_rights_culture",
+    "teacher_tenure": "education_parental",
+    "chronic_disease_research": "healthcare",
+    "counterterrorism": "foreign_policy_defense",
+    "counter_extremism": "crime_safety",
+    "hbcu_funding": "education_parental",
+    "guantanamo_detention": "foreign_policy_defense",
+    "originalist_judges": "checks_and_balances",
+    "cuba_policy": "foreign_policy_defense",
+    "syria_policy": "foreign_policy_defense",
+    "interrogation_policy": "foreign_policy_defense",
+    "remittance_restrictions": "immigration_border",
+    "law_school_accreditation": "education_parental",
+    "transparency_ethics": "transparency_ethics"
   },
   "palette": {
     "economy_cost_of_living": {

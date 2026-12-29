@@ -115,7 +115,9 @@
           sourceLabel: String(e.sourceLabel || e.label || ''),
           timestamp: String(e.timestamp || ''),
           unclear: !!(e.unclear || e.vague || e.joking || e.joke || e.hedged || /^(unclear|vague|joking|joke|hedged|hedged-only|sarcastic)$/i.test(String(e.clarity || e.tone || ''))),
-          campaign: !!e.campaign
+          campaign: !!e.campaign,
+          kind: String(e.kind || e.entryType || ''),
+          action: !!(e.action || e.isAction)
         });
       });
     } else {
@@ -191,27 +193,48 @@
     if (/^(action|executive_order|signed_law|vote)$/.test(kind)) return true;
     return /executive order|signed (?:into )?law|roll[- ]call|\bvote\b/i.test(String(e.sourceType || ''));
   }
-  // The first time the politician's own words turn away from the anchor promise.
-  // One flip per topic: repeating the new position does not add another penalty,
-  // and turning back toward the promise neither earns credit nor removes the flip.
+  // Any clear primary statement followed LATER by an opposite-direction clear
+  // primary statement is a flip, whichever statement is the campaign anchor.
+  // Statements are read in date order (timelineOf sorts them). One flip per
+  // topic: repeating the new position does not add another penalty, and turning
+  // back toward the earlier position neither earns credit nor removes the flip.
+  // A campaign statement: the curator flagged it, or its source says so.
+  // Wording only; the anchor keeps reading the campaign flag.
+  var CAMPAIGN_SRC = /\bcampaign(?:ing|'s)?\b|\bcampaigning\b/i;
+  function isCampaign(e) {
+    if (!e) return false;
+    if (e.campaign) return true;
+    var src = (String(e.sourceType || '') + ' ' + String(e.sourceLabel || '')).replace(/campaign[ -]finance/gi, '');
+    return CAMPAIGN_SRC.test(src);
+  }
+  // The earlier position is the EARLIEST clear primary statement of the original
+  // direction, not the last time that direction was repeated before the change.
   function flipOf(tl) {
-    var a = anchorFor(tl, null);
-    if (!a || !isPrimary(a)) return null;
-    var ai = tl.indexOf(a);
-    for (var i = ai + 1; i < tl.length; i++) {
-      var e = tl[i];
-      if (!e.direction || e.direction === a.direction || !isPrimary(e)) continue;
-      return {
-        kind: 'stance-flip',
-        label: a.campaign ? 'Changed position from campaign statement' : 'Changed position from earlier statement',
-        verdict: 'contradicts', weight: FLIP_WEIGHT,
-        date: e.date, quote: e.quote, direction: e.direction,
-        sourceUrl: e.sourceUrl, sourceType: e.sourceType, sourceLabel: e.sourceLabel, timestamp: e.timestamp,
-        promise: { date: a.date, quote: a.quote, direction: a.direction, campaign: a.campaign,
-                   sourceUrl: a.sourceUrl, sourceType: a.sourceType, sourceLabel: a.sourceLabel, timestamp: a.timestamp }
-      };
+    var sorted = (tl || []).slice().sort(function (a, b) {
+      return (a.sortDate < b.sortDate ? -1 : a.sortDate > b.sortDate ? 1 : (a._i || 0) - (b._i || 0));
+    });
+    var origin = null, prev = null, reversals = 0, first = null;
+    for (var i = 0; i < sorted.length; i++) {
+      var e = sorted[i];
+      if (!e.direction || isActionEntry(e) || !isPrimary(e)) continue;
+      if (prev && e.direction !== prev.direction) {
+        reversals++;
+        if (!first) first = { from: origin, to: e };
+      }
+      if (!origin) origin = e;
+      prev = e;
     }
-    return null;
+    if (!first) return null;
+    var a = first.from, e2 = first.to;
+    return {
+      kind: 'stance-flip',
+      label: a.campaign ? 'Changed position from campaign statement' : 'Changed position from earlier statement',
+      verdict: 'contradicts', weight: FLIP_WEIGHT, reversals: reversals,
+      date: e2.date, quote: e2.quote, direction: e2.direction,
+      sourceUrl: e2.sourceUrl, sourceType: e2.sourceType, sourceLabel: e2.sourceLabel, timestamp: e2.timestamp, campaign: isCampaign(e2),
+      promise: { date: a.date, quote: a.quote, direction: a.direction, campaign: isCampaign(a),
+                 sourceUrl: a.sourceUrl, sourceType: a.sourceType, sourceLabel: a.sourceLabel, timestamp: a.timestamp }
+    };
   }
   function flipFor(pid, issueKey) {
     if (!indexFor(pid).explicit) return null;
@@ -388,6 +411,33 @@
     return (inf && inf.anchor) || null;
   }
   function usable(e) { return !!(e && e.direction && !isActionEntry(e) && isPrimary(e)); }
+  // Whether this card's own sources belong with the given side. A timeline card
+  // can carry the latest direction while the score uses the anchor.
+  function cardBacksSide(pid, issueKey, card, side) {
+    if (!card || !Array.isArray(card.timeline) || !card.timeline.length || !DIR[side]) return false;
+    var inf = info(pid, issueKey);
+    return !!(inf && inf.explicit && inf.anchor === side && timelineOf(card).some(function (e) { return usable(e) && e.direction === side; }));
+  }
+  // The politician's own words for the stated side. On a flipped topic this is
+  // the same statement the Changed stance block shows for that side.
+  function proofFor(pid, issueKey, side) {
+    if (!DIR[side] || !indexFor(pid).explicit) return null;
+    var inf = info(pid, issueKey);
+    if (!inf || !inf.explicit) return null;
+    var f = inf.flip;
+    if (f) return f.promise.direction === side ? f.promise : f;
+    var same = inf.timeline.filter(function (e) { return usable(e) && e.direction === side; });
+    if (!same.length) return null;
+    if (inf.anchorEntry && same.indexOf(inf.anchorEntry) >= 0) return inf.anchorEntry;
+    return same[same.length - 1];
+  }
+
+  // Sources on a timeline card that clearly back the given side.
+  function sourcesForSide(pid, issueKey, side) {
+    var inf = info(pid, issueKey), out = {};
+    if (inf) inf.timeline.forEach(function (e) { if (usable(e) && e.direction === side) out[e.sourceUrl] = true; });
+    return out;
+  }
 
   // ── Display ──────────────────────────────────────────────────────────────
   function badgeHtml(inf) {
@@ -460,14 +510,187 @@
       '<span class="pdxtl-tag pdxtl-tag-flip">Contradiction · counts ' + FLIP_WEIGHT + '×</span></div>' +
       '<p class="pdxtl-quote">' + esc(f.quote) + '</p><div class="pdxtl-srcline">' + sourceLink(f) + '</div></div>';
   }
+  // ── CHANGED STANCE, ON THE ISSUE SHEET AND THE TOPIC ROW ─────────────────
+  // The issue sheet leads with the stated stance (the anchor the score is measured
+  // against, which can be either the earlier or the later position) and the Words vs. action
+  // verdict. When the topic holds a flip, that verdict carries the flip penalty,
+  // so the sheet has to say so where the reader meets the verdict: the earlier
+  // position, the later position, and one plain sentence on how it is scored.
+  // Built from the same flip detection (flipFor) the score uses. Display only.
   function yearOf(d) {
     var m = /^(\d{4})/.exec(String(d || ''));
     return m ? m[1] : '';
+  }
+  function shortQuote(q, max) {
+    q = String(q || '').replace(/\s+/g, ' ').trim();
+    max = max || 150;
+    if (q.length <= max) return q;
+    var cut = q.slice(0, max), sp = cut.lastIndexOf(' ');
+    return (sp > 60 ? cut.slice(0, sp) : cut).replace(/[\s,;:.]+$/, '') + '…';
   }
   function flipPillHtml(pid, key) {
     if (!flipFor(pid, key)) return '';
     ensureCss();
     return '<span class="pdxtl-flip-pill" data-pdxtl-flip-pill="' + esc(pid + '|' + key) + '" title="Changed stance: see the Changed stance block">↻ Changed stance</span>';
+  }
+  function positionLine(key, e, label, scored, onSheet) {
+    if (!e) return '';
+    var y = yearOf(e.date);
+    var q = shortQuote(e.quote, 420);
+    var when = plainDate(e.date);
+    // Most labels already carry the date; do not print it twice.
+    var dated = !!when && String(e.sourceLabel || '').indexOf(when) >= 0;
+    return '<div class="pdxtl-sheetflip-pos" data-pdxtl-sheetflip-pos="' + esc(label) + '"' + (scored ? ' data-pdxtl-scored="' + esc(e.direction) + '"' : '') + '>' +
+      '<div class="pdxtl-head">' +
+        '<span class="pdxtl-sheetflip-k">' + esc(label) + (y ? ' · ' + esc(y) : '') + '</span>' +
+        (e.direction ? '<span class="pdxtl-dir d-' + esc(e.direction) + '">' + esc(phrase(key, e.direction)) + '</span>' : '') +
+        (scored && !onSheet ? '<span class="pdxtl-tag pdxtl-tag-anchor">Score is measured against this</span>' : '') +
+      '</div>' +
+      (q ? '<p class="pdxtl-quote">' + esc(q) + '</p>' : '') +
+      '<div class="pdxtl-srcline">' + (e.date && !dated ? '<span class="pdxtl-type">' + esc(when) + ' · </span>' : '') + sourceLink(e) + '</div>' +
+    '</div>';
+  }
+  // opts: { backs, judged, score } from the surface that prints the verdict, so
+  // the sentence counts the same actions the sheet counts. Missing counts fall
+  // back to the official record.
+  function basisOf(pid, key, f, opts) {
+    var b = (opts && DIR[opts.basis]) ? opts.basis : scoredSide(pid, key);
+    return DIR[b] ? b : f.promise.direction;
+  }
+  function flipSentence(pid, key, f, opts) {
+    opts = opts || {};
+    var backs = opts.backs, judged = opts.judged, score = opts.score;
+    var basis = basisOf(pid, key, f, opts);
+    // Counts by issue direction, so they are read against the same side the sentence names.
+    if (typeof opts.advances === 'number' && typeof opts.opposes === 'number') {
+      backs = basis === 'oppose' ? opts.opposes : opts.advances;
+      judged = opts.advances + opts.opposes;
+    }
+    if (typeof judged !== 'number' || typeof score !== 'number') {
+      try {
+        var ov = window.PDXConsistency && typeof window.PDXConsistency.officialRecord === 'function'
+          ? window.PDXConsistency.officialRecord(pid, key) : null;
+        if (ov) {
+          if (typeof score !== 'number' && typeof ov.score === 'number') score = ov.score;
+          var fa = ov.officialActions;
+          if (typeof judged !== 'number' && fa && typeof fa.actionJudged === 'number') {
+            judged = fa.actionJudged; backs = fa.actionConsistent;
+          } else if (typeof judged !== 'number' && ov.record && typeof ov.record.consistent === 'number') {
+            backs = ov.record.consistent; judged = backs + (Number(ov.record.contradicts) || 0);
+          }
+        }
+      } catch (e) {}
+    }
+    backs = Number(backs) || 0; judged = Number(judged) || 0;
+    var w = FLIP_WEIGHT === 3 ? 'three times' : FLIP_WEIGHT === 2 ? 'twice' : FLIP_WEIGHT + ' times';
+    var tierWord = (typeof score === 'number') ? tier(score).label : '';
+    var reads = tierWord ? 'reads ' + tierWord : 'can rate no higher than Mixed record';
+    var hw = FLIP_HEADLINE_WEIGHT === 4 ? 'four times' : FLIP_HEADLINE_WEIGHT === 3 ? 'three times' : FLIP_HEADLINE_WEIGHT === 2 ? 'twice' : FLIP_HEADLINE_WEIGHT + ' times';
+    // Name the side the actions are actually measured against.
+    var inf = info(pid, key);
+    var which = basis === f.direction ? (inf && inf.current && inf.current !== basis ? 'the later position' : 'the current stance') : 'the earlier position';
+    var cur = which + (opts.noteAbove ? '' : ' (' + phrase(key, basis) + ')');
+    var overall = 'the topic counts ' + hw + ' as much in their overall score';
+    // The owner counts the flip twice on purpose: it weighs FLIP_WEIGHT inside the
+    // topic and the topic itself counts FLIP_HEADLINE_WEIGHT in the overall score.
+    var s = (f.promise && f.promise.campaign ? 'They ran on the earlier position' : 'They took the earlier position first') + ', so the changed stance counts against them twice. ';
+    if (opts.noteAbove) {
+      // Inside the sheet the Position line above already names the side.
+      var count = judged <= 0 ? '' : backs === judged
+        ? ', even though ' + (judged === 1 ? 'the one action on file backs ' : 'all ' + judged + ' actions back ') + cur
+        : ': ' + backs + ' of ' + judged + ' actions ' + (backs === 1 ? 'backs ' : 'back ') + cur;
+      var lc = overall.charAt(0).toUpperCase() + overall.slice(1);
+      return s + 'It weighs ' + w + ' as much as one action' + (tierWord ? ', so this topic reads ' + tierWord : '') + count + '. ' +
+        lc + ' and can rate no higher than Mixed record (' + FLIP_SCORE_CAP + '%).';
+    }
+    s += 'It weighs ' + w + ' as much as one action inside this topic, so this topic ' + reads;
+    if (judged > 0 && backs === judged) {
+      s += ' even though ' + (judged === 1 ? 'the one action on file backs ' : 'all ' + judged + ' actions back ') + cur + ', and ' + overall + '.';
+    } else if (judged > 0) {
+      s += '; ' + backs + ' of ' + judged + ' actions ' + (backs === 1 ? 'backs ' : 'back ') + cur + ', and ' + overall + '.';
+    } else {
+      s += ', and ' + overall + '.';
+    }
+    s += ' A topic with a changed stance can rate no higher than Mixed record (' + FLIP_SCORE_CAP + '%).';
+    return s;
+  }
+  // The scoring explanation stays folded until the reader asks for it.
+  function howScoredHtml(pid, key, f, opts) {
+    return '<details class="pdxtl-sheetflip-how" data-pdxtl-how="1"><summary>How this is scored <span class="pdxtl-caret" aria-hidden="true">▾</span></summary>' +
+      '<p class="pdxtl-sheetflip-why">' + esc(flipSentence(pid, key, f, opts)) + '</p></details>';
+  }
+  // The earlier and later positions as the first items of the sheet's Quick proof.
+  function flipProofHtml(pid, key, opts) {
+    var f = flipFor(pid, key);
+    if (!f) return '';
+    ensureCss();
+    opts = opts || {};
+    var basis = basisOf(pid, key, f, opts);
+    var item = function (e, label) {
+      if (!e) return '';
+      var y = yearOf(e.date), scored = basis === e.direction;
+      var q = String(e.quote || '').replace(/\s+/g, ' ').trim();
+      if (q && !/[“”"]/.test(q)) q = '“' + q + '”';
+      var when = plainDate(e.date);
+      var dated = !!when && String(e.sourceLabel || '').indexOf(when) >= 0;
+      return '<div class="pdxtl-sheetflip-pos" data-pdxtl-sheetflip-pos="' + esc(label) + '"' + (scored ? ' data-pdxtl-scored="' + esc(e.direction) + '"' : '') + '>' +
+        '<div class="pdxtl-head"><span class="pdxtl-sheetflip-k">' + esc(label) + (y ? ' · ' + esc(y) : '') + '</span>' +
+          (e.direction ? '<span class="pdxtl-dir d-' + esc(e.direction) + '">' + esc(phrase(key, e.direction)) + '</span>' : '') + '</div>' +
+        (q ? '<blockquote class="pdxtl-quote"' + (scored ? ' data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1"' : ' data-pdxtl-flip-quote="1"') + '>' + esc(q) + '</blockquote>' : '') +
+        '<div class="pdxtl-srcline">' + (e.date && !dated ? '<span class="pdxtl-type">' + esc(when) + ' · </span>' : '') + sourceLink(e) + '</div>' +
+      '</div>';
+    };
+    return '<div class="pdxgap-qp-lead pdxtl-flipproof" data-pdxgap-qp-lead="1" data-pdxtl-flipproof="' + esc(pid + '|' + key) + '">' +
+      '<div class="pdxtl-flipproof-h"><div class="pdxgap-qp-gh">Evidence' + (opts.countHtml ? ' ' + opts.countHtml : '') + '</div>' +
+        '<span role="button" tabindex="0" class="pdxtl-sheetflip-more" data-pdxtl-more="1" aria-expanded="false">Full quotes ▾</span></div>' +
+      '<div class="pdxtl-sheetflip-pair">' + item(f.promise, 'Earlier position') + item(f, 'Later position') + '</div>' +
+    '</div>';
+  }
+  // True when another piece of evidence repeats one of the two flip quotes.
+  function repeatsFlipQuote(pid, key, url, text) {
+    var f = flipFor(pid, key);
+    if (!f) return false;
+    var norm = function (v) { return String(v || '').toLowerCase().replace(/&[#a-z0-9]+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var t = norm(text);
+    return [f.promise, f].some(function (e) {
+      if (!e) return false;
+      if (url && e.sourceUrl === url) return true;
+      var q = norm(e.quote);
+      if (q.length < 12 || t.length < 12) return false;
+      if (t.indexOf(q) >= 0 || (t.length >= 30 && q.indexOf(t) >= 0)) return true;
+      // A shortened or re-cut copy: any run of eight words in common.
+      var words = q.split(' ');
+      for (var i = 0; i + 8 <= words.length; i += 4) if ((' ' + t + ' ').indexOf(' ' + words.slice(i, i + 8).join(' ') + ' ') >= 0) return true;
+      return false;
+    });
+  }
+  function sheetFlipHtml(pid, key, opts) {
+    var f = flipFor(pid, key);
+    if (!f) return '';
+    ensureCss();
+    var basis = basisOf(pid, key, f, opts), onSheet = !!(opts && DIR[opts.basis]);
+    if (opts && opts.compact) {
+      // Issue sheet: one compact card. The quotes live in Quick proof.
+      var label = flipStanceLabel(pid, key);
+      return '<section class="pdxtl-sheetflip pdxtl-sheetflip-compact" data-pdxtl-sheetflip="' + esc(pid + '|' + key) + '" aria-label="Changed stance">' +
+        '<div class="pdxtl-sheetflip-h"><span><span aria-hidden="true">↻</span> Changed stance</span></div>' +
+        '<div class="pdxgap-stance pdxtl-sheetflip-stance"' + (opts.stanceAttrs || '') + '>' +
+          (label ? '<span class="pdxtl-flip-label">' + esc((opts.lead || 'Stated:') + ' ' + label) + '</span>' : '') +
+          flipBasisHtml(pid, key) +
+          (opts.extraHtml ? '<div class="pdxtl-sheetflip-extra">' + opts.extraHtml + '</div>' : '') +
+        '</div>' +
+        howScoredHtml(pid, key, f, opts) +
+      '</section>';
+    }
+    return '<section class="pdxtl-sheetflip" data-pdxtl-sheetflip="' + esc(pid + '|' + key) + '" aria-label="Changed stance">' +
+      '<div class="pdxtl-sheetflip-h"><span><span aria-hidden="true">↻</span> Changed stance</span>' +
+        '<span role="button" tabindex="0" class="pdxtl-sheetflip-more" data-pdxtl-more="1" aria-expanded="false">Full quotes ▾</span></div>' +
+      '<div class="pdxtl-sheetflip-pair">' +
+        positionLine(key, f.promise, 'Earlier position', basis === f.promise.direction, onSheet) +
+        positionLine(key, f, 'Later position', basis === f.direction, onSheet) +
+      '</div>' +
+      howScoredHtml(pid, key, f, opts) +
+    '</section>';
   }
   // ── FLIPPED TOPIC: STATED STANCE LABEL SHOWS BOTH POSITIONS ───────────────
   // On a flipped topic the stated stance label used to show only the scored
@@ -533,6 +756,12 @@
     return '<span class="pdxtl-flip-basis" data-pdxtl-flip-basis="' + esc(pid + '|' + key) + '">' + esc(t) + '</span>';
   }
 
+  // Ties the sheet's Position line to the side of the flip it is scored against.
+  function positionNote(pid, key, side) {
+    var f = flipFor(pid, key);
+    if (!f || !DIR[side]) return '';
+    return 'Scored against the ' + (f.direction === side ? 'later' : 'earlier') + ' position' + (hasPhrase(key) ? ': ' + phrase(key, side) : '');
+  }
   function issueName(key) {
     try {
       var m = window.ISSUE_MAP && window.ISSUE_MAP[key];
@@ -697,6 +926,9 @@
         var body = card.querySelector('.pdxv3-body');
         if (inf.explicit && body && !body.querySelector('.pdxtl')) body.insertAdjacentHTML('beforeend', timelineHtml(inf));
         if (inf.flip) {
+          var sumPills = card.querySelector('.pdxv3-sum-pills');
+          if (sumPills && !sumPills.querySelector('[data-pdxtl-flip-pill]')) sumPills.insertAdjacentHTML('beforeend', flipPillHtml(pid, key));
+          if (body && !body.querySelector('[data-pdxtl-sheetflip]')) body.insertAdjacentHTML('afterbegin', sheetFlipHtml(pid, key));
           var votes = card.querySelector('[data-pdxv3-votes]');
           if (votes && !votes.querySelector('[data-pdxtl-flip]')) votes.insertAdjacentHTML('beforeend', flipHtml(pid, key));
           flipScoreWords(el, card, pid, key);
@@ -797,7 +1029,56 @@
     '.pdxtl-dialog h2{font-size:1.05rem;font-weight:700;margin:0}' +
     '.pdxtl-close{padding:.3rem .65rem;border:1px solid rgba(255,255,255,.25);border-radius:.4rem;background:transparent;color:#fff;cursor:pointer}' +
     '.pdxtl-counter-topic{font-weight:700;font-size:.92rem;color:#fff;margin-bottom:.3rem}' +
+    '.pdxtl-sheetflip{grid-column:1 / -1;order:9;box-sizing:border-box;width:100%;max-width:100%;margin:.55rem 0 .2rem;padding:.55rem .65rem;border:1px solid rgba(251,191,36,.5);border-left:3px solid #fbbf24;border-radius:.6rem;background:rgba(251,191,36,.07);font-size:.78rem;line-height:1.45;color:#e2e8f0;text-align:left;white-space:normal;overflow-wrap:anywhere}' +
+    '.pdxtl-sheetflip-h{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem;color:#fcd34d;margin-bottom:.25rem}' +
+    '.pdxtl-sheetflip-pos{padding:.3rem 0;border-top:1px solid rgba(255,255,255,.07)}' +
+    '.pdxtl-sheetflip-k{font-weight:700;color:#f6efd9}' +
+    '.pdxtl-sheetflip .pdxtl-quote{color:#dbe6f5}' +
+    '.pdxtl-sheetflip-why{margin:.4rem 0 0;padding-top:.35rem;border-top:1px solid rgba(251,191,36,.25);color:#f1e6c2}' +
     '.pdxtl-flip-pill{display:inline-flex;align-items:center;gap:.2rem;margin-left:.35rem;padding:.04rem .45rem;border-radius:999px;border:1px solid rgba(251,191,36,.6);background:rgba(251,191,36,.14);color:#fcd34d;font-size:.66rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}' +
+    '.pdxlg-find .pdxtl-flip-pill{margin-left:.4rem}' +
+    '.pdxtl-sheetflip-more:focus-visible{outline:2px solid #fff}.pdxtl-sheetflip-more{display:none;border:0;background:none;padding:.1rem 0 .1rem .4rem;font:inherit;font-size:.7rem;letter-spacing:0;text-transform:none;color:#93c5fd;cursor:pointer;white-space:nowrap}' +
+    // On the issue sheet this compact card sits under the issue (order 9), above
+    // Words vs. action (10) and Quick proof (14), which opens with both quotes.
+    // Only sheets that hold the card are rearranged.
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-stance,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-cov,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-qp{grid-column:1 / -1;grid-row:auto}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip{order:9;grid-column:1 / -1}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-qp{order:14}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig{order:15;margin-top:.45rem}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxlg-find .pdxtl-flip-pill{display:none}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact:not(#hero){margin:.35rem 0 .45rem;padding:.4rem .6rem .45rem !important;line-height:1.35}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-h{margin:0 0 .15rem;min-height:1.3rem;line-height:1.3rem;padding-right:8.2rem}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-stance{margin:0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-stance .pdxtl-flip-label{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.08rem;font-weight:800;line-height:1.2;color:#f8f4e6;letter-spacing:.01em}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-flip-basis{margin:.12rem 0 0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-extra{margin-top:.2rem;font-size:.68rem;color:#9fb4d4}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact{position:relative}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-how{margin:0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-how>summary{position:absolute;top:.4rem;right:.6rem;min-height:1.3rem;line-height:1.3rem;padding:0}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-how>summary::after{content:"";position:absolute;inset:-8px -6px}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip.pdxtl-sheetflip-compact .pdxtl-sheetflip-why{margin:.35rem 0 0;padding-top:.3rem}' +
+    '.pdxtl-sheetflip-how{margin:.3rem 0 0}' +
+    '.pdxtl-sheetflip-how>summary{position:relative;display:inline-block;list-style:none;cursor:pointer;font-size:.74rem;font-weight:700;color:#93c5fd;white-space:nowrap}' +
+    '.pdxtl-sheetflip-how>summary::-webkit-details-marker{display:none}' +
+    '.pdxtl-sheetflip-how>summary::marker{content:""}' +
+    '.pdxtl-sheetflip-how>summary:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+    '.pdxtl-sheetflip-how .pdxtl-caret{display:inline-block;transition:transform .15s}' +
+    '.pdxtl-sheetflip-how[open] .pdxtl-caret{transform:rotate(180deg)}' +
+    '.pdxtl-sheetflip-how .pdxtl-sheetflip-why{margin-top:.25rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof{margin:0 0 .4rem;font-size:.8rem;line-height:1.4;color:#dbe5f5;text-align:left;overflow-wrap:anywhere}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-flipproof-h{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:0 0 .15rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-flipproof-h .pdxgap-qp-gh{margin:0}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-more{display:inline-block;position:relative;padding:2px 0 2px 8px}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-more::after{content:"";position:absolute;inset:-10px -6px}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.4rem .8rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-sheetflip-pos{min-width:0;padding:.1rem 0 .1rem .55rem;border-top:0;border-left:3px solid rgba(251,191,36,.7)}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-head{gap:.2rem .4rem;font-size:.74rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-dir{font-size:.7rem}' +
+    '#pdxc-gap-back .pdxtl-flipproof blockquote.pdxtl-quote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin:.2rem 0 .1rem;padding:0;border:0;background:none;font-size:.84rem;font-style:normal;line-height:1.4;color:#e8eefc;cursor:pointer}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-srcline{font-size:.72rem;line-height:1.35}' +
+    '#pdxc-gap-back .pdxtl-flipproof .pdxtl-src{color:#7fb4ff;font-weight:600;text-decoration:none}' +
+    '#pdxc-gap-back .pdxtl-flipproof.is-open blockquote.pdxtl-quote{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible}' +
+    '@media (max-width:640px){#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-h2>.pdxgap-id{padding:.4rem .6rem;margin-bottom:.45rem}#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-face{width:3.4rem;height:3.4rem}}' +
     '.pdxtl-flip-basis{display:block;flex-basis:100%;width:100%;margin:.18rem 0 0;font-family:system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.3;letter-spacing:0;color:#e6cf86;white-space:normal;text-align:left}' +
     '.pdxor-stance.pdxtl-flip-label,.pdxgap-locker-said.pdxtl-flip-label,.pdx-stance-line.pdxtl-flip-label{white-space:normal;flex-wrap:wrap;max-width:100%;border-radius:.7rem;text-align:left}' +
     '.pdxgap-hmeta .pdxgap-stance .pdxor-stance.pdxtl-flip-label{font-size:.98rem;line-height:1.2}' +
@@ -846,6 +1127,18 @@
         }, 120);
       });
       mo.observe(document.documentElement, { childList: true, subtree: true });
+      document.addEventListener('keydown', function (ev) {
+        if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('[data-pdxtl-more]')) { ev.preventDefault(); ev.target.click(); }
+      });
+      document.addEventListener('click', function (ev) {
+        var t = ev.target && ev.target.closest ? ev.target : null;
+        var hitEl = t && (t.closest('[data-pdxtl-more]') || t.closest('#pdxc-gap-back .pdxtl-flipproof .pdxtl-quote'));
+        var blk = hitEl && hitEl.closest('[data-pdxtl-flipproof], [data-pdxtl-sheetflip]');
+        if (!blk) return;
+        var open = blk.classList.toggle('is-open');
+        var more = blk.querySelector('[data-pdxtl-more]');
+        if (more) { more.setAttribute('aria-expanded', open ? 'true' : 'false'); more.textContent = open ? 'Show less ▴' : 'Full quotes ▾'; }
+      });
       document.addEventListener('click', function (ev) {
         var btn = ev.target && ev.target.closest && ev.target.closest('[data-pdxtl-counter]');
         if (!btn) return;
@@ -874,8 +1167,10 @@
     timelineOf: timelineOf, cardFor: cardFor, info: info, strength: strength,
     changed: changed, anchorFor: anchorFor, current: current, phrase: phrase,
     timelineHtml: timelineHtml, decorate: decorate, wrapPositionMap: wrapPositionMap,
-    STRENGTH_WORDS: STRENGTH_WORDS, flipHtml: flipHtml, counterHtml: counterHtml,
+    STRENGTH_WORDS: STRENGTH_WORDS, flipHtml: flipHtml, sheetFlipHtml: sheetFlipHtml, flipProofHtml: flipProofHtml, repeatsFlipQuote: repeatsFlipQuote, flipPillHtml: flipPillHtml, counterHtml: counterHtml,
+    positionNote: positionNote,
     flipStanceLabel: flipStanceLabel, flipBasisText: flipBasisText, flipBasisHtml: flipBasisHtml,
+    proofFor: proofFor, sourcesForSide: sourcesForSide, scoredSide: scoredSide, cardBacksSide: cardBacksSide, isCampaign: isCampaign,
     counterListHtml: counterListHtml, ruleText: ruleText, hasPhrase: hasPhrase, badgeHtml: badgeHtml
   };
 
