@@ -284,8 +284,11 @@ test("a flipped topic counts four times in the headline of every lens", () => {
   for (const lens of ["focused", "bundled", "all"]) {
     assert.equal(typeof a[lens].pct, "number", lens);
     assert.ok(a[lens].pct <= b[lens].pct, lens);
-    // The headline itself is not capped by one topic.
-    assert.ok(a[lens].pct > 69, lens);
+    // The headline itself is not capped by one topic. Executives now read
+    // 'bundled' as Bills Signed or Vetoed, which can sit at or under 69 on its
+    // own record (Trump: 65 with no flip), so only lenses whose unflipped
+    // headline is above 69 are checked against the cap.
+    if (b[lens].pct > 69) assert.ok(a[lens].pct > 69, lens);
   }
   const others = (win, read) => Array.from(win.PDXBranchFair.topicEqualScore(read.tested).slots
     .filter((x) => x.issueKey !== "epstein_files_transparency"), (x) => [x.issueKey, x.value, x.ramp]);

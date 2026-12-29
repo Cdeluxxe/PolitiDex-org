@@ -198,12 +198,29 @@
     return r.state.toLowerCase() === st.toLowerCase();
   }
 
+  // Five-tier Word vs Action word for a ranked person, from their match share on
+  // this issue (shared ladder window._pdxHeadlineVerdict). Rows with no judged
+  // record (flag, stated, voted) keep their coverage wording.
+  function ivTierFor(tierKey, cons, contra) {
+    var base = TIERS[tierKey];
+    if (tierKey !== 'consistent' && tierKey !== 'mixed' && tierKey !== 'contradiction') return base;
+    var den = (cons || 0) + (contra || 0);
+    if (!(den > 0)) return base;
+    var pct = 100 * cons / den;
+    var h = (typeof window._pdxHeadlineVerdict === 'function') ? window._pdxHeadlineVerdict(pct) : null;
+    if (!h) {
+      var r = Math.round(pct);
+      h = r >= 85 ? { label: 'Backed up', ico: '✓' } : r >= 70 ? { label: 'Mostly backs it up', ico: '✓' } : r >= 50 ? { label: 'Mixed record', ico: '◑' } : r >= 30 ? { label: 'Mostly contradicts', ico: '⚠' } : { label: 'Says one thing, does another', ico: '⚠' };
+    }
+    return { cls: base.cls, ico: h.ico || base.ico, label: h.label, color: h.color || '' };
+  }
+
   // ── verdict → consistency tier ───────────────────────────────────────────────
   var TIERS = {
-    consistent:    { cls: 'iv-consistent',    ico: '✓', label: 'Backs it up' },
+    consistent:    { cls: 'iv-consistent',    ico: '✓', label: 'Backed up' },
     mixed:         { cls: 'iv-mixed',         ico: '≈', label: 'Mixed record' },
     flag:          { cls: 'iv-flag',          ico: '⚑', label: 'Red flag on record' },
-    contradiction: { cls: 'iv-contradiction', ico: '⚠', label: 'Says one thing · does another' },
+    contradiction: { cls: 'iv-contradiction', ico: '⚠', label: 'Says one thing, does another' },
     stated:        { cls: 'iv-stated',        ico: '💬', label: 'Stated — not yet checked' },
     // Votes on the record, but no stated position to check them against (or none of
     // the votes bear on the issue's direction). Honest about what it is: evidence
@@ -472,6 +489,7 @@
       var voteItems = votesFor(id);
       var voteTotal = 0, voteConsistent = 0, voteContradicts = 0, voteMixed = 0, voteJudged = 0;
       var topVote = null, topVoteVerdict = '', topVoteIssue = '';
+      var ivConsScore = 0, ivContraScore = 0;
       if (voteItems && voteItems.length) {
         // Distinct records touching this bundle — a measure mapped to two keys in the
         // same bundle is still one vote, and must not be advertised as two. This scan
@@ -496,6 +514,7 @@
           var sum = recordSummaryFor(id, k, tokenByKey[k] || null);
           if (!sum) return;
           var nv = sum.netVerdict;
+          ivConsScore += (sum.consistentScore || 0); ivContraScore += (sum.contradictScore || 0);
           if (nv === 'consistent') { consistent++; voteConsistent++; voteJudged++; }
           else if (nv === 'contradicts') { contradicts++; voteContradicts++; voteJudged++; }
           else if (nv === 'mixed') { consistent++; contradicts++; voteMixed++; voteJudged++; }
@@ -558,7 +577,7 @@
         // Total documented evidence — the tie-break, and what "documented" means in
         // the coverage labels once votes are part of the picture.
         evidenceCount: receipts.length + voteTotal,
-        tier: TIERS[tierKey], tierKey: tierKey, value: value,
+        tier: ivTierFor(tierKey, ivConsScore, ivContraScore), tierKey: tierKey, value: value,
         topReceiptPid: top ? top.pid : '', topReceiptIssue: top ? (top.issueKey || '') : '',
         topHeadline: top ? top.headline : '',
         stanceWord: stance ? stanceWordOf(stance) : '',
@@ -855,7 +874,7 @@
             (r.sub ? '<span class="iv-row-sub">' + esc(r.sub) + '</span>' : '') + '</div>' +
           stance +
           voteCiteHTML(r) +
-          '<div class="iv-row-verdict"><span class="iv-badge ' + r.tier.cls + '">' +
+          '<div class="iv-row-verdict"><span class="iv-badge ' + r.tier.cls + '"' + (r.tier.color ? ' style="color:' + escAttr(r.tier.color) + '"' : '') + '>' +
             r.tier.ico + ' ' + esc(r.tier.label) + '</span>' +
             '<span class="iv-row-counts">' + esc(countsLine(r)) + '</span></div>' +
           meterHTML(r) +
@@ -882,12 +901,18 @@
     }).join('');
   }
 
+  var IV_TIER_FILTERS = ['tier_backed_up', 'tier_mostly_backed', 'tier_mixed', 'tier_mostly_contradicts', 'tier_contradicted'];
+  var IV_LABELS = ['Backed up', 'Mostly backs it up', 'Mixed record', 'Mostly contradicts', 'Says one thing, does another'];
   function applyFilter(rows) {
     var st = _fScope === 'mine' ? userState() : '';
     return rows.filter(function (r) {
       if (st && !inUserScope(r, st)) return false;
       if (_fMode === 'consistent') return r.tierKey === 'consistent' || r.tierKey === 'mixed';
       if (_fMode === 'contradiction') return r.tierKey === 'contradiction' || r.tierKey === 'flag';
+      if (IV_TIER_FILTERS.indexOf(_fMode) >= 0) {
+        if (_fMode === 'tier_contradicted' && r.tierKey === 'flag') return true;
+        return !!(r.tier && r.tier.label === IV_LABELS[IV_TIER_FILTERS.indexOf(_fMode)]);
+      }
       return true;
     });
   }
@@ -1055,8 +1080,12 @@
       '<div class="iv-filters" role="group" aria-label="Filter the ranking">' +
         '<div class="iv-filter-set">' +
           '<button type="button" class="iv-fbtn' + (_fMode === 'all' ? ' is-on' : '') + '" data-fmode="all">All</button>' +
-          '<button type="button" class="iv-fbtn' + (_fMode === 'consistent' ? ' is-on' : '') + '" data-fmode="consistent">✓ Backs it up</button>' +
-          '<button type="button" class="iv-fbtn' + (_fMode === 'contradiction' ? ' is-on' : '') + '" data-fmode="contradiction">⚠ Contradictions</button>' +
+          IV_TIER_FILTERS.map(function (mode, ix) {
+            var h = (typeof window._pdxHeadlineVerdict === 'function') ? window._pdxHeadlineVerdict([100, 75, 60, 40, 0][ix]) : null;
+            var label = h ? h.label : IV_LABELS[ix];
+            return '<button type="button" class="iv-fbtn' + (_fMode === mode ? ' is-on' : '') + '" data-fmode="' + mode + '">' +
+              '<span aria-hidden="true"' + (h && h.color ? ' style="color:' + h.color + '"' : '') + '>' + (ix < 2 ? '✓' : ix === 2 ? '◑' : '⚠') + '</span> ' + esc(label) + '</button>';
+          }).join('') +
         '</div>' +
         // ── NO PARTY CONTROL HERE ────────────────────────────────────────
         // "Any party / R / D / Ind" used to sit on this line, and it argued with
@@ -1155,7 +1184,7 @@
     }
     _coreKey = t.core.key;
     _focusKey = t.focusKey || '';
-    _fMode = (opts.mode === 'consistent' || opts.mode === 'contradiction') ? opts.mode : 'all';
+    _fMode = (opts.mode === 'consistent' || opts.mode === 'contradiction' || IV_TIER_FILTERS.indexOf(opts.mode) >= 0) ? opts.mode : 'all';
     // A local scope is only honoured when we actually know the visitor's state.
     _fScope = (opts.scope === 'mine' && userState()) ? 'mine' : 'all';
     _lastFocus = document.activeElement;

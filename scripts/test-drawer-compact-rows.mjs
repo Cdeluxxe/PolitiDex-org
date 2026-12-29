@@ -219,7 +219,23 @@ function check(src, opts = {}) {
       const d = items[Number(i)] || {};
       if (d.effLine) {
         const eff = subRows(dom, i).find((s) => "data-pdxlg-effr" in s.attrs);
-        ok(eff && text(eff.html) === text(d.effLine), `${w}: row ${i}'s effect sentence is not the one on file`);
+        const full = text(d.effLine);
+        let effectShown = !!eff && text(eff.html) === full;
+        if (!eff) {
+          // Since #2019 the row leads with the plain outcome. The separate effect
+          // line is omitted only when that leading line already gives the whole effect.
+          const reasons = [];
+          const walk = (x) => {
+            for (const k of x.kids) {
+              if (k.tag === "tr" && k.attrs["data-pdxlg-reasonr"] === String(i)) reasons.push(text(k.html));
+              walk(k);
+            }
+          };
+          walk(dom.root);
+          const lead = reasons.join(" ");
+          effectShown = !!lead && (lead.startsWith(full));
+        }
+        ok(effectShown, `${w}: row ${i}'s effect sentence is not the one on file`);
       }
     }
     // Open one row — by the Details control on the first, by a tap on the row

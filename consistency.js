@@ -120,7 +120,7 @@
   // unified signal looks native everywhere it lands.
   var FRAME = { icon: '⚖️', label: 'Say-vs-Do', question: 'Do their actions match their words?' };
   var VERDICTS = {
-    consistent:  { key: 'consistent',  ico: '✓', label: 'Backs it up',                 short: 'Their record backs up what they say.',                              tone: 'good',  color: '#6ee7a0', cls: 'consistent' },
+    consistent:  { key: 'consistent',  ico: '✓', label: 'Backed up',                 short: 'Their record backs up what they say.',                              tone: 'good',  color: '#6ee7a0', cls: 'consistent' },
     contradicts: { key: 'contradicts', ico: '⚠', label: 'Says one thing, does another', short: 'Their voting record runs against what they say.',                           tone: 'bad',   color: '#f89b9b', cls: 'contradicts' },
     mixed:       { key: 'mixed',       ico: '◑', label: 'Mixed record',                short: 'Their record cuts both ways on this.',                              tone: 'warn',  color: '#93c5fd', cls: 'mixed' },
     flag:        { key: 'flag',        ico: '⚑', label: 'Red flag on record',          short: 'A documented red flag on their record.',                            tone: 'bad',   color: '#f89b9b', cls: 'flag' },
@@ -894,6 +894,25 @@
         if (all[j] && all[j].issueKey === issueKey) { mapping = all[j]; break; }
       }
       if (!mapping) continue;
+      // Each lens scores only its own actions, including when this curated lane
+      // supplies a topic that has no live records in the selected lens.
+      var lensVR = window.PDXVotingRecord;
+      var lensNow = lensVR && typeof lensVR.billFocusLens === 'function' ? lensVR.billFocusLens() : 'all';
+      if (lensNow === 'focused' && lensVR && typeof lensVR.usesExecutiveLenses === 'function' && lensVR.usesExecutiveLenses(pid)) lensNow = 'all';
+      if (lensNow === 'focused' || lensNow === 'bundled') {
+        var actionLens = '';
+        if (typeof lensVR.execActionLens === 'function') actionLens = lensVR.execActionLens(pid, a);
+        else {
+          var topicKeys = Object.create(null), topicN = 0;
+          for (var ti = 0; ti < all.length; ti++) {
+            var tk = all[ti] && all[ti].issueKey;
+            if (tk && !topicKeys[tk]) { topicKeys[tk] = true; topicN++; }
+          }
+          var maxTopics = lensVR.focusedMaxTopics || 3;
+          actionLens = topicN < 1 ? '' : (topicN <= maxTopics ? 'focused' : 'bundled');
+        }
+        if (actionLens !== lensNow) continue;
+      }
       out.touched++;
       // A held action is still real, sourced record — the surfaces list it with its
       // reason so a thin row says why it is thin. Flattened to the same citation
@@ -1008,6 +1027,13 @@
   // different question with a different answer, and the current-term slice sits
   // directly beside the all-time figure it is compared against. A cache blind to
   // the scope publishes the all-time number under the current-term heading.
+  function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
   var _erfCache = {}, _erfEpoch = 0;
   function _erfRaw(pid) {
     try { return (window.EXEC_ACTIONS || {})[norm(pid)] || null; } catch (e) { return null; }
@@ -1016,11 +1042,21 @@
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_erfEpoch !== ep) { _erfCache = {}; _erfEpoch = ep; }
     var raw = _erfRaw(pid);
-    var k = norm(pid) + '||' + String(issueKey || '') + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + String(issueKey || '') + '||' + execTermScope().key + '||' + _pdxLensTag();
     var hit = _erfCache[k];
-    if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1)) return hit.val;
+    var liveVR = window.PDXVotingRecord, live = null;
+    try {
+      if (liveVR && liveVR._records) {
+        live = liveVR._records[norm(pid)] || null;
+      }
+    } catch (e) { live = null; }
+    var liveMax = liveVR ? liveVR.focusedMaxTopics : null;
+    var liveIndex = liveVR && liveVR._execLensIndex ? liveVR._execLensIndex[norm(pid)] : null;
+    if (hit && hit.raw === raw && hit.len === (raw ? raw.length : -1) && hit.live === live &&
+        hit.liveMax === liveMax && (!hit.liveIndex || hit.liveIndex === liveIndex)) return hit.val;
     var v = execRecordsFor(pid, issueKey);
-    _erfCache[k] = { raw: raw, len: (raw ? raw.length : -1), val: v };
+    _erfCache[k] = { raw: raw, len: (raw ? raw.length : -1), val: v, live: live, liveMax: liveMax,
+      liveIndex: liveVR && liveVR._execLensIndex ? liveVR._execLensIndex[norm(pid)] : null };
     return v;
   }
 
@@ -1138,13 +1174,55 @@
   // row prints a count share. Where the two disagree (a procedural vote weighs
   // less than it counts), the verdict follows the printed percentage, so nothing
   // under 95% can read as Backed up. Only a directional token is re-banded.
+  // FIVE-TIER TOPIC BUCKET (Colt, Dec 28 2026). A topic's bucket now follows the
+  // same five-tier ladder as the headline (_pdxHeadlineVerdict), applied to the
+  // topic's actual percentage, and the three buckets group those tiers:
+  //   85–100 Backed up            -> consistent
+  //   70–84  Mostly backs it up   -> consistent
+  //   50–69  Mixed record         -> mixed
+  //   30–49  Mostly contradicts   -> contradicts
+  //    0–29  Says one thing, does another -> contradicts
+  // So 63% is Mixed record (it used to read Contradicted) and 88% is Backed up
+  // (it used to read Mixed). The word itself comes from topicTierLabel().
+  function tierBucket(score) {
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    var h = window._pdxHeadlineVerdict(score);
+    if (!h) return null;
+    if (h.tier === 'backed_up' || h.tier === 'mostly_backed') return 'consistent';
+    if (h.tier === 'mixed') return 'mixed';
+    return 'contradicts';
+  }
+  // The full five-tier descriptor (label, icon, colour) for a directional topic.
+  function topicTierOf(tok, score) {
+    if (tok !== 'consistent' && tok !== 'mixed' && tok !== 'contradicts') return null;
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    return window._pdxHeadlineVerdict(score) || null;
+  }
+  function topicTierLabel(score) {
+    if (typeof score !== 'number' || !isFinite(score) || typeof window._pdxHeadlineVerdict !== 'function') return null;
+    var h = window._pdxHeadlineVerdict(score);
+    return h ? h.label : null;
+  }
   function bandToken(tok, score) {
     if (tok !== 'consistent' && tok !== 'mixed' && tok !== 'contradicts') return tok;
-    if (typeof score !== 'number' || typeof window._pdxMatchBand !== 'function') return tok;
+    if (typeof score !== 'number') return tok;
+    var tb = tierBucket(score);
+    if (tb) return tb;
+    if (typeof window._pdxMatchBand !== 'function') return tok;
     return window._pdxMatchBand(score) || tok;
   }
 
   // ── the core reconciler: ONE verdict for (pid, issueKey) ────────────────────
+  function scopedTierVerdict(scope, token, score) {
+    var base = scopeVerdict(scope, token);
+    var t = topicTierOf(token, score);
+    if (!t) return base;
+    var out = {};
+    for (var k in base) if (Object.prototype.hasOwnProperty.call(base, k)) out[k] = base[k];
+    out.label = t.label; out.ico = t.ico; out.color = t.color; out.tone = t.tone; out.tier = t.tier;
+    return out;
+  }
+
   function issueVerdict(pid, issueKey) {
     var rec = recordSummary(pid, issueKey);           // voting engine (null = none warm)
     var cur = curatedFor(pid, issueKey);              // curated receipts
@@ -1571,8 +1649,9 @@
     // pooled by evidence volume and held to a higher floor so a whole-profile read
     // never rests on one or two items. The gateway card still shows a verdict chip only.
     var sdScore = (scope === 'saydo') ? saydoScore(sdSup, sdCon, MIN_SAYDO_EVIDENCE + 1) : null;
+    var overallScore = (scope === 'saydo') ? (sdScore ? sdScore.pct : null) : (wN ? Math.round(wSum / wN) : null);
     return {
-      scope: scope, token: token, verdict: scopeVerdict(scope, token),
+      scope: scope, token: token, verdict: scopedTierVerdict(scope, token, overallScore),
       // Official/combined = the vote-based average, WEIGHTED BY JUDGED VOTES so an
       // issue decided by one vote no longer counts as much as one decided by ten.
       // (Say-vs-Do keeps its own pooled public-record integrity % — never blended.)
@@ -3600,9 +3679,10 @@
       // (--pdx-ic / --pdx-ic-wash, lifted onto the sheet by _gapSheetSkinHtml).
       // The visual order is set with CSS only (flex order + a two-column grid),
       // so the DOM order the drawer tests read is unchanged:
-      //   1 hero (wordmark · photo, name, office/state · branch pill + issue ·
-      //     Word vs Action verdict · voting-record cue)
-      //   2 stated stance beside Quick proof
+      //   1 hero (wordmark · photo, name, office/state · branch pill + issue)
+      //   2 the issue in one sentence, then the stated stance beside Quick proof
+      //     (Dec 28, 2026: issue, then what they say, then Words vs. action)
+      //   2b Word vs Action verdict · voting-record cue
       //   3 latest measures / voting record
       //   4 gold "Share this issue" call to action.
       '#pdxc-gap-back .pdxgap-sheet{background:radial-gradient(120% 60% at 50% 0%,var(--pdx-ic-wash,rgba(212,175,55,0.10)),transparent 60%),linear-gradient(180deg,#0d1730 0%,#0a1124 45%,#070b18 100%);' +
@@ -3628,20 +3708,20 @@
       '.pdxgap-sheet .pdxgap-hrow>.pdxgap-title,.pdxgap-sheet .pdxgap-hrow>.pdxgap-titlerow{order:4;grid-column:1 / -1;margin:0 0 0.45rem;}' +
       '.pdxgap-sheet .pdxgap-title{color:#f8f4e6;}' +
       '.pdxgap-sheet .pdxgap-title.pdxc-ic{border-left-color:var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,transparent),transparent 70%);}' +
-      '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:5;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:6;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxgap-htally{order:7;justify-self:start;margin:0.1rem 0 0.35rem;color:#e6cf86;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxgap-note{order:8;}' +
+      '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:10;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:11;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-htally{order:12;justify-self:start;margin:0.1rem 0 0.35rem;color:#e6cf86;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-note{order:13;}' +
       '.pdxgap-sheet .pdxgap-h2>.pdxgap-hshare{order:1;position:absolute;top:0.45rem;right:2.65rem;grid-column:auto;}' +
       '.pdxgap-sheet .pdxgap-hshare .pdxsa-share-btn.pdxgap-shareico{border-color:rgba(212,175,55,0.5);color:#e6cf86;}' +
-      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="sentence"]{order:9;}' +
+      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="sentence"]{order:5;}' +
       // 2 · stated stance beside Quick proof
-      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance{order:10;grid-column:1;align-self:start;margin:0.35rem 0 0;padding:0.55rem 0.6rem 0.3rem;' +
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance{order:6;grid-column:1;align-self:start;margin:0.35rem 0 0;padding:0.55rem 0.6rem 0.3rem;' +
         'border:1px solid rgba(212,175,55,0.3);border-bottom:0;border-radius:0.6rem 0.6rem 0 0;background:rgba(212,175,55,0.06);}' +
-      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov{order:11;grid-column:1;align-self:start;margin:0;padding:0.1rem 0.6rem 0.55rem;' +
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov{order:7;grid-column:1;align-self:start;margin:0;padding:0.1rem 0.6rem 0.55rem;' +
         'border:1px solid rgba(212,175,55,0.3);border-top:0;border-radius:0 0 0.6rem 0.6rem;background:rgba(212,175,55,0.06);}' +
-      '.pdxgap-sheet .pdxgap-body>.pdxgap-sig{order:12;grid-column:1;margin-top:0.45rem;}' +
-      '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:10;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-sig{order:8;grid-column:1;margin-top:0.45rem;}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:6;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
       '.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp))>.pdxgap-sig{grid-column:1 / -1;}' +
       '.pdxgap-sheet .pdxgap-qp-h{color:#e6cf86;}' +
       '.pdxlg-bill-link{display:inline-flex;align-items:center;gap:0.2rem;margin-left:0.35rem;font-size:0.72rem;font-weight:600;color:#93c5fd;text-decoration:none;padding:0.08rem 0.4rem;border-radius:999px;border:1px solid rgba(147,197,253,0.3);background:rgba(96,165,250,0.09);white-space:nowrap;}' +
@@ -3660,7 +3740,7 @@
       '.pdxgap-sheet .pdxgap-sharecta .pdxsa-ico{font-size:1.05rem;}' +
       '@media (max-width:640px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
         '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body>.pdxgap-sig,.pdxgap-sheet .pdxgap-body>.pdxgap-qp{grid-column:1 / -1;grid-row:auto;}' +
-        '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:13;}}' +
+        '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:14;}}' +
       '}';
     var st = document.createElement('style');
     st.id = 'pdx-consistency-css';
@@ -3687,7 +3767,7 @@
       ? '<span class="pdxc-flag" title="' + v.contradictions + ' contradiction' + (v.contradictions === 1 ? '' : 's') + ' on record">⚑' + v.contradictions + '</span>'
       : '';
     var title = FRAME.label + ' — ' + m.short + (v.sources.length ? ' (' + v.sources.join(' + ') + ')' : '');
-    return '<span class="pdxc-chip pdxc-' + m.cls + '" title="' + esc(title) + '" aria-label="' + esc(FRAME.label + ': ' + m.label) + '">' + frame + body + flag + '</span>';
+    return '<span class="pdxc-chip pdxc-' + m.cls + '"' + (m.tier ? ' style="color:' + esc(m.color) + '"' : '') + ' title="' + esc(title) + '" aria-label="' + esc(FRAME.label + ': ' + m.label) + '">' + frame + body + flag + '</span>';
   }
 
   // Comparison-board dot. Maps the unified token onto the app's existing vrdot
@@ -3731,7 +3811,7 @@
     // that competed with the profile's one primary score a screen above. These cards
     // are doors into the evidence, so they say what the evidence adds up to in words
     // and leave the arithmetic to the sections they open.
-    return '<span class="pdxc-chip pdxc-' + m.cls + '">' + (ov.token === 'pending' ? '<span class="pdxc-spin"></span>' : m.ico + ' ') + esc(m.label) + '</span>';
+    return '<span class="pdxc-chip pdxc-' + m.cls + '"' + (m.tier ? ' style="color:' + esc(m.color) + '"' : '') + '>' + (ov.token === 'pending' ? '<span class="pdxc-spin"></span>' : m.ico + ' ') + esc(m.label) + '</span>';
   }
   // One scope's copy, in the vocabulary of the lane the figure actually acts in.
   // Falls back to the legislative wording for everyone off the executive gate, so
@@ -4443,9 +4523,9 @@
   // row still names its own lane, which is what made the strip redundant prose
   // rather than load-bearing markup.
   var _OR_ROW = {
-    consistent:  { ico: '✓', label: 'Backed it up',   cls: 'consistent' },
-    contradicts: { ico: '⚠', label: 'Contradicts',    cls: 'contradicts' },
-    mixed:       { ico: '◑', label: 'Cuts both ways', cls: 'mixed' },
+    consistent:  { ico: '✓', label: 'Backed up',      cls: 'consistent' },
+    contradicts: { ico: '⚠', label: 'Says one thing, does another', cls: 'contradicts' },
+    mixed:       { ico: '◑', label: 'Mixed record',   cls: 'mixed' },
     limited:     { ico: '…', label: 'Limited',        cls: 'limited' },
     // The 🏛️ wording, which is also the default. On the ✒️ lane _orRowVerdict swaps
     // these two for _LANE_NOUN.exec.none — they are the only labels in this map that
@@ -4708,9 +4788,11 @@
         'nothing to test ' + (total === 1 ? 'it' : 'them') + ' against. ' +
         'That is our coverage, not a verdict.';
     }
+    var rowTier = topicTierOf(token, ov && ov.score);
+    if (rowTier) label = rowTier.label;
     return {
-      key: token, ico: m.ico, label: label,
-      cls: m.cls, why: why, total: total,
+      key: token, ico: rowTier ? rowTier.ico : m.ico, label: label,
+      cls: m.cls, why: why, total: total, color: rowTier ? rowTier.color : null, tier: rowTier ? rowTier.tier : null,
       // Additive. `ledger` is the standing; the two strings ride with it so a caller
       // never has to reach for _LED itself and never has to phrase it again.
       ledger: led, ledgerStatus: _LED.status, ledgerFull: _LED.full,
@@ -4741,7 +4823,7 @@
     }
     var tail = (rv.key === 'limited' && rv.count) ? ' · ' + rv.count : '';
     var tip = rv.why || 'What their formal record shows on this issue, checked against the position they state.';
-    return '<span class="pdxc-chip pdxc-' + rv.cls + ' pdxor-recchip" title="' + escAttr(tip) + '">' +
+    return '<span class="pdxc-chip pdxc-' + rv.cls + ' pdxor-recchip"' + (rv.color ? ' style="color:' + escAttr(rv.color) + '"' : '') + ' title="' + escAttr(tip) + '">' +
       rv.ico + ' Record: ' + esc(rv.label) + esc(tail) + '</span>';
   }
   // "What they say", with an honest fallback. When there is no stated position but
@@ -6311,7 +6393,8 @@
       // ── VERDICT ── one per issue, and `basis` names which record produced it, so a
       // surface can say "tested by the formal record" or "tested by the public record"
       // instead of leaving a reader to guess which engine spoke.
-      verdict: { token: tok, label: v.label, cls: v.cls, ico: v.ico, color: v.color, score: score, basis: basis,
+      verdict: { token: tok, label: ((tok === 'consistent' || tok === 'mixed' || tok === 'contradicts') && topicTierLabel(score)) || v.label, cls: v.cls, ico: (topicTierOf(tok, score) || v).ico, color: (topicTierOf(tok, score) || v).color, score: score, basis: basis,
+        tier: ((tok === 'consistent' || tok === 'mixed' || tok === 'contradicts') && typeof score === 'number' && typeof window._pdxHeadlineVerdict === 'function' && window._pdxHeadlineVerdict(score)) ? window._pdxHeadlineVerdict(score).tier : null,
         strengthTag: (ov.record && ov.record.strengthTag) || '',
         judgedBills: (ov.record && ov.record.judgedBills) || 0 },
       // ── the public record, as an input ──
@@ -6385,7 +6468,7 @@
     // pool lands — which recomputes the rows off data that now exists.
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_rowsEpoch !== ep) { _rowsCache = {}; _rowsEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key + '||' + _rowsExecFp(pid);
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _rowsExecFp(pid) + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_rowsCache, k)) return _rowsCache[k];
     var v = issuesWithSignal(pid, 'combined').map(function (x) { return issueRow(pid, x); });
     _rowsCache[k] = v;
@@ -6547,7 +6630,7 @@
   function profileCounts(pid, p) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_pcEpoch !== ep) { _pcCache = {}; _pcEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_pcCache, k)) return _pcCache[k];
     var v = _profileCountsBuild(pid, p);
     if (!v.warming) _pcCache[k] = v;
@@ -6613,8 +6696,8 @@
     // statement, and scopedOverall() still computes the number for the primary read
     // and for the per-issue rows below.
     var overallHtml = (typeof overall.score === 'number')
-      ? overallComp + '<span class="pdxc-chip pdxc-' + om.cls + '">' + om.ico + ' ' + esc(om.label) + '</span>'
-      : '<span class="pdxc-chip pdxc-' + om.cls + '">' + (overall.token === 'pending' ? '<span class="pdxc-spin"></span>' : om.ico + ' ') + esc(om.label) + '</span>';
+      ? overallComp + '<span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + om.ico + ' ' + esc(om.label) + '</span>'
+      : '<span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + (overall.token === 'pending' ? '<span class="pdxc-spin"></span>' : om.ico + ' ') + esc(om.label) + '</span>';
 
     // ── The header, in two lines ───────────────────────────────────────────
     // It used to be six stacked blocks before the first issue row: title, overall
@@ -6702,7 +6785,8 @@
       var grp = byCat[ck];
       var rowArr = grp.items.map(function (s) {
         var v = s.ov.verdict;
-        var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + v.color + '">' + s.ov.score + '%</span>' : '';
+        var pctTier = topicTierOf(s.ov.token, s.ov.score);
+        var pct = (typeof s.ov.score === 'number') ? '<span class="pdxor-pct" style="color:' + (pctTier ? pctTier.color : v.color) + '">' + s.ov.score + '%</span>' : '';
         // Depth/composition of the record behind that %, immediately after it.
         var comp = _orCompositionHtml(pid, s.key, s.ov);
         // A row whose ENTIRE record is one or two votes shows both up front — those
@@ -6913,7 +6997,7 @@
   // these rows stay exactly as unscored as they were.
   var _ST_GRP = [
     { id: 'tension', tiers: [0], label: 'Tested — and the record pushes back' },
-    { id: 'tested',  tiers: [1], label: 'Tested — and the record backs it up',
+    { id: 'tested',  tiers: [1], label: 'Tested — and the record aligns',
       fold: 'the record backs up' },
     { id: 'held',    tiers: [1], label: 'On the formal record — no stated position yet',
       fold: 'with a formal record and no stated position' },
@@ -7529,6 +7613,8 @@
       if (!VR || typeof VR.billFocusLens !== 'function' || typeof VR.memberRecords !== 'function') return null;
       var lens = VR.billFocusLens() || 'all';
       if (lens !== 'focused' && lens !== 'bundled') return null;
+      var executive = typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid);
+      if (executive && lens === 'focused') return null;
       var recs = VR.memberRecords(pid);
       if (!recs || typeof recs.length !== 'number') return null;
       var keep = { nums: Object.create(null), urls: Object.create(null) };
@@ -7540,11 +7626,13 @@
         var u = _stExecLensKey(rec.source && rec.source.url);
         if (u) keep.urls[u] = 1;
       }
+      if (executive) keep.executive = VR;
       return keep;
     } catch (e) { return null; }
   }
   function _stExecInLens(a, keep) {
     if (!a || !keep) return true;
+    if (keep.executive && !keep.executive.isBillDecision(a)) return false;
     var n = _stExecLensKey(a.documentId);
     if (n && keep.nums[n]) return true;
     var u = _stExecLensKey(a.sourceUrl);
@@ -8199,14 +8287,20 @@
     // the vocabulary is unreachable, so the row still states a result either way.
     var bucket = _dosBucket(r);
     var word = (bucket && bucket.short) ? bucket.short : v.label;
+    // The topic's word is the headline's five-tier word for its own percentage.
+    if (r && r.tested && (tok === 'consistent' || tok === 'mixed' || tok === 'contradicts')) {
+      var tl = topicTierLabel(v.score);
+      if (tl) word = tl;
+    }
     // The metric's NAME travels with the lane that produced it. "Direction match"
     // is ⚖️ Word vs Action's name for formal-record agreement and it is reserved for
     // exactly that; a row the public record decided says so instead of borrowing a
     // name for arithmetic it did not do.
     var metric = pubBasis ? 'Public-record match' : 'Direction match';
     if (r && r.tested && typeof v.score === 'number') {
-      return { state: 'tested', pct: v.score, metric: metric, label: word, ico: v.ico,
-               color: v.color, cls: v.cls, why: '', bucket: bucket,
+      var tt = topicTierOf(tok, v.score);
+      return { state: 'tested', pct: v.score, metric: metric, label: word, ico: (tt || v).ico,
+               color: (tt || v).color, cls: v.cls, why: '', bucket: bucket, tier: tt ? tt.tier : null,
                shape: 'tested', held: _stHeld(r), invite: null,
                strengthTag: v.strengthTag || '', judgedBills: v.judgedBills || 0 };
     }
@@ -8940,7 +9034,7 @@
   function _pubBits(count, against, backs, flags) {
     if (!count) return [PUB_EMPTY];
     var bits = [against + (against === 1 ? ' cuts against' : ' cut against'),
-                backs + (backs === 1 ? ' backs it up' : ' back it up')];
+                backs + (backs === 1 ? ' aligns' : ' align')];
     if (flags) bits.push(flags + ' red flag' + (flags === 1 ? '' : 's'));
     return bits;
   }
@@ -9065,7 +9159,7 @@
     // ── the formal record went one way and the public record went the other ──
     formal_against_public_backs: {
       head: 'Why both of these can be true',
-      lead: 'The formal record cut against this position; the public record backs it up. ' +
+      lead: 'The formal record cut against this position; the public record aligns with this position. ' +
         'Both readings can hold at once — what was said and defended in public is not what the signed instruments did.',
       chip: 'Two records, two readings'
     },
@@ -10180,7 +10274,7 @@
   function baselineRows(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_blEpoch !== ep) { _blCache = {}; _blMerged = {}; _blEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key;
+    var k = norm(pid) + '||' + execTermScope().key + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_blCache, k)) return _blCache[k];
     var out = [];
     try {
@@ -10217,7 +10311,7 @@
   function baselinePositions(pid, p) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_blEpoch !== ep) { _blCache = {}; _blMerged = {}; _blEpoch = ep; }
-    var k = norm(pid) + '||' + execTermScope().key + '||' + String((p && p.name) || '');
+    var k = norm(pid) + '||' + execTermScope().key + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_blMerged, k)) return _blMerged[k];
     var out = {};
     var stated = {};
@@ -12003,7 +12097,7 @@
   // everything on file, and printing it beside a single item would let one receipt
   // read as the issue's conclusion. The direction word is the item-level claim.
   var _SD_DIR = {
-    consistent:  { word: 'Backs it up',  say: 'runs WITH the position they stated on ' },
+    consistent:  { word: 'Aligns',       say: 'runs WITH the position they stated on ' },
     contradicts: { word: 'Cuts against', say: 'runs AGAINST the position they stated on ' },
     flag:        { word: 'Context only', say: '' }
   };
@@ -12198,7 +12292,7 @@
       '<div class="pdxor-head"><span class="pdxor-title"><span aria-hidden="true">🧾</span> ' +
           LT('saydo', 'Say-vs-Do') + '</span>' +
         LHOWTO('say-vs-do', 'How to read this') +
-        '<span class="pdxor-overall"><span class="pdxc-chip pdxc-' + om.cls + '">' + om.ico + ' ' + esc(om.label) + '</span></span></div>' +
+        '<span class="pdxor-overall"><span class="pdxc-chip pdxc-' + om.cls + '"' + (om.tier ? ' style="color:' + esc(om.color) + '"' : '') + '>' + om.ico + ' ' + esc(om.label) + '</span></span></div>' +
       '<div class="pdxor-q">“Does the full public picture match what they claim?”</div>' +
       '<div class="pdxor-method">Receipts, not a rating: each stance below shows what the public record — statements, coverage, filings, events — does and does not back up, with a per-stance percentage where there are ' + MIN_SAYDO_EVIDENCE + '+ checkable items. None of it is folded into ⚖️ Word vs Action, which is built from formal actions only. ' +
         LT('norecord', 'Why some of these show “—”') + '</div>' +
@@ -12229,13 +12323,13 @@
       var grp = byCat[ck];
       grp.items.sort(function (a, b) { return (rank[a.ov.token] || 9) - (rank[b.ov.token] || 9); });
       var rows = grp.items.map(function (s) {
-        var v = s.ov.verdict;
+        var v = topicTierOf(s.ov.token, s.ov.score) ? scopedTierVerdict('saydo', s.ov.token, s.ov.score) : s.ov.verdict;
         var skin = _icSkin(s.key);
         return '<div class="pdxor-issue' + skin.cls + '" style="' + skin.style + '">' +
             '<div class="pdxor-issue-top">' +
               '<span class="pdxor-issue-lbl">' + _icDot(skin) + esc(_issueLabel(s.key)) + '</span>' +
               _orStanceChip(pid, s.key) +
-              '<span class="pdxc-chip pdxc-' + v.cls + '">' + v.ico + ' ' + esc(v.label) + '</span>' +
+              '<span class="pdxc-chip pdxc-' + v.cls + '"' + (v.tier ? ' style="color:' + esc(v.color) + '"' : '') + '>' + v.ico + ' ' + esc(v.label) + '</span>' +
               _sdPctHtml(s.ov.scoreMeta, v.color, { showDash: true }) +
               _sdCounts(s.ov.curated) +
             '</div>' + _sdEvidenceHtml(s.ov.curated) + _gapLinkHtml(pid, s.key) +
@@ -12703,7 +12797,8 @@
       }
       if (n <= 0) return '';
       var isExec = !!(d.lane === 'exec' || (it.kind && /exec|order|sign|veto/i.test(String(it.kind))));
-      if (n >= 3) {
+      var focusMax = (window.PDXVotingRecord && window.PDXVotingRecord.focusedMaxTopics) || 3;
+      if (n > focusMax) {
         var lbl = isExec ? 'Multi-action' : 'Omnibus';
         var tip = (isExec ? 'Broad multi-action executive measure' : 'Omnibus / multi-issue bill') + ' covering ' + n + ' topics';
         return '<span class="pdxdos-scope-badge is-omnibus" data-pdx-bill-scope="omnibus" title="' + escAttr(tip) + '">🧩 ' + lbl + '</span>';
@@ -14565,7 +14660,7 @@
     if (_insSprEpoch !== ep) { _insSprCache = {}; _insSprEpoch = ep; }
     var sc = '';
     try { sc = execTermScope().key; } catch (e) { sc = ''; }
-    var k = norm(pid) + '||' + String(issueKey || '') + '||' + sc;
+    var k = norm(pid) + '||' + String(issueKey || '') + '||' + sc + '||' + _pdxLensTag();
     if (Object.prototype.hasOwnProperty.call(_insSprCache, k)) return _insSprCache[k];
     var v = _insSpreadRaw(pid, issueKey, ov);
     _insSprCache[k] = v;
@@ -16148,6 +16243,13 @@
     }
     return null;
   }
+  function _dosSeedPlain(tw, issueKey) {
+    var ms = (tw && tw.issues) || [];
+    for (var i = 0; i < ms.length; i++) {
+      if (ms[i] && ms[i].issueKey === issueKey && typeof ms[i].plain === 'string' && ms[i].plain.trim()) return ms[i].plain.trim();
+    }
+    return '';
+  }
   function _dosExecRecFields(pid, item, issueKey) {
     if (!_dosExecPos(item)) return null;
     var tw = _dosExecTwin(pid, item);
@@ -16166,6 +16268,12 @@
     // whatever line the record lane already carried for it.
     var ln = tw ? _dosExecEffectLine(tw, issueKey) : '';
     if (ln) x.effLine = ln;
+    // THE SEED'S OWN PLAIN SUMMARY FOR THIS ISSUE. The live record read carries the
+    // mapping's rationale but not its curated `plain`, so an executive row built
+    // from it fell through to the document title ("Took executive action on To
+    // provide for reconciliation…"). The seed twin holds that plain sentence.
+    var sp = tw ? _dosSeedPlain(tw, issueKey) : '';
+    if (sp) x.seedPlain = sp;
     return x;
   }
   function _billPanelOn() {
@@ -16560,6 +16668,12 @@
     try {
       var WA = window.PDXWordAction;
       if (!WA) return null;
+      var dt = topicTierOf(tok, r.verdict.score);
+      if (dt && typeof WA.outcomeFor === 'function') {
+        var dso = WA.outcomeFor(dt.tier);
+        // Keep the underlying token for callers that group issues by bucket.
+        if (dso) return { token: tok, tier: dt.tier, label: dso.label, short: dso.label, col: dt.color, sub: dso.sub };
+      }
       if (typeof WA.outcomeFor === 'function') return WA.outcomeFor(tok) || null;
       var list = WA.OUTCOMES || [];
       for (var i = 0; i < list.length; i++) if (list[i].token === tok) return list[i];
@@ -16594,7 +16708,7 @@
     var o = _dosBucket(r);
     if (!o) return '';
     var filed = _filedToken(r);
-    if (filed && filed !== o.token) {
+    if (filed && filed !== o.token && filed !== o.tier) {
       try { o = window.PDXWordAction.outcomeFor(filed) || o; } catch (e) {}
     }
     var one = _oneInstrumentVoiceRow(r);
@@ -17383,14 +17497,61 @@
     if (ac === 'executive_order' || mt === 'executive_order' || /^(?:executive order|eo)\b/.test(id)) return 'Signed an order on ';
     return 'Took executive action on ';
   }
-  function _dosPlainDid(d) {
-    var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
-    if (s) return s;
-    var t = String((d && d.title) || '').trim().replace(/[.!?]+$/, '');
-    if (!t) return '';
-    if (_dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct))) {
-      return _dosExecLead(d) + t + '.';
+  // A bill's official long title ("To provide for reconciliation pursuant to…",
+  // "An act to…") is legal boilerplate, not a description of what it did on an
+  // issue. It never stands in for the plain summary.
+  var _DOS_BOILER_TITLE = /^(?:to\s|an act|a bill|an original bill|making appropriations|providing for|joint resolution|concurrent resolution)|to provide for reconciliation|pursuant to (?:titles?|sections?)|concurrent resolution on the budget/i;
+  function _dosBoilerTitle(t) { return _DOS_BOILER_TITLE.test(String(t || '').trim()); }
+  // The curator's rationale often opens with the section it was read from
+  // ("sec 20001: Opens the ANWR…"). The sentence after that cite is the outcome.
+  function _dosRationaleOutcome(d) {
+    var m = null;
+    try { m = d && d.item ? _dosMapping(d.item, issueKey || d.issueKey || '') : null; } catch (e) { m = null; }
+    var r = String((m && m.rationale) || (d && d.fineFromMapping ? d.rationale : '') || '').replace(/\s+/g, ' ').trim();
+    if (!r) return '';
+    r = r.replace(/^(?:secs?\.?|sections?|§+)\s*[\w().,\-–\s]{0,30}?:\s+/i, '').trim();
+    // A rationale that opens with its own cite ("Sec. 70201 of Public Law 119-21,
+    // "No tax on tips," creates…", "Title VII, Subtitle B … of Public Law 119-21 cuts…")
+    // leads with the cite, not the outcome. Drop the cite and start at the outcome.
+    var cite = r.match(/^(?:(?:secs?\.?|sections?|titles?|subtitles?|chapters?|divisions?|parts?)\s+[\w()]+(?:\s*,\s*\d+[\w()]*|\s+and\s+\d+[\w()]*)*(?:,?\s+(?:subtitles?|chapters?|parts?)\s+[\w()]+)*(?:\s+of\s+(?:Public Law\s+[\d-]+|the\s+[\w\s]{0,40}?Act))?\s*,?\s*)(?:"([^"]{2,80})",?\s*)?/i);
+    if (cite && cite[0].length < r.length - 20 && /\d/.test(cite[0])) {
+      var rest = r.slice(cite[0].length).trim();
+      if (/^[a-z]/.test(rest)) rest = rest.charAt(0).toUpperCase() + rest.slice(1);
+      if (cite[1]) { var nick = cite[1].replace(/[,\s]+$/, ''); if (!new RegExp(nick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(rest)) rest = nick.charAt(0).toUpperCase() + nick.slice(1) + ': ' + rest; }
+      if (rest.length >= 20) r = rest;
     }
+    if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)/i.test(r)) return '';
+    var f = _dosFirstSentence(r);
+    if (!f || f.length < 20) return '';
+    if (f.length > 220) f = f.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+    return f;
+  }
+  function _dosActLead(d) {
+    var it = (d && d.item) || {};
+    var at = String(it.actionType || it.action || it.position || '').toLowerCase();
+    var cls = String(d && d.execClass || it.actionClass || '').toLowerCase();
+    if (cls === 'vetoed_law' || at === 'vetoed' || (d && d.power && d.power.blocks)) return 'Vetoed';
+    if (cls === 'signed_law' || at === 'signed') return 'Signed';
+    return '';
+  }
+  function _dosPlainDid(d, issueKey) {
+    var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && d.seedPlain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
+    if (s && !_dosBoilerTitle(s) && !/^Took executive action on/i.test(s)) return s;
+    var out = _dosRationaleOutcome(d);
+    var t = String((d && d.title) || '').trim().replace(/[.!?]+$/, '');
+    var exec = _dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct));
+    var lead = _dosActLead(d);
+    var name = String((d && (d.billNum || d.ident)) || '').trim();
+    if (out) return (lead && exec ? lead + ' ' + (name ? name + ': ' : '') : '') + out;
+    if (exec) {
+      if (lead) return lead + (name ? ' ' + name : ' the bill') + (t && !_dosBoilerTitle(t) ? ', ' + t : '') + '.';
+      if (!t || _dosBoilerTitle(t)) return '';
+      var l = _dosExecLead(d);
+      if (/^Took executive action/.test(l)) l = 'Acted on ';
+      return l + t + '.';
+    }
+    if (!t) return '';
+    if (_dosBoilerTitle(t)) return name ? 'This was a vote on ' + name + '.' : '';
     return 'This was a vote on ' + t + '.';
   }
   function _dosPlainWhy(d, issueKey) {
@@ -17443,7 +17604,7 @@
   }
   function _dosPlainHtml(d, issueKey) {
     if (!d || d.held) return '';
-    var did = _dosPlainDid(d), why = _dosPlainWhy(d, issueKey);
+    var did = _dosPlainDid(d, issueKey), why = _dosPlainWhy(d, issueKey);
     var head = why.side === 'none' ? 'Why this is not counted for or against:' : 'Why this counts as ' + why.side + ':';
     return '<div class="pdxlg-plain" data-pdxlg-plain="1">' +
       (did ? '<div class="pdxlg-plain-did" data-pdxlg-plain-did="1">' + esc(did) + '</div>' : '') +
@@ -17666,11 +17827,11 @@
     try { b = _dosBucket(r); } catch (e) { b = null; }
     if (_dosLopsided(t)) {
       return { word: (res.state === 'thin') ? 'Voting record runs one way'
-                 : ((b && b.short) ? b.short : res.label),
+                 : ((res.state === 'tested' && res.label) ? res.label : ((b && b.short) ? b.short : res.label)),
                q: '', ico: res.ico, color: res.color, rule: 'one_way' };
     }
     var word = (res.state === 'thin') ? 'Too thin to call a pattern'
-      : ((b && b.short) ? b.short : res.label);
+      : ((res.state === 'tested' && res.label) ? res.label : ((b && b.short) ? b.short : res.label));
     var noun = (t && t.bill) ? 'bill' : 'measure', q = '';
     if (t && t.same && t.advances && t.opposes) {
       q = (t.acts === 2) ? 'same ' + noun + ', two ways'
@@ -17713,7 +17874,7 @@
     var f = _dosFinding(r, t);
     // Label text only: say this chip is the words-vs-action check. The word
     // itself (Backed up, Mixed, Contradicted) and the colour stay as they were.
-    var wva = /^(Backed up|Mixed|Contradicted)$/.test(f.word);
+    var wva = /^(Backed up|Mostly backs it up|Mixed record|Mixed|Mostly contradicts|Says one thing, does another|Contradicted)$/.test(f.word);
     var findLabel = wva ? ('Words vs. action: ' + f.ico + ' ' + f.word) : (f.ico + ' ' + f.word);
     return '<div class="pdxlg-find" style="--c:' + f.color + '">' +
       '<span>' + esc(findLabel) + '</span>' +
@@ -18171,7 +18332,7 @@
         '</tr>';
       out += _xlRowHtml(pid, d, p.i);
       var eff = d.effLine || '';
-      var plainDid = _dosPlainDid(d);
+      var plainDid = _dosPlainDid(d, issueKey);
       var rsn = plainDid || _dosOneLineReason(d, issueKey, p.vote && p.vote.word, p.kind && p.kind.word, p.dir);
       out += '<tr class="pdxlg-reasonr" data-pdxlg-reasonr="' + p.i + '">' +
         '<td colspan="5" class="pdxlg-reason" data-pdxlg-reason="1">' + esc(rsn) + '</td></tr>';
@@ -23131,6 +23292,9 @@
               x.excerpt || x.summary || x.quote || c.evidence || c.text, 'stance',
               _gapVideoOf({ source: { url: x.url || x.link }, media: x.media, timestamp: x.timestamp }),
               x.date || '');
+            // A source the curator marked as the politician's own words (kind
+            // "statement") is what Quick proof leads with.
+            if (x.kind && out.length && out[out.length - 1].url === String(x.url || x.link)) out[out.length - 1].kind = String(x.kind);
           });
         });
       } catch (e) {}
@@ -23344,40 +23508,61 @@
     }
     return '';
   }
+  // STATEMENT VS ACTION. Quick proof has to prove what the politician SAID. A
+  // source is statement-type when the curator marked it kind "statement", or when
+  // it is a primary source of their own words (remarks, speech, debate, hearing
+  // testimony, interview, their own post, campaign site) and its text is not a
+  // description of an action. Bill records, floor procedure, and releases that
+  // recount what was passed or signed are actions: they belong in the Formal
+  // record, never in the stated-proof slot.
+  var _GAP_QP_ACTION_LABEL = /congress\.gov|clerk|roll call|vote record|bill record|legiscan|legislature|results release|fact sheet|bill status/i;
+  var _GAP_QP_ACTION_TEXT = /^(?:[“"']?[A-Z][A-Z0-9\s'’&,/\-]{10,}:\s*)?(?:passed|signed|vetoed|backed|voted|introduced|sponsored|co-?sponsored|supported the|opposed the|delivered|secured|enacted)\b/i;
+  var _GAP_QP_SAID_LABEL = /remarks|speech|addresses|debate|hearing|testimony|interview|statement|truth social|twitter|\bx post|facebook|campaign|platform|rally|town hall|dcpd|presidential documents|transcript|podcast|press conference/i;
+  function _gapQpIsStatement(x) {
+    if (!x) return false;
+    if (x.kind === 'statement') return true;
+    var lab = String(x.label || '') + ' ' + String(x.type || '');
+    var sum = String(x.summary || '').trim();
+    if (!sum) return false;
+    if (_GAP_QP_ACTION_LABEL.test(lab) || _gapQpIsJargon(sum)) return false;
+    if (_GAP_QP_ACTION_TEXT.test(sum)) return false;
+    if (x.video) return true;
+    if (x.from === 'locker') return true;
+    return _GAP_QP_SAID_LABEL.test(lab);
+  }
+  function _gapQpStatement(ev) {
+    if (!Array.isArray(ev)) return null;
+    for (var i = 0; i < ev.length; i++) if (_gapQpIsStatement(ev[i])) return ev[i];
+    return null;
+  }
+  function _gapQpQuoteText(x) {
+    var c = _gapQpCleanSnippet(x && x.summary);
+    if (!c) c = String((x && x.summary) || '').replace(/\s+/g, ' ').trim();
+    var q = _gapQpExtractQuote(c) || c;
+    return q.replace(/^[“"']+|[”"']+$/g, '').trim();
+  }
+  function _gapQpSrcHtml(x, cls) {
+    if (!x || !_gapHttp(x.video ? x.video.url : x.url)) return '';
+    return '<div class="' + cls + '" data-pdxgap-qp-said-src="1">' +
+      '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+        (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
+      (x.date || x.said ? ' <span class="pdxgap-qp-date">· ' + esc(x.said || x.date) + '</span>' : '') +
+    '</div>';
+  }
   function _gapQpLeadHtml(pid, issueKey, st, ev) {
     if (!st) return '';
-    var row = null;
-    try { row = _dosRowFor(pid, issueKey); } catch (e) { row = null; }
-    var stObj = (row && row.stance) || {};
-    var plainText = String(stObj.text || st.text || '').replace(/\s+/g, ' ').trim();
-    // Look for an explicit quote on the curated stance card first, then in clean evidence excerpts
-    var quote = '';
-    if (st.quote) quote = _gapQpCleanSnippet(st.quote);
-    if (!quote && plainText) quote = _gapQpExtractQuote(plainText);
-    if (!quote && Array.isArray(ev)) {
-      for (var i = 0; i < ev.length; i++) {
-        var c = _gapQpCleanSnippet(ev[i] && ev[i].summary);
-        if (!c) continue;
-        var q2 = _gapQpExtractQuote(c);
-        if (q2) { quote = q2; break; }
-        if (/^[“"]/.test(String(ev[i].summary || '').trim()) && !_GAP_QP_ALLCAPS_HEAD_RE.test(String(ev[i].summary || '').trim())) {
-          quote = c.replace(/^[“"]+|[”"]+$/g, '').trim();
-          break;
-        }
-      }
-    }
-    var explain = plainText && !_gapQpIsJargon(plainText) ? _gapQpCleanSnippet(plainText) : '';
-    if (!quote && !explain) return '';
-    var quoteNorm = quote.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    var expNorm = explain.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    var showExplain = explain && (!quote || (expNorm !== quoteNorm && quoteNorm.indexOf(expNorm) < 0));
+    var sx = _gapQpStatement(ev);
     var out = '<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1">';
-    if (quote) {
-      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1">“' + esc(_gapQpClip(quote)) + '”</blockquote>';
+    if (sx) {
+      var quote = _gapQpQuoteText(sx);
+      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1">“' + esc(quote.length > 320 ? _gapQpClip(quote) : quote) + '”</blockquote>';
+      out += _gapQpSrcHtml(sx, 'pdxgap-qp-said-cite');
+      out += '</div>';
+      return out;
     }
-    if (showExplain) {
-      out += '<p class="pdxgap-qp-explain" data-pdxgap-qp-explain="1">' + esc(_gapQpClip(explain)) + '</p>';
-    }
+    // No statement-type source on file: say so plainly rather than filling the
+    // slot with an action.
+    out += '<p class="pdxgap-qp-nostate" data-pdxgap-qp-nostatement="1">No quote of their own words is on file yet for this stated position.</p>';
     out += '</div>';
     return out;
   }
@@ -23456,13 +23641,18 @@
     var evCount = !evTotal ? '' : (evShown < evTotal
       ? 'Showing ' + evShown + ' of ' + evTotal
       : evTotal + (evTotal === 1 ? ' source' : ' sources'));
+    // Statement-type sources first, so the list under the stated-proof quote
+    // never opens on an action.
+    if (st && ev.length > 1) {
+      ev = ev.filter(function (x) { return _gapQpIsStatement(x); }).concat(ev.filter(function (x) { return !_gapQpIsStatement(x); }));
+    }
     var leadHtml = _gapQpLeadHtml(pid, issueKey, st, ev);
     var evHtml = ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
           leadHtml +
-          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
+          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).filter(function (x) { return !(st && leadHtml && x === _gapQpStatement(ev)); }).map(function (x) {
             var clean = _gapQpCleanSnippet(x.summary);
             if (clean && _gapQpClip(clean) !== clean) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
@@ -23507,6 +23697,12 @@
           '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
             (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
       }).join('') + '</ul>';
+    }
+    var sxFull = st ? _gapQpStatement(ev) : null;
+    if (sxFull) {
+      fullBody = '<div class="pdxgap-qp-said-full" data-pdxgap-qp-said-full="1"><div class="pdxlg-said-k">In their own words</div>' +
+        '<blockquote class="pdxgap-qp-quote">“' + esc(_gapQpQuoteText(sxFull)) + '”</blockquote>' +
+        _gapQpSrcHtml(sxFull, 'pdxgap-qp-said-cite') + '</div>' + fullBody;
     }
     fullBody += saidFull;
     var full = fullBody
@@ -24574,7 +24770,7 @@
       row('…', 'When the record is thin', 'We don\'t turn a couple of items into a confident number. Below a small minimum we show “—” or “not enough record yet” instead of a misleading 0% or 100%. A coverage line on each section shows how much of their record we actually have so far.') +
       // The Mixed rule is a real scoring decision and the one most likely to be read
       // as a hedge, so it is written down where a reader can hold us to it.
-      row('◑', 'When a record reads Mixed', 'Mixed is <b>not</b> a shrug and it is not the middle of a scale. It is reserved for a record that genuinely points both ways: either <b>several formal actions on the same issue pull in different directions</b>, or <b>one omnibus action both advances and undercuts</b> the stated position in material ways, with neither side dominant. The cutoffs are fixed: a record is <b>Backed up</b> only when <b>95% or more</b> of it matches what they said, <b>Mixed</b> from <b>65% to under 95%</b>, and <b>Contradicted</b> below <b>65%</b>. Nothing under 95% is ever called Backed up — a law that clearly breaks a stated commitment reads as <b>Says one thing, does another</b>, not as Mixed. And where the record is simply <b>thin or uncertain</b>, it reads as <b>not enough record yet</b>. Mixed is never used to soften a clear break.') +
+      row('◑', 'How the five verdicts read', 'Each topic is scored by the share of its actions that match what they said. The verdict is <b>Backed up</b> at <b>85–100%</b>, <b>Mostly backs it up</b> at <b>70–84%</b>, <b>Mixed record</b> at <b>50–69%</b>, <b>Mostly contradicts</b> at <b>30–49%</b>, and <b>Says one thing, does another</b> at <b>0–29%</b>. A <b>Mixed record</b> is not a shrug: it means the record has actions on both sides. Where the record is <b>thin or uncertain</b>, it reads as <b>not enough record yet</b>.') +
       // The overall % is a real scoring decision a reader can check us on, so it is
       // stated here and not only in the composition line's tooltip.
       row('📊', 'How the overall % is built', 'The overall Official Record % averages the per-issue percentages, <b>weighted by how many judged votes or actions sit behind each issue</b> — so an issue decided by a single vote counts less than one decided by ten. No issue is dropped for being thin: the depth behind every number is shown beside it, and the overall figure tells you what the plain unweighted average would have been whenever the two differ.') +
@@ -25012,6 +25208,29 @@
     // Every surface printing "N of M issues" reads this and no surface counts
     // its own — see the long note over _profileCountsBuild.
     profileCounts: profileCounts,
+    // EARLY RECORD (Dec 28, 2026): under 20 scored stance checks in the active
+    // lens, a plain note beside the score. Same `tested` count the balance scale
+    // prints as "N WORD"; executives are read in the All Actions lens.
+    earlyRecordNote: function (pid, lens) {
+      var n = null;
+      var run = function () {
+        try { var c = profileCounts(pid); if (c && c.tested != null) n = +c.tested || 0; } catch (e) { n = null; }
+      };
+      try {
+        var VR = window.PDXVotingRecord;
+        var exec = VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid);
+        if (exec && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens(lens || 'all', run);
+        else run();
+      } catch (e2) { run(); }
+      if (n === null || !(n > 0) || n >= 20) return '';
+      return 'Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far';
+    },
+    earlyRecordHtml: function (pid, lens) {
+      var t = '';
+      try { t = window.PDXConsistency.earlyRecordNote(pid, lens); } catch (e) { t = ''; }
+      if (!t) return '';
+      return '<span class="pdx-early-note" data-pdx-early-note="' + String(pid).replace(/[^\w-]/g, '') + '">' + t + '</span>';
+    },
     mixedGate: mixedGate,
     rankIssueRows: rankIssueRows,
     ROW_TIER: ROW_TIER,

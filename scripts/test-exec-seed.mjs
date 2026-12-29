@@ -117,6 +117,7 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001088_seed_exec_actions_wave31_trump_proclamations_memos.sql",
   // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
   "netlify/database/migrations/20270101001095_insurer_subsidy_distortion_add_mappings.sql",
+  "netlify/database/migrations/20270101001108_rescissions_genius_curated_mapping_parity.sql",
   // Trump promise ledger: Public Law 119-21 mapped to medicaid and gov_balance as opposing actions.
   "netlify/database/migrations/20270101001111_trump_ledger_pl119_21_medicaid_budget.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only

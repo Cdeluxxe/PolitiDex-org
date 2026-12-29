@@ -981,6 +981,8 @@
       f.weight += (typeof it.appliedWeight === 'number') ? it.appliedWeight : 0;
       if (f.counts[tk] === undefined) f.counts[tk] = 0;
       f.counts[tk]++;
+      f.items = f.items || [];
+      f.items.push(it);
       f.issues.push({ issueKey: it.issueKey, token: tk });
     });
     var out = [];
@@ -988,7 +990,11 @@
       var f = byCore[c && c.key];
       if (!f) return;
       f.publishable = !!r.publishable && f.tested >= FULL_READ_ITEMS && f.weight >= FULL_READ_WEIGHT;
-      f.pct = f.publishable ? directionPct(f.counts, f.tested) : null;
+      // Actual per-topic percentages, the same arithmetic as the headline
+      // (exactTopicPct). The Backed up / Mixed / Contradicted counts stay as the
+      // bucket labels only.
+      f.pct = f.publishable ? exactTopicPct(f.items || []) : null;
+      delete f.items;
       f.floors = { items: MIN_TESTED_ITEMS, weight: MIN_TESTED_WEIGHT };
       out.push(f);
     });
@@ -999,6 +1005,8 @@
     var items = wordLedger(pid, p);
     var tested = [], untested = [];
     var counts = { consistent: 0, contradicts: 0, mixed: 0, limited: 0 };
+    // Five-tier counts of the tested topics, by each topic's own percentage.
+    var tierCounts = { backed_up: 0, mostly_backed: 0, mixed: 0, mostly_contradicts: 0, contradicted: 0 };
     var wN = 0, warming = false, issueLinked = 0, derived = 0, scorable = 0;
     var trackedPledges = 0;
     // Weight on each side of the ledger, kept apart from wN so the overall
@@ -1036,6 +1044,10 @@
         bucket.tested++; bucket.weight += w;
         if (counts[t.token] === undefined) counts[t.token] = 0;
         counts[t.token]++;
+        if (typeof t.score === 'number' && typeof window._pdxHeadlineVerdict === 'function') {
+          var ht = window._pdxHeadlineVerdict(t.score);
+          if (ht && tierCounts[ht.tier] !== undefined) tierCounts[ht.tier]++;
+        }
       } else {
         untested.push(it);
         if (t.reason === 'warming') warming = true;
@@ -1149,7 +1161,7 @@
       // able to say what it counts.
       termScope: scopeOf(want),
       items: items, tested: tested, untested: untested,
-      counts: counts, tiers: tiers,
+      counts: counts, tierCounts: tierCounts, tiers: tiers,
       testedWeight: wN,
       pledgeAggregate: pledgeAggregate(p),
       pledgeRemainder: pledgeRemainder(p, trackedPledges),
@@ -1722,7 +1734,7 @@
             'everyone and mean nothing, so those items are listed as positions and left out of the number. Only word with ' +
             'something of their own in it — a quotation, a stated view, a platform or campaign claim — is tested.</p>' +
           '<p><b>The percentage</b> is the average of each tested issue&#39;s own alignment score, with every tested issue counting equally. ' +
-            'Backed up, Mixed and Contradicted are display tiers for those scores. Not enough on file and Record only are not tested and are left out. ' +
+            'Each score is labelled on the five-tier ladder: 85–100% Backed up, 70–84% Mostly backs it up, 50–69% Mixed record, 30–49% Mostly contradicts, 0–29% Says one thing, does another. Not enough on file and Record only are not tested and are left out. ' +
             'How much each item counts decides whether the read counts as a full read, not what the number is. A full read needs at least ' +
             FULL_READ_ITEMS + ' tested items. A full read that rests on only 2 or 3 tested items says so: “Based on only N tested items.”' +
             ' With fewer than ' + FULL_READ_ITEMS + ' tested items, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
@@ -2069,12 +2081,19 @@
       return (X && typeof X.scope === 'function' && (X.scope() || {}).key) || '';
     } catch (e) { return ''; }
   }
+  function _pdxLensTag() {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+    } catch (e) {}
+    return 'all';
+  }
   function rankedRows(pid) {
     var CS = window.PDXConsistency;
     if (!CS || typeof CS.issueRows !== 'function' || typeof CS.rankIssueRows !== 'function') return null;
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_rrEpoch !== ep) { _rrCache = {}; _rrEpoch = ep; }
-    var k = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var k = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     var hit = _rrCache[k];
     if (hit && hit.src === CS.issueRows && hit.rank === CS.rankIssueRows) return hit.val;
     var v;
@@ -2446,11 +2465,11 @@
   // bucket, drawn quieter, and ordered last — because a reader scanning results
   // should not have to work out which pile is a result.
   var OUTCOMES = [
-    { token: 'contradicts', label: 'Says one thing, does another', short: 'Contradicted', col: '#f89b9b',
+    { token: 'contradicts', label: 'Says one thing, does another', short: 'Says one thing, does another', col: '#f87171',
       sub: 'The record pushes back on what they said.' },
-    { token: 'mixed',       label: 'Mixed',                        short: 'Mixed',        col: '#93c5fd',
+    { token: 'mixed',       label: 'Mixed record',                 short: 'Mixed record', col: '#f5c842',
       sub: 'The record goes both ways on this one.' },
-    { token: 'consistent',  label: 'Backed it up',                 short: 'Backed up',    col: '#6ee7a0',
+    { token: 'consistent',  label: 'Backed up',                    short: 'Backed up',    col: '#6ee7a0',
       sub: 'The record points the same way as the word.' },
     { token: 'limited',     label: 'Not enough record yet',        short: 'Not enough on file',  col: '#9fb4d4',
       secondary: true, sub: 'Stated, but nothing on file yet can test it. Coverage, not a result.' },
@@ -2458,7 +2477,33 @@
       secondary: true, formal: true,
       sub: 'Something formal is on file and no documented position of theirs to test it against. The record\u2019s own pattern, not a result.' }
   ];
+  // FIVE-TIER DISPLAY BUCKETS (Colt, Dec 28 2026). The three result buckets stay
+  // the filing keys for scoring and consumers; the tabs, strips and tallies show
+  // the five headline tiers instead, each topic filed by its own percentage via
+  // the shared ladder (window._pdxHeadlineVerdict).
+  var TIER_OUTCOMES = [
+    { token: 'contradicted',       label: 'Says one thing, does another', short: 'Says one thing, does another', col: '#f87171', sub: 'Their record runs against what they say.' },
+    { token: 'mostly_contradicts', label: 'Mostly contradicts',           short: 'Mostly contradicts',           col: '#fb923c', sub: 'Their record mostly runs against what they say.' },
+    { token: 'mixed',              label: 'Mixed record',                 short: 'Mixed record',                 col: '#f5c842', sub: 'Their record cuts both ways on what they say.' },
+    { token: 'mostly_backed',      label: 'Mostly backs it up',           short: 'Mostly backs it up',           col: '#bef5d0', sub: 'Their record mostly backs up what they say.' },
+    { token: 'backed_up',          label: 'Backed up',                    short: 'Backed up',                    col: '#6ee7a0', sub: 'Their record backs up what they say.' }
+  ];
+  var TIER_KEYS = { contradicted: 1, mostly_contradicts: 1, mostly_backed: 1, backed_up: 1 };
+  function tierOfTested(t, row) {
+    var sc = t && typeof t.score === 'number' ? t.score : (row && row.verdict && typeof row.verdict.score === 'number' ? row.verdict.score : null);
+    if (sc !== null && typeof window._pdxHeadlineVerdict === 'function') {
+      var h = window._pdxHeadlineVerdict(sc);
+      if (h) return h.tier;
+    }
+    var tok = (t && t.token) || (row && row.verdict && row.verdict.token);
+    return tok === 'consistent' ? 'backed_up' : tok === 'contradicts' ? 'contradicted' : tok === 'mixed' ? 'mixed' : null;
+  }
+  function displayOutcomes() {
+    return TIER_OUTCOMES.concat(OUTCOMES.filter(function (o) { return o.secondary; }));
+  }
+  var DISPLAY_COMP_ORDER = ['contradicted', 'mostly_contradicts', 'mixed', 'mostly_backed', 'backed_up', 'limited', 'record'];
   function outcomeFor(token) {
+    if (TIER_KEYS[token]) { for (var j = 0; j < TIER_OUTCOMES.length; j++) if (TIER_OUTCOMES[j].token === token) return TIER_OUTCOMES[j]; }
     for (var i = 0; i < OUTCOMES.length; i++) if (OUTCOMES[i].token === token) return OUTCOMES[i];
     return null;
   }
@@ -2477,7 +2522,7 @@
   // on nothing. A record-only member has nothing but coverage, and the fallback
   // lands them on it; that is the correct door, because it is the only one with
   // anything behind it.
-  var OUTCOME_OPEN = { contradicts: 1, mixed: 1 };
+  var OUTCOME_OPEN = { contradicts: 1, contradicted: 1, mostly_contradicts: 1, mixed: 1 };
 
   // ── ONE OPEN BUCKET, DECIDED ONCE ──────────────────────────────────────────
   // Two surfaces now have to agree about which bucket is open: the shape strip,
@@ -2494,9 +2539,10 @@
   function openOutcome(b) {
     if (!b) return null;
     var buckets = b.buckets || {};
-    var withRows = OUTCOMES.filter(function (o) { return (buckets[o.token] || []).length > 0; });
+    var DO = displayOutcomes();
+    var withRows = DO.filter(function (o) { return (buckets[o.token] || []).length > 0; });
     return withRows.filter(function (o) { return !!OUTCOME_OPEN[o.token]; })[0] ||
-           withRows[0] || OUTCOMES[0];
+           withRows[0] || DO[0];
   }
   // The index's element-id namespace, derived from the politician alone so the
   // strip can address the panels of an index it never sees rendered. Two cards for
@@ -2521,7 +2567,7 @@
   function formalKeySet(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_fkEpoch !== ep) { _fkCache = {}; _fkEpoch = ep; }
-    var ck = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var ck = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     if (_fkCache.hasOwnProperty(ck)) return _fkCache[ck];
     var out = null;
     try {
@@ -2570,7 +2616,7 @@
   function outcomeBuckets(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_obEpoch !== ep) { _obCache = {}; _obEpoch = ep; }
-    var ck = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var ck = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     var ranked = rankedRows(pid);
     if (!ranked) return null;
     // Keyed on the row set it grouped, not just the politician: rankedRows above
@@ -2619,6 +2665,11 @@
         }
       }
       (b.buckets[tok] = b.buckets[tok] || []).push(row);
+      if (t && JUDGED_TOKENS[tok]) {
+        var tierKey = tierOfTested(t, row);
+        if (tierKey && tierKey !== tok) (b.buckets[tierKey] = b.buckets[tierKey] || []).push(row);
+        if (tierKey) { b.tierOf = b.tierOf || {}; b.tierOf[row.key] = tierKey; }
+      }
       b.total++;
       if (recordOnly) { b.formal++; return; }
       // Below this line every row has a documented stated position behind it, and
@@ -2642,7 +2693,7 @@
     _obCache[ck] = { ranked: ranked, keys: keys, sig: iv.sig, val: res };
     return res;
   }
-  var JUDGED_TOKENS = { contradicts: 1, mixed: 1, consistent: 1 };
+  var JUDGED_TOKENS = { contradicts: 1, mixed: 1, consistent: 1, contradicted: 1, mostly_contradicts: 1, mostly_backed: 1, backed_up: 1 };
   // A row shown under a verdict it did not carry itself — only ever the matched
   // Locker claim's formal verdict, above. A copy: the row model is read-only.
   function withVerdict(r, tok, score) {
@@ -2850,10 +2901,11 @@
       var b = outcomeBuckets(pid);
       if (b && b.total) {
         var o = null, n = 0;
-        for (var i = 0; i < OUTCOMES.length && !o; i++) {
-          if (OUTCOMES[i].secondary) continue;     // coverage is not a result
-          var c = (b.buckets[OUTCOMES[i].token] || []).length;
-          if (c) { o = OUTCOMES[i]; n = c; }
+        var SB = displayOutcomes();
+        for (var i = 0; i < SB.length && !o; i++) {
+          if (SB[i].secondary) continue;     // coverage is not a result
+          var c = (b.buckets[SB[i].token] || []).length;
+          if (c) { o = SB[i]; n = c; }
         }
         if (o) {
           var issues = n + ' issue' + (n === 1 ? '' : 's');
@@ -2918,7 +2970,7 @@
   function recordDepth(pid) {
     var ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0;
     if (_rdEpoch !== ep) { _rdCache = {}; _rdEpoch = ep; }
-    var ck = String(pid == null ? '' : pid) + '||' + scopeKey();
+    var ck = String(pid == null ? '' : pid) + '||' + scopeKey() + '||' + _pdxLensTag();
     if (_rdCache[ck]) return _rdCache[ck];
     var out = { issues: 0, read: 0 };
     try {
@@ -2981,8 +3033,8 @@
       // Below two issues there is no composition to show — one chip under a
       // percentage is not a distribution, it is the percentage again.
       if (!b || b.total < 2) return '';
-      var live = COMP_ORDER.map(function (t) {
-        var o = OUTCOMES.filter(function (x) { return x.token === t; })[0];
+      var live = DISPLAY_COMP_ORDER.map(function (t) {
+        var o = outcomeFor(t);
         return { o: o, n: (b.buckets[t] || []).length };
       });
       var drawn = live.filter(function (x) { return x.n > 0; });
@@ -3189,7 +3241,7 @@
   }
 
   function tallyItemsHtml(b, uid, openTok, gate, extra) {
-    return COMP_ORDER.map(function (t) {
+    return DISPLAY_COMP_ORDER.map(function (t) {
       var o = outcomeFor(t);
       if (!o) return '';
       var n = (b.buckets[t] || []).length;
@@ -3734,6 +3786,7 @@
     // arithmetic; anything else came from a lane that is outside this section.
     if (res.metric !== 'Direction match') return { html: '', aria: '' };
     return {
+      pct: res.pct,
       // Spoken in full, because a bare "78%" read out after an issue name is the
       // one form of this that COULD be heard as the profile's score.
       aria: ' · Formal Direction Match on this issue alone: ' + res.pct + '%',
@@ -3811,6 +3864,13 @@
     // consistency.js, which must build the same string.
     var rid = 'pdxwa-oc-' + _idPart(r.pid) + '-' + _idPart(r.key);
     var pct = judged ? _outcomePct(r) : { html: '', aria: '' };
+    // The row's verdict cue is the five-tier word for this topic's own percentage,
+    // in that tier's colour (shared ladder: window._pdxHeadlineVerdict).
+    var cueO = o;
+    if (judged && typeof pct.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function') {
+      var cueH = window._pdxHeadlineVerdict(pct.pct);
+      if (cueH) cueO = { short: cueH.label, col: cueH.color };
+    }
     var scored = judged && !!pct.html;
     // STATED OR VOTING PATTERN, on every row in every bucket — consistency.js's
     // stanceCoverage, so the index, the stance rows and the drawer agree.
@@ -3830,7 +3890,7 @@
     else if (r && r.stance && typeof r.stance.evidenceCount === 'number' && r.stance.evidenceCount > 0) evN = r.stance.evidenceCount;
     var evBadge = (said && evN > 0) ? '<span class="pdxwa-oc-ev">' + evN + ' evidence</span>' : '';
     var aria = 'Open the issue dossier: ' + r.label +
-      (o ? ' — ' + o.short : '') + (said ? ' · ' + said : '') + (cov ? ' · ' + cov.label : '') + pct.aria;
+      ((cueO || o) ? ' — ' + (cueO || o).short : '') + (said ? ' · ' + said : '') + (cov ? ' · ' + cov.label : '') + pct.aria;
     return '<li class="pdxwa-oc-li" id="' + esc(rid) + '" data-pdxwa-issue="' + esc(r.key) + '">' +
         '<button type="button" class="pdxwa-oc-row' + skin.cls + friction + '" style="' + skin.style + '"' +
           ' data-pdxwa-dos="' + esc(r.key) + '" data-pdxwa-dos-pid="' + esc(String(r.pid)) + '"' +
@@ -3851,8 +3911,8 @@
           (o || pct.html || rcptTxt || actTxt
             ? '<span class="pdxwa-oc-res">' +
                 '<span class="pdxwa-oc-pair pdxwa-oc-pair-l">' +
-                  (o ? '<span class="pdxwa-oc-cue" style="color:' + o.col + ';border-color:' + o.col + '55;">' +
-                         esc(o.short) + '</span>' : '') +
+                  (o ? '<span class="pdxwa-oc-cue" style="color:' + (cueO || o).col + ';border-color:' + (cueO || o).col + '55;">' +
+                         esc((cueO || o).short) + '</span>' : '') +
                   (rcptTxt ? '<span class="pdxwa-oc-meta pdxwa-oc-meta-rcpt">' + esc(rcptTxt) + '</span>' : '') +
                 '</span>' +
                 '<span class="pdxwa-oc-pair pdxwa-oc-pair-r">' +
@@ -3909,7 +3969,7 @@
       var buckets = b.buckets;
       var countOf = function (o) { return (buckets[o.token] || []).length; };
       // The full, fixed vocabulary — not a filtered subset of it.
-      var live = OUTCOMES.slice();
+      var live = displayOutcomes();
       // Which bucket the index opens on — decided in openOutcome() rather than here,
       // because the shape strip above has to highlight the SAME one. See openOutcome.
       var sel = openOutcome(b) || live[0];
@@ -5138,10 +5198,11 @@
   function statedFindIndex(pid) {
     var ep = 0;
     try { ep = (typeof window.PDXDataEpoch === 'function') ? window.PDXDataEpoch() : 0; } catch (e) { ep = 0; }
-    if (_fidx.pid === pid && _fidx.ep === ep && _fidx.rows.length) return _fidx.rows;
+    var lens = _pdxLensTag();
+    if (_fidx.pid === pid && _fidx.ep === ep && _fidx.lens === lens && _fidx.rows.length) return _fidx.rows;
     var rows = [];
     try { rows = statedRows(pid); } catch (e2) { rows = []; }
-    _fidx = { pid: pid, ep: ep, rows: rows };
+    _fidx = { pid: pid, ep: ep, lens: lens, rows: rows };
     return rows;
   }
   function statedFindMatches(pid, q) {

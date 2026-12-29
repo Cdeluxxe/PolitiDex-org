@@ -46,15 +46,19 @@ ok(!/counts less than a stated position|counts more\. A signature|Only a tracked
 ok(/Every promise, position and campaign issue counts the same/.test(visible), "About: says every promise, position and campaign issue counts the same");
 ok(!/counting 3×|counted 2×|counted 1×|the lightest word there is|heaviest/.test(wa + learn), "word-action.js and pdx-learn.js do not rank kinds of word");
 ok(/tier = 'position';/.test(wa) && !/promoted \? 'pledge'/.test(wa), "stated positions are never moved up to the pledge tier");
-// "The number" card (Dec 8, Colt OK): the percentage is a count, not a weighted
-// average. word-action.js directionPct = round(100 x (Backed up + 1/2 Mixed) / tested).
+// "The number" card: the percentage is the average of each tested issue's own
+// alignment score (word-action.js exactTopicPct), labelled on the five-tier ladder.
 const numCard = (visible.match(/>The number<\/div>\s*<p[^>]*>([\s\S]*?)<\/p>/) || [])[1] || "";
 ok(numCard.length > 0, "About: 'The number' card found");
 ok(!/weighted average|weighted mean|outcome score/i.test(visible), "About: no 'weighted average' / 'outcome score' wording for the percentage");
 ok(!/moves the number more/.test(visible), "About: no claim that a deeper record moves the number more");
-ok(/Backed up<\/strong> items count in full/.test(numCard) && /Mixed<\/strong> items count half/.test(numCard) && /went against their word count zero/.test(numCard) && /divided by the number of tested items/.test(numCard), "About: 'The number' says Backed up counts full, Mixed counts half, went-against counts zero, over tested items");
+// Dec 28 (Colt): topic scores use each topic's actual match percentage, and the
+// five-tier ladder labels every score. "Mixed counts half" is gone.
+ok(/average of each tested issue&#39;s own alignment score/.test(numCard) && /every tested issue counting equally/.test(numCard), "About: 'The number' says the percentage is the average of each tested issue's own alignment score");
+ok(/85–100% Backed up/.test(numCard) && /70–84% Mostly backs it up/.test(numCard) && /50–69% Mixed record/.test(numCard) && /30–49% Mostly contradicts/.test(numCard) && /0–29% Says one thing, does another/.test(numCard), "About: 'The number' lists the five-tier ladder");
+ok(!/count half|count in full|count zero/i.test(visible), "About: no 'Mixed counts half' / full / zero wording remains");
 ok(/Every item counts the same/.test(numCard) && /each separate idea in a bill is mapped to its topic and counts 1/.test(numCard) && /one bill can count more than once on the same topic/.test(numCard) && !/3×|count up to/.test(numCard), "About: 'The number' says every item counts the same, each separate idea in a bill counts 1 on its topic, and names no multiplier");
-ok(/function directionPct\(counts, n\)[\s\S]*?Math\.round\(100 \* \(c \+ m \/ 2\) \/ n\)/.test(wa), "word-action.js percentage is (Backed up + 1/2 Mixed) / tested");
+ok(/function exactTopicPct\(tested\)[\s\S]*?Math\.max\(0, Math\.min\(100, sc\)\) \* fw/.test(wa), "word-action.js exactTopicPct averages each tested topic's own score");
 ok(/var pct = publishable \? exactTopicPct\(tested\) : null;/.test(wa), "word-action.js read() uses the exact per-topic average (exactTopicPct), not applied weights");
 // Limited record (#1514, merged): small records still show their number, labeled.
 ok(/only 1 tested item still shows its number, labeled <strong[^>]*>Limited record<\/strong>, as an early read, not a full grade/.test(numCard), "About: 'The number' says 1-2 item profiles still show a labeled Limited record, an early read not a full grade");

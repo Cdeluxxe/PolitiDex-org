@@ -544,10 +544,13 @@
     if (!pid) return null;
     var ep = epoch();
     if (ep !== _briefEpoch) { _briefMemo = {}; _briefEpoch = ep; }
-    if (Object.prototype.hasOwnProperty.call(_briefMemo, pid)) return _briefMemo[pid];
+    var lens = 'all';
+    try { var VR = window.PDXVotingRecord; if (VR && typeof VR.billFocusLens === 'function') lens = VR.billFocusLens() || 'all'; } catch (eL) {}
+    var bk = pid + '||' + lens;
+    if (Object.prototype.hasOwnProperty.call(_briefMemo, bk)) return _briefMemo[bk];
     var v = null;
     try { v = brief(pid, p); } catch (e) { v = null; }
-    _briefMemo[pid] = v;
+    _briefMemo[bk] = v;
     return v;
   }
   function bust() { _briefMemo = {}; }
@@ -1154,7 +1157,7 @@
       L.push('✓ Record backs them: ' + d.highlights[0].title + (d.highlights[0].action ? ' — ' + d.highlights[0].action : ''));
     }
     if ((d.lowlights || []).length) {
-      L.push((d.lowlightKind === 'mixed' ? '◑ Cuts both ways: ' : '⚠ Record contradicts them: ') +
+      L.push((d.lowlightKind === 'mixed' ? '◑ Mixed record: ' : '⚠ Record contradicts them: ') +
         d.lowlights[0].title + (d.lowlights[0].action ? ' — ' + d.lowlights[0].action : ''));
     } else if ((d.gaps || []).length) {
       L.push('— Still missing: ' + d.gaps[0].title);

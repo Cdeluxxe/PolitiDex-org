@@ -459,7 +459,7 @@
     return m ? 'FY' + m[1] + ' budget resolution' : clean(t);
   }
   // The profile page's own words for the two directions (profiles-full.js VMAP).
-  var TOPIC_WORD = { consistent: 'Backs it up', contradicts: 'Contradicts' };
+  var TOPIC_WORD = { consistent: 'Aligns', contradicts: 'Cuts against' };
   // Roll-call votes only (a co-sponsorship is not a vote). One entry per bill and direction:
   // a bill has many roll calls (motions, amendments, passage), so each is counted, and the row
   // shows its latest recorded vote on the bill itself, falling back to the latest procedural one.
@@ -1838,7 +1838,7 @@
         return panel(y0, { rgb: VIOLET.rgb, accent: VIOLET.accent, ink: VIOLET.ink, icon: 'ballot', label: 'VOTES ON THIS TOPIC' }, function (ty0) {
           // The profile page's own verdict colours (app.css .sag-verdict) on the two counts.
           var px = ix;
-          [['consistent', 'Backs it up: ' + tv.backs], ['contradicts', 'Contradicts: ' + tv.cuts]].forEach(function (c) {
+          [['consistent', 'Aligns: ' + tv.backs], ['contradicts', 'Contradicts: ' + tv.cuts]].forEach(function (c) {
             var V = VERDICT[c[0]], f = '700 30px ' + COND, w = measure(c[1], f) + 0.6 * c[1].length + 56;
             ops.push({ op: 'pill', x: px, y: ty0, w: w, h: 46, fill: V.fill, line: V.line, lw: 2 });
             ops.push({ op: 'dot', x: px + 24, y: ty0 + 23, r: 7, fill: V.solid });
@@ -1853,7 +1853,7 @@
           ty0 += nl.lines.length * 30 + 10;
           var identW = 0;
           tv.rows.forEach(function (r) { identW = Math.max(identW, measure(r.ident, '700 30px ' + COND) + r.ident.length + 22); });
-          [['consistent', 'Backs it up'], ['contradicts', 'Contradicts']].forEach(function (g) {
+          [['consistent', 'Aligns'], ['contradicts', 'Contradicts']].forEach(function (g) {
             var rs = tv.rows.filter(function (r) { return r.verdict === g[0]; });
             if (!rs.length) return;
             var V = VERDICT[g[0]];
@@ -4326,9 +4326,16 @@
   function profileIsExec(pid) {
     try { return typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec'; } catch (e) { return false; }
   }
+  function profileExecutiveLenses(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.usesExecutiveLenses === 'function') return VR.usesExecutiveLenses(pid);
+    } catch (e) {}
+    return profileIsExec(pid);
+  }
   function profileScopeLabel(scope, exec) {
-    if (scope === 'focused') return exec ? 'FOCUSED ACTIONS' : 'FOCUSED BILLS';
-    if (scope === 'bundled') return exec ? 'MULTI-TOPIC ACTIONS' : 'OMNIBUS BILLS';
+    if (scope === 'focused') return exec ? 'ALL ACTIONS' : 'FOCUSED BILLS';
+    if (scope === 'bundled') return exec ? 'BILLS SIGNED OR VETOED' : 'OMNIBUS BILLS';
     return exec ? 'ALL ACTIONS' : 'ALL VOTES';
   }
   function profileLensEntry(pid, lens) {
@@ -4356,6 +4363,16 @@
     return !!(e && typeof e.pct === 'number' && isFinite(e.pct));
   }
   function profileShareScope(pid) {
+    var execVR = window.PDXVotingRecord;
+    if (execVR && typeof execVR.usesExecutiveLenses === 'function' && execVR.usesExecutiveLenses(pid)) {
+      try {
+        var execCW = window.PDXCompactWva;
+        if (execCW && typeof execCW.lensChosenByUser === 'function' && execCW.lensChosenByUser(pid) &&
+            typeof execVR.billFocusLens === 'function' && execVR.billFocusLens() === 'bundled' &&
+            profileLensPublished(profileLensEntry(pid, 'bundled'))) return 'bundled';
+      } catch (e) {}
+      return 'all';
+    }
     var VR = window.PDXVotingRecord;
     var counts = null;
     try { counts = (VR && typeof VR.billFocusCounts === 'function') ? VR.billFocusCounts(pid) : null; } catch (e) { counts = null; }
@@ -4531,7 +4548,8 @@
     pid = clean(pid);
     var scope = profileShareScope(pid);
     var VR0 = window.PDXVotingRecord || null;
-    if (scope !== 'all' && VR0 && typeof VR0.withBillFocusLens === 'function') {
+    if ((scope !== 'all' || (VR0 && typeof VR0.usesExecutiveLenses === 'function' && VR0.usesExecutiveLenses(pid))) &&
+        VR0 && typeof VR0.withBillFocusLens === 'function') {
       // Build the whole card at the chosen scope, then put the page's own lens back.
       try {
         return VR0.withBillFocusLens(scope, function () { return profileRecordAt(pid, scope); });
@@ -4599,7 +4617,7 @@
       wva.pct = undefined;
     }
     wva.scope = scope;
-    wva.scopeLabel = profileScopeLabel(scope, profileIsExec(pid));
+    wva.scopeLabel = profileScopeLabel(scope, profileExecutiveLenses(pid));
 
     function mapShapeRow(x) {
       if (!x) return null;
@@ -4672,13 +4690,15 @@
       votingRecord: (onRecN !== null || votesAll !== null) ? {
         recordVal: onRecN !== null ? (onRecN + ' issues') : 'On file',
         recordSub: 'have a formal record on file' + (wva.tested !== undefined ? ' · ' + wva.tested + ' of ' + wva.scorable + ' tested by Direction Match' : ''),
-        votesVal: votesAll !== null ? (votesAll + ' votes') : (actsN !== null ? actsN + ' acts' : 'On file'),
-        votesSub: scope === 'focused' ? (profileIsExec(pid) ? 'focused 1–2 topic actions on file' : 'focused non-omnibus votes on file')
-          : scope === 'bundled' ? (profileIsExec(pid) ? 'multi-topic actions on file' : 'omnibus bill votes on file')
-          : 'every roll-call vote on file',
-        votesLabel: scope === 'focused' ? (profileIsExec(pid) ? 'Focused actions' : 'Focused votes')
-          : scope === 'bundled' ? (profileIsExec(pid) ? 'Multi-topic' : 'Omnibus votes')
-          : (profileIsExec(pid) ? 'All actions' : 'All votes')
+        votesVal: votesAll !== null && profileExecutiveLenses(pid) && VR && typeof VR.billFocusCounts === 'function' && VR.billFocusCounts(pid)
+          ? (function () { var ec = VR.billFocusCounts(pid), en = scope === 'bundled' ? ec.bundled : ec.all; return en + (en === 1 ? ' action' : ' actions'); })()
+          : votesAll !== null ? (votesAll + ' votes') : (actsN !== null ? actsN + ' acts' : 'On file'),
+        votesSub: scope === 'focused' ? (profileExecutiveLenses(pid) ? 'every mapped action on file' : 'focused non-omnibus votes on file')
+          : scope === 'bundled' ? (profileExecutiveLenses(pid) ? 'bills signed or vetoed on file' : 'omnibus bill votes on file')
+          : (profileExecutiveLenses(pid) ? 'every mapped action on file' : 'every roll-call vote on file'),
+        votesLabel: scope === 'focused' ? (profileExecutiveLenses(pid) ? 'All actions' : 'Focused votes')
+          : scope === 'bundled' ? (profileExecutiveLenses(pid) ? 'Bills Signed or Vetoed' : 'Omnibus votes')
+          : (profileExecutiveLenses(pid) ? 'All actions' : 'All votes')
       } : null,
       formal: {
         issues: onRecN,
@@ -4797,6 +4817,17 @@
       var scFont = '700 20px ' + COND, scLs = 2.2;
       var scW = Math.round(measure(scTxt, scFont) + scLs * scTxt.length + 28);
       var scX = Math.round(wx + waW + 16);
+      if (scTxt === 'BILLS SIGNED OR VETOED') {
+        var scAvailable = stX + stW - 12 - scX;
+        var scSize = 20;
+        scLs = 0.6;
+        scW = Math.round(measure(scTxt, scFont) + scLs * scTxt.length + 20);
+        while (scW > scAvailable && scSize > 12) {
+          scSize--;
+          scFont = '700 ' + scSize + 'px ' + COND;
+          scW = Math.round(measure(scTxt, scFont) + scLs * scTxt.length + 20);
+        }
+      }
       ops.push({ op: 'pill', x: scX, y: oy + 18, w: scW, h: 32, fill: 'rgba(232,200,120,0.12)', line: 'rgba(232,200,120,0.55)', lw: 1.5, r: 16 });
       text(scTxt, scX + scW / 2, oy + 41, scFont, '#e8c878', 'center', scLs);
     }
@@ -4805,7 +4836,12 @@
       ops.push({ op: 'profile_xp', x: wx, y: oy + 98, w: ww, h: 12, pct: rec.wva.pct, fill: rec.wva.tone.bar, gap: rec.wva.tone.gap });
     }
     var changedN = window.PDXStanceTimeline && rec.pid ? window.PDXStanceTimeline.flipsFor(rec.pid).length : 0;
-    var shareSub = [rec.wva.sub, changedN ? 'Changed stances: ' + changedN : ''].filter(Boolean).join(' · ');
+    var earlyNote = '';
+    try {
+      var CSe = window.PDXConsistency;
+      if (rec.pid && rec.wva.pct !== null && CSe && typeof CSe.earlyRecordNote === 'function') earlyNote = CSe.earlyRecordNote(rec.pid) || '';
+    } catch (eE) { earlyNote = ''; }
+    var shareSub = [rec.wva.sub, earlyNote, changedN ? 'Changed stances: ' + changedN : ''].filter(Boolean).join(' · ');
     if (shareSub) text(shareSub, wx, oy + 134, '500 20px ' + SANS, changedN ? '#f5c842' : '#9fb4d4');
     oy += stH + 14;
 
@@ -4835,7 +4871,7 @@
     if (rec.votingRecord) {
       var vrH = 172;
       ops.push({ op: 'pill', x: stX, y: oy, w: stW, h: vrH, fill: 'rgba(20,33,58,0.65)', line: 'rgba(159,211,209,0.50)', lw: 1.5, r: 14 });
-      text('VOTING RECORD', stX + 18, oy + 32, '700 22px ' + COND, '#9fdbd0', 'left', 3);
+      text((rec.wva && (rec.wva.scopeLabel === 'ALL ACTIONS' || rec.wva.scopeLabel === 'BILLS SIGNED OR VETOED')) ? 'EXECUTIVE RECORD' : 'VOTING RECORD', stX + 18, oy + 32, '700 22px ' + COND, '#9fdbd0', 'left', 3);
       var subW = Math.floor((stW - 38) / 2), subY = oy + 44, subH = 114;
       ops.push({ op: 'pill', x: stX + 12, y: subY, w: subW, h: subH, fill: 'rgba(8,12,26,0.85)', line: 'rgba(159,180,212,0.18)', lw: 1.5, r: 12 });
       ops.push({ op: 'dot', x: stX + 12 + subW - 20, y: subY + 20, r: 5, fill: '#4ade80' });
@@ -4847,7 +4883,11 @@
       var ax = stX + 26 + subW;
       ops.push({ op: 'pill', x: ax, y: subY, w: subW, h: subH, fill: 'rgba(8,12,26,0.85)', line: 'rgba(159,180,212,0.18)', lw: 1.5, r: 12 });
       ops.push({ op: 'dot', x: ax + subW - 20, y: subY + 20, r: 5, fill: '#60a5fa' });
-      text(rec.votingRecord.votesLabel || 'All votes', ax + 18, subY + 34, '700 24px ' + COND, '#e6eefb');
+      var votesLabelSize = 24;
+      if (rec.votingRecord.votesLabel === 'Bills Signed or Vetoed') {
+        while (votesLabelSize > 14 && measure(rec.votingRecord.votesLabel, '700 ' + votesLabelSize + 'px ' + COND) > subW - 54) votesLabelSize--;
+      }
+      text(rec.votingRecord.votesLabel || 'All votes', ax + 18, subY + 34, '700 ' + votesLabelSize + 'px ' + COND, '#e6eefb');
       text(rec.votingRecord.votesVal, ax + 18, subY + 66, '700 29px ' + COND, '#7fb4ff');
       text(rec.votingRecord.votesSub || 'every roll-call vote on file', ax + 18, subY + 94, '500 17px ' + SANS, '#9fb4d4');
       oy += vrH + 14;

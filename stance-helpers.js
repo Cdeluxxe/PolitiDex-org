@@ -305,7 +305,7 @@
       var support = _supportFor(id, p);
       if (!pipe && !support) return curated;
       if (_mergeEpoch !== _epoch) { _mergeCache = {}; _mergeEpoch = _epoch; }
-      var mk = String(id == null ? '' : id) + '||' + String((p && p.name) || '');
+      var mk = String(id == null ? '' : id) + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_mergeCache, mk) && _mergeCache[mk].c === curated) return _mergeCache[mk].v;
       var taken = {};
       (curated || []).forEach(function (s) { if (s && s.issueKey) taken[s.issueKey] = 1; });
@@ -332,6 +332,39 @@
       // event does not travel up to window, so it is announced there too.
       try { window.dispatchEvent(new CustomEvent('pdx-stated-positions', { detail: detail })); } catch (e) {}
     }
+    // A person file (/p/<pid>) shows one person, and opening another person is a
+    // new document, so it asks only for that person's cards (?pid=, plus the
+    // alias and canonical forms _pipelineFor reads) instead of every
+    // politician's ~18k cards. The server applies the same evidence gate.
+    function _pipelineUrl() {
+      try {
+        if (!_isPersonFile()) return PIPELINE_ENDPOINT;
+        var m = /^\/p\/([A-Za-z0-9_]+)\/?$/.exec(String(window.location.pathname || ''));
+        if (!m) return PIPELINE_ENDPOINT;
+        var id = m[1];
+        var ids = [];
+        var add = function (x) { if (x && typeof x === 'string' && ids.indexOf(x) === -1) ids.push(x); };
+        add(id);
+        try { add(window.PDXCanonicalPid(id)); } catch (e) {}
+        if (STANCE_ALIASES[id]) add(STANCE_ALIASES[id]);
+        // Cards can be filed under a spelling that aliases TO this id.
+        Object.keys(STANCE_ALIASES).forEach(function (k) { if (STANCE_ALIASES[k] === id || ids.indexOf(STANCE_ALIASES[k]) !== -1) add(k); });
+        try { if (typeof window.PDXProfilePid === 'function') add(window.PDXProfilePid(id)); } catch (e) {}
+        try {
+          var A = window.PDX_PROFILE_ALIAS;
+          if (A && typeof A === 'object') {
+            if (typeof A[id] === 'string') add(A[id]);
+            var canon = ids.slice();
+            Object.keys(A).forEach(function (k) { if (canon.indexOf(A[k]) !== -1) add(k); });
+          }
+        } catch (e) {}
+        try {
+          var d = (window.CMP_DATA && window.CMP_DATA[id]) || (window.PROFILES && window.PROFILES[id]) || null;
+          if (d && d.name) add(_stanceSlug(d.name));
+        } catch (e) {}
+        return PIPELINE_ENDPOINT + '?pid=' + ids.map(encodeURIComponent).join(',');
+      } catch (e) { return PIPELINE_ENDPOINT; }
+    }
     function _loadPipeline() {
       if (_pipeLoading) return _pipeLoading;
       if (typeof fetch !== 'function') {
@@ -339,7 +372,7 @@
         _settlePipeline([]);
         return _pipeLoading;
       }
-      _pipeLoading = fetch(PIPELINE_ENDPOINT, { headers: { accept: 'application/json' } })
+      _pipeLoading = fetch(_pipelineUrl(), { headers: { accept: 'application/json' } })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (body) {
           var gained = (body && (body.count || body.supportingEvidence)) ? _ingestPipeline(body) : [];
@@ -483,13 +516,20 @@
     // in the app reads `pm[issueKey].stance` and nothing writes — and the shared
     // reference is what makes the memo worth having.
     var _pmCache = {}, _pmEpoch = 0;
+    function _pdxLensTag() {
+      try {
+        var VR = window.PDXVotingRecord;
+        if (VR && typeof VR.billFocusLens === 'function') return VR.billFocusLens() || 'all';
+      } catch (e) {}
+      return 'all';
+    }
     function _polPositionMapMemo(id, p) {
       var ep = _epoch;
       if (_pmEpoch !== ep) { _pmCache = {}; _pmEpoch = ep; }
       // The name is part of the key: _resolveStanceList falls back to a slug of the
       // display name, so the same id with a different profile can resolve a
       // different list. Cheap to include, and it removes the one way this could lie.
-      var k = String(id == null ? '' : id) + '||' + String((p && p.name) || '');
+      var k = String(id == null ? '' : id) + '||' + String((p && p.name) || '') + '||' + _pdxLensTag();
       if (Object.prototype.hasOwnProperty.call(_pmCache, k)) return _pmCache[k];
       var v = _polPositionMap(id, p);
       _pmCache[k] = v;
@@ -878,8 +918,8 @@
 
 
     var _RECORD_SUMMARY_LABEL = {
-      consistent:  'Backs it up',
-      contradicts: 'Says one thing, votes another',
+      consistent:  'Backed up',
+      contradicts: 'Says one thing, does another',
       mixed:       'Mixed record',
       no_position: 'No clear position in votes',
       no_stance:   'No stated stance',
@@ -1134,6 +1174,9 @@
       return o;
     }
     window._pdxHeadlineVerdict = _pdxHeadlineVerdict;
+    // One shared list of the five Word vs Action tier words, so no surface restates them.
+    window._PDX_WVA_TIER_LABELS = _HEADLINE_TIERS.map(function (t) { return t.label; });
+    window._pdxWvaTierLabel = function (pct) { var h = _pdxHeadlineVerdict(pct); return h ? h.label : ''; };
     window._pdxHeadlineDescriptor = _pdxHeadlineDescriptor;
     window._PDX_MATCH_BACKED_MIN = _MATCH_BACKED_MIN;
     window._PDX_MATCH_MIXED_MIN = _MATCH_MIXED_MIN;

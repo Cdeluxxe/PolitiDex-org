@@ -44,6 +44,20 @@
       return typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec';
     } catch (e) { return false; }
   }
+  function executiveLenses(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.usesExecutiveLenses === 'function') return VR.usesExecutiveLenses(pid);
+    } catch (e) {}
+    return execOnly(pid);
+  }
+  function executiveExplainer(pid, lens) {
+    if (lens !== 'bundled') return 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.';
+    var office = '';
+    try { var p = (window.CMP_DATA && window.CMP_DATA[pid]) || {}; office = String(p.office || p.title || ''); } catch (e) {}
+    var body = /governor/i.test(office) ? 'the state legislature' : 'Congress';
+    return 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
+  }
   function jump(target) {
     try {
       if (window._pdxNavJump) { window._pdxNavJump(target); return; }
@@ -65,13 +79,13 @@
       return VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null;
     } catch (e) { return null; }
   }
-  // ── PROFILE DEFAULT LENS: Focused (1–2) ──────────────────────────────────
+  // ── PROFILE DEFAULT LENS: Focused (1–3) ──────────────────────────────────
   // The engine (PDXVotingRecord) keeps 'all' as its own default, so /compare,
   // the homepage and every non-profile reader of memberRecords() stay
   // unfiltered. Only the profile's compact Word vs Action header opts in to
   // 'focused' as the landing lens, once per member, and only while the visitor
   // has not tapped a pill themselves. A member with mapped votes but 0 Focused
-  // (1–2) votes lands on 'all' so no profile opens on an empty view.
+  // (1–3) votes lands on 'all' so no profile opens on an empty view.
   // Dec 22, 2026: profiles now land on 'all' (All Actions / All Votes combined).
   // Dec 26, 2026: lawmakers land on 'focused' (Focused bills, non-omnibus) with
   // the deck one tap away from All Votes. Executive officials keep their
@@ -84,7 +98,7 @@
     var lc = lensCounts(pid);
     if (!lc) return; // records not loaded yet; retried on the next mount
     defaultAppliedFor = pid;
-    var want = (!execOnly(pid) && lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
+    var want = (!execOnly(pid) && !executiveLenses(pid) && lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
     if (activeLens() !== want) {
       try { window.PDXVotingRecord.setBillFocusLens(want); } catch (e) {}
     }
@@ -92,6 +106,10 @@
   function ensureValidLens(pid) {
     var lens = activeLens();
     if (lens === 'all') return 'all';
+    if (lens === 'focused' && executiveLenses(pid)) {
+      try { window.PDXVotingRecord.setBillFocusLens('all'); } catch (e) {}
+      return 'all';
+    }
     var lc = lensCounts(pid);
     if (lc && ((lens === 'focused' && !lc.focused) || (lens === 'bundled' && !lc.bundled))) {
       try { window.PDXVotingRecord.setBillFocusLens('all'); } catch (e) {}
@@ -115,7 +133,7 @@
     if (isFirstTipSeen()) return '';
     if (ex) {
       return '<div class="pdxv3-first-tip pdxv3-deck-tip" data-pdxv3-first-tip="1" role="note">' +
-        '<b>Why are these numbers different?</b> Each card scores a different set of executive actions — narrow 1–2 topic actions versus broad 3+ topic executive orders and multi-topic bills signed or vetoed. ' +
+        '<b>Why are these numbers different?</b> Each card scores a different set of executive actions — narrow 1–3 topic actions versus broad 4+ topic executive orders and multi-topic bills signed or vetoed. ' +
         'Tap a card to switch the score.' +
       '</div>';
     }
@@ -126,15 +144,69 @@
   }
   var lensExplainOpen = false;
   var omnibusCalloutOpen = false;
+  // SCORED STANCE CHECKS PER LENS (Dec 28, 2026). The raw action count makes the
+  // smaller lens look far less substantial than it is (674 vs 18). Under each
+  // action count, print how many stated stances that lens actually tests — the
+  // same `tested` figure the balance scale prints as "N WORD", read through the
+  // same lens-scoped headerLensRead.
+  function lensChecksHtml(pid, id, empty) {
+    if (empty) return '';
+    var n = null;
+    try {
+      var lr = headerLensRead(pid, id);
+      if (lr && lr.counts && lr.counts.tested != null) n = +lr.counts.tested || 0;
+    } catch (e) { n = null; }
+    if (n === null) return '';
+    var early = (n > 0 && n < 20) ? '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>' : '';
+    return '<span class="ct pdxv3-lens-checks" data-pdxv3-lens-checks="' + n + '">' + n + ' scored stance ' + (n === 1 ? 'check' : 'checks') + '</span>' + early;
+  }
+  // Legislator profiles: the same early-record note under the active lens card.
+  function lensEarlyHtml(pid, id, active, empty) {
+    if (!active || empty) return '';
+    var n = null;
+    try {
+      var lr = headerLensRead(pid, id);
+      if (lr && lr.counts && lr.counts.tested != null) n = +lr.counts.tested || 0;
+    } catch (e) { n = null; }
+    if (n === null || !(n > 0) || n >= 20) return '';
+    return '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>';
+  }
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
     if (!lc || !lc.all) return '';
+    if (executiveLenses(pid)) {
+      var exSnap = null;
+      try { exSnap = window.PDXBranchFair.lensScores(pid); } catch (e) {}
+      var selected = lens === 'bundled' ? 'bundled' : 'all';
+      var exButtons = ['all', 'bundled'].map(function (id) {
+        var entry = exSnap && exSnap[id];
+        var n = id === 'all' ? lc.all : lc.bundled;
+        var empty = id !== 'all' && !n;
+        var label = id === 'all' ? 'All Actions' : 'Bills Signed or Vetoed';
+        var pct = !empty && entry && typeof entry.pct === 'number' ? (Math.round(entry.pct * 10) / 10) + '%' : '—';
+        var active = id === selected;
+        return '<button type="button" class="pdxv3-lens-btn' + (active ? ' is-active' : '') + (empty ? ' is-empty' : '') + '"' +
+          ' data-pdxv3-lens="' + id + '" data-pdxv3-exec-toggle="1" data-deck-score="' + esc(pct) + '"' +
+          ' aria-pressed="' + (active ? 'true' : 'false') + '" title="' + esc(executiveExplainer(pid, id)) + '"' +
+          (empty ? ' disabled aria-disabled="true"' : '') + '>' +
+          '<span class="lb">' + esc(label) + '</span>' +
+          '<span class="pdxv3-deck-pct">' + esc(pct) + '</span>' +
+          '<span class="ct">' + n + ' ' + (n === 1 ? 'action' : 'actions') + '</span>' +
+          lensChecksHtml(pid, id, empty) +
+          '<span class="pdxv3-exec-explain">' + esc(executiveExplainer(pid, id)) + '</span></button>';
+      }).join('');
+      return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +
+        '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span></div>' +
+        '<div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div>' +
+        '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' +
+        (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) + '</p></div>';
+    }
     var ex = execOnly(pid);
     var pills = [
       { id: 'all',     label: ex ? 'All Actions' : 'All Votes', sub: 'combined', n: lc.all },
-      { id: 'focused', label: 'Focused',       sub: ex ? '1\u20132 topics' : 'non-omnibus', n: lc.focused },
-      { id: 'bundled', label: ex ? 'Multi-Topic' : 'Omnibus Bills', sub: '3+ topics', n: lc.bundled }
+      { id: 'focused', label: 'Focused',       sub: ex ? '1\u20133 topics' : 'non-omnibus', n: lc.focused },
+      { id: 'bundled', label: ex ? 'Multi-Topic' : 'Omnibus Bills', sub: '4+ topics', n: lc.bundled }
     ];
     var btns = '';
     // 3-card rotating deck. Ring order All Votes -> Focused -> Omnibus Bills:
@@ -169,17 +241,18 @@
         (p.sub ? '<span class="sb">' + esc(p.sub) + '</span>' : '') +
         '<span class="pdxv3-deck-pct">' + esc(pctStr) + '</span>' +
         '<span class="ct">' + esc(sub) + '</span>' +
+        lensEarlyHtml(pid, p.id, isAct, empty) +
       '</button>';
       deckSlots[p.id] = slot;
     }
     deckFromSlots = null;
     var note = lens === 'focused'
-      ? (ex ? '<b>Focused:</b> Narrow 1–2 topic executive actions that show this executive&#39;s true position without broad multi-topic packages.'
-            : '<b>Focused:</b> Non-omnibus bills — narrow 1–2 topic votes that show this politician&#39;s true position without bundled add-ons.')
+      ? (ex ? '<b>Focused:</b> Narrow 1–3 topic executive actions that show this executive&#39;s true position without broad multi-topic packages.'
+            : '<b>Focused:</b> Non-omnibus bills — narrow 1–3 topic votes that show this politician&#39;s true position without bundled add-ons.')
       : lens === 'bundled'
-      ? (ex ? '<b>Multi-Topic:</b> Broad 3+ topic executive orders and multi-topic bills signed or vetoed as a whole.'
-            : '<b>Omnibus Bills:</b> 3+ topic packages bundled into a single yes-or-no vote.')
-      : (ex ? '<b>All Actions:</b> The combined average of every mapped action — narrow 1–2 topic actions and broad 3+ topic actions together.'
+      ? (ex ? '<b>Multi-Topic:</b> Broad 4+ topic executive orders and multi-topic bills signed or vetoed as a whole.'
+            : '<b>Omnibus Bills:</b> 4+ topic packages bundled into a single yes-or-no vote.')
+      : (ex ? '<b>All Actions:</b> The combined average of every mapped action — narrow 1–3 topic actions and broad 4+ topic actions together.'
             : '<b>All Votes:</b> The combined average of every mapped vote — narrow bills and omnibus packages together.');
     var open = !!lensExplainOpen;
     return '<div class="pdxv3-lens-wrap">' +
@@ -194,11 +267,11 @@
       (open
         ? '<div class="pdxv3-lens-explain" id="pdxv3-lens-explain" role="note">' +
             (ex
-            ? '<p><b>Why three views?</b> A president or governor acts through narrow 1–2 topic executive actions, and also through broad 3+ topic executive orders and multi-topic bills they sign or veto as a whole. ' +
-              '<b>All Actions</b> is the combined average of every mapped action. <b>Focused</b> shows only narrow 1–2 topic executive actions, and <b>Multi-Topic</b> shows only broad 3+ topic executive orders and multi-topic bills signed or vetoed. ' +
+            ? '<p><b>Why three views?</b> A president or governor acts through narrow 1–3 topic executive actions, and also through broad 4+ topic executive orders and multi-topic bills they sign or veto as a whole. ' +
+              '<b>All Actions</b> is the combined average of every mapped action. <b>Focused</b> shows only narrow 1–3 topic executive actions, and <b>Multi-Topic</b> shows only broad 4+ topic executive orders and multi-topic bills signed or vetoed. ' +
               'Compare them to see if the score changes when broad multi-topic actions are separated out. Every action still counts equally.</p>'
             : '<p><b>Why three views?</b> Big bills in Congress often bundle many unrelated issues into one yes-or-no vote. ' +
-              '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–2 topic votes), and <b>Omnibus Bills</b> shows only 3+ topic packages bundled into one yes-or-no vote. ' +
+              '<b>All Votes</b> is the combined average of every mapped vote. <b>Focused</b> shows only non-omnibus bills (narrow 1–3 topic votes), and <b>Omnibus Bills</b> shows only 4+ topic packages bundled into one yes-or-no vote. ' +
               'Compare them to see if a rep&#39;s score changes when omnibus bills are separated out. Every vote still counts equally.</p>') +
           '</div>'
         : '') +
@@ -371,6 +444,7 @@
     var lc = lensCounts(pid);
     if (!lc || !lc.all) return '';
     var exG = execOnly(pid);
+    if (executiveLenses(pid)) return ''; // Both executive scores and their explanations are on the two toggles.
     var cols = [
       { id: 'all',     label: exG ? 'All Actions' : 'All Votes', n: lc.all },
       { id: 'focused', label: 'Focused',   n: lc.focused },
@@ -448,6 +522,8 @@
   }
 
   function omnibusCalloutHtml(pid, lens, snap) {
+    // Executive toggles carry their own explanations; no topic-size callout applies.
+    if (executiveLenses(pid)) return '';
     if (lens !== 'bundled' && !(lens === 'all' && activeDropHighlight && activeDropHighlight.pid === pid)) return '';
     var drop = null;
     try {
@@ -486,7 +562,7 @@
       (ocOpen ? '<div class="pdxv3-oc-body">' : '<div class="pdxv3-oc-body" hidden>') +
       (ex
         ? '<p>' + lead + 'Broad executive orders can cover several unrelated issues at once, and multi-topic bills reach a president or governor as one package to sign or veto as a whole. ' +
-          'PolitiDex separates Focused 1–2 topic actions from Multi-Topic actions so voters can see each clearly.</p>'
+          'PolitiDex separates Focused 1–3 topic actions from Multi-Topic actions so voters can see each clearly.</p>'
         : '<p>' + lead + 'Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote across competing issues. ' +
           'PolitiDex separates Focused bills from Omnibus packages so voters can see the practice clearly.</p>') +
       billsHtml +
@@ -582,6 +658,7 @@
       try {
         var r = window.PDXWordAction && window.PDXWordAction.read ? window.PDXWordAction.read(pid) : null;
         out.chips = r && r.counts ? r.counts : null;
+        out.tierChips = r && r.tierCounts ? r.tierCounts : null;
       } catch (e2) { out.chips = null; }
     };
     var VR = window.PDXVotingRecord;
@@ -727,17 +804,33 @@
     if (lensActionN === null) lensActionN = actionTotal;
     var topicWordA = actionTotal === 1 ? ' topic' : ' topics';
     var counts = lr.chips;
+    var tierCounts = lr.tierChips;
     var tone = TONE[verdictTone(fig.pct, fig.word)];
     var chips = '';
-    if (counts) {
+    if (tierCounts && typeof window._pdxHeadlineVerdict === 'function') {
+      // Five-tier chips, one per tier, each in that tier's own colour.
+      var tierChip = function (pct, key) {
+        var h = window._pdxHeadlineVerdict(pct);
+        return '<span class="pdxv3-tier pdxv3-tier-' + h.tier + '" style="color:' + h.color + '">' + (+tierCounts[key] || 0) + ' ' + esc(h.label) + '</span>';
+      };
+      chips = '<div class="pdxv3-chips pdxv3-tier-chips">' +
+        tierChip(100, 'backed_up') + tierChip(75, 'mostly_backed') + tierChip(60, 'mixed') +
+        tierChip(40, 'mostly_contradicts') + tierChip(10, 'contradicted') +
+      '</div>';
+    } else if (counts) {
       chips = '<div class="pdxv3-chips">' +
         '<span class="g">' + (+counts.consistent || 0) + ' Backed up</span>' +
-        '<span class="y">' + (+counts.mixed || 0) + ' Mixed</span>' +
-        '<span class="r">' + (+counts.contradicts || 0) + ' Contradicted</span>' +
+        '<span class="y">' + (+counts.mixed || 0) + ' Mixed record</span>' +
+        '<span class="r">' + (+counts.contradicts || 0) + ' Says one thing, does another</span>' +
       '</div>';
     }
     var pctTxt = fig.pct === null ? '—' : (Math.round(fig.pct * 10) / 10) + '%';
     var word = fig.word || (fig.pct === null ? 'Building' : '');
+    if (typeof fig.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function' &&
+        /^(Backed up|Mostly backs it up|Mixed record|Mostly contradicts|Says one thing, does another|Backs it up|Backed it up|Contradicted|Mixed|Cuts both ways)$/.test(word)) {
+      var figTier = window._pdxHeadlineVerdict(fig.pct);
+      if (figTier) word = figTier.label;
+    }
     var exM = execOnly(pid);
     // Math line speaks in topics: tested stated stances + stated stances with no
     // action yet + topics with an action but no stated stance = tracked topics.
@@ -747,7 +840,7 @@
     var snap = readLensSnapshot(pid);
     var siteN = sitewideIssueCount(tracked);
     var exH = execOnly(pid);
-    var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
+    var activeLensLabel = executiveLenses(pid) ? (lens === 'bundled' ? 'Bills Signed or Vetoed Score' : 'All Actions Score') : lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span>' + scorePopoverHtml(pid, snap) + '<span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +
@@ -947,7 +1040,10 @@
     }
     var finChips = fin.querySelector('.pdxv3-finance-chips');
     var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host, .pdxv3-topchips .pdx-mchip-host');
-    for (var i = 0; i < money.length; i++) finChips.appendChild(money[i]);
+    // Only move a chip that is not already in the finance module: re-appending a
+    // chip that is already there is still a DOM mutation, and that mutation woke
+    // the page observer, which mounted the header again, forever.
+    for (var i = 0; i < money.length; i++) if (money[i].parentNode !== finChips) finChips.appendChild(money[i]);
     fin.hidden = !finChips.children.length;
     try { paintFinanceMeter(fin, finChips); } catch (e) {}
 
@@ -1048,7 +1144,9 @@
     var rec = lf && lf.record;
     if (rec && rec.state === 'scored') {
       var lab = rec.label || '';
-      var cls = /backed/i.test(lab) ? 'g' : /contradict/i.test(lab) ? 'r' : /mixed/i.test(lab) ? 'y' : 'n';
+      // Five-tier topic words: "Mostly backs it up" is green, "Mixed record" gold,
+      // "Mostly contradicts" and "Says one thing, does another" red.
+      var cls = /backed/i.test(lab) ? 'g' : (/contradict/i.test(lab) || /says one thing/i.test(lab)) ? 'r' : /mixed/i.test(lab) ? 'y' : 'n';
       var ico = cls === 'g' ? '✓ ' : cls === 'r' ? '✕ ' : cls === 'y' ? '~ ' : '';
       return { text: ico + lab, pct: typeof rec.pct === 'number' ? rec.pct : null, cls: cls,
         leg: cls === 'g' ? '#6fdc9a' : cls === 'r' ? '#f08a7a' : cls === 'y' ? '#f5c842' : '#9fb4d4' };
@@ -1562,13 +1660,73 @@
   } catch (e) {}
 
   var pending = 0;
+  // Input signature: what the header and the decorated cards are built from.
+  // A scheduled pass whose signature equals the last completed pass does nothing,
+  // so DOM churn that does not change any input (other modules decorating links,
+  // animations, our own writes) no longer rebuilds the Word vs Action header.
+  var lastSig = null;
+  var runs = 0;
+  function inputSig() {
+    var parts = [];
+    try { parts.push(profilePid() || ''); } catch (e) { parts.push('?'); }
+    try { parts.push(activeLens()); } catch (e) { parts.push('?'); }
+    // Not PDXDataEpoch: withBillFocusLens bumps it on every lens read, so it
+    // changes during our own pass. The record length stands in for record arrival.
+    try {
+      var pid0 = profilePid();
+      var VR = window.PDXVotingRecord;
+      var raw = VR && VR._records && pid0 ? VR._records[pid0] : null;
+      parts.push('R' + (raw ? raw.length : -1));
+    } catch (e) { parts.push('R?'); }
+    try { parts.push(pipelineStancesSettled() ? 'p1' : 'p0'); } catch (e) { parts.push(''); }
+    try { parts.push(lensChosenByUser ? 'u1' : 'u0', defaultAppliedFor || '', lensExplainOpen ? 'x1' : 'x0', omnibusCalloutOpen ? 'o1' : 'o0', scorePopPinned ? 's1' : 's0'); } catch (e) {}
+    try { parts.push(_countsHoldGaveUp ? 'g1' : 'g0'); } catch (e) {}
+    try {
+      var leaves = document.querySelectorAll('.pdxtree-leaf');
+      var undecorated = 0;
+      for (var i = 0; i < leaves.length; i++) if (leaves[i].getAttribute('data-pdxv3') !== '1') undecorated++;
+      parts.push('L' + leaves.length + '/' + undecorated);
+      parts.push('H' + (document.querySelector('.profile-hero') ? 1 : 0));
+      parts.push('B' + (document.querySelector('.pdxv3-hm') ? 1 : 0));
+    } catch (e) {}
+    return parts.join('|');
+  }
+  function runPass(force) {
+    var sig = null;
+    try { sig = inputSig(); } catch (e) { sig = null; }
+    if (!force && sig !== null && sig === lastSig) return;
+    runs++;
+    try { mountHeader(); } catch (e) {}
+    try { decorateAll(); } catch (e) {}
+    // Re-read after the pass: mounting can apply the default lens or add the box.
+    try { lastSig = inputSig(); } catch (e) { lastSig = null; }
+  }
   function schedule() {
     if (pending) return;
     pending = setTimeout(function () {
       pending = 0;
-      try { mountHeader(); } catch (e) {}
-      try { decorateAll(); } catch (e) {}
+      runPass(false);
     }, 60);
+  }
+  // Mutations made only inside what this module draws (its header box, finance
+  // module, cards, weight tags, back-to-top button) or by the executive-action
+  // link decorator inside those cards do not need a pass of their own.
+  var OWN_SEL = '.pdxv3-hm, .pdxv3-finance-mod, .pdxv3-card, .pdxv3-weight, #pdx-back-top';
+  function ownNode(n) {
+    try {
+      if (!n) return false;
+      if (n.nodeType === 3) n = n.parentNode;
+      if (!n || n.nodeType !== 1 || !n.closest) return false;
+      return !!n.closest(OWN_SEL);
+    } catch (e) { return false; }
+  }
+  function relevantMutations(list) {
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (!ownNode(m.target)) return true;
+      for (var j = 0; j < m.addedNodes.length; j++) if (!ownNode(m.addedNodes[j]) && !(m.addedNodes[j].nodeType === 1 && m.addedNodes[j].matches && m.addedNodes[j].matches(OWN_SEL))) return true;
+    }
+    return false;
   }
   window.PDXCompactWva = {
     // True once the visitor tapped a Word vs Action scope pill on this profile.
@@ -1578,13 +1736,19 @@
     },
     refresh: function () {
       if (pending) { clearTimeout(pending); pending = 0; }
-      try { mountHeader(); } catch (e) {}
-      try { decorateAll(); } catch (e) {}
-    }
+      runPass(true);
+    },
+    // Scheduled passes that actually rebuilt (tests).
+    stats: function () { return { runs: runs, sig: lastSig }; }
   };
   function start() {
     schedule();
-    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    try {
+      new MutationObserver(function (list) {
+        try { if (!relevantMutations(list)) return; } catch (e) {}
+        schedule();
+      }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
     try {
       var resched = function () { try { schedule(); } catch (e) {} };
       window.addEventListener('pdx-stated-positions', resched);
@@ -1593,8 +1757,14 @@
       window.addEventListener('pdx-brief-timeout', resched);
       document.addEventListener('pdx-stated-positions', resched);
     } catch (e) {}
+    // Safety net for inputs that change without a DOM mutation or event (data
+    // landing in memory). It only reads the cheap signature unless an input
+    // changed, and stops once the page has settled.
     var n = 0;
-    var iv = setInterval(function () { schedule(); if (++n > 40) clearInterval(iv); }, 750);
+    var iv = setInterval(function () {
+      try { if (inputSig() !== lastSig) schedule(); } catch (e) { schedule(); }
+      if (++n > 40) clearInterval(iv);
+    }, 750);
   }
   // ── BACK TO TOP ──────────────────────────────────────────────────────────
   // A small floating "↑ Top" on profile pages once the reader scrolls down
