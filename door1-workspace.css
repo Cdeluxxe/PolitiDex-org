@@ -1094,3 +1094,5 @@ li.d1-led-b.d1-bpg-off { display: none !important; }
 .d1-led-lawtab[data-d1-stancef="opposed"].is-on { color: #0b1220; background: #fca5a5; border-color: #fca5a5; }
 .d1-led-lawtab[data-d1-stancef="neutral"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.36); }
 .d1-led-lawtab[data-d1-stancef="neutral"].is-on { color: #0b1220; background: #cbd5e1; border-color: #cbd5e1; }
+.d1-led-law { white-space: normal; max-width: 100%; line-height: 1.25; }
+@media (min-width: 700px) { .d1-led-law { max-width: 9.5rem; flex: 0 1 auto; } }
