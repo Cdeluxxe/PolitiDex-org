@@ -729,11 +729,47 @@
     focusedMaxTopics: 3,
     // Classify a curated executive action exactly as the lens counts classify its
     // loaded live record. Fall back to the curated mappings before records load.
+    // Executive profiles (Colt, Dec 28 2026): All Actions, or Bills Signed or Vetoed.
+    // The internal 'bundled' key selects the bill decisions for these profiles.
+    usesExecutiveLenses: function (id) {
+      if (!id) return false;
+      var key = canonPid(id);
+      if (rwEligible(key) || rwEligible(id)) return true;
+      var p = null;
+      try { p = (window.CMP_DATA && (window.CMP_DATA[key] || window.CMP_DATA[id])) ||
+                  (window.PROFILES && (window.PROFILES[key] || window.PROFILES[id])) || null; } catch (e) {}
+      var office = p ? String(p.office || p.title || '').toLowerCase().trim() : '';
+      if (office) {
+        if (/vice[ -]president|lieutenant|lt\.?\s*governor|senate|house|board|council|commission|judge|justice|candidate|nominee|representative|congress|legislat/.test(office)) return false;
+        return /\bpresident\b/.test(office) || /\bgovernor\b/.test(office);
+      }
+      var raw = this._records[key] || [];
+      if (!raw.length) return false;
+      if (!this._execProfileCache) this._execProfileCache = {};
+      var cached = this._execProfileCache[key];
+      if (cached && cached.raw === raw && cached.len === raw.length) return cached.value;
+      var value = true;
+      for (var j = 0; j < raw.length; j++) {
+        if (!rwIsExecItem(raw[j])) { value = false; break; }
+      }
+      this._execProfileCache[key] = { raw: raw, len: raw.length, value: value };
+      return value;
+    },
+    isBillDecision: function (r) {
+      if (!r || r.kind === 'vote') return false;
+      var vals = [r.actionClass, r.actionType, r.action, r.position, r.measureType === 'veto' ? 'veto' : ''];
+      for (var i = 0; i < vals.length; i++) {
+        if (/^(signed|vetoed|gov_signed|gov_vetoed|signed_law|vetoed_law|line_item_vetoed|veto)$/.test(String(vals[i] || '').toLowerCase().trim())) return true;
+      }
+      return false;
+    },
     execActionLens: function (id, a) {
       if (!a) return '';
       var key = canonPid(id);
       var raw = this._records[key] || null;
       var n = null;
+      var executive = this.usesExecutiveLenses(id);
+      var found = null;
       if (raw && raw.length) {
         if (!this._execLensIndex) this._execLensIndex = {};
         var idx = this._execLensIndex[key];
@@ -748,7 +784,6 @@
           }
           this._execLensIndex[key] = idx;
         }
-        var found = null;
         var direct = a.documentId ? idx.byNumber[String(a.documentId)] : null;
         var list = direct || (a.measureNumber ? idx.byNumber[String(a.measureNumber)] : null) || [];
         for (var j = 0; j < list.length; j++) {
@@ -761,6 +796,10 @@
         if (found) n = this.measureTopicCount(found, id);
       }
       if (n === null) n = this._distinctIssueCount(a);
+      if (executive) {
+        if (n < 1) return '';;
+        return this.isBillDecision(found || a) ? 'bundled' : 'focused';
+      }
       if (n < 1) return '';
       return n <= this.focusedMaxTopics ? 'focused' : 'bundled';
     },
@@ -781,6 +820,16 @@
           if (b <= this.focusedMaxTopics) focused++;
           else bundled++;
         }
+      }
+      if (this.usesExecutiveLenses(id)) {
+        var bills = 0;
+        for (var j = 0; j < raw.length; j++) {
+          var er = raw[j], ee = er && bmap[this._measureKey(er)];
+          var en = Math.max(this._distinctIssueCount(er), ee ? ee.count : 0);
+          if (en >= 1 && this.isBillDecision(er)) bills++;
+        }
+        // A legacy Focused selection opens the executive All Actions view.
+        return { total: raw.length, all: all, focused: all, bundled: bills, executive: true };
       }
       return { total: raw.length, all: all, focused: focused, bundled: bundled };
     },
@@ -820,6 +869,20 @@
       if (!raw) return null;
       var lens = this._billFocusLens || 'all';
       if (lens === 'all') return raw;
+      if (this.usesExecutiveLenses(id)) {
+        if (lens === 'focused') return raw;
+        var eck = key + '|executive-bills';
+        if (this._lensFilteredCache[eck]) return this._lensFilteredCache[eck];
+        var eb = this._breadthFor(key, raw), billsOut = [];
+        for (var ei = 0; ei < raw.length; ei++) {
+          var item = raw[ei];
+          if (!item || !this.isBillDecision(item)) continue;
+          var be = eb[this._measureKey(item)];
+          if (Math.max(this._distinctIssueCount(item), be ? be.count : 0) >= 1) billsOut.push(item);
+        }
+        this._lensFilteredCache[eck] = billsOut;
+        return billsOut;
+      }
       var ck = key + '|' + lens;
       if (this._lensFilteredCache[ck]) return this._lensFilteredCache[ck];
       var bmap = this._breadthFor(key, raw);

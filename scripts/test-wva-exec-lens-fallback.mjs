@@ -52,7 +52,7 @@ const eq = (a, b, m) => { assert.deepEqual(a, b, m); checks++; };
       assert.ok(a, id + " exists");
       eq(Object.fromEntries(a.issues.map(m => [m.issueKey, m.direction])), want, id);
       eq(a.issues.some(m => "weight" in m), false, id + " has no mapping weights");
-      eq(VR.execActionLens("trump", a), "bundled", id + " is Multi-Topic before live records load");
+      eq(VR.execActionLens("trump", a), "bundled", id + " is Bills Signed or Vetoed before live records load");
     }
   }
 }
@@ -83,11 +83,10 @@ for (const loaded of [false, true]) {
   }
   const p = pools(win), byId = new Map(seed.map(a => [a.documentId, a]));
   assert.ok(loaded ? p.focused.length > 0 : p.focused.length > 0 && p.bundled.length > 0, "the curated fallback is exercised"); checks++;
-  for (const l of ["focused", "bundled"]) {
-    for (const x of p[l]) {
-      const n = keysOf(byId.get(x.id)).length;
-      eq(l === "focused" ? n >= 1 && n <= 3 : n >= 4, true, l + " fallback " + x.k + " " + x.id + " has " + n + " keys");
-    }
+  eq(JSON.stringify(p.focused), JSON.stringify(p.all), "a legacy Focused selection reads all executive actions");
+  for (const x of p.bundled) {
+    const a = byId.get(x.id);
+    eq(["signed_law", "vetoed_law"].includes(a.actionClass), true, "bills fallback " + x.k + " " + x.id + " is a signing or veto");
   }
   const before = JSON.stringify(p.all);
   const again = pools(win);
@@ -103,7 +102,8 @@ for (const loaded of [false, true]) {
   VR.noteMember("trump", [live]);
   eq(VR.execActionLens("trump", stale), "bundled", "live five-key record overrides curated one-key copy");
   VR.noteMember("trump", [{ ...live, issues: live.issues.slice(0, 3) }]);
-  eq(VR.execActionLens("trump", stale), "focused", "reloaded three-key record is Focused");
+  eq(VR.measureTopicCount(VR._records.trump[0], "trump"), 3, "reloaded record has three topics");
+  eq(VR.execActionLens("trump", stale), "bundled", "a reloaded signed law remains Bills Signed or Vetoed");
   VR.noteMember("trump", [{ ...live, issues: [] }]);
   eq(VR.execActionLens("trump", stale), "", "an unmapped live action belongs to neither lens");
 }

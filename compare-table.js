@@ -1069,6 +1069,13 @@
         const wa = window.PDXWordAction;
         if (wa && typeof wa.read === 'function') r = wa.read(pid, p);
       } catch (e) {}
+      try {
+        const executiveBF = window.PDXBranchFair;
+        if (executiveBF && typeof executiveBF.executiveCompareHtml === 'function') {
+          const executiveHtml = executiveBF.executiveCompareHtml(pid);
+          if (executiveHtml) return executiveHtml;
+        }
+      } catch (e) {}
       const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
           <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
           <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;">${sub}</span>
@@ -1728,6 +1735,16 @@
     var WA = window.PDXWordAction;
     if (!WA || typeof WA.read !== 'function') return null;
     try {
+      var execVR = window.PDXVotingRecord, execBF = window.PDXBranchFair;
+      if (execVR && typeof execVR.usesExecutiveLenses === 'function' && execVR.usesExecutiveLenses(pid) &&
+          execBF && typeof execBF.lensScores === 'function') {
+        var allRead = execVR.withBillFocusLens('all', function () { return WA.read(pid, p); });
+        var allScore = execBF.lensScores(pid).all;
+        if (!allRead || !allRead.publishable || !allScore || typeof allScore.pct !== 'number') return null;
+        var allVerdict = typeof window._pdxHeadlineDescriptor === 'function' && allRead.verdict
+          ? window._pdxHeadlineDescriptor(allRead.verdict, allScore.pct) : allRead.verdict;
+        return { pct: allScore.pct, verdict: allVerdict, tested: (allRead.coverage && allRead.coverage.tested) || 0 };
+      }
       var r = WA.read(pid, p);
       if (!r || !r.publishable || r.pct === null || r.pct === undefined) return null;
       return { pct: r.pct, verdict: r.verdict, tested: (r.coverage && r.coverage.tested) || 0 };

@@ -44,6 +44,20 @@
       return typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec';
     } catch (e) { return false; }
   }
+  function executiveLenses(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (VR && typeof VR.usesExecutiveLenses === 'function') return VR.usesExecutiveLenses(pid);
+    } catch (e) {}
+    return execOnly(pid);
+  }
+  function executiveExplainer(pid, lens) {
+    if (lens !== 'bundled') return 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.';
+    var office = '';
+    try { var p = (window.CMP_DATA && window.CMP_DATA[pid]) || {}; office = String(p.office || p.title || ''); } catch (e) {}
+    var body = /governor/i.test(office) ? 'the state legislature' : 'Congress';
+    return 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
+  }
   function jump(target) {
     try {
       if (window._pdxNavJump) { window._pdxNavJump(target); return; }
@@ -84,7 +98,7 @@
     var lc = lensCounts(pid);
     if (!lc) return; // records not loaded yet; retried on the next mount
     defaultAppliedFor = pid;
-    var want = (!execOnly(pid) && lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
+    var want = (!execOnly(pid) && !executiveLenses(pid) && lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
     if (activeLens() !== want) {
       try { window.PDXVotingRecord.setBillFocusLens(want); } catch (e) {}
     }
@@ -92,6 +106,10 @@
   function ensureValidLens(pid) {
     var lens = activeLens();
     if (lens === 'all') return 'all';
+    if (lens === 'focused' && executiveLenses(pid)) {
+      try { window.PDXVotingRecord.setBillFocusLens('all'); } catch (e) {}
+      return 'all';
+    }
     var lc = lensCounts(pid);
     if (lc && ((lens === 'focused' && !lc.focused) || (lens === 'bundled' && !lc.bundled))) {
       try { window.PDXVotingRecord.setBillFocusLens('all'); } catch (e) {}
@@ -130,6 +148,32 @@
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
     if (!lc || !lc.all) return '';
+    if (executiveLenses(pid)) {
+      var exSnap = null;
+      try { exSnap = window.PDXBranchFair.lensScores(pid); } catch (e) {}
+      var selected = lens === 'bundled' ? 'bundled' : 'all';
+      var exButtons = ['all', 'bundled'].map(function (id) {
+        var entry = exSnap && exSnap[id];
+        var n = id === 'all' ? lc.all : lc.bundled;
+        var empty = id !== 'all' && !n;
+        var label = id === 'all' ? 'All Actions' : 'Bills Signed or Vetoed';
+        var pct = !empty && entry && typeof entry.pct === 'number' ? (Math.round(entry.pct * 10) / 10) + '%' : '—';
+        var active = id === selected;
+        return '<button type="button" class="pdxv3-lens-btn' + (active ? ' is-active' : '') + (empty ? ' is-empty' : '') + '"' +
+          ' data-pdxv3-lens="' + id + '" data-pdxv3-exec-toggle="1" data-deck-score="' + esc(pct) + '"' +
+          ' aria-pressed="' + (active ? 'true' : 'false') + '" title="' + esc(executiveExplainer(pid, id)) + '"' +
+          (empty ? ' disabled aria-disabled="true"' : '') + '>' +
+          '<span class="lb">' + esc(label) + '</span>' +
+          '<span class="pdxv3-deck-pct">' + esc(pct) + '</span>' +
+          '<span class="ct">' + n + ' ' + (n === 1 ? 'action' : 'actions') + '</span>' +
+          '<span class="pdxv3-exec-explain">' + esc(executiveExplainer(pid, id)) + '</span></button>';
+      }).join('');
+      return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +
+        '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span></div>' +
+        '<div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div>' +
+        '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' +
+        (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) + '</p></div>';
+    }
     var ex = execOnly(pid);
     var pills = [
       { id: 'all',     label: ex ? 'All Actions' : 'All Votes', sub: 'combined', n: lc.all },
@@ -371,6 +415,7 @@
     var lc = lensCounts(pid);
     if (!lc || !lc.all) return '';
     var exG = execOnly(pid);
+    if (executiveLenses(pid)) return ''; // Both executive scores and their explanations are on the two toggles.
     var cols = [
       { id: 'all',     label: exG ? 'All Actions' : 'All Votes', n: lc.all },
       { id: 'focused', label: 'Focused',   n: lc.focused },
@@ -448,6 +493,8 @@
   }
 
   function omnibusCalloutHtml(pid, lens, snap) {
+    // Executive toggles carry their own explanations; no topic-size callout applies.
+    if (executiveLenses(pid)) return '';
     if (lens !== 'bundled' && !(lens === 'all' && activeDropHighlight && activeDropHighlight.pid === pid)) return '';
     var drop = null;
     try {
@@ -764,7 +811,7 @@
     var snap = readLensSnapshot(pid);
     var siteN = sitewideIssueCount(tracked);
     var exH = execOnly(pid);
-    var activeLensLabel = lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
+    var activeLensLabel = executiveLenses(pid) ? (lens === 'bundled' ? 'Bills Signed or Vetoed Score' : 'All Actions Score') : lens === 'focused' ? 'Focused Score' : (lens === 'bundled' ? (exH ? 'Multi-Topic Score' : 'Omnibus Score') : (exH ? 'All Actions Score' : 'All Votes Score'));
     return '' +
       '<div class="pdxv3-hm-h"><span class="pdxv3-hm-k">Word vs Action · how the score is built</span>' + scorePopoverHtml(pid, snap) + '<span class="pdxv3-hm-by">by topic</span></div>' +
       lensControlsHtml(pid, lens) +

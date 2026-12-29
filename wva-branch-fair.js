@@ -448,8 +448,16 @@
   // subgroups carries its weight in each of them but only once, capped, in the
   // pooled score.
   var ALL_LENS_RULE = 'weighted';
+  function executiveLenses(pid) {
+    try {
+      var VR = root.PDXVotingRecord;
+      return !!(VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid));
+    } catch (e) { return false; }
+  }
   function combineLensScore(pid, out) {
     var pooled = out.all;
+    // Executive All Actions is one score over every action in the whole record.
+    if (executiveLenses(pid)) return pooled;
     if (ALL_LENS_RULE !== 'weighted') return pooled;
     var f = out.focused, b = out.bundled;
     if (!f || !b || typeof f.pct !== 'number' || typeof b.pct !== 'number') return pooled;
@@ -475,7 +483,7 @@
   }
 
   function lensScores(pid) {
-    var lenses = ['focused', 'all', 'bundled'];
+    var lenses = executiveLenses(pid) ? ['all', 'bundled'] : ['focused', 'all', 'bundled'];
     var out = { focused: null, all: null, bundled: null, dropDelta: null };
     for (var i = 0; i < lenses.length; i++) {
       var l = lenses[i];
@@ -524,10 +532,60 @@
       };
     }
     out.all = combineLensScore(pid, out);
-    if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
+    if (executiveLenses(pid)) {
+      out.executive = true;
+      out.focused = null;
+      out.dropDelta = null;
+    } else if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
       out.dropDelta = Math.round(out.focused.pct - out.all.pct);
     }
     return out;
+  }
+
+  // Compare and tray cells: both executive scores, each read from its own view.
+  function executiveCompareHtml(pid) {
+    if (!executiveLenses(pid)) return null;
+    var VR = root.PDXVotingRecord;
+    var counts = null;
+    try { counts = VR.billFocusCounts(pid); } catch (e) {}
+    if (!counts) return null;
+    var ls = lensScores(pid);
+    var escape = function (s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+    var office = '';
+    try { var p = root.CMP_DATA && root.CMP_DATA[pid]; office = p ? String(p.office || p.title || '') : ''; } catch (e2) {}
+    var body = /governor/i.test(office) ? 'the state legislature' : 'Congress';
+    var any = false;
+    var html = ['all', 'bundled'].map(function (id) {
+      var r = null;
+      try { r = readForLens(pid, id); } catch (e3) {}
+      var e = ls[id], big = '—', word = 'Not enough record yet', color = '#9fb4d4';
+      if (counts[id] > 0 && r && r.publishable && e && typeof e.pct === 'number') {
+        any = true;
+        big = e.pct + '%';
+        var h = typeof root._pdxHeadlineVerdict === 'function' ? root._pdxHeadlineVerdict(e.pct) : null;
+        word = h ? h.label : (e.word || '');
+        if (h) color = h.color || color;
+      } else if (counts[id] > 0 && r && r.limited && r.limited.label) {
+        big = r.limited.pct + '%';
+        word = r.limited.label;
+      } else if (id === 'bundled' && !counts[id]) {
+        word = 'No bills on file';
+      }
+      var label = id === 'all' ? 'All Actions' : 'Bills Signed or Vetoed';
+      var explain = id === 'all'
+        ? 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.'
+        : 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
+      return '<div class="pdx-exec-compare-item" data-pdx-exec-compare="' + id + '" title="' + escape(explain) + '" style="text-align:center;overflow-wrap:break-word;white-space:normal;">' +
+        '<div style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">' + escape(label) + '</div>' +
+        '<div class="cmp-score-val" style="font-size:1.15rem;color:' + escape(color) + ';">' + escape(big) + '</div>' +
+        '<div style="font-size:0.65rem;color:' + escape(color) + ';">' + escape(word) + '</div></div>';
+    }).join('');
+    if (!any) return null;
+    return '<div class="pdx-exec-compare" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.35rem;">' + html + '</div>';
   }
 
   // Per-topic evidence weight for the topic rows: issueKey -> { actionCount, ramp }
@@ -601,7 +659,9 @@
         var rec = raw[k];
         if (!rec) continue;
         var topicCount = typeof VR.measureTopicCount === 'function' ? VR.measureTopicCount(rec, pid) : 0;
-        if (topicCount <= ((VR && VR.focusedMaxTopics) || 3)) continue;
+        if (executiveLenses(pid)) {
+          if (!VR.isBillDecision(rec)) continue;
+        } else if (topicCount <= ((VR && VR.focusedMaxTopics) || 3)) continue;
         var mk = typeof VR._measureKey === 'function' ? VR._measureKey(rec) : String(rec.number || rec.measureId || k);
         if (seenMeasure[mk]) continue;
         var issueKeys = [];
@@ -650,6 +710,7 @@
     branchBenchmark: branchBenchmark,
     classifyBranchForBenchmark: classifyBranchForBenchmark,
     lensScores: lensScores,
+    executiveCompareHtml: executiveCompareHtml,
     topicRamps: topicRamps,
     bundledDropBills: bundledDropBills
   };

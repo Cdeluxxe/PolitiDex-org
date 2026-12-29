@@ -898,6 +898,7 @@
       // supplies a topic that has no live records in the selected lens.
       var lensVR = window.PDXVotingRecord;
       var lensNow = lensVR && typeof lensVR.billFocusLens === 'function' ? lensVR.billFocusLens() : 'all';
+      if (lensNow === 'focused' && lensVR && typeof lensVR.usesExecutiveLenses === 'function' && lensVR.usesExecutiveLenses(pid)) lensNow = 'all';
       if (lensNow === 'focused' || lensNow === 'bundled') {
         var actionLens = '';
         if (typeof lensVR.execActionLens === 'function') actionLens = lensVR.execActionLens(pid, a);
@@ -7582,6 +7583,8 @@
       if (!VR || typeof VR.billFocusLens !== 'function' || typeof VR.memberRecords !== 'function') return null;
       var lens = VR.billFocusLens() || 'all';
       if (lens !== 'focused' && lens !== 'bundled') return null;
+      var executive = typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid);
+      if (executive && lens === 'focused') return null;
       var recs = VR.memberRecords(pid);
       if (!recs || typeof recs.length !== 'number') return null;
       var keep = { nums: Object.create(null), urls: Object.create(null) };
@@ -7593,11 +7596,13 @@
         var u = _stExecLensKey(rec.source && rec.source.url);
         if (u) keep.urls[u] = 1;
       }
+      if (executive) keep.executive = VR;
       return keep;
     } catch (e) { return null; }
   }
   function _stExecInLens(a, keep) {
     if (!a || !keep) return true;
+    if (keep.executive && !keep.executive.isBillDecision(a)) return false;
     var n = _stExecLensKey(a.documentId);
     if (n && keep.nums[n]) return true;
     var u = _stExecLensKey(a.sourceUrl);
