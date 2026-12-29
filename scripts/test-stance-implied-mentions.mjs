@@ -178,7 +178,9 @@ t("newly elected members and more politicians join the rotation roster", () => {
   for (const r of POOL.politicians) assert.ok(ids.has(r.politician_id), r.politician_id);
   const newly = POOL.politicians.filter((r) => r.newly_elected);
   assert.ok(newly.length > 0, "newly elected state legislators are in");
-  assert.ok(newly.every((r) => r.tier === 2), "newly elected rank ahead of the tier-3 additions");
+  assert.ok(newly.every((r) => (r.tier === 1 && r.has_board && r.has_stances) || r.tier === 2), "newly elected rank ahead of the tier-3 additions");
+  const firstTier3 = POOL.politicians.findIndex((r) => r.tier === 3);
+  if (firstTier3 >= 0) assert.ok(POOL.politicians.every((r, i) => !r.newly_elected || i < firstTier3), "newly elected come before tier-3 additions");
   for (const r of POOL.politicians) for (const s of r.sources) {
     assert.ok(/^https?:\/\//.test(s.url));
     assert.ok(S.hasRulesFor(s.topic), `${r.politician_id} ${s.topic}`);

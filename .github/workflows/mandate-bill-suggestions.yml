@@ -11,6 +11,7 @@
 # (`node scripts/suggest-mandate-bills.mjs --approve <id>`, which moves it into
 # db/mandate-bills-source.json in its own reviewed PR). No production data store is
 # read or written, and the job never merges anything.
+# Before pushing, only this automation preview's copy is reset from production.
 name: Mandate bill suggestions
 
 on:
@@ -54,6 +55,8 @@ jobs:
       - name: Commit and open / update the pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
           if git diff --quiet -- db/mandate-bill-suggestions.json; then echo "No change."; exit 0; fi
           git config user.name "github-actions[bot]"
@@ -61,6 +64,8 @@ jobs:
           git checkout -B "$BRANCH"
           git add db/mandate-bill-suggestions.json
           git commit -m "Suggest bills for the People's Mandate cards (weekly look)"
+          # Rebuild the automation preview before the push starts a deploy.
+          node scripts/reset-automation-preview-db.mjs "$BRANCH"
           git push --force origin "$BRANCH"
           {
             echo "Weekly look for newly filed or newly moving federal bills that match a People's Mandate card (GovInfo BILLSTATUS, public, no key). **Suggestions only: merging this saves the list; it does not put any bill on /mandate.**"

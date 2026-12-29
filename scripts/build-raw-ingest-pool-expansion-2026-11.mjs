@@ -81,7 +81,7 @@ const { SEAT_HOLDERS } = await import("../netlify/lib/seat-holders.mjs");
 const STANCE_SRC = ["politician-stances.js", "politician-stances-core.js", "politician-stances-ext.js"]
   .filter((f) => fs.existsSync(path.join(root, f))).map((f) => fs.readFileSync(path.join(root, f), "utf8")).join("\n");
 const STANCE_COUNT = (() => {
-  const re = /^\s*['"]?([a-z0-9_]+)['"]?\s*:\s*\[/gm; const starts = []; let m;
+  const re = /^ {4}['"]?([a-z0-9_]+)['"]?\s*:\s*\[/gm; const starts = []; let m;
   while ((m = re.exec(STANCE_SRC))) starts.push([m[1], m.index]);
   const out = {};
   starts.forEach(([pid, at], i) => { const seg = STANCE_SRC.slice(at, starts[i + 1]?.[1] ?? STANCE_SRC.length); out[pid] = (out[pid] || 0) + (seg.match(/\bissueKey\s*:/g) || []).length; });
@@ -320,6 +320,27 @@ for (const m of read("db/newly-elected-stated-2026-11.json").members || []) {
   if (keys.length) person_pairs[m.pid] = keys;
 }
 
+// Rows that were already rotating keep their configured pages, but
+// their stance flag follows the current stance data on every regeneration.
+const stance_flags = Object.fromEntries([...core.ROSTER]
+  .map((r) => [r.politician_id, hasStances(r.politician_id)])
+  .sort(([a], [b]) => a.localeCompare(b)));
+
+// Priority follows the same data: a board plus several stated positions is
+// tier 1, a board or any stated position is tier 2, otherwise tier 3.
+const roster_tiers = Object.fromEntries([...core.ROSTER]
+  .filter((r) => !r.full_roster)
+  .map((r) => {
+    const pid = r.politician_id;
+    const board = hasBoard(pid);
+    const tier = board && (STANCE_COUNT[pid] || 0) >= core.SEVERAL_STANCES ? 1 : (board || hasStances(pid)) ? 2 : 3;
+    return [pid, tier];
+  })
+  .sort(([a], [b]) => a.localeCompare(b)));
+
+const boardPeople = new Set(Object.values(SEAT_HOLDERS).filter(Boolean).map((h) => h.pid));
+const board_flags = Object.fromEntries([...new Set([...core.ROSTER, ...politicians].map((r) => r.politician_id))].sort().map((pid) => [pid, boardPeople.has(pid)]));
+
 const pages = politicians.reduce((n, r) => n + r.sources.length, 0);
 const allTier2 = [...politicians.flatMap((r) => r.sources), ...Object.values(extra_sources).flat()].filter((s) => s.source_tier === 2);
 const byClass = (list) => list.reduce((o, s) => ((o[s.source_class] = (o[s.source_class] || 0) + 1), o), {});
@@ -343,6 +364,9 @@ const doc = {
   extra_sources,
   issue_pairs,
   person_pairs,
+  stance_flags,
+  roster_tiers,
+  board_flags,
 };
 const text = JSON.stringify(doc, null, 1) + "\n";
 if (process.argv.includes("--check")) {
