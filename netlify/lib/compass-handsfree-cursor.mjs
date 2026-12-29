@@ -109,7 +109,7 @@ function parseHandsFreeCursorCommand(text, ctx) {
   // "open <person>'s stance on <topic>" / "take me to <person>'s stance on <topic>".
   var sm = /^(?:take me to|go to|bring me to|open|show me|show|pull up|jump to|click|see|view)?\s*(.+?)(?:'s|s')?\s+(?:stance|position|view|stand)\s+(?:on|about|regarding)\s+(.+)$/.exec(t);
   if (!sm) sm = /^(?:take me to|go to|open|show me|pull up|jump to|click)\s+(.+?)\s+on\s+(.+)$/.exec(t);
-  if (sm && HANDSFREE_NAV_VERB_RE.test(t) && !handsFreeSectionFromPhrase(sm[1]) && !/^(?:the\s+)?(?:word|words)/.test(sm[1].trim())) {
+  if (sm && HANDSFREE_NAV_VERB_RE.test(t) && !handsFreeSectionFromPhrase(sm[1]) && !/^(?:the\s+)?(?:word|words)\b/.test(sm[1].trim())) {
     var sp = handsFreeCleanPerson(sm[1].replace(/'s$/, ''));
     var topic = sm[2].replace(/\s+(?:please|for me)$/, '').trim();
     if (sp && topic && topic.split(' ').length <= 8) return { kind: 'person_stance', person: sp, topic: topic };
