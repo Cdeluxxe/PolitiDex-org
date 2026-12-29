@@ -1725,7 +1725,7 @@
             'everyone and mean nothing, so those items are listed as positions and left out of the number. Only word with ' +
             'something of their own in it — a quotation, a stated view, a platform or campaign claim — is tested.</p>' +
           '<p><b>The percentage</b> is the average of each tested issue&#39;s own alignment score, with every tested issue counting equally. ' +
-            'Backed up, Mixed and Contradicted are display tiers for those scores. Not enough on file and Record only are not tested and are left out. ' +
+            'Each score is labelled on the five-tier ladder: 85–100% Backed up, 70–84% Mostly backs it up, 50–69% Mixed record, 30–49% Mostly contradicts, 0–29% Says one thing, does another. Not enough on file and Record only are not tested and are left out. ' +
             'How much each item counts decides whether the read counts as a full read, not what the number is. A full read needs at least ' +
             FULL_READ_ITEMS + ' tested items. A full read that rests on only 2 or 3 tested items says so: “Based on only N tested items.”' +
             ' With fewer than ' + FULL_READ_ITEMS + ' tested items, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
@@ -2458,7 +2458,7 @@
   var OUTCOMES = [
     { token: 'contradicts', label: 'Says one thing, does another', short: 'Contradicted', col: '#f89b9b',
       sub: 'The record pushes back on what they said.' },
-    { token: 'mixed',       label: 'Mixed',                        short: 'Mixed',        col: '#93c5fd',
+    { token: 'mixed',       label: 'Mixed record',                 short: 'Mixed record', col: '#f5c842',
       sub: 'The record goes both ways on this one.' },
     { token: 'consistent',  label: 'Backed it up',                 short: 'Backed up',    col: '#6ee7a0',
       sub: 'The record points the same way as the word.' },
@@ -2468,7 +2468,33 @@
       secondary: true, formal: true,
       sub: 'Something formal is on file and no documented position of theirs to test it against. The record\u2019s own pattern, not a result.' }
   ];
+  // FIVE-TIER DISPLAY BUCKETS (Colt, Dec 28 2026). The three result buckets stay
+  // the filing keys for scoring and consumers; the tabs, strips and tallies show
+  // the five headline tiers instead, each topic filed by its own percentage via
+  // the shared ladder (window._pdxHeadlineVerdict).
+  var TIER_OUTCOMES = [
+    { token: 'contradicted',       label: 'Says one thing, does another', short: 'Says one thing, does another', col: '#f87171', sub: 'Their record runs against what they say.' },
+    { token: 'mostly_contradicts', label: 'Mostly contradicts',           short: 'Mostly contradicts',           col: '#fb923c', sub: 'Their record mostly runs against what they say.' },
+    { token: 'mixed',              label: 'Mixed record',                 short: 'Mixed record',                 col: '#f5c842', sub: 'Their record cuts both ways on what they say.' },
+    { token: 'mostly_backed',      label: 'Mostly backs it up',           short: 'Mostly backs it up',           col: '#bef5d0', sub: 'Their record mostly backs up what they say.' },
+    { token: 'backed_up',          label: 'Backed up',                    short: 'Backed up',                    col: '#6ee7a0', sub: 'Their record backs up what they say.' }
+  ];
+  var TIER_KEYS = { contradicted: 1, mostly_contradicts: 1, mostly_backed: 1, backed_up: 1 };
+  function tierOfTested(t, row) {
+    var sc = t && typeof t.score === 'number' ? t.score : (row && row.verdict && typeof row.verdict.score === 'number' ? row.verdict.score : null);
+    if (sc !== null && typeof window._pdxHeadlineVerdict === 'function') {
+      var h = window._pdxHeadlineVerdict(sc);
+      if (h) return h.tier;
+    }
+    var tok = (t && t.token) || (row && row.verdict && row.verdict.token);
+    return tok === 'consistent' ? 'backed_up' : tok === 'contradicts' ? 'contradicted' : tok === 'mixed' ? 'mixed' : null;
+  }
+  function displayOutcomes() {
+    return TIER_OUTCOMES.concat(OUTCOMES.filter(function (o) { return o.secondary; }));
+  }
+  var DISPLAY_COMP_ORDER = ['contradicted', 'mostly_contradicts', 'mixed', 'mostly_backed', 'backed_up', 'limited', 'record'];
   function outcomeFor(token) {
+    if (TIER_KEYS[token]) { for (var j = 0; j < TIER_OUTCOMES.length; j++) if (TIER_OUTCOMES[j].token === token) return TIER_OUTCOMES[j]; }
     for (var i = 0; i < OUTCOMES.length; i++) if (OUTCOMES[i].token === token) return OUTCOMES[i];
     return null;
   }
@@ -2487,7 +2513,7 @@
   // on nothing. A record-only member has nothing but coverage, and the fallback
   // lands them on it; that is the correct door, because it is the only one with
   // anything behind it.
-  var OUTCOME_OPEN = { contradicts: 1, mixed: 1 };
+  var OUTCOME_OPEN = { contradicts: 1, contradicted: 1, mostly_contradicts: 1, mixed: 1 };
 
   // ── ONE OPEN BUCKET, DECIDED ONCE ──────────────────────────────────────────
   // Two surfaces now have to agree about which bucket is open: the shape strip,
@@ -2504,9 +2530,10 @@
   function openOutcome(b) {
     if (!b) return null;
     var buckets = b.buckets || {};
-    var withRows = OUTCOMES.filter(function (o) { return (buckets[o.token] || []).length > 0; });
+    var DO = displayOutcomes();
+    var withRows = DO.filter(function (o) { return (buckets[o.token] || []).length > 0; });
     return withRows.filter(function (o) { return !!OUTCOME_OPEN[o.token]; })[0] ||
-           withRows[0] || OUTCOMES[0];
+           withRows[0] || DO[0];
   }
   // The index's element-id namespace, derived from the politician alone so the
   // strip can address the panels of an index it never sees rendered. Two cards for
@@ -2629,6 +2656,11 @@
         }
       }
       (b.buckets[tok] = b.buckets[tok] || []).push(row);
+      if (t && JUDGED_TOKENS[tok]) {
+        var tierKey = tierOfTested(t, row);
+        if (tierKey && tierKey !== tok) (b.buckets[tierKey] = b.buckets[tierKey] || []).push(row);
+        if (tierKey) { b.tierOf = b.tierOf || {}; b.tierOf[row.key] = tierKey; }
+      }
       b.total++;
       if (recordOnly) { b.formal++; return; }
       // Below this line every row has a documented stated position behind it, and
@@ -2652,7 +2684,7 @@
     _obCache[ck] = { ranked: ranked, keys: keys, sig: iv.sig, val: res };
     return res;
   }
-  var JUDGED_TOKENS = { contradicts: 1, mixed: 1, consistent: 1 };
+  var JUDGED_TOKENS = { contradicts: 1, mixed: 1, consistent: 1, contradicted: 1, mostly_contradicts: 1, mostly_backed: 1, backed_up: 1 };
   // A row shown under a verdict it did not carry itself — only ever the matched
   // Locker claim's formal verdict, above. A copy: the row model is read-only.
   function withVerdict(r, tok, score) {
@@ -2853,10 +2885,11 @@
       var b = outcomeBuckets(pid);
       if (b && b.total) {
         var o = null, n = 0;
-        for (var i = 0; i < OUTCOMES.length && !o; i++) {
-          if (OUTCOMES[i].secondary) continue;     // coverage is not a result
-          var c = (b.buckets[OUTCOMES[i].token] || []).length;
-          if (c) { o = OUTCOMES[i]; n = c; }
+        var SB = displayOutcomes();
+        for (var i = 0; i < SB.length && !o; i++) {
+          if (SB[i].secondary) continue;     // coverage is not a result
+          var c = (b.buckets[SB[i].token] || []).length;
+          if (c) { o = SB[i]; n = c; }
         }
         if (o) {
           var issues = n + ' issue' + (n === 1 ? '' : 's');
@@ -2984,8 +3017,8 @@
       // Below two issues there is no composition to show — one chip under a
       // percentage is not a distribution, it is the percentage again.
       if (!b || b.total < 2) return '';
-      var live = COMP_ORDER.map(function (t) {
-        var o = OUTCOMES.filter(function (x) { return x.token === t; })[0];
+      var live = DISPLAY_COMP_ORDER.map(function (t) {
+        var o = outcomeFor(t);
         return { o: o, n: (b.buckets[t] || []).length };
       });
       var drawn = live.filter(function (x) { return x.n > 0; });
@@ -3192,7 +3225,7 @@
   }
 
   function tallyItemsHtml(b, uid, openTok, gate, extra) {
-    return COMP_ORDER.map(function (t) {
+    return DISPLAY_COMP_ORDER.map(function (t) {
       var o = outcomeFor(t);
       if (!o) return '';
       var n = (b.buckets[t] || []).length;
@@ -3920,7 +3953,7 @@
       var buckets = b.buckets;
       var countOf = function (o) { return (buckets[o.token] || []).length; };
       // The full, fixed vocabulary — not a filtered subset of it.
-      var live = OUTCOMES.slice();
+      var live = displayOutcomes();
       // Which bucket the index opens on — decided in openOutcome() rather than here,
       // because the shape strip above has to highlight the SAME one. See openOutcome.
       var sel = openOutcome(b) || live[0];

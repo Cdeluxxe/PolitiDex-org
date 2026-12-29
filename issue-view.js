@@ -198,12 +198,29 @@
     return r.state.toLowerCase() === st.toLowerCase();
   }
 
+  // Five-tier Word vs Action word for a ranked person, from their match share on
+  // this issue (shared ladder window._pdxHeadlineVerdict). Rows with no judged
+  // record (flag, stated, voted) keep their coverage wording.
+  function ivTierFor(tierKey, cons, contra) {
+    var base = TIERS[tierKey];
+    if (tierKey !== 'consistent' && tierKey !== 'mixed' && tierKey !== 'contradiction') return base;
+    var den = (cons || 0) + (contra || 0);
+    if (!(den > 0)) return base;
+    var pct = 100 * cons / den;
+    var h = (typeof window._pdxHeadlineVerdict === 'function') ? window._pdxHeadlineVerdict(pct) : null;
+    if (!h) {
+      var r = Math.round(pct);
+      h = r >= 85 ? { label: 'Backed up', ico: '✓' } : r >= 70 ? { label: 'Mostly backs it up', ico: '✓' } : r >= 50 ? { label: 'Mixed record', ico: '◑' } : r >= 30 ? { label: 'Mostly contradicts', ico: '⚠' } : { label: 'Says one thing, does another', ico: '⚠' };
+    }
+    return { cls: base.cls, ico: h.ico || base.ico, label: h.label };
+  }
+
   // ── verdict → consistency tier ───────────────────────────────────────────────
   var TIERS = {
-    consistent:    { cls: 'iv-consistent',    ico: '✓', label: 'Backs it up' },
+    consistent:    { cls: 'iv-consistent',    ico: '✓', label: 'Backed up' },
     mixed:         { cls: 'iv-mixed',         ico: '≈', label: 'Mixed record' },
     flag:          { cls: 'iv-flag',          ico: '⚑', label: 'Red flag on record' },
-    contradiction: { cls: 'iv-contradiction', ico: '⚠', label: 'Says one thing · does another' },
+    contradiction: { cls: 'iv-contradiction', ico: '⚠', label: 'Says one thing, does another' },
     stated:        { cls: 'iv-stated',        ico: '💬', label: 'Stated — not yet checked' },
     // Votes on the record, but no stated position to check them against (or none of
     // the votes bear on the issue's direction). Honest about what it is: evidence
@@ -472,6 +489,7 @@
       var voteItems = votesFor(id);
       var voteTotal = 0, voteConsistent = 0, voteContradicts = 0, voteMixed = 0, voteJudged = 0;
       var topVote = null, topVoteVerdict = '', topVoteIssue = '';
+      var ivConsScore = 0, ivContraScore = 0;
       if (voteItems && voteItems.length) {
         // Distinct records touching this bundle — a measure mapped to two keys in the
         // same bundle is still one vote, and must not be advertised as two. This scan
@@ -496,6 +514,7 @@
           var sum = recordSummaryFor(id, k, tokenByKey[k] || null);
           if (!sum) return;
           var nv = sum.netVerdict;
+          ivConsScore += (sum.consistentScore || 0); ivContraScore += (sum.contradictScore || 0);
           if (nv === 'consistent') { consistent++; voteConsistent++; voteJudged++; }
           else if (nv === 'contradicts') { contradicts++; voteContradicts++; voteJudged++; }
           else if (nv === 'mixed') { consistent++; contradicts++; voteMixed++; voteJudged++; }
@@ -558,7 +577,7 @@
         // Total documented evidence — the tie-break, and what "documented" means in
         // the coverage labels once votes are part of the picture.
         evidenceCount: receipts.length + voteTotal,
-        tier: TIERS[tierKey], tierKey: tierKey, value: value,
+        tier: ivTierFor(tierKey, ivConsScore, ivContraScore), tierKey: tierKey, value: value,
         topReceiptPid: top ? top.pid : '', topReceiptIssue: top ? (top.issueKey || '') : '',
         topHeadline: top ? top.headline : '',
         stanceWord: stance ? stanceWordOf(stance) : '',
@@ -1055,7 +1074,7 @@
       '<div class="iv-filters" role="group" aria-label="Filter the ranking">' +
         '<div class="iv-filter-set">' +
           '<button type="button" class="iv-fbtn' + (_fMode === 'all' ? ' is-on' : '') + '" data-fmode="all">All</button>' +
-          '<button type="button" class="iv-fbtn' + (_fMode === 'consistent' ? ' is-on' : '') + '" data-fmode="consistent">✓ Backs it up</button>' +
+          '<button type="button" class="iv-fbtn' + (_fMode === 'consistent' ? ' is-on' : '') + '" data-fmode="consistent">✓ Backed up</button>' +
           '<button type="button" class="iv-fbtn' + (_fMode === 'contradiction' ? ' is-on' : '') + '" data-fmode="contradiction">⚠ Contradictions</button>' +
         '</div>' +
         // ── NO PARTY CONTROL HERE ────────────────────────────────────────

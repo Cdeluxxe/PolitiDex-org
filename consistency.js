@@ -17667,11 +17667,11 @@
     try { b = _dosBucket(r); } catch (e) { b = null; }
     if (_dosLopsided(t)) {
       return { word: (res.state === 'thin') ? 'Voting record runs one way'
-                 : ((b && b.short) ? b.short : res.label),
+                 : ((res.state === 'tested' && res.label) ? res.label : ((b && b.short) ? b.short : res.label)),
                q: '', ico: res.ico, color: res.color, rule: 'one_way' };
     }
     var word = (res.state === 'thin') ? 'Too thin to call a pattern'
-      : ((b && b.short) ? b.short : res.label);
+      : ((res.state === 'tested' && res.label) ? res.label : ((b && b.short) ? b.short : res.label));
     var noun = (t && t.bill) ? 'bill' : 'measure', q = '';
     if (t && t.same && t.advances && t.opposes) {
       q = (t.acts === 2) ? 'same ' + noun + ', two ways'
@@ -17714,7 +17714,7 @@
     var f = _dosFinding(r, t);
     // Label text only: say this chip is the words-vs-action check. The word
     // itself (Backed up, Mixed, Contradicted) and the colour stay as they were.
-    var wva = /^(Backed up|Mixed|Contradicted)$/.test(f.word);
+    var wva = /^(Backed up|Mostly backs it up|Mixed record|Mixed|Mostly contradicts|Says one thing, does another|Contradicted)$/.test(f.word);
     var findLabel = wva ? ('Words vs. action: ' + f.ico + ' ' + f.word) : (f.ico + ' ' + f.word);
     return '<div class="pdxlg-find" style="--c:' + f.color + '">' +
       '<span>' + esc(findLabel) + '</span>' +

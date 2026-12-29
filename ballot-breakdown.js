@@ -4660,8 +4660,8 @@
           consHeadHtml = wrap('<div style="font-size:1.4rem;">⚖️</div><div style="flex:1;min-width:0;"><div class="font-condensed font-700" style="font-size:0.66rem;letter-spacing:0.08em;text-transform:uppercase;color:#c4b5fd;">Say-vs-Do · Limited record</div><p style="font-size:0.68rem;color:#9a8fc4;line-height:1.4;margin:0.2rem 0 0;">' + c.stated + ' stated position' + (c.stated === 1 ? '' : 's') + ' on your issues, but little or no voting record yet to verify against.</p></div>');
           return;
         }
-        var cCol = c.score >= 70 ? '#4ade80' : c.score >= 50 ? '#f5c842' : '#f87171';
-        var cWord = c.score >= 80 ? 'Backs it up' : c.score >= 60 ? 'Mostly consistent' : c.score >= 40 ? 'Mixed record' : 'Often contradicts';
+        var cCol = (typeof window._pdxHeadlineVerdict === 'function' && window._pdxHeadlineVerdict(c.score)) ? window._pdxHeadlineVerdict(c.score).color : (c.score >= 70 ? '#4ade80' : c.score >= 50 ? '#f5c842' : '#f87171');
+        var cWord = (typeof window._pdxHeadlineVerdict === 'function' && window._pdxHeadlineVerdict(c.score)) ? window._pdxHeadlineVerdict(c.score).label : (c.score >= 85 ? 'Backed up' : c.score >= 70 ? 'Mostly backs it up' : c.score >= 50 ? 'Mixed record' : c.score >= 30 ? 'Mostly contradicts' : 'Says one thing, does another');
         var flag = c.contradictions > 0
           ? '<span style="display:inline-block;margin-left:0.4rem;font-family:\'Barlow Condensed\',sans-serif;font-size:0.56rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:#fca5a5;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.45);padding:0.05rem 0.45rem;border-radius:999px;vertical-align:middle;">⚑ ' + c.contradictions + ' contradiction' + (c.contradictions === 1 ? '' : 's') + '</span>'
           : '';

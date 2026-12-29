@@ -292,8 +292,8 @@
       function sagVerdict(read, pos) {
         if (!read || read.cls === 'ev-none') return null;
         if (pos === 'mixed')            return { cls:'sag-v-mixed',       ico:'~', label:'Mixed record', line:'shows a mixed record on' };
-        if (read.cls === 'ev-backs')    return { cls:'sag-v-consistent',  ico:'✓', label:'Backs it up',  line:'backs up' };
-        if (read.cls === 'ev-cuts')     return { cls:'sag-v-contradicts', ico:'✗', label:'Contradicts',  line:'cuts against' };
+        if (read.cls === 'ev-backs')    return { cls:'sag-v-consistent',  ico:'✓', label:'Backed up',  line:'backs up' };
+        if (read.cls === 'ev-cuts')     return { cls:'sag-v-contradicts', ico:'✗', label:'Says one thing, does another',  line:'cuts against' };
         if (read.cls === 'ev-mixed')    return { cls:'sag-v-mixed',       ico:'~', label:'Mixed record', line:'shows a mixed record on' };
         if (read.cls === 'ev-progress') return { cls:'sag-v-progress',    ico:'⏳', label:'In progress',  line:'is still delivering on' };
         return null;
@@ -419,7 +419,7 @@
               mandateCue +
               limited +
               '<div class="sag-list">' + rows + '</div>' +
-              '<p class="sag-foot">Say vs. Do verdict: <b style="color:#6ee7a0;">✓ Backs it up</b> · <b style="color:#fca5a5;">✗ Contradicts</b> · <b style="color:#93c5fd;">~ Mixed</b> · <b style="color:#f5c842;">⏳ In progress</b>. Weighed from ' + esc(first) + '’s own promises, on-record statements and — where available — roll-call votes.</p>' +
+              '<p class="sag-foot">Say vs. Do verdict: <b style="color:#6ee7a0;">✓ Backed up</b> · <b style="color:#bef5d0;">✓ Mostly backs it up</b> · <b style="color:#f5c842;">◑ Mixed record</b> · <b style="color:#fb923c;">⚠ Mostly contradicts</b> · <b style="color:#f87171;">⚠ Says one thing, does another</b> · <b style="color:#9fb4d4;">⏳ In progress</b>. Weighed from ' + esc(first) + '’s own promises, on-record statements and — where available — roll-call votes.</p>' +
               // The way OUT of the summary and into the full record, at the bottom of
               // the summary rather than only inside an expanded row. Without it the
               // section is a dead end on a phone, which is the other half of reading
@@ -544,8 +544,8 @@
       var esc = window._slEsc || function(s){ return String(s == null ? '' : s); };
       var firstNm = (p && p.name) ? String(p.name).split(' ')[0] : 'This official';
       var VMAP = {
-        consistent:  { cls:'sag-v-consistent',  ico:'✓', label:'Backs it up',  line:'back up' },
-        contradicts: { cls:'sag-v-contradicts', ico:'✗', label:'Contradicts',  line:'cut against' },
+        consistent:  { cls:'sag-v-consistent',  ico:'✓', label:'Backed up',  line:'back up' },
+        contradicts: { cls:'sag-v-contradicts', ico:'✗', label:'Says one thing, does another',  line:'cut against' },
         mixed:       { cls:'sag-v-mixed',       ico:'~', label:'Mixed record', line:'show a mixed record on' }
       };
       for (var k = 0; k < pills.length; k++) {
@@ -555,9 +555,17 @@
         if (!sum || !sum.total) continue;
         var v = VMAP[sum.netVerdict];
         if (!v) continue;
+        // Five-tier word and colour from this issue's own match percentage
+        // (shared ladder window._pdxHeadlineVerdict), when the summary has scores.
+        var sagDen = (sum.consistentScore || 0) + (sum.contradictScore || 0);
+        if (sagDen > 0 && typeof window._pdxHeadlineVerdict === 'function' && /^(consistent|contradicts|mixed)$/.test(sum.netVerdict)) {
+          var sagH = window._pdxHeadlineVerdict(100 * (sum.consistentScore || 0) / sagDen);
+          if (sagH) v = { cls: v.cls, ico: sagH.ico, label: sagH.label, line: v.line, color: sagH.color };
+        }
         var nv = sum.total;
         pill.className = 'sag-verdict ' + v.cls;
         pill.innerHTML = v.ico + ' ' + v.label;
+        if (v.color) pill.style.color = v.color;
         pill.setAttribute('title', 'Say vs. Do — measured against ' + nv + ' recorded vote' + (nv === 1 ? '' : 's') + ' on this issue');
         pill.setAttribute('data-sag-src', 'votes');
         var item = (pill.closest) ? pill.closest('.sag-item') : null;
