@@ -1182,11 +1182,25 @@
           }
         }
       }
-      if (dir && !card.querySelector('.pdxif-dir')) {
-        var pill = dir.cloneNode(true);
-        var law = card.querySelector('.d1-led-law');
-        if (law && law.nextSibling) card.insertBefore(pill, law.nextSibling);
-        else card.appendChild(pill);
+      // One badge per card: the ledger's own. The live mapping wins; the index
+      // reading fills in only where the card has no side yet.
+      if (dir) {
+        var did = String(dir.getAttribute('data-pdx-dir') || '');
+        var want = did === 'supports' ? 'supported' : did === 'opposes' ? 'opposed' : 'neutral';
+        var badge = card.querySelector('[data-pdx-stbadge]');
+        var fresh = !badge;
+        if (fresh || (want !== 'neutral' && badge.getAttribute('data-pdx-stbadge') === 'neutral' && card.getAttribute('data-pdx-unified-extra') === '1')) {
+          if (fresh) badge = document.createElement('span');
+          badge.className = 'd1-led-stbadge is-' + want;
+          badge.setAttribute('data-pdx-stbadge', want);
+          badge.textContent = want === 'supported' ? 'Supported' : want === 'opposed' ? 'Opposed' : 'Neutral';
+          if (dir.getAttribute('title')) badge.setAttribute('title', dir.getAttribute('title'));
+          if (fresh) {
+            var law = card.querySelector('.d1-led-law');
+            if (law && law.nextSibling) card.insertBefore(badge, law.nextSibling);
+            else card.appendChild(badge);
+          }
+        }
       }
     }
     // Header count and law-filter counts over the one combined list.

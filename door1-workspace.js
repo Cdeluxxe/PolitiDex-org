@@ -1107,6 +1107,13 @@
           billSitOf(it), m && m.rationale);
         if (!s) return;
         if (m && m.viaParent) s.viaParent = m.viaParent;
+        // The measure's own side on this key, off the mapping (never off how
+        // the votes split). Two mappings that disagree read as both sides.
+        var mm = m;
+        try { if (fn(window._pdxIssueMapping)) mm = window._pdxIssueMapping(it, key) || m; } catch (eM) { mm = m; }
+        var mean = mm ? String(mm.supportMeaning || '') : '';
+        if (mean) s.meaning = (s.meaning && s.meaning !== mean) ? 'both_sides' : mean;
+        s.key = key;
         s.seen = true;
         if (it.isProcedural) s.proc = true; else s.subst = true;
         addName(side === true ? s.adv : side === false ? s.opp : s.none, r.name);
@@ -2288,11 +2295,27 @@
       ? '1 provision or way this bill touches this topic'
       : (n + ' provisions or ways this bill touches this topic');
   }
-  function stanceOfMeasure(m) {
-    var adv = (m && m.adv && m.adv.length) || 0;
-    var opp = (m && m.opp && m.opp.length) || 0;
-    if (adv > 0 && opp === 0) return 'supported';
-    if (opp > 0 && adv === 0) return 'opposed';
+  // What a Yea on the measure does to this topic, from the mapping's
+  // supportMeaning. A key the stance engine gives no side stays neutral.
+  function stanceOfMeasure(m, key) {
+    if (!m) return 'neutral';
+    var k = String(key || m.key || '');
+    var np = window._PDX_RD_NO_POLE || {};
+    if (np[k] || (/_balance$/.test(k) && k !== 'gov_balance')) return 'neutral';
+    if (m.meaning === 'yea_supports') return 'supported';
+    if (m.meaning === 'yea_opposes') return 'opposed';
+    if (m.meaning) return 'neutral';
+    // Known only from the static index: the same curated reading, as 's' / 'o'.
+    var rows = window.PDX_BILL_SEARCH;
+    if (k && Array.isArray(rows)) {
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r && String(r[1]) === String(m.number || '') && String(r[0] || '') === String(m.sit || '')) {
+          var d = r[6] && r[6][k];
+          return d === 's' ? 'supported' : d === 'o' ? 'opposed' : 'neutral';
+        }
+      }
+    }
     return 'neutral';
   }
   function stanceBadgeHtml(st) {
@@ -2377,11 +2400,9 @@
   // or no curated reading (the same rule the old Supports / Opposes / Neutral
   // groups used).
   function stanceOfCard(card) {
-    var d = card.querySelector ? card.querySelector('.pdxif-dir') : null;
-    var id = d ? String(d.getAttribute('data-pdx-dir') || '') : '';
-    if (id === 'supports') return 'supported';
-    if (id === 'opposes') return 'opposed';
-    return 'neutral';
+    var d = card.querySelector ? card.querySelector('[data-pdx-stbadge]') : null;
+    var id = d ? String(d.getAttribute('data-pdx-stbadge') || '') : '';
+    return (id === 'supported' || id === 'opposed') ? id : 'neutral';
   }
   // Would picking this pill (kind 'law' or 'stance', id) hide every bill while
   // the list has bills? Counted the same way applyLawFilter counts: the other
@@ -2743,7 +2764,7 @@
           ' data-pdx-law-pill="' + esc(bid) + '">' + esc(st.label) + '</span>' +
         (function () {
           var tn = topicTouchCount(_official, bid, led.key || '');
-          var mst = stanceOfMeasure(m);
+          var mst = stanceOfMeasure(m, led.key || '');
           return stanceBadgeHtml(mst) + '<span class="d1-led-touch' + (tn > 1 ? ' is-multi' : '') + '" data-pdx-touch-badge="' + esc(bid) + '" data-pdx-touch-key="' + esc(led.key || '') + '" data-pdx-touch-n="' + tn + '" title="' + esc(touchTitle(tn)) + '">' + esc(touchLabel(tn)) + '</span>';
         }()) +
         // THE WHY-LINE. Under the label it qualifies and above everything the row
