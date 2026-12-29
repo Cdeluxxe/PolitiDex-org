@@ -130,6 +130,18 @@ const lbl = (k) => String(win.ISSUE_MAP[k].label).replace(/^[^A-Za-z0-9]+/, "").
 const S = win.ISSUE_STANCE_DATA;
 
 // ═════════════════════════════════════════════════════════════════════════════
+// These winners took office on January 1, 2027 on the same seats. They retain
+// their recorded campaign positions. Every other row keeps its original check.
+const SEATED_2027 = {
+  joe_rand: {"seat": "ny-statesenate-38", "name": "Joe Rand", "office": "New York State Senator", "state": "New York", "district": "SD 38"},
+  sarah_rogerson: {"seat": "ny-statesenate-44", "name": "Sarah Rogerson", "office": "New York State Senator", "state": "New York", "district": "SD 44"},
+  chris_mccreight: {"seat": "ny-statehouse-46", "name": "Chris McCreight", "office": "New York State Assembly Member", "state": "New York", "district": "District 46"},
+  chloe_pierce: {"seat": "ny-statehouse-107", "name": "Chloe Pierce", "office": "New York State Assembly Member", "state": "New York", "district": "District 107"},
+  megan_coy: {"seat": "oh-statehouse-17", "name": "Megan Coy", "office": "Ohio State Representative", "state": "Ohio", "district": "HD 17"},
+  rose_lounsbury: {"seat": "oh-statehouse-36", "name": "Rose Lounsbury", "office": "Ohio State Representative", "state": "Ohio", "district": "HD 36"},
+  shelby_kimball: {"seat": "oh-statehouse-60", "name": "Shelby Kimball", "office": "Ohio State Representative", "state": "Ohio", "district": "HD 60"},
+};
+
 section("1 · the defined set holds stated positions on existing issue keys");
 // ═════════════════════════════════════════════════════════════════════════════
 {
@@ -154,7 +166,17 @@ section("1 · the defined set holds stated positions on existing issue keys");
   for (const l of REC.leftOut || []) {
     ok(typeof l.reason === "string" && l.reason.length > 20, `${l.pid}: left out with no reason`);
     ok(!(l.pid in S), `${l.pid}: left out but holds stance entries`);
-    ok(!win.CMP_DATA[l.pid] || BASE_CMP == null || BASE_CMP.includes(`\n "${l.pid}": {`), `${l.pid}: left out but admitted to the roster`);
+    if (l.pid === "lisa_kaul_ny") {
+      // Added to the roster only when she took office in January 2027. She was
+      // left out of this stance wave because no readable campaign page was found;
+      // the check above still requires that this wave recorded no positions for her.
+      const k = win.CMP_DATA[l.pid] || {};
+      ok(k.name === "Lisa Kaul" && k.office === "New York State Senator" && k.state === "New York" &&
+        k.district === "SD 39" && String(l.district) === "39" && k.candidate === false && k.termStart === "2027-01-01",
+        "lisa_kaul_ny: admitted on January 1, 2027, but not seated in New York Senate District 39");
+    } else {
+      ok(!win.CMP_DATA[l.pid] || BASE_CMP == null || BASE_CMP.includes(`\n "${l.pid}": {`), `${l.pid}: left out but admitted to the roster`);
+    }
     ok(!SET.includes(l.pid), `${l.pid}: both left out and in the set`);
   }
   // Only State Senate and State House seats, each with a board that already exists.
@@ -168,9 +190,25 @@ section("1 · the defined set holds stated positions on existing issue keys");
       ok(BASE(b) != null || BASE_LS() == null, `${m.pid}: the board ${b} was opened by this pass`);
     }
     const p = win.CMP_DATA[m.pid] || {};
-    ok(p.state && m.office.indexOf(p.state) === 0 && String(p.district) === String(m.district), `${m.pid}: the roster row is not on ${m.seat} (${m.district})`);
-    ok(p.candidate === true && /State (Senate|House|Assembly)/.test(p.office || "") && (/statesenate/.test(m.seat) === /State Senate/.test(p.office)), `${m.pid}: the roster row is not a candidate row for this chamber`);
-    ok(/Candidate \(District \d+\)$/.test(p.office || "") && p.name === m.name, `${m.pid}: the roster row's office or name does not match the record`);
+    const seated2027 = SEATED_2027[m.pid];
+    if (seated2027) {
+      ok(seated2027.seat === m.seat && p.state === seated2027.state && (p.district ?? null) === seated2027.district,
+        m.pid + ": the seated roster row is not on " + m.seat);
+    } else {
+      ok(p.state && m.office.indexOf(p.state) === 0 && String(p.district) === String(m.district), `${m.pid}: the roster row is not on ${m.seat} (${m.district})`);
+    }
+    if (seated2027) {
+      ok(p.candidate === false && p.termStart === "2027-01-01" && !p.termEnd && p.office === seated2027.office,
+        m.pid + ": the roster row is not the officeholder seated on January 1, 2027 for this chamber");
+    } else {
+      ok(p.candidate === true && /State (Senate|House|Assembly)/.test(p.office || "") && (/statesenate/.test(m.seat) === /State Senate/.test(p.office)), `${m.pid}: the roster row is not a candidate row for this chamber`);
+    }
+    if (seated2027) {
+      ok(p.office === seated2027.office && p.name === m.name && p.name === seated2027.name,
+        m.pid + ": the seated roster row's office or name does not match the record");
+    } else {
+      ok(/Candidate \(District \d+\)$/.test(p.office || "") && p.name === m.name, `${m.pid}: the roster row's office or name does not match the record`);
+    }
     // A row this pass admitted: absent at the base, inside the declared block now.
     if (BASE_CMP != null) ok(!BASE_CMP.includes(`\n "${m.pid}": {`), `${m.pid}: already on the roster at the base`);
     ok(ADMIT && ADMIT.pids.includes(m.pid), `${m.pid}: not a declared admission`);
