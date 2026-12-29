@@ -114,7 +114,7 @@
           sourceType: String(e.sourceType || e.type || ''),
           sourceLabel: String(e.sourceLabel || e.label || ''),
           timestamp: String(e.timestamp || ''),
-          unclear: !!(e.unclear || e.clarity === 'unclear' || e.clarity === 'vague' || e.clarity === 'joking' || e.clarity === 'hedged'),
+          unclear: !!(e.unclear || e.vague || e.joking || e.joke || e.hedged || /^(unclear|vague|joking|joke|hedged|hedged-only|sarcastic)$/i.test(String(e.clarity || e.tone || ''))),
           campaign: !!e.campaign
         });
       });
@@ -148,7 +148,7 @@
     if (!tl.length) return null;
     if (changed(tl)) return 'changed';
     var dates = {}, directional = 0;
-    tl.forEach(function (e) { if (e.direction) { directional++; dates[e.sortDate || ('#' + e._i)] = 1; } });
+    tl.forEach(function (e) { if (e.direction && !e.unclear) { directional++; dates[e.sortDate || ('#' + e._i)] = 1; } });
     if (directional >= 2 && Object.keys(dates).length >= 2) return 'solid';
     return 'thin';
   }
@@ -309,7 +309,7 @@
     return r;
   }
 
-  function phrase(issueKey, direction) {
+  function plainDirection(issueKey, direction) {
     try {
       var S = window.PDXIssueScope;
       if (S && typeof S.directionPhrase === 'function') {
@@ -317,9 +317,19 @@
         if (p) return p;
       }
     } catch (e) {}
-    return direction === 'support' ? 'Supports' : direction === 'oppose' ? 'Opposes' : '';
+    // Same wording when the page does not load issue-scope.js.
+    if (issueKey === 'epstein_files_transparency') {
+      if (direction === 'support') return 'Wants the files released';
+      if (direction === 'oppose') return 'Against forcing the files out';
+    }
+    return '';
+  }
+  function phrase(issueKey, direction) {
+    var p = plainDirection(issueKey, direction);
+    return p || (direction === 'support' ? 'Supports' : direction === 'oppose' ? 'Opposes' : '');
   }
   function hasPhrase(issueKey) {
+    if (plainDirection(issueKey, 'support')) return true;
     try {
       var S = window.PDXIssueScope;
       return !!(S && typeof S.directionPhrase === 'function' && S.directionPhrase(issueKey, 'support'));

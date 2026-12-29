@@ -2764,7 +2764,7 @@
         var pmScoreWrap;
         if(_waR&&_waR.publishable&&_waR.verdict){
           var _wv=_waR.verdict;
-          pmScoreWrap='<div class="pm-card-score-wrap"><div class="pm-card-score" style="color:'+(_wv.color||'#9fb4d4')+';">'+(_wv.ico||'⚖')+'</div><div class="pm-card-score-label">Word vs Action</div><div class="pm-card-score-norec" style="color:'+(_wv.color||'#647a9c')+';">'+_wv.label+'</div></div>';
+          pmScoreWrap='<div class="pm-card-score-wrap"><div class="pm-card-score" style="color:'+(_wv.color||'#9fb4d4')+';">'+(_wv.ico||'⚖')+'</div><div class="pm-card-score-label">Word vs Action</div><div class="pm-card-score-norec" style="color:'+(_wv.color||'#647a9c')+';">'+_wv.label+'</div>'+(window.PDXStanceTimeline?window.PDXStanceTimeline.counterHtml(id):'')+'</div>';
         } else {
           var _waSub=(_waR&&_waR.coverage&&_waR.coverage.word>0)?'Not enough record yet':'No stated positions yet';
           pmScoreWrap='<div class="pm-card-score-wrap"><div class="pm-card-score pm-card-score-na">—</div><div class="pm-card-score-label">Word vs Action</div><div class="pm-card-score-norec">'+_waSub+'</div></div>';

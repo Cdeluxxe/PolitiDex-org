@@ -1763,8 +1763,16 @@
       // text is a sourced quote, otherwise what they did), the votes on the topic as the
       // main evidence, then one plain line on the bill. The explainer lives on the bill
       // card. Every section is its own tinted panel with its own icon.
-      var sp = rec.stance ? STANCE_PILL[rec.stance] : null;
-      var sf = '800 36px ' + SANS, sw = sp ? measure(rec.stance, sf) + 40 + 44 : 0;
+      var TL = window.PDXStanceTimeline;
+      var tli = TL && rec.pid && rec.issueKey ? TL.info(rec.pid, rec.issueKey) : null;
+      var shownStance = rec.stance;
+      if (tli && tli.explicit && (tli.current === 'support' || tli.current === 'oppose')) shownStance = tli.current === 'support' ? 'SUPPORTS' : 'OPPOSES';
+      var sp = shownStance ? STANCE_PILL[shownStance] : null;
+      var shownWord = shownStance;
+      if (TL && TL.hasPhrase(rec.issueKey) && (shownStance === 'SUPPORTS' || shownStance === 'OPPOSES')) {
+        shownWord = TL.phrase(rec.issueKey, shownStance === 'SUPPORTS' ? 'support' : 'oppose').toUpperCase();
+      }
+      var sf = '800 36px ' + SANS, sw = sp ? measure(shownWord, sf) + 40 + 44 : 0;
       var topicChips = (rec.topics || []).map(function (t) {
         var tc = familyColor(t.key);
         return { label: t.label, bg: tc.soft, line: tc.color, ink: tc.ink, color: tc.color, dot: true };
@@ -1775,13 +1783,18 @@
       if (sp) {
         ops.push({ op: 'pill', x: hx, y: y, w: sw, h: 76, fill: sp.bg, line: sp.line, lw: 3, r: 18 });
         ops.push({ op: 'dot', x: hx + 32, y: y + 38, r: 9, fill: sp.c });
-        text(rec.stance, hx + 58, y + 51, sf, sp.c);
+        text(shownWord, hx + 58, y + 51, sf, sp.c);
         if (topicChips.length === 1 && sw + 18 + chipW(topicChips[0]) <= hw) {
           chips(topicChips, hx + sw + 18, y + 12, hw - sw - 18);
           y += 76 + 18;
         } else {
           y += 76 + 14;
           if (topicChips.length) y = chips(topicChips, hx, y, hw) + 12;
+        }
+        if (tli && tli.strengthWords) {
+          var nFlip = TL.flipsFor(rec.pid).length;
+          text(tli.strengthWords + (nFlip ? ' · Changed stances: ' + nFlip : ''), hx, y + 20, '600 24px ' + COND, INK2, 'left');
+          y += 40;
         }
       } else if (topicChips.length) {
         y = chips(topicChips, hx, y, hw) + 12;
@@ -4453,6 +4466,14 @@
       var fc = familyColor(key);
       var side = clean(r.side || r.pattern || 'Split');
       var kind = /oppos|against/i.test(side) ? 'opp' : (/support|for|advanc/i.test(side) ? 'sup' : 'spl');
+      var shareTL = window.PDXStanceTimeline;
+      var shareInfo = shareTL && id && key && r.hasStance !== false ? shareTL.info(id, key) : null;
+      if (shareTL && shareTL.hasPhrase(key)) {
+        if (/^supports$/i.test(side)) { kind = 'sup'; side = shareTL.phrase(key, 'support'); }
+        else if (/^opposes$/i.test(side)) { kind = 'opp'; side = shareTL.phrase(key, 'oppose'); }
+      }
+      var cov = clean(r.covText || (r.hasStance === false ? 'No stated stance · voting record only' : 'Stated stance on file'));
+      if (shareInfo && shareInfo.strengthWords) cov += ' · ' + shareInfo.strengthWords;
       return {
         key: key,
         label: lbl,
@@ -4460,7 +4481,7 @@
         ink: fc.ink || fc.color,
         rgb: rgbOf(fc.color),
         hasStance: r.hasStance !== false,
-        covText: clean(r.covText || (r.hasStance === false ? 'No stated stance · voting record only' : 'Stated stance on file')),
+        covText: cov,
         side: side,
         detail: clean(r.detail || r.tally),
         kind: kind

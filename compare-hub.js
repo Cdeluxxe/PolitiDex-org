@@ -2564,7 +2564,7 @@
             (function(){ var tp = (typeof window._pdxTenurePill === 'function') ? window._pdxTenurePill(d) : ''; return tp ? '<div class="pdx-snap-tenure">' + tp + '</div>' : ''; })() +
             '<div class="pdx-snap-badges">' + statusBadge + statusChip + depthBadge + unopposed + party + (opts.badges || '') + '</div>' +
           '</div>' +
-          (opts.hideScore ? '' : scoreBlock) +
+          (opts.hideScore ? '' : scoreBlock + (window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '')) +
         '</div>' +
         statusBanner +
         metrics +
@@ -8791,7 +8791,7 @@
             '<span class="rel-sig-lbl">Word vs Action</span>' +
             '<span class="rel-sig-val" style="color:' + (waCol || '#9fb4d4') + ';">' + _relSigEsc(waVal) + '</span>' +
             (waDen ? '<span class="rel-sig-den">' + _relSigEsc(waDen) + '</span>' : '') +
-          '</button>';
+          '</button>' + (window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '');
       }
 
       // ── The reader's own issues, same read, narrower scope ──
