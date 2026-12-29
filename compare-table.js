@@ -924,6 +924,8 @@
           try {
             const wa = window.PDXWordAction;
             if (wa && typeof wa.read === 'function') r = wa.read(pid, p);
+            const bf = window.PDXBranchFair;
+            if (bf && typeof bf.comparisonRead === 'function') r = bf.comparisonRead(pid, r);
           } catch (e) {}
           return { name: p.name, r };
         });
@@ -1075,6 +1077,7 @@
           const executiveHtml = executiveBF.executiveCompareHtml(pid);
           if (executiveHtml) return executiveHtml;
         }
+        if (executiveBF && typeof executiveBF.comparisonRead === 'function') r = executiveBF.comparisonRead(pid, r);
       } catch (e) {}
       const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
           <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
@@ -1746,6 +1749,7 @@
         return { pct: allScore.pct, verdict: allVerdict, tested: (allRead.coverage && allRead.coverage.tested) || 0 };
       }
       var r = WA.read(pid, p);
+      if (execBF && typeof execBF.comparisonRead === 'function') r = execBF.comparisonRead(pid, r);
       if (!r || !r.publishable || r.pct === null || r.pct === undefined) return null;
       return { pct: r.pct, verdict: r.verdict, tested: (r.coverage && r.coverage.tested) || 0 };
     } catch (e) { return null; }

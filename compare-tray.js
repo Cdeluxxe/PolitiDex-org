@@ -308,6 +308,8 @@
     try {
       var wa = window.PDXWordAction;
       if (wa && isFn(wa.read)) r = wa.read(pid, d);
+      var bf = window.PDXBranchFair;
+      if (bf && isFn(bf.comparisonRead)) r = bf.comparisonRead(pid, r);
     } catch (e) {}
     if (r && r.publishable && r.verdict && r.verdict.label) {
       return r.verdict.label + ((r.few && r.few.label) ? ' · ' + r.few.label : '');

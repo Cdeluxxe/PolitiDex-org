@@ -542,6 +542,21 @@
     return out;
   }
 
+  // Comparison shows the same published All Votes score as the legislator's profile.
+  function comparisonRead(pid, r) {
+    if (!r || !r.publishable || typeof r.pct !== 'number' || !r.verdict) return r;
+    if (r.verdict.key === 'flag') return r;
+    try {
+      var VR = root.PDXVotingRecord;
+      if (!VR || typeof VR.billFocusCounts !== 'function' || !VR.billFocusCounts(pid)) return r;
+      var e = lensScores(pid).all;
+      if (!e || typeof e.pct !== 'number' || !isFinite(e.pct)) return r;
+      var out = Object.assign({}, r, { pct: e.pct });
+      if (typeof root._pdxHeadlineDescriptor === 'function') out.verdict = root._pdxHeadlineDescriptor(r.verdict, e.pct);
+      return out;
+    } catch (err) { return r; }
+  }
+
   // Compare and tray cells: both executive scores, each read from its own view.
   function executiveCompareHtml(pid) {
     if (!executiveLenses(pid)) return null;
@@ -711,6 +726,7 @@
     classifyBranchForBenchmark: classifyBranchForBenchmark,
     lensScores: lensScores,
     executiveCompareHtml: executiveCompareHtml,
+    comparisonRead: comparisonRead,
     topicRamps: topicRamps,
     bundledDropBills: bundledDropBills
   };
