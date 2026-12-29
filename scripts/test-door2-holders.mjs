@@ -332,7 +332,7 @@ const HOLD = {};
     "the House seat names UT-1's member on a UT-2 ballot seat");
   ok(!HOLD.house.statewide, "the House seat is marked statewide");
 
-  eq((HOLD.statesenate.pids || []).join(","), "jstevenson",
+  eq((HOLD.statesenate.pids || []).join(","), "tamara_tran_kaysville",
     "the State Senate seat does not resolve to the SD-6 incumbent");
   eq((HOLD.statehouse.pids || []).join(","), "defay_h15",
     "the State House seat does not resolve to the HD-15 incumbent");
@@ -383,7 +383,7 @@ const BAND = band(W);
   ok(BAND.length > 500, "the band painted nothing");
   const BT = strip(BAND);
   [["lee", "Mike Lee"], ["curtis", "John Curtis"], ["cox", "Spencer Cox"],
-   ["maloy", "Celeste Maloy"], ["jstevenson", "Jerry Stevenson"]].forEach(([pid, name]) => {
+   ["maloy", "Celeste Maloy"], ["tamara_tran_kaysville", "Tamara Tran"]].forEach(([pid, name]) => {
     const p = W.CMP_DATA[pid];
     has(BT, (p && p.name) || name, `${pid} is not named in the band`);
   });
@@ -621,7 +621,7 @@ section("7 · A non-Utah reader keeps their gaps and gets no Utah names");
   });
 
   const ob = strip(band(oh));
-  ["Blake Moore", "Celeste Maloy", "Jerry Stevenson", "Ariel Defay", "Mike Lee", "Spencer Cox"]
+  ["Blake Moore", "Celeste Maloy", "Jerry Stevenson", "Tamara Tran", "Ariel Defay", "Mike Lee", "Spencer Cox"]
     .forEach((n) => lacks(ob, n, `an Ohio reader is shown Utah's ${n}`));
   has(ob, "Not resolved for your area yet",
     "an unmapped district does not say so for an Ohio reader");

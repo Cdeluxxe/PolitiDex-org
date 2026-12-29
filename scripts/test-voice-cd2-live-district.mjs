@@ -266,10 +266,12 @@ section("5 · the other cards");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const cf = voicePage(CLEARFIELD).list();
-  has(cardFor(cf, "State Senate District 6"), ">Jerry Stevenson</a>", "Clearfield SD-6 names Jerry Stevenson");
-  has(cardFor(cf, "State House District 14"), ">Karianne Lisonbee</a>", "Clearfield HD-14 names Karianne Lisonbee");
+  // Jan. 1, 2027: these cards name the new sitting members, not the former ones.
+  has(cardFor(cf, "State Senate District 6"), ">Tamara Tran</a>", "Clearfield SD-6 names Tamara Tran");
+  no(cardFor(cf, "State Senate District 6"), "Jerry Stevenson", "Clearfield SD-6 no longer names Jerry Stevenson");
+  has(cardFor(cf, "State House District 14"), ">John Taylor</a>", "Clearfield HD-14 names John Taylor");
   has(cardFor(voicePage(LAYTON).list(), "State House District 16"),
-    'Sitting member: <a class="pdxvr-name" href="/p/tlee">Trevor Lee</a>', "Layton HD-16 names Trevor Lee");
+    'Sitting member: <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Bob J Stevenson</a>', "Layton HD-16 names Bob J Stevenson");
   has(cardFor(voicePage(LAYTON_15).list(), "State House District 15"),
     'Sitting member: <a class="pdxvr-name" href="/p/defay_h15">Ariel Defay</a>', "Layton HD-15 names Ariel Defay");
   const w = makeSandbox();

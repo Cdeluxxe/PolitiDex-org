@@ -233,13 +233,13 @@ section("3 · no named row: the on-file sentence stays, and never says yet");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("4 · HD-16 still names Trevor Lee, HD-15 still names Ariel Defay");
+section("4 · HD-16 names Bob J Stevenson from January 1, 2027, HD-15 still names Ariel Defay");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const pg = voicePage(LAYTON);
   settle(pg);
   has(cardFor(pg.list(), "State House District 16"),
-    'Sitting member: <a class="pdxvr-name" href="/p/tlee">Trevor Lee</a>', "HD-16 names Trevor Lee");
+    'Sitting member: <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Bob J Stevenson</a>', "HD-16 names Bob J Stevenson");
   const pg15 = voicePage(LAYTON_15);
   settle(pg15);
   has(cardFor(pg15.list(), "State House District 15"),
