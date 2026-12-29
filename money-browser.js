@@ -324,6 +324,41 @@
     });
   }
 
+
+  function oldWealthCard(row) {
+    var api = window.PDXWealthCards;
+    if (!api || typeof api.html !== "function" || typeof api.ranked !== "function") return "";
+    var ranked = api.ranked();
+    var id = row.cardId || row.pid;
+    var idx = -1;
+    for (var i = 0; i < ranked.length; i++) {
+      if (ranked[i].id === id || ranked[i].id === row.pid) { idx = i; break; }
+    }
+    if (idx < 0) return "";
+    var wrap = document.createElement("div");
+    wrap.innerHTML = api.html(ranked[idx], idx);
+    var node = wrap.firstElementChild;
+    if (!node) return "";
+    var href = personHref(row.pid);
+    node.removeAttribute("onclick");
+    node.classList.remove("animate-on-scroll");
+    node.style.opacity = "1";
+    node.style.transform = "none";
+    if (href) {
+      node.setAttribute("data-pdx-money-href", href + "#money");
+      node.setAttribute("role", "link");
+      node.setAttribute("tabindex", "0");
+    }
+    node.querySelectorAll("[onclick]").forEach(function (el) {
+      var oc = el.getAttribute("onclick") || "";
+      if (oc.indexOf("showProfile") >= 0 && href) {
+        el.removeAttribute("onclick");
+        el.setAttribute("data-pdx-money-href", href + "#money");
+      }
+    });
+    return "<div class=\"mb-rich\">" + node.outerHTML + "</div>";
+  }
+
   function cardHtml(mod, row) {
     if (mod.id === "funding" && row.rich && richFunding[row.pid]) {
       var node = richFunding[row.pid].cloneNode(true);
@@ -351,11 +386,18 @@
       if (href) { node.setAttribute("role", "link"); node.setAttribute("tabindex", "0"); }
       return "<div class=\"mb-rich\">" + node.outerHTML + "</div>";
     }
+    if (mod.id === "wealth" && row.estimate) {
+      var built = oldWealthCard(row);
+      if (built) return built;
+    }
     if (mod.id === "wealth" && row.rich && richWealth[row.cardId || row.pid]) {
       var w = richWealth[row.cardId || row.pid].cloneNode(true);
       var wh = personHref(row.pid);
       w.removeAttribute("onclick");
       if (wh) w.setAttribute("data-pdx-money-href", wh + "#money");
+      w.classList.remove("animate-on-scroll");
+      w.style.opacity = "1";
+      w.style.transform = "none";
       return "<div class=\"mb-rich\">" + w.outerHTML + "</div>";
     }
     if (mod.id === "lobbying" && state.view === "bills") return mod.billCard(row);
@@ -425,7 +467,14 @@
     var cards = rows.slice(0, shown).map(function (r) { return cardHtml(mod, r); }).join("");
     var more = shown < rows.length ? "<button type=\"button\" class=\"mb-more\" id=\"mb-more\">Show more</button>" : "";
     var count = "Showing " + shown + " of " + rows.length;
-    root.innerHTML = "<div class=\"mb-tabs\" role=\"tablist\">" + tabs + "</div>" + views +
+    var legend = "";
+    if (mod.id === "wealth") {
+      legend = "<div class=\"mb-legend\" aria-label=\"Wealth growth legend\">" +
+        "<span><i style=\"background:#f87171\"></i>Red Flag (High Growth)</span>" +
+        "<span><i style=\"background:#fb923c\"></i>Watch (Moderate)</span>" +
+        "<span><i style=\"background:#4ade80\"></i>Low / Declining Growth</span></div>";
+    }
+    root.innerHTML = "<div class=\"mb-tabs\" role=\"tablist\">" + tabs + "</div>" + views + legend + 
       "<div class=\"mb-quick\"><span>Quick views</span>" + quick + "</div>" + filters +
       "<p class=\"mb-count\" id=\"mb-count\">" + count + "</p>" +
       (data.note ? "<p class=\"mb-note\">" + esc(data.note) + "</p>" : "") +
@@ -535,7 +584,10 @@
       ".mb-rich{grid-column:1/-1}" +
       "@media(min-width:720px){.mb-filters{grid-template-columns:2fr 1fr 1fr 1fr}.mb-grid{grid-template-columns:1fr 1fr}.mb-rich{grid-column:1/-1}}" +
       "@media(min-width:1040px){.mb-grid{grid-template-columns:1fr 1fr 1fr}.mb-rich{grid-column:1/-1}}" +
-      "#follow-the-money .mb-old,#wealth-leaderboard .mb-old{display:none!important}";
+      "#follow-the-money .mb-old,#wealth-leaderboard .mb-old{display:none!important}" +
+      ".mb-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;margin:.35rem 0 .55rem}" +
+      ".mb-legend span{display:inline-flex;align-items:center;gap:.35rem;color:#9fb4d4;font:700 .68rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}" +
+      ".mb-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:999px}";
     document.head.appendChild(st);
   }
 
@@ -574,8 +626,29 @@
     });
     captureRich();
     loadTab("funding");
+    function refreshRich() {
+      if (state.tab !== "funding" && state.tab !== "wealth") return;
+      if (document.activeElement && document.activeElement.id === "mb-q") return;
+      render();
+    }
+    var gridWatch = document.getElementById("wl-grid");
+    if (gridWatch && window.MutationObserver) {
+      new MutationObserver(function () { refreshRich(); }).observe(gridWatch, { childList: true, subtree: true });
+    }
+    var fundWatch = document.getElementById("ftm-grid");
+    if (fundWatch && window.MutationObserver) {
+      new MutationObserver(function () { refreshRich(); }).observe(fundWatch, { childList: true, subtree: true });
+    }
+    var tries = 0;
+    var waitWealth = setInterval(function () {
+      tries += 1;
+      if (window.PDXWealthCards || tries > 40) {
+        clearInterval(waitWealth);
+        if (window.PDXWealthCards) refreshRich();
+      }
+    }, 150);
     var lastRich = richSignature();
-    [400, 1500, 3500].forEach(function (ms) {
+    [400, 1500, 3500, 7000].forEach(function (ms) {
       setTimeout(function () {
         var sig = richSignature();
         if (sig === lastRich) return;
