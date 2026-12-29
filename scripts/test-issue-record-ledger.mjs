@@ -30,7 +30,7 @@
 //      that key. Nothing on this surface re-reads the record, and the bands are a
 //      partition: the five counts sum to the census.
 //   3. THE ORDER IS THE PATTERN, NOT THE CONSISTENCY RANKING. Bands print in the
-//      index's own fixed order; inside a band it is acts judged, then acts held,
+//      index's own fixed order; inside "Advanced it" / "Cut against it" it leads with that side's count, then its share; after that, and in every other band, it is acts judged, then acts held,
 //      then name; and the sequence is provably not buildRanking's.
 //   4. THE RESOLVER. "land preserve", "lands preserve", "lands_preserve" and
 //      "Protect Public Lands" all land on the same key. An unknown key resolves to
@@ -446,15 +446,26 @@ section("3 · The order is the pattern, not the consistency ranking");
       "the tail folded above a pattern band");
   }
 
-  // Inside a band: acts judged, then acts held, then name. Never a reading.
+  // Inside a band, never a reading. "Advanced it" leads with the most
+  // advanced acts and "Cut against it" with the most acts against, then the
+  // share of judged acts on that side. After that, and for every other band:
+  // acts judged, then acts held, then name.
   const misordered = [];
+  const sideOf = (band) => (band.id === "advanced" ? "adv" : band.id === "against" ? "opp" : "");
+  const shareOf = (r, side) => { const d = (r.adv || 0) + (r.opp || 0); return d ? (r[side] || 0) / d : 0; };
+  const before = (a, b, side) => {
+    if (side) {
+      if ((a[side] || 0) !== (b[side] || 0)) return (a[side] || 0) > (b[side] || 0);
+      if (shareOf(a, side) !== shareOf(b, side)) return shareOf(a, side) > shareOf(b, side);
+    }
+    if (a.judged !== b.judged) return a.judged > b.judged;
+    if (a.held !== b.held) return a.held > b.held;
+    return String(a.name).localeCompare(String(b.name)) <= 0;
+  };
   for (const band of led.bands) {
     for (let i = 1; i < band.rows.length; i++) {
       const a = band.rows[i - 1], b = band.rows[i];
-      const okPair = a.judged > b.judged ||
-        (a.judged === b.judged && a.held > b.held) ||
-        (a.judged === b.judged && a.held === b.held && String(a.name).localeCompare(String(b.name)) <= 0);
-      if (!okPair) misordered.push(`${band.id}: ${a.name} before ${b.name}`);
+      if (!before(a, b, sideOf(band))) misordered.push(`${band.id}: ${a.name} before ${b.name}`);
     }
   }
   eq(misordered.slice(0, 5).join(" | "), "", `${misordered.length} pair(s) are out of the band's own order`);
