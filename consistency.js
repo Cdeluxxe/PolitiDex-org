@@ -768,7 +768,12 @@
     }
     var docId = String(a.documentId || '');
     add(docId);
-    add(a.title);
+    // The title is deliberately NOT an identifier. A title can be ordinary topic
+    // words ("Hiring Freeze", "Ratepayer Protection Pledge"), and a card whose
+    // source is a different document, such as a campaign speech, often uses those
+    // same words. Matching on the title held the Jan 20, 2025 hiring-freeze memo
+    // out of testing the Oct 22, 2016 Gettysburg hiring-freeze promise. Source
+    // identity is checked separately in execCircular by URL and register number.
     add(a.measureNumber);
     // "Executive Order 14257" is cited in prose as "EO 14257" and, in an evidence
     // line, often as the bare number.
@@ -844,11 +849,50 @@
           if (!s || !s.issueKey || _execSaidCache[s.issueKey]) continue;
           var raw = [s.topic, s.text, s.evidence, s.source && s.source.label, s.source && s.source.url]
             .filter(Boolean).join(' ').toLowerCase();
-          _execSaidCache[s.issueKey] = { plain: raw, squeezed: raw.replace(/[\s.]/g, '') };
+          // The card's own source document, for the source-identity check. Only the
+          // primary source counts: extra entries in `sources` can be supporting
+          // evidence attached later (an executive order that backs the card), and
+          // that does not make the card drawn from that order.
+          var urls = [];
+          if (s.source && s.source.url) urls.push(String(s.source.url));
+          _execSaidCache[s.issueKey] = { plain: raw, squeezed: raw.replace(/[\s.]/g, ''), urls: urls };
         }
       } catch (e) {}
     }
     return _execSaidCache[issueKey] || null;
+  }
+
+  // SOURCE IDENTITY. The card and the action are the same document when they share
+  // a source URL, or when both links carry the same Federal Register document
+  // number or GovInfo package id. Topic or title wording is not source identity.
+  function execDocKeys(url) {
+    var out = [];
+    var u = String(url || '').toLowerCase();
+    if (!u) return out;
+    var fr = /federalregister\.gov\/documents\/\d{4}\/\d{2}\/\d{2}\/(\d{4}-\d{4,6})/.exec(u);
+    if (fr) out.push('fr:' + fr[1]);
+    var gp = /govinfo\.gov\/content\/pkg\/([a-z0-9-]+)/.exec(u);
+    if (gp) out.push('govinfo:' + gp[1]);
+    return out;
+  }
+  function execNormUrl(url) {
+    return String(url || '').trim().toLowerCase().replace(/[#?].*$/, '').replace(/\/+$/, '');
+  }
+  function execSameSource(a, said) {
+    var urls = (said && said.urls) || [];
+    if (!urls.length) return false;
+    var actionUrls = [a.sourceUrl].concat((a.status || []).map(function (st) { return st && st.sourceUrl; })).filter(Boolean);
+    var actionKeys = [];
+    if (a.frDocumentNumber) actionKeys.push('fr:' + String(a.frDocumentNumber).toLowerCase());
+    for (var i = 0; i < actionUrls.length; i++) actionKeys = actionKeys.concat(execDocKeys(actionUrls[i]));
+    for (var j = 0; j < urls.length; j++) {
+      var cu = execNormUrl(urls[j]);
+      if (!cu) continue;
+      for (var k = 0; k < actionUrls.length; k++) if (cu === execNormUrl(actionUrls[k])) return true;
+      var ck = execDocKeys(urls[j]);
+      for (var m = 0; m < ck.length; m++) if (actionKeys.indexOf(ck[m]) !== -1) return true;
+    }
+    return false;
   }
 
   // THE CIRCULARITY GUARD, per action→issue pair. PDXWordAction's third rule is
@@ -870,6 +914,7 @@
       return { circular: true, why: 'declared', note: mapping.circularNote || '' };
     }
     if (!said) return { circular: false };
+    if (execSameSource(a, said)) return { circular: true, why: 'same_source_document' };
     var ids = execIdentifiersCached(a);
     if (execNamesDocument(said.plain, ids)) return { circular: true, why: 'card_names_document' };
     if (execNamesDocument(said.squeezed, execIdentifiersSquashed(a))) {
@@ -3707,6 +3752,19 @@
       '.pdxgap-branch-dot{width:0.5rem;height:0.5rem;border-radius:50%;background:var(--pdx-ic,#94A3B8);box-shadow:0 0 6px var(--pdx-ic,#94A3B8);}' +
       '.pdxgap-sheet .pdxgap-hrow>.pdxgap-title,.pdxgap-sheet .pdxgap-hrow>.pdxgap-titlerow{order:4;grid-column:1 / -1;margin:0 0 0.45rem;}' +
       '.pdxgap-sheet .pdxgap-title{color:#f8f4e6;}' +
+      // Core topic above, the issue branching off it below (Dec 29, 2026).
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-branch.pdxgap-tree{display:flex;justify-self:stretch;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:0.86rem;font-weight:700;letter-spacing:0;text-transform:none;color:#e8eefc;}' +
+      '.pdxgap-tree-core{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0.25rem 0.45rem;min-height:1.75rem;max-width:100%;color:#e8eefc;text-decoration:none;line-height:1.25;}' +
+      '.pdxgap-tree .pdxgap-branch-dot{flex:none;width:0.7rem;height:0.7rem;margin-left:0.15rem;}' +
+      '.pdxgap-tree-name{font-family:"Barlow",system-ui,sans-serif;}' +
+      'a.pdxgap-tree-core:hover .pdxgap-tree-name,a.pdxgap-tree-core:focus-visible .pdxgap-tree-name{text-decoration:underline;}' +
+      'a.pdxgap-tree-core:focus-visible,a.pdxgap-coretag:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:0.3rem;}' +
+      '.pdxgap-coretag{display:inline-flex;align-items:center;gap:0.2rem;padding:0.08rem 0.5rem;border-radius:999px;border:1px solid var(--pdx-ic,#94A3B8);background:var(--pdx-ic-soft,rgba(148,163,184,0.14));color:var(--pdx-ic-ink,#cbd5e1);font-family:"Barlow Condensed",sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;line-height:1.25;text-transform:uppercase;text-decoration:none;white-space:nowrap;}' +
+      'a.pdxgap-tree-core:hover .pdxgap-coretag,a.pdxgap-coretag:hover{background:var(--pdx-ic-wash,rgba(148,163,184,0.26));}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-branch.pdxgap-tree-self{margin:0 0 0.3rem;padding:0;border:0;background:none;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-titlerow,.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title{position:relative;margin:0.3rem 0 0.6rem 1.6rem;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-titlerow::before,.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title::before{content:"";position:absolute;left:calc(-1.1rem - 1px);top:-0.6rem;width:1rem;height:calc(50% + 0.6rem);box-sizing:border-box;border-left:2px solid var(--pdx-ic,#94A3B8);border-bottom:2px solid var(--pdx-ic,#94A3B8);border-bottom-left-radius:0.55rem;pointer-events:none;}' +
+      '.pdxgap-sheet .pdxgap-hrow>.pdxgap-tree+.pdxgap-title::before{left:calc(-1.1rem - 5px);}' +
       '.pdxgap-sheet .pdxgap-title.pdxc-ic{border-left-color:var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,transparent),transparent 70%);}' +
       '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:10;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
       '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:11;}' +
@@ -18027,6 +18085,7 @@
     return '<div class="pdxlg-find" style="--c:' + f.color + '">' +
       '<span>' + esc(findLabel) + '</span>' +
       (f.q ? '<span class="pdxlg-find-q">' + esc('— ' + f.q) + '</span>' : '') +
+      _gapFlipPillHtml(r && r.pid, r && r.key) +
     '</div>';
   }
 
@@ -23203,7 +23262,31 @@
       inner = _orStanceChip(pid, issueKey, _GAP_STANCE_LEAD, pc) +
         (pc ? '<span class="pdx-stance-sep" aria-hidden="true"> · </span>' : '') + statedStanceNoteHtml(s, pc);
     }
-    return '<span class="pdxgap-stance"' + statedStanceAttrs(s) + '>' + inner + '</span>' + covLine;
+    // FLIPPED TOPIC: the stated stance label names both positions with years
+    // ("Was: … (2019), now: … (2024)"), and one short line under it says which
+    // position the score is measured against. Display only; scores unchanged.
+    var flipBasis = '';
+    try {
+      var TLf = window.PDXStanceTimeline;
+      if (TLf && typeof TLf.flipStanceLabel === 'function' && typeof TLf.flipFor === 'function' && TLf.flipFor(pid, issueKey)) {
+        var fl = TLf.flipStanceLabel(pid, issueKey);
+        var sideTxt = esc(s.sideLabel || '');
+        if (fl && sideTxt && inner.indexOf(sideTxt) >= 0) {
+          inner = inner.replace(sideTxt, esc(fl));
+          inner = inner.replace(/class="(pdxor-stance|pdxgap-locker-said|pdx-stance-line)([ "])/, 'class="$1 pdxtl-flip-label$2');
+          if (typeof TLf.flipBasisHtml === 'function') flipBasis = TLf.flipBasisHtml(pid, issueKey) || '';
+          // Directly under the label itself, ahead of the source note.
+          var chipEnd = /<span class="(?:pdxor-stance|pdxgap-locker-said|pdx-stance-line) pdxtl-flip-label[\s\S]*?<\/span>/.exec(inner);
+          if (flipBasis && chipEnd) {
+            var at = chipEnd.index + chipEnd[0].length;
+            inner = inner.slice(0, at) + flipBasis + inner.slice(at);
+            flipBasis = '';
+            var placed = true;
+          }
+        }
+      }
+    } catch (eF) { flipBasis = ''; }
+    return '<span class="pdxgap-stance"' + statedStanceAttrs(s) + '>' + inner + flipBasis + '</span>' + covLine;
   }
   // ── THE DRAWER, AS A SOURCED STORY ──────────────────────────────────────────
   // The drawer runs top to bottom in one order: the header row (issue, stated
@@ -23251,9 +23334,16 @@
   // THE STANCE SIGNAL — what kind of stance the header's position is: a curated
   // card or a pipeline read, and how strong. The same entry the header prints
   // (statedStance), so the two can never disagree. No stance → nothing.
-  function _gapSignalHtml(s) {
+  function _gapSignalHtml(s, pid, issueKey) {
     if (!s) return '';
     var bits = [s.signalLabel];
+    var note = '';
+    try { if (pid && window.PDXStanceTimeline && window.PDXStanceTimeline.positionNote) note = window.PDXStanceTimeline.positionNote(pid, issueKey, s.side); } catch (e) { note = ''; }
+    // On a flipped topic the line under the stated stance already says what the
+    // score is measured against, so the Position line does not repeat it.
+    var flippedHere = false;
+    try { flippedHere = !!(pid && window.PDXStanceTimeline && typeof window.PDXStanceTimeline.flipFor === 'function' && window.PDXStanceTimeline.flipFor(pid, issueKey)); } catch (e3) { flippedHere = false; }
+    if (note && !flippedHere) bits = [note];
     if (s.source === 'pipeline' && s.note) bits.push(s.note);
     return '<div class="pdxgap-sig" data-pdxgap-sec="connections" data-pdxgap-sig="' + escAttr(s.signal) + '">' +
       '<span class="pdxgap-sec-k">Position</span> ' +
@@ -23402,6 +23492,14 @@
   //     and never backs one).
   // One entry per link, in that order. No stance → no evidence, because there is
   // nothing for it to back. [] means the section is omitted.
+  // A stance timeline card can carry the latest direction while the stated side
+  // is the scored anchor (stance-timeline.js). Its sources still belong here.
+  function _gapTimelineCardBacks(pid, issueKey, c, side) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      return !!(c && c.timeline && TL && typeof TL.cardBacksSide === 'function' && TL.cardBacksSide(pid, issueKey, c, side));
+    } catch (e) { return false; }
+  }
   function _gapEvidence(pid, issueKey, s) {
     var out = [], seen = {};
     if (!s || !pid || !issueKey) return out;
@@ -23426,7 +23524,7 @@
           var c = list[i];
           if (!c || c.issueKey !== issueKey) continue;
           var st = c.issueStance || c.pos || 'mixed';
-          if (st === s.side) cards.push(c);
+          if (st === s.side || _gapTimelineCardBacks(pid, issueKey, c, s.side)) cards.push(c);
         }
         cards.forEach(function (c) {
           var srcs = Array.isArray(c.sources) && c.sources.length ? c.sources : (c.source ? [c.source] : []);
@@ -23680,10 +23778,52 @@
   }
   function _gapQpStatement(ev) {
     if (!Array.isArray(ev)) return null;
+    if (ev.timelineProof) return ev.timelineProof;
     for (var i = 0; i < ev.length; i++) if (_gapQpIsStatement(ev[i])) return ev[i];
     return null;
   }
+  // With a dated stance timeline, the lead quote is the politician's own
+  // statement that matches the stated side. Reuses the evidence item for that
+  // same source so it is not listed twice. Cards with no timeline are untouched.
+  function _gapQpUseTimeline(pid, issueKey, st, ev) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!st || !TL || typeof TL.proofFor !== 'function') return ev;
+      var p = TL.proofFor(pid, issueKey, st.side);
+      if (!p) return ev;
+      var q = String(p.quote || '').replace(/\s+/g, ' ').trim();
+      if (!q || _gapQpIsJargon(q)) return ev;
+      var hit = null;
+      for (var i = 0; i < ev.length; i++) if (ev[i] && ev[i].url === p.sourceUrl) { hit = ev[i]; break; }
+      var label = p.sourceLabel || p.sourceType || 'Source';
+      var item = { url: p.sourceUrl, label: label, said: p.date, from: 'stance', summary: q, timelineSaid: true,
+        video: (hit && hit.video) || _gapVideoOf({ source: { url: p.sourceUrl }, timestamp: p.timestamp }) };
+      var out = ev.map(function (x) { return x === hit ? item : x; });
+      out.timelineProof = item;
+      // A flipped timeline holds both sides. The short list keeps at most one
+      // more statement on the stated side; every source stays in full details
+      // and in the Evidence section.
+      if (typeof TL.flipFor === 'function' && TL.flipFor(pid, issueKey) && typeof TL.sourcesForSide === 'function') {
+        var backing = TL.sourcesForSide(pid, issueKey, st.side);
+        out.timelineRest = out.filter(function (x) { return x !== item && x && backing[x.url]; }).slice(0, 1);
+      }
+      return out;
+    } catch (e) { return ev; }
+  }
+  // A timeline quote that holds several quoted parts (a question and its answer)
+  // keeps its own quotation marks.
+  function _gapQpQuoted(x, quote) {
+    if (x && x.timelineSaid && x.multiQuote) return esc(quote);
+    return '“' + esc(quote) + '”';
+  }
   function _gapQpQuoteText(x) {
+    if (x && x.timelineSaid) {
+      var tq = x.summary;
+      var one = /^“([^“”]+)”$/.exec(tq) || /^"([^"]+)"$/.exec(tq);
+      if (one) return one[1].trim();
+      x.multiQuote = /[“”"]/.test(tq);
+      return tq;
+    }
     var c = _gapQpCleanSnippet(x && x.summary);
     if (!c) c = String((x && x.summary) || '').replace(/\s+/g, ' ').trim();
     var q = _gapQpExtractQuote(c) || c;
@@ -23694,7 +23834,7 @@
     return '<div class="' + cls + '" data-pdxgap-qp-said-src="1">' +
       '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
         (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
-      (x.date || x.said ? ' <span class="pdxgap-qp-date">· ' + esc(x.said || x.date) + '</span>' : '') +
+      (x.date || x.said ? ' <span class="pdxgap-qp-date">· ' + esc(x.timelineSaid ? _gapDateText(x) : (x.said || x.date)) + '</span>' : '') +
     '</div>';
   }
   function _gapQpLeadHtml(pid, issueKey, st, ev) {
@@ -23703,7 +23843,7 @@
     var out = '<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1">';
     if (sx) {
       var quote = _gapQpQuoteText(sx);
-      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1">“' + esc(quote.length > 320 ? _gapQpClip(quote) : quote) + '”</blockquote>';
+      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1">' + _gapQpQuoted(sx, quote.length > 320 ? _gapQpClip(quote) : quote) + '</blockquote>';
       out += _gapQpSrcHtml(sx, 'pdxgap-qp-said-cite');
       out += '</div>';
       return out;
@@ -23772,13 +23912,25 @@
         }).join('') + '</ul>' +
       '</section>';
   }
+  // FLIPPED TOPICS. Quick proof opens with the earlier and later positions, and
+  // those two quotes are not repeated anywhere else in the block.
+  function _gapFlipTL(pid, issueKey) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!pid || !issueKey || !TL || typeof TL.flipProofHtml !== 'function' || typeof TL.repeatsFlipQuote !== 'function' || typeof TL.flipFor !== 'function') return null;
+      return TL.flipFor(pid, issueKey) ? TL : null;
+    } catch (e) { return null; }
+  }
   function _gapQuickProofHtml(pid, issueKey, st, t) {
     var ev = [];
+    var flipTL = _gapFlipTL(pid, issueKey);
     try { ev = _gapEvidenceFor(pid, issueKey, st) || []; } catch (e) { ev = []; }
     // Votes are the formal record's: the table under this block lists them, and
     // Quick proof carries only a door down to it — never a vote line of its own.
     var acts = (t && t.acts) || 0;
-    if (!ev.length && !acts) return '';
+    var hasTlProof = false;
+    if (!ev.length && !acts && st) { try { hasTlProof = !!(window.PDXStanceTimeline && window.PDXStanceTimeline.proofFor && window.PDXStanceTimeline.proofFor(pid, issueKey, st.side)); } catch (eT) {} }
+    if (!ev.length && !acts && !hasTlProof && !flipTL) return '';
     // Every non-vote item the Evidence section lists, in the same order. With no
     // stated stance the group is the official statements ON THIS TOPIC, said so;
     // with none at all, one plain line says the votes are all there is.
@@ -23794,13 +23946,39 @@
     if (st && ev.length > 1) {
       ev = ev.filter(function (x) { return _gapQpIsStatement(x); }).concat(ev.filter(function (x) { return !_gapQpIsStatement(x); }));
     }
+    ev = _gapQpUseTimeline(pid, issueKey, st, ev);
     var leadHtml = _gapQpLeadHtml(pid, issueKey, st, ev);
-    var evHtml = ev.length
+    var folded = !!(ev.timelineRest && ev.length - 1 > ev.timelineRest.length);
+    var flipLead = '', flipRest = null, flipShown = [];
+    if (flipTL) {
+      try {
+        var fSide = (st && (st.side === 'support' || st.side === 'oppose')) ? st.side : positionStance(pid, issueKey);
+        flipLead = flipTL.flipProofHtml(pid, issueKey, { basis: fSide,
+          countHtml: evCount ? '<span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span>' : '' }) || '';
+        if (flipLead) {
+          var fresh = function (x) { return x && !x.timelineSaid && !flipTL.repeatsFlipQuote(pid, issueKey, x.url, x.summary); };
+          var others = ev.filter(fresh);
+          flipShown = (ev.timelineRest || others.filter(function (x) { return _gapQpIsStatement(x); })).filter(fresh).slice(0, 1);
+          flipRest = others.filter(function (x) { return flipShown.indexOf(x) < 0 || _gapQpClip(_gapQpCleanSnippet(x.summary)) !== _gapQpCleanSnippet(x.summary); });
+        }
+      } catch (eF) { flipLead = ''; flipRest = null; }
+    }
+    var evHtml = flipLead
+      ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' + flipLead +
+          (flipShown.length ? '<ul class="pdxgap-qp-list">' + flipShown.map(function (x) {
+            var clean = _gapQpCleanSnippet(x.summary);
+            return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' + (x.video ? ' data-pdxgap-qp-ev-video="1"' : '') + '>' +
+              (clean ? '<span class="pdxgap-qp-sn">' + esc(_gapQpClip(clean)) + '</span> ' : '') +
+              '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+                (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
+              (_gapDateText(x) ? ' <span class="pdxgap-qp-date">· ' + esc(_gapDateText(x)) + '</span>' : '') + '</li>';
+          }).join('') + '</ul>' : '') + '</div>'
+      : ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
           leadHtml +
-          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).filter(function (x) { return !(st && leadHtml && x === _gapQpStatement(ev)); }).map(function (x) {
+          '<ul class="pdxgap-qp-list">' + (ev.timelineRest || ev.slice(0, evShown)).filter(function (x) { return !(st && leadHtml && x === _gapQpStatement(ev)); }).map(function (x) {
             var clean = _gapQpCleanSnippet(x.summary);
             if (clean && _gapQpClip(clean) !== clean) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
@@ -23838,18 +24016,29 @@
     // clipped, so the quote is on the sheet once.
     var saidFull = _lgOnFor(pid, issueKey) ? _dosSaidHtml(_dosRowFor(pid, issueKey)) : '';
     var fullBody = '';
-    if (qpClipped) {
-      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.map(function (x) {
+    if (flipLead) {
+      // The card's own summary usually retells both quotes.
+      var fRow = saidFull ? _dosRowFor(pid, issueKey) : null;
+      var fSaid = fRow && fRow.stance ? String(fRow.stance.text || '') : '';
+      if (!fSaid || /^\s*changed (position|stance)/i.test(fSaid) || flipTL.repeatsFlipQuote(pid, issueKey, '', fSaid)) saidFull = '';
+      if (flipRest.length) fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + flipRest.map(function (x) {
+        return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
+          (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
+          '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+            (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
+      }).join('') + '</ul>';
+    } else if (qpClipped || folded) {
+      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.filter(function (x) { return !x.timelineSaid; }).map(function (x) {
         return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
           (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
           '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
             (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
       }).join('') + '</ul>';
     }
-    var sxFull = st ? _gapQpStatement(ev) : null;
+    var sxFull = st && !flipLead ? _gapQpStatement(ev) : null;
     if (sxFull) {
       fullBody = '<div class="pdxgap-qp-said-full" data-pdxgap-qp-said-full="1"><div class="pdxlg-said-k">In their own words</div>' +
-        '<blockquote class="pdxgap-qp-quote">“' + esc(_gapQpQuoteText(sxFull)) + '”</blockquote>' +
+        '<blockquote class="pdxgap-qp-quote">' + _gapQpQuoted(sxFull, _gapQpQuoteText(sxFull)) + '</blockquote>' +
         _gapQpSrcHtml(sxFull, 'pdxgap-qp-said-cite') + '</div>' + fullBody;
     }
     fullBody += saidFull;
@@ -23876,8 +24065,7 @@
     return '<section class="pdxgap-qp" data-pdxgap-qp="1" data-pdxfp-stance="' + escAttr(issueKey) + '" data-pdxgap-qp-ev-n="' + ev.length + '"' +
         ' data-pdxgap-qp-votes-n="' + vl.length + '">' +
         '<div class="pdxgap-qp-h"><span aria-hidden="true">🧾</span> Quick proof</div>' +
-        p2Summary +
-        evHtml +
+        (flipLead ? evHtml + p2Summary : p2Summary + evHtml) +
         full +
         (more.length ? '<div class="pdxgap-qp-foot">' + more.join('') + '</div>' : '') +
       '</section><!--/pdxgap-qp-->';
@@ -23946,7 +24134,7 @@
   // share card is the same branch, in the same colour, as everywhere else on the
   // site. Display only. An unmapped key gets the neutral "Other issue" pill
   // rather than a borrowed branch.
-  function _gapBranchPillHtml(issueKey) {
+  function _gapBranchPillHtml(issueKey, pid, lbl) {
     var IC = window.PDXIssueColors;
     if (!IC || typeof IC.getIssueColor !== 'function' || !issueKey) return '';
     var t = null;
@@ -23954,10 +24142,29 @@
     if (!t || !t.label) return '';
     var style = '';
     try { style = IC.styleFor(issueKey) || ''; } catch (e2) { style = ''; }
-    return '<span class="pdxgap-branch' + (t.mapped ? ' pdxc-ic' : ' pdxgap-branch-other') + '"' +
+    // HIERARCHY. The core topic sits on top with a "Core Topic" tag that opens
+    // its page, and the issue title branches off it below. A sheet that IS the
+    // core topic carries only the tag.
+    var core = !!(t.mapped && t.key);
+    var href = '';
+    if (core) {
+      try {
+        var F = window.PDXIssueFamily;
+        if (F && typeof F.isCore === 'function' && F.isCore(t.key)) href = _issueFileHref(t.key, pid);
+      } catch (e3) { href = ''; }
+    }
+    var bare = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var self = core && issueKey === t.key && (!lbl || bare(lbl) === bare(t.label) || bare(lbl) === bare(t.key));
+    var open = '<span class="pdxgap-branch' + (t.mapped ? ' pdxc-ic' : ' pdxgap-branch-other') + (core ? (self ? ' pdxgap-tree-self' : ' pdxgap-tree') : '') + '"' +
       ' data-pdxgap-branch="' + escAttr(t.key || 'other') + '"' +
-      (style ? ' style="' + style + '"' : '') + '>' +
-      '<span class="pdxgap-branch-dot" aria-hidden="true"></span>' + esc(t.label) + '</span>';
+      (style ? ' style="' + style + '"' : '') + '>';
+    var dot = '<span class="pdxgap-branch-dot" aria-hidden="true"></span>';
+    if (!core) return open + dot + esc(t.label) + '</span>';
+    var link = href ? ' href="' + escAttr(href) + '" data-pdxgap-core="' + escAttr(t.key) + '" title="' + escAttr('Open the core topic ' + t.label) + '"' : '';
+    var tag = 'Core Topic' + (href ? ' <span aria-hidden="true">›</span>' : '');
+    if (self) return open + (href ? '<a class="pdxgap-coretag"' + link + '>' + tag + '</a>' : '<span class="pdxgap-coretag">' + tag + '</span>') + '</span>';
+    var inner = dot + '<span class="pdxgap-tree-name">' + esc(t.label) + '</span><span class="pdxgap-coretag">' + tag + '</span>';
+    return open + (href ? '<a class="pdxgap-tree-core"' + link + '>' + inner + '</a>' : '<span class="pdxgap-tree-core">' + inner + '</span>') + '</span>';
   }
   // The sheet itself (.pdxgap-sheet) sits OUTSIDE the HTML _gapViewHtml returns,
   // and custom properties only inherit downwards. So the card's branch colour
@@ -23975,6 +24182,54 @@
     return '<style data-pdxgap-isc-skin="1">#pdxc-gap-back .pdxgap-sheet{' + style + '}</style>';
   }
 
+  // CHANGED STANCE block and pill for the issue sheet (stance-timeline.js owns
+  // the flip detection and the markup). Display only; scoring is untouched.
+  function _gapFlipPillHtml(pid, issueKey) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!pid || !issueKey || !TL || typeof TL.flipPillHtml !== 'function') return '';
+      return TL.flipPillHtml(pid, issueKey) || '';
+    } catch (e) { return ''; }
+  }
+  function _gapChangedStanceHtml(pid, issueKey, row, t) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!TL || typeof TL.sheetFlipHtml !== 'function' || typeof TL.flipFor !== 'function') return '';
+      var f = TL.flipFor(pid, issueKey);
+      if (!f) return '';
+      var opts = {};
+      // The side the header states and the score is measured against.
+      var st = statedStance(pid, issueKey);
+      var basis = (st && (st.side === 'support' || st.side === 'oppose')) ? st.side : positionStance(pid, issueKey);
+      if (basis === 'support' || basis === 'oppose') opts.basis = basis;
+      if (st && opts.basis === st.side) opts.noteAbove = true;
+      var score = row && row.verdict && typeof row.verdict.score === 'number' ? row.verdict.score : null;
+      if (score === null) { try { var ov = officialIssue(pid, issueKey); if (ov && typeof ov.score === 'number') score = ov.score; } catch (e2) {} }
+      if (typeof score === 'number') opts.score = score;
+      if (t && t.acts > 0 && !_DOS_LEDGER_NO_SIDE[issueKey]) {
+        var adv = Number(t.advances) || 0, opp = Number(t.opposes) || 0;
+        // "For issue" backs a stance that supports the issue; "against issue" backs
+        // one that opposes it. Read against the scored side, not the later position.
+        if (typeof TL.scoredSide === 'function') { opts.advances = adv; opts.opposes = opp; }
+        opts.backs = (opts.basis || f.direction) === 'oppose' ? opp : adv;
+        opts.judged = adv + opp;
+      }
+      if (_gapFlipTL(pid, issueKey)) {
+        opts.compact = true;
+        opts.lead = _GAP_STANCE_LEAD;
+        if (st) {
+          opts.stanceAttrs = statedStanceAttrs(st);
+          // The source is in Quick proof; keep the note only when it adds something.
+          var extra = '';
+          if (st.source !== 'pipeline' && st.note && !(st.url && TL.repeatsFlipQuote(pid, issueKey, st.url, ''))) extra = statedStanceNoteHtml(st, true);
+          else if (st.consistency) extra = _consistencyChip(st.consistency) || '';
+          opts.extraHtml = extra;
+        }
+      }
+      return TL.sheetFlipHtml(pid, issueKey, opts) || '';
+    } catch (e) { return ''; }
+  }
+
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
     var say = saydoIssue(pid, issueKey);
@@ -23984,6 +24239,8 @@
     // same entry the person-file "Said" list and Word vs Action print, with the
     // same side, signal and source note. No entry → no stance in this slot.
     var stance = _gapStanceHtml(pid, issueKey);
+    // On a flipped topic the compact Changed stance card carries the stated stance.
+    if (_gapFlipTL(pid, issueKey) && statedStance(pid, issueKey)) stance = '';
     // The row model, resolved once for this whole sheet. Everything the dossier says
     // about the verdict, the depth, the composition and where the issue lands in the
     // profile score is read off this — the sheet computes no opinion of its own.
@@ -24135,12 +24392,13 @@
     // sits after the stance and the record door, never ahead of them.
     var _noSide = false;
     try { _noSide = _lgOn && _dosFinding(_dosRow, _lgT).rule === 'no_side'; } catch (e) { _noSide = false; }
+    if (!_lgOn) _verdictHtml = (_verdictHtml || '') + _gapFlipPillHtml(pid, issueKey);
     var _metaHtml = (stance || '') + _verdictHtml;
     var head =
       '<div class="pdxgap-h pdxgap-h2">' +
         _gapBrandHtml() +
         '<div class="pdxgap-hrow" data-pdxgap-sec="header">' +
-          _gapBranchPillHtml(issueKey) +
+          _gapBranchPillHtml(issueKey, pid, lbl) +
           _issueTitleHtml(issueKey, lbl, _titleAttr, pid) +
           '<div class="pdxgap-meta pdxgap-hmeta"' + (_noSide ? ' data-pdxgap-noside="1"' : '') + '>' + _metaHtml + '</div>' +
         '</div>' +
@@ -24396,7 +24654,11 @@
       // (related-issues.js): every issue the map relates to this one, with a
       // stated line and / or a record line for each, then WHERE THIS CONFLICTS.
       // Read-only; each part is '' when it has nothing to say.
-      _gapSignalHtml(_st) +
+      _gapSignalHtml(_st, pid, issueKey) +
+      // CHANGED STANCE (stance-timeline.js): when this topic holds a flip, the
+      // earlier and later positions and why the verdict carries the flip, right
+      // under the stated stance and before Words vs. action. '' when there is none.
+      _gapChangedStanceHtml(pid, issueKey, _dosRow, _lgT) +
       // THE FORMAL RECORD FIRST — the section header, the tally and the ledger,
       // then Related issues and Evidence below it.
       '<div class="pdxgap-sec-h pdxgap-recsec" data-pdxgap-sec="record">Formal record</div>' +

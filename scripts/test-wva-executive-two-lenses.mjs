@@ -91,18 +91,25 @@ Object.assign(ui, {
   noteDeckRotation() {},
   execOnly: pid => executive.includes(pid),
   esc: s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"),
-  deckFromSlots: null, lensExplainOpen: false, deckTipHtml: () => ""
+  deckFromSlots: null, lensExplainOpen: false, deckTipHtml: () => "", headerLensRead: () => ({ counts: { tested: 12 } })
 });
 vm.createContext(ui);
-vm.runInContext(["executiveLenses", "executiveExplainer", "lensControlsHtml"].map(extract).join("\n"), ui);
+vm.runInContext(["executiveLenses", "executiveBody", "executiveExplainer", "executiveInfoHtml", "lensChecksHtml", "lensEarlyHtml", "lensControlsHtml"].map(extract).join("\n"), ui);
 const labels = html => [...html.matchAll(/<span class="lb">([^<]*)<\/span>/g)].map(m => m[1]);
 
 for (const pid of executive) {
   eq(VR.usesExecutiveLenses(pid), true, pid + " is executive");
   const html = ui.lensControlsHtml(pid, "all");
   eq(labels(html), ["All Actions", "Bills Signed or Vetoed"], pid + " has exactly two toggles");
-  eq((html.match(/<button /g) || []).length, 2, pid + " renders two toggle buttons");
-  eq((html.match(/class="pdxv3-exec-explain"/g) || []).length, 2, pid + " explains each toggle");
+  eq((html.match(/<button [^>]*data-pdxv3-exec-toggle/g) || []).length, 2, pid + " renders two toggle buttons");
+  eq((html.match(/class="pdxv3-exec-explain"/g) || []).length, 0, pid + " toggles carry no description");
+  eq((html.match(/class="pdxv3-lens-note"/g) || []).length, 1, pid + " has one Showing line");
+  for (const b of html.match(/<button [^>]*data-pdxv3-exec-toggle[\s\S]*?<\/button>/g)) {
+    eq(/Everything this official did|Only the bills|Early record/.test(b.replace(/title="[^"]*"/, "")), false, pid + " compact toggle text");
+  }
+  eq(/pdxv3-lens-note[\s\S]*Only the bills/.test(ui.lensControlsHtml(pid, "bundled")), true, pid + " Showing line follows the toggle");
+  eq((html.match(/data-pdxv3-execinfo-btn="1" aria-expanded="false"/g) || []).length, 1, pid + " has one info button");
+  eq(/role="tooltip"[^>]*>Executive orders and other actions[^<]*can score differently\.</.test(html), true, pid + " info popover explains the two views");
   eq(names(pid, "all").length, 6, pid + " All Actions includes the whole record");
   eq(names(pid, "bundled"), ["signed narrow", "vetoed broad"], pid + " Bills counts only mapped signings and vetoes");
   const c = VR.billFocusCounts(pid);

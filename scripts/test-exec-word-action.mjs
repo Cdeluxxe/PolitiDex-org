@@ -271,7 +271,26 @@ const ids14154 = XA.identifiers({ documentId: "Executive Order 14154", title: "U
 ok(ids14154.indexOf("executive order 14154") !== -1, "guard: the full document id is an identifier");
 ok(ids14154.indexOf("eo 14154") !== -1, "guard: the short 'EO nnnnn' form is an identifier");
 ok(ids14154.indexOf("14154") !== -1, "guard: the bare number is an identifier");
-ok(ids14154.indexOf("unleashing american energy") !== -1, "guard: the title is an identifier");
+// The title is not an identifier: a title can be ordinary topic words ("Hiring Freeze"),
+// and a card sourced to a different document, such as a campaign speech, uses the same words.
+ok(ids14154.indexOf("unleashing american energy") === -1, "guard: the title is not an identifier, because title words are not source identity");
+{
+  // The Jan 20, 2025 hiring-freeze memo must test the hiring-freeze promise, whose source
+  // is the Oct 22, 2016 Gettysburg speech, a different document.
+  const pool = XA.forIssue(PID, "federal_workforce_cuts");
+  for (const doc of ["Presidential Memorandum, 90 FR 8247", "Presidential Memorandum, 82 FR 8493"]) {
+    ok(pool.items.some((it) => it.documentId === doc),
+      `guard: ${doc} (Hiring Freeze) tests the Gettysburg hiring-freeze promise instead of being held as circular`);
+    ok(!pool.held.some((h) => h.documentId === doc && h.reason === "circular"),
+      `guard: ${doc} is not held as circular on title words`);
+  }
+  const said = XA.saidText(PID, "federal_workforce_cuts");
+  ok(said && Array.isArray(said.urls) && said.urls.some((u) => /gettysburg/i.test(u)),
+    "guard: the hiring-freeze card's own source is the 2016 Gettysburg speech");
+  // Source identity still holds a pair when the card's own source IS the action.
+  const memo = SEED.actions[PID].find((a) => a.documentId === "Presidential Memorandum, 90 FR 8247");
+  ok(memo && memo.sourceUrl, "guard: the 2025 hiring-freeze memo has a source URL");
+}
 const idsPL = XA.identifiers({ documentId: "Public Law 119-21", measureNumber: "H.R. 1" });
 ok(idsPL.indexOf("119-21") !== -1, "guard: the public-law number is an identifier");
 ok(idsPL.indexOf("h.r. 1") !== -1, "guard: the measure number is an identifier");
@@ -980,9 +999,31 @@ for (const k of Object.keys(XA.SCOPES)) {
   // actually came out apart — see scopeStripHtml's `why`.
   has(card, "the whole record, every term — this one counted inside it",
     "card: the slice no longer says it is counted inside the score above");
-  if (typeof sr.current.pct === "number" && sr.delta !== 0) {
-    has(card, "which is why the two can differ",
-      "card: the slice never says why the two figures can differ — the question a second number asks");
+  // The standalone current-term slice was intentionally replaced by the compact
+  // term selector: All · 45th · 47th, with All selected by default. A reader who
+  // wants the current term taps its own pill, so the strip itself shows each
+  // term's figure instead of a sentence explaining why a slice differs.
+  {
+    const strip = (card.match(/<div class="pdxwa-terms"[\s\S]*?<\/div>/) || [""])[0];
+    ok(strip.length > 0, "card: the All / 45th / 47th term selector is missing");
+    lacks(card, "pdxwa-slice", "card: the replaced current-term slice strip is back");
+    const pills = [...strip.matchAll(/data-pdxwa-term="([^"]+)"[^>]*aria-pressed="(true|false)"><span class="pdxwa-term-l">([^<]+)<\/span> <b>([^<]*)<\/b>/g)]
+      .map((m) => ({ term: m[1], on: m[2] === "true", label: m[3], pct: m[4] }));
+    eq(pills.map((x) => x.label).join(" · "), "All · 45th · 47th",
+      `card: the term selector does not read All · 45th · 47th (got ${pills.map((x) => x.label).join(" · ")})`);
+    ok(pills.length > 0 && pills[0].term === "all" && pills[0].on && pills.slice(1).every((x) => !x.on),
+      "card: the term selector does not default to All");
+    for (const x of pills) {
+      ok(/^\d+(\.\d+)?%$/.test(x.pct), `card: the ${x.label} pill shows no percentage (got "${x.pct}")`);
+    }
+    const cur = pills.find((x) => x.term === String(sr.term));
+    ok(!!cur, `card: the term selector has no pill for the current term (${sr.term})`);
+    if (cur && typeof sr.current.pct === "number") {
+      eq(cur.pct, `${Math.round(sr.current.pct * 10) / 10}%`,
+        `card: the ${cur.label} pill does not show the current-term figure`);
+    }
+    ok(card.indexOf('class="pdxwa-num-v"') < card.indexOf('class="pdxwa-terms"'),
+      "card: the term selector is rendered before the main number");
   }
   // The difference is stated against the number it is a difference from, by value, so
   // a reader does not have to scroll back up and subtract.
