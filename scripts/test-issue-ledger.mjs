@@ -1574,7 +1574,7 @@ section("14 · the harvest — every stored did, read against the effect rule");
     const [y, n] = tl;
     const shape = k.startsWith("H.") ? new RegExp(`; the House agreed to it ${y}-${n}\\.$`)
       : y < n ? new RegExp(`^Would have used .+; the Senate refused to discharge it ${y}-${n}\\.$`)
-      : new RegExp(`^Would use .+; the Senate voted ${y}-${n} to discharge it\\.$`);
+      : new RegExp(`^Would have .+; the Senate voted ${y}-${n} to discharge it, then blocked it(?: 47-50)?\\.$`); // both carried discharges were later blocked (2026-01-14, 2026-06-24)
     return shape.test(v) ? "" : `does not end on the archive's tally ${y}-${n} in the shape its outcome allows`;
   };
   must(WAR.length > 0, "no War Powers effect line is stored");

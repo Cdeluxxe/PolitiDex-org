@@ -55,7 +55,7 @@ const LABELS = {
   immigration:          "🛬 Immigration Levels",
   gun_rights:           "🔫 Gun Rights",
   rights_safety_balance:"⚖️ Rights + Common-Sense Safety",
-  war_powers:           "⚔️ Congress and War Powers",
+  guard_authority:           "🪖 Who Commands the National Guard",
   healthcare:           "🏥 Health Care",
 };
 
@@ -72,7 +72,7 @@ const LOPSIDED    = "gun_rights";            // 6 judged, 5 procedural / 1 full 
                                              //   a split by the old curator-weight
                                              //   sums, and uncitable either way
 const BALANCE_KEY = "rights_safety_balance"; // suppressed: no pole to advance
-const NO_POLE_KEY = "war_powers";            // suppressed: contested authority
+const NO_POLE_KEY = "guard_authority";            // suppressed: contested authority
 const SPOKEN_KEY  = "healthcare";            // a stated position exists
 
 let seq = 0;

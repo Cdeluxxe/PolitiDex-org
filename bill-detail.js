@@ -1302,7 +1302,7 @@
     if (stage && TL_STAGE_MOTION[stage] != null && !/^(?:introduced|referred|reported)/i.test(s)) return TL_STAGE_MOTION[stage];
     return 0;
   }
-  var TL_NO_POLE = { guard_authority: 1, states_federal_power: 1, war_powers: 1, tariffs_authority: 1, civil_service_control: 1,
+  var TL_NO_POLE = { guard_authority: 1, states_federal_power: 1, tariffs_authority: 1, civil_service_control: 1,
     state_standing: 1, homeless: 1, medical_freedom: 1, crypto_cbdc: 1, datacenter_water: 1, datacenter_power: 1,
     tariffs_prices: 1, tariffs_growth: 1, iran_policy: 1, ukraine_policy: 1, yemen_policy: 1, venezuela_policy: 1 };
   function tlNoSide(k) {

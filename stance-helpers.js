@@ -1729,7 +1729,6 @@
     var _RD_NO_POLE = {
       guard_authority: 1,      // 🪖 Who Commands the National Guard
       states_federal_power: 1, // 🗺 Whose Rule Governs: State or Federal
-      war_powers: 1,           // ⚔️ Congress and War Powers
       tariffs_authority: 1,    // ⚖️ Tariffs & Trade Authority
       civil_service_control: 1,// 🗂 Control of the Civil Service
       state_standing: 1,       // 🗽 States Suing Washington

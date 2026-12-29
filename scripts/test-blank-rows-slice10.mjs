@@ -331,7 +331,7 @@ function check(src, ledger, { pids = ALL_PIDS, base = null } = {}) {
     // when the act's other lines already do).
     if (!sibLines.length) ok(!tallies(s).length, `${k}: names a tally on an act with no other line`);
     if (sibLines.length) {
-      const tail = s.includes(";") ? s.slice(s.lastIndexOf(";")) : "";
+      const tail = (s.includes(";") ? s.slice(s.lastIndexOf(";")) : "").replace(", then the Senate rejected it.", "."); // H.Con.Res. 89 failed in the Senate 49-50 on 2026-09-24
       ok(sibLines.some(([, v]) => v.endsWith(tail) && tail), `${k}: does not end on the roll the act's other lines use`);
     }
     // 4 · source

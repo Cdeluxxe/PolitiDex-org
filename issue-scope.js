@@ -184,7 +184,8 @@
     },
     war_powers: {
       inn: 'Whether a vote of Congress is required before U.S. forces are committed to hostilities — war-powers resolutions, force authorisations, and the privileged resolutions that force the question.',
-      out: 'Whether to intervene at all (Diplomacy & Restraint). Members hold the two independently: several who want the U.S. out of a conflict on the merits also vote against the war-powers resolution, and several institutionalists want the vote taken and would then vote yes.'
+      out: 'Whether to intervene at all (Diplomacy & Restraint). Members hold the two independently: several who want the U.S. out of a conflict on the merits also vote against the war-powers resolution, and several institutionalists want the vote taken and would then vote yes.',
+      pole: 'Advanced = Congress must authorize before U.S. forces are committed to hostilities. Against = the President may commit forces to hostilities without a vote of Congress.'
     },
     judicial_check: {
       inn: 'The reach of a court’s order against the executive branch — nationwide and universal injunctions, contempt, equitable relief, judge-shopping rules.',
@@ -493,8 +494,8 @@
   // written out rather than filtered through noPole() at load time on purpose: this
   // file may be parsed before stance-helpers.js publishes its table, and a
   // load-order-dependent stamp is a bug that only shows up in one script order.
-  // war_powers, state_standing and guard_authority sit in that table and get the
-  // refusal instead — read() enforces that precedence whatever is stamped here.
+  // state_standing and guard_authority sit in that table and get the
+  // refusal instead (war_powers left it on Dec 29, 2026 and carries its own pole) — read() enforces that precedence whatever is stamped here.
   ['judicial_check', 'power_of_purse', 'congress_oversight']
     .forEach(function (k) { if (SCOPE[k] && !SCOPE[k].pole) SCOPE[k].pole = MECH_POLE; });
 

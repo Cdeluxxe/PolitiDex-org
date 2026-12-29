@@ -13997,9 +13997,9 @@
       more: 'The only resolution in this wave that names no theatre: it reaches any hostilities Congress has not authorized, wherever they are, which makes it the widest withdrawal question on file here. The saving clause preserves defense against an attack under way or imminent, so a yea was not a vote to leave forces exposed. The discharge motion was rejected 48-51 on 2025-10-08 (roll 119/1/555) with one senator not recorded, and a rejected discharge ends the measure — no vote on passage ever came.'
     },
     'S.J.Res. 83|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'What this row adds to a member’s file is that they were present on a question of authorization, not where they stood on it. The instrument reached a vote at all only through the privileged track the War Powers Resolution creates, which is why the committee’s refusal to report it did not settle the matter. Roll 119/1/555, rejected 48-51 on 2025-10-08.'
+      did: 'Would have pulled U.S. forces out of fighting against newly designated terrorist groups, countries where they operate, and drug cartels unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 48-51 on 2025-10-08 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight against newly designated terrorist groups or drug cartels. A vote against it leaves that decision with the President.',
+      more: 'It covered groups designated as terrorists on or after February 20, 2025, the countries where they operate, and non-state groups that traffic illegal drugs. It followed the September 2025 strike on a boat accused of carrying drugs. Military support for law enforcement in authorized anti-drug operations would still have been allowed. Roll 119/1/555, rejected 48-51 on 2025-10-08.'
     },
     'S.J.Res. 83|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from any hostilities that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 48-51 on 2025-10-08.',
@@ -14016,9 +14016,9 @@
       more: 'The first of two Venezuela resolutions here. The discharge motion fell 49-51 on 2025-11-06 (roll 119/1/608) with the full chamber recorded, and because a rejected discharge ends the measure this ballot is the only record of where a senator stood on this text. The second Venezuela resolution reached the floor two months later and its motion carried, so both are mapped: the two rolls do not hold the same set of positions.'
     },
     'S.J.Res. 90|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory on the widest reading of the wave’s subject: fourteen of these instruments were voted in this Congress and every one of them arrived by discharge, so what the chip records is participation in that pattern. The theatre named in the operative section is Venezuela. Roll 119/1/608, rejected 49-51 on 2025-11-06, with every senator recorded.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 49-51 on 2025-11-06 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Venezuela. A vote against it leaves that decision with the President.',
+      more: 'This was the first Senate vote in this Congress on requiring approval for fighting in or against Venezuela. A similar resolution, S.J.Res. 98, came up two months later. Roll 119/1/608, rejected 49-51 on 2025-11-06.'
     },
     'S.J.Res. 90|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-51 on 2025-11-06.',
@@ -14031,9 +14031,9 @@
       more: 'The discharge motion carried 52-47 on 2026-01-08 (roll 119/2/5), one of only two in the wave to do so, so the recorded majority on this row sits on the withdrawal side. Nothing became law: no vote on passage followed, and the resolution fell later that month when a point of order against it was sustained. A point of order is a form this ledger does not admit, so the discharge motion stays the only recorded position on the merits.'
     },
     'S.J.Res. 98|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Venezuela, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'That the motion carried changes nothing about what this row prints, because it prints no direction at all — the chip is inventory whichever way the tally fell. What it does record is the second Venezuela vote of the Congress, taken two months after the first. Roll 119/2/5, agreed to 52-47 on 2026-01-08.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Venezuela unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 52-47 on 2026-01-08 to bring it out of committee, then blocked it on 2026-01-14 with a procedural objection.',
+      why: 'A vote to advance this resolution backs requiring Congress to approve before U.S. forces fight in or against Venezuela. A vote to stop it leaves that decision with the President.',
+      more: 'The Senate first voted 52-47 on 2026-01-08 to bring it out of committee (roll 119/2/5). On 2026-01-14 the Senate upheld an objection that the resolution did not qualify for the fast-track war powers process, on a 50-50 vote decided by the Vice President’s tie-breaking vote (roll 119/2/9). On that second vote a Yea blocked the resolution, so it is read the opposite way from an ordinary vote.'
     },
     'S.J.Res. 98|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Venezuela that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 52-47 on 2026-01-08.',
@@ -14046,9 +14046,9 @@
       more: 'The first Iran resolution in this Congress to reach a vote, rejected 47-53 on 2026-03-04 (roll 119/2/46) with every senator recorded. Ten more Iran resolutions were voted after it. Four Iran texts in all are mapped and seven are ingested with no mapping, because the same question asked again is not a second subject — runbook rule 34 admits a repeat only where the roll is the only record of somebody’s position.'
     },
     'S.J.Res. 104|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory, and on this measure the inventory is the point: the committee was never discharged, so there is no passage roll anywhere in the record and this motion is the whole documentary trace of the question. The theatre named in the operative section is Iran. Roll 119/2/46, rejected 47-53 on 2026-03-04.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 47-53 on 2026-03-04 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'Because the Senate would not bring it out of committee, there was no vote on final passage. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/46, rejected 47-53 on 2026-03-04.'
     },
     'S.J.Res. 104|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-53 on 2026-03-04.',
@@ -14061,9 +14061,9 @@
       more: 'Rejected 47-50 on 2026-04-30 (roll 119/2/113) with three senators not recorded — an absence is not a position, so those three files gain nothing from this roll rather than gaining a nay. The operative section names Iran, and the saving clause for an attack under way or imminent is the same one every resolution in the wave carries. A rejected discharge ended the measure.'
     },
     'S.J.Res. 184|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory, so the row is a record of attendance on the authorization question and prints no stance. This is the third Iran text of the wave to be mapped, and the reason it is mapped rather than withheld is that the set of senators recorded on it is not the set recorded on the others. Roll 119/2/113, rejected 47-50 on 2026-04-30.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 47-50 on 2026-04-30 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'This was one of several Senate votes in 2026 on requiring Congress to approve fighting in or against Iran. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/113, rejected 47-50 on 2026-04-30.'
     },
     'S.J.Res. 184|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 47-50 on 2026-04-30.',
@@ -14076,9 +14076,9 @@
       more: 'Rejected 49-50 on 2026-05-13 (roll 119/2/118), one vote short of discharge and the closest this question came to the floor before it got there. One senator was not recorded. Because the motion failed, the resolution never reached a vote on passage, and this ballot is the only place a senator’s position on the text appears.'
     },
     'S.J.Res. 163|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory. What it records is that the member was on the floor for the closest of the Iran discharge votes, decided by a single vote with one senator unrecorded. Roll 119/2/118, rejected 49-50 on 2026-05-13.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 49-50 on 2026-05-13 not to bring it out of committee.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'The Senate turned it down by a single vote, so there was no vote on final passage. The resolution used the fast-track process that lets senators force a vote on whether to bring a war powers measure out of committee. Roll 119/2/118, rejected 49-50 on 2026-05-13.'
     },
     'S.J.Res. 163|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, rejected 49-50 on 2026-05-13.',
@@ -14091,9 +14091,9 @@
       more: 'The second and last discharge motion in the wave to carry, agreed to 50-47 on 2026-05-19 (roll 119/2/129) with three senators not recorded. Discharge did not put the resolution on the floor: the Senate then rejected the motion to proceed to it, 47-50, and a motion to proceed is a form this ledger does not admit. So this roll is where the positions live, and the resolution did not pass.'
     },
     'S.J.Res. 185|119|war_powers': {
-      did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
-      why: 'This chip is inventory rather than a direction: it records that the member voted on a privileged war-powers instrument about Iran, and it prints no stance either way. Filed at 70 because the command is the withdrawal of forces rather than a change to the authorization machinery itself.',
-      more: 'Inventory, and unaffected by the fact that the motion carried — the chip prints no direction either way. It records participation in the last of the eleven Iran votes of the Congress. Roll 119/2/129, agreed to 50-47 on 2026-05-19.'
+      did: 'Would have pulled U.S. forces out of fighting in or against Iran unless Congress declared war or approved the use of force. Defending against an attack under way or imminent would still be allowed. The Senate voted 50-47 on 2026-05-19 to bring it out of committee, then voted 47-50 on 2026-06-24 not to take it up.',
+      why: 'A vote for this resolution backs requiring Congress to approve before U.S. forces fight in or against Iran. A vote against it leaves that decision with the President.',
+      more: 'The Senate first voted 50-47 on 2026-05-19 to bring it out of committee (roll 119/2/129). On 2026-06-24 it voted 47-50 against taking the resolution up (roll 119/2/192), so it never reached a vote on final passage.'
     },
     'S.J.Res. 185|119|strong_defense': {
       did: 'Directed the President to remove United States Armed Forces from hostilities in or against Iran that Congress had not authorized, saving only defense against an attack under way or imminent. The Senate reached it on a motion to discharge the Foreign Relations Committee, agreed to 50-47 on 2026-05-19.',
@@ -14126,9 +14126,9 @@
       more: 'Argued from the chip’s headline and pole rather than from its enumeration, because bail is not enumerated and reading it in by keyword is what runbook rule 41 forbids. Detention becomes mandatory for two classes of charge where a judge now assesses risk, and cash conditions release for a third; time in custody before trial is still time in custody. Passed 237-179 on 2025-11-19 (roll 119/1/298).'
     },
     'H.Amdt. 99|119|war_powers': {
-      did: 'Repealed the 2002 authorization for the use of military force against Iraq and the 1991 authorization that preceded it, as an amendment to the annual defense authorization bill. Agreed to 261-167 on 2025-09-10.',
-      why: 'This is the authorization machinery itself rather than one deployment: striking a standing authorization sends the decision to commit forces back to Congress. Primary at 100 because that is the whole of what the amendment does, and like every chip on this key it is inventory rather than a direction and prints no stance.',
-      more: 'Disposed of by a recorded vote on its own text rather than en bloc, which is what makes it an act this ledger can read at all; the parent defense authorization bill’s passage roll is a separate question on a separate subject and is not mapped here. Agreed to 261-167 on 2025-09-10 (roll 119/1/244). It is the only House roll in the wave on this chip, and the only measure anywhere in the wave that reaches the authorization machinery instead of a deployment.'
+      did: 'Repeals the 1991 and 2002 laws that let the President use military force against Iraq, so a new war there would need a fresh vote of Congress. The House added it to its annual defense bill 261-167 on 2025-09-10.',
+      why: 'A vote for this amendment backs returning the decision to use force to Congress. A vote against it keeps those old war authorizations in place.',
+      more: 'The House voted on this amendment by itself, separately from its vote on the full defense bill. Repealing both laws was the only thing this amendment did. Repealing both laws was the only thing this amendment did. Agreed to 261-167 on 2025-09-10 (roll 119/1/244).'
     },
     'H.Amdt. 99|119|restraint': {
       did: 'Struck two standing authorizations for the use of military force — the 2002 Iraq authorization and the 1991 authorization — out of the annual defense authorization bill’s text. Agreed to 261-167 on 2025-09-10.',
@@ -18827,11 +18827,11 @@
     // same act's Iran and restraint lines are separate. S.J.Res. 59 is mapped
     // here by a re-key and stores no `did` on this leaf, so it has no line.
     'S.J.Res. 83|119|war_powers':
-      'Would have used the War Powers Resolution to end any U.S. hostilities Congress had not authorized; the Senate refused to discharge it 48-51.',
+      'Would have used the War Powers Resolution to end strikes on new terror groups and cartels; the Senate refused to discharge it 48-51.',
     'S.J.Res. 90|119|war_powers':
       'Would have used the War Powers Resolution to end unauthorized U.S. hostilities against Venezuela; the Senate refused to discharge it 49-51.',
     'S.J.Res. 98|119|war_powers':
-      'Would use the War Powers Resolution to end unauthorized U.S. hostilities against Venezuela; the Senate voted 52-47 to discharge it.',
+      'Would have required authorization for Venezuela hostilities; the Senate voted 52-47 to discharge it, then blocked it.',
     'S.J.Res. 104|119|war_powers':
       'Would have used the War Powers Resolution to end unauthorized U.S. hostilities against Iran; the Senate refused to discharge it 47-53.',
     'S.J.Res. 184|119|war_powers':
@@ -18839,7 +18839,7 @@
     'S.J.Res. 163|119|war_powers':
       'Would have used the War Powers Resolution to end unauthorized U.S. hostilities against Iran; the Senate refused to discharge it 49-50.',
     'S.J.Res. 185|119|war_powers':
-      'Would use the War Powers Resolution to end unauthorized U.S. hostilities against Iran; the Senate voted 50-47 to discharge it.',
+      'Would have required authorization for Iran hostilities; the Senate voted 50-47 to discharge it, then blocked it 47-50.',
     'H.Amdt. 99|119|war_powers':
       'Added repeal of the 2002 and 1991 Iraq war authorizations to the House defense bill; the House agreed to it 261-167.',
     // America First. One line per member-voted act on this leaf whose pair stores
@@ -21130,7 +21130,7 @@
     'H.Con.Res. 108|119|war_powers':
       'Would have invoked the War Powers Resolution on Lebanon hostilities absent congressional authorization; the House rejected it 189-235.',
     'H.Con.Res. 89|119|war_powers':
-      'Would invoke the War Powers Resolution against hostilities with Iran absent congressional authorization; the House agreed to it 214-208.',
+      'Would end Iran hostilities absent congressional authorization; the House agreed to it 214-208, then the Senate rejected it.',
     'H.Con.Res. 113|119|strong_defense':
       'Would set national defense at $955,085,000,000 in new budget authority for fiscal year 2027; the House agreed to it 216-214.',
     'H.R. 1041|119|veterans':

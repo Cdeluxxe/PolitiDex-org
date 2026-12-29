@@ -187,10 +187,10 @@
     },
     table: {
       term: 'Motion to table', kind: 'Procedure', cat: 'Procedure — and why it counts less',
-      aka: ['to table', 'tabled'],
+      aka: ['to table', 'tabled', 'on the point of order s.j.res. 98'],
       short: 'A motion to set something aside permanently. It is the fastest way to kill a measure or an amendment without debating it.',
       long: 'Like a motion to recommit, the direction is inverted: a Yea to table is a vote to stop the thing being tabled.',
-      why: 'PolitiDex inverts these too, for the same reason — a Yea that killed a measure is not support for it.',
+      why: 'PolitiDex inverts these too, for the same reason — a Yea that killed a measure is not support for it. The same flip applies to the January 14, 2026 point of order that blocked the Venezuela war powers resolution (S.J.Res. 98), where a Yea was a vote against it.',
       see: ['recommit', 'procedural'], src: CONGRESS_GLOSSARY
     },
     previousquestion: {

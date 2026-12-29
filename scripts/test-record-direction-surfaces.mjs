@@ -177,7 +177,7 @@ const LABELS = {
   gov_regulation:       "📋 Government Regulation",
   immigration:          "🛬 Immigration Levels",
   rights_safety_balance:"⚖️ Rights + Common-Sense Safety",
-  war_powers:           "⚔️ Congress and War Powers",
+  guard_authority:           "🪖 Who Commands the National Guard",
   healthcare:           "🏥 Health Care",
   space_program:        "🚀 Space Program",
 };
@@ -190,7 +190,7 @@ const SOLO        = "border_security";       // 1 judged
 const EVEN_SPLIT  = "gov_regulation";        // 6 judged, 3/3 — counted, uncharacterised
 const SHORT_SPLIT = "immigration";           // 4 judged, 2/2 — under the counting depth
 const BALANCE_KEY = "rights_safety_balance"; // suppressed: no pole to advance
-const NO_POLE_KEY = "war_powers";            // suppressed: contested authority
+const NO_POLE_KEY = "guard_authority";            // suppressed: contested authority
 const SPOKEN_KEY  = "healthcare";            // a stated position, scored consistent
 const NO_REC_KEY  = "space_program";         // nothing on file at all
 

@@ -64,7 +64,7 @@ const LABELS = {
   immigration:           "🛬 Immigration Levels",
   gun_rights:            "🔫 Gun Rights",
   rights_safety_balance: "⚖️ Rights + Common-Sense Safety",
-  war_powers:            "⚔️ Congress and War Powers",
+  guard_authority:            "🪖 Who Commands the National Guard",
   healthcare:            "🏥 Health Care",
 };
 
@@ -77,7 +77,7 @@ const THIN_LEAN      = "gov_regulation";       // says supports · 2 advance —
 const MIXED_SAID     = "immigration";          // says "mixed" — no pole to compare
 const NO_PATTERN     = "gun_rights";           // says supports · 3 judged, 2/1 — unread
 const BALANCE_KEY    = "rights_safety_balance";// no pole on the ISSUE
-const NO_POLE_KEY    = "war_powers";           // no pole on the ISSUE
+const NO_POLE_KEY    = "guard_authority";           // no pole on the ISSUE
 const UNSPOKEN       = "healthcare";           // a record, nothing ever said
 
 let seq = 0;
