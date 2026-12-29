@@ -1328,19 +1328,11 @@
       const _mSolo = issueCmp.issues.filter(i => i.count === 1).length;
       const _mRec = issueCmp.issues.filter(i => i.count === 0).length;
       if (_mShared > 0) {
-        const pct = (n) => (100 * n / _mShared).toFixed(1) + '%';
-        const seg = (n, cls) => n > 0 ? `<div class="seg ${cls}" style="width:${pct(n)}"></div>` : '';
-        const leg = (n, k, lbl) => n > 0 ? `<span><i class="${k}"></i><b>${n}</b> ${lbl}</span>` : '';
+        // One plain sentence instead of the agree / differ / mixed bar (Dec 28, 2026).
+        const nShared = _mShared;
         standBlock += `<tr class="cmp-issue-intro"><td colspan="${nCols}" style="padding:0;border:0;background:transparent;">`
-          + `<div class="cmp-issue-meter-wrap">`
-          + `<div class="cmp-issue-meter">${seg(issueCmp.nDiffer,'seg-differ')}${seg(issueCmp.nPartial,'seg-partial')}${seg(issueCmp.nAgree,'seg-agree')}</div>`
-          + `<div class="cmp-issue-meter-legend">`
-          + leg(issueCmp.nDiffer, 'k-differ', 'differ')
-          + leg(issueCmp.nAgree, 'k-agree', 'agree')
-          + leg(issueCmp.nPartial, 'k-partial', 'mixed')
-          + leg(_mSolo, 'k-solo', 'one side only')
-          + leg(_mRec, 'k-record', 'record only')
-          + `</div></div></td></tr>`;
+          + `<p class="cmp-issue-meter-sentence">On ${nShared} shared issue${nShared === 1 ? '' : 's'}, their stated positions agree on ${issueCmp.nAgree}, differ on ${issueCmp.nDiffer}, and are mixed on ${issueCmp.nPartial}.</p>`
+          + `</td></tr>`;
       }
 
       // 🏛 The formal-record scan strip. Mounted empty and hidden; filled by
