@@ -354,6 +354,15 @@
   // this document needs to run.
   if (forwardPerson()) return;
 
+  // The tabbed browser (Funding, Wealth over time, Lobbying) is one extra file,
+  // loaded here so money.html stays inside its local script budget.
+  try {
+    var browser = document.createElement("script");
+    browser.src = "/money-browser.js";
+    browser.defer = true;
+    document.head.appendChild(browser);
+  } catch (e) {}
+
   try { document.addEventListener('click', onClick, false); } catch (e) {}
 
   window.PDXMoneyRoom = {
