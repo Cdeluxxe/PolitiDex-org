@@ -1405,3 +1405,4 @@ section.pdxv3-finance-mod:not(#hero) {
 }
 .pdxv3-exec-toggles .pdxv3-lens-checks { font-weight: 700; color: #e6cf86; }
 .pdxv3-lens-wrap .pdxv3-exec-toggles button.pdxv3-lens-btn.is-active > span.pdxv3-lens-checks { color: #f6efd9; }
+.pdx-early-note { display: block; margin-top: 0.2rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em; color: #f5c842; line-height: 1.2; text-align: center; }

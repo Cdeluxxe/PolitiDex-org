@@ -157,7 +157,19 @@
       if (lr && lr.counts && lr.counts.tested != null) n = +lr.counts.tested || 0;
     } catch (e) { n = null; }
     if (n === null) return '';
-    return '<span class="ct pdxv3-lens-checks" data-pdxv3-lens-checks="' + n + '">' + n + ' scored stance ' + (n === 1 ? 'check' : 'checks') + '</span>';
+    var early = (n > 0 && n < 20) ? '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>' : '';
+    return '<span class="ct pdxv3-lens-checks" data-pdxv3-lens-checks="' + n + '">' + n + ' scored stance ' + (n === 1 ? 'check' : 'checks') + '</span>' + early;
+  }
+  // Legislator profiles: the same early-record note under the active lens card.
+  function lensEarlyHtml(pid, id, active, empty) {
+    if (!active || empty) return '';
+    var n = null;
+    try {
+      var lr = headerLensRead(pid, id);
+      if (lr && lr.counts && lr.counts.tested != null) n = +lr.counts.tested || 0;
+    } catch (e) { n = null; }
+    if (n === null || !(n > 0) || n >= 20) return '';
+    return '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>';
   }
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
@@ -229,6 +241,7 @@
         (p.sub ? '<span class="sb">' + esc(p.sub) + '</span>' : '') +
         '<span class="pdxv3-deck-pct">' + esc(pctStr) + '</span>' +
         '<span class="ct">' + esc(sub) + '</span>' +
+        lensEarlyHtml(pid, p.id, isAct, empty) +
       '</button>';
       deckSlots[p.id] = slot;
     }

@@ -4836,7 +4836,12 @@
       ops.push({ op: 'profile_xp', x: wx, y: oy + 98, w: ww, h: 12, pct: rec.wva.pct, fill: rec.wva.tone.bar, gap: rec.wva.tone.gap });
     }
     var changedN = window.PDXStanceTimeline && rec.pid ? window.PDXStanceTimeline.flipsFor(rec.pid).length : 0;
-    var shareSub = [rec.wva.sub, changedN ? 'Changed stances: ' + changedN : ''].filter(Boolean).join(' · ');
+    var earlyNote = '';
+    try {
+      var CSe = window.PDXConsistency;
+      if (rec.pid && rec.wva.pct !== null && CSe && typeof CSe.earlyRecordNote === 'function') earlyNote = CSe.earlyRecordNote(rec.pid) || '';
+    } catch (eE) { earlyNote = ''; }
+    var shareSub = [rec.wva.sub, earlyNote, changedN ? 'Changed stances: ' + changedN : ''].filter(Boolean).join(' · ');
     if (shareSub) text(shareSub, wx, oy + 134, '500 20px ' + SANS, changedN ? '#f5c842' : '#9fb4d4');
     oy += stH + 14;
 

@@ -21041,3 +21041,4 @@ body:has(#compare-overlay.cmp-open) #pdx-cmp-tray { display: none !important; }
   .pdx-exec-compare-lbl { min-height: 2.1em; font-size: 0.62rem !important; }
   .pdx-exec-compare .cmp-score-val { font-size: 1rem !important; }
 }
+.pdx-early-note { display: block; margin-top: 0.2rem; font-family: 'Barlow Condensed', sans-serif; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.03em; color: #f5c842; line-height: 1.2; text-align: center; }

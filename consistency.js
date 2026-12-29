@@ -25198,6 +25198,29 @@
     // Every surface printing "N of M issues" reads this and no surface counts
     // its own — see the long note over _profileCountsBuild.
     profileCounts: profileCounts,
+    // EARLY RECORD (Dec 28, 2026): under 20 scored stance checks in the active
+    // lens, a plain note beside the score. Same `tested` count the balance scale
+    // prints as "N WORD"; executives are read in the All Actions lens.
+    earlyRecordNote: function (pid, lens) {
+      var n = null;
+      var run = function () {
+        try { var c = profileCounts(pid); if (c && c.tested != null) n = +c.tested || 0; } catch (e) { n = null; }
+      };
+      try {
+        var VR = window.PDXVotingRecord;
+        var exec = VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid);
+        if (exec && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens(lens || 'all', run);
+        else run();
+      } catch (e2) { run(); }
+      if (n === null || !(n > 0) || n >= 20) return '';
+      return 'Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far';
+    },
+    earlyRecordHtml: function (pid, lens) {
+      var t = '';
+      try { t = window.PDXConsistency.earlyRecordNote(pid, lens); } catch (e) { t = ''; }
+      if (!t) return '';
+      return '<span class="pdx-early-note" data-pdx-early-note="' + String(pid).replace(/[^\w-]/g, '') + '">' + t + '</span>';
+    },
     mixedGate: mixedGate,
     rankIssueRows: rankIssueRows,
     ROW_TIER: ROW_TIER,

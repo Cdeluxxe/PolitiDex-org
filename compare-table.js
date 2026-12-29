@@ -1075,7 +1075,7 @@
         const executiveBF = window.PDXBranchFair;
         if (executiveBF && typeof executiveBF.executiveCompareHtml === 'function') {
           const executiveHtml = executiveBF.executiveCompareHtml(pid);
-          if (executiveHtml) return executiveHtml;
+          if (executiveHtml) return executiveHtml + _cmpEarlyHtml(pid);
         }
         if (executiveBF && typeof executiveBF.comparisonRead === 'function') r = executiveBF.comparisonRead(pid, r);
       } catch (e) {}
@@ -1088,10 +1088,10 @@
       if (r && r.publishable && typeof r.pct === 'number') {
         const v = r.verdict || {};
         const few = (r.few && r.few.label) ? `<span style="font-family:'Barlow Condensed',sans-serif;font-size:0.56rem;letter-spacing:0.03em;color:#9fb4d4;">${r.few.label}</span>` : '';
-        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4').replace(/<\/div>$/, few + '</div>');
+        return wrap(r.pct + '%', (v.ico ? v.ico + ' ' : '') + (v.label || ''), v.color || '#9fb4d4').replace(/<\/div>$/, few + '</div>') + _cmpEarlyHtml(pid);
       }
       if (r && r.limited && r.limited.label) {
-        return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4');
+        return wrap(r.limited.pct + '%', r.limited.label, '#9fb4d4') + _cmpEarlyHtml(pid);
       }
       const cov = (r && r.coverage) || null;
       return `<span class="cmp-na">${cov && cov.word > 0 ? 'Not enough record yet' : 'No stated positions yet'}</span>`;
@@ -1788,9 +1788,17 @@
     return n;
   }
   function _cmpEarlyNote(pid) {
+    try {
+      const CS = window.PDXConsistency;
+      if (CS && typeof CS.earlyRecordNote === 'function') return CS.earlyRecordNote(pid) || '';
+    } catch (e) {}
     const n = _cmpScoredChecks(pid);
     if (n === null || !(n > 0) || n >= 20) return '';
     return 'Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far';
+  }
+  function _cmpEarlyHtml(pid) {
+    const t = _cmpEarlyNote(pid);
+    return t ? '<span class="pdx-early-note cmp-early-cell">' + t + '</span>' : '';
   }
   function _cmpIsExecutive(pid) {
     try {
