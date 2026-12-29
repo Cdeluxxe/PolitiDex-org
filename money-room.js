@@ -357,6 +357,12 @@
   // The tabbed browser (Funding, Wealth over time, Lobbying) is one extra file,
   // loaded here so money.html stays inside its local script budget.
   try {
+    try {
+      if (typeof fetch === "function") {
+        window.PDXMoneyFirst = fetch("/api/money-index?tab=funding", { headers: { accept: "application/json" } });
+        window.PDXMoneyFirst.catch(function () {});
+      }
+    } catch (e2) {}
     var browser = document.createElement("script");
     browser.src = "/money-browser.js";
     browser.defer = true;

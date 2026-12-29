@@ -127,7 +127,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if git diff --quiet; then echo "No money file changed."; exit 0; fi
+          if git diff --quiet; then
+            echo "No money file changed."
+            if [ "${{ steps.tests.outputs.fail }}" = "1" ]; then echo "::error::Related money tests failed."; exit 1; fi
+            exit 0
+          fi
           title="Refresh money data (FEC bulk, rosters, AIPAC PAC, discovery fold)"
           failed="${{ steps.tests.outputs.fail }}"
           [ "$failed" = "1" ] && title="$title (related tests FAIL, review)"
@@ -163,10 +167,18 @@ jobs:
             cp "$SAVE/$f" "$f"
           done < "$SAVE/changed.txt"
           if [ -f scripts/gen-money-index.mjs ]; then
-            node scripts/gen-money-index.mjs || true
+            node scripts/gen-money-index.mjs
           fi
 
           git add -A db/ ftm-data.js pdx-aipac.js
+          if [ "$open_pr" = "0" ] && git rev-parse --verify "origin/$BRANCH" >/dev/null 2>&1 &&
+             ! git merge-base --is-ancestor "origin/$BRANCH" HEAD; then
+            if ! git diff --cached --quiet; then
+              git commit -m "$title" -m "$(cat "$RUNNER_TEMP/body.md")"
+            fi
+            git merge -s ours --no-edit -m "Continue money refresh branch after previous pull request" "origin/$BRANCH"
+            git push origin "HEAD:$BRANCH"
+          fi
           if git diff --cached --quiet; then
             echo "Branch already has these money files."
           else
@@ -176,7 +188,7 @@ jobs:
           fi
 
           if [ "$open_pr" = "1" ]; then
-            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+            echo "Updated open pull request; its title and description are unchanged."
           else
             gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
           fi

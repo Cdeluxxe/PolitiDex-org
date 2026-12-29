@@ -35,6 +35,7 @@ function levelOf(office) {
   if (/state senate|state senator|state house|state representative|assembly|state legisl/i.test(o)) return "state";
   if (/u\.?s\.?\s+senat|united states senat|senate candidate|senate nominee|\bsenator\b/i.test(o) && !/state/i.test(o)) return "senate";
   if (/senate/i.test(o) && /chair|whip|leader|ranking|majority|minority/i.test(o) && !/state/i.test(o)) return "senate";
+  if (/\b(?:u\.?s\.?\s+rep|rep)\b|dccc|nrcc|house /i.test(o) && !/state/i.test(o)) return "house";
   if (/u\.?s\.?\s+(house|representative)|congressional|u\.?s\.?\s+delegate|resident commissioner|house candidate|\brepresentative\b/i.test(o) && !/state/i.test(o)) return "house";
   if (/house /i.test(o) && /chair|whip|leader|speaker|ranking|caucus/i.test(o)) return "house";
   if (/speaker of the u\.s\. house/i.test(o)) return "house";
@@ -117,7 +118,7 @@ function personMeta(pid, extra) {
   return {
     name: rec.n || extra.name || pid,
     office,
-    level: levelOf(office || extra.office),
+    level: levelOf(office || extra.office) !== "other" ? levelOf(office || extra.office) : levelOf(extra.office || office),
     state: stateOf(rec, extra.state || extra.office || office),
     party: partyOf(rec.p || extra.party),
   };
@@ -171,12 +172,23 @@ for (const pid of [...pids].sort()) {
     cash = tot.cashOnHand; pac = tot.pac; small = tot.smallDollar;
     coverageEnd = tot.coverageEnd; source = tot.source;
   }
+  let candidateId = raised && tot ? (tot.candidateId || null) : null;
   if (sum && typeof sum.receipts === "number" && sum.receipts > 0) {
-    const newer = !raisedCycle || Number(sum.cycle || 0) >= Number(raisedCycle || 0);
-    if (!raised || newer) {
+    const sumCycle = Number(sum.cycle || 0);
+    const haveCycle = Number(raisedCycle || 0);
+    if (!raised || sumCycle > haveCycle) {
       raised = sum.receipts; raisedCycle = sum.cycle || raisedCycle; raisedSource = "fec-discovery";
+      cash = typeof sum.cashOnHand === "number" ? sum.cashOnHand : null;
+      pac = null; small = null;
+      candidateId = sum.candidateId || null;
+      coverageEnd = sum.coverageEnd || null;
+      source = sum.source || null;
+    } else if (sumCycle === haveCycle && sum.candidateId && sum.candidateId === candidateId &&
+               sum.coverageEnd && coverageEnd && String(sum.coverageEnd) > String(coverageEnd)) {
+      // A later report for the same candidate in the same cycle.
+      raised = sum.receipts; raisedSource = "fec-discovery";
       if (typeof sum.cashOnHand === "number") cash = sum.cashOnHand;
-      coverageEnd = sum.coverageEnd || coverageEnd;
+      coverageEnd = sum.coverageEnd;
       source = sum.source || source;
     }
   }
@@ -184,19 +196,22 @@ for (const pid of [...pids].sort()) {
     const handCycle = Number(hf.cycle || 0);
     const fecCycle = Number(raisedCycle || 0);
     const newerFec = fecCycle && handCycle && fecCycle > handCycle;
-    if (!newerFec && (!raised || hf.receipts > raised * 2)) {
+    const newerHand = handCycle && fecCycle && handCycle > fecCycle;
+    if (newerHand || (!newerFec && (!raised || hf.receipts > raised * 2))) {
+      const same = String(hf.cycle || raisedCycle || "") === String(raisedCycle || "");
       raised = hf.receipts; raisedCycle = hf.cycle || raisedCycle; raisedSource = "hand-reviewed";
-      if (typeof hf.pac === "number") pac = hf.pac;
-      if (typeof hf.smallDollar === "number") small = hf.smallDollar;
+      pac = typeof hf.pac === "number" ? hf.pac : (same ? pac : null);
+      small = typeof hf.smallDollar === "number" ? hf.smallDollar : (same ? small : null);
+      if (!same) { cash = null; coverageEnd = null; }
+      candidateId = null;
       source = hf.source || source;
-    } else {
+    } else if (handCycle && handCycle === fecCycle) {
       if (small == null && typeof hf.smallDollar === "number") small = hf.smallDollar;
       if (pac == null && typeof hf.pac === "number") pac = hf.pac;
     }
-  } else if (hand && typeof hand.totalRaised === "number" && (!raised || hand.totalRaised > raised * 2)) {
+  } else if (hand && typeof hand.totalRaised === "number" && !raised) {
     raised = hand.totalRaised; raisedSource = "hand-reviewed";
   }
-
   const committeeTotal = com && typeof com.total === "number" ? com.total : null;
   if (raised == null && committeeTotal != null) {
     raised = committeeTotal;
@@ -214,6 +229,7 @@ for (const pid of [...pids].sort()) {
     state: meta.state,
     party: meta.party,
     raised,
+    candidateId,
     raisedCycle: raisedCycle == null ? null : String(raisedCycle),
     raisedSource,
     cashOnHand: cash,

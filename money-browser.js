@@ -48,6 +48,7 @@
   }
   function pct(n) {
     if (n == null || !isFinite(n)) return "Not on file";
+    if (n > 1) return "Not comparable";
     return Math.round(n * 1000) / 10 + "%";
   }
   function personHref(pid) {
@@ -132,7 +133,14 @@
   }
 
   function getJson(url) {
-    return fetch(url, { headers: { accept: "application/json" } }).then(function (r) {
+    var req;
+    if (url === "/api/money-index?tab=funding" && window.PDXMoneyFirst) {
+      req = window.PDXMoneyFirst;
+      window.PDXMoneyFirst = null;
+    } else {
+      req = fetch(url, { headers: { accept: "application/json" } });
+    }
+    return req.then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     });
@@ -222,11 +230,22 @@
   function captureRich() {
     var map = { bking: "brian_king", gleich: "caroline_gleich" };
     function pidOf(card) {
+      var live = card.querySelector("[data-ftm-live]");
+      if (live && live.getAttribute("data-ftm-live")) {
+        var liveId = live.getAttribute("data-ftm-live");
+        return map[liveId] || liveId;
+      }
       var oc = card.getAttribute("onclick") || "";
       var m = /(?:openMediumModal|showProfile)\(\s*'([^']+)'/.exec(oc);
-      if (!m) return "";
-      return map[m[1]] || m[1];
+      if (m) return map[m[1]] || m[1];
+      var linked = card.getAttribute("data-pdx-money-href") || "";
+      var lm = /\/p\/([^?#]+)/.exec(linked);
+      if (!lm) return "";
+      var id = lm[1];
+      try { id = decodeURIComponent(id); } catch (e) {}
+      return map[id] || id;
     }
+    // The original cards are the only copies; recapture when their live figures change.
     document.querySelectorAll("#ftm-grid .dir-card").forEach(function (card) {
       var pid = pidOf(card);
       if (pid) richFunding[pid] = card;
@@ -235,6 +254,17 @@
       var pid = pidOf(card);
       if (pid) richWealth[pid] = card;
     });
+  }
+
+  function richSignature() {
+    return ["ftm-grid", "wl-grid"].map(function (id) {
+      var g = document.getElementById(id);
+      if (!g) return "";
+      var heads = g.querySelectorAll("[data-ftm-live]");
+      var s = String(g.children.length);
+      for (var i = 0; i < heads.length; i++) s += "|" + heads[i].textContent;
+      return s;
+    }).join("#");
   }
 
   var state = {
@@ -300,7 +330,17 @@
       var href = personHref(row.pid);
       node.removeAttribute("onclick");
       if (href) node.setAttribute("data-pdx-money-href", href + "#money");
-      return "<div class=\"mb-rich\">" + node.outerHTML + "<p class=\"mb-note\">" + esc(money(row.raised)) + " · " + esc(sourceLabel(row)) + (row.raisedCycle ? " · " + esc(row.raisedCycle) + " cycle" : "") + "</p></div>";
+      var headline = node.querySelector("[data-ftm-live]");
+      if (headline) {
+        var shownCycle = /(\d{4})\s*cycle/.exec(headline.textContent || "");
+        var shownNum = shownCycle ? Number(shownCycle[1]) : 0;
+        if (!shownNum || Number(row.raisedCycle || 0) > shownNum || (Number(row.raisedCycle || 0) === shownNum && row.raisedSource === "hand-reviewed")) {
+          headline.innerHTML = "<div style=\"font-family:'Bebas Neue',sans-serif;font-size:1.7rem;line-height:1;color:#4ade80;\">" + esc(money(row.raised)) + "</div>" +
+            "<div class=\"mb-note\">" + esc(sourceLabel(row)) + (row.raisedCycle ? " · " + esc(row.raisedCycle) + " cycle" : "") + "</div>";
+        }
+      }
+      if (href) { node.setAttribute("role", "link"); node.setAttribute("tabindex", "0"); }
+      return "<div class=\"mb-rich\">" + node.outerHTML + "</div>";
     }
     if (mod.id === "wealth" && row.rich && richWealth[row.cardId || row.pid]) {
       var w = richWealth[row.cardId || row.pid].cloneNode(true);
@@ -314,6 +354,7 @@
   }
 
   function render() {
+    captureRich();
     var root = document.getElementById("pdx-money-browser");
     if (!root) return;
     var mod = currentModule();
@@ -376,17 +417,22 @@
       "<div class=\"mb-grid\" id=\"mb-grid\">" + (cards || "<p class=\"mb-note\">No matches.</p>") + "</div>" + more;
   }
 
+  var pending = {};
   function loadTab(id) {
     var mod = modules.filter(function (m) { return m.id === id; })[0];
     if (!mod) return;
     if (state.cache[id]) { render(); return; }
     render();
+    if (pending[id]) return;
+    pending[id] = true;
     mod.adapter.load().then(function (data) {
+      pending[id] = false;
       state.cache[id] = data;
-      render();
+      if (state.tab === id) render();
     }).catch(function () {
+      pending[id] = false;
       state.cache[id] = { rows: [], bills: [], note: "This list could not be loaded." };
-      render();
+      if (state.tab === id) render();
     });
   }
 
@@ -437,12 +483,12 @@
     if (document.getElementById("mb-css")) return;
     var st = document.createElement("style");
     st.id = "mb-css";
-    st.textContent = "#pdx-money-browser{max-width:72rem;margin:0 auto 1.5rem;padding:0 1rem}" +
+    st.textContent = "#pdx-money-browser{max-width:72rem;margin:0 auto 1.5rem;padding:0}" +
       ".mb-tabs{display:flex;gap:.4rem;position:sticky;top:0;z-index:5;background:#07111f;padding:.6rem 0}" +
       ".mb-tab,.mb-chip,.mb-tile,.mb-more{min-height:44px;border-radius:999px;border:1px solid rgba(201,153,47,.45);background:transparent;color:#e3c176;font:700 .78rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;cursor:pointer}" +
-      ".mb-tab{flex:1}" +
+      ".mb-chip{flex:0 0 auto;white-space:nowrap}.mb-filters label{min-width:0}.mb-filters .mb-chips{grid-column:1/-1}#follow-the-money{padding-top:1.5rem!important}#follow-the-money>.text-center{margin-bottom:1rem!important}.mb-tab{flex:1 1 0;padding-left:.3rem;padding-right:.3rem;letter-spacing:.02em}" +
       ".mb-tab[aria-selected=true],.mb-chip[aria-pressed=true]{background:rgba(201,153,47,.2)}" +
-      ".mb-quick,.mb-chips,.mb-views{display:flex;gap:.4rem;overflow-x:auto;padding:.35rem 0;-webkit-overflow-scrolling:touch}" +
+      ".mb-quick,.mb-chips,.mb-views{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem 0;-webkit-overflow-scrolling:touch}" +
       ".mb-quick span{align-self:center;color:#9fb4d4;font:700 .7rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}" +
       ".mb-tile{border-radius:.8rem;white-space:nowrap}" +
       ".mb-filters{display:grid;grid-template-columns:1fr;gap:.5rem;margin:.4rem 0}" +
@@ -473,7 +519,9 @@
     var host = document.createElement("div");
     host.id = "pdx-money-browser";
     var first = document.getElementById("follow-the-money");
-    if (first && first.parentNode) first.parentNode.insertBefore(host, first);
+    var grid = document.getElementById("ftm-grid");
+    if (grid && grid.parentNode) grid.parentNode.insertBefore(host, grid);
+    else if (first && first.parentNode) first.parentNode.insertBefore(host, first);
     else main.insertBefore(host, main.firstChild);
     ["ftm-grid", "wl-grid", "wl-controls-bar", "ftm-count", "wl-count"].forEach(function (id) {
       var g = document.getElementById(id);
@@ -490,10 +538,28 @@
     host.addEventListener("click", onClick);
     host.addEventListener("change", onChange);
     host.addEventListener("input", onInput);
+    host.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var t = ev.target;
+      if (t && t.matches && t.matches('.mb-rich [role="link"][data-pdx-money-href]')) {
+        ev.preventDefault();
+        location.assign(t.getAttribute("data-pdx-money-href"));
+      }
+    });
     captureRich();
     loadTab("funding");
-    setTimeout(function () { captureRich(); render(); }, 400);
-    setTimeout(function () { captureRich(); render(); }, 1500);
+    var lastRich = richSignature();
+    [400, 1500, 3500].forEach(function (ms) {
+      setTimeout(function () {
+        var sig = richSignature();
+        if (sig === lastRich) return;
+        lastRich = sig;
+        if (state.tab === "funding" || state.tab === "wealth") {
+          if (document.activeElement && document.activeElement.id === "mb-q") return;
+          render();
+        }
+      }, ms);
+    });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
