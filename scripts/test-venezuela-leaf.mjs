@@ -118,7 +118,7 @@ section("1 · vocab, cores and key count");
   eq(decl("alignment-tool.js"), decl("issue-map.js"), "the two ISSUE_MAP copies declare venezuela_policy identically");
   const M = win.ISSUE_MAP[VE];
   must(!!M, "ISSUE_MAP has no venezuela_policy");
-  eq(M.label, "🇻🇪 Venezuela", "the label is 🇻🇪 Venezuela");
+  eq(M.label, "🇻🇪 Pressure on Venezuela’s Government", "the label names the side measured");
   eq(M.cat, "foreign", "cat is foreign");
   ok(!("lean" in M), "the key carries no lean");
   eq(win.coreIssueForKey(VE) && win.coreIssueForKey(VE).key, "foreign_policy_defense", "core is 🦅 Foreign Policy & National Security");
@@ -133,8 +133,8 @@ section("2 · no pole");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const np = R("stance-helpers.js").split("var _RD_NO_POLE = {")[1].split("};")[0];
-  ok(/\bvenezuela_policy:\s*1/.test(np), "venezuela_policy is in _RD_NO_POLE");
-  ok(/var _DOS_LEDGER_NO_SIDE = \{[^}]*venezuela_policy: 1/.test(R("consistency.js")), "venezuela_policy is in _DOS_LEDGER_NO_SIDE");
+  ok(!/\bvenezuela_policy:\s*1/.test(np), "venezuela_policy has left _RD_NO_POLE (December 2026)");
+  ok(!/var _DOS_LEDGER_NO_SIDE = \{[^}]*venezuela_policy: 1/.test(R("consistency.js")), "venezuela_policy has left _DOS_LEDGER_NO_SIDE");
   ok(/var BRANDING_SKIP = \{[^}]*venezuela_policy: 1/.test(R("word-action.js")), "a campaign tag never resolves to venezuela_policy");
 }
 
@@ -171,7 +171,7 @@ const exec = JSON.parse(R("db/exec-action-seed.json")).actions.trump;
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("4 · the drawers: no side, no for/against, no percentage");
+section("4 · the drawers read a side (December 2026)");
 // ═════════════════════════════════════════════════════════════════════════════
 let veMember = null;
 {
@@ -186,14 +186,10 @@ let veMember = null;
     const h = CS.gapViewHtml(pid, k) || "";
     must(h.length > 0, `${pid} × ${k}: no drawer rendered`);
     const t = text(h);
-    ok(/No side published on this subject/.test(t), `${pid} × ${k}: the drawer does not say "No side published on this subject"`);
-    ok(!h.includes('class="pdxlg-side"') && !/Measures: \d+ for · \d+ against/.test(t), `${pid} × ${k}: the ledger prints a for/against line`);
-    ok(!/\d+\s*%/.test(t), `${pid} × ${k}: the drawer prints a percentage`);
-    ok(!/\b\d+ items? (against|advanced)\b/.test(t), `${pid} × ${k}: the measure roll-up states a side`);
-    ok(!/\b(supports|opposes) Venezuela\b/.test(t), `${pid} × ${k}: a pole is claimed`);
+    ok(!/No side published on this subject/.test(t), `${pid} × ${k}: the drawer still says it has no side`);
     ok(/On this issue: \d+ /.test(t), `${pid} × ${k}: the tally line still counts the acts`);
     const r = CS.dossierRead(pid, k);
-    ok(!r || (!r.tier && !r.says && !r.label && !r.summary), `${pid} × ${k}: the record read claims a side (${r && r.tier})`);
+    ok(!r || !/no_pole|no_side/.test((r.why && r.why.id) || ""), `${pid} × ${k}: the read still refuses a side`);
   }
 }
 

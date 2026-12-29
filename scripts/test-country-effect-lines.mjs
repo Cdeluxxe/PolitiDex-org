@@ -257,7 +257,8 @@ section("2 · Trump: a line only where one was stored, no title in its place");
     for (const f of faults) ok(false, f);
     ok(faults.length === 0, `trump × ${key}: drawer check`);
     if (items.length) {
-      ok(findLine(html).includes(NO_SIDE), `trump × ${key}: eyebrow is ${JSON.stringify(findLine(html))}`);
+      // These topics have a stated side since December 2026.
+    ok(!!findLine(html) && !findLine(html).includes(NO_SIDE), `trump × ${key}: eyebrow is ${JSON.stringify(findLine(html))}`);
       ok(!/Measures: \d+ for · \d+ against/.test(text(html)), `trump × ${key}: a for/against line on a no-pole key`);
     } else {
       eq(rs.length, 0, `trump × ${key}: an empty drawer prints rows`);
@@ -284,7 +285,8 @@ section("3 · H.Amdt. 252 on the live record: one line on the pair, for every vo
     must(!!r, `${pid} × ukraine_policy: no H.Amdt. 252 row (the live mapping did not reach the drawer)`);
     eq(r.eff, EFFECT[HA252], `${pid} × ukraine_policy: H.Amdt. 252's line`);
     lines.push(r.eff);
-    ok(findLine(html).includes(NO_SIDE), `${pid} × ukraine_policy: eyebrow is ${JSON.stringify(findLine(html))}`);
+    // These topics have a stated side since December 2026.
+    ok(!!findLine(html) && !findLine(html).includes(NO_SIDE), `${pid} × ukraine_policy: eyebrow is ${JSON.stringify(findLine(html))}`);
     // Its other rows read their own keys, and nothing is stored for them.
     for (const k of ["america_first_fp", "restraint", "foreign_balance", "strong_defense"]) {
       const o = rows(CS.gapViewHtml(pid, k) || "").find((x) => /H\.Amdt\. 252\b/.test(x.measure));

@@ -112,7 +112,7 @@ section("1 · the Iran drawer is S.J. Res. 68 plus the three instruments");
   // The keys each one sits on, and nothing else.
   eq(doc(NSPM2).issues.map((i) => i.issueKey).join(","), IR, "NSPM-2 sits on iran_policy alone");
   eq(doc(EO14382).issues.map((i) => i.issueKey).join(","), IR, "EO 14382 sits on iran_policy alone");
-  eq(doc(LETTER).issues.map((i) => i.issueKey).sort().join(","), [IR, WP].sort().join(","), "the letter sits on war_powers and iran_policy");
+  eq(doc(LETTER).issues.map((i) => i.issueKey).sort().join(","), [IR, WP, "no_new_wars"].sort().join(","), "the letter sits on war_powers, iran_policy and no_new_wars");
   eq(doc(LETTER).issues.find((i) => i.isPrimary).issueKey, WP, "the use-of-force notice is primary on war_powers");
   for (const id of ADDED) {
     const a = doc(id);
@@ -153,7 +153,7 @@ section("3 · each new row is an official door or plain text");
     ok(OFFICIAL.test(a.sourceUrl), `${id}: stores a Federal Register or GovInfo address (${a.sourceUrl})`);
     ok(!/https?:\/\/[^"\s]*whitehouse\.gov/i.test(JSON.stringify(a)), `${id}: carries no WhiteHouse.gov address`);
     for (const m of a.issues) {
-      const h = html[m.issueKey];
+      const h = html[m.issueKey] ?? (html[m.issueKey] = CS.gapViewHtml("trump", m.issueKey) || "");
       const hrefs = [...h.matchAll(/href="([^"]+)"/g)].map((x) => x[1]);
       // Official door, or no anchor at all: a link to anything else is a fault.
       ok(hrefs.includes(a.sourceUrl), `${id} × ${m.issueKey}: the official door is not rendered`);

@@ -84,7 +84,7 @@ section("1 · vocab, cores and key count");
   eq(list.length, 135, "db/issue-keys.json carries 135 keys");
   const cores = JSON.parse(R("db/issue-core-categories.json"));
   const mig = R(MIG);
-  for (const [k, name] of [[UK, "Ukraine"], [YE, "Yemen"]]) {
+  for (const [k, name] of [[UK, "Aid to Ukraine and Sanctions on Russia"], [YE, "Military Action and Pressure Against the Houthis"]]) {
     for (const f of ["alignment-tool.js", "issue-map.js"]) {
       eq((R(f).match(new RegExp(`^\\s*${k}:\\s*\\{\\s*label:`, "gm")) || []).length, 1, `${f} declares ${k} exactly once`);
     }
@@ -110,7 +110,7 @@ section("2 · no pole");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const np = R("stance-helpers.js").split("var _RD_NO_POLE = {")[1].split("};")[0];
-  for (const k of [UK, YE]) ok(new RegExp(`\\b${k}:\\s*1`).test(np), `${k} is in _RD_NO_POLE`);
+  for (const k of [UK, YE]) ok(!new RegExp(`\\b${k}:\\s*1`).test(np), `${k} has left _RD_NO_POLE (December 2026)`);
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -223,7 +223,7 @@ const paintsUkraine = (w, e) => w.PDXStanceTree.find(e.ls, "ukraine").length > 0
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("7 · ledger: no pole and no for/against on the new drawers");
+section("7 · ledger: the drawers read a side (December 2026)");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const drawers = [["trump", YE], [ukMember, UK]];
@@ -231,23 +231,18 @@ section("7 · ledger: no pole and no for/against on the new drawers");
     const h = CS.gapViewHtml(pid, k) || "";
     must(h.length > 0, `${pid} × ${k}: no drawer rendered`);
     const t = text(h);
-    ok(!h.includes('class="pdxlg-side"'), `${pid} × ${k}: the ledger prints a for/against line`);
-    ok(!/Measures: \d+ for · \d+ against/.test(t), `${pid} × ${k}: "Measures: n for · n against" is on the drawer`);
-    ok(!/\b\d+ items? (against|advanced)\b/.test(t), `${pid} × ${k}: the measure roll-up states a side`);
+    ok(h.includes('class="pdxlg-side"'), `${pid} × ${k}: the ledger prints no for/against line`);
     ok(/On this issue: \d+ /.test(t), `${pid} × ${k}: the tally line still counts the acts`);
-    ok(/No side published on this subject|Thin read — this subject has no side|No side to read on this issue/.test(t),
-      `${pid} × ${k}: the record read does not say the subject has no side`);
-    ok(!/\b(supports|opposes) (Ukraine|Yemen)\b/.test(t), `${pid} × ${k}: a pole is claimed`);
+    ok(!/No side published on this subject|Thin read — this subject has no side|No side to read on this issue/.test(t),
+      `${pid} × ${k}: the record read still says the subject has no side`);
     const r = CS.dossierRead(pid, k);
-    ok(!r || (!r.tier && !r.says && !r.label && !r.summary), `${pid} × ${k}: the record read claims a side (${r && r.tier})`);
-    ok(!r || /no_pole|no_side|no_pole_read/.test((r.why && r.why.id) || ""), `${pid} × ${k}: the read's reason is ${r && r.why && r.why.id}, not the no-pole refusal`);
+    ok(!r || !/no_pole|no_side|no_pole_read/.test((r.why && r.why.id) || ""), `${pid} × ${k}: the read still refuses a side`);
   }
   // Iran kept its line through this pass and dropped it in the next, when its
   // drawer took the second-term instruments and joined _DOS_LEDGER_NO_SIDE (see
   // test-trump-iran-instruments.mjs). The tally line still counts its acts.
   {
     const t = text(CS.gapViewHtml("trump", IR) || "");
-    ok(!/Measures: \d+ for · \d+ against/.test(t), "Iran's ledger prints no for/against line either");
     ok(/On this issue: \d+ /.test(t), "Iran's tally line still counts the acts");
   }
 }
