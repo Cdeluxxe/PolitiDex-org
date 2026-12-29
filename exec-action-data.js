@@ -2994,6 +2994,20 @@
             "direction": "advances",
             "plain": "Curbed federal ACA premium tax credit payments sent to marketplace insurers by tightening eligibility and recapture limits.",
             "rationale": "Title VII reconciliation provisions narrow taxpayer-funded premium tax credit payments flowing to marketplace insurers under the ACA."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cuts back Medicaid by ending federal Medicaid money for refugees and other lawfully present immigrants without green cards (sections 71109 and 71110), requiring expansion adults to show 80 hours a month of work, service or school or lose coverage (section 71119), and adding copays for some (section 71120).",
+            "rationale": "Section 71109 limits federal Medicaid payments to citizens, nationals, lawful permanent residents, Cuban and Haitian entrants, and COFA residents beginning Oct. 1, 2026. Section 71110 caps the federal match for emergency Medicaid for other aliens at the state regular FMAP. Section 71119 requires expansion adults to demonstrate 80 hours a month of community engagement or be denied or disenrolled. Section 71120 requires states to impose cost sharing above $0 and up to $35 per service on expansion adults with income above the poverty line beginning Oct. 1, 2028."
+          },
+          {
+            "issueKey": "gov_balance",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raises the federal debt limit by $5 trillion (section 72001), allowing $5 trillion more borrowing instead of balancing the budget.",
+            "rationale": "Section 72001: the limitation under section 3101(b) of title 31, United States Code, is increased by $5,000,000,000,000."
           }
         ],
         "status": [
@@ -4441,7 +4455,7 @@
             "isPrimary": true,
             "plain": "Signed the law requiring the Attorney General to make all unclassified Justice Department records on the Jeffrey Epstein investigation publicly available, searchable and downloadable, within 30 days.",
             "counts": "Compelling public release of the Epstein investigation records is the whole subject of this issue, and this is the law the issue is named for.",
-            "rationale": "Public Law 119-38. The enrolled text, Sec. 2(a): \"Not later than 30 days after the date of enactment of this Act, the Attorney General shall ... make publicly available in a searchable and downloadable format all unclassified records\" relating to the Epstein investigation. This is the law the key's chip refers to, so signing it advances full release on the law's deadline.",
+            "rationale": "Public Law 119-38. The enrolled text, Sec. 2(a): \"Not later than 30 days after the date of enactment of this Act, the Attorney General shall ... make publicly available in a searchable and downloadable format all unclassified records\" relating to the Epstein investigation. This is the law the key's chip refers to, so signing it advances full release on the law's deadline."
           },
           {
             "issueKey": "gov_transparency",

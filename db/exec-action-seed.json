@@ -3161,6 +3161,20 @@
             "direction": "advances",
             "plain": "Curbed federal ACA premium tax credit payments sent to marketplace insurers by tightening eligibility and recapture limits.",
             "rationale": "Title VII reconciliation provisions narrow taxpayer-funded premium tax credit payments flowing to marketplace insurers under the ACA."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cuts back Medicaid by ending federal Medicaid money for refugees and other lawfully present immigrants without green cards (sections 71109 and 71110), requiring expansion adults to show 80 hours a month of work, service or school or lose coverage (section 71119), and adding copays for some (section 71120).",
+            "rationale": "Section 71109 limits federal Medicaid payments to citizens, nationals, lawful permanent residents, Cuban and Haitian entrants, and COFA residents beginning Oct. 1, 2026. Section 71110 caps the federal match for emergency Medicaid for other aliens at the state regular FMAP. Section 71119 requires expansion adults to demonstrate 80 hours a month of community engagement or be denied or disenrolled. Section 71120 requires states to impose cost sharing above $0 and up to $35 per service on expansion adults with income above the poverty line beginning Oct. 1, 2028."
+          },
+          {
+            "issueKey": "gov_balance",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raises the federal debt limit by $5 trillion (section 72001), allowing $5 trillion more borrowing instead of balancing the budget.",
+            "rationale": "Section 72001: the limitation under section 3101(b) of title 31, United States Code, is increased by $5,000,000,000,000."
           }
         ],
         "_issuesNote": "THE OMNIBUS SPLIT, and the reason this lane is not a scoreboard. Fourteen issue mappings, four of them 'opposes' — read across from the vr_measure_issues rows H.R. 1 already carries (five from db/vr-issue-seed.json, nine from 20260720000000_hr1_omnibus_component_issues.sql), with supportMeaning yea_supports/yea_opposes rendered as advances/opposes. One signature therefore reports in both directions, exactly as one roll call on H.R. 1 does in the 🏛️ lane. Curating only the headline issue would have let a signed omnibus look like a single clean win.",

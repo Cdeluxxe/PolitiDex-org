@@ -117,6 +117,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001088_seed_exec_actions_wave31_trump_proclamations_memos.sql",
   // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
   "netlify/database/migrations/20270101001095_insurer_subsidy_distortion_add_mappings.sql",
+  // Trump promise ledger: Public Law 119-21 mapped to medicaid and gov_balance as opposing actions.
+  "netlify/database/migrations/20270101001111_trump_ledger_pl119_21_medicaid_budget.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -673,7 +675,7 @@ for (const a of ACTIONS) {
 // signed omnibus would read as a clean win in the 🏛️ lane and a mixed one here.
 const hr1 = ACTIONS.find((a) => a.documentId === "Public Law 119-21");
 const hr1Opposes = (hr1.issues || []).filter((m) => m.direction === "opposes").map((m) => m.issueKey);
-ok(hr1Opposes.length === 5, `H.R. 1 carries five opposing mappings (${hr1Opposes.join(", ")})`);
+ok(hr1Opposes.length === 7, `H.R. 1 carries seven opposing mappings (${hr1Opposes.join(", ")})`);
 for (const k of hr1Opposes) {
   ok(new RegExp(`'${k}',\\s*(?:\\d+,\\s*)?(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
     `H.R. 1/${k}: recorded as yea_opposes in the migration`);
@@ -817,7 +819,10 @@ if (sum && sumAll) {
   // Batch 7 (wave 24, thirty-eight second-term executive orders) closes two pinned holes: medicaid, snap_benefits. 32 - 2 = 30.
   // Batch 8 (wave 25, twenty-eight second-term executive orders) closes one pinned hole: food_drug_safety, because EO 14424 directs USDA to modernize meat inspection to focus on core food safety. 30 - 1 = 29.
   // Single-key audit (Dec 28, 2026): audited mappings close three pinned holes: border_wall, fisa_surveillance and nuclear_weapons. 29 - 3 = 26.
-  const NO_ACTION_FOUND_KEYS = ["child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "gov_balance", "gov_services", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_tax_on_tips", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
+  // Trump promise ledger (Dec 28, 2026): the Bitcoin & crypto adoption card adds bitcoin_crypto_support
+  // with no executive action on file, and Public Law 119-21 is now mapped to medicaid and gov_balance,
+  // closing those two holes: 26 + 1 - 2 = 25, pinned by key below.
+  const NO_ACTION_FOUND_KEYS = ["bitcoin_crypto_support", "child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "gov_services", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
