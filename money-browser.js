@@ -489,7 +489,7 @@
     var data = state.cache[mod.id];
     var tabIcons = {
       funding: "💰",
-      wealth: "📈",
+      wealth: "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"3\" y=\"13\" width=\"4\" height=\"8\" rx=\"1\"/><rect x=\"10\" y=\"8\" width=\"4\" height=\"13\" rx=\"1\"/><rect x=\"17\" y=\"3\" width=\"4\" height=\"18\" rx=\"1\"/></svg>",
       lobbying: "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V10m4.5 11V10m5 11V10M19 21V10M3 10l9-6 9 6\"/></svg>"
     };
     var tabs = modules.map(function (m) {
