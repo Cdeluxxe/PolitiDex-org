@@ -87,6 +87,26 @@ for (const [opts, pattern, count] of [
   assert.equal(w.calls.length, count);
 }
 
+// Fallback for an API router that does not accept encoded slashes.
+for (const literalWorks of [true, false]) {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, method: init.method || "GET" });
+    if (url.endsWith("/database/branches")) return Response.json({ branches: [{ branch_id: branch, state: "ready" }] });
+    if (url.includes("%2F")) return Response.json({ message: "not found" }, { status: 404 });
+    if (!init.method || init.method === "GET") return new Response(secret, { status: literalWorks ? 200 : 404 });
+    return Response.json({ reset: true, connection_string: secret });
+  };
+  const run = resetPreviewDatabase({ branch, site: "site-id", token: "private-token", fetchImpl, sleep: async () => {}, log: () => {} });
+  if (literalWorks) {
+    assert.deepEqual(await run, { status: "reset" });
+    assert.equal(calls.filter((c) => c.method === "POST").at(-1).url, "https://api.netlify.com/api/v1/sites/site-id/database/branch/automation/generator-freshness/reset?force=true");
+  } else {
+    await assert.rejects(run, /HTTP 404.*not found/);
+    assert.equal(calls.filter((c) => c.method === "POST").length, 1);
+  }
+}
+
 for (const [file, b] of [
   [".github/workflows/generator-freshness.yml", "automation/generator-freshness"],
   ["scripts/ci/generator-freshness.yml", "automation/generator-freshness"],

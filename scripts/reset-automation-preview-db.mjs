@@ -43,15 +43,37 @@ export async function resetPreviewDatabase({
     return { status: "dry-run" };
   }
 
-  const r = await fetchImpl(base + "/branch/" + encodeURIComponent(branch) + "/reset?force=true", {
+  const reset = (path) => fetchImpl(base + "/branch/" + path + "/reset?force=true", {
     method: "POST",
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({ source_branch_id: "production" }),
     signal: AbortSignal.timeout(60000),
   });
+  let r = await reset(encodeURIComponent(branch));
+  if (r.status === 404 && branch.includes("/")) {
+    // Some routers do not match an encoded slash. Only retry with literal
+    // slashes when a read-only lookup shows that this form finds the branch.
+    const literal = branch.split("/").map(encodeURIComponent).join("/");
+    const probe = await fetchImpl(base + "/branch/" + literal + "?role=netlifydb_readonly", {
+      headers, signal: AbortSignal.timeout(30000),
+    });
+    await probe.body?.cancel();
+    if (probe.ok) {
+      await r.body?.cancel();
+      r = await reset(literal);
+    }
+  }
   // The response contains a connection string. Never log or retain it.
+  if (!r.ok) {
+    let detail = "";
+    try {
+      const body = await r.json();
+      const message = typeof body?.message === "string" ? body.message : typeof body?.error === "string" ? body.error : "";
+      detail = message.replace(/postgres(?:ql)?:\/\/\S+/gi, "[redacted]").replaceAll(token, "[redacted]").slice(0, 300);
+    } catch { /* No JSON error message. */ }
+    throw new Error("Resetting the preview database for " + branch + " failed (HTTP " + r.status + ")." + (detail ? " " + detail : "") + " Clear only this preview database in Netlify and re-run.");
+  }
   await r.body?.cancel();
-  if (!r.ok) throw new Error("Resetting the preview database for " + branch + " failed (HTTP " + r.status + "). Clear only this preview database in Netlify and re-run.");
 
   for (let i = 0; i <= pollAttempts; i++) {
     const b = await list();

@@ -30,6 +30,23 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
           node scripts/test-reset-automation-preview-db.mjs
+          # Read-only diagnostic: report whether Netlify recognizes encoded or
+          # literal slashes in these two branch names. Never print response bodies.
+          node --input-type=module -e '
+            const base = "https://api.netlify.com/api/v1/sites/" + encodeURIComponent(process.env.NETLIFY_SITE_ID) + "/database";
+            const headers = { Authorization: "Bearer " + process.env.NETLIFY_AUTH_TOKEN };
+            const l = await fetch(base + "/branches", { headers });
+            const data = await l.json();
+            for (const b of ["automation/generator-freshness", "automation/mandate-bill-suggestions"]) {
+              const row = (data.branches || []).find(x => x.branch_id === b);
+              console.log(JSON.stringify({ branch: b, state: row?.state, name: row?.name, created_at: row?.created_at, updated_at: row?.updated_at }));
+              for (const [kind, id] of [["encoded", encodeURIComponent(b)], ["literal", b]]) {
+                const r = await fetch(base + "/branch/" + id + "?role=netlifydb_readonly", { headers });
+                console.log(b + " GET " + kind + ": HTTP " + r.status);
+                await r.body?.cancel();
+              }
+            }
+          '
           failed=0
           for branch in automation/generator-freshness automation/mandate-bill-suggestions; do
             node scripts/reset-automation-preview-db.mjs "$branch" || failed=1
