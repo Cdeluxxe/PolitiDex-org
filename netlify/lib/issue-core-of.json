@@ -266,7 +266,8 @@
     "congress_accountability": "checks_and_balances",
     "prior_auth_reform": "healthcare",
     "pharma_liability": "healthcare",
-    "federal_childcare_role": "economy_cost_of_living"
+    "federal_childcare_role": "economy_cost_of_living",
+    "insurer_subsidy_distortion": "healthcare"
   },
   "palette": {
     "economy_cost_of_living": {

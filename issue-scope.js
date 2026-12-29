@@ -604,7 +604,8 @@
     // More keys pass (Dec 2026): the 26 keys added to the register.
     medicare: "Whether Medicare benefits and eligibility for seniors and people with disabilities should be protected from cuts or privatization.",
     medicaid: "Whether Medicaid and CHIP funding and eligibility for low-income families, children, seniors and people with disabilities should be kept or widened.",
-    aca_subsidies: "Whether to extend the enhanced premium tax credits that lower the monthly cost of Affordable Care Act marketplace plans.",
+    aca_subsidies: "Whether to extend the enhanced Affordable Care Act premium tax credits for eligible households buying marketplace plans; Treasury pays the credit straight to the household’s insurer to lower the monthly premium, not to doctors.",
+    insurer_subsidy_distortion: "Whether federal premium subsidies paid straight to health insurers prop up or inflate premiums and distort the insurance market, and should be curbed or replaced.",
     ivf_access: "Whether in vitro fertilization (IVF) and other fertility treatment should be legally protected and easier to afford.",
     minimum_wage: "Whether to raise the federal or state minimum wage, including the minimum for tipped workers.",
     union_rights: "Whether workers’ rights to form unions and bargain collectively should be protected or widened.",

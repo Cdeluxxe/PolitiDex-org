@@ -632,7 +632,15 @@
       // stays on healthcare / healthcare_market; Medicaid expansion is medicaid.
       // POLARITY: 'support' = extend or widen the credits. 'oppose' = let them lapse or
       // narrow them. No `lean`.
-      aca_subsidies: { label: '🧾 ACA Premium Tax Credits', chip: 'Extend the enhanced Affordable Care Act premium tax credits that lower monthly premiums for marketplace plans', cat: 'health', parent: 'healthcare_costs', stanceKeys: [], keywords: ['premium tax credit','premium tax credits','aca subsidies','obamacare subsidies','enhanced premium tax credits','marketplace subsidies'] },
+      aca_subsidies: { label: '🧾 ACA Premium Tax Credits', chip: 'Extend the enhanced Affordable Care Act premium tax credits for eligible households buying marketplace plans; Treasury pays the credit straight to their insurer to lower the monthly premium (it does not go to doctors)', cat: 'health', stanceKeys: [], keywords: ['premium tax credit','premium tax credits','aca subsidies','obamacare subsidies','enhanced premium tax credits','marketplace subsidies'] },
+      // SCOPE (insurer_subsidy_distortion): the market-distortion side of federal ACA
+      // premium subsidies — the concern that sending taxpayer-funded premium subsidies
+      // straight to health insurers props up or inflates premiums and distorts the
+      // insurance market rather than lowering underlying care costs.
+      // POLARITY: 'support' = curb, narrow, or replace insurer-paid premium subsidies
+      // to reduce premium inflation and market distortion. 'oppose' = extend or expand
+      // insurer-paid premium subsidies. No `lean`, no `parent`.
+      insurer_subsidy_distortion: { label: '📉 Insurer Subsidy Market Distortion', chip: 'Curb or reform federal premium subsidies paid straight to health insurers out of concern that they prop up or inflate premiums and distort the insurance market', cat: 'health', stanceKeys: [], keywords: ['insurer subsidies','insurer subsidy','subsidy market distortion','inflate premiums','premium inflation','payments to insurance companies','give money directly to the people','aca subsidy distortion'] },
       // SCOPE (healthcare): whether covered care actually REACHES the patient — who is
       // eligible, what is covered, and the plan procedures between the two. The
       // instruments on file are Medicaid and state wraparound benefits for people with

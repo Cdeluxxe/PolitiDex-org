@@ -115,6 +115,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001087_seed_exec_actions_wave30_trump_term1_batch5.sql",
   // Wave 31: Trump policy proclamations and memoranda — 168 directives from both terms, 107 proclamations and 61 memoranda.
   "netlify/database/migrations/20270101001088_seed_exec_actions_wave31_trump_proclamations_memos.sql",
+  // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
+  "netlify/database/migrations/20270101001089_insurer_subsidy_distortion_add_mappings.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -138,7 +140,10 @@ const REKEY_RELS = [
   "netlify/database/migrations/20261116000000_vr_venezuela_policy_issue_key.sql",
   // Trump flagship: EO 14418 and EO 14419 move from immigration_reform to
   // birthright_citizenship (yea_opposes). Wave 8 is applied and frozen.
-  "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql"
+  "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql",
+  // Trump single-key audit: adds audited issue rows, removes mappings of
+  // routine or unsupported orders, and corrects recorded directions and keys.
+  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
@@ -668,9 +673,9 @@ for (const a of ACTIONS) {
 // signed omnibus would read as a clean win in the 🏛️ lane and a mixed one here.
 const hr1 = ACTIONS.find((a) => a.documentId === "Public Law 119-21");
 const hr1Opposes = (hr1.issues || []).filter((m) => m.direction === "opposes").map((m) => m.issueKey);
-ok(hr1Opposes.length === 4, `H.R. 1 carries four opposing mappings (${hr1Opposes.join(", ")})`);
+ok(hr1Opposes.length === 5, `H.R. 1 carries five opposing mappings (${hr1Opposes.join(", ")})`);
 for (const k of hr1Opposes) {
-  ok(new RegExp(`'${k}',\\s*\\d+,\\s*(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
+  ok(new RegExp(`'${k}',\\s*(?:\\d+,\\s*)?(?:true|false),\\s*'yea_opposes'`).test(SQL_CODE),
     `H.R. 1/${k}: recorded as yea_opposes in the migration`);
 }
 // Every source_url the migration writes must still be openable and not an index.
@@ -811,7 +816,8 @@ if (sum && sumAll) {
   // Batch 6 (wave 23, thirty-eight second-term executive orders) closes four pinned holes: datacenter_growth, guard_authority, retirement_savings, russia_sanctions. 36 - 4 = 32.
   // Batch 7 (wave 24, thirty-eight second-term executive orders) closes two pinned holes: medicaid, snap_benefits. 32 - 2 = 30.
   // Batch 8 (wave 25, twenty-eight second-term executive orders) closes one pinned hole: food_drug_safety, because EO 14424 directs USDA to modernize meat inspection to focus on core food safety. 30 - 1 = 29.
-  const NO_ACTION_FOUND_KEYS = ["aca_subsidies", "border_wall", "child_tax_credit", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "fisa_surveillance", "gov_balance", "gov_services", "government_shutdowns", "health_price_transparency", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "nuclear_weapons", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "social_security", "stock_trading_ban", "taiwan_support"];
+  // Single-key audit (Dec 28, 2026): audited mappings close three pinned holes: border_wall, fisa_surveillance and nuclear_weapons. 29 - 3 = 26.
+  const NO_ACTION_FOUND_KEYS = ["child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "gov_balance", "gov_services", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicaid", "medicare", "nato_commitment", "no_tax_on_tips", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
@@ -913,10 +919,15 @@ for (const a of ACTIONS) {
   ok(hjMap.direction === "opposes", "H.J. Res. 46's mapping describes the resolution, which cut against border_security");
   ok(EX.issueDirection(hj, hjMap) === "advances", "the veto of it is read as advancing border_security");
   const bsAll = EX.issue("trump", "border_security", { allTerms: true });
-  ok(bsAll.actions.every((x) => x.direction === "advances"),
-    `every border_security action across all terms runs one way (got ${bsAll.actions.map((x) => x.direction).join(",")})`);
-  ok(bsAll.token === "acted_on_it",
-    `border_security does not read as acted-both-ways off documents pointing the same way (got ${bsAll.token})`);
+  // Single-key audit (Dec 28, 2026): the vetoed FY2021 NDAA now carries a
+  // border_security mapping describing the bill (advances). The veto blocked it, so
+  // that one action reads opposes; every other border_security action advances.
+  const bsOpp = bsAll.actions.filter((x) => x.direction !== "advances").map((x) => x.documentId);
+  ok(bsOpp.length === 1 && bsOpp[0] === "H.R. 6395 (116th Congress)",
+    "every border_security action runs one way except the vetoed FY2021 NDAA (got " + (bsOpp.join(",") || "none") + ")");
+  const ndaaBs = bsAll.actions.find((x) => x.documentId === "H.R. 6395 (116th Congress)");
+  ok(!!ndaaBs && ndaaBs.inverted === true && ndaaBs.mappedDirection === "advances" && ndaaBs.direction === "opposes",
+    "the NDAA veto is read against the bill's border_security direction");
   const shown = bsAll.actions.find((x) => x.documentId === "H.J. Res. 46 (116th Congress)");
   ok(shown.inverted === true && shown.mappedDirection === "opposes",
     "the per-issue read shows its work: the mapped direction and the inversion are both carried");
