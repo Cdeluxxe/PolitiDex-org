@@ -23,14 +23,14 @@
     "UT"
   ],
   "summary": {
-    "total": 958,
+    "total": 949,
     "house": 0,
-    "state_legislators": 958,
-    "priority_state_legislators": 666,
+    "state_legislators": 949,
+    "priority_state_legislators": 657,
     "remaining_state_legislators": 292,
     "by_state": {
-      "MT": 146,
-      "ND": 136,
+      "MT": 138,
+      "ND": 135,
       "NM": 109,
       "SD": 102,
       "AZ": 84,
@@ -44,15 +44,12 @@
   },
   "queue": [
     "albus_mt",
-    "barker_mt",
-    "baum_mt",
     "beard_mt",
     "bedey_mt",
     "bennett_mt",
     "bogner_mt",
     "boldman_mt",
     "brewster_mt",
-    "buttrey_mt",
     "byrne_mt",
     "caferro_mt",
     "caleb_hinkle_mt",
@@ -65,13 +62,10 @@
     "cuffe_mt",
     "cunningham_mt",
     "curdy_mt",
-    "daniel_zolnikov_mt",
     "darling_mt",
     "demarois_mt",
     "deming_mt",
-    "dunwell_mt",
     "duram_mt",
-    "ellis_mt",
     "elverum_mt",
     "emrich_mt",
     "esp_mt",
@@ -80,8 +74,6 @@
     "falk_mt",
     "fern_mt",
     "fielder_mt",
-    "fire_thunder_mt",
-    "fitzpatrick_mt",
     "fox_mt",
     "france_mt",
     "fuller_mt",
@@ -237,7 +229,6 @@
     "heilman_nd",
     "heinert_nd",
     "henderson_nd",
-    "hendrix_nd",
     "holle_nd",
     "hoverson_nd",
     "ista_nd",
@@ -1012,20 +1003,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "barker_mt",
-      "name": "Brad Barker",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "baum_mt",
-      "name": "Denise Baum",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "beard_mt",
       "name": "Becky Beard",
       "state": "MT",
@@ -1063,13 +1040,6 @@
     {
       "politician_id": "brewster_mt",
       "name": "Larry Brewster",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "buttrey_mt",
-      "name": "Ed Buttrey",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1159,13 +1129,6 @@
       "office": "Montana State Senator"
     },
     {
-      "politician_id": "daniel_zolnikov_mt",
-      "name": "Daniel Zolnikov",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "darling_mt",
       "name": "Julie Darling",
       "state": "MT",
@@ -1187,25 +1150,11 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "dunwell_mt",
-      "name": "Mary Ann Dunwell",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "duram_mt",
       "name": "Neil Duram",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "ellis_mt",
-      "name": "Janet Ellis",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
     },
     {
       "politician_id": "elverum_mt",
@@ -1259,20 +1208,6 @@
     {
       "politician_id": "fielder_mt",
       "name": "Paul Fielder",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "fire_thunder_mt",
-      "name": "Katie Fire Thunder",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "fitzpatrick_mt",
-      "name": "Steve Fitzpatrick",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -2358,13 +2293,6 @@
     {
       "politician_id": "henderson_nd",
       "name": "Donna Henderson",
-      "state": "ND",
-      "priority_state": true,
-      "office": "North Dakota State Representative"
-    },
-    {
-      "politician_id": "hendrix_nd",
-      "name": "Jared Hendrix",
       "state": "ND",
       "priority_state": true,
       "office": "North Dakota State Representative"
