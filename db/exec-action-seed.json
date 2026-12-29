@@ -2409,6 +2409,13 @@
             "isPrimary": true,
             "plain": "Created the Make America Healthy Again Commission under the HHS Secretary and gave it 100 days to report on childhood chronic disease and its causes. It is a study-and-report body; it changes no coverage or payment rule by itself.",
             "rationale": "Establishes the President's Make America Healthy Again Commission, chaired by the Secretary of Health and Human Services, and directs it to study the childhood chronic disease crisis and its contributing causes and to submit the Make Our Children Healthy Again Assessment to the President within 100 days. Section 2 sets the policy that agencies addressing health or healthcare focus on reversing chronic disease and ensure the availability of expanded treatment options."
+          },
+          {
+            "issueKey": "chronic_disease_research",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created the Make America Healthy Again Commission and charged it with studying the rise in childhood chronic disease and its causes, then recommending ways to end it.",
+            "rationale": "Section 3 establishes the President's Make America Healthy Again Commission, and section 4 directs it to study the childhood chronic disease crisis and its contributing causes. Launching a federal chronic disease effort advances this issue."
           }
         ],
         "_issuesNote": "NOT mapped to health_drug_prices or healthcare_costs. The order is about chronic disease and the research agenda behind it; it sets no price and directs no pricing action, and mapping it to a pricing issue would be reading the word \"health\" rather than the document.",
@@ -8168,6 +8175,13 @@
             "isPrimary": false,
             "plain": "Set a policy that naming of national treasures should honor American heroes so future generations celebrate that heritage.",
             "rationale": "Section 1 says it is in the national interest to promote the heritage of the Nation and ensure future generations celebrate the legacy of American heroes."
+          },
+          {
+            "issueKey": "national_monuments_heritage",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Restored the name Mount McKinley to North America's highest peak, reversing the 2015 change to Denali.",
+            "rationale": "Section 3 directs the Secretary of the Interior to reinstate the name Mount McKinley. Restoring the historic name of a national landmark advances this issue."
           }
         ],
         "status": [
@@ -12235,6 +12249,13 @@
             "isPrimary": false,
             "plain": "Directed the initiative to encourage states to provide required matching funds for 1890 land-grant institutions.",
             "rationale": "Section 3(b)(ii)(H) directs encouraging States to provide the required State matching funds for 1890 Land-Grant Institutions."
+          },
+          {
+            "issueKey": "hbcu_funding",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Reestablished the White House Initiative on Historically Black Colleges and Universities and directed agencies to help HBCUs receive the maximum federal funding available to them.",
+            "rationale": "Section 3 reestablishes the White House Initiative on HBCUs, and section 3 directs work to ensure HBCUs receive the maximum funding to which they are entitled. Federal support for HBCUs advances this issue."
           }
         ],
         "status": [
@@ -16262,6 +16283,13 @@
             "isPrimary": false,
             "plain": "Cited Cuban authorities harassing worshippers among the grounds for the emergency.",
             "rationale": "Section 1 says Cuban authorities harass worshippers, block free association by civil society organizations, and prohibit free press."
+          },
+          {
+            "issueKey": "cuba_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Declared a national emergency over the Government of Cuba and set up tariffs on goods from any country that sells or supplies oil to Cuba.",
+            "rationale": "Section 1 declares a national emergency with respect to the threat posed by the Government of Cuba, and section 2 provides for an additional duty on goods from countries that sell or provide oil to Cuba. Increasing pressure on Cuba advances this issue."
           }
         ],
         "status": [
@@ -17124,6 +17152,13 @@
             "isPrimary": false,
             "plain": "Authorized sanctions on foreign financial institutions that conduct significant transactions for sanctioned persons, including cutting off correspondent accounts.",
             "rationale": "Section 4 authorizes the Secretary of the Treasury to prohibit correspondent or payable-through accounts or block property of a foreign financial institution that conducts significant transactions for a person blocked under the order."
+          },
+          {
+            "issueKey": "cuba_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Authorized blocking sanctions on people tied to the Cuban government, its key economic sectors, human rights abuses, or corruption, and barred them from entering the United States.",
+            "rationale": "Section 2 blocks property of foreign persons tied to the Government of Cuba or its listed economic sectors, and section 3 suspends their entry. Increasing sanctions pressure on Cuba advances this issue."
           }
         ],
         "status": [
@@ -18953,6 +18988,13 @@
             "isPrimary": true,
             "plain": "Created a White House Initiative on Historically Black Colleges and Universities to strengthen those schools and help them take part in federal programs, with the stated aim of widening opportunities in higher education.",
             "rationale": "The order is issued 'in order to advance opportunities in higher education'. Section 2(b) directs the Initiative to increase the capacity of HBCUs to provide education to an increasing number of students and to strengthen their ability to participate in federal programs."
+          },
+          {
+            "issueKey": "hbcu_funding",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created a White House Initiative on Historically Black Colleges and Universities to strengthen those schools and help them get more federal support.",
+            "rationale": "Section 2 establishes the White House Initiative on HBCUs and directs it to strengthen their ability to participate in federal programs. Federal support for HBCUs advances this issue."
           }
         ],
         "_issuesNote": "Superseded and revoked by Executive Order 14041 of September 3, 2021.",
@@ -20163,6 +20205,13 @@
             "isPrimary": true,
             "plain": "Revoked the 2009 order to close the Guantanamo Bay detention facilities, kept detention operations going, and allowed more detainees to be sent there when lawful and necessary to protect the nation.",
             "rationale": "Section 2(a) revokes section 3 of Executive Order 13492, which had ordered the closure of the detention facilities at U.S. Naval Station Guantanamo Bay. Section 2(c) provides that the United States 'may transport additional detainees' there 'when lawful and necessary to protect the Nation.' Section 1(b) ties the detentions to the armed conflict with al-Qa'ida, the Taliban and associated forces."
+          },
+          {
+            "issueKey": "guantanamo_detention",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Revoked the 2009 order to close the Guantanamo Bay detention facilities, kept detention operations going, and allowed more detainees to be sent there when lawful and necessary.",
+            "rationale": "Section 2(a) revokes section 3 of Executive Order 13492, which ordered the closure of the detention facilities at Guantanamo Bay, and section 2(c) allows additional detainees to be transported there. Keeping the detention center open advances this issue."
           }
         ],
         "status": [
@@ -23857,6 +23906,13 @@
             "isPrimary": true,
             "plain": "Created a task force to plan a National Garden of American Heroes, a park of statues meant to teach visitors about figures from American history before the 250th anniversary in 2026.",
             "rationale": "Section 1 calls statues 'silent teachers in solid form of stone and metal' that 'preserve the memory of our American story.' Section 3 sets a policy to establish the National Garden of American Heroes, with statues of historically significant Americans, to open before July 4, 2026."
+          },
+          {
+            "issueKey": "national_monuments_heritage",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Made it federal policy to establish a National Garden of American Heroes, a park of statues honoring figures from American history, and created a task force to plan it.",
+            "rationale": "Section 3 sets a policy to establish the National Garden of American Heroes, a statuary park, and section 2 creates the task force to plan it. Building a monument honoring American history advances this issue."
           }
         ],
         "status": [
@@ -25335,6 +25391,13 @@
             "isPrimary": true,
             "plain": "Moved ahead with building the National Garden of American Heroes, named the Americans to be honored with statues there, and directed the Interior Secretary to pick a site and proceed with construction.",
             "rationale": "Section 1 says this order revises Executive Order 13934, which made it policy to establish the National Garden of American Heroes. Section 3 lists the individuals whose statues the Garden should include, and section 4 amends Executive Order 13934 so the Interior Secretary 'shall identify a site suitable for the establishment of the National Garden' and 'proceed with construction'."
+          },
+          {
+            "issueKey": "national_monuments_heritage",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Moved ahead with building the National Garden of American Heroes, named the Americans to be honored with statues there, and told the Interior Secretary to pick a site and start construction.",
+            "rationale": "Section 3 lists the Americans whose statues the Garden should include, and section 4 directs the Interior Secretary to identify a site and proceed with construction of the National Garden."
           }
         ],
         "status": [
@@ -31871,7 +31934,15 @@
         "frDocumentNumber": "2025-15338",
         "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15338/reissuance-of-and-amendments-to-national-security-presidential-memorandum-5-on-strengthening-the",
         "sourceLabel": "Federal Register — Presidential Memorandum of June 30, 2025, 90 FR 38913",
-        "issues": [],
+        "issues": [
+          {
+            "issueKey": "cuba_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Reissued and tightened the policy of pressure on Cuba's government, backing the economic embargo, enforcing the ban on tourism to Cuba, and restricting financial transactions and travel that fund the regime.",
+            "rationale": "Section 2 makes it policy to support the economic embargo of Cuba, ensure adherence to the statutory ban on tourism, and end economic practices that benefit the Cuban government or its military. Keeping and increasing pressure on Cuba advances this issue."
+          }
+        ],
         "status": [
           {
             "status": "in_force",
@@ -31883,7 +31954,7 @@
             "note": "Signed June 30, 2025 and published August 12, 2025 at 90 FR 38913. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
           }
         ],
-        "_issuesNote": "Left unmapped after the Dec 28, 2026 single-key audit: america_first_fp is about cutting foreign aid and commitments abroad; this memo is Cuba sanctions and embargo policy with no canonical key."
+        "_issuesNote": "Mapped to cuba_policy on Dec 28, 2026, after that key was added. The earlier single-key audit left it unmapped because no canonical Cuba key existed then."
       },
       {
         "actionClass": "directive",

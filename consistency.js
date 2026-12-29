@@ -768,7 +768,12 @@
     }
     var docId = String(a.documentId || '');
     add(docId);
-    add(a.title);
+    // The title is deliberately NOT an identifier. A title can be ordinary topic
+    // words ("Hiring Freeze", "Ratepayer Protection Pledge"), and a card whose
+    // source is a different document, such as a campaign speech, often uses those
+    // same words. Matching on the title held the Jan 20, 2025 hiring-freeze memo
+    // out of testing the Oct 22, 2016 Gettysburg hiring-freeze promise. Source
+    // identity is checked separately in execCircular by URL and register number.
     add(a.measureNumber);
     // "Executive Order 14257" is cited in prose as "EO 14257" and, in an evidence
     // line, often as the bare number.
@@ -844,11 +849,50 @@
           if (!s || !s.issueKey || _execSaidCache[s.issueKey]) continue;
           var raw = [s.topic, s.text, s.evidence, s.source && s.source.label, s.source && s.source.url]
             .filter(Boolean).join(' ').toLowerCase();
-          _execSaidCache[s.issueKey] = { plain: raw, squeezed: raw.replace(/[\s.]/g, '') };
+          // The card's own source document, for the source-identity check. Only the
+          // primary source counts: extra entries in `sources` can be supporting
+          // evidence attached later (an executive order that backs the card), and
+          // that does not make the card drawn from that order.
+          var urls = [];
+          if (s.source && s.source.url) urls.push(String(s.source.url));
+          _execSaidCache[s.issueKey] = { plain: raw, squeezed: raw.replace(/[\s.]/g, ''), urls: urls };
         }
       } catch (e) {}
     }
     return _execSaidCache[issueKey] || null;
+  }
+
+  // SOURCE IDENTITY. The card and the action are the same document when they share
+  // a source URL, or when both links carry the same Federal Register document
+  // number or GovInfo package id. Topic or title wording is not source identity.
+  function execDocKeys(url) {
+    var out = [];
+    var u = String(url || '').toLowerCase();
+    if (!u) return out;
+    var fr = /federalregister\.gov\/documents\/\d{4}\/\d{2}\/\d{2}\/(\d{4}-\d{4,6})/.exec(u);
+    if (fr) out.push('fr:' + fr[1]);
+    var gp = /govinfo\.gov\/content\/pkg\/([a-z0-9-]+)/.exec(u);
+    if (gp) out.push('govinfo:' + gp[1]);
+    return out;
+  }
+  function execNormUrl(url) {
+    return String(url || '').trim().toLowerCase().replace(/[#?].*$/, '').replace(/\/+$/, '');
+  }
+  function execSameSource(a, said) {
+    var urls = (said && said.urls) || [];
+    if (!urls.length) return false;
+    var actionUrls = [a.sourceUrl].concat((a.status || []).map(function (st) { return st && st.sourceUrl; })).filter(Boolean);
+    var actionKeys = [];
+    if (a.frDocumentNumber) actionKeys.push('fr:' + String(a.frDocumentNumber).toLowerCase());
+    for (var i = 0; i < actionUrls.length; i++) actionKeys = actionKeys.concat(execDocKeys(actionUrls[i]));
+    for (var j = 0; j < urls.length; j++) {
+      var cu = execNormUrl(urls[j]);
+      if (!cu) continue;
+      for (var k = 0; k < actionUrls.length; k++) if (cu === execNormUrl(actionUrls[k])) return true;
+      var ck = execDocKeys(urls[j]);
+      for (var m = 0; m < ck.length; m++) if (actionKeys.indexOf(ck[m]) !== -1) return true;
+    }
+    return false;
   }
 
   // THE CIRCULARITY GUARD, per action→issue pair. PDXWordAction's third rule is
@@ -870,6 +914,7 @@
       return { circular: true, why: 'declared', note: mapping.circularNote || '' };
     }
     if (!said) return { circular: false };
+    if (execSameSource(a, said)) return { circular: true, why: 'same_source_document' };
     var ids = execIdentifiersCached(a);
     if (execNamesDocument(said.plain, ids)) return { circular: true, why: 'card_names_document' };
     if (execNamesDocument(said.squeezed, execIdentifiersSquashed(a))) {

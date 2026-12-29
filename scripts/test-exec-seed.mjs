@@ -120,6 +120,9 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001108_rescissions_genius_curated_mapping_parity.sql",
   // Trump promise ledger: Public Law 119-21 mapped to medicaid and gov_balance as opposing actions.
   "netlify/database/migrations/20270101001111_trump_ledger_pl119_21_medicaid_budget.sql",
+  // Trump promise ledger: existing executive actions mapped to the new stated-card keys
+  // (national monuments, chronic disease, Guantanamo, HBCUs, Cuba). 1113 is left for the formal-notes fix.
+  "netlify/database/migrations/20270101001114_trump_ledger_exec_action_new_keys.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -823,7 +826,13 @@ if (sum && sumAll) {
   // Trump promise ledger (Dec 28, 2026): the Bitcoin & crypto adoption card adds bitcoin_crypto_support
   // with no executive action on file, and Public Law 119-21 is now mapped to medicaid and gov_balance,
   // closing those two holes: 26 + 1 - 2 = 25, pinned by key below.
-  const NO_ACTION_FOUND_KEYS = ["bitcoin_crypto_support", "child_tax_credit", "corporate_tax_rate", "daca_dreamers", "debt_ceiling", "election_security", "farm_programs", "fed_independence", "gov_services", "government_shutdowns", "health_rural", "healthcare_market", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "proof_of_citizenship", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "taiwan_support"];
+  // Trump promise ledger after merging #2021 (Dec 28, 2026): the new stated cards add
+  // keys with no current-term executive action on file. Migration 1114 maps current-term
+  // actions to national_monuments_heritage, chronic_disease_research, hbcu_funding and
+  // cuba_policy, so those are tested. guantanamo_detention stays here because its only
+  // mapped action, EO 13823, is from the first term, and this pin counts current-term
+  // actions only. The true count is 39, pinned by key below.
+  const NO_ACTION_FOUND_KEYS = ["bitcoin_crypto_support", "child_care", "child_tax_credit", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "farm_programs", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "health_rural", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "remittance_restrictions", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "syria_policy", "taiwan_support", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&
