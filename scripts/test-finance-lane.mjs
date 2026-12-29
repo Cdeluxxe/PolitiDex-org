@@ -658,8 +658,22 @@ const L = laneBox().PDXFinanceLane;
   // receipts chip stays a module surface and is no longer mounted there.
   has(PFF, "PDXMoneyGlance.chipMount(id)",
     "the letterhead mounts the one money chip");
-  ok(PFF.indexOf("PDXMoneyGlance.chipMount(id)") < PFF.indexOf('<span class="profile-party">'),
-    "…inside the identity block, among the status pills");
+  {
+    // Person pages intentionally show no party label. Check containment in the
+    // identity block and its pill row, rather than relying on a party pill.
+    const identityStart = PFF.indexOf('<div class="profile-hero-id">');
+    const rowStart = identityStart < 0 ? -1 : PFF.indexOf('<div class="profile-meta">', identityStart);
+    const rowEnd = rowStart < 0 ? -1 : PFF.indexOf('</div>', rowStart);
+    const identityEnd = rowEnd < 0 ? -1 : PFF.indexOf('</div>', rowEnd + 6);
+    const mgAt = PFF.indexOf('PDXMoneyGlance.chipMount(id)');
+    const atAt = PFF.indexOf('PDXAipac.trackerChipMount(id)');
+    const nameAt = identityStart < 0 ? -1 : PFF.indexOf('<h2 class="profile-name">', identityStart);
+    ok(identityStart >= 0 && nameAt > identityStart && rowStart > nameAt && rowEnd > rowStart && identityEnd > rowEnd
+      && PFF.slice(rowEnd + 6, identityEnd).trim() === ''
+      && mgAt > rowStart && mgAt < rowEnd && atAt > mgAt && atAt < rowEnd,
+      "…inside the identity block, among the status pills");
+    ok(!/class="[^"\n]*\bprofile-party\b/.test(PFF), "the person page shows no party label (site rule)");
+  }
   lacks(PFF, "PDXFinanceLane.letterheadChipMount(id)", "…and the receipts pill is not mounted beside it");
 
   // THREE STATES, AND THE EMPTY ONE IS NOT OPTIONAL. A chip that only appeared

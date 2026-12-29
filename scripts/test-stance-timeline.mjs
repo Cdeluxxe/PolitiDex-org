@@ -1,0 +1,268 @@
+#!/usr/bin/env node
+// Stance timelines, strength ratings, direction-based flips and their scoring.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import vm from "node:vm";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const R = (f) => readFileSync(join(ROOT, f), "utf8");
+let passed = 0;
+function test(name, fn) {
+  try { fn(); passed++; console.log("  ✓ " + name); }
+  catch (e) { console.error("  ✗ " + name + "\n" + (e.stack || e)); process.exitCode = 1; }
+}
+
+const cards = {};
+const w = { document: undefined };
+w.window = w;
+w._resolveStanceList = (pid) => cards[pid] || [];
+w._polPositionMap = (pid) => {
+  const m = {};
+  for (const c of cards[pid] || []) m[c.issueKey] = { stance: c.issueStance || c.pos };
+  return m;
+};
+const ctx = vm.createContext(w);
+vm.runInContext(R("issue-scope.js"), ctx);
+vm.runInContext(R("stance-timeline.js"), ctx);
+const TL = w.PDXStanceTimeline;
+
+const s = (date, direction, quote, extra = {}) => ({
+  date, direction, quote,
+  sourceUrl: "https://www.whitehouse.gov/example/" + date,
+  sourceType: "official government page",
+  ...extra,
+});
+const card = (timeline, key = "gov_transparency") => ({ issueKey: key, pos: timeline[0]?.direction || "support", timeline });
+const tl = (entries) => TL.timelineOf(card(entries));
+let n = 0;
+function put(entries, key = "gov_transparency") {
+  const pid = "person" + (++n);
+  cards[pid] = [card(entries, key)];
+  return pid;
+}
+const A = s("2024-01-10", "support", "The government should release all of these records.");
+const B = s("2024-03-10", "support", "These records belong to the public.");
+const C = s("2025-02-10", "oppose", "These records must stay sealed.");
+
+test("a single-quote card becomes a one-entry timeline", () => {
+  const old = { issueKey: "gov_transparency", pos: "support", text: "Open the records.", date: "2024-02-02",
+    source: { label: "Campaign site", url: "https://example.com/issues" } };
+  const t = TL.timelineOf(old);
+  assert.equal(t.length, 1);
+  assert.equal(t[0].quote, old.text);
+  assert.equal(t[0].date, "2024-02-02");
+  assert.equal(t[0].direction, "support");
+  assert.equal(t[0].sourceUrl, old.source.url);
+  assert.equal(TL.strength(t), "thin");
+  assert.equal(TL.flipOf(t), null);
+});
+
+test("strength is Thin, Solid or Changed", () => {
+  assert.equal(TL.strength(tl([A])), "thin");
+  assert.equal(TL.strength(tl([A, { ...A }])), "thin");
+  assert.equal(TL.strength(tl([A, B])), "solid");
+  assert.equal(TL.strength(tl([A, B, C])), "changed");
+});
+
+test("timeline is sorted, keeps older quotes and uses the latest as current", () => {
+  const t = tl([C, A, B]);
+  assert.deepEqual(Array.from(t, (e) => e.quote), [A.quote, B.quote, C.quote]);
+  assert.equal(TL.changed(t), true);
+  assert.equal(TL.current(t).direction, "oppose");
+});
+
+test("an anchor with no promise wording still detects an opposite direction", () => {
+  assert.equal(/promis|pledg/i.test(A.quote + C.quote), false);
+  for (const campaign of [false, true]) {
+    const t = tl([{ ...A, campaign }, C]);
+    const f = TL.flipOf(t);
+    assert.ok(f);
+    assert.equal(f.promise.date, A.date);
+    assert.equal(f.date, C.date);
+    assert.equal(f.direction, "oppose");
+  }
+  const reverse = TL.flipOf(tl([
+    s("2023-01-01", "oppose", "I am against this tax."),
+    s("2025-01-01", "support", "I signed this bill because I now support this tax.", { sourceType: "official statement" }),
+  ]));
+  assert.equal(reverse.direction, "support");
+  assert.equal(TL.flipOf(tl([s("2024-01-01", "support", "I promise to release them."), s("2025-01-01", "support", "I changed my wording, but release them.")])), null);
+});
+
+test("campaign statement before the action is the anchor; otherwise the earliest statement", () => {
+  const early = s("2020-01-01", "oppose", "Some records should stay closed.");
+  const camp1 = { ...A, campaign: true };
+  const camp2 = { ...B, campaign: true };
+  const t = tl([early, camp1, camp2]);
+  assert.equal(TL.anchorFor(t, "2025-01-01").date, camp2.date);
+  assert.equal(TL.anchorFor(t, "2024-02-01").date, camp1.date);
+  assert.equal(TL.anchorFor(tl([early, C]), "2025-01-01").date, early.date);
+});
+
+test("unclear, vague, joking and hedged-only remarks are not flips", () => {
+  for (const mark of [{ unclear: true }, { vague: true }, { joking: true }, { hedged: true },
+    { clarity: "unclear" }, { clarity: "vague" }, { clarity: "joking" }, { clarity: "hedged" }, { clarity: "hedged-only" }]) {
+    const t = tl([A, { ...C, ...mark }]);
+    assert.equal(TL.flipOf(t), null, JSON.stringify(mark));
+    assert.equal(TL.changed(t), false, JSON.stringify(mark));
+    assert.equal(TL.current(t).direction, "support");
+  }
+  assert.equal(TL.flipOf(tl([A, { ...C, direction: "" }])), null);
+  assert.ok(TL.flipOf(tl([A, { ...C, quote: "If they keep asking, I will still keep every record sealed.", clarity: "clear" }])));
+});
+
+test("secondhand sources are not scored as flips", () => {
+  assert.equal(TL.flipOf(tl([A, { ...C, sourceUrl: "https://www.nytimes.com/example" }])), null);
+  assert.equal(TL.flipOf(tl([A, { ...C, sourceType: "news article" }])), null);
+});
+
+test("a flip weighs three times one action and is not applied twice", () => {
+  const pid = put([A, C]);
+  assert.equal(TL.FLIP_WEIGHT, 3);
+  const input = { consistent: 3, contradicts: 0 };
+  const out = TL.applyFlip(pid, "gov_transparency", input);
+  assert.equal(out.consistent, 3);
+  assert.equal(out.contradicts, 3);
+  assert.equal(out.flipScore, 50);
+  assert.equal(out.actionJudged, 3);
+  assert.deepEqual(input, { consistent: 3, contradicts: 0 });
+  assert.equal(TL.applyFlip(pid, "gov_transparency", out), out);
+  assert.match(TL.flipHtml(pid, "gov_transparency"), /These records must stay sealed/);
+});
+
+test("a topic with a flip is capped at Mixed record, 69%", () => {
+  const pid = put([A, C]);
+  const out = TL.applyFlip(pid, "gov_transparency", { consistent: 30, contradicts: 0 });
+  assert.equal(TL.FLIP_SCORE_CAP, 69);
+  assert.equal(out.flipScore, 69);
+  assert.equal(TL.tier(out.flipScore).label, "Mixed record");
+  assert.equal(Math.round(100 * out.consistent / (out.consistent + out.contradicts)), 69);
+});
+
+test("turning back earns no credit, and a flip never raises a score", () => {
+  const back = s("2025-06-01", "support", "Release all of the records after all.");
+  const one = put([A, C]), two = put([A, C, back, { ...C, date: "2025-07-01" }]);
+  const x = TL.applyFlip(one, "gov_transparency", { consistent: 2, contradicts: 1 });
+  const y = TL.applyFlip(two, "gov_transparency", { consistent: 2, contradicts: 1 });
+  assert.equal(y.flipScore, x.flipScore);
+  assert.equal(TL.info(two, "gov_transparency").flip.date, C.date);
+  for (const [c, o] of [[0, 2], [1, 1], [2, 0], [5, 3], [20, 0]]) {
+    const before = 100 * c / (c + o);
+    const after = TL.applyFlip(one, "gov_transparency", { consistent: c, contradicts: o }).flipScore;
+    assert.ok(after <= before, [c, o, after, before].join(" "));
+  }
+});
+
+test("scoring uses the anchor while the card shows the current position", () => {
+  const pid = "anchor";
+  cards[pid] = [{ issueKey: "gov_transparency", pos: "oppose", timeline: [{ ...A, campaign: true }, C] }];
+  assert.equal(w._polPositionMap(pid).gov_transparency.stance, "support");
+  assert.equal(TL.info(pid, "gov_transparency").current, "oppose");
+  const html = TL.timelineHtml(TL.info(pid, "gov_transparency"));
+  assert.match(html, /Changed position/);
+  assert.ok(html.includes(A.quote) && html.includes(C.quote));
+  assert.match(html, /three times/);
+});
+
+test("counter shows only when there are changed stances and lists both quotes", () => {
+  const none = put([A, B]), changed = put([A, C]);
+  assert.equal(TL.counterHtml(none), "");
+  assert.match(TL.counterHtml(changed), /Changed stances: 1/);
+  const list = TL.counterListHtml(changed);
+  assert.ok(list.includes(A.quote) && list.includes(C.quote));
+  assert.ok(list.includes(A.sourceUrl) && list.includes(C.sourceUrl));
+});
+
+test("Epstein directions are written in plain words", () => {
+  assert.equal(TL.phrase("epstein_files_transparency", "support"), "Wants the files released");
+  assert.equal(TL.phrase("epstein_files_transparency", "oppose"), "Against forcing the files out");
+});
+
+test("both issue maps have the same 14 core topics", () => {
+  const read = (f) => {
+    const m = R(f).match(/var CORE_NATIONAL_ISSUES = (\[[\s\S]*?\n    \]);/);
+    assert.ok(m, f);
+    return Array.from(vm.runInNewContext(m[1]));
+  };
+  const a = read("issue-map.js"), b = read("alignment-tool.js");
+  assert.equal(a.length, 14);
+  assert.deepEqual(a.map((c) => c.key), b.map((c) => c.key));
+  for (const k of ["checks_and_balances", "transparency_ethics"]) {
+    assert.deepEqual(Array.from(a.find((c) => c.key === k).keys), Array.from(b.find((c) => c.key === k).keys));
+  }
+  const t = a.find((c) => c.key === "transparency_ethics");
+  const moved = ["gov_transparency", "epstein_files_transparency", "campaign_finance", "lobbying_revolving_door", "stock_trading_ban", "scotus_ethics", "one_subject_rule"];
+  assert.deepEqual(Array.from(t.keys), moved);
+  const checks = a.find((c) => c.key === "checks_and_balances");
+  assert.equal(checks.keys.length, 18);
+  for (const k of moved) assert.equal(checks.keys.includes(k), false);
+});
+
+test("methodology explains the changed-stance penalty", () => {
+  const about = R("about.html");
+  assert.match(about, /id="m-changed-stances"/);
+  assert.match(about, /weighs three times as much as a single action/);
+});
+
+const { makeSandbox } = await import(pathToFileURL(join(ROOT, "scripts/gen-hero-showcase.mjs")));
+const FILES = ["cmp-data.js","politician-stances-core.js","politician-stances-ext.js","politician-stances.js","state-senate-stances.js","stance-helpers.js","alignment-tool.js","acct-spotlight-data.js","say-vs-do.js","exec-action-data.js","exec-record.js","voting-record.js","consistency.js","word-action.js","issue-scope.js","wva-branch-fair.js","stance-timeline.js"];
+function app(removeFlip = false) {
+  const win = makeSandbox();
+  const sb = vm.createContext(win);
+  for (const f of FILES) vm.runInContext(R(f), sb, { filename: f });
+  if (removeFlip) {
+    const seen = new Set([...win._resolveStanceList("trump", null), ...win.ISSUE_STANCE_DATA.trump]);
+    for (const c of seen) {
+      if (c.issueKey === "epstein_files_transparency" && c.timeline) c.timeline = c.timeline.filter((e) => e.direction === "support");
+    }
+    win.PDXStanceTimeline.invalidate();
+  }
+  return win;
+}
+let withFlip, noFlip;
+test("Trump Epstein topic scores 20%: one backing action, one contradiction, one triple-weight flip", () => {
+  withFlip = app();
+  noFlip = app(true);
+  const ov = withFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency");
+  assert.equal(ov.score, 20);
+  assert.equal(withFlip.PDXStanceTimeline.tier(ov.score).label, "Says one thing, does another");
+  assert.equal(noFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 50);
+  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 1/);
+  const inf = withFlip.PDXStanceTimeline.info("trump", "epstein_files_transparency");
+  assert.equal(inf.flip.date, "2026-02-03");
+  assert.equal(inf.timeline.length, 7);
+  assert.equal(inf.timeline.find((e) => e.date === "2025-07-08").unclear, true);
+  assert.match(withFlip.PDXStanceTimeline.timelineHtml(inf), /Are you still talking about Jeffrey Epstein/);
+  assert.equal(noFlip.PDXStanceTimeline.counterHtml("trump"), "");
+});
+
+test("a flipped topic counts four times in the headline of every lens", () => {
+  assert.ok(withFlip && noFlip);
+  assert.equal(withFlip.PDXStanceTimeline.FLIP_HEADLINE_WEIGHT, 4);
+  const r = withFlip.PDXWordAction.read("trump");
+  const base = noFlip.PDXWordAction.read("trump");
+  const slot = withFlip.PDXBranchFair.topicEqualScore(r.tested).slots.find((x) => x.issueKey === "epstein_files_transparency");
+  const plain = noFlip.PDXBranchFair.topicEqualScore(base.tested).slots.find((x) => x.issueKey === "epstein_files_transparency");
+  assert.equal(slot.ramp, plain.ramp * 4);
+  const item = r.tested.find((x) => x.issueKey === "epstein_files_transparency");
+  const item0 = base.tested.find((x) => x.issueKey === "epstein_files_transparency");
+  assert.equal(item.appliedWeight, item0.appliedWeight * 4);
+
+  const a = withFlip.PDXBranchFair.lensScores("trump");
+  const b = noFlip.PDXBranchFair.lensScores("trump");
+  for (const lens of ["focused", "bundled", "all"]) {
+    assert.equal(typeof a[lens].pct, "number", lens);
+    assert.ok(a[lens].pct <= b[lens].pct, lens);
+    // The headline itself is not capped by one topic.
+    assert.ok(a[lens].pct > 69, lens);
+  }
+  const others = (win, read) => Array.from(win.PDXBranchFair.topicEqualScore(read.tested).slots
+    .filter((x) => x.issueKey !== "epstein_files_transparency"), (x) => [x.issueKey, x.value, x.ramp]);
+  assert.deepEqual(others(withFlip, r), others(noFlip, base));
+  assert.ok(r.pct < base.pct);
+});
+
+console.log((process.exitCode ? "✗" : "✓") + " stance timeline: " + passed + " tests passed");
+process.exit(process.exitCode || 0);

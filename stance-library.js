@@ -16,9 +16,9 @@
 
    IT OPENS AS A DESK, NOT AS A WALL. The browse view used to be every ISSUE_MAP
    key with a documented stance in one grid — a hundred-plus cards under three
-   rails of filters (eleven hot facets, thirteen core bundles, nineteen broad
+   rails of filters (eleven hot facets, fourteen core bundles, nineteen broad
    categories). First paint is now: the search box, ONE chip row (Shelves · All
-   issues · the thirteen Core National Issues · Hot), and shelves — a Hot shelf
+   issues · the fourteen Core National Issues · Hot), and shelves — a Hot shelf
    open, then one folded <details> per core bundle carrying its heading, its
    issue count and four preview cards over "Show all N in this bundle". The flat
    list of every key on record is still there, behind the "All issues" chip: a
@@ -327,7 +327,7 @@
     return cut > 0 ? t.slice(0, cut) : t;
   }
 
-  // ONE CHIP ROW. Three rails stood here: eleven hot facets, the thirteen core
+  // ONE CHIP ROW. Three rails stood here: eleven hot facets, the fourteen core
   // bundles, and nineteen broad categories — sixty-odd filters above a grid of
   // every leaf. The rail is now All issues, the bundles, and Hot.
   function toolbarHtml() {

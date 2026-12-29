@@ -157,6 +157,10 @@
       seenKeys[key] = 1;
       var actions = actionCountFromEntry(item);
       var ramp = topicEvidenceRamp(actions);
+      var TL = root.PDXStanceTimeline;
+      if (TL && ((item.test && item.test.flip) || item.flip)) {
+        ramp *= TL.FLIP_HEADLINE_WEIGHT;
+      }
       sum += sv.value * ramp;
       weightSum += ramp;
       if (sv.bucket === 'consistent') consistent++;

@@ -115,6 +115,10 @@
   }
   function stanceWord(s) {
     var v = (s && (s.issueStance || s.pos)) || '';
+    if (s && window.PDXIssueScope && typeof window.PDXIssueScope.directionPhrase === 'function') {
+      var plain = window.PDXIssueScope.directionPhrase(s.issueKey, v);
+      if (plain) return plain;
+    }
     if (v === 'support') return 'Supports';
     if (v === 'oppose') return 'Opposes';
     if (v === 'mixed') return 'Mixed on';

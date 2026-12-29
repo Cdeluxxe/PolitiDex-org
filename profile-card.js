@@ -948,6 +948,14 @@
       ctx.font = '800 22px "Barlow Condensed", sans-serif';
       ctx.fillStyle = '#9fb4d4';
       ctx.fillText('DOES WHAT THEY SAY MATCH WHAT THEY DO?', x + 28, by);
+      var shareFlips = window.PDXStanceTimeline ? window.PDXStanceTimeline.flipsFor(d.pid) : [];
+      if (shareFlips.length) {
+        ctx.save();
+        ctx.fillStyle = '#f5c842';
+        ctx.textAlign = 'right';
+        ctx.fillText('Changed stances: ' + shareFlips.length, x + contentW - 28, by);
+        ctx.restore();
+      }
       by += 32;
       ctx.font = '700 52px "Bebas Neue", "Barlow Condensed", sans-serif';
       ctx.fillStyle = accent;
@@ -1482,8 +1490,10 @@
     said: function (pid, key) {
       var s = _rcStated(pid, key), lb = s && _rcSide[s.side];
       if (!lb) return '<span class="pdx-hs-said is-none">No stated side</span>';
+      var TL = window.PDXStanceTimeline, inf = TL && TL.info(pid, key);
+      var plain = TL && TL.hasPhrase(key) ? TL.phrase(key, inf && inf.explicit ? inf.current : s.side) : '';
       return '<span class="pdx-hs-said is-' + _rcEsc(s.side) + '"><span class="pdx-hs-said-k">Says:</span> ' +
-        _rcEsc(s.sideLabel || lb) + '</span>';
+        _rcEsc(plain || s.sideLabel || lb) + (inf ? TL.badgeHtml(inf) : '') + '</span>';
     },
     sources: function (pid, key) {
       var n = _rcSrcCount(pid, key);

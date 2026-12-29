@@ -9585,6 +9585,7 @@ window.PDXLazy = (function () {
   <!-- State Senate wave 16 (depth: IL & PA committee chairs & notables). -->
   <script defer fetchpriority="low" src="/state-senate-stances-w16.js"></script>
   <script defer src="/stance-helpers.js"></script>
+  <script defer src="/stance-timeline.js"></script>
   <!-- In-context education (window.PDXLearn). Must run BEFORE every surface that
        calls PDXLearn.term() / .numberHtml() / .howto() while building its markup —
        voting-record.js, consistency.js, hr1-showcase.js. It computes nothing and
@@ -10074,6 +10075,7 @@ window.PDXLazy = (function () {
        calls sectionHtml() and profile-connect.js calls dotsHtml(), and both only
        run when a visitor opens a profile, long after these defer scripts have. -->
   <script defer src="/word-action.js"></script>
+  <script defer src="/bill-fine-print.js"></script>
   <!-- 🗂️ THE RECORD CARD (window.PDXRecordCard) — the Phase 5 share primitive: one
        person, or one person on one issue, as a single object honest enough to
        survive leaving the site. Five fixed blocks in a fixed order — the stated

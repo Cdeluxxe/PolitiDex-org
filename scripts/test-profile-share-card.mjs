@@ -169,7 +169,7 @@ ok(/function profileCardButtonHtml/.test(sl) && /data-pdx-pcard/.test(sl) && /AP
   vm.runInContext(read("issue-colors.js"), ctx2);
   vm.runInContext(read("share-record-image.js"), ctx2);
   const C = win2.PDXIssueColors, R2 = win2.PDXShareRecordImage;
-  ok(Array.isArray(win2.CORE_NATIONAL_ISSUES) && win2.CORE_NATIONAL_ISSUES.length === 13 && C && typeof C.getIssueColor === "function",
+  ok(Array.isArray(win2.CORE_NATIONAL_ISSUES) && win2.CORE_NATIONAL_ISSUES.length === 14 && C && typeof C.getIssueColor === "function",
     "fixture: the real CORE_NATIONAL_ISSUES taxonomy and PDXIssueColors load");
 
   // Same issues as the approved Massie card, fed OUT of tree order on purpose.
@@ -195,7 +195,7 @@ ok(/function profileCardButtonHtml/.test(sl) && /data-pdx-pcard/.test(sl) && /AP
     "Ran both ways follow issues-tree order: Immigration & Border, Crime & Public Safety, Election Integrity — got " + labels(shuffled.formal.splits));
 
   const expect = {
-    gov_transparency: "#64748B", strong_defense: "#0984E3", tough_on_crime: "#E74C3C",
+    gov_transparency: "#A3E635", strong_defense: "#0984E3", tough_on_crime: "#E74C3C",
     border_security: "#2EC4B6", proof_of_citizenship: "#6C5CE7"
   };
   for (const row of shuffled.formal.tops.concat(shuffled.formal.splits)) {
@@ -208,7 +208,7 @@ ok(/function profileCardButtonHtml/.test(sl) && /data-pdx-pcard/.test(sl) && /AP
 
   const p2 = R2.plan(shuffled, measure);
   const bars = p2.ops.filter((o) => o.op === "profile_grad_row").map((o) => String(o.bar).toUpperCase());
-  ok(bars.join(",") === ["#64748B", "#0984E3", "#2EC4B6", "#E74C3C", "#6C5CE7"].join(","),
+  ok(bars.join(",") === ["#A3E635", "#0984E3", "#2EC4B6", "#E74C3C", "#6C5CE7"].join(","),
     "drawn row rails are the issues-tree colours in issues-tree order — got " + bars.join(","));
   const drawn = p2.texts.filter((t) => /Transparency & Anti-Corruption|Peace Through Strength|Strong Border & Enforcement|Tough on Crime|Proof of Citizenship to Register/.test(t) && /›$/.test(t));
   ok(drawn.join("|") === ["Transparency & Anti-Corruption ›", "Peace Through Strength ›", "Strong Border & Enforcement ›", "Tough on Crime ›", "Proof of Citizenship to Register ›"].join("|"),

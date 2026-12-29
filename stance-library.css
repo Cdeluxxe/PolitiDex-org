@@ -64,7 +64,7 @@
 /* ONE CHIP ROW, NOT THREE LABELLED GROUPS. `.sl-fgroup` / `.sl-fgroup-label`
    framed a Hot Topics row, a Core National Issues row and an All Topics row of
    nineteen categories — three rails of filters above a grid of every leaf. The
-   desk has one rail: All issues, the thirteen core bundles, and Hot. */
+   desk has one rail: All issues, the fourteen core bundles, and Hot. */
 .sl-chips {
   display: flex; gap: 0.4rem; flex-wrap: nowrap; overflow-x: auto;
   padding-bottom: 0.35rem; -webkit-overflow-scrolling: touch;

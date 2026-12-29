@@ -1,0 +1,803 @@
+{
+  "_about": "Display-only fine print for bills, keyed by <congress>|H.R. <number>. Read by bill-fine-print.js. Run node scripts/gen-bill-fine-print.mjs after editing. Adding a bill here is all that is needed to show it. No score or issue mapping is changed.",
+  "bills": {
+    "119|H.R. 1": {
+      "congress": 119,
+      "number": "H.R. 1",
+      "shortName": "H.R. 1",
+      "title": "One Big Beautiful Bill Act",
+      "publicLaw": "119-21",
+      "enacted": "2025-07-04",
+      "source": {
+        "label": "Public Law 119-21, enrolled text (GovInfo)",
+        "url": "https://www.govinfo.gov/content/pkg/BILLS-119hr1enr/html/BILLS-119hr1enr.htm"
+      },
+      "billIssueKeys": [
+        "child_care",
+        "housing_support",
+        "border_wall",
+        "climate_action",
+        "econ_corp_account",
+        "cut_spending",
+        "lower_taxes",
+        "ev_mandates",
+        "lands_energy",
+        "energy_production",
+        "healthcare",
+        "farm_programs",
+        "rural_ag",
+        "permitting_reform",
+        "family_support",
+        "econ_smallbiz",
+        "gov_services",
+        "edu_college_cost",
+        "health_drug_prices",
+        "deportations",
+        "tax_middle_class",
+        "no_tax_on_tips",
+        "strong_defense",
+        "pro_life",
+        "medicaid",
+        "lands_preserve",
+        "health_rural",
+        "school_choice",
+        "snap_benefits",
+        "border_security",
+        "national_debt",
+        "water_storage"
+      ],
+      "signingIssueKeys": [
+        "lower_taxes",
+        "tax_middle_class",
+        "cut_spending",
+        "national_debt",
+        "healthcare",
+        "border_security",
+        "climate_action",
+        "deportations",
+        "family_support",
+        "energy_production",
+        "strong_defense",
+        "lands_energy",
+        "edu_college_cost",
+        "school_choice",
+        "aca_subsidies",
+        "insurer_subsidy_distortion"
+      ],
+      "provisions": [
+        {
+          "id": "rates",
+          "sections": [
+            "70101"
+          ],
+          "title": "2017 income tax rates and brackets",
+          "duration": "permanent",
+          "summary": "The 2017 individual income tax rates and brackets, which were set to expire after 2025, now have no end date.",
+          "affects": "Individuals and families who pay federal income tax",
+          "issueKeys": [
+            "lower_taxes",
+            "tax_middle_class"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "standard-deduction",
+          "sections": [
+            "70102"
+          ],
+          "title": "Higher standard deduction",
+          "duration": "permanent",
+          "summary": "The increased standard deduction has no end date. For 2025 it is $15,750, or $23,625 for heads of household, and it rises with inflation.",
+          "affects": "People who take the standard deduction instead of itemizing",
+          "issueKeys": [
+            "lower_taxes",
+            "tax_middle_class"
+          ],
+          "starts": "2025"
+        },
+        {
+          "id": "child-credit",
+          "sections": [
+            "70104"
+          ],
+          "title": "Child tax credit",
+          "duration": "permanent",
+          "summary": "$2,200 per qualifying child, rising with inflation starting in 2026. The taxpayer and the child must have Social Security numbers.",
+          "affects": "Families with qualifying children",
+          "issueKeys": [
+            "family_support"
+          ],
+          "starts": "2025"
+        },
+        {
+          "id": "estate",
+          "sections": [
+            "70106"
+          ],
+          "title": "Estate and gift tax exemption",
+          "duration": "permanent",
+          "summary": "The basic exemption is $15,000,000 for people who die or make gifts after December 31, 2025, and it rises with inflation after 2026.",
+          "affects": "Estates and people making gifts; estate tax applies to the amount above the exemption",
+          "issueKeys": [
+            "lower_taxes"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "pass-through",
+          "sections": [
+            "70105"
+          ],
+          "title": "Pass-through business deduction",
+          "duration": "permanent",
+          "summary": "The section 199A deduction for qualified business income, which was set to end after 2025, has no end date. Qualifying active business owners get a minimum deduction of $400.",
+          "affects": "Owners of pass-through businesses and self-employed people",
+          "issueKeys": [
+            "lower_taxes",
+            "econ_smallbiz"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "bonus",
+          "sections": [
+            "70301"
+          ],
+          "title": "100% bonus depreciation",
+          "duration": "permanent",
+          "summary": "Businesses can deduct the full cost of qualifying property acquired after January 19, 2025, when it is placed in service.",
+          "affects": "Businesses buying equipment and other qualifying property",
+          "issueKeys": [
+            "lower_taxes",
+            "econ_smallbiz"
+          ],
+          "starts": "Property acquired after January 19, 2025"
+        },
+        {
+          "id": "rd",
+          "sections": [
+            "70302"
+          ],
+          "title": "Domestic research and development expensing",
+          "duration": "permanent",
+          "summary": "Businesses can deduct domestic research and experimental costs in the year they pay or incur them.",
+          "affects": "Businesses doing research in the United States",
+          "issueKeys": [
+            "lower_taxes",
+            "econ_smallbiz"
+          ],
+          "starts": "2025"
+        },
+        {
+          "id": "amt",
+          "sections": [
+            "70107"
+          ],
+          "title": "Increased alternative minimum tax exemption",
+          "duration": "permanent",
+          "summary": "The higher alternative minimum tax exemption has no end date, with changes to when it phases out.",
+          "affects": "Higher-income individual taxpayers",
+          "issueKeys": [
+            "lower_taxes"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "trump-accounts",
+          "sections": [
+            "70204"
+          ],
+          "title": "Trump accounts",
+          "duration": "permanent",
+          "summary": "Tax-advantaged accounts for children. Annual contributions are generally limited to $5,000, rising with inflation after 2027. The separate $1,000 government contribution is time-limited.",
+          "affects": "Children under 18 and their families",
+          "issueKeys": [
+            "family_support"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "child-care",
+          "sections": [
+            "70404"
+          ],
+          "title": "Dependent care assistance",
+          "duration": "permanent",
+          "summary": "The amount of employer-provided dependent care assistance excluded from income rises from $5,000 to $7,500 a year.",
+          "affects": "Workers whose employers help pay for child or dependent care",
+          "issueKeys": [
+            "child_care",
+            "family_support"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "employer-student-loans",
+          "sections": [
+            "70412"
+          ],
+          "title": "Employer student loan payments",
+          "duration": "permanent",
+          "summary": "Employer payments toward an employee’s student loans can continue to be excluded from the employee’s income, within the yearly limit for educational assistance.",
+          "affects": "Workers whose employers help repay student loans",
+          "issueKeys": [
+            "edu_college_cost"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "scholarships",
+          "sections": [
+            "70411"
+          ],
+          "title": "School scholarship donation credit",
+          "duration": "permanent",
+          "summary": "A federal tax credit of up to $1,700 for individuals who donate to qualifying scholarship organizations. States choose whether to take part.",
+          "affects": "Donors and students receiving scholarships for K-12 costs",
+          "issueKeys": [
+            "school_choice"
+          ],
+          "starts": "2027"
+        },
+        {
+          "id": "housing",
+          "sections": [
+            "70422"
+          ],
+          "title": "Low-income housing tax credit",
+          "duration": "permanent",
+          "summary": "State allocations for the low-income housing tax credit are permanently increased by 12%.",
+          "affects": "Developers and investors in low-income rental housing",
+          "issueKeys": [
+            "housing_support"
+          ],
+          "starts": "2026"
+        },
+        {
+          "id": "snap-work",
+          "sections": [
+            "10102"
+          ],
+          "title": "SNAP work requirements",
+          "duration": "permanent",
+          "summary": "The work-related time limit applies to able-bodied adults through age 65. Parents or caregivers are exempt only if they care for a dependent child under 14. Alaska and Hawaii can receive a temporary exemption, listed under Temporary.",
+          "affects": "Applies to SNAP recipients ages 18 through 65",
+          "issueKeys": [
+            "snap_benefits",
+            "cut_spending"
+          ],
+          "starts": "Law signed July 4, 2025"
+        },
+        {
+          "id": "snap-match",
+          "sections": [
+            "10105"
+          ],
+          "title": "SNAP benefit costs shared with states",
+          "duration": "permanent",
+          "summary": "States with higher SNAP payment error rates pay part of the cost of benefits: 0% below a 6% error rate, then 5%, 10% or 15%.",
+          "affects": "Federal government and state governments",
+          "issueKeys": [
+            "snap_benefits",
+            "cut_spending",
+            "gov_services"
+          ],
+          "starts": "Fiscal year 2028 (October 1, 2027)"
+        },
+        {
+          "id": "snap-admin",
+          "sections": [
+            "10106"
+          ],
+          "title": "SNAP administrative cost sharing",
+          "duration": "permanent",
+          "summary": "The federal share of states’ SNAP administrative costs drops from 50% to 25%.",
+          "affects": "Federal government and state governments",
+          "issueKeys": [
+            "snap_benefits",
+            "cut_spending",
+            "gov_services"
+          ],
+          "starts": "Fiscal year 2027 (October 1, 2026)"
+        },
+        {
+          "id": "medicaid-work",
+          "sections": [
+            "71119"
+          ],
+          "title": "Medicaid work requirements",
+          "duration": "permanent",
+          "summary": "States must require certain adults covered by Medicaid expansion to work, study, volunteer or meet another listed condition, generally for at least 80 hours a month, with exemptions.",
+          "affects": "Applies to adults covered by Medicaid expansion",
+          "issueKeys": [
+            "medicaid",
+            "healthcare"
+          ],
+          "starts": "No later than January 1, 2027; states may start earlier"
+        },
+        {
+          "id": "medicaid-renewals",
+          "sections": [
+            "71107"
+          ],
+          "title": "Medicaid eligibility checks every six months",
+          "duration": "permanent",
+          "summary": "States must check eligibility once every 6 months for adults covered by Medicaid expansion.",
+          "affects": "Applies to adults covered by Medicaid expansion",
+          "issueKeys": [
+            "medicaid",
+            "healthcare"
+          ],
+          "starts": "January 1, 2027"
+        },
+        {
+          "id": "medicaid-provider",
+          "sections": [
+            "71115"
+          ],
+          "title": "Medicaid provider tax limits",
+          "duration": "permanent",
+          "summary": "The federal safe harbor for state taxes on health care providers changes. In Medicaid expansion states, the threshold for existing taxes falls starting in fiscal year 2028 to 5.5%, then by half a point each year, reaching 3.5% from fiscal year 2032 (October 1, 2031).",
+          "affects": "Federal government; reduces a source of funding for state Medicaid programs",
+          "issueKeys": [
+            "medicaid",
+            "healthcare",
+            "cut_spending",
+            "gov_services"
+          ],
+          "starts": "October 1, 2026"
+        },
+        {
+          "id": "medicaid-immigration",
+          "sections": [
+            "71109"
+          ],
+          "title": "Medicaid and noncitizens",
+          "duration": "permanent",
+          "summary": "Federal Medicaid payments are limited to care for citizens and certain noncitizens, with exceptions such as emergency care.",
+          "affects": "Applies to some noncitizens on Medicaid",
+          "issueKeys": [
+            "medicaid",
+            "healthcare"
+          ],
+          "starts": "October 1, 2026"
+        },
+        {
+          "id": "medicaid-cost",
+          "sections": [
+            "71120"
+          ],
+          "title": "Medicaid cost sharing",
+          "duration": "permanent",
+          "summary": "States must generally charge certain Medicaid expansion adults for some services.",
+          "affects": "Applies to certain adults covered by Medicaid expansion",
+          "issueKeys": [
+            "medicaid",
+            "healthcare"
+          ],
+          "starts": "October 1, 2028"
+        },
+        {
+          "id": "tips",
+          "sections": [
+            "70201"
+          ],
+          "title": "No tax on tips",
+          "shortTitle": "Tips deduction",
+          "duration": "temporary",
+          "ends": "2028-12-31",
+          "endLabel": "Ends after 2028",
+          "summary": "A deduction of up to $25,000 a year for qualified tips in tax years 2025 through 2028. It gets smaller when modified adjusted gross income is over $150,000, or $300,000 for joint filers.",
+          "affects": "Workers in jobs that customarily receive tips",
+          "issueKeys": [
+            "no_tax_on_tips",
+            "tax_middle_class"
+          ],
+          "starts": "2025",
+          "chip": "Delivered through 2028 only"
+        },
+        {
+          "id": "overtime",
+          "sections": [
+            "70202"
+          ],
+          "title": "No tax on overtime",
+          "shortTitle": "Overtime deduction",
+          "duration": "temporary",
+          "ends": "2028-12-31",
+          "endLabel": "Ends after 2028",
+          "summary": "A deduction for the extra overtime pay required by federal overtime law, up to $12,500 a year, or $25,000 for joint filers, in tax years 2025 through 2028. It gets smaller above the same income levels as the tips deduction.",
+          "affects": "Workers paid overtime",
+          "issueKeys": [
+            "tax_middle_class"
+          ],
+          "starts": "2025",
+          "chip": "Delivered through 2028 only"
+        },
+        {
+          "id": "senior",
+          "sections": [
+            "70103"
+          ],
+          "title": "Extra senior deduction",
+          "shortTitle": "Senior deduction",
+          "duration": "temporary",
+          "ends": "2028-12-31",
+          "endLabel": "Ends after 2028",
+          "summary": "A $6,000 deduction for each eligible person age 65 or older in tax years 2025 through 2028. It gets smaller when modified adjusted gross income is over $75,000, or $150,000 for joint filers.",
+          "affects": "People age 65 and older",
+          "issueKeys": [
+            "tax_middle_class",
+            "lower_taxes"
+          ],
+          "starts": "2025",
+          "chip": "Delivered through 2028 only"
+        },
+        {
+          "id": "car-loan",
+          "sections": [
+            "70203"
+          ],
+          "title": "Car loan interest deduction",
+          "shortTitle": "Car loan interest deduction",
+          "duration": "temporary",
+          "ends": "2028-12-31",
+          "endLabel": "Ends after 2028",
+          "summary": "A deduction of up to $10,000 a year for interest on loans taken out after 2024 to buy a new personal vehicle finally assembled in the United States. It gets smaller above $100,000 of modified adjusted gross income, or $200,000 for joint filers.",
+          "affects": "Buyers of new vehicles finally assembled in the United States",
+          "issueKeys": [
+            "tax_middle_class",
+            "lower_taxes"
+          ],
+          "starts": "2025",
+          "chip": "Delivered through 2028 only"
+        },
+        {
+          "id": "salt",
+          "sections": [
+            "70120"
+          ],
+          "title": "Higher state and local tax deduction cap",
+          "shortTitle": "Higher SALT cap",
+          "duration": "temporary",
+          "ends": "2029-12-31",
+          "endLabel": "Ends after 2029",
+          "summary": "The cap is $40,000 in 2025 and $40,400 in 2026, then rises 1% a year through 2029. Above $500,000 of modified adjusted gross income in 2025 (rising 1% a year after that), it shrinks by 30 cents per dollar, but not below $10,000. From 2030 the cap returns to $10,000. Married couples filing separately get half these caps.",
+          "affects": "People who itemize and pay state and local taxes",
+          "issueKeys": [
+            "lower_taxes",
+            "tax_middle_class"
+          ],
+          "starts": "2025",
+          "chip": "Higher cap through 2029 only"
+        },
+        {
+          "id": "trump-pilot",
+          "sections": [
+            "70204"
+          ],
+          "title": "$1,000 government contribution to Trump accounts",
+          "shortTitle": "Trump accounts $1,000 contribution",
+          "duration": "temporary",
+          "ends": "2028-12-31",
+          "endLabel": "Only for children born through 2028",
+          "summary": "A one-time $1,000 government contribution for eligible children born after December 31, 2024 and before January 1, 2029.",
+          "affects": "Eligible U.S. citizen children born in 2025 through 2028",
+          "issueKeys": [
+            "family_support"
+          ],
+          "starts": "2026",
+          "chip": "Only for children born 2025–2028"
+        },
+        {
+          "id": "factory",
+          "sections": [
+            "70307"
+          ],
+          "title": "Full expensing for factory buildings",
+          "shortTitle": "Factory expensing",
+          "duration": "temporary",
+          "ends": "2030-12-31",
+          "endLabel": "Construction must begin before 2029",
+          "summary": "Businesses can deduct the full cost of certain U.S. manufacturing buildings if construction begins after January 19, 2025 and before January 1, 2029. The building must be placed in service before January 1, 2031.",
+          "affects": "Manufacturers building or expanding U.S. facilities",
+          "issueKeys": [
+            "lower_taxes"
+          ],
+          "chip": "Only for construction starting before 2029"
+        },
+        {
+          "id": "clean-fuel",
+          "sections": [
+            "70521"
+          ],
+          "title": "Clean fuel production credit",
+          "shortTitle": "Clean fuel credit",
+          "duration": "temporary",
+          "ends": "2029-12-31",
+          "endLabel": "Ends after 2029",
+          "summary": "The clean fuel production credit is extended through December 31, 2029. The credit for sustainable aviation fuel sales ends for sales after September 30, 2025.",
+          "affects": "Producers of qualifying clean transportation fuels",
+          "issueKeys": [
+            "climate_action",
+            "energy_production"
+          ],
+          "chip": "Extended through 2029 only"
+        },
+        {
+          "id": "ev",
+          "sections": [
+            "70501",
+            "70502",
+            "70503"
+          ],
+          "title": "Electric vehicle tax credits",
+          "shortTitle": "EV tax credits",
+          "duration": "temporary",
+          "ends": "2025-09-30",
+          "endLabel": "Ends September 30, 2025",
+          "summary": "Ends the tax credits for new, previously owned and commercial clean vehicles. For new vehicles, the credit does not apply to vehicles acquired after September 30, 2025. The previous end date was December 31, 2032.",
+          "affects": "Applies to buyers of electric and other clean vehicles",
+          "issueKeys": [
+            "ev_mandates",
+            "climate_action"
+          ],
+          "chip": "Credit ends September 30, 2025"
+        },
+        {
+          "id": "home-solar",
+          "sections": [
+            "70506"
+          ],
+          "title": "Home solar and clean energy credit",
+          "shortTitle": "Home solar and wind credit",
+          "duration": "temporary",
+          "ends": "2025-12-31",
+          "endLabel": "Ends after 2025",
+          "summary": "The 30% residential clean energy credit does not apply to expenses paid after December 31, 2025. The previous end date was December 31, 2034.",
+          "affects": "Applies to homeowners installing solar, wind and other home clean energy systems",
+          "issueKeys": [
+            "climate_action"
+          ],
+          "chip": "Credit ends after 2025"
+        },
+        {
+          "id": "home-efficiency",
+          "sections": [
+            "70505"
+          ],
+          "title": "Home energy efficiency credit",
+          "shortTitle": "Home energy efficiency credit",
+          "duration": "temporary",
+          "ends": "2025-12-31",
+          "endLabel": "Ends after 2025",
+          "summary": "The credit for energy efficient home improvements does not apply to property placed in service after December 31, 2025.",
+          "affects": "Applies to homeowners making energy efficiency improvements",
+          "issueKeys": [
+            "climate_action"
+          ],
+          "chip": "Credit ends after 2025"
+        },
+        {
+          "id": "chargers",
+          "sections": [
+            "70504"
+          ],
+          "title": "Charging and refueling station credit",
+          "shortTitle": "Charging station credit",
+          "duration": "temporary",
+          "ends": "2026-06-30",
+          "endLabel": "Ends June 30, 2026",
+          "summary": "The credit for electric vehicle charging and alternative fuel refueling property ends.",
+          "affects": "Applies to homes and businesses installing chargers",
+          "issueKeys": [
+            "ev_mandates",
+            "climate_action"
+          ],
+          "chip": "Credit ends June 30, 2026"
+        },
+        {
+          "id": "buildings",
+          "sections": [
+            "70507",
+            "70508"
+          ],
+          "title": "Energy efficient building tax breaks",
+          "shortTitle": "Efficient building tax breaks",
+          "duration": "temporary",
+          "ends": "2026-06-30",
+          "endLabel": "Ends June 30, 2026",
+          "summary": "The commercial buildings deduction does not apply to property whose construction begins after June 30, 2026. The credit for new energy efficient homes also ends on that date.",
+          "affects": "Applies to commercial building owners and home builders",
+          "issueKeys": [
+            "climate_action",
+            "housing_support"
+          ],
+          "chip": "Ends June 30, 2026"
+        },
+        {
+          "id": "wind-solar",
+          "sections": [
+            "70512",
+            "70513"
+          ],
+          "title": "Wind and solar project tax credits",
+          "shortTitle": "Wind and solar project credits",
+          "duration": "temporary",
+          "ends": "2027-12-31",
+          "endLabel": "Ends after 2027",
+          "summary": "The clean electricity production and investment credits do not apply to wind and solar facilities placed in service after December 31, 2027. Energy storage is excluded from the investment credit cutoff.",
+          "affects": "Applies to developers of wind and solar power projects",
+          "issueKeys": [
+            "climate_action"
+          ],
+          "chip": "Credit ends after 2027"
+        },
+        {
+          "id": "hydrogen",
+          "sections": [
+            "70511"
+          ],
+          "title": "Clean hydrogen production credit",
+          "shortTitle": "Hydrogen credit",
+          "duration": "temporary",
+          "ends": "2027-12-31",
+          "endLabel": "Construction must begin before 2028",
+          "summary": "Moves up the cutoff for the clean hydrogen production credit from January 1, 2033 to January 1, 2028.",
+          "affects": "Applies to clean hydrogen producers",
+          "issueKeys": [
+            "climate_action"
+          ],
+          "chip": "Cutoff moved to end of 2027"
+        },
+        {
+          "id": "wind-parts",
+          "sections": [
+            "70514"
+          ],
+          "title": "Wind component manufacturing credit",
+          "shortTitle": "Wind component credit",
+          "duration": "temporary",
+          "ends": "2027-12-31",
+          "endLabel": "Ends after 2027",
+          "summary": "The advanced manufacturing credit does not apply to wind energy components produced and sold after December 31, 2027.",
+          "affects": "Applies to manufacturers of wind energy components",
+          "issueKeys": [
+            "climate_action"
+          ],
+          "chip": "Credit ends after 2027"
+        },
+        {
+          "id": "minerals",
+          "sections": [
+            "70514"
+          ],
+          "title": "Critical mineral production credit",
+          "shortTitle": "Critical mineral credit",
+          "duration": "temporary",
+          "ends": "2033-12-31",
+          "endLabel": "Reaches zero after 2033",
+          "summary": "The credit for critical minerals other than metallurgical coal phases down after 2030 and is zero for minerals produced after December 31, 2033. The credit for metallurgical coal ends after 2029.",
+          "affects": "Applies to domestic critical mineral producers",
+          "issueKeys": [
+            "climate_action",
+            "energy_production"
+          ],
+          "chip": "Phases out after 2033"
+        },
+        {
+          "id": "rural-health",
+          "sections": [
+            "71401"
+          ],
+          "title": "Rural Health Transformation Program",
+          "shortTitle": "Rural health fund",
+          "duration": "temporary",
+          "ends": "2030-09-30",
+          "endLabel": "Funding ends after fiscal year 2030",
+          "summary": "$10 billion a year to states for fiscal years 2026 through 2030. Any money not spent or committed by October 1, 2032 returns to the Treasury.",
+          "affects": "States and rural health care providers",
+          "issueKeys": [
+            "health_rural",
+            "healthcare"
+          ],
+          "starts": "Fiscal year 2026",
+          "chip": "Funded through fiscal year 2030 only"
+        },
+        {
+          "id": "medicare-pay",
+          "sections": [
+            "71202"
+          ],
+          "title": "Medicare physician payment increase",
+          "shortTitle": "Medicare physician pay increase",
+          "duration": "temporary",
+          "ends": "2026-12-31",
+          "endLabel": "Ends after 2026",
+          "summary": "Medicare payments under the physician fee schedule increase by 2.5% for services from January 1 through December 31, 2026.",
+          "affects": "Doctors and other clinicians who treat Medicare patients",
+          "issueKeys": [
+            "healthcare"
+          ],
+          "chip": "Only for services in 2026"
+        },
+        {
+          "id": "medicaid-prohibited",
+          "sections": [
+            "71113"
+          ],
+          "title": "One-year limit on Medicaid payments to certain abortion providers",
+          "shortTitle": "One-year limit on payments to certain providers",
+          "duration": "temporary",
+          "ends": "2026-07-03",
+          "endLabel": "One year, from July 4, 2025",
+          "summary": "No federal Medicaid funds for items and services furnished during the one year beginning when the law was signed, July 4, 2025, by large nonprofit family planning providers that provide abortions, with exceptions for rape, incest or danger to the mother’s life.",
+          "affects": "Applies to qualifying large nonprofit family planning providers and their Medicaid patients",
+          "issueKeys": [
+            "pro_life",
+            "medicaid"
+          ],
+          "starts": "July 4, 2025",
+          "chip": "Limited to one year"
+        },
+        {
+          "id": "medicaid-pauses",
+          "sections": [
+            "71101",
+            "71102"
+          ],
+          "title": "Pause on Medicaid enrollment rules",
+          "shortTitle": "Pause on Medicaid enrollment rules",
+          "duration": "temporary",
+          "ends": "2034-09-30",
+          "endLabel": "Ends September 30, 2034",
+          "summary": "The Department of Health and Human Services cannot carry out parts of two rules on Medicaid and related program enrollment until after September 30, 2034.",
+          "affects": "Applies to people applying for or renewing Medicaid and related coverage",
+          "issueKeys": [
+            "medicaid",
+            "healthcare"
+          ],
+          "starts": "July 4, 2025",
+          "chip": "Pause ends September 30, 2034"
+        },
+        {
+          "id": "nursing-pause",
+          "sections": [
+            "71111"
+          ],
+          "title": "Pause on nursing home staffing standards",
+          "shortTitle": "Pause on nursing home staffing rule",
+          "duration": "temporary",
+          "ends": "2034-09-30",
+          "endLabel": "Ends September 30, 2034",
+          "summary": "The Department of Health and Human Services cannot carry out the 2024 nursing home staffing rule until after September 30, 2034.",
+          "affects": "Nursing homes and their residents",
+          "issueKeys": [
+            "medicaid",
+            "healthcare",
+            "health_rural"
+          ],
+          "starts": "July 4, 2025",
+          "chip": "Pause ends September 30, 2034"
+        },
+        {
+          "id": "snap-exemption",
+          "sections": [
+            "10102"
+          ],
+          "title": "Alaska and Hawaii exemption from SNAP work rules",
+          "shortTitle": "Alaska and Hawaii SNAP exemption",
+          "duration": "temporary",
+          "ends": "2028-12-31",
+          "endLabel": "Ends no later than December 31, 2028",
+          "summary": "The Agriculture Department may exempt individuals in Alaska and Hawaii from SNAP work requirements if the state is making a good faith effort. The exemption cannot be renewed past December 31, 2028.",
+          "affects": "SNAP recipients in Alaska and Hawaii",
+          "issueKeys": [
+            "snap_benefits"
+          ],
+          "chip": "Exemption ends by December 31, 2028"
+        }
+      ]
+    }
+  }
+}

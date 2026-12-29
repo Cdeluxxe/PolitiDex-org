@@ -45,7 +45,7 @@
      (scripts/test-canonical-and-origin.mjs enforces both halves).
 
    A BUNDLE IS NOT A KEY
-     One of the thirteen cores resolves here too — 'guns' is a shipped key and a
+     One of the fourteen cores resolves here too — 'guns' is a shipped key and a
      bundle at once. The desk is the honest destination for it: a bundle has no
      single record to read, so /i/guns opens the desk's inventory and its key
      shelf and the reader picks the key they came for. html('guns') answers ''
@@ -493,7 +493,7 @@
       if (D && fn(D.open)) D.open('issue', { quiet: true });
       opened = !!(fn(window.pdxDoor1Issue) && window.pdxDoor1Issue(key));
     } catch (e) { opened = false; }
-    // ONE OF THE THIRTEEN IS A FAMILY, AND STOPS HERE. Before the stamp, before
+    // ONE OF THE FOURTEEN IS A FAMILY, AND STOPS HERE. Before the stamp, before
     // the title and before the panel: nothing about this address may claim a file
     // exists at it. See A FAMILY IS NOT A FILE above.
     if (isFamily(key)) { familyLanding(key, opened); return key; }

@@ -1354,7 +1354,7 @@ section("14 · the first screen is the core issues this person has, and nothing 
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const CORE = A.CORE_NATIONAL_ISSUES || [];
-  eq(CORE.length, 13, "the core national issue set is the thirteen the tree roots on");
+  eq(CORE.length, 14, "the core national issue set is the fourteen the tree roots on");
 
   // THE ROW BUDGET. What a reader meets is a short list of broad doors: one per
   // core issue they have a record on, plus Other. Never a leaf, never a second
@@ -1362,7 +1362,7 @@ section("14 · the first screen is the core issues this person has, and nothing 
   const rows = (html) => [...String(html).matchAll(/data-pdxtree-branch="([^"]*)"/g)].map((m) => m[1]);
   const L0 = rows(HTML);
   ok(L0.length <= CORE.length + 1,
-    `the first screen is at most 13 cores + Other (${L0.length} rows)`);
+    `the first screen is at most 14 cores + Other (${L0.length} rows)`);
   visibleLeafCount(HTML, 0);
   L0.forEach((k) =>
     ok(CORE.some((c) => c.key === k) || k === "other",

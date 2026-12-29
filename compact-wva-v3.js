@@ -845,6 +845,7 @@
           '<span class="cue">See breakdown <span aria-hidden="true">↓</span></span>' +
         '</button>' +
       '</div>' +
+      ((window.PDXStanceTimeline && window.PDXStanceTimeline.counterHtml(pid)) ? '<div class="pdxtl-counter-line">' + window.PDXStanceTimeline.counterHtml(pid) + '</div>' : '') +
       '<div class="pdxv3-vsline" data-pdxv3-vsline="1">' +
         '<span class="pdxv3-vs-pair" role="img" aria-label="' + esc(tested + ' ' + (tested === 1 ? 'stance' : 'stances') + ' tested vs ' + lensActionN + ' ' + (exH ? (lensActionN === 1 ? 'action' : 'actions') : (lensActionN === 1 ? 'vote' : 'votes'))) + '">' +
           '<span class="pdxv3-vs-n w"><b>' + tested + '</b><span class="l">Word</span></span>' +

@@ -296,7 +296,7 @@ export function withoutAccountabilityRegisterBlock(src) {
  *     NATIONAL ISSUES block — which pins ISSUE_MAP itself, every key, label, chip,
  *     cat, lean and keyword list in it, every scope note, the alignment engine, the
  *     evidence helpers and the team-alignment renderer.
- *   · Inside the block: the same thirteen core ids, in the same declared order. No
+ *   · Inside the block: the same fourteen core ids, in the same declared order. No
  *     fourteenth core, none dropped, none re-keyed.
  *   · No core lost a key or reordered the keys it already had — HEAD's key list for
  *     each core is a SUBSEQUENCE of the working tree's. Additions only, because a

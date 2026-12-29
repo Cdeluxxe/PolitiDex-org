@@ -1695,7 +1695,7 @@
         pols[it.id] = it.name;
         types[it.typeKey] = (types[it.typeKey] || 0) + 1;
       });
-      // Core Topic dropdown — canonical 13 Core National Issues in canonical
+      // Core Topic dropdown — canonical 14 Core National Issues in canonical
       // PDXIssueColors order using "core:<key>" values (already handled by
       // _matches()), falling back to legacy broad categories only if core data
       // is unavailable. Each option carries a live count so a visitor can see

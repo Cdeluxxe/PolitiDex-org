@@ -556,11 +556,19 @@
             </div>
           </div>
 
-          <p class="text-sm text-steel-300 leading-relaxed mb-5"><strong class="text-white">ACTION</strong> is the formal record only — roll-call votes, sponsorships and official acts. Interviews, news coverage and social posts are never treated as action here; blending them in would make the test impossible to fail. Each tested item comes back <span class="text-green-400">✓ backs it up</span>, <span class="text-red-400">⚠ went against it</span>, <span class="text-blue-300">◑ mixed</span>, or <span class="text-steel-400">… limited evidence</span>, straight from the Official Record's own verdict for that issue — this read classifies nothing on its own.</p>
+          <p class="text-sm text-steel-300 leading-relaxed mb-5"><strong class="text-white">ACTION</strong> is the formal record only — roll-call votes, sponsorships and official acts. News coverage and social posts are never treated as action here. The one exception is a clear change of position in the politician's own primary-source words, described below; that change is scored as its own entry. Each tested item comes back <span class="text-green-400">✓ backs it up</span>, <span class="text-red-400">⚠ went against it</span>, <span class="text-blue-300">◑ mixed</span>, or <span class="text-steel-400">… limited evidence</span>, straight from the Official Record's own verdict for that issue — this read classifies nothing on its own.</p>
 
           <div class="bg-navy-900/70 border border-white/8 rounded-xl p-4 mb-5">
             <div class="font-condensed text-xs tracking-widest uppercase text-steel-400 mb-2">The number</div>
             <p class="text-sm text-steel-300 leading-relaxed">The percentage is the average of each tested issue&#39;s own alignment score, with every tested issue counting equally. Each score is labelled on a five-tier ladder: <strong style="color:#6ee7a0">85–100% Backed up</strong>, <strong style="color:#bef5d0">70–84% Mostly backs it up</strong>, <strong style="color:#f5c842">50–69% Mixed record</strong>, <strong style="color:#fb923c">30–49% Mostly contradicts</strong>, and <strong style="color:#f87171">0–29% Says one thing, does another</strong>. You can redo this math yourself from the counts shown on the profile. Every item counts the same. On the record side, each separate idea in a bill is mapped to its topic and counts 1, so one bill can count more than once on the same topic. Untested word is never scored as agreement or disagreement; it is listed as untested. A full read that rests on only 2 or 3 tested items says so, for example "Based on only 2 tested items". A profile with only 1 tested item still shows its number, labeled <strong class="text-white">Limited record</strong>, as an early read, not a full grade (see below).</p>
+          </div>
+
+          <div id="m-changed-stances" class="bg-navy-900/70 border border-gold-400/20 rounded-xl p-4 mb-5">
+            <div class="font-condensed text-xs tracking-widest uppercase text-gold-400 mb-2">Changed stances and statement strength</div>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3">We score a politician's actions against the clear position they stated in their own words while campaigning for the office they hold. If there is no campaign statement, we use their earliest clear statement on that issue. They do not have to say "I promise" or "I pledge". Any clear position from a primary source counts.</p>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3"><strong class="text-white">Breaking a promise to voters, or clearly changing a position they stated, weighs three times as much as a single action.</strong> If their later words go in the opposite direction, including when they explain an action, that change is added to the topic as a contradiction worth three actions. We compare the direction of the statements, not their wording. Vague remarks, jokes and hedged remarks do not count unless the direction is clear.</p>
+            <p class="text-sm text-steel-300 leading-relaxed mb-3">While a topic has such a change, it can rate no higher than <strong class="text-white">Mixed record (69%)</strong>. That topic counts <strong class="text-white">four times its normal weight</strong> in the overall Word vs Action score, in every view. Going back to the original position earns no extra credit and does not erase the change. Older statements stay on the card, and the latest clear statement is shown as the current position.</p>
+            <p class="text-sm text-steel-300 leading-relaxed"><strong class="text-white">Thin</strong> means there is one primary statement on file. <strong class="text-white">Solid</strong> means two or more agreeing statements on different dates. <strong class="text-white">Changed</strong> means the statements point in conflicting directions.</p>
           </div>
 
           <div class="bg-navy-900/50 border border-crimson-500/20 rounded-xl p-4 mb-5">
@@ -929,7 +937,7 @@
         <div class="p-5 sm:p-6">
           <p class="text-sm text-steel-300 leading-relaxed mb-5">Every stance, evidence item, and Alignment pick speaks one shared vocabulary: the <code class="text-gold-300/90 text-xs bg-black/30 px-1.5 py-0.5 rounded">ISSUE_MAP</code>. Each entry pairs a plain-language label (e.g. <span class="text-white">💰 Cut Income &amp; Business Taxes</span>) with a one-line description and keyword set. Tagging a promise or a piece of evidence with an <code class="text-gold-300/90 text-xs bg-black/30 px-1.5 py-0.5 rounded">issueKey</code> is what lights up the Stance-at-a-Glance grid, the connected-evidence chips, and the Alignment tool — no extra wiring.</p>
 
-          <p class="text-sm text-steel-300 leading-relaxed mb-3">For federal profiles, those keys roll up into <strong class="text-white">thirteen Core National Issues</strong>, ordered by 2026 salience. A politician &ldquo;covers&rdquo; a core issue when any documented stance or evidence is keyed to one of its component keys. The framework is additive metadata — it never changes how an individual stance is written or scored.</p>
+          <p class="text-sm text-steel-300 leading-relaxed mb-3">For federal profiles, those keys roll up into <strong class="text-white">fourteen Core National Issues</strong>, ordered by 2026 salience. A politician &ldquo;covers&rdquo; a core issue when any documented stance or evidence is keyed to one of its component keys. The framework is additive metadata — it never changes how an individual stance is written or scored.</p>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
             <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">1.</span> Economy, Cost of Living &amp; Infrastructure</div>
@@ -942,11 +950,12 @@
             <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">8.</span> Crime &amp; Public Safety</div>
             <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">9.</span> Election Integrity</div>
             <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">10.</span> Checks, Balances &amp; Government Reform</div>
-            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">11.</span> Education &amp; Parental Rights</div>
-            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">12.</span> Civil Rights, Culture &amp; DEI</div>
-            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">13.</span> Foreign Policy &amp; National Security</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">11.</span> Transparency &amp; Ethics</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">12.</span> Education &amp; Parental Rights</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">13.</span> Civil Rights, Culture &amp; DEI</div>
+            <div class="bg-navy-900/50 border border-white/6 rounded-lg px-3 py-2 text-xs text-steel-300"><span class="text-gold-400 font-700">14.</span> Foreign Policy &amp; National Security</div>
           </div>
-          <p class="text-xs text-steel-500 leading-relaxed mt-3">Source of truth: <code class="text-xs bg-black/30 px-1 rounded">CORE_NATIONAL_ISSUES</code> in <code class="text-xs bg-black/30 px-1 rounded">alignment-tool.js</code>. The Evidence Locker shows each federal profile an <span class="text-steel-300">X/13 core issues</span> footprint.</p>
+          <p class="text-xs text-steel-500 leading-relaxed mt-3">Source of truth: <code class="text-xs bg-black/30 px-1 rounded">CORE_NATIONAL_ISSUES</code> in <code class="text-xs bg-black/30 px-1 rounded">alignment-tool.js</code>. The Evidence Locker shows each federal profile an <span class="text-steel-300">X/14 core issues</span> footprint.</p>
         </div>
       </div>
 
@@ -1013,7 +1022,7 @@
           <ul class="space-y-2 text-sm text-steel-300">
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span>Every bill in a batch gets a direction, a short reason, and a link to the official text or summary it was read from.</span></li>
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span><strong class="text-white">Close calls are held back.</strong> When a bill's direction is not clear from its text, it stays off the topic until the topic's rule settles it. We would rather leave a bill out than guess.</span></li>
-            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span>New topics are added when a bill fits no existing one. The topic list keeps growing as a tree: topics sit under the thirteen core issues above, and each topic keeps its own written rule.</span></li>
+            <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span>New topics are added when a bill fits no existing one. The topic list keeps growing as a tree: topics sit under the fourteen core issues above, and each topic keeps its own written rule.</span></li>
             <li class="flex gap-2"><span class="text-green-400 flex-shrink-0">→</span><span>A batch only adds and labels bills. It does not change how reads are scored, and it does not change the ground-truth checks.</span></li>
           </ul>
           <div class="m-prov"><span class="m-prov-dot"></span><span>Last verified <strong>Dec 2026</strong> · Matches the way recent topic batches were built and reviewed.</span></div>
@@ -1179,7 +1188,7 @@
                       <li>Added &ldquo;How One Bill&rsquo;s Votes Count&rdquo;: the last final vote leads and holds at least half of a bill&rsquo;s point, a veto override replaces the first passage vote, big amendments get their own half point up to 1.5 points per chamber, left-out votes are listed with a reason, and a president&rsquo;s veto counts in full.</li>
                       <li>Added sections on bill sides (Supports and Opposes), topic batches, money data, lobbying data, and the People&rsquo;s Mandate.</li>
                       <li>Added a &ldquo;What you can do here&rdquo; overview of the site&rsquo;s parts.</li>
-                      <li>Now lists all thirteen Core National Issues. It said twelve before.</li>
+                      <li>Now lists all fourteen Core National Issues. It said twelve before.</li>
                       <li>Removed the retired Promise % worked example, which had an arithmetic error. Rewrote the receipt-counting rules to match today&rsquo;s site, and said plainly that public submissions do not change a record yet.</li>
                       <li>Reworded the mission, neutrality and writing-standard text so it no longer names parties or sides.</li>
                     </ul>
