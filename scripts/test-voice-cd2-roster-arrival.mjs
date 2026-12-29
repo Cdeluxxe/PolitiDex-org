@@ -236,10 +236,14 @@ section("3 · no named row: the on-file sentence stays, and never says yet");
 section("4 · HD-16 names Bob J Stevenson from January 1, 2027, HD-15 still names Ariel Defay");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const pg = voicePage(LAYTON);
+  // Jan. 1, 2027: the late live index also carries the new HD-16 holder. The
+  // former member remains in the index and must not be named as the sitting member.
+  const pg = voicePage(LAYTON, { page2: { ...PAGE_2("maloy", MALOY),
+    bob_j_stevenson_ut: { name: "Bob J Stevenson", office: "Utah State Representative", state: "UT District 16", party: "R", __lite: true } } });
   settle(pg);
   has(cardFor(pg.list(), "State House District 16"),
     'Sitting member: <a class="pdxvr-name" href="/p/bob_j_stevenson_ut">Bob J Stevenson</a>', "HD-16 names Bob J Stevenson");
+  no(cardFor(pg.list(), "State House District 16"), "Trevor Lee", "HD-16 does not name former member Trevor Lee");
   const pg15 = voicePage(LAYTON_15);
   settle(pg15);
   has(cardFor(pg15.list(), "State House District 15"),

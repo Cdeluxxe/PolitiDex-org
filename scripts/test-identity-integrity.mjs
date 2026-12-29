@@ -538,7 +538,7 @@ const DISTINCT_PEOPLE = {
   "dave mccormick": ["mccormick", "mccormick_wv"],
   "dan sullivan": ["dan_sullivan", "sullivan_ar"],
   "mike lee": ["lee", "mike_lee_hi"],
-  "mark johnson": ["mark_johnson_ar", "mark_johnson_mn"],
+  "mark johnson": ["mark_johnson_ar", "mark_johnson_mn", "mark_johnson_oh"],
   "mike smith": ["mike_smith_de", "mike_smith_sheriff"],
   "david smith": ["david_smith_fl", "smith_ok"],
   "doug smith": ["doug_smith_wv", "smith_ny"],
@@ -564,6 +564,12 @@ const DISTINCT_PEOPLE = {
   // Wisconsin full sitting roster (Dec 2026): Assembly District 37 Rep. Mark Born and an
   // unrelated Minnesota State House candidate for District 66A share a display name.
   "mark born": ["mark_born", "mark_born_wi"],
+  // Jan. 1, 2027 changeover: newly seated legislators elected in November 2026
+  // who share a display name with unrelated people in other states. Mark Johnson
+  // won Ohio House 92, Mike Jones won Iowa House 32, and Jake Johnson won North
+  // Carolina House 113. The official results print no initial or suffix for them.
+  "mike jones": ["mike_jones_ia", "mike_jones_pa"],
+  "jake johnson": ["jake_johnson", "jake_johnson_nc"],
 };
 let nameChecked = 0;
 for (const [key, ids] of byName) {
