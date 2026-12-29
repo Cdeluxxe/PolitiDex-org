@@ -128,7 +128,7 @@ async function lobbyingBills(): Promise<{ bills: Row[]; indexed: number; withRep
     for (let i = 0; i < wanted.length; i += chunk) {
       const slice = wanted.slice(i, i + chunk);
       const got = await Promise.all(slice.map(async ([key, st]) => {
-        const m = /^us/(d{1,3})/(.+)$/.exec(key);
+        const m = /^us\/(\d{1,3})\/(.+)$/.exec(key);
         if (!m) return null;
         let number = m[2];
         try { number = decodeURIComponent(m[2]); } catch {}

@@ -126,18 +126,62 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           if git diff --quiet; then echo "No money file changed."; exit 0; fi
           title="Refresh money data (FEC bulk, rosters, AIPAC PAC, discovery fold)"
-          [ "${{ steps.tests.outputs.fail }}" = "1" ] && title="$title (related tests FAIL, review)"
+          failed="${{ steps.tests.outputs.fail }}"
+          [ "$failed" = "1" ] && title="$title (related tests FAIL, review)"
           { echo "Automated by .github/workflows/money-refresh.yml on $(date -u +%F)."; echo; git diff --stat; } > "$RUNNER_TEMP/body.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$BRANCH"
-          git add -A db/ ftm-data.js pdx-aipac.js
-          git commit -m "$title" -m "$(cat "$RUNNER_TEMP/body.md")"
-          git push --force origin "$BRANCH"
+
+          # Save the files regenerated from main, then add them on top of an open
+          # PR branch. Do not replace that branch with a new commit from main.
+          SAVE="$RUNNER_TEMP/money-generated"
+          mkdir -p "$SAVE"
+          git diff --name-only > "$SAVE/changed.txt"
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            mkdir -p "$SAVE/$(dirname "$f")"
+            cp "$f" "$SAVE/$f"
+          done < "$SAVE/changed.txt"
+
+          git fetch origin "$BRANCH" || true
+          open_pr=0
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+            open_pr=1
+          fi
+
+          if [ "$open_pr" = "1" ] && git rev-parse --verify "origin/$BRANCH" >/dev/null 2>&1; then
+            git checkout -f -B "$BRANCH" "origin/$BRANCH"
+          else
+            git checkout -f -B "$BRANCH"
+          fi
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            mkdir -p "$(dirname "$f")"
+            cp "$SAVE/$f" "$f"
+          done < "$SAVE/changed.txt"
+          if [ -f scripts/gen-money-index.mjs ]; then
+            node scripts/gen-money-index.mjs || true
+          fi
+
+          git add -A db/ ftm-data.js pdx-aipac.js
+          if git diff --cached --quiet; then
+            echo "Branch already has these money files."
+          else
+            git commit -m "$title" -m "$(cat "$RUNNER_TEMP/body.md")"
+            # Never force-push. An open PR keeps the commits already on the branch.
+            git push origin "HEAD:$BRANCH"
+          fi
+
+          if [ "$open_pr" = "1" ]; then
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
           else
             gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+          if [ "$failed" = "1" ]; then
+            echo "Related money tests failed."
+            exit 1
           fi

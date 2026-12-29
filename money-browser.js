@@ -84,7 +84,7 @@
   function compactFunding(row) {
     var href = personHref(row.pid);
     var bits = [];
-    bits.push("<div class=\"mb-fig\"><b>" + esc(money(row.raised)) + "</b><span>" + esc(sourceLabel(row)) + (row.raisedCycle ? " · " + esc(row.raisedCycle) : "") + "</span></div>");
+    bits.push("<div class=\"mb-fig\"><b>" + esc(money(row.raised)) + "</b><span>" + esc(sourceLabel(row)) + (row.raisedCycle ? " · " + esc(row.raisedCycle) + " cycle" : "") + "</span></div>");
     bits.push("<div class=\"mb-fig\"><b>" + esc(pct(row.pacShare)) + "</b><span>PAC share</span></div>");
     bits.push("<div class=\"mb-fig\"><b>" + esc(pct(row.smallShare)) + "</b><span>Small-dollar share</span></div>");
     bits.push("<div class=\"mb-fig\"><b>" + esc(money(row.cashOnHand)) + "</b><span>Cash on hand</span></div>");
@@ -300,7 +300,7 @@
       var href = personHref(row.pid);
       node.removeAttribute("onclick");
       if (href) node.setAttribute("data-pdx-money-href", href + "#money");
-      return "<div class=\"mb-rich\">" + node.outerHTML + "</div>";
+      return "<div class=\"mb-rich\">" + node.outerHTML + "<p class=\"mb-note\">" + esc(money(row.raised)) + " · " + esc(sourceLabel(row)) + (row.raisedCycle ? " · " + esc(row.raisedCycle) + " cycle" : "") + "</p></div>";
     }
     if (mod.id === "wealth" && row.rich && richWealth[row.cardId || row.pid]) {
       var w = richWealth[row.cardId || row.pid].cloneNode(true);

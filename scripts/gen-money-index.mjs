@@ -181,7 +181,10 @@ for (const pid of [...pids].sort()) {
     }
   }
   if (hf && typeof hf.receipts === "number" && hf.receipts > 0) {
-    if (!raised || hf.receipts > raised * 2) {
+    const handCycle = Number(hf.cycle || 0);
+    const fecCycle = Number(raisedCycle || 0);
+    const newerFec = fecCycle && handCycle && fecCycle > handCycle;
+    if (!newerFec && (!raised || hf.receipts > raised * 2)) {
       raised = hf.receipts; raisedCycle = hf.cycle || raisedCycle; raisedSource = "hand-reviewed";
       if (typeof hf.pac === "number") pac = hf.pac;
       if (typeof hf.smallDollar === "number") small = hf.smallDollar;
