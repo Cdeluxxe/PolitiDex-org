@@ -1433,6 +1433,16 @@
 
     var body = d.createElement('div');
     body.className = 'pdxif-body';
+    // Slim header once the reader scrolls. Two thresholds so it cannot flicker,
+    // and no collapse on a page too short to stay scrolled after it shrinks.
+    try {
+      body.addEventListener('scroll', function () {
+        var y = body.scrollTop || 0;
+        var slim = top.classList.contains('is-slim');
+        if (!slim && y > 48 && body.scrollHeight - body.clientHeight > top.offsetHeight + 96) top.classList.add('is-slim');
+        else if (slim && y < 8) top.classList.remove('is-slim');
+      }, { passive: true });
+    } catch (e) {}
 
     // The letterhead, and the ledger under it. Two hosts rather than one, for the
     // same reason the chrome is its own host: the ledger host holds the builder's
