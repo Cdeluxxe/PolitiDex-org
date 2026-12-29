@@ -943,7 +943,7 @@
   // Group the fine-grained issue keys into a handful of scannable topics, each with
   // an icon. Powers the card category label and the one-tap topic filter. Additive:
   // a key not listed here simply has no category (no chip shown).
-  //   `color` IS NO LONGER THE SOURCE OF THE COLOUR. These thirteen topics are the
+  //   `color` IS NO LONGER THE SOURCE OF THE COLOUR. These fourteen topics are the
   // rollups issue-colors.js declares a parent core issue for, and tintStyle() above
   // takes the colour from there, so the Economy filter is the same amber as
   // /issue/cost_living and a bill letterhead's Economy chip. The hexes below are
@@ -1177,7 +1177,7 @@
     return false;
   }
 
-  // Canonical branches: the 13 core issues in PDXIssueColors order.
+  // Canonical branches: the 14 core issues in PDXIssueColors order.
   function branchOrder() {
     var IC = G('PDXIssueColors');
     try { if (IC && typeof IC.coreOrder === 'function') return IC.coreOrder(); } catch (e) {}

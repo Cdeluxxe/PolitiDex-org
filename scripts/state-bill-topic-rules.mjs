@@ -176,6 +176,6 @@ export function ruleKeys() {
 export function assertRulesValid(alignmentSrc) {
   const core = coreKeysFrom(alignmentSrc);
   const bad = [...ruleKeys()].filter((k) => !core.has(k));
-  if (!core.size || bad.length) throw new Error(`state topic rules use keys outside the 13 core families: ${bad.join(", ") || "(no core keys read)"}`);
+  if (!core.size || bad.length) throw new Error(`state topic rules use keys outside the 14 core families: ${bad.join(", ") || "(no core keys read)"}`);
   return true;
 }

@@ -1034,6 +1034,8 @@
     var sum;
     try { sum = window._issueRecordSummary(issueKey, stance, pool.items); } catch (e) { return null; }
     if (!sum) return null;
+    var TL = window.PDXStanceTimeline;
+    if (TL && typeof TL.applyFlip === 'function') sum = TL.applyFlip(pid, issueKey, sum);
     sum.execPool = pool;
     return sum;
   }
@@ -1257,7 +1259,30 @@
   // president casts no votes and a member issues no orders — but the ordering is
   // declared rather than left to chance, because the day a former member becomes
   // president is the day an undeclared precedence starts double-counting.
+  // Lanes 1 and 2 add a documented flip inside their record summaries. This covers
+  // curated formal actions and topics where the flip is the only scored entry.
   function officialIssue(pid, issueKey) {
+    var ov = officialIssueBase(pid, issueKey);
+    var TL = window.PDXStanceTimeline;
+    if (!ov || !TL || typeof TL.flipFor !== 'function') return ov;
+    var f = TL.flipFor(pid, issueKey);
+    if (!f) return ov;
+    ov.flip = f;
+    if ((ov.record && ov.record.flip) || ov.pending) return ov;
+    var act = ov.officialActions || { consistent: 0, contradicts: 0, total: 0 };
+    var fa = TL.applyFlip(pid, issueKey, act);
+    var tok = TL.band(fa.flipScore);
+    ov.token = tok;
+    ov.verdict = laneVerdict('official', tok, ov.lane === 'exec' ? 'exec' : null);
+    ov.score = fa.flipScore;
+    ov.officialActions = fa;
+    ov.contradictions = fa.contradicts;
+    ov.hasStance = true;
+    if (!ov.sources || !ov.sources.length) ov.sources = ['stance-flip'];
+    return ov;
+  }
+
+  function officialIssueBase(pid, issueKey) {
     var rec = recordSummary(pid, issueKey);
     var warm = recordsWarm(pid);
     var stance = positionStance(pid, issueKey);
@@ -1490,6 +1515,10 @@
         // issue is never silently excluded from its own member's number.
         var w = judgedCountOf(v);
         if (!(typeof w === 'number' && w > 0)) w = 1;
+        if (scope === 'official' && v.flip && window.PDXStanceTimeline) {
+          var fr = v.record || v.officialActions;
+          w = (fr && fr.actionJudged > 0 ? fr.actionJudged : 1) * window.PDXStanceTimeline.FLIP_HEADLINE_WEIGHT;
+        }
         wSum += v.score * w; wN += w;
       }
       if (scope === 'saydo' && v.curated) { sdSup += v.curated.consistent || 0; sdCon += v.curated.contradicts || 0; }
@@ -16322,7 +16351,8 @@
         : (ov.lane === 'exec'
             ? 'No qualifying executive action on this issue is on file yet.'
             : 'No qualifying ' + n.many + ' on this issue are on file yet.');
-      return '<div class="pdxdos-recs" data-pdxdos-empty="1" data-pdxgap-record="empty">' +
+      return ((window.PDXStanceTimeline && ov && ov.flip) ? window.PDXStanceTimeline.flipHtml(pid, issueKey) : '') +
+        '<div class="pdxdos-recs" data-pdxdos-empty="1" data-pdxgap-record="empty">' +
         '<div class="pdxdos-empty">' + esc(empty) + '</div></div>';
     }
     var cov = _dosCoverage(pid, issueKey, ov, items);
@@ -16431,7 +16461,8 @@
     // be asked to stop at it. Same hook shape as the 🧾 column's, an attribute rather
     // than an id, because a dossier is rendered as one HTML string and a duplicated
     // id is a silent scroll to the wrong panel.
-    return '<details class="pdxdos-recs" data-pdxgap-record="items">' +
+    return ((window.PDXStanceTimeline && ov && ov.flip) ? window.PDXStanceTimeline.flipHtml(pid, issueKey) : '') +
+      '<details class="pdxdos-recs" data-pdxgap-record="items">' +
         '<summary><span aria-hidden="true">🏛️</span> ' + esc(sum) +
           ' <span aria-hidden="true">▾</span>' +
           '<span class="pdxdos-recs-list">' + esc(enumTxt) + '</span></summary>' +

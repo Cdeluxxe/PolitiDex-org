@@ -1098,6 +1098,19 @@
     return { ok: !bad.length, problems: bad, keys: Object.keys(SCOPE).length };
   }
 
+  // ── PLAIN-LANGUAGE DIRECTION PHRASES, PER KEY ─────────────────────────────
+  // A bare "Supports" or "Opposes" can confuse: on Epstein Files Transparency,
+  // "Opposes" reads as opposing the files themselves. A key listed here gets a
+  // plain phrase for each direction instead, on its stance timeline and wherever
+  // the timeline shows a direction. Add a key here to extend the pattern.
+  var DIRECTION_PHRASES = {
+    epstein_files_transparency: { support: 'Wants the files released', oppose: 'Against forcing the files out' }
+  };
+  function directionPhrase(key, direction) {
+    var e = key && DIRECTION_PHRASES[key];
+    return (e && e[direction]) || '';
+  }
+
   window.PDXIssueScope = {
     // `cardHtml` is published for the same reason pdx-learn.js publishes its markup
     // primitives: the copy in it is the deliverable, and a test that can only reach
@@ -1106,7 +1119,7 @@
       var r = read(key);
       return r ? cardHtml(r) : '';
     }, open: open, close: close,
-    SCOPE: SCOPE, DEFS: DEFS, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
+    SCOPE: SCOPE, DEFS: DEFS, DIRECTION_PHRASES: DIRECTION_PHRASES, directionPhrase: directionPhrase, NO_DEF: NO_DEF, BILLS_DOOR: BILLS_DOOR,
     POLE_DEFAULT: POLE_DEFAULT, POLE_BALANCE: POLE_BALANCE, POLE_NONE: POLE_NONE,
     selfTest: selfTest
   };

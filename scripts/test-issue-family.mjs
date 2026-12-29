@@ -337,9 +337,9 @@ const PUBLISHED = Object.keys(MAP).filter((k) => MAP[k] && MAP[k].label);
   CORES.forEach((c) => (c.keys || []).forEach((k) => { if (!MAP[k]) ghosts.push(`${c.key}/${k}`); }));
   eq(ghosts.slice(0, 8).join(", "), "", `${ghosts.length} core entr(ies) name a key ISSUE_MAP does not carry`);
   // NO FOURTEENTH CORE. The shelf, the colour system and the tree all count these.
-  eq(CORES.length, 13, "the core set is no longer the curated thirteen");
+  eq(CORES.length, 14, "the core set is no longer the curated fourteen");
   const ids = CORES.map((c) => c.key);
-  eq(new Set(ids).size, 13, "two cores share an id");
+  eq(new Set(ids).size, 14, "two cores share an id");
   ids.forEach((id) => ok(F.isCore(id), `${id}: the table does not recognise its own core id`));
   // TWO SHIPPED NAME COLLISIONS, NAMED HERE RATHER THAN ASSERTED AWAY. Two core
   // ids are also published ISSUE_MAP keys in their own right — `healthcare` (the
@@ -1047,4 +1047,4 @@ if (failures.length) {
   for (const f of failures) console.error("   · " + f);
   process.exit(1);
 }
-console.log(`✓ issue family: all ${passed} assertions passed — 13 cores, ${PUBLISHED.length} children, 0 orphans, 1 table\n`);
+console.log(`✓ issue family: all ${passed} assertions passed — 14 cores, ${PUBLISHED.length} children, 0 orphans, 1 table\n`);

@@ -197,15 +197,18 @@ function saidPanel(said: NonNullable<Resolved["comparison"]>["said"], x: number,
   if (!said) return "";
   // "Mixed on" reads as a sentence fragment in a tracked-out label; the panel wants
   // the bare direction.
-  const label = "Said" + (said.word ? ` · ${said.word.replace(/\s+on$/i, "")}` : "");
+  const label = "Said" + (said.word ? ' · ' + said.word.replace(/\s+on$/i, "") : "");
   const body = wrap(`“${said.text}”`, 25, w - 60, 4);
   // "Source:" is true whether that is a news outlet or the member's own site;
   // anything warmer would overclaim.
   const source = said.source ? `Source: ${said.source}` : "Sourced on PolitiDex";
   return (
     panelFrame(x, w, accent, false) +
-    panelLabel(x, label, "#9fb4d4") +
-    textRows(body, x + 30, PANEL_Y + 96, 32, 25, "#e7ecf6") +
+    (said.word && said.word.length > 12
+      ? textRows([fitSpaced(label, 23, 0, w - 60)], x + 30, PANEL_Y + 46, 0, 23, "#9fb4d4")
+      : panelLabel(x, label, "#9fb4d4")) +
+    textRows(body.slice(0, said.strength ? 3 : 4), x + 30, PANEL_Y + 90, 32, 25, "#e7ecf6") +
+    (said.strength ? textRows([fitSpaced(said.strength + (said.changedStances ? " · Changed stances: " + said.changedStances : ""), 20, 0, w - 60)], x + 30, PANEL_Y + PANEL_H - 50, 0, 20, "#f5c842") : "") +
     textRows([source], x + 30, PANEL_Y + PANEL_H - 20, 0, 22, "#7f93b6")
   );
 }

@@ -110,7 +110,7 @@
     if (Array.isArray(list) && list.length) return list.map(function (c) { return c.key; });
     return ['economy_cost_of_living', 'immigration_border', 'healthcare', 'spending_debt_waste',
       'abortion_repro', 'guns', 'climate_energy', 'crime_safety', 'election_integrity',
-      'checks_and_balances', 'education_parental', 'civil_rights_culture', 'foreign_policy_defense'];
+      'checks_and_balances', 'transparency_ethics', 'education_parental', 'civil_rights_culture', 'foreign_policy_defense'];
   }
   function coreOf(key) {
     if (typeof root.coreIssueForKey === 'function') {

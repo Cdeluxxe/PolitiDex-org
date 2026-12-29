@@ -477,7 +477,7 @@
         // same bundle is still one vote, and must not be advertised as two. This scan
         // is also the cheap gate on the engine loop below: a member whose loaded votes
         // are all about some OTHER issue costs one pass over their items, not one
-        // summary per key. That matters on the front door, which ranks all 13 bundles.
+        // summary per key. That matters on the front door, which ranks all 14 bundles.
         voteItems.forEach(function (it) {
           var iss = it && it.issues;
           if (!iss || !iss.length) return;
@@ -585,7 +585,7 @@
 
   // Per-issue coverage counts for the front door, in one pass. Vote evidence shows up
   // here for whichever issues have been loaded — the front door never triggers the
-  // batched read itself, because prefetching all 13 bundles to label a card would
+  // batched read itself, because prefetching all 14 bundles to label a card would
   // cost the visitor a lot of data for a number.
   function counts() {
     ensureFresh();
@@ -1500,7 +1500,7 @@
           '<div class="ifd-eyebrow">🧭 Start with an issue</div>' +
           '<h2 class="ifd-title">Which issue do you mean?</h2>' +
           // WHAT A CARD OPENS, in the words of the thing it opens. Each of these
-          // thirteen is a FAMILY of tracked keys, and a card hands its family to
+          // fourteen is a FAMILY of tracked keys, and a card hands its family to
           // the issue desk — the keys as chips, and the record on the one that is
           // picked. It used to promise "every tracked politician ranked by
           // consistency" and mount that ranking on the family, which is a

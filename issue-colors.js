@@ -91,6 +91,7 @@
     // enough off it (ΔE ≈ 18) to read as a deliberate colour rather than a
     // fallback.
     ['checks_and_balances',    'Checks, Balances & Who Decides', '#64748B'],
+    ['transparency_ethics',      'Transparency & Ethics',     '#A3E635'],
     ['education_parental',     'Education & Parents',       '#FB923C'],
     ['civil_rights_culture',   'Civil Rights & Culture',    '#FD79A8'],
     ['foreign_policy_defense', 'Foreign Policy & Security', '#0984E3']
@@ -426,7 +427,7 @@
     }
     return 0;
   }
-  // Group issue keys under the 13 core families, in family colour order. A key
+  // Group issue keys under the 14 core families, in family colour order. A key
   // the table does not place goes last under "Other". Display only.
   function groupByFamily(keys) {
     var buckets = Object.create(null), other = [], i, k, c;

@@ -3860,7 +3860,9 @@
     // See PARENT-ONLY FALLBACK below. Only when there is a stance to test.
     if (!on.length && stance) on = parentRecords(recs, issueKey);
     if (!on.length) return null;
-    return window._issueRecordSummary(issueKey, stance, on);
+    var sum = window._issueRecordSummary(issueKey, stance, on);
+    var TL = window.PDXStanceTimeline;
+    return TL && typeof TL.applyFlip === 'function' ? TL.applyFlip(pid, issueKey, sum) : sum;
   };
 
   // ── PARENT-ONLY FALLBACK ────────────────────────────────────────────────────
