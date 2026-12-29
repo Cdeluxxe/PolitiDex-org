@@ -4250,6 +4250,13 @@
             "plain": "Reported the June 21, 2025 U.S. strike on three Iranian nuclear facilities, which he had ordered.",
             "counts": "The strike the letter reports was on Iran, against Iran’s nuclear program, so the report is an act about Iran as well as about war powers.",
             "rationale": "Iran is the letter’s own subject: it reports a strike “against three nuclear facilities in Iran used by the Government of the Islamic Republic of Iran for its nuclear weapons development program.” Filed alongside the war-powers row, not in place of it. The key names a country, so no side is read on it; the direction field records the letter’s own act."
+          },
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Bombed three Iranian nuclear facilities on June 21, 2025, opening direct U.S. military strikes inside Iran.",
+            "rationale": "The letter states that “on the night of June 21, 2025, at my direction, United States forces conducted a precision strike against three nuclear facilities in Iran.” Mapped opposes on no_new_wars because ordering a strike on another country's territory is a new use of military force."
           }
         ],
         "status": [
@@ -31726,6 +31733,126 @@
             "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 83173 document record, 91 FR 83173",
             "sourceUrl": "https://www.federalregister.gov/documents/2026/12/16/2026-25681/authorizing-the-general-services-administration-to-construct-maintain-and-operate-the-douglas",
             "note": "Signed December 11, 2026 and published December 16, 2026 at 91 FR 83173. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, DCPD-202500505",
+        "title": "Letter to Congressional Leaders on United States Military Operations in Yemen",
+        "actedAt": "2025-03-28",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500505/html/DCPD-202500505.htm",
+        "sourceLabel": "GovInfo — Daily Compilation of Presidential Documents, DCPD-202500505 (letter of March 28, 2025)",
+        "dcpdNumber": "DCPD-202500505",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Launched large-scale airstrikes on Houthi targets in Yemen in March 2025 and sent more combat forces to the Middle East.",
+            "rationale": "The letter states that “at my direction, forces under United States Central Command have commenced large-scale strikes in Houthi-controlled areas of Yemen” and that “We will continue these decisive military operations until the Houthi threat … has abated.” Mapped opposes on no_new_wars because it opened an open-ended military campaign."
+          }
+        ],
+        "status": [
+          {
+            "status": "published_dcpd",
+            "effectiveAt": "2025-03-28",
+            "authority": "Published by the Office of the Federal Register (GPO) in the Daily Compilation of Presidential Documents",
+            "basis": "published_dcpd",
+            "sourceLabel": "GovInfo — Daily Compilation of Presidential Documents, DCPD-202500505 (letter of March 28, 2025)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500505/html/DCPD-202500505.htm",
+            "note": "Published in the Daily Compilation of Presidential Documents as DCPD-202500505, under the date March 28, 2025. A letter to congressional leaders is not published in the Federal Register, so there is no register disposition record for it; this records that it was published and does not say anything it reported remains in effect. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, CDOC-119hdoc92",
+        "title": "Letter Informing Congress of Military Action Taken on September 2, 2025, in the Caribbean Sea",
+        "actedAt": "2025-09-04",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc92/html/CDOC-119hdoc92.htm",
+        "sourceLabel": "GovInfo — House Document 119-92 (letter of September 4, 2025)",
+        "cdocNumber": "CDOC-119hdoc92",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Struck a boat in international waters in the Caribbean on September 2, 2025, starting a military campaign against alleged drug traffickers with no set end.",
+            "rationale": "The letter states that “at my direction, on September 2, 2025, United States forces struck a vessel at a location beyond the territorial seas of any nation” and that “It is not possible at this time to know the full scope and duration of military operations that will be necessary.” Mapped opposes on no_new_wars because it began an open-ended military campaign."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2025-09-04",
+            "authority": "Printed by the U.S. Government Publishing Office as a House document",
+            "basis": "reported_action",
+            "sourceLabel": "GovInfo — House Document 119-92 (letter of September 4, 2025)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc92/html/CDOC-119hdoc92.htm",
+            "note": "The President's War Powers letter of September 4, 2025, printed as House Document 119-92. This records that the military action was reported to Congress. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, CDOC-119hdoc124",
+        "title": "Letter Informing Congress of the Introduction of United States Armed Forces into Venezuela on January 3, 2026",
+        "actedAt": "2026-01-05",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc124/html/CDOC-119hdoc124.htm",
+        "sourceLabel": "GovInfo — House Document 119-124 (letter of January 5, 2026)",
+        "cdocNumber": "CDOC-119hdoc124",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Sent U.S. forces into Venezuela on January 3, 2026 to carry out strikes and seize Nicolás Maduro and his wife.",
+            "rationale": "The letter states that “On January 3, 2026, at my direction, and pursuant to a request from the Attorney General of the United States, the Armed Forces of the United States conducted targeted and limited military strikes within the territory of the Bolivarian Republic of Venezuela.” Mapped opposes on no_new_wars because it sent U.S. forces into combat inside another country."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2026-01-05",
+            "authority": "Printed by the U.S. Government Publishing Office as a House document",
+            "basis": "reported_action",
+            "sourceLabel": "GovInfo — House Document 119-124 (letter of January 5, 2026)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc124/html/CDOC-119hdoc124.htm",
+            "note": "The President's War Powers letter of January 5, 2026, printed as House Document 119-124. This records that the military action was reported to Congress. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Statement, Truth Social 117862674195337436",
+        "title": "Statement on the United States Strike Against Cuba",
+        "actedAt": "2026-12-28",
+        "term": "47",
+        "sourceUrl": "https://truthsocial.com/@realDonaldTrump/117862674195337436",
+        "sourceLabel": "Truth Social — President Trump's statement on the strike against Cuba, December 28, 2026",
+        "truthSocialId": "117862674195337436",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Struck Cuba in December 2026, targeting a military facility and naval shipyard in the Port of Havana that he said built attack drones.",
+            "rationale": "The statement says “At my direction, the United States Military and the United States Southern Command have launched a precision strike against Cuba to eliminate its offensive drone and missile program” and “We have destroyed the Military Facility and Naval Shipyard in the Port of Havana.” Mapped opposes on no_new_wars because ordering a strike on another country's territory is a new use of military force."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2026-12-28",
+            "authority": "Announced by the President on his own Truth Social account",
+            "basis": "reported_action",
+            "sourceLabel": "Truth Social — President Trump's statement on the strike against Cuba, December 28, 2026",
+            "sourceUrl": "https://truthsocial.com/@realDonaldTrump/117862674195337436",
+            "note": "Announced by the President in a statement posted to his own account on December 28, 2026. This records that he reported ordering the strike; no War Powers letter for it is on file here. This is not a statement about any challenge to it."
           }
         ]
       }

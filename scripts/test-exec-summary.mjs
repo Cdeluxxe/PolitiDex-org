@@ -158,7 +158,7 @@ eq(A.issues.aligned + A.issues.against + A.issues.bothWays + A.issues.noActionFo
 // rather than as a total that quietly stops counting some of the record.
 eq(A.actions.inForce + A.actions.partlyBlocked + A.actions.blocked + A.actions.struckDown +
    A.actions.overridden + A.actions.rescinded + A.actions.challengedUnverified +
-   A.actions.superseded + A.actions.expired + A.actions.publishedDcpd,
+   A.actions.superseded + A.actions.expired + A.actions.publishedDcpd + A.actions.reportedAction,
   A.actions.total, "invariant 2: standing buckets do not sum to the action total");
 // …and the list above is the WHOLE vocabulary, checked against the data file rather
 // than against itself, so a token added to exec-summary-keys.json cannot be missed.

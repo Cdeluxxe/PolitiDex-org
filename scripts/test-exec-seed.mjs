@@ -118,6 +118,8 @@ const MIGRATION_RELS = [
   // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
   "netlify/database/migrations/20270101001095_insurer_subsidy_distortion_add_mappings.sql",
   "netlify/database/migrations/20270101001108_rescissions_genius_curated_mapping_parity.sql",
+  // Wave 32: four Trump military strikes, plus a no_new_wars mapping on the Iran letter.
+  "netlify/database/migrations/20270101001118_seed_exec_actions_wave32_trump_strikes_no_new_wars.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -167,6 +169,12 @@ const UNMAPPED_ADMIN_ORDERS = new Set([
   ok(!/"weight"\s*:/.test(clientText), "the generated client action data carries no mapping weight");
 }
 const PRIMARY_HOSTS = TYPES.sourceRule.primaryHosts;
+// Wave 32: a narrow exception for reported military action. Directives only,
+// and only a govinfo.gov House document or an individually approved post.
+const REPORTED = TYPES.sourceRule.reportedActionSources;
+const reportedOk = (a, u) => a.actionClass === REPORTED.actionClass && u === a.sourceUrl &&
+  (a.status || []).some((s) => s.status === "reported_action") &&
+  (new RegExp(REPORTED.houseDocumentPattern).test(u) || REPORTED.approvedPosts.includes(u));
 const REJECTED = TYPES.sourceRule.rejectedUrlPatterns.map((p) => new RegExp(p, "i"));
 const FORBIDDEN = new RegExp(SUMKEYS.forbidden.pattern, SUMKEYS.forbidden.flags);
 const BASES = Object.keys(SEED._sourcingRules.basisValues);
@@ -222,7 +230,8 @@ section("1 · shape and vocabulary");
 // cost_living mappings onto documents already on file. The brief it answers asked for
 // fewer strong items over many weak ones, so if this count grows without a wave note
 // explaining which row went thin, something was padded rather than found.
-ok(ACTIONS.length === 732, `the seed carries seven hundred thirty-two actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda (got ${ACTIONS.length})`);
+// Raised from 732 to 736 for the four wave 32 military strikes (December 2026).
+ok(ACTIONS.length === 736, `the seed carries seven hundred thirty-six actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -341,7 +350,7 @@ ok(!SEED_TEXT.includes("%"), "no percent sign anywhere in the seed — the no-sc
 for (const a of ACTIONS) {
   const id = a.documentId;
   ok(EX.sourceOk(a.sourceUrl), `${id}: sourceUrl passes the shipped sourceOk gate`);
-  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
+  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
   ok(!!(a.sourceLabel || "").trim(), `${id}: carries a sourceLabel`);
   for (const re of REJECTED) ok(!re.test(a.sourceUrl), `${id}: sourceUrl is not a ${re.source} match`);
 
@@ -349,7 +358,7 @@ for (const a of ACTIONS) {
   // Register, or an order cited to congress.gov, would pass every generic check
   // above while citing the wrong kind of document entirely.
   const expected = TYPES.actionClasses[a.actionClass].sourceHosts;
-  ok(expected.includes(hostOf(a.sourceUrl)),
+  ok(expected.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl),
     `${id}: cited to the source of record for a ${a.actionClass} (${expected.join(" / ")})`);
 
   // ── STANDING ─────────────────────────────────────────────────────────────
@@ -368,7 +377,7 @@ for (const a of ACTIONS) {
     seenStatusKeys.add(s.status + s.effectiveAt);
 
     ok(EX.sourceOk(s.sourceUrl), `${at}: standing sourceUrl passes the shipped gate`);
-    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
+    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)) || reportedOk(a, s.sourceUrl), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
     ok(!!(s.sourceLabel || "").trim(), `${at}: standing carries a sourceLabel`);
     // "Never 'a court' — an unnamed authority is not a citation."
     ok((s.authority || "").trim().length > 8, `${at}: standing names its authority`);
@@ -725,8 +734,9 @@ if (sum && sumAll) {
     `Axis A counts ${SUMKEYS.buckets.issues.unit}s and Axis B counts ${SUMKEYS.buckets.actions.unit}s`);
 
   ok(sum.score === null, "summary score is null");
-  ok(C.signed_law === 11 && C.executive_order === 518 && C.directive === 196 && C.vetoed_law === 7,
-    `class split is 11 laws + 518 orders + 196 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  // Directives raised from 196 to 200 for the four wave 32 military strikes.
+  ok(C.signed_law === 11 && C.executive_order === 518 && C.directive === 200 && C.vetoed_law === 7,
+    `class split is 11 laws + 518 orders + 200 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -739,7 +749,8 @@ if (sum && sumAll) {
   // NSPM-2 and the June 23, 2025 War Powers letter — were the exception until the
   // published_dcpd basis gave them one, and they are pinned BY NAME to that token so
   // neither can drift to in_force and no other action can ride in on it.
-  const DCPD_ONLY = ["NSPM-2", "Presidential Letter, DCPD-202500715"];
+  // Wave 32 adds the March 28, 2025 Yemen War Powers letter, also DCPD-only.
+  const DCPD_ONLY = ["NSPM-2", "Presidential Letter, DCPD-202500715", "Presidential Letter, DCPD-202500505"];
   const uncited = ACTIONS.filter((a) => !(a.status || []).length).map((a) => a.documentId).sort();
   ok(uncited.length === 0, `every action has a cited standing (uncited: ${uncited.join(", ") || "none"})`);
   ok(sum.unstatedStanding === 0, `no current-term action lacks a cited standing (uncited ${sum.unstatedStanding})`);
@@ -748,7 +759,7 @@ if (sum && sumAll) {
   const dcpdRows = ACTIONS.filter((a) => (a.status || []).some((s) => s.status === "published_dcpd"))
     .map((a) => a.documentId).sort();
   ok(JSON.stringify(dcpdRows) === JSON.stringify([...DCPD_ONLY].sort()),
-    `only the two DCPD-only documents carry published_dcpd (got ${dcpdRows.join(", ") || "none"})`);
+    `only the three DCPD-only documents carry published_dcpd (got ${dcpdRows.join(", ") || "none"})`);
   for (const a of ACTIONS) {
     for (const s of a.status || []) {
       if (s.status !== "published_dcpd") continue;
@@ -760,6 +771,22 @@ if (sum && sumAll) {
       ok(EX.standingOf(a) === "published_dcpd", `${a.documentId}: the shipped gate honours its published_dcpd standing`);
     }
   }
+  // Wave 32: exactly these three rows use the reported_action exception.
+  const REPORTED_ONLY = ["Presidential Letter, CDOC-119hdoc92","Presidential Letter, CDOC-119hdoc124","Presidential Statement, Truth Social 117862674195337436"];
+  const reportedRows = ACTIONS.filter((a) => (a.status || []).some((s) => s.status === "reported_action")).map((a) => a.documentId).sort();
+  ok(JSON.stringify(reportedRows) === JSON.stringify([...REPORTED_ONLY].sort()),
+    `only the three wave 32 reports carry reported_action (got ${reportedRows.join(", ") || "none"})`);
+  ok(REPORTED.approvedPosts.length === 1 && REPORTED.approvedPosts.every((u) => /^https:\/\/truthsocial\.com\/@realDonaldTrump\/\d+$/.test(u)),
+    "one approved post, on Trump's own account");
+  for (const a of ACTIONS.filter((a) => REPORTED_ONLY.includes(a.documentId))) {
+    ok(reportedOk(a, a.sourceUrl) && a.status[0].basis === "reported_action", `${a.documentId}: fits the reported-action exception`);
+    ok(EX.standingOf(a) === "reported_action", `${a.documentId}: the shipped gate honours reported_action`);
+    const other = "https://truthsocial.com/@realDonaldTrump/1";
+    ok(EX.standingOf({ ...a, sourceUrl: other, status: [{ ...a.status[0], sourceUrl: other }] }) === null, `${a.documentId}: an unapproved post gets no standing`);
+    ok(EX.standingOf({ ...a, frCitation: "90 FR 1" }) === null, `${a.documentId}: never alongside a Federal Register citation`);
+  }
+  const strikes = ACTIONS.filter((a) => (a.issues || []).some((m) => m.issueKey === "no_new_wars" && m.direction === "opposes"));
+  ok(strikes.length === 5, `five strikes cut against no_new_wars (got ${strikes.length})`);
   ok(/published in the Daily Compilation/.test(sum.label), "the label names the Daily Compilation standing");
   ok(!/no confirmed standing on file/.test(sum.label), "the label no longer reports uncited documents");
 

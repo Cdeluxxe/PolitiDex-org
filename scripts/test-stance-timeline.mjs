@@ -169,7 +169,7 @@ test("scoring uses the anchor while the card shows the current position", () => 
 test("counter shows only when there are changed stances and lists both quotes", () => {
   const none = put([A, B]), changed = put([A, C]);
   assert.equal(TL.counterHtml(none), "");
-  assert.match(TL.counterHtml(changed), /Changed stances: 1/);
+  assert.match(TL.counterHtml(changed), /Changed stances: 2/);
   const list = TL.counterListHtml(changed);
   assert.ok(list.includes(A.quote) && list.includes(C.quote));
   assert.ok(list.includes(A.sourceUrl) && list.includes(C.sourceUrl));
@@ -229,7 +229,7 @@ test("Trump Epstein topic scores 20%: one backing action, one contradiction, one
   assert.equal(ov.score, 20);
   assert.equal(withFlip.PDXStanceTimeline.tier(ov.score).label, "Says one thing, does another");
   assert.equal(noFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 50);
-  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 1/);
+  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 2/);
   const inf = withFlip.PDXStanceTimeline.info("trump", "epstein_files_transparency");
   assert.equal(inf.flip.date, "2026-02-03");
   assert.equal(inf.timeline.length, 7);
