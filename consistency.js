@@ -17500,7 +17500,7 @@
   // A bill's official long title ("To provide for reconciliation pursuant to…",
   // "An act to…") is legal boilerplate, not a description of what it did on an
   // issue. It never stands in for the plain summary.
-  var _DOS_BOILER_TITLE = /^(?:to\s|an act|a bill|an original bill|making appropriations|providing for|joint resolution|concurrent resolution)|to provide for reconciliation|pursuant to (?:titles?|sections?)|concurrent resolution on the budget/i;
+  var _DOS_BOILER_TITLE = /^(?:to\s|an act\b|a bill\b|an original bill\b|making appropriations\b|providing for\b|joint resolution\b|concurrent resolution\b)|\bto provide for reconciliation\b|\bpursuant to (?:titles?|sections?)\b|\bconcurrent resolution on the budget\b/i;
   function _dosBoilerTitle(t) { return _DOS_BOILER_TITLE.test(String(t || '').trim()); }
   // The curator's rationale often opens with the section it was read from
   // ("sec 20001: Opens the ANWR…"). The sentence after that cite is the outcome.
@@ -17520,7 +17520,7 @@
       if (cite[1]) { var nick = cite[1].replace(/[,\s]+$/, ''); if (!new RegExp(nick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(rest)) rest = nick.charAt(0).toUpperCase() + nick.slice(1) + ': ' + rest; }
       if (rest.length >= 20) r = rest;
     }
-    if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)/i.test(r)) return '';
+    if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)\b/i.test(r)) return '';
     var f = _dosFirstSentence(r);
     if (!f || f.length < 20) return '';
     if (f.length > 220) f = f.slice(0, 217).replace(/\s+\S*$/, '') + '…';
@@ -17536,7 +17536,7 @@
   }
   function _dosPlainDid(d, issueKey) {
     var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && d.seedPlain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
-    if (s && !_dosBoilerTitle(s) && !/^Took executive action on/i.test(s)) return s;
+    if (s && !_dosBoilerTitle(s) && !/^Took executive action on\b/i.test(s)) return s;
     var out = _dosRationaleOutcome(d);
     var t = String((d && d.title) || '').trim().replace(/[.!?]+$/, '');
     var exec = _dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct));
