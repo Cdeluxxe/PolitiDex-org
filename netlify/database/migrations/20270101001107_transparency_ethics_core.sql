@@ -14,7 +14,7 @@ INSERT INTO "issue_nodes" (
   "key", "parent_key", "branch_key", "depth", "sort_order",
   "label", "short_label", "description", "is_branch", "is_scorable"
 ) VALUES
-  ('transparency_ethics', NULL, 'transparency_ethics', 0, 105, '🔍 Transparency & Ethics', 'Transparency & Ethics', 'Opening government records to the public, releasing the Epstein files, money in politics, the revolving door between office and lobbying, stock trading by members of Congress, ethics rules for Supreme Court justices, and keeping each bill to one subject.', true, false);
+  ('transparency_ethics', NULL, 'transparency_ethics', 0, 105, '🔍 Transparency & Ethics', 'Transparency & Ethics', 'Opening government records to the public, releasing the Epstein files, money in politics, the revolving door between office and lobbying, stock trading by members of Congress, ethics rules for Supreme Court justices, and keeping each bill to one subject.', true, false)
 ON CONFLICT ("key") DO UPDATE SET
   "parent_key" = EXCLUDED."parent_key",
   "branch_key" = EXCLUDED."branch_key",
