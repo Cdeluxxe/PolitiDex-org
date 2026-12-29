@@ -169,6 +169,29 @@ const roster = (src) => {
 const SRC = R("cmp-data.js");
 const RO = roster(SRC);
 
+// Jan. 1, 2027 changeover. Utah legislators' terms begin January 1, 2027. A
+// nominee from this batch who won on November 3, 2026 is now the sitting member
+// of the seat they filed for: candidate false, termStart 2027-01-01, office
+// "Utah State Senator" or "Utah State Representative", state "UT District N".
+// For those rows the checks below expect the seated holder, and the seat table
+// must seat them in that exact chamber and district. Every nominee who did not
+// win keeps every candidate assertion unchanged.
+const SEAT_JOIN = (() => {
+  const w = makeSandbox();
+  const ctx = vm.createContext(w);
+  for (const f of ["cmp-data.js", "voter-hub-location.js", "seated-member.js"]) vm.runInContext(R(f), ctx, { filename: f });
+  return w;
+})();
+const filedSeat = (office) => {
+  const m = /^Utah State (Senate|House) Candidate \(District (\d+)\)$/.exec(office);
+  return m ? { chamber: m[1] === "Senate" ? "statesenate" : "statehouse", n: m[2] } : null;
+};
+const SEATED_2027 = new Set(FILING.filter(([pid, , office]) => {
+  const r = RO[pid], seat = filedSeat(office);
+  if (!r || !seat || r.candidate !== false || r.termStart !== "2027-01-01") return false;
+  return String(SEAT_JOIN.pdxSeatedMemberFor("ut-" + seat.chamber + "-" + seat.n, seat.n) || "") === pid;
+}).map((f) => f[0]));
+
 // ═════════════════════════════════════════════════════════════════════════════
 section("1 · every filer has one row: name, office, district, party as filed");
 // ═════════════════════════════════════════════════════════════════════════════
@@ -184,6 +207,23 @@ for (const [pid, filed, office, district, party] of FILING) {
   if (!ok(!!r, `${pid}: has a roster row`)) continue;
   const last = filed.replace(/[“”"][^“”"]*[“”"]/g, "").trim().split(/\s+/).pop().toLowerCase();
   ok(r.name.toLowerCase().replace(/-/g, " ").indexOf(last) >= 0, `${pid}: the row names ${filed} (got ${r.name})`);
+  if (SEATED_2027.has(pid)) {
+    // Seated January 1, 2027: the holder of the seat they filed for.
+    const seat = filedSeat(office);
+    eq(r.office, seat.chamber === "statesenate" ? "Utah State Senator" : "Utah State Representative", `${pid}: seated January 1, 2027, the office of the seat they won`);
+    eq(r.state, `UT District ${seat.n}`, `${pid}: seated in the district they filed for`);
+    if (seat.chamber === "statesenate") eq(r.district, `SD ${seat.n}`, `${pid}: the Senate district they filed for`);
+    else ok(r.district == null || String(r.district) === seat.n, `${pid}: no other district (got ${r.district})`);
+    eq(String(SEAT_JOIN.pdxSeatedMemberFor(`ut-${seat.chamber}-${seat.n}`, seat.n) || ""), pid, `${pid}: the seat table seats them in the district they filed for`);
+    eq(r.party, CODE[party] || party, `${pid}: the roster's code for the party they filed under`);
+    eq(r.candidate, false, `${pid}: no longer a candidate row`);
+    ok(r.candidacyStatus == null, `${pid}: no active candidacy`);
+    ok(r.nextElection == null, `${pid}: no pending ballot date`);
+    eq(r.termStart, "2027-01-01", `${pid}: term begins January 1, 2027`);
+    ok(!/\bFormer\b/.test(r.office), `${pid}: not a former member`);
+    ok(!EQUITY.test(JSON.stringify(r)), `${pid}: no equity language`);
+    continue;
+  }
   eq(r.office, office, `${pid}: the office they are running for`);
   eq(r.district, district, `${pid}: the district they are running for`);
   ok(/Candidate/.test(r.office) && new RegExp(`(?:District ${district}|UT-${district})\\)$`).test(r.office), `${pid}: the office string names the district`);
@@ -250,6 +290,16 @@ for (const [pid, , office] of FILING) {
   try { W.openModal(pid); } catch (e) { /* homepage chrome this harness does not carry; the painted content is the claim */ }
   const text = visible((W.__byId["modal-content"] || {}).innerHTML || "");
   ok(text.length > 1500, `${pid}: the person file painted`);
+  if (SEATED_2027.has(pid)) {
+    // Seated January 1, 2027: the file reads as the sitting member.
+    const seat = filedSeat(office);
+    has(text, RO[pid].office, `${pid}: the file prints the office they now hold`);
+    has(text, `UT District ${seat.n}`, `${pid}: the file prints the district they hold`);
+    ok(SEATED_WORDS.test(text), `${pid}: the file describes them as holding the seat`);
+    ok(text.indexOf("2026 Candidate") < 0, `${pid}: the file no longer calls them a 2026 candidate`);
+    ok(text.indexOf(office) < 0, `${pid}: the file no longer prints the candidacy office`);
+    continue;
+  }
   has(text, office, `${pid}: the file prints the office and district they are running for`);
   has(text, W.CMP_DATA[pid].name, `${pid}: the file names them`);
   has(text, "2026 Candidate", `${pid}: the file calls them a candidate`);
@@ -277,7 +327,13 @@ section("3 · no sitting member's row moved, and the roster grew by exactly the 
   ok(baseKeys.every((k) => JSON.stringify(base[k]) === JSON.stringify(RO[k])), "every other row is the same record");
   eq(Object.keys(RO).filter((k) => !base[k]).sort().join(","), NEW.slice().sort().join(","), "the only new keys are the new candidates");
   const sitting = (o) => Object.keys(o).filter((k) => !o[k].candidate && !/\bcandidate\b|\bnominee\b|\bformer\b/i.test(String(o[k].office || ""))).sort().join(",");
-  eq(sitting(RO), sitting(base), "the set of sitting members is unchanged");
+  // Jan. 1, 2027: the nominees of this batch who won are sitting members now.
+  // Nobody who was sitting before may drop out, and the only additions are those winners.
+  {
+    const A = new Set(sitting(base).split(",")), B = new Set(sitting(RO).split(","));
+    eq([...A].filter((x) => !B.has(x)).join(","), "", "no member who was sitting before the changeover dropped out of this comparison");
+    eq([...B].filter((x) => !A.has(x)).sort().join(","), [...SEATED_2027].sort().join(","), "the only sitting members added are this batch's nominees seated January 1, 2027");
+  }
   const h = HEAD("cmp-data.js");
   if (h != null) eq(carveDeclaredAdmissions(h), carveDeclaredAdmissions(SRC), "with the declared batches carved out, cmp-data.js is byte-identical to HEAD");
   else passed++;
@@ -321,7 +377,8 @@ section("4 · no duplicate pid, and filing spellings bridge to the existing reco
 // ═════════════════════════════════════════════════════════════════════════════
 section("5 · no candidate is seated on any lookup, board or /voice card");
 // ═════════════════════════════════════════════════════════════════════════════
-const NEWSET = new Set(NEW);
+// Jan. 1, 2027: nominees seated as members are holders now, not candidates.
+const NEWSET = new Set(NEW.filter((p) => !SEATED_2027.has(p)));
 const JOIN = (() => {
   const w = makeSandbox();
   const ctx = vm.createContext(w);
@@ -351,7 +408,10 @@ for (const [chamber, count] of [["statehouse", 75], ["statesenate", 29]]) {
   ok(!boards.some((b) => NEW.some((p) => b.seat.indexOf(p) >= 0)), "no board key is a candidate's");
   const FN = R("netlify/functions/district-board.mts") + R("netlify/lib/district-board-voice-core.mjs") + R("district-composer.js") +
     R("district-poll.js") + R("district-board.js") + R("district-voice.js") + R("netlify.toml");
-  for (const pid of NEW) no(FN, `'${pid}'`, `${pid}: on no board, composer, poll or residency list`);
+  for (const pid of NEW) {
+    if (SEATED_2027.has(pid)) continue; // seated January 1, 2027: a holder may be named on their board
+    no(FN, `'${pid}'`, `${pid}: on no board, composer, poll or residency list`);
+  }
 }
 // /voice, driven, for readers in the seats these nominees are running for.
 const LOC = R("voter-hub-location.js");
@@ -400,7 +460,10 @@ for (const [who, loc] of [
   const { html, seats } = voice(loc);
   must(seats.length >= 4, `${who}: the hallway resolved no seats`);
   for (const s of seats) ok(!NEWSET.has(s.pid), `${who}: the ${s.key} card does not seat a candidate (${s.pid})`);
-  for (const pid of NEW) no(html, `/p/${pid}"`, `${who}: /voice links no candidate as a seat's member`);
+  for (const pid of NEW) {
+    if (SEATED_2027.has(pid)) continue; // seated January 1, 2027: linked as the seat's holder
+    no(html, `/p/${pid}"`, `${who}: /voice links no candidate as a seat's member`);
+  }
 }
 
 report();

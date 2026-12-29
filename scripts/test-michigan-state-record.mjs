@@ -25,8 +25,8 @@ const HOUSE = ["Michigan State Representative", "State House Speaker", "State Ho
 const SENATE = ["Michigan State Senator", "State Senate Majority Leader"];
 
 let pass = 0;
-function test(name, fn) {
-  fn();
+async function test(name, fn) {
+  await fn();
   pass++;
   console.log("  ok  " + name);
 }
@@ -34,17 +34,28 @@ const lopsided = (t) => Math.min(t[0], t[1]) / (t[0] + t[1]) < 0.1;
 
 console.log("Michigan State record tests:");
 
-test("roster-seats/michigan.js has 38 Senators and 110 House members (incl. Speaker & Democratic Leader)", () => {
+await test("roster-seats/michigan.js has 38 Senators and 110 House members (incl. Speaker & Democratic Leader)", async () => {
   const sen = Object.entries(rosterRows).filter(([, r]) => r.state === "Michigan" && SENATE.includes(r.office));
   const rep = Object.entries(rosterRows).filter(([, r]) => r.state === "Michigan" && HOUSE.includes(r.office));
   assert.equal(sen.length, 38);
   assert.equal(rep.length, 110);
   assert.equal(rosterRows.matt_hall.office, "State House Speaker");
   assert.equal(rosterRows.ranjeev_puri.office, "State House Democratic Leader");
-  assert.equal(rosterRows.winnie_brinks.office, "State Senate Majority Leader");
+  // Jan. 1, 2027 changeover: Winnie Brinks left the Senate when her term ended
+  // December 31, 2026, so she is no longer a roster-seats row. Her cmp-data row
+  // must read Former with that term end.
+  assert.equal(rosterRows.winnie_brinks, undefined, "Winnie Brinks is no longer a seated Michigan row");
+  {
+    const sb = {};
+    sb.window = sb;
+    (await import("node:vm")).runInNewContext(fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"), sb);
+    const wb = sb.window.CMP_DATA.winnie_brinks;
+    assert.equal(wb.office, "Former State Senate Majority Leader");
+    assert.equal(wb.termEnd, "2026-12-31");
+  }
 });
 
-test("db/vr-michigan-bills.json has 45 mapped bills, 5 documented _refused, canonical keys, and ZERO weights", () => {
+await test("db/vr-michigan-bills.json has 45 mapped bills, 5 documented _refused, canonical keys, and ZERO weights", async () => {
   assert.equal(bills.bills.length, 45);
   assert.equal(bills._refused.length, 5);
   const allowedFields = new Set(["issueKey", "supportMeaning", "rationale"]);
@@ -65,7 +76,7 @@ test("db/vr-michigan-bills.json has 45 mapped bills, 5 documented _refused, cano
   }
 });
 
-test("no weight / weightLevel / isPrimary / primary field anywhere in Michigan JSON", () => {
+await test("no weight / weightLevel / isPrimary / primary field anywhere in Michigan JSON", async () => {
   const banned = new Set(["weight", "weightLevel", "isPrimary", "primary"]);
   const walk = (x, where) => {
     if (Array.isArray(x)) return x.forEach((y) => walk(y, where));
@@ -79,7 +90,7 @@ test("no weight / weightLevel / isPrimary / primary field anywhere in Michigan J
   walk(audit, "mi-legislature-audit");
 });
 
-test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 45 Senate) with exact tallies", () => {
+await test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 45 Senate) with exact tallies", async () => {
   assert.equal(Object.keys(votes.bills).length, 45);
   assert.equal(votes.rolls.length, 90);
   assert.equal(votes.rolls.filter((r) => r.c === "H").length, 45);
@@ -88,6 +99,26 @@ test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 45 Sen
     H: new Set(Object.entries(rosterRows).filter(([, r]) => r.state === "Michigan" && HOUSE.includes(r.office)).map(([id]) => id)),
     S: new Set(Object.entries(rosterRows).filter(([, r]) => r.state === "Michigan" && SENATE.includes(r.office)).map(([id]) => id)),
   };
+  // Jan. 1, 2027 changeover. These rolls are the 2025-2026 session. A voter who
+  // has since left (Former, term ended 2026-12-31) or who moved to the other
+  // chamber is no longer a roster-seats row of this chamber, but did cast these
+  // votes. Count them for the chamber they voted in, and nobody else.
+  {
+    const vm = await import("node:vm");
+    const sb = {};
+    sb.window = sb;
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "cmp-data.js"), "utf8"), sb);
+    const D = sb.window.CMP_DATA;
+    const isLeg = (o) => /Michigan State (Senator|Representative)|State House Speaker|State House Democratic Leader|State Senate Majority Leader|State Senate/i.test(o || "");
+    for (const r of votes.rolls) for (const id of Object.keys(r.v)) {
+      if (valid[r.c].has(id)) continue;
+      const row = D[id];
+      if (!row) continue;
+      const left = /^Former /.test(row.office || "") && row.termEnd === "2026-12-31" && isLeg(row.office.replace(/^Former /, ""));
+      const moved = row.termStart === "2027-01-01" && (valid.H.has(id) || valid.S.has(id));
+      if (left || moved) valid[r.c].add(id);
+    }
+  }
   const perBill = new Map();
   const cast = { H: 0, S: 0 };
   for (const r of votes.rolls) {
@@ -115,7 +146,7 @@ test("db/mi-legislature-votes.json has 90 official roll calls (45 House + 45 Sen
   assert.equal(votes.rolls.filter((r) => lopsided(r.t)).length, 13, "13 one-chamber lopsided rolls are stored but skipped at read");
 });
 
-test("db/mi-legislature-audit.json passes 30/30 Tier 2 official-source audit (>=90% match)", () => {
+await test("db/mi-legislature-audit.json passes 30/30 Tier 2 official-source audit (>=90% match)", async () => {
   assert.equal(audit.state, "MI");
   assert.equal(audit.summary.passed, true);
   assert.equal(audit.tier2Criteria.passed, true);
@@ -141,7 +172,7 @@ buildSync({
 const mod = await import(pathToFileURL(tmpOut).href);
 fs.unlinkSync(tmpOut);
 
-test("netlify/lib/mi-legislature-votes.ts runtime: miMappingOk rejects weights & non-official URLs", () => {
+await test("netlify/lib/mi-legislature-votes.ts runtime: miMappingOk rejects weights & non-official URLs", async () => {
   assert.equal(mod.miMappingOk(bills.bills[0]), true);
   assert.ok(bills.bills.every((b) => mod.miMappingOk(b)));
   const badWeight = structuredClone(bills.bills[0]);
@@ -154,7 +185,7 @@ test("netlify/lib/mi-legislature-votes.ts runtime: miMappingOk rejects weights &
   assert.equal(mod.miMappingOk(badUrl), false);
 });
 
-test("netlify/lib/mi-legislature-votes.ts runtime: miLopsided & miCountingRolls skip the 13 lopsided rolls", () => {
+await test("netlify/lib/mi-legislature-votes.ts runtime: miLopsided & miCountingRolls skip the 13 lopsided rolls", async () => {
   assert.equal(mod.miLopsided([105, 0, 5]), true);
   assert.equal(mod.miLopsided([91, 9, 0]), true);
   assert.equal(mod.miLopsided([90, 10, 0]), false);
@@ -163,7 +194,7 @@ test("netlify/lib/mi-legislature-votes.ts runtime: miLopsided & miCountingRolls 
   for (const i of counting.keys()) assert.ok(!lopsided(votes.rolls[i].t));
 });
 
-test("netlify/lib/mi-legislature-votes.ts runtime: miAttachStateRecord builds page for Speaker, Democratic Leader & Senate Majority Leader", () => {
+await test("netlify/lib/mi-legislature-votes.ts runtime: miAttachStateRecord builds page for Speaker, Democratic Leader & Senate Majority Leader", async () => {
   for (const id of ["matt_hall", "ranjeev_puri", "winnie_brinks"]) {
     const p = mod.miAttachStateRecord(null, id, { page: 1, pageSize: 20 });
     assert.ok(p && p.stateRecord && p.stateRecord.state === "MI", "no Michigan record for " + id);
