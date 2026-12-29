@@ -13,6 +13,16 @@
   },
   {
    "date": "2026-12-29",
+   "pid": "hendrix_nd",
+   "state": "north-dakota",
+   "stateName": "North Dakota",
+   "change": "removed",
+   "name": "Jared Hendrix",
+   "office": "North Dakota State Representative",
+   "seat": "North Dakota"
+  },
+  {
+   "date": "2026-12-29",
    "pid": "a_j_mccampbell",
    "state": "alabama",
    "stateName": "Alabama",
@@ -10210,16 +10220,6 @@
    "stateName": "New Hampshire",
    "change": "added",
    "name": "Camille Pattison",
-   "office": "New Hampshire State Representative",
-   "seat": "New Hampshire"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "paul_nh",
-   "state": "new-hampshire",
-   "stateName": "New Hampshire",
-   "change": "added",
-   "name": "Nick Paul",
    "office": "New Hampshire State Representative",
    "seat": "New Hampshire"
   }

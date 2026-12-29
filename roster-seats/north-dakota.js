@@ -57,7 +57,6 @@
     "heilman_nd": {"name":"Matt Heilman","office":"North Dakota State Representative","state":"North Dakota","district":"District 7","position":2},
     "heinert_nd": {"name":"Pat Heinert","office":"North Dakota State Representative","state":"North Dakota","district":"District 32","position":1},
     "henderson_nd": {"name":"Donna Henderson","office":"North Dakota State Representative","state":"North Dakota","district":"District 15","position":2},
-    "hendrix_nd": {"name":"Jared Hendrix","office":"North Dakota State Representative","state":"North Dakota","district":"District 10","position":1},
     "hoeven": {"name":"John Hoeven","office":"U.S. Senator","state":"North Dakota","party":"R"},
     "holle_nd": {"name":"Dawson Holle","office":"North Dakota State Representative","state":"North Dakota","district":"District 31","position":1},
     "hoverson_nd": {"name":"Jeff Hoverson","office":"North Dakota State Representative","state":"North Dakota","district":"District 3","position":1},

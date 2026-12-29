@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 200,
-  "pages": 261,
+  "politicians": 208,
+  "pages": 272,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -220,6 +220,36 @@
     ]
    }
   ],
+  "barker_mt": [
+   {
+    "url": "https://bradbarker.com/positions-legislation/",
+    "label": "bradbarker.com — Positions & Legislation, read 2026-12-29",
+    "keys": [
+     "school_choice",
+     "prop_tax"
+    ]
+   },
+   {
+    "url": "https://bradbarker.com/what-brad-believes/",
+    "label": "bradbarker.com — What Brad Believes, read 2026-12-29",
+    "keys": [
+     "gun_rights",
+     "repro_balance"
+    ]
+   }
+  ],
+  "baum_mt": [
+   {
+    "url": "https://baumformontana.com/about/",
+    "label": "baumformontana.com — About Denise Baum, read 2026-12-29",
+    "keys": [
+     "medicaid",
+     "public_schools",
+     "health_mental",
+     "lands_preserve"
+    ]
+   }
+  ],
   "ben_brist": [
    {
     "url": "https://www.bristforassembly.com/issues",
@@ -376,6 +406,16 @@
      "climate_action",
      "econ_workers",
      "public_schools"
+    ]
+   }
+  ],
+  "buttrey_mt": [
+   {
+    "url": "https://buttrey4montana.com/",
+    "label": "buttrey4montana.com — campaign home page, read 2026-12-29",
+    "keys": [
+     "veterans",
+     "gov_waste"
     ]
    }
   ],
@@ -662,6 +702,24 @@
     ]
    }
   ],
+  "daniel_zolnikov_mt": [
+   {
+    "url": "https://danielzolnikov.com/about-daniel",
+    "label": "danielzolnikov.com — About Daniel, read 2026-12-29",
+    "keys": [
+     "gun_rights"
+    ]
+   },
+   {
+    "url": "https://danielzolnikov.com/serving-you",
+    "label": "danielzolnikov.com — Serving You, read 2026-12-29",
+    "keys": [
+     "privacy_rights",
+     "housing_build",
+     "prop_tax"
+    ]
+   }
+  ],
   "dave_bushaw": [
    {
     "url": "https://www.davebushaw.com/platform",
@@ -735,6 +793,24 @@
     ]
    }
   ],
+  "dunwell_mt": [
+   {
+    "url": "https://www.maryanndunwell.com/issues",
+    "label": "maryanndunwell.com — Issues, read 2026-12-29",
+    "keys": [
+     "cost_living",
+     "healthcare",
+     "housing"
+    ]
+   },
+   {
+    "url": "https://www.maryanndunwell.com/meetmaryann",
+    "label": "maryanndunwell.com — Meet Mary Ann, read 2026-12-29",
+    "keys": [
+     "union_rights"
+    ]
+   }
+  ],
   "ed_hershey": [
    {
     "url": "https://chicago.suntimes.com/candidate-questionnaires/ed-hershey-illinois-4th-congressional-district",
@@ -797,6 +873,18 @@
     ]
    }
   ],
+  "ellis_mt": [
+   {
+    "url": "https://janetellis4mt.com/experience-matters/",
+    "label": "janetellis4mt.com — 2025 Legislature, read 2026-12-29",
+    "keys": [
+     "public_schools",
+     "medicaid",
+     "pro_choice",
+     "prop_tax"
+    ]
+   }
+  ],
   "emendenhall": [
    {
     "url": "https://erinmendenhall.com/biography/",
@@ -819,6 +907,18 @@
     ]
    }
   ],
+  "fire_thunder_mt": [
+   {
+    "url": "https://www.firethunderformontana.com/priorities",
+    "label": "firethunderformontana.com — Priorities, read 2026-12-29",
+    "keys": [
+     "housing_support",
+     "prop_tax",
+     "climate_action",
+     "datacenter_growth"
+    ]
+   }
+  ],
   "fitisemanu_h30": [
    {
     "url": "https://voyageutah.com/interview/rising-stars-meet-jake-fitisemanu-of-west-valley-city-utah/",
@@ -829,6 +929,18 @@
     "tags": [
      "Consistency",
      "Notable Actions"
+    ]
+   }
+  ],
+  "fitzpatrick_mt": [
+   {
+    "url": "https://fitzpatrickformt.com/issues",
+    "label": "fitzpatrickformt.com — Issues, read 2026-12-29",
+    "keys": [
+     "gov_regulation",
+     "lower_taxes",
+     "back_police",
+     "lands_keep_public"
     ]
    }
   ],

@@ -88,7 +88,7 @@ const seededNodes = [...parseSeededNodes(migSql), ...laterSeededNodes];
   const movedSql = read(join(MIG_DIR, "20270101001107_transparency_ethics_core.sql"));
   const byKey = new Map(seededNodes.map((n) => [n.key, n]));
   for (const stmt of movedSql.split("--> statement-breakpoint")) {
-    const m = stmt.match(/UPDATE "issue_nodes" SET ([\s\S]*?) WHERE "key" = '([^']+)';/);
+    const m = stmt.match(/UPDATE "issue_nodes" SET ([\s\S]*?)\s+WHERE "key" = '([^']+)';/);
     if (!m) continue;
     const n = byKey.get(m[2]);
     assert.ok(n, "moved node exists: " + m[2]);
@@ -154,10 +154,10 @@ test("all 14 canonical branches seeded in exact CORE_NATIONAL_ISSUES order", () 
   }
 });
 
-test("all 255 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
-  assert.equal(seededNodes.length, 267, "14 branches + 255 topics - 2 colliding keys = 267 rows");
+test("all 270 canonical keys from db/issue-keys.json seeded with healthcare & election_integrity collisions handled", () => {
+  assert.equal(seededNodes.length, 282, "14 branches + 270 topics - 2 colliding keys = 282 rows");
   const scorable = seededNodes.filter((n) => n.is_scorable);
-  assert.equal(scorable.length, 255);
+  assert.equal(scorable.length, 270);
   const scorableSet = new Set(scorable.map((n) => n.key));
   for (const k of issueKeysJson.keys) {
     assert.ok(scorableSet.has(k), `Canonical key ${k} missing from issue_nodes seed`);

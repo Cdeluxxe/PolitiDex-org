@@ -1859,6 +1859,13 @@
             "isPrimary": true,
             "plain": "Protected access to public blockchain networks, started work on a federal rulebook for digital assets, and barred agencies from creating or promoting a U.S. central bank digital currency.",
             "rationale": "Directs agencies to protect access to public blockchain networks and to develop a federal regulatory framework for digital assets, and prohibits agencies from establishing, issuing or promoting a United States central bank digital currency."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Made it federal policy to support the growth and use of digital assets, including protecting people's ability to use public blockchains, mine and validate, and hold their own crypto.",
+            "rationale": "Section 1(a) states the policy to support the responsible growth and use of digital assets, blockchain technology and related technologies, including protecting the ability to participate in mining and validating and to maintain self-custody of digital assets. Supporting crypto use and mining advances bitcoin and crypto adoption. The order also bars a CBDC, which stays mapped on crypto_cbdc."
           }
         ],
         "status": [
@@ -2259,6 +2266,13 @@
             "isPrimary": true,
             "plain": "Created the Make America Healthy Again Commission under the HHS Secretary and gave it 100 days to report on childhood chronic disease and its causes. It is a study-and-report body; it changes no coverage or payment rule by itself.",
             "rationale": "Establishes the President's Make America Healthy Again Commission, chaired by the Secretary of Health and Human Services, and directs it to study the childhood chronic disease crisis and its contributing causes and to submit the Make Our Children Healthy Again Assessment to the President within 100 days. Section 2 sets the policy that agencies addressing health or healthcare focus on reversing chronic disease and ensure the availability of expanded treatment options."
+          },
+          {
+            "issueKey": "chronic_disease_research",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created the Make America Healthy Again Commission and charged it with studying the rise in childhood chronic disease and its causes, then recommending ways to end it.",
+            "rationale": "Section 3 establishes the President's Make America Healthy Again Commission, and section 4 directs it to study the childhood chronic disease crisis and its contributing causes. Launching a federal chronic disease effort advances this issue."
           }
         ],
         "status": [
@@ -2434,6 +2448,13 @@
             "isPrimary": true,
             "plain": "Set up a Strategic Bitcoin Reserve and a digital-asset stockpile under Treasury custody, with rules for accounting and disposal. It governs what the government already holds rather than the rules the asset class trades under, which is why it sits below the orders that do.",
             "rationale": "Establishes a federal framework for digital assets already held by the government — a Strategic Bitcoin Reserve and a United States Digital Asset Stockpile under Treasury custody — and sets rules for how those holdings are accounted for and disposed of. Weighted below the two orders that regulate the asset class itself, because custody policy for government holdings answers only part of what this issue asks."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created a Strategic Bitcoin Reserve to hold bitcoin the government obtained through forfeitures as a reserve asset of the United States, and a separate stockpile for its other digital assets.",
+            "rationale": "Section 2 makes it the policy of the United States to establish a Strategic Bitcoin Reserve and a United States Digital Asset Stockpile, and section 3 directs the Treasury Secretary to establish the reserve, capitalized with forfeited government bitcoin that shall not be sold. Backing bitcoin as a national reserve asset supports bitcoin adoption."
           }
         ],
         "status": [
@@ -2994,6 +3015,20 @@
             "direction": "advances",
             "plain": "Curbed federal ACA premium tax credit payments sent to marketplace insurers by tightening eligibility and recapture limits.",
             "rationale": "Title VII reconciliation provisions narrow taxpayer-funded premium tax credit payments flowing to marketplace insurers under the ACA."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cuts back Medicaid by ending federal Medicaid money for refugees and other lawfully present immigrants without green cards (sections 71109 and 71110), requiring expansion adults to show 80 hours a month of work, service or school or lose coverage (section 71119), and adding copays for some (section 71120).",
+            "rationale": "Section 71109 limits federal Medicaid payments to citizens, nationals, lawful permanent residents, Cuban and Haitian entrants, and COFA residents beginning Oct. 1, 2026. Section 71110 caps the federal match for emergency Medicaid for other aliens at the state regular FMAP. Section 71119 requires expansion adults to demonstrate 80 hours a month of community engagement or be denied or disenrolled. Section 71120 requires states to impose cost sharing above $0 and up to $35 per service on expansion adults with income above the poverty line beginning Oct. 1, 2028."
+          },
+          {
+            "issueKey": "gov_balance",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Raises the federal debt limit by $5 trillion (section 72001), allowing $5 trillion more borrowing instead of balancing the budget.",
+            "rationale": "Section 72001: the limitation under section 3101(b) of title 31, United States Code, is increased by $5,000,000,000,000."
           }
         ],
         "status": [
@@ -4525,7 +4560,7 @@
             "isPrimary": true,
             "plain": "Signed the law requiring the Attorney General to make all unclassified Justice Department records on the Jeffrey Epstein investigation publicly available, searchable and downloadable, within 30 days.",
             "counts": "Compelling public release of the Epstein investigation records is the whole subject of this issue, and this is the law the issue is named for.",
-            "rationale": "Public Law 119-38. The enrolled text, Sec. 2(a): \"Not later than 30 days after the date of enactment of this Act, the Attorney General shall ... make publicly available in a searchable and downloadable format all unclassified records\" relating to the Epstein investigation. This is the law the key's chip refers to, so signing it advances full release on the law's deadline.",
+            "rationale": "Public Law 119-38. The enrolled text, Sec. 2(a): \"Not later than 30 days after the date of enactment of this Act, the Attorney General shall ... make publicly available in a searchable and downloadable format all unclassified records\" relating to the Epstein investigation. This is the law the key's chip refers to, so signing it advances full release on the law's deadline."
           },
           {
             "issueKey": "gov_transparency",
@@ -7912,6 +7947,13 @@
             "isPrimary": false,
             "plain": "Set a policy that naming of national treasures should honor American heroes so future generations celebrate that heritage.",
             "rationale": "Section 1 says it is in the national interest to promote the heritage of the Nation and ensure future generations celebrate the legacy of American heroes."
+          },
+          {
+            "issueKey": "national_monuments_heritage",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Restored the name Mount McKinley to North America's highest peak, reversing the 2015 change to Denali.",
+            "rationale": "Section 3 directs the Secretary of the Interior to reinstate the name Mount McKinley. Restoring the historic name of a national landmark advances this issue."
           }
         ],
         "status": [
@@ -11979,6 +12021,13 @@
             "isPrimary": false,
             "plain": "Directed the initiative to encourage states to provide required matching funds for 1890 land-grant institutions.",
             "rationale": "Section 3(b)(ii)(H) directs encouraging States to provide the required State matching funds for 1890 Land-Grant Institutions."
+          },
+          {
+            "issueKey": "hbcu_funding",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Reestablished the White House Initiative on Historically Black Colleges and Universities and directed agencies to help HBCUs receive the maximum federal funding available to them.",
+            "rationale": "Section 3 reestablishes the White House Initiative on HBCUs, and section 3 directs work to ensure HBCUs receive the maximum funding to which they are entitled. Federal support for HBCUs advances this issue."
           }
         ],
         "status": [
@@ -14084,6 +14133,13 @@
             "isPrimary": false,
             "plain": "Directed a reexamination of Labor Department fiduciary guidance and possible safe harbors for offering funds that contain alternative assets.",
             "rationale": "Section 3(c) directs clarification of fiduciary duties and says proposed rules or guidance may include appropriately calibrated safe harbors."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Opened the way for 401(k) and other retirement plans to invest in alternative assets, including funds that invest in digital assets.",
+            "rationale": "Section 3(a)(iii) defines alternative assets to include holdings in actively managed investment vehicles that are investing in digital assets, and the order directs steps to give retirement plan participants access to them. Widening access to crypto through retirement plans supports crypto adoption."
           }
         ],
         "status": [
@@ -16002,6 +16058,13 @@
             "isPrimary": false,
             "plain": "Cited Cuban authorities harassing worshippers among the grounds for the emergency.",
             "rationale": "Section 1 says Cuban authorities harass worshippers, block free association by civil society organizations, and prohibit free press."
+          },
+          {
+            "issueKey": "cuba_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Declared a national emergency over the Government of Cuba and set up tariffs on goods from any country that sells or supplies oil to Cuba.",
+            "rationale": "Section 1 declares a national emergency with respect to the threat posed by the Government of Cuba, and section 2 provides for an additional duty on goods from countries that sell or provide oil to Cuba. Increasing pressure on Cuba advances this issue."
           }
         ],
         "status": [
@@ -16862,6 +16925,13 @@
             "isPrimary": false,
             "plain": "Authorized sanctions on foreign financial institutions that conduct significant transactions for sanctioned persons, including cutting off correspondent accounts.",
             "rationale": "Section 4 authorizes the Secretary of the Treasury to prohibit correspondent or payable-through accounts or block property of a foreign financial institution that conducts significant transactions for a person blocked under the order."
+          },
+          {
+            "issueKey": "cuba_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Authorized blocking sanctions on people tied to the Cuban government, its key economic sectors, human rights abuses, or corruption, and barred them from entering the United States.",
+            "rationale": "Section 2 blocks property of foreign persons tied to the Government of Cuba or its listed economic sectors, and section 3 suspends their entry. Increasing sanctions pressure on Cuba advances this issue."
           }
         ],
         "status": [
@@ -16916,6 +16986,13 @@
             "isPrimary": false,
             "plain": "Directed the reviews to focus especially on small and emerging fintech firms.",
             "rationale": "Section 3(a) directs reviews to identify regulations that could be updated to facilitate innovation and competition for fintech firms, particularly those that are small and emerging."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed federal regulators to update rules so digital assets can be integrated into traditional financial services and payment systems.",
+            "rationale": "Section 1 says the Federal Government must update regulations to allow integration of digital assets and innovative technology into traditional financial services and payment systems. Bringing digital assets into mainstream finance supports crypto adoption."
           }
         ],
         "status": [
@@ -18681,6 +18758,13 @@
             "isPrimary": true,
             "plain": "Created a White House Initiative on Historically Black Colleges and Universities to strengthen those schools and help them take part in federal programs, with the stated aim of widening opportunities in higher education.",
             "rationale": "The order is issued 'in order to advance opportunities in higher education'. Section 2(b) directs the Initiative to increase the capacity of HBCUs to provide education to an increasing number of students and to strengthen their ability to participate in federal programs."
+          },
+          {
+            "issueKey": "hbcu_funding",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created a White House Initiative on Historically Black Colleges and Universities to strengthen those schools and help them get more federal support.",
+            "rationale": "Section 2 establishes the White House Initiative on HBCUs and directs it to strengthen their ability to participate in federal programs. Federal support for HBCUs advances this issue."
           }
         ],
         "status": [
@@ -19873,6 +19957,13 @@
             "isPrimary": true,
             "plain": "Revoked the 2009 order to close the Guantanamo Bay detention facilities, kept detention operations going, and allowed more detainees to be sent there when lawful and necessary to protect the nation.",
             "rationale": "Section 2(a) revokes section 3 of Executive Order 13492, which had ordered the closure of the detention facilities at U.S. Naval Station Guantanamo Bay. Section 2(c) provides that the United States 'may transport additional detainees' there 'when lawful and necessary to protect the Nation.' Section 1(b) ties the detentions to the armed conflict with al-Qa'ida, the Taliban and associated forces."
+          },
+          {
+            "issueKey": "guantanamo_detention",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Revoked the 2009 order to close the Guantanamo Bay detention facilities, kept detention operations going, and allowed more detainees to be sent there when lawful and necessary.",
+            "rationale": "Section 2(a) revokes section 3 of Executive Order 13492, which ordered the closure of the detention facilities at Guantanamo Bay, and section 2(c) allows additional detainees to be transported there. Keeping the detention center open advances this issue."
           }
         ],
         "status": [
@@ -23540,6 +23631,13 @@
             "isPrimary": true,
             "plain": "Created a task force to plan a National Garden of American Heroes, a park of statues meant to teach visitors about figures from American history before the 250th anniversary in 2026.",
             "rationale": "Section 1 calls statues 'silent teachers in solid form of stone and metal' that 'preserve the memory of our American story.' Section 3 sets a policy to establish the National Garden of American Heroes, with statues of historically significant Americans, to open before July 4, 2026."
+          },
+          {
+            "issueKey": "national_monuments_heritage",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Made it federal policy to establish a National Garden of American Heroes, a park of statues honoring figures from American history, and created a task force to plan it.",
+            "rationale": "Section 3 sets a policy to establish the National Garden of American Heroes, a statuary park, and section 2 creates the task force to plan it. Building a monument honoring American history advances this issue."
           }
         ],
         "status": [
@@ -25011,6 +25109,13 @@
             "isPrimary": true,
             "plain": "Moved ahead with building the National Garden of American Heroes, named the Americans to be honored with statues there, and directed the Interior Secretary to pick a site and proceed with construction.",
             "rationale": "Section 1 says this order revises Executive Order 13934, which made it policy to establish the National Garden of American Heroes. Section 3 lists the individuals whose statues the Garden should include, and section 4 amends Executive Order 13934 so the Interior Secretary 'shall identify a site suitable for the establishment of the National Garden' and 'proceed with construction'."
+          },
+          {
+            "issueKey": "national_monuments_heritage",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Moved ahead with building the National Garden of American Heroes, named the Americans to be honored with statues there, and told the Interior Secretary to pick a site and start construction.",
+            "rationale": "Section 3 lists the Americans whose statues the Garden should include, and section 4 directs the Interior Secretary to identify a site and proceed with construction of the National Garden."
           }
         ],
         "status": [
@@ -31543,7 +31648,15 @@
         "frDocumentNumber": "2025-15338",
         "sourceUrl": "https://www.federalregister.gov/documents/2025/08/12/2025-15338/reissuance-of-and-amendments-to-national-security-presidential-memorandum-5-on-strengthening-the",
         "sourceLabel": "Federal Register — Presidential Memorandum of June 30, 2025, 90 FR 38913",
-        "issues": [],
+        "issues": [
+          {
+            "issueKey": "cuba_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Reissued and tightened the policy of pressure on Cuba's government, backing the economic embargo, enforcing the ban on tourism to Cuba, and restricting financial transactions and travel that fund the regime.",
+            "rationale": "Section 2 makes it policy to support the economic embargo of Cuba, ensure adherence to the statutory ban on tourism, and end economic practices that benefit the Cuban government or its military. Keeping and increasing pressure on Cuba advances this issue."
+          }
+        ],
         "status": [
           {
             "status": "in_force",

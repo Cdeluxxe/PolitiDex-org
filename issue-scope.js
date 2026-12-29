@@ -448,6 +448,76 @@
       pole: 'Advanced = the vote restricted what SNAP can buy or added nutrition rules. Against = it kept SNAP purchases unrestricted or blocked such rules.',
     },
     // Federal Role in Child Care key (Dec 27, 2026), transcribed from the SCOPE / POLARITY comment over the key in issue-map.js.
+    bitcoin_crypto_support: {
+      inn: 'Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve.',
+      out: 'Rules for digital-asset markets, consumer and privacy protections, stablecoins and a government digital dollar (Cryptocurrency Rules & Digital Dollar).',
+      pole: 'Advanced = the vote backed Bitcoin or crypto or supported their adoption. Against = it opposed Bitcoin or crypto or worked against their adoption.',
+    },
+    national_monuments_heritage: {
+      inn: 'National monuments, memorials and statues honoring American history, and the historic names of national landmarks.',
+      out: 'Protection of public lands and national parks (Protect Public Lands) and civics teaching (Civics Education).',
+      pole: 'Advanced = the vote built or funded such monuments or restored historic names. Against = it removed such monuments or dropped historic names.',
+    },
+    teacher_tenure: {
+      inn: 'Tenure protections for public school teachers, and proposals to end tenure or tie pay to merit.',
+      out: 'School funding and teacher pay levels (Invest in Public Schools) and school choice (School Choice).',
+      pole: 'Advanced = the vote kept or strengthened teacher tenure. Against = it ended or weakened teacher tenure.',
+    },
+    chronic_disease_research: {
+      inn: 'Federal efforts to investigate and address the causes of rising chronic illness.',
+      out: 'Food dyes and additives (Food Dyes & Additives), pesticide review (Pesticide Review & Safety Rules) and general FDA oversight (Food Safety & FDA Oversight).',
+      pole: 'Advanced = the vote funded or launched federal chronic disease efforts. Against = it cut or blocked them.',
+    },
+    counterterrorism: {
+      inn: 'Defeating ISIS and other terrorist groups, and stopping their recruiting, including online.',
+      out: 'Overall military strength (Peace Through Strength), strikes on drug cartels (Military Strikes on Cartels) and military detention (Guantanamo Bay Detention).',
+      pole: 'Advanced = the vote acted to defeat those groups or cut off recruiting. Against = it pulled back from those efforts.',
+    },
+    counter_extremism: {
+      inn: 'Federal efforts to identify and counter radical extremist ideology and radicalization inside the United States.',
+      out: 'Military campaigns against terrorist groups abroad (Counterterrorism & ISIS) and surveillance powers (FISA Section 702 Surveillance).',
+      pole: 'Advanced = the vote created or funded such efforts. Against = it ended or blocked them.',
+    },
+    hbcu_funding: {
+      inn: 'Federal funding and support for historically Black colleges and universities.',
+      out: 'College costs and student debt generally (Lower College & Trade Costs).',
+      pole: 'Advanced = the vote kept or increased HBCU funding. Against = it cut HBCU funding.',
+    },
+    guantanamo_detention: {
+      inn: 'Whether the detention center at Guantanamo Bay stays open for terrorism suspects.',
+      out: 'Military campaigns against terrorist groups (Counterterrorism & ISIS) and criminal justice reform (Criminal Justice Reform).',
+      pole: 'Advanced = the vote kept the detention center open. Against = it moved to close it.',
+    },
+    originalist_judges: {
+      inn: 'Appointing judges and justices who interpret the Constitution as originally understood.',
+      out: 'Ethics codes and term limits for Supreme Court justices (Supreme Court Reform).',
+      pole: 'Advanced = the vote appointed or confirmed such judges. Against = it blocked such judges.',
+    },
+    cuba_policy: {
+      inn: 'U.S. pressure on Cuba\'s government, including sanctions and limits on travel and business.',
+      out: 'Policy toward Venezuela (Venezuela) and overall military posture (Peace Through Strength).',
+      pole: 'Advanced = the vote kept or increased pressure on Cuba. Against = it eased pressure or opened relations.',
+    },
+    syria_policy: {
+      inn: 'Protecting Syrian civilians and refugees, including safe zones in the region.',
+      out: 'Refugee and asylum rules at the U.S. border (Remain in Mexico & End Catch and Release) and diplomacy and restraint generally.',
+      pole: 'Advanced = the vote backed safe zones or protection for Syrian civilians. Against = it opposed them.',
+    },
+    interrogation_policy: {
+      inn: 'Whether harsh interrogation methods such as waterboarding may be used on terrorism suspects.',
+      out: 'Detention at Guantanamo Bay (Guantanamo Bay Detention) and counterterrorism campaigns.',
+      pole: 'Advanced = the vote allowed such methods. Against = it banned such methods.',
+    },
+    remittance_restrictions: {
+      inn: 'Restrictions or bans on money transfers sent from the United States to certain foreign countries.',
+      out: 'Deportations (Mass Deportations & Interior Enforcement) and immigrant benefit eligibility.',
+      pole: 'Advanced = the vote restricted or banned such transfers. Against = it kept them unrestricted.',
+    },
+    law_school_accreditation: {
+      inn: 'Who accredits law schools, including the American Bar Association\'s role.',
+      out: 'College costs (Lower College & Trade Costs) and DEI programs (End DEI Programs).',
+      pole: 'Advanced = the vote changed or removed that accreditor role. Against = it kept it.',
+    },
     federal_childcare_role: {
       inn: 'Whether the federal government should fund or provide childcare services at all: the federal role itself, including whether federal help reaches family, relative or stay-at-home care.',
       out: 'Support or opposition to specific subsidized childcare programs, child-care costs and access to pre-K and early learning (Affordable Child Care), the child tax credit (Child Tax Credit) and paid family leave (Paid Family & Medical Leave).',
@@ -704,6 +774,20 @@
     snap_nutrition_rules: "Whether to restrict what SNAP benefits can buy, such as sugary drinks and other unhealthy items.",
     housing_long_term_mortgages: "Whether to offer 50-year and other very long-term home mortgages.",
     pharma_liability: "Whether to end or narrow federal lawsuit shields for pharmaceutical, vaccine and medical-product manufacturers so injured patients can sue in court.",
+    law_school_accreditation: "Whether to change who accredits law schools, including removing the American Bar Association's role as the accreditor.",
+    remittance_restrictions: "Whether to restrict or ban money transfers (remittances) sent from the United States to certain foreign countries.",
+    interrogation_policy: "Whether the United States should allow harsh interrogation methods, such as waterboarding, for terrorism suspects.",
+    syria_policy: "Whether to protect Syrian civilians, including by building safe zones for refugees in the region, and how far the United States should be involved in Syria.",
+    cuba_policy: "Whether to keep pressure on Cuba's government, including sanctions and limits on travel and business, and reverse openings toward it.",
+    originalist_judges: "Whether to appoint federal judges and Supreme Court justices who interpret the Constitution as originally understood, such as justices in the mold of Antonin Scalia.",
+    guantanamo_detention: "Whether to keep the detention center at U.S. Naval Station Guantanamo Bay open for terrorism suspects.",
+    hbcu_funding: "Whether to keep and increase federal funding and support for historically Black colleges and universities (HBCUs).",
+    counter_extremism: "Whether the federal government should identify and counter radical extremist ideology and radicalization inside the United States, including commissions that explain extremist beliefs and expose networks that support radicalization.",
+    counterterrorism: "Whether to defeat ISIS and other terrorist groups, including plans, international coalitions and efforts to stop terrorists from using the internet to recruit.",
+    chronic_disease_research: "Whether the federal government should investigate and address the causes of rising chronic illness, including chronic childhood illness, autism, autoimmune disorders and obesity.",
+    teacher_tenure: "Whether public school teachers should keep tenure protections, or tenure should be ended so schools can remove low-performing teachers and reward good ones with merit pay.",
+    national_monuments_heritage: "Whether to honor American history with national monuments, memorials and statues, such as a National Garden of American Heroes, and to keep or restore historic names of national landmarks, such as Mount McKinley.",
+    bitcoin_crypto_support: "Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve. Rules for digital-asset markets and a government digital dollar stay on Cryptocurrency Rules & Digital Dollar.",
     bail_reform: "Whether to end or limit cash bail so release depends on risk, not money.",
     civil_asset_forfeiture: "Whether to end or restrict police taking property without a criminal conviction.",
     private_prisons: "Whether to end federal contracts with private prisons and detention centers.",
@@ -1104,6 +1188,20 @@
   // plain phrase for each direction instead, on its stance timeline and wherever
   // the timeline shows a direction. Add a key here to extend the pattern.
   var DIRECTION_PHRASES = {
+    bitcoin_crypto_support: { support: 'Backs Bitcoin and crypto', oppose: 'Against Bitcoin and crypto' },
+    national_monuments_heritage: { support: 'Backs monuments and historic names honoring American history', oppose: 'Against monuments and historic names honoring American history' },
+    teacher_tenure: { support: 'Supports keeping teacher tenure', oppose: 'Supports ending teacher tenure' },
+    chronic_disease_research: { support: 'Backs federal efforts on chronic disease', oppose: 'Against federal efforts on chronic disease' },
+    counterterrorism: { support: 'Backs defeating ISIS and terrorist groups', oppose: 'Against campaigns to defeat ISIS and terrorist groups' },
+    counter_extremism: { support: 'Backs efforts to counter radical extremism', oppose: 'Against efforts to counter radical extremism' },
+    hbcu_funding: { support: 'Backs funding for HBCUs', oppose: 'Against funding for HBCUs' },
+    guantanamo_detention: { support: 'Supports keeping Guantanamo open', oppose: 'Supports closing Guantanamo' },
+    originalist_judges: { support: 'Backs appointing originalist judges', oppose: 'Against appointing originalist judges' },
+    cuba_policy: { support: 'Backs pressure on Cuba\'s government', oppose: 'Backs easing pressure on Cuba' },
+    syria_policy: { support: 'Backs safe zones for Syrian refugees', oppose: 'Against safe zones for Syrian refugees' },
+    interrogation_policy: { support: 'Backs harsh interrogation such as waterboarding', oppose: 'Against harsh interrogation such as waterboarding' },
+    remittance_restrictions: { support: 'Backs restricting money transfers abroad', oppose: 'Against restricting money transfers abroad' },
+    law_school_accreditation: { support: 'Backs changing law school accreditation', oppose: 'Supports keeping current law school accreditation' },
     epstein_files_transparency: { support: 'Wants the files released', oppose: 'Against forcing the files out' }
   };
   function directionPhrase(key, direction) {

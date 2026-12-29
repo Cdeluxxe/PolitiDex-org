@@ -54322,9 +54322,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
+ // Identity-only office correction, Dec 2026. The North Dakota Legislative
+ // Branch biography for Jared Hendrix records "Deceased December 13, 2026"
+ // (https://ndlegis.gov/biography/jared-hendrix). The District 10 page lists
+ // him as "Deceased 12/13/2026" and names no successor
+ // (https://ndlegis.gov/districts/2025-2032/district-10). Gov. Kelly Armstrong
+ // issued a statement on the passing of Rep. Jared Hendrix on Dec. 13, 2026
+ // (https://www.governor.nd.gov/news/armstrong-issues-statement-passing-rep-jared-hendrix-flags-fly-half-staff-day-interment).
+ // Same move as other identity-only corrections: not a merge and not a
+ // deletion. Only identity fields move; score, issue chips, stances and votes
+ // are untouched. No successor is seated here because the official roster
+ // names none.
  "hendrix_nd": {
-  "name": "Jared Hendrix", "office": "North Dakota State Representative",
-  "state": "North Dakota", "district": "District 10", "position": 1, "candidate": false,
+  "name": "Jared Hendrix", "office": "Former North Dakota State Representative",
+  "state": "North Dakota", "district": "District 10", "position": 1, "candidate": false, "termEnd": "2026-12-13",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
  },
