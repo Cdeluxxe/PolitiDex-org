@@ -70,7 +70,10 @@ export default async (req: Request): Promise<Response> => {
     // A card needs accepted evidence behind it. If the check itself fails (Blobs
     // down) the cards are served as they were; only a database failure is a 503.
     const unbacked = await unbackedFor(rows, flags).catch((e: any) => { console.log(`stated-positions: evidence check skipped ${e?.message || e}`); return null; });
-    const body = cardsBody(rows, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked });
+    // ?pipeline=pipeline_two — only the cards Pipeline Two published.
+    const pipelineFilter = new URL(req.url).searchParams.get("pipeline");
+    const scoped = pipelineFilter ? rows.filter((r: any) => (r.pipelineLabel ?? null) === pipelineFilter) : rows;
+    const body = cardsBody(scoped, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked });
     // Extra verbatim quotes registered for live-only cards (sidecar, zero migrations).
     // Appends to text/sources only; primary source, direction and keys are untouched.
     const withExtras = applyLiveStanceExtraQuotes(body);

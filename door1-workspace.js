@@ -1581,6 +1581,16 @@
   // ── THE LEDGER MODEL ──────────────────────────────────────────────────────
   // Pure apart from the warm-cache reads it delegates. Every integer below is a
   // count of rows this pane prints, so the census and the bands cannot disagree.
+  function sideCount(x, field, word) {
+    if (!x) return 0;
+    var pat = x.pat || null;
+    var v = pat && pat[field] != null ? pat[field] : (x[field] != null ? x[field] : null);
+    if (v != null && isFinite(Number(v))) return Number(v);
+    var t = String(x.counts || (pat && (pat.sideCounts || pat.counts)) || '');
+    var m = t.match(new RegExp('(\\d+)\\s+' + word));
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
   function issueLedger(core, focusKey) {
     var key = focusKey || '';
     var F = fpi();
@@ -1633,6 +1643,11 @@
         tone: rowVia ? 'muted' : (x.tone || 'muted'),
         judged: x.judged || 0,
         held: x.held || 0,
+        // The two sides of the tally the row prints ("2 advanced · 7 against"),
+        // read off the index's own pattern so the within-band order can lead
+        // with the side the band is named for.
+        adv: sideCount(x, 'advances', 'advanced'),
+        opp: sideCount(x, 'opposes', 'against'),
         // THE FIELDS THE FILTER ROW IS A VIEW OF, reads rather than derivations:
         // the chamber is the roster's own classifier, and the act mix is the
         // index's own field. No count, band, order or sentence above this line
@@ -1667,10 +1682,27 @@
     F.LEDGER_BANDS.forEach(function (b) {
       var list = rows.filter(function (r) { return r.band === b.id; });
       list.sort(function (a, c) {
+        // "Advanced it" leads with the most advanced acts; "Cut against it"
+        // leads with the most acts against. Then the share of judged acts on
+        // that side, then the deeper record, then the wider file, then name.
+        var side = b.id === 'advanced' ? 'adv' : (b.id === 'against' ? 'opp' : '');
+        if (side) {
+          if ((a[side] || 0) !== (c[side] || 0)) return (c[side] || 0) - (a[side] || 0);
+          var da = (a.adv || 0) + (a.opp || 0), dc = (c.adv || 0) + (c.opp || 0);
+          var sa = da ? (a[side] || 0) / da : 0, sc = dc ? (c[side] || 0) / dc : 0;
+          if (sa !== sc) return sc - sa;
+        }
         if (a.judged !== c.judged) return c.judged - a.judged;
         if (a.held !== c.held) return c.held - a.held;
         return String(a.name || '').localeCompare(String(c.name || ''));
       });
+      // YOUR REPS FIRST. When the visitor has saved reps or a location, their
+      // own representatives float to the top of this band; the band's own order
+      // is kept within the reps and within everyone else (stable partition).
+      try {
+        var YR = window.PDXYourReps;
+        if (YR && typeof YR.prioritize === 'function') list = YR.prioritize(list, function (r) { return r.pid; });
+      } catch (eYr) {}
       bands.push({ id: b.id, lb: b.lb, note: b.note, tail: !!b.tail, rows: list });
     });
 
@@ -1896,6 +1928,21 @@
     return 'Vote on the broader topic: ' + ((e && e.label) ? e.label : par);
   }
 
+  // The "Your Rep" badge, same quiet pill the bill roll call prints (bd-rel).
+  function yourRepBadge(pid) {
+    try {
+      var YR = window.PDXYourReps;
+      return (YR && typeof YR.badge === 'function') ? (YR.badge(pid) || '') : '';
+    } catch (e) { return ''; }
+  }
+
+  function compactOffice(office) {
+    try {
+      if (typeof window.PDXCompactOffice === 'function') return window.PDXCompactOffice(office) || office;
+    } catch (e) {}
+    return office;
+  }
+
   function ledgerRowHtml(r, key) {
     var chip = '<span class="d1-led-pat is-' + esc(r.tone) + '">' + esc(r.label) +
       (r.tally ? ' <span class="d1-led-t">(' + esc(r.tally) + ')</span>' : '') + '</span>';
@@ -1926,7 +1973,8 @@
       ' data-pdx-led-st="' + esc(stateOfOffice(r.office)) + '">' +
       '<span class="d1-led-hd">' +
         personLink(r.pid, r.name, 'd1-led-a') +
-        (r.office ? '<span class="d1-led-o">' + esc(r.office) + '</span>' : '') +
+        yourRepBadge(r.pid) +
+        (r.office ? '<span class="d1-led-o">' + esc(compactOffice(r.office)) + '</span>' : '') +
       '</span>' + chip +
       (r.viaParent ? '<span class="d1-led-via" data-pdx-led-via="' + esc(r.viaParent) + '">' +
         esc(viaParentWords(r.viaParent)) + '</span>' : '') +
@@ -1950,7 +1998,7 @@
     // ── ONE LIST, PAGED 15 ROWS AT A TIME ───────────────────────────────────
     // Every row is printed into one list, in the band's own order. The bucket
     // tools (search, state) and the pager below decide which of them are on
-    // screen: the first 15 matching rows, then 15 more per tap. Nothing is
+    // screen: the first 15 matching rows, then the whole band on "Show all N". Nothing is
     // re-sorted and nothing is dropped from the document.
     var list = bucketToolsHtml(band) +
       '<ul class="d1-led-people">' + band.rows.map(function (r) {
@@ -1958,7 +2006,7 @@
     }).join('') + '</ul>' +
       '<div class="d1-led-pg" data-d1-pg hidden>' +
         '<span class="d1-led-pgnote" data-d1-pgnote></span>' +
-        '<button type="button" class="d1-led-pgmore" data-d1-pgmore>Show 15 more</button>' +
+        '<button type="button" class="d1-led-pgmore" data-d1-pgmore aria-expanded="false">Show all</button>' +
       '</div>';
     // ── EACH BAND IS A CLOSED DRAWER ─────────────────────────────────────────
     // Once the records land, three open bands print 24 people each, which on a
@@ -2516,16 +2564,20 @@
     var more = pg.querySelector('[data-d1-pgmore]');
     var total = 0;
     for (var k = 0; k < rows.length; k++) if (!rows[k].hidden) total++;
-    pg.hidden = total <= PAGE && !q && !st;
+    // 15 rows by default; one tap on "Show all N" opens the whole band, and
+    // the same button reads "Show fewer" to fold it back to 15. N is the
+    // count that matches the band's own search / state filter.
+    var expanded = shown > PAGE && vis > PAGE;
+    pg.hidden = match <= PAGE && !expanded;
     if (note) {
       note.textContent = match
         ? 'Showing ' + vis + ' of ' + match + ((q || st) ? ' matching' : '')
         : 'No politicians match.';
     }
     if (more) {
-      var left = match - vis;
-      more.hidden = left <= 0;
-      more.textContent = 'Show ' + Math.min(PAGE, Math.max(left, 0)) + ' more';
+      more.hidden = match <= PAGE && !expanded;
+      more.textContent = expanded ? 'Show fewer' : ('Show all ' + match);
+      more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     }
   }
   function applyAllBuckets() {
@@ -2583,7 +2635,7 @@
         var b = bucketOf(more);
         if (b) {
           var cur = parseInt(b.getAttribute('data-d1-pgshown') || '', 10) || PAGE;
-          b.setAttribute('data-d1-pgshown', String(cur + PAGE));
+          b.setAttribute('data-d1-pgshown', String(cur > PAGE ? PAGE : 1000000));
           applyBucket(b);
         }
         ev.preventDefault();

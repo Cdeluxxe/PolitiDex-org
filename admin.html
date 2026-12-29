@@ -1020,6 +1020,21 @@
     </div>
   </section>
 
+
+  <!-- ADMIN: PIPELINE TWO REVIEW QUEUE
+       Cards the Pipeline Two intake routed to review (borderline confidence,
+       unresolved speaker, summary not good enough, locked ground-truth
+       conflict, issue already covered), plus published / rejected / duplicate
+       lookups, all labeled pipeline_two. Controller: /admin-pipeline-two.js,
+       data: /api/admin/pipeline-two (curator login). -->
+  <section id="pipeline-two" class="py-14 md:py-20 border-b border-white/5" style="display:none; background:linear-gradient(180deg,rgba(10,20,38,0.92) 0%,rgba(5,8,20,0.95) 100%);">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pipeline Two Review Queue</h2>
+      <div id="pipeline-two-body" class="mt-4"></div>
+    </div>
+    <script src="/admin-pipeline-two.js"></script>
+  </section>
+
   </template>
 
   </main>
@@ -1105,7 +1120,7 @@
         // not leave the tools standing. REMOVED, not re-hidden: hidden admin
         // markup in a non-admin document is the defect, not the remedy.
         if (!adminMounted) return;
-        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps'];
+        var ids = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two'];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -1137,7 +1152,7 @@
         // what paints that list on a first admin load.
         if (allowed) {
           mountAdminTools();
-          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps'];
+          var sectionIds = ['system-summary-section', 'politician-manager', 'vr-health', 'suggestions', 'compass-gaps', 'pipeline-two'];
           for (var s = 0; s < sectionIds.length; s++) {
             var section = document.getElementById(sectionIds[s]);
             if (section) section.style.display = '';
@@ -1173,7 +1188,7 @@
       // or failed fetch degrades to "tool not ready yet" instead of throwing.
       // The path is root-absolute: served at /admin/, a bare
       // 'admin-politician-manager.js' would resolve under that path and 404.
-      var ADMIN_MODULES = ['/admin-politician-manager.js'];
+      var ADMIN_MODULES = ['/admin-politician-manager.js', '/admin-pipeline-two.js'];
       var adminModulesRequested = false;
 
       function loadAdminModules(done) {
