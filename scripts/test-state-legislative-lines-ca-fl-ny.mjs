@@ -24,6 +24,8 @@
 //
 //   node scripts/test-state-legislative-lines-ca-fl-ny.mjs
 
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { R, HEAD, MAP, sq, driveFinder, boot, levelOf, band, tigerUrls, layerOf } from "./state-leg-harness.mjs";
 
 let passed = 0;
@@ -132,11 +134,19 @@ for (const [p, sd, hd, pid, nm, lpid] of NAMED) {
   ok(!EQUITY.test(out.replace(/<[^>]+>/g, " ")), `${p.state}: the card carries equity language`);
 }
 {
-  // A seat nobody claims: New York SD 12, vacant on the Senate's own roster since
-  // Michael Gianaris left on 2026-08-10. His record now reads "Former".
+  // New York SD 12 was vacant after Michael Gianaris left on 2026-08-10.
+  // Preserve that empty-seat check on the earlier roster; Aber Kawas holds it
+  // from January 1, 2027.
+  const before = execFileSync("git", ["show", "d85efd9fd:cmp-data.js"], {
+    cwd: fileURLToPath(new URL("..", import.meta.url)), encoding: "utf8", maxBuffer: 1 << 28 });
+  const P = boot(at(NY, "12", "36"), { "cmp-data.js": before });
+  eq(levelOf(P, "statesenate").pid, null, "New York SD 12: a member was named for a vacant seat before 2027");
+  has(band(P), "District 12 — no member on file yet", "New York SD 12: the row does not say nobody is on file before 2027");
   const W = boot(at(NY, "12", "36"));
-  eq(levelOf(W, "statesenate").pid, null, "New York SD 12: a member was named for a vacant seat");
-  has(band(W), "District 12 — no member on file yet", "New York SD 12: the row does not say nobody is on file");
+  eq(levelOf(W, "statesenate").pid, "aber_kawas_ny", "New York SD 12: the senator from January 1, 2027");
+  eq(W.CMP_DATA.aber_kawas_ny.termStart, "2027-01-01", "New York SD 12: the senator's term start");
+  has(band(W), "Aber Kawas", "New York SD 12: the 2027 senator is not on the card");
+  lacks(band(W), "District 12 — no member on file yet", "New York SD 12: the filled seat says nobody is on file");
 }
 {
   // Every seat in all six chambers.
@@ -159,9 +169,84 @@ for (const [p, sd, hd, pid, nm, lpid] of NAMED) {
   }
   // Each state's sitting members are the official-roster shells and the existing
   // records given their district (see those records).
-  const onFile = ["db/roster-state-legislators-ca-tx-fl-2026-oct.json", "db/roster-state-legislators-ny-pa-il-2026-oct.json"]
+  const records = ["db/roster-state-legislators-ca-tx-fl-2026-oct.json", "db/roster-state-legislators-ny-pa-il-2026-oct.json"]
     .flatMap((f) => { const REC = JSON.parse(R(f)); return [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet]; })
-    .filter((r) => ["California", "Florida", "New York"].includes(r.state)).map((r) => r.pid);
+    .filter((r) => ["California", "Florida", "New York"].includes(r.state));
+  // January 1, 2027: certified New York winners replaced the outgoing members.
+  const NY_2027 = {
+  "New York|statesenate|1": "e_christopher_murray_ny",
+  "New York|statesenate|7": "blumencranz_ny",
+  "New York|statesenate|8": "gandolfo_ny",
+  "New York|statesenate|9": "lisa_malkie_vider_ny",
+  "New York|statesenate|12": "aber_kawas_ny",
+  "New York|statesenate|13": "gonzalez_rojas_ny",
+  "New York|statesenate|17": "larry_he_ny",
+  "New York|statesenate|27": "lee_ny",
+  "New York|statesenate|38": "joe_rand",
+  "New York|statesenate|39": "lisa_kaul_ny",
+  "New York|statesenate|43": "devin_r_lander_ny",
+  "New York|statesenate|44": "sarah_rogerson",
+  "New York|statesenate|51": "tague_ny",
+  "New York|statesenate|61": "jonathan_rivera_ny",
+  "New York|statehouse|3": "joshua_p_slaughter_ny",
+  "New York|statehouse|7": "dawn_marie_d_kuhn_ny",
+  "New York|statehouse|12": "craig_g_herskowitz_ny",
+  "New York|statehouse|14": "shannon_r_fredericks_ny",
+  "New York|statehouse|15": "paolo_a_pironi_ny",
+  "New York|statehouse|16": "kim_keiserman_ny",
+  "New York|statehouse|23": "pesach_osina_ny",
+  "New York|statehouse|30": "patrick_martinez_ny",
+  "New York|statehouse|32": "nathaniel_hezekiah_ny",
+  "New York|statehouse|34": "brian_romero_ny",
+  "New York|statehouse|37": "samantha_kattan_ny",
+  "New York|statehouse|38": "david_orkin_ny",
+  "New York|statehouse|45": "joey_cohen_saban_ny",
+  "New York|statehouse|46": "chris_mccreight",
+  "New York|statehouse|49": "joyce_xiaoqiong_xie_ny",
+  "New York|statehouse|54": "christian_celeste_tate_ny",
+  "New York|statehouse|56": "eon_huntley_ny",
+  "New York|statehouse|65": "illapa_sairitupac_ny",
+  "New York|statehouse|66": "david_siffert_ny",
+  "New York|statehouse|68": "diana_i_ayala_ny",
+  "New York|statehouse|69": "eli_northrup_ny",
+  "New York|statehouse|73": "vanessa_aronson_ny",
+  "New York|statehouse|90": "frank_jereis_ny",
+  "New York|statehouse|102": "marcus_molinaro_ny",
+  "New York|statehouse|107": "chloe_pierce",
+  "New York|statehouse|117": "tammie_nabywaniec_ny",
+  "New York|statehouse|118": "heather_a_scribner_ny",
+  "New York|statehouse|119": "michael_c_gentile_ny",
+  "New York|statehouse|120": "jim_weatherup_ny",
+  "New York|statehouse|123": "dan_norton_ny",
+  "New York|statehouse|126": "ian_phillips_ny",
+  "New York|statehouse|129": "maurice_mo_brown_ny",
+  "New York|statehouse|130": "george_dobbins_ny",
+  "New York|statehouse|131": "mark_benjamin_ny",
+  "New York|statehouse|141": "leah_m_halton_pope_ny",
+  "New York|statehouse|143": "ryan_j_taughrin_ny",
+  "New York|statehouse|145": "becky_wydysh_ny",
+  "New York|statehouse|149": "adam_l_bojak_ny",
+};
+  const expected = new Map();
+  for (const r of records) {
+    const ch = r.chamber === "State Senate" ? "statesenate" : "statehouse";
+    expected.set(r.state + "|" + ch + "|" + r.district, r.pid);
+  }
+  for (const [key, pid] of Object.entries(NY_2027)) {
+    const previous = expected.get(key);
+    if (previous && previous !== pid) {
+      const former = W.CMP_DATA[previous] || {};
+      ok(former.termEnd === "2026-12-31" || former.termStart === "2027-01-01", "roster: " + previous + " did not leave " + key);
+      if (former.termEnd === "2026-12-31") ok(!named.has(previous), "roster: former member " + previous + " is still seated");
+    }
+    expected.set(key, pid);
+    const [st, ch, d] = key.split("|");
+    eq(W._pdxStateLegSeat(st, ch, Number(d)), pid, "roster: " + key + " does not name its 2027 winner");
+    eq(W.CMP_DATA[pid]?.termStart, "2027-01-01", "roster: " + pid + " term start");
+  }
+  const onFile = [...expected.values()];
+  // Preserve the original records' membership for California and Florida too.
+  for (const r of records.filter((x) => x.state !== "New York")) onFile.push(r.pid);
   eq(JSON.stringify([...named].sort()),
     JSON.stringify([...new Set(onFile)].sort()),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
