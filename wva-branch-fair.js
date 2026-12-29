@@ -174,6 +174,7 @@
     var slotCount = slots.length;
     return {
       pct: weightSum > 0 ? Math.round(100 * sum / weightSum) : null,
+      exactPct: weightSum > 0 ? 100 * sum / weightSum : null,
       weightedSlots: Math.round(weightSum * 1000) / 1000,
       slotCount: slotCount,
       consistent: consistent,
@@ -460,13 +461,17 @@
     var nf = lc && lc.focused > 0 ? lc.focused : 0;
     var nb = lc && lc.bundled > 0 ? lc.bundled : 0;
     if (!(nf + nb)) return pooled;
-    var pct = Math.round((f.pct * nf + b.pct * nb) / (nf + nb));
+    // Blend the unrounded lens scores and round once, only for display.
+    var fe = typeof f.exactPct === 'number' && isFinite(f.exactPct) ? f.exactPct : f.pct;
+    var be = typeof b.exactPct === 'number' && isFinite(b.exactPct) ? b.exactPct : b.pct;
+    var exact = (fe * nf + be * nb) / (nf + nb);
+    var pct = Math.round(exact + 1e-9);
     var word = pooled && pooled.word;
     if (typeof root._pdxHeadlineVerdict === 'function') {
       var hv = root._pdxHeadlineVerdict(pct);
       if (hv) word = hv.label;
     }
-    return Object.assign({}, pooled || {}, { pct: pct, word: word || '' });
+    return Object.assign({}, pooled || {}, { pct: pct, exactPct: exact, word: word || '' });
   }
 
   function lensScores(pid) {
@@ -512,6 +517,7 @@
       }
       out[l] = {
         pct: typeof pct === 'number' ? pct : null,
+        exactPct: published !== null && typeof te.pct === 'number' && typeof te.exactPct === 'number' ? te.exactPct : (typeof pct === 'number' ? pct : null),
         topicEqualPct: te.pct,
         slotCount: te.slotCount || (r.tested ? r.tested.length : 0),
         word: word

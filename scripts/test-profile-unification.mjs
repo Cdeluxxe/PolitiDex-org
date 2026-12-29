@@ -1061,7 +1061,7 @@ section("14 · one verdict VOCABULARY per issue — the Flashpoints boundary");
   // (the hero card, the lightbox, the share card) legitimately keep the full label,
   // and rewriting it there would have been a rename campaign across six files.
   const SVD = R("say-vs-do.js");
-  ok(/label: 'Says One Thing · Does Another'/.test(SVD),
+  ok(/label: 'Says one thing, does another'/.test(SVD),
     "say-vs-do.js's own verdict vocabulary was rewritten — the fix belongs at the Flashpoints boundary,\n" +
     "    because the receipt engine's other consumers are not on the profile scroll");
   ok(/WA_OUTCOME_WORDS/.test(CTV_SRC),

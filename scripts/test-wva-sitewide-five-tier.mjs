@@ -191,6 +191,40 @@ check("All is the action-count-weighted blend and stays between Focused and Mult
   }
 });
 
+check("All blends unrounded lens scores and rounds only the final result", () => {
+  const c = { console };
+  c.window = c; c.globalThis = c;
+  let lens = "all";
+  const topics = scores => scores.map((score, i) => ({
+    issueKey: "topic_" + i,
+    test: { score, token: "consistent", judged: 4 }
+  }));
+  // Mean focused = 89.75, mean multi = 87.25: weighted blend = 89.3368.
+  const data = {
+    focused: topics([100, 89, 85, 85]),
+    bundled: topics([88, 87, 87, 87]),
+    all: topics([88])
+  };
+  c.PDXVotingRecord = {
+    billFocusCounts: () => ({ total: 674, all: 674, focused: 563, bundled: 111 }),
+    withBillFocusLens: (l, fn) => { const prev = lens; lens = l; try { return fn(); } finally { lens = prev; } }
+  };
+  c.PDXWordAction = { read: () => ({ pct: 88, publishable: true, tested: data[lens] }) };
+  vm.createContext(c);
+  vm.runInContext(R("stance-helpers.js"), c);
+  vm.runInContext(R("wva-branch-fair.js"), c);
+  const r = c.PDXBranchFair.lensScores("test");
+  const exact = (89.75 * 563 + 87.25 * 111) / 674;
+  assert.equal(r.focused.pct, 90);
+  assert.equal(r.bundled.pct, 87);
+  assert.ok(Math.abs(r.focused.exactPct - 89.75) < 1e-9);
+  assert.ok(Math.abs(r.bundled.exactPct - 87.25) < 1e-9);
+  assert.ok(Math.abs(r.all.exactPct - exact) < 1e-9);
+  assert.ok(r.all.exactPct >= r.bundled.exactPct && r.all.exactPct <= r.focused.exactPct);
+  assert.equal(r.all.pct, 89);
+  assert.equal(r.all.word, "Backed up");
+});
+
 check("three distinct keys are Focused; four are Multi-Topic", () => {
   assert.equal(VR.focusedMaxTopics, 3);
   const item = (id, keys) => ({
