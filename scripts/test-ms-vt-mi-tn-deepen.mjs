@@ -478,7 +478,7 @@ for (const loc of NEIGH) {
     eq(levelOf(A, "statesenate")?.pid, nextPid, loc.state + ": Senate 1 does not resolve to the 2027 senator");
     eq(RO[nextPid]?.termStart, "2027-01-01", nextPid + ": 2027 term start");
     eq(RO[oldPid]?.termEnd, "2026-12-31", oldPid + ": previous senator's term end");
-    expectedWalk = J2027(JSON.parse(expectedWalk).map((l) => l[0] === "statesenate" && l[1] === oldPid ? [l[0], nextPid, ...l.slice(2)] : l));
+    expectedWalk = JSON.stringify(JSON.parse(expectedWalk).map((l) => l[0] === "statesenate" && l[1] === oldPid ? [l[0], nextPid, ...l.slice(2)] : l));
   }
   eq(pick(A), expectedWalk, `${loc.state}: the resolver walk moved`);
   eq(band(A), band(B), `${loc.state}: the card moved`);
