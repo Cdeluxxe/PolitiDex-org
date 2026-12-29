@@ -367,8 +367,8 @@
   {
    "politician_id": "rose_lounsbury",
    "name": "Rose Lounsbury",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "oh-statehouse-36",
@@ -465,8 +465,8 @@
   {
    "politician_id": "shelby_kimball",
    "name": "Shelby Kimball",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "oh-statehouse-60",
@@ -1134,8 +1134,8 @@
   {
    "politician_id": "iva_williams",
    "name": "Iva Williams",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "ut-statehouse-42",
@@ -1372,8 +1372,8 @@
   {
    "politician_id": "jessica_bichler",
    "name": "Jessica Bichler",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "nc-statesenate-7",
@@ -1400,7 +1400,7 @@
    "politician_id": "lorenza_wilkins",
    "name": "Lorenza Wilkins",
    "tier": 2,
-   "has_board": false,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "nc-statehouse-25",
@@ -1424,8 +1424,8 @@
   {
    "politician_id": "winn_decker",
    "name": "Winn Decker",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "nc-statehouse-37",
@@ -1451,8 +1451,8 @@
   {
    "politician_id": "ken_mccool",
    "name": "Ken McCool",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "nc-statehouse-105",
@@ -1686,8 +1686,8 @@
   {
    "politician_id": "joe_rand",
    "name": "Joe Rand",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "ny-statesenate-38",
@@ -1713,8 +1713,8 @@
   {
    "politician_id": "sarah_rogerson",
    "name": "Sarah Rogerson",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "ny-statesenate-44",
@@ -1740,8 +1740,8 @@
   {
    "politician_id": "chris_mccreight",
    "name": "Chris McCreight",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "ny-statehouse-46",
@@ -1767,8 +1767,8 @@
   {
    "politician_id": "chloe_pierce",
    "name": "Chloe Pierce",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "ny-statehouse-107",
@@ -1794,8 +1794,8 @@
   {
    "politician_id": "megan_coy",
    "name": "Megan Coy",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "oh-statehouse-17",
@@ -2248,8 +2248,8 @@
   {
    "politician_id": "theresa_brooks",
    "name": "Theresa Brooks",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "mi-statesenate-9",
@@ -2274,8 +2274,8 @@
   {
    "politician_id": "jaime_churches",
    "name": "Jaime Churches",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "mi-statehouse-27",
@@ -2300,8 +2300,8 @@
   {
    "politician_id": "jan_maino",
    "name": "Jan Maino",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "mi-statehouse-46",
@@ -2327,7 +2327,7 @@
    "politician_id": "alex_hawkins",
    "name": "Alex Hawkins",
    "tier": 2,
-   "has_board": false,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "mi-statehouse-55",
@@ -2351,8 +2351,8 @@
   {
    "politician_id": "joseph_mcclusky",
    "name": "Joseph McClusky",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "mi-statehouse-86",
@@ -2378,8 +2378,8 @@
   {
    "politician_id": "sarah_pounds",
    "name": "Sarah Pounds",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "newly_elected": "2026-11-03",
    "seat": "mi-statehouse-54",
@@ -5228,8 +5228,8 @@
   },
   {
    "politician_id": "carol_spackman_moss",
-   "tier": 1,
-   "has_board": true,
+   "tier": 2,
+   "has_board": false,
    "has_stances": true,
    "sources": [
     {
@@ -5656,8 +5656,8 @@
   },
   {
    "politician_id": "christine_watkins",
-   "tier": 1,
-   "has_board": true,
+   "tier": 2,
+   "has_board": false,
    "has_stances": true,
    "sources": [
     {
@@ -5898,8 +5898,8 @@
   },
   {
    "politician_id": "clinton_okerlund",
-   "tier": 1,
-   "has_board": true,
+   "tier": 2,
+   "has_board": false,
    "has_stances": true,
    "sources": [
     {
@@ -8067,8 +8067,8 @@
   },
   {
    "politician_id": "doug_fiefia",
-   "tier": 2,
-   "has_board": false,
+   "tier": 1,
+   "has_board": true,
    "has_stances": true,
    "sources": [
     {
@@ -8424,8 +8424,8 @@
   },
   {
    "politician_id": "emily_buss",
-   "tier": 1,
-   "has_board": true,
+   "tier": 2,
+   "has_board": false,
    "has_stances": true,
    "sources": [
     {
@@ -10383,8 +10383,8 @@
   },
   {
    "politician_id": "jake_sawyer",
-   "tier": 1,
-   "has_board": true,
+   "tier": 2,
+   "has_board": false,
    "has_stances": true,
    "sources": [
     {
@@ -22655,7 +22655,7 @@
   {
    "politician_id": "tamara_tran_kaysville",
    "tier": 2,
-   "has_board": false,
+   "has_board": true,
    "has_stances": true,
    "sources": [
     {
@@ -24561,7 +24561,7 @@
   {
    "politician_id": "winnie_brinks",
    "tier": 2,
-   "has_board": true,
+   "has_board": false,
    "has_stances": true,
    "sources": [
     {
