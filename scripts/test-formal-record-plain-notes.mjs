@@ -63,6 +63,13 @@ for (const f of F) {
   if (process.env.VERBOSE) console.log(f.pid, f.issueKey, f.number, "=>", line, "| why:", w);
 }
 
+
+// Ordinary curated rationales that merely mention yea_supports or secondary
+// later on are not internal notes and must keep their own first sentence.
+const ordinary = "The 225,504 acres the resolution returns to disposition are returned specifically under the mineral leasing laws. A yea reopens the acreage, which is yea_supports. This row is a secondary for the mirrored reason.";
+ok(!vm.runInContext("_dosInternalNote(t)", Object.assign(ctx, { t: ordinary })), "curated rationale mentioning yea_supports is not treated as an internal note");
+for (const f of F) ok(vm.runInContext("_dosInternalNote(t)", Object.assign(ctx, { t: f.rationale })), f.number + " " + f.issueKey + ": internal note is recognised");
+
 // Source guard: the row renderer and the rationale fallback both screen notes.
 ok(/_dosInternalNote\(noteRaw\)/.test(src), "_dosPlainDid screens internal rationales");
 ok(!/\x08/.test(src), "consistency.js has no literal backspace");

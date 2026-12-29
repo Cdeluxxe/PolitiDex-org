@@ -17514,7 +17514,9 @@
   // and return the plain outcome instead: the outcome sentences the note itself
   // carries, else the measure's stored summary, else a short neutral line built
   // from the bill's own title. The stored rationale is left as it is.
-  var _DOS_INTERNAL_NOTE = /auto-approved|\bconfidence \d|audit wave|stored text|direction recorded here|\bthe MEASURE\b|\b(?:yea|nay)_(?:supports|opposes)\b|\brecord engine\b|\bthis leaf\b|\bprimary row\b|\bsecondary row\b/i;
+  // Only the three audit-note openings. Ordinary curated rationales often say
+  // "yea_supports" or "secondary" further in, and those must keep their text.
+  var _DOS_INTERNAL_NOTE = /auto-approved|audit wave|direction recorded here/i;
   function _dosInternalNote(s) { return _DOS_INTERNAL_NOTE.test(String(s || '')); }
   // The stored summary of each measure whose mapping note is internal and whose
   // note carries no plain outcome of its own, written from the summary served by
