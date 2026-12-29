@@ -283,6 +283,9 @@ const sameRow = (row, p) =>
  */
 export function heldRowReason(row, reviewedKeys = new Set()) {
   if (!row) return null;
+  // Pipeline Two rows are published by the gated intake, not by the Locker
+  // promotion, so a recompute that finds no Locker items never withdraws them.
+  if (row.pipelineLabel === "pipeline_two" || row.pipeline_label === "pipeline_two") return "pipeline two";
   if (row.provenance && row.provenance !== PROVENANCE) return `curated (${row.provenance})`;
   if (row.status === "active" && (Array.isArray(row.evidence) ? row.evidence : []).some((k) => reviewedKeys.has(k))) return "rests on reviewed evidence";
   return null;
@@ -411,7 +414,7 @@ export function toCard(row, labels = {}) {
     issueKey: key,
     issueStance: row.stance,
     // The politician's own words, quoted: the excerpt the Locker item holds.
-    text: text ? `“${text.replace(/^[“"]+|[”"]+$/g, "")}”` : "",
+    text: (row.pipelineLabel === "pipeline_two" || row.pipeline_label === "pipeline_two") ? text : text ? `“${text.replace(/^[“"]+|[”"]+$/g, "")}”` : "",
     // phase9-v2: a page headline is labelled as one ("Headline"), not "They said".
     ...(row.textKind === "headline" ? { textKind: "headline", saidLabel: "Headline" } : {}),
     source: { label: row.sourceLabel || "Source", url: row.sourceUrl },
@@ -419,6 +422,13 @@ export function toCard(row, labels = {}) {
     // Does not affect scoring, locker acceptance or promotion.
     ...(evidenceType ? { evidenceType } : {}),
     provenance: PROVENANCE,
+    // Pipeline Two: text is the plain-outcome summary; the verbatim quote rides
+    // in sources[] so the drawer shows it.
+    ...(row.pipelineLabel === "pipeline_two" || row.pipeline_label === "pipeline_two" ? {
+      pipelineLabel: "pipeline_two",
+      sourceLane: row.sourceLane ?? row.source_lane ?? null,
+      sources: [{ type: row.sourceLabel || "Source", label: row.sourceLabel || "Source", url: row.sourceUrl, link: row.sourceUrl, excerpt: String(row.quote || "").trim() }],
+    } : {}),
     pipeline: {
       strength: row.strength,
       confidence: row.confidence == null ? null : Number(row.confidence),
@@ -479,7 +489,12 @@ export async function unbackedRows(rows, { readDoc, flags = null, concurrency = 
   await mapLimit(risky, concurrency, async (r) => {
     if (Date.now() > stop) return; // out of time: the rest are served as before (fail open)
     const keys = Array.isArray(r.evidence) ? r.evidence : [];
-    if (!keys.length) { out.add(rowId(r)); return; }
+    if (!keys.length) {
+      // A Pipeline Two row rests on its own quote, verified verbatim against
+      // the primary source by the intake gates, not on Locker items.
+      if ((r.pipelineLabel === "pipeline_two" || r.pipeline_label === "pipeline_two") && String(r.quote || "").trim()) return;
+      out.add(rowId(r)); return;
+    }
     let backed = false, failed = false;
     for (const key of keys) {
       let doc;
@@ -519,7 +534,10 @@ export function cardsBody(rows, labels = {}, { hiddenKey = () => false, groundTr
     const ev = Array.isArray(r.evidence) ? r.evidence : [];
     if (ev.length && ev.every((k) => hiddenKey(k))) continue;
     // No accepted evidence behind it (unbackedRows): a card is never served on its own say-so.
-    if (!ev.length || (unbacked && unbacked.has(rowId(r)))) continue;
+    const p2 = r.pipelineLabel === "pipeline_two" || r.pipeline_label === "pipeline_two";
+    if (p2) {
+      if (!String(r.quote || "").trim() || !String(r.text || "").trim()) continue;
+    } else if (!ev.length || (unbacked && unbacked.has(rowId(r)))) continue;
     (cards[r.politicianId] ||= []).push(toCard(r, labels));
     count++;
   }

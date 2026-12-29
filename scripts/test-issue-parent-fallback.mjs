@@ -34,7 +34,7 @@ const EXPECT = {
   election_security: "election_integrity", deportations: "border_security",
   tariffs_growth: "econ_trade", tariffs_china: "econ_trade",
   // more keys pass (Dec 2026): each parent is in the child's own family
-  medicare: "social_security", medicaid: "healthcare", aca_subsidies: "healthcare_costs",
+  medicare: "social_security", medicaid: "healthcare",
   minimum_wage: "econ_workers", union_rights: "econ_workers", ai_regulation: "tech_balance",
   kids_online_safety: "tech_balance", taiwan_support: "china_policy", tiktok_ban: "china_policy",
   nato_commitment: "foreign_balance", daca_dreamers: "immigration_reform", asylum_rules: "border_security",
@@ -65,7 +65,7 @@ Object.entries(EXPECT).forEach(([k, par]) => eq(W.ISSUE_MAP[k].parent, par, `${k
 ["ukraine_aid", "iran_hostilities", "no_new_wars", "america_first_fp", "housing_support",
  "national_debt", "gov_waste", "end_fed", "lands_keep_public", "datacenter_water", "water_storage", "stock_trading_ban",
  "war_powers", "immig_fentanyl", "immigration_reform", "epstein_files_transparency",
- "foreign_farmland_ownership", "doge"].forEach((k) =>
+ "foreign_farmland_ownership", "doge", "aca_subsidies", "insurer_subsidy_distortion"].forEach((k) =>
   eq(W.ISSUE_MAP[k].parent, undefined, `${k} was reviewed and left out — it declares no parent`));
 const kids = new Set(parents);
 parents.forEach((k) => {

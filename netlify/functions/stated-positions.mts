@@ -229,6 +229,19 @@ export default async (req: Request, context?: Context): Promise<Response> => {
       out = full;
     }
     if (pids && !pids.length) out = { cards: {}, count: 0, version: out?.version };
+    // ?pipeline=pipeline_two: only the cards Pipeline Two published (from main).
+    // Pipeline Two cards carry pipelineLabel on the served card, so the filter
+    // applies to the built copy the same way it applied to the rows.
+    const pipelineFilter = url.searchParams.get("pipeline");
+    if (pipelineFilter) {
+      const cards: Record<string, any> = {};
+      let count = 0;
+      for (const [pid, arr] of Object.entries((out && out.cards) || {})) {
+        const kept = (Array.isArray(arr) ? arr : []).filter((c: any) => ((c && c.pipelineLabel) ?? null) === pipelineFilter);
+        if (kept.length) { cards[pid] = kept; count += kept.length; }
+      }
+      out = { ...out, cards, count };
+    }
     if (keysView) out = keysBody(out);
     const s = Date.now();
     const res = Response.json(out, { headers: publicCdnHeaders({ status: 200, body: out, cacheControl: "public, max-age=300", varyQuery: true }) });
