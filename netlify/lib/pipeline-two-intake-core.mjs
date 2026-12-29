@@ -13,6 +13,8 @@
 import shareIndex from "../../db/share-index.json" with { type: "json" };
 import issueKeyFile from "../../db/issue-keys.json" with { type: "json" };
 import curatedPairsFile from "./pipeline-two-curated-pairs.json" with { type: "json" };
+import curatedDirectionsFile from "./pipeline-two-curated-directions.json" with { type: "json" };
+import curatedEvidenceFile from "./pipeline-two-curated-evidence.json" with { type: "json" };
 import { evaluateCard, PIPELINE_TWO, PIPELINE_TWO_VERSION } from "./pipeline-two-gates.mjs";
 
 export const REFERENCE = {
@@ -21,6 +23,8 @@ export const REFERENCE = {
   issueKeys: new Set(issueKeyFile.keys || []),
   issueLabels: shareIndex.issues || {},
   curatedPairs: new Set(curatedPairsFile),
+  curatedDirections: new Map(curatedPairsFile.map((p, i) => [p, ({ s: "support", o: "oppose", m: "mixed" })[curatedDirectionsFile.directions[i]] || null])),
+  curatedEvidence: new Map(curatedPairsFile.map((p, i) => [p, (curatedEvidenceFile[i] || []).map(([stance, quote, sourceUrl, sourceLabel, date]) => ({ stance, quote, sourceUrl, sourceLabel, date }))])),
 };
 
 /** Accepts a staging file ({ cards: [...] }), an array of cards, or { cards, lane }. */
@@ -74,7 +78,7 @@ export async function runIntake(body, { fetchImpl = fetch, existingRows = new Ma
 }
 
 export function summarize(results) {
-  const counts = { total: results.length, published: 0, review: 0, rejected: 0, duplicate: 0 };
+  const counts = { total: results.length, published: 0, attached: 0, review: 0, rejected: 0, duplicate: 0 };
   const reasons = { review: {}, rejected: {}, duplicate: {} };
   const lanes = {};
   for (const r of results) {

@@ -19,6 +19,7 @@ import { timingSafeEqual } from "node:crypto";
 import { db } from "../../db/index.js";
 import { runIntake } from "../lib/pipeline-two-intake-core.mjs";
 import { loadExisting, dbStore } from "../lib/pipeline-two-db.mjs";
+import { persistLegacyCuratedConflicts } from "../lib/pipeline-two-conflicts.mjs";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
@@ -50,6 +51,10 @@ export default async (req: Request) => {
       // Read-only: loadExisting only selects. Say so when it could not be read.
       try { Object.assign(existing, await loadExisting(db)); }
       catch (e: any) { liveDb = `live DB rows NOT checked: ${String(e?.cause?.message || e?.message || e).slice(0, 160)}`; }
+    }
+    if (!dryRun) {
+      try { await persistLegacyCuratedConflicts(db); }
+      catch (e: any) { console.log("pipeline-two: legacy conflict backfill skipped " + String(e?.message || e)); }
     }
     const out = await runIntake(body, { ...existing, dryRun, store: dryRun ? null : dbStore(db), lane: body?.lane || null });
     return json({ ...out, liveDb });

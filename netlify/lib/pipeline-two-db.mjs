@@ -8,11 +8,15 @@ const rowsOf = (res) => (Array.isArray(res) ? res : res?.rows ?? []);
 
 export async function loadExisting(db) {
   const existingRows = new Map();
-  for (const r of rowsOf(await db.execute(sql`SELECT politician_id, issue_key, source_url, status, pipeline_label FROM pdx_stated_positions`))) {
-    existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, status: r.status, pipelineLabel: r.pipeline_label });
+  for (const r of rowsOf(await db.execute(sql`SELECT s.politician_id, s.issue_key, s.source_url, s.source_label, s.status, s.pipeline_label, s.stance, s.text, s.quote, d.source_date
+    FROM pdx_stated_positions s
+    LEFT JOIN (SELECT DISTINCT ON (stated_position_id) stated_position_id, source_date
+               FROM pdx_pipeline_two_intake WHERE stated_position_id IS NOT NULL
+               ORDER BY stated_position_id, id) d ON d.stated_position_id = s.id`))) {
+    existingRows.set(`${r.politician_id}|${r.issue_key}`, { sourceUrl: r.source_url, sourceLabel: r.source_label, status: r.status, pipelineLabel: r.pipeline_label, stance: r.stance, text: r.text, quote: r.quote, date: r.source_date });
   }
   const intakeRows = new Map();
-  for (const r of rowsOf(await db.execute(sql`SELECT politician_id, issue_key, source_url, decision, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','review') AND review_status <> 'rejected'`))) {
+  for (const r of rowsOf(await db.execute(sql`SELECT politician_id, issue_key, source_url, decision, review_status FROM pdx_pipeline_two_intake WHERE decision IN ('published','attached','review') AND review_status <> 'rejected'`))) {
     const k = `${r.politician_id}|${r.issue_key}`;
     if (!intakeRows.has(k)) intakeRows.set(k, []);
     intakeRows.get(k).push({ sourceUrl: r.source_url, decision: r.decision });
@@ -25,11 +29,11 @@ export function dbStore(db) {
     async saveIntake(r, batch) {
       const res = rowsOf(await db.execute(sql`
         INSERT INTO pdx_pipeline_two_intake (card_hash, pipeline_label, source_lane, politician_id, issue_key, stance, quote, summary, title,
-          source_url, source_label, source_date, confidence, decision, reasons, gates, speaker, ground_truth, batch)
+          source_url, source_label, source_date, confidence, decision, reasons, gates, speaker, ground_truth, batch, conflict)
         VALUES (${r.cardHash}, 'pipeline_two', ${r.lane}, ${r.personId || r.inputPersonId || ""}, ${r.issueKey || ""}, ${r.stance || null}, ${r.quote || ""},
           ${r.summary || null}, ${r.title || null}, ${r.sourceUrl || ""}, ${r.sourceLabel || null}, ${r.date || null}, ${r.confidence},
           ${r.decision}, ${JSON.stringify(r.reasons || [])}::jsonb, ${JSON.stringify(r.gates || {})}::jsonb, ${r.speaker ? JSON.stringify(r.speaker) : null}::jsonb,
-          ${r.groundTruth || null}, ${batch || null})
+          ${r.groundTruth || null}, ${batch || null}, ${r.conflict ? JSON.stringify(r.conflict) : null}::jsonb)
         ON CONFLICT (card_hash) DO NOTHING
         RETURNING id`));
       return { inserted: res.length > 0, id: res[0]?.id ?? null };
@@ -53,7 +57,7 @@ export function dbStore(db) {
 export async function listIntake(db, { decision = null, lane = null, reviewStatus = null, pid = null, limit = 200 } = {}) {
   return rowsOf(await db.execute(sql`
     SELECT id, card_hash, pipeline_label, source_lane, politician_id, issue_key, stance, quote, summary, title, source_url, source_label,
-           source_date, confidence, decision, reasons, gates, speaker, ground_truth, review_status, review_note, reviewed_by, reviewed_at,
+           source_date, confidence, decision, reasons, gates, speaker, ground_truth, conflict, review_status, review_note, reviewed_by, reviewed_at,
            stated_position_id, batch, created_at
     FROM pdx_pipeline_two_intake
     WHERE pipeline_label = 'pipeline_two'
@@ -75,7 +79,7 @@ export async function intakeCounts(db) {
  * ground-truth conflict unless the curator says so explicitly). Reject closes it.
  */
 export async function reviewIntake(db, { id, action, note = null, by = null }) {
-  const [row] = rowsOf(await db.execute(sql`SELECT * FROM pdx_pipeline_two_intake WHERE id = ${id} AND decision = 'review'`));
+  const [row] = rowsOf(await db.execute(sql`SELECT * FROM pdx_pipeline_two_intake WHERE id = ${id} AND decision IN ('review', 'attached')`));
   if (!row) return { ok: false, status: 404, error: "no review-queue card with that id" };
   if (action === "reject") {
     await db.execute(sql`UPDATE pdx_pipeline_two_intake SET review_status = 'rejected', review_note = ${note}, reviewed_by = ${by}, reviewed_at = now(), updated_at = now() WHERE id = ${id}`);

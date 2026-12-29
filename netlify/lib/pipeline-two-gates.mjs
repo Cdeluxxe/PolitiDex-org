@@ -418,22 +418,69 @@ export function evaluateCard(card, ctx = {}) {
   }
 
   let duplicate = null;
+  let attaching = false;
+  let conflict = null;
   const nurl = normalizeSourceUrl(url);
   const pk = pid + "|" + key;
   if (pidOk && keyOk) {
     const aliasIds = [pid, rawPid, ...Object.entries(aliases).filter(([, v]) => v === pid).map(([a]) => a)];
     const curated = !!ctx.curatedPairs && aliasIds.some((a) => ctx.curatedPairs.has(a + "|" + key));
     const row = ctx.existingRows?.get(pk);
-    const prior = (ctx.intakeRows?.get(pk) || []).filter((r) => r.decision === "published" || r.decision === "review");
+    const prior = (ctx.intakeRows?.get(pk) || []).filter((r) => r.decision === "published" || r.decision === "review" || r.decision === "attached");
     const batch = ctx.batchSeen?.get(pk) || [];
+    const curatedIds = curated ? [...new Set(aliasIds)].filter((a) => ctx.curatedPairs.has(a + "|" + key)) : [];
+    const curatedDirs = curatedIds.map((a) => ctx.curatedDirections?.get(a + "|" + key) || null);
+    const existingDirection = curated
+      ? (curatedDirs.length && curatedDirs.every((d) => d && d === curatedDirs[0]) ? curatedDirs[0] : null)
+      : (row?.stance || null);
+
+    // Keep both receipts when verified statements disagree. Private admin data only.
+    if (!reasons.length && DIRECTIONS.includes(stance)) {
+      const existing = [];
+      for (const a of curatedIds) {
+        const list = ctx.curatedEvidence?.get(a + "|" + key) || [];
+        for (const e of list) if (DIRECTIONS.includes(e.stance) && e.stance !== stance)
+          existing.push({ kind: "curated", personId: a, ...e });
+      }
+      if (row && row.status !== "withdrawn" && DIRECTIONS.includes(row.stance) && row.stance !== stance) {
+        existing.push({
+          kind: row.pipelineLabel === "pipeline_two" ? "pipeline_two" : "pipeline",
+          personId: pid, stance: row.stance,
+          quote: row.quote || row.text || "",
+          sourceUrl: row.sourceUrl || null, sourceLabel: row.sourceLabel || null,
+          date: row.date || null,
+        });
+      }
+      if (existing.length) conflict = {
+        type: "direction_conflict",
+        existing,
+        incoming: {
+          kind: "pipeline_two", personId: pid, stance, quote,
+          sourceUrl: url, sourceLabel: card?.sourceLabel || null,
+          date: card?.date || null, sourceLane: lane,
+        },
+      };
+    }
+
     if (row && normalizeSourceUrl(row.sourceUrl ?? row.source_url) === nurl) duplicate = "already a live card from the same source";
     else if (prior.some((r) => normalizeSourceUrl(r.sourceUrl ?? r.source_url) === nurl)) duplicate = "already taken in by Pipeline Two from the same source";
     else if (batch.includes(nurl)) duplicate = "duplicate within this batch (same person, key and source)";
-    else if (curated) review.push("a curated card already covers " + pk + "; not published over it");
-    else if (row && row.status !== "withdrawn") review.push("a live pipeline card already covers " + pk + " from another source; not overwritten");
+    else if (curated || (row && row.status !== "withdrawn")) {
+      if (existingDirection && existingDirection === stance) attaching = true;
+      else {
+        const base = curated
+          ? "a curated card already covers " + pk + "; not published over it"
+          : "a live pipeline card already covers " + pk + " from another source; not overwritten";
+        const detail = existingDirection && existingDirection !== stance
+          ? "; direction conflict: existing " + existingDirection + ", new " + stance
+          : conflict ? "; direction conflict with another existing card" : "";
+        review.push(base + detail);
+      }
+    }
+    else if (row && row.status === "withdrawn") review.push("a withdrawn card already covers " + pk + "; not published over it");
     else if (prior.length) review.push("Pipeline Two already holds " + pk + " from another source");
     else if (batch.length) review.push("this batch already has " + pk + " from another source");
-    gates.dedupe = duplicate ? "duplicate" : review.some((r) => /already/.test(r)) ? "review" : "pass";
+    gates.dedupe = duplicate ? "duplicate" : review.some((r) => /already/.test(r)) ? "review" : attaching ? "attach" : "pass";
   }
 
   let confidence = 0.95;
@@ -448,9 +495,10 @@ export function evaluateCard(card, ctx = {}) {
   else if (duplicate) decision = "duplicate";
   else if (review.length) decision = "review";
   else if (confidence < AUTO_PUBLISH_MIN) { decision = "review"; review.push("confidence " + confidence + " is below the auto-publish minimum " + AUTO_PUBLISH_MIN); }
+  else if (attaching) decision = "attached";
   else decision = "published";
 
-  if ((decision === "published" || decision === "review") && ctx.batchSeen) {
+  if ((decision === "published" || decision === "review" || decision === "attached") && ctx.batchSeen) {
     const arr = ctx.batchSeen.get(pk) || [];
     arr.push(nurl);
     ctx.batchSeen.set(pk, arr);
@@ -462,6 +510,7 @@ export function evaluateCard(card, ctx = {}) {
     date: card?.date || null, confidence, decision,
     reasons: decision === "duplicate" ? [duplicate] : [...reasons, ...review],
     gates, speaker, groundTruth: gt, cardHash: cardHash(pid, key, url, quote),
+    conflict: decision === "rejected" ? null : conflict,
   };
 }
 

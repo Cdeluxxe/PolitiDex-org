@@ -211,6 +211,25 @@
         });
         if (n) gained.push(pid);
       });
+      var support = body.supportingEvidence;
+      if (support && typeof support === 'object') {
+        Object.keys(support).forEach(function (pid) {
+          var byKey = support[pid];
+          if (!byKey || typeof byKey !== 'object') return;
+          var mine = Object.prototype.hasOwnProperty.call(_support, pid) ? _support[pid] : (_support[pid] = {});
+          var added = false;
+          Object.keys(byKey).forEach(function (key) {
+            if (!Array.isArray(byKey[key])) return;
+            var list = Object.prototype.hasOwnProperty.call(mine, key) ? mine[key] : (mine[key] = []);
+            byKey[key].forEach(function (e) {
+              if (!e || !e.source) return;
+              if (list.some(function (x) { return x.stance === e.stance && x.source.link === e.source.link && x.source.excerpt === e.source.excerpt; })) return;
+              list.push(e); added = true;
+            });
+          });
+          if (added && gained.indexOf(pid) === -1) gained.push(pid);
+        });
+      }
       if (gained.length) _epoch++;
       return gained;
     }
@@ -228,17 +247,72 @@
       return null;
     }
     var _mergeCache = {}, _mergeEpoch = 0;
+    var _support = {}; // Pipeline Two supporting quotes: pid → issue key → [{ stance, source }]
+    function _supportFor(id, p) {
+      var ids = [];
+      var add = function (x) { if (x && ids.indexOf(x) === -1) ids.push(x); };
+      add(id);
+      try { add(window.PDXCanonicalPid(id)); } catch (e) {}
+      if (id && STANCE_ALIASES[id]) add(STANCE_ALIASES[id]);
+      try { if (typeof window.PDXProfilePid === 'function') add(window.PDXProfilePid(id)); } catch (e) {}
+      if (p && p.name) add(_stanceSlug(p.name));
+      var out = null;
+      ids.forEach(function (x) {
+        var byKey = Object.prototype.hasOwnProperty.call(_support, x) ? _support[x] : null;
+        if (!byKey) return;
+        out = out || {};
+        Object.keys(byKey).forEach(function (k) { out[k] = (out[k] || []).concat(byKey[k]); });
+      });
+      return out;
+    }
+    function _supportUrl(s) { return typeof s === 'string' ? s : (s && (s.url || s.link)) || ''; }
+    function _withSupporting(list, support) {
+      if (!list || !support) return list;
+      var changed = false;
+      var out = list.map(function (c) {
+        if (!c || !c.issueKey || !Object.prototype.hasOwnProperty.call(support, c.issueKey)) return c;
+        var dir = c.issueStance || c.pos;
+        var sources = Array.isArray(c.sources) ? c.sources.slice() : [];
+        var added = false;
+        support[c.issueKey].forEach(function (entry) {
+          if (!entry || !entry.source || entry.stance !== dir) return;
+          var src = entry.source;
+          if (!/^https?:\/\//.test(String(src.link || src.url || '')) || !src.excerpt) return;
+          if (!sources.length && c.source) {
+            var primary = c.source;
+            sources.push(typeof primary === 'string'
+              ? { label: 'Source', link: primary, url: primary, excerpt: String(c.text || '') }
+              : primary);
+          }
+          // The same hearing can already be in the evidence under its own link.
+          var url = _supportUrl(src);
+          if (sources.some(function (s) { return _supportUrl(s) === url && (typeof s === 'string' || s.excerpt === src.excerpt); })) return;
+          sources.push(src);
+          added = true;
+        });
+        if (!added) return c;
+        var copy = {};
+        for (var k in c) if (Object.prototype.hasOwnProperty.call(c, k)) copy[k] = c[k];
+        copy.sources = sources;
+        changed = true;
+        return copy;
+      });
+      return changed ? out : list;
+    }
     function _resolveStanceListMerged(id, p) {
       var curated = _resolveStanceList(id, p);
       var pipe = _pipelineFor(id, p);
-      if (!pipe) return curated;
+      var support = _supportFor(id, p);
+      if (!pipe && !support) return curated;
       if (_mergeEpoch !== _epoch) { _mergeCache = {}; _mergeEpoch = _epoch; }
       var mk = String(id == null ? '' : id) + '||' + String((p && p.name) || '');
       if (Object.prototype.hasOwnProperty.call(_mergeCache, mk) && _mergeCache[mk].c === curated) return _mergeCache[mk].v;
       var taken = {};
       (curated || []).forEach(function (s) { if (s && s.issueKey) taken[s.issueKey] = 1; });
-      var fill = pipe.filter(function (c) { return !taken[c.issueKey]; });
+      var fill = (pipe || []).filter(function (c) { return !taken[c.issueKey]; });
       var v = fill.length ? (curated || []).concat(fill) : curated;
+      // Supporting quotes enrich a copy; the curated card's own content stays as it is.
+      v = _withSupporting(v, support);
       _mergeCache[mk] = { c: curated, v: v };
       return v;
     }
@@ -268,7 +342,7 @@
       _pipeLoading = fetch(PIPELINE_ENDPOINT, { headers: { accept: 'application/json' } })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (body) {
-          var gained = (body && body.count) ? _ingestPipeline(body) : [];
+          var gained = (body && (body.count || body.supportingEvidence)) ? _ingestPipeline(body) : [];
           if (gained.length) _onPipeline(gained);
           _settlePipeline(gained);
           return gained;
@@ -285,7 +359,7 @@
         if (!cur || typeof window.openModal !== 'function') return;
         var d = (window.CMP_DATA && window.CMP_DATA[cur]) || (window.PROFILES && window.PROFILES[cur]) || null;
         var mine = _pipelineFor(cur, d);
-        if (!mine) return;
+        if (!mine && !_supportFor(cur, d)) return;
         var F = window._pdxFullIds;
         if (F && typeof F.has === 'function' && !F.has(cur)) return; // the full document repaints when it lands
         var body = document.getElementById('modal-body'), top = body ? body.scrollTop : 0;
