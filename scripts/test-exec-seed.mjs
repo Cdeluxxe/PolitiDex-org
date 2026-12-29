@@ -117,7 +117,7 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001088_seed_exec_actions_wave31_trump_proclamations_memos.sql",
   // EO audit + insurer_subsidy_distortion canonical key & mappings (no weight field).
   "netlify/database/migrations/20270101001095_insurer_subsidy_distortion_add_mappings.sql",
-  "netlify/database/migrations/20270101001096_rescissions_genius_curated_mapping_parity.sql",
+  "netlify/database/migrations/20270101001106_rescissions_genius_curated_mapping_parity.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
