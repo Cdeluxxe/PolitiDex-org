@@ -95,18 +95,56 @@
       "<div class=\"mb-figs\">" + bits.join("") + "</div></a>";
   }
 
-  function compactWealth(row) {
+  var WEALTH_DOC_PHOTOS = {
+    aoc: "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/O000172.jpg",
+    bmoore: "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/M001213.jpg",
+    jeffries: "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000294.jpg",
+    jim_jordan: "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000289.jpg",
+    mike_johnson: "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/J000299.jpg",
+    scalise: "https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/S001176.jpg"
+  };
+
+  function disclosureWealthCard(row) {
     var href = personHref(row.pid);
-    var body;
-    if (row.estimate) {
-      var unit = row.unit === "B" ? "B" : "M";
-      body = "<div class=\"mb-figs\"><div class=\"mb-fig\"><b>$" + esc(row.before) + unit + "</b><span>Before office</span></div>" +
-        "<div class=\"mb-fig\"><b>$" + esc(row.current) + unit + "</b><span>Latest estimate</span></div>" +
-        "<div class=\"mb-fig\"><b>" + esc(row.pctChange == null ? "Not on file" : Math.round(row.pctChange) + "%") + "</b><span>Change</span></div></div>" +
-        "<p class=\"mb-note\">Estimate, not a filed net-worth figure.</p>";
-    } else {
-      body = "<p class=\"mb-note\">Disclosure document on file. No before-and-after net-worth estimate is on file here.</p>";
-    }
+    var photo = WEALTH_DOC_PHOTOS[row.pid] || WEALTH_DOC_PHOTOS[row.cardId] || "";
+    var img = photo
+      ? "<img loading=\"lazy\" decoding=\"async\" src=\"" + esc(photo) + "\" alt=\"" + esc(row.name) + "\" style=\"width:100%;height:100%;object-fit:cover;object-position:top;\">"
+      : "<div style=\"display:flex;align-items:center;justify-content:center;height:100%;font-size:1.5rem;\">🏛</div>";
+    var link = href ? href + "#money" : "#";
+    return "<div class=\"mb-rich\"><a class=\"dir-card card-holo bg-gradient-to-br from-navy-700 to-navy-800 rounded-2xl border border-white/8 overflow-hidden\" href=\"" + esc(link) + "\" style=\"display:block;text-decoration:none;color:inherit;cursor:pointer;\">" +
+      "<div style=\"height:3px;background:linear-gradient(90deg,#1e3a5f,#7596c0);\"></div>" +
+      "<div class=\"px-4 pt-4 pb-3 sm:px-5 sm:pt-5 border-b border-white/5\">" +
+        "<div style=\"display:flex;gap:0.75rem;margin-bottom:0.75rem;align-items:flex-start;\">" +
+          "<div style=\"width:56px;height:56px;border-radius:50%;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,255,255,0.14);background:rgba(30,53,96,0.5);box-shadow:0 4px 14px rgba(0,0,0,0.4);\">" + img + "</div>" +
+          "<div style=\"flex:1;min-width:0;\">" +
+            "<div class=\"font-display text-xl sm:text-2xl tracking-wider text-white leading-tight\">" + esc(row.name) + "</div>" +
+            "<div style=\"font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;letter-spacing:0.09em;text-transform:uppercase;color:#7596c0;margin-top:0.15rem;\">" + esc(row.office || "") + (row.state ? " · " + esc(row.state) : "") + "</div>" +
+          "</div>" +
+        "</div>" +
+        "<div style=\"display:flex;flex-wrap:wrap;gap:0.35rem;align-items:center;\">" +
+          "<span style=\"display:inline-flex;align-items:center;gap:0.25rem;background:rgba(159,180,212,0.12);border:1px solid rgba(159,180,212,0.32);color:#c9d8ee;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.18rem 0.5rem;border-radius:999px;\">Disclosure on file</span>" +
+        "</div>" +
+      "</div>" +
+      "<div class=\"px-4 py-3 sm:px-5 sm:py-4\">" +
+        "<div style=\"background:rgba(10,15,30,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:0.625rem;padding:0.7rem 0.75rem;margin-bottom:0.75rem;\">" +
+          "<div style=\"font-family:'Barlow Condensed',sans-serif;font-size:0.55rem;letter-spacing:0.1em;text-transform:uppercase;color:#7596c0;margin-bottom:0.25rem;\">Wealth Trend</div>" +
+          "<div style=\"font-family:'Barlow',sans-serif;font-size:0.82rem;color:#c9d8ee;line-height:1.45;\">No estimate yet, disclosure on file</div>" +
+        "</div>" +
+        "<div style=\"display:flex;gap:0.5rem;align-items:stretch;\">" +
+          "<span style=\"flex:1;min-width:0;background:rgba(192,21,42,0.85);color:white;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.6rem;border-radius:0.625rem;text-align:center;\">View Full Profile →</span>" +
+        "</div>" +
+      "</div>" +
+    "</a></div>";
+  }
+
+  function compactWealth(row) {
+    if (!row.estimate) return disclosureWealthCard(row);
+    var href = personHref(row.pid);
+    var unit = row.unit === "B" ? "B" : "M";
+    var body = "<div class=\"mb-figs\"><div class=\"mb-fig\"><b>$" + esc(row.before) + unit + "</b><span>Before office</span></div>" +
+      "<div class=\"mb-fig\"><b>$" + esc(row.current) + unit + "</b><span>Latest estimate</span></div>" +
+      "<div class=\"mb-fig\"><b>" + esc(row.pctChange == null ? "Not on file" : Math.round(row.pctChange) + "%") + "</b><span>Change</span></div></div>" +
+      "<p class=\"mb-note\">Estimate, not a filed net-worth figure.</p>";
     return "<a class=\"mb-card\" href=\"" + esc(href ? href + "#money" : "#") + "\"><div class=\"mb-card-top\"><strong>" + esc(row.name) + "</strong></div>" +
       "<div class=\"mb-sub\">" + esc(row.office || "") + (row.state ? " · " + esc(row.state) : "") + "</div>" + body + "</a>";
   }
