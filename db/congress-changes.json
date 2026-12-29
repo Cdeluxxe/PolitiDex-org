@@ -25722,6 +25722,118 @@
  "status": [
   {
    "date": "2026-12-24",
+   "key": "119|H.R. 10221",
+   "sitting": "119",
+   "number": "H.R. 10221",
+   "title": "Flock-Off Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/10221"
+  },
+  {
+   "date": "2026-12-24",
+   "key": "119|H.R. 11387",
+   "sitting": "119",
+   "number": "H.R. 11387",
+   "title": "Freedom to Fix Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11387"
+  },
+  {
+   "date": "2026-12-24",
+   "key": "119|H.R. 2267",
+   "sitting": "119",
+   "number": "H.R. 2267",
+   "title": "NICS Data Reporting Act of 2026",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/2267"
+  },
+  {
+   "date": "2026-12-24",
+   "key": "119|H.R. 3795",
+   "sitting": "119",
+   "number": "H.R. 3795",
+   "title": "Gold Reserve Transparency Act of 2025",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/3795"
+  },
+  {
+   "date": "2026-12-24",
+   "key": "119|H.R. 5066",
+   "sitting": "119",
+   "number": "H.R. 5066",
+   "title": "Safe Students Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/5066"
+  },
+  {
+   "date": "2026-12-24",
+   "key": "119|H.R. 7601",
+   "sitting": "119",
+   "number": "H.R. 7601",
+   "title": "No Immunity for Glyphosate Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7601"
+  },
+  {
+   "date": "2026-12-24",
+   "key": "119|H.R. 8470",
+   "sitting": "119",
+   "number": "H.R. 8470",
+   "title": "Surveillance Accountability Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8470"
+  },
+  {
+   "date": "2026-12-24",
+   "key": "119|H.R. 8591",
+   "sitting": "119",
+   "number": "H.R. 8591",
+   "title": "No Capital Gains Tax on Family Farms Act",
+   "change": "tracked",
+   "before": null,
+   "after": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/8591"
+  },
+  {
+   "date": "2026-12-24",
    "key": "119|H.R. 11270",
    "sitting": "119",
    "number": "H.R. 11270",
