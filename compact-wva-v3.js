@@ -1698,9 +1698,18 @@
     if (ev.relatedTarget && w.contains && w.contains(ev.relatedTarget)) return;
     setExecInfo(w, false);
   }, false);
-  document.addEventListener('keydown', function (ev) {
-    if (ev && ev.key === 'Escape') closeExecInfo();
-  }, false);
+  // Capture phase, so Escape closes only the open popover and not the profile
+  // behind it. With the popover closed, Escape is left alone.
+  (window.addEventListener ? window : document).addEventListener('keydown', function (ev) {
+    if (!ev || ev.key !== 'Escape') return;
+    var open = null;
+    try { open = document.querySelector('[data-pdxv3-execinfo].is-open'); } catch (e) {}
+    closeExecInfo();
+    if (!open || (open.getClientRects && !open.getClientRects().length)) return;
+    if (ev.preventDefault) ev.preventDefault();
+    if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    else if (ev.stopPropagation) ev.stopPropagation();
+  }, true);
 
   document.addEventListener('keydown', function (ev) {
     if (!ev || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight')) return;
