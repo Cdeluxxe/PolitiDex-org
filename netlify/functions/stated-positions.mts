@@ -19,6 +19,10 @@
 // ?view=keys answers { keys: { <pid>: [issueKey] }, count, version } — the same
 // rows, issue keys only — for the edge functions that count pipeline positions.
 //
+// ?pid=<id>[,<id>…] answers the same body with only those politicians' cards
+// (stance-helpers.js asks for the person file's id plus its alias forms). Each
+// listed person's cards are exactly the ones the full body carries for them.
+//
 // A row is served only while at least one stored evidence item is accepted
 // (their own page or an attributed quote, not privacy-policy text): rows the
 // card's own fields cannot vouch for are checked against the Locker store, and a
@@ -29,9 +33,22 @@
 // (db/evidence-locker-review.json) is not served, even before the cron
 // withdraws it. A database failure answers 503 with an empty body, so the
 // client falls back to curated cards only.
+//
+// BUILT COPY IN NETLIFY BLOBS. A cold or stale function used to rebuild the
+// whole body on the visitor's request (database read of every active row, then
+// the Locker evidence check), which took 13–25 s. The gated body is now kept in
+// Netlify Blobs. A request reads that copy and answers from it; when the copy is
+// older than SNAPSHOT_FRESH_MS the rebuild runs after the response
+// (context.waitUntil), so visitors are not held for it. Only when no copy exists
+// at all does a request build inline. ?pid= with no copy reads and checks only
+// those politicians' rows, through the same gate.
+//
+// Server-Timing reports where the time went: blob (reading the built copy), db,
+// verify (the Locker evidence check), build (cards, extra quotes, JSON) and snap
+// (writing the built copy).
 
-import type { Config } from "@netlify/functions";
-import { eq } from "drizzle-orm";
+import type { Config, Context } from "@netlify/functions";
+import { eq, inArray } from "drizzle-orm";
 import { getStore } from "@netlify/blobs";
 import { db } from "../../db/index.js";
 import { pdxStatedPositions } from "../../db/schema.js";
@@ -50,37 +67,178 @@ const VERIFY_TTL_MS = 10 * 60 * 1000;
 const VERIFY_BUDGET_MS = 8000;
 let verified: { at: number; sig: string; set: Set<string> } | null = null;
 
-async function unbackedFor(rows: any[], flags: any): Promise<Set<string>> {
+type Timing = Record<string, number>;
+async function timed<T>(t: Timing, key: string, fn: () => Promise<T>): Promise<T> {
+  const s = Date.now();
+  try { return await fn(); } finally { t[key] = (t[key] || 0) + (Date.now() - s); }
+}
+
+async function unbackedFor(rows: any[], flags: any, t: Timing = {}): Promise<Set<string>> {
   const sig = rows.filter((r) => r.status === "active" && (!(r.evidence || []).length || rowAtRisk(r))).map((r) => `${rowId(r)}:${(r.evidence || []).join(",")}`).sort().join(";");
   if (verified && verified.sig === sig && Date.now() - verified.at < VERIFY_TTL_MS) return verified.set;
   const store = getStore(LOCKER_STORE_NAME);
-  const set = await unbackedRows(rows, { readDoc: (key: string) => store.get(key, { type: "json" }), flags, budgetMs: VERIFY_BUDGET_MS });
+  const set = await timed(t, "verify", () => unbackedRows(rows, { readDoc: (key: string) => store.get(key, { type: "json" }), flags, budgetMs: VERIFY_BUDGET_MS })) as Set<string>;
   verified = { at: Date.now(), sig, set };
   return set;
 }
 
-export default async (req: Request): Promise<Response> => {
+// ── Built copy ───────────────────────────────────────────────────────────────
+export const SNAPSHOT_STORE_NAME = "stated-positions-built";
+const SNAPSHOT_KEY = "cards-v1";
+const SNAPSHOT_FRESH_MS = 5 * 60 * 1000;
+// A copy older than this is not served: the request rebuilds inline instead, so a
+// stalled background refresh can never keep serving an old evidence verdict.
+const SNAPSHOT_MAX_AGE_MS = 60 * 60 * 1000;
+const REBUILD_LOCK_MS = 2 * 60 * 1000;
+
+type Snapshot = { at: number; body: any };
+let memo: Snapshot | null = null;
+let rebuilding: Promise<void> | null = null;
+
+function snapshotStore() {
+  return getStore({ name: SNAPSHOT_STORE_NAME, consistency: "strong" });
+}
+
+/** Build the full gated body from the database. Throws on a database failure. */
+async function buildFullBody(t: Timing): Promise<any> {
+  const rows = await timed(t, "db", () => db.select().from(pdxStatedPositions).where(eq(pdxStatedPositions.status, "active")));
+  const flags = loadReviewFlags(reviewFile);
+  const hiddenKey = (k: string) => reviewFor({}, k, flags)?.status === "hidden";
+  // A card needs accepted evidence behind it. If the check itself fails (Blobs
+  // down) the cards are served as they were; only a database failure is a 503.
+  const unbacked = await unbackedFor(rows, flags, t).catch((e: any) => { console.log(`stated-positions: evidence check skipped ${e?.message || e}`); return null; });
+  const s = Date.now();
+  const body = cardsBody(rows, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked });
+  // Extra verbatim quotes registered for live-only cards (sidecar, zero migrations).
+  // Appends to text/sources only; primary source, direction and keys are untouched.
+  const withExtras = applyLiveStanceExtraQuotes(body);
+  t.build = (t.build || 0) + (Date.now() - s);
+  return withExtras;
+}
+
+async function rebuildAndStore(t: Timing): Promise<any> {
+  const body = await buildFullBody(t);
+  const snap: Snapshot = { at: Date.now(), body };
+  memo = snap;
+  try {
+    await timed(t, "snap", () => snapshotStore().setJSON(SNAPSHOT_KEY, snap));
+  } catch (e: any) {
+    console.log(`stated-positions: built copy not stored ${e?.message || e}`);
+  }
+  return body;
+}
+
+async function readSnapshot(t: Timing): Promise<Snapshot | null> {
+  if (memo && Date.now() - memo.at < SNAPSHOT_FRESH_MS) return memo;
+  try {
+    const snap = await timed(t, "blob", () => snapshotStore().get(SNAPSHOT_KEY, { type: "json" })) as Snapshot | null;
+    if (snap && snap.body && typeof snap.at === "number") {
+      if (!memo || snap.at > memo.at) memo = snap;
+      return memo;
+    }
+  } catch (e: any) {
+    console.log(`stated-positions: built copy unreadable ${e?.message || e}`);
+  }
+  return memo;
+}
+
+// Refresh the built copy in the background, at most one rebuild per lock window
+// across instances (a lock blob), so a burst of stale reads starts one rebuild.
+function scheduleRebuild(context: Context | undefined, t: Timing) {
+  if (rebuilding) return;
+  rebuilding = (async () => {
+    try {
+      const store = snapshotStore();
+      const lock = await store.get("rebuild-lock", { type: "json" }) as { at: number } | null;
+      if (lock && Date.now() - lock.at < REBUILD_LOCK_MS) return;
+      await store.setJSON("rebuild-lock", { at: Date.now() });
+      await rebuildAndStore({});
+    } catch (e: any) {
+      console.log(`stated-positions: background rebuild failed ${e?.message || e}`);
+    } finally {
+      rebuilding = null;
+    }
+  })();
+  if (context && typeof context.waitUntil === "function") context.waitUntil(rebuilding);
+}
+
+/** The gated cards for the requested politicians only, built from their own rows. */
+async function buildPidBody(pids: string[], t: Timing): Promise<any> {
+  const rows = await timed(t, "db", () => db.select().from(pdxStatedPositions).where(inArray(pdxStatedPositions.politicianId, pids)));
+  const active = rows.filter((r: any) => r.status === "active");
+  const flags = loadReviewFlags(reviewFile);
+  const hiddenKey = (k: string) => reviewFor({}, k, flags)?.status === "hidden";
+  // Same gate as the full body: unbackedRows judges each row on its own evidence.
+  const unbacked = await unbackedFor(active, flags, t).catch((e: any) => { console.log(`stated-positions: evidence check skipped ${e?.message || e}`); return null; });
+  const s = Date.now();
+  const out = applyLiveStanceExtraQuotes(cardsBody(active, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked }));
+  t.build = (t.build || 0) + (Date.now() - s);
+  return out;
+}
+
+function slicePids(body: any, pids: string[]): any {
+  const cards: Record<string, any> = {};
+  let count = 0;
+  for (const pid of pids) {
+    const arr = body?.cards?.[pid];
+    if (!Array.isArray(arr) || cards[pid]) continue;
+    cards[pid] = arr;
+    count += arr.length;
+  }
+  return { cards, count, version: body?.version };
+}
+
+function parsePids(url: URL): string[] | null {
+  if (!url.searchParams.has("pid")) return null;
+  const ids = url.searchParams.getAll("pid").flatMap((v) => String(v).split(",")).map((s) => s.trim()).filter((s) => /^[A-Za-z0-9_.\-]{1,120}$/.test(s));
+  return [...new Set(ids)].slice(0, 20);
+}
+
+function timingHeader(t: Timing, src: string): string {
+  return [`src;desc="${src}"`, ...Object.entries(t).map(([k, v]) => `${k};dur=${v}`)].join(", ");
+}
+
+export default async (req: Request, context?: Context): Promise<Response> => {
   if (req.method !== "GET") return new Response("Method not allowed", { status: 405 });
+  const url = new URL(req.url);
+  const keysView = url.searchParams.get("view") === "keys";
+  const t: Timing = {};
   try {
     const limited = await limitPublicRead(req);
     if (limited) return limited;
-    const rows = await db.select().from(pdxStatedPositions).where(eq(pdxStatedPositions.status, "active"));
-    const flags = loadReviewFlags(reviewFile);
-    const hiddenKey = (k: string) => reviewFor({}, k, flags)?.status === "hidden";
-    // A card needs accepted evidence behind it. If the check itself fails (Blobs
-    // down) the cards are served as they were; only a database failure is a 503.
-    const unbacked = await unbackedFor(rows, flags).catch((e: any) => { console.log(`stated-positions: evidence check skipped ${e?.message || e}`); return null; });
-    const body = cardsBody(rows, ISSUE_TOPIC_LABELS, { hiddenKey, unbacked });
-    // Extra verbatim quotes registered for live-only cards (sidecar, zero migrations).
-    // Appends to text/sources only; primary source, direction and keys are untouched.
-    const withExtras = applyLiveStanceExtraQuotes(body);
-    // ?view=keys — the same served set as issue keys only, for the edge (the
-    // sitemap's floor merge and the person share preview / crawl block).
-    const out = new URL(req.url).searchParams.get("view") === "keys" ? keysBody(withExtras) : withExtras;
-    return Response.json(out, { headers: publicCdnHeaders({ status: 200, body: out, cacheControl: "public, max-age=300", varyQuery: true }) });
+    const pids = parsePids(url);
+    let full: any = null;
+    let src = "snapshot";
+    const snap = await readSnapshot(t);
+    if (snap && Date.now() - snap.at < SNAPSHOT_MAX_AGE_MS) {
+      full = snap.body;
+      if (Date.now() - snap.at >= SNAPSHOT_FRESH_MS) { src = "snapshot-stale"; scheduleRebuild(context, t); }
+    }
+    let out: any;
+    if (full) {
+      out = pids ? slicePids(full, pids) : full;
+    } else if (pids && pids.length) {
+      // No usable copy: answer this person from their own rows, and build the
+      // full copy in the background for everyone else.
+      src = "pid-build";
+      out = await buildPidBody(pids, t);
+      scheduleRebuild(context, t);
+    } else {
+      src = "build";
+      full = await rebuildAndStore(t);
+      out = full;
+    }
+    if (pids && !pids.length) out = { cards: {}, count: 0, version: out?.version };
+    if (keysView) out = keysBody(out);
+    const s = Date.now();
+    const res = Response.json(out, { headers: publicCdnHeaders({ status: 200, body: out, cacheControl: "public, max-age=300", varyQuery: true }) });
+    t.json = Date.now() - s;
+    res.headers.set("server-timing", timingHeader(t, src));
+    console.log(`stated-positions: ${src} ${JSON.stringify(t)}`);
+    return res;
   } catch (e: any) {
     console.log(`stated-positions: ERROR ${e?.message || e}`);
-    const empty = new URL(req.url).searchParams.get("view") === "keys" ? { keys: {}, count: 0 } : { cards: {}, count: 0 };
+    const empty = keysView ? { keys: {}, count: 0 } : { cards: {}, count: 0 };
     return Response.json({ ...empty, error: "unavailable" }, { status: 503, headers: publicCdnHeaders({ status: 503, body: { error: "unavailable" }, cacheControl: "no-store" }) });
   }
 };

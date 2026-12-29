@@ -421,6 +421,40 @@
   }
 
   // ── 3. MULTI-LENS SCORE SNAPSHOT (Focused vs All Votes vs Bundled) ───────
+  // ── ALL ACTIONS / ALL VOTES: HOW THE COMBINED SCORE IS CHOSEN ─────────────
+  // The one place the combined lens's headline is decided, so switching the rule
+  // is a change here only.
+  //   'pooled' (current): the ramped topic score of the whole record, as before.
+  //   'weighted': the action-count-weighted average of the Focused and
+  //               Multi-Topic / Omnibus scores (falls back to pooled when either
+  //               subgroup has no published score).
+  // The pooled score can land outside the two subgroup scores because a topic's
+  // evidence weight is capped at 1.0 once it has 4+ actions: a topic in both
+  // subgroups carries its weight in each of them but only once, capped, in the
+  // pooled score. Left as 'pooled' until the owner decides.
+  var ALL_LENS_RULE = 'pooled';
+  function combineLensScore(pid, out) {
+    var pooled = out.all;
+    if (ALL_LENS_RULE !== 'weighted') return pooled;
+    var f = out.focused, b = out.bundled;
+    if (!f || !b || typeof f.pct !== 'number' || typeof b.pct !== 'number') return pooled;
+    var lc = null;
+    try {
+      var VR = root.PDXVotingRecord;
+      lc = VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null;
+    } catch (e) { lc = null; }
+    var nf = lc && lc.focused > 0 ? lc.focused : 0;
+    var nb = lc && lc.bundled > 0 ? lc.bundled : 0;
+    if (!(nf + nb)) return pooled;
+    var pct = Math.round((f.pct * nf + b.pct * nb) / (nf + nb));
+    var word = pooled && pooled.word;
+    if (typeof root._pdxHeadlineVerdict === 'function') {
+      var hv = root._pdxHeadlineVerdict(pct);
+      if (hv) word = hv.label;
+    }
+    return Object.assign({}, pooled || {}, { pct: pct, word: word || '' });
+  }
+
   function lensScores(pid) {
     var lenses = ['focused', 'all', 'bundled'];
     var out = { focused: null, all: null, bundled: null, dropDelta: null };
@@ -469,6 +503,7 @@
         word: word
       };
     }
+    out.all = combineLensScore(pid, out);
     if (out.focused && out.focused.pct !== null && out.all && out.all.pct !== null) {
       out.dropDelta = Math.round(out.focused.pct - out.all.pct);
     }

@@ -946,7 +946,10 @@
     }
     var finChips = fin.querySelector('.pdxv3-finance-chips');
     var money = hero.querySelectorAll('.profile-meta .pdx-mchip-host, .pdxv3-topchips .pdx-mchip-host');
-    for (var i = 0; i < money.length; i++) finChips.appendChild(money[i]);
+    // Only move a chip that is not already in the finance module: re-appending a
+    // chip that is already there is still a DOM mutation, and that mutation woke
+    // the page observer, which mounted the header again, forever.
+    for (var i = 0; i < money.length; i++) if (money[i].parentNode !== finChips) finChips.appendChild(money[i]);
     fin.hidden = !finChips.children.length;
     try { paintFinanceMeter(fin, finChips); } catch (e) {}
 
@@ -1561,13 +1564,73 @@
   } catch (e) {}
 
   var pending = 0;
+  // Input signature: what the header and the decorated cards are built from.
+  // A scheduled pass whose signature equals the last completed pass does nothing,
+  // so DOM churn that does not change any input (other modules decorating links,
+  // animations, our own writes) no longer rebuilds the Word vs Action header.
+  var lastSig = null;
+  var runs = 0;
+  function inputSig() {
+    var parts = [];
+    try { parts.push(profilePid() || ''); } catch (e) { parts.push('?'); }
+    try { parts.push(activeLens()); } catch (e) { parts.push('?'); }
+    // Not PDXDataEpoch: withBillFocusLens bumps it on every lens read, so it
+    // changes during our own pass. The record length stands in for record arrival.
+    try {
+      var pid0 = profilePid();
+      var VR = window.PDXVotingRecord;
+      var raw = VR && VR._records && pid0 ? VR._records[pid0] : null;
+      parts.push('R' + (raw ? raw.length : -1));
+    } catch (e) { parts.push('R?'); }
+    try { parts.push(pipelineStancesSettled() ? 'p1' : 'p0'); } catch (e) { parts.push(''); }
+    try { parts.push(lensChosenByUser ? 'u1' : 'u0', defaultAppliedFor || '', lensExplainOpen ? 'x1' : 'x0', omnibusCalloutOpen ? 'o1' : 'o0', scorePopPinned ? 's1' : 's0'); } catch (e) {}
+    try { parts.push(_countsHoldGaveUp ? 'g1' : 'g0'); } catch (e) {}
+    try {
+      var leaves = document.querySelectorAll('.pdxtree-leaf');
+      var undecorated = 0;
+      for (var i = 0; i < leaves.length; i++) if (leaves[i].getAttribute('data-pdxv3') !== '1') undecorated++;
+      parts.push('L' + leaves.length + '/' + undecorated);
+      parts.push('H' + (document.querySelector('.profile-hero') ? 1 : 0));
+      parts.push('B' + (document.querySelector('.pdxv3-hm') ? 1 : 0));
+    } catch (e) {}
+    return parts.join('|');
+  }
+  function runPass(force) {
+    var sig = null;
+    try { sig = inputSig(); } catch (e) { sig = null; }
+    if (!force && sig !== null && sig === lastSig) return;
+    runs++;
+    try { mountHeader(); } catch (e) {}
+    try { decorateAll(); } catch (e) {}
+    // Re-read after the pass: mounting can apply the default lens or add the box.
+    try { lastSig = inputSig(); } catch (e) { lastSig = null; }
+  }
   function schedule() {
     if (pending) return;
     pending = setTimeout(function () {
       pending = 0;
-      try { mountHeader(); } catch (e) {}
-      try { decorateAll(); } catch (e) {}
+      runPass(false);
     }, 60);
+  }
+  // Mutations made only inside what this module draws (its header box, finance
+  // module, cards, weight tags, back-to-top button) or by the executive-action
+  // link decorator inside those cards do not need a pass of their own.
+  var OWN_SEL = '.pdxv3-hm, .pdxv3-finance-mod, .pdxv3-card, .pdxv3-weight, #pdx-back-top';
+  function ownNode(n) {
+    try {
+      if (!n) return false;
+      if (n.nodeType === 3) n = n.parentNode;
+      if (!n || n.nodeType !== 1 || !n.closest) return false;
+      return !!n.closest(OWN_SEL);
+    } catch (e) { return false; }
+  }
+  function relevantMutations(list) {
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (!ownNode(m.target)) return true;
+      for (var j = 0; j < m.addedNodes.length; j++) if (!ownNode(m.addedNodes[j]) && !(m.addedNodes[j].nodeType === 1 && m.addedNodes[j].matches && m.addedNodes[j].matches(OWN_SEL))) return true;
+    }
+    return false;
   }
   window.PDXCompactWva = {
     // True once the visitor tapped a Word vs Action scope pill on this profile.
@@ -1577,13 +1640,19 @@
     },
     refresh: function () {
       if (pending) { clearTimeout(pending); pending = 0; }
-      try { mountHeader(); } catch (e) {}
-      try { decorateAll(); } catch (e) {}
-    }
+      runPass(true);
+    },
+    // Scheduled passes that actually rebuilt (tests).
+    stats: function () { return { runs: runs, sig: lastSig }; }
   };
   function start() {
     schedule();
-    try { new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    try {
+      new MutationObserver(function (list) {
+        try { if (!relevantMutations(list)) return; } catch (e) {}
+        schedule();
+      }).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
     try {
       var resched = function () { try { schedule(); } catch (e) {} };
       window.addEventListener('pdx-stated-positions', resched);
@@ -1592,8 +1661,14 @@
       window.addEventListener('pdx-brief-timeout', resched);
       document.addEventListener('pdx-stated-positions', resched);
     } catch (e) {}
+    // Safety net for inputs that change without a DOM mutation or event (data
+    // landing in memory). It only reads the cheap signature unless an input
+    // changed, and stops once the page has settled.
     var n = 0;
-    var iv = setInterval(function () { schedule(); if (++n > 40) clearInterval(iv); }, 750);
+    var iv = setInterval(function () {
+      try { if (inputSig() !== lastSig) schedule(); } catch (e) { schedule(); }
+      if (++n > 40) clearInterval(iv);
+    }, 750);
   }
   // ── BACK TO TOP ──────────────────────────────────────────────────────────
   // A small floating "↑ Top" on profile pages once the reader scrolls down

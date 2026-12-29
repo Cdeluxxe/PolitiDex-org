@@ -3858,7 +3858,7 @@
     var stance = pm[issueKey] ? pm[issueKey].stance : null;
     // No votes of its own: a specific key may borrow its declared parent's votes.
     // See PARENT-ONLY FALLBACK below. Only when there is a stance to test.
-    if (!on.length && stance) on = parentRecords(recs, issueKey);
+    if (!on.length && stance && !ownRecordsAnywhere(pid, issueKey)) on = parentRecords(recs, issueKey);
     if (!on.length) return null;
     return window._issueRecordSummary(issueKey, stance, on);
   };
@@ -3871,6 +3871,22 @@
   // other keys in the same core family, and never on top of its own votes.
   // Each borrowed vote keeps its own "what a yes means" tag; only the key it is
   // read under changes. A key with no `parent` behaves exactly as before.
+  // PARENT BORROW IS DECIDED ON THE FULL RECORD. A specific key borrows its
+  // parent's actions only when the person has NO actions of its own on that key
+  // anywhere in the record. The bill-focus lens (Focused 1–2 / Bundled 3+) filters
+  // memberRecords, so asking the filtered list alone let a subgroup borrow parent
+  // actions that the All view, which saw the key's own action, did not count.
+  // Now every lens asks the same question of the unfiltered record.
+  function ownRecordsAnywhere(pid, issueKey) {
+    var raw = PDXVotingRecord._records[canonPid(pid)];
+    if (!raw) return false;
+    for (var i = 0; i < raw.length; i++) {
+      var it = raw[i];
+      if (it && it.issues && it.issues.some(function (m) { return m && m.issueKey === issueKey; })) return true;
+    }
+    return false;
+  }
+
   function parentKeyOf(issueKey) {
     try {
       var M = window.ISSUE_MAP;
@@ -3916,7 +3932,7 @@
     if (!on.length && parentKeyOf(issueKey)) {
       var cmp = window.CMP_DATA && window.CMP_DATA[pid];
       var pm = (window._polPositionMap && cmp) ? (window._polPositionMap(pid, cmp) || {}) : {};
-      if (pm[issueKey] && pm[issueKey].stance) on = parentRecords(recs, issueKey);
+      if (pm[issueKey] && pm[issueKey].stance && !ownRecordsAnywhere(pid, issueKey)) on = parentRecords(recs, issueKey);
     }
     // Newest first, so the proof line quotes the most recent vote on the issue.
     // Undated records sort last rather than being dropped.

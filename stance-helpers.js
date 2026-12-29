@@ -258,6 +258,39 @@
       // event does not travel up to window, so it is announced there too.
       try { window.dispatchEvent(new CustomEvent('pdx-stated-positions', { detail: detail })); } catch (e) {}
     }
+    // A person file (/p/<pid>) shows one person, and opening another person is a
+    // new document, so it asks only for that person's cards (?pid=, plus the
+    // alias and canonical forms _pipelineFor reads) instead of every
+    // politician's ~18k cards. The server applies the same evidence gate.
+    function _pipelineUrl() {
+      try {
+        if (!_isPersonFile()) return PIPELINE_ENDPOINT;
+        var m = /^\/p\/([A-Za-z0-9_]+)\/?$/.exec(String(window.location.pathname || ''));
+        if (!m) return PIPELINE_ENDPOINT;
+        var id = m[1];
+        var ids = [];
+        var add = function (x) { if (x && typeof x === 'string' && ids.indexOf(x) === -1) ids.push(x); };
+        add(id);
+        try { add(window.PDXCanonicalPid(id)); } catch (e) {}
+        if (STANCE_ALIASES[id]) add(STANCE_ALIASES[id]);
+        // Cards can be filed under a spelling that aliases TO this id.
+        Object.keys(STANCE_ALIASES).forEach(function (k) { if (STANCE_ALIASES[k] === id || ids.indexOf(STANCE_ALIASES[k]) !== -1) add(k); });
+        try { if (typeof window.PDXProfilePid === 'function') add(window.PDXProfilePid(id)); } catch (e) {}
+        try {
+          var A = window.PDX_PROFILE_ALIAS;
+          if (A && typeof A === 'object') {
+            if (typeof A[id] === 'string') add(A[id]);
+            var canon = ids.slice();
+            Object.keys(A).forEach(function (k) { if (canon.indexOf(A[k]) !== -1) add(k); });
+          }
+        } catch (e) {}
+        try {
+          var d = (window.CMP_DATA && window.CMP_DATA[id]) || (window.PROFILES && window.PROFILES[id]) || null;
+          if (d && d.name) add(_stanceSlug(d.name));
+        } catch (e) {}
+        return PIPELINE_ENDPOINT + '?pid=' + ids.map(encodeURIComponent).join(',');
+      } catch (e) { return PIPELINE_ENDPOINT; }
+    }
     function _loadPipeline() {
       if (_pipeLoading) return _pipeLoading;
       if (typeof fetch !== 'function') {
@@ -265,7 +298,7 @@
         _settlePipeline([]);
         return _pipeLoading;
       }
-      _pipeLoading = fetch(PIPELINE_ENDPOINT, { headers: { accept: 'application/json' } })
+      _pipeLoading = fetch(_pipelineUrl(), { headers: { accept: 'application/json' } })
         .then(function (res) { return res && res.ok ? res.json() : null; })
         .then(function (body) {
           var gained = (body && body.count) ? _ingestPipeline(body) : [];
