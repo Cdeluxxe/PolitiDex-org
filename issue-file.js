@@ -592,6 +592,7 @@
                 '<span class="pdxif-sofar">' + esc(SO_FAR) + '</span></p>'
             : (inv ? '<p class="pdxif-inv">' + esc(inv) + '</p>' : '')) +
           (clip ? '<p class="pdxif-clip">' + esc(clip) + '</p>' : '') +
+          subIssuesHtml(key) +
         '</div>' +
         '<div class="pdxif-htail">' +
           (reading(c) ? '' : procHtml(c)) +
@@ -600,6 +601,31 @@
           issuePoll(key) +
         '</div>' +
       '</div>';
+  }
+
+  // Sub-issues of a parent topic: every ISSUE_MAP key whose `parent` is this
+  // one, plus the directional children netlify/lib/stance-topic-vocab.mjs files
+  // under a parent or an `also` key (that table is server-side only).
+  var SUB_ISSUE_LINKS = {
+    iran_policy: ['iran_hostilities'],
+    ukraine_policy: ['ukraine_aid'],
+    war_powers: ['iran_hostilities']
+  };
+  function subIssuesHtml(key) {
+    try {
+      var M = window.ISSUE_MAP, k = String(key || '');
+      if (!M || !k) return '';
+      var kids = Object.keys(M).filter(function (c) { return c !== k && M[c] && M[c].parent === k; });
+      (SUB_ISSUE_LINKS[k] || []).forEach(function (c) { if (M[c] && kids.indexOf(c) < 0) kids.push(c); });
+      if (!kids.length) return '';
+      var pid = '';
+      try { var pm = /[?&]pid=([^&#]*)/.exec((window.location && window.location.search) || ''); if (pm) pid = '?pid=' + pm[1]; } catch (e1) {}
+      return '<nav class="pdxif-subs" data-pdx-subs="' + esc(k) + '" aria-label="Sub-issues of this topic">' +
+        '<span class="pdxif-subs-l">Sub-issues:</span>' +
+        kids.map(function (c) {
+          return '<a class="pdxif-sub" href="/i/' + esc(encodeURIComponent(c) + pid) + '">' + esc(M[c].label || c) + '</a>';
+        }).join('') + '</nav>';
+    } catch (e) { return ''; }
   }
 
   // ── "District Voice" — the room for this issue, in the reader's district ───

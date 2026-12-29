@@ -983,3 +983,11 @@
 @media (prefers-reduced-motion: reduce) {
   .pdxif-top, .pdxif-top .pdxif-title, .pdxif-top .pdxif-brand img { transition: none; }
 }
+
+/* Sub-issue chips near the top of a parent topic. */
+.pdxif-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.7rem 0 0.2rem; }
+.pdxif-subs-l { font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-right: 0.15rem; }
+.pdxif-sub { display: inline-flex; align-items: center; min-height: 2.1rem; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid rgba(96, 165, 250, 0.45); background: rgba(96, 165, 250, 0.12); color: #dbeafe; font-size: 0.8rem; line-height: 1.25; text-decoration: none; }
+.pdxif-sub:hover, .pdxif-sub:focus-visible { color: #9fdbff; border-color: #9fdbff; }
+/* The same children are already listed above, so the tree strip skips them. */
+.pdxif-body:has(.pdxif-subs) .pdx-ist-branches > .pdx-ist-row { display: none; }
