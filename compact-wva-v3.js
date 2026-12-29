@@ -51,12 +51,25 @@
     } catch (e) {}
     return execOnly(pid);
   }
-  function executiveExplainer(pid, lens) {
-    if (lens !== 'bundled') return 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.';
+  function executiveBody(pid) {
     var office = '';
     try { var p = (window.CMP_DATA && window.CMP_DATA[pid]) || {}; office = String(p.office || p.title || ''); } catch (e) {}
-    var body = /governor/i.test(office) ? 'the state legislature' : 'Congress';
-    return 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
+    return /governor/i.test(office) ? 'the state legislature' : 'Congress';
+  }
+  function executiveExplainer(pid, lens) {
+    if (lens !== 'bundled') return 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.';
+    return 'Only the bills ' + executiveBody(pid) + ' sent to this official, which they signed or vetoed.';
+  }
+  // The ⓘ beside the executive toggles: why the two scores can differ.
+  function executiveInfoHtml(pid) {
+    var text = 'Executive orders and other actions are this official\'s own choices, so they tend to match what the official wants. ' +
+      'Bills signed or vetoed are measures ' + executiveBody(pid) + ' sent to them, which is why the two views can score differently.';
+    return '<span class="pdxv3-execinfo" data-pdxv3-execinfo="1">' +
+      '<button type="button" class="pdxv3-execinfo-btn" data-pdxv3-execinfo-btn="1" aria-expanded="false"' +
+        ' aria-controls="pdxv3-execinfo-pop" aria-describedby="pdxv3-execinfo-pop" aria-label="Why these two scores can differ">' +
+        '<span aria-hidden="true">ⓘ</span></button>' +
+      '<span class="pdxv3-execinfo-pop" id="pdxv3-execinfo-pop" role="tooltip" data-pdxv3-execinfo-pop="1">' + esc(text) + '</span>' +
+    '</span>';
   }
   function jump(target) {
     try {
@@ -149,7 +162,7 @@
   // action count, print how many stated stances that lens actually tests — the
   // same `tested` figure the balance scale prints as "N WORD", read through the
   // same lens-scoped headerLensRead.
-  function lensChecksHtml(pid, id, empty) {
+  function lensChecksHtml(pid, id, empty, noEarly) {
     if (empty) return '';
     var n = null;
     try {
@@ -157,7 +170,7 @@
       if (lr && lr.counts && lr.counts.tested != null) n = +lr.counts.tested || 0;
     } catch (e) { n = null; }
     if (n === null) return '';
-    var early = (n > 0 && n < 20) ? '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>' : '';
+    var early = (!noEarly && n > 0 && n < 20) ? '<span class="pdx-early-note pdxv3-early-note">Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far</span>' : '';
     return '<span class="ct pdxv3-lens-checks" data-pdxv3-lens-checks="' + n + '">' + n + ' scored stance ' + (n === 1 ? 'check' : 'checks') + '</span>' + early;
   }
   // Legislator profiles: the same early-record note under the active lens card.
@@ -193,14 +206,17 @@
           '<span class="lb">' + esc(label) + '</span>' +
           '<span class="pdxv3-deck-pct">' + esc(pct) + '</span>' +
           '<span class="ct">' + n + ' ' + (n === 1 ? 'action' : 'actions') + '</span>' +
-          lensChecksHtml(pid, id, empty) +
-          '<span class="pdxv3-exec-explain">' + esc(executiveExplainer(pid, id)) + '</span></button>';
+          lensChecksHtml(pid, id, empty, true) + '</button>';
       }).join('');
+      // Compact toggles (Dec 29, 2026): the description lives only in the one
+      // "Showing:" line below, which follows the selected toggle.
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +
         '<div class="pdxv3-lens-top"><span class="pdxv3-lens-k">Filter by action type</span></div>' +
-        '<div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div>' +
+        '<div class="pdxv3-exec-row"><div class="pdxv3-exec-toggles" role="group" aria-label="Filter Word vs Action by action type">' + exButtons + '</div>' +
+        executiveInfoHtml(pid) + '</div>' +
         '<p class="pdxv3-lens-note"><span class="showing">Showing:</span> <b>' +
-        (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) + '</p></div>';
+        (selected === 'bundled' ? 'Bills Signed or Vetoed' : 'All Actions') + ':</b> ' + esc(executiveExplainer(pid, selected)) +
+        lensEarlyHtml(pid, selected, true, selected === 'bundled' && !lc.bundled) + '</p></div>';
     }
     var ex = execOnly(pid);
     var pills = [
@@ -1006,6 +1022,7 @@
       box.setAttribute('data-pdxv3-sig', html);
     }
     if (scorePopPinned) { try { setScorePop(box.querySelector('[data-pdxv3-scorepop-wrap]'), true); } catch (e) {} }
+    if (execInfoPinned) { try { setExecInfo(box.querySelector('[data-pdxv3-execinfo]'), true); } catch (e) {} }
     try { placeTopChips(hero, box); } catch (e) {}
   }
 
@@ -1627,6 +1644,63 @@
   }, false);
   document.addEventListener('keydown', function (ev) {
     if (ev && ev.key === 'Escape') closeScorePops();
+  }, false);
+
+  // ⓘ beside the executive toggles: tap or click pins it, hover and keyboard
+  // focus show it, Escape or a tap elsewhere closes it.
+  var execInfoPinned = false;
+  function setExecInfo(wrap, open) {
+    if (!wrap || !wrap.classList) return;
+    wrap.classList.toggle('is-open', !!open);
+    var b = wrap.querySelector('[data-pdxv3-execinfo-btn]');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function closeExecInfo() {
+    execInfoPinned = false;
+    try { Array.prototype.forEach.call(document.querySelectorAll('[data-pdxv3-execinfo].is-open'), function (w) { setExecInfo(w, false); }); } catch (e) {}
+  }
+  function execInfoWrap(ev) {
+    var t = ev && ev.target;
+    return t && t.closest ? t.closest('[data-pdxv3-execinfo]') : null;
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-pdxv3-execinfo-btn]')) {
+      ev.preventDefault();
+      execInfoPinned = !execInfoPinned;
+      setExecInfo(execInfoWrap(ev), execInfoPinned);
+      return;
+    }
+    if (t.closest('[data-pdxv3-execinfo-pop]')) return;
+    closeExecInfo();
+  }, false);
+  document.addEventListener('mouseover', function (ev) {
+    var w = execInfoWrap(ev);
+    if (w && canHover()) setExecInfo(w, true);
+  }, false);
+  document.addEventListener('mouseout', function (ev) {
+    var w = execInfoWrap(ev);
+    if (!w || execInfoPinned) return;
+    if (ev.relatedTarget && w.contains && w.contains(ev.relatedTarget)) return;
+    setExecInfo(w, false);
+  }, false);
+  document.addEventListener('focusin', function (ev) {
+    var w = execInfoWrap(ev);
+    if (!w) return;
+    // Only keyboard focus opens it, so a tap is handled once, by the click.
+    var kb = true;
+    try { kb = ev.target.matches(':focus-visible'); } catch (e) {}
+    if (kb) setExecInfo(w, true);
+  }, false);
+  document.addEventListener('focusout', function (ev) {
+    var w = execInfoWrap(ev);
+    if (!w || execInfoPinned) return;
+    if (ev.relatedTarget && w.contains && w.contains(ev.relatedTarget)) return;
+    setExecInfo(w, false);
+  }, false);
+  document.addEventListener('keydown', function (ev) {
+    if (ev && ev.key === 'Escape') closeExecInfo();
   }, false);
 
   document.addEventListener('keydown', function (ev) {
