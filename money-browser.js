@@ -615,7 +615,7 @@
       ".mb-rich{grid-column:1/-1}" +
       "@media(min-width:720px){.mb-filters{grid-template-columns:2fr 1fr 1fr 1fr}.mb-grid{grid-template-columns:1fr 1fr}.mb-rich{grid-column:1/-1}}" +
       "@media(min-width:1040px){.mb-grid{grid-template-columns:1fr 1fr 1fr}.mb-rich{grid-column:1/-1}}" +
-      "#follow-the-money .mb-old,#wealth-leaderboard .mb-old{display:none!important}" +
+      "#follow-the-money .mb-old,#wealth-leaderboard.mb-old,#wealth-leaderboard .mb-old,#pdx-money-coverage.mb-old{display:none!important}" +
       ".mb-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1rem;margin:.35rem 0 .55rem}" +
       ".mb-legend span{display:inline-flex;align-items:center;gap:.35rem;color:#9fb4d4;font:700 .68rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}" +
       ".mb-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:999px}" +
@@ -652,6 +652,14 @@
     if (box && box.classList) box.classList.add("mb-old");
     var gain = document.getElementById("wl-tab-gainers");
     if (gain && gain.parentNode) gain.parentNode.classList.add("mb-old");
+
+    var wealthSec = document.getElementById("wealth-leaderboard");
+    if (wealthSec) wealthSec.classList.add("mb-old");
+    document.querySelectorAll("#follow-the-money details").forEach(function (d) {
+      if (/What the money lane reports/i.test(d.textContent || "")) d.classList.add("mb-old");
+    });
+    var cov = document.getElementById("pdx-money-coverage");
+    if (cov) cov.classList.add("mb-old");
     injectCss();
     state.place = savedState();
     host.addEventListener("click", onClick);
