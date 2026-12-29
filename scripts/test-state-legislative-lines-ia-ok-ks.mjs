@@ -181,20 +181,20 @@ for (const p of PLACES) {
   eq(named.length, 0, `roster: a legislator was named where the roster keys none (${named.slice(0, 5).join("; ")})`);
   {
     // Iowa: every sitting seat names exactly its sitting member (linked federal-candidate profiles through
-    // heldOffice / heldDistrict); SD 11 and HD 38 are vacant. House Speaker Pat Grassley is keyed to HD 57.
+    // heldOffice / heldDistrict); SD 11 and HD 38, vacant in 2026, were filled on January 1, 2027. House Speaker Pat Grassley is keyed to HD 57.
     const C = W.CMP_DATA;
     const seatOffice = (id) => String(C[id].heldOffice || C[id].office || "");
     const seatDistrict = (id) => String((C[id].heldOffice ? C[id].heldDistrict : C[id].district) || "").trim();
     const active = (id) => C[id] && /^Iowa/.test(String(C[id].state || "")) && !C[id].former && C[id].status !== "former";
     const senators = Object.keys(C).filter((id) => active(id) && seatOffice(id) === "Iowa State Senator");
     const reps = Object.keys(C).filter((id) => active(id) && seatOffice(id) === "Iowa State Representative");
-    eq(senators.length, 49, "Iowa: the roster does not hold 49 sitting senators");
-    eq(reps.length, 98, "Iowa: the roster does not hold 98 district-keyed sitting representatives (plus the Speaker)");
+    eq(senators.length, 50, "Iowa: the roster does not hold 50 sitting senators in 2027");
+    eq(reps.length, 99, "Iowa: the roster does not hold 99 district-keyed sitting representatives in 2027 (plus the Speaker)");
     let seatedS = 0, seatedH = 0;
     for (let d = 1; d <= 50; d++) {
       const pid = W._pdxStateLegSeat("Iowa", "statesenate", d);
       const claimants = senators.filter((id) => seatDistrict(id) === "SD " + d);
-      if (d === 11) { eq(claimants.length, 0, "Iowa SD 11: vacant seat has a claimant"); eq(pid, null, "Iowa SD 11: vacant seat names a member"); continue; }
+      if (d === 11) eq(pid, "hollie_arlene_zajicek_ia", "Iowa SD 11: the 2027 senator (seat vacant in 2026) is not named");
       eq(claimants.length, 1, `Iowa SD ${d}: roster does not hold exactly one sitting senator`);
       eq(pid, claimants[0], `Iowa SD ${d}: the sitting senator is not named`);
       if (pid) seatedS++;
@@ -202,17 +202,21 @@ for (const p of PLACES) {
     for (let d = 1; d <= 100; d++) {
       const pid = W._pdxStateLegSeat("Iowa", "statehouse", d);
       const claimants = reps.filter((id) => seatDistrict(id) === "HD " + d);
-      if (d === 38) { eq(claimants.length, 0, "Iowa HD 38: vacant seat has a claimant"); eq(pid, null, "Iowa HD 38: vacant seat names a member"); continue; }
+      if (d === 38) eq(pid, "matthew_oleson_ia", "Iowa HD 38: the 2027 representative (seat vacant in 2026) is not named");
       if (d === 57) { eq(pid, "pat_grassley", "Iowa HD 57: House Speaker Pat Grassley is not named"); if (pid) seatedH++; continue; }
       eq(claimants.length, 1, `Iowa HD ${d}: roster does not hold exactly one sitting representative`);
       eq(pid, claimants[0], `Iowa HD ${d}: the sitting representative is not named`);
       if (pid) seatedH++;
     }
-    eq(seatedS, 49, "Iowa: the Senate lookup does not name all 49 sitting senators");
-    eq(seatedH, 99, "Iowa: the House lookup does not name all 99 sitting representatives (including the Speaker in HD 57)");
+    eq(seatedS, 50, "Iowa: the Senate lookup does not name all 50 sitting senators in 2027");
+    eq(seatedH, 100, "Iowa: the House lookup does not name all 100 sitting representatives in 2027 (including the Speaker in HD 57)");
     eq(W._pdxStateLegSeat("Iowa", "statesenate", 14), "sarah_trone_garriott", "Iowa SD 14: the linked crossover senator is not named");
-    eq(W._pdxStateLegSeat("Iowa", "statehouse", 20), "josh_turek", "Iowa HD 20: the linked crossover representative is not named");
-    eq(W._pdxStateLegSeat("Iowa", "statehouse", 71), "lindsay_james", "Iowa HD 71: the linked crossover representative is not named");
+    eq(W._pdxStateLegSeat("Iowa", "statehouse", 20), "eric_armstrong_ia", "Iowa HD 20: the 2027 representative is not named");
+    eq(C.josh_turek.heldOffice, "Former Iowa State Representative", "Iowa HD 20: Josh Turek's former seat is not recorded as ended");
+    eq(C.josh_turek.termEnd, "2026-12-31", "Iowa HD 20: Josh Turek's term end");
+    eq(W._pdxStateLegSeat("Iowa", "statehouse", 71), "sam_wooden_ia", "Iowa HD 71: the 2027 representative is not named");
+    eq(C.lindsay_james.heldOffice, "Former Iowa State Representative", "Iowa HD 71: Lindsay James's former seat is not recorded as ended");
+    eq(C.lindsay_james.termEnd, "2026-12-31", "Iowa HD 71: Lindsay James's term end");
   }
   // Kansas: every seat names exactly the district-keyed Kansas legislator on file
   // (profiled shells, or a linked statewide-candidate crossover through heldOffice / heldDistrict).
@@ -343,9 +347,9 @@ section("4 · the twenty-six states already mapped are identical to HEAD's");
   }
   const LOC = (st, sd) => LOCS.find((l) => l.state === st && l.stateSenateDistrict === sd);
   for (const [st, sd, pid] of [["Texas", "7", "bettencourt_tx"], ["California", "11", "wiener_ca"], ["Florida", "37", "pizzo_fl"],
-                               ["New York", "12", null /* vacant on the Senate roster since 2026-08-10 */], ["Illinois", "4", "kimberly_lightford"],
+                               ["New York", "12", "aber_kawas_ny" /* vacant in 2026; Aber Kawas from January 1, 2027 */], ["Illinois", "4", "kimberly_lightford"],
                                ["Pennsylvania", "33", "doug_mastriano"], ["Ohio", "2", "theresa_gavarone"],
-                               ["Georgia", "22", "harold_jones_ga"], ["Michigan", "8", "mallory_mcmorrow"], ["North Carolina", "17", "sydney_batch"],
+                               ["Georgia", "22", "harold_jones_ga"], ["Michigan", "8", "polehanki_mi" /* Dayna Polehanki succeeded Mallory McMorrow on January 1, 2027 */], ["North Carolina", "17", "sydney_batch"],
                                ["Virginia", "34", "scott_surovell"], ["Washington", "43", "jamie_pedersen"], ["Arizona", "18", "priya_sundareshan"],
                                ["New Jersey", "29", "teresa_ruiz"], ["Massachusetts", "21", "bruce_tarr"], ["Tennessee", "29", "raumesh_akbari"],
                                ["Colorado", "6", "cleave_simpson"], ["Maryland", "39", "nancy_king"], ["Minnesota", "59", "bobby_joe_champion"],

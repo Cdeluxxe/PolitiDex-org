@@ -149,10 +149,18 @@ for (const [p, sd, hd, pid, nm, lpid] of NAMED) {
   ok(!EQUITY.test(out.replace(/<[^>]+>/g, " ")), `${p.state}: the card carries equity language`);
 }
 {
-  // A seat nobody claims: Ohio SD 13, vacant on the Ohio Senate's own roster.
+  // Ohio SD 13 was vacant on the Ohio Senate's roster in 2026. Gayle Manning
+  // holds it from January 1, 2027.
+  const { execFileSync } = await import("node:child_process");
+  const before = execFileSync("git", ["show", "d85efd9fd:cmp-data.js"], {
+    cwd: new URL("..", import.meta.url), encoding: "utf8", maxBuffer: 1 << 28 });
+  const P = boot(at(OH, "13", "1"), { "cmp-data.js": before });
+  eq(levelOf(P, "statesenate").pid, null, "Ohio SD 13: a member was invented before 2027");
+  has(band(P), "District 13 — no member on file yet", "Ohio SD 13: the row does not say nobody is on file before 2027");
   const W = boot(at(OH, "13", "1"));
-  eq(levelOf(W, "statesenate").pid, null, "Ohio SD 13: a member was invented");
-  has(band(W), "District 13 — no member on file yet", "Ohio SD 13: the row does not say nobody is on file");
+  eq(levelOf(W, "statesenate").pid, "manning_oh", "Ohio SD 13: Gayle Manning is the 2027 senator");
+  has(band(W), "Gayle Manning", "Ohio SD 13: the 2027 senator is not on the card");
+  lacks(band(W), "District 13 — no member on file yet", "Ohio SD 13: the filled seat says nobody is on file");
 }
 {
   // Every seat in all six chambers.
@@ -184,8 +192,58 @@ for (const [p, sd, hd, pid, nm, lpid] of NAMED) {
   const onFile = ["db/roster-state-legislators-ny-pa-il-2026-oct.json", "db/roster-state-legislators-oh-ga-nc-2026-oct.json"]
     .flatMap((f) => { const REC = JSON.parse(R(f)); return [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet]; })
     .filter((r) => ["Illinois", "Pennsylvania", "Ohio"].includes(r.state)).map((r) => r.pid);
+  // January 1, 2027: [previous holder, winner], checked against the official
+  // November 2026 election results. The October 2026 roster remains the source
+  // for every other seat.
+  const CHANGED_2027 = {
+    "Ohio|statesenate|1": ["rob_mccolley", "craig_s_riedel_oh"],
+    "Ohio|statesenate|3": ["reynolds_oh", "stacie_a_baker_oh"],
+    "Ohio|statesenate|5": ["stephen_huffman_oh", "plummer_oh"],
+    "Ohio|statesenate|7": ["wilson_oh", "zac_haines_oh"],
+    "Ohio|statesenate|13": [null, "manning_oh"],
+    "Ohio|statesenate|15": ["hearcel_craig_oh", "humphrey_oh"],
+    "Ohio|statesenate|19": ["brenner_oh", "ryan_rivers_oh"],
+    "Ohio|statesenate|23": ["nickie_antonio", "sweeney_oh"],
+    "Ohio|statesenate|27": ["roegner_oh", "mike_roberto_oh"],
+    "Ohio|statehouse|2": ["humphrey_oh", "charity_martin_king_oh"],
+    "Ohio|statehouse|7": ["russo_oh", "ukeme_awakessien_jeter_oh"],
+    "Ohio|statehouse|16": ["sweeney_oh", "scott_dimauro_oh"],
+    "Ohio|statehouse|17": ["dovilla_oh", "megan_coy"],
+    "Ohio|statehouse|18": ["brent_oh", "davida_russell_oh"],
+    "Ohio|statehouse|19": ["robinson_oh", "nicole_sigurdson_oh"],
+    "Ohio|statehouse|20": ["upchurch_oh", "eugene_miller_oh"],
+    "Ohio|statehouse|29": ["abrams_oh", "jonathan_r_bradner_oh"],
+    "Ohio|statehouse|31": ["roemer_oh", "j_noah_spinner_oh"],
+    "Ohio|statehouse|35": ["demetriou_oh", "samantha_salamon_oh"],
+    "Ohio|statehouse|36": ["andrea_white_oh", "rose_lounsbury"],
+    "Ohio|statehouse|37": ["young_oh", "tom_herner_oh"],
+    "Ohio|statehouse|39": ["plummer_oh", "daquan_neal_oh"],
+    "Ohio|statehouse|44": ["williams_oh", "david_j_fournier_oh"],
+    "Ohio|statehouse|48": ["oelslager_oh", "christina_m_hagan_oh"],
+    "Ohio|statehouse|49": ["jim_thomas_oh", "krista_l_allison_oh"],
+    "Ohio|statehouse|52": ["manning_oh", "mike_baker_oh"],
+    "Ohio|statehouse|53": ["joseph_miller_oh", "matt_lundy_oh"],
+    "Ohio|statehouse|57": ["callender_oh", "jesse_styles_oh"],
+    "Ohio|statehouse|58": ["mcnally_oh", "john_a_boccieri_oh"],
+    "Ohio|statehouse|60": ["lorenz_oh", "shelby_kimball"],
+    "Ohio|statehouse|61": ["lear_oh", "shawn_stevens_oh"],
+    "Ohio|statehouse|75": ["ghanbari_oh", "richard_j_rettig_oh"],
+    "Ohio|statehouse|81": ["hoops_oh", "patti_rockey_oh"],
+    "Ohio|statehouse|86": ["richardson_oh", "ben_weber_oh"],
+    "Ohio|statehouse|87": ["mcclain_oh", "jeffrey_a_mcclain_oh"],
+    "Ohio|statehouse|89": [null, "caleb_stidham_oh"],
+    "Ohio|statehouse|92": [null, "mark_johnson_oh"],
+  };
+  for (const [key, [previous, winner]] of Object.entries(CHANGED_2027)) {
+    const [st, ch, district] = key.split("|");
+    eq(W._pdxStateLegSeat(st, ch, Number(district)), winner, "2027 holder: " + key);
+    eq(W.CMP_DATA[winner]?.termStart, "2027-01-01", "2027 term start: " + winner);
+    if (previous && W.CMP_DATA[previous]?.termEnd === "2026-12-31") ok(!named.has(previous), "2027: former member " + previous + " is still seated");
+  }
+  const former2027 = new Set(Object.values(CHANGED_2027).map(([previous]) => previous).filter(Boolean));
+  const expected2027 = [...new Set([...onFile.filter((pid) => !former2027.has(pid)), ...Object.values(CHANGED_2027).map(([, winner]) => winner)])];
   eq(JSON.stringify([...named].sort()),
-    JSON.stringify([...new Set(onFile)].sort()),
+    JSON.stringify(expected2027.sort()),
     "roster: the members the lookup can name are not exactly the district-keyed state legislators on file");
   // Leaders whose records name no district, and U.S. House members whose titles
   // say "House", are never placed in a legislative seat.
@@ -225,7 +283,7 @@ section("4 · the five states already mapped are identical to HEAD's");
   const W = boot(LOCS[3]);
   eq(levelOf(W, "statesenate").pid, "bettencourt_tx", "Texas SD 7 stopped naming its member");
   eq(levelOf(boot(LOCS[7]), "statesenate").pid, "wiener_ca", "California SD 11 stopped naming its member");
-  eq(levelOf(boot(LOCS[11]), "statesenate").pid, null, "New York SD 12 (vacant on the Senate roster since 2026-08-10) named somebody");
+  eq(levelOf(boot(LOCS[11]), "statesenate").pid, "aber_kawas_ny", "New York SD 12 (vacant in 2026) did not name Aber Kawas from January 1, 2027");
   const O = boot(LOCS[13]);
   eq(levelOf(O, "statehouse").mapped, false, "the District of Columbia's legislative seats claim to be mapped");
 }
