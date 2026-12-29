@@ -115,7 +115,9 @@
           sourceLabel: String(e.sourceLabel || e.label || ''),
           timestamp: String(e.timestamp || ''),
           unclear: !!(e.unclear || e.vague || e.joking || e.joke || e.hedged || /^(unclear|vague|joking|joke|hedged|hedged-only|sarcastic)$/i.test(String(e.clarity || e.tone || ''))),
-          campaign: !!e.campaign
+          campaign: !!e.campaign,
+          kind: String(e.kind || e.entryType || ''),
+          action: !!(e.action || e.isAction)
         });
       });
     } else {
@@ -183,27 +185,44 @@
     var host = (/^https?:\/\/([^\/?#]+)/i.exec(e.sourceUrl) || [])[1] || '';
     return !NEWS.test(host.toLowerCase());
   }
-  // The first time the politician's own words turn away from the anchor promise.
-  // One flip per topic: repeating the new position does not add another penalty,
-  // and turning back toward the promise neither earns credit nor removes the flip.
+  // Actions (executive orders, signed laws, votes) are contradicting actions, never flips.
+  function isActionEntry(e) {
+    if (!e) return false;
+    if (e.action || e.isAction) return true;
+    var kind = String(e.kind || e.entryType || '').toLowerCase();
+    if (/^(action|executive_order|signed_law|vote)$/.test(kind)) return true;
+    return /executive order|signed (?:into )?law|roll[- ]call|\bvote\b/i.test(String(e.sourceType || ''));
+  }
+  // Any clear primary statement followed LATER by an opposite-direction clear
+  // primary statement is a flip, whichever statement is the campaign anchor.
+  // Statements are read in date order (timelineOf sorts them). One flip per
+  // topic: repeating the new position does not add another penalty, and turning
+  // back toward the earlier position neither earns credit nor removes the flip.
   function flipOf(tl) {
-    var a = anchorFor(tl, null);
-    if (!a || !isPrimary(a)) return null;
-    var ai = tl.indexOf(a);
-    for (var i = ai + 1; i < tl.length; i++) {
-      var e = tl[i];
-      if (!e.direction || e.direction === a.direction || !isPrimary(e)) continue;
-      return {
-        kind: 'stance-flip',
-        label: a.campaign ? 'Changed position from campaign statement' : 'Changed position from earlier statement',
-        verdict: 'contradicts', weight: FLIP_WEIGHT,
-        date: e.date, quote: e.quote, direction: e.direction,
-        sourceUrl: e.sourceUrl, sourceType: e.sourceType, sourceLabel: e.sourceLabel, timestamp: e.timestamp,
-        promise: { date: a.date, quote: a.quote, direction: a.direction, campaign: a.campaign,
-                   sourceUrl: a.sourceUrl, sourceType: a.sourceType, sourceLabel: a.sourceLabel, timestamp: a.timestamp }
-      };
+    var sorted = (tl || []).slice().sort(function (a, b) {
+      return (a.sortDate < b.sortDate ? -1 : a.sortDate > b.sortDate ? 1 : (a._i || 0) - (b._i || 0));
+    });
+    var prev = null, reversals = 0, first = null;
+    for (var i = 0; i < sorted.length; i++) {
+      var e = sorted[i];
+      if (!e.direction || isActionEntry(e) || !isPrimary(e)) continue;
+      if (prev && e.direction !== prev.direction) {
+        reversals++;
+        if (!first) first = { from: prev, to: e };
+      }
+      prev = e;
     }
-    return null;
+    if (!first) return null;
+    var a = first.from, e2 = first.to;
+    return {
+      kind: 'stance-flip',
+      label: a.campaign ? 'Changed position from campaign statement' : 'Changed position from earlier statement',
+      verdict: 'contradicts', weight: FLIP_WEIGHT, reversals: reversals,
+      date: e2.date, quote: e2.quote, direction: e2.direction,
+      sourceUrl: e2.sourceUrl, sourceType: e2.sourceType, sourceLabel: e2.sourceLabel, timestamp: e2.timestamp,
+      promise: { date: a.date, quote: a.quote, direction: a.direction, campaign: a.campaign,
+                 sourceUrl: a.sourceUrl, sourceType: a.sourceType, sourceLabel: a.sourceLabel, timestamp: a.timestamp }
+    };
   }
   function flipFor(pid, issueKey) {
     if (!indexFor(pid).explicit) return null;

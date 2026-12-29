@@ -196,8 +196,35 @@ test("both issue maps have the same 14 core topics", () => {
   const moved = ["gov_transparency", "epstein_files_transparency", "campaign_finance", "lobbying_revolving_door", "stock_trading_ban", "scotus_ethics", "one_subject_rule"];
   assert.deepEqual(Array.from(t.keys), moved);
   const checks = a.find((c) => c.key === "checks_and_balances");
-  assert.equal(checks.keys.length, 18);
+  assert.equal(checks.keys.length, 19);
   for (const k of moved) assert.equal(checks.keys.includes(k), false);
+});
+
+test("Bitcoin 2019 oppose followed by a 2024 campaign support is a flip even though the anchor is the later statement", () => {
+  const oppose2019 = s("2019-07-11", "oppose", "I am not a fan of Bitcoin and other Cryptocurrencies, which are not money.", { sourceUrl: "https://x.com/realDonaldTrump/status/1149472282584072192", sourceType: "X post" });
+  const support2024 = s("2024-07-27", "support", "This afternoon, I'm laying out my plan to ensure that the United States will be the crypto capital of the planet and the bitcoin superpower of the world.", { campaign: true, sourceUrl: "https://rollcall.com/factbase/trump/transcript/donald-trump-speech-bitcoin-conference-nashville-july-27-2024/", sourceType: "speech transcript" });
+  const t = tl([support2024, oppose2019]);
+  assert.equal(TL.anchorFor(t, null).date, "2024-07-27");
+  const f = TL.flipOf(t);
+  assert.ok(f, "later opposite statement counts as a flip regardless of the anchor");
+  assert.equal(f.promise.date, "2019-07-11");
+  assert.equal(f.promise.direction, "oppose");
+  assert.equal(f.date, "2024-07-27");
+  assert.equal(f.direction, "support");
+  assert.equal(f.weight, 3);
+  const pid = put([support2024, oppose2019], "bitcoin_crypto_support");
+  assert.equal(TL.flipsFor(pid).length, 1);
+  assert.equal(TL.headlineMultiplier(pid, "bitcoin_crypto_support"), 4);
+  const out = TL.applyFlip(pid, "bitcoin_crypto_support", { consistent: 30, contradicts: 0 });
+  assert.equal(out.flipScore, 69);
+});
+
+test("executive orders and signed laws on a timeline are actions, not flips", () => {
+  const said = s("2017-01-28", "support", "Appointees will not lobby their former agency for five years.");
+  const eo = s("2021-01-19", "oppose", "Executive Order 13983 revokes the ethics commitments.", { sourceType: "executive order", sourceUrl: "https://www.federalregister.gov/documents/2021/01/25/2021-01713/revocation-of-executive-order-13770" });
+  assert.equal(TL.flipOf(tl([said, eo])), null);
+  const law = s("2025-07-04", "oppose", "The law cuts Medicaid.", { kind: "signed_law" });
+  assert.equal(TL.flipOf(tl([said, law])), null);
 });
 
 test("methodology explains the changed-stance penalty", () => {
