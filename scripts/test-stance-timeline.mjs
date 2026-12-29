@@ -310,7 +310,9 @@ test("issue sheet Changed stance block shows both positions and explains the fli
   assert.match(html, /His own X post, July 11, 2019/);
   assert.match(html, /Later position · 2024/);
   assert.match(html, /Backs Bitcoin and crypto/);
-  assert.match(html, /They ran on the earlier position, so the changed stance counts against them twice\./);
+  // The 2019 post was not a campaign statement, so the sentence does not say "ran on".
+  assert.match(html, /They took the earlier position first, so the changed stance counts against them twice\./);
+  assert.doesNotMatch(html, /ran on/);
   assert.match(html, /It weighs three times as much as one action inside this topic, so this topic reads Mixed record even though all 4 actions back the current stance \(Backs Bitcoin and crypto\), and the topic counts four times as much in their overall score\./);
   assert.doesNotMatch(html, /promise/i);
   assert.match(html, /no higher than Mixed record \(69%\)/);
@@ -323,19 +325,76 @@ test("issue sheet Changed stance block shows both positions and explains the fli
   assert.equal(TL.flipPillHtml(plain, "bitcoin_crypto_support"), "");
   // Split record: the sentence does not claim every action backs the stance.
   const split = TL.sheetFlipHtml(pid, "bitcoin_crypto_support", { backs: 1, judged: 3, score: 20 });
-  assert.match(split, /1 of 3 actions back the current stance/);
+  assert.match(split, /1 of 3 actions backs the current stance/);
   assert.doesNotMatch(split, /all 3/);
+});
+
+test("the earlier position is the earliest clear primary statement of the original direction", () => {
+  const before = [
+    s("2023-01-01", "support", "Reported remark.", { sourceType: "news article" }),
+    s("2023-02-01", "support", "Signed into law.", { kind: "signed_law" }),
+    s("2023-03-01", "support", "Maybe.", { vague: true }),
+  ];
+  const f = TL.flipOf(tl([C, B, ...before, A, s("2025-06-01", "support", "Release them after all.")]));
+  assert.equal(f.promise.date, A.date);
+  assert.equal(f.date, C.date);
+  assert.equal(f.reversals, 2);
+  assert.equal(f.weight, 3);
+});
+
+test("'ran on' is used only when the earlier position was a campaign statement", () => {
+  const o = { advances: 3, opposes: 0, score: 50 };
+  assert.match(TL.sheetFlipHtml(put([{ ...A, campaign: true }, B, C]), "gov_transparency", o), /They ran on the earlier position, so the changed stance counts against them twice\./);
+  assert.match(TL.sheetFlipHtml(put([{ ...A, sourceType: "campaign website" }, C]), "gov_transparency", o), /They ran on the earlier position/);
+  const plain = TL.sheetFlipHtml(put([{ ...A, sourceLabel: "Campaign finance hearing" }, C]), "gov_transparency", o);
+  assert.match(plain, /They took the earlier position first, so the changed stance counts against them twice\./);
+  assert.doesNotMatch(plain, /ran on/);
+});
+
+test("the Changed stance block counts actions against the scored side", () => {
+  const early = put([{ ...A, campaign: true }, C]);
+  assert.equal(TL.scoredSide(early, "gov_transparency"), "support");
+  const h = TL.sheetFlipHtml(early, "gov_transparency", { basis: "support", advances: 2, opposes: 1, score: 29 });
+  assert.match(h, /2 of 3 actions back the earlier position \(Supports\)/);
+  assert.doesNotMatch(h, /current stance/);
+  assert.ok(h.indexOf('data-pdxtl-scored="support"') < h.indexOf("Later position"));
+  const late = put([s("2020-01-01", "oppose", "Keep these records closed."), { ...B, campaign: true }]);
+  assert.match(TL.sheetFlipHtml(late, "gov_transparency", { advances: 2, opposes: 1, score: 29 }), /2 of 3 actions back the current stance \(Supports\)/);
+  const returned = put([{ ...A, campaign: true }, s("2020-01-01", "oppose", "Keep these records closed."), C]);
+  assert.match(TL.sheetFlipHtml(returned, "gov_transparency", { advances: 2, opposes: 1, score: 29 }), /2 of 3 actions back the later position \(Supports\)/);
+  assert.equal(TL.proofFor(early, "gov_transparency", "support").quote, A.quote);
+  assert.equal(TL.proofFor(early, "gov_transparency", "oppose").quote, C.quote);
+  assert.equal(TL.proofFor(put([A, B]), "gov_transparency", "support").quote, A.quote);
+  cards.nocardtimeline = [{ issueKey: "gov_transparency", pos: "support", text: "Open the records." }];
+  assert.equal(TL.proofFor("nocardtimeline", "gov_transparency", "support"), null);
+});
+
+test("Trump issue sheets agree across header, Changed stance block and Quick Proof", () => {
+  const lead = (h) => (/data-pdxgap-qp-quote="1"[^>]*>([\s\S]*?)<\/blockquote>/.exec(h) || [])[1] || "";
+  const ep = withFlip.PDXConsistency.gapViewHtml("trump", "epstein_files_transparency");
+  assert.match(ep, /Stated: Supports/);
+  assert.match(ep, /Earlier position · 2024/);
+  assert.match(ep, /data-pdxtl-scored="support"/);
+  assert.match(ep, /They ran on the earlier position/);
+  assert.match(ep, /1 of 2 actions backs the earlier position\./);
+  assert.match(ep, /Scored against the earlier position: Wants the files released/);
+  assert.match(lead(ep), /Yeah\. Yeah, I would\./);
+  assert.doesNotMatch(ep, /No quote of their own words/);
+  const bt = withFlip.PDXConsistency.gapViewHtml("trump", "bitcoin_crypto_support");
+  assert.match(bt, /data-pdxtl-scored="support"/);
+  assert.match(lead(bt), /crypto capital of the planet/);
+  assert.doesNotMatch(lead(bt), /not a fan of Bitcoin/);
 });
 
 test("issue sheet and topic row render the Changed stance block from the timeline", () => {
   const c = R("consistency.js");
-  assert.match(c, /_gapSignalHtml\(_st\) \+\s*(\/\/[^\n]*\n\s*)*_gapChangedStanceHtml\(pid, issueKey, _dosRow, _lgT\)/);
+  assert.match(c, /_gapSignalHtml\(_st, pid, issueKey\) \+\s*(\/\/[^\n]*\n\s*)*_gapChangedStanceHtml\(pid, issueKey, _dosRow, _lgT\)/);
   assert.match(c, /_gapFlipPillHtml\(r && r\.pid, r && r\.key\)/);
   const tlSrc = R("stance-timeline.js");
   assert.match(tlSrc, /body\.insertAdjacentHTML\('afterbegin', sheetFlipHtml\(pid, key\)\)/);
   assert.match(tlSrc, /sumPills\.insertAdjacentHTML\('beforeend', flipPillHtml\(pid, key\)\)/);
   assert.match(tlSrc, /issue\.insertAdjacentHTML\('beforeend', flipPillHtml\(pid, key\)\)/);
-  assert.match(tlSrc, /pdxtl-sheetflip\{order:19/);
+  assert.match(tlSrc, /pdxtl-sheetflip\{order:9;grid-column/);
 });
 
 console.log((process.exitCode ? "✗" : "✓") + " stance timeline: " + passed + " tests passed");

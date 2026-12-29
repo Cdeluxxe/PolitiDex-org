@@ -23149,9 +23149,12 @@
   // THE STANCE SIGNAL — what kind of stance the header's position is: a curated
   // card or a pipeline read, and how strong. The same entry the header prints
   // (statedStance), so the two can never disagree. No stance → nothing.
-  function _gapSignalHtml(s) {
+  function _gapSignalHtml(s, pid, issueKey) {
     if (!s) return '';
     var bits = [s.signalLabel];
+    var note = '';
+    try { if (pid && window.PDXStanceTimeline && window.PDXStanceTimeline.positionNote) note = window.PDXStanceTimeline.positionNote(pid, issueKey, s.side); } catch (e) { note = ''; }
+    if (note) bits = [note];
     if (s.source === 'pipeline' && s.note) bits.push(s.note);
     return '<div class="pdxgap-sig" data-pdxgap-sec="connections" data-pdxgap-sig="' + escAttr(s.signal) + '">' +
       '<span class="pdxgap-sec-k">Position</span> ' +
@@ -23300,6 +23303,14 @@
   //     and never backs one).
   // One entry per link, in that order. No stance → no evidence, because there is
   // nothing for it to back. [] means the section is omitted.
+  // A stance timeline card can carry the latest direction while the stated side
+  // is the scored anchor (stance-timeline.js). Its sources still belong here.
+  function _gapTimelineCardBacks(pid, issueKey, c, side) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      return !!(c && c.timeline && TL && typeof TL.cardBacksSide === 'function' && TL.cardBacksSide(pid, issueKey, c, side));
+    } catch (e) { return false; }
+  }
   function _gapEvidence(pid, issueKey, s) {
     var out = [], seen = {};
     if (!s || !pid || !issueKey) return out;
@@ -23324,7 +23335,7 @@
           var c = list[i];
           if (!c || c.issueKey !== issueKey) continue;
           var st = c.issueStance || c.pos || 'mixed';
-          if (st === s.side) cards.push(c);
+          if (st === s.side || _gapTimelineCardBacks(pid, issueKey, c, s.side)) cards.push(c);
         }
         cards.forEach(function (c) {
           var srcs = Array.isArray(c.sources) && c.sources.length ? c.sources : (c.source ? [c.source] : []);
@@ -23578,10 +23589,52 @@
   }
   function _gapQpStatement(ev) {
     if (!Array.isArray(ev)) return null;
+    if (ev.timelineProof) return ev.timelineProof;
     for (var i = 0; i < ev.length; i++) if (_gapQpIsStatement(ev[i])) return ev[i];
     return null;
   }
+  // With a dated stance timeline, the lead quote is the politician's own
+  // statement that matches the stated side. Reuses the evidence item for that
+  // same source so it is not listed twice. Cards with no timeline are untouched.
+  function _gapQpUseTimeline(pid, issueKey, st, ev) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!st || !TL || typeof TL.proofFor !== 'function') return ev;
+      var p = TL.proofFor(pid, issueKey, st.side);
+      if (!p) return ev;
+      var q = String(p.quote || '').replace(/\s+/g, ' ').trim();
+      if (!q || _gapQpIsJargon(q)) return ev;
+      var hit = null;
+      for (var i = 0; i < ev.length; i++) if (ev[i] && ev[i].url === p.sourceUrl) { hit = ev[i]; break; }
+      var label = p.sourceLabel || p.sourceType || 'Source';
+      var item = { url: p.sourceUrl, label: label, said: p.date, from: 'stance', summary: q, timelineSaid: true,
+        video: (hit && hit.video) || _gapVideoOf({ source: { url: p.sourceUrl }, timestamp: p.timestamp }) };
+      var out = ev.map(function (x) { return x === hit ? item : x; });
+      out.timelineProof = item;
+      // A flipped timeline holds both sides. The short list keeps at most one
+      // more statement on the stated side; every source stays in full details
+      // and in the Evidence section.
+      if (typeof TL.flipFor === 'function' && TL.flipFor(pid, issueKey) && typeof TL.sourcesForSide === 'function') {
+        var backing = TL.sourcesForSide(pid, issueKey, st.side);
+        out.timelineRest = out.filter(function (x) { return x !== item && x && backing[x.url]; }).slice(0, 1);
+      }
+      return out;
+    } catch (e) { return ev; }
+  }
+  // A timeline quote that holds several quoted parts (a question and its answer)
+  // keeps its own quotation marks.
+  function _gapQpQuoted(x, quote) {
+    if (x && x.timelineSaid && x.multiQuote) return esc(quote);
+    return '“' + esc(quote) + '”';
+  }
   function _gapQpQuoteText(x) {
+    if (x && x.timelineSaid) {
+      var tq = x.summary;
+      var one = /^“([^“”]+)”$/.exec(tq) || /^"([^"]+)"$/.exec(tq);
+      if (one) return one[1].trim();
+      x.multiQuote = /[“”"]/.test(tq);
+      return tq;
+    }
     var c = _gapQpCleanSnippet(x && x.summary);
     if (!c) c = String((x && x.summary) || '').replace(/\s+/g, ' ').trim();
     var q = _gapQpExtractQuote(c) || c;
@@ -23592,7 +23645,7 @@
     return '<div class="' + cls + '" data-pdxgap-qp-said-src="1">' +
       '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
         (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
-      (x.date || x.said ? ' <span class="pdxgap-qp-date">· ' + esc(x.said || x.date) + '</span>' : '') +
+      (x.date || x.said ? ' <span class="pdxgap-qp-date">· ' + esc(x.timelineSaid ? _gapDateText(x) : (x.said || x.date)) + '</span>' : '') +
     '</div>';
   }
   function _gapQpLeadHtml(pid, issueKey, st, ev) {
@@ -23601,7 +23654,7 @@
     var out = '<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1">';
     if (sx) {
       var quote = _gapQpQuoteText(sx);
-      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1">“' + esc(quote.length > 320 ? _gapQpClip(quote) : quote) + '”</blockquote>';
+      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1">' + _gapQpQuoted(sx, quote.length > 320 ? _gapQpClip(quote) : quote) + '</blockquote>';
       out += _gapQpSrcHtml(sx, 'pdxgap-qp-said-cite');
       out += '</div>';
       return out;
@@ -23676,7 +23729,9 @@
     // Votes are the formal record's: the table under this block lists them, and
     // Quick proof carries only a door down to it — never a vote line of its own.
     var acts = (t && t.acts) || 0;
-    if (!ev.length && !acts) return '';
+    var hasTlProof = false;
+    if (!ev.length && !acts && st) { try { hasTlProof = !!(window.PDXStanceTimeline && window.PDXStanceTimeline.proofFor && window.PDXStanceTimeline.proofFor(pid, issueKey, st.side)); } catch (eT) {} }
+    if (!ev.length && !acts && !hasTlProof) return '';
     // Every non-vote item the Evidence section lists, in the same order. With no
     // stated stance the group is the official statements ON THIS TOPIC, said so;
     // with none at all, one plain line says the votes are all there is.
@@ -23692,13 +23747,15 @@
     if (st && ev.length > 1) {
       ev = ev.filter(function (x) { return _gapQpIsStatement(x); }).concat(ev.filter(function (x) { return !_gapQpIsStatement(x); }));
     }
+    ev = _gapQpUseTimeline(pid, issueKey, st, ev);
     var leadHtml = _gapQpLeadHtml(pid, issueKey, st, ev);
+    var folded = !!(ev.timelineRest && ev.length - 1 > ev.timelineRest.length);
     var evHtml = ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
           leadHtml +
-          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).filter(function (x) { return !(st && leadHtml && x === _gapQpStatement(ev)); }).map(function (x) {
+          '<ul class="pdxgap-qp-list">' + (ev.timelineRest || ev.slice(0, evShown)).filter(function (x) { return !(st && leadHtml && x === _gapQpStatement(ev)); }).map(function (x) {
             var clean = _gapQpCleanSnippet(x.summary);
             if (clean && _gapQpClip(clean) !== clean) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
@@ -23736,8 +23793,8 @@
     // clipped, so the quote is on the sheet once.
     var saidFull = _lgOnFor(pid, issueKey) ? _dosSaidHtml(_dosRowFor(pid, issueKey)) : '';
     var fullBody = '';
-    if (qpClipped) {
-      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.map(function (x) {
+    if (qpClipped || folded) {
+      fullBody += '<ul class="pdxgap-qp-list pdxgap-qp-full-list">' + ev.filter(function (x) { return !x.timelineSaid; }).map(function (x) {
         return '<li class="pdxgap-qp-ev" data-pdxgap-qp-full-ev="1">' +
           (x.summary ? '<span class="pdxgap-qp-sn">' + esc(x.summary) + '</span> ' : '') +
           '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -23747,7 +23804,7 @@
     var sxFull = st ? _gapQpStatement(ev) : null;
     if (sxFull) {
       fullBody = '<div class="pdxgap-qp-said-full" data-pdxgap-qp-said-full="1"><div class="pdxlg-said-k">In their own words</div>' +
-        '<blockquote class="pdxgap-qp-quote">“' + esc(_gapQpQuoteText(sxFull)) + '”</blockquote>' +
+        '<blockquote class="pdxgap-qp-quote">' + _gapQpQuoted(sxFull, _gapQpQuoteText(sxFull)) + '</blockquote>' +
         _gapQpSrcHtml(sxFull, 'pdxgap-qp-said-cite') + '</div>' + fullBody;
     }
     fullBody += saidFull;
@@ -23889,14 +23946,20 @@
       var f = TL.flipFor(pid, issueKey);
       if (!f) return '';
       var opts = {};
+      // The side the header states and the score is measured against.
+      var st = statedStance(pid, issueKey);
+      var basis = (st && (st.side === 'support' || st.side === 'oppose')) ? st.side : positionStance(pid, issueKey);
+      if (basis === 'support' || basis === 'oppose') opts.basis = basis;
+      if (st && opts.basis === st.side) opts.noteAbove = true;
       var score = row && row.verdict && typeof row.verdict.score === 'number' ? row.verdict.score : null;
       if (score === null) { try { var ov = officialIssue(pid, issueKey); if (ov && typeof ov.score === 'number') score = ov.score; } catch (e2) {} }
       if (typeof score === 'number') opts.score = score;
       if (t && t.acts > 0 && !_DOS_LEDGER_NO_SIDE[issueKey]) {
         var adv = Number(t.advances) || 0, opp = Number(t.opposes) || 0;
-        // The current stance is the later position of the flip. "For issue" backs a
-        // stance that supports the issue; "against issue" backs one that opposes it.
-        opts.backs = f.direction === 'oppose' ? opp : adv;
+        // "For issue" backs a stance that supports the issue; "against issue" backs
+        // one that opposes it. Read against the scored side, not the later position.
+        if (typeof TL.scoredSide === 'function') { opts.advances = adv; opts.opposes = opp; }
+        opts.backs = (opts.basis || f.direction) === 'oppose' ? opp : adv;
         opts.judged = adv + opp;
       }
       return TL.sheetFlipHtml(pid, issueKey, opts) || '';
@@ -24325,7 +24388,7 @@
       // (related-issues.js): every issue the map relates to this one, with a
       // stated line and / or a record line for each, then WHERE THIS CONFLICTS.
       // Read-only; each part is '' when it has nothing to say.
-      _gapSignalHtml(_st) +
+      _gapSignalHtml(_st, pid, issueKey) +
       // CHANGED STANCE (stance-timeline.js): when this topic holds a flip, the
       // earlier and later positions and why the verdict carries the flip, right
       // under the stated stance and before Words vs. action. '' when there is none.
