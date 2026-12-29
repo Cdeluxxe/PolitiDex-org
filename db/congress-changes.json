@@ -26563,6 +26563,125 @@
  ],
  "status": [
   {
+   "date": "2026-12-27",
+   "key": "119|H.J.Res. 152",
+   "sitting": "119",
+   "number": "H.J.Res. 152",
+   "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections.",
+   "change": "updated",
+   "before": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/152"
+  },
+  {
+   "date": "2026-12-27",
+   "key": "119|H.R. 11236",
+   "sitting": "119",
+   "number": "H.R. 11236",
+   "title": "Banning Congressional, Presidential and Judicial Stock Trading Act",
+   "change": "updated",
+   "before": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11236"
+  },
+  {
+   "date": "2026-12-27",
+   "key": "119|H.R. 11244",
+   "sitting": "119",
+   "number": "H.R. 11244",
+   "title": "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027",
+   "change": "updated",
+   "before": {
+    "st": "pending",
+    "sl": "Pending — no final action yet"
+   },
+   "after": {
+    "st": "failed",
+    "sl": "Failed — failed on the floor"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
+  },
+  {
+   "date": "2026-12-27",
+   "key": "119|H.R. 11270",
+   "sitting": "119",
+   "number": "H.R. 11270",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "change": "updated",
+   "before": {
+    "st": "enacted",
+    "sl": "Enacted — became law"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11270"
+  },
+  {
+   "date": "2026-12-27",
+   "key": "119|H.R. 11424",
+   "sitting": "119",
+   "number": "H.R. 11424",
+   "title": "Sam Graves Water Resources Development Act of 2026",
+   "change": "updated",
+   "before": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/11424"
+  },
+  {
+   "date": "2026-12-27",
+   "key": "119|H.R. 4931",
+   "sitting": "119",
+   "number": "H.R. 4931",
+   "title": "National Park System Long-Term Lease Investment Act",
+   "change": "updated",
+   "before": {
+    "st": "passed_senate",
+    "sl": "Passed the Senate — not law"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed the Senate with changes — back to the House"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/4931"
+  },
+  {
+   "date": "2026-12-27",
+   "key": "119|H.R. 7273",
+   "sitting": "119",
+   "number": "H.R. 7273",
+   "title": "NASA Reauthorization Act of 2026",
+   "change": "updated",
+   "before": {
+    "st": "passed_house",
+    "sl": "Passed the House — not law"
+   },
+   "after": {
+    "st": "passed_both",
+    "sl": "Passed both chambers — not yet law"
+   },
+   "src": "https://www.congress.gov/bill/119th-congress/house-bill/7273"
+  },
+  {
    "date": "2026-12-24",
    "key": "119|H.R. 10221",
    "sitting": "119",

@@ -40,6 +40,10 @@ import { GENERATORS } from "./generators.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const MAX_PASSES = 4;
+// Generators whose output the automated refresh must leave alone.
+// netlify/lib/stance-person-names.mjs is off-limits to automated runs, and
+// gen-stance-person-names.mjs is the generator that rewrites it.
+export const NEVER_REFRESH = new Set(["gen-stance-person-names.mjs"]);
 const TIMEOUT_MS = 10 * 60_000;
 
 // Runs one generator. `mode` is "check" or "write". Injected in tests.
@@ -101,6 +105,8 @@ export function freshness({ generators = GENERATORS, fix = false, run = runScrip
   for (let pass = 1; pass <= (fix ? MAX_PASSES : 1); pass++) {
     const thisPass = { pass, stale: [] };
     for (const g of generators) {
+      // Left exactly as committed: the automated refresh never checks or rewrites it.
+      if (NEVER_REFRESH.has(g.script)) continue;
       const r = run(g.script, "check");
       if (r.code === 0) continue;
       if (r.code === 1) {

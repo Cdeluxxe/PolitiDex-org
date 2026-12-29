@@ -431,11 +431,90 @@ function readJoinedDelete(stmt) {
   return { kind: "batch", ops };
 }
 
+// A delete of named (measure, issue) pairs written as OR-ed groups of a measure
+// lookup and its issue key, as the EO audit cleanup (20270101001090) writes it:
+//   DELETE FROM vr_measure_issues
+//    WHERE (measure_id IN (SELECT id FROM vr_measures WHERE chamber = '…' AND number = '…') AND issue_key = '…')
+//       OR (measure_id IN (SELECT id FROM vr_measures WHERE …) AND issue_key IN ('…', '…'));
+// Each group is read on its own, and an issue_key IN list becomes one delete per
+// key. The lookup must name a number; any chamber, measure_type or congress it
+// also names narrows the match. Any other shape returns null, so the caller
+// reports it unresolved rather than deleting more than the SQL.
+function readOrScopedDelete(stmt) {
+  const head = /^\s*DELETE\s+FROM\s+vr_measure_issues\s+WHERE\s+([\s\S]*?)\s*$/i.exec(stmt);
+  if (!head) return null;
+  let list = head[1];
+  if (!/^\s*\(/.test(list) || !/\)\s*OR\s*\(/i.test(list)) return null;
+  const L = "'(?:[^']|'')*'";
+  const lit = (t) => t.slice(1, -1).replace(/''/g, "'");
+  const lookup = new RegExp("^\\s*measure_id\\s+IN\\s*\\(\\s*SELECT\\s+id\\s+FROM\\s+vr_measures\\s+WHERE\\s+([\\s\\S]*?)\\s*\\)\\s*$", "i");
+  const splitAnd = (text) => {
+    const mk = masked(text);
+    const dep = depths(mk);
+    const parts = [];
+    let start = 0;
+    const re = /\bAND\b/gi;
+    let a;
+    while ((a = re.exec(mk))) if (dep[a.index] === 0) { parts.push(text.slice(start, a.index)); start = a.index + 3; }
+    parts.push(text.slice(start));
+    return parts;
+  };
+  const ops = [];
+  while (true) {
+    const g = /^\s*\(/.exec(list);
+    if (!g) return null;
+    const [inner, after] = readGroup(list, g.index + g[0].length - 1);
+    if (inner == null) return null;
+    const halves = splitAnd(inner).map((h) => h.trim());
+    if (halves.length !== 2) return null;
+    const li = halves.findIndex((h) => lookup.test(h));
+    if (li === -1) return null;
+    const conds = lookup.exec(halves[li])[1];
+    const keyHalf = halves[1 - li];
+    const filters = [];
+    let numbered = false;
+    for (const p of splitAnd(conds)) {
+      let c;
+      if ((c = new RegExp("^\\s*number\\s*=\\s*(" + L + ")\\s*$", "i").exec(p))) {
+        if (numbered) return null;
+        numbered = true;
+        const n = lit(c[1]);
+        filters.push((r) => r.number === n);
+      } else if ((c = new RegExp("^\\s*(chamber|measure_type)\\s*=\\s*(" + L + ")\\s*$", "i").exec(p))) {
+        const f = c[1].toLowerCase() === "chamber" ? "chamber" : "measureType";
+        const v = lit(c[2]);
+        filters.push((r) => r[f] === v);
+      } else if ((c = /^\s*congress\s*=\s*(\d+)\s*$/i.exec(p))) {
+        const v = c[1];
+        filters.push((r) => String(r.sitting) === v);
+      } else return null;
+    }
+    if (!numbered) return null;
+    let keys;
+    let k;
+    if ((k = new RegExp("^\\s*issue_key\\s*=\\s*(" + L + ")\\s*$", "i").exec(keyHalf))) keys = [lit(k[1])];
+    else if ((k = /^\s*issue_key\s+IN\s*\(([\s\S]*)\)\s*$/i.exec(keyHalf))) {
+      const body = k[1];
+      if (!new RegExp("^\\s*" + L + "(?:\\s*,\\s*" + L + ")*\\s*$").test(body)) return null;
+      keys = [...body.matchAll(new RegExp(L, "g"))].map((x) => lit(x[0]));
+    } else return null;
+    if (keys.some((x) => !x)) return null;
+    for (const from of keys) ops.push({ kind: "delete", from, scope: { filter: (r) => filters.every((f) => f(r)) } });
+    list = list.slice(after);
+    if (!list.trim()) break;
+    const sep = /^\s+OR\s+/i.exec(list);
+    if (!sep) return null;
+    list = list.slice(sep[0].length);
+  }
+  return ops.length ? { kind: "batch", ops } : null;
+}
+
 function readKeyCorrection(stmt, local) {
   const mk = masked(stmt);
   const dep = depths(mk);
   const isDelete = /^\s*DELETE\b/i.test(mk);
   if (/^\s*DELETE\s+FROM\s+vr_measure_issues\s+\w+\s+USING\b/i.test(mk)) return readJoinedDelete(stmt);
+  if (/^\s*DELETE\s+FROM\s+vr_measure_issues\s+WHERE\b/i.test(mk)) { const orScoped = readOrScopedDelete(stmt); if (orScoped) return orScoped; }
   const whereAt = topLevel(stmt, mk, dep, /\bWHERE\b/, 0, mk.length, 0);
   const wFrom = whereAt ? whereAt.index : mk.length;
   let to = null;
