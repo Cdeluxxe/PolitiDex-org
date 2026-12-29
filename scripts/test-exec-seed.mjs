@@ -829,10 +829,11 @@ if (sum && sumAll) {
   // Trump promise ledger after merging #2021 (Dec 28, 2026): the new stated cards add
   // keys with no current-term executive action on file. Migration 1114 maps current-term
   // actions to national_monuments_heritage, chronic_disease_research, hbcu_funding and
-  // cuba_policy, so those are tested. guantanamo_detention stays here because its only
-  // mapped action, EO 13823, is from the first term, and this pin counts current-term
-  // actions only. The true count is 39, pinned by key below.
-  const NO_ACTION_FOUND_KEYS = ["bitcoin_crypto_support", "child_care", "child_tax_credit", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "farm_programs", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "health_rural", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "remittance_restrictions", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "syria_policy", "taiwan_support", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
+  // cuba_policy, and maps EO 14233, EO 14178, EO 14330 and EO 14405 to
+  // bitcoin_crypto_support, so those are tested. guantanamo_detention stays here because
+  // its only mapped action, EO 13823, is from the first term, and this pin counts
+  // current-term actions only. The true count is 38, pinned by key below.
+  const NO_ACTION_FOUND_KEYS = ["child_care", "child_tax_credit", "corporate_tax_rate", "counter_extremism", "counterterrorism", "daca_dreamers", "debt_ceiling", "election_security", "estate_tax", "farm_programs", "fed_independence", "foreign_election_interference", "government_shutdowns", "guantanamo_detention", "health_rural", "healthcare_market", "interrogation_policy", "long_term_care", "mail_voting", "medicare", "nato_commitment", "no_tax_on_tips", "originalist_judges", "paid_leave", "power_of_purse", "proof_of_citizenship", "remittance_restrictions", "scotus_reform", "section_230", "senate_filibuster", "snap_benefits", "social_security", "stock_trading_ban", "syria_policy", "taiwan_support", "teacher_tenure", "term_limits", "wealth_inequality_tax_fairness"];
   const noActionFoundKeys = Object.keys(ctx.window._polPositionMap("trump", ctx.window.CMP_DATA.trump) || {})
     .filter((k) => EX.issue("trump", k).token === "said_not_done").sort();
   ok(A.noActionFound === NO_ACTION_FOUND_KEYS.length &&

@@ -5,6 +5,7 @@
 --   guantanamo_detention: EO 13823 (keeps the Guantanamo Bay detention facilities open).
 --   hbcu_funding: EO 13779 and EO 14283 (White House Initiative on HBCUs).
 --   cuba_policy: the June 30, 2025 NSPM-5 reissuance (90 FR 38913), EO 14380 and EO 14404.
+--   bitcoin_crypto_support: EO 14233, EO 14178, EO 14330 and EO 14405.
 -- Sources: Federal Register texts. Migration number 1114 leaves 1113 for the formal-notes fix.
 
 DO $$
@@ -109,6 +110,51 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'cuba_policy') THEN
       INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale)
       VALUES (m_id, 'cuba_policy', false, 'yea_supports', 'Authorized blocking sanctions on people tied to the Cuban government, its key economic sectors, human rights abuses, or corruption, and barred them from entering the United States.');
+    END IF;
+  END IF;
+
+
+  -- Bitcoin & crypto adoption (bitcoin_crypto_support), Dec 28, 2026: pro-crypto-adoption
+  -- executive actions already mapped to crypto_cbdc also map to the Bitcoin child key as advances.
+  -- EO 14178 keeps its crypto_cbdc mapping. Sources: Federal Register texts.
+
+  -- Executive Order 14233: Establishment of the Strategic Bitcoin Reserve and United States Digital Asset Stockpile
+  m_id := NULL;
+  SELECT id INTO m_id FROM vr_measures WHERE chamber = 'executive' AND number = 'Executive Order 14233' LIMIT 1;
+  IF m_id IS NOT NULL THEN
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'bitcoin_crypto_support') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale)
+      VALUES (m_id, 'bitcoin_crypto_support', false, 'yea_supports', 'Created a Strategic Bitcoin Reserve to hold bitcoin the government obtained through forfeitures as a reserve asset of the United States, and a separate stockpile for its other digital assets.');
+    END IF;
+  END IF;
+
+  -- Executive Order 14178: Strengthening American Leadership in Digital Financial Technology
+  m_id := NULL;
+  SELECT id INTO m_id FROM vr_measures WHERE chamber = 'executive' AND number = 'Executive Order 14178' LIMIT 1;
+  IF m_id IS NOT NULL THEN
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'bitcoin_crypto_support') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale)
+      VALUES (m_id, 'bitcoin_crypto_support', false, 'yea_supports', 'Made it federal policy to support the growth and use of digital assets, including protecting people''s ability to use public blockchains, mine and validate, and hold their own crypto.');
+    END IF;
+  END IF;
+
+  -- Executive Order 14330: Democratizing Access to Alternative Assets for 401(k) Investors
+  m_id := NULL;
+  SELECT id INTO m_id FROM vr_measures WHERE chamber = 'executive' AND number = 'Executive Order 14330' LIMIT 1;
+  IF m_id IS NOT NULL THEN
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'bitcoin_crypto_support') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale)
+      VALUES (m_id, 'bitcoin_crypto_support', false, 'yea_supports', 'Opened the way for 401(k) and other retirement plans to invest in alternative assets, including funds that invest in digital assets.');
+    END IF;
+  END IF;
+
+  -- Executive Order 14405: Integrating Financial Technology Innovation Into Regulatory Frameworks
+  m_id := NULL;
+  SELECT id INTO m_id FROM vr_measures WHERE chamber = 'executive' AND number = 'Executive Order 14405' LIMIT 1;
+  IF m_id IS NOT NULL THEN
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'bitcoin_crypto_support') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale)
+      VALUES (m_id, 'bitcoin_crypto_support', false, 'yea_supports', 'Directed federal regulators to update rules so digital assets can be integrated into traditional financial services and payment systems.');
     END IF;
   END IF;
 

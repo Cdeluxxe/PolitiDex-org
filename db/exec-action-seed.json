@@ -2002,6 +2002,13 @@
             "plain": "Protected access to public blockchain networks, started work on a federal rulebook for digital assets, and barred agencies from creating or promoting a U.S. central bank digital currency.",
             "rationale": "Directs agencies to protect access to public blockchain networks and to develop a federal regulatory framework for digital assets, and prohibits agencies from establishing, issuing or promoting a United States central bank digital currency.",
             "_circularNote": "The circular hold on this mapping was lifted. It was held because this order WAS the crypto_cbdc stance card's source: the card cited the presidential-actions page for this document and restated its central-bank-digital-currency prohibition. That card has been re-authored from the 2024 Republican Party Platform he campaigned on, which opposes a CBDC in its own words and cites no order, so this document can test it. Note that the issue's single scored slot is held by a tracked pledge, so this row corroborates rather than decides."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Made it federal policy to support the growth and use of digital assets, including protecting people's ability to use public blockchains, mine and validate, and hold their own crypto.",
+            "rationale": "Section 1(a) states the policy to support the responsible growth and use of digital assets, blockchain technology and related technologies, including protecting the ability to participate in mining and validating and to maintain self-custody of digital assets. Supporting crypto use and mining advances bitcoin and crypto adoption. The order also bars a CBDC, which stays mapped on crypto_cbdc."
           }
         ],
         "status": [
@@ -2596,6 +2603,13 @@
             "isPrimary": true,
             "plain": "Set up a Strategic Bitcoin Reserve and a digital-asset stockpile under Treasury custody, with rules for accounting and disposal. It governs what the government already holds rather than the rules the asset class trades under, which is why it sits below the orders that do.",
             "rationale": "Establishes a federal framework for digital assets already held by the government — a Strategic Bitcoin Reserve and a United States Digital Asset Stockpile under Treasury custody — and sets rules for how those holdings are accounted for and disposed of. Weighted below the two orders that regulate the asset class itself, because custody policy for government holdings answers only part of what this issue asks."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Created a Strategic Bitcoin Reserve to hold bitcoin the government obtained through forfeitures as a reserve asset of the United States, and a separate stockpile for its other digital assets.",
+            "rationale": "Section 2 makes it the policy of the United States to establish a Strategic Bitcoin Reserve and a United States Digital Asset Stockpile, and section 3 directs the Treasury Secretary to establish the reserve, capitalized with forfeited government bitcoin that shall not be sold. Backing bitcoin as a national reserve asset supports bitcoin adoption."
           }
         ],
         "status": [
@@ -14361,6 +14375,13 @@
             "isPrimary": false,
             "plain": "Directed a reexamination of Labor Department fiduciary guidance and possible safe harbors for offering funds that contain alternative assets.",
             "rationale": "Section 3(c) directs clarification of fiduciary duties and says proposed rules or guidance may include appropriately calibrated safe harbors."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Opened the way for 401(k) and other retirement plans to invest in alternative assets, including funds that invest in digital assets.",
+            "rationale": "Section 3(a)(iii) defines alternative assets to include holdings in actively managed investment vehicles that are investing in digital assets, and the order directs steps to give retirement plan participants access to them. Widening access to crypto through retirement plans supports crypto adoption."
           }
         ],
         "status": [
@@ -17213,6 +17234,13 @@
             "isPrimary": false,
             "plain": "Directed the reviews to focus especially on small and emerging fintech firms.",
             "rationale": "Section 3(a) directs reviews to identify regulations that could be updated to facilitate innovation and competition for fintech firms, particularly those that are small and emerging."
+          },
+          {
+            "issueKey": "bitcoin_crypto_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Directed federal regulators to update rules so digital assets can be integrated into traditional financial services and payment systems.",
+            "rationale": "Section 1 says the Federal Government must update regulations to allow integration of digital assets and innovative technology into traditional financial services and payment systems. Bringing digital assets into mainstream finance supports crypto adoption."
           }
         ],
         "status": [
