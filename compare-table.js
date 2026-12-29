@@ -850,7 +850,7 @@
     // needs a colour ramp, take it from the surface that owns the number it is
     // ramping — don't reintroduce a generic score ramp here.
     const na = `<span class="cmp-na">—</span>`;
-    const colW = Math.max(180, Math.floor(700 / pids.length));
+    const colW = (typeof window !== "undefined" && window.innerWidth <= 600) ? 0 : Math.max(180, Math.floor(700 / pids.length));
 
     // RETIRED: `followThrough(p)` used to turn two summary integers into a
     // percentage — Kept ÷ (Kept + Broken) — for its own compare row. That row is
