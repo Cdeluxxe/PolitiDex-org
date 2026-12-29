@@ -1767,6 +1767,18 @@
   function _cmpVerdictIsCandidate(p) {
     return /candidate|nominee/i.test(p.office || '');
   }
+  function _cmpIsExecutive(pid) {
+    try {
+      const VR = window.PDXVotingRecord;
+      if (VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid)) return true;
+    } catch (e) {}
+    const p = (typeof CMP_DATA !== 'undefined' && CMP_DATA[pid]) || {};
+    return /president|governor/i.test(String(p.office || '')) && !/candidate|nominee/i.test(String(p.office || ''));
+  }
+  function _cmpMixedOfficeKinds(pids) {
+    const kinds = new Set((pids || []).map(pid => _cmpIsExecutive(pid) ? 'exec' : 'leg'));
+    return kinds.size > 1;
+  }
   function _cmpRenderVerdict(pids) {
     const el = document.getElementById('cmp-verdict');
     if (!el) return;
@@ -1844,6 +1856,19 @@
       body = `Based on the positions you set, ${standout.short} aligns with you most at <strong>${standout.align}%</strong>${recordBit}. ` +
              togetherBit +
              (close ? ` The runner-up is right behind, so skim the policy rows before you commit.` : '');
+    } else if (_cmpMixedOfficeKinds(pids)) {
+      // Different kinds of office (a president or governor beside legislators):
+      // their records come from different kinds of actions, so no "strongest"
+      // claim. Name each person's score instead (Dec 28, 2026).
+      neutral = true;
+      kicker = 'The Bottom Line · Different kinds of record';
+      lead = `These records come from different kinds of actions`;
+      const scored = recs.filter(r => r.score !== null);
+      const list = scored.map(r => `<strong>${r.short}</strong> <strong>${Math.round(r.score)}%</strong>${_cmpEarlyNote(r.pid) ? ' <span class="cmp-early">(' + _cmpEarlyNote(r.pid) + ')</span>' : ''}`);
+      const joined = list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : (list[0] || '');
+      body = `Presidents and governors are scored on the actions they sign, issue and veto; legislators are scored on their votes. Those aren't the same kind of record, so this comparison doesn't name a strongest track record. ` +
+             (joined ? `On <strong>⚖️ Word vs Action</strong>: ${joined}. ` : '') +
+             `<strong>Set the 🎯 Alignment Tool</strong> to see who fits <em style="color:#93c5fd;font-style:normal;">your</em> values.`;
     } else {
       kicker = 'The Bottom Line · Strongest record';
       lead = close

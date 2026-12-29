@@ -144,6 +144,21 @@
   }
   var lensExplainOpen = false;
   var omnibusCalloutOpen = false;
+  // SCORED STANCE CHECKS PER LENS (Dec 28, 2026). The raw action count makes the
+  // smaller lens look far less substantial than it is (674 vs 18). Under each
+  // action count, print how many stated stances that lens actually tests — the
+  // same `tested` figure the balance scale prints as "N WORD", read through the
+  // same lens-scoped headerLensRead.
+  function lensChecksHtml(pid, id, empty) {
+    if (empty) return '';
+    var n = null;
+    try {
+      var lr = headerLensRead(pid, id);
+      if (lr && lr.counts && lr.counts.tested != null) n = +lr.counts.tested || 0;
+    } catch (e) { n = null; }
+    if (n === null) return '';
+    return '<span class="ct pdxv3-lens-checks" data-pdxv3-lens-checks="' + n + '">' + n + ' scored stance ' + (n === 1 ? 'check' : 'checks') + '</span>';
+  }
   function lensControlsHtml(pid, lens) {
     var lc = lensCounts(pid);
     noteDeckRotation(lens);
@@ -166,6 +181,7 @@
           '<span class="lb">' + esc(label) + '</span>' +
           '<span class="pdxv3-deck-pct">' + esc(pct) + '</span>' +
           '<span class="ct">' + n + ' ' + (n === 1 ? 'action' : 'actions') + '</span>' +
+          lensChecksHtml(pid, id, empty) +
           '<span class="pdxv3-exec-explain">' + esc(executiveExplainer(pid, id)) + '</span></button>';
       }).join('');
       return '<div class="pdxv3-lens-wrap" data-pdxv3-exec-lenses="1">' +

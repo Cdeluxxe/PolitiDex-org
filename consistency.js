@@ -3650,9 +3650,10 @@
       // (--pdx-ic / --pdx-ic-wash, lifted onto the sheet by _gapSheetSkinHtml).
       // The visual order is set with CSS only (flex order + a two-column grid),
       // so the DOM order the drawer tests read is unchanged:
-      //   1 hero (wordmark · photo, name, office/state · branch pill + issue ·
-      //     Word vs Action verdict · voting-record cue)
-      //   2 stated stance beside Quick proof
+      //   1 hero (wordmark · photo, name, office/state · branch pill + issue)
+      //   2 the issue in one sentence, then the stated stance beside Quick proof
+      //     (Dec 28, 2026: issue, then what they say, then Words vs. action)
+      //   2b Word vs Action verdict · voting-record cue
       //   3 latest measures / voting record
       //   4 gold "Share this issue" call to action.
       '#pdxc-gap-back .pdxgap-sheet{background:radial-gradient(120% 60% at 50% 0%,var(--pdx-ic-wash,rgba(212,175,55,0.10)),transparent 60%),linear-gradient(180deg,#0d1730 0%,#0a1124 45%,#070b18 100%);' +
@@ -3678,20 +3679,20 @@
       '.pdxgap-sheet .pdxgap-hrow>.pdxgap-title,.pdxgap-sheet .pdxgap-hrow>.pdxgap-titlerow{order:4;grid-column:1 / -1;margin:0 0 0.45rem;}' +
       '.pdxgap-sheet .pdxgap-title{color:#f8f4e6;}' +
       '.pdxgap-sheet .pdxgap-title.pdxc-ic{border-left-color:var(--pdx-ic);background:linear-gradient(90deg,var(--pdx-ic-wash,transparent),transparent 70%);}' +
-      '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:5;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:6;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxgap-htally{order:7;justify-self:start;margin:0.1rem 0 0.35rem;color:#e6cf86;}' +
-      '.pdxgap-sheet .pdxgap-h2>.pdxgap-note{order:8;}' +
+      '.pdxgap-sheet .pdxgap-hmeta>*:not(.pdxgap-stance):not(.pdxgap-cov){order:10;grid-column:1 / -1;justify-self:start;margin:0 0 0.35rem;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxdos-bucket{order:11;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-htally{order:12;justify-self:start;margin:0.1rem 0 0.35rem;color:#e6cf86;}' +
+      '.pdxgap-sheet .pdxgap-h2>.pdxgap-note{order:13;}' +
       '.pdxgap-sheet .pdxgap-h2>.pdxgap-hshare{order:1;position:absolute;top:0.45rem;right:2.65rem;grid-column:auto;}' +
       '.pdxgap-sheet .pdxgap-hshare .pdxsa-share-btn.pdxgap-shareico{border-color:rgba(212,175,55,0.5);color:#e6cf86;}' +
-      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="sentence"]{order:9;}' +
+      '.pdxgap-sheet .pdxgap-body>[data-pdxgap-sec="sentence"]{order:5;}' +
       // 2 · stated stance beside Quick proof
-      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance{order:10;grid-column:1;align-self:start;margin:0.35rem 0 0;padding:0.55rem 0.6rem 0.3rem;' +
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance{order:6;grid-column:1;align-self:start;margin:0.35rem 0 0;padding:0.55rem 0.6rem 0.3rem;' +
         'border:1px solid rgba(212,175,55,0.3);border-bottom:0;border-radius:0.6rem 0.6rem 0 0;background:rgba(212,175,55,0.06);}' +
-      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov{order:11;grid-column:1;align-self:start;margin:0;padding:0.1rem 0.6rem 0.55rem;' +
+      '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov{order:7;grid-column:1;align-self:start;margin:0;padding:0.1rem 0.6rem 0.55rem;' +
         'border:1px solid rgba(212,175,55,0.3);border-top:0;border-radius:0 0 0.6rem 0.6rem;background:rgba(212,175,55,0.06);}' +
-      '.pdxgap-sheet .pdxgap-body>.pdxgap-sig{order:12;grid-column:1;margin-top:0.45rem;}' +
-      '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:10;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-sig{order:8;grid-column:1;margin-top:0.45rem;}' +
+      '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:6;grid-column:2;grid-row:span 3;margin:0.35rem 0 0;border-color:rgba(212,175,55,0.28);background:rgba(10,17,36,0.6);}' +
       '.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp)) .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body:not(:has(>.pdxgap-qp))>.pdxgap-sig{grid-column:1 / -1;}' +
       '.pdxgap-sheet .pdxgap-qp-h{color:#e6cf86;}' +
       '.pdxlg-bill-link{display:inline-flex;align-items:center;gap:0.2rem;margin-left:0.35rem;font-size:0.72rem;font-weight:600;color:#93c5fd;text-decoration:none;padding:0.08rem 0.4rem;border-radius:999px;border:1px solid rgba(147,197,253,0.3);background:rgba(96,165,250,0.09);white-space:nowrap;}' +
@@ -3710,7 +3711,7 @@
       '.pdxgap-sheet .pdxgap-sharecta .pdxsa-ico{font-size:1.05rem;}' +
       '@media (max-width:640px){.pdxgap-sheet .pdxgap-body{grid-template-columns:minmax(0,1fr);}' +
         '.pdxgap-sheet .pdxgap-hmeta>.pdxgap-stance,.pdxgap-sheet .pdxgap-hmeta>.pdxgap-cov,.pdxgap-sheet .pdxgap-body>.pdxgap-sig,.pdxgap-sheet .pdxgap-body>.pdxgap-qp{grid-column:1 / -1;grid-row:auto;}' +
-        '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:13;}}' +
+        '.pdxgap-sheet .pdxgap-body>.pdxgap-qp{order:14;}}' +
       '}';
     var st = document.createElement('style');
     st.id = 'pdx-consistency-css';
@@ -16213,6 +16214,13 @@
     }
     return null;
   }
+  function _dosSeedPlain(tw, issueKey) {
+    var ms = (tw && tw.issues) || [];
+    for (var i = 0; i < ms.length; i++) {
+      if (ms[i] && ms[i].issueKey === issueKey && typeof ms[i].plain === 'string' && ms[i].plain.trim()) return ms[i].plain.trim();
+    }
+    return '';
+  }
   function _dosExecRecFields(pid, item, issueKey) {
     if (!_dosExecPos(item)) return null;
     var tw = _dosExecTwin(pid, item);
@@ -16231,6 +16239,12 @@
     // whatever line the record lane already carried for it.
     var ln = tw ? _dosExecEffectLine(tw, issueKey) : '';
     if (ln) x.effLine = ln;
+    // THE SEED'S OWN PLAIN SUMMARY FOR THIS ISSUE. The live record read carries the
+    // mapping's rationale but not its curated `plain`, so an executive row built
+    // from it fell through to the document title ("Took executive action on To
+    // provide for reconciliation…"). The seed twin holds that plain sentence.
+    var sp = tw ? _dosSeedPlain(tw, issueKey) : '';
+    if (sp) x.seedPlain = sp;
     return x;
   }
   function _billPanelOn() {
@@ -17452,14 +17466,51 @@
     if (ac === 'executive_order' || mt === 'executive_order' || /^(?:executive order|eo)\b/.test(id)) return 'Signed an order on ';
     return 'Took executive action on ';
   }
-  function _dosPlainDid(d) {
-    var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
-    if (s) return s;
+  // A bill's official long title ("To provide for reconciliation pursuant to…",
+  // "An act to…") is legal boilerplate, not a description of what it did on an
+  // issue. It never stands in for the plain summary.
+  var _DOS_BOILER_TITLE = /^(?:to\s|an act|a bill|an original bill|making appropriations|providing for|joint resolution|concurrent resolution)|to provide for reconciliation|pursuant to (?:titles?|sections?)|concurrent resolution on the budget/i;
+  function _dosBoilerTitle(t) { return _DOS_BOILER_TITLE.test(String(t || '').trim()); }
+  // The curator's rationale often opens with the section it was read from
+  // ("sec 20001: Opens the ANWR…"). The sentence after that cite is the outcome.
+  function _dosRationaleOutcome(d) {
+    var m = null;
+    try { m = d && d.item ? _dosMapping(d.item, issueKey || d.issueKey || '') : null; } catch (e) { m = null; }
+    var r = String((m && m.rationale) || (d && d.fineFromMapping ? d.rationale : '') || '').replace(/\s+/g, ' ').trim();
+    if (!r) return '';
+    r = r.replace(/^(?:secs?\.?|sections?|§+)\s*[\w().,\-–\s]{0,30}?:\s+/i, '').trim();
+    if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)/i.test(r)) return '';
+    var f = _dosFirstSentence(r);
+    if (!f || f.length < 20) return '';
+    if (f.length > 220) f = f.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+    return f;
+  }
+  function _dosActLead(d) {
+    var it = (d && d.item) || {};
+    var at = String(it.actionType || it.action || it.position || '').toLowerCase();
+    var cls = String(d && d.execClass || it.actionClass || '').toLowerCase();
+    if (cls === 'vetoed_law' || at === 'vetoed' || (d && d.power && d.power.blocks)) return 'Vetoed';
+    if (cls === 'signed_law' || at === 'signed') return 'Signed';
+    return '';
+  }
+  function _dosPlainDid(d, issueKey) {
+    var s = _dosFirstSentence(d && d.plain) || _dosFirstSentence(d && d.seedPlain) || _dosFirstSentence(d && (d.effLine || d.ptrLine));
+    if (s && !_dosBoilerTitle(s) && !/^Took executive action on/i.test(s)) return s;
+    var out = _dosRationaleOutcome(d);
     var t = String((d && d.title) || '').trim().replace(/[.!?]+$/, '');
-    if (!t) return '';
-    if (_dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct))) {
-      return _dosExecLead(d) + t + '.';
+    var exec = _dosIsExecRow(d) || (d && (d.lane === 'exec' || d.execAct));
+    var lead = _dosActLead(d);
+    var name = String((d && (d.billNum || d.ident)) || '').trim();
+    if (out) return (lead && exec ? lead + ' ' + (name ? name + ': ' : '') : '') + out;
+    if (exec) {
+      if (lead) return lead + (name ? ' ' + name : ' the bill') + (t && !_dosBoilerTitle(t) ? ', ' + t : '') + '.';
+      if (!t || _dosBoilerTitle(t)) return '';
+      var l = _dosExecLead(d);
+      if (/^Took executive action/.test(l)) l = 'Acted on ';
+      return l + t + '.';
     }
+    if (!t) return '';
+    if (_dosBoilerTitle(t)) return name ? 'This was a vote on ' + name + '.' : '';
     return 'This was a vote on ' + t + '.';
   }
   function _dosPlainWhy(d, issueKey) {
@@ -17512,7 +17563,7 @@
   }
   function _dosPlainHtml(d, issueKey) {
     if (!d || d.held) return '';
-    var did = _dosPlainDid(d), why = _dosPlainWhy(d, issueKey);
+    var did = _dosPlainDid(d, issueKey), why = _dosPlainWhy(d, issueKey);
     var head = why.side === 'none' ? 'Why this is not counted for or against:' : 'Why this counts as ' + why.side + ':';
     return '<div class="pdxlg-plain" data-pdxlg-plain="1">' +
       (did ? '<div class="pdxlg-plain-did" data-pdxlg-plain-did="1">' + esc(did) + '</div>' : '') +
@@ -18240,7 +18291,7 @@
         '</tr>';
       out += _xlRowHtml(pid, d, p.i);
       var eff = d.effLine || '';
-      var plainDid = _dosPlainDid(d);
+      var plainDid = _dosPlainDid(d, issueKey);
       var rsn = plainDid || _dosOneLineReason(d, issueKey, p.vote && p.vote.word, p.kind && p.kind.word, p.dir);
       out += '<tr class="pdxlg-reasonr" data-pdxlg-reasonr="' + p.i + '">' +
         '<td colspan="5" class="pdxlg-reason" data-pdxlg-reason="1">' + esc(rsn) + '</td></tr>';
@@ -23200,6 +23251,9 @@
               x.excerpt || x.summary || x.quote || c.evidence || c.text, 'stance',
               _gapVideoOf({ source: { url: x.url || x.link }, media: x.media, timestamp: x.timestamp }),
               x.date || '');
+            // A source the curator marked as the politician's own words (kind
+            // "statement") is what Quick proof leads with.
+            if (x.kind && out.length && out[out.length - 1].url === String(x.url || x.link)) out[out.length - 1].kind = String(x.kind);
           });
         });
       } catch (e) {}
@@ -23413,40 +23467,61 @@
     }
     return '';
   }
+  // STATEMENT VS ACTION. Quick proof has to prove what the politician SAID. A
+  // source is statement-type when the curator marked it kind "statement", or when
+  // it is a primary source of their own words (remarks, speech, debate, hearing
+  // testimony, interview, their own post, campaign site) and its text is not a
+  // description of an action. Bill records, floor procedure, and releases that
+  // recount what was passed or signed are actions: they belong in the Formal
+  // record, never in the stated-proof slot.
+  var _GAP_QP_ACTION_LABEL = /congress\.gov|clerk|roll call|vote record|bill record|legiscan|legislature|results release|fact sheet|bill status/i;
+  var _GAP_QP_ACTION_TEXT = /^(?:[“"']?[A-Z][A-Z0-9\s'’&,/\-]{10,}:\s*)?(?:passed|signed|vetoed|backed|voted|introduced|sponsored|co-?sponsored|supported the|opposed the|delivered|secured|enacted)\b/i;
+  var _GAP_QP_SAID_LABEL = /remarks|speech|addresses|debate|hearing|testimony|interview|statement|truth social|twitter|\bx post|facebook|campaign|platform|rally|town hall|dcpd|presidential documents|transcript|podcast|press conference/i;
+  function _gapQpIsStatement(x) {
+    if (!x) return false;
+    if (x.kind === 'statement') return true;
+    var lab = String(x.label || '') + ' ' + String(x.type || '');
+    var sum = String(x.summary || '').trim();
+    if (!sum) return false;
+    if (_GAP_QP_ACTION_LABEL.test(lab) || _gapQpIsJargon(sum)) return false;
+    if (_GAP_QP_ACTION_TEXT.test(sum)) return false;
+    if (x.video) return true;
+    if (x.from === 'locker') return true;
+    return _GAP_QP_SAID_LABEL.test(lab);
+  }
+  function _gapQpStatement(ev) {
+    if (!Array.isArray(ev)) return null;
+    for (var i = 0; i < ev.length; i++) if (_gapQpIsStatement(ev[i])) return ev[i];
+    return null;
+  }
+  function _gapQpQuoteText(x) {
+    var c = _gapQpCleanSnippet(x && x.summary);
+    if (!c) c = String((x && x.summary) || '').replace(/\s+/g, ' ').trim();
+    var q = _gapQpExtractQuote(c) || c;
+    return q.replace(/^[“"']+|[”"']+$/g, '').trim();
+  }
+  function _gapQpSrcHtml(x, cls) {
+    if (!x || !_gapHttp(x.video ? x.video.url : x.url)) return '';
+    return '<div class="' + cls + '" data-pdxgap-qp-said-src="1">' +
+      '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
+        (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a>' +
+      (x.date || x.said ? ' <span class="pdxgap-qp-date">· ' + esc(x.said || x.date) + '</span>' : '') +
+    '</div>';
+  }
   function _gapQpLeadHtml(pid, issueKey, st, ev) {
     if (!st) return '';
-    var row = null;
-    try { row = _dosRowFor(pid, issueKey); } catch (e) { row = null; }
-    var stObj = (row && row.stance) || {};
-    var plainText = String(stObj.text || st.text || '').replace(/\s+/g, ' ').trim();
-    // Look for an explicit quote on the curated stance card first, then in clean evidence excerpts
-    var quote = '';
-    if (st.quote) quote = _gapQpCleanSnippet(st.quote);
-    if (!quote && plainText) quote = _gapQpExtractQuote(plainText);
-    if (!quote && Array.isArray(ev)) {
-      for (var i = 0; i < ev.length; i++) {
-        var c = _gapQpCleanSnippet(ev[i] && ev[i].summary);
-        if (!c) continue;
-        var q2 = _gapQpExtractQuote(c);
-        if (q2) { quote = q2; break; }
-        if (/^[“"]/.test(String(ev[i].summary || '').trim()) && !_GAP_QP_ALLCAPS_HEAD_RE.test(String(ev[i].summary || '').trim())) {
-          quote = c.replace(/^[“"]+|[”"]+$/g, '').trim();
-          break;
-        }
-      }
-    }
-    var explain = plainText && !_gapQpIsJargon(plainText) ? _gapQpCleanSnippet(plainText) : '';
-    if (!quote && !explain) return '';
-    var quoteNorm = quote.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    var expNorm = explain.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    var showExplain = explain && (!quote || (expNorm !== quoteNorm && quoteNorm.indexOf(expNorm) < 0));
+    var sx = _gapQpStatement(ev);
     var out = '<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1">';
-    if (quote) {
-      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1">“' + esc(_gapQpClip(quote)) + '”</blockquote>';
+    if (sx) {
+      var quote = _gapQpQuoteText(sx);
+      out += '<blockquote class="pdxgap-qp-quote" data-pdxgap-qp-quote="1" data-pdxgap-qp-statement="1">“' + esc(quote.length > 320 ? _gapQpClip(quote) : quote) + '”</blockquote>';
+      out += _gapQpSrcHtml(sx, 'pdxgap-qp-said-cite');
+      out += '</div>';
+      return out;
     }
-    if (showExplain) {
-      out += '<p class="pdxgap-qp-explain" data-pdxgap-qp-explain="1">' + esc(_gapQpClip(explain)) + '</p>';
-    }
+    // No statement-type source on file: say so plainly rather than filling the
+    // slot with an action.
+    out += '<p class="pdxgap-qp-nostate" data-pdxgap-qp-nostatement="1">No quote of their own words is on file yet for this stated position.</p>';
     out += '</div>';
     return out;
   }
@@ -23525,13 +23600,18 @@
     var evCount = !evTotal ? '' : (evShown < evTotal
       ? 'Showing ' + evShown + ' of ' + evTotal
       : evTotal + (evTotal === 1 ? ' source' : ' sources'));
+    // Statement-type sources first, so the list under the stated-proof quote
+    // never opens on an action.
+    if (st && ev.length > 1) {
+      ev = ev.filter(function (x) { return _gapQpIsStatement(x); }).concat(ev.filter(function (x) { return !_gapQpIsStatement(x); }));
+    }
     var leadHtml = _gapQpLeadHtml(pid, issueKey, st, ev);
     var evHtml = ev.length
       ? '<div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence">' +
           '<div class="pdxgap-qp-gh">' + (st ? 'Evidence' : 'On this topic · no stated position found yet') +
             ' <span class="pdxgap-qp-count" data-pdxgap-qp-count="' + evShown + '" data-pdxgap-qp-total="' + evTotal + '">· ' + esc(evCount) + '</span></div>' +
           leadHtml +
-          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).map(function (x) {
+          '<ul class="pdxgap-qp-list">' + ev.slice(0, evShown).filter(function (x) { return !(st && leadHtml && x === _gapQpStatement(ev)); }).map(function (x) {
             var clean = _gapQpCleanSnippet(x.summary);
             if (clean && _gapQpClip(clean) !== clean) qpClipped = true;
             return '<li class="pdxgap-qp-ev" data-pdxgap-qp-ev="' + escAttr(x.from) + '"' +
@@ -23576,6 +23656,12 @@
           '<a class="pdxgap-qp-src" href="' + escAttr(x.video ? x.video.url : x.url) + '" target="_blank" rel="noopener noreferrer">' +
             (x.video ? '▶ ' + esc(x.video.label) : esc(x.label)) + ' ↗</a></li>';
       }).join('') + '</ul>';
+    }
+    var sxFull = st ? _gapQpStatement(ev) : null;
+    if (sxFull) {
+      fullBody = '<div class="pdxgap-qp-said-full" data-pdxgap-qp-said-full="1"><div class="pdxlg-said-k">In their own words</div>' +
+        '<blockquote class="pdxgap-qp-quote">“' + esc(_gapQpQuoteText(sxFull)) + '”</blockquote>' +
+        _gapQpSrcHtml(sxFull, 'pdxgap-qp-said-cite') + '</div>' + fullBody;
     }
     fullBody += saidFull;
     var full = fullBody
