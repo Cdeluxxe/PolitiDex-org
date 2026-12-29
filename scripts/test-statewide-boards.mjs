@@ -350,14 +350,15 @@ const cardByPid = (html, pid) => cards(html).filter((c) => c.indexOf(`href="/p/$
 // ═════════════════════════════════════════════════════════════════════════════
 section("6 · HD-29 and SD-6 are unchanged");
 // ═════════════════════════════════════════════════════════════════════════════
+// Routes and seats stay the same; these holders took office January 1, 2027.
 for (const [alias, seat, pid, name] of [
-  ["ut-hd-29", "ut-statehouse-29", "bolinder_h68", "Bridger Bolinder"],
-  ["ut-sd-6", "ut-statesenate-6", "jstevenson", "Jerry Stevenson"],
+  ["ut-hd-29", "ut-statehouse-29", "sheldon_birch", "Sheldon Birch"],
+  ["ut-sd-6", "ut-statesenate-6", "tamara_tran_kaysville", "Tamara Tran"],
 ]) {
   eq(V.BOARD_ROUTES[seat], `/district/${alias}`, `${alias}: BOARD_ROUTES row unchanged`);
   const { M } = board(alias);
   eq(M.SEAT, seat, `${alias}: seat unchanged`);
-  eq(M.PID, pid, `${alias}: holder unchanged`);
+  eq(M.PID, pid, `${alias}: holder from January 1, 2027`);
   has(M.seatHtml(), `>${name}</a>`, `${alias}: band 1 still names ${name}`);
   has(M.readOnlyHtml(), READ_ONLY, `${alias}: a generated board prints the same read-only line`);
   no(M.readOnlyHtml(), "Posting ships next", `${alias}: …and no longer promises a box`);
