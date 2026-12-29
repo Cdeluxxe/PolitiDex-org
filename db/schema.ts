@@ -2432,7 +2432,7 @@ export const pdxLdaLobbying = pgTable(
 // ─────────────────────────────────────────────────────────────────────────────
 // Deep-Root Issue Tree & Bill-Section Mapping (Phase 1)
 // ─────────────────────────────────────────────────────────────────────────────
-// Unlimited-depth hierarchical issue taxonomy rooted in the 13 canonical
+// Unlimited-depth hierarchical issue taxonomy rooted in the 14 canonical
 // CORE_NATIONAL_ISSUES branches and seeded with all 252 canonical keys from
 // db/issue-keys.json. Every node carries branch_key so PDXIssueColors resolves
 // canonically at any depth, and sort_order preserves canonical order.

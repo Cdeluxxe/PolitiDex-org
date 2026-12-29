@@ -427,7 +427,7 @@
     }
     return 0;
   }
-  // Group issue keys under the 13 core families, in family colour order. A key
+  // Group issue keys under the 14 core families, in family colour order. A key
   // the table does not place goes last under "Other". Display only.
   function groupByFamily(keys) {
     var buckets = Object.create(null), other = [], i, k, c;

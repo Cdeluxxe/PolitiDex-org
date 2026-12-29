@@ -661,7 +661,7 @@
   // by passing `lens` (the id, or its 1-based number) in the payload; with no `lens` the overview
   // card is drawn exactly as before. Nothing is added: a lens only filters the payload's rows.
   // Any bill with sourced rows can be grouped without hand-made lenses: withLenses() sorts each row
-  // under the core family its topic key belongs to (the 13 families PDXIssueColors paints). A family
+  // under the core family its topic key belongs to (the 14 families PDXIssueColors paints). A family
   // with two or more rows becomes a lens; rows left in one-row families gather in "Other topics" when
   // there are two or more of them. Fewer than two lenses means the bill has the overview card only.
   // Payloads that bring their own `lenses` are used as they are. Nothing is added or reworded.

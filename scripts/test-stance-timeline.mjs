@@ -230,6 +230,11 @@ test("Trump Epstein topic scores 20%: one backing action, one contradiction, one
   assert.equal(withFlip.PDXStanceTimeline.tier(ov.score).label, "Says one thing, does another");
   assert.equal(noFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 50);
   assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 1/);
+  const inf = withFlip.PDXStanceTimeline.info("trump", "epstein_files_transparency");
+  assert.equal(inf.flip.date, "2026-02-03");
+  assert.equal(inf.timeline.length, 7);
+  assert.equal(inf.timeline.find((e) => e.date === "2025-07-08").unclear, true);
+  assert.match(withFlip.PDXStanceTimeline.timelineHtml(inf), /Are you still talking about Jeffrey Epstein/);
   assert.equal(noFlip.PDXStanceTimeline.counterHtml("trump"), "");
 });
 

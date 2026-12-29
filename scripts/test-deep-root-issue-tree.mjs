@@ -85,7 +85,7 @@ const laterSeededNodes = readdirSync(join(ROOT, MIG_DIR))
 const seededNodes = [...parseSeededNodes(migSql), ...laterSeededNodes];
 // Apply the later move into Transparency & Ethics, as the database does.
 {
-  const movedSql = read(join(MIG_DIR, "20270101001097_transparency_ethics_core.sql"));
+  const movedSql = read(join(MIG_DIR, "20270101001107_transparency_ethics_core.sql"));
   const byKey = new Map(seededNodes.map((n) => [n.key, n]));
   for (const stmt of movedSql.split("--> statement-breakpoint")) {
     const m = stmt.match(/UPDATE "issue_nodes" SET ([\s\S]*?) WHERE "key" = '([^']+)';/);

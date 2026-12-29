@@ -5,7 +5,7 @@
    subtopics filed under it, and jump between them at /i/<key>.
 
    THREE PLACEMENTS, ONE BUILDER
-     · /stances (Browse issues)  — the full tree: all thirteen cores, each a
+     · /stances (Browse issues)  — the full tree: all fourteen cores, each a
        folded <details> that opens onto its issues, with subtopics nested under
        the issue they belong to.
      · /i/<core> (a family landing) — the same tree with that core open, added

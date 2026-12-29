@@ -385,14 +385,14 @@
       if (e.campaign) tags.push('<span class="pdxtl-tag pdxtl-tag-promise">Said while campaigning</span>');
       if (isAnchor) tags.push('<span class="pdxtl-tag pdxtl-tag-anchor">Score is measured against this</span>');
       if (idx === last && inf.timeline.length > 1) tags.push('<span class="pdxtl-tag">Latest</span>');
-      var dir = e.direction ? phrase(key, e.direction) : '';
+      var dir = e.unclear ? 'Unclear · not scored as a change' : (e.direction ? phrase(key, e.direction) : '');
       var link = safeUrl(e.sourceUrl)
         ? '<a class="pdxtl-src" href="' + esc(e.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
           esc(e.sourceLabel || e.sourceType || 'Source') + (e.timestamp ? ' · ' + esc(e.timestamp) : '') + ' ↗</a>'
         : esc(e.sourceLabel || '');
       return '<li class="pdxtl-row">' +
         '<div class="pdxtl-head"><span class="pdxtl-date">' + esc(plainDate(e.date) || 'Date not on file') + '</span>' +
-        (dir ? '<span class="pdxtl-dir d-' + esc(e.direction) + '">' + esc(dir) + '</span>' : '') +
+        (dir ? '<span class="pdxtl-dir d-' + esc(e.unclear ? 'unclear' : e.direction) + '">' + esc(dir) + '</span>' : '') +
         tags.join('') + '</div>' +
         (e.quote ? '<p class="pdxtl-quote">' + esc(e.quote) + '</p>' : '') +
         (link ? '<div class="pdxtl-srcline">' + link + (e.sourceType ? ' <span class="pdxtl-type">· ' + esc(e.sourceType) + '</span>' : '') + '</div>' : '') +

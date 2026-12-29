@@ -359,7 +359,7 @@
   // choice and not a fact about the record — see the note inside resolveIssue.
   // Does the site actually ship this issue key? ISSUE_MAP is alignment-tool.js's
   // register of every issue key on the site — 121 of them. CORE_NATIONAL_ISSUES is
-  // the THIRTEEN CORES those keys are filed under, and since September 2026 it is
+  // the FOURTEEN CORES those keys are filed under, and since September 2026 it is
   // the whole register rather than a curation of it: every published key has
   // exactly one parent, so `lands_preserve` — a shipped key with a label, a chip
   // and four mapped measures — is a child chip on the Climate, Energy & Land
@@ -2984,7 +2984,7 @@
   // ══════════════════════════════════════════════════════════════════════════
   // OPEN ANY TRACKED KEY
   // ══════════════════════════════════════════════════════════════════════════
-  // The shelf stays thirteen cores, because thirteen is what a reader can scan.
+  // The shelf stays fourteen cores, so a reader can scan it.
   // What thirteen chips cannot be is the whole register — 121 keys — so the desk
   // also carries a control that opens ANY tracked key by name. Every published key
   // now also sits under exactly one core (see the parent table in
@@ -3091,7 +3091,7 @@
   }
 
   // ── THE SUB-KEY SHELF ─────────────────────────────────────────────────────
-  // A bundle is thirteen curated groups of keys, and the ledger reads ONE key: a
+  // A bundle is fourteen curated groups of keys, and the ledger reads ONE key: a
   // person's formal record on `housing` and on `tariffs_china` are two different
   // records and merging them into a bundle-level band would be a characterisation
   // nothing in the engine produced. So a bundle prints its member keys and the

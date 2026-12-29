@@ -92,7 +92,7 @@
     var steps = [
       '<b>Does it keep coming up?</b> ' + esc(keyCount({ details: d })) + ' page' + (keyCount({ details: d }) === 1 ? '' : 's') + ' from ' + esc(+d.people_count || 0) + ' politician' + ((+d.people_count || 0) === 1 ? '' : 's') + '. The rule of thumb is 3 or more people, with a clear direction (support or oppose) and an edge that does not blur into a nearby key.',
       '<b>Parent or new key?</b> ' + (d.parent ? 'It looks like a narrower version of <b>' + esc(d.parent) + '</b>. If it points the same way, add it as a child of that key (<code>parent:</code>) instead of a new top-level key.' : 'No clear parent was found' + (d.nearest_key ? '; the closest key is <b>' + esc(d.nearest_key) + '</b>' : '') + '. Check the nearest keys before adding a new top-level one.'),
-      '<b>Family:</b> ' + (fam ? esc(fam) + ' (' + (d.family_basis === 'nearest_key' ? 'from the closest key' : 'from the page topic, a weaker guess') + ')' : 'none suggested') + '. A key sits under exactly one of the 13 families.',
+      '<b>Family:</b> ' + (fam ? esc(fam) + ' (' + (d.family_basis === 'nearest_key' ? 'from the closest key' : 'from the page topic, a weaker guess') + ')' : 'none suggested') + '. A key sits under exactly one of the 14 families.',
       '<b>Add it:</b> both topic lists (<code>alignment-tool.js</code> and <code>issue-map.js</code>), regenerate the key lists, add its word list, set the family and color, and run the key tests.',
       '<b>Backfill:</b> re-tag already-mapped bills that fit the new key (the catch-up job only tags bills with no topic). Old Evidence Locker items only re-read it after a scorer rules-version bump, which needs the owner’s OK.'
     ];

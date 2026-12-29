@@ -947,7 +947,7 @@
   }
 
   // ── FAMILY SCORES · FOR READING ONLY ──────────────────────────────────────
-  // One figure per core topic family (the thirteen in CORE_NATIONAL_ISSUES), made
+  // One figure per core topic family (the fourteen in CORE_NATIONAL_ISSUES), made
   // from the issues THIS read already tested and filed under that family. Same
   // formula as the headline — round(100 × (Backed up + ½ Mixed) ÷ tested) — and
   // the same two floors, applied inside the family: MIN_TESTED_ITEMS tested issues
