@@ -3272,6 +3272,14 @@
           { date:'2019-07-11', direction:'oppose', quote:'“I am not a fan of Bitcoin and other Cryptocurrencies, which are not money, and whose value is highly volatile and based on thin air.”', sourceUrl:'https://x.com/realDonaldTrump/status/1149472282584072192', sourceType:'X post (his own account, @realDonaldTrump)', sourceLabel:'His own X post, July 11, 2019' },
           { date:'2024-07-27', direction:'support', campaign:true, quote:'“This afternoon, I\'m laying out my plan to ensure that the United States will be the crypto capital of the planet and the bitcoin superpower of the world, and we\'ll get it done.”', sourceUrl:'https://www.youtube.com/watch?v=9UxAUryUKXM&t=880s', sourceType:'video of campaign speech (Bitcoin Magazine full-speech upload)', sourceLabel:'Bitcoin Magazine: Donald Trump Bitcoin 2024 Keynote Speech, July 27, 2024', timestamp:'14:40' }
         ] },
+      // ── Trump ledger: lobbying ban promise, Oct. 17, 2016 Green Bay ethics reform speech ──
+      { topic:"Lobbying Revolving Door", icon:"🚪", pos:"support", issueKey:"lobbying_revolving_door", issueStance:"support", claim:'campaign',
+        text:"Promised a five-year lobbying ban for former executive branch officials. In his ethics reform speech in Green Bay on Oct. 17, 2016, he said, \"I am going to re-institute a 5-year ban on all executive branch officials lobbying the government for 5 years after they leave government service.\" He added, \"I am going to ask Congress to pass this ban into law so that it cannot be lifted by executive order.\"",
+        evidence:"The American Presidency Project, Remarks at the KI Convention Center in Green Bay, Wisconsin, Oct. 17, 2016.",
+        source:{label:"The American Presidency Project — Remarks at the KI Convention Center in Green Bay, Wisconsin, Oct. 17, 2016", url:"https://www.presidency.ucsb.edu/documents/remarks-the-ki-convention-center-green-bay-wisconsin-0"},
+        sources:[
+          { type:'campaign speech (The American Presidency Project)', label:'The American Presidency Project — Remarks at the KI Convention Center in Green Bay, Wisconsin, Oct. 17, 2016', date:'2016-10-17', link:'https://www.presidency.ucsb.edu/documents/remarks-the-ki-convention-center-green-bay-wisconsin-0', excerpt:'"First: I am going to re-institute a 5-year ban on all executive branch officials lobbying the government for 5 years after they leave government service. I am going to ask Congress to pass this ban into law so that it cannot be lifted by executive order."' }
+        ] },
     ],
     cox: [
       { topic:'Water & Great Salt Lake', icon:'💧', pos:'support', issueKey:'water', issueStance:'support',
