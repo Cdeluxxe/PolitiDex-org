@@ -1075,3 +1075,22 @@ li.d1-led-p.d1-pg-off { display: none !important; }
 /* Bill list paging: first 15, then "Show more (N)". */
 li.d1-led-b.d1-bpg-off { display: none !important; }
 .d1-led-bmore { display: block; width: 100%; margin: 0.7rem 0 0.4rem; min-height: 2.6rem; }
+
+/* One colour per bill status, and filter chips in their badges' colours. */
+.d1-led-law.is-vetoed { color: #fdba74; background: rgba(251, 146, 60, 0.13); border-color: rgba(251, 146, 60, 0.45); }
+.d1-led-law.is-passed_house, .d1-led-law.is-passed_senate, .d1-led-law.is-passed_both { color: #fde68a; background: rgba(245, 200, 66, 0.12); border-color: rgba(245, 200, 66, 0.45); }
+.d1-led-law.is-adopted, .d1-led-law.is-agreed_to, .d1-led-law.is-confirmed { color: #93c5fd; background: rgba(96, 165, 250, 0.14); border-color: rgba(96, 165, 250, 0.45); }
+.d1-led-law.is-issued { color: #c4b5fd; background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.45); }
+.d1-led-law.is-pending, .d1-led-law.is-introduced { color: #5eead4; background: rgba(45, 212, 191, 0.1); border-color: rgba(45, 212, 191, 0.4); }
+.d1-led-lawtab[data-d1-lawf="law"] { color: #bbf7d0; background: rgba(74, 222, 128, 0.14); border-color: rgba(74, 222, 128, 0.45); }
+.d1-led-lawtab[data-d1-lawf="law"].is-on { color: #0b1220; background: #bbf7d0; border-color: #bbf7d0; }
+.d1-led-lawtab[data-d1-lawf="not"] { color: #dbe4f3; background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.38); }
+.d1-led-lawtab[data-d1-lawf="not"].is-on { color: #0b1220; background: #dbe4f3; border-color: #dbe4f3; }
+.d1-led-lawtab[data-d1-lawf="exec"] { color: #c4b5fd; background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.45); }
+.d1-led-lawtab[data-d1-lawf="exec"].is-on { color: #0b1220; background: #c4b5fd; border-color: #c4b5fd; }
+.d1-led-lawtab[data-d1-stancef="supported"] { color: #86efac; background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.34); }
+.d1-led-lawtab[data-d1-stancef="supported"].is-on { color: #0b1220; background: #86efac; border-color: #86efac; }
+.d1-led-lawtab[data-d1-stancef="opposed"] { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.34); }
+.d1-led-lawtab[data-d1-stancef="opposed"].is-on { color: #0b1220; background: #fca5a5; border-color: #fca5a5; }
+.d1-led-lawtab[data-d1-stancef="neutral"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.14); border-color: rgba(148, 163, 184, 0.36); }
+.d1-led-lawtab[data-d1-stancef="neutral"].is-on { color: #0b1220; background: #cbd5e1; border-color: #cbd5e1; }
