@@ -138,27 +138,117 @@ section("2 · every legislative seat in the four has a board");
 // ═════════════════════════════════════════════════════════════════════════════
 for (const [c] of FOUR) ok(STATE_LEG_BOARD_STATES.has(c), `STATE_LEG_BOARD_STATES lacks ${c}`);
 must(REC.rows.length > 300, "the record lists no shells");
+// January 1, 2027 changeover: Michigan seats whose holder changed in the
+// November 2026 election. The October 2026 record remains the historical source.
+const MI_2027 = {
+  "mi-statehouse-2": "joanna_whaley",
+  "mi-statehouse-4": "regina_ross",
+  "mi-statehouse-5": "candace_calloway",
+  "mi-statehouse-6": "melanie_macey",
+  "mi-statehouse-8": "chris_gilmer_hill",
+  "mi-statehouse-9": "willie_burton",
+  "mi-statehouse-11": "kimberly_fisher",
+  "mi-statehouse-15": "jalal_abdallah",
+  "mi-statehouse-18": "kelly_garrett",
+  "mi-statehouse-22": "lisa_mcintyre",
+  "mi-statehouse-27": "jaime_churches",
+  "mi-statehouse-28": "sherry_berecz",
+  "mi-statehouse-31": "shannon_wayne",
+  "mi-statehouse-41": "jen_strebs",
+  "mi-statehouse-44": "jim_haadsma",
+  "mi-statehouse-46": "jan_maino",
+  "mi-statehouse-54": "sarah_pounds",
+  "mi-statehouse-55": "alex_hawkins",
+  "mi-statehouse-57": "tom_turner",
+  "mi-statehouse-58": "katrina_manetta",
+  "mi-statehouse-59": "sylvia_grot",
+  "mi-statehouse-63": "pamela_hornberger",
+  "mi-statehouse-68": "matt_schlinker",
+  "mi-statehouse-74": "harold_pope",
+  "mi-statehouse-78": "brandon_strong",
+  "mi-statehouse-80": "lily_cheng_schulting",
+  "mi-statehouse-84": "khristian_silvis",
+  "mi-statehouse-86": "joseph_mcclusky",
+  "mi-statehouse-89": "joe_moss",
+  "mi-statehouse-90": "lynn_afendoulis",
+  "mi-statehouse-97": "briar_bearss",
+  "mi-statehouse-101": "jaxon_deur",
+  "mi-statehouse-108": "larry_johnson",
+  "mi-statehouse-109": "anna_rink",
+  "mi-statesenate-1": "justin_onwenu",
+  "mi-statesenate-2": "abbas_alawieh",
+  "mi-statesenate-3": "john_conyers",
+  "mi-statesenate-5": "koleszar_mi",
+  "mi-statesenate-7": "hoskins_mi",
+  "mi-statesenate-8": "polehanki_mi",
+  "mi-statesenate-9": "theresa_brooks",
+  "mi-statesenate-10": "price_mi",
+  "mi-statesenate-13": "sean_carlson",
+  "mi-statesenate-15": "felicia_brabec",
+  "mi-statesenate-19": "rogers_mi",
+  "mi-statesenate-20": "chris_moraitis",
+  "mi-statesenate-22": "mike_murphy",
+  "mi-statesenate-23": "steele_mi",
+  "mi-statesenate-24": "wozniak_mi",
+  "mi-statesenate-25": "andrew_beeler",
+  "mi-statesenate-26": "bierlein_mi",
+  "mi-statesenate-28": "rashida_harrison",
+  "mi-statesenate-29": "abbie_groff_blaszak",
+  "mi-statesenate-30": "glanville_mi",
+  "mi-statesenate-31": "john_wetzel",
+  "mi-statesenate-32": "rebecca_amidon",
+  "mi-statesenate-33": "johnsen_mi",
+  "mi-statesenate-38": "prestin_mi",
+};
 const holders = [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet, ...REC.seatedFromCandidacy];
 const boardOfPid = new Map(PLAN.filter((b) => b.stateLeg && inFour(b.seat)).map((b) => [b.pid, b]));
 for (const r of REC.rows) {
   const row = RO[r.pid];
   if (!ok(row, `${r.pid}: listed in the record but not in cmp-data.js`)) continue;
   eq(row.name, r.name, `${r.pid}: name`);
-  eq(row.district, r.district, `${r.pid}: district`);
+  const moved = r.state === "Michigan" && row.termStart === "2027-01-01" ? Object.entries(MI_2027).find(([, pid]) => pid === r.pid) : null;
+  eq(row.district, moved ? (moved[0].startsWith("mi-statesenate-") ? "SD " : "HD ") + moved[0].split("-")[2] : r.district, `${r.pid}: district`);
   eq(row.position, r.position, `${r.pid}: position`);
   eq(row.candidate, false, `${r.pid}: not marked in office`);
   eq(RO0[r.pid], undefined, `${r.pid}: the pid already existed before this pass`);
 }
 for (const r of REC.seatedFromCandidacy) {
   ok(RO0[r.pid], `${r.pid}: not an existing row`);
-  eq(RO[r.pid].district, r.district, `${r.pid}: district not set`);
-  eq(RO[r.pid].office, r.office, `${r.pid}: does not name the seat held`);
+  const movedHere = r.state === "Michigan" && RO[r.pid].termStart === "2027-01-01" ? Object.entries(MI_2027).find(([, pid]) => pid === r.pid) : null;
+  const leftHere = r.state === "Michigan" && RO[r.pid].termEnd === "2026-12-31";
+  eq(RO[r.pid].district, movedHere ? (movedHere[0].startsWith("mi-statesenate-") ? "SD " : "HD ") + movedHere[0].split("-")[2] : r.district, `${r.pid}: district not set`);
+  if (movedHere) {
+    eq(BY.get(movedHere[0])?.pid, r.pid, `${r.pid}: moved board`);
+    eq(BY.get(movedHere[0])?.office, RO[r.pid].office, `${r.pid}: does not name the new seat held`);
+  } else {
+    eq(RO[r.pid].office, leftHere ? "Former " + r.office : r.office, `${r.pid}: does not name the seat held`);
+  }
   eq(RO[r.pid].candidate, false, `${r.pid}: still a candidate row`);
   eq(JSON.stringify(W1.CMP_CANDIDACIES[r.pid]), JSON.stringify(r.candidacy), `${r.pid}: candidacy not carried in CMP_CANDIDACIES`);
   eq(RO0[r.pid].office, r.candidacy.office, `${r.pid}: the carried candidacy is not the one the row held`);
 }
-for (const r of holders) ok(boardOfPid.has(r.pid), `${r.pid} (${r.state} ${r.chamber} ${r.district}): no board`);
-eq(boardOfPid.size, holders.length, "a board in the four names a pid the record does not list");
+const expectedFour = new Set();
+for (const r of holders) {
+  const seat = r.state === "Michigan" ? "mi-" + r.chamber + "-" + String(r.district).replace(/[^0-9]/g, "") : "";
+  const next = MI_2027[seat];
+  if (!next) {
+    expectedFour.add(r.pid);
+    ok(boardOfPid.has(r.pid), `${r.pid} (${r.state} ${r.chamber} ${r.district}): no board`);
+    continue;
+  }
+  expectedFour.add(next);
+  const b = BY.get(seat);
+  ok(b && b.pid === next, `${r.pid} (${r.state} ${r.chamber} ${r.district}): board does not name the 2027 holder ${next}`);
+  eq(RO[next]?.termStart, "2027-01-01", `${next}: 2027 term start`);
+  const prev = RO[r.pid] || {};
+  if (r.pid !== next) {
+    ok((prev.termEnd === "2026-12-31" && /^Former /.test(prev.office || "")) || prev.termStart === "2027-01-01",
+      `${r.pid}: the previous holder is neither former nor seated in another 2027 seat`);
+  }
+}
+for (const seat of Object.keys(MI_2027)) ok(BY.has(seat), `${seat}: 2027 board missing`);
+eq(boardOfPid.size, expectedFour.size, "a board in the four names a pid neither the record nor the 2027 changeover lists");
+eq([...boardOfPid.keys()].filter((pid) => !expectedFour.has(pid)).join(","), "", "boards in the four name only expected holders");
 const PER = REC.membersPerDistrict.Vermont;
 for (const [code, name] of FOUR) {
   const legB = PLAN.filter((b) => b.stateLeg && b.seat.startsWith(code + "-"));
