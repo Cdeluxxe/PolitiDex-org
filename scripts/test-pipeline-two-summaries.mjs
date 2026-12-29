@@ -57,7 +57,7 @@ t("new intake uses the corrected generator", () => {
 });
 
 t("backfill changes only unchanged Pipeline Two summaries", () => {
-  const sql = fs.readFileSync(new URL("../netlify/database/migrations/20270101001093_pipeline_two_plain_summaries.sql", import.meta.url), "utf8");
+  const sql = fs.readFileSync(new URL("../netlify/database/migrations/20270101001104_pipeline_two_plain_summaries.sql", import.meta.url), "utf8");
   const statements = sql.split("--> statement-breakpoint");
   const updates = statements.filter((s) => /UPDATE pdx_/.test(s));
   assert.equal(updates.length, 3);
