@@ -320,10 +320,22 @@ for (const m of read("db/newly-elected-stated-2026-11.json").members || []) {
   if (keys.length) person_pairs[m.pid] = keys;
 }
 
-// Rows that were already rotating keep their configured pages and tier, but
+// Rows that were already rotating keep their configured pages, but
 // their stance flag follows the current stance data on every regeneration.
 const stance_flags = Object.fromEntries([...core.ROSTER]
   .map((r) => [r.politician_id, hasStances(r.politician_id)])
+  .sort(([a], [b]) => a.localeCompare(b)));
+
+// Priority follows the same data: a board plus several stated positions is
+// tier 1, a board or any stated position is tier 2, otherwise tier 3.
+const roster_tiers = Object.fromEntries([...core.ROSTER]
+  .filter((r) => !r.full_roster)
+  .map((r) => {
+    const pid = r.politician_id;
+    const board = hasBoard(pid);
+    const tier = board && (STANCE_COUNT[pid] || 0) >= core.SEVERAL_STANCES ? 1 : (board || hasStances(pid)) ? 2 : 3;
+    return [pid, tier];
+  })
   .sort(([a], [b]) => a.localeCompare(b)));
 
 const pages = politicians.reduce((n, r) => n + r.sources.length, 0);
@@ -350,6 +362,7 @@ const doc = {
   issue_pairs,
   person_pairs,
   stance_flags,
+  roster_tiers,
 };
 const text = JSON.stringify(doc, null, 1) + "\n";
 if (process.argv.includes("--check")) {

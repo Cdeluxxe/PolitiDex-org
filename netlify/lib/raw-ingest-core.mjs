@@ -881,19 +881,17 @@ export const TIER0_APPLIED = POOL_EXPANSION_APPLIED && tier0FromEnv(typeof proce
 export const TIER0_RANK = new Map(ZERO_STANCE_QUEUE_PIDS.map((pid, idx) => [pid, idx]));
 
 // The 13 politicians the rotation covered before the roster-priority pass.
-// Generated stance flags keep fixed and requested roster rows current when new
-// stance cards arrive. Tiers are left as configured.
+// Generated stance flags and tiers keep fixed and requested roster rows current
+// when new stance cards arrive. Their configured pages stay unchanged.
 if (POOL_EXPANSION_APPLIED) {
   const flags = new Map(Object.entries(POOL_EXPANSION.stance_flags || {}));
-  for (const r of ROSTER) {
-    if (flags.has(r.politician_id)) {
-      const flag = flags.get(r.politician_id);
-      if (r.has_stances !== flag) {
-        const i = ROSTER.indexOf(r);
-        // Do not mutate the imported source modules' objects.
-        ROSTER[i] = { ...r, has_stances: flag };
-      }
-    }
+  const tiers = new Map(Object.entries(POOL_EXPANSION.roster_tiers || {}));
+  for (let i = 0; i < ROSTER.length; i++) {
+    const r = ROSTER[i];
+    const has = flags.has(r.politician_id) ? flags.get(r.politician_id) : r.has_stances;
+    const tier = !r.full_roster && tiers.has(r.politician_id) ? tiers.get(r.politician_id) : r.tier;
+    // Do not mutate the imported source modules' objects.
+    if (r.has_stances !== has || r.tier !== tier) ROSTER[i] = { ...r, has_stances: has, tier };
   }
 }
 
