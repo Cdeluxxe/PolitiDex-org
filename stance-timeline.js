@@ -1030,6 +1030,7 @@
     // Words vs. action (10) and Quick proof (14), which opens with both quotes.
     // Only sheets that hold the card are rearranged.
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-stance,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxgap-hmeta>.pdxgap-cov,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig,#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-qp{grid-column:1 / -1;grid-row:auto}' +
+    '#pdxc-gap-back .pdxgap-sheet .pdxgap-body>.pdxtl-sheetflip{order:9;grid-column:1 / -1}' +
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-qp{order:14}' +
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip)>.pdxgap-sig{order:15;margin-top:.45rem}' +
     '#pdxc-gap-back .pdxgap-sheet .pdxgap-body:has(>.pdxtl-sheetflip) .pdxlg-find .pdxtl-flip-pill{display:none}' +

@@ -150,7 +150,7 @@ ok(!/pdxgap-party\{[\s\S]{0,400}?display:(inline|flex)/.test(css), "redesign doe
 
 // ── 3 · source guards ──────────────────────────────────────────────────────
 ok(/No party chip \(site rule\)/.test(cs), "_gapSubHtml still documents the no-party-chip site rule");
-ok(/_gapBranchPillHtml\(issueKey\) \+\s*\n\s*_issueTitleHtml\(/.test(cs), "branch pill is rendered directly before the issue title");
+ok(/_gapBranchPillHtml\(issueKey, pid, lbl\) \+\s*\n\s*_issueTitleHtml\(/.test(cs), "branch pill is rendered directly before the issue title");
 
 if (failures.length) {
   console.error(`✗ issue share-card redesign: ${failures.length} failure(s), ${passed} passed`);

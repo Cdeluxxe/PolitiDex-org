@@ -436,7 +436,8 @@ test("Trump issue sheet header shows both positions on flipped topics only", () 
   assert.match(bt, /Was against Bitcoin and crypto \(2019\), now backs Bitcoin and crypto \(2024\)/);
   assert.match(bt, /pdxtl-flip-label/);
   assert.match(bt, /Scored against the 2024 campaign promise/);
-  assert.ok(bt.indexOf("pdxtl-flip-basis") < bt.indexOf("data-pdxtl-sheetflip"), "basis line sits above the Changed stance block");
+  const blk = (/<section class="pdxtl-sheetflip[^"]*"[\s\S]*?<\/section>/.exec(bt) || [""])[0];
+  assert.ok(blk.indexOf("pdxtl-flip-label") > 0 && blk.indexOf("pdxtl-flip-label") < blk.indexOf("pdxtl-flip-basis"), "basis line sits under the label inside the Changed stance card");
   const ep = withFlip.PDXConsistency.gapViewHtml("trump", "epstein_files_transparency");
   assert.equal((ep.match(/Scored against the 2024 campaign promise/g) || []).length, 1);
   // A topic with no flip keeps its plain stated stance.
@@ -445,6 +446,74 @@ test("Trump issue sheet header shows both positions on flipped topics only", () 
   assert.doesNotMatch(tips, /pdxtl-flip-label|pdxtl-flip-basis/);
   assert.equal(withFlip.PDXConsistency.officialRecord("trump", "bitcoin_crypto_support").score, 57);
   assert.equal(withFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 20);
+});
+
+test("compact Changed stance card holds the label and a folded explanation, not the quotes", () => {
+  const pid = put([{ ...A, campaign: true }, C]);
+  const h = TL.sheetFlipHtml(pid, "gov_transparency", { compact: true, basis: "support", noteAbove: true, advances: 2, opposes: 1, score: 29 });
+  assert.match(h, /pdxtl-sheetflip-compact/);
+  assert.match(h, /Changed stance/);
+  assert.match(h, /Stated: Was supporting \(2024\), now opposes \(2025\)/);
+  assert.match(h, /Scored against the 2024 campaign promise/);
+  assert.match(h, /<details class="pdxtl-sheetflip-how" data-pdxtl-how="1"><summary>How this is scored/);
+  assert.doesNotMatch(h, /<details[^>]* open/);
+  assert.match(h, /<details[\s\S]*They ran on the earlier position[\s\S]*<\/details>/);
+  assert.ok(!h.includes(A.quote) && !h.includes(C.quote));
+  assert.match(TL.sheetFlipHtml(pid, "gov_transparency"), /data-pdxtl-how="1"/);
+});
+
+test("Quick proof flip items carry both positions with dates, pills and sources", () => {
+  const pid = put([{ ...A, campaign: true }, C]);
+  const h = TL.flipProofHtml(pid, "gov_transparency", { basis: "support" });
+  assert.ok(h.indexOf("Earlier position · 2024") > 0 && h.indexOf("Earlier position · 2024") < h.indexOf("Later position · 2025"));
+  assert.match(h, /pdxtl-dir d-support/);
+  assert.match(h, /pdxtl-dir d-oppose/);
+  assert.ok(h.includes(A.sourceUrl) && h.includes(C.sourceUrl));
+  assert.match(h, /Jan\. 10, 2024/);
+  assert.match(h, /data-pdxgap-qp-quote="1"[^>]*>“The government should release all of these records\.”/);
+  assert.equal((h.match(/data-pdxgap-qp-quote="1"/g) || []).length, 1);
+  const plain = put([A, B]);
+  assert.equal(TL.flipProofHtml(plain, "gov_transparency"), "");
+  assert.equal(TL.repeatsFlipQuote(plain, "gov_transparency", A.sourceUrl, A.quote), false);
+});
+
+test("repeatsFlipQuote spots copies of either flip quote", () => {
+  const long = s("2025-02-10", "oppose", "I think these records must stay sealed for the safety of everyone involved in this matter.");
+  const pid = put([{ ...A, campaign: true }, long]);
+  const rep = (u, t) => TL.repeatsFlipQuote(pid, "gov_transparency", u, t);
+  assert.equal(rep(A.sourceUrl, ""), true);
+  assert.equal(rep("", "He said: “The government should release all of these records.”"), true);
+  assert.equal(rep("", "Later: these records must stay sealed for the safety of everyone…"), true);
+  assert.equal(rep(B.sourceUrl, B.quote), false);
+});
+
+test("Trump flipped sheets show each flip quote once, inside Quick proof", () => {
+  const qp = (h) => (/<section class="pdxgap-qp"[\s\S]*?<!--\/pdxgap-qp-->/.exec(h) || [""])[0];
+  for (const [key, bits] of [["bitcoin_crypto_support", ["not a fan of Bitcoin", "crypto capital of the planet"]], ["epstein_files_transparency", ["Yeah, I would", "really time for the country"]]]) {
+    const h = withFlip.PDXConsistency.gapViewHtml("trump", key);
+    const q = qp(h);
+    assert.match(q, /Quick proof<\/div><div class="pdxgap-qp-g" data-pdxgap-qp-g="evidence"><div class="pdxgap-qp-lead pdxtl-flipproof"/);
+    for (const b of bits) assert.equal(q.split(b).length - 1, 1, key + ": " + b);
+    const blk = (/<section class="pdxtl-sheetflip[^"]*"[\s\S]*?<\/section>/.exec(h) || [""])[0];
+    assert.doesNotMatch(blk, /pdxtl-quote/);
+    assert.equal((h.match(/class="pdxgap-stance/g) || []).length, 1);
+  }
+  const tips = withFlip.PDXConsistency.gapViewHtml("trump", "no_tax_on_tips");
+  assert.doesNotMatch(tips, /pdxtl-flipproof|pdxtl-sheetflip|data-pdxtl-how/);
+  assert.match(tips, /<div class="pdxgap-qp-lead" data-pdxgap-qp-lead="1"><blockquote class="pdxgap-qp-quote"/);
+});
+
+test("issue sheet header shows the core topic above the issue", () => {
+  const win = makeSandbox();
+  const sb = vm.createContext(win);
+  for (const f of [...FILES, "issue-map.js", "issue-colors.js", "pdx-issue-family.js"]) vm.runInContext(R(f), sb, { filename: f });
+  const h = win.PDXConsistency.gapViewHtml("trump", "epstein_files_transparency");
+  assert.match(h, /<span class="pdxgap-branch pdxc-ic pdxgap-tree" data-pdxgap-branch="transparency_ethics"[^>]*><a class="pdxgap-tree-core" href="\/i\/transparency_ethics/);
+  assert.ok(h.indexOf("Core Topic") > 0 && h.indexOf("Core Topic") < h.indexOf('class="pdxgap-title'));
+  assert.match(R("consistency.js"), /\.pdxgap-tree\+\.pdxgap-titlerow::before/);
+  const self = win.PDXConsistency.gapViewHtml("trump", "election_integrity");
+  assert.match(self, /pdxgap-tree-self/);
+  assert.doesNotMatch(self, /pdxgap-tree-name/);
 });
 
 console.log((process.exitCode ? "✗" : "✓") + " stance timeline: " + passed + " tests passed");

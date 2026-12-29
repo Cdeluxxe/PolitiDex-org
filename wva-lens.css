@@ -1420,7 +1420,7 @@ section.pdxv3-finance-mod:not(#hero) {
 .pdxv3-exec-row .pdxv3-exec-toggles .pdxv3-deck-pct { font-size: 18px; line-height: 1; }
 .pdxv3-exec-row .pdxv3-exec-toggles button.pdxv3-lens-btn::after { content: ""; order: 1; flex-basis: 100%; height: 0; }
 .pdxv3-exec-row .pdxv3-exec-toggles .ct { order: 2; font-family: 'Barlow Condensed', Barlow, system-ui, sans-serif; font-size: 11.5px; line-height: 1.15; white-space: nowrap; }
-.pdxv3-exec-row .pdxv3-exec-toggles .pdxv3-lens-checks::before { content: "· "; }
+.pdxv3-exec-row .pdxv3-exec-toggles .pdxv3-lens-checks { }
 .pdxv3-lens-wrap[data-pdxv3-exec-lenses] .pdxv3-lens-note .pdx-early-note { text-align: left; font-size: 11.5px; }
 .pdxv3-execinfo { display: inline-flex; flex: none; align-items: center; }
 .pdxv3-hm .pdxv3-execinfo button.pdxv3-execinfo-btn, button.pdxv3-execinfo-btn {
