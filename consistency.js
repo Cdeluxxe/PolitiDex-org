@@ -17924,6 +17924,7 @@
     return '<div class="pdxlg-find" style="--c:' + f.color + '">' +
       '<span>' + esc(findLabel) + '</span>' +
       (f.q ? '<span class="pdxlg-find-q">' + esc('— ' + f.q) + '</span>' : '') +
+      _gapFlipPillHtml(r && r.pid, r && r.key) +
     '</div>';
   }
 
@@ -23872,6 +23873,36 @@
     return '<style data-pdxgap-isc-skin="1">#pdxc-gap-back .pdxgap-sheet{' + style + '}</style>';
   }
 
+  // CHANGED STANCE block and pill for the issue sheet (stance-timeline.js owns
+  // the flip detection and the markup). Display only; scoring is untouched.
+  function _gapFlipPillHtml(pid, issueKey) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!pid || !issueKey || !TL || typeof TL.flipPillHtml !== 'function') return '';
+      return TL.flipPillHtml(pid, issueKey) || '';
+    } catch (e) { return ''; }
+  }
+  function _gapChangedStanceHtml(pid, issueKey, row, t) {
+    try {
+      var TL = window.PDXStanceTimeline;
+      if (!TL || typeof TL.sheetFlipHtml !== 'function' || typeof TL.flipFor !== 'function') return '';
+      var f = TL.flipFor(pid, issueKey);
+      if (!f) return '';
+      var opts = {};
+      var score = row && row.verdict && typeof row.verdict.score === 'number' ? row.verdict.score : null;
+      if (score === null) { try { var ov = officialIssue(pid, issueKey); if (ov && typeof ov.score === 'number') score = ov.score; } catch (e2) {} }
+      if (typeof score === 'number') opts.score = score;
+      if (t && t.acts > 0 && !_DOS_LEDGER_NO_SIDE[issueKey]) {
+        var adv = Number(t.advances) || 0, opp = Number(t.opposes) || 0;
+        // The current stance is the later position of the flip. "For issue" backs a
+        // stance that supports the issue; "against issue" backs one that opposes it.
+        opts.backs = f.direction === 'oppose' ? opp : adv;
+        opts.judged = adv + opp;
+      }
+      return TL.sheetFlipHtml(pid, issueKey, opts) || '';
+    } catch (e) { return ''; }
+  }
+
   function _gapViewHtml(pid, issueKey) {
     var off = officialIssue(pid, issueKey);
     var say = saydoIssue(pid, issueKey);
@@ -24032,6 +24063,7 @@
     // sits after the stance and the record door, never ahead of them.
     var _noSide = false;
     try { _noSide = _lgOn && _dosFinding(_dosRow, _lgT).rule === 'no_side'; } catch (e) { _noSide = false; }
+    if (!_lgOn) _verdictHtml = (_verdictHtml || '') + _gapFlipPillHtml(pid, issueKey);
     var _metaHtml = (stance || '') + _verdictHtml;
     var head =
       '<div class="pdxgap-h pdxgap-h2">' +
@@ -24294,6 +24326,10 @@
       // stated line and / or a record line for each, then WHERE THIS CONFLICTS.
       // Read-only; each part is '' when it has nothing to say.
       _gapSignalHtml(_st) +
+      // CHANGED STANCE (stance-timeline.js): when this topic holds a flip, the
+      // earlier and later positions and why the verdict carries the flip, right
+      // under the stated stance and before Words vs. action. '' when there is none.
+      _gapChangedStanceHtml(pid, issueKey, _dosRow, _lgT) +
       // THE FORMAL RECORD FIRST — the section header, the tally and the ledger,
       // then Related issues and Evidence below it.
       '<div class="pdxgap-sec-h pdxgap-recsec" data-pdxgap-sec="record">Formal record</div>' +

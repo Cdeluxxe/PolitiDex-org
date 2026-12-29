@@ -296,5 +296,45 @@ test("a flipped topic counts four times in the headline of every lens", () => {
   assert.ok(r.pct < base.pct);
 });
 
+
+test("issue sheet Changed stance block shows both positions and explains the flip penalty", () => {
+  const oppose2019 = s("2019-07-11", "oppose", "I am not a fan of Bitcoin and other Cryptocurrencies, which are not money.", { sourceUrl: "https://x.com/realDonaldTrump/status/1149472282584072192", sourceType: "X post", sourceLabel: "His own X post, July 11, 2019" });
+  const support2024 = s("2024-07-27", "support", "This afternoon, I'm laying out my plan to ensure that the United States will be the crypto capital of the planet.", { campaign: true, sourceUrl: "https://www.youtube.com/watch?v=9UxAUryUKXM&t=880s", sourceType: "video of campaign speech", sourceLabel: "Bitcoin 2024 Keynote Speech, July 27, 2024" });
+  const pid = put([oppose2019, support2024], "bitcoin_crypto_support");
+  const html = TL.sheetFlipHtml(pid, "bitcoin_crypto_support", { backs: 4, judged: 4, score: 57 });
+  assert.match(html, /data-pdxtl-sheetflip=/);
+  assert.match(html, /Changed stance/);
+  assert.match(html, /Earlier position · 2019/);
+  assert.match(html, /Against Bitcoin and crypto/);
+  assert.match(html, /I am not a fan of Bitcoin/);
+  assert.match(html, /His own X post, July 11, 2019/);
+  assert.match(html, /Later position · 2024/);
+  assert.match(html, /Backs Bitcoin and crypto/);
+  assert.match(html, /They ran on the earlier position, so the changed stance counts against them twice\./);
+  assert.match(html, /It weighs three times as much as one action inside this topic, so this topic reads Mixed record even though all 4 actions back the current stance \(Backs Bitcoin and crypto\), and the topic counts four times as much in their overall score\./);
+  assert.doesNotMatch(html, /promise/i);
+  assert.match(html, /no higher than Mixed record \(69%\)/);
+  assert.ok(html.indexOf("Earlier position") < html.indexOf("Later position"));
+  const pill = TL.flipPillHtml(pid, "bitcoin_crypto_support");
+  assert.match(pill, /Changed stance/);
+  // Not flipped: nothing is added.
+  const plain = put([support2024], "bitcoin_crypto_support");
+  assert.equal(TL.sheetFlipHtml(plain, "bitcoin_crypto_support"), "");
+  assert.equal(TL.flipPillHtml(plain, "bitcoin_crypto_support"), "");
+  // Split record: the sentence does not claim every action backs the stance.
+  const split = TL.sheetFlipHtml(pid, "bitcoin_crypto_support", { backs: 1, judged: 3, score: 20 });
+  assert.match(split, /1 of 3 actions back the current stance/);
+  assert.doesNotMatch(split, /all 3/);
+});
+
+test("issue sheet and topic row render the Changed stance block from the timeline", () => {
+  const c = R("consistency.js");
+  assert.match(c, /_gapSignalHtml\(_st\) \+\s*(\/\/[^\n]*\n\s*)*_gapChangedStanceHtml\(pid, issueKey, _dosRow, _lgT\)/);
+  assert.match(c, /_gapFlipPillHtml\(r && r\.pid, r && r\.key\)/);
+  const tlSrc = R("stance-timeline.js");
+  assert.match(tlSrc, /body\.insertAdjacentHTML\('afterbegin', sheetFlipHtml\(pid, key\)\)/);
+  assert.match(tlSrc, /sumPills\.insertAdjacentHTML\('beforeend', flipPillHtml\(pid, key\)\)/);
+});
+
 console.log((process.exitCode ? "✗" : "✓") + " stance timeline: " + passed + " tests passed");
 process.exit(process.exitCode || 0);
