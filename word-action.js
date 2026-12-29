@@ -565,7 +565,19 @@
   // ── THE ACTION TEST ────────────────────────────────────────────────────────
   // One word item in, one outcome out. Every 'tested' result carries a token that
   // came from the Official Record itself — this function classifies nothing.
+  // NO-SIDE GUARD (Dec 29, 2026). A key with no defined side is never scored: any
+  // key still in the no-side table stance-helpers.js publishes, and the *_balance
+  // family except gov_balance ("Balance the Budget" is a direction).
+  function noSideKey(key) {
+    var k = String(key || '');
+    if (!k) return false;
+    if (/_balance$/.test(k) && k !== 'gov_balance') return true;
+    var np = window._PDX_RD_NO_POLE;
+    return !!(np && Object.prototype.hasOwnProperty.call(np, k) && np[k]);
+  }
+  function noSideTest() { return { state: 'untested', reason: 'no_side', token: 'no_record' }; }
   function testOf(it, pid) {
+    if (noSideKey(it.issueKey)) return noSideTest();
     // Word that cannot carry a number, decided in the ledger: a position written
     // from the record itself, a signature issue with no issue key, or an issue
     // whose one scored slot is already taken. Reported as coverage, never as a
@@ -2756,6 +2768,7 @@
       out.eligible[r.key] = true; out.nEligible++;
     });
     Object.keys(out.eligible).forEach(function (k) {
+      if (noSideKey(k)) return;
       var r = rows[k];
       if (r && r.verdict && JUDGED_TOKENS[r.verdict.token] && (!r.verdict.basis || r.verdict.basis === 'action')) {
         out.tested[k] = rowTest(r);
@@ -2839,7 +2852,8 @@
       if (k && rep[k] === it) {
         it.scored = true;
         var row = set.rows[k];
-        if (set.tested[k]) it.test = set.tested[k];
+        if (noSideKey(k)) it.test = noSideTest();
+        else if (set.tested[k]) it.test = set.tested[k];
         else if ((prior && prior.reason === 'warming') ||
                  (row && row.verdict && row.verdict.token === 'pending')) {
           it.test = { state: 'untested', reason: 'warming', token: 'pending' };
@@ -2851,6 +2865,7 @@
         return;
       }
       it.scored = false;
+      if (noSideKey(k)) { it.test = noSideTest(); return; }
       if (prior && prior.state === 'untested') return;
       it.test = { state: 'untested', token: 'no_record',
                   reason: it.kind === 'position-derived' ? 'record_derived'
@@ -8752,6 +8767,8 @@
     // that bucketing. Published read-only so a harness can hold the chip's X, the
     // tally's N and the three result buckets to one population.
     sectionIssueSet: sectionIssueSet,
+    noSideKey: noSideKey,
+    testOf: testOf,
     outcomeBuckets: outcomeBuckets,
     // 📏 …AND THE REPAINT LIST THE FIGURE TRAVELS ON. Two surfaces printing one
     // object still hold different ages of it if they hear about the arrival at

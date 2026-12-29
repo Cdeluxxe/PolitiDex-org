@@ -635,11 +635,11 @@
           },
           {
             "issueKey": "yemen_policy",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
             "plain": "Vetoed the resolution directing withdrawal of U.S. forces from hostilities in Yemen that Congress had not authorized.",
-            "counts": "The resolution names Yemen as its subject, so the action taken on it is an act about Yemen as well as about restraint and war powers.",
-            "rationale": "Yemen is the resolution’s own subject: S.J. Res. 7 directed removal of United States Armed Forces from hostilities in the Republic of Yemen. Filed alongside the restraint and war-powers rows, not in place of them. The key names a country, so no side is read on it; the direction field records the resolution, as on the rows above."
+            "counts": "The resolution would have ended U.S. hostilities in Yemen, which opposes U.S. military action there. Vetoing it kept U.S. involvement in place.",
+            "rationale": "Yemen is the resolution’s own subject: S.J. Res. 7 directed removal of United States Armed Forces from hostilities in the Republic of Yemen. Filed alongside the restraint and war-powers rows, not in place of them."
           }
         ],
         "_issuesNote": "The restraint mapping is primary because a war-powers direction is that issue and nothing else. It is worth knowing what it does and does not do to the reading: the stated position on restraint is not directional, so this row lands in the 'action on file, no stated position' bucket and cannot be scored — but it takes that issue off 'no record at all', which is where it sat with the file holding no first-term action. The america_first_fp mapping is the one that can be checked, and it checks against a stated position written from second-term material that names none of these documents.",
@@ -811,11 +811,11 @@
           },
           {
             "issueKey": "iran_policy",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
             "plain": "Vetoed the resolution directing withdrawal of U.S. forces from hostilities against Iran that Congress had not authorized.",
-            "counts": "The resolution names Iran as its subject, so the action taken on it is an act about Iran as well as about restraint and war powers.",
-            "rationale": "Iran is the resolution’s own subject: S.J. Res. 68 directed removal of United States Armed Forces from hostilities against the Islamic Republic of Iran. Filed alongside the restraint and war-powers rows, not in place of them. The key names a country, so no side is read on it; the direction field records the resolution, as on the rows above."
+            "counts": "The resolution would have ended U.S. hostilities against Iran, which opposes pressure on Iran’s government. Vetoing it kept that pressure in place.",
+            "rationale": "Iran is the resolution’s own subject: S.J. Res. 68 directed removal of United States Armed Forces from hostilities against the Islamic Republic of Iran. Filed alongside the restraint and war-powers rows, not in place of them."
           }
         ],
         "_issuesNote": "Filed alongside S.J. Res. 7 rather than folded into it because they are a year apart, they concern different countries and each has its own returned-resolution history. The three arms-sale resolutions of July 2019 were treated the opposite way and left out — those were three near-identical documents on one day, and filing three rows for one decision would have inflated the count without adding a fact.",
@@ -2630,7 +2630,7 @@
             "isPrimary": false,
             "plain": "Authorized a 25 percent duty on goods from any country found to import Venezuelan oil, directly or indirectly.",
             "counts": "Venezuela is the order’s own subject: its one tool is aimed at the countries that buy Venezuela’s oil.",
-            "rationale": "Venezuela is the order’s own subject: issued under the International Emergency Economic Powers Act and the National Emergencies Act, it authorizes a 25 percent ad valorem duty on goods from any country determined to import Venezuelan oil, directly or indirectly, with the determination left to the Secretary of State. Filed alongside the Tariffs & Trade Authority row, not in place of it. The key names a country, so no side is read on it; the direction field records the order’s own action."
+            "rationale": "Venezuela is the order’s own subject: issued under the International Emergency Economic Powers Act and the National Emergencies Act, it authorizes a 25 percent ad valorem duty on goods from any country determined to import Venezuelan oil, directly or indirectly, with the determination left to the Secretary of State. Filed alongside the Tariffs & Trade Authority row, not in place of it."
           }
         ],
         "status": [
@@ -3613,14 +3613,6 @@
             "plain": "Declared a new national emergency so the United States could hold another government's oil revenue in Treasury custody, and named that country's economic and political stability an American foreign policy objective the order says must not fail.",
             "counts": "This issue tracks open-ended commitments abroad. The order makes another country's economic and political stability a named United States objective and puts the Treasury in custody of that country's oil revenue, for a period the order does not bound.",
             "rationale": "Section 1 finds that attachment or other judicial process against the covered funds “will substantially interfere with our critical efforts to ensure economic and political stability in Venezuela,” and that the failure of those efforts “would jeopardize major foreign policy objectives of the United States,” which the section lists as ending illegal immigration and illicit narcotics flows, “protecting American interests against malign actors such as Iran and Hezbollah,” and “bringing peace, prosperity, and stability to the Venezuelan people and to the Western Hemisphere more generally.” On that finding the order declares a national emergency under the International Emergency Economic Powers Act and the National Emergencies Act. Section 3 renders any attachment, judgment, lien, execution or garnishment against the covered funds null and void and bars any transfer of them except under a licence issued under the order. Section 4 finds the funds are property of that government, held by the United States “solely in a custodial and governmental capacity,” and “held pending sovereign disposition for public, governmental, or diplomatic purposes determined by the Secretary of State, on behalf of the Government of Venezuela.” Mapped as opposing the America-First chip because that chip is written around questioning open-ended commitments abroad, and this order takes one on: it makes another country’s stabilization a named United States objective and puts the Treasury in the position of custodian for that country’s resource revenue for a period the order does not bound."
-          },
-          {
-            "issueKey": "venezuela_policy",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Declared a national emergency over Venezuelan oil revenue held by the United States, voided any court attachment of it and held it in Treasury custody for the Government of Venezuela.",
-            "counts": "Venezuela is the order’s own subject: every section is addressed to funds the order finds are the property of the Government of Venezuela.",
-            "rationale": "Venezuela is the order’s own subject: section 1 finds that judicial process against the covered funds would interfere with efforts to ensure economic and political stability in Venezuela, section 3 renders any attachment, judgment, lien, execution or garnishment against them null and void, and section 4 holds them pending disposition on behalf of the Government of Venezuela. Filed alongside the America First row, not in place of it. The key names a country, so no side is read on it; the direction field records the order’s own action."
           }
         ],
         "status": [
@@ -7064,16 +7056,9 @@
         "publishedAt": "2025-07-29",
         "issues": [
           {
-            "issueKey": "homeless",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Directed federal action to encourage civil commitment of people with mental illness living on the streets, and to favor grant applicants that enforce bans on urban camping, loitering and open drug use.",
-            "rationale": "Section 2 directs the Attorney General to seek reversal of precedents and consent decrees that impede civil commitment of people with mental illness living on the streets, and to help states adopt flexible commitment standards. Section 3 directs agencies to consider giving grant priority to jurisdictions that enforce prohibitions on open illicit drug use, urban camping, loitering and squatting. The key's chip includes keeping public spaces clear."
-          },
-          {
             "issueKey": "tough_on_crime",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Tied federal grants to enforcement against street disorder and directed support for encampment removal where public safety is at risk.",
             "rationale": "Section 1 says the administration 'will take a new approach focused on protecting public safety'. Section 3(b)(ii) directs the Attorney General to make Emergency Federal Law Enforcement Assistance funds available to support encampment removal where public safety is at risk."
           },
@@ -7519,13 +7504,6 @@
             "isPrimary": false,
             "plain": "Targeted Tren de Aragua, a designated foreign terrorist organization the proclamation ties to drug trafficking and the Venezuelan regime.",
             "rationale": "The proclamation describes Tren de Aragua as a designated Foreign Terrorist Organization that commits crimes including drug trafficking and operates with the Cartel de los Soles, and finds it is perpetrating an invasion of the United States."
-          },
-          {
-            "issueKey": "venezuela_policy",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Found that Tren de Aragua acts at the direction of the Maduro regime in Venezuela and used that finding to support removal of its members.",
-            "rationale": "Section 1 finds that Tren de Aragua is undertaking hostile actions 'both directly and at the direction, clandestine or otherwise, of the Maduro regime in Venezuela'."
           }
         ],
         "status": [
@@ -7832,13 +7810,6 @@
             "isPrimary": false,
             "plain": "Revoked prior orders restoring legal immigration systems and rebuilding refugee resettlement programs.",
             "rationale": "Section 2(w) revokes Executive Order 14012 on legal immigration systems, and section 2(x) revokes Executive Order 14013 on refugee resettlement."
-          },
-          {
-            "issueKey": "medical_freedom",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Revoked the prior order on moving beyond COVID-19 vaccination requirements for federal workers, as part of unwinding pandemic mandates.",
-            "rationale": "Section 2(fff) revokes Executive Order 14099, Moving Beyond COVID-19 Vaccination Requirements for Federal Workers."
           }
         ],
         "status": [
@@ -8095,16 +8066,9 @@
         "publishedAt": "2025-01-30",
         "issues": [
           {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Ordered a federal hiring plan focused on merit, skill, and shorter time-to-hire, and barred hiring based on race, sex, or religion.",
-            "rationale": "Section 2 directs a Federal Hiring Plan that prioritizes merit and skill, prevents hiring based on race, sex, or religion, and decreases time-to-hire to under 80 days."
-          },
-          {
             "issueKey": "end_dei",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Rejected hiring based on equity preferences or gender identity and directed recruitment around merit and constitutional commitment.",
             "rationale": "Section 1 says federal hiring should not be based on commitment to racial discrimination under the guise of equity or to gender identity over sex."
           },
@@ -8180,15 +8144,7 @@
         "frCitation": "90 FR 8637",
         "frDocumentNumber": "2025-02098",
         "publishedAt": "2025-01-31",
-        "issues": [
-          {
-            "issueKey": "medical_freedom",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Revoked the COVID-19 vaccination requirement for federal employees and the COVID safety protocols for federal contractors.",
-            "rationale": "Section 1 revokes Executive Order 14042, Ensuring Adequate COVID Safety Protocols for Federal Contractors, and Executive Order 14043, Requiring Coronavirus Disease 2019 Vaccination for Federal Employees."
-          }
-        ],
+        "issues": [],
         "status": [
           {
             "status": "in_force",
@@ -8199,7 +8155,8 @@
             "sourceUrl": "https://www.federalregister.gov/documents/2025/01/31/2025-02098/revocation-of-certain-executive-orders",
             "note": "Signed 2025-01-21 and published 2025-01-31 at 90 FR 8637. The register's disposition record for this document carries no cross-references, so nothing has revoked or superseded it and it stands as published. This describes the document's status in the register and is not a statement about any challenge to it."
           }
-        ]
+        ],
+        "_issuesNote": "Left unmapped after the Dec 29, 2026 sides review: its only key, medical_freedom, has no clear side here because Executive Orders 14042 and 14043 had already been revoked in May 2023."
       },
       {
         "actionClass": "executive_order",
@@ -8394,13 +8351,6 @@
             "isPrimary": true,
             "plain": "Established a council to review FEMA's disaster response and recommend improvements or structural changes for national resilience.",
             "rationale": "Section 1 says federal responses to Hurricane Helene and other disasters show the need to improve FEMA, and that the agency requires a full-scale review. Section 2 establishes the FEMA Review Council."
-          },
-          {
-            "issueKey": "states_federal_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed the review council to include expertise on federal-state relationships in disaster response.",
-            "rationale": "Section 2(b) says non-federal members shall have expertise in disaster relief, emergency preparedness, natural disasters, federal-state relationships, and budget management."
           }
         ],
         "status": [
@@ -8733,7 +8683,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Paused additional duties on Canadian products until March 4, 2025, while assessing Canada's steps on migration and illicit drugs.",
             "rationale": "Section 3 pauses the additional 25 percent duties, and 10 percent duties on energy products, so they would not take effect until March 4, 2025, and amends the February 1 order to that date."
@@ -8787,7 +8737,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Paused the additional 25 percent duty on Mexican products until March 4, 2025, while assessing Mexico's steps on migration and illicit drugs.",
             "rationale": "Section 3 pauses the additional 25 percent ad valorem duty so it would not take effect until March 4, 2025, and amends the February 1 southern border order."
@@ -9047,13 +8997,6 @@
             "isPrimary": false,
             "plain": "Cited South Africa's genocide case against Israel at the International Court of Justice among the actions the order opposed.",
             "rationale": "Section 1 says South Africa accused Israel, not Hamas, of genocide in the International Court of Justice."
-          },
-          {
-            "issueKey": "iran_policy",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Cited South Africa's renewed relations with Iran, including commercial, military, and nuclear arrangements, among the actions the order opposed.",
-            "rationale": "Section 1 says South Africa has been reinvigorating its relations with Iran to develop commercial, military, and nuclear arrangements."
           }
         ],
         "status": [
@@ -9512,16 +9455,9 @@
         "publishedAt": "2025-02-28",
         "issues": [
           {
-            "issueKey": "tariffs_authority",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Directed a national-security investigation of copper imports under the trade expansion statute, including whether tariffs or quotas are necessary.",
-            "rationale": "Section 2 directs the Secretary of Commerce to investigate the national security effects of copper imports. Section 3 requires recommendations that may include tariffs, export controls, or incentives for domestic production."
-          },
-          {
             "issueKey": "strong_defense",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Framed copper supply as essential to defense applications and directed assessment of defense demand and import dependence.",
             "rationale": "Section 1 says copper plays a vital role in defense applications and that import dependence threatens national security. Section 2 includes defense demand among investigation factors."
           },
@@ -9573,16 +9509,9 @@
         "publishedAt": "2025-03-06",
         "issues": [
           {
-            "issueKey": "tariffs_authority",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Opened a national-security investigation of timber, lumber and wood-product imports under the trade expansion statute, including whether tariffs or quotas are necessary.",
-            "rationale": "Section 2 directs the Secretary of Commerce to investigate the national security effects of imports of timber, lumber, and their derivative products. Section 2(b)(vi) asks whether additional measures, including tariffs or quotas, are necessary."
-          },
-          {
             "issueKey": "strong_defense",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Tied the domestic lumber supply to military construction, noting the military spends over 10 billion dollars a year on construction.",
             "rationale": "Section 1 says wood products are a key input used by the military, which spends over 10 billion dollars each year on construction, and that procurement depends on a robust domestic lumber industry."
           },
@@ -9703,7 +9632,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Kept duty-free treatment for low-value Canadian shipments in place until the Commerce Secretary confirms systems can collect the northern border duties.",
             "rationale": "Section 1 revises section 2(h) of Executive Order 14193 so duty-free de minimis treatment remains available until the Secretary of Commerce notifies the President that adequate systems are in place to collect the tariff revenue."
@@ -9757,7 +9686,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Kept duty-free treatment for low-value Mexican shipments in place until the Commerce Secretary confirms systems can collect the southern border duties.",
             "rationale": "Section 1 revises section 2(g) of Executive Order 14194 so duty-free de minimis treatment remains available until the Secretary of Commerce notifies the President that adequate systems are in place to collect the tariff revenue."
@@ -10735,13 +10664,6 @@
             "rationale": "Section 1 determines that listed agencies have national security work and that the labor-management statutes cannot be applied consistently with national security. Sections 2 and 3 amend Executive Order 12171 to add the exclusions."
           },
           {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Removed collective bargaining coverage from listed agencies so management would not have to resolve disputes through grievances and arbitration.",
-            "rationale": "Section 5 says the Transportation Secretary should not be forced to seek relief through grievances, arbitrations, or administrative proceedings where collective bargaining is incompatible with the mission."
-          },
-          {
             "issueKey": "strong_defense",
             "direction": "advances",
             "isPrimary": false,
@@ -10815,13 +10737,6 @@
             "isPrimary": false,
             "plain": "Directed review of federal prosecutorial policies on pretrial detention so people who pose a threat to public safety are detained to the maximum extent permitted by law.",
             "rationale": "Section 3(c)(vi) directs review and revision of prosecutorial policies on seeking pretrial detention."
-          },
-          {
-            "issueKey": "homeless",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed the National Park Service to promptly remove homeless encampments on federal land in the District.",
-            "rationale": "Section 4(c) directs a directive requiring prompt removal and cleanup of all homeless or vagrant encampments and graffiti on federal land in the District."
           }
         ],
         "status": [
@@ -11181,13 +11096,6 @@
             "isPrimary": false,
             "plain": "Set a policy that the grid use all available power generation resources, particularly secure fuel supplies capable of extended operations.",
             "rationale": "Section 2 says the electric grid must utilize all available power generation resources, particularly secure, redundant fuel supplies capable of extended operations."
-          },
-          {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Cited rising electricity demand from artificial intelligence data centers and domestic manufacturing as strain on the grid.",
-            "rationale": "Section 1 says electricity demand is rising due to artificial intelligence data centers and domestic manufacturing."
           }
         ],
         "status": [
@@ -11707,13 +11615,6 @@
             "isPrimary": true,
             "plain": "Opened a national security investigation of imports of processed critical minerals and products made from them, citing their role in defense systems.",
             "rationale": "Section 1 says processed critical minerals are foundational to military infrastructure and defense systems such as jet engines, missile guidance, and radar. Section 3 directs the Secretary of Commerce to investigate under section 232."
-          },
-          {
-            "issueKey": "tariffs_authority",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed the Commerce Secretary to consider tariffs and other import restrictions on processed critical minerals and derivative products.",
-            "rationale": "Section 3(d)(i) says the Secretary shall consider the imposition of tariffs as well as other import restrictions and their appropriate levels."
           },
           {
             "issueKey": "econ_trade",
@@ -12433,7 +12334,7 @@
           },
           {
             "issueKey": "states_federal_power",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
             "plain": "Asserted federal supremacy over immigration and directed action against state and local laws that favor people in the country illegally.",
             "rationale": "Section 1 asserts Federal supremacy with respect to immigration. Section 5 directs action to stop enforcement of State and local laws favoring aliens over American citizens, including in-state tuition laws."
@@ -12803,13 +12704,6 @@
             "rationale": "Section 1 says vulnerability of defense facilities to energy disruption is a strategic risk. Section 3 establishes a program of record for nuclear energy for installation and operational energy."
           },
           {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed designation of AI data centers at or coordinated with Energy Department facilities as critical defense facilities, and authorized reactors to power AI infrastructure.",
-            "rationale": "Section 1 cites advanced computing infrastructure for AI. Section 4(a) directs designating AI data centers at Department of Energy facilities as critical defense facilities. Section 4(c) authorizes reactors for powering AI infrastructure."
-          },
-          {
             "issueKey": "permitting_reform",
             "direction": "advances",
             "isPrimary": false,
@@ -12965,13 +12859,6 @@
             "isPrimary": false,
             "plain": "Cited the national energy emergency and the need for a reliable, diversified energy supply.",
             "rationale": "Section 1 cites Executive Order 14156 and says the United States needs a reliable, diversified, and affordable supply of energy."
-          },
-          {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Named data centers among the applications advanced reactors could support.",
-            "rationale": "Section 1 lists data centers among applications advanced reactors will support."
           }
         ],
         "status": [
@@ -13282,13 +13169,6 @@
             "isPrimary": true,
             "plain": "Ordered consolidation of federal wildland fire programs and steps to improve wildfire prevention, mitigation, and response.",
             "rationale": "Section 1 cites the January 2025 Los Angeles wildfires. Section 2 directs consolidation of Interior and Agriculture wildland fire programs. Section 3 directs partnerships and a technology roadmap for wildfire response."
-          },
-          {
-            "issueKey": "states_federal_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed incentives and partnerships that empower state, local, tribal, and community land management to reduce wildfire risk.",
-            "rationale": "Section 3(a) directs partnerships and measures that empower Federal, State, local, tribal, and community-driven land management and incentivize prevention at the State and local levels."
           },
           {
             "issueKey": "gov_regulation",
@@ -13728,13 +13608,6 @@
             "isPrimary": false,
             "plain": "Directed agencies to find and create categorical exclusions under the environmental review law for qualifying data center projects and to move them onto the expedited federal permitting dashboard.",
             "rationale": "Section 5 directs agencies to identify categorical exclusions under NEPA and directs the Council on Environmental Quality to coordinate new ones. Section 6 lets qualifying projects be placed on the FAST-41 Permitting Dashboard and moved to covered-project status."
-          },
-          {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Included transmission lines, gas pipelines, substations, and natural gas, coal, nuclear, and geothermal power equipment built to serve data centers among the projects eligible for faster treatment.",
-            "rationale": "Section 2(b) defines covered components to include transmission lines, natural gas pipelines, substations, and natural gas turbines, coal power equipment, nuclear power equipment, and geothermal power equipment used principally to serve a data center project."
           },
           {
             "issueKey": "tech_innovation",
@@ -14749,13 +14622,6 @@
             "isPrimary": false,
             "plain": "Directed hiring of additional Park Police and creation of specialized law enforcement units that can be deployed in the capital.",
             "rationale": "Section 2(a) directs hiring of additional United States Park Police. Section 2(c) directs law enforcement agencies on the D.C. Safe and Beautiful Task Force to create specialized units dedicated to public safety."
-          },
-          {
-            "issueKey": "guard_authority",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed a specialized unit within the District of Columbia National Guard, subject to activation under Title 32, and directed that state Guard members be available to assist law enforcement in quelling civil disturbances.",
-            "rationale": "Section 2(d) directs the Secretary of Defense to create a specialized unit within the District of Columbia National Guard subject to activation under Title 32, and to ensure state Guard members are available for rapid mobilization to assist law enforcement."
           }
         ],
         "status": [
@@ -14829,13 +14695,6 @@
             "isPrimary": true,
             "plain": "Excluded additional federal units from labor-management relations programs, including Bureau of Reclamation hydropower units, Commerce trade and patent offices, weather and satellite units, NASA, and the U.S. Agency for Global Media.",
             "rationale": "Section 1 determines that the listed agencies and subdivisions have a primary function of intelligence, counterintelligence, investigative, or national security work and that the labor-management statute cannot be applied to them consistently with national security. Section 2 amends Executive Order 12171 to add those exclusions."
-          },
-          {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Removed collective bargaining coverage from the newly listed units on national security grounds.",
-            "rationale": "Section 2 adds the listed units to the exclusions from the Federal Labor-Management Relations Program."
           }
         ],
         "status": [
@@ -15323,13 +15182,6 @@
             "isPrimary": true,
             "plain": "Froze filling vacant federal civilian positions and creating new ones unless an exception applies, and required strategic hiring committees and annual staffing plans.",
             "rationale": "Section 2 provides that no federal civilian position that is vacant may be filled, and no new position may be created, except as provided in the order or required by law. It requires Strategic Hiring Committees and Annual Staffing Plans."
-          },
-          {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Required hiring to follow the Merit Hiring Plan and placed approval of vacancies with senior agency hiring committees.",
-            "rationale": "Section 2(a) requires hiring to be in line with the Merit Hiring Plan. Section 2(b) requires each agency head to establish a Strategic Hiring Committee to approve creation or filling of vacancies."
           },
           {
             "issueKey": "cut_spending",
@@ -16401,10 +16253,10 @@
           },
           {
             "issueKey": "ukraine_policy",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
-            "plain": "Acted within the national emergency over Russia's actions against Ukraine, removing the India duty after India took steps to address that emergency.",
-            "rationale": "Section 1 describes Executive Order 14066 as addressing continued Russian Federation efforts to undermine the sovereignty and territorial integrity of Ukraine, and modifies duties to deal with that national emergency."
+            "plain": "Removed the additional 25 percent duty on products of India that had been imposed over India's imports of Russian oil.",
+            "rationale": "Section 2 ends, effective February 7, 2026, the additional duty imposed on articles of India under Executive Order 14329 over Russian oil imports, easing that pressure on Russia."
           },
           {
             "issueKey": "cost_living",
@@ -28810,17 +28662,17 @@
         "issues": [
           {
             "issueKey": "tariffs_growth",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
-            "plain": "Scheduled higher wood product tariffs for January 1, 2027, raising upholstered furniture to 30 percent and cabinets to 50 percent.",
-            "rationale": "Proclamation 10976 is amended so that effective January 1, 2027 the duty in clause 2 increases to 30 percent and the duty in clause 3 to 50 percent, except for countries with agreements."
+            "plain": "Put off for one year, to January 1, 2027, the planned tariff increases on imported upholstered furniture (to 30 percent) and cabinets and vanities (to 50 percent).",
+            "rationale": "Amends Proclamation 10976 to delay for an additional year, from January 1, 2026 to January 1, 2027, the increase in the clause 2 duty to 30 percent and the clause 3 duty to 50 percent."
           },
           {
             "issueKey": "tariffs_prices",
-            "direction": "opposes",
+            "direction": "advances",
             "isPrimary": false,
-            "plain": "Set future tariff increases on imported wooden furniture and cabinets.",
-            "rationale": "The scheduled increases raise the cost of the covered imported products."
+            "plain": "Delayed for one year, to January 1, 2027, the scheduled tariff increases on imported upholstered furniture, kitchen cabinets and vanities.",
+            "rationale": "Delays for an additional year the duty increases that Proclamation 10976 had set for January 1, 2026, holding down the cost of the covered imported products."
           }
         ],
         "status": [
@@ -29043,16 +28895,9 @@
         "sourceLabel": "Federal Register — Proclamation 11032, 91 FR 34085",
         "issues": [
           {
-            "issueKey": "tariffs_growth",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Changed which products are covered by the steel, aluminum and copper tariffs and adjusted their rates.",
-            "rationale": "The proclamation modifies the tariff schedule and the product lists of Proclamation 11021 effective June 8, 2026."
-          },
-          {
             "issueKey": "econ_trade",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Adjusted the metal tariff regimes for steel, aluminum and copper imports.",
             "rationale": "The proclamation further adjusts the tariff regimes for imports of aluminum, steel and copper."
           }
@@ -31291,16 +31136,9 @@
         "sourceLabel": "Federal Register — Presidential Memorandum of January 19, 2021, 86 FR 6845",
         "issues": [
           {
-            "issueKey": "venezuela_policy",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Deferred deportation of Venezuelans in the U.S. for 18 months, citing the Maduro regime's abuses.",
-            "rationale": "The memorandum directs the deferral for 18 months of the removal of Venezuelan nationals present in the United States as of January 20, 2021, with exceptions."
-          },
-          {
             "issueKey": "immig_legal",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Let Venezuelans stay and avoid removal for 18 months.",
             "rationale": "Removal is deferred for 18 months for eligible Venezuelans."
           }
@@ -31593,16 +31431,9 @@
         "sourceLabel": "Federal Register — Presidential Memorandum of January 31, 2025, 90 FR 9581",
         "issues": [
           {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Barred agencies from signing or changing union contracts in the 30 days before a change of presidential administration.",
-            "rationale": "Section 2 provides that no agency shall make a collective bargaining agreement in the 30 days prior to a change in administrations that creates new obligations, makes substantive changes, or extends an agreement."
-          },
-          {
             "issueKey": "union_rights",
             "direction": "opposes",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Limited last-minute federal union contracts before a new president takes office.",
             "rationale": "The memorandum restricts lame-duck collective bargaining agreements."
           }

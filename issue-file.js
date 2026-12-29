@@ -608,7 +608,7 @@
   // under a parent or an `also` key (that table is server-side only).
   var SUB_ISSUE_LINKS = {
     iran_policy: ['iran_hostilities'],
-    ukraine_policy: ['ukraine_aid'],
+    ukraine_policy: ['ukraine_aid', 'russia_sanctions'],
     war_powers: ['iran_hostilities']
   };
   function subIssuesHtml(key) {

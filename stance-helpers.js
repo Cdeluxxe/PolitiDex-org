@@ -1726,23 +1726,11 @@
     // against the heading the reader just read. That is why there is no second
     // gloss table here — a duplicate would be a second place for the polarity of
     // an issue to be stated, and therefore a place for it to disagree.
+    // EMPTIED ON DEC 29, 2026. The sixteen keys that sat here (and war_powers
+    // before them) now each carry a directional title in ISSUE_MAP and a stated
+    // Supports / Opposes pole in issue-scope.js. The table stays so a key added
+    // without a side can be listed again; word-action.js never scores a listed key.
     var _RD_NO_POLE = {
-      guard_authority: 1,      // 🪖 Who Commands the National Guard
-      states_federal_power: 1, // 🗺 Whose Rule Governs: State or Federal
-      tariffs_authority: 1,    // ⚖️ Tariffs & Trade Authority
-      civil_service_control: 1,// 🗂 Control of the Civil Service
-      state_standing: 1,       // 🗽 States Suing Washington
-      homeless: 1,             // 🏕 Homelessness Policy
-      medical_freedom: 1,      // 🩺 Medical Freedom
-      crypto_cbdc: 1,          // 🪙 Cryptocurrency Rules & Digital Dollar
-      datacenter_water: 1,     // 💧 Data Centers & Water
-      datacenter_power: 1,     // ⚡ Data Centers, Power & Ratepayers
-      tariffs_prices: 1,       // 💵 Tariffs & Household Prices
-      tariffs_growth: 1,       // 🏭 Tariffs & American Industry
-      iran_policy: 1,          // 🇮🇷 Iran — a country, not a proposition
-      ukraine_policy: 1,       // 🇺🇦 Ukraine — a country, not a proposition
-      yemen_policy: 1,         // 🇾🇪 Yemen — a country, not a proposition
-      venezuela_policy: 1      // 🇻🇪 Venezuela — a country, not a proposition
     };
 
     // Why this issue may not be characterised, or null when it may.

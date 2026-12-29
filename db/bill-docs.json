@@ -286,19 +286,20 @@
      "u": "https://www.congress.gov/bill/117th-congress/house-bill/4"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would have restored Voting Rights Act preclearance and barred states from new covered practices until cleared; the House passed it 219-212.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-117hr4eh/html/BILLS-117hr4eh.htm#:~:text=SEC.%204.",
+     "r": "Sec. 4"
+    },
+    {
      "i": "Voter ID & Election Integrity",
      "k": "voter_id",
      "l": "Would have required federal preclearance before covered places could adopt stricter voter ID rules; the House passed it 219-212.",
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-117hr4eh/html/BILLS-117hr4eh.htm#:~:text=SEC.%206.",
      "r": "Sec. 6"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would have restored Voting Rights Act preclearance and barred states from new covered practices until cleared; the House passed it 219-212.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-117hr4eh/html/BILLS-117hr4eh.htm#:~:text=SEC.%204.",
-     "r": "Sec. 4"
     }
    ],
    "st": "failed",
@@ -2208,6 +2209,7 @@
      "i": "Medical Freedom",
      "k": "medical_freedom",
      "l": "Required the Pentagon to end the COVID-19 vaccine mandate for troops within 30 days.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-117hr7776enr/html/BILLS-117hr7776enr.htm#:~:text=SEC.%20525.",
      "r": "Sec. 525"
     },
@@ -2486,6 +2488,14 @@
    "t": "Respect for Marriage Act",
    "m": [
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Barred anyone acting under state law from refusing to honor another state’s marriage record; the House cleared it 258-169, the Senate 61-36.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-117publ228/html/PLAW-117publ228.htm#:~:text=SEC.%204.",
+     "r": "Sec. 4"
+    },
+    {
      "i": "Protect LGBTQ+ Rights",
      "k": "lgbtq_rights",
      "l": "Repealed the Defense of Marriage Act’s definitions of marriage and spouse; the House cleared it 258-169, the Senate 61-36.",
@@ -2497,13 +2507,6 @@
      "k": "same_sex_marriage",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/PLAW-117publ228/html/PLAW-117publ228.htm"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Barred anyone acting under state law from refusing to honor another state’s marriage record; the House cleared it 258-169, the Senate 61-36.",
-     "u": "https://www.govinfo.gov/content/pkg/PLAW-117publ228/html/PLAW-117publ228.htm#:~:text=SEC.%204.",
-     "r": "Sec. 4"
     }
    ],
    "st": "enacted",
@@ -3744,6 +3747,14 @@
    "t": "Making emergency supplemental appropriations for the fiscal year ending September 30, 2024, and for other purposes.",
    "m": [
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Carried the Ukraine security supplemental as Division B of the 2024 national-security package; the Senate concurred 79-18.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/118th-congress/house-bill/815",
+     "r": "Division B"
+    },
+    {
      "i": "America First Foreign Aid & Commitments",
      "k": "america_first_fp",
      "l": "Enacted the 118th Congress’s largest foreign-aid appropriation, for Israel, Ukraine and the Indo-Pacific; the Senate concurred 79-18.",
@@ -3774,9 +3785,10 @@
      "r": "Division B"
     },
     {
-     "i": "Iran",
+     "i": "Pressure on Iran’s Government",
      "k": "iran_policy",
      "l": "Carried Iran-related sanctions in Division D, the 21st Century Peace through Strength Act; the Senate concurred 79-18.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/118th-congress/house-bill/815",
      "r": "Division D"
     },
@@ -3845,13 +3857,6 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-118hr815enr/html/BILLS-118hr815enr.htm#:~:text=TITLE%20I",
      "r": "Title I"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Carried the Ukraine security supplemental as Division B of the 2024 national-security package; the Senate concurred 79-18.",
-     "u": "https://www.congress.gov/bill/118th-congress/house-bill/815",
-     "r": "Division B"
     }
    ],
    "st": "enacted",
@@ -4108,9 +4113,10 @@
      "r": "Title III"
     },
     {
-     "i": "Homelessness Policy",
+     "i": "Fund Homeless Housing and Services",
      "k": "homeless",
      "l": "Exempted homeless individuals from the SNAP work rule as it raised the age limit to 54; the House cleared it 314-117, the Senate 63-36.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/118th-congress/house-bill/3746"
     },
     {
@@ -4915,6 +4921,13 @@
    "t": "Ukraine Security Supplemental Appropriations Act, 2024",
    "m": [
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Appropriated supplemental security aid for Ukraine, including the Ukraine Security Assistance Initiative; the House passed it 311-112.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/118th-congress/house-bill/8035"
+    },
+    {
      "i": "America First Foreign Aid & Commitments",
      "k": "america_first_fp",
      "l": "The standalone Ukraine-aid vote, stripped of the Israel, Indo-Pacific and sanctions divisions that carried the rest of the package.",
@@ -4939,12 +4952,6 @@
      "k": "foreign_balance",
      "l": "Would have funded Ukraine security assistance and replacement of defense articles already transferred; the House passed it 311-112.",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/118/hr/BILLSTATUS-118hr8035.xml"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Appropriated supplemental security aid for Ukraine, including the Ukraine Security Assistance Initiative; the House passed it 311-112.",
-     "u": "https://www.congress.gov/bill/118th-congress/house-bill/8035"
     },
     {
      "i": "USAID & Foreign Aid Cuts",
@@ -5008,17 +5015,18 @@
      "u": "https://www.congress.gov/bill/118th-congress/house-bill/8281"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would have written the proof-of-citizenship rule into federal law for every registration channel a state runs; the House passed it 221-198.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-118hr8281eh/html/BILLS-118hr8281eh.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(b)"
+    },
+    {
      "i": "Proof of Citizenship to Register",
      "k": "proof_of_citizenship",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-118hr8281eh/html/BILLS-118hr8281eh.htm"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would have written the proof-of-citizenship rule into federal law for every registration channel a state runs; the House passed it 221-198.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-118hr8281eh/html/BILLS-118hr8281eh.htm#:~:text=SEC.%202.",
-     "r": "Sec. 2(b)"
     }
    ],
    "st": "failed",
@@ -6047,18 +6055,19 @@
    "t": "An amendment numbered 28 printed in Part B of House Report 119-628 to strike section 10205 (relating to uniformity of pesticide labeling), section 10206 (relating to authority of States), and section 10207 (relating to lawful use of authorized pesticides).",
    "m": [
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would strike the farm bill sections preempting state pesticide labeling rules, leaving state law in place; the House agreed to it 280-142.",
+     "d": "s",
+     "u": "https://www.congress.gov/amendment/119th-congress/house-amendment/196",
+     "r": "Sec. 10205"
+    },
+    {
      "i": "Pesticide Review & Safety Rules",
      "k": "pesticide_rules",
      "l": "Would strike the farm bill sections limiting state and local pesticide rules and lawsuits.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567rh/xml/BILLS-119hr7567rh.xml",
-     "r": "Sec. 10205"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would strike the farm bill sections preempting state pesticide labeling rules, leaving state law in place; the House agreed to it 280-142.",
-     "u": "https://www.congress.gov/amendment/119th-congress/house-amendment/196",
      "r": "Sec. 10205"
     }
    ],
@@ -6619,9 +6628,10 @@
    "t": "H.Amdt. 249 (Gallagher) to H.R. 8800 — conduct a study to explore mechanisms by which federal authority can preempt or otherwise mitigate state actions that effectively undermine domestic…",
    "m": [
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Would have directed a study of how federal authority could preempt or mitigate state actions that undermine domestic refining capacity.",
+     "d": "o",
      "u": "https://www.congress.gov/amendment/119th-congress/house-amendment/249"
     }
    ],
@@ -6657,9 +6667,10 @@
    "t": "H.Amdt. 250 (Carter) to H.R. 8800 — preempt state and local laws that impose requirements different from federal standards on certain defense-related recycling, disposal, and materials…",
    "m": [
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Would have preempted state and local laws that set different requirements on defense-related scrap-metal processing and materials recovery.",
+     "d": "o",
      "u": "https://www.congress.gov/amendment/119th-congress/house-amendment/250"
     }
    ],
@@ -6745,6 +6756,13 @@
    "t": "H.Amdt. 252 (Crane) to H.R. 8800 — prohibit funds for Ukraine Security Assistance except for U.S. embassy security in Ukraine",
    "m": [
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Proposed prohibiting funds for Ukraine Security Assistance except U.S. embassy security in Ukraine; the House rejected it 76-350.",
+     "d": "o",
+     "u": "https://www.congress.gov/amendment/119th-congress/house-amendment/252"
+    },
+    {
      "i": "America First Foreign Aid & Commitments",
      "k": "america_first_fp",
      "d": "s",
@@ -6771,12 +6789,6 @@
     {
      "i": "Strategic Engagement",
      "k": "foreign_balance",
-     "u": "https://www.congress.gov/amendment/119th-congress/house-amendment/252"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Proposed prohibiting funds for Ukraine Security Assistance except U.S. embassy security in Ukraine; the House rejected it 76-350.",
      "u": "https://www.congress.gov/amendment/119th-congress/house-amendment/252"
     }
    ],
@@ -7268,13 +7280,14 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
     },
     {
-     "i": "Peace Through Strength",
-     "k": "strong_defense",
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/86/text"
     }
@@ -7342,14 +7355,15 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Directs the President to remove U.S. forces from hostilities with Iran, keeping self-defense; the House agreed to it 214-208.",
+     "i": "Peace Through Strength",
+     "k": "strong_defense",
+     "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89"
     },
     {
-     "i": "Peace Through Strength",
-     "k": "strong_defense",
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Directs the President to remove U.S. forces from hostilities with Iran, keeping self-defense; the House agreed to it 214-208.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/89"
     }
@@ -7428,9 +7442,10 @@
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres93.xml"
     },
     {
-     "i": "Iran",
+     "i": "Pressure on Iran’s Government",
      "k": "iran_policy",
      "l": "Would have restricted unauthorized U.S. military hostilities against Iran; rejected in the Senate 48-51.",
+     "d": "o",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hconres/BILLSTATUS-119hconres93.xml"
     }
    ],
@@ -8113,9 +8128,10 @@
    "t": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to gross proceeds reporting by brokers that regularly provide services effectuating digital asset sales",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Nullified IRS broker tax reporting on decentralized-finance digital asset sales; the House cleared it 292-132, the Senate 70-28.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/25"
     },
     {
@@ -8305,16 +8321,17 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Repealed the waiver that let California set stricter vehicle emission standards than the national floor, narrowing that state authority.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88"
+    },
+    {
      "i": "Tackle the Cost of Living",
      "k": "cost_living",
      "l": "Removed the rising zero-emission sales requirement in the adopting states, so the mix of new vehicles offered there is set by the market.",
      "d": "s",
-     "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Repealed the waiver that let California set stricter vehicle emission standards than the national floor, narrowing that state authority.",
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88"
     }
    ],
@@ -8442,16 +8459,17 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Repealed the federal waiver that let California enforce its Omnibus Low NOx Regulation, narrowing that state authority.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89"
+    },
+    {
      "i": "Tackle the Cost of Living",
      "k": "cost_living",
      "l": "Ended California’s Omnibus Low NOx standards, so buyers are no longer required to purchase engines built to those standards.",
      "d": "s",
-     "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Repealed the federal waiver that let California enforce its Omnibus Low NOx Regulation, narrowing that state authority.",
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89"
     }
    ],
@@ -9218,9 +9236,10 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210/text"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Takes away California's approval to enforce its own at-berth ship emissions rule; passed the House 216 to 211 and the Senate 51 to 46.",
+     "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210/text"
     }
    ],
@@ -9283,9 +9302,10 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213/text"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Takes away California's approval to enforce its own harbor craft emissions rule; passed the House 214 to 208 and the Senate 50 to 39.",
+     "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213/text"
     }
    ],
@@ -10280,6 +10300,14 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/22"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would write the proof-of-citizenship rule into federal law for every registration channel a state runs; the House passed it 220-208.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr22eh/html/BILLS-119hr22eh.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(b)"
+    },
+    {
      "i": "Proof of Citizenship to Register",
      "k": "proof_of_citizenship",
      "d": "s",
@@ -10291,13 +10319,6 @@
      "l": "Would require a passport, a citizenship-showing REAL ID, or a birth certificate with photo ID to register; the House passed it 220-208.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/22"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would write the proof-of-citizenship rule into federal law for every registration channel a state runs; the House passed it 220-208.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr22eh/html/BILLS-119hr22eh.htm#:~:text=SEC.%202.",
-     "r": "Sec. 2(b)"
     }
    ],
    "st": "passed_house",
@@ -10625,9 +10646,10 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/26"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Would keep the decision with the states rather than Washington on regulating hydraulic fracturing; the House passed it 226-188.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/26"
     }
    ],
@@ -10961,6 +10983,7 @@
      "i": "States Suing Washington",
      "k": "state_standing",
      "l": "Would give state attorneys general standing to sue Homeland Security over detention and removal violations; the House passed it 264-159.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr29eh/html/BILLS-119hr29eh.htm#:~:text=SEC.%203.",
      "r": "Sec. 3"
     },
@@ -14136,6 +14159,14 @@
      "r": "Sec. 2(a)"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would pre-empt state and local laws on merchant category codes for firearms retailers; the House passed it 221-201.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr1181eh/html/BILLS-119hr1181eh.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2(c)"
+    },
+    {
      "i": "Privacy & Big-Tech Accountability",
      "k": "privacy_rights",
      "l": "Would stop card networks from building records that flag a customer as having shopped at a gun store; the House passed it 221-201.",
@@ -14148,13 +14179,6 @@
      "l": "Would bar card networks from assigning a merchant category code that singles out a firearms retailer; the House passed it 221-201.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/1181"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would pre-empt state and local laws on merchant category codes for firearms retailers; the House passed it 221-201.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr1181eh/html/BILLS-119hr1181eh.htm#:~:text=SEC.%202.",
-     "r": "Sec. 2(c)"
     }
    ],
    "st": "passed_house",
@@ -16462,7 +16486,7 @@
    "t": "Anti-CBDC Surveillance State Act",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Would reserve to Congress the decision on whether the United States ever issues a central bank digital currency.",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/1919"
@@ -18729,18 +18753,19 @@
    "t": "Ukraine Support Act",
    "m": [
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Would authorize support for Ukraine and sanctions on Russia; the House passed it 226 to 195.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm"
+    },
+    {
      "i": "Further U.S. Aid to Ukraine",
      "k": "ukraine_aid",
      "l": "Would authorize lend-lease, loans and military financing for Ukraine and extend its security assistance; the House passed it 226 to 195.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm#:~:text=SEC.%20201.",
      "r": "Sec. 201"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Would authorize support for Ukraine and sanctions on Russia; the House passed it 226 to 195.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr2913eh/html/BILLS-119hr2913eh.htm"
     }
    ],
    "st": "passed_house",
@@ -20221,9 +20246,10 @@
    "t": "Digital Asset Market Clarity Act of 2025",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Would set a market-structure framework for digital assets, splitting oversight between the CFTC and the SEC; the House passed it 294-134.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/3633"
     },
     {
@@ -20234,18 +20260,19 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/3633"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would treat digital commodities as covered securities, taking them out of state securities registration rules.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr3633eh/html/BILLS-119hr3633eh.htm#:~:text=SEC.%20308.",
+     "r": "Sec. 308"
+    },
+    {
      "i": "Pro-Growth Deregulation",
      "k": "econ_growth",
      "l": "Would bar treating a non-controlling blockchain developer as a money transmitter solely for creating or publishing blockchain software.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/3633"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would treat digital commodities as covered securities, taking them out of state securities registration rules.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr3633eh/html/BILLS-119hr3633eh.htm#:~:text=SEC.%20308.",
-     "r": "Sec. 308"
     }
    ],
    "st": "passed_house",
@@ -20579,11 +20606,6 @@
      "r": "Sec. 1502"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
-     "k": "datacenter_power",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/3838"
-    },
-    {
      "i": "Electric-Vehicle Rules & Credits",
      "k": "ev_mandates",
      "l": "Would end the Defense Department's preference for electric and hybrid vehicles.",
@@ -20608,9 +20630,15 @@
      "r": "Sec. 1302"
     },
     {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/3838"
+    },
+    {
      "i": "Medical Freedom",
      "k": "medical_freedom",
      "l": "Would bar a new COVID-19 vaccine mandate for service members.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr3838eh/html/BILLS-119hr3838eh.htm#:~:text=SEC.%20526.",
      "r": "Sec. 526"
     },
@@ -22236,6 +22264,14 @@
    "t": "Safe Students Act",
    "m": [
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would repeal the federal Gun-Free School Zones Act, removing the federal rule on firearms near schools.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5066ih/html/BILLS-119hr5066ih.htm#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    },
+    {
      "i": "Protect Gun Rights",
      "k": "gun_rights",
      "l": "Would strike the federal ban on knowingly possessing a firearm in a school zone and repeal the Gun-Free School Zones Act of 1990.",
@@ -22248,13 +22284,6 @@
      "k": "school_safety",
      "l": "Would repeal the Gun-Free School Zones Act of 1990, removing the federal restriction on possessing a firearm in a school zone.",
      "d": "o",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5066ih/html/BILLS-119hr5066ih.htm#:~:text=SEC.%202.",
-     "r": "Sec. 2"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would repeal the federal Gun-Free School Zones Act, removing the federal rule on firearms near schools.",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5066ih/html/BILLS-119hr5066ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
@@ -22551,9 +22580,10 @@
    "t": "Unleashing Low-Cost Rural AI Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have a national lab study how data center growth affects energy supply, reliability and costs to consumers.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5227ih/html/BILLS-119hr5227ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -22868,9 +22898,10 @@
    "t": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
    "m": [
     {
-     "i": "Iran",
+     "i": "Pressure on Iran’s Government",
      "k": "iran_policy",
      "l": "Imposes new sanctions and related measures targeting Iran alongside Russia; passed the Senate 86-11.",
+     "d": "s",
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5334.xml"
     },
     {
@@ -23967,9 +23998,10 @@
      "r": "Sec. 2(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would let the President exempt designated AI data center projects from new federal emissions limits.",
+     "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr5927ih/html/BILLS-119hr5927ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -24228,9 +24260,10 @@
    "t": "Protecting Families from AI Data Center Energy Costs Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have FERC hold a conference and report on ways to protect home and small-business power bills from large power users.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr6529ih/html/BILLS-119hr6529ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -24336,6 +24369,14 @@
      "r": "Sec. 204"
     },
     {
+     "i": "Back Private Crypto and Block a Digital Dollar",
+     "k": "crypto_cbdc",
+     "l": "Barred the Federal Reserve from issuing or creating a central bank digital currency until the bar sunsets at the end of 2030.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm#:~:text=SEC.%201101.",
+     "r": "Sec. 1101"
+    },
+    {
      "i": "Big Investors Buying Homes",
      "k": "institutional_homebuyers",
      "l": "Limited large investors from buying more single-family homes, except new builds, resales after renovation and build-to-rent.",
@@ -24367,13 +24408,6 @@
      "r": "Sec. 1001"
     },
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
-     "k": "crypto_cbdc",
-     "l": "Barred the Federal Reserve from issuing or creating a central bank digital currency until the bar sunsets at the end of 2030.",
-     "u": "https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm#:~:text=SEC.%201101.",
-     "r": "Sec. 1101"
-    },
-    {
      "i": "Cut Federal Red Tape",
      "k": "gov_regulation",
      "l": "Let more community banks go longer between federal exams by raising the size limit from $3 billion to $6 billion.",
@@ -24390,9 +24424,10 @@
      "r": "Sec. 205"
     },
     {
-     "i": "Homelessness Policy",
+     "i": "Fund Homeless Housing and Services",
      "k": "homeless",
      "l": "Let homeless aid recipients waive a spending cap and eased HUD-VASH housing rules for unhoused disabled veterans.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr6644enr/html/BILLS-119hr6644enr.htm#:~:text=SEC.%20503.",
      "r": "Sec. 503"
     },
@@ -25012,9 +25047,10 @@
    "t": "Preventing Rate Inflation in Consumer Energy Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require data centers using 50 megawatts or more to make all their own power, with clean power required by 2035 and 2040.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr6983ih/html/BILLS-119hr6983ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -25054,16 +25090,18 @@
    "t": "Data Center Transparency Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have EPA report every 3 months on the water data centers use and how they affect local water supplies and rates.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr6984ih/html/BILLS-119hr6984ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Energy Information Administration report twice a year on data center power use and household energy bills.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr6984ih/html/BILLS-119hr6984ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     }
@@ -25361,9 +25399,10 @@
    "t": "Stopping Hikes In Electricity from Large Load Demands Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have states consider making facilities over 75 megawatts pay in full for grid upgrades built to serve them.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7066ih/html/BILLS-119hr7066ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -25529,6 +25568,14 @@
      "r": "Title II"
     },
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm#:~:text=SEC.%207047.",
+     "r": "Sec. 7047(b)"
+    },
+    {
      "i": "Countering China",
      "k": "china_policy",
      "l": "Funded the Indo-Pacific Strategy and a fund to counter China's influence.",
@@ -25569,19 +25616,20 @@
      "r": "Secs. 106–107"
     },
     {
+     "i": "Fund Homeless Housing and Services",
+     "k": "homeless",
+     "l": "Funded $4.4 billion in homeless assistance grants.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm#:~:text=TITLE%20II",
+     "r": "Title II"
+    },
+    {
      "i": "Help Families with Kids",
      "k": "family_support",
      "l": "Extended Temporary Assistance for Needy Families through 2026.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm#:~:text=SEC.%206304.",
      "r": "Sec. 6304"
-    },
-    {
-     "i": "Homelessness Policy",
-     "k": "homeless",
-     "l": "Funded $4.4 billion in homeless assistance grants.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm#:~:text=TITLE%20II",
-     "r": "Title II"
     },
     {
      "i": "Invest in Public Schools",
@@ -25709,13 +25757,6 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm#:~:text=SEC.%207041.",
      "r": "Sec. 7041(c)"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Barred aid to governments that back the annexation of Crimea and barred recognizing Russian rule there.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7148enr/html/BILLS-119hr7148enr.htm#:~:text=SEC.%207047.",
-     "r": "Sec. 7047(b)"
     },
     {
      "i": "Wildfire & Disaster Resilience",
@@ -26398,6 +26439,14 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/7567"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would bar states from setting rules on how livestock raised in other states are kept.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm#:~:text=SEC.%2012006.",
+     "r": "Sec. 12006"
+    },
+    {
      "i": "Pesticide Review & Safety Rules",
      "k": "pesticide_rules",
      "l": "Would add endangered species steps to pesticide reviews but push the review deadline to 2031.",
@@ -26443,13 +26492,6 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm#:~:text=SEC.%206201.",
      "r": "Secs. 6201–6207"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would bar states from setting rules on how livestock raised in other states are kept.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7567eh/html/BILLS-119hr7567eh.htm#:~:text=SEC.%2012006.",
-     "r": "Sec. 12006"
     },
     {
      "i": "Wildfire & Disaster Resilience",
@@ -26518,19 +26560,20 @@
      "r": "Sec. 2"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would state that the glyphosate liability section does not preempt, displace or limit any right or remedy available under state law.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7601ih/html/BILLS-119hr7601ih.htm#:~:text=SEC.%203.",
+     "r": "Sec. 3(i)"
+    },
+    {
      "i": "Pesticide Review & Safety Rules",
      "k": "pesticide_rules",
      "l": "Would bar glyphosate makers from defending a suit by saying production followed the 2026 executive order or the Defense Production Act.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7601ih/html/BILLS-119hr7601ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would state that the glyphosate liability section does not preempt, displace or limit any right or remedy available under state law.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7601ih/html/BILLS-119hr7601ih.htm#:~:text=SEC.%203.",
-     "r": "Sec. 3(i)"
     }
    ],
    "st": "pending",
@@ -27367,16 +27410,18 @@
    "t": "Data Center Community Impact Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Energy Department study how much water data centers use and how it affects local supplies.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7858ih/html/BILLS-119hr7858ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Energy Department study data center energy use, fossil fuel share and effect on peak grid demand.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr7858ih/html/BILLS-119hr7858ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(b)"
     }
@@ -27812,9 +27857,10 @@
    "t": "No Harm Data Centers Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make data centers over 50 megawatts pay the full cost of the grid and power plants built for them, not other customers.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8033ih/html/BILLS-119hr8033ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(b)"
     }
@@ -27903,9 +27949,10 @@
      "r": "Sec. 4"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8241ih/html/BILLS-119hr8241ih.htm#:~:text=SEC.%204.",
      "r": "Sec. 4"
     }
@@ -28433,6 +28480,14 @@
    "t": "National Security, Department of State, and Related Programs Appropriations Act, 2027",
    "m": [
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Would bar aid to governments that back the annexation of Crimea and bar recognizing Russian rule there.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm#:~:text=SEC.%207047.",
+     "r": "Sec. 7047(b)"
+    },
+    {
      "i": "America First Foreign Aid & Commitments",
      "k": "america_first_fp",
      "l": "Would cut off U.S. foreign aid funds to the UN Relief and Works Agency and bar or restrict other UN funding.",
@@ -28558,13 +28613,6 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm#:~:text=SEC.%207041.",
      "r": "Sec. 7041(c)"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Would bar aid to governments that back the annexation of Crimea and bar recognizing Russian rule there.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8595eh/html/BILLS-119hr8595eh.htm#:~:text=SEC.%207047.",
-     "r": "Sec. 7047(b)"
     },
     {
      "i": "Voter ID & Election Integrity",
@@ -29322,6 +29370,11 @@
      "r": "Secs. 572–579E"
     },
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/8800"
+    },
+    {
      "i": "Countering China",
      "k": "china_policy",
      "l": "Would bar the Pentagon from buying certain Chinese-made goods and widen reporting on Chinese military companies.",
@@ -29451,11 +29504,6 @@
      "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr8800eh/html/BILLS-119hr8800eh.htm#:~:text=SEC.%20579B.",
      "r": "Sec. 579B"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/8800"
     },
     {
      "i": "Union & Bargaining Rights",
@@ -29774,16 +29822,18 @@
    "t": "POWER Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Energy Department report yearly on water that covered data centers draw from public systems.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9019ih/html/BILLS-119hr9019ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Energy Department report yearly on data center grid connection costs and who paid them.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9019ih/html/BILLS-119hr9019ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(2)"
     }
@@ -30172,9 +30222,10 @@
    "t": "Ratepayer Protection Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have states consider making data centers of 100 megawatts or more pay the full cost of grid upgrades built for them.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9340eh/html/BILLS-119hr9340eh.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -30265,16 +30316,18 @@
    "t": "Data Infrastructure Energy Measurement and Standards Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have NIST research how to measure data center water use along with energy use.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9372ih/html/BILLS-119hr9372ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have NIST research how to measure data center energy use and brief Congress on its progress.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9372ih/html/BILLS-119hr9372ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -30457,16 +30510,18 @@
    "t": "Power and Water for Families Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would give a 30 percent tax credit for water recycling projects, including onsite recycling at data centers.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9419ih/html/BILLS-119hr9419ih.htm#:~:text=SEC.%20201.",
      "r": "Sec. 201"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have states consider making customers of 100 megawatts or more pay in full for grid upgrades built to serve them.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9419ih/html/BILLS-119hr9419ih.htm#:~:text=SEC.%20101.",
      "r": "Secs. 101–103"
     }
@@ -30560,9 +30615,10 @@
      "r": "Sec. 3(b)"
     },
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Energy Department report quarterly on each AI data center, including its water use.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9442ih/html/BILLS-119hr9442ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(c)"
     }
@@ -30752,9 +30808,10 @@
    "t": "Protecting Communities from Data Center Impacts Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the National Academies study data center effects on water use, water supply and public health.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9629ih/html/BILLS-119hr9629ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(1)"
     }
@@ -31019,16 +31076,18 @@
    "t": "Protecting Ratepayers Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would bar data centers of 5 megawatts or more from running unless all their water comes from sources off the public water system.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9777ih/html/BILLS-119hr9777ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(2)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would bar data centers of 5 megawatts or more from running unless all their power comes from sources off the electric grid.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9777ih/html/BILLS-119hr9777ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(1)"
     }
@@ -31108,16 +31167,18 @@
    "t": "Data Center Water and Energy Transparency Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9825ih/html/BILLS-119hr9825ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr9825ih/html/BILLS-119hr9825ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(a)"
     }
@@ -31651,9 +31712,10 @@
    "t": "Defending Our Energy and Water Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require new federal data centers to protect water resources, including using the most water-efficient cooling.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10004ih/html/BILLS-119hr10004ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -31688,16 +31750,18 @@
    "t": "Data Center Resource Disclosure Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Commerce Department run a voluntary survey of data center water use and publish the results on a map.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10005ih/html/BILLS-119hr10005ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Commerce Department run a voluntary survey of data center energy use and publish the results on a map.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10005ih/html/BILLS-119hr10005ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -31867,16 +31931,18 @@
    "t": "Ratepayer Bill of Rights Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require an independent water check before large data centers get water service, and bar priority over homes in a water emergency.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10139ih/html/BILLS-119hr10139ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require large data centers to pay all project-driven costs and bar shifting them to ratepayers through rates or surcharges.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10139ih/html/BILLS-119hr10139ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     }
@@ -32208,16 +32274,18 @@
    "t": "Responsible Data Center Siting Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Energy Department publish data center siting best practices that weigh water use and water for local residents.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10321ih/html/BILLS-119hr10321ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Energy Department publish data center siting best practices that weigh grid strain and power prices.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10321ih/html/BILLS-119hr10321ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     }
@@ -32258,9 +32326,10 @@
    "t": "Data Center Fair Share Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make very large power customers pay the full cost of grid upgrades built to serve them.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10322ih/html/BILLS-119hr10322ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
@@ -32506,9 +32575,10 @@
      "r": "Sec. 2(a)"
     },
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require full environmental reviews of hyperscale data centers on public land, with analysis of water use and local supply.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10465ih/html/BILLS-119hr10465ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -32545,16 +32615,18 @@
    "t": "Data Center Fairness Fee Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have EPA require data centers over 50 megawatts to report their water use along with energy use and emissions.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10467ih/html/BILLS-119hr10467ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would charge data centers over 50 megawatts a fee on the power they use, with the money going to state energy bill programs.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10467ih/html/BILLS-119hr10467ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
@@ -32626,9 +32698,10 @@
    "t": "Energy Cost Fairness and Reliability Act of 2026",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10579ih/html/BILLS-119hr10579ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3"
     }
@@ -32814,9 +32887,10 @@
    "t": "Make Data Centers Pay Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would bar passing the power and grid costs of data centers of 20 megawatts or more on to other customers.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10809ih/html/BILLS-119hr10809ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
@@ -32885,16 +32959,18 @@
    "t": "Data Center Oversight Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would make data centers of 20 megawatts or more publicly report where their water comes from and how much they use.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10950ih/html/BILLS-119hr10950ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make data centers of 20 megawatts or more publicly report who pays for grid upgrades and how they affect household power bills.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr10950ih/html/BILLS-119hr10950ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     },
@@ -33153,16 +33229,18 @@
    "t": "Data Center Community Empowerment Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11064ih/html/BILLS-119hr11064ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11064ih/html/BILLS-119hr11064ih.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     }
@@ -33351,16 +33429,18 @@
      "r": "Sec. 3(a)"
     },
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require data centers of 50 megawatts or more to report their water demand and source and pay for the water costs they cause.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11175ih/html/BILLS-119hr11175ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(b)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require data centers of 50 megawatts or more to get a federal permit and pay for the power and grid costs they cause.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11175ih/html/BILLS-119hr11175ih.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(a)"
     },
@@ -33573,6 +33653,14 @@
    "t": "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027",
    "m": [
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Would bar recognizing Russian sovereignty over Ukraine and extend unmanned-systems collaboration; failed House suspension 205-216.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
+     "r": "Sec. 1225"
+    },
+    {
      "i": "Balanced Land Use",
      "k": "lands_balance",
      "l": "Would expand shared stewardship, good-neighbor agreements and landscape-scale forest restoration; failed House suspension 205-216.",
@@ -33688,13 +33776,6 @@
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
      "r": "Sec. 1243"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Would bar recognizing Russian sovereignty over Ukraine and extend unmanned-systems collaboration; failed House suspension 205-216.",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/11244",
-     "r": "Sec. 1225"
     },
     {
      "i": "Water Conservation",
@@ -33847,6 +33928,14 @@
      "r": "Sec. 12611"
     },
     {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Would bar states from setting their own labeling rules for the term natural cheese; signed into law on December 23, 2026.",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm#:~:text=SEC.%2012627.",
+     "r": "Sec. 12627(d)"
+    },
+    {
      "i": "Pesticide Review & Safety Rules",
      "k": "pesticide_rules",
      "l": "Would give EPA until 2031, not 2026, to finish its first pesticide registration reviews; the House passed it 376-43.",
@@ -33924,13 +34013,6 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270eh/html/BILLS-119hr11270eh.htm#:~:text=TITLE%20II",
      "r": "Title II"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Would bar states from setting their own labeling rules for the term natural cheese; signed into law on December 23, 2026.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm#:~:text=SEC.%2012627.",
-     "r": "Sec. 12627(d)"
     },
     {
      "i": "Wildfire & Disaster Resilience",
@@ -34700,6 +34782,7 @@
      "i": "States Suing Washington",
      "k": "state_standing",
      "l": "Let a state sue Washington over immigration decisions that harm it by more than $100; the House cleared it 263-156, the Senate 64-35.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-bill/5"
     },
     {
@@ -37116,20 +37199,6 @@
      "r": "Sec. 1262"
     },
     {
-     "i": "Data Centers & Water",
-     "k": "datacenter_water",
-     "l": "Required Defense plans for new data centers on bases to estimate water use and its effect on nearby communities.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%201531.",
-     "r": "Sec. 1531"
-    },
-    {
-     "i": "Data Centers, Power & Ratepayers",
-     "k": "datacenter_power",
-     "l": "Required Defense plans for new data centers on bases to estimate power use and avoid disrupting local utilities.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%201531.",
-     "r": "Sec. 1531"
-    },
-    {
      "i": "End DEI Programs",
      "k": "end_dei",
      "l": "Ended Defense Department DEI offices and officers and repealed the laws that created them; the House cleared it 312-112, the Senate 77-20.",
@@ -37144,6 +37213,29 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%201243.",
      "r": "Sec. 1243"
+    },
+    {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%20512.",
+     "r": "Sec. 512"
+    },
+    {
+     "i": "Limit Data Center Water Use",
+     "k": "datacenter_water",
+     "l": "Required Defense plans for new data centers on bases to estimate water use and its effect on nearby communities.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%201531.",
+     "r": "Sec. 1531"
+    },
+    {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "l": "Required Defense plans for new data centers on bases to estimate power use and avoid disrupting local utilities.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%201531.",
+     "r": "Sec. 1531"
     },
     {
      "i": "Military Cyber & AI",
@@ -37190,12 +37282,6 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%201265.",
      "r": "Sec. 1265"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1071enr/html/BILLS-119s1071enr.htm#:~:text=SEC.%20512.",
-     "r": "Sec. 512"
     }
    ],
    "st": "enacted",
@@ -37817,18 +37903,19 @@
    "t": "Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act)",
    "m": [
     {
+     "i": "Back Private Crypto and Block a Digital Dollar",
+     "k": "crypto_cbdc",
+     "l": "Became the first comprehensive federal crypto-market statute; the House cleared it 308-122, the Senate 68-30.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
+    },
+    {
      "i": "Bank & Financial Rules",
      "k": "financial_regulation",
      "l": "Eased bank rules on stablecoin reserves and on stablecoins banks hold for customers; the Senate passed it 68-30, the House 308-122.",
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s1582enr/html/BILLS-119s1582enr.htm#:~:text=SEC.%204.",
      "r": "Sec. 4(g)"
-    },
-    {
-     "i": "Cryptocurrency Rules & Digital Dollar",
-     "k": "crypto_cbdc",
-     "l": "Became the first comprehensive federal crypto-market statute; the House cleared it 308-122, the Senate 68-30.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
     },
     {
      "i": "Innovation & Light Rules",
@@ -37838,15 +37925,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
     },
     {
-     "i": "Smart Tech Guardrails",
-     "k": "tech_balance",
-     "l": "Paired stablecoin innovation with reserve, disclosure and anti-money-laundering safeguards; the House cleared it 308-122, the Senate 68-30.",
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Let stablecoin issuers holding $10 billion or less opt into a state regulatory regime; the House cleared it 308-122, the Senate 68-30.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Let stablecoin issuers holding $10 billion or less opt into a state regulatory regime; the House cleared it 308-122, the Senate 68-30.",
+     "i": "Smart Tech Guardrails",
+     "k": "tech_balance",
+     "l": "Paired stablecoin innovation with reserve, disclosure and anti-money-laundering safeguards; the House cleared it 308-122, the Senate 68-30.",
      "u": "https://www.congress.gov/bill/119th-congress/senate-bill/1582"
     }
    ],
@@ -38643,6 +38731,14 @@
      "r": "Sec. 556"
     },
     {
+     "i": "Aid to Ukraine and Sanctions on Russia",
+     "k": "ukraine_policy",
+     "l": "Would have kept U.S. security help for Ukraine going and barred funds that recognize Russian control of Ukrainian land.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%201221.",
+     "r": "Secs. 1221–1230"
+    },
+    {
      "i": "Back Law Enforcement",
      "k": "back_police",
      "l": "Would have funded the COPS Strong Communities Program and officer fentanyl-exposure protections; the Senate passed it 77-20.",
@@ -38675,25 +38771,19 @@
      "r": "Secs. 1611–1620D"
     },
     {
-     "i": "Data Centers & Water",
-     "k": "datacenter_water",
-     "l": "Would have required Defense plans for new data centers on bases to estimate water use and community effects.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%201625.",
-     "r": "Sec. 1625"
-    },
-    {
-     "i": "Data Centers, Power & Ratepayers",
-     "k": "datacenter_power",
-     "l": "Would have required Defense plans for new data centers on bases to estimate power use and avoid utility disruptions.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%201625.",
-     "r": "Sec. 1625"
-    },
-    {
      "i": "End DEI Programs",
      "k": "end_dei",
      "l": "Would have repealed DoD provisions on diversity, equity and inclusion, including the Chief Diversity Officer; the Senate passed it 77-20.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-bill/2296"
+    },
+    {
+     "i": "Fund Homeless Housing and Services",
+     "k": "homeless",
+     "l": "Would have rewritten the Continuum of Care homelessness program and capped waivers for displacing recipients; the Senate passed it 77-20.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%205505.",
+     "r": "Sec. 5505"
     },
     {
      "i": "Further U.S. Aid to Ukraine",
@@ -38704,11 +38794,20 @@
      "r": "Sec. 1223"
     },
     {
-     "i": "Homelessness Policy",
-     "k": "homeless",
-     "l": "Would have rewritten the Continuum of Care homelessness program and capped waivers for displacing recipients; the Senate passed it 77-20.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%205505.",
-     "r": "Sec. 5505"
+     "i": "Limit Data Center Water Use",
+     "k": "datacenter_water",
+     "l": "Would have required Defense plans for new data centers on bases to estimate water use and community effects.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%201625.",
+     "r": "Sec. 1625"
+    },
+    {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "l": "Would have required Defense plans for new data centers on bases to estimate power use and avoid utility disruptions.",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%201625.",
+     "r": "Sec. 1625"
     },
     {
      "i": "Military Cyber & AI",
@@ -38764,13 +38863,6 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%201236.",
      "r": "Secs. 1236–1238"
-    },
-    {
-     "i": "Ukraine",
-     "k": "ukraine_policy",
-     "l": "Would have kept U.S. security help for Ukraine going and barred funds that recognize Russian control of Ukrainian land.",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s2296es/html/BILLS-119s2296es.htm#:~:text=SEC.%201221.",
-     "r": "Secs. 1221–1230"
     }
    ],
    "st": "passed_senate",
@@ -39991,9 +40083,10 @@
      "r": "Sec. 4(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make data centers over 50 megawatts bring their own power to move up the grid queue and pay for local grid upgrades.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s3682is/html/BILLS-119s3682is.htm#:~:text=SEC.%204.",
      "r": "Sec. 4(a)"
     }
@@ -40226,16 +40319,18 @@
    "t": "Guaranteeing Rate Insulation from Data Centers Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require data center owners to publicly report estimated and past use of utilities, which can include water.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s3852is/html/BILLS-119s3852is.htm#:~:text=SEC.%205.",
      "r": "Sec. 5(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require new data centers of 20 megawatts or more to run off the grid and older ones to show they do not raise rates.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s3852is/html/BILLS-119s3852is.htm#:~:text=SEC.%204.",
      "r": "Sec. 4(a)"
     },
@@ -40774,16 +40869,18 @@
    "t": "Data Center Water and Energy Transparency Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require data centers of 25 megawatts or more to report their water use and its source to the state each year.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4213is/html/BILLS-119s4213is.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(a)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require data centers of 25 megawatts or more to report monthly energy use and any on-site power source to the state.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4213is/html/BILLS-119s4213is.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(a)"
     }
@@ -40828,9 +40925,10 @@
      "r": "Sec. 3(b)"
     },
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Energy Department report quarterly on each AI data center, including its water use.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4214is/html/BILLS-119s4214is.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(c)"
     }
@@ -41127,9 +41225,10 @@
    "t": "Advancing Water Reuse Act",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would give a 30 percent tax credit for water recycling systems, including at data centers, to cut freshwater use.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4506is/html/BILLS-119s4506is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -41204,9 +41303,10 @@
    "t": "Energy Cost Fairness and Reliability Act of 2026",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make large power users over 50 megawatts pay all their assigned grid upgrade costs, with no refunds or credits.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4559is/html/BILLS-119s4559is.htm#:~:text=SEC.%203.",
      "r": "Sec. 3"
     }
@@ -41485,16 +41585,18 @@
    "t": "Artificial Intelligence Environmental Impacts Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require AI data centers over 50 megawatts to send EPA a yearly report on water use, to be posted publicly.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4727is/html/BILLS-119s4727is.htm#:~:text=SEC.%206.",
      "r": "Sec. 6(b)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require AI data centers over 50 megawatts to report their electricity use and power sources to EPA each year.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4727is/html/BILLS-119s4727is.htm#:~:text=SEC.%206.",
      "r": "Sec. 6(c)"
     }
@@ -41608,9 +41710,10 @@
    "t": "Promoting Oversight of Wholesale Energy Reliability Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would give FERC authority over hooking large power users of 100 megawatts or more to the grid and set standard rules.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s4806is/html/BILLS-119s4806is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
@@ -41996,9 +42099,10 @@
    "t": "Ratepayer Protection Act",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make very large data-computing customers pay the full cost of grid upgrades built to serve them.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5028is/html/BILLS-119s5028is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2"
     }
@@ -42056,16 +42160,18 @@
      "r": "Sec. 2(a)"
     },
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would require data centers of 25 megawatts or more to report their yearly water use and source and any water rights held.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5054is/html/BILLS-119s5054is.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(c)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would require data centers of 25 megawatts or more to report their yearly electricity use, backup power and power contracts.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5054is/html/BILLS-119s5054is.htm#:~:text=SEC.%203.",
      "r": "Sec. 3(c)"
     },
@@ -42454,9 +42560,10 @@
    "t": "Guarding Ratepayers from Increased Demand-costs Savings Act of 2026",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would make large power users of 150 megawatts or more pay for their own grid hookup facilities and post security for costs.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5199is/html/BILLS-119s5199is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(a)"
     }
@@ -42754,16 +42861,18 @@
    "t": "Data Center Transparency Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have EPA publish quarterly reports on data center water use and its effect on local water supplies.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5640is/html/BILLS-119s5640is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Energy Information Administration publish data center energy use and household bill effects twice a year.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5640is/html/BILLS-119s5640is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(c)"
     }
@@ -42798,16 +42907,18 @@
    "t": "Data Center Community Empowerment Act of 2026",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have the Energy Department give local governments data center water-use guidance, a toolkit and optional project reviews.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5645is/html/BILLS-119s5645is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have the Energy Department help local governments weigh data center power demand and who pays for grid upgrades.",
+     "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5645is/html/BILLS-119s5645is.htm#:~:text=SEC.%202.",
      "r": "Sec. 2(b)"
     }
@@ -42849,17 +42960,6 @@
      "r": "Sec. 1110"
     },
     {
-     "i": "Data Centers & Water",
-     "k": "datacenter_water",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-bill/5653"
-    },
-    {
-     "i": "Data Centers, Power & Ratepayers",
-     "k": "datacenter_power",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm#:~:text=SEC.%202107.",
-     "r": "Sec. 2107"
-    },
-    {
      "i": "Energy & Resource Development",
      "k": "lands_energy",
      "d": "s",
@@ -42879,6 +42979,25 @@
      "d": "s",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm#:~:text=SEC.%201106.",
      "r": "Sec. 1106"
+    },
+    {
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "d": "o",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm#:~:text=SEC.%201202.",
+     "r": "Sec. 1202"
+    },
+    {
+     "i": "Limit Data Center Water Use",
+     "k": "datacenter_water",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-bill/5653"
+    },
+    {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "d": "s",
+     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm#:~:text=SEC.%202107.",
+     "r": "Sec. 2107"
     },
     {
      "i": "Mine Cleanup & Mining Waste",
@@ -42944,12 +43063,6 @@
      "b": 1,
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm#:~:text=SEC.%202212.",
      "r": "Sec. 2212"
-    },
-    {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "u": "https://www.govinfo.gov/content/pkg/BILLS-119s5653is/html/BILLS-119s5653is.htm#:~:text=SEC.%201202.",
-     "r": "Sec. 1202"
     },
     {
      "i": "Wildfire & Disaster Resilience",
@@ -43096,7 +43209,7 @@
      },
      {
       "k": "datacenter_power",
-      "i": "Data Centers, Power & Ratepayers",
+      "i": "Make Data Centers Pay for Their Power",
       "d": "yea_supports",
       "r": [
        "Div. B, Title I, Sec. 2107",
@@ -43155,7 +43268,7 @@
      },
      {
       "k": "states_federal_power",
-      "i": "Whose Rule Governs: State or Federal",
+      "i": "Let the State’s Rule Stand",
       "d": "yea_opposes",
       "r": [
        "Div. A, Title II, Sec. 1202",
@@ -43808,6 +43921,7 @@
      "i": "States Suing Washington",
      "k": "state_standing",
      "l": "Proposed striking the State attorney general cause of action; the Senate rejected it 46-49.",
+     "d": "o",
      "u": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00004.htm"
     }
    ],
@@ -44081,9 +44195,10 @@
    "t": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Gross Proceeds Reporting by Brokers That Regularly Provide Services Effectuating Digital Asset Sales\".",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Would cancel the IRS reporting rule for DeFi crypto platforms; passed the Senate 70 to 27.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/3/text"
     },
     {
@@ -44607,26 +44722,28 @@
    "t": "A joint resolution to terminate the national emergency declared to impose duties on articles imported from Canada",
    "m": [
     {
+     "i": "Congress Controls Tariffs",
+     "k": "tariffs_authority",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/37"
+    },
+    {
      "i": "Protect American Jobs",
      "k": "econ_trade",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/37"
     },
     {
-     "i": "Tackle the Cost of Living",
-     "k": "cost_living",
+     "i": "Shield Households From Tariff Price Increases",
+     "k": "tariffs_prices",
+     "l": "Would have ended the emergency behind the tariffs on Canadian imports, lifting those duties; the Senate passed it 51-48.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/37"
     },
     {
-     "i": "Tariffs & Household Prices",
-     "k": "tariffs_prices",
-     "l": "Would have ended the emergency behind the tariffs on Canadian imports, lifting those duties; the Senate passed it 51-48.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/37"
-    },
-    {
-     "i": "Tariffs & Trade Authority",
-     "k": "tariffs_authority",
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/37"
     }
    ],
@@ -44841,6 +44958,13 @@
    "t": "A joint resolution terminating the national emergency declared to impose global tariffs.",
    "m": [
     {
+     "i": "Congress Controls Tariffs",
+     "k": "tariffs_authority",
+     "l": "Would have ended the emergency behind the global tariffs; failed in the Senate 49 to 49.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
+    },
+    {
      "i": "Protect American Jobs",
      "k": "econ_trade",
      "l": "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
@@ -44848,22 +44972,17 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
     },
     {
-     "i": "Tackle the Cost of Living",
-     "k": "cost_living",
+     "i": "Shield Households From Tariff Price Increases",
+     "k": "tariffs_prices",
      "l": "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
     },
     {
-     "i": "Tariffs & Household Prices",
-     "k": "tariffs_prices",
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
      "l": "Would have ended the 10% tariff on most imports; failed in the Senate 49 to 49.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
-    },
-    {
-     "i": "Tariffs & Trade Authority",
-     "k": "tariffs_authority",
-     "l": "Would have ended the emergency behind the global tariffs; failed in the Senate 49 to 49.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/text"
     }
    ],
@@ -44924,15 +45043,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/59"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/59"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from Iran hostilities until Congress authorized them; the Senate refused to discharge it 47-53.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/59"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/59"
     },
@@ -45028,6 +45148,13 @@
    "t": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada.",
    "m": [
     {
+     "i": "Congress Controls Tariffs",
+     "k": "tariffs_authority",
+     "l": "Would end the emergency behind the Canada tariffs; passed the Senate 50 to 46.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
+    },
+    {
      "i": "Protect American Jobs",
      "k": "econ_trade",
      "l": "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
@@ -45035,22 +45162,17 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
     },
     {
-     "i": "Tackle the Cost of Living",
-     "k": "cost_living",
+     "i": "Shield Households From Tariff Price Increases",
+     "k": "tariffs_prices",
      "l": "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
     },
     {
-     "i": "Tariffs & Household Prices",
-     "k": "tariffs_prices",
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
      "l": "Would end the extra tariffs on goods from Canada; passed the Senate 50 to 46.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
-    },
-    {
-     "i": "Tariffs & Trade Authority",
-     "k": "tariffs_authority",
-     "l": "Would end the emergency behind the Canada tariffs; passed the Senate 50 to 46.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/77/text"
     }
    ],
@@ -45109,6 +45231,13 @@
    "t": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Brazil.",
    "m": [
     {
+     "i": "Congress Controls Tariffs",
+     "k": "tariffs_authority",
+     "l": "Would end the emergency behind the Brazil tariffs; passed the Senate 52 to 48.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
+    },
+    {
      "i": "Protect American Jobs",
      "k": "econ_trade",
      "l": "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
@@ -45116,22 +45245,17 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
     },
     {
-     "i": "Tackle the Cost of Living",
-     "k": "cost_living",
+     "i": "Shield Households From Tariff Price Increases",
+     "k": "tariffs_prices",
      "l": "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
     },
     {
-     "i": "Tariffs & Household Prices",
-     "k": "tariffs_prices",
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
      "l": "Would end the extra 40% tariff on goods from Brazil; passed the Senate 52 to 48.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
-    },
-    {
-     "i": "Tariffs & Trade Authority",
-     "k": "tariffs_authority",
-     "l": "Would end the emergency behind the Brazil tariffs; passed the Senate 52 to 48.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/81/text"
     }
    ],
@@ -45255,6 +45379,13 @@
    "t": "A joint resolution terminating the national emergency declared to impose global tariffs.",
    "m": [
     {
+     "i": "Congress Controls Tariffs",
+     "k": "tariffs_authority",
+     "l": "Would end the emergency behind the global tariffs; passed the Senate 51 to 47.",
+     "d": "s",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
+    },
+    {
      "i": "Protect American Jobs",
      "k": "econ_trade",
      "l": "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
@@ -45262,22 +45393,17 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
     },
     {
-     "i": "Tackle the Cost of Living",
-     "k": "cost_living",
+     "i": "Shield Households From Tariff Price Increases",
+     "k": "tariffs_prices",
      "l": "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
      "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
     },
     {
-     "i": "Tariffs & Household Prices",
-     "k": "tariffs_prices",
+     "i": "Tackle the Cost of Living",
+     "k": "cost_living",
      "l": "Would end the 10% tariff on most imports; passed the Senate 51 to 47.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
-    },
-    {
-     "i": "Tariffs & Trade Authority",
-     "k": "tariffs_authority",
-     "l": "Would end the emergency behind the global tariffs; passed the Senate 51 to 47.",
+     "d": "s",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/88/text"
     }
    ],
@@ -45347,9 +45473,10 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/90"
     },
     {
-     "i": "Venezuela",
+     "i": "Pressure on Venezuela’s Government",
      "k": "venezuela_policy",
      "l": "Would have ordered U.S. forces out of hostilities against Venezuela Congress had not authorized; the Senate refused to discharge it 49-51.",
+     "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/90"
     }
    ],
@@ -45478,9 +45605,10 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/98"
     },
     {
-     "i": "Venezuela",
+     "i": "Pressure on Venezuela’s Government",
      "k": "venezuela_policy",
      "l": "Would order U.S. forces out of hostilities against Venezuela that Congress has not authorized; the Senate voted 52-47 to discharge it.",
+     "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/98"
     }
    ],
@@ -45567,15 +45695,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/104"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/104"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-53.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/104"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/104"
     }
@@ -45655,15 +45784,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/114"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 46-51.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/114"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 46-51.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/114"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 46-51.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/114"
     }
@@ -45727,15 +45857,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/116"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/116"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-53.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/116"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/116"
     }
@@ -45797,15 +45928,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/118"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/118"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-53.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/118"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-53.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/118"
     }
@@ -45864,15 +45996,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/123"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-52.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/123"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-52.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/123"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-52.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/123"
     }
@@ -45975,15 +46108,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/163"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 49-50.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/163"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 49-50.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/163"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 49-50.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/163"
     }
@@ -46047,15 +46181,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/172"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-48.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/172"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-48.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/172"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-48.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/172"
     }
@@ -46109,15 +46244,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/180"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-49.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/180"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-49.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/180"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-49.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/180"
     }
@@ -46179,15 +46315,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/181"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 49-50.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/181"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 49-50.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/181"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 49-50.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/181"
     }
@@ -46248,15 +46385,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/184"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-50.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/184"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would have pulled U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate refused to discharge it 47-50.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/184"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would have ordered U.S. forces out of hostilities against Iran that Congress had not authorized; the Senate refused to discharge it 47-50.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/184"
     }
@@ -46319,15 +46457,16 @@
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
     },
     {
-     "i": "Iran",
-     "k": "iran_policy",
-     "l": "Would order U.S. forces out of hostilities against Iran that Congress has not authorized; the Senate voted 50-47 to discharge it.",
-     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
-    },
-    {
      "i": "Peace Through Strength",
      "k": "strong_defense",
      "l": "Would pull U.S. forces from unauthorized Iran hostilities, save self-defense; the Senate voted 50-47 to discharge it.",
+     "d": "o",
+     "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
+    },
+    {
+     "i": "Pressure on Iran’s Government",
+     "k": "iran_policy",
+     "l": "Would order U.S. forces out of hostilities against Iran that Congress has not authorized; the Senate voted 50-47 to discharge it.",
      "d": "o",
      "u": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/185"
     }
@@ -46586,9 +46725,10 @@
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres209is/html/BILLS-119sjres209is.htm"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Would take away California's approval to enforce its own at-berth ship emissions rule, as the House resolution does.",
+     "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres209is/html/BILLS-119sjres209is.htm"
     }
    ],
@@ -46639,9 +46779,10 @@
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres210is/html/BILLS-119sjres210is.htm"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Would take away California's approval to enforce its own harbor craft emissions rule, as the House resolution does.",
+     "d": "o",
      "u": "https://www.govinfo.gov/content/pkg/BILLS-119sjres210is/html/BILLS-119sjres210is.htm"
     }
    ],
@@ -47555,6 +47696,7 @@
      "i": "Medical Freedom",
      "k": "medical_freedom",
      "l": "Barred governmental entities and employers from requiring a vaccine and, with certain exceptions, from requiring proof of immunity status.",
+     "d": "s",
      "u": "https://le.utah.gov/~2023/bills/static/HB0131.html"
     }
    ],
@@ -48739,15 +48881,16 @@
    "t": "Firearms Regulations",
    "m": [
     {
-     "i": "Protect Gun Rights",
-     "k": "gun_rights",
-     "l": "Declared that the state and its political subdivisions will not enforce federal regulations that purport to restrict or ban some firearms.",
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
      "d": "s",
      "u": "https://le.utah.gov/~2023/bills/static/HB0219.html"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
+     "i": "Protect Gun Rights",
+     "k": "gun_rights",
+     "l": "Declared that the state and its political subdivisions will not enforce federal regulations that purport to restrict or ban some firearms.",
+     "d": "s",
      "u": "https://le.utah.gov/~2023/bills/static/HB0219.html"
     }
    ],
@@ -49559,9 +49702,10 @@
    "t": "Blockchain Provider Registration",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Created the Noncustodial Blockchain Registry in the Utah Office of Regulatory Relief and had the office issue certificates of registration.",
+     "d": "s",
      "u": "https://le.utah.gov/~2023/bills/static/HB0289.html"
     }
    ],
@@ -50437,9 +50581,10 @@
    "t": "Decentralized Autonomous Organizations Amendments",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Enacted the Decentralized Autonomous Organization Act, setting requirements for such an organization to be recognized by the state.",
+     "d": "s",
      "u": "https://le.utah.gov/~2023/bills/static/HB0357.html"
     }
    ],
@@ -51115,9 +51260,10 @@
    "t": "State Employment Revisions",
    "m": [
     {
-     "i": "Control of the Civil Service",
+     "i": "Presidential Control of the Civil Service",
      "k": "civil_service_control",
      "l": "Would have let certain career service employees elect to convert to career service exempt status and made schedule AY positions exempt.",
+     "d": "s",
      "u": "https://le.utah.gov/~2023/bills/hbillint/HB0412S02.htm"
     }
    ],
@@ -51756,9 +51902,10 @@
    "t": "Office of the Attorney General Employment Amendments",
    "m": [
     {
-     "i": "Control of the Civil Service",
+     "i": "Presidential Control of the Civil Service",
      "k": "civil_service_control",
      "l": "Would have denied career service status to Office of the Attorney General employees hired after a specified date.",
+     "d": "s",
      "u": "https://le.utah.gov/~2023/bills/hbillint/HB0466S02.htm"
     }
    ],
@@ -55057,9 +55204,10 @@
    "t": "Federal Funds Contingency Planning",
    "m": [
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Required agencies seeking federal funds above a certain threshold to file a contingency disclosure, plan, and state jurisdiction evaluation.",
+     "d": "s",
      "u": "https://le.utah.gov/~2024/bills/hbillint/HB0059S01.htm"
     }
    ],
@@ -55935,9 +56083,10 @@
    "t": "Digital Currency Modifications",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Excluded certain digital currencies from the definition of money.",
+     "d": "s",
      "u": "https://le.utah.gov/~2024/bills/hbillint/HB0164.htm"
     }
    ],
@@ -58018,6 +58167,7 @@
      "i": "Medical Freedom",
      "k": "medical_freedom",
      "l": "Repealed an exception for medical students related to vaccination and face covering requirements set by an institution of higher education.",
+     "d": "s",
      "u": "https://le.utah.gov/~2024/bills/static/HB0405.html"
     }
    ],
@@ -58163,9 +58313,10 @@
    "t": "Presumption of State Jurisdiction Amendments",
    "m": [
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Would have kept jurisdiction over matters not enumerated to the federal government with Utah absent specific constitutional authorization.",
+     "d": "s",
      "u": "https://le.utah.gov/~2024/bills/hbillint/HB0409S01.htm"
     }
    ],
@@ -58375,9 +58526,10 @@
    "t": "State Employment Revisions",
    "m": [
     {
-     "i": "Control of the Civil Service",
+     "i": "Presidential Control of the Civil Service",
      "k": "civil_service_control",
      "l": "Would have classified a state employee as exempt from career service status beginning January 1, 2025, with certain exceptions.",
+     "d": "s",
      "u": "https://le.utah.gov/~2024/bills/hbillint/HB0429.htm"
     }
    ],
@@ -58984,16 +59136,17 @@
    "t": "Public Lands Possession Amendments",
    "m": [
     {
-     "i": "Local Land Control",
-     "k": "lands_local",
-     "l": "Asserted ownership and jurisdiction over roads on a county’s class B and class D road map or travel plan unless closed by adjudication.",
+     "i": "Let the State’s Rule Stand",
+     "k": "states_federal_power",
+     "l": "Put the burden of proof on the federal government to show the need to close a road or to claim ownership.",
      "d": "s",
      "u": "https://le.utah.gov/~2024/bills/static/HB0471.html"
     },
     {
-     "i": "Whose Rule Governs: State or Federal",
-     "k": "states_federal_power",
-     "l": "Put the burden of proof on the federal government to show the need to close a road or to claim ownership.",
+     "i": "Local Land Control",
+     "k": "lands_local",
+     "l": "Asserted ownership and jurisdiction over roads on a county’s class B and class D road map or travel plan unless closed by adjudication.",
+     "d": "s",
      "u": "https://le.utah.gov/~2024/bills/static/HB0471.html"
     }
    ],
@@ -59757,9 +59910,10 @@
    "t": "Utah Constitutional Sovereignty Act",
    "m": [
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Let the Legislature, by concurrent resolution, bar government officers from enforcing a federal directive that violates state sovereignty.",
+     "d": "s",
      "u": "https://le.utah.gov/~2024/bills/static/SB0057.html"
     }
    ],
@@ -61999,6 +62153,7 @@
      "i": "Medical Freedom",
      "k": "medical_freedom",
      "l": "Prohibited adding fluoride to public water systems and allowed a pharmacist to prescribe fluoride.",
+     "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/HB0081.html"
     }
    ],
@@ -62070,6 +62225,7 @@
      "i": "Medical Freedom",
      "k": "medical_freedom",
      "l": "Designated food intended for human consumption that intentionally contains a vaccine or vaccine material as a drug.",
+     "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/HB0084.html"
     }
    ],
@@ -63662,9 +63818,10 @@
    "t": "Blockchain and Digital Innovation Amendments",
    "m": [
     {
-     "i": "Cryptocurrency Rules & Digital Dollar",
+     "i": "Back Private Crypto and Block a Digital Dollar",
      "k": "crypto_cbdc",
      "l": "Barred state and local governmental entities from restricting the acceptance or custody of digital assets.",
+     "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/HB0230.html"
     }
    ],
@@ -67177,9 +67334,10 @@
    "t": "Federalism Amendments",
    "m": [
     {
-     "i": "Whose Rule Governs: State or Federal",
+     "i": "Let the State’s Rule Stand",
      "k": "states_federal_power",
      "l": "Expanded the Federalism Commission and had a Utah Valley University center develop federalism training for government employees.",
+     "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/HB0488.html"
     }
    ],
@@ -68293,9 +68451,10 @@
    "t": "Homeless Individuals Protection Amendments",
    "m": [
     {
-     "i": "Homelessness Policy",
+     "i": "Fund Homeless Housing and Services",
      "k": "homeless",
      "l": "Created a homeless services provider ombudsman within the Office of Homeless Services, with a sunset review after five years.",
+     "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/SB0078.html"
     }
    ],
@@ -69474,9 +69633,10 @@
    "t": "Homeless Services Modifications",
    "m": [
     {
-     "i": "Homelessness Policy",
+     "i": "Fund Homeless Housing and Services",
      "k": "homeless",
      "l": "Would have required a code red alert for certain weather events that may pose a danger to individuals experiencing homelessness.",
+     "d": "s",
      "u": "https://le.utah.gov/~2025/bills/static/SB0182.html"
     }
    ],
@@ -71136,9 +71296,10 @@
    "t": "Data Center Water Transparency Amendments",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Required operators of new large data centers to report water withdrawals before construction and yearly, and the state to publish them.",
+     "d": "s",
      "u": "https://le.utah.gov/~2026/bills/static/HB0076.html"
     },
     {
@@ -71336,12 +71497,6 @@
      "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
-     "k": "datacenter_power",
-     "l": "Let counties levy an energy excise tax of up to 6% on large load customers and qualifying data centers on unincorporated land.",
-     "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
-    },
-    {
      "i": "Development Districts & Public Financing",
      "k": "dev_district_finance",
      "l": "Created regionally significant development zones that capture property tax increment and let their agencies issue bonds.",
@@ -71352,6 +71507,13 @@
      "i": "Energy Independence",
      "k": "enviro_energy",
      "l": "Narrowed the bar on county and city incentives for baseload power projects outside energy development zones to nuclear projects.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
+    },
+    {
+     "i": "Make Data Centers Pay for Their Power",
+     "k": "datacenter_power",
+     "l": "Let counties levy an energy excise tax of up to 6% on large load customers and qualifying data centers on unincorporated land.",
      "d": "s",
      "u": "https://le.utah.gov/~2026/bills/static/HB0507.html"
     },
@@ -71428,9 +71590,10 @@
    "t": "Data Center Amendments",
    "m": [
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have required large data centers to report their energy use and power sources.",
+     "d": "s",
      "u": "https://le.utah.gov/~2026/bills/static/HB0585.html"
     }
    ],
@@ -71476,15 +71639,17 @@
    "t": "Electrical Grid Amendments",
    "m": [
     {
-     "i": "Data Centers & Water",
+     "i": "Limit Data Center Water Use",
      "k": "datacenter_water",
      "l": "Would have required large electric customers to report their water and electricity use each year.",
+     "d": "s",
      "u": "https://le.utah.gov/~2026/bills/static/SB0282.html"
     },
     {
-     "i": "Data Centers, Power & Ratepayers",
+     "i": "Make Data Centers Pay for Their Power",
      "k": "datacenter_power",
      "l": "Would have made new large electric loads pay all their grid costs and show no added cost to other customers.",
+     "d": "s",
      "u": "https://le.utah.gov/~2026/bills/static/SB0282.html"
     }
    ],
@@ -72757,13 +72922,18 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/5371/text"
     },
     {
-     "i": "Homelessness Policy",
+     "i": "Fund Homeless Housing and Services",
      "k": "homeless",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/5371/text"
     },
     {
      "i": "Housing Affordability",
      "k": "housing",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/5371/text"
+    },
+    {
+     "i": "Keep the National Guard Under the Governor",
+     "k": "guard_authority",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/5371/text"
     },
     {
@@ -72849,11 +73019,6 @@
     {
      "i": "USAID & Foreign Aid Cuts",
      "k": "usaid_foreign_aid",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/5371/text"
-    },
-    {
-     "i": "Who Commands the National Guard",
-     "k": "guard_authority",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/5371/text"
     },
     {
@@ -72974,6 +73139,10 @@
        "k": "housing"
       },
       {
+       "i": "Keep the National Guard Under the Governor",
+       "k": "guard_authority"
+      },
+      {
        "i": "NATO Commitment",
        "k": "nato_commitment"
       },
@@ -72988,10 +73157,6 @@
       {
        "i": "Take Care of Veterans",
        "k": "veterans"
-      },
-      {
-       "i": "Who Commands the National Guard",
-       "k": "guard_authority"
       }
      ]
     },
@@ -73044,7 +73209,7 @@
        "k": "congress_oversight"
       },
       {
-       "i": "Homelessness Policy",
+       "i": "Fund Homeless Housing and Services",
        "k": "homeless"
       },
       {
@@ -73318,6 +73483,11 @@
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/8469/text"
     },
     {
+     "i": "Keep the National Guard Under the Governor",
+     "k": "guard_authority",
+     "u": "https://www.congress.gov/bill/119th-congress/house-bill/8469/text"
+    },
+    {
      "i": "NATO Commitment",
      "k": "nato_commitment",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/8469/text"
@@ -73331,11 +73501,6 @@
      "i": "Take Care of Veterans",
      "k": "veterans",
      "u": "https://www.congress.gov/bill/119th-congress/house-bill/8469/text"
-    },
-    {
-     "i": "Who Commands the National Guard",
-     "k": "guard_authority",
-     "u": "https://www.congress.gov/bill/119th-congress/house-bill/8469/text"
     }
    ],
    "dv": [
@@ -73348,16 +73513,16 @@
        "k": "housing"
       },
       {
+       "i": "Keep the National Guard Under the Governor",
+       "k": "guard_authority"
+      },
+      {
        "i": "NATO Commitment",
        "k": "nato_commitment"
       },
       {
        "i": "Peace Through Strength",
        "k": "strong_defense"
-      },
-      {
-       "i": "Who Commands the National Guard",
-       "k": "guard_authority"
       }
      ]
     },

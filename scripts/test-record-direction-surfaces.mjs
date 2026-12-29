@@ -39,7 +39,9 @@ import vm from "node:vm";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FILES = ["pdx-learn.js", "stance-helpers.js", "consistency.js", "say-vs-do.js",
                "voting-record.js", "receipt-cards.js"];
-const SRC = Object.fromEntries(FILES.map((f) => [f, readFileSync(join(ROOT, f), "utf8")]));
+// The shipped table is empty since Dec 29, 2026; list one fixture key in the sandbox.
+const withNoPole = (f, src) => f === "stance-helpers.js" ? src.replace("var _RD_NO_POLE = {", "var _RD_NO_POLE = {\n      guard_authority: 1,") : src;
+const SRC = Object.fromEntries(FILES.map((f) => [f, withNoPole(f, readFileSync(join(ROOT, f), "utf8"))]));
 const SURFACE_SRC = Object.fromEntries(
   ["compare-table.js", "issue-compare.js", "ballot-breakdown.js", "app.css", "issue-compare.css"]
     .map((f) => [f, readFileSync(join(ROOT, f), "utf8")]));

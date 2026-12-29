@@ -18067,7 +18067,8 @@
   // body. Iran joined when its drawer took the second-term instruments: a country
   // it is, like the other two, and it sits in _RD_NO_POLE with them. Venezuela
   // joined as a leaf of its own, on the same contract.
-  var _DOS_LEDGER_NO_SIDE = { iran_policy: 1, ukraine_policy: 1, yemen_policy: 1, venezuela_policy: 1 };
+  // Emptied on Dec 29, 2026: all four country keys now state a side.
+  var _DOS_LEDGER_NO_SIDE = {};
   // A TERM IS A FILTER, AND ONLY WHEN THE READER TURNS IT ON. The drawer opens on
   // the whole file — every term — and carries no term word. Where the rows span
   // more than one term, a control under the tally lets the reader narrow the list
