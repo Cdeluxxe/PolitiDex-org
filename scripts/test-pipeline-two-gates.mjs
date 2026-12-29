@@ -84,11 +84,11 @@ t("fail: bad direction rejected", () => assert.equal(evaluateCard(card({ polarit
 console.log("summary and dashes");
 t("pass: plain outcome summary leads with name and direction", () => {
   const s = buildSummary(card(), { name: "Roger Williams" });
-  assert.equal(s.ok, true); assert.equal(s.summary, "Roger Williams supports countering Chinese IP Theft.");
+  assert.equal(s.ok, true); assert.equal(s.summary, "Roger Williams wants to counter Chinese IP theft.");
 });
 t("pass: oppose and mixed summaries", () => {
-  assert.equal(buildSummary(card({ polarity: "oppose", title: "DOGE Cuts at USPTO" }), { name: "Pete Stauber" }).summary, "Pete Stauber opposes DOGE Cuts at USPTO.");
-  assert.match(buildSummary(card({ polarity: "mixed", title: "Court Orders" }), { name: "Thomas Massie" }).summary, /^Thomas Massie takes a mixed position on/);
+  assert.equal(buildSummary(card({ polarity: "oppose", title: "DOGE Cuts at USPTO" }), { name: "Pete Stauber" }).summary, "Pete Stauber opposes DOGE cuts at USPTO.");
+  assert.match(buildSummary(card({ polarity: "mixed", title: "Court Orders" }), { name: "Thomas Massie" }).summary, /^Thomas Massie has mixed views on/);
 });
 t("pass: hyphen inside compound word is fine", () => assert.deepEqual(punctuationDashes("John Husted supports nuclear as best tool for low-carbon baseload power."), []));
 t("fail: em dash, en dash and spaced hyphen are punctuation", () => {
@@ -98,7 +98,7 @@ t("fail: em dash, en dash and spaced hyphen are punctuation", () => {
 });
 t("pass: dash punctuation in a title is rewritten, compound hyphen kept", () => {
   const s = buildSummary(card({ title: "Low-Carbon Power \u2014 Now" }), { name: "Roger Williams" });
-  assert.equal(punctuationDashes(s.summary).length, 0); assert.match(s.summary, /low-Carbon Power, Now/);
+  assert.equal(punctuationDashes(s.summary).length, 0); assert.match(s.summary, /low-carbon power, now/);
 });
 t("review: title direction disagrees with card direction", () => {
   const r = evaluateCard(card({ title: "Opposes Chinese IP Theft" }), base());

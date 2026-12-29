@@ -42,6 +42,7 @@
 // Multi-key is allowed: one source can yield several cards, one per key.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { plainSummary } from "./pipeline-two-summary.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
 
@@ -157,53 +158,13 @@ export function punctuationDashes(text) {
   return hits;
 }
 
-// ── Summary ─────────────────────────────────────────────────────────────────
-
-const LEAD_VERB = /^(supports|support|opposes|oppose|backs|defends|favou?rs|rejects|calls for|wants|urges|pushes for|advocates|criticizes|condemns|praises|champions|cosponsors|sponsors)\b/i;
-const LEAD_DIR = { supports: "support", support: "support", backs: "support", defends: "support", favors: "support", favours: "support", champions: "support", cosponsors: "support", sponsors: "support", opposes: "oppose", oppose: "oppose", rejects: "oppose", criticizes: "oppose", condemns: "oppose" };
-
-const lowerFirst = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
-
-function cleanTitle(title) {
-  return String(title ?? "").replace(/\s+/g, " ").trim()
-    .replace(/\s*[\u2012-\u2015]\s*/g, ", ")
-    .replace(/\s+-{1,}\s+/g, ", ")
-    .replace(/[,;:]+$/, "");
-}
-
-/**
- * The plain-outcome summary a Pipeline Two card leads with, and whether it is
- * good enough to publish. Built from the politician, the direction and the
- * drip's short title (the outcome the card is about):
- *   "Roger Williams supports countering Chinese IP theft."
- *   "Pete Stauber opposes DOGE cuts at USPTO."
- */
+/** The plain-outcome summary a Pipeline Two card leads with. */
 export function buildSummary(card, { name = null, issueLabel = null } = {}) {
-  const who = String(name || card?.politician || "").replace(/\s*"[^"]*"\s*|\s*“[^”]*”\s*/g, " ").replace(/\s+/g, " ").trim();
-  const stance = String(card?.polarity || card?.stance || "").toLowerCase();
-  let title = cleanTitle(card?.title);
-  const reasons = [];
-  let lead = null, leadWord = null;
-  const m = LEAD_VERB.exec(title);
-  if (m) {
-    leadWord = m[1].toLowerCase();
-    lead = LEAD_DIR[leadWord] || null;
-    title = title.slice(m[0].length).trim();
-  }
-  if (lead && (stance === "support" || stance === "oppose") && lead !== stance) reasons.push("the title's direction disagrees with the card's direction");
-  if (!title && issueLabel) title = String(issueLabel).replace(/^[^\p{L}\p{N}]+/u, "").trim();
-  if (!who) reasons.push("no politician name for the summary");
-  if (!title) reasons.push("no title or issue label to state the outcome");
-  if (!DIRECTIONS.includes(stance)) reasons.push("no direction for the summary");
-  const phrase = lowerFirst(title);
-  let summary = "";
-  if (who && title && DIRECTIONS.includes(stance)) {
-    if (stance === "mixed") summary = who + " takes a mixed position on " + phrase + ".";
-    else if (leadWord && lead === null) summary = who + " " + leadWord + " " + phrase + ".";
-    else summary = who + (stance === "support" ? " supports " : " opposes ") + phrase + ".";
-  }
-  summary = summary.replace(/\s+/g, " ").trim();
+  const built = plainSummary(card, { name, issueLabel });
+  const summary = built.summary;
+  const reasons = [...built.reasons];
   if (summary) {
+    const title = String(card?.title || "").replace(/\s+/g, " ").trim();
     if (summary.split(" ").length < 4) reasons.push("the summary is too short to state an outcome");
     if (summary.length > 220) reasons.push("the summary is too long to be a plain outcome");
     const q = String(card?.quote || "").replace(/\s+/g, " ").trim();
