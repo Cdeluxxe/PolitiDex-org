@@ -25,7 +25,13 @@ on:
   schedule:
     # Daily at 09:17 UTC (off the hour, after the 07:00 vote ingest).
     - cron: "17 9 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      reset_previews_only:
+        description: "Only reset the two automation preview databases; leave both Git branches unchanged"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -37,6 +43,7 @@ concurrency:
 
 jobs:
   freshness:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.reset_previews_only) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -120,12 +127,16 @@ jobs:
         if: steps.fix.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add -A
           git commit -m "${{ steps.fix.outputs.title }}" -m "$(cat "$RUNNER_TEMP/freshness.md")"
+          # Rebuild the automation preview before the push starts a deploy.
+          node scripts/reset-automation-preview-db.mjs "$BRANCH"
           git push --force origin "$BRANCH"
           if gh pr view "$BRANCH" --json state -q .state 2>/dev/null | grep -q OPEN; then
             gh pr edit "$BRANCH" --title "${{ steps.fix.outputs.title }}" --body-file "$RUNNER_TEMP/freshness.md"
@@ -140,3 +151,25 @@ jobs:
         run: |
           echo "A generator errored or --fix did not converge; see the summary." >&2
           exit 1
+
+  reset_previews:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_previews_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reset the generator and mandate preview databases
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          failed=0
+          for branch in automation/generator-freshness automation/mandate-bill-suggestions; do
+            node scripts/reset-automation-preview-db.mjs "$branch" || failed=1
+          done
+          exit "$failed"
