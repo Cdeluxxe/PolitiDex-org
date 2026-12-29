@@ -46,7 +46,11 @@
   // One completed result check (a missed or met deadline, or one yearly price
   // check) counts as this many actions inside its topic: between a normal
   // contradiction (1x) and a flip (FLIP_WEIGHT, 3x). Change this to tune it.
+  // The extra weight offsets executive orders, so it applies only in an
+  // executive's All Actions lens (Colt, Dec 29 2026).
   var RESULT_CHECK_WEIGHT = 2;
+  // Every bill lens (Bills Signed or Vetoed, and legislators' bill votes).
+  var RESULT_CHECK_WEIGHT_DEFAULT = 1;
 
   var DIR = { support: 1, oppose: 1 };
   function esc(s) {
@@ -355,12 +359,21 @@
     });
   }
   // Weighted inside the topic exactly like actions: each completed checkpoint
-  // is RESULT_CHECK_WEIGHT units, and a flip adds FLIP_WEIGHT against.
-  function scoreResultChecks(checkpoints, flipped) {
+  // is `weight` units, and a flip adds FLIP_WEIGHT against.
+  function resultCheckWeight(pid) {
+    try {
+      var VR = window.PDXVotingRecord;
+      if (!VR || typeof VR.billFocusLens !== 'function') return RESULT_CHECK_WEIGHT;
+      if (typeof VR.usesExecutiveLenses === 'function' && !VR.usesExecutiveLenses(pid)) return RESULT_CHECK_WEIGHT_DEFAULT;
+      return VR.billFocusLens() === 'bundled' ? RESULT_CHECK_WEIGHT_DEFAULT : RESULT_CHECK_WEIGHT;
+    } catch (e) { return RESULT_CHECK_WEIGHT; }
+  }
+  function scoreResultChecks(checkpoints, flipped, weight) {
+    var w = weight || RESULT_CHECK_WEIGHT;
     var c = 0, x = 0, n = 0;
     (checkpoints || []).forEach(function (cp) {
-      if (cp.status === 'delivered') { c += RESULT_CHECK_WEIGHT; n++; }
-      else if (cp.status === 'not_delivered') { x += RESULT_CHECK_WEIGHT; n++; }
+      if (cp.status === 'delivered') { c += w; n++; }
+      else if (cp.status === 'not_delivered') { x += w; n++; }
     });
     if (!n) return null;
     var pct = flipped ? calc(c, x).pct : Math.round(100 * c / (c + x));
@@ -370,16 +383,14 @@
     var t = resultTopic(pid, key);
     if (!t) return null;
     var f = !!flipFor(pid, key);
-    var s = scoreResultChecks(t.checkpoints, f);
+    var s = scoreResultChecks(t.checkpoints, f, resultCheckWeight(pid));
     if (s) s.flip = f;
     return s;
   }
-  // Result checks belong to the whole record of their term, not to the
-  // "Bills Signed or Vetoed" lens.
+  // Result checks count in every lens of their term, including the default
+  // "Bills Signed or Vetoed" lens (Colt, Dec 29 2026).
   function resultInScope(t) {
     try {
-      var VR = window.PDXVotingRecord;
-      if (VR && typeof VR.billFocusLens === 'function' && VR.billFocusLens() === 'bundled') return false;
       var E = window.PDXConsistency && window.PDXConsistency.execActions;
       var sc = E && typeof E.scope === 'function' ? E.scope() : null;
       if (sc && sc.term && String(sc.term) !== String(t.term)) return false;
@@ -447,7 +458,7 @@
         } else h += '<span>' + esc(cp.label) + ' average: not yet available</span></div>';
       }
       if (cp.text) h += '<p class="pdxrc-note">' + esc(cp.text) + '</p><div class="pdxtl-srcline">' + (cp.sources || []).map(function (x) { return resultLink(x.label, x.url); }).join(' · ') + '</div>';
-      if (cp.status !== 'too_early') h += '<div class="pdxrc-note">Counts ' + RESULT_CHECK_WEIGHT + '× ' + (cp.status === 'delivered' ? 'for' : 'against') + '.</div>';
+      if (cp.status !== 'too_early') h += '<div class="pdxrc-note">Counts ' + resultCheckWeight(pid) + '× ' + (cp.status === 'delivered' ? 'for' : 'against') + '.</div>';
       else if (cp.start) h += '<div class="pdxrc-note">This year is still in progress, so it is not scored.</div>';
       h += '</div>';
     });
@@ -464,7 +475,7 @@
     try { return BF.groupScore(pid, function (k) { return !!keys[k]; }); } catch (e) { return null; }
   }
   function resultScopeNote(kids) {
-    return kids.some(resultInScope) ? '' : 'These results count in the All Actions score, not in this view.';
+    return kids.some(resultInScope) ? '' : 'These results are from another term, so they do not count in this view.';
   }
   function resultsHtml(pid, parent) {
     var kids = resultChildren(pid, parent);
@@ -1352,7 +1363,7 @@
   }
 
   window.PDXStanceTimeline = {
-    RESULT_CHECK_WEIGHT: RESULT_CHECK_WEIGHT, resultTopics: resultTopics, resultScore: resultScore, resultTests: resultTests,
+    RESULT_CHECK_WEIGHT: RESULT_CHECK_WEIGHT, RESULT_CHECK_WEIGHT_DEFAULT: RESULT_CHECK_WEIGHT_DEFAULT, resultCheckWeight: resultCheckWeight, resultTopics: resultTopics, resultScore: resultScore, resultTests: resultTests,
     scoreResultChecks: scoreResultChecks, resultsHtml: resultsHtml, resultTreeHtml: resultTreeHtml, resultRollup: resultRollup,
     FLIP_WEIGHT: FLIP_WEIGHT, FLIP_HEADLINE_WEIGHT: FLIP_HEADLINE_WEIGHT, FLIP_SCORE_CAP: FLIP_SCORE_CAP,
     flipOf: flipOf, flipFor: flipFor, flipsFor: flipsFor, applyFlip: applyFlip,

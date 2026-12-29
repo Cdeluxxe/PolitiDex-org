@@ -21,6 +21,7 @@ export const NEW_PAIRS = [
   ["datacenter_growth", "infrastructure"],
   ["datacenter_growth", "chips_manufacturing"],
   ["datacenter_growth", "china_policy"],
+  ["datacenter_growth", "lobbying_revolving_door"],
   ["datacenter_power", "infrastructure"],
   ["datacenter_power", "chips_manufacturing"],
   ["datacenter_power", "lands_local"],

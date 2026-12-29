@@ -76,9 +76,29 @@ test("completed checks are scored in the headline read", () => {
     assert.ok(it, t.key);
     assert.equal(it.test.judged, 2 * t.checkpoints.filter((c) => c.status !== "too_early").length);
   }
-  const bills = w.PDXVotingRecord.withBillFocusLens("bundled", () => WA.read("trump"));
-  assert.ok(!bills.tested.some((x) => x.kind === "result-check"));
   assert.equal(TL.resultTests("lee").length, 0);
+});
+test("result checks also count, at 1x, in the default Bills Signed or Vetoed lens", () => {
+  assert.equal(TL.RESULT_CHECK_WEIGHT_DEFAULT, 1);
+  assert.equal(TL.resultCheckWeight("trump"), 2);
+  assert.equal(TL.resultCheckWeight("lee"), 1);
+  assert.deepEqual([TL.FLIP_WEIGHT, TL.FLIP_SCORE_CAP, TL.FLIP_HEADLINE_WEIGHT], [3, 69, 4]);
+  w.PDXVotingRecord.withBillFocusLens("bundled", () => {
+    const bills = WA.read("trump");
+    for (const t of doc.topics) {
+      const it = bills.tested.find((x) => x.issueKey === t.key);
+      assert.ok(it, t.key + " counts on the bills lens");
+      assert.equal(it.test.judged, t.checkpoints.filter((c) => c.status !== "too_early").length);
+    }
+    const without = BF.topicEqualScore(bills.tested.filter((x) => x.kind !== "result-check"));
+    const withR = BF.topicEqualScore(bills.tested);
+    assert.equal(withR.slotCount, without.slotCount + doc.topics.length);
+    assert.ok(withR.exactPct < without.exactPct);
+    assert.equal(BF.lensScores("trump").bundled.pct, withR.pct);
+    assert.match(TL.resultsHtml("trump", "cost_living"), /overall, with these results[\s\S]*Counts 1×/);
+    assert.match(TL.resultsHtml("trump", "ukraine_policy"), /counts 3× against/);
+    assert.match(TL.resultTreeHtml("trump", "ukraine_policy", ""), /overall, with results/);
+  });
 });
 test("the Ukraine walk-back is a flip on its own topic", () => {
   const k = "result_end_ukraine_war", f = TL.flipFor("trump", k);

@@ -247,10 +247,13 @@ section("4 · nothing else moved; no route or gate; one shell version; no migrat
     const baseWin = (() => { const w = makeSandbox(); const c = vm.createContext(w); vm.runInContext(BASE("alignment-tool.js"), c); vm.runInContext(BASE("related-issues.js"), c); return { reg: w.ISSUE_MAP, map: w.PDXRelatedIssues.MAP }; })();
     eq(JSON.stringify(REG.filter((k) => !KEYS.includes(k))), JSON.stringify(Object.keys(baseWin.reg).sort()), "an existing register key was added or removed");
     for (const k of Object.keys(baseWin.reg)) ok(JSON.stringify(win.ISSUE_MAP[k]) === JSON.stringify(baseWin.reg[k]), `${k}: its register entry moved`);
+    // Data center cross-links declared later (Dec 29, 2026) may be appended too.
+    const { NEW_PAIRS } = await import("./related-issues-new-pairs.mjs");
+    const declared = new Set(NEW_PAIRS.filter(([a]) => a.startsWith("datacenter_")).flatMap(([a, b]) => [a + "|" + b, b + "|" + a]));
     for (const [k, list] of Object.entries(baseWin.map)) {
       const now = MAP[k] || [];
       eq(JSON.stringify(now.slice(0, list.length)), JSON.stringify(list), `${k}: its existing pairs moved`);
-      ok(now.slice(list.length).every((x) => KEYS.includes(x)), `${k}: something other than a new key was appended`);
+      ok(now.slice(list.length).every((x) => KEYS.includes(x) || declared.has(k + "|" + x)), `${k}: something other than a new key was appended`);
     }
     // Stance records, roster, drawer code, routes, documents and the sitemap.
     for (const f of ["politician-stances.js", "politician-stances-core.js", "politician-stances-ext.js", "state-senate-stances.js",
