@@ -2457,14 +2457,121 @@
           { date:'2026-12-16', direction:'oppose', quote:'“I am returning herewith without my approval H.R. 185, the Epstein Files Transparency Act II.” … “this legislation, H.R. 185, is patently UNCONSTITUTIONAL.”', sourceUrl:'https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/', sourceType:'official veto message (The White House)', sourceLabel:'White House veto message on H.R. 185, Dec. 16, 2026' },
           { date:'2026-12-17', direction:'oppose', quote:'“The Epstein Bill, which I had to veto in order to protect our system of Government and Justice, is patently UNCONSTITUTIONAL.” … “I would have no problem signing a Constitutional, appropriate, and proper Bill.”', sourceUrl:'https://truthsocial.com/@realDonaldTrump/117802259126737635', sourceType:'Truth Social post', sourceLabel:'His own Truth Social post, Dec. 17, 2026' }
         ] },
-      { topic:'No New Wars', icon:'🏳', pos:'support', issueKey:'no_new_wars', issueStance:'support', claim:'campaign',
-        text:'Pledged in November 2024, "I’m not going to start a war. I’m going to stop wars." In June 2026 he said, "I didn’t guarantee no war… I didn’t promise anything."',
-        evidence:'Both remarks as reported by Politico, June 7, 2026.',
-        source:{label:'Politico, June 7, 2026', url:'https://www.politico.com/news/2026/06/07/trump-says-never-promised-no-new-wars-00952870'},
-        sources:[
-          { type:'stated', label:'Politico: Trump says he never promised no new wars, June 7, 2026 (the November 2024 remark)', date:'2024-11', link:'https://www.politico.com/news/2026/06/07/trump-says-never-promised-no-new-wars-00952870', excerpt:'“I’m not going to start a war. I’m going to stop wars.”' },
-          { type:'stated', label:'Politico: Trump says he never promised no new wars, June 7, 2026', date:'2026-06-07', link:'https://www.politico.com/news/2026/06/07/trump-says-never-promised-no-new-wars-00952870', excerpt:'“I didn’t guarantee no war… I didn’t promise anything.”' },
-        ] },
+      {
+        "topic": "No New Wars",
+        "icon": "🏳",
+        "pos": "support",
+        "issueKey": "no_new_wars",
+        "issueStance": "support",
+        "claim": "campaign",
+        "flipLabel": "Promised no new wars (2024), now says he never promised it (2026)",
+        "text": "Changed position. At an Aug. 17, 2024 campaign rally in Wilkes-Barre he said, \"Under Trump, we will have no more wars, no more disruptions, and we will have prosperity and peace for all.\" On March 15, 2025 he announced he had ordered \"decisive and powerful military action against the Houthi terrorists in Yemen,\" and later announced strikes on Iran, on boats in the Caribbean and in Venezuela. In June 2026 he said, \"I didn't guarantee no war\" and \"I didn't promise anything.\"",
+        "evidence": "His 2024 campaign promise of no more wars is the position his actions are scored against. He repeated it in his Nov. 6, 2024 victory speech, and the 2024 Republican platform promised to prevent World War III.",
+        "source": {
+          "label": "The American Presidency Project: Wilkes-Barre rally transcript, Aug. 17, 2024",
+          "url": "https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania"
+        },
+        "sources": [
+          {
+            "type": "campaign rally transcript",
+            "label": "The American Presidency Project: Wilkes-Barre rally transcript, Aug. 17, 2024",
+            "date": "2024-08-17",
+            "link": "https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania",
+            "excerpt": "“Under Trump, we will have no more wars, no more disruptions, and we will have prosperity and peace for all.”"
+          },
+          {
+            "type": "video of victory speech",
+            "label": "Victory speech video, Nov. 6, 2024",
+            "date": "2024-11-06",
+            "link": "https://www.youtube.com/watch?v=E2lk2jme2yA",
+            "excerpt": "“They said, ‘he will start a war’. I’m not going to start a war; I’m going to stop wars.”"
+          },
+          {
+            "type": "party platform",
+            "label": "The American Presidency Project: 2024 Republican Party Platform, promise 8",
+            "date": "2024-07-08",
+            "link": "https://www.presidency.ucsb.edu/documents/2024-republican-party-platform",
+            "excerpt": "“Prevent World War Three, restore peace in Europe and in the Middle East, and build a great Iron Dome missile defense shield over our entire country -- all made in America.”"
+          }
+        ],
+        "timeline": [
+          {
+            "date": "2024-08-17",
+            "direction": "support",
+            "campaign": true,
+            "quote": "“Under Trump, we will have no more wars, no more disruptions, and we will have prosperity and peace for all.”",
+            "sourceUrl": "https://www.presidency.ucsb.edu/documents/remarks-campaign-rally-wilkes-barre-pennsylvania",
+            "sourceType": "campaign rally transcript",
+            "sourceLabel": "The American Presidency Project: Wilkes-Barre rally transcript, Aug. 17, 2024"
+          },
+          {
+            "date": "2025-03-15",
+            "direction": "oppose",
+            "quote": "“Today I have ordered the United States Military to launch decisive and powerful military action against the Houthi terrorists in Yemen.” … “We will use overwhelming lethal force until we have achieved our objective.”",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500362/html/DCPD-202500362.htm",
+            "sourceType": "presidential statement",
+            "sourceLabel": "GovInfo: statement on airstrikes against the Houthis, March 15, 2025"
+          },
+          {
+            "date": "2025-06-21",
+            "direction": "oppose",
+            "quote": "“A short time ago, the U.S. military carried out massive precision strikes on the three key nuclear facilities in the Iranian regime: Fordow, Natanz, and Esfahan.” … “If they do not, future attacks will be far greater and a lot easier.”",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500711/html/DCPD-202500711.htm",
+            "sourceType": "address to the nation",
+            "sourceLabel": "GovInfo: address to the nation on airstrikes on Iran, June 21, 2025"
+          },
+          {
+            "date": "2025-09-02",
+            "direction": "oppose",
+            "quote": "“Earlier this morning, on my orders, U.S. military forces conducted a kinetic strike against positively identified Tren de Aragua narcoterrorists in the SOUTHCOM area of responsibility.”",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500886/html/DCPD-202500886.htm",
+            "sourceType": "presidential statement",
+            "sourceLabel": "GovInfo: statement on the Caribbean boat strike, Sept. 2, 2025"
+          },
+          {
+            "date": "2026-01-03",
+            "direction": "oppose",
+            "quote": "“Late last night and early today, at my direction, the United States Armed Forces conducted an extraordinary military operation in the capital of Venezuela.”",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm",
+            "sourceType": "presidential news conference transcript",
+            "sourceLabel": "GovInfo: news conference on the Venezuela operation, Jan. 3, 2026"
+          },
+          {
+            "date": "2026-02-28",
+            "direction": "oppose",
+            "quote": "“A short time ago, the United States military began major combat operations in Iran.”",
+            "sourceUrl": "https://www.presidency.ucsb.edu/documents/remarks-announcing-major-combat-operations-iran-palm-beach-florida",
+            "sourceType": "presidential remarks transcript",
+            "sourceLabel": "The American Presidency Project: remarks announcing major combat operations in Iran, Feb. 28, 2026"
+          },
+          {
+            "date": "2026-04-01",
+            "direction": "oppose",
+            "quote": "“We are going to hit them extremely hard over the next 2 to 3 weeks. We're going to bring them back to the stone ages, where they belong.”",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202600220/html/DCPD-202600220.htm",
+            "sourceType": "address to the nation",
+            "sourceLabel": "GovInfo: address to the nation on military operations in Iran, April 1, 2026"
+          },
+          {
+            "date": "2026-06-07",
+            "direction": "oppose",
+            "quote": "“First of all, I didn't guarantee no war. Why would I build the strongest military in the world?”",
+            "sourceUrl": "https://www.youtube.com/watch?v=zYmQctYXIeM&t=1278s",
+            "sourceType": "video interview (NBC News, Meet the Press)",
+            "sourceLabel": "NBC News Meet the Press: full interview, June 7, 2026",
+            "timestamp": "21:18"
+          },
+          {
+            "date": "2026-06-07",
+            "direction": "oppose",
+            "quote": "“So, when you say I promised, I didn't promise anything. I don't like these endless wars. This is not an endless war.”",
+            "sourceUrl": "https://www.youtube.com/watch?v=zYmQctYXIeM&t=1446s",
+            "sourceType": "video interview (NBC News, Meet the Press)",
+            "sourceLabel": "NBC News Meet the Press: full interview, June 7, 2026",
+            "timestamp": "24:06"
+          }
+        ]
+      },
       // ── Donald Trump X & platform stance sweep, Batch 1 (Dec 19, 2026) ──
       { topic:"Control of the Civil Service", icon:"🗂", pos:"support", issueKey:"civil_service_control", issueStance:"support", claim:'campaign',
         text:"Pledged to restore the President's authority to remove federal bureaucrats he called rogue, and to use that power very aggressively. In a March 2023 video laying out his plan to “dismantle the deep state,” he said he would restore “the President's authority to remove rogue bureaucrats,” adding, “I will wield that power very aggressively.”",

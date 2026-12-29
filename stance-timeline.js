@@ -183,6 +183,14 @@
     var host = (/^https?:\/\/([^\/?#]+)/i.exec(e.sourceUrl) || [])[1] || '';
     return !NEWS.test(host.toLowerCase());
   }
+  // Actions (executive orders, signed laws, votes) are contradicting actions, never flips.
+  function isActionEntry(e) {
+    if (!e) return false;
+    if (e.action || e.isAction) return true;
+    var kind = String(e.kind || e.entryType || '').toLowerCase();
+    if (/^(action|executive_order|signed_law|vote)$/.test(kind)) return true;
+    return /executive order|signed (?:into )?law|roll[- ]call|\bvote\b/i.test(String(e.sourceType || ''));
+  }
   // The first time the politician's own words turn away from the anchor promise.
   // One flip per topic: repeating the new position does not add another penalty,
   // and turning back toward the promise neither earns credit nor removes the flip.
@@ -368,6 +376,19 @@
     window._polPositionMap = fn;
   }
 
+  // The position the score is measured against: the side the scoring lanes read.
+  function scoredSide(pid, issueKey) {
+    try {
+      if (typeof window._polPositionMap === 'function') {
+        var pm = window._polPositionMap(pid, (window.CMP_DATA || {})[pid]) || {};
+        if (pm[issueKey] && DIR[pm[issueKey].stance]) return pm[issueKey].stance;
+      }
+    } catch (e) {}
+    var inf = info(pid, issueKey);
+    return (inf && inf.anchor) || null;
+  }
+  function usable(e) { return !!(e && e.direction && !isActionEntry(e) && isPrimary(e)); }
+
   // ── Display ──────────────────────────────────────────────────────────────
   function badgeHtml(inf) {
     var bits = [];
@@ -439,6 +460,79 @@
       '<span class="pdxtl-tag pdxtl-tag-flip">Contradiction · counts ' + FLIP_WEIGHT + '×</span></div>' +
       '<p class="pdxtl-quote">' + esc(f.quote) + '</p><div class="pdxtl-srcline">' + sourceLink(f) + '</div></div>';
   }
+  function yearOf(d) {
+    var m = /^(\d{4})/.exec(String(d || ''));
+    return m ? m[1] : '';
+  }
+  function flipPillHtml(pid, key) {
+    if (!flipFor(pid, key)) return '';
+    ensureCss();
+    return '<span class="pdxtl-flip-pill" data-pdxtl-flip-pill="' + esc(pid + '|' + key) + '" title="Changed stance: see the Changed stance block">↻ Changed stance</span>';
+  }
+  // ── FLIPPED TOPIC: STATED STANCE LABEL SHOWS BOTH POSITIONS ───────────────
+  // On a flipped topic the stated stance label used to show only the scored
+  // side ("Supports"), which hid that the position changed. The label now names
+  // the earlier and the later position with their years, and one short line
+  // under it says which position the score is measured against. Display only.
+  // Past-tense form of a direction phrase for the "Was ..." half of the label.
+  function wasWords(key, direction) {
+    if (!hasPhrase(key)) return direction === 'support' ? 'supporting' : 'against';
+    var p = phrase(key, direction);
+    var m = /^(Backs|Supports|Wants)\s+(.*)$/.exec(p);
+    if (m && m[1] !== 'Wants') return ({ Backs: 'backing ', Supports: 'supporting ' })[m[1]] + m[2];
+    // "Wants ..." reads naturally in the past as "Wanted ...".
+    if (m) return 'wanted ' + m[2];
+    if (/^Against\s/.test(p)) return 'against ' + p.slice(8);
+    return null;
+  }
+  function nowWords(key, direction) {
+    if (!hasPhrase(key)) return direction === 'support' ? 'supports' : 'opposes';
+    var p = phrase(key, direction);
+    return p.charAt(0).toLowerCase() + p.slice(1);
+  }
+  function flipStanceLabel(pid, key) {
+    var f = flipFor(pid, key);
+    if (!f || !f.promise) return '';
+    var ey = yearOf(f.promise.date), ly = yearOf(f.date);
+    var w = wasWords(key, f.promise.direction);
+    var a, b;
+    if (w === null) {
+      var pw = phrase(key, f.promise.direction);
+      w = pw.charAt(0).toLowerCase() + pw.slice(1);
+    }
+    // A past-tense verb phrase ("Wanted ...") stands on its own without "Was".
+    a = /^wanted\b/.test(w) ? w.charAt(0).toUpperCase() + w.slice(1) : 'Was ' + w;
+    b = 'now ' + nowWords(key, f.direction);
+    // When the later half repeats the same object ("the files"), use a pronoun.
+    if (/\bthe files\b/.test(w) && /\bthe files\b/.test(b)) b = b.replace(/\bthe files\b/, 'them');
+    return a + (ey ? ' (' + ey + ')' : '') + ', ' + b + (ly ? ' (' + ly + ')' : '');
+  }
+  // The statement the score is measured against: the anchor entry when it is on
+  // the scored side, otherwise the latest clear statement on the scored side.
+  function scoredEntry(pid, key) {
+    var inf = info(pid, key);
+    if (!inf) return null;
+    var side = scoredSide(pid, key);
+    if (inf.anchorEntry && (!DIR[side] || inf.anchorEntry.direction === side)) return inf.anchorEntry;
+    var same = (inf.timeline || []).filter(function (e) { return usable(e) && e.direction === side; });
+    return same.length ? same[same.length - 1] : (inf.anchorEntry || null);
+  }
+  function flipBasisText(pid, key) {
+    if (!flipFor(pid, key)) return '';
+    var e = scoredEntry(pid, key);
+    if (e && e.campaign) {
+      var y = yearOf(e.date);
+      return 'Scored against the ' + (y ? y + ' ' : '') + 'campaign promise';
+    }
+    return 'Scored against the first stated position';
+  }
+  function flipBasisHtml(pid, key) {
+    var t = flipBasisText(pid, key);
+    if (!t) return '';
+    ensureCss();
+    return '<span class="pdxtl-flip-basis" data-pdxtl-flip-basis="' + esc(pid + '|' + key) + '">' + esc(t) + '</span>';
+  }
+
   function issueName(key) {
     try {
       var m = window.ISSUE_MAP && window.ISSUE_MAP[key];
@@ -503,6 +597,18 @@
     return false;
   }
 
+  // A curated card may carry its own wording for the flipped label (card.flipLabel)
+  // when the later half describes a statement after the first change, such as a
+  // 2026 denial that follows a 2025 reversal. Display only: the flip, its date and
+  // the score are unchanged. Cards without flipLabel keep the standard wording.
+  var standardFlipStanceLabel = flipStanceLabel;
+  flipStanceLabel = function (pid, key) {
+    var base = standardFlipStanceLabel(pid, key);
+    var card = base ? cardFor(pid, key) : null;
+    var own = card && typeof card.flipLabel === 'string' ? card.flipLabel.trim() : '';
+    return own || base;
+  };
+
   function decorate(root) {
     root = root || document;
     if (!root.querySelectorAll) return;
@@ -525,7 +631,32 @@
   function put(el, text) {
     if (el && el.textContent !== text) el.textContent = text;
   }
+  // Profile Word vs Action topic rows (word-action.js li.pdxwa-oc-li): a flipped
+  // topic gets the same Changed stance pill the stance card and issue sheet show.
+  function decorateTopicRows(root) {
+    root.querySelectorAll('li.pdxwa-oc-li[data-pdxwa-issue]').forEach(function (li) {
+      var btn = li.querySelector('[data-pdxwa-dos-pid]');
+      var pid = (btn && btn.getAttribute('data-pdxwa-dos-pid')) || pidFromPage();
+      var key = li.getAttribute('data-pdxwa-issue');
+      if (!pid || !key || !flipFor(pid, key)) return;
+      var issue = li.querySelector('.pdxwa-oc-issue');
+      if (issue && !li.querySelector('[data-pdxtl-flip-pill]')) issue.insertAdjacentHTML('beforeend', flipPillHtml(pid, key));
+      // The row's stated stance wording ("Stated: Supports") names both positions.
+      var said = li.querySelector('.pdxwa-oc-said');
+      var label = flipStanceLabel(pid, key);
+      if (said && label && !said.hasAttribute('data-pdxtl-flip-label')) {
+        var txt = said.textContent.replace(/\s+/g, ' ').trim();
+        var m = /^(.*?):\s*(.+)$/.exec(txt);
+        said.setAttribute('data-pdxtl-flip-label', txt);
+        said.classList.add('pdxtl-flip-label');
+        said.textContent = (m ? m[1] + ': ' : '') + label;
+        if (!li.querySelector('[data-pdxtl-flip-basis]')) said.insertAdjacentHTML('afterend', flipBasisHtml(pid, key));
+      }
+    });
+  }
+
   function decorateLeafRows(root) {
+    decorateTopicRows(root);
     root.querySelectorAll('.pdxtree-leaf[data-pdxtree-issue]').forEach(function (el) {
       var face = el.querySelector('[data-pdxtree-pid]');
       var tree = el.closest('[data-pdxtree-pid]');
@@ -666,6 +797,12 @@
     '.pdxtl-dialog h2{font-size:1.05rem;font-weight:700;margin:0}' +
     '.pdxtl-close{padding:.3rem .65rem;border:1px solid rgba(255,255,255,.25);border-radius:.4rem;background:transparent;color:#fff;cursor:pointer}' +
     '.pdxtl-counter-topic{font-weight:700;font-size:.92rem;color:#fff;margin-bottom:.3rem}' +
+    '.pdxtl-flip-pill{display:inline-flex;align-items:center;gap:.2rem;margin-left:.35rem;padding:.04rem .45rem;border-radius:999px;border:1px solid rgba(251,191,36,.6);background:rgba(251,191,36,.14);color:#fcd34d;font-size:.66rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}' +
+    '.pdxtl-flip-basis{display:block;flex-basis:100%;width:100%;margin:.18rem 0 0;font-family:system-ui,sans-serif;font-size:.74rem;font-weight:600;line-height:1.3;letter-spacing:0;color:#e6cf86;white-space:normal;text-align:left}' +
+    '.pdxor-stance.pdxtl-flip-label,.pdxgap-locker-said.pdxtl-flip-label,.pdx-stance-line.pdxtl-flip-label{white-space:normal;flex-wrap:wrap;max-width:100%;border-radius:.7rem;text-align:left}' +
+    '.pdxgap-hmeta .pdxgap-stance .pdxor-stance.pdxtl-flip-label{font-size:.98rem;line-height:1.2}' +
+    '.pdxwa-oc-said.pdxtl-flip-label{white-space:normal;overflow-wrap:anywhere}' +
+    '.pdxwa-oc-main>.pdxtl-flip-basis{font-size:.7rem}' +
     '.pdxtl-cmp{margin-top:.35rem;font-size:.74rem;text-align:left;color:#b9cae3}.pdxtl-cmp>summary{cursor:pointer}';
 
   function deepLink() {
@@ -738,6 +875,7 @@
     changed: changed, anchorFor: anchorFor, current: current, phrase: phrase,
     timelineHtml: timelineHtml, decorate: decorate, wrapPositionMap: wrapPositionMap,
     STRENGTH_WORDS: STRENGTH_WORDS, flipHtml: flipHtml, counterHtml: counterHtml,
+    flipStanceLabel: flipStanceLabel, flipBasisText: flipBasisText, flipBasisHtml: flipBasisHtml,
     counterListHtml: counterListHtml, ruleText: ruleText, hasPhrase: hasPhrase, badgeHtml: badgeHtml
   };
 
