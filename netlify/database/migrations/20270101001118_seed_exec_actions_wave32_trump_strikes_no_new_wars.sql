@@ -12,9 +12,10 @@ BEGIN
   u := 'https://www.govinfo.gov/content/pkg/DCPD-202500715/html/DCPD-202500715.htm';
   SELECT id INTO m_id FROM vr_measures WHERE chamber = 'executive' AND number = 'Presidential Letter, DCPD-202500715' LIMIT 1;
   IF m_id IS NOT NULL THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'no_new_wars', false, 'yea_opposes', 'The letter states that “on the night of June 21, 2025, at my direction, United States forces conducted a precision strike against three nuclear facilities in Iran.” Mapped opposes on no_new_wars because ordering a strike on another country''s territory is a new use of military force.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'no_new_wars') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'no_new_wars', false, 'yea_opposes', 'The letter states that “on the night of June 21, 2025, at my direction, United States forces conducted a precision strike against three nuclear facilities in Iran.” Mapped opposes on no_new_wars because ordering a strike on another country''s territory is a new use of military force.', u);
+    END IF;
   END IF;
 
   m_id := NULL; pos := NULL;
@@ -35,9 +36,10 @@ BEGIN
     RETURNING id INTO m_id;
   END IF;
   IF m_id IS NOT NULL THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The letter states that “at my direction, forces under United States Central Command have commenced large-scale strikes in Houthi-controlled areas of Yemen” and that “We will continue these decisive military operations until the Houthi threat … has abated.” Mapped opposes on no_new_wars because it opened an open-ended military campaign.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'no_new_wars') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The letter states that “at my direction, forces under United States Central Command have commenced large-scale strikes in Houthi-controlled areas of Yemen” and that “We will continue these decisive military operations until the Houthi threat … has abated.” Mapped opposes on no_new_wars because it opened an open-ended military campaign.', u);
+    END IF;
     INSERT INTO vr_positions (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
     VALUES (m_id, 'trump', 'issued', true, TIMESTAMPTZ '2025-03-28T00:00:00Z', u, 'Directed the military action reported on 2025-03-28. Sole authorship.')
     ON CONFLICT (measure_id, politician_id, action_type) DO NOTHING;
@@ -65,9 +67,10 @@ BEGIN
     RETURNING id INTO m_id;
   END IF;
   IF m_id IS NOT NULL THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The letter states that “at my direction, on September 2, 2025, United States forces struck a vessel at a location beyond the territorial seas of any nation” and that “It is not possible at this time to know the full scope and duration of military operations that will be necessary.” Mapped opposes on no_new_wars because it began an open-ended military campaign.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'no_new_wars') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The letter states that “at my direction, on September 2, 2025, United States forces struck a vessel at a location beyond the territorial seas of any nation” and that “It is not possible at this time to know the full scope and duration of military operations that will be necessary.” Mapped opposes on no_new_wars because it began an open-ended military campaign.', u);
+    END IF;
     INSERT INTO vr_positions (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
     VALUES (m_id, 'trump', 'issued', true, TIMESTAMPTZ '2025-09-04T00:00:00Z', u, 'Directed the military action reported on 2025-09-04. Sole authorship.')
     ON CONFLICT (measure_id, politician_id, action_type) DO NOTHING;
@@ -95,9 +98,10 @@ BEGIN
     RETURNING id INTO m_id;
   END IF;
   IF m_id IS NOT NULL THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The letter states that “On January 3, 2026, at my direction, and pursuant to a request from the Attorney General of the United States, the Armed Forces of the United States conducted targeted and limited military strikes within the territory of the Bolivarian Republic of Venezuela.” Mapped opposes on no_new_wars because it sent U.S. forces into combat inside another country.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'no_new_wars') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The letter states that “On January 3, 2026, at my direction, and pursuant to a request from the Attorney General of the United States, the Armed Forces of the United States conducted targeted and limited military strikes within the territory of the Bolivarian Republic of Venezuela.” Mapped opposes on no_new_wars because it sent U.S. forces into combat inside another country.', u);
+    END IF;
     INSERT INTO vr_positions (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
     VALUES (m_id, 'trump', 'issued', true, TIMESTAMPTZ '2026-01-05T00:00:00Z', u, 'Directed the military action reported on 2026-01-05. Sole authorship.')
     ON CONFLICT (measure_id, politician_id, action_type) DO NOTHING;
@@ -125,9 +129,10 @@ BEGIN
     RETURNING id INTO m_id;
   END IF;
   IF m_id IS NOT NULL THEN
-    INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
-    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The statement says “At my direction, the United States Military and the United States Southern Command have launched a precision strike against Cuba to eliminate its offensive drone and missile program” and “We have destroyed the Military Facility and Naval Shipyard in the Port of Havana.” Mapped opposes on no_new_wars because ordering a strike on another country''s territory is a new use of military force.', u)
-    ON CONFLICT (measure_id, issue_key) DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM vr_measure_issues WHERE measure_id = m_id AND issue_key = 'no_new_wars') THEN
+      INSERT INTO vr_measure_issues (measure_id, issue_key, is_primary, support_meaning, rationale, source_url)
+    VALUES (m_id, 'no_new_wars', true, 'yea_opposes', 'The statement says “At my direction, the United States Military and the United States Southern Command have launched a precision strike against Cuba to eliminate its offensive drone and missile program” and “We have destroyed the Military Facility and Naval Shipyard in the Port of Havana.” Mapped opposes on no_new_wars because ordering a strike on another country''s territory is a new use of military force.', u);
+    END IF;
     INSERT INTO vr_positions (measure_id, politician_id, action_type, supports, acted_at, source_url, note)
     VALUES (m_id, 'trump', 'issued', true, TIMESTAMPTZ '2026-12-28T00:00:00Z', u, 'Directed the military action reported on 2026-12-28. Sole authorship.')
     ON CONFLICT (measure_id, politician_id, action_type) DO NOTHING;
