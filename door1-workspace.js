@@ -2468,6 +2468,7 @@
       return true;
     } catch (e) { return false; }
   }
+  var BILL_PAGE = 15;
   function applyLawFilter(sec) {
     var f = sec.getAttribute('data-d1-lawon') || 'all';
     var sf = sec.getAttribute('data-d1-stanceon') || 'all';
@@ -2507,6 +2508,7 @@
     }
     var shown = 0;
     var cards = sec.querySelectorAll('li.d1-led-b');
+    var openAll = sec.getAttribute('data-d1-ball') === '1';
     // Stance counts are taken within the active law filter, and law counts
     // within the active stance filter, so each pill's number is what tapping it
     // would show.
@@ -2523,6 +2525,14 @@
       var ok = lawOk && stOk;
       card.hidden = !ok;
       if (ok) shown++;
+      // Paging only hides; filters and counts above still read the full set.
+      card.classList.toggle('d1-bpg-off', ok && shown > BILL_PAGE && !openAll);
+    }
+    var moreB = sec.querySelector('[data-d1-bmore]');
+    if (moreB) {
+      moreB.hidden = shown <= BILL_PAGE;
+      moreB.textContent = openAll ? 'Show fewer' : 'Show more (' + (shown - BILL_PAGE) + ')';
+      moreB.setAttribute('aria-expanded', openAll ? 'true' : 'false');
     }
     for (var a = 0; a < stabs.length; a++) {
       var sn = stabs[a].querySelector('.d1-led-lawtabn');
@@ -2538,7 +2548,7 @@
     var bands = sec.querySelectorAll('.d1-led-mband');
     for (var b = 0; b < bands.length; b++) {
       var any = false, bc = bands[b].querySelectorAll('li.d1-led-b');
-      for (var j = 0; j < bc.length; j++) if (!bc[j].hidden) any = true;
+      for (var j = 0; j < bc.length; j++) if (!bc[j].hidden && !bc[j].classList.contains('d1-bpg-off')) any = true;
       bands[b].hidden = !any;
     }
     var none = sec.querySelector('[data-d1-lawnone]');
@@ -2696,6 +2706,18 @@
         ev.preventDefault();
         return;
       }
+      var bmore = t.closest('[data-d1-bmore]');
+      if (bmore) {
+        var msec = bmore.closest('.d1-led-meas');
+        if (msec) {
+          var openNow = msec.getAttribute('data-d1-ball') !== '1';
+          msec.setAttribute('data-d1-ball', openNow ? '1' : '0');
+          applyLawFilter(msec);
+          if (!openNow && msec.scrollIntoView) msec.scrollIntoView({ block: 'start' });
+        }
+        ev.preventDefault();
+        return;
+      }
       var more = t.closest('[data-d1-pgmore]');
       if (more) {
         var b = bucketOf(more);
@@ -2845,6 +2867,7 @@
       '<p class="d1-led-msub">Every bill on file that touches this topic, with where each one stands.</p>' +
       lawFilterHtml(led) +
       measureBands(led.measures).map(function (b) { return bandOf(b, led.key); }).join('') +
+      '<button type="button" class="d1-led-pgmore d1-led-bmore" data-d1-bmore aria-expanded="false" hidden>Show more</button>' +
       // HOW TO READ THIS PAGE. The explainer that used to sit between the heading and
       // the first card now sits at the bottom, closed. Same words; the page opens on
       // the measures instead of on a paragraph about the badges.

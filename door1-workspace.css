@@ -1071,3 +1071,7 @@ li.d1-led-p.d1-pg-off { display: none !important; }
   .d1-led-hd { flex-wrap: wrap; }
   .d1-led-o { flex: 1 1 auto; }
 }
+
+/* Bill list paging: first 15, then "Show more (N)". */
+li.d1-led-b.d1-bpg-off { display: none !important; }
+.d1-led-bmore { display: block; width: 100%; margin: 0.7rem 0 0.4rem; min-height: 2.6rem; }
