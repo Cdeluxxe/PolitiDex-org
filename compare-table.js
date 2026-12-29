@@ -1767,6 +1767,37 @@
   function _cmpVerdictIsCandidate(p) {
     return /candidate|nominee/i.test(p.office || '');
   }
+  // EARLY RECORD (Dec 28, 2026): under 20 scored stance checks in the active
+  // lens, say so next to the score. The count is the same `tested` figure the
+  // balance scale prints as "N WORD" (PDXConsistency.profileCounts), read in the
+  // All Actions lens for executives, which is the lens the compare score uses.
+  function _cmpScoredChecks(pid) {
+    let n = null;
+    const run = () => {
+      try {
+        const CS = window.PDXConsistency;
+        const c = CS && typeof CS.profileCounts === 'function' ? CS.profileCounts(pid) : null;
+        if (c && c.tested != null) n = +c.tested || 0;
+      } catch (e) {}
+    };
+    try {
+      const VR = window.PDXVotingRecord;
+      if (VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid) && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens('all', run);
+      else run();
+    } catch (e) { run(); }
+    if (n === null) {
+      try {
+        const wa = _cmpVerdictWordAction(pid, (typeof CMP_DATA !== 'undefined' && CMP_DATA[pid]) || {});
+        if (wa && wa.tested != null) n = +wa.tested || 0;
+      } catch (e) {}
+    }
+    return n;
+  }
+  function _cmpEarlyNote(pid) {
+    const n = _cmpScoredChecks(pid);
+    if (n === null || !(n > 0) || n >= 20) return '';
+    return 'Early record: only ' + n + ' scored check' + (n === 1 ? '' : 's') + ' so far';
+  }
   function _cmpIsExecutive(pid) {
     try {
       const VR = window.PDXVotingRecord;
