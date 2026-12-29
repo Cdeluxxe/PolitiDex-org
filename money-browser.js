@@ -368,8 +368,14 @@
     if (!root) return;
     var mod = currentModule();
     var data = state.cache[mod.id];
+    var tabIcons = {
+      funding: "💰",
+      wealth: "📈",
+      lobbying: "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V10m4.5 11V10m5 11V10M19 21V10M3 10l9-6 9 6\"/></svg>"
+    };
     var tabs = modules.map(function (m) {
-      return "<button type=\"button\" role=\"tab\" class=\"mb-tab\" data-tab=\"" + m.id + "\" aria-selected=\"" + (m.id === mod.id) + "\">" + esc(m.label) + "</button>";
+      var ico = tabIcons[m.id] || "";
+      return "<button type=\"button\" role=\"tab\" class=\"mb-tab mb-tab-" + m.id + "\" data-tab=\"" + m.id + "\" aria-selected=\"" + (m.id === mod.id) + "\"><span class=\"mb-tab-ico\" aria-hidden=\"true\">" + ico + "</span><span class=\"mb-tab-label\">" + esc(m.label) + "</span></button>";
     }).join("");
     if (!data) {
       root.innerHTML = "<div class=\"mb-tabs\" role=\"tablist\">" + tabs + "</div><p class=\"mb-note\">Loading…</p>";
@@ -494,9 +500,20 @@
     st.id = "mb-css";
     st.textContent = "#pdx-money-browser{max-width:72rem;margin:0 auto 1.5rem;padding:0}" +
       ".mb-tabs{display:flex;gap:.4rem;position:sticky;top:0;z-index:5;background:#07111f;padding:.6rem 0}" +
-      ".mb-quick{flex-wrap:nowrap;overflow-x:auto}.mb-tab,.mb-chip,.mb-tile,.mb-more{min-height:44px;border-radius:999px;border:1px solid rgba(201,153,47,.45);background:transparent;color:#e3c176;font:700 .78rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;cursor:pointer}" +
+      ".mb-quick{flex-wrap:nowrap;overflow-x:auto}.mb-chip,.mb-tile,.mb-more{min-height:44px;border-radius:999px;border:1px solid rgba(201,153,47,.45);background:transparent;color:#e3c176;font:700 .78rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .8rem;cursor:pointer}" +
       ".mb-chip{flex:0 0 auto;white-space:nowrap}.mb-filters label{min-width:0}.mb-filters .mb-chips{grid-column:1/-1}#follow-the-money{padding-top:1.5rem!important}#follow-the-money>.text-center{margin-bottom:1rem!important}.mb-tab{flex:1 1 0;padding-left:.3rem;padding-right:.3rem;letter-spacing:.02em}" +
-      ".mb-tab[aria-selected=true],.mb-chip[aria-pressed=true]{background:rgba(201,153,47,.2)}" +
+      ".mb-chip[aria-pressed=true]{background:rgba(201,153,47,.2)}" +
+      ".mb-tabs{gap:.55rem;padding:.7rem 0 .85rem}" +
+      ".mb-tab{flex:1 1 0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;border-radius:.9rem;border:2px solid rgba(255,255,255,.18);background:#0c1a2e;color:#d5e2f4;font:700 .82rem 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:.55rem .3rem;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.28)}" +
+      ".mb-tab-ico{font-size:1.45rem;line-height:1;display:flex;align-items:center;justify-content:center;min-height:24px}" +
+      ".mb-tab-ico svg{display:block}" +
+      ".mb-tab-label{line-height:1.05;text-align:center}" +
+      ".mb-tab-funding{border-color:#c9992f;color:#e3c176;background:linear-gradient(180deg,rgba(201,153,47,.16),rgba(12,26,46,.95))}" +
+      ".mb-tab-wealth{border-color:#34d399;color:#6ee7b7;background:linear-gradient(180deg,rgba(16,185,129,.16),rgba(12,26,46,.95))}" +
+      ".mb-tab-lobbying{border-color:#7aa2ff;color:#b9ccff;background:linear-gradient(180deg,rgba(96,140,255,.18),rgba(12,26,46,.95))}" +
+      ".mb-tab-funding[aria-selected=true]{background:linear-gradient(180deg,#c9992f,#8d6a1c);color:#1a1204;border-color:#f0d48a;box-shadow:0 0 0 2px rgba(240,212,138,.35)}" +
+      ".mb-tab-wealth[aria-selected=true]{background:linear-gradient(180deg,#34d399,#0f7a55);color:#042016;border-color:#a7f3d0;box-shadow:0 0 0 2px rgba(167,243,208,.35)}" +
+      ".mb-tab-lobbying[aria-selected=true]{background:linear-gradient(180deg,#7aa2ff,#3457b8);color:#06102a;border-color:#d6e2ff;box-shadow:0 0 0 2px rgba(214,226,255,.35)}" +
       ".mb-quick,.mb-chips,.mb-views{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem 0;-webkit-overflow-scrolling:touch}" +
       ".mb-quick span{align-self:center;color:#9fb4d4;font:700 .7rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}" +
       ".mb-tile{border-radius:.8rem;white-space:nowrap;flex:0 0 auto}" +
