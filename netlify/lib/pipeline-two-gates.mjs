@@ -43,6 +43,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { plainSummary } from "./pipeline-two-summary.mjs";
+import { canonicalPolarityMismatch } from "./pipeline-two-polarity.mjs";
 import { primarySourceRejection } from "./primary-source-gate.mjs";
 import { LOCKED_GROUND_TRUTH_INDEX, lockedLabelFor } from "./locked-ground-truth.mjs";
 
@@ -367,6 +368,16 @@ export function evaluateCard(card, ctx = {}) {
   gates.summary = sum.ok ? "pass" : "review";
   if (!sum.ok) review.push(...sum.reasons.map((r) => "summary: " + r));
   gates.dashes = punctuationDashes(sum.summary).length ? "review" : "pass";
+
+  const polarity = canonicalPolarityMismatch({
+    issueKey: key, stance, title: card?.title,
+    summary: typeof card?.summary === "string" ? card.summary : "",
+    quote, name: people[pid]?.n || card?.politician,
+  });
+  if (polarity) {
+    gates.direction = "review";
+    review.push(polarity);
+  }
 
   let gt = null;
   const gtIndex = ctx.groundTruth || LOCKED_GROUND_TRUTH_INDEX;

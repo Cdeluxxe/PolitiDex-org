@@ -1,3 +1,5 @@
+import { titleMatchesCanonicalPolarity } from "./pipeline-two-polarity.mjs";
+
 // Turns a Pipeline Two card into a plain-English sentence. The drip's short
 // title usually arrives in title case, so it is rewritten rather than pasted
 // after "supports".
@@ -384,7 +386,8 @@ export function plainSummary(card, { name = null, issueLabel = null } = {}) {
     // Preserve the previous mismatch gate for explicitly contradictory titles.
     const oldLead = /^(supports?|opposes?|backs|defends|favou?rs|rejects|criticizes|condemns|praises|champions|cosponsors|sponsors)\b/i.test(lead);
     const dir = OPPOSING.test(lead) ? "oppose" : SUPPORTING.test(lead) ? "support" : null;
-    if (oldLead && dir && (stance === "support" || stance === "oppose") && dir !== stance)
+    if (oldLead && dir && (stance === "support" || stance === "oppose") && dir !== stance &&
+        !titleMatchesCanonicalPolarity({ issueKey: card?.issueKey, stance, title: raw }))
       reasons.push("the title's direction disagrees with the card's direction");
   }
 
@@ -409,6 +412,10 @@ export function plainSummary(card, { name = null, issueLabel = null } = {}) {
       special = who + " wants to " + phrase;
     else if (key === "senate_filibuster" && stance === "oppose" && /\bexpedited\b/i.test(phrase))
       special = who + " supports " + phrase;
+    else if (key === "tariffs_prices" && stance === "support" && /^tariffs? (?:squeezing|hurting|harming|burdening) /i.test(phrase))
+      special = who + " opposes " + phrase;
+    else if (key === "private_prisons" && stance === "support" && /^(?:private|for-profit|privately[- ]run) (?:immigration )?(?:prisons?|detention(?: (?:centers?|facilities))?|jails?)$/i.test(phrase))
+      special = who + " wants to end federal contracts with " + phrase;
     else if (/^open to\s+/i.test(phrase))
       special = who + (stance === "oppose" ? " is not " : " is ") + phrase;
     else if (/^power of the purse$/i.test(phrase) || /^protect Congress's power of the purse$/i.test(phrase))
