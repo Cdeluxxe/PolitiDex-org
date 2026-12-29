@@ -17510,6 +17510,16 @@
     var r = String((m && m.rationale) || (d && d.fineFromMapping ? d.rationale : '') || '').replace(/\s+/g, ' ').trim();
     if (!r) return '';
     r = r.replace(/^(?:secs?\.?|sections?|§+)\s*[\w().,\-–\s]{0,30}?:\s+/i, '').trim();
+    // A rationale that opens with its own cite ("Sec. 70201 of Public Law 119-21,
+    // "No tax on tips," creates…", "Title VII, Subtitle B … of Public Law 119-21 cuts…")
+    // leads with the cite, not the outcome. Drop the cite and start at the outcome.
+    var cite = r.match(/^(?:(?:secs?\.?|sections?|titles?|subtitles?|chapters?|divisions?|parts?)\s+[\w()]+(?:\s*,\s*\d+[\w()]*|\s+and\s+\d+[\w()]*)*(?:,?\s+(?:subtitles?|chapters?|parts?)\s+[\w()]+)*(?:\s+of\s+(?:Public Law\s+[\d-]+|the\s+[\w\s]{0,40}?Act))?\s*,?\s*)(?:"([^"]{2,80})",?\s*)?/i);
+    if (cite && cite[0].length < r.length - 20 && /\d/.test(cite[0])) {
+      var rest = r.slice(cite[0].length).trim();
+      if (/^[a-z]/.test(rest)) rest = rest.charAt(0).toUpperCase() + rest.slice(1);
+      if (cite[1]) { var nick = cite[1].replace(/[,\s]+$/, ''); if (!new RegExp(nick.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(rest)) rest = nick.charAt(0).toUpperCase() + nick.slice(1) + ': ' + rest; }
+      if (rest.length >= 20) r = rest;
+    }
     if (!r || _dosBoilerTitle(r) || /^(?:auto|proposed)/i.test(r)) return '';
     var f = _dosFirstSentence(r);
     if (!f || f.length < 20) return '';
