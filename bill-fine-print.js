@@ -129,7 +129,8 @@
       var b = x.bill, p = x.provision;
       var dedicated = p.issueKeys.length && p.issueKeys[0] === key && list.length === 1;
       var label = p.chip || p.endLabel;
-      var text = dedicated ? label : (p.shortTitle || p.title) + ': ' + label.charAt(0).toLowerCase() + label.slice(1);
+      var named = label.indexOf('Credit ') === 0 ? label.slice(7) : label;
+      var text = dedicated ? label : (p.shortTitle || p.title) + ': ' + named.charAt(0).toLowerCase() + named.slice(1);
       var tip = (b.shortName || b.number) + ', ' + citation(p) + '. ' + p.title + '. ' + p.endLabel + '.';
       return '<a class="pdxfp-chip" data-pdxfp-chip="' + esc(p.id) + '" href="' + esc(billUrl(b,p)) + '" title="' + esc(tip) +
         '" aria-label="' + esc('Fine print: ' + tip) + '"><span class="pdxfp-chip-k">Fine print</span> ' + esc(text) + '</a>';
