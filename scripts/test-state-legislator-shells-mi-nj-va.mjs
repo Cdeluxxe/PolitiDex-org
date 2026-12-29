@@ -30,8 +30,10 @@
 // boot() is the roster without the Mississippi, Vermont, Michigan and Tennessee
 // pass (see state-leg-harness.mjs), which seated the members this record held
 // only as a candidacy; test-ms-vt-mi-tn-deepen.mjs pins them in their seats.
-import { R, HEAD, withoutWave5Rows, bootWithoutMsVtMiTnShells as boot, withoutMsVtMiTnShells, levelOf, band } from "./state-leg-harness.mjs";
+import { R, HEAD, withoutWave5Rows, bootWithoutMsVtMiTnShells as boot, boot as fullBoot, withoutMsVtMiTnShells, levelOf, band } from "./state-leg-harness.mjs";
 import vm from "node:vm";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 let passed = 0;
 const failures = [];
@@ -53,6 +55,13 @@ const at = (state, city, county, cd, sd, hd) => ({ state, city, county, district
 const noMember = (d) => `District ${d} — no member on file yet`;
 
 // ═════════════════════════════════════════════════════════════════════════════
+// Sections 1–3 pin the October 2026 shell records. Run those unchanged
+// assertions against the roster before January 1, 2027, then check today's seats.
+{
+const before2027 = execFileSync("git", ["show", "d85efd9fd:cmp-data.js"], {
+  cwd: fileURLToPath(new URL("..", import.meta.url)), encoding: "utf8", maxBuffer: 1 << 28 });
+const oldReduced = withoutMsVtMiTnShells(before2027);
+const historicalBoot2026 = (loc, override) => boot(loc, Object.assign({ "cmp-data.js": oldReduced }, override || {}));
 section("1 · an address in each state names the member of each seat it resolved");
 // ═════════════════════════════════════════════════════════════════════════════
 // Real places, and the seats TIGERweb's 2024 layers (5, 6) draw them into.
@@ -63,7 +72,7 @@ const NAMED = [
   [at("New Jersey", "Trenton", "Mercer County", "12", "15", "15"), "turner_nj", "Shirley K. Turner", null, null],
 ];
 for (const [loc, sp, sn, lp, ln] of NAMED) {
-  const W = boot(Object.assign({}, loc));
+  const W = historicalBoot2026(Object.assign({}, loc));
   must(typeof W._pdxStateLegSeat === "function", "the resolver did not load");
   const ss = levelOf(W, "statesenate"), sh = levelOf(W, "statehouse");
   eq(ss && ss.pid, sp, `${loc.state}: SD ${loc.stateSenateDistrict} did not name its member`);
@@ -85,12 +94,12 @@ for (const [loc, sp, sn, lp, ln] of NAMED) {
 }
 {
   // Leaders already on file, now carrying the district the official roster gives.
-  const M = boot(at("Michigan", "Grand Rapids", "Kent County", "3", "29", "42"));
+  const M = historicalBoot2026(at("Michigan", "Grand Rapids", "Kent County", "3", "29", "42"));
   eq(levelOf(M, "statesenate").pid, "winnie_brinks", "Michigan SD 29: the Majority Leader's existing record is not the one named");
   eq(levelOf(M, "statehouse").pid, "matt_hall", "Michigan HD 42: the Speaker's existing record is not the one named");
-  const N = boot(at("New Jersey", "Linden", "Union County", "7", "22", "22"));
+  const N = historicalBoot2026(at("New Jersey", "Linden", "Union County", "7", "22", "22"));
   eq(levelOf(N, "statesenate").pid, "nicholas_scutari", "New Jersey SD 22: the Senate President's existing record is not the one named");
-  const V = boot(at("Virginia", "Portsmouth", "Portsmouth city", "3", "18", "88"));
+  const V = historicalBoot2026(at("Virginia", "Portsmouth", "Portsmouth city", "3", "18", "88"));
   eq(levelOf(V, "statehouse").pid, "don_scott", "Virginia HD 88: the Speaker's existing record is not the one named");
   eq(levelOf(V, "statesenate").pid, "louise_lucas", "Virginia SD 18: its existing record stopped naming its member");
 }
@@ -100,18 +109,18 @@ section("2 · a seat with no shell still says nobody is on file");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   // Trenton: Assembly District 15 elects two members, and no row claims it.
-  const T = boot(at("New Jersey", "Trenton", "Mercer County", "12", "15", "15"));
+  const T = historicalBoot2026(at("New Jersey", "Trenton", "Mercer County", "12", "15", "15"));
   eq(levelOf(T, "statehouse").pid, null, "New Jersey Assembly 15: a member was named");
   has(band(T), noMember(15), "New Jersey Assembly 15: the row does not say nobody is on file");
   // Manassas: HD 20 is vacant on the House of Delegates' own roster.
-  const V = boot(at("Virginia", "Manassas", "Manassas city", "10", "30", "20"));
+  const V = historicalBoot2026(at("Virginia", "Manassas", "Manassas city", "10", "30", "20"));
   eq(levelOf(V, "statehouse").pid, null, "Virginia HD 20 (vacant): a member was named");
   eq(levelOf(V, "statesenate").pid, "roem_va", "Virginia SD 30: its member was not named");
   has(band(V), noMember(20), "Virginia HD 20: the row does not say nobody is on file");
   // A member held only as a candidate row, and a display name another record carries.
   for (const [st, ch, d, why] of [["Michigan", "statesenate", "19", "candidate row only"], ["Michigan", "statehouse", "11", "candidate row only"],
                                   ["New Jersey", "statesenate", "17", "shared display name"]]) {
-    const W = boot(at(st, "", "", "1", ch === "statesenate" ? d : "1", ch === "statehouse" ? d : "1"));
+    const W = historicalBoot2026(at(st, "", "", "1", ch === "statesenate" ? d : "1", ch === "statehouse" ? d : "1"));
     eq(levelOf(W, ch).pid, null, `${st} ${ch} ${d} (${why}): a member was named`);
     has(band(W), noMember(d), `${st} ${ch} ${d}: the row does not say nobody is on file`);
   }
@@ -122,7 +131,7 @@ section("2 · a seat with no shell still says nobody is on file");
 section("3 · every seat in all five chambers names the record's pid or nobody");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const W = boot(at("Michigan", "Lansing", "Ingham County", "7", "21", "77"));
+  const W = historicalBoot2026(at("Michigan", "Lansing", "Ingham County", "7", "21", "77"));
   const want = {};
   for (const r of [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet]) want[`${r.state}|${CH[r.chamber]}|${r.district}`] = r.pid;
   const vacant = new Set();
@@ -161,6 +170,293 @@ section("3 · every seat in all five chambers names the record's pid or nobody")
     eq(rec.issues.length, 0, `shell: ${r.pid} carries issues`);
   }
   ok(!REC.rows.some((r) => r.state === "New Jersey" && r.chamber === "State House"), "record: a New Jersey Assembly shell was added");
+}
+
+// January 1, 2027: every seat in these chambers, including the certified winners.
+// CHANGED_2027 maps each changed seat to [previous holder, new holder].
+section("3b · the January 1, 2027 holders");
+{
+  const CHANGED_2027 = {
+    "Michigan|statesenate|1": [
+      "geiss_mi",
+      "justin_onwenu"
+    ],
+    "Michigan|statesenate|2": [
+      "santana_mi",
+      "abbas_alawieh"
+    ],
+    "Michigan|statesenate|3": [
+      "chang_mi",
+      "john_conyers"
+    ],
+    "Michigan|statesenate|5": [
+      "polehanki_mi",
+      "koleszar_mi"
+    ],
+    "Michigan|statesenate|7": [
+      "jeremy_moss",
+      "hoskins_mi"
+    ],
+    "Michigan|statesenate|8": [
+      "mallory_mcmorrow",
+      "polehanki_mi"
+    ],
+    "Michigan|statesenate|9": [
+      "webber_mi",
+      "theresa_brooks"
+    ],
+    "Michigan|statesenate|10": [
+      "wojno_mi",
+      "price_mi"
+    ],
+    "Michigan|statesenate|13": [
+      "bayer_mi",
+      "sean_carlson"
+    ],
+    "Michigan|statesenate|15": [
+      "irwin_mi",
+      "felicia_brabec"
+    ],
+    "Michigan|statesenate|19": [
+      "sean_mccann",
+      "rogers_mi"
+    ],
+    "Michigan|statesenate|20": [
+      "aric_nesbitt",
+      "chris_moraitis"
+    ],
+    "Michigan|statesenate|22": [
+      "theis_mi",
+      "mike_murphy"
+    ],
+    "Michigan|statesenate|23": [
+      "runestad_mi",
+      "steele_mi"
+    ],
+    "Michigan|statesenate|24": [
+      "johnson_mi",
+      "wozniak_mi"
+    ],
+    "Michigan|statesenate|25": [
+      "lauwers_mi",
+      "andrew_beeler"
+    ],
+    "Michigan|statesenate|26": [
+      "daley_mi",
+      "bierlein_mi"
+    ],
+    "Michigan|statesenate|28": [
+      "singh_mi",
+      "rashida_harrison"
+    ],
+    "Michigan|statesenate|29": [
+      "winnie_brinks",
+      "abbie_groff_blaszak"
+    ],
+    "Michigan|statesenate|30": [
+      "huizenga_mi",
+      "glanville_mi"
+    ],
+    "Michigan|statesenate|31": [
+      "victory_mi",
+      "john_wetzel"
+    ],
+    "Michigan|statesenate|32": [
+      "bumstead_mi",
+      "rebecca_amidon"
+    ],
+    "Michigan|statesenate|33": [
+      "rick_outman_mi",
+      "johnsen_mi"
+    ],
+    "Michigan|statesenate|38": [
+      "mcbroom_mi",
+      "prestin_mi"
+    ],
+    "Michigan|statehouse|2": [
+      "liberati_mi",
+      "joanna_whaley"
+    ],
+    "Michigan|statehouse|4": [
+      "whitsett_mi",
+      "regina_ross"
+    ],
+    "Michigan|statehouse|5": [
+      "weiss_mi",
+      "candace_calloway"
+    ],
+    "Michigan|statehouse|6": [
+      "price_mi",
+      "melanie_macey"
+    ],
+    "Michigan|statehouse|8": [
+      "scott_mi",
+      "chris_gilmer_hill"
+    ],
+    "Michigan|statehouse|9": [
+      "tate_mi",
+      "willie_burton"
+    ],
+    "Michigan|statehouse|11": [
+      "donavan_mckinney",
+      "kimberly_fisher"
+    ],
+    "Michigan|statehouse|15": [
+      "byrnes_mi",
+      "jalal_abdallah"
+    ],
+    "Michigan|statehouse|18": [
+      "hoskins_mi",
+      "kelly_garrett"
+    ],
+    "Michigan|statehouse|22": [
+      "koleszar_mi",
+      "lisa_mcintyre"
+    ],
+    "Michigan|statehouse|27": [
+      "linting_mi",
+      "jaime_churches"
+    ],
+    "Michigan|statehouse|28": [
+      "thompson_mi",
+      "sherry_berecz"
+    ],
+    "Michigan|statehouse|31": [
+      "miller_mi",
+      "shannon_wayne"
+    ],
+    "Michigan|statehouse|41": [
+      "rogers_mi",
+      "jen_strebs"
+    ],
+    "Michigan|statehouse|44": [
+      "frisbie_mi",
+      "jim_haadsma"
+    ],
+    "Michigan|statehouse|46": [
+      "schmaltz_mi",
+      "jan_maino"
+    ],
+    "Michigan|statehouse|54": [
+      "steele_mi",
+      "sarah_pounds"
+    ],
+    "Michigan|statehouse|55": [
+      "tisdel_mi",
+      "alex_hawkins"
+    ],
+    "Michigan|statehouse|57": [
+      "kuhn_mi",
+      "tom_turner"
+    ],
+    "Michigan|statehouse|58": [
+      "robinson_mi",
+      "katrina_manetta"
+    ],
+    "Michigan|statehouse|59": [
+      "wozniak_mi",
+      "sylvia_grot"
+    ],
+    "Michigan|statehouse|63": [
+      "jay_deboyer",
+      "pamela_hornberger"
+    ],
+    "Michigan|statehouse|68": [
+      "martin_mi",
+      "matt_schlinker"
+    ],
+    "Michigan|statehouse|74": [
+      "hope_mi",
+      "harold_pope"
+    ],
+    "Michigan|statehouse|78": [
+      "johnsen_mi",
+      "brandon_strong"
+    ],
+    "Michigan|statehouse|80": [
+      "skaggs_mi",
+      "lily_cheng_schulting"
+    ],
+    "Michigan|statehouse|84": [
+      "glanville_mi",
+      "khristian_silvis"
+    ],
+    "Michigan|statehouse|86": [
+      "deboer_mi",
+      "joseph_mcclusky"
+    ],
+    "Michigan|statehouse|89": [
+      "meerman_mi",
+      "joe_moss"
+    ],
+    "Michigan|statehouse|90": [
+      "posthumus_mi",
+      "lynn_afendoulis"
+    ],
+    "Michigan|statehouse|97": [
+      "bierlein_mi",
+      "briar_bearss"
+    ],
+    "Michigan|statehouse|101": [
+      "fox_mi",
+      "jaxon_deur"
+    ],
+    "Michigan|statehouse|108": [
+      "prestin_mi",
+      "larry_johnson"
+    ],
+    "Michigan|statehouse|109": [
+      "bohnak_mi",
+      "anna_rink"
+    ]
+  };
+  const CURRENT = fullBoot(at("Michigan", "", "", "1", "1", "1"));
+  const want = {};
+  for (const r of [...REC.rows, ...REC.alreadyHeld, ...REC.districtSet]) want[r.state + "|" + CH[r.chamber] + "|" + r.district] = r.pid;
+  for (const [key, [previous, winner]] of Object.entries(CHANGED_2027)) want[key] = winner;
+  const SIZE = { Michigan: [38, 110], "New Jersey": [40, 40], Virginia: [40, 100] };
+  for (const [st, [nSen, nLow]] of Object.entries(SIZE)) {
+    for (const [ch, max] of [["statesenate", nSen], ["statehouse", nLow]]) {
+      for (let d = 1; d <= max; d++) {
+        const key = st + "|" + ch + "|" + d;
+        const got = CURRENT._pdxStateLegSeat(st, ch, d) || null;
+        eq(got, want[key] || null, "2027 seat: " + key);
+      }
+    }
+  }
+  for (const [key, [previous, winner]] of Object.entries(CHANGED_2027)) {
+    const [st, ch, d] = key.split("|");
+    const rec = CURRENT.CMP_DATA[winner];
+    if (!ok(rec, "2027: " + winner + " is not on the roster")) continue;
+    eq(rec.termStart, "2027-01-01", "2027: " + winner + " term start");
+    eq(rec.candidate, false, "2027: " + winner + " is still a candidate");
+    ok(!/^Former /.test(rec.office), "2027: " + winner + " is marked former");
+    eq(CURRENT.pdxSeatClaim(winner, ch, d) === "mismatch", false, "2027: " + winner + " contradicts " + key);
+    if (previous) {
+      const old = CURRENT.CMP_DATA[previous];
+      if (old.termEnd === "2026-12-31") {
+        eq(CURRENT._pdxStateLegSeat(st, ch, d) === previous, false, "2027: former member " + previous + " still holds " + key);
+      } else {
+        // A member who changed seats must now hold another 2027 seat.
+        ok(Object.entries(CHANGED_2027).some(([other, pair]) => other !== key && pair[1] === previous), "2027: " + previous + " left " + key + " without ending the term or moving");
+      }
+    }
+  }
+}
+
+// The four-state pass is removed by this suite's original harness. Every
+// changed Michigan seat must still show its expected winner, or nobody where
+// that winner came from the removed pass.
+{
+  const REDUCED = boot(at("Michigan", "", "", "1", "1", "1"));
+  const EXCLUDED = new Set(["Michigan|statesenate|1", "Michigan|statesenate|2", "Michigan|statesenate|3", "Michigan|statesenate|9", "Michigan|statesenate|13", "Michigan|statesenate|15", "Michigan|statesenate|20", "Michigan|statesenate|22", "Michigan|statesenate|25", "Michigan|statesenate|28", "Michigan|statesenate|29", "Michigan|statesenate|31", "Michigan|statesenate|32", "Michigan|statehouse|2", "Michigan|statehouse|4", "Michigan|statehouse|5", "Michigan|statehouse|6", "Michigan|statehouse|8", "Michigan|statehouse|9", "Michigan|statehouse|11", "Michigan|statehouse|15", "Michigan|statehouse|18", "Michigan|statehouse|22", "Michigan|statehouse|27", "Michigan|statehouse|28", "Michigan|statehouse|31", "Michigan|statehouse|41", "Michigan|statehouse|44", "Michigan|statehouse|46", "Michigan|statehouse|54", "Michigan|statehouse|55", "Michigan|statehouse|57", "Michigan|statehouse|58", "Michigan|statehouse|59", "Michigan|statehouse|63", "Michigan|statehouse|68", "Michigan|statehouse|74", "Michigan|statehouse|78", "Michigan|statehouse|80", "Michigan|statehouse|84", "Michigan|statehouse|86", "Michigan|statehouse|89", "Michigan|statehouse|90", "Michigan|statehouse|97", "Michigan|statehouse|101", "Michigan|statehouse|108", "Michigan|statehouse|109"]);
+  const CHANGED = {"Michigan|statesenate|1": "justin_onwenu", "Michigan|statesenate|2": "abbas_alawieh", "Michigan|statesenate|3": "john_conyers", "Michigan|statesenate|5": "koleszar_mi", "Michigan|statesenate|7": "hoskins_mi", "Michigan|statesenate|8": "polehanki_mi", "Michigan|statesenate|9": "theresa_brooks", "Michigan|statesenate|10": "price_mi", "Michigan|statesenate|13": "sean_carlson", "Michigan|statesenate|15": "felicia_brabec", "Michigan|statesenate|19": "rogers_mi", "Michigan|statesenate|20": "chris_moraitis", "Michigan|statesenate|22": "mike_murphy", "Michigan|statesenate|23": "steele_mi", "Michigan|statesenate|24": "wozniak_mi", "Michigan|statesenate|25": "andrew_beeler", "Michigan|statesenate|26": "bierlein_mi", "Michigan|statesenate|28": "rashida_harrison", "Michigan|statesenate|29": "abbie_groff_blaszak", "Michigan|statesenate|30": "glanville_mi", "Michigan|statesenate|31": "john_wetzel", "Michigan|statesenate|32": "rebecca_amidon", "Michigan|statesenate|33": "johnsen_mi", "Michigan|statesenate|38": "prestin_mi", "Michigan|statehouse|2": "joanna_whaley", "Michigan|statehouse|4": "regina_ross", "Michigan|statehouse|5": "candace_calloway", "Michigan|statehouse|6": "melanie_macey", "Michigan|statehouse|8": "chris_gilmer_hill", "Michigan|statehouse|9": "willie_burton", "Michigan|statehouse|11": "kimberly_fisher", "Michigan|statehouse|15": "jalal_abdallah", "Michigan|statehouse|18": "kelly_garrett", "Michigan|statehouse|22": "lisa_mcintyre", "Michigan|statehouse|27": "jaime_churches", "Michigan|statehouse|28": "sherry_berecz", "Michigan|statehouse|31": "shannon_wayne", "Michigan|statehouse|41": "jen_strebs", "Michigan|statehouse|44": "jim_haadsma", "Michigan|statehouse|46": "jan_maino", "Michigan|statehouse|54": "sarah_pounds", "Michigan|statehouse|55": "alex_hawkins", "Michigan|statehouse|57": "tom_turner", "Michigan|statehouse|58": "katrina_manetta", "Michigan|statehouse|59": "sylvia_grot", "Michigan|statehouse|63": "pamela_hornberger", "Michigan|statehouse|68": "matt_schlinker", "Michigan|statehouse|74": "harold_pope", "Michigan|statehouse|78": "brandon_strong", "Michigan|statehouse|80": "lily_cheng_schulting", "Michigan|statehouse|84": "khristian_silvis", "Michigan|statehouse|86": "joseph_mcclusky", "Michigan|statehouse|89": "joe_moss", "Michigan|statehouse|90": "lynn_afendoulis", "Michigan|statehouse|97": "briar_bearss", "Michigan|statehouse|101": "jaxon_deur", "Michigan|statehouse|108": "larry_johnson", "Michigan|statehouse|109": "anna_rink"};
+  for (const [key, winner] of Object.entries(CHANGED)) {
+    const [st, ch, d] = key.split("|");
+    eq(REDUCED._pdxStateLegSeat(st, ch, Number(d)) || null, EXCLUDED.has(key) ? null : winner, "2027 reduced roster: " + key);
+  }
+}
+
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
