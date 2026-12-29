@@ -38,6 +38,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { linkCrossovers } from "./link-crossover-state-votes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -58,7 +59,7 @@ const ROLL_NAMES = {
   S: { "Sen President Wagner": "rob_wagner", "Sen Jama": "kayse_jama", "Sen Starr": "bruce_starr" },
   H: { "Rep Speaker Fahey": "julie_fahey" },
 };
-// Sitting legislators profiled only as candidates (reported, not matched into "v").
+// Sitting legislators profiled only as candidates (linked into "v" by link-crossover-state-votes.mjs).
 const CROSSOVERS = [
   { id: "david_smith", name: "David Brock Smith", profileOffice: "U.S. Senate Candidate", seats: [{ session: "2025", chamber: "S", key: "S:Smith DB" }, { session: "2026", chamber: "S", key: "S:Smith DB" }] },
   { id: "christine_drazan", name: "Christine Drazan", profileOffice: "Governor Candidate", seats: [{ session: "2025", chamber: "H", key: "H:Drazan" }, { session: "2026", chamber: "S", key: "S:Drazan" }] },
@@ -281,7 +282,6 @@ function main() {
       const codes = rows.map((r) => r.members[st.memberKey]).filter(Boolean);
       return { session: st.session, memberKey: st.memberKey, chamberRollCalls: rows.length, rows: codes.length, yes: codes.filter((x) => x === "Y").length, no: codes.filter((x) => x === "N").length, notVoting: codes.filter((x) => x === "A").length };
     });
-    c.linked = false;
   }
   const memberRowsStored = rollsOut.reduce((t, r) => t + Object.keys(r.members).length, 0);
   const auditOut = {
@@ -315,7 +315,7 @@ function main() {
     profiledLegislators: profiledVotes,
     actVerification: { acts: actVerification },
     fullChamberRows: {
-      note: "Every member row of each selected official OLIS floor roll call is stored in the roll's 'members' map in db/or-legislature-votes.json ('S:' or 'H:' plus the OLIS roll-call name without its 'Sen'/'Rep' and 'President'/'Speaker' prefix -> Y/N/A; Excused, Excused for Business and Absent are stored as A). The full printed roll-call names are kept in the top-level 'memberNames' map. Only active profiled Oregon state legislators are copied into 'v'. Sitting legislators profiled only as candidates (Sen. David Brock Smith and Christine Drazan, a 2025 representative and 2026 senator) and every other unprofiled legislator are kept in 'members', so when more Oregon legislators are profiled their rows can be matched without re-downloading.",
+      note: "Every member row of each selected official OLIS floor roll call is stored in the roll's 'members' map in db/or-legislature-votes.json ('S:' or 'H:' plus the OLIS roll-call name without its 'Sen'/'Rep' and 'President'/'Speaker' prefix -> Y/N/A; Excused, Excused for Business and Absent are stored as A). The full printed roll-call names are kept in the top-level 'memberNames' map. Active profiled Oregon state legislators and linked crossover candidates (Sen. David Brock Smith and Christine Drazan, a 2025 representative and 2026 senator) are copied into 'v'. Every other unprofiled legislator is kept in 'members', so when more Oregon legislators are profiled their rows can be matched without re-downloading.",
     },
     candidateProfilesOnRollCalls: crossoverAudit,
     nonRosterVoters: {
@@ -332,6 +332,7 @@ function main() {
     rollVerification,
   };
 
+  linkCrossovers("or", votesOut, auditOut);
   fs.writeFileSync(path.join(ROOT, "db/or-legislature-votes.json"), JSON.stringify(votesOut, null, 1) + "\n");
   fs.writeFileSync(path.join(ROOT, "db/or-legislature-audit.json"), JSON.stringify(auditOut, null, 1) + "\n");
   console.log("SUCCESS! Wrote db/or-legislature-votes.json and db/or-legislature-audit.json");

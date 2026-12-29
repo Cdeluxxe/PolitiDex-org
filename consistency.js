@@ -16262,7 +16262,7 @@
     [/^https:\/\/(?:www\.)?govinfo\.gov\//i, 'GovInfo'],
     [/^https:\/\/(?:www\.)?congress\.gov\/bill\//i, 'Congress.gov'],
     // The one post approved by exec-record.js's reported-action gate.
-    [/^https:\/\/truthsocial\.com\/@realDonaldTrump\/117862674195337436$/, 'Truth Social']
+    [/^https:\/\/truthsocial\.com\/@realDonaldTrump\/(?:117862674195337436|115782683955516402)$/, 'Truth Social']
   ];
   function _dosOfficialHost(u) {
     var s = String(u == null ? '' : u).trim();
@@ -24662,6 +24662,8 @@
       // earlier and later positions and why the verdict carries the flip, right
       // under the stated stance and before Words vs. action. '' when there is none.
       _gapChangedStanceHtml(pid, issueKey, _dosRow, _lgT) +
+      // RESULTS PROMISED (stance-timeline.js): outcome checks filed under this topic.
+      (function () { try { var TLrc = window.PDXStanceTimeline; return TLrc && typeof TLrc.resultsHtml === 'function' ? TLrc.resultsHtml(pid, issueKey) : ''; } catch (eRc) { return ''; } })() +
       // THE FORMAL RECORD FIRST — the section header, the tally and the ledger,
       // then Related issues and Evidence below it.
       '<div class="pdxgap-sec-h pdxgap-recsec" data-pdxgap-sec="record">Formal record</div>' +

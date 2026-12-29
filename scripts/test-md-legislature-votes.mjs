@@ -214,15 +214,15 @@ test("md-legislature-audit.json verifies the 3 active profiled Maryland senators
         (r.kind !== "override" || r.officialTally[0] >= (r.chamber === "S" ? 29 : 85))
     )
   );
-  // crossover candidate: stored, reported, not linked
+  // crossover candidate: stored, reported and linked
   assert.equal(mdAudit.candidateProfilesOnRollCalls.length, 1);
   const bo = mdAudit.candidateProfilesOnRollCalls[0];
   assert.equal(bo.id, "adrian_boafo");
   assert.equal(bo.memberKey, "H:Boafo");
   assert.equal(bo.storedRollCalls, 20);
-  assert.equal(bo.linked, false);
+  assert.equal(bo.linked, true);
   assert.equal(CMP.adrian_boafo.office, "U.S. House Candidate (MD-5)");
-  assert.ok(!CMP.adrian_boafo.heldOffice, "Boafo not linked");
+  assert.equal(CMP.adrian_boafo.heldOffice, "Maryland State Delegate", "Boafo linked");
 });
 
 test("selected roll calls are each chamber's final binding enactment vote and keep every member row in members", () => {
@@ -260,6 +260,7 @@ test("selected roll calls are each chamber's final binding enactment vote and ke
     assert.ok(keys.every((n) => ["Y", "N", "A"].includes(r.members[n])));
     assert.ok(keys.every((n) => n.startsWith(r.c + ":") && mdVotes.memberNames[n] && !n.includes("*")), "member key without printed name");
     for (const [pid, code] of Object.entries(r.v)) {
+      if (pid === "adrian_boafo") { assert.equal(r.members["H:Boafo"], code); continue; }
       assert.ok(ACTIVE_MD_IDS.has(pid), "non-active MD voter ID in roll: " + pid);
       assert.equal(r.c, "S");
       const printed = mdAudit.profiledLegislators[pid].matchedRollCallName;
@@ -290,11 +291,11 @@ test("mdCountingRolls returns all 40 counting floor roll calls, all contested, a
     const r = mdVotes.rolls[idx];
     assert.equal(mdMod.mdLopsided(r.t), false);
     assert.ok(Object.values(r.v).every((c) => c === "Y" || c === "N" || c === "A"));
-    for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_MD_IDS.has(pid), "non-active MD voter ID in roll: " + pid);
+    for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_MD_IDS.has(pid) || pid === "adrian_boafo", "non-active MD voter ID in roll: " + pid);
   }
   const voters = new Set(mdVotes.rolls.flatMap((r) => Object.keys(r.v)));
-  assert.deepEqual([...voters].sort(), PROFILED);
-  assert.equal(mdVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 60);
+  assert.deepEqual([...voters].sort(), ["adrian_boafo", ...PROFILED].sort());
+  assert.equal(mdVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 80);
 });
 
 test("mdStateRecordFrom builds accurate State records for all 3 profiled Maryland senators and nothing for others", () => {
@@ -311,7 +312,7 @@ test("mdStateRecordFrom builds accurate State records for all 3 profiled Marylan
   }
   assert.ok(mdMod.mdStateRecordFrom(mdVotes, mdBills, "bill_ferguson").votes.every((v) => v.position === "yea"));
   assert.ok(mdMod.mdStateRecordFrom(mdVotes, mdBills, "steve_hershey").votes.every((v) => v.position === "nay"));
-  assert.equal(mdMod.mdStateRecordFrom(mdVotes, mdBills, "adrian_boafo"), null, "unlinked crossover candidate gets no State record");
+  assert.ok(mdMod.mdStateRecordFrom(mdVotes, mdBills, "adrian_boafo"), "linked crossover candidate gets a State record");
   assert.equal(mdMod.mdStateRecordFrom(mdVotes, mdBills, "wes_moore"), null);
   assert.equal(mdMod.mdStateRecordFrom(mdVotes, mdBills, "robert_stivers"), null);
   assert.equal(mdMod.mdStateRecordFrom(mdVotes, mdBills, "andy_beshear"), null);
@@ -330,7 +331,7 @@ test("mdAttachStateRecordFrom builds full StateVotesPage for Maryland senators a
 
   const untouched = { kind: "other", total: 0, items: [] };
   assert.strictEqual(mdMod.mdAttachStateRecordFrom(mdVotes, mdBills, untouched, "robert_stivers", { page: 1, pageSize: 20 }), untouched);
-  assert.strictEqual(mdMod.mdAttachStateRecordFrom(mdVotes, mdBills, untouched, "adrian_boafo", { page: 1, pageSize: 20 }), untouched);
+  assert.notStrictEqual(mdMod.mdAttachStateRecordFrom(mdVotes, mdBills, untouched, "adrian_boafo", { page: 1, pageSize: 20 }), untouched);
   assert.equal(mdMod.mdAttachStateRecordFrom(mdVotes, mdBills, null, "wes_moore", { page: 1, pageSize: 20 }), null);
 });
 

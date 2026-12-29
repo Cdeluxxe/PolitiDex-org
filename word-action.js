@@ -791,7 +791,7 @@
     var list = tested || [];
     for (var i = 0; i < list.length; i++) {
       var t = list[i] && list[i].test;
-      if (t && t.basis && t.basis !== 'pledge-ledger') return true;
+      if (t && t.basis && t.basis !== 'pledge-ledger' && t.basis !== 'result-check') return true;
     }
     return false;
   }
@@ -982,7 +982,7 @@
     var byCore = {};
     r.tested.forEach(function (it) {
       var c = null;
-      try { c = (it && it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null; } catch (e) { c = null; }
+      try { c = (it && it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey((it.test && it.test.parentKey) || it.issueKey) : null; } catch (e) { c = null; }
       if (!c || !c.key) return;
       var f = byCore[c.key] || (byCore[c.key] = {
         key: c.key, label: c.label, tested: 0, weight: 0,
@@ -1035,6 +1035,19 @@
     var ranked0 = rankedRows(pid);
     var issueSet = ranked0 ? issueSetOf(pid, items, ranked0) : null;
     if (issueSet) alignToIssues(items, issueSet);
+    // Result-check child topics (stance-timeline.js) join the tested set, but
+    // only beside a formal record that already tested something.
+    var TLr = window.PDXStanceTimeline;
+    if (TLr && typeof TLr.resultTests === 'function') {
+      var rts = TLr.resultTests(pid);
+      if (rts.length && testedOnFormalAct(items.filter(function (it) { return it.test && it.test.state === 'tested'; }))) {
+        items = items.slice();
+        rts.forEach(function (x) {
+          items.push({ id: 'wa-rc-' + x.key, seq: items.length, tier: 'position', kind: 'result-check', scored: true,
+                       weight: TIERS.position.weight, issueKey: x.key, label: x.label, text: x.text, sources: [], test: x.test });
+        });
+      }
+    }
 
     items.forEach(function (it) {
       var t = it.test;

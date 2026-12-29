@@ -32313,6 +32313,37 @@
             "note": "The President's War Powers letter of March 2, 2026, printed as House Document 119-139. This records that the military action was reported to Congress. This is not a statement about any challenge to it."
           }
         ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Statement, Truth Social 115782683955516402",
+        "title": "Statement on the United States Strike Against ISIS in Nigeria",
+        "actedAt": "2025-12-25",
+        "term": "47",
+        "sourceUrl": "https://truthsocial.com/@realDonaldTrump/115782683955516402",
+        "sourceLabel": "Truth Social — President Trump's statement on the strike in Nigeria, December 25, 2025",
+        "truthSocialId": "115782683955516402",
+        "_whyThisRow": "Wave 34, December 2026. The President's own statement announcing a strike he directed. Text and status ID 115782683955516402 checked against the American Presidency Project archive (https://www.presidency.ucsb.edu/documents/truth-social-posts-december-25-2025). U.S. Africa Command confirmed the strike the same day (https://www.africom.mil/pressrelease/36158/us-africa-command-conducts-strike-against-isis-in-nigeria). Background: on October 31, 2025 he posted that he was making Nigeria a country of particular concern, and on November 1, 2025 he posted that the U.S. might go in “guns-a-blazing” (https://www.presidency.ucsb.edu/documents/truth-social-posts-october-31-2025, https://www.presidency.ucsb.edu/documents/truth-social-posts-november-1-2025).",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Ordered U.S. strikes on ISIS targets in Sokoto State, northwest Nigeria, on December 25, 2025, carried out in coordination with Nigerian authorities.",
+            "rationale": "The statement says “Tonight, at my direction as Commander in Chief, the United States launched a powerful and deadly strike against ISIS Terrorist Scum in Northwest Nigeria.” U.S. Africa Command said it “conducted strikes against ISIS terrorists in Nigeria on Dec. 25, 2025, in Sokoto State” at the direction of the President and “in coordination with Nigerian authorities” (https://www.africom.mil/pressrelease/36158/us-africa-command-conducts-strike-against-isis-in-nigeria). Mapped opposes on no_new_wars because it opened U.S. strikes in another country."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2025-12-25",
+            "authority": "Announced by the President on his own Truth Social account",
+            "basis": "reported_action",
+            "sourceLabel": "Truth Social — President Trump's statement on the strike in Nigeria, December 25, 2025",
+            "sourceUrl": "https://truthsocial.com/@realDonaldTrump/115782683955516402",
+            "note": "Announced by the President in a statement posted to his own account on December 25, 2025. This records that he reported ordering the strike; no War Powers letter for it is on file here. This is not a statement about any challenge to it."
+          }
+        ]
       }
     ]
   },

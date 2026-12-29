@@ -45,6 +45,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { linkCrossovers } from "./link-crossover-state-votes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -103,7 +104,7 @@ const SELECTED = [
 // Profiled Maryland state legislators: normalized Senate roll-call name -> profile id
 const SENATE_NAMES = { Ferguson: "bill_ferguson", King: "nancy_king", Hershey: "steve_hershey" };
 const HOUSE_NAMES = {};
-// Sitting Maryland legislators profiled only as candidates (reported, not linked)
+// Sitting Maryland legislators profiled only as candidates (linked into 'v' by link-crossover-state-votes.mjs)
 const CROSSOVER_CANDIDATES = [{ id: "adrian_boafo", chamber: "H", key: "H:Boafo", name: "Adrian Boafo", seat: "HD 23", rosterId: "boafo01" }];
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -388,7 +389,7 @@ function main() {
   const crossover = CROSSOVER_CANDIDATES.map((c) => {
     const rows = rollsOut.filter((r) => r.c === c.chamber && c.key in r.members);
     const prof = cmp[c.id] || {};
-    return { id: c.id, name: c.name, profiledOffice: prof.office || null, sittingSeat: c.seat, officialRosterId: c.rosterId, memberKey: c.key, storedRollCalls: rows.length, yes: rows.filter((r) => r.members[c.key] === "Y").length, no: rows.filter((r) => r.members[c.key] === "N").length, notVoting: rows.filter((r) => r.members[c.key] === "A").length, linked: false, note: "Profiled only as a candidate in cmp-data.js; votes are stored in members but not linked (no heldOffice), pending Colt's decision." };
+    return { id: c.id, name: c.name, profiledOffice: prof.office || null, sittingSeat: c.seat, officialRosterId: c.rosterId, memberKey: c.key, storedRollCalls: rows.length, yes: rows.filter((r) => r.members[c.key] === "Y").length, no: rows.filter((r) => r.members[c.key] === "N").length, notVoting: rows.filter((r) => r.members[c.key] === "A").length };
   });
   for (const c of candidates) if (!CROSSOVER_CANDIDATES.some((x) => x.id === c.id)) {
     // sanity: candidate names should not appear as a stored roll-call surname unless listed
@@ -425,7 +426,7 @@ function main() {
     profiledLegislators: profiledVotes,
     actVerification: { acts: actVerification },
     fullChamberRows: {
-      note: "Every member row printed on each selected official roll-call PDF is stored in the roll's 'members' map in db/md-legislature-votes.json ('S:' or 'H:' plus the normalized printed roll-call name -> Y/N/A, with Not Voting, Excused and Absent stored as A). Maryland roll calls print surnames; '*' vote-change markers are stripped, and printed variants are normalized: Senate 'Mr. President' -> 'Ferguson'; House 'Speaker' -> 'Jones, A.' in 2025 (Speaker Adrienne A. Jones) and 'Pena-Melnyk' in 2026 (Speaker Joseline A. Pena-Melnyk); 2026 House 'Lewis' -> 'Lewis, R.' (Robbyn Lewis); 2026 Senate 'Jackson' -> 'Jackson, C.' (Carl Jackson). The printed names are kept in the top-level 'memberNames' map. Only active profiled Maryland legislators are copied into 'v'. When more Maryland legislators are profiled, their rows can be matched from 'members' without re-downloading.",
+      note: "Every member row printed on each selected official roll-call PDF is stored in the roll's 'members' map in db/md-legislature-votes.json ('S:' or 'H:' plus the normalized printed roll-call name -> Y/N/A, with Not Voting, Excused and Absent stored as A). Maryland roll calls print surnames; '*' vote-change markers are stripped, and printed variants are normalized: Senate 'Mr. President' -> 'Ferguson'; House 'Speaker' -> 'Jones, A.' in 2025 (Speaker Adrienne A. Jones) and 'Pena-Melnyk' in 2026 (Speaker Joseline A. Pena-Melnyk); 2026 House 'Lewis' -> 'Lewis, R.' (Robbyn Lewis); 2026 Senate 'Jackson' -> 'Jackson, C.' (Carl Jackson). The printed names are kept in the top-level 'memberNames' map. Active profiled Maryland legislators and linked crossover candidates are copied into 'v'. When more Maryland legislators are profiled, their rows can be matched from 'members' without re-downloading.",
     },
     candidateProfilesOnRollCalls: crossover,
     nonRosterVoters: {
@@ -441,6 +442,7 @@ function main() {
     rollVerification,
   };
 
+  linkCrossovers("md", votesOut, auditOut);
   fs.writeFileSync(path.join(ROOT, "db/md-legislature-votes.json"), JSON.stringify(votesOut, null, 1) + "\n");
   fs.writeFileSync(path.join(ROOT, "db/md-legislature-audit.json"), JSON.stringify(auditOut, null, 1) + "\n");
   console.log("SUCCESS! Wrote db/md-legislature-votes.json and db/md-legislature-audit.json");

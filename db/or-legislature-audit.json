@@ -356,7 +356,7 @@
   ]
  },
  "fullChamberRows": {
-  "note": "Every member row of each selected official OLIS floor roll call is stored in the roll's 'members' map in db/or-legislature-votes.json ('S:' or 'H:' plus the OLIS roll-call name without its 'Sen'/'Rep' and 'President'/'Speaker' prefix -> Y/N/A; Excused, Excused for Business and Absent are stored as A). The full printed roll-call names are kept in the top-level 'memberNames' map. Only active profiled Oregon state legislators are copied into 'v'. Sitting legislators profiled only as candidates (Sen. David Brock Smith and Christine Drazan, a 2025 representative and 2026 senator) and every other unprofiled legislator are kept in 'members', so when more Oregon legislators are profiled their rows can be matched without re-downloading."
+  "note": "Every member row of each selected official OLIS floor roll call is stored in the roll's 'members' map in db/or-legislature-votes.json ('S:' or 'H:' plus the OLIS roll-call name without its 'Sen'/'Rep' and 'President'/'Speaker' prefix -> Y/N/A; Excused, Excused for Business and Absent are stored as A). The full printed roll-call names are kept in the top-level 'memberNames' map. Active profiled Oregon state legislators and linked crossover candidates (Sen. David Brock Smith and Christine Drazan, a 2025 representative and 2026 senator) are copied into 'v'. Every other unprofiled legislator is kept in 'members', so when more Oregon legislators are profiled their rows can be matched without re-downloading."
  },
  "candidateProfilesOnRollCalls": [
   {
@@ -399,7 +399,11 @@
      "notVoting": 1
     }
    ],
-   "linked": false
+   "linked": true,
+   "heldOffice": "Oregon State Senator",
+   "heldDistrict": "SD 1",
+   "linkedRollCalls": 20,
+   "note": "Sitting state legislator profiled as a candidate; linked into 'v' so the profile gets the State record (Colt, Dec 29, 2026)."
   },
   {
    "id": "christine_drazan",
@@ -441,7 +445,11 @@
      "notVoting": 5
     }
    ],
-   "linked": false
+   "linked": true,
+   "heldOffice": "Oregon State Senator",
+   "heldDistrict": "SD 26",
+   "linkedRollCalls": 20,
+   "note": "Sitting state legislator profiled as a candidate; linked into 'v' so the profile gets the State record (Colt, Dec 29, 2026)."
   }
  ],
  "nonRosterVoters": {

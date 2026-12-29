@@ -127,6 +127,8 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001118_seed_exec_actions_wave32_trump_strikes_no_new_wars.sql",
   // Wave 33: the 2026 Iran war against no_new_wars.
   "netlify/database/migrations/20270101001119_seed_exec_actions_wave33_iran_war_no_new_wars.sql",
+  // Wave 34: the Nigeria strike against no_new_wars.
+  "netlify/database/migrations/20270101001121_seed_exec_actions_wave34_nigeria_strike_no_new_wars.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -239,7 +241,7 @@ section("1 · shape and vocabulary");
 // explaining which row went thin, something was padded rather than found.
 // Raised from 732 to 736 for the four wave 32 military strikes (December 2026).
 // Raised from 736 to 737 for the wave 33 Iran war letter (December 2026).
-ok(ACTIONS.length === 737, `the seed carries seven hundred thirty-seven actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 738, `the seed carries seven hundred thirty-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -743,8 +745,8 @@ if (sum && sumAll) {
 
   ok(sum.score === null, "summary score is null");
   // Directives raised from 196 to 200 for the four wave 32 military strikes.
-  ok(C.signed_law === 11 && C.executive_order === 518 && C.directive === 201 && C.vetoed_law === 7,
-    `class split is 11 laws + 518 orders + 201 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 11 && C.executive_order === 518 && C.directive === 202 && C.vetoed_law === 7,
+    `class split is 11 laws + 518 orders + 202 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.
@@ -780,12 +782,12 @@ if (sum && sumAll) {
     }
   }
   // Wave 32: exactly these three rows use the reported_action exception.
-  const REPORTED_ONLY = ["Presidential Letter, CDOC-119hdoc92","Presidential Letter, CDOC-119hdoc124","Presidential Letter, CDOC-119hdoc139","Presidential Statement, Truth Social 117862674195337436"];
+  const REPORTED_ONLY = ["Presidential Letter, CDOC-119hdoc92","Presidential Letter, CDOC-119hdoc124","Presidential Letter, CDOC-119hdoc139","Presidential Statement, Truth Social 117862674195337436","Presidential Statement, Truth Social 115782683955516402"];
   const reportedRows = ACTIONS.filter((a) => (a.status || []).some((s) => s.status === "reported_action")).map((a) => a.documentId).sort();
   ok(JSON.stringify(reportedRows) === JSON.stringify([...REPORTED_ONLY].sort()),
-    `only the four wave 32 and 33 reports carry reported_action (got ${reportedRows.join(", ") || "none"})`);
-  ok(REPORTED.approvedPosts.length === 1 && REPORTED.approvedPosts.every((u) => /^https:\/\/truthsocial\.com\/@realDonaldTrump\/\d+$/.test(u)),
-    "one approved post, on Trump's own account");
+    `only the five wave 32 to 34 reports carry reported_action (got ${reportedRows.join(", ") || "none"})`);
+  ok(REPORTED.approvedPosts.length === 2 && REPORTED.approvedPosts.every((u) => /^https:\/\/truthsocial\.com\/@realDonaldTrump\/\d+$/.test(u)),
+    "two approved posts, on Trump's own account");
   for (const a of ACTIONS.filter((a) => REPORTED_ONLY.includes(a.documentId))) {
     ok(reportedOk(a, a.sourceUrl) && a.status[0].basis === "reported_action", `${a.documentId}: fits the reported-action exception`);
     ok(EX.standingOf(a) === "reported_action", `${a.documentId}: the shipped gate honours reported_action`);
@@ -794,7 +796,7 @@ if (sum && sumAll) {
     ok(EX.standingOf({ ...a, frCitation: "90 FR 1" }) === null, `${a.documentId}: never alongside a Federal Register citation`);
   }
   const strikes = ACTIONS.filter((a) => (a.issues || []).some((m) => m.issueKey === "no_new_wars" && m.direction === "opposes"));
-  ok(strikes.length === 6, `six strikes cut against no_new_wars (got ${strikes.length})`);
+  ok(strikes.length === 7, `seven strikes cut against no_new_wars (got ${strikes.length})`);
   ok(/published in the Daily Compilation/.test(sum.label), "the label names the Daily Compilation standing");
   ok(!/no confirmed standing on file/.test(sum.label), "the label no longer reports uncited documents");
 

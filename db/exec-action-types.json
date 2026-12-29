@@ -133,7 +133,8 @@
       "houseDocumentPattern": "^https://www\\.govinfo\\.gov/content/pkg/CDOC-\\d{2,3}hdoc\\d+/(?:html/CDOC-\\d{2,3}hdoc\\d+\\.htm|pdf/CDOC-\\d{2,3}hdoc\\d+\\.pdf)$",
       "_houseDocumentWhy": "A War Powers letter from the President that GPO printed as a House document rather than in the Daily Compilation. Wave 33 admits the PDF copy of the same document, because some HTML copies carry no letter text.",
       "approvedPosts": [
-        "https://truthsocial.com/@realDonaldTrump/117862674195337436"
+        "https://truthsocial.com/@realDonaldTrump/117862674195337436",
+        "https://truthsocial.com/@realDonaldTrump/115782683955516402"
       ],
       "_approvedPostsWhy": "A post on Trump's own account that announces, in his words as President, a military strike he directed, before any War Powers letter is published. Each post is approved individually after its text and status ID are checked against an archive copy. No other post qualifies."
     }

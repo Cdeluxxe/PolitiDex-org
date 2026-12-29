@@ -53,6 +53,19 @@ export function buildCurated(root = process.cwd()) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = process.cwd();
   const data = buildCurated(root);
+  // --only pid|issueKey refreshes one pair's evidence and leaves the rest as stored.
+  const only = process.argv.indexOf("--only");
+  if (only > 0) {
+    const pair = process.argv[only + 1];
+    const i = JSON.parse(fs.readFileSync(root + "/netlify/lib/pipeline-two-curated-pairs.json", "utf8")).indexOf(pair);
+    if (i < 0) throw new Error("unknown pair " + pair);
+    const file = root + "/netlify/lib/pipeline-two-curated-evidence.json";
+    const stored = JSON.parse(fs.readFileSync(file, "utf8"));
+    stored[i] = data.evidence[i];
+    fs.writeFileSync(file, JSON.stringify(stored) + String.fromCharCode(10));
+    console.log("refreshed", pair, JSON.stringify(stored[i]));
+    process.exit(0);
+  }
   fs.writeFileSync(root + "/netlify/lib/pipeline-two-curated-directions.json", JSON.stringify({ directions: data.directions }) + String.fromCharCode(10));
   // Intake only: the existing card's words and source, stored when a conflict is recorded.
   fs.writeFileSync(root + "/netlify/lib/pipeline-two-curated-evidence.json", JSON.stringify(data.evidence) + String.fromCharCode(10));

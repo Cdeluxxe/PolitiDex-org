@@ -561,7 +561,7 @@
   // account, only when the status cites that same address, and never on a
   // document with Federal Register standing.
   var HDOC_URL = /^https:\/\/(www\.)?govinfo\.gov\/content\/pkg\/CDOC-\d{2,3}hdoc\d+\//i;
-  var APPROVED_POSTS = { 'https://truthsocial.com/@realDonaldTrump/117862674195337436': 1 };
+  var APPROVED_POSTS = { 'https://truthsocial.com/@realDonaldTrump/117862674195337436': 1, 'https://truthsocial.com/@realDonaldTrump/115782683955516402': 1 };
   function reportedActionOk(action, s) {
     if (!action || !s || action.actionClass !== 'directive') return false;
     var u = String(action.sourceUrl || '').trim();

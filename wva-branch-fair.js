@@ -609,6 +609,64 @@
     return '<div class="pdx-exec-compare" data-pdx-exec-compare-grid="1">' + html + '</div>';
   }
 
+  // ── TREE ROLL-UPS (Colt, Dec 29 2026) ────────────────────────────────────
+  // The headline's own arithmetic over a subset of topics, on the active lens.
+  // The root is the headline figure itself. Nothing tested means no figure.
+  var _rollMemo = null;
+  function rollupContext(pid) {
+    var VR = root.PDXVotingRecord;
+    var lens = (VR && typeof VR.billFocusLens === 'function' && VR.billFocusLens()) || 'all';
+    var ep = typeof root.PDXDataEpoch === 'function' ? root.PDXDataEpoch() : 0;
+    var now = Date.now();
+    if (_rollMemo && _rollMemo.pid === pid && _rollMemo.lens === lens && _rollMemo.ep === ep && now - _rollMemo.at < 1500) return _rollMemo;
+    var ls = lensScores(pid), reads = {};
+    var get = function (l) { if (!(l in reads)) reads[l] = readForLens(pid, l); return reads[l]; };
+    var lc = null;
+    try { lc = VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null; } catch (e) {}
+    var blend = lens === 'all' && !ls.executive && ls.focused && ls.bundled && typeof ls.focused.pct === 'number' &&
+      typeof ls.bundled.pct === 'number' && lc && ((lc.focused || 0) + (lc.bundled || 0)) > 0;
+    _rollMemo = { pid: pid, lens: lens, ep: ep, at: now, head: ls[lens] || ls.all, get: get, blend: blend ? lc : null };
+    return _rollMemo;
+  }
+  function subsetScore(ctx, lens, pick) {
+    var r = ctx.get(lens);
+    var list = ((r && r.tested) || []).filter(function (it) { return it && it.issueKey && pick(it.issueKey, it); });
+    return topicEqualScore(list);
+  }
+  function groupScoreIn(ctx, pick) {
+    if (!ctx.head || typeof ctx.head.pct !== 'number') return null;
+    var te = subsetScore(ctx, ctx.lens, pick);
+    var pct = te.pct, n = te.slotCount;
+    if (ctx.blend) {
+      var f = subsetScore(ctx, 'focused', pick), b = subsetScore(ctx, 'bundled', pick);
+      var nf = f.pct !== null && ctx.blend.focused > 0 ? ctx.blend.focused : 0;
+      var nb = b.pct !== null && ctx.blend.bundled > 0 ? ctx.blend.bundled : 0;
+      if (nf + nb > 0) {
+        pct = Math.round(((nf ? f.exactPct * nf : 0) + (nb ? b.exactPct * nb : 0)) / (nf + nb) + 1e-9);
+        n = n || Math.max(f.slotCount, b.slotCount);
+      }
+    }
+    return typeof pct === 'number' ? { pct: pct, tested: n } : null;
+  }
+  function groupScore(pid, pick) { return groupScoreIn(rollupContext(pid), pick); }
+  // groupOf(issueKey, item) -> group id. Returns { root, groups }.
+  function treeScores(pid, groupOf) {
+    var ctx = rollupContext(pid);
+    var out = { lens: ctx.lens, root: null, groups: {} };
+    if (!ctx.head || typeof ctx.head.pct !== 'number') return out;
+    out.root = { pct: ctx.head.pct, tested: ctx.head.slotCount };
+    var ids = {};
+    (ctx.blend ? [ctx.lens, 'focused', 'bundled'] : [ctx.lens]).forEach(function (l) {
+      var r = ctx.get(l);
+      ((r && r.tested) || []).forEach(function (it) { if (it && it.issueKey) ids[groupOf(it.issueKey, it)] = 1; });
+    });
+    Object.keys(ids).forEach(function (g) {
+      var s = groupScoreIn(ctx, function (k, it) { return groupOf(k, it) === g; });
+      if (s) out.groups[g] = s;
+    });
+    return out;
+  }
+
   // Per-topic evidence weight for the topic rows: issueKey -> { actionCount, ramp }
   // for the tested topics of one lens, using the same slots the ramped score uses.
   function topicRamps(pid, lens) {
@@ -724,6 +782,8 @@
     BRANCH_META: BRANCH_META,
     BRANCH_BASELINES: BRANCH_BASELINES,
     topicEqualScore: topicEqualScore,
+    groupScore: groupScore,
+    treeScores: treeScores,
     topicEvidenceRamp: topicEvidenceRamp,
     actionCountFromEntry: actionCountFromEntry,
     classifyBranch: classifyBranch,
