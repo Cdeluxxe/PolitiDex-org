@@ -176,8 +176,22 @@ section("5 · the letterhead: FEC + AIPAC Tracker chips; the relationship chip s
   const AT = "PDXAipac.trackerChipMount(id)";
   const mg = PFF.indexOf(MG);
   const at = PFF.indexOf(AT);
-  const party = PFF.indexOf('<span class="profile-party">', mg);
-  ok(mg > 0 && at > mg && party > at, "the FEC and AIPAC Tracker chips are not before the party, in that order");
+  {
+    // Person pages intentionally show no party label. Check containment in the
+    // identity block and its pill row, rather than relying on a party pill.
+    const identityStart = PFF.indexOf('<div class="profile-hero-id">');
+    const rowStart = identityStart < 0 ? -1 : PFF.indexOf('<div class="profile-meta">', identityStart);
+    const rowEnd = rowStart < 0 ? -1 : PFF.indexOf('</div>', rowStart);
+    const identityEnd = rowEnd < 0 ? -1 : PFF.indexOf('</div>', rowEnd + 6);
+    const mgAt = PFF.indexOf('PDXMoneyGlance.chipMount(id)');
+    const atAt = PFF.indexOf('PDXAipac.trackerChipMount(id)');
+    const nameAt = identityStart < 0 ? -1 : PFF.indexOf('<h2 class="profile-name">', identityStart);
+    ok(identityStart >= 0 && nameAt > identityStart && rowStart > nameAt && rowEnd > rowStart && identityEnd > rowEnd
+      && PFF.slice(rowEnd + 6, identityEnd).trim() === ''
+      && mgAt > rowStart && mgAt < rowEnd && atAt > mgAt && atAt < rowEnd,
+      "the FEC and AIPAC Tracker chips are in the identity pill row, in that order");
+    ok(!/class="[^"\n]*\bprofile-party\b/.test(PFF), "the person page shows no party label (site rule)");
+  }
   ok(!PFF.includes("PDXAipac.chipMount(id)"), "the AIPAC relationship chip is still mounted on the letterhead");
   ok(!PFF.includes("PDXFinanceLane.letterheadChipMount(id)") && !PFF.includes("PDXFinanceLane.wealthLetterheadChipMount(id, p)"), "an old money pill is still mounted");
   const html = boot().PDXAipac.chipMount("x");
