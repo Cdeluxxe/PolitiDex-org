@@ -4161,20 +4161,6 @@
   to = "/district-co-cd-3.html"
   status = 200
 
-# Colorado's 4th Congressional District — U.S. House join
-[[redirects]]
-  from = "/district/co-cd-4"
-  to = "/district-co-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/co-cd-4/"
-  to = "/district-co-cd-4.html"
-  status = 200
-[[redirects]]
-  from = "/district/co-cd-4.html"
-  to = "/district-co-cd-4.html"
-  status = 200
-
 # Colorado's 5th Congressional District — U.S. House join
 [[redirects]]
   from = "/district/co-cd-5"

@@ -268,7 +268,6 @@ export const COMPOSER_SEATS = {
   "co-house-1": "co-cd-1",
   "co-house-2": "co-cd-2",
   "co-house-3": "co-cd-3",
-  "co-house-4": "co-cd-4",
   "co-house-5": "co-cd-5",
   "co-house-6": "co-cd-6",
   "co-house-7": "co-cd-7",
