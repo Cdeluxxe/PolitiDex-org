@@ -21028,3 +21028,16 @@ body:has(#compare-overlay.cmp-open) #pdx-cmp-tray { display: none !important; }
   #cmp-table .cmp-status-badge, #cmp-table .cmp-tag, #cmp-table .cmp-fund-base { white-space: normal !important; max-width: 100%; }
   #cmp-table .cmp-btn-team, #cmp-table .cmp-btn-profile { max-width: 100%; white-space: normal; font-size: 0.6rem; padding-left: 0.3rem; padding-right: 0.3rem; }
 }
+/* 11: compare Word vs Action stats line up across columns (Dec 28, 2026). */
+.pdx-exec-compare[data-pdx-exec-compare-grid] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; align-items: start; }
+.pdx-exec-compare.cmp-wa-single { grid-template-columns: minmax(0, 1fr); }
+.pdx-exec-compare.cmp-wa-single .pdx-exec-compare-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+.pdx-exec-compare-item { text-align: center; overflow-wrap: break-word; white-space: normal; }
+.pdx-exec-compare-lbl { display: flex; align-items: flex-end; justify-content: center; min-height: 2.1em; line-height: 1.05; }
+.pdx-exec-lbl-short { display: none; }
+@media (max-width: 760px) {
+  .pdx-exec-lbl-long { display: none; }
+  .pdx-exec-lbl-short { display: inline; }
+  .pdx-exec-compare-lbl { min-height: 2.1em; font-size: 0.62rem !important; }
+  .pdx-exec-compare .cmp-score-val { font-size: 1rem !important; }
+}

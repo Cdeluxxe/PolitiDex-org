@@ -1079,11 +1079,12 @@
         }
         if (executiveBF && typeof executiveBF.comparisonRead === 'function') r = executiveBF.comparisonRead(pid, r);
       } catch (e) {}
-      const wrap = (big, sub, col) => `<div style="display:flex;flex-direction:column;align-items:center;gap:0.15rem;">
-          <span class="cmp-score-val" style="color:${col};font-size:1.2rem;">${big}</span>
+      const wrap = (big, sub, col) => `<div class="pdx-exec-compare cmp-wa-single" data-pdx-exec-compare-grid="1"><div class="pdx-exec-compare-item">
+          <div class="pdx-exec-compare-lbl" style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">Word vs Action</div>
+          <span class="cmp-score-val" style="color:${col};font-size:1.15rem;">${big}</span>
           <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:0.04em;text-transform:uppercase;color:#9fb4d4;">${sub}</span>
           ${(window.PDXStanceTimeline ? window.PDXStanceTimeline.counterHtml(pid) : '')}
-        </div>`;
+        </div></div>`;
       if (r && r.publishable && typeof r.pct === 'number') {
         const v = r.verdict || {};
         const few = (r.few && r.few.label) ? `<span style="font-family:'Barlow Condensed',sans-serif;font-size:0.56rem;letter-spacing:0.03em;color:#9fb4d4;">${r.few.label}</span>` : '';

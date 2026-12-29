@@ -594,17 +594,17 @@
       } else if (id === 'bundled' && !counts[id]) {
         word = 'No bills on file';
       }
-      var label = id === 'all' ? 'All Actions' : 'Bills Signed or Vetoed';
+      var label = id === 'all' ? 'All Actions' : '<span class="pdx-exec-lbl-long">Bills Signed or Vetoed</span><span class="pdx-exec-lbl-short">Bills only</span>';
       var explain = id === 'all'
         ? 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.'
         : 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
       return '<div class="pdx-exec-compare-item" data-pdx-exec-compare="' + id + '" title="' + escape(explain) + '" style="text-align:center;overflow-wrap:break-word;white-space:normal;">' +
-        '<div style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">' + escape(label) + '</div>' +
+        '<div class="pdx-exec-compare-lbl" style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">' + (id === 'all' ? escape(label) : label) + '</div>' +
         '<div class="cmp-score-val" style="font-size:1.15rem;color:' + escape(color) + ';">' + escape(big) + '</div>' +
         '<div style="font-size:0.65rem;color:' + escape(color) + ';">' + escape(word) + '</div></div>';
     }).join('');
     if (!any) return null;
-    return '<div class="pdx-exec-compare" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.35rem;">' + html + '</div>';
+    return '<div class="pdx-exec-compare" data-pdx-exec-compare-grid="1">' + html + '</div>';
   }
 
   // Per-topic evidence weight for the topic rows: issueKey -> { actionCount, ramp }
