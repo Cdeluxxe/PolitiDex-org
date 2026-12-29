@@ -22726,6 +22726,8 @@
       'Directed that goods from any country buying from Iran may face added duties, finding the Iran emergency still in effect.',
     'Presidential Letter, DCPD-202500715|war_powers':
       'Directed a strike on three Iranian nuclear facilities on his own constitutional authority, citing no congressional authorization.',
+    'Presidential Letter, DCPD-202500715|no_new_wars':
+      'Bombed three Iranian nuclear facilities on June 21, 2025, opening direct U.S. military strikes inside Iran.',
     'Presidential Letter, DCPD-202500715|iran_policy':
       'Directed the June 21, 2025 U.S. strike on three Iranian nuclear facilities, reporting it to Congress two days later.',
     // TARIFF ORDERS SLICE 2 (v361). Every pair on the six tariff and trade keys

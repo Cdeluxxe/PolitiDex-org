@@ -284,11 +284,73 @@
     kennedy: 'https://raw.githubusercontent.com/unitedstates/images/gh-pages/congress/450x550/K000403.jpg'
   };
   window.PDX_PHOTO_FIX = PDX_PHOTO_FIX;
+  // CURATED PLEDGE RESOLUTIONS. The live Firestore record replaces the bundled
+  // promises[] when it loads, so a pledge resolved in cmp-data.js would never
+  // reach the profile. Each entry here replaces the older live copy it names (in
+  // promises[] and in any section list) or is added when no copy exists. The
+  // record's own kept/broken/pending counts move with it. Keep in step with
+  // cmp-data.js; scripts/test-curated-pledge-overlay.mjs checks that.
+  var PDX_CURATED_PLEDGES = {
+    trump: [{
+      replaces: ["Term 2: End Ukraine-Russia war in 24 hours"],
+      pledge: {
+        "title": "End the Russia-Ukraine war before taking office / within 24 hours",
+        "detail": "Missed his own deadline of January 20, 2025. In the June 27, 2024 presidential debate he said, \"I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th.\" At the May 10, 2023 CNN town hall he had said, \"If I'm president, I will have that war settled in one day, 24 hours.\" The war was not settled before he took office or within 24 hours after. On April 14, 2025, nearly three months past the deadline, he wrote that he was still \"WORKING DILIGENTLY TO GET THE DEATH AND DESTRUCTION TO STOP.\"",
+        "verdict": "broken",
+        "issueKey": "ukraine_policy",
+        "date": "2024-06-27",
+        "sources": [
+          {
+            "label": "The American Presidency Project — Atlanta debate, June 27, 2024",
+            "url": "https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia"
+          },
+          {
+            "label": "CNN transcript — Republican town hall, May 10, 2023",
+            "url": "https://transcripts.cnn.com/show/se/date/2023-05-10/segment/01"
+          },
+          {
+            "label": "Truth Social — Trump post, April 14, 2025",
+            "url": "https://truthsocial.com/@realDonaldTrump/114336723764365914"
+          }
+        ]
+      }
+    }]
+  };
+  window.PDX_CURATED_PLEDGES = PDX_CURATED_PLEDGES;
+  function _pdxOverlayPledges(id, obj) {
+    try {
+      var list = obj && !obj.__lite && Object.prototype.hasOwnProperty.call(PDX_CURATED_PLEDGES, id) ? PDX_CURATED_PLEDGES[id] : null;
+      if (!list || !Array.isArray(obj.promises)) return obj;
+      list.forEach(function (c) {
+        var fresh = function () { return JSON.parse(JSON.stringify(c.pledge)); };
+        var swap = function (arr) {
+          var hit = null;
+          if (!Array.isArray(arr)) return null;
+          for (var i = 0; i < arr.length; i++) {
+            var t = arr[i] && arr[i].title;
+            if (t === c.pledge.title || c.replaces.indexOf(t) >= 0) { if (!hit) hit = arr[i]; arr[i] = fresh(); }
+          }
+          return hit;
+        };
+        var was = swap(obj.promises);
+        if (!was) obj.promises.push(fresh());
+        if (Array.isArray(obj.sections)) obj.sections.forEach(function (s) { if (s) swap(s.promises); });
+        var from = was ? String(was.verdict || 'pending') : '', to = c.pledge.verdict;
+        if (from !== to) {
+          if (from && typeof obj[from] === 'number' && obj[from] > 0) obj[from]--;
+          if (typeof obj[to] === 'number') obj[to]++;
+        }
+      });
+    } catch (e) {}
+    return obj;
+  }
+  window._pdxOverlayPledges = _pdxOverlayPledges;
+
   // Applied on the object we are about to publish, never on a copy that is then
   // discarded. Returns the same object so it can wrap an assignment inline.
   function _pdxFixPhoto(id, obj) {
     try { if (obj && PDX_PHOTO_FIX[id]) obj.photo = PDX_PHOTO_FIX[id]; } catch (e) {}
-    return _pdxFixPromiseWording(obj);
+    return _pdxOverlayPledges(id, _pdxFixPromiseWording(obj));
   }
   window._pdxFixPhoto = _pdxFixPhoto;
 
@@ -960,6 +1022,10 @@
           merged.issues = rawIssues;
         }
         PROFILES[id] = _pdxFixPhoto(id, merged);
+        // The roster copy must carry the same resolved pledges and counts.
+        if (PDX_CURATED_PLEDGES[id] && Array.isArray(full.promises)) {
+          ['kept', 'broken', 'pending'].forEach(function (k) { if (typeof merged[k] === 'number') full[k] = merged[k]; });
+        }
         if (typeof CMP_DATA !== 'undefined') {
           // A RETIRED ID MAY NOT BECOME A ROSTER ENTRY.
           //

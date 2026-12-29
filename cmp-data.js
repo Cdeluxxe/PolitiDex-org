@@ -9687,6 +9687,20 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
     "sources": [
      { "label": "Federal Register — Executive Order 14248, 90 FR 14005", "url": "https://www.federalregister.gov/documents/2025/03/28/2025-05523/preserving-and-protecting-the-integrity-of-american-elections" }
     ]
+   },
+   // December 2026. firebase-boot.js carries the same pledge onto the live
+   // Firestore record, replacing its older pending copy.
+   {
+    "title": "End the Russia-Ukraine war before taking office / within 24 hours",
+    "detail": "Missed his own deadline of January 20, 2025. In the June 27, 2024 presidential debate he said, \"I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th.\" At the May 10, 2023 CNN town hall he had said, \"If I'm president, I will have that war settled in one day, 24 hours.\" The war was not settled before he took office or within 24 hours after. On April 14, 2025, nearly three months past the deadline, he wrote that he was still \"WORKING DILIGENTLY TO GET THE DEATH AND DESTRUCTION TO STOP.\"",
+    "verdict": "broken",
+    "issueKey": "ukraine_policy",
+    "date": "2024-06-27",
+    "sources": [
+     { "label": "The American Presidency Project — Atlanta debate, June 27, 2024", "url": "https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia" },
+     { "label": "CNN transcript — Republican town hall, May 10, 2023", "url": "https://transcripts.cnn.com/show/se/date/2023-05-10/segment/01" },
+     { "label": "Truth Social — Trump post, April 14, 2025", "url": "https://truthsocial.com/@realDonaldTrump/114336723764365914" }
+    ]
    }
   ]
  },

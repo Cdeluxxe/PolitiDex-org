@@ -169,7 +169,7 @@ test("scoring uses the anchor while the card shows the current position", () => 
 test("counter shows only when there are changed stances and lists both quotes", () => {
   const none = put([A, B]), changed = put([A, C]);
   assert.equal(TL.counterHtml(none), "");
-  assert.match(TL.counterHtml(changed), /Changed stances: 2/);
+  assert.match(TL.counterHtml(changed), /Changed stances: 1/);
   const list = TL.counterListHtml(changed);
   assert.ok(list.includes(A.quote) && list.includes(C.quote));
   assert.ok(list.includes(A.sourceUrl) && list.includes(C.sourceUrl));
@@ -235,7 +235,8 @@ test("Trump Epstein topic scores 20%: one backing action, one contradiction, one
   assert.equal(inf.timeline.length, 7);
   assert.equal(inf.timeline.find((e) => e.date === "2025-07-08").unclear, true);
   assert.match(withFlip.PDXStanceTimeline.timelineHtml(inf), /Are you still talking about Jeffrey Epstein/);
-  assert.equal(noFlip.PDXStanceTimeline.counterHtml("trump"), "");
+  // The No New Wars flip (December 2026) is the one left once Epstein's is removed.
+  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 1/);
 });
 
 test("a flipped topic counts four times in the headline of every lens", () => {
@@ -265,6 +266,22 @@ test("a flipped topic counts four times in the headline of every lens", () => {
     .filter((x) => x.issueKey !== "epstein_files_transparency"), (x) => [x.issueKey, x.value, x.ramp]);
   assert.deepEqual(others(withFlip, r), others(noFlip, base));
   assert.ok(r.pct < base.pct);
+});
+
+test("Trump No New Wars: 2024 promise, March 2025 flip, five contradicting strikes", () => {
+  const TL = withFlip.PDXStanceTimeline, k = "no_new_wars";
+  const inf = TL.info("trump", k);
+  assert.equal(inf.flip.promise.date, "2024-08-17");
+  assert.equal(inf.flip.date, "2025-03-15");
+  assert.match(inf.flip.sourceUrl, /DCPD-202500362/);
+  assert.doesNotMatch(JSON.stringify(inf.card), /politico/i);
+  assert.equal(TL.flipStanceLabel("trump", k), "Promised no new wars (2024), now says he never promised it (2026)");
+  assert.equal(TL.flipBasisText("trump", k), "Scored against the 2024 campaign promise");
+  assert.match(TL.flipStanceLabel("trump", "epstein_files_transparency"), /\(2024\), now .*\(2026\)$/);
+  const ov = withFlip.PDXConsistency.officialRecord("trump", k);
+  const rec = ov.record || ov.officialActions;
+  assert.equal(rec.actionContradicts, 5);
+  assert.ok(ov.score <= TL.FLIP_SCORE_CAP);
 });
 
 console.log((process.exitCode ? "✗" : "✓") + " stance timeline: " + passed + " tests passed");

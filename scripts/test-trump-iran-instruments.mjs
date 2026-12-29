@@ -145,7 +145,8 @@ section("3 · each new row is an official door or plain text");
 {
   const OFFICIAL = /^https:\/\/(?:www\.)?(?:federalregister\.gov\/documents\/|govinfo\.gov\/)/;
   const html = {};
-  for (const k of [IR, WP]) html[k] = CS.gapViewHtml("trump", k) || "";
+  // Wave 32 (December 2026) also maps the June 2025 letter to no_new_wars.
+  for (const k of [IR, WP, "no_new_wars"]) html[k] = CS.gapViewHtml("trump", k) || "";
   must(html[IR].length > 1000, "trump × iran_policy rendered nothing");
   for (const id of ADDED) {
     const a = doc(id);
@@ -188,13 +189,12 @@ section("4 · every new pair has its line");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("5 · Iran has no side: no for/against line, the acts still counted");
+section("5 · Iran has a side (December 2026), and the acts are still counted");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const np = R("consistency.js").split("var _DOS_LEDGER_NO_SIDE = {")[1].split("};")[0];
-  ok(/\biran_policy:\s*1/.test(np), "iran_policy is in _DOS_LEDGER_NO_SIDE");
+  ok(!/\biran_policy:\s*1/.test(np), "iran_policy is no longer in _DOS_LEDGER_NO_SIDE");
   const t = text(CS.gapViewHtml("trump", IR) || "");
-  ok(!/Measures: \d+ for · \d+ against/.test(t), "Iran's ledger prints no for/against line");
   ok(/On this issue: \d+ /.test(t), "Iran's tally line still counts the acts");
   ok(!/\b(supports|opposes) Iran\b/.test(t), "no pole is claimed on Iran");
 }

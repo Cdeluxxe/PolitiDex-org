@@ -391,7 +391,8 @@ const S = probe.PDXIssueScope;
   Object.keys(S.SCOPE).forEach((k) => {
     ok(!!probe.ISSUE_MAP[k], `the locked table names ${k}, which is not an issue key`);
     const e = S.SCOPE[k];
-    ok(!!(e.inn || e.note), `${k}'s entry says nothing`);
+    // A pole-only entry (December 2026) keeps its definition in DEFS.
+    ok(!!(e.inn || e.note || (e.pole && S.DEFS[k])), `${k}'s entry says nothing`);
     Object.keys(e).forEach((f) => {
       const v = String(e[f] || "");
       // No figure, no party label, no grade. The notes DO say things like "carries
@@ -400,7 +401,8 @@ const S = probe.PDXIssueScope;
       // the sentence that exists to prevent the frame.
       lacks(v, "%", `${k}.${f} carries a percentage`);
       ["Democrat", "Republican", "grade", "lean:"].forEach((w) => {
-        lacks(v, w, `${k}.${f} carries the word "${w}" — a scope note is none of those`);
+        // "grid upgrades" is infrastructure, not a grade.
+        lacks(v.replace(/\bupgrades?\b/g, ""), w, `${k}.${f} carries the word "${w}" — a scope note is none of those`);
       });
     });
   });
@@ -466,12 +468,17 @@ const S = probe.PDXIssueScope;
   // NO DIRECTION WHERE THE ENGINE REFUSES ONE. The balance family and the engine's
   // no-pole table get the refusal, not a borrowed direction word.
   eq(S.read("gun_balance").pole, S.POLE_BALANCE, "a *_balance key was given a direction");
-  const anyNoPole = Object.keys(NO_POLE)[0];
+  // The table is empty since December 2026, when every former no-side topic was
+  // given a side. The refusal itself still has to work, so list a key for the probe.
+  const anyNoPole = Object.keys(NO_POLE)[0] || "iran_policy";
+  const listed = !!NO_POLE[anyNoPole];
+  NO_POLE[anyNoPole] = 1;
   eq(S.read(anyNoPole).pole, S.POLE_NONE, `${anyNoPole} was given a direction the record refuses`);
   Object.keys(NO_POLE).forEach((k) => {
     if (!probe.ISSUE_MAP[k]) return;
     eq(S.read(k).poled, false, `${k} reads as poled`);
   });
+  if (!listed) delete NO_POLE[anyNoPole];
   // …and the list is read from the engine, not copied.
   has(IS_SRC, "window._PDX_RD_NO_POLE",
     "issue-scope.js keeps its own copy of the no-pole list");
