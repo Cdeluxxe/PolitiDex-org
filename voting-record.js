@@ -1600,7 +1600,8 @@
       : '';
 
     var sp = (typeof window._multiIssueSpread === 'function') ? window._multiIssueSpread(brk) : null;
-    var lead = sp ? ('Multi-issue bill · ' + esc(sp.label)) : ('Multi-issue bill · one ' + (ex ? 'action' : 'vote') + ', ' + brk.count + ' issues');
+    var leadNoun = ex ? 'Multi-issue executive action' : 'Multi-issue bill';
+    var lead = sp ? (leadNoun + ' · ' + esc(sp.label)) : (leadNoun + ' · one ' + (ex ? 'action' : 'vote') + ', ' + brk.count + ' issues');
 
     return '<div class="vr-omni">' +
       '<div class="vr-omni-lead">' + lead + '</div>' +

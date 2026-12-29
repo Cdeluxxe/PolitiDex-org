@@ -750,6 +750,11 @@
     }
     var pctTxt = fig.pct === null ? '—' : (Math.round(fig.pct * 10) / 10) + '%';
     var word = fig.word || (fig.pct === null ? 'Building' : '');
+    if (typeof fig.pct === 'number' && typeof window._pdxHeadlineVerdict === 'function' &&
+        /^(Backed up|Mostly backs it up|Mixed record|Mostly contradicts|Says one thing, does another|Backs it up|Backed it up|Contradicted|Mixed|Cuts both ways)$/.test(word)) {
+      var figTier = window._pdxHeadlineVerdict(fig.pct);
+      if (figTier) word = figTier.label;
+    }
     var exM = execOnly(pid);
     // Math line speaks in topics: tested stated stances + stated stances with no
     // action yet + topics with an action but no stated stance = tracked topics.

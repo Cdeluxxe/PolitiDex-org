@@ -81,8 +81,8 @@ ok(/Loading voting record/.test(shellLee), "Lee's loading line unchanged");
 ok(sb._renderVotingRecord("trump", { office: "45th & 47th President" }) === "", "Trump's roll-call shell stays unmounted (executive lane)");
 
 const vr = R("voting-record.js");
-ok(/this action advances it/.test(vr) && /this action cuts against it/.test(vr), "multi-issue executive cards say 'this action advances / cuts against it'");
-ok(/What this one ' \+ \(ex \? 'action' : 'vote'\) \+ ' did for each:/.test(vr), "multi-issue executive cards say 'What this one action did for each'");
+ok(/ex \? 'This action advances it' : 'This vote advances it'/.test(vr) && /ex \? 'This action cuts against it' : 'This vote cuts against it'/.test(vr), "multi-issue executive cards say 'This action advances / cuts against it'");
+ok(vr.includes("' · one ' + (ex ? 'action' : 'vote') + ', ' + brk.count + ' issues'") && vr.includes("ex ? 'Multi-issue executive action' : 'Multi-issue bill'"), "compact multi-issue executive cards call it one executive action and list each issue");
 ok(/with how they acted here\. It is one official executive action/.test(vr), "badge tooltip on an executive action says 'how they acted here'");
 ok(/rwNav === 'exec' \? 'Actions' : 'Votes'/.test(vr), "nav pill says Actions for executive-only records");
 
@@ -117,8 +117,8 @@ for (const s of ["(ex ? 'Filter by action scope' : 'Filter by bill type')", "lab
 }
 ok(/Broad executive orders can cover several unrelated issues at once, and multi-topic bills reach a president or governor/.test(v3), "executive callout copy is tailored to the executive branch");
 ok(/Congress regularly bundles unrelated riders into sprawling multi-topic bills, forcing a single yes-or-no vote/.test(v3), "legislators keep the Omnibus Packaging callout copy");
-ok(/: '<b>Omnibus Bills:<\/b> 3\+ topic packages bundled into a single yes-or-no vote\.'/.test(v3), "legislators keep the Omnibus Bills note");
-ok(/'<b>Focused:<\/b> Non-omnibus bills — narrow 1–2 topic votes/.test(v3), "legislators keep the non-omnibus Focused note");
+ok(/: '<b>Omnibus Bills:<\/b> 4\+ topic packages bundled into a single yes-or-no vote\.'/.test(v3), "legislators keep the Omnibus Bills note");
+ok(/'<b>Focused:<\/b> Non-omnibus bills — narrow 1–3 topic votes/.test(v3), "legislators keep the non-omnibus Focused note");
 const lensCss = R("wva-lens.css");
 ok(/\.pdxv3-deck\[data-pdxv3-deck-exec="1"\] button\[data-pdxv3-deck-card\] \.pdxv3-deck-pct,[\s\S]{0,300}white-space: nowrap/.test(lensCss), "executive phone cards keep the percentage on one line");
 ok(!/^\.pdxv3-deck button\[data-pdxv3-deck-card\]/m.test(lensCss.slice(lensCss.indexOf('Executive-only filter cards'))), "phone card fit rules stay scoped to executive decks");

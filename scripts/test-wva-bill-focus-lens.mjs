@@ -245,9 +245,9 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
     cox: { total: 1, all: 1, focused: 1, bundled: 0 },
   };
   let readByLens = {
-    all: { pct: 43, publishable: true, verdict: { label: "Says one thing, does another" }, counts: { consistent: 8, mixed: 18, contradicts: 14 }, tested: new Array(40) },
-    focused: { pct: 79, publishable: true, verdict: { label: "Mixed record" }, counts: { consistent: 22, mixed: 2, contradicts: 5 }, tested: new Array(29) },
-    bundled: { pct: 36, publishable: true, verdict: { label: "Says one thing, does another" }, counts: { consistent: 7, mixed: 13, contradicts: 17 }, tested: new Array(37) },
+    all: { pct: 43, publishable: true, verdict: { label: "Mostly contradicts" }, counts: { consistent: 8, mixed: 18, contradicts: 14 }, tested: new Array(40) },
+    focused: { pct: 79, publishable: true, verdict: { label: "Mostly backs it up" }, counts: { consistent: 22, mixed: 2, contradicts: 5 }, tested: new Array(29) },
+    bundled: { pct: 36, publishable: true, verdict: { label: "Mostly contradicts" }, counts: { consistent: 7, mixed: 13, contradicts: 17 }, tested: new Array(37) },
   };
   let pcByLens = {
     all: { shown: 177, stated: 61, tested: 40, scorable: 48 },
@@ -470,8 +470,8 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
 
   eq(activeLens, "focused", "clicking Focused (1–2) switches activeLens to 'focused'");
   eq(hm.getAttribute("data-pdxv3-lens"), "focused", "header data-pdxv3-lens updated to 'focused'");
-  ok(hm.innerHTML.includes("79%") && hm.innerHTML.includes("22 Backed up") && hm.innerHTML.includes("Mixed record"),
-    "header updated live to 79% · Mixed record · 22 Backed up");
+  ok(hm.innerHTML.includes("79%") && hm.innerHTML.includes("22 Backed up") && hm.innerHTML.includes("Mostly backs it up"),
+    "header updated live to 79% · Mostly backs it up · 22 Backed up");
   ok(/<b>61<\/b><span class="t">Stated Stances<br>29 weighed/.test(hm.innerHTML), "header weighed count updated live to 29 under the 61 stated stances");
   ok(!hm.innerHTML.includes('stances tested across'), "middle column drops the redundant 'N stances tested across M' line");
   ok(hm.innerHTML.includes('22 Backed up'), "middle column keeps the result pills after the lens switch");
@@ -492,7 +492,7 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   };
   listeners.click.forEach(fn => fn({ target: bunBtn, preventDefault() {} }));
   eq(activeLens, "bundled", "clicking Bundled (3+) switches activeLens to 'bundled'");
-  ok(hm.innerHTML.includes("36%") && hm.innerHTML.includes("17 Contradicted"), "header updated live to 36% / 17 Contradicted");
+  ok(hm.innerHTML.includes("36%") && hm.innerHTML.includes("Mostly contradicts") && hm.innerHTML.includes("17 Says one thing, does another") && !hm.innerHTML.includes("Contradicted"), "header updated live to 36% · Mostly contradicts · 17 Says one thing, does another");
 
   // Zero-vote member (cox: 0 bundled votes) auto-resets to 'all' and disables Bundled pill
   currentPid = "cox";
