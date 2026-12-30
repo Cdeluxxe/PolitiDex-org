@@ -68,7 +68,7 @@ try {
   await send("Page.enable"); await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 470, height: 900, deviceScaleFactor: 1, mobile: true });
   await send("Page.navigate", { url: `${base}/p/james_talarico` });
-  for (let i = 0; i < 40; i++) { await sleep(500); if (await ev(`!!document.querySelector('.pdxtree-bface') && !!document.getElementById('pdxwa-topfind-btn') && !!document.querySelector('.pdxwa-pev')`)) break; }
+  for (let i = 0; i < 40; i++) { await sleep(500); if (await ev(`!!document.querySelector('.pdxtree-bface') && !!document.getElementById('pdxwa-topfind-btn') && !!document.querySelector('[data-pdxwa-locker-item]')`)) break; }
 
   // THE STATED-POSITIONS LIST IS RETIRED: the tree is the one list. Checked here in
   // a real browser: nothing of the old block is on the page, the tree faces always
@@ -96,7 +96,7 @@ try {
   ok(s0.brief && !s0.listBar, "the brief's field shows; there is no list-head field any more");
   ok(s0.top && s0.topPanelHidden, "the header magnifier is mounted and its bar is closed");
   ok(!s0.overflowX, "nothing overflows sideways at 470px");
-  ok(s0.pev >= 2 && s0.pevVisibleBodies === 0, "pledge evidence is one line each with its quote hidden");
+  ok(s0.pev === 0, "no pledge evidence block is on the page");
   ok(await ev(`document.getElementById('pdxwa-topfind-btn').getAttribute('aria-expanded')==='false'`), "the magnifier starts aria-expanded=false");
   // zero chips stay readable: 4.5:1 against a deliberately light topic-tinted face
   // (the lightest face measured on the Massie profile was about rgb(18,45,58), 5.9:1).
@@ -150,16 +150,6 @@ try {
   await click("[data-pdxwa-topfind-close]");
   const t3 = await q(`({hidden:document.getElementById('pdxwa-topfind').hidden, v:document.querySelector('input[data-pdxwa-find]').value, exp:document.getElementById('pdxwa-topfind-btn').getAttribute('aria-expanded')})`);
   ok(t3.hidden && t3.v === "" && t3.exp === "false", "closing the top bar clears the search");
-
-  // pledge evidence: expand, jump to the stance
-  await click(".pdxwa-pev-btn");
-  const e1 = await q(`({exp:document.querySelector('.pdxwa-pev-btn').getAttribute('aria-expanded'), hidden:document.querySelector('.pdxwa-pev-body').hidden, label:document.querySelector('.pdxwa-pev-more-t').textContent})`);
-  ok(e1.exp === "true" && !e1.hidden && e1.label === "Hide evidence", "Show evidence opens the quote and flips its label");
-  await click(".pdxwa-pev-jump");
-  await sleep(600);
-  ok(await ev(`!!document.querySelector('.pdxtree-leaf.pdxwa-flash')`), "View this stance lands on the stance's leaf in All Issues by Topic");
-  await click(".pdxwa-pev-btn");
-  ok(await ev(`document.querySelector('.pdxwa-pev-body').hidden`), "Hide evidence closes it again");
 } catch (e) {
   failures.push("browser run threw: " + e.message);
 }

@@ -205,18 +205,8 @@ section("4 · the pledge lane says what it holds, before and after the ledger");
   has(IDX, "do NOT make it consult _pdxFullIds",
     "index.html records why the guard stays synchronous through the cold-mount window");
 
-  // The copy for each half. Both are count sentences; neither is a rate, so the
-  // merge adds a ledger rather than correcting a published number.
-  const FT = (PROF.match(/window\._renderFollowThrough = function[\s\S]*?\n  \};\n/) || [])[0];
-  must(FT, "_renderFollowThrough is gone");
-  has(FT, "not itemized yet",
-    "the counts-only half says the pledges are not itemized YET — the merge makes that good");
-  has(FT, "No follow-through percentage is published for this lane, on any profile.",
-    "…and no rate is published in either half, so nothing is retracted on merge");
-  has(FT, "if (m.resolved === 0 && m.pending === 0) return '';",
-    "a seed with no counts renders no pledge block at all — the block appears on merge, never retracts");
-  has(FT, "var interactive = m.itemized;",
-    "the counts are plain text until there is a ledger below to filter to");
+  // The separate pledge lane is retired, so neither half renders a block.
+  hasnt(PROF, "window._renderFollowThrough", "the retired pledge lane renders nothing, before or after the merge");
 }
 
 console.log("");

@@ -10,6 +10,7 @@
     "clyburn": {"name":"Jim Clyburn","office":"U.S. Representative","state":"South Carolina","district":"SC-6","party":"D"},
     "darline_graham": {"name":"Darline Graham","office":"U.S. Senator","state":"South Carolina","party":"R"},
     "henry_mcmaster": {"name":"Henry McMaster","office":"Governor","state":"South Carolina","party":"R"},
+    "jermaine_johnson": {"name":"Jermaine Johnson","office":"South Carolina State Representative","state":"South Carolina","district":"HD 52","party":"D"},
     "joe_wilson": {"name":"Joe Wilson","office":"U.S. Representative","state":"South Carolina · SC-02","party":"R"},
     "margie_bright_matthews": {"name":"Margie Bright Matthews","office":"South Carolina State Senator","state":"South Carolina","district":"SD 45","party":"D"},
     "murrell_smith": {"name":"Murrell Smith","office":"State House Speaker","state":"South Carolina","party":"R"},
@@ -20,6 +21,7 @@
     "sheri_biggs": {"name":"Sheri Biggs","office":"U.S. Representative","state":"South Carolina · SC-03","party":"R"},
     "thomas_alexander": {"name":"Thomas Alexander","office":"South Carolina State Senator","state":"South Carolina","district":"SD 1","party":"R"},
     "tim_scott": {"name":"Tim Scott","office":"Senate Banking Committee Chair","state":"South Carolina","party":"R"},
+    "wes_climer": {"name":"Wes Climer","office":"South Carolina State Senator","state":"South Carolina","district":"SD 5","party":"R"},
     "william_timmons": {"name":"William R. Timmons IV","office":"U.S. Representative","state":"South Carolina · SC-04","party":"R"}
   };
   for (var k in rows) { if (Object.prototype.hasOwnProperty.call(rows, k) && !T[k]) T[k] = rows[k]; }

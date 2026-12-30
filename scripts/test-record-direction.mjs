@@ -418,8 +418,11 @@ section("6 · keys whose label names a subject, not a direction, are suppressed"
     has(res.why, "on file", "…while still stating the inventory it holds");
   }
   // The hand-listed no-pole keys are suppressed by the same door.
-  const noPole = Object.keys(A._PDX_RD_NO_POLE || {});
-  ok(noPole.length > 0, "the no-pole list is populated");
+  // The shipped list is empty since Dec 29, 2026 (every listed key gained a
+  // side), so a fixture key is listed here to keep the door itself covered.
+  eq(Object.keys(A._PDX_RD_NO_POLE || {}).length, 0, "the shipped no-pole list is empty");
+  const noPole = ["fixture_no_pole_key"];
+  A._PDX_RD_NO_POLE.fixture_no_pole_key = 1;
   for (const k of noPole) {
     const out = A._recordDirectionIndex(k, SEED.map((v) => ({
       kind: "vote", position: "nay", isProcedural: false,
@@ -428,6 +431,7 @@ section("6 · keys whose label names a subject, not a direction, are suppressed"
     eq(out.suppressed, "no_pole", `${k}: a key that names a subject is suppressed`);
     eq(out.clause, "", `${k}: …and prints nothing`);
   }
+  delete A._PDX_RD_NO_POLE.fixture_no_pole_key;
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

@@ -126,10 +126,15 @@ section("4 · Supports / Opposes / Neutral on /i/datacenter_power");
   vm.runInContext(R("bill-search-index.js"), ctx, { filename: "bill-search-index.js" });
   vm.runInContext(R("issue-file.js"), ctx, { filename: "issue-file.js" });
   const F = ctx.PDXIssueFile;
-  const html = F._topicBills("datacenter_power", ctx.PDX_BILL_SEARCH);
-  const rows = F._topicRows("datacenter_power", ctx.PDX_BILL_SEARCH);
+  // datacenter_power has a stated side since December 2026, so H.B. 507 now reads
+  // as supporting it. The grouping is checked on a copy with that direction removed.
+  ok(F._topicRows("datacenter_power", ctx.PDX_BILL_SEARCH).some((r) => r.number === "H.B. 507" && r.dir === "s"), "H.B. 507 supports datacenter_power");
+  const IDX = JSON.parse(JSON.stringify(ctx.PDX_BILL_SEARCH));
+  for (const r of IDX) if (r[1] === "H.B. 507" && r[6]) delete r[6].datacenter_power;
+  const html = F._topicBills("datacenter_power", IDX);
+  const rows = F._topicRows("datacenter_power", IDX);
   ok(rows.some((r) => r.number === "S. 5653" && r.dir === "s"), "S. 5653 still supports datacenter_power");
-  ok(rows.some((r) => r.number === "H.B. 507" && !r.dir), "H.B. 507 is still unrated on datacenter_power");
+  ok(rows.some((r) => r.number === "H.B. 507" && !r.dir), "the fixture H.B. 507 is unrated on datacenter_power");
   has(html, 'data-pdx-topic-grouped', "datacenter_power is grouped even though it is a no-pole key");
   has(html, 'data-pdx-topic-group="supports"', "Supports section is present");
   has(html, 'data-pdx-topic-group="neutral"', "Neutral section is present");

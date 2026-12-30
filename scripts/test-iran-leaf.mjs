@@ -80,7 +80,7 @@ section("1 · one key, under Foreign Policy & National Security, everywhere");
   ok(!/^\s*iran:\s*\{\s*label:/m.test(R("alignment-tool.js")), "no second spelling (iran) is declared");
   const M = win.ISSUE_MAP[KEY];
   must(!!M, "ISSUE_MAP has no iran_policy");
-  ok(/\bIran\b/.test(M.label) && M.label.replace(/[^A-Za-z ]/g, "").trim() === "Iran", `label is Iran (got ${M.label})`);
+  ok(M.label.replace(/^[^A-Za-z]+/, "") === "Pressure on Iran’s Government", `label names the side measured (got ${M.label})`);
   eq(win.coreIssueForKey(KEY) && win.coreIssueForKey(KEY).key, "foreign_policy_defense", "core is Foreign Policy & National Security");
   const keys = JSON.parse(R("db/issue-keys.json"));
   const list = Array.isArray(keys) ? keys : (keys.keys || []);
@@ -99,10 +99,11 @@ section("1 · one key, under Foreign Policy & National Security, everywhere");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2 · no pole: a country is not a proposition");
+section("2 · a stated side (December 2026)");
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  ok(/iran_policy:\s*1/.test(R("stance-helpers.js").split("_RD_NO_POLE")[1] || ""), "iran_policy is in _RD_NO_POLE");
+  ok(!/iran_policy:\s*1/.test(R("stance-helpers.js").split("var _RD_NO_POLE = {")[1].split("};")[0]), "iran_policy has left _RD_NO_POLE");
+  ok(/iran_policy: \{[^}]*pole: 'Supports = /.test(R("issue-scope.js")), "iran_policy states its sides");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════

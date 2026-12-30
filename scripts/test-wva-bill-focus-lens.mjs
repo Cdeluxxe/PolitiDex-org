@@ -429,14 +429,14 @@ console.log("\n── 3 · compact-wva-v3.js DOM toggle, zero-vote disable & car
   ok(hm.innerHTML.includes("&frac14;") && hm.innerHTML.includes("&frac12;") && hm.innerHTML.includes("&frac34;") && /<b>Full<\/b>/.test(hm.innerHTML),
     "popover explains the 1 = 1/4, 2 = 1/2, 3 = 3/4, 4+ = Full evidence weight ramp");
 
-  // Executive officials keep their combined record (All Actions) as the landing lens
+  // Executive officials land on Bills Signed or Vetoed ('bundled') as of Dec 29, 2026
   lensCountsByPid.trump = { total: 4, all: 4, focused: 2, bundled: 2 };
   fakeWin.PDXRecordWording = (pid) => (pid === "trump" ? "exec" : "leg");
   currentPid = "trump";
   activeLens = "focused";
   fakeWin.dispatchEvent(new fakeWin.CustomEvent("pdx-bill-focus-changed", { detail: { lens: "focused" } }));
-  eq(activeLens, "all", "executive profile lands on 'all' (All Actions combined), not Focused");
-  eq(hm.getAttribute("data-pdxv3-lens"), "all", "executive header lens is 'all'");
+  eq(activeLens, "bundled", "executive profile lands on 'bundled' (Bills Signed or Vetoed), not Focused");
+  eq(hm.getAttribute("data-pdxv3-lens"), "bundled", "executive header lens is 'bundled'");
   ok(!hm.innerHTML.includes("data-pdxv3-scorepop-cmp"), "executive popover has no Focused vs omnibus comparison line");
   delete fakeWin.PDXRecordWording;
   currentPid = "massie";

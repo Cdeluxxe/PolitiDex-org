@@ -101,17 +101,32 @@
   // (1–3) votes lands on 'all' so no profile opens on an empty view.
   // Dec 22, 2026: profiles now land on 'all' (All Actions / All Votes combined).
   // Dec 26, 2026: lawmakers land on 'focused' (Focused bills, non-omnibus) with
-  // the deck one tap away from All Votes. Executive officials keep their
-  // combined record ('all', All Actions) as the landing lens.
+  // the deck one tap away from All Votes.
+  // Dec 29, 2026: every profile lands on the shared bills lane. Executives land
+  // on 'bundled' (Bills Signed or Vetoed) with All Actions one tap away.
   var PROFILE_DEFAULT_LENS = 'focused';
+  var EXECUTIVE_DEFAULT_LENS = 'bundled';
   var lensChosenByUser = false;
   var defaultAppliedFor = null;
+  function executiveBillsScored(pid) {
+    try {
+      var BF = window.PDXBranchFair;
+      if (!BF || typeof BF.lensScores !== 'function') return true;
+      var e = BF.lensScores(pid)[EXECUTIVE_DEFAULT_LENS];
+      return !!e && typeof e.pct === 'number';
+    } catch (e2) { return false; }
+  }
   function applyProfileDefaultLens(pid) {
     if (lensChosenByUser || !pid || defaultAppliedFor === pid) return;
     var lc = lensCounts(pid);
     if (!lc) return; // records not loaded yet; retried on the next mount
+    var want;
+    if (executiveLenses(pid)) {
+      // Wait until the scores settle, so a profile never opens on an empty view.
+      if (lc.bundled > 0 && scoreStillSettling(pid)) return;
+      want = lc.bundled > 0 && executiveBillsScored(pid) ? EXECUTIVE_DEFAULT_LENS : 'all';
+    } else want = (!execOnly(pid) && lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
     defaultAppliedFor = pid;
-    var want = (!execOnly(pid) && !executiveLenses(pid) && lc.focused > 0) ? PROFILE_DEFAULT_LENS : 'all';
     if (activeLens() !== want) {
       try { window.PDXVotingRecord.setBillFocusLens(want); } catch (e) {}
     }
@@ -1763,6 +1778,7 @@
     try { parts.push(pipelineStancesSettled() ? 'p1' : 'p0'); } catch (e) { parts.push(''); }
     try { parts.push(lensChosenByUser ? 'u1' : 'u0', defaultAppliedFor || '', lensExplainOpen ? 'x1' : 'x0', omnibusCalloutOpen ? 'o1' : 'o0', scorePopPinned ? 's1' : 's0'); } catch (e) {}
     try { parts.push(_countsHoldGaveUp ? 'g1' : 'g0'); } catch (e) {}
+    try { parts.push(scoreStillSettling(profilePid()) ? 'w1' : 'w0'); } catch (e) {}
     try {
       var leaves = document.querySelectorAll('.pdxtree-leaf');
       var undecorated = 0;
@@ -1812,7 +1828,7 @@
   }
   window.PDXCompactWva = {
     // True once the visitor tapped a Word vs Action scope pill on this profile.
-    // The profile share card follows that choice; otherwise it defaults to Focused.
+    // The profile share card follows that choice; otherwise it defaults to the bills lane.
     lensChosenByUser: function (pid) {
       return !!lensChosenByUser;
     },

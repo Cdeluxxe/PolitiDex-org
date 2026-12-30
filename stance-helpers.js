@@ -1726,24 +1726,11 @@
     // against the heading the reader just read. That is why there is no second
     // gloss table here — a duplicate would be a second place for the polarity of
     // an issue to be stated, and therefore a place for it to disagree.
+    // EMPTIED ON DEC 29, 2026. The sixteen keys that sat here (and war_powers
+    // before them) now each carry a directional title in ISSUE_MAP and a stated
+    // Supports / Opposes pole in issue-scope.js. The table stays so a key added
+    // without a side can be listed again; word-action.js never scores a listed key.
     var _RD_NO_POLE = {
-      guard_authority: 1,      // 🪖 Who Commands the National Guard
-      states_federal_power: 1, // 🗺 Whose Rule Governs: State or Federal
-      war_powers: 1,           // ⚔️ Congress and War Powers
-      tariffs_authority: 1,    // ⚖️ Tariffs & Trade Authority
-      civil_service_control: 1,// 🗂 Control of the Civil Service
-      state_standing: 1,       // 🗽 States Suing Washington
-      homeless: 1,             // 🏕 Homelessness Policy
-      medical_freedom: 1,      // 🩺 Medical Freedom
-      crypto_cbdc: 1,          // 🪙 Cryptocurrency Rules & Digital Dollar
-      datacenter_water: 1,     // 💧 Data Centers & Water
-      datacenter_power: 1,     // ⚡ Data Centers, Power & Ratepayers
-      tariffs_prices: 1,       // 💵 Tariffs & Household Prices
-      tariffs_growth: 1,       // 🏭 Tariffs & American Industry
-      iran_policy: 1,          // 🇮🇷 Iran — a country, not a proposition
-      ukraine_policy: 1,       // 🇺🇦 Ukraine — a country, not a proposition
-      yemen_policy: 1,         // 🇾🇪 Yemen — a country, not a proposition
-      venezuela_policy: 1      // 🇻🇪 Venezuela — a country, not a proposition
     };
 
     // Why this issue may not be characterised, or null when it may.
@@ -3517,32 +3504,8 @@
           detail: s.detail, issueKey: s.issueKey };
         if (!b.position.provenance && s.provenance === 'pipeline') b.position.provenance = 'pipeline';
       });
-      // Promises. The shared issueKey was patched onto the bundled static roster
-      // (CMP_DATA), so a record opened from there is tagged directly. A record
-      // loaded live from Firestore may carry the same promises WITHOUT an issueKey,
-      // so fall back to the roster's title→issueKey map to recover the link rather
-      // than dropping the promise from the evidence view.
-      if (p && Array.isArray(p.promises)) {
-        var _promKeyByTitle = {};
-        try {
-          var _roster = (typeof CMP_DATA !== 'undefined' && CMP_DATA[id] && Array.isArray(CMP_DATA[id].promises))
-            ? CMP_DATA[id].promises : null;
-          if (_roster) _roster.forEach(function(rp) {
-            if (rp && rp.title && rp.issueKey) _promKeyByTitle[String(rp.title).trim().toLowerCase()] = rp.issueKey;
-          });
-        } catch (e) {}
-        p.promises.forEach(function(pr) {
-          if (!pr) return;
-          var ik = pr.issueKey || _promKeyByTitle[String(pr.title || '').trim().toLowerCase()];
-          if (!ik) return;
-          var b = bucket(ik);
-          b.promises.push({ title: pr.title, verdict: pr.verdict, detail: pr.detail, sources: pr.sources });
-          var v = String(pr.verdict || '').toLowerCase();
-          if (v === 'kept') b.counts.promisesKept++;
-          else if (v === 'broken') b.counts.promisesBroken++;
-          else b.counts.promisesPending++;
-        });
-      }
+      // THE PLEDGE TRACKER IS RETIRED (December 2026). This map only feeds display, so
+      // kept / broken / pending items no longer join it. The data stays on the record.
       // Spotlight items — drawn from BOTH the curated news layer (SPOTLIGHT_DATA)
       // and the integrity layer (ACCT_SPOTLIGHT), each resolved through the
       // browse↔CMP_DATA alias (the same _slKey logic _slComputeDrivers uses) so the

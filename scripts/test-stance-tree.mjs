@@ -602,7 +602,7 @@ section("4 · broad nodes are navigation — no score, no verdict");
   FACES.forEach((full, i) => {
     const label = `branch face ${i}`;
     const sideBlock = (full.match(SIDE_RE) || [""])[0];
-    const f = full.replace(SIDE_RE, "");
+    const f = full.replace(SIDE_RE, "").replace(/<span class="pdxtree-nodepct"[^>]*><b>[^<]*<\/b> <span>[^<]*<\/span><\/span>/, ""); // the roll-up badge is covered by test-result-checks
     const sideNums = [...sideBlock.matchAll(/>(\d+) (Support|Oppose|Mixed)</g)];
     lacks(f, "%", `${label}: no percentage`);
     ok(!/\b\d+\s*(of|\/)\s*\d+\b/.test(f), `${label}: no ratio either`);
@@ -1220,7 +1220,7 @@ section("12 · a closed branch summarises the state under it");
     });
     eq(shown.reduce((n, m) => n + +m[3], 0), g.count, `${g.key}: the printed bands add up to the issue count`);
     has(face, sm.text.replace(/&/g, "&amp;"), `${g.key}: the whole sentence rides the face's title`);
-    lacks(face, "%", `${g.key}: and no percentage anywhere on it`);
+    lacks(face.replace(/<span class="pdxtree-nodepct"[^>]*><b>[^<]*<\/b> <span>[^<]*<\/span><\/span>/, ""), "%", `${g.key}: and no percentage anywhere on it`);
   });
 
   // The point of the exercise: a branch holding a contradiction says so while it
@@ -1397,7 +1397,7 @@ section("14 · the first screen is the core issues this person has, and nothing 
     const face = faceOf(HTML, k);
     has(face, `>${esc(g.label)}<`, `${k}: the row is the topic's own label`);
     has(face, `${g.count} issue`, `${k}: …with a count of the rows under it`);
-    lacks(face, "%", `${k}: …and no percentage anywhere on it`);
+    lacks(face.replace(/<span class="pdxtree-nodepct"[^>]*><b>[^<]*<\/b> <span>[^<]*<\/span><\/span>/, ""), "%", `${k}: …and no percentage anywhere on it`);
     has(face, `data-pdxtree-toggle="${k}"`, `${k}: …and one control, which expands it`);
     const branch = HTML.split(`data-pdxtree-branch="${k}"`)[1].split("</div></div>")[0];
     has(branch, "--pdx-ic", `${k}: the row paints from the shared issue-colour property`);

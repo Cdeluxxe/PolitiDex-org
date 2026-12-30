@@ -41,8 +41,8 @@
    Promise Follow-Through percentage that used to rate them separately has been
    RETIRED — no surface publishes it. What remains of that lane is its evidence:
    individual pledges with kept / broken / pending verdicts and their counts, which
-   feed this read as the pledge kind of word. See _renderFollowThrough in profiles-full.js
-   for the receipts-only presentation.
+   feed this read as the pledge kind of word. The separate pledge tracker display
+   was retired in December 2026.
 
    THE FIVE RULES THIS FILE WILL NOT BREAK
    ─────────────────────────────────────────────────────────────────────────────
@@ -565,7 +565,19 @@
   // ── THE ACTION TEST ────────────────────────────────────────────────────────
   // One word item in, one outcome out. Every 'tested' result carries a token that
   // came from the Official Record itself — this function classifies nothing.
+  // NO-SIDE GUARD (Dec 29, 2026). A key with no defined side is never scored: any
+  // key still in the no-side table stance-helpers.js publishes, and the *_balance
+  // family except gov_balance ("Balance the Budget" is a direction).
+  function noSideKey(key) {
+    var k = String(key || '');
+    if (!k) return false;
+    if (/_balance$/.test(k) && k !== 'gov_balance') return true;
+    var np = window._PDX_RD_NO_POLE;
+    return !!(np && Object.prototype.hasOwnProperty.call(np, k) && np[k]);
+  }
+  function noSideTest() { return { state: 'untested', reason: 'no_side', token: 'no_record' }; }
   function testOf(it, pid) {
+    if (noSideKey(it.issueKey)) return noSideTest();
     // Word that cannot carry a number, decided in the ledger: a position written
     // from the record itself, a signature issue with no issue key, or an issue
     // whose one scored slot is already taken. Reported as coverage, never as a
@@ -779,7 +791,7 @@
     var list = tested || [];
     for (var i = 0; i < list.length; i++) {
       var t = list[i] && list[i].test;
-      if (t && t.basis && t.basis !== 'pledge-ledger') return true;
+      if (t && t.basis && t.basis !== 'pledge-ledger' && t.basis !== 'result-check') return true;
     }
     return false;
   }
@@ -970,7 +982,7 @@
     var byCore = {};
     r.tested.forEach(function (it) {
       var c = null;
-      try { c = (it && it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey(it.issueKey) : null; } catch (e) { c = null; }
+      try { c = (it && it.issueKey && typeof window.coreIssueForKey === 'function') ? window.coreIssueForKey((it.test && it.test.parentKey) || it.issueKey) : null; } catch (e) { c = null; }
       if (!c || !c.key) return;
       var f = byCore[c.key] || (byCore[c.key] = {
         key: c.key, label: c.label, tested: 0, weight: 0,
@@ -1023,6 +1035,19 @@
     var ranked0 = rankedRows(pid);
     var issueSet = ranked0 ? issueSetOf(pid, items, ranked0) : null;
     if (issueSet) alignToIssues(items, issueSet);
+    // Result-check child topics (stance-timeline.js) join the tested set, but
+    // only beside a formal record that already tested something.
+    var TLr = window.PDXStanceTimeline;
+    if (TLr && typeof TLr.resultTests === 'function') {
+      var rts = TLr.resultTests(pid);
+      if (rts.length && testedOnFormalAct(items.filter(function (it) { return it.test && it.test.state === 'tested'; }))) {
+        items = items.slice();
+        rts.forEach(function (x) {
+          items.push({ id: 'wa-rc-' + x.key, seq: items.length, tier: 'position', kind: 'result-check', scored: true,
+                       weight: TIERS.position.weight, issueKey: x.key, label: x.label, text: x.text, sources: [], test: x.test });
+        });
+      }
+    }
 
     items.forEach(function (it) {
       var t = it.test;
@@ -1439,7 +1464,7 @@
     return rows.slice(0, limit).map(function (it) {
       return {
         item: it,
-        tier: TIERS[it.tier] || TIERS.position,
+        tier: (it.tier !== 'pledge' && TIERS[it.tier]) || TIERS.position, // display only: the pledge tracker is retired
         issueKey: it.issueKey,
         title: it.label,
         word: it.text || '',
@@ -1509,37 +1534,28 @@
       'border-radius:0.6rem;font-size:0.62rem;font-weight:700;color:#9fb4d4;vertical-align:1px;">⚙︎ ' + esc(PIPELINE_TAG) + '</span>';
   }
 
-  function tierRowHtml(t, bucket, r) {
+  function tierRowHtml(t, bucket) {
     var def = TIERS[t];
     var have = bucket && bucket.total ? bucket.total : 0;
     var got = bucket && bucket.tested ? bucket.tested : 0;
-    var agg = (t === 'pledge' && !have) ? r.pledgeAggregate : null;
     // The denominator is the SCORABLE count, not the raw count. Showing "6/30
     // tested" when 22 of the 30 are record-derived reads as poor coverage of a
     // full set, when in fact the tested share of what CAN be tested is 6 of 8.
     // The untestable ones are named on their own, right after.
     var can = bucket && bucket.scorable ? bucket.scorable : 0;
     var off = have - can;
-    // Resolved pledges in the tracker that no itemized pledge accounts for. Shown
-    // only on the pledge tier, and only once itemizing has begun — before that the
-    // aggregate bridge above is already saying it, and saying it twice would read
-    // as two different sets of pledges.
-    var rest = (t === 'pledge' && !agg) ? (r.pledgeRemainder || 0) : 0;
     var n;
-    if (agg) n = '<span class="pdxwa-tier-agg">' + agg.resolved + ' in the tracker, none itemized</span>';
-    else if (!have) n = 'none on file';
+    if (!have) n = 'none on file';
     else if (!can) n = '<span class="pdxwa-tier-agg">' + have + ' on file, none testable</span>';
     else n = got + '<span class="pdxwa-tier-of">/' + can + ' tested' +
-             (off ? '<br>+' + off + ' not testable' : '') +
-             (rest ? '<br>+' + rest + ' in the tracker, not itemized' : '') + '</span>';
+             (off ? '<br>+' + off + ' not testable' : '') + '</span>';
+
     return '' +
-      '<li class="pdxwa-tier pdxwa-tier-' + t + ((have || agg) ? '' : ' pdxwa-tier-empty') + '">' +
+      '<li class="pdxwa-tier pdxwa-tier-' + t + (have ? '' : ' pdxwa-tier-empty') + '">' +
         '<span class="pdxwa-tier-ico" aria-hidden="true">' + def.ico + '</span>' +
         '<span class="pdxwa-tier-main">' +
           '<span class="pdxwa-tier-name">' + esc(def.label) + '<span class="pdxwa-tier-w">' + esc(def.counts) + '</span></span>' +
-          '<span class="pdxwa-tier-gloss">' + esc(agg
-            ? 'A resolved kept/broken tally carried over from the promise tracker, with no individual pledges written up yet. Nothing here can be tested against an action until the pledges behind it are itemized and sourced, so it is reported as a gap in coverage rather than as a mark for or against them.'
-            : def.gloss) + '</span>' +
+          '<span class="pdxwa-tier-gloss">' + esc(def.gloss) + '</span>' +
         '</span>' +
         '<span class="pdxwa-tier-n">' + n + '</span>' +
       '</li>';
@@ -1559,21 +1575,25 @@
   // Neither number is recomputed here — both are read straight off the same `r`
   // the table itself renders from, so the digest cannot disagree with the detail
   // it hides.
+  // THE PLEDGE TRACKER IS RETIRED (December 2026). The basis table folds any
+  // scored pledge-tier item into Positions. Display only; r.tiers is untouched.
+  var SHOWN_TIERS = ['position', 'branding'];
+  function _shownBucket(t, r) {
+    var b = r.tiers[t] || {};
+    if (t !== 'position') return b;
+    var g = r.tiers.pledge || {};
+    return { total: (b.total || 0) + (g.scorable || 0), scorable: (b.scorable || 0) + (g.scorable || 0), tested: (b.tested || 0) + (g.tested || 0) };
+  }
   function _basisCount(t, r) {
-    var b = r.tiers[t];
-    var have = (b && b.total) || 0;
-    // A pledge tier with nothing itemized still has a real count behind it in the
-    // promise tracker. Reporting 0 there would understate the record; the tier row
-    // inside says the same thing at length.
-    if (t === 'pledge' && !have && r.pledgeAggregate) have = r.pledgeAggregate.resolved || 0;
-    return have;
+    var b = _shownBucket(t, r);
+    return (b && b.total) || 0;
   }
   // Plural nouns for the digest. 'branding' is called Branding in the tier table,
   // where the weight column explains what that means; on a bare one-liner with no
   // such column "signature issues" is the phrase that survives without it.
-  var BASIS_NOUN = { pledge: 'pledge', position: 'position', branding: 'signature issue' };
+  var BASIS_NOUN = { position: 'position', branding: 'signature issue' };
   function basisHtml(r) {
-    var digest = TIER_ORDER.map(function (t) {
+    var digest = SHOWN_TIERS.map(function (t) {
       var n = _basisCount(t, r);
       return { t: t, n: n };
     }).filter(function (x) { return x.n > 0; });
@@ -1600,7 +1620,7 @@
     return '<div class="pdxwa-basis">' +
         '<div class="pdxwa-basis-h">What this score is built from</div>' +
         digestHtml +
-        '<ul class="pdxwa-tiers">' + TIER_ORDER.map(function (t) { return tierRowHtml(t, r.tiers[t], r); }).join('') + '</ul>' +
+        '<ul class="pdxwa-tiers">' + SHOWN_TIERS.map(function (t) { return tierRowHtml(t, _shownBucket(t, r)); }).join('') + '</ul>' +
         '<div class="pdxwa-cov">' +
           '<span class="pdxwa-cov-n">' + r.coverage.tested + ' of ' + r.coverage.scorable + '</span> testable stated issue' +
           (r.coverage.scorable === 1 ? '' : 's') + ' have a formal-record verdict behind them' +
@@ -1629,7 +1649,7 @@
   function thinCopy(r, name, pid, p) {
     var c = r.coverage;
     if (!c.word) {
-      return 'No documented position, pledge or signature issue is on file for ' + name + ' yet, so there is nothing to test a vote against. ' +
+      return 'No documented position or signature issue is on file for ' + name + ' yet, so there is nothing to test a vote against. ' +
              'Word is added only as it is sourced — never inferred from how they voted.';
     }
     if (c.warming) return 'Checking ' + name + '’s formal record against ' + c.scorable + ' testable stated issue' + (c.scorable === 1 ? '' : 's') + '…';
@@ -1720,7 +1740,7 @@
       '<div class="pdxwa-method">' +
         '<div class="pdxwa-method-h">How this is counted</div>' +
         '<div class="pdxwa-method-body">' +
-          '<p><b>Word</b> counts the same wherever it comes from. Every tracked promise, stated position and campaign issue counts the same, ' +
+          '<p><b>Word</b> counts the same wherever it comes from. Every stated position and campaign issue counts the same, ' +
             'and a stance phrased as a promise counts no more than one phrased as support.' +
             (ex ? '' : ' On the record side, each separate idea in a bill is mapped to its topic and counts 1, ' +
               'so one bill can count more than once on the same topic.') + '</p>' +
@@ -1737,7 +1757,7 @@
             'Each score is labelled on the five-tier ladder: 85–100% Backed up, 70–84% Mostly backs it up, 50–69% Mixed record, 30–49% Mostly contradicts, 0–29% Says one thing, does another. Not enough on file and Record only are not tested and are left out. ' +
             'How much each item counts decides whether the read counts as a full read, not what the number is. A full read needs at least ' +
             FULL_READ_ITEMS + ' tested items. A full read that rests on only 2 or 3 tested items says so: “Based on only N tested items.”' +
-            ' With fewer than ' + FULL_READ_ITEMS + ' tested items, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Unresolved pledges and untested positions are excluded ' +
+            ' With fewer than ' + FULL_READ_ITEMS + ' tested items, the same math still runs on whatever is on the record, and the result is shown as a <b>Limited record</b> with the exact number of items it rests on and no verdict word. With nothing tested, there is no number at all. Untested positions are excluded ' +
             'from the number and reported as coverage instead — they are not counted against anyone.</p>' +
           '<p><b>Nothing is inferred.</b> An issue with ' + (ex ? 'actions' : 'votes') + ' but no documented word produces no item, and an item counts as ' +
             'going against their word only when the Official Record’s own verdict for that issue says so.</p>' +
@@ -1918,14 +1938,8 @@
       // Nothing said on file: there is no score for anything to feed, so the panel
       // says nothing rather than listing an Official Record row reading "0 of 0".
       if (!r || !r.coverage || !r.coverage.word) return '';
-      var t = r.tiers, c = r.coverage, agg = r.pledgeAggregate;
+      var t = r.tiers, c = r.coverage;
       var rows = [];
-      var pledgeN = (t.pledge && t.pledge.total) || 0;
-      if (pledgeN || (agg && agg.resolved)) {
-        rows.push({ ico: TIERS.pledge.ico, name: 'Pledges kept and broken', target: 'pdxsec-score', counted: true,
-          role: 'Tracked promises kept and broken — counts the same as every other item',
-          n: pledgeN ? (pledgeN + ' itemized') : (agg.resolved + ' resolved') });
-      }
       if (t.position && t.position.total) {
         rows.push({ ico: TIERS.position.ico, name: 'Stated positions', target: 'pdxsec-stated', counted: true,
           role: 'Sourced positions — counted when they said it independently',
@@ -2756,6 +2770,7 @@
       out.eligible[r.key] = true; out.nEligible++;
     });
     Object.keys(out.eligible).forEach(function (k) {
+      if (noSideKey(k)) return;
       var r = rows[k];
       if (r && r.verdict && JUDGED_TOKENS[r.verdict.token] && (!r.verdict.basis || r.verdict.basis === 'action')) {
         out.tested[k] = rowTest(r);
@@ -2839,7 +2854,8 @@
       if (k && rep[k] === it) {
         it.scored = true;
         var row = set.rows[k];
-        if (set.tested[k]) it.test = set.tested[k];
+        if (noSideKey(k)) it.test = noSideTest();
+        else if (set.tested[k]) it.test = set.tested[k];
         else if ((prior && prior.reason === 'warming') ||
                  (row && row.verdict && row.verdict.token === 'pending')) {
           it.test = { state: 'untested', reason: 'warming', token: 'pending' };
@@ -2851,6 +2867,7 @@
         return;
       }
       it.scored = false;
+      if (noSideKey(k)) { it.test = noSideTest(); return; }
       if (prior && prior.state === 'untested') return;
       it.test = { state: 'untested', token: 'no_record',
                   reason: it.kind === 'position-derived' ? 'record_derived'
@@ -4957,20 +4974,7 @@
     var m = /data-pdxwa="([^"]+)"/.exec(html);
     if (m) { try { setTimeout(function () { bind(m[1], pid, p); }, 0); } catch (e) {} }
     try { watchIndexLidDefault(); setTimeout(openIndexLidByDefault, 0); setTimeout(openIndexLidByDefault, 400); } catch (e8) {}
-    return html + statementsHtml(pid) + statedListHtml(pid);
-  }
-
-  // ── STATEMENTS CHECKED AGAINST THE RECORD ──────────────────────────────────
-  // The hand-entered kept / broken / pending items, formerly their own Promises
-  // section. They are read here, right under the score card, as one closed fold
-  // inside Word vs Action. DISPLAY ONLY: profiles-full.js builds the block from the
-  // same list as before and hands it over by id; nothing here reads, weights or
-  // changes a score, and a page without the block is unchanged.
-  function statementsHtml(pid) {
-    try {
-      var s = window._pdxStatements;
-      return (s && String(s.pid) === String(pid) && s.html) ? s.html : '';
-    } catch (e) { return ''; }
+    return html + statedListHtml(pid);
   }
 
   // ── ✒️ STATED POSITIONS, FROM THE ONE STANCE STORE ─────────────────────────
@@ -8334,18 +8338,8 @@
     opts = opts || {};
     var h = heroRead(pid, p);
     // No word on file at all: there is nothing to test, so there is no primary
-    // number — not a zero, and never the pledge rate standing in for one. The
-    // promise tracker's own honest states are used instead, passed in by the
-    // caller because they belong to that lane.
+    // number — not a zero, and never the pledge rate standing in for one.
     if (!h || !h.word) {
-      if (opts.trackingLabel) {
-        return '' +
-          '<div class="flex-shrink-0 w-20 h-20 rounded-2xl flex flex-col items-center justify-center profile-score-tracking">' +
-            '<div class="pdxwa-hero-wait" aria-hidden="true">⏳</div>' +
-            '<div class="pdxwa-hero-cap pdxwa-hero-cap-wait">' + esc(opts.trackingLabel) + '</div>' +
-          '</div>' +
-          (opts.trackingNote ? '<div class="profile-score-track-note">' + esc(opts.trackingNote) + '</div>' : '');
-      }
       return '' +
         '<div class="flex-shrink-0 w-20 h-20 rounded-2xl flex flex-col items-center justify-center pdxwa-hero-none">' +
           '<div class="pdxwa-hero-v" style="color:#9fb4d4;">—</div>' +
@@ -8752,6 +8746,8 @@
     // that bucketing. Published read-only so a harness can hold the chip's X, the
     // tally's N and the three result buckets to one population.
     sectionIssueSet: sectionIssueSet,
+    noSideKey: noSideKey,
+    testOf: testOf,
     outcomeBuckets: outcomeBuckets,
     // 📏 …AND THE REPAINT LIST THE FIGURE TRAVELS ON. Two surfaces printing one
     // object still hold different ages of it if they hear about the arrival at

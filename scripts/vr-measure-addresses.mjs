@@ -431,10 +431,38 @@ function readJoinedDelete(stmt) {
   return { kind: "batch", ops };
 }
 
+// An OR list of (measure, issue) deletes, as written by the executive action
+// cleanup 20270101001090. Each pair is read on its own; any other shape falls
+// through to the ordinary reader.
+function readOrListDelete(stmt, local) {
+  const head = /^\s*DELETE\s+FROM\s+vr_measure_issues\s+WHERE\s*(\([\s\S]*)\s*$/i.exec(stmt);
+  if (!head) return null;
+  const L = "'(?:[^']|'')*'";
+  const item = new RegExp("^\\s*\\(\\s*(measure_id\\s+IN\\s*\\(\\s*SELECT\\s+id\\s+FROM\\s+vr_measures\\s+WHERE\\s+(?:" + L + "|[^()'])*\\))\\s+AND\\s+issue_key\\s*(?:=\\s*(" + L + ")|IN\\s*\\(\\s*(" + L + "(?:\\s*,\\s*" + L + ")*)\\s*\\))\\s*\\)", "i");
+  let list = head[1];
+  const ops = [];
+  while (true) {
+    const x = item.exec(list);
+    if (!x) return null;
+    list = list.slice(x[0].length);
+    for (const key of (x[2] || x[3]).match(new RegExp(L, "g"))) {
+      const op = readKeyCorrection("DELETE FROM vr_measure_issues WHERE " + x[1] + " AND issue_key = " + key, local);
+      if (op.kind !== "delete") return null;
+      ops.push(op);
+    }
+    if (!list.trim()) break;
+    const sep = /^\s+OR\s+/i.exec(list);
+    if (!sep) return null;
+    list = list.slice(sep[0].length);
+  }
+  return { kind: "batch", ops };
+}
+
 function readKeyCorrection(stmt, local) {
   const mk = masked(stmt);
   const dep = depths(mk);
   const isDelete = /^\s*DELETE\b/i.test(mk);
+  if (isDelete) { const many = readOrListDelete(stmt, local); if (many) return many; }
   if (/^\s*DELETE\s+FROM\s+vr_measure_issues\s+\w+\s+USING\b/i.test(mk)) return readJoinedDelete(stmt);
   const whereAt = topLevel(stmt, mk, dep, /\bWHERE\b/, 0, mk.length, 0);
   const wFrom = whereAt ? whereAt.index : mk.length;

@@ -12,7 +12,8 @@
 //      (same date, the record's own text, verbatim), oldest first; the only
 //      other row is the dated "sitting ended" line on a measure that died with
 //      its sitting. The status is re-derived here from the record's actions.
-//   3. FAILED IS FAILED. A failed measure's label starts "Failed —" and carries
+//   3. FAILED IS FAILED. A failed measure's label starts "Failed —" (a vetoed one
+//      reads "Passed Congress, vetoed") and carries
 //      no word that reads as law; it has no law or signature row; it sits in
 //      the Failed group on every person file. An enacted measure has a law or
 //      signature row on the record. The three Utah 2026GS data-center bills
@@ -88,7 +89,7 @@ function checkStatus(docs) {
     if (d.sl !== statusLabel(want.st, want.why, d.s)) bad.push(`${k}: label "${d.sl}" is not the record's`);
     const g = groupOf(d.st);
     if (g === "failed") {
-      if (!/^Failed — /.test(d.sl || "")) bad.push(`${k}: a failed measure is not labelled "Failed —"`);
+      if (!(d.st === "vetoed" ? /^Passed (Congress|the Legislature), vetoed$/ : /^Failed — /).test(d.sl || "")) bad.push(`${k}: a failed measure is not labelled "Failed —"`);
       if (FAILED_WORDS.test(String(d.sl || "").replace(/^Failed — /, ""))) bad.push(`${k}: a failed label reads as law: "${d.sl}"`);
       if ((d.h || []).some((x) => LAW_ROWS.test(x.a))) bad.push(`${k}: a failed measure has a law or signature row`);
     }
@@ -281,7 +282,10 @@ for (const d of failedDocs) {
   ok(!/\bEnacted\b|\bbecame law\b|\bsigned into law\b/i.test(statusLine), `${d.s} ${d.n}: a failed page's status line reads as law`);
 }
 const rows = Object.values(PEOPLE_FILE.people).flat().map(([i]) => PEOPLE_FILE.bills[i]);
-ok(rows.filter((b) => b[3] === "failed" || b[3] === "vetoed").every((b) => b[4] === "failed" && /^Failed — /.test(b[5])), "every failed bill on a person file is in Failed, labelled failed");
+ok(rows.filter((b) => b[3] === "failed" || b[3] === "vetoed").every((b) => b[4] === "failed" && (b[3] === "vetoed" ? /^Passed (Congress|the Legislature), vetoed$/ : /^Failed — /).test(b[5])), "every failed bill on a person file is in Failed, labelled failed");
+eq(statusLabel("vetoed", "vetoed by the President", "116"), "Passed Congress, vetoed", "a vetoed federal measure says it passed Congress");
+eq(statusLabel("adopted", "concurrent", "119"), "Adopted (doesn't go to the president)", "an adopted concurrent resolution says it skips the president");
+eq(statusLabel("passed_house", "concurrent", "119"), "Passed House", "a concurrent resolution through one chamber");
 ok(rows.filter((b) => b[4] === "enacted").every((b) => b[3] === "enacted"), "only an enacted bill is in Enacted on a person file");
 
 // ═════════════════════════════════════════════════════════════════════════════

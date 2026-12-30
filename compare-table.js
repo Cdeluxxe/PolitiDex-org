@@ -1735,8 +1735,9 @@
       var execVR = window.PDXVotingRecord, execBF = window.PDXBranchFair;
       if (execVR && typeof execVR.usesExecutiveLenses === 'function' && execVR.usesExecutiveLenses(pid) &&
           execBF && typeof execBF.lensScores === 'function') {
-        var allRead = execVR.withBillFocusLens('all', function () { return WA.read(pid, p); });
-        var allScore = execBF.lensScores(pid).all;
+        var exLens = typeof execBF.comparisonLens === 'function' ? execBF.comparisonLens(pid) : 'all';
+        var allRead = execVR.withBillFocusLens(exLens, function () { return WA.read(pid, p); });
+        var allScore = execBF.lensScores(pid)[exLens];
         if (!allRead || !allRead.publishable || !allScore || typeof allScore.pct !== 'number') return null;
         var allVerdict = typeof window._pdxHeadlineDescriptor === 'function' && allRead.verdict
           ? window._pdxHeadlineDescriptor(allRead.verdict, allScore.pct) : allRead.verdict;
@@ -1764,7 +1765,14 @@
   // EARLY RECORD (Dec 28, 2026): under 20 scored stance checks in the active
   // lens, say so next to the score. The count is the same `tested` figure the
   // balance scale prints as "N WORD" (PDXConsistency.profileCounts), read in the
-  // All Actions lens for executives, which is the lens the compare score uses.
+  // default lens for executives, which is the lens the compare score uses.
+  function _cmpLens(pid) {
+    try {
+      const BF = window.PDXBranchFair;
+      if (BF && typeof BF.comparisonLens === 'function') return BF.comparisonLens(pid);
+    } catch (e) {}
+    return 'all';
+  }
   function _cmpScoredChecks(pid) {
     let n = null;
     const run = () => {
@@ -1776,7 +1784,7 @@
     };
     try {
       const VR = window.PDXVotingRecord;
-      if (VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid) && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens('all', run);
+      if (VR && typeof VR.usesExecutiveLenses === 'function' && VR.usesExecutiveLenses(pid) && typeof VR.withBillFocusLens === 'function') VR.withBillFocusLens(_cmpLens(pid), run);
       else run();
     } catch (e) { run(); }
     if (n === null) {
@@ -1790,7 +1798,7 @@
   function _cmpEarlyNote(pid) {
     try {
       const CS = window.PDXConsistency;
-      if (CS && typeof CS.earlyRecordNote === 'function') return CS.earlyRecordNote(pid) || '';
+      if (CS && typeof CS.earlyRecordNote === 'function') return CS.earlyRecordNote(pid, _cmpLens(pid)) || '';
     } catch (e) {}
     const n = _cmpScoredChecks(pid);
     if (n === null || !(n > 0) || n >= 20) return '';
@@ -2973,7 +2981,7 @@
         if (label.querySelector('.pm-info-tip')) return;
         var tip = document.createElement('span');
         tip.className = 'pm-info-tip';
-        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every tracked promise, stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
+        tip.innerHTML = '<span class="pm-info-icon">ⓘ</span><span class="pm-tooltip">This is their <strong>⚖️ Word vs Action</strong> read — how often their own record backs up what they have said. Every stated position and campaign issue counts the same. Open their profile to see the full read.</span>';
         label.appendChild(tip);
       });
     }

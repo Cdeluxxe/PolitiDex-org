@@ -187,10 +187,10 @@
     },
     table: {
       term: 'Motion to table', kind: 'Procedure', cat: 'Procedure — and why it counts less',
-      aka: ['to table', 'tabled'],
+      aka: ['to table', 'tabled', 'on the point of order s.j.res. 98'],
       short: 'A motion to set something aside permanently. It is the fastest way to kill a measure or an amendment without debating it.',
       long: 'Like a motion to recommit, the direction is inverted: a Yea to table is a vote to stop the thing being tabled.',
-      why: 'PolitiDex inverts these too, for the same reason — a Yea that killed a measure is not support for it.',
+      why: 'PolitiDex inverts these too, for the same reason — a Yea that killed a measure is not support for it. The same flip applies to the January 14, 2026 point of order that blocked the Venezuela war powers resolution (S.J.Res. 98), where a Yea was a vote against it.',
       see: ['recommit', 'procedural'], src: CONGRESS_GLOSSARY
     },
     previousquestion: {
@@ -231,7 +231,7 @@
       aka: ['say-vs-do', 'Say-vs-Do'],
       short: 'A comparison of what someone has publicly said they stand for against what the record shows they actually did.',
       long: 'It needs both halves. Without a stated position there is nothing to check a vote against; without a record there is nothing to check the statement against.',
-      why: 'PolitiDex keeps two separate reads and never blends them into one “honesty” score: the 🏛️ Official Record (votes and formal actions only) and the 🧾 Say-vs-Do picture (statements, interviews, news and controversies only). A tracked promise counts in neither — pledges are counted inside ⚖️ Word vs Action, so a pledge is never quietly recycled as a second piece of evidence here. Mixing any of these would hide more than it reveals.',
+      why: 'PolitiDex keeps two separate reads and never blends them into one “honesty” score: the 🏛️ Official Record (votes and formal actions only) and the 🧾 Say-vs-Do picture (statements, interviews, news and controversies only). Mixing any of these would hide more than it reveals.',
       see: ['contradiction', 'officialrecord', 'norecord']
     },
     contradiction: {
@@ -513,7 +513,7 @@
         // reader already comes for "how do I read this".
         { b: 'The question the section asks', t: 'For a legislator: when they had to vote, did they stand by what they said? For an executive, who can act without a vote, the honest version is what they did with that power. Same question underneath — does the doing match the saying.', keys: ['officialrecord', 'saydo'] },
         { b: 'Two kinds of formal record', t: 'Someone who has served in both kinds of office has roll-call votes on one lane and orders and directives on the other. Every issue row is judged on the lane its action came from and says which one it was — the two records are never pooled into one figure.', keys: ['officialrecord', 'rollcall'] },
-        { b: 'What these rows feed', t: 'Every issue row tests something they said, and those results are what the profile’s one score is built from — and every kind of word counts the same, whether it is a tracked promise, a stated position or a campaign issue. How deep the record behind an issue is can add to how much that issue counts toward a full read, but not to the percentage.', keys: ['saydo'] },
+        { b: 'What these rows feed', t: 'Every issue row tests something they said, and those results are what the profile’s one score is built from — and every kind of word counts the same, whether it is a stated position or a campaign issue. How deep the record behind an issue is can add to how much that issue counts toward a full read, but not to the percentage.', keys: ['saydo'] },
         { b: 'The number and date', t: 'Which measure this was — H.R. for a House bill, S. for a Senate one — and when the vote happened.', keys: ['hr', 's', 'congress'] },
         { b: 'How they voted', t: 'Yea is yes, Nay is no. What that Yea actually accomplished depends on the question being asked, so we read the question first.', keys: ['yea', 'rollcall'] },
         { b: 'The tags', t: 'Chamber, the roll-call question, whether it passed, and whether it was an amendment or a procedural vote.', keys: ['procedural', 'amendment', 'house', 'senate'] },

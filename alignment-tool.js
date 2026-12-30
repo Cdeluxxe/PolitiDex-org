@@ -767,7 +767,7 @@
       // the requirement itself. POLARITY: 'support' = require the work hours; 'oppose'
       // = against making benefits depend on them. No `lean`.
       safety_net_work_requirements: { label: '📝 Medicaid & SNAP Work Requirements', chip: 'Require adults who are able to work to work, train or volunteer to keep Medicaid or SNAP benefits', cat: 'health', stanceKeys: [], keywords: ['work requirements','medicaid work requirements','snap work requirements','community engagement requirement'] },
-      medical_freedom:    { label: '🩺 Medical Freedom', chip: 'Protect personal choice over vaccines and government medical mandates', cat: 'health', lean: 'R', stanceKeys: [], keywords: ['medical freedom','vaccine mandate','vaccine choice','informed consent','health freedom','no mandates','medical privacy','personal choice','conscience','natural immunity','bodily autonomy'] },
+      medical_freedom:    { label: '🩺 Medical Freedom', chip: 'Protect personal choice over vaccines and limit government medical mandates', cat: 'health', lean: 'R', stanceKeys: [], keywords: ['medical freedom','vaccine mandate','vaccine choice','informed consent','health freedom','no mandates','medical privacy','personal choice','conscience','natural immunity','bodily autonomy'] },
       // ACCOUNTABILITY STANCES PASS (Nov 2026; db/accountability-stances-2026-11.json).
       // SCOPE (public_health_vs_chemical_liability): whether makers of chemicals and
       // pesticides answer in court for the health harm their products cause — state
@@ -869,9 +869,9 @@
       // against econ_trade's votes, which since the Dec 2026 polarity fix all point one way:
       // a yea that imposes or keeps tariffs supports, a yea that ends them (S.J.Res. 37,
       // Oregon v. Trump) opposes. Who may set tariffs stays on tariffs_authority.
-      tariffs_growth:     { label: '🏭 Tariffs & American Industry', chip: 'Use tariffs to reshore manufacturing, protect American jobs and gain leverage over unfair traders', cat: 'econ', parent: 'econ_trade', lean: 'R', stanceKeys: [], keywords: ['tariff','tariffs','reciprocal tariff','reshoring','reshore','manufacturing','american jobs','factory','trade deficit','leverage','made in america','protect american workers','domestic industry','ieepa','liberation day'] },
-      tariffs_prices:     { label: '💵 Tariffs & Household Prices', chip: 'Shield families from tariff-driven price increases — pair any tariffs with exemptions or relief so everyday costs don’t rise', cat: 'econ', stanceKeys: [], keywords: ['tariff','tariffs','prices','price increase','inflation','cost of living','consumer prices','import costs','tax on consumers','household costs','small business costs','exemptions','carve-out','affordability'] },
-      tariffs_authority:  { label: '⚖️ Tariffs & Trade Authority', chip: 'Keep Congress’s constitutional role over tariffs rather than open-ended, unilateral executive tariff power', cat: 'econ', stanceKeys: [], keywords: ['tariff','tariffs','trade authority','congressional authority','ieepa','emergency powers','separation of powers','executive power','constitution','article i','delegation','section 122','major questions','rein in tariffs','congressional approval'] },
+      tariffs_growth:     { label: '🏭 Use Tariffs to Protect American Industry', chip: 'Use tariffs to protect American industry and jobs and gain leverage in trade', cat: 'econ', parent: 'econ_trade', lean: 'R', stanceKeys: [], keywords: ['tariff','tariffs','reciprocal tariff','reshoring','reshore','manufacturing','american jobs','factory','trade deficit','leverage','made in america','protect american workers','domestic industry','ieepa','liberation day'] },
+      tariffs_prices:     { label: '💵 Shield Households From Tariff Price Increases', chip: 'Cut, exempt or offset tariffs to hold down prices for households and businesses', cat: 'econ', stanceKeys: [], keywords: ['tariff','tariffs','prices','price increase','inflation','cost of living','consumer prices','import costs','tax on consumers','household costs','small business costs','exemptions','carve-out','affordability'] },
+      tariffs_authority:  { label: '⚖️ Congress Controls Tariffs', chip: 'Congress must approve or keep control over tariffs', cat: 'econ', stanceKeys: [], keywords: ['tariff','tariffs','trade authority','congressional authority','ieepa','emergency powers','separation of powers','executive power','constitution','article i','delegation','section 122','major questions','rein in tariffs','congressional approval'] },
       econ_balance:       { label: '⚖️ Balanced Prosperity', chip: 'Support business growth but keep worker protections, overtime and benefit rules in place', cat: 'econ', stanceKeys: [], keywords: ['economy','jobs','small business','workers','wage','cost of living','middle class','manufacturing','affordable','growth','opportunity'] },
       econ_workers:       { label: '🛠 Raise Wages & Protect Workers', chip: 'Raise the minimum wage and protect workers from exploitation', cat: 'econ', lean: 'D', stanceKeys: [], keywords: ['worker','workers','wage','minimum wage','union','labor','paid leave','overtime','collective bargaining','cost of living','affordable','middle class','jobs'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
@@ -1258,7 +1258,7 @@
       // protection. A housing clause attached as a condition on a transportation tax is
       // a secondary, because the condition is not the programme.
       housing_support:    { label: '🏘 Affordable Housing & Renters', chip: 'Fund affordable housing and protect renters with assistance and limits on evictions', cat: 'housing', lean: 'D', stanceKeys: [], keywords: ['affordable housing','renter','rent','tenant','housing assistance','homeless','homelessness','public housing','housing voucher','eviction','low-income'] },
-      homeless:           { label: '🏕 Homelessness Policy', chip: 'Tackle homelessness with shelter, mental-health and addiction services, and keeping public spaces clear', cat: 'housing', stanceKeys: [], keywords: ['homeless','homelessness','unhoused','homeless encampment','encampment','homeless shelter','shelter','housing first','panhandling','vagrancy','transient','street homelessness','tent','mental health','addiction','wraparound services'] },
+      homeless:           { label: '🏕 Fund Homeless Housing and Services', chip: 'Fund housing, shelter and treatment services for people experiencing homelessness', cat: 'housing', stanceKeys: [], keywords: ['homeless','homelessness','unhoused','homeless encampment','encampment','homeless shelter','shelter','housing first','panhandling','vagrancy','transient','street homelessness','tent','mental health','addiction','wraparound services'] },
       property_tax:       { label: '🏡 Lower Property Taxes (Housing)', chip: 'Cap property taxes so families and seniors can afford to stay in their homes', cat: 'housing', parent: 'prop_tax', stanceKeys: [], keywords: ['property tax','property taxes','homeowner','home value','assessment','tax relief','seniors','fixed income','homestead','escrow'] },
       housing_first_time: { label: '🔑 Help First-Time Buyers', chip: 'Help first-time and young buyers afford their first home', cat: 'housing', parent: 'housing', stanceKeys: [], keywords: ['first-time buyer','first time home','down payment','starter home','young families','homeownership','home buyer','first home','american dream','mortgage rate','closing costs'] },
       // Long-Term Mortgages key (Dec 27, 2026); added at the owner's request for
@@ -1636,7 +1636,7 @@
       // mapping's support_meaning is recorded against the withdrawal the resolution
       // commands (yea = forces out), matching the restraint row on the same act, and
       // is never printed. Carries no `lean`, for the israel_support reason.
-      iran_policy:        { label: '🇮🇷 Iran', chip: 'What the United States does about Iran — hostilities and strikes, sanctions, and the nuclear deal', cat: 'foreign', stanceKeys: [], keywords: ['iran','iranian','islamic republic of iran','tehran','iran war','iran deal','iran nuclear','nuclear deal','jcpoa','iran sanctions','maximum pressure','irgc','fordow','natanz'] },
+      iran_policy:        { label: '🇮🇷 Pressure on Iran’s Government', chip: 'Sanctions, pressure or military action against Iran’s government', cat: 'foreign', stanceKeys: [], keywords: ['iran','iranian','islamic republic of iran','tehran','iran war','iran deal','iran nuclear','nuclear deal','jcpoa','iran sanctions','maximum pressure','irgc','fordow','natanz'] },
       // Ukraine and Yemen, the same shape as Iran: a SUBJECT key per theatre, so a
       // reader who asks about the country is handed the acts about it. ON-AXIS with
       // Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and
@@ -1653,7 +1653,7 @@
       // the vetoed S.J. Res. 7 (116th). S.J. Res. 68 is Iran and stays on Iran.
       // NO POLE, for the iran_policy reason: both sit in _RD_NO_POLE and no side is
       // ever read on them. No `lean`.
-      ukraine_policy:     { label: '🇺🇦 Ukraine', chip: 'What the United States does about Ukraine — security assistance, supplemental aid, and war powers', cat: 'foreign', stanceKeys: [], keywords: ['ukraine','ukrainian','kyiv','kiev','zelensky','zelenskyy','ukraine aid','aid to ukraine','ukraine security assistance','usai'] },
+      ukraine_policy:     { label: '🇺🇦 Aid to Ukraine and Sanctions on Russia', chip: 'Aid to Ukraine and sanctions on Russia', cat: 'foreign', stanceKeys: [], keywords: ['ukraine','ukrainian','kyiv','kiev','zelensky','zelenskyy','ukraine aid','aid to ukraine','ukraine security assistance','usai'] },
       // GROUND-TRUTH STATED POSITIONS PASS (Nov 2026). Three directional leaves the
       // stance scorer already reads (DIRECTIONAL_ISSUE_KEYS in
       // netlify/lib/stance-topic-vocab.mjs), registered so the ground-truth records
@@ -1670,7 +1670,7 @@
       ukraine_aid:        { label: '🇺🇦 Further U.S. Aid to Ukraine', chip: 'Send further U.S. aid to Ukraine (supplemental appropriations, security and economic assistance)', cat: 'foreign', stanceKeys: [], keywords: ['further aid to ukraine','ukraine supplemental appropriations'] },
       iran_hostilities:   { label: '⚔️ Congress Must Authorize Hostilities with Iran', chip: 'Require Congress to authorize U.S. hostilities against Iran, and end hostilities it has not authorized', cat: 'foreign', stanceKeys: [], keywords: ['unauthorized hostilities against iran','hostilities against iran'] },
       israel_military_aid: { label: '🇮🇱 U.S. Military Support for Israel', chip: 'Keep providing U.S. military aid and arms sales to Israel, offensive and defensive alike', cat: 'foreign', parent: 'israel_support', stanceKeys: [], keywords: ['military aid to israel','arms sales to israel'] },
-      yemen_policy:       { label: '🇾🇪 Yemen', chip: 'What the United States does about Yemen — hostilities there and whether Congress authorized them', cat: 'foreign', stanceKeys: [], keywords: ['yemen','yemeni','sanaa','yemen war','war in yemen'] },
+      yemen_policy:       { label: '🇾🇪 Military Action and Pressure Against the Houthis', chip: 'U.S. military action and pressure against the Houthis', cat: 'foreign', stanceKeys: [], keywords: ['yemen','yemeni','sanaa','yemen war','war in yemen'] },
       // Venezuela, the same shape as Iran, Ukraine and Yemen: a SUBJECT key for the
       // country, beside Congress and War Powers, Diplomacy & Restraint, Peace
       // Through Strength, America First and Tariffs & Trade Authority and replacing
@@ -1685,7 +1685,7 @@
       // any defense or appropriations bill carrying a Venezuela line among many are
       // OUT. NO POLE, for the iran_policy reason: it sits in _RD_NO_POLE and no side
       // is ever read on it. No `lean`.
-      venezuela_policy:   { label: '🇻🇪 Venezuela', chip: 'What the United States does about Venezuela — hostilities, oil revenue, and duties on its oil buyers', cat: 'foreign', stanceKeys: [], keywords: ['venezuela','venezuelan','caracas','venezuelan oil','maduro'] },
+      venezuela_policy:   { label: '🇻🇪 Pressure on Venezuela’s Government', chip: 'Sanctions, pressure or military action against Venezuela’s government and its institutions, including the state oil company PDVSA, the central bank, the military and state officials, not only Maduro personally', cat: 'foreign', stanceKeys: [], keywords: ['venezuela','venezuelan','caracas','venezuelan oil','maduro'] },
       // More keys pass (Dec 2026); keys only, no position seeded.
       // SCOPE (china_policy): U.S. policy toward the People’s Republic of China other than tariffs —
       // export controls, investment screening both ways, Chinese purchases of U.S.
@@ -1738,7 +1738,7 @@
       // POLARITY: 'support' = keep or widen these incentives. 'oppose' = end them or repeal the
       // law. No `lean`.
       chips_manufacturing: { label: '🔧 CHIPS & Factory Incentives', chip: 'Keep public subsidies and tax credits that bring chip and other advanced factories to the U.S.', cat: 'tech', stanceKeys: [], keywords: ['chips act','chips and science act','semiconductor manufacturing','semiconductor','chip plants','advanced manufacturing credit'] },
-      crypto_cbdc:        { label: '🪙 Cryptocurrency Rules & Digital Dollar', chip: 'Create clear rules for digital assets while protecting consumers and financial privacy', cat: 'tech', stanceKeys: [], keywords: ['digital asset','stablecoin','genius act','clarity act','blockchain','central bank digital currency','cbdc','digital dollar','financial privacy'] },
+      crypto_cbdc:        { label: '🪙 Back Private Crypto and Block a Digital Dollar', chip: 'Back private cryptocurrency with clear federal rules and block a government digital dollar', cat: 'tech', stanceKeys: [], keywords: ['digital asset','stablecoin','genius act','clarity act','blockchain','central bank digital currency','cbdc','digital dollar','financial privacy'] },
       // Trump promise ledger key (Dec 28, 2026).
       // SCOPE (bitcoin_crypto_support): Whether to back Bitcoin and other cryptocurrencies and support their adoption, use and mining in the United States, including a strategic Bitcoin reserve. Rules for digital-asset markets and a government digital dollar stay on Cryptocurrency Rules & Digital Dollar.
       // POLARITY: 'support' = back Bitcoin and crypto and support their adoption. 'oppose' = oppose Bitcoin and crypto or work against their adoption. No lean.
@@ -1790,8 +1790,8 @@
       // "let them draw/burn/charge freely", and 'mixed' = "backs the project WITH
       // conditions". Every card's issueStance is written relative to its chip.
       datacenter_growth:  { label: '🖥 Data Centers & AI Growth', chip: 'Welcome data-center and AI investment for the jobs, tax base and competitiveness it brings', cat: 'dc', stanceKeys: ['dataCenters'], keywords: ['data center','data centers','datacenter','datacenters','ai data center','ai data centers','ai data','artificial intelligence','server farm','hyperscale','stratos','economic development','jobs','investment','tax revenue','tax base','competitiveness','national security'] },
-      datacenter_water:   { label: '💧 Data Centers & Water', chip: 'Require data centers to prove they won’t drain scarce local water — closed-loop cooling and no shifting of farm water to industrial use', cat: 'dc', stanceKeys: [], keywords: ['data center','data centers','datacenter','water usage','water use','cooling','closed-loop','closed loop','great salt lake','drought','water right','water rights','ag water','agricultural water','aquifer','dust','air quality','conservation','stratos'] },
-      datacenter_power:   { label: '⚡ Data Centers, Power & Ratepayers', chip: 'Make data centers bring their own clean power and pay their own way, so they don’t raise family utility bills or worsen air pollution', cat: 'dc', stanceKeys: [], keywords: ['data center','data centers','datacenter','power demand','energy demand','grid','power grid','electricity','natural gas','baseload','nuclear','emissions','air pollution','ratepayers','utility bills','cost shift','off-grid','bring your own power','operation gigawatt','stratos'] },
+      datacenter_water:   { label: '💧 Limit Data Center Water Use', chip: 'Require data centers to disclose and limit their water use so local supplies are protected', cat: 'dc', stanceKeys: [], keywords: ['data center','data centers','datacenter','water usage','water use','cooling','closed-loop','closed loop','great salt lake','drought','water right','water rights','ag water','agricultural water','aquifer','dust','air quality','conservation','stratos'] },
+      datacenter_power:   { label: '⚡ Make Data Centers Pay for Their Power', chip: 'Make data centers pay for the power and grid upgrades they need so other customers’ bills don’t rise', cat: 'dc', stanceKeys: [], keywords: ['data center','data centers','datacenter','power demand','energy demand','grid','power grid','electricity','natural gas','baseload','nuclear','emissions','air pollution','ratepayers','utility bills','cost shift','off-grid','bring your own power','operation gigawatt','stratos'] },
       // SCOPE (privacy_rights): who may collect, hold, move or act on data about a
       // person. The instruments on file are requirements and remedies before police may
       // use investigative genetic genealogy or a third-party DNA specimen, a bar on a
@@ -2130,8 +2130,8 @@
       // Distinct from gov_transparency, which is about disclosure BY members —
       // financial disclosure, stock trading, ethics rules — not about compelling
       // answers FROM the executive branch.
-      state_standing:       { label: '🗽 States Suing Washington', chip: 'Let states take the federal government to court over federal enforcement choices that hit them', cat: 'reform', stanceKeys: [], keywords: ['state standing','cause of action','sue the federal government','state attorney general','judicial review','injunctive relief','federalism','mandamus','enforcement discretion','private right of action','separation of powers'] },
-      guard_authority:      { label: '🪖 Who Commands the National Guard', chip: 'Keep the National Guard under the governor unless the state consents to federal control', cat: 'reform', stanceKeys: [], keywords: ['national guard','title 32','title 10','federalize','governor','commander of the guard','insurrection act','posse comitatus','commandeering','anti-commandeering','printz','state officers','federalism','separation of powers'] },
+      state_standing:       { label: '🗽 States Suing Washington', chip: 'States may sue the federal government over federal enforcement choices that affect them', cat: 'reform', stanceKeys: [], keywords: ['state standing','cause of action','sue the federal government','state attorney general','judicial review','injunctive relief','federalism','mandamus','enforcement discretion','private right of action','separation of powers'] },
+      guard_authority:      { label: '🪖 Keep the National Guard Under the Governor', chip: 'Governors keep command of their National Guard unless the state consents to federal control', cat: 'reform', stanceKeys: [], keywords: ['national guard','title 32','title 10','federalize','governor','commander of the guard','insurrection act','posse comitatus','commandeering','anti-commandeering','printz','state officers','federalism','separation of powers'] },
       // The chip has to be DIRECTIONAL, because the Official Record % under this key
       // is directional: every mapping is coded yea_supports = the vote favoured STATE
       // authority (H.J.Res. 88/89, the California waiver repeal, H.R. 26, H.Amdt. 249/250).
@@ -2150,7 +2150,7 @@
       //        oppose giving state attorneys general a new cause of action. Also OUT:
       //        transferring federal LAND decisions to states and counties, which has
       //        its own key (lands_local).
-      states_federal_power: { label: '🗺 Whose Rule Governs: State or Federal', chip: 'When federal and state rules cover the same subject, let the state’s choice stand unless there’s a clear national reason to override it', cat: 'reform', stanceKeys: [], keywords: ['federalism','states rights','state authority','tenth amendment','preemption','federal preemption','sovereignty','state sovereignty','unfunded mandate','local control','dual sovereignty','state law','federal mandate','patchwork','waiver','field preemption','savings clause'] },
+      states_federal_power: { label: '🗺 Let the State’s Rule Stand', chip: 'When federal and state rules cover the same subject, the state’s rule stands', cat: 'reform', stanceKeys: [], keywords: ['federalism','states rights','state authority','tenth amendment','preemption','federal preemption','sovereignty','state sovereignty','unfunded mandate','local control','dual sovereignty','state law','federal mandate','patchwork','waiver','field preemption','savings clause'] },
       // SCOPE, deliberately narrow. This key is about ONE mechanism: the legal
       // classification of executive-branch employees — which positions sit in the
       // competitive service, which are excepted from it, and what removal and
@@ -2181,7 +2181,7 @@
       // Carries no `lean`, on the checks_balances precedent directly above. `lean` is
       // branding-disambiguation data for word-action.js and nothing else; it is not a
       // scoring input and must never become one again.
-      civil_service_control: { label: '🗂 Control of the Civil Service', chip: 'Let the President reclassify policy-influencing career jobs so those employees can be hired and removed without the usual civil-service procedures', cat: 'reform', stanceKeys: [], keywords: ['civil service','civil service protections','civil service rules','schedule f','schedule policy/career','schedule g','excepted service','competitive service','merit system principles','career civil service','career employee','policy-influencing','at-will','adverse action','removal procedures','chapter 75','office of personnel management','opm','tenure','federal employee'] }
+      civil_service_control: { label: '🗂 Presidential Control of the Civil Service', chip: 'The President and executive leaders get more power to hire, reassign and remove career government employees', cat: 'reform', stanceKeys: [], keywords: ['civil service','civil service protections','civil service rules','schedule f','schedule policy/career','schedule g','excepted service','competitive service','merit system principles','career civil service','career employee','policy-influencing','at-will','adverse action','removal procedures','chapter 75','office of personnel management','opm','tenure','federal employee'] }
     };
 
     // Publish ISSUE_MAP on window so the many helper functions that live in OTHER

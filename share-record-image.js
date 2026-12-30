@@ -3138,7 +3138,21 @@
   var STANDS_HEADLINE = { introduced: 'Introduced', in_committee: 'In committee', pending: 'Pending — no final action yet',
     passed_house: 'Passed the House — not law', passed_senate: 'Passed the Senate — not law', passed_both: 'Passed both chambers — not yet law',
     passed: 'Passed', adopted: 'Adopted', confirmed: 'Confirmed by the Senate', enacted: 'Signed into law', became_law: 'Signed into law',
-    signed: 'Signed into law', failed: 'Failed', vetoed: 'Vetoed' };
+    signed: 'Signed into law', failed: 'Failed', vetoed: 'Passed Congress, vetoed', agreed_to: 'Adopted' };
+  function plainStatus(st, m) {
+    st = String(st || ''); m = m || {};
+    var num = String(m.number || m.n || ''), type = String(m.measureType || m.type || ''), ch = String(m.chamber || m.c || '').toLowerCase();
+    var sit = String(m.sit || m.sitting || m.congress || m.s || '');
+    if (st === 'vetoed') return (ch && !/^(house|senate|joint|executive)$/.test(ch)) || (sit && !/^\d+$/.test(sit)) ? 'Passed the Legislature, vetoed' : 'Passed Congress, vetoed';
+    if ((st === 'enacted' || st === 'issued') && (ch === 'executive' || /^(executive_order|proclamation|memorandum|directive|executive_action)$/.test(type))) return 'Issued';
+    if (/^[HS]\.?\s*Con\.?\s*Res/i.test(num)) {
+      if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return "Adopted (doesn't go to the president)";
+      if (st === 'passed_house') return 'Passed House';
+      if (st === 'passed_senate') return 'Passed Senate';
+    }
+    if (st === 'agreed_to' || st === 'adopted') return 'Adopted';
+    return '';
+  }
   function standsGroupOf(st, headline) {
     st = str(st);
     // S. 5653: st is "pending" but the page's words say it became law through H.R. 2347.
@@ -3149,7 +3163,7 @@
     if (/^passed/.test(st) || st === 'adopted' || st === 'confirmed') return 'passed';
     var h = clean(headline);
     if (/^enacted|^became law|^signed/i.test(h)) return 'enacted';
-    if (/^failed|^vetoed/i.test(h)) return 'failed';
+    if (/^failed|^vetoed|, vetoed$/i.test(h)) return 'failed';
     if (/^passed|^adopted|^confirmed/i.test(h)) return 'passed';
     return 'pending';
   }
@@ -3303,7 +3317,7 @@
       else if (hOk) { st = 'passed_house'; }
       else if (sOk) { st = 'passed_senate'; }
     }
-    headline = st ? (STANDS_HEADLINE[st] || clean(st.replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); })) : '';
+    headline = st ? (plainStatus(st, m) || STANDS_HEADLINE[st] || clean(st.replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); })) : '';
     if (!headline && !votes.length) return null;
     var steps = [];
     votes.slice().sort(function (a, b) { return 0; }).forEach(function (v) {
@@ -3334,6 +3348,7 @@
       else if (hp) { st = 'passed_house'; headline = STANDS_HEADLINE.passed_house; }
       else if (sp) { st = 'passed_senate'; headline = STANDS_HEADLINE.passed_senate; }
     }
+    if (!/^Failed/.test(headline)) headline = plainStatus(st, doc) || headline;
     return standsOf({ st: st, group: standsGroupOf(st, headline), headline: headline, votes: votes, steps: steps });
   }
   // Badge tones follow the bill page's status pill groups (bill.html data-pdx-bill-group).
@@ -3344,7 +3359,7 @@
     pending: { bg: 'rgba(159,180,212,0.10)', line: 'rgba(159,180,212,0.30)', ink: '#c7d5ea' }
   };
   var STATUS_LINE = { introduced: 'Introduced.', in_committee: 'In committee.', pending: 'Pending.', passed_house: 'Passed the House.', passed_senate: 'Passed the Senate.',
-    passed: 'Passed.', enacted: 'Became law.', became_law: 'Became law.', signed: 'Signed into law.', failed: 'Failed.', vetoed: 'Vetoed.' };
+    passed: 'Passed.', enacted: 'Became law.', became_law: 'Became law.', signed: 'Signed into law.', failed: 'Failed.', vetoed: 'Passed Congress, vetoed.', adopted: 'Adopted.', agreed_to: 'Adopted.' };
   function billPayloadFromDetail(detail) {
     var m = detail && detail.measure;
     if (!m || !clean(m.number)) return null;
@@ -3362,7 +3377,7 @@
     if (!rows.length) return snapshotFromDetail(detail);
     var cong = /^\d{2,3}$/.test(str(m.congress)) ? str(m.congress) : '';
     var outcomes = [];
-    var line = STATUS_LINE[str(m.status)] || (m.status ? clean(str(m.status).replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
+    var line = (plainStatus(str(m.status), m) ? plainStatus(str(m.status), m) + '.' : '') || STATUS_LINE[str(m.status)] || (m.status ? clean(str(m.status).replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); }) + '.' : '');
     if (line && /^https?:\/\//i.test(mu)) outcomes.push({ label: 'STATUS', text: line, cite: clean((m.source && m.source.label) || hostOf(mu)) });
     if (Array.isArray(detail.rollcalls) && detail.rollcalls.length && /^https?:\/\//i.test(mu)) {
       var latest = {};
@@ -3396,10 +3411,10 @@
   // topics. Nothing is written that the record does not hold. A bill with none of a summary, a
   // tally or a topic has no snapshot (null), and the picker offers the link.
   var STATUS_GROUP = { enacted: 'enacted', vetoed: 'failed', failed: 'failed', passed_both: 'passed', passed_house: 'passed',
-    passed_senate: 'passed', adopted: 'passed', confirmed: 'passed', pending: 'pending' };
+    passed_senate: 'passed', adopted: 'passed', agreed_to: 'passed', confirmed: 'passed', pending: 'pending' };
   var STATUS_BADGE = { introduced: 'Introduced', in_committee: 'In committee', pending: 'Pending', passed_house: 'Passed House',
     passed_senate: 'Passed Senate', passed: 'Passed', enacted: 'Enacted', became_law: 'Became law', signed: 'Signed into law',
-    failed: 'Failed', vetoed: 'Vetoed' };
+    failed: 'Failed', vetoed: 'Passed Congress, vetoed', adopted: 'Adopted', agreed_to: 'Adopted' };
   function snapshotFromDetail(detail) {
     var m = (detail && detail.measure) || {};
     if (!clean(m.number)) return null;
@@ -3415,7 +3430,7 @@
     var st = str(m.status);
     var mu = m.source && m.source.url ? str(m.source.url) : '';
     return { snapshot: true, congress: m.congress != null && m.congress !== '' ? str(m.congress) : '', number: clean(m.number),
-      title: billTitleOf(m), statusLabel: st ? (STATUS_BADGE[st] || clean(st.replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); })) : '',
+      title: billTitleOf(m), statusLabel: st ? (plainStatus(st, m) || STATUS_BADGE[st] || clean(st.replace(/_/g, ' ')).replace(/^./, function (c) { return c.toUpperCase(); })) : '',
       statusGroup: STATUS_GROUP[st] || (st === 'vetoed' ? 'failed' : 'pending'),
       summary: summary, tallies: tallies, topics: topics,
       sources: /^https?:\/\//i.test(mu) ? [{ label: 'Bill record: ' + clean(m.number), url: mu }] : [], rows: [], lanes: [] };
@@ -4323,6 +4338,7 @@
   // unless the visitor tapped a scope pill themselves, in which case the card
   // follows their choice. With no published Focused score (executives without
   // narrow actions, members with no focused votes) it falls back to All Votes.
+  // Dec 29, 2026: executives default to Bills Signed or Vetoed the same way.
   function profileIsExec(pid) {
     try { return typeof window.PDXRecordWording === 'function' && window.PDXRecordWording(pid) === 'exec'; } catch (e) { return false; }
   }
@@ -4367,9 +4383,10 @@
     if (execVR && typeof execVR.usesExecutiveLenses === 'function' && execVR.usesExecutiveLenses(pid)) {
       try {
         var execCW = window.PDXCompactWva;
-        if (execCW && typeof execCW.lensChosenByUser === 'function' && execCW.lensChosenByUser(pid) &&
-            typeof execVR.billFocusLens === 'function' && execVR.billFocusLens() === 'bundled' &&
-            profileLensPublished(profileLensEntry(pid, 'bundled'))) return 'bundled';
+        var execChosen = !!(execCW && typeof execCW.lensChosenByUser === 'function' && execCW.lensChosenByUser(pid));
+        if (execChosen && typeof execVR.billFocusLens === 'function' && execVR.billFocusLens() !== 'bundled') return 'all';
+        var execCounts = typeof execVR.billFocusCounts === 'function' ? execVR.billFocusCounts(pid) : null;
+        if (!(execCounts && execCounts.bundled === 0) && profileLensPublished(profileLensEntry(pid, 'bundled'))) return 'bundled';
       } catch (e) {}
       return 'all';
     }
@@ -4839,7 +4856,7 @@
     var earlyNote = '';
     try {
       var CSe = window.PDXConsistency;
-      if (rec.pid && rec.wva.pct !== null && CSe && typeof CSe.earlyRecordNote === 'function') earlyNote = CSe.earlyRecordNote(rec.pid) || '';
+      if (rec.pid && rec.wva.pct !== null && CSe && typeof CSe.earlyRecordNote === 'function') earlyNote = CSe.earlyRecordNote(rec.pid, rec.wva.scope) || '';
     } catch (eE) { earlyNote = ''; }
     var shareSub = [rec.wva.sub, earlyNote, changedN ? 'Changed stances: ' + changedN : ''].filter(Boolean).join(' · ');
     if (shareSub) text(shareSub, wx, oy + 134, '500 20px ' + SANS, changedN ? '#f5c842' : '#9fb4d4');

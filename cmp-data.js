@@ -65059,9 +65059,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // MD-5 · Democratic
+ // Sitting Maryland State Delegate (HD 23); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "adrian_boafo": {
   "name": "Adrian Boafo", "office": "U.S. House Candidate (MD-5)",
   "state": "Maryland", "district": "5",
+  "heldOffice": "Maryland State Delegate", "heldDistrict": "HD 23",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -67442,9 +67445,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
  },
  // Oregon — https://secure.sos.state.or.us/orestar/XcelCFSearch?ut=2&srtOrder=asc&by=BALLOT_NAME&cfDisqualifiedCandidates=false&cfSearchButtonName=currentElection
  // U.S. Senate · Republican
+ // Sitting Oregon State Senator (SD 1); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "david_smith": {
   "name": "David Brock Smith", "office": "U.S. Senate Candidate",
   "state": "Oregon",
+  "heldOffice": "Oregon State Senator", "heldDistrict": "SD 1",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -67458,9 +67464,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · Republican, Libertarian
+ // Sitting Oregon State Senator (SD 26); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "christine_drazan": {
   "name": "Christine Drazan", "office": "Governor Candidate",
   "state": "Oregon",
+  "heldOffice": "Oregon State Senator", "heldDistrict": "SD 26",
   "party": "R", "partyFiled": "Republican, Libertarian", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -67647,9 +67656,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // Governor · Democratic
+ // Sitting South Carolina State Representative (HD 52); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "jermaine_johnson": {
   "name": "Jermaine Johnson", "office": "Governor Candidate",
   "state": "South Carolina",
+  "heldOffice": "South Carolina State Representative", "heldDistrict": "HD 52",
   "party": "D", "partyFiled": "Democratic", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []
@@ -67767,9 +67779,12 @@ Object.assign((window.CMP_DATA = window.CMP_DATA || {}),
   "issues": []
  },
  // SC-5 · Republican
+ // Sitting South Carolina State Senator (SD 5); the display office stays the candidacy row. heldOffice / heldDistrict
+ // name the seat held (as for the Louisiana crossovers in #1907), so the State record finds them.
  "wes_climer": {
   "name": "Wes Climer", "office": "U.S. House Candidate (SC-5)",
   "state": "South Carolina", "district": "5",
+  "heldOffice": "South Carolina State Senator", "heldDistrict": "SD 5",
   "party": "R", "partyFiled": "Republican", "candidate": true, "candidacyStatus": "active", "nextElection": "2026-11-03",
   "score": null, "kept": 0, "broken": 0, "pending": 0, "icon": "🏛",
   "issues": []

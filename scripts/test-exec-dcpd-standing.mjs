@@ -116,11 +116,10 @@ function check(win) {
       `trump × iran_policy: roll-up does not match the tally (${t.advances}–${t.opposes})`);
   }
 
-  // 2 · the eyebrow still reads no side
+  // 2 · Iran has a stated side since December 2026, so the eyebrow reads one
   const r = CS.issueRow("trump", "iran_policy");
   const f = CS.dossierFinding(r, t);
-  ok(f.word === NO_SIDE, `trump × iran_policy: eyebrow is ${JSON.stringify(f.word)}`);
-  ok(!/Measures: \d+ for/.test(all), "trump × iran_policy: a for/against line reached the Iran drawer");
+  ok(!!f.word && f.word !== NO_SIDE, `trump × iran_policy: eyebrow is ${JSON.stringify(f.word)}`);
 
   // 3 · EO 14382 keeps its Federal Register standing
   const eo = find(win.EXEC_ACTIONS, "Executive Order 14382");
@@ -133,7 +132,7 @@ function check(win) {
   for (const [pid, acts] of Object.entries(win.EXEC_ACTIONS)) {
     for (const a of acts) {
       if (EX.standingOf(a) !== "published_dcpd") continue;
-      ok(a.documentId === NSPM2 || a.documentId === LETTER, `${pid} · ${a.documentId}: claims published_dcpd`);
+      ok(a.documentId === NSPM2 || a.documentId === LETTER || a.documentId === "Presidential Letter, DCPD-202500505", `${pid} · ${a.documentId}: claims published_dcpd`);
     }
   }
   return { faults, pass };

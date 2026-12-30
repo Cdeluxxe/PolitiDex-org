@@ -152,8 +152,18 @@ const row = (key, label, patLabel, extra = {}) => Object.assign({ key, label, pa
   ok(rec.wva.scope === "bundled" && rec.wva.scopeLabel === "OMNIBUS BILLS" && rec.wva.pct === 61, "visitor-chosen Omnibus card shows OMNIBUS BILLS 61 — got " + rec.wva.scopeLabel + " " + rec.wva.pct);
 }
 {
-  // Executive default → ALL ACTIONS.
-  const win = makeWin({ pid: "trump", exec: true, lensScores: { focused: 79, all: 75, bundled: 62 }, coverage: { all: [50, 101] }, counts: { all: 89, focused: 89, bundled: 20 } });
+  // Executive default → BILLS SIGNED OR VETOED.
+  const dflt = makeWin({ pid: "trump", exec: true, lensScores: { focused: 79, all: 75, bundled: 62 }, counts: { all: 89, focused: 89, bundled: 20 } });
+  dflt.PDXVotingRecord.usesExecutiveLenses = pid => pid === "trump";
+  const drec = dflt.PDXShareRecordImage.profileRecord("trump");
+  ok(drec.wva.scopeLabel === "BILLS SIGNED OR VETOED" && drec.wva.pct === 62, "executive card defaults to BILLS SIGNED OR VETOED 62 — got " + drec.wva.scopeLabel + " " + drec.wva.pct);
+  const none = makeWin({ pid: "trump", exec: true, lensScores: { all: 75, bundled: null }, counts: { all: 89, focused: 89, bundled: 0 } });
+  none.PDXVotingRecord.usesExecutiveLenses = pid => pid === "trump";
+  ok(none.PDXShareRecordImage.profileRecord("trump").wva.scope === "all", "executive with no bills falls back to ALL ACTIONS");
+}
+{
+  // Visitor-chosen executive ALL ACTIONS.
+  const win = makeWin({ pid: "trump", exec: true, chosen: true, active: "all", lensScores: { focused: 79, all: 75, bundled: 62 }, coverage: { all: [50, 101] }, counts: { all: 89, focused: 89, bundled: 20 } });
   win.PDXVotingRecord.usesExecutiveLenses = pid => pid === "trump";
   const rec = win.PDXShareRecordImage.profileRecord("trump");
   ok(rec.wva.scopeLabel === "ALL ACTIONS" && rec.wva.pct === 75, "executive card shows ALL ACTIONS 75 — got " + rec.wva.scopeLabel + " " + rec.wva.pct);

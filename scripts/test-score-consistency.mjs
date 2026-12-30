@@ -167,11 +167,10 @@ function braceScan(src, head, label, file) {
 // naming the thing removed, and a harness that cannot tell the tombstone from the
 // body would report the deletion as a regression.
 function profileBody() {
-  // The pledge ledger now lives in the statements fold inside Word vs Action.
-  const start = PROFILES.indexOf("const statementsHtml =");
-  must(start !== -1, "profiles-full.js no longer builds the statements fold");
-  const end = PROFILES.indexOf("window._pdxStatements = ", start);
-  must(end !== -1, "profiles-full.js no longer hands the statements fold to Word vs Action");
+  // The statements fold is retired; scan the profile body from the hero ring on.
+  const start = PROFILES.indexOf("const scoreRing =");
+  must(start !== -1, "profiles-full.js no longer builds the hero scoreRing");
+  const end = PROFILES.length;
   return PROFILES.slice(start, end)
     .replace(/<!--[\s\S]*?-->/g, "")
     .split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
@@ -330,27 +329,12 @@ const [displayScore, promiseState] = (() => {
   // profile now hands `null` where the published figure used to go, and nothing
   // downstream may print either number. So this contract flipped: it used to
   // require the figure be threaded through, and now requires that it isn't.
-  ok(!/_renderFollowThrough\(/.test(BODY) || /_renderFollowThrough\([\s\S]{0,220}?,\s*id,\s*null,\s*pledgeItemized\)/.test(PROFILES),
-    "the profile passes a pledge percentage into _renderFollowThrough again — the\n" +
-    "    published figure is retired, so `null` belongs in that argument and the block\n" +
-    "    must render counts only");
+  ok(!/_renderFollowThrough\(/.test(BODY), "the retired Follow-Through block is back on the profile");
   ok(!/That raw ratio is/.test(PROFILES),
     "the Follow-Through block states a raw ratio again — the pledge lane publishes no\n" +
     "    percentage on any profile now, only kept / broken / pending counts");
 
-  // The "ⓘ How?" popover explains the pledge receipts. It must not quietly work
-  // the retired percentage out longhand — a rate reached by division in a popover
-  // is still a second score competing with ⚖️ Word vs Action.
-  const info = read("like-dislike.js");
-  const calc = info.slice(info.indexOf("window._pdxPromiseInfo"),
-    info.indexOf("pdx-pinfo-formula-eq"));
-  must(calc.length > 400, "like-dislike.js no longer builds the promise explainer's calc line");
-  ok(!/_pdxDisplayScore/.test(calc),
-    "the promise explainer reads the display score again — it reports counts only, for\n" +
-    "    every record, so no popover can reintroduce the retired pledge rate");
-  ok(!/% raw/.test(calc.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n")),
-    "the promise explainer labels a ratio as the raw figure again — there is no ratio\n" +
-    "    left to label");
+  ok(!/window\._pdxPromiseInfo/.test(read("like-dislike.js")), "the retired pledge explainer is back");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -423,7 +407,7 @@ const [displayScore, promiseState] = (() => {
   // And the primary section itself shows what feeds it.
   const wa = read("word-action.js");
   const fh = extractLocalFn(wa, "feedsHtml", "word-action.js");
-  for (const target of ["pdxsec-score", "pdxsec-positions", "pdxsec-official-record"]) {
+  for (const target of ["pdxsec-stated", "pdxsec-positions", "pdxsec-official-record"]) {
     ok(fh.indexOf(target) !== -1,
       `the "what feeds this score" panel no longer points at #${target} — the reader\n` +
       "    cannot get from the one score back to the evidence under it");
@@ -652,7 +636,7 @@ const [displayScore, promiseState] = (() => {
 // Contract 5 — the three lanes are mounted, named and separately addressable
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  for (const anchor of ["pdxsec-score", "pdxsec-official-record", "pdxsec-saydo"]) {
+  for (const anchor of ["pdxsec-wordaction", "pdxsec-official-record", "pdxsec-saydo"]) {
     ok(BODY.indexOf(anchor) !== -1 || PROFILES.indexOf(anchor) !== -1,
       `the profile no longer mounts #${anchor} — one of the three record lanes is gone`);
   }
@@ -788,11 +772,7 @@ const [displayScore, promiseState] = (() => {
     "    lane \"Promise Follow-Through\" / \"Promises Kept\" so one number has one name");
   ok(/Promise Follow-Through/.test(PROFILES),
     "the canonical promise-lane name is gone from profiles-full.js");
-  // The lane's "big number" is retired: it has counts and a verdict phrase now,
-  // so what has to survive is the COUNT labelling, not a labelled percentage.
-  ok(/Statements checked against the record/.test(PROFILES) && /Pending ones are not counted/.test(PROFILES),
-    "the statements fold no longer labels its counts — with the percentage retired, the\n" +
-    "    kept / broken / pending counts are the whole finding and must be named");
+  ok(!/Statements checked against the record|Pending ones are not counted/.test(BODY), "the retired statements fold is back");
   ok(!/Promise % = Kept ÷ \(Kept \+ Broken\)/.test(PROFILES),
     "the Deep Dive states the retired Promise % formula again — there is no published\n" +
     "    pledge percentage for it to explain");
@@ -819,9 +799,7 @@ const [displayScore, promiseState] = (() => {
     "the Word vs Action section is mounted more than once on a profile — one read, one place");
   const waAt = PROFILES.indexOf("PDXWordAction.sectionHtml(");
   must(waAt !== -1, "profiles-full.js no longer mounts the Word vs Action section");
-  ok(PROFILES.indexOf('id="pdxsec-score"') !== -1 && /statementsHtml\(pid\)/.test(WA),
-    "the statements fold is no longer carried inside the Word vs Action section, so the ledger\n" +
-    "    would stand apart from the standard that contains it");
+  ok(!/id="pdxsec-score"/.test(PROFILES) && !/statementsHtml/.test(WA), "a separate pledge ledger is mounted again");
 
   // Separately addressable, like the other lanes.
   ok(/id="pdxsec-wordaction"/.test(WA),

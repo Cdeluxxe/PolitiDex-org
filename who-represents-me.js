@@ -540,10 +540,7 @@
   function seatWva(pid) {
     var d = pid && window.CMP_DATA && window.CMP_DATA[pid];
     if (!d || d.score == null || d.score === '' || isNaN(Number(d.score))) return '';
-    var kept = Number(d.kept) || 0, broken = Number(d.broken) || 0, pending = Number(d.pending) || 0;
-    var sub = (kept || broken || pending)
-      ? kept + ' kept \u00b7 ' + broken + ' broken'
-      : 'Word vs. Action';
+    var sub = 'Word vs. Action';
     return '<span class="wrm-wva" title="Word vs. Action score ' + esc(String(d.score)) + '">' +
       '<span class="wrm-wva-k">Word vs. Action</span>' +
       '<span class="wrm-wva-score">' + esc(String(Math.round(Number(d.score)))) + '<small class="wrm-wva-pct">%</small></span>' +

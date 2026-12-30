@@ -26,7 +26,7 @@
  ],
  "summary": {
   "politicians": 208,
-  "pages": 272,
+  "pages": 273,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -2793,6 +2793,13 @@
     "label": "Trump's Truth — Truth Social post, Mar. 15, 2025",
     "keys": [
      "yemen_policy"
+    ]
+   },
+   {
+    "url": "https://www.trumpstruth.org/statuses/44088",
+    "label": "Trump's Truth — Truth Social post, Dec. 27, 2026",
+    "keys": [
+     "remittance_restrictions"
     ]
    }
   ],

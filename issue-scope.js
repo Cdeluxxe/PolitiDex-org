@@ -123,22 +123,26 @@
     iran_policy: {
       inn: 'Measures whose own text names Iran as the subject: hostilities and strikes against Iran, sanctions on Iran, the nuclear agreement, and war-powers resolutions directed at hostilities with Iran.',
       out: 'A war-powers resolution about another theatre, or naming none, even though it sits on the same chips (Congress and War Powers, Diplomacy & Restraint, Peace Through Strength). Also out: an Israel measure that names Iran only as an adversary, which stays on Support for Israel.',
-      note: 'Added in September 2026 alongside the restraint, war powers and defense topics, not in place of them, so every action here still counts on those topics too. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in September 2026 alongside the restraint, war powers and defense topics, not in place of them, so every action here still counts on those topics too. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = sanctions, pressure or military action against Iran’s government. Opposes = ease sanctions and pressure on Iran, engage with it, or end U.S. hostilities against it.'
     },
     ukraine_policy: {
-      inn: 'Measures whose own text names Ukraine as the subject: security assistance and supplemental appropriations for Ukraine, bars on that assistance, and war-powers or executive acts directed at Ukraine.',
+      inn: 'Measures whose own text names Ukraine as the subject: security assistance and supplemental appropriations for Ukraine, bars on that assistance, and executive acts that tighten or ease pressure on Russia over Ukraine.',
       out: 'A defense bill or appropriation that carries a Ukraine line among many others, and the Israel supplemental offered as the alternative to the Ukraine package. Those keep their Peace Through Strength, Strategic Engagement and Diplomacy & Restraint readings and get no Ukraine row.',
-      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = aid to Ukraine and sanctions on Russia. Opposes = cut or block aid to Ukraine, or ease pressure on Russia.'
     },
     yemen_policy: {
-      inn: 'Measures whose own text names Yemen as the subject: hostilities in Yemen and war-powers resolutions directed at them.',
+      inn: 'Measures whose own text names Yemen as the subject: military action and pressure against the Houthis, hostilities in Yemen, and war-powers resolutions directed at them.',
       out: 'A war-powers resolution about another theatre, or naming none, even though it sits on the same chips. The Iran war-powers resolution (S.J. Res. 68) stays on Iran.',
-      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in September 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength and Iran, not in place of any of them. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = U.S. military action and pressure against the Houthis. Opposes = end or oppose U.S. military action and pressure against the Houthis.'
     },
     venezuela_policy: {
-      inn: 'Acts whose own text names Venezuela as the subject: war-powers resolutions directed at hostilities within or against Venezuela, duties on countries that import Venezuelan oil, and the custody of Venezuelan oil revenue.',
+      inn: 'Acts whose own text names Venezuela as the subject: war-powers resolutions directed at hostilities within or against Venezuela, sanctions on the government and its institutions, and duties on countries that import Venezuelan oil.',
       out: 'A war-powers resolution naming no theatre, a cartel proclamation covering the whole hemisphere, and a defense or appropriations bill that carries a Venezuela line among many. Those keep their Congress and War Powers, Diplomacy & Restraint and Peace Through Strength readings and get no Venezuela row.',
-      note: 'Added in October 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength, America First and Tariffs & Trade Authority, not in place of any of them. The name is a country, so it does not by itself say which side a vote is on.'
+      note: 'Added in October 2026 alongside Congress and War Powers, Diplomacy & Restraint, Peace Through Strength, America First and Congress Controls Tariffs, not in place of any of them. Since December 2026 the name states the side this topic measures.',
+      pole: 'Supports = sanctions, pressure or military action against Venezuela’s government and its institutions, including the state oil company PDVSA, the central bank, the military and state officials, not only Maduro personally. Opposes = ease sanctions and pressure, or end U.S. military action, against Venezuela’s government and its institutions.'
     },
     election_security: {
       inn: 'Safeguards on who votes and how ballots are handled: eligibility verification (documentary proof of citizenship, ID), voter-roll maintenance, ballot chain-of-custody and handling rules, post-election audits and audit conditions on election funding, and enforcement against fraud or non-citizen voting.',
@@ -169,13 +173,15 @@
     },
     states_federal_power: {
       inn: 'The preemption question only: when federal and state authority reach the same subject, whose rule governs. State AI and privacy laws, the California vehicle waiver, a state bank charter, state insurance and hemp rules, western water, who runs the schools.',
-      out: 'Whether a state may sue or enforce against the federal government (States Suing Washington) and who commands the Guard or may direct state officers (Who Commands the National Guard). Both were filed here and both are separate questions — a member can want the state’s rule to govern and still oppose giving state attorneys general a new cause of action. Also out: transferring federal LAND decisions to states and counties, which has its own key.',
-      note: 'Narrowed in August 2026 to one question: whether federal law overrides state law. It used to answer three different questions at once. The title names a direction on purpose, because a neutral “draw a clear line” wording would read as agreement with something both sides of the question support.'
+      out: 'Whether a state may sue or enforce against the federal government (States Suing Washington) and who commands the Guard or may direct state officers (Keep the National Guard Under the Governor). Both were filed here and both are separate questions — a member can want the state’s rule to govern and still oppose giving state attorneys general a new cause of action. Also out: transferring federal LAND decisions to states and counties, which has its own key.',
+      note: 'Narrowed in August 2026 to one question: whether federal law overrides state law. It used to answer three different questions at once. The title names a direction on purpose, because a neutral “draw a clear line” wording would read as agreement with something both sides of the question support.',
+      pole: 'Supports = when federal and state rules cover the same subject, the state’s rule stands. Opposes = the federal rule overrides the state’s rule.'
     },
     civil_service_control: {
       inn: 'One mechanism: the legal classification of executive-branch employees — which positions sit in the competitive service, which are excepted from it, and what removal and adverse-action protections attach to them. An instrument that creates, restores, expands or restricts an at-will, excepted or policy-influencing personnel CATEGORY, or changes the civil-service protections attached to one.',
       out: 'Agency reorganisations with no classification core; headcount cuts and reductions in force, which are about how many people work there rather than what protections the ones who remain hold; hiring-process reform, including probationary periods; federal-sector collective bargaining and union time, which are labour relations under a different chapter; and “drain the swamp” rhetoric with no formal mechanism behind it.',
-      note: 'The title names the direction that expands presidential control, such as moving career policy jobs out of the competitive civil service and its removal protections, because a neutral wording would read as agreement with something both sides of the question support.'
+      note: 'The title names the direction that expands presidential control, such as moving career policy jobs out of the competitive civil service and its removal protections, because a neutral wording would read as agreement with something both sides of the question support.',
+      pole: 'Supports = the President and executive leaders get more power to hire, reassign and remove career government employees. Opposes = career government employees keep their civil-service job protections.'
     },
     checks_balances: {
       inn: 'The general posture only — that Congress and the courts remain a real check on executive power, whoever is president.',
@@ -184,7 +190,8 @@
     },
     war_powers: {
       inn: 'Whether a vote of Congress is required before U.S. forces are committed to hostilities — war-powers resolutions, force authorisations, and the privileged resolutions that force the question.',
-      out: 'Whether to intervene at all (Diplomacy & Restraint). Members hold the two independently: several who want the U.S. out of a conflict on the merits also vote against the war-powers resolution, and several institutionalists want the vote taken and would then vote yes.'
+      out: 'Whether to intervene at all (Diplomacy & Restraint). Members hold the two independently: several who want the U.S. out of a conflict on the merits also vote against the war-powers resolution, and several institutionalists want the vote taken and would then vote yes.',
+      pole: 'Advanced = Congress must authorize before U.S. forces are committed to hostilities. Against = the President may commit forces to hostilities without a vote of Congress.'
     },
     judicial_check: {
       inn: 'The reach of a court’s order against the executive branch — nationwide and universal injunctions, contempt, equitable relief, judge-shopping rules.',
@@ -199,11 +206,13 @@
     },
     state_standing: {
       inn: 'Whether states may take the federal government to court over federal enforcement choices that hit them — standing, causes of action, injunctive relief, mandamus.',
-      out: 'Whose rule governs where federal and state law meet (Whose Rule Governs) and who commands the Guard.'
+      out: 'Whose rule governs where federal and state law meet (Let the State’s Rule Stand) and who commands the Guard.',
+      pole: 'Supports = states may sue the federal government over federal enforcement choices that affect them. Opposes = states may not bring those lawsuits.'
     },
     guard_authority: {
       inn: 'Who commands the National Guard — title 32 and title 10 status, federalisation, governor consent, the Insurrection Act, and directing state officers.',
-      out: 'Whose rule governs where federal and state law meet, and whether a state may sue the federal government.'
+      out: 'Whose rule governs where federal and state law meet, and whether a state may sue the federal government.',
+      pole: 'Supports = governors keep command of their National Guard unless the state consents to federal control. Opposes = the President may take command of a state’s National Guard without the governor’s consent.'
     },
     prop_tax: {
       inn: 'Property taxes as a tax-policy question — relief and caps.',
@@ -547,12 +556,19 @@
       if (!e.note) e.note = f.note;
     });
   });
-  // No polarity sentence is stamped onto the data-center or tariff keys, and that
-  // is not an omission. Four of the six are in the record engine's no-pole table —
-  // their titles state a guardrail position, which is a subject rather than a
-  // proposition the engine will take a side on — so read() prints the refusal for
-  // them, and a "pro-safeguard means advanced" line here would promise a direction
-  // the record is required never to publish.
+  // Sides stated on Dec 29, 2026 for keys that left the no-pole table and have
+  // no argued-out scope of their own (their one-line definition stays in DEFS).
+  var SIDES_POLES = {
+    tariffs_authority: 'Supports = Congress must approve or keep control over tariffs. Opposes = the President may set tariffs on his own without new action by Congress.',
+    homeless: 'Supports = fund housing, shelter and treatment services for people experiencing homelessness. Opposes = cut or limit funding for those services.',
+    medical_freedom: 'Supports = protect personal choice over vaccines and limit government medical mandates. Opposes = keep or allow government vaccine and medical mandates.',
+    crypto_cbdc: 'Supports = back private cryptocurrency with clear federal rules and block a government digital dollar. Opposes = restrict private cryptocurrency or allow a government digital dollar.',
+    datacenter_water: 'Supports = require data centers to disclose and limit their water use so local supplies are protected. Opposes = let data centers use water without added disclosure or limits.',
+    datacenter_power: 'Supports = make data centers pay for the power and grid upgrades they need so other customers’ bills don’t rise. Opposes = let data centers connect without added rules on who pays.',
+    tariffs_prices: 'Supports = cut, exempt or offset tariffs to hold down prices for households and businesses. Opposes = impose or keep tariffs even when they raise prices.',
+    tariffs_growth: 'Supports = use tariffs to protect American industry and jobs and gain leverage in trade. Opposes = lower or remove tariffs in favor of freer trade.'
+  };
+  Object.keys(SIDES_POLES).forEach(function (k) { (SCOPE[k] || (SCOPE[k] = {})).pole = SIDES_POLES[k]; });
   // The five mechanism keys under Congress-as-a-check state their polarity once,
   // together, in the shipped comment: every one of them is a WHO-DECIDES claim, so a
   // member may hold one way on one and the other way on another without any
@@ -563,8 +579,8 @@
   // written out rather than filtered through noPole() at load time on purpose: this
   // file may be parsed before stance-helpers.js publishes its table, and a
   // load-order-dependent stamp is a bug that only shows up in one script order.
-  // war_powers, state_standing and guard_authority sit in that table and get the
-  // refusal instead — read() enforces that precedence whatever is stamped here.
+  // war_powers, state_standing and guard_authority left that table on Dec 29, 2026
+  // and carry their own poles — read() enforces that precedence whatever is stamped here.
   ['judicial_check', 'power_of_purse', 'congress_oversight']
     .forEach(function (k) { if (SCOPE[k] && !SCOPE[k].pole) SCOPE[k].pole = MECH_POLE; });
 

@@ -59,7 +59,8 @@ ok(/class="pdxtree-fam"/.test(panel), "an open branch with a number prints the t
 ok(panel.includes(f.pct + "%"), "…with the family figure");
 ok(/topic score/.test(panel), "…in plain words");
 const face = [...html.matchAll(/<button type="button" class="pdxtree-bface"[\s\S]*?<\/button>/g)].map((m) => m[0]);
-face.forEach((x) => ok(!x.includes("%"), "no closed face carries a percentage"));
+// Dec 29, 2026: Colt asked for the percentage on the node face itself.
+ok(face.some((x) => x.includes('data-pdxtree-nodepct="' + FAM + '"') && x.includes(f.pct + "%")), "the node face carries the percentage");
 ok(!/pdxwa-|pdxst-pct/.test(html), "the tree borrows no Word vs Action markup");
 eq((html.match(/class="pdxtree-fam"/g) || []).length, fs.filter((x) => x.pct !== null).length, "one line per family that earned a number, no more");
 // filters and search print none

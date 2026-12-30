@@ -34,7 +34,7 @@ import { join } from "node:path";
 const PROCEDURAL_TYPES = ["procedural", "motion", "cloture"];
 const yeaBlocksMeasure = (q) => {
   const s = String(q || "").toLowerCase();
-  return s.indexOf("recommit") !== -1 || s.indexOf("to commit") !== -1 || s.indexOf("to table") !== -1;
+  return s.indexOf("recommit") !== -1 || s.indexOf("to commit") !== -1 || s.indexOf("to table") !== -1 || s.indexOf("on the point of order s.j.res. 98") !== -1;
 };
 
 const norm = (n) => String(n || "").replace(/\s+/g, " ").trim();

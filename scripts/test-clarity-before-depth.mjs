@@ -151,6 +151,9 @@ function boot(opts) {
     const body = (opts.mutate && opts.mutate[f]) ? opts.mutate[f](src) : src;
     try { vm.runInContext(body, sandbox, { filename: f }); }
     catch (e) { win.__loadErrors.push(`${f}: ${e.message}`); }
+    // The shipped table is empty since December 2026. List one key in the fixture
+    // so the engine's refusal for a poleless key is still exercised.
+    if (f === "stance-helpers.js" && win._PDX_RD_NO_POLE && !Object.keys(win._PDX_RD_NO_POLE).length) win._PDX_RD_NO_POLE.guard_authority = 1;
   }
   win.PROFILES = win.CMP_DATA;
   win._hasUserLocation = true;

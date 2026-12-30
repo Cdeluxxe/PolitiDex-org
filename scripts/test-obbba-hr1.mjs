@@ -102,6 +102,8 @@ const HOOKUP = {
   medicaid: [60, "yea_opposes"],
   // Key sweep, batch 1 (Dec 2026): H.R. 1's farm provisions, non-primary.
   farm_programs: [45, "yea_supports"],
+  // Exec wave 35 (20270101001122): Sec. 70104, the child tax credit, non-primary.
+  child_tax_credit: [45, "yea_supports"],
 };
 const KEYS = [...Object.keys(WAS), ...Object.keys(NEW)];
 // health_rural, filed both ways by 20270101001041 (Sec. 71401 supports, Secs. 71115-16 opposes).
@@ -331,7 +333,7 @@ for (const [label, search, qs] of QUERIES) {
     ok(got.includes(PAGE), `${label}: "${q}" finds ${NUM}`);
     console.log(`      ${label}: "${q}" → ${NUM} at row ${got.indexOf(PAGE) + 1} of ${got.length}`);
     const a = String(html).split('<a role="option"').find((x) => x.includes(`href="${PAGE}"`)) || "";
-    ok(/\+\d+ of 32 topics/.test(a), `${label}: "${q}" — the result counts the bill's thirty topics`);
+    ok(/\+\d+ of 33 topics/.test(a), `${label}: "${q}" — the result counts the bill's thirty topics`);
   }
 }
 

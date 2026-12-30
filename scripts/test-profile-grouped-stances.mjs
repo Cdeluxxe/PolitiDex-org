@@ -173,30 +173,10 @@ const WEAK = toSpotlightEntry(raw("healthcare", "support", { confidence: 0.45, e
 const r = win.PDXProfileLocker.onBody(JSON.parse(JSON.stringify({ items: { [PID]: [STRONG, WEAK] }, count: 2 })));
 ok(r && r.added === 2, "fixture: both Locker items are ingested");
 const wa = WA.sectionHtml(PID, win.CMP_DATA[PID]) || "";
-const at = wa.indexOf('data-pdxwa-locker-pledges="1"');
-ok(at !== -1, "the open-pledges evidence block renders");
-const blk = wa.slice(at, wa.indexOf("</div>\n", at) === -1 ? at + 6000 : at + 6000);
-const items = [...blk.matchAll(/<div class="pdxwa-line pdxwa-pev"[^>]*>/g)].map((m) => m[0]);
-ok(items.length === 2, `each pledge item is one summary (got ${items.length})`);
-ok(items.some((t) => /data-pdx-stance-side="oppose"/.test(t)) && items.some((t) => /data-pdx-stance-side="support"/.test(t)),
-  "each item carries its stance side for the rail");
-ok(items.some((t) => /data-pdx-locker-strength="weak"/.test(t)), "a weak item is still marked weak");
-const btn = [...blk.matchAll(/<button type="button" class="pdxwa-pev-btn"[^>]*>/g)].map((m) => m[0]);
-ok(btn.length === 2 && btn.every((b) => /aria-expanded="false"/.test(b) && /aria-controls="pdxwa-pev-[^"]+"/.test(b)),
-  "each summary is a button, aria-expanded=false, naming the body it opens");
-ok(/class="pdxwa-said-pat is-oppose">Opposes</.test(blk) && /class="pdxwa-said-pat is-support">Supports</.test(blk),
-  "the summary wears the green / red chip, not plain text");
-ok(!/Supports:|Opposes:/.test(plain(blk)), "no plain 'Supports:' text is left");
-ok(/Show evidence/.test(blk) && !/Hide evidence/.test(blk), "closed items offer Show evidence");
-ok(/class="pdxwa-pev-src">KUT News · Nov 1, 2026</.test(blk), "the summary names the source and date");
-const body = (/<div class="pdxwa-pev-body" id="[^"]+" hidden>[\s\S]*?<\/div>/.exec(blk) || [""])[0];
-ok(body && /Vouchers drain money|Weak excerpt/.test(body), "the quote is inside the hidden body");
-const summary = blk.slice(blk.indexOf('<button type="button" class="pdxwa-pev-btn"'), blk.indexOf("</button>"));
-ok(!/Vouchers drain money|Weak excerpt/.test(summary), "the quote is not in the one-line summary");
-ok(/<b>Pledge:<\/b> Fully fund every public school/.test(blk), "the body still names the pledge it answers");
-ok(/href="https:\/\/example\.org\/kut"[^>]*>KUT News ↗/.test(blk), "the source link is in the body");
-ok(/data-pdxwa-find-go="public_schools"/.test(blk) && /View this stance/.test(blk), "the body points back at the stance card it backs");
-ok(/Pledge:/.test(plain(blk)) && /Fully fund every public school/.test(plain(blk)), "nothing was dropped");
+// The pledge tracker is retired: Locker items on a pledge's issue are ordinary evidence.
+ok(!/data-pdxwa-locker-pledge|pdxwa-pev|Pledge:/.test(wa), "no open-pledges evidence block renders");
+ok(/data-pdxwa-locker-item="public_schools"/.test(wa) && /data-pdxwa-locker-item="healthcare"/.test(wa), "both Locker items still render as ordinary evidence");
+ok(/data-pdx-locker-strength="weak"/.test(wa), "a weak item is still marked weak");
 
 // ── 5 · stylesheet ───────────────────────────────────────────────────────
 section("5. stylesheet");

@@ -1574,7 +1574,7 @@ section("14 · the harvest — every stored did, read against the effect rule");
     const [y, n] = tl;
     const shape = k.startsWith("H.") ? new RegExp(`; the House agreed to it ${y}-${n}\\.$`)
       : y < n ? new RegExp(`^Would have used .+; the Senate refused to discharge it ${y}-${n}\\.$`)
-      : new RegExp(`^Would use .+; the Senate voted ${y}-${n} to discharge it\\.$`);
+      : new RegExp(`^Would have .+; the Senate voted ${y}-${n} to discharge it, then blocked it(?: 47-50)?\\.$`); // both carried discharges were later blocked (2026-01-14, 2026-06-24)
     return shape.test(v) ? "" : `does not end on the archive's tally ${y}-${n} in the shape its outcome allows`;
   };
   must(WAR.length > 0, "no War Powers effect line is stored");
@@ -1714,8 +1714,9 @@ section("14 · the harvest — every stored did, read against the effect rule");
       : shape === "passed" ? `; the ${C(rolls[0])} passed it ${a[0]}-${a[1]}.`
       : shape === "agreed" ? `; the House agreed to it ${a[0]}-${a[1]}.`
       : shape === "suspension failed" ? `; it fell short of two-thirds in the House, ${a[0]}-${a[1]}.`
-      : a[0] < a[1] ? `; the Senate refused to discharge it ${a[0]}-${a[1]}.` : `; the Senate voted ${a[0]}-${a[1]} to discharge it.`;
-    if (shape === "discharge" && (a[0] < a[1]) !== /^Would have\b/.test(v)) return "a discharge vote's tense does not match its outcome";
+      : a[0] < a[1] ? `; the Senate refused to discharge it ${a[0]}-${a[1]}.` : `; the Senate voted ${a[0]}-${a[1]} to discharge it${m === "S.J.Res. 98|119" ? ", then blocked it" : ""}.`;
+    // S.J.Res. 98 carried on discharge and was blocked on 2026-01-14.
+    if (shape === "discharge" && (a[0] < a[1] || m === "S.J.Res. 98|119") !== /^Would have\b/.test(v)) return "a discharge vote's tense does not match its outcome";
     return v.endsWith(tail) ? "" : `does not end on the archive's tally (${tail.slice(2)})`;
   };
   must(PTS.length > 0, "no Peace Through Strength effect line is stored");
@@ -1841,11 +1842,11 @@ section("14 · the harvest — every stored did, read against the effect rule");
     if (!done && !would) return "an act that never became law is written as though it took effect";
     if (done && would) return "an enacted act is written as though it did not take effect";
     const a = tl[0], lost = a[0] < a[1];
-    if ((shape === "rejected" || shape === "discharge") && lost !== /^(?:Proposed|Would have)\b/.test(v)) return "the tense does not match the vote's outcome";
+    if ((shape === "rejected" || shape === "discharge") && (lost || m === "S.J.Res. 98|119") !== /^(?:Proposed|Would have)\b/.test(v)) return "the tense does not match the vote's outcome";
     const tail = shape === "concurred" ? `; the Senate concurred ${a[0]}-${a[1]}.`
       : shape === "agreed" ? `; the House agreed to it ${a[0]}-${a[1]}.`
       : shape === "rejected" ? `; the House rejected it ${a[0]}-${a[1]}.`
-      : lost ? `; the Senate refused to discharge it ${a[0]}-${a[1]}.` : `; the Senate voted ${a[0]}-${a[1]} to discharge it.`;
+      : lost ? `; the Senate refused to discharge it ${a[0]}-${a[1]}.` : `; the Senate voted ${a[0]}-${a[1]} to discharge it${m === "S.J.Res. 98|119" ? ", then blocked it" : ""}.`;
     return v.endsWith(tail) ? "" : `does not end on the archive's tally (${tail.slice(2)})`;
   };
   must(DR.length > 0, "no Diplomacy & Restraint effect line is stored");
@@ -2019,7 +2020,7 @@ section("14 · the harvest — every stored did, read against the effect rule");
     const v = EFFECT[k] || "";
     eq(harvestFault(v), "", `${k}: the Venezuela effect line`);
     ok(/^S\.J\.Res\. (?:90|98)\|119\|venezuela_policy$/.test(k), `${k}: outside the slice's two pairs`);
-    ok(/^Would\b/.test(v) && /Venezuela/.test(v) && /; the Senate (?:refused to discharge it|voted) \d+-\d+(?: to discharge it)?\.$/.test(v), `${k}: does not open "Would", name Venezuela and end on its discharge roll`);
+    ok(/^Would\b/.test(v) && /Venezuela/.test(v) && /; the Senate (?:refused to discharge it|voted) \d+-\d+(?: to discharge it, then blocked it)?\.$/.test(v), `${k}: does not open "Would", name Venezuela and end on its discharge roll`);
     const m = k.split("|").slice(0, 2).join("|");
     ok(!Object.keys(EFFECT).some((j) => j !== k && j.startsWith(m + "|") && EFFECT[j] === v), `${k}: is another leaf's line for the same act`);
   }

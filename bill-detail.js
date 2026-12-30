@@ -66,9 +66,24 @@
 
   var STATUS = {
     introduced: 'Introduced', passed_house: 'Passed House', passed_senate: 'Passed Senate',
-    enacted: 'Enacted', failed: 'Failed', vetoed: 'Vetoed', pending: 'Pending'
+    enacted: 'Enacted', failed: 'Failed', vetoed: 'Passed Congress, vetoed', pending: 'Pending',
+    passed_both: 'Passed both chambers', adopted: 'Adopted', agreed_to: 'Adopted', confirmed: 'Confirmed'
   };
-  function statusLabel(s) { return STATUS[s] || (s ? String(s).replace(/_/g, ' ') : ''); }
+  function plainStatus(st, m) {
+    st = String(st || ''); m = m || {};
+    var num = String(m.number || m.n || ''), type = String(m.measureType || m.type || ''), ch = String(m.chamber || m.c || '').toLowerCase();
+    var sit = String(m.sit || m.sitting || m.congress || m.s || '');
+    if (st === 'vetoed') return (ch && !/^(house|senate|joint|executive)$/.test(ch)) || (sit && !/^\d+$/.test(sit)) ? 'Passed the Legislature, vetoed' : 'Passed Congress, vetoed';
+    if ((st === 'enacted' || st === 'issued') && (ch === 'executive' || /^(executive_order|proclamation|memorandum|directive|executive_action)$/.test(type))) return 'Issued';
+    if (/^[HS]\.?\s*Con\.?\s*Res/i.test(num)) {
+      if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return "Adopted (doesn't go to the president)";
+      if (st === 'passed_house') return 'Passed House';
+      if (st === 'passed_senate') return 'Passed Senate';
+    }
+    if (st === 'agreed_to' || st === 'adopted') return 'Adopted';
+    return '';
+  }
+  function statusLabel(s, m) { return (m && plainStatus(s, m)) || STATUS[s] || (s ? String(s).replace(/_/g, ' ') : ''); }
   // Exact match, and a state chamber is in the table. The chain this replaced
   // fell through to `(c || '')` for anything it did not name, so a Utah measure
   // printed the bare stored value — 'utah house', lowercase, mid-sentence. The
@@ -475,6 +490,8 @@
         break;
       }
     }
+    // Single-clause joint resolutions, in step with netlify/lib/bill-section-link.mjs.
+    if (base === 'https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm') cite = { label: 'Resolving clause', frag: 'That the Congress disapproves' };
     var url = isText && cite && raw.indexOf('#') === -1 ? raw + '#:~:text=' + encodeURIComponent(cite.frag) : raw;
     var label = isText ? (cite ? 'Read ' + cite.label + ' in bill text' : 'Read in bill text')
       : (cite ? 'View official source (' + cite.label + ')' : 'View official source');
@@ -1302,9 +1319,7 @@
     if (stage && TL_STAGE_MOTION[stage] != null && !/^(?:introduced|referred|reported)/i.test(s)) return TL_STAGE_MOTION[stage];
     return 0;
   }
-  var TL_NO_POLE = { guard_authority: 1, states_federal_power: 1, war_powers: 1, tariffs_authority: 1, civil_service_control: 1,
-    state_standing: 1, homeless: 1, medical_freedom: 1, crypto_cbdc: 1, datacenter_water: 1, datacenter_power: 1,
-    tariffs_prices: 1, tariffs_growth: 1, iran_policy: 1, ukraine_policy: 1, yemen_policy: 1, venezuela_policy: 1 };
+  var TL_NO_POLE = {};
   function tlNoSide(k) {
     k = String(k || '');
     // The no-pole list stance-helpers.js publishes; bill.html does not load that
@@ -2419,7 +2434,7 @@
       if (meta && meta.contested) contested++;
     });
     if (contested) chips.push('<span class="bd-glance bd-glance-contested">⚖ ' + contested + ' contested in court</span>');
-    if (m.status) chips.push('<span class="bd-glance">🚦 ' + esc(statusLabel(m.status)) + '</span>');
+    if (m.status) chips.push('<span class="bd-glance">🚦 ' + esc(statusLabel(m.status, m)) + '</span>');
     return chips.length ? '<div class="bd-glance-row">' + chips.join('') + '</div>' : '';
   }
 
@@ -2435,7 +2450,7 @@
       title: m.shortTitle || m.title || m.number || 'Bill', status: m.status || '', chamber: m.chamber || '',
       source: m.source || null
     };
-    var status = m.status ? '<span class="bd-status bd-s-' + esc(m.status) + '">' + esc(statusLabel(m.status)) + '</span>' : '';
+    var status = m.status ? '<span class="bd-status bd-s-' + esc(m.status) + '">' + esc(statusLabel(m.status, m)) + '</span>' : '';
     var omni = issues.length >= 2 ? '<span class="bd-omnibadge">📦 Omnibus · ' + issues.length + ' issues</span>' : '';
     // The chamber-and-sitting line and the link to the official record used to be
     // built here as well. Both are identity, both are now rows of the identity
@@ -2717,7 +2732,7 @@
   // useful and fully sourced — the header, summary, the issue breakdown (each issue
   // links to its Spotlight) and the official record — instead of a dead end.
   function liteBodyHtml(card) {
-    var status = card.status ? '<span class="bd-status bd-s-' + esc(card.status) + '">' + esc(statusLabel(card.status)) + '</span>' : '';
+    var status = card.status ? '<span class="bd-status bd-s-' + esc(card.status) + '">' + esc(statusLabel(card.status, card)) + '</span>' : '';
     // THE FALLBACK IS NOT A LESSER LEDGER. This body renders when the live measure
     // cannot be fetched, and it used to put `primaryIssue` at the head of the chip
     // row — the same crowning the live path stopped doing, surviving in the path a

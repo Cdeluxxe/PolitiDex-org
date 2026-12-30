@@ -951,8 +951,11 @@ const SOFT = {
   // ── The acceptance, named ────────────────────────────────────────────────────
   const execRows = mounts.find(([n]) => n === EXEC + ' letterhead')[1];
   const hexFor = (k) => (execRows.find((r) => r.key === k) || {}).hex || '';
-  const border = execRows.find((r) => /border|immig|deport/.test(r.key));
-  const energy = execRows.find((r) => /energy|climate|enviro/.test(r.key));
+  // Which rows lead the letterhead moves with the record (tariff rows took over
+  // in December 2026), so fall back to any two rows from different core issues.
+  const coreOf = (r) => win.PDXIssueColors.coreKeyFor(r.key);
+  const border = execRows.find((r) => /border|immig|deport/.test(r.key)) || execRows.find((r) => r.hex);
+  const energy = execRows.find((r) => /energy|climate|enviro/.test(r.key)) || execRows.find((r) => r.hex && border && coreOf(r) !== coreOf(border));
   must(border && energy,
     `the ${EXEC} letterhead no longer lists a border row and an energy row — the acceptance case is gone`);
   ok(border.hex && energy.hex && border.hex !== energy.hex,

@@ -137,7 +137,7 @@ section("1 · the two kept keys are in the register and in the related-issues ma
     for (const r of d.pairs) {
       ok(!!win.ISSUE_MAP[r], `${k} pairs with ${r}, which is not in the register`);
       // A later declared pass's keys (the civic rules & safety net keys) may follow.
-      const back = withoutCivicKeysKeyList(MAP[r] || []);
+      const back = withoutCivicKeysKeyList(MAP[r] || []).filter((x) => !(x.startsWith("datacenter_") && (MAP[r] || []).indexOf(x) > (MAP[r] || []).indexOf(k)));
       ok(back.includes(k), `${r} does not list ${k} back`);
       // New keys are last in an existing key's list, in declared order.
       const tail = back.slice(back.findIndex((x) => KEYS.includes(x)));

@@ -43,7 +43,7 @@ ok(w("pledge") === 1 && w("position") === 1 && w("branding") === 1, "word-action
 ok(!/Counts (most|more|least)/.test(wa), "word-action.js has no 'Counts most / more / least' tier wording");
 ok(!/tracked promise ×3|stated position ×2|branding ×1/i.test(visible), "About: no x3 / x2 / x1 tier weights");
 ok(!/counts less than a stated position|counts more\. A signature|Only a tracked promise[^.]*counts more/.test(visible), "About: no tier says one kind of word counts more or less");
-ok(/Every promise, position and campaign issue counts the same/.test(visible), "About: says every promise, position and campaign issue counts the same");
+ok(/Every position and campaign issue counts the same/.test(visible), "About: says every position and campaign issue counts the same");
 ok(!/counting 3×|counted 2×|counted 1×|the lightest word there is|heaviest/.test(wa + learn), "word-action.js and pdx-learn.js do not rank kinds of word");
 ok(/tier = 'position';/.test(wa) && !/promoted \? 'pledge'/.test(wa), "stated positions are never moved up to the pledge tier");
 // "The number" card: the percentage is the average of each tested issue's own

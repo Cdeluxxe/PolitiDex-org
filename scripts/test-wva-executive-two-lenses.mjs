@@ -124,11 +124,11 @@ for (const pid of executive) {
   eq(s.all.exactPct, direct.exactPct, pid + " All Actions is the direct whole-record score");
   eq(s.all.exactPct, 73.25, pid + " All Actions is not blended");
   eq(s.all.word, "Mostly backs it up", pid + " uses five-tier labels");
-  eq(s.focused, null, pid + " has no Focused score");
+  eq(typeof s.focused.pct, "number", pid + " keeps an internal Focused figure that the UI never lists");
   eq(s.dropDelta, null, pid + " has no third blended score");
   eq(s.bundled.exactPct, 50, pid + " Bills score uses only signings and vetoes");
   const cmp = BF.executiveCompareHtml(pid);
-  eq([...cmp.matchAll(/data-pdx-exec-compare="([^"]+)"/g)].map(m => m[1]), ["all", "bundled"], pid + " compare shows the same two scores");
+  eq([...cmp.matchAll(/data-pdx-exec-compare="([^"]+)"/g)].map(m => m[1]), ["bundled", "all"], pid + " compare shows the same two scores, bills first");
   assert.ok(cmp.includes("All Actions") && cmp.includes("Bills Signed or Vetoed") && cmp.includes("73%") && cmp.includes("50%")); checks++;
 }
 
@@ -146,6 +146,30 @@ for (const pid of ["rep", "sen", "judge", "statejudge", "chamber", "vp"]) {
   eq(BF.executiveCompareHtml(pid), null, pid + " compare remains standard");
   eq(VR.isBillDecision({ kind: "vote", action: "signed" }), false, "a roll call is never an executive bill decision");
 }
+
+// Default lens: the shared bills lane (Colt, Dec 29, 2026).
+Object.assign(ui, { PROFILE_DEFAULT_LENS: "focused", EXECUTIVE_DEFAULT_LENS: "bundled", lensChosenByUser: false, defaultAppliedFor: null, scoreStillSettling: () => false });
+vm.runInContext(["activeLens", "executiveBillsScored", "applyProfileDefaultLens", "ensureValidLens"].map(extract).join("\n"), ui);
+for (const pid of executive) {
+  VR.setBillFocusLens("all");
+  ui.applyProfileDefaultLens(pid);
+  eq(ui.ensureValidLens(pid), "bundled", pid + " profile opens on Bills Signed or Vetoed");
+  eq(BF.comparisonLens(pid), "bundled", pid + " compares on Bills Signed or Vetoed");
+  eq(BF.comparisonRead(pid, win.PDXWordAction.read(pid)).pct, 50, pid + " compare figure is the bills score");
+  ui.lensChosenByUser = true; VR.setBillFocusLens("all"); ui.applyProfileDefaultLens(pid);
+  eq(VR.billFocusLens(), "all", pid + " All Actions stays one tap away");
+  ui.lensChosenByUser = false;
+}
+for (const pid of ["rep", "sen", "judge", "statejudge"]) {
+  ui.applyProfileDefaultLens(pid);
+  eq(VR.billFocusLens(), "focused", pid + " still opens on Focused bills");
+  eq(BF.comparisonLens(pid), "all", pid + " compare lens is unchanged");
+}
+win.CMP_DATA.nobills = { name: "No bills", office: "Governor" };
+VR.noteMember("nobills", [record("nobills", "executive_order", "issued", 1)]);
+ui.applyProfileDefaultLens("nobills");
+eq(VR.billFocusLens(), "all", "an executive with no bills opens on All Actions");
+eq(BF.comparisonLens("nobills"), "all", "and compares on All Actions");
 
 for (const f of ["compare-table.js", "compare-tray.js"]) {
   assert.ok(R(f).includes("executiveCompareHtml"), f + " uses the shared executive comparison"); checks++;

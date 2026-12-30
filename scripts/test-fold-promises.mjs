@@ -1,7 +1,6 @@
-// Promises folded into Word vs Action (display only): no separate Promises section,
-// tile, bar or drawer; the kept / broken / pending items read as "Statements checked
-// against the record" inside Word vs Action; old promise anchors land on Word vs
-// Action; scoring code is untouched.
+// The separate pledge tracker is retired (December 2026): no Promises section, tile,
+// bar, drawer or statements fold; old promise anchors land on Word vs Action;
+// the stored items still feed scoring.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -19,21 +18,19 @@ t("no separate Promises section, title, tile, LED bar or drawer", () => {
   assert.doesNotMatch(PF, /PDXSP:dw:promises/);
   assert.doesNotMatch(CSS, /\.pdx-gm-k-led|\.pdx-gm-seg/);
 });
-t("the ledger reads as 'Statements checked against the record', closed by default", () => {
-  assert.match(PF, /id="pdxsec-statements"/);
-  assert.match(PF, /<!--PDXSP:lid id="wa-stmts" label="Statements checked against the record[^"]*" defer-->/);
-  assert.match(PF, /class="pdx-pl-group" style="--pl:\$\{g\.color\};"/);
-  assert.match(PF, /class="pdx-pl-v"/, "each row shows its verdict");
-  assert.match(CSS, /\.pdxwa-stmts \.pdx-pl-row \{/);
+t("the retired pledge tracker renders nothing: no statements fold, rows or tally", () => {
+  for (const re of [/id="pdxsec-statements"/, /id="wa-stmts"/, /class="pdx-pl-row/, /class="pdx-pl-v"/, /window\._renderFollowThrough = /, /window\.pdxFilterPromises = /, /window\._pdxStatements/, /sec\.type === 'deepdive'/, /window\._pdxPromiseTally = /])
+    assert.doesNotMatch(PF, re);
+  assert.doesNotMatch(PF, /if \(false/);
 });
-t("Word vs Action carries the fold, display only", () => {
-  assert.match(WA, /return html \+ statementsHtml\(pid\) \+ statedListHtml\(pid\);/);
-  const fn = WA.slice(WA.indexOf("function statementsHtml(pid)"), WA.indexOf("function statementsHtml(pid)") + 300);
-  assert.doesNotMatch(fn, /weight|score|pct|read\(/i, "the hand-off reads no scoring");
+t("Word vs Action carries no statements fold but still reads the stored items", () => {
+  assert.match(WA, /return html \+ statedListHtml\(pid\);/);
+  assert.doesNotMatch(WA, /Pledges kept and broken/);
+  assert.match(WA, /pledge-tracked/);
 });
 t("old promise anchors land on Word vs Action", () => {
   const j = PF.slice(PF.indexOf("window._pdxNavJump = function"), PF.indexOf("window._pdxNavJump = function") + 1800);
-  for (const id of ["pdx-promise-section", "pdxsec-promise-tracker", "promises", "pdxsec-promises"]) assert.ok(j.includes("'" + id + "'"), id);
+  for (const id of ["pdxsec-score", "pdx-promise-filter", "pdx-promise-section", "pdxsec-promise-tracker", "promises", "pdxsec-promises"]) assert.ok(j.includes("'" + id + "'"), id);
   assert.match(j, /targetId = 'pdxsec-wordaction'/);
   assert.match(SP, /'pdxsec-statements': 'verdict'/);
 });
@@ -42,9 +39,5 @@ t("a scale (WORD / ACTION pans) is the big Word vs Action icon; the old swords a
   assert.doesNotMatch(PF, /_PDX_GM_SWORDS\b/);
   assert.doesNotMatch(PF, /_PDX_GM_SCALE\b/);
   assert.match(PF, /'\\u2694\\uFE0F'/, "the small icon is the crossed swords emoji");
-});
-t("the fold copy names no party and no split", () => {
-  const b = PF.slice(PF.indexOf("const statementsHtml ="), PF.indexOf("window._pdxStatements = "));
-  assert.doesNotMatch(b, /bipartisan|Republican|Democrat|\bGOP\b|party/i);
 });
 console.log("\n✓ fold-promises: " + n + " checks passed");

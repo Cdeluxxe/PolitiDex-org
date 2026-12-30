@@ -9,7 +9,9 @@
   var rows = {
     "andrea_salinas": {"name":"Andrea Salinas","office":"U.S. Representative","state":"Oregon · OR-06","party":"D"},
     "bruce_starr": {"name":"Bruce Starr","office":"Oregon State Senator","state":"Oregon","district":"SD 12","party":"R"},
+    "christine_drazan": {"name":"Christine Drazan","office":"Oregon State Senator","state":"Oregon","district":"SD 26","party":"R"},
     "cliff_bentz": {"name":"Cliff Bentz","office":"U.S. Representative","state":"Oregon · OR-02","party":"R"},
+    "david_smith": {"name":"David Brock Smith","office":"Oregon State Senator","state":"Oregon","district":"SD 1","party":"R"},
     "janelle_bynum": {"name":"Janelle S. Bynum","office":"U.S. Representative","state":"Oregon · OR-05","party":"D"},
     "julie_fahey": {"name":"Julie Fahey","office":"State House Speaker","state":"Oregon","party":"D"},
     "kayse_jama": {"name":"Kayse Jama","office":"Oregon State Senator","state":"Oregon","district":"SD 24","party":"D"},
