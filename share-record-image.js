@@ -1791,9 +1791,10 @@
           y += 76 + 14;
           if (topicChips.length) y = chips(topicChips, hx, y, hw) + 12;
         }
-        if (tli && tli.strengthWords) {
+        var tliWords = tli && (TL.statementStrength && rec.issueKey ? (TL.statementStrength(rec.pid, rec.issueKey) || {}).label : tli.strengthWords);
+        if (tliWords) {
           var nFlip = TL.flipsFor(rec.pid).length;
-          text(tli.strengthWords + (nFlip ? ' · Changed stances: ' + nFlip : ''), hx, y + 20, '600 24px ' + COND, INK2, 'left');
+          text(tliWords + (nFlip ? ' · Changed stances: ' + nFlip : ''), hx, y + 20, '600 24px ' + COND, INK2, 'left');
           y += 40;
         }
       } else if (topicChips.length) {
@@ -4507,7 +4508,8 @@
         else if (/^opposes$/i.test(side)) { kind = 'opp'; side = shareTL.phrase(key, 'oppose'); }
       }
       var cov = clean(r.covText || (r.hasStance === false ? 'No stated stance · voting record only' : 'Stated stance on file'));
-      if (shareInfo && shareInfo.strengthWords) cov += ' · ' + shareInfo.strengthWords;
+      var shareWords = shareInfo && (shareTL.statementStrength ? (shareTL.statementStrength(id, key) || {}).label : shareInfo.strengthWords);
+      if (shareWords) cov += ' · ' + shareWords;
       return {
         key: key,
         label: lbl,
