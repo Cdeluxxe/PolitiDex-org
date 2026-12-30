@@ -29,24 +29,48 @@
   var doc = root.document;
   if (!doc) return;
 
-  // Brand-new visitor on a page that shows the "Welcome to PolitiDex" popup:
-  // hold that popup from the very first moment so the Compass Truth intro can
-  // play first and then hand off to it. Released when the handoff happens.
+  // Visit kind, same keys and rule as first-visit-coach.js: decided once per
+  // browser session, then the last-visit stamp moves to now. 'first' = never
+  // been here, 'lapsed' = back after WELCOME_LAPSE_DAYS or more away.
+  var VISIT_KIND = '';
+  try {
+    var vk = root.sessionStorage.getItem('pdx_visit_kind') || '';
+    if (vk === 'first' || vk === 'lapsed' || vk === 'returning') VISIT_KIND = vk;
+    else {
+      var nowMs = Date.now();
+      var prevMs = parseInt(root.localStorage.getItem('pdx_last_visit_at') || '0', 10) || 0;
+      var cRaw = root.localStorage.getItem('pdx_coach_seen');
+      var cObj = cRaw ? JSON.parse(cRaw) : null;
+      var beenHere = !!prevMs || !!(cObj && typeof cObj === 'object' && ((parseInt(cObj.shows, 10) || 0) > 0 || cObj.never || cObj.v !== 3));
+      if (!beenHere) VISIT_KIND = 'first';
+      else if (prevMs && nowMs - prevMs >= 30 * 86400000) VISIT_KIND = 'lapsed';
+      else VISIT_KIND = 'returning';
+      root.sessionStorage.setItem('pdx_visit_kind', VISIT_KIND);
+      if (VISIT_KIND === 'lapsed') root.sessionStorage.setItem('pdx_welcome_lapse', '1');
+      root.localStorage.setItem('pdx_last_visit_at', String(nowMs));
+    }
+  } catch (e) { VISIT_KIND = VISIT_KIND || 'returning'; }
+
+  // First visit (or a lapsed return) on a page that shows the "Welcome to
+  // PolitiDex" popup: hold that popup from the very first moment so the
+  // Compass card can show first, alone. Released when the card hands off.
   try {
     var earlyPath = String((root.location && root.location.pathname) || '/').toLowerCase();
     var earlyFile = earlyPath.replace(/\/+$/, '').split('/').pop() || '';
     var earlyPublic = !(earlyFile === 'compass' || earlyFile === 'compass.html' || /^admin/.test(earlyFile) || earlyFile === 'crawler.html');
     if (earlyPublic && doc.querySelector('script[src="/first-visit-coach.js"]')) {
-      var seenRaw = root.localStorage.getItem('pdx_compass_intro_seen_v1');
       var setRaw = root.localStorage.getItem('pdx_compass_overlay_settings_v1');
       var setObj = setRaw ? JSON.parse(setRaw) : {};
+      var compassOn = setObj.floating !== false && setObj.welcome !== false && setObj.defaultMode !== 'quiet';
       var coachRaw = root.localStorage.getItem('pdx_coach_seen');
       var coachObj = coachRaw ? JSON.parse(coachRaw) : null;
-      var coachDone = !!(coachObj && typeof coachObj === 'object' && coachObj.v === 3 && (coachObj.never || (parseInt(coachObj.shows, 10) || 0) >= 5));
+      var coachNever = !!(coachObj && typeof coachObj === 'object' && coachObj.never);
+      var coachShown = !!(coachObj && typeof coachObj === 'object' && (coachObj.v !== 3 || (parseInt(coachObj.shows, 10) || 0) > 0));
+      var lapseOwed = false;
+      try { lapseOwed = root.sessionStorage.getItem('pdx_welcome_lapse') === '1'; } catch (e2) {}
       var visitShown = !!root.sessionStorage.getItem('pdx_coach_visit');
-      // Welcome is no longer held back: Compass is woven into the Welcome
-      // screen itself and stays reachable while it is open.
-      void seenRaw; void coachDone; void visitShown;
+      var welcomeDue = !coachNever && !visitShown && (!coachShown || lapseOwed);
+      if (compassOn && welcomeDue) doc.documentElement.setAttribute('data-pdx-compass-hold-welcome', 'true');
     }
   } catch (e) {}
 
@@ -5862,96 +5886,6 @@
     if (keepWelcomed !== false) markWelcomed(true);
   }
 
-  function playIntro() {
-    if (!ui) return;
-    markWelcomed(true);
-    if (prefersReducedMotion()) {
-      showWelcome({ withIntro: true });
-      offerHandoff();
-      return;
-    }
-    introActive = true;
-    ui.root.setAttribute('data-mode', 'intro');
-    var truth = findTruthElement();
-    var vw = root.innerWidth || 1024;
-    var vh = root.innerHeight || 768;
-    var cx, cy, size;
-    bloomEl = doc.createElement('div');
-    bloomEl.className = 'pdx-co-truth-bloom';
-    bloomEl.setAttribute('aria-hidden', 'true');
-    bloomEl.setAttribute('data-truth-source', truth.fallback ? 'fallback' : 'page');
-    bloomEl.textContent = 'TRUTH';
-    if (truth.fallback) {
-      bloomEl.classList.add('is-fallback');
-      cx = vw / 2; cy = vh * 0.38;
-    } else {
-      var r = truth.el.getBoundingClientRect();
-      cx = r.left + r.width / 2;
-      cy = r.top + r.height / 2;
-      truthSourceEl = truth.el;
-      truthSourceEl.classList.add('pdx-co-truth-source');
-      bloomEl.style.fontSize = Math.max(28, Math.min(74, r.height * 0.9)) + 'px';
-    }
-    bloomEl.style.left = cx + 'px';
-    bloomEl.style.top = cy + 'px';
-    doc.body.appendChild(bloomEl);
-
-    // Step 1 (0–0.8 s): Truth blooms from small to bold gold.
-    requestAnimationFrame(function () { requestAnimationFrame(function () { if (bloomEl) bloomEl.classList.add('is-bloom'); }); });
-
-    // Step 2 (0.8–1.6 s): orb glides so its North point aims at Truth.
-    later(function () {
-      if (!introActive) return;
-      var orbRect = ui.orb.getBoundingClientRect();
-      size = orbRect.width || 64;
-      var startLeft = orbRect.left, startTop = orbRect.top;
-      var dist = size * 1.9;
-      var tx = cx, ty = cy + dist;
-      if (ty + size > vh - 8) { ty = cy - dist - size; }
-      tx = Math.max(8, Math.min(vw - size - 8, tx - size / 2));
-      ty = Math.max(8, Math.min(vh - size - 8, ty));
-      ui.root.setAttribute('data-intro', 'glide');
-      ui.orbWrap.style.left = startLeft + 'px';
-      ui.orbWrap.style.top = startTop + 'px';
-      // Aim: rotate rose so North (up) points toward Truth.
-      var ox = tx + size / 2, oy = ty + size / 2;
-      var angle = aimAngle({ x: ox, y: oy }, { x: cx, y: cy });
-      requestAnimationFrame(function () {
-        if (!introActive) return;
-        ui.orbWrap.style.left = tx + 'px';
-        ui.orbWrap.style.top = ty + 'px';
-        if (ui.rose) ui.rose.style.setProperty('--pdx-co-rot', angle.toFixed(1) + 'deg');
-      });
-    }, 800);
-
-    // Step 3 (1.6–2.5 s): warm self-introduction → open question + buttons.
-    later(function () {
-      if (!introActive) return;
-      introActive = false;
-      if (bloomEl) bloomEl.classList.add('is-out');
-      var b = bloomEl, src = truthSourceEl;
-      setTimeout(function () {
-        if (b && b.parentNode) b.parentNode.removeChild(b);
-        if (src) src.classList.remove('pdx-co-truth-source');
-      }, 460);
-      bloomEl = null;
-      truthSourceEl = null;
-      ui.root.removeAttribute('data-intro');
-      ui.orbWrap.style.transition = 'none';
-      ui.orbWrap.style.left = '';
-      ui.orbWrap.style.top = '';
-      if (ui.rose) ui.rose.style.setProperty('--pdx-co-rot', '0deg');
-      setTimeout(function () { if (ui) ui.orbWrap.style.transition = ''; }, 50);
-      ui.welcome.hidden = false;
-      ui.intro.hidden = false;
-      ui.hello.hidden = true;
-      ui.root.setAttribute('data-mode', 'welcome');
-      ui.orb.setAttribute('aria-expanded', 'true');
-      syncDrawerToViewport();
-      offerHandoff();
-    }, 1700);
-  }
-
   /* ── Coordination with the site's existing Welcome screen ───────────────
      Homepage welcome modal: #pdx-welcome-overlay (politidex_tour_seen).
      First-visit welcome popup: #pdx-first-visit-coach (pdx_coach_seen,
@@ -5962,7 +5896,6 @@
      ~600 ms after load. Afterwards Compass stays quiet in the corner. */
   var COACH_KEY = 'pdx_coach_seen';
   var COACH_SESSION_KEY = 'pdx_coach_visit';
-  var AFTER_WELCOME_MS = 400;
   var RETURNING_MS = 600;
 
   function isShown(el) {
@@ -5987,59 +5920,15 @@
       if (raw) {
         var o = JSON.parse(raw);
         if (o && typeof o === 'object' && o.v === 3) {
-          if (o.never || (parseInt(o.shows, 10) || 0) >= 5) return false;
+          var lapseOwed = false;
+          try { lapseOwed = !!(ss() && ss().getItem('pdx_welcome_lapse') === '1'); } catch (e3) {}
+          if (o.never || ((parseInt(o.shows, 10) || 0) > 0 && !lapseOwed)) return false;
         }
       }
       var A = root.PDXAuth;
       if (A && A.state === 'in') return false;
     } catch (e) {}
     return true;
-  }
-
-  function introEligible() {
-    var s = readSettings();
-    return !!(ui && s.floating && s.welcome && s.defaultMode !== 'quiet' && !welcomed() &&
-      ui.root.getAttribute('data-mode') === 'idle' && !introActive);
-  }
-
-  function startIntroIfIdle() {
-    if (!introEligible()) return;
-    if (welcomeOpen()) { waitForWelcomeDismissal(); return; }
-    playIntro();
-  }
-
-  var welcomeWatching = false;
-  function waitForWelcomeDismissal() {
-    if (welcomeWatching) return;
-    welcomeWatching = true;
-    var sawOpen = welcomeOpen();
-    var done = false;
-    var mo = null;
-    function finish() {
-      if (done) return;
-      done = true;
-      welcomeWatching = false;
-      if (mo) { try { mo.disconnect(); } catch (e) {} }
-      doc.removeEventListener('pdx:coach-dismissed', onDismiss);
-      clearInterval(poll);
-      later(startIntroIfIdle, AFTER_WELCOME_MS);
-    }
-    function onDismiss() { sawOpen = true; setTimeout(finish, 0); }
-    function check() {
-      if (done) return;
-      var open = welcomeOpen();
-      if (open) { sawOpen = true; return; }
-      if (sawOpen) { finish(); return; }
-      // Welcome never came (e.g. the visitor signed in): stop waiting once it is no longer due.
-      if (!coachPending() && waited > 12000) finish();
-    }
-    var waited = 0;
-    var poll = setInterval(function () { waited += 500; check(); }, 500);
-    doc.addEventListener('pdx:coach-dismissed', onDismiss);
-    try {
-      mo = new MutationObserver(check);
-      mo.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'hidden', 'class'] });
-    } catch (e) {}
   }
 
   function holdWelcome() {
@@ -6058,40 +5947,9 @@
       if (coach && typeof coach._open === 'function' && !doc.getElementById('pdx-first-visit-coach')) coach._open('');
     } catch (e) {}
   }
-  function offerHandoff() {
-    if (!handoffPending || !ui) return;
-    if (ui.handoff) ui.handoff.hidden = false;
-    // Hand off automatically after a short beat unless the visitor starts talking/typing.
-    handoffTimer = setTimeout(function () {
-      handoffTimer = null;
-      if (handoffPending && ui && ui.root.getAttribute('data-mode') === 'welcome') openWelcome();
-    }, 6000);
-  }
-
-  var wovenWelcomes = false;
   function setOverWelcome(on) {
     if (!ui) return;
     ui.root.classList.toggle('pdx-co-over-welcome', !!on);
-  }
-  function weaveIntoWelcome() {
-    if (wovenWelcomes) return;
-    var started = false;
-    function onWelcomeShown() {
-      if (started) return;
-      started = true;
-      wovenWelcomes = true;
-      setOverWelcome(true);
-      // Only one welcome at a time: the Compass hello waits until the main
-      // PolitiDex welcome is dismissed, then plays on its own.
-      watchWelcomeClose();
-      waitForWelcomeDismissal();
-    }
-    if (welcomeOpen()) { onWelcomeShown(); return; }
-    var poll = setInterval(function () {
-      if (welcomeOpen()) { clearInterval(poll); onWelcomeShown(); }
-      else if (!coachPending() && !welcomeOpen()) { clearInterval(poll); later(startIntroIfIdle, RETURNING_MS); }
-    }, 250);
-    setTimeout(function () { clearInterval(poll); }, 30000);
   }
   // Welcome now opens promptly (~0.6 s). Keep the corner Compass above the
   // Welcome backdrop whenever Welcome is on screen, for every visitor (not only
@@ -6102,16 +5960,6 @@
       var open = welcomeOpen();
       if (open !== ui.root.classList.contains('pdx-co-over-welcome')) setOverWelcome(open);
     }, 300);
-  }
-
-  function watchWelcomeClose() {
-    function done() {
-      if (welcomeOpen()) return;
-      setOverWelcome(false);
-      doc.removeEventListener('pdx:coach-dismissed', done);
-    }
-    doc.addEventListener('pdx:coach-dismissed', done);
-    var poll = setInterval(function () { if (!welcomeOpen()) { clearInterval(poll); done(); } }, 500);
   }
 
   /* ── Compass first-visit intro: big hello → tab tour → corner dock ─────
@@ -6479,8 +6327,15 @@
           return;
         }
         releaseFirstIntroLock();
-        if (firstIntroTourAllowed() && startTour()) return;
-        dockHero(false);
+        heroNoFollowup = true;
+        var leadTap = heroLeadWelcome;
+        heroLeadWelcome = false;
+        dockHero(true);
+        if (leadTap) {
+          handOffToWelcome();
+          // Compass walks through the four pick-a-direction choices on the welcome.
+          heroLater(function () { if (welcomeOpen()) startTour(); }, 450);
+        }
       })();
     }, 1200);
   }
@@ -6511,7 +6366,13 @@
         ev.stopPropagation();
         muteHeroVoice(false);
         markWelcomed(true);
-        dockHero(false);
+        heroSkipped = true;
+        heroNoFollowup = true;
+        var leadSkip = heroLeadWelcome;
+        heroLeadWelcome = false;
+        dockHero(true);
+        if (leadSkip) handOffToWelcome();
+        else releaseWelcomeHold();
         firstIntroLocked = false;
         firstIntroUserStopped = true;
         if (ui && ui.root) ui.root.removeAttribute('data-first-intro');
@@ -6519,6 +6380,22 @@
         return;
       }
       var startBtn = ev.target && ev.target.closest && ev.target.closest('[data-hero="start"]');
+      if (startBtn && heroLeadWelcome) {
+        // Leading a first visit: the card steps aside, the welcome opens by
+        // itself, and Compass walks through the four pick-a-direction choices.
+        ev.preventDefault();
+        ev.stopPropagation();
+        try { unlockAudioSync(); } catch (e) {}
+        try { unlockSpeech(); } catch (e) {}
+        clipUnlocked = true;
+        markWelcomed(true);
+        heroLeadWelcome = false;
+        heroNoFollowup = true;
+        dockHero(true);
+        handOffToWelcome();
+        setTimeout(function () { if (welcomeOpen()) startTour(); }, 450);
+        return;
+      }
       if (startBtn || heroSpeechState === 'waiting') {
         ev.preventDefault();
         ev.stopPropagation();
@@ -6652,7 +6529,8 @@
     heroEl = null;
     var finish = function () {
       if (el && el.parentNode) el.parentNode.removeChild(el);
-      if (ui && ui.root.getAttribute('data-mode') !== 'chat') showFollowup();
+      if (ui && ui.root.getAttribute('data-mode') !== 'chat' && !heroNoFollowup) showFollowup();
+      heroNoFollowup = false;
     };
     if (!el) { finish(); return; }
     if (immediate || prefersReducedMotion() || !ui || !ui.orb) {
@@ -6672,17 +6550,18 @@
     setTimeout(finish, 760);
   }
 
+  var heroNoFollowup = false;
+  var heroLeadWelcome = false;   // this card is leading a welcome that is still due
+  var heroSkipped = false;       // the reader chose "Not right now" on the card
+
   function startHeroIntro(opts) {
     if (!ui || heroActive) return;
     var s = readSettings();
     if (!s.floating || !s.welcome || s.defaultMode === 'quiet') return;
-    // Only one welcome at a time: never open the Compass "Hey, I'm Compass"
-    // hello while the main PolitiDex welcome is on screen. Wait for it to close.
-    if (welcomeOpen()) {
-      try { waitForWelcomeDismissal(); } catch (e) {}
-      return;
-    }
+    // One overlay at a time: the Compass card never opens on top of the welcome.
+    if (welcomeOpen()) return;
     heroActive = true;
+    heroNoFollowup = true;
     markWelcomed(true);
     ui.root.setAttribute('data-hero-intro', 'active');
     ui.root.setAttribute('data-mode', ui.root.getAttribute('data-mode') === 'chat' ? 'chat' : 'idle');
@@ -6699,7 +6578,42 @@
     }
   }
 
-  function playWelcomeVoiceIntro() { startHeroIntro(); }
+  function welcomeDueNow() {
+    try {
+      if (root.PDXCoach && typeof root.PDXCoach.shouldShow === 'function') return !!root.PDXCoach.shouldShow();
+    } catch (e) {}
+    return coachPending();
+  }
+
+  // Hand off from the Compass card to the welcome, by itself.
+  function handOffToWelcome() {
+    releaseWelcomeHold();
+    if (welcomeOpen()) return;
+    if (!welcomeDueNow()) return;
+    try {
+      var coach = root.PDXCoach;
+      if (coach && typeof coach._open === 'function') coach._open('');
+    } catch (e) {}
+    // The reader may leave the Compass card up longer than the 20-second
+    // welcome-extras watcher runs. Add the extras now, on every handoff.
+    welcomeExtras();
+  }
+
+  function leadWithCompassCard() {
+    if (welcomeOpen()) {
+      // The welcome beat the hold (should not happen): leave it alone, one overlay.
+      releaseWelcomeHold();
+      return;
+    }
+    if (!welcomeDueNow() && !coachPending()) {
+      // Welcome is not due after all (signed in, for example).
+      releaseWelcomeHold();
+      if (!welcomed()) later(startHeroIntro, RETURNING_MS);
+      return;
+    }
+    heroLeadWelcome = true;
+    startHeroIntro();
+  }
 
   function maybeFirstVisit() {
     var s = readSettings();
@@ -6707,23 +6621,25 @@
     try {
       if (root.location && /[?&]compassIntro=replay\b/.test(root.location.search || '')) replay = true;
     } catch (e) {}
+    if (!s.welcome || s.defaultMode === 'quiet' || !s.floating) { releaseWelcomeHold(); return; }
     if (replay) {
-      if (welcomeOpen()) { markWelcomed(false); waitForWelcomeDismissal(); }
-      else later(function () { playIntro(); }, 300);
+      if (!welcomeOpen()) later(function () { startHeroIntro(); }, 300);
       return;
     }
-    if (!s.welcome || s.defaultMode === 'quiet' || !s.floating) { releaseWelcomeHold(); return; }
-    if (welcomed()) { releaseWelcomeHold(); return; }
-    if (welcomeOpen() || coachPending()) {
-      // Brand-new visitor: let the Welcome screen open on its own schedule and
-      // weave Compass into it as soon as it appears. Compass stays reachable
-      // while Welcome is open.
-      releaseWelcomeHold();
-      weaveIntoWelcome();
+    var held = doc.documentElement.getAttribute('data-pdx-compass-hold-welcome') === 'true';
+    if (held || ((welcomeOpen() || coachPending()) && welcomeDueNow())) {
+      // First visit, or a return after WELCOME_LAPSE_DAYS away: the Compass card
+      // shows first, alone. The welcome follows only after the reader answers it.
+      holdWelcome();
+      later(leadWithCompassCard, 350);
       return;
     }
     releaseWelcomeHold();
-    later(startIntroIfIdle, RETURNING_MS);
+    // Returning visitor past the welcome. Only one who never saw the Compass
+    // card gets it, once, alone. Never the old greeting after a welcome.
+    if (welcomed()) return;
+    if (VISIT_KIND === 'first' && coachPending()) return;
+    later(function () { if (!welcomeOpen() && !welcomed()) startHeroIntro(); }, RETURNING_MS);
   }
 
   /* ── Events ──────────────────────────────────────────────────────────── */
@@ -7636,12 +7552,9 @@
     })();
   }
 
-  /* ── Returning visitors + first-visit tap-to-start ─────────────────────── */
+  /* ── Welcome extras: welcome back line + small Ask Compass link ─────────────────────── */
   var welcomeExtrasDone = false;
   var returningAtLoad = welcomed();
-  function isMobileLike() {
-    try { return (root.innerWidth || 1024) <= 820 || !!(root.matchMedia && root.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; }
-  }
   function welcomeCard() {
     return doc.querySelector('#pdx-first-visit-coach .pdxfc-card') || doc.querySelector('#pdx-welcome-overlay .pdx-co-welcome, #pdx-welcome-overlay [role="dialog"]') || doc.getElementById('pdx-welcome-overlay');
   }
@@ -7662,27 +7575,23 @@
       }
     } catch (e) {}
   }
-  function showTapToStart(card) {
-    if (!card || card.querySelector('.pdx-co-tap-start') || (heroEl && heroEl.querySelector('.pdx-co-tap-start'))) return;
+  // A small way back to Compass for a reader who skipped the Compass card.
+  function showAskCompassLink() {
+    var card = welcomeCard();
+    if (!card || card.querySelector('.pdx-co-ask-compass')) return;
     var b = doc.createElement('button');
     b.type = 'button';
-    b.className = 'pdx-co-tap-start';
-    b.innerHTML = '<span aria-hidden="true">&#129517;</span> Tap to let Compass introduce PolitiDex';
+    b.className = 'pdx-co-ask-compass';
+    b.textContent = 'Ask Compass';
     b.addEventListener('click', function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
-      try { unlockAudioSync(); } catch (e) {}
-      try { unlockSpeech(); } catch (e) {}
-      clipUnlocked = true;
-      b.hidden = true;
       try {
-        if (heroActive) { heroSpeechState = 'idle'; playHeroClip(true); }
-        else { startHeroIntro(); }
+        var coach = root.PDXCoach;
+        if (coach && typeof coach._close === 'function') coach._close('skip');
       } catch (e) {}
+      try { showChat({ focus: true }); } catch (e) {}
     });
-    // The first-visit hero hello covers the top of the Welcome card, so the tap
-    // button lives inside the hero (visible, one tap unlocks + starts the intro).
-    if (heroEl && heroEl.parentNode) { b.classList.add('pdx-co-tap-start--hero'); heroEl.appendChild(b); return; }
     var tiles = card.querySelector('.pdxfc-tiles');
     if (tiles && tiles.parentNode) tiles.parentNode.insertBefore(b, tiles);
     else card.appendChild(b);
@@ -7692,9 +7601,8 @@
     var card = welcomeCard();
     if (!card) return;
     welcomeExtrasDone = true;
-    var returning = returningAtLoad;
-    if (returning) showWelcomeBack(card);
-    else if (isMobileLike()) showTapToStart(card);
+    if (returningAtLoad && VISIT_KIND === 'lapsed') showWelcomeBack(card);
+    if (heroSkipped) showAskCompassLink();
   }
   function watchWelcomeExtras() {
     var tries = 0;
@@ -9513,7 +9421,7 @@
     writeSettings: writeSettings,
     pageKind: pageKind,
     mount: mountOverlay,
-    replayIntro: function () { markWelcomed(false); if (ui) playIntro(); },
+    replayIntro: function () { markWelcomed(false); if (ui && !welcomeOpen()) startHeroIntro(); },
     guideTo: guideTo,
     clearHighlight: clearHighlight,
     pointAndTeach: pointAndTeach,

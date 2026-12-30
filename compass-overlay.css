@@ -3029,3 +3029,19 @@ body.pdx-district-map-open #pdx-compass-topstrip {
 #pdx-compass-overlay.pdx-co-reduced-motion[data-compass-working="true"] .pdx-co-work-ring,
 #pdx-compass-overlay.pdx-co-reduced-motion[data-compass-unread="true"] .pdx-co-orb { animation: none !important; }
 
+
+/* Small way back to Compass from the welcome, for a reader who chose "Not right now" on the Compass card. */
+.pdx-co-ask-compass {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: #f5c542;
+  font: 700 0.82rem/1.2 "Barlow Condensed", "Barlow", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

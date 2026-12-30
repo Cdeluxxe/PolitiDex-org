@@ -9,12 +9,13 @@
 //
 //   1. IT SHOWS TO THE WRONG READER — a reader with a saved location, or one
 //      who already closed it — or it shows before the delay, over the hero.
-//   2. IT COMES BACK after Not now, ×, Escape, Got it or Set my location.
+//   2. IT COMES BACK after Not now, ×, Escape, Got it or Set my location before
+//      the reader has been away for 30 days.
 //   3. "SET MY LOCATION" POINTS SOMEWHERE NEW — it must be the finder.
 //   4. IT TRAPS — no way out on some path, a focus trap, an inert page or a
 //      scroll lock.
 //   5. EQUITY OR MEMBERSHIP VOCABULARY lands in its copy.
-//   6. IT WRITES something other than its own flag.
+//   6. IT WRITES something other than its own flag and last-visit time.
 //   7. SOMETHING ELSE MOVED WITH IT — the homepage District Voice gate, /voice,
 //      the finder, the money surfaces, or the worker.
 //
@@ -218,19 +219,24 @@ section("1 · it appears only for a first visit, and only after the delay");
   ok(!v.popup(), "a reader who chose Don't show this again was shown it again");
   eq(v.C.shouldShow(), false, "shouldShow() after Don't show this again");
 }
-{
-  const local = memStore({ pdx_coach_seen: '{"v":3,"shows":5,"never":false}' });
+for (const n of [1, 2, 3, 4, 5]) {
+  const local = memStore({ pdx_coach_seen: JSON.stringify({ v: 3, shows: n, never: false }) });
   const v = visit({ local });
   v.tick(60000);
-  ok(!v.popup(), "a reader who has seen it 5 times was shown it again");
+  ok(!v.popup(), `a reader who has seen it ${n} time(s) was shown it again`);
+  eq(v.C.shouldShow(), false, `shouldShow() after ${n} show(s)`);
 }
 {
-  // An old v2 flag (closed once, for good, before v620) counts as one show.
+  // An old v2 flag (closed once, for good, before v620) counts as shown before.
   const local = memStore({ pdx_coach_seen: '{"v":2,"via":"skip"}' });
   const v = visit({ local });
   eq(v.C.shows(), 1, "an old v2 flag did not count as one show");
   v.tick(v.C.DELAY_MS);
-  ok(!!v.popup(), "a reader with an old v2 flag was not shown it again");
+  ok(!v.popup(), "a reader with an old v2 flag was shown it again");
+  local.setItem("pdx_last_visit_at", String(Date.now() - 31 * 86400000));
+  const lapsed = visit({ local });
+  lapsed.tick(lapsed.C.DELAY_MS);
+  ok(!!lapsed.popup(), "a reader with an old v2 flag did not get the welcome after 31 days away");
 }
 {
   // Closed dialogs that are still laid out (off-screen, opacity 0, visibility
@@ -276,13 +282,13 @@ section("1b · clearing the flag and reloading always shows it, and the console 
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const LOC = JSON.stringify({ state: "Ohio", city: "Columbus", src: "set" });
-  // A returning reader who used up every show, with a location saved.
-  const local = memStore({ pdx_coach_seen: '{"v":3,"shows":5}', politidex_voter_location: LOC });
+  // A returning reader who saw the welcome once, with a location saved.
+  const local = memStore({ pdx_coach_seen: '{"v":3,"shows":1}', politidex_voter_location: LOC });
   for (const page of ["home", "voice", "find"]) {
     const v = visit({ page, local });
     v.tick(60000);
     ok(!v.popup(), `${page}: a returning reader was shown the popup`);
-    ok(v.logs.some((l) => /^\[PolitiDex coach v\d+\] skipped: pdx_coach_seen is set/.test(l)),
+    ok(v.logs.some((l) => /^\[PolitiDex coach v\d+\] skipped: pdx_coach_seen says the welcome already showed on an earlier visit/.test(l)),
       `${page}: no console line says it skipped because pdx_coach_seen is set`);
   }
   // A reader who asked never to see it: the console says so.
@@ -302,7 +308,7 @@ section("1b · clearing the flag and reloading always shows it, and the console 
       v.tick(1);
       ok(!!v.popup(), `${page}/${readyState}: both keys cleared — the popup did not open after the delay`);
       ok(v.logs.some((l) => /welcome: showing in 0\.6s/.test(l)), `${page}/${readyState}: no console line for the scheduled show`);
-      ok(v.logs.some((l) => /\] showing \(1 of 5\)\.$/.test(l)), `${page}/${readyState}: no console line when it showed`);
+      ok(v.logs.some((l) => /\] showing \(first visit\)\.$/.test(l)), `${page}/${readyState}: no console line when it showed`);
     }
   }
   // The flag key is still the only one the popup knows; it never clears the location.
@@ -322,7 +328,7 @@ section("1b · clearing the flag and reloading always shows it, and the console 
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("2 · every way out sets the flag; it comes back on later visits, up to 5, unless told never");
+section("2 · every way out sets the flag; it comes back only after 30 days away, unless told never");
 // ═════════════════════════════════════════════════════════════════════════════
 for (const [label, run] of [
   ["Not now", (v) => click(v, "data-pdxfc-act", "skip")],
@@ -349,24 +355,152 @@ for (const [label, run] of [
     if (label === "Set my location") continue;
     ok(!same.popup(), `${label}: the popup reappeared on ${page} in the same visit`);
   }
-  // A later visit: it comes back.
+  // A later visit: it does not come back.
   const next = visit({ local });
   next.tick(next.C.DELAY_MS);
-  ok(!!next.popup(), `${label}: the popup did not come back on the next visit`);
+  ok(!next.popup(), `${label}: the popup came back on the next visit`);
+  local.setItem("pdx_last_visit_at", String(Date.now() - 31 * 86400000));
+  const lapsed = visit({ local });
+  lapsed.tick(lapsed.C.DELAY_MS);
+  ok(!!lapsed.popup(), `${label}: the popup did not come back after 31 days away`);
 }
 {
-  // Five visits, then never again.
+  // First visit only: six visits in a row show the welcome once.
   const local = memStore();
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 6; i++) {
     const v = visit({ local });
-    v.tick(v.C.DELAY_MS);
-    ok(!!v.popup(), `visit ${i}: the welcome did not show`);
-    eq(v.C.shows(), i, `visit ${i}: the show count`);
-    click(v, "data-pdxfc-act", "skip");
+    v.tick(60000);
+    eq(!!v.popup(), i === 1, `visit ${i}: whether the welcome showed`);
+    eq(v.C.shows(), 1, `visit ${i}: the show count`);
+    eq(v.C.visitKind(), i === 1 ? "first" : "returning", `visit ${i}: the visit kind`);
+    if (v.popup()) click(v, "data-pdxfc-act", "skip");
   }
-  const sixth = visit({ local });
-  sixth.tick(60000);
-  ok(!sixth.popup(), "the welcome showed a sixth time");
+  eq(visit().C.WELCOME_LAPSE_DAYS, 30, "the lapse is not 30 days");
+  no(stripComments(SRC), "MAX_SHOWS", "the old repeated-show limit remains");
+}
+
+section("2b · 30-day lapse, permanent opt-out and signed-in readers");
+{
+  const DAY = 86400000;
+  const T0 = Date.UTC(2026, 10, 1, 12, 0, 0);
+  const clock = { now: T0 };
+  class FakeDate extends Date {
+    constructor(...args) { if (args.length) super(...args); else super(clock.now); }
+    static now() { return clock.now; }
+  }
+  const load = (ms, opts = {}) => {
+    clock.now = T0 + ms;
+    return visit({ ...opts, extra: { Date: FakeDate, ...(opts.extra || {}) } });
+  };
+  const at = (days, opts = {}, ms = 0) => {
+    const v = load(days * DAY + ms, opts);
+    v.tick(60000);
+    return v;
+  };
+
+  const local = memStore();
+  let v = at(0, { local });
+  ok(!!v.popup(), "lapse: the first visit did not show the welcome");
+  eq(local.getItem("pdx_last_visit_at"), String(T0), "lapse: the first visit was not recorded");
+  click(v, "data-pdxfc-act", "skip");
+
+  v = at(29, { local }, DAY - 1);
+  ok(!v.popup(), "lapse: the welcome returned before 30 full days away");
+  eq(v.C.visitKind(), "returning", "lapse: just under 30 days");
+  eq(local.getItem("pdx_last_visit_at"), String(T0 + 30 * DAY - 1), "lapse: a returning visit did not refresh the last-visit time");
+
+  // Counted from the most recent visit, so day 59 is still less than 30 days later.
+  v = at(59, { local });
+  ok(!v.popup(), "lapse: the 30 days were not counted from the latest visit");
+
+  local.setItem("pdx_last_visit_at", String(T0 + 30 * DAY));
+  const session = memStore();
+  const lapsed = load(60 * DAY, { local, session });
+  lapsed.tick(lapsed.C.DELAY_MS);
+  eq(lapsed.C.visitKind(), "lapsed", "lapse: exactly 30 days away");
+  ok(!!lapsed.popup(), "lapse: the welcome did not return after exactly 30 days away");
+  eq(lapsed.C.shows(), 2, "lapse: the returning welcome count");
+  ok(lapsed.logs.some((l) => l.endsWith("] showing (lapsed visit).")), "lapse: no console line for the lapsed welcome");
+  eq(local.getItem("pdx_last_visit_at"), String(T0 + 60 * DAY), "lapse: the lapsed visit did not record its time");
+  eq(session.getItem("pdx_welcome_lapse"), null, "lapse: the owed welcome was not consumed");
+  click(lapsed, "data-pdxfc-act", "finish");
+  for (const page of ["home", "voice", "find"]) {
+    const same = at(60, { page, local, session }, 60000);
+    ok(!same.popup(), `lapse: the welcome reappeared on ${page} in the same lapsed visit`);
+  }
+  v = at(61, { local });
+  ok(!v.popup(), "lapse: the welcome returned on the visit after the lapsed one");
+  v = at(91, { local });
+  ok(!!v.popup(), "lapse: a second 30-day absence did not bring the welcome back");
+
+  // The lapsed visitor moves to another page before the welcome opens:
+  // the one lapsed welcome is still owed later in the same visit.
+  {
+    const l = memStore({ pdx_coach_seen: '{"v":3,"shows":1}', pdx_last_visit_at: String(T0) });
+    const ss = memStore();
+    const firstPage = load(40 * DAY, { local: l, session: ss });
+    ok(!firstPage.popup(), "lapse: welcome opened before its delay");
+    const nextPage = at(40, { page: "voice", local: l, session: ss }, 1000);
+    eq(nextPage.C.visitKind(), "lapsed", "lapse: the next page of the same visit forgot the lapse");
+    ok(!!nextPage.popup(), "lapse: the owed welcome was lost when moving to another page");
+  }
+
+  for (const days of [1, 30, 365]) {
+    const l = memStore({ pdx_coach_seen: '{"v":3,"shows":1,"never":true}', pdx_last_visit_at: String(T0) });
+    const n = at(days, { local: l });
+    ok(!n.popup(), `Don't show this again: the welcome returned after ${days} days`);
+    eq(n.C.shouldShow(), false, `Don't show this again: shouldShow after ${days} days`);
+  }
+
+  for (const [label, seed] of [
+    ["first visit", {}],
+    ["returning visit", { pdx_coach_seen: '{"v":3,"shows":1}', pdx_last_visit_at: String(T0 + 39 * DAY) }],
+    ["lapsed visit", { pdx_coach_seen: '{"v":3,"shows":1}', pdx_last_visit_at: String(T0) }],
+  ]) {
+    const n = at(40, { local: memStore(seed), extra: { PDXAuth: { state: "in", known: true } } });
+    ok(!n.popup(), `signed-in reader saw the welcome on a ${label}`);
+    eq(n.C.shouldShow(), false, `signed-in reader: shouldShow on a ${label}`);
+  }
+  const anon = at(40, { extra: { PDXAuth: { state: "out", known: true } } });
+  ok(!!anon.popup(), "a signed-out first visitor did not get the welcome");
+}
+
+section("2c · one overlay at a time: the Compass card goes first");
+{
+  const local = memStore();
+  const v = visit({ local, readyState: "loading" });
+  const hero = el("div", "pdx-compass-hero");
+  v.document.body.appendChild(hero);
+  v.document.documentElement.setAttribute("data-pdx-compass-hold-welcome", "true");
+  v.fire("DOMContentLoaded");
+  v.tick(v.C.DELAY_MS);
+  ok(!v.popup(), "the welcome opened on top of the Compass card");
+  v.tick(120000);
+  ok(!v.popup(), "the welcome opened on top of a Compass card left up for two minutes");
+  eq(v.C.shows(), 0, "the welcome was counted while held behind the Compass card");
+  eq(local.getItem("pdx_coach_seen"), null, "the held welcome wrote its flag");
+  v.document.body.removeChild(hero);
+  delete v.document.documentElement.attrs["data-pdx-compass-hold-welcome"];
+  v.tick(2000);
+  ok(!!v.popup(), "the welcome did not open after the Compass card released it");
+  eq(v.C.shows(), 1, "the released welcome count");
+}
+for (const action of ["start", "dismiss"]) {
+  const v = visit({ readyState: "loading" });
+  const hero = el("div", "pdx-compass-hero");
+  v.document.body.appendChild(hero);
+  v.document.documentElement.setAttribute("data-pdx-compass-hold-welcome", "true");
+  v.fire("DOMContentLoaded");
+  v.tick(v.C.DELAY_MS);
+  ok(!v.popup(), `${action}: welcome showed before the answer`);
+  v.document.body.removeChild(hero);
+  delete v.document.documentElement.attrs["data-pdx-compass-hold-welcome"];
+  v.C._open("");
+  ok(!!v.popup(), `${action}: the Compass handoff did not open the welcome`);
+  v.C._close("skip");
+  v.tick(60000);
+  ok(!v.popup(), `${action}: the delayed welcome reopened after the reader closed it`);
+  eq(v.C.shows(), 1, `${action}: the handoff and the timer showed the welcome more than once`);
 }
 {
   // Don't show this again: on the very first show, it closes for good.
@@ -543,17 +677,19 @@ section("4b · one open-for-every-seat line under District Voice, and no Utah-fi
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("5 · it writes only its own flag and touches no other door");
+section("5 · it writes only its own flags and last-visit time and touches no other door");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const local = memStore(), session = memStore();
   const v = visit({ local, session });
   v.tick(v.C.DELAY_MS);
   click(v, "data-pdxfc-act", "finish");
-  ok(local.writes.length > 0 && local.writes.every((k) => k === "pdx_coach_seen"), `localStorage writes: ${local.writes.join(", ")}`);
-  // sessionStorage carries only the guided path's own step, for this visit.
-  // plus the welcome's own "already showed this visit" mark.
-  ok(session.writes.every((k) => k === "pdx_path_v1" || k === "pdx_coach_visit"), `sessionStorage writes: ${session.writes.join(", ")}`);
+  ok(local.writes.includes("pdx_coach_seen") && local.writes.includes("pdx_last_visit_at") &&
+     local.writes.every((k) => k === "pdx_coach_seen" || k === "pdx_last_visit_at"), `localStorage writes: ${local.writes.join(", ")}`);
+  // sessionStorage carries only the guided path's own step, for this visit,
+  // plus the welcome's own "already showed this visit" and visit-kind marks.
+  ok(session.writes.includes("pdx_visit_kind") &&
+     session.writes.every((k) => k === "pdx_path_v1" || k === "pdx_coach_visit" || k === "pdx_visit_kind" || k === "pdx_welcome_lapse"), `sessionStorage writes: ${session.writes.join(", ")}`);
   const code = stripComments(SRC);
   for (const k of ["politidex_voter_location", "saveVoterLocation", "PDX_LOC_KEY", "pdx_first_run",
                    "residency", "dd_residency", "openAccount", "pdxOpenAccount", "acct-sheet", "PDXStore",

@@ -2,15 +2,13 @@
 // Tests — Compass first-visit intro, Android audio unlock, prompt Welcome
 // ─────────────────────────────────────────────────────────────────────────────
 // Covers:
-//   1. The "Welcome to PolitiDex" popup appears promptly (no 9 s delay, no long
-//      wait on the account check).
-//   2. Compass talks first: autoplay attempt on load, synchronous audio unlock
-//      inside the first tap anywhere when autoplay is blocked (Android/iOS),
-//      and a blocked/failed start stays retryable instead of going silent.
+//   1. The Compass card appears first and alone; answering it opens the
+//      "Welcome to PolitiDex" popup promptly (no 9 s delay).
+//   2. Audio unlocks on the visitor's tap. A returning visitor who never met
+//      Compass gets the card once and can hear the intro there.
 //   3. Big Compass hello (with the "I can click buttons and move around the
 //      pages for you" line) → pointer/spotlight tour of the four Welcome
-//      directions → shrink to the corner → open-ended question about what is
-//      broken in government / issues they care about, to set first stances.
+//      directions → closing Welcome shows no second Compass greeting.
 //   4. "Tap to mute" control while speaking, remembered in localStorage.
 //
 // Run: node scripts/test-compass-intro-audio-welcome.mjs
@@ -119,7 +117,7 @@ function speechMock(mode) {
         const self = this;
         if (clip) {
           setTimeout(() => { L("clip.start|" + src.split("/").pop()); self.dispatchEvent(new Event("playing")); }, 20);
-          setTimeout(() => { self.dispatchEvent(new Event("ended")); }, 3000);
+          setTimeout(() => { self.dispatchEvent(new Event("ended")); }, window.__clipMs || 3000);
           return Promise.resolve();
         }
         return play.call(this).catch(() => {});
@@ -155,69 +153,128 @@ async function browserChecks() {
   const base = "http://127.0.0.1:" + srv.address().port;
   const browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
   try {
-    // 1 + 3 + 4: autoplay allowed → prompt Welcome, big intro talks by itself, tour, dock, question, mute.
+    const returning = async (ctx) => ctx.addInitScript(() => {
+      localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 1, never: false }));
+      localStorage.setItem("pdx_last_visit_at", String(Date.now() - 86400000));
+    });
+
+    // 1 + 3: first visit → Compass card alone → tap → Welcome and four-direction tour.
     {
       const { ctx, p } = await mobile(browser, "ok");
       const t0 = Date.now();
-      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-      await p.waitForSelector("#pdx-first-visit-coach", { timeout: 15000 });
-      const welcomeMs = Date.now() - t0;
-      check("Welcome popup appears promptly (< 4 s from navigation)", welcomeMs < 4000, welcomeMs + " ms");
-      await p.waitForSelector("#pdx-compass-hero", { timeout: 8000 });
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded", timeout: 60000 });
+      await p.waitForSelector("#pdx-compass-hero", { state: "visible", timeout: 15000 });
+      const cardMs = Date.now() - t0;
+      check("Compass card appears promptly (< 4 s from navigation)", cardMs < 4000, cardMs + " ms");
       await p.waitForTimeout(900);
       let s = await state(p);
       check("big Compass intro is shown with greeting + navigation line", s.hero && /Hey, I’m Compass\. Welcome to PolitiDex\./.test(s.heroText) && /click buttons and move around the pages/.test(s.heroText), JSON.stringify(s.heroText));
-      check("Compass starts talking by itself (male neural intro.mp3 clip) when autoplay is allowed", s.sp.some((l) => l.includes("clip.start|intro.mp3")), s.sp.join(" ; "));
-      check("while speaking the corner control reads 'Tap to mute'", /Tap to mute/.test(s.cue), s.cue);
+      check("Welcome is held back while the Compass card is up", !s.coach, JSON.stringify({ coach: s.coach, hero: s.hero }));
+      const t1 = Date.now();
+      await p.tap('#pdx-compass-hero [data-hero="start"]');
+      await p.waitForSelector("#pdx-first-visit-coach", { state: "visible", timeout: 15000 });
+      const welcomeMs = Date.now() - t1;
+      check("tapping the card opens Welcome promptly (< 4 s)", welcomeMs < 4000, welcomeMs + " ms");
+      s = await state(p);
+      check("Compass card is gone when Welcome opens", !s.hero, JSON.stringify({ coach: s.coach, hero: s.hero }));
       const seen = new Set();
-      for (let i = 0; i < 16; i++) {
-        const tiles = await p.evaluate(() => [...document.querySelectorAll("#pdx-first-visit-coach .pdx-co-spotlight")].map((e) => e.getAttribute("data-pdxfc-tile")));
-        tiles.forEach((t) => seen.add(t));
+      await p.waitForSelector("#pdx-compass-tourbar [data-tour-pill]", { state: "visible", timeout: 10000 });
+      for (let i = 0; i < 4; i++) {
+        await p.tap('#pdx-compass-tourbar [data-tour-pill="' + i + '"]', { timeout: 5000 });
         await p.waitForTimeout(300);
+        const tiles = await p.evaluate(() => [...document.querySelectorAll("#pdx-first-visit-coach .pdx-co-tour-spot")].map((e) => e.getAttribute("data-pdxfc-tile")));
+        tiles.forEach((t) => seen.add(t));
       }
       check("tour spotlights all four Welcome directions", ["join", "ballot", "record", "voice"].every((k) => seen.has(k)), [...seen].join(","));
-      await p.waitForFunction(() => !document.getElementById("pdx-compass-hero"), null, { timeout: 15000 });
-      await p.waitForSelector("#pdx-compass-followup", { timeout: 5000 });
       s = await state(p);
-      check("after docking, the corner asks the open-ended stances question", /broken in government/.test(s.follow) && /first few stances/.test(s.follow) && /four tabs/.test(s.follow), s.follow);
-      const near = await p.evaluate(() => {
-        const f = document.getElementById("pdx-compass-followup").getBoundingClientRect();
-        const o = document.querySelector(".pdx-co-orb").getBoundingClientRect();
-        return { gap: Math.round(o.top - f.bottom), right: Math.round(window.innerWidth - f.right) };
-      });
-      check("the question sits right by the corner Compass", near.gap >= -4 && near.gap < 80 && near.right < 60, JSON.stringify(near));
+      check("tapping starts the narrated tour audio", s.sp.some((l) => /clip\.start\|tour-/.test(l)), s.sp.join(" ; "));
+      check("the tour bar offers a Mute control while the tour speaks",
+        await p.evaluate(() => /Mute/.test(document.getElementById("pdx-compass-tourbar")?.textContent || "")), s.cue);
+      check("no second Compass greeting or corner question over Welcome", !s.hero && !s.follow, JSON.stringify({ hero: s.hero, follow: s.follow }));
+      await p.evaluate(() => document.querySelector("#pdx-first-visit-coach .pdxfc-x")?.click());
+      await p.waitForTimeout(2500);
+      s = await state(p);
+      check("after closing Welcome there is no second Compass greeting", !s.hero && !s.coach && !s.follow && s.mode === "idle", JSON.stringify({ hero: s.hero, coach: s.coach, follow: s.follow, mode: s.mode }));
       await ctx.close();
     }
     {
-      const { ctx, p } = await mobile(browser, "ok");
-      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-      await p.waitForSelector(".pdx-co-hear", { timeout: 15000 });
+      // Returning visitor who never met Compass: the card introduces him alone,
+      // waits for his tap, and can be muted while it speaks.
+      const { ctx, p } = await mobile(browser, "silent");
+      await returning(ctx);
+      // Keep this clip playing until the test mutes it, even on a slow machine.
+      await ctx.addInitScript(() => { window.__clipMs = 60000; });
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded", timeout: 60000 });
+      await p.waitForSelector("#pdx-compass-hero", { state: "visible", timeout: 15000 });
       await p.waitForTimeout(600);
-      await p.tap(".pdx-co-hear");
+      let s = await state(p);
+      check("returning visitor: Compass card waits alone and silently for a tap", s.hero && !s.coach && !s.sp.some((l) => l.includes("clip.start|")), JSON.stringify({ hero: s.hero, coach: s.coach, sp: s.sp }));
+      await p.tap('#pdx-compass-hero [data-hero="start"]');
+      await p.waitForFunction(() => {
+        const c = document.querySelector(".pdx-co-hear");
+        return c && !c.hidden && /Tap to mute/.test(c.textContent);
+      }, null, { timeout: 15000 });
+      s = await state(p);
+      check("returning visitor's tap starts the male neural intro.mp3 clip", s.sp.some((l) => l.includes("clip.play|intro.mp3") && l.includes("active=true")) && s.sp.some((l) => l.includes("clip.start|intro.mp3")), s.sp.join(" ; "));
+      check("returning visitor hears the intro without Welcome", s.hero && !s.coach, JSON.stringify({ hero: s.hero, coach: s.coach }));
+      check("while speaking the corner control reads 'Tap to mute'", /Tap to mute/.test(s.cue), s.cue);
+      const before = s.sp.length;
+      await p.tap(".pdx-co-hear", { timeout: 10000 });
+      await p.waitForFunction(() => localStorage.getItem("pdx_compass_voice_muted_v1") === "1", null, { timeout: 10000 }).catch(() => {});
       await p.waitForTimeout(300);
-      const s = await state(p);
-      check("'Tap to mute' stops Compass immediately and remembers the opt-out", s.sp.some((l) => l.includes("clip.pause")) && s.cue === "" && s.muted === "1", JSON.stringify({ sp: s.sp, cue: s.cue, muted: s.muted }));
+      s = await state(p);
+      const afterMute = s.sp.slice(before);
+      check("'Tap to mute' stops Compass immediately and remembers the opt-out", afterMute.some((l) => l.includes("clip.pause")) && !afterMute.some((l) => l.includes("clip.start|")) && s.cue === "" && s.muted === "1", JSON.stringify({ afterMute, cue: s.cue, muted: s.muted }));
+      await p.tap('#pdx-compass-hero [data-hero="dismiss"]', { timeout: 10000 });
+      await p.waitForTimeout(1500);
+      s = await state(p);
+      check("after the returning visitor dismisses the intro, no Welcome or second greeting appears", !s.hero && !s.coach && !s.follow, JSON.stringify({ hero: s.hero, coach: s.coach, follow: s.follow }));
+      await p.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
+      await p.waitForTimeout(1800);
+      s = await state(p);
+      check("returning visitor who muted Compass gets no repeat intro", !s.hero && !s.coach && !s.sp.some((l) => l.includes("clip.start|")), JSON.stringify({ hero: s.hero, coach: s.coach, sp: s.sp }));
       await ctx.close();
     }
-    // 2: autoplay blocked (Android/iOS style) — first tap anywhere starts speech synchronously.
+
+    // 2: blocked autoplay (Android/iOS style). The Compass card waits for the
+    // visitor; the visitor's tap unlocks audio and hands off as chosen.
     for (const mode of ["silent", "error"]) {
-      for (const target of ["welcome", "orb", "cue"]) {
+      for (const target of ["start", "dismiss"]) {
         const { ctx, p } = await mobile(browser, mode);
-        await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-        await p.waitForSelector("#pdx-compass-hero", { timeout: 15000 });
-        await p.waitForFunction(() => { const c = document.querySelector('.pdx-co-hear'); return c && !c.hidden; }, null, { timeout: 6000 }).catch(() => {});
+        await ctx.addInitScript(() => { window.__clipMs = 60000; });
+        await p.goto(base + "/index.html", { waitUntil: "domcontentloaded", timeout: 60000 });
+        await p.waitForSelector("#pdx-compass-hero", { state: "visible", timeout: 15000 });
+        await p.waitForTimeout(1000);
         let s = await state(p);
-        check(mode + ": blocked autoplay leaves intro retryable (no silent give-up)", !s.sp.some((l) => l.includes("clip.start|intro.mp3")) && /Tap to hear Compass/.test(s.cue), JSON.stringify({ sp: s.sp, cue: s.cue }));
-        if (target === "welcome") await p.touchscreen.tap(200, 700);
-        else if (target === "orb") await p.touchscreen.tap(324, 783);
-        else await p.tap(".pdx-co-hear");
-        await p.waitForTimeout(500);
-        s = await state(p);
-        const idx = s.sp.findIndex((l, i) => i > 0 && l.includes("speak|Hey"));
-        const retry = s.sp.find((l) => l.includes("clip.play|intro.mp3") && l.includes("active=true"));
-        check(mode + ": first tap on " + target + " starts Compass talking", s.sp.some((l) => l.includes("clip.start|intro.mp3")) && !!retry, JSON.stringify(s.sp));
-        if (target === "orb") check(mode + ": orb tap does not queue a silent utterance over the intro", !s.sp.some((l) => l.includes("vol=0")), s.sp.join(" ; "));
-        void idx;
+        const label = await p.locator('#pdx-compass-hero [data-hero="start"]').textContent();
+        check(mode + " / " + target + ": blocked autoplay keeps the Compass card ready and alone",
+          s.hero && !s.coach && /Tap to let Compass introduce PolitiDex/.test(label || "") &&
+          !s.sp.some((l) => l.includes("clip.start|")), JSON.stringify({ hero: s.hero, coach: s.coach, label, sp: s.sp }));
+        if (target === "start") {
+          await p.tap('#pdx-compass-hero [data-hero="start"]');
+          await p.waitForFunction(() => (window.__sp || []).some((l) => l.includes("clip.start|tour-")), null, { timeout: 15000 }).catch(() => {});
+          s = await state(p);
+          check(mode + ": tapping the Compass card opens Welcome and starts tour audio",
+            s.coach && !s.hero && s.sp.some((l) => l.includes("clip.play|tour-") && l.includes("active=true")) &&
+            s.sp.some((l) => l.includes("clip.start|tour-")), JSON.stringify({ coach: s.coach, hero: s.hero, sp: s.sp }));
+          check(mode + ": tapping does not queue a silent utterance over the audio", !s.sp.some((l) => l.includes("vol=0")), s.sp.join(" ; "));
+          const before = s.sp.length;
+          await p.tap('#pdx-compass-tourbar [data-tour="mute"]', { timeout: 10000 });
+          await p.waitForTimeout(300);
+          s = await state(p);
+          const pressed = await p.locator('#pdx-compass-tourbar [data-tour="mute"]').getAttribute("aria-pressed");
+          check(mode + ": Mute on the tour stops the audio, remembers the choice and keeps Welcome open",
+            s.muted === "1" && pressed === "true" && s.sp.slice(before).some((l) => l.includes("clip.pause")) && s.coach && !s.hero,
+            JSON.stringify({ muted: s.muted, pressed, after: s.sp.slice(before), coach: s.coach, hero: s.hero }));
+        } else {
+          await p.tap('#pdx-compass-hero [data-hero="dismiss"]');
+          await p.waitForSelector("#pdx-first-visit-coach", { state: "visible", timeout: 10000 });
+          await p.waitForTimeout(800);
+          s = await state(p);
+          check(mode + ": Not right now opens the plain Welcome without starting audio",
+            s.coach && !s.hero && !s.follow && !s.sp.some((l) => l.includes("clip.start|")),
+            JSON.stringify({ coach: s.coach, hero: s.hero, follow: s.follow, sp: s.sp }));
+        }
         await ctx.close();
       }
     }
