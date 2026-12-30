@@ -4,7 +4,7 @@
 //  1. Chat restore before greeting + cross-page guided loop (find → reps) + Stop Compass
 //  2. TTS: "Politi dex" pronunciation + raw (/p/slug) routes stripped before speech
 //  3. Open-direction tour pills instead of Step n/4
-//  4. Returning visitors "Welcome back" + first-visit mobile tap-to-start
+//  4. First-visit Compass card, then Welcome; "Welcome back" after a 30-day lapse
 //  5. Jarvis waveform visualizer
 //  6. No empty vertical void in mobile chat sheet + compact rep mini-cards
 //  7. Voting Location button wraps; Reps Contact/Compare balanced + Word vs. Action mini-stats
@@ -58,8 +58,8 @@ check("3: no Step n/4 labels remain", !/Step ' \+ \(i \+ 1\)|Step 1\/4/.test(js)
 check("3: tour bar renders open-direction pills", js.includes("tourPillsHtml()") && css.includes(".pdx-co-tourpill"));
 check("3: tour clips drop ordinal lead-ins", !/"First up, |"Next is |"And finally, /.test(js));
 // 4
-check("4: returning visitors get a Welcome back greeting", js.includes("Welcome back!") && js.includes("pdx-co-welcome-back"));
-check("4: first-visit tap-to-start button labelled as Compass (never AI)", js.includes("Tap to let Compass introduce PolitiDex") && !/Tap to let (the )?AI/i.test(js));
+check("4: visitors returning after 30 days get a Welcome back greeting", js.includes("Welcome back!") && js.includes("pdx-co-welcome-back") && js.includes("VISIT_KIND === 'lapsed'"));
+check("4: first-visit Compass card tap button labelled as Compass (never AI)", js.includes("Tap to let Compass introduce PolitiDex") && !/Tap to let (the )?AI/i.test(js) && !js.includes("function showTapToStart"));
 // 5
 check("5: Jarvis waveform in chat header", js.includes('id="pdx-co-jarvis-wave"') && (js.match(/<i><\/i>/g) || []).length >= 5);
 check("5: Jarvis waveform animates for listening / thinking / speaking",
@@ -124,22 +124,47 @@ async function browserChecks() {
   const base = "http://127.0.0.1:" + srv.address().port;
   const browser = await chromium.launch({ executablePath: exe, args: ["--autoplay-policy=no-user-gesture-required"] });
   try {
-    // First-time visitor, mobile: tap-to-start button
+    const overlays = (p) => p.evaluate(() => {
+      const vis = (e) => !!e && !e.hidden && getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height > 0;
+      const h = document.getElementById("pdx-compass-hero");
+      const c = document.getElementById("pdx-first-visit-coach");
+      const ask = document.querySelector("#pdx-first-visit-coach .pdx-co-ask-compass");
+      return {
+        hero: vis(h), coach: vis(c),
+        emblem: !!(h && h.querySelector(".pdx-co-hero-emblem svg")),
+        text: h ? h.textContent.replace(/\s+/g, " ").trim() : "",
+        oldButton: !!document.querySelector("#pdx-first-visit-coach .pdx-co-tap-start"),
+        ask: vis(ask) ? ask.textContent.trim() : "",
+        askAbove: !!ask && ask.nextElementSibling?.classList.contains("pdxfc-tiles") === true,
+        askBg: ask ? getComputedStyle(ask).backgroundColor : "",
+        tour: document.documentElement.getAttribute("data-pdx-compass-tour") === "active",
+        followup: vis(document.getElementById("pdx-compass-followup")),
+        greeting: vis(document.querySelector("#pdx-compass-overlay .pdx-co-welcome")),
+        welcomeBack: document.querySelector(".pdx-co-welcome-back")?.textContent || null
+      };
+    });
+
+    // First-time visitor, mobile: Compass card first, then Welcome with the tour
     {
       const ctx = await browser.newContext(mobile);
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-      await p.waitForSelector("#pdx-first-visit-coach .pdxfc-card", { timeout: 30000 }).catch(() => {});
+      await p.waitForSelector("#pdx-compass-hero", { state: "visible", timeout: 30000 }).catch(() => {});
       await p.waitForTimeout(2500);
-      const tap = await p.evaluate(() => { const b = document.querySelector(".pdx-co-tap-start"); return b ? { text: b.textContent.trim(), visible: !b.hidden && b.getBoundingClientRect().height > 0 } : null; });
-      check("4 mobile first visit: 'Tap to let Compass introduce PolitiDex' button on Welcome", !!tap && tap.visible && /Tap to let Compass introduce PolitiDex/.test(tap.text) && !/\bAI\b/.test(tap.text), JSON.stringify(tap));
+      const first = await overlays(p);
+      check("4 mobile first visit: Compass card with emblem shows first and alone",
+        first.hero && first.emblem && !first.coach && /Hey, I’m Compass\. Welcome to PolitiDex/.test(first.text), JSON.stringify(first));
+      const tap = await p.evaluate(() => { const b = document.querySelector('#pdx-compass-hero [data-hero="start"]'); return b ? { text: b.textContent.trim(), visible: !b.hidden && b.getBoundingClientRect().height > 0 } : null; });
+      check("4 mobile first visit: 'Tap to let Compass introduce PolitiDex' button on the Compass card", !!tap && tap.visible && /Tap to let Compass introduce PolitiDex/.test(tap.text) && !/\bAI\b/.test(tap.text), JSON.stringify(tap));
       await p.screenshot({ path: "/tmp/compass-polish-welcome-mobile.png" });
+      let tapped = null;
       if (tap) {
-        await p.tap(".pdx-co-tap-start");
+        await p.tap('#pdx-compass-hero [data-hero="start"]');
         await p.waitForTimeout(1500);
-        const hidden = await p.evaluate(() => { const b = document.querySelector(".pdx-co-tap-start"); return !b || b.hidden; });
-        check("4 mobile first visit: tapping the button hides it and starts the intro", hidden);
+        tapped = await overlays(p);
       }
+      check("4 mobile first visit: tapping closes the Compass card and starts the tour on Welcome",
+        !!tapped && !tapped.hero && tapped.coach && tapped.tour && !tapped.oldButton, JSON.stringify(tapped));
 
       // Tour pills
       const tourBtn = await p.$('[data-followup="tour"]');
@@ -163,24 +188,51 @@ async function browserChecks() {
       await ctx.close();
     }
 
-    // Returning visitor: Welcome back
+    // First-time visitor, mobile: Not right now -> plain Welcome
     {
       const ctx = await browser.newContext(mobile);
-      await ctx.addInitScript(() => {
-        try {
-          localStorage.setItem("pdx_compass_overlay_welcomed_v1", "1");
-          localStorage.setItem("pdx_compass_intro_seen_v1", "1");
-        } catch (e) {}
-      });
       const p = await ctx.newPage();
       await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-      await p.waitForTimeout(5000);
-      const wb = await p.evaluate(() => {
-        const coach = document.getElementById("pdx-first-visit-coach");
-        const el = document.querySelector(".pdx-co-welcome-back");
-        return { coach: !!coach, welcomed: localStorage.getItem("pdx_compass_overlay_welcomed_v1"), text: el ? el.textContent : null, keys: Object.keys(localStorage) };
-      });
-      check("4 returning visitor: Welcome shows 'Welcome back' Compass greeting", !!wb.text && /Welcome back/.test(wb.text), JSON.stringify(wb));
+      await p.waitForSelector("#pdx-compass-hero", { state: "visible", timeout: 30000 });
+      await p.waitForTimeout(500);
+      await p.tap('#pdx-compass-hero [data-hero="dismiss"]');
+      await p.waitForTimeout(1200);
+      const plain = await overlays(p);
+      check("4 mobile Not right now: plain Welcome opens alone", plain.coach && !plain.hero && !plain.tour && !plain.followup && !plain.greeting, JSON.stringify(plain));
+      check("4 mobile Not right now: small Ask Compass link above the tiles replaces the yellow button",
+        !plain.oldButton && plain.ask === "Ask Compass" && plain.askAbove && plain.askBg === "rgba(0, 0, 0, 0)", JSON.stringify(plain));
+      await p.evaluate(() => document.querySelector("#pdx-first-visit-coach .pdxfc-x")?.click());
+      await p.waitForTimeout(3000);
+      const closed = await overlays(p);
+      check("4 mobile: closing Welcome brings no second Compass greeting", !closed.coach && !closed.hero && !closed.followup && !closed.greeting, JSON.stringify(closed));
+      await ctx.close();
+    }
+
+    // Returning visitor: nothing until 30 days away, then Welcome back
+    for (const days of [1, 31]) {
+      const ctx = await browser.newContext(mobile);
+      await ctx.addInitScript((days) => {
+        try {
+          localStorage.setItem("pdx_coach_seen", JSON.stringify({ v: 3, shows: 1, never: false }));
+          localStorage.setItem("pdx_compass_overlay_welcomed_v1", "1");
+          localStorage.setItem("pdx_compass_intro_seen_v1", "1");
+          localStorage.setItem("pdx_last_visit_at", String(Date.now() - days * 86400000));
+        } catch (e) {}
+      }, days);
+      const p = await ctx.newPage();
+      await p.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+      await p.waitForTimeout(2500);
+      const before = await overlays(p);
+      if (days === 1) {
+        check("4 returning visitor: no Welcome and no Compass card", !before.coach && !before.hero && !before.welcomeBack && !before.followup && !before.greeting, JSON.stringify(before));
+      } else {
+        check("4 returning after 30 days: Compass card shows first and alone", before.hero && !before.coach, JSON.stringify(before));
+        await p.tap('#pdx-compass-hero [data-hero="dismiss"]', { timeout: 5000 }).catch(() => {});
+        await p.waitForTimeout(1200);
+        const wb = await overlays(p);
+        check("4 returning after 30 days: Welcome shows 'Welcome back' Compass greeting", wb.coach && !wb.hero && !!wb.welcomeBack && /Welcome back/.test(wb.welcomeBack), JSON.stringify(wb));
+        check("4 returning after 30 days: Ask Compass link is present once", await p.evaluate(() => document.querySelectorAll("#pdx-first-visit-coach .pdx-co-ask-compass").length === 1));
+      }
       await ctx.close();
     }
 

@@ -13,8 +13,11 @@
      District Voice      the rooms for your seats, and the Community Exchange
    plus "Got it", "Not now" and a close (×).
 
-   WHEN IT APPEARS. Up to MAX_SHOWS (5) times, once per visit, until the
-   reader picks "Don't show this again". A visit is one browser session
+   WHEN IT APPEARS. On a visitor's first visit only, and once more on the
+   first visit after WELCOME_LAPSE_DAYS (30) or more days away. Returning
+   visitors otherwise skip straight to the site. "Don't show this again" is
+   respected forever, lapses included, and signed-in readers never get it.
+   A visit is one browser session
    (SESSION_KEY in sessionStorage), so moving between pages in one sitting
    never brings it back. It waits DELAY_MS (short, so Welcome appears promptly) after the document is parsed, and checks the gate again when the timer fires. If another dialog is visibly open (the
    location picker, a person file), it waits behind it for up to MAX_WAIT_MS
@@ -28,9 +31,10 @@
    closes. Escape anywhere on the page closes it, and so do "Not now", ×, and a
    click on the backdrop.
 
-   WHAT IT WRITES. One key, KEY below: how many times the welcome has shown,
-   how it was last closed, and whether the reader asked never to see it
-   again. "Got it", "Not now", × and the backdrop close it for this visit
+   WHAT IT WRITES. KEY below: whether the welcome has shown, how it was last
+   closed, and whether the reader asked never to see it again. LAST_VISIT_KEY
+   below: the last time this browser was here, so a return after
+   WELCOME_LAPSE_DAYS away can bring the welcome back once. "Got it", "Not now", × and the backdrop close it for this visit
    only; "Don't show this again" closes it for good. It is not a location key and
    it is not in any synced collection. It does not open the account sheet,
    write a residency row, or touch a location key or a stance store. Its one
@@ -92,7 +96,10 @@
 
   var BUILD = 'v624';                  // logged, so DevTools shows which copy is running
   var KEY = 'pdx_coach_seen';          // localStorage: { v:3, shows, never } — the welcome's count
-  var MAX_SHOWS = 5;                   // the welcome shows at most this many visits
+  var WELCOME_LAPSE_DAYS = 30;         // away this many days or more: the welcome may show once more
+  var LAST_VISIT_KEY = 'pdx_last_visit_at';   // localStorage: ms timestamp of the last visit
+  var VISIT_KIND_KEY = 'pdx_visit_kind';      // sessionStorage: 'first' | 'lapsed' | 'returning', decided once per visit
+  var LAPSE_WELCOME_KEY = 'pdx_welcome_lapse'; // sessionStorage: this lapsed visit still owes its one welcome
   var SESSION_KEY = 'pdx_coach_visit'; // sessionStorage: the welcome already showed this visit
   var DELAY_MS = 600;                  // prompt: shortly after the page is parsed (was 9000 — an ~9 s wait before Welcome)
   var AUTH_WAIT_MAX_MS = 1500;         // never hold Welcome longer than this for the account check
@@ -134,9 +141,9 @@
   function fn(v) { return typeof v === 'function'; }
 
   // ── State ─────────────────────────────────────────────────────────────────
-  // The welcome's record. An older flag (v2, written when it closed once and
-  // for good) counts as one show, so those readers see it up to four more
-  // times unless they choose "Don't show this again".
+  // The welcome's record. shows > 0 means the welcome has been shown before.
+  // An older flag (v2, written when it closed once and for good) counts as
+  // shown before.
   function readState() {
     var raw = null;
     try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
@@ -151,8 +158,33 @@
   }
   function shows() { return readState().shows; }
   function never() { return readState().never; }
-  // "Seen" now means done for good: never again, or every show used up.
-  function seen() { var st = readState(); return st.never || st.shows >= MAX_SHOWS; }
+  // ── Last visit + lapse ─────────────────────────────────────────────────
+  // Decided once per browser session, on the first page that runs this or
+  // compass-overlay.js (which carries the same logic), then remembered in
+  // sessionStorage so every later page in the visit agrees. The stored last
+  // visit is then moved to now.
+  function visitKind() {
+    var kind = '';
+    try { kind = window.sessionStorage.getItem(VISIT_KIND_KEY) || ''; } catch (e) { kind = ''; }
+    if (kind === 'first' || kind === 'lapsed' || kind === 'returning') return kind;
+    var now = Date.now();
+    var prev = 0;
+    try { prev = parseInt(window.localStorage.getItem(LAST_VISIT_KEY) || '0', 10) || 0; } catch (e) { prev = 0; }
+    var st = readState();
+    var beenHere = st.shows > 0 || st.never || !!prev;
+    if (!beenHere) kind = 'first';
+    else if (prev && now - prev >= WELCOME_LAPSE_DAYS * 86400000) kind = 'lapsed';
+    else kind = 'returning';
+    try { window.sessionStorage.setItem(VISIT_KIND_KEY, kind); } catch (e) {}
+    if (kind === 'lapsed') { try { window.sessionStorage.setItem(LAPSE_WELCOME_KEY, '1'); } catch (e) {} }
+    try { window.localStorage.setItem(LAST_VISIT_KEY, String(now)); } catch (e) {}
+    return kind;
+  }
+  function lapseWelcomeOwed() {
+    try { return window.sessionStorage.getItem(LAPSE_WELCOME_KEY) === '1'; } catch (e) { return false; }
+  }
+  // Shown before, and this visit is not the one lapsed return that brings it back.
+  function seen() { var st = readState(); return st.never || (st.shows > 0 && !lapseWelcomeOwed()); }
   function shownThisVisit() {
     try { return !!window.sessionStorage.getItem(SESSION_KEY); } catch (e) { return false; }
   }
@@ -251,7 +283,7 @@
   function whyNot() {
     var st = readState();
     if (st.never) return 'pdx_coach_seen says never (the reader chose "Don\u2019t show this again")';
-    if (st.shows >= MAX_SHOWS) return 'pdx_coach_seen is set (the popup has shown ' + st.shows + ' of ' + MAX_SHOWS + ' times)';
+    if (st.shows > 0 && !lapseWelcomeOwed()) return 'pdx_coach_seen says the welcome already showed on an earlier visit';
     if (shownThisVisit()) return 'the popup already showed this visit';
     if (joined()) return 'the reader is signed in with a profile; the welcome is for new readers';
     return '';
@@ -301,10 +333,13 @@
   function busy() {
     try {
       if (searchActive()) return 'the homepage search';
-      // The floating Compass intro goes first for a brand-new reader and then
-      // hands off to this welcome; hold while it asks to (bounded like the rest).
+      // The Compass card goes first and hands off to this welcome when the
+      // reader taps "Tap to let Compass introduce PolitiDex" or "Not right now".
+      // While that card is on screen the welcome waits, however long it takes.
       var co = document.getElementById('pdx-compass-overlay');
-      if (document.documentElement.getAttribute('data-pdx-compass-hold-welcome') === 'true' && !(co && co.hidden)) return 'the Compass intro';
+      if (document.documentElement.getAttribute('data-pdx-compass-hold-welcome') === 'true' && !(co && co.hidden)) {
+        return document.getElementById('pdx-compass-hero') ? 'the Compass card' : 'the Compass intro';
+      }
       var list = document.querySelectorAll(BUSY_SEL);
       for (var i = 0; i < list.length; i++) {
         if (shown(list[i])) return list[i].id ? '#' + list[i].id : (list[i].className || 'a dialog');
@@ -931,7 +966,10 @@
     root.setAttribute('aria-labelledby', TITLE_ID);
     root.innerHTML = dock ? stepHtml(step) : html();
     current = step || 'loc';
-    if (!step) countShow();              // only the welcome on its own counts toward MAX_SHOWS
+    if (!step) {
+      countShow();
+      try { window.sessionStorage.removeItem(LAPSE_WELCOME_KEY); } catch (e) {}
+    }
     root.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey);
     try { returnFocus = document.activeElement || null; } catch (e) { returnFocus = null; }
@@ -972,13 +1010,13 @@
         return;
       }
       var blocker = busy();
-      if (blocker && (waited < MAX_WAIT_MS || blocker === 'the homepage search')) {
+      if (blocker && (waited < MAX_WAIT_MS || blocker === 'the homepage search' || blocker === 'the Compass card')) {
         log('waiting: ' + blocker + ' is open; looking again in ' + (RETRY_MS / 1000) + 's.');
         schedule(RETRY_MS, waited + RETRY_MS, step);
         return;
       }
       if (blocker) log('showing anyway: ' + blocker + ' has been open for ' + (MAX_WAIT_MS / 1000) + 's.');
-      if (open(want)) log(want ? 'showing path step: ' + want + '.' : 'showing (' + shows() + ' of ' + MAX_SHOWS + ').');
+      if (open(want)) log(want ? 'showing path step: ' + want + '.' : 'showing (' + visitKind() + ' visit).');
       else log('could not open: ' + (whyNot() || (root ? 'already open' : 'no <body>')) + '.');
     }, delay);
   }
@@ -1046,6 +1084,7 @@
   // A running path goes first: it continues on the page its step belongs to,
   // soon after arrival. Otherwise it is the first-visit welcome, as before.
   function boot() {
+    visitKind();
     mountNext();
     if (!pathOff() && pathStep()) {
       var st = resolve(false);
@@ -1058,7 +1097,7 @@
     if (pathOff()) { log('skipped: the guided path was ended this visit.'); return; }
     var why = whyNot();
     if (why) { log('skipped: ' + why + '.'); return; }
-    log('welcome: showing in ' + (DELAY_MS / 1000) + 's (shown ' + shows() + ' of ' + MAX_SHOWS + ' times so far).');
+    log('welcome: showing in ' + (DELAY_MS / 1000) + 's (' + visitKind() + ' visit).');
     schedule(DELAY_MS, 0, '');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -1078,7 +1117,8 @@
   window.PDXCoach = {
     BUILD: BUILD,
     KEY: KEY,
-    MAX_SHOWS: MAX_SHOWS,
+    WELCOME_LAPSE_DAYS: WELCOME_LAPSE_DAYS,
+    visitKind: visitKind,
     SESSION_KEY: SESSION_KEY,
     DELAY_MS: DELAY_MS,
     ZONES: ZONES,
