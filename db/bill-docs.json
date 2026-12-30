@@ -5554,7 +5554,7 @@
     {
      "d": "2026-08-04",
      "a": "Reported from Senate committee",
-     "x": "Committee on the Judiciary. Ordered to be reported favorably."
+     "x": "Reported by Senator Grassley, Committee on the Judiciary, without printed report."
     },
     {
      "d": "2026-08-08",
@@ -9219,44 +9219,17 @@
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hjres/BILLSTATUS-119hjres152.xml"
     }
    ],
-   "st": "failed",
-   "sl": "Failed — failed on the floor",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
    "o": {
     "c": "house",
     "d": "2026-03-19"
-   },
-   "sp": {
-    "s": [
-     "laurel_lee"
-    ],
-    "c": [
-     "lance_gooden",
-     "russell_fry",
-     "julia_letlow",
-     "mike_haridopolos",
-     "wesley_hunt",
-     "barry_moore",
-     "ben_cline",
-     "don_bacon",
-     "clay_fuller",
-     "keith_self",
-     "glenn_grothman",
-     "jimmy_patronis",
-     "derek_schmidt",
-     "diana_harshbarger",
-     "tim_moore"
-    ]
    },
    "h": [
     {
      "d": "2026-03-19",
      "a": "Introduced in the House",
      "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-16",
-     "a": "Failed on the House floor",
-     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass Failed by the Yeas and Nays: (2/3 required): 250 - 173 (Roll no. 372)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/152"
@@ -9317,17 +9290,12 @@
     {
      "d": "2026-09-15",
      "a": "Passed the House",
-     "x": "Passed House: On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 306). (text: CR H5680)"
+     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 306)."
     },
     {
      "d": "2026-12-03",
      "a": "Passed the Senate",
      "x": "Passed Senate without amendment by Yea-Nay Vote. 51 - 46. Record Vote Number: 288."
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/210"
@@ -9386,17 +9354,12 @@
     {
      "d": "2026-09-16",
      "a": "Passed the House",
-     "x": "Passed House: On passage Passed by the Yeas and Nays: 214 - 208 (Roll no. 311). (text: CR H5953)"
+     "x": "On passage Passed by the Yeas and Nays: 214 - 208 (Roll no. 311)."
     },
     {
      "d": "2026-12-03",
      "a": "Passed the Senate",
      "x": "Passed Senate without amendment by Yea-Nay Vote. 50 - 39. Record Vote Number: 291."
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/213"
@@ -11768,8 +11731,7 @@
      "johnny_olszewski",
      "greg_landsman",
      "derek_tran",
-     "gilbert_cisneros",
-     "josh_gottheimer"
+     "gilbert_cisneros"
     ]
    },
    "h": [
@@ -11876,7 +11838,7 @@
     {
      "d": "2026-12-01",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 419 - 4 (Roll no. 333). (text: CR H6451-6452)"
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 419 - 4 (Roll no. 333). (text: CR H6451-6452)"
     },
     {
      "d": "2026-12-02",
@@ -11896,12 +11858,12 @@
     {
      "d": "2026-12-17",
      "a": "Veto override passed the House",
-     "x": "Passed House over veto Two-thirds of the Members present having voted in the affirmative the bill is passed, the objections of the President to the contrary notwithstanding. Passed by the Yeas and Nays: (2/3 required): 415 - 5 (Roll no. 379)."
+     "x": "Passed House over veto by the Yeas and Nays: (2/3 required): 415 - 5 (Roll no. 379)."
     },
     {
      "d": "2026-12-17",
      "a": "Veto override passed the Senate",
-     "x": "Passed Senate over veto: Passed Senate over veto by Yea-Nay Vote. 98 - 1. Record Vote Number: 316."
+     "x": "Passed Senate over veto by Yea-Nay Vote: (2/3 required): 98 - 1 (Record Vote Number 316)."
     },
     {
      "d": "2026-12-17",
@@ -14067,39 +14029,6 @@
     "c": "house",
     "d": "2025-02-07"
    },
-   "sp": {
-    "s": [
-     "chris_smith"
-    ],
-    "c": [
-     "kweisi_mfume",
-     "michael_mccaul",
-     "maria_salazar",
-     "brian_jack",
-     "henry_cuellar",
-     "joe_wilson",
-     "david_valadao",
-     "ann_wagner",
-     "bmoore",
-     "brad_sherman",
-     "eugene_vindman",
-     "sarah_mcbride",
-     "fitzpatrick",
-     "george_whitesides",
-     "mike_quigley",
-     "lloyd_doggett",
-     "pat_harrigan",
-     "stephen_lynch",
-     "julie_johnson",
-     "ryan_mackenzie",
-     "luna",
-     "cory_mills",
-     "tom_suozzi"
-    ]
-   },
-   "su": {
-    "c": 2
-   },
    "h": [
     {
      "d": "2025-02-07",
@@ -15287,7 +15216,7 @@
     {
      "d": "2025-02-18",
      "a": "Introduced in the House",
-     "x": "Introduced in House"
+     "x": "Referred to the House Committee on the Judiciary."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/1432"
@@ -18007,7 +17936,7 @@
     {
      "d": "2025-12-09",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5082)"
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5082)"
     },
     {
      "d": "2026-12-10",
@@ -18020,14 +17949,14 @@
      "x": "Passed Senate with amendments by Unanimous Consent."
     },
     {
+     "d": "2026-12-14",
+     "a": "House agreed with changes — back to the Senate",
+     "x": "House agreed to Senate amendments with amendments pursuant to H. Res. 1697 (consideration: CR H7072-7113, H7146; text: CR H7072-7108)"
+    },
+    {
      "d": "2026-12-20",
      "a": "Both chambers agreed to one text",
      "x": "Senate agreed to the House amendments to Senate amendments 1 and 3 to H.R. 2290 by Voice Vote."
-    },
-    {
-     "d": "2026-12-22",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/2290"
@@ -19819,46 +19748,6 @@
     "c": "house",
     "d": "2025-05-19"
    },
-   "sp": {
-    "s": [
-     "kevin_kiley"
-    ],
-    "c": [
-     "henry_cuellar",
-     "salud_carbajal",
-     "jefferson_van_drew",
-     "vince_fong",
-     "tom_suozzi",
-     "bmoore",
-     "jack_bergman",
-     "nathaniel_moran",
-     "mark_alford",
-     "brad_sherman",
-     "john_moolenaar",
-     "jim_costa",
-     "hudson",
-     "tracey_mann",
-     "tom_cole",
-     "david_valadao",
-     "mcclain",
-     "robert_garcia",
-     "owens",
-     "young_kim",
-     "mark_messmer",
-     "hillary_scholten",
-     "ken_calvert",
-     "darren_soto",
-     "mike_thompson",
-     "michael_baumgartner",
-     "john_mcguire",
-     "jeff_crank",
-     "brad_finstad",
-     "josh_harder"
-    ]
-   },
-   "su": {
-    "c": 1
-   },
    "h": [
     {
      "d": "2025-05-19",
@@ -19866,14 +19755,9 @@
      "x": "Introduced in House"
     },
     {
-     "d": "2026-02-11",
-     "a": "Reported from House committee",
-     "x": "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-494."
-    },
-    {
      "d": "2026-12-03",
      "a": "Passed the House",
-     "x": "On passage Passed by the Yeas and Nays: 237 - 180 (Roll no. 339). (text: CR H6523)"
+     "x": "On passage Passed by the Yeas and Nays: 237 - 180 (Roll no. 339)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/3495"
@@ -21505,8 +21389,7 @@
      "troy_carter",
      "lizzie_fletcher",
      "analilia_mejia",
-     "emily_randall",
-     "laura_friedman"
+     "emily_randall"
     ]
    },
    "su": {
@@ -21645,7 +21528,7 @@
     {
      "d": "2025-07-15",
      "a": "Introduced in the House",
-     "x": "Introduced in House"
+     "x": "Referred to the House Committee on Energy and Commerce."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4388"
@@ -22180,7 +22063,7 @@
     {
      "d": "2025-07-23",
      "a": "Introduced in the House",
-     "x": "Introduced in House"
+     "x": "Referred to the House Committee on Energy and Commerce."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/4668"
@@ -22626,32 +22509,17 @@
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr4931.xml"
     }
    ],
-   "st": "passed_both",
-   "sl": "Passed the Senate with changes — back to the House",
+   "st": "passed_senate",
+   "sl": "Passed the Senate — not law",
    "o": {
     "c": "house",
     "d": "2025-08-08"
-   },
-   "sp": {
-    "s": [
-     "gregory_murphy"
-    ]
    },
    "h": [
     {
      "d": "2025-08-08",
      "a": "Introduced in the House",
      "x": "Introduced in House"
-    },
-    {
-     "d": "2026-09-10",
-     "a": "Reported from House committee",
-     "x": "Reported (Amended) by the Committee on Natural Resources. H. Rept. 119-810."
-    },
-    {
-     "d": "2026-09-14",
-     "a": "Passed the House",
-     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5562)"
     },
     {
      "d": "2026-12-07",
@@ -23137,172 +23005,6 @@
     "c": "house",
     "d": "2025-09-10"
    },
-   "sp": {
-    "s": [
-     "kevin_hern"
-    ],
-    "c": [
-     "don_davis",
-     "beth_van_duyne",
-     "hillary_scholten",
-     "charles_chuck_edwards",
-     "jim_costa",
-     "mark_alford",
-     "adam_gray",
-     "pfluger",
-     "henry_cuellar",
-     "nathaniel_moran",
-     "ami_bera",
-     "vicente_gonzalez",
-     "ryan_mackenzie",
-     "daniel_meuser",
-     "buddy_carter",
-     "kevin_kiley",
-     "aaron_bean",
-     "pat_harrigan",
-     "roger_williams",
-     "troy_carter",
-     "derrick_van_orden",
-     "pete_sessions",
-     "scott_fitzgerald",
-     "cliff_bentz",
-     "stephanie_bice",
-     "foxx",
-     "michael_baumgartner",
-     "david_kustoff",
-     "johnny_olszewski",
-     "derek_schmidt",
-     "vince_fong",
-     "josh_gottheimer",
-     "tom_cole",
-     "scott_peters",
-     "andy_barr",
-     "glenn_grothman",
-     "josh_harder",
-     "chuck_fleischmann",
-     "rudy_yakym",
-     "john_mcguire",
-     "mike_carey",
-     "mike_kelly",
-     "glenn_thompson",
-     "lloyd_smucker",
-     "tony_wied",
-     "mark_amodei",
-     "randy_feenstra",
-     "john_moolenaar",
-     "david_taylor",
-     "claudia_tenney",
-     "ashley_hinson",
-     "pat_fallon",
-     "pete_stauber",
-     "ben_cline",
-     "mary_miller",
-     "john_rutherford",
-     "robert_aderholt",
-     "daniel_webster",
-     "david_rouzer",
-     "brad_finstad",
-     "brian_jack",
-     "owens",
-     "rick_allen",
-     "dale_strong",
-     "david_valadao",
-     "rfine",
-     "thomas_kean",
-     "rich_mccormick",
-     "neal_dunn",
-     "michael_rulli",
-     "ed_case",
-     "max_miller",
-     "julie_fedorchak",
-     "robert_onder",
-     "jimmy_patronis",
-     "danny_davis",
-     "bmoore",
-     "gabe_evans",
-     "w_steube",
-     "scott_perry",
-     "marc_veasey",
-     "mark_harris",
-     "robert_wittman",
-     "eric_burlison",
-     "tracey_mann",
-     "don_bacon",
-     "cleo_fields",
-     "stefanik",
-     "scott_desjarlais",
-     "lance_gooden",
-     "jack_bergman",
-     "erin_houchin",
-     "austin_scott",
-     "dan_newhouse",
-     "william_timmons",
-     "dusty_johnson",
-     "ron_estes",
-     "trent_kelly",
-     "darin_lahood",
-     "joe_wilson",
-     "gary_palmer",
-     "zach_nunn",
-     "harriet_hageman",
-     "jay_obernolte",
-     "mark_messmer",
-     "julia_letlow",
-     "bill_huizenga",
-     "mike_ezell",
-     "addison_mcdowell",
-     "mike_rogers_al",
-     "barry_moore",
-     "mike_flood",
-     "mario_diaz_balart",
-     "carol_miller",
-     "mike_bost",
-     "juan_ciscomani",
-     "brandon_gill",
-     "steve_womack",
-     "comer",
-     "riley_moore",
-     "mike_haridopolos",
-     "tim_moore",
-     "nicholas_langworthy",
-     "jeff_crank",
-     "laurel_lee",
-     "jennifer_kiggans",
-     "jefferson_shreve",
-     "jefferson_van_drew",
-     "jeff_hurd",
-     "nicolas_lalota",
-     "tom_barrett",
-     "mariannette_miller_meeks",
-     "michelle_fischbach",
-     "carlos_gimenez",
-     "c_franklin",
-     "ralph_norman",
-     "andy_harris",
-     "arrington",
-     "chip_roy",
-     "jake_ellzey",
-     "david_joyce",
-     "michael_cloud",
-     "andy_biggs",
-     "jimmy_panetta",
-     "paul_gosar",
-     "ken_calvert",
-     "nicholas_begich",
-     "ann_wagner",
-     "eli_crane",
-     "nicole_malliotakis",
-     "donalds",
-     "john_rose",
-     "keith_self",
-     "boebert",
-     "h_griffith",
-     "john_carter"
-    ]
-   },
-   "su": {
-    "c": 2
-   },
    "h": [
     {
      "d": "2025-09-10",
@@ -23310,14 +23012,9 @@
      "x": "Introduced in House"
     },
     {
-     "d": "2026-09-08",
-     "a": "Reported from House committee",
-     "x": "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-802."
-    },
-    {
      "d": "2026-12-02",
      "a": "Passed the House",
-     "x": "On passage Passed by the Yeas and Nays: 231 - 187 (Roll no. 337). (text: CR H6506-6507)"
+     "x": "On passage Passed by the Yeas and Nays: 231 - 187 (Roll no. 337)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5267"
@@ -23737,7 +23434,7 @@
     {
      "d": "2026-07-16",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 418 - 0 (Roll no. 248)."
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 418 - 0 (Roll no. 248)."
     },
     {
      "d": "2026-12-10",
@@ -23748,11 +23445,6 @@
      "d": "2026-12-10",
      "a": "Passed the Senate",
      "x": "Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/5362"
@@ -25277,7 +24969,7 @@
     {
      "d": "2025-12-17",
      "a": "Passed the House",
-     "x": "Passed House: On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349). (text: CR H5956-5966)"
+     "x": "On passage Passed by the Yeas and Nays: 216 - 211 (Roll no. 349). (text: CR H5956-5966)"
     },
     {
      "d": "2026-12-15",
@@ -25285,14 +24977,14 @@
      "x": "Passed Senate with an amendment by Unanimous Consent."
     },
     {
+     "d": "2026-12-16",
+     "a": "House agreed with changes — back to the Senate",
+     "x": "House agreed to Senate amendment with amendments pursuant to H. Res. 1704"
+    },
+    {
      "d": "2026-12-17",
      "a": "Both chambers agreed to one text",
      "x": "Senate agreed to the House amendments to Senate amendment to H.R. 6703 by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-22",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/6703"
@@ -26661,21 +26353,11 @@
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7273.xml"
     }
    ],
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
    "o": {
     "c": "house",
     "d": "2026-01-30"
-   },
-   "sp": {
-    "s": [
-     "brian_babin"
-    ],
-    "c": [
-     "zoe_lofgren",
-     "mike_haridopolos",
-     "valerie_foushee"
-    ]
    },
    "h": [
     {
@@ -26685,23 +26367,8 @@
     },
     {
      "d": "2026-12-16",
-     "a": "Reported from House committee",
-     "x": "Reported (Amended) by the Committee on Science, Space, and Technology. H. Rept. 119-934."
-    },
-    {
-     "d": "2026-12-16",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 413 - 10 (Roll no. 377). (text: CR H7407-7436)"
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Passed the Senate",
-     "x": "Passed Senate: Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-22",
-     "a": "Presented to the President",
-     "x": "Presented to President."
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 413 - 10 (Roll no. 377)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7273"
@@ -26852,13 +26519,8 @@
     },
     {
      "d": "2026-12-14",
-     "a": "Discharged from Senate committee",
-     "x": "Senate Committee on Finance discharged by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-14",
      "a": "Passed the Senate",
-     "x": "Passed Senate without amendment by Unanimous Consent."
+     "x": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S6505-6506)"
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7432"
@@ -27513,29 +27175,24 @@
      "x": "Reported (Amended) by the Committee on Armed Services. H. Rept. 119-608, Part I."
     },
     {
-     "d": "2026-04-14",
-     "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 396 - 10 (Roll no. 110). (text: CR H2856-2870)"
+     "d": "2026-04-09",
+     "a": "Reported from House committee",
+     "x": "Reported (Amended) by the Committee on Transportation and Infrastructure. H. Rept. 119-608, Part II."
     },
     {
-     "d": "2026-12-10",
-     "a": "Discharged from Senate committee",
-     "x": "Senate Committee on Commerce, Science, and Transportation discharged by Unanimous Consent."
+     "d": "2026-04-14",
+     "a": "Passed the House",
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 396 - 10 (Roll no. 110). (text: CR H2856-2870)"
     },
     {
      "d": "2026-12-10",
      "a": "Passed the Senate",
-     "x": "Passed Senate with an amendment by Voice Vote."
+     "x": "Passed Senate with an amendment by Voice Vote. (text of amendment in the nature of a substitute: CR S6328-6346)"
     },
     {
      "d": "2026-12-16",
      "a": "Both chambers agreed to one text",
-     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 413 - 9 (Roll no. 367). (text: CR H7308-7324)"
-    },
-    {
-     "d": "2026-12-22",
-     "a": "Presented to the President",
-     "x": "Presented to President."
+     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 413 - 9 (Roll no. 367)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7613"
@@ -28301,17 +27958,12 @@
     {
      "d": "2026-11-18",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6270-6271)"
+     "x": "On motion to suspend the rules and pass the bill Agreed to by voice vote. (text: CR H6270-6271)"
     },
     {
      "d": "2026-12-14",
      "a": "Passed the Senate",
      "x": "Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/7934"
@@ -29060,22 +28712,12 @@
     {
      "d": "2026-08-31",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5270-5271)"
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Discharged from Senate committee",
-     "x": "Senate Committee on the Judiciary discharged by Unanimous Consent."
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H5270-5271)"
     },
     {
      "d": "2026-12-18",
      "a": "Passed the Senate",
-     "x": "Passed Senate: Passed Senate without amendment by Voice Vote."
-    },
-    {
-     "d": "2026-12-21",
-     "a": "Presented to the President",
-     "x": "Presented to President."
+     "x": "Passed Senate without amendment by Voice Vote."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8481"
@@ -29757,7 +29399,7 @@
     }
    ],
    "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "sl": "Passed the Senate with changes — back to the House",
    "o": {
     "c": "house",
     "d": "2026-05-11"
@@ -29956,22 +29598,12 @@
     {
      "d": "2026-12-09",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H6670-6676)"
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote. (text: CR H6670-6676)"
     },
     {
      "d": "2026-12-16",
      "a": "Passed the Senate",
      "x": "Passed Senate with amendments by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-17",
-     "a": "Both chambers agreed to one text",
-     "x": "On motion that the House suspend the rules and agree to the Senate amendments Agreed to by the Yeas and Nays: (2/3 required): 405 - 7, 1 Present (Roll no. 380). (consideration: CR H8040-8041)"
-    },
-    {
-     "d": "2026-12-22",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8730"
@@ -30350,7 +29982,7 @@
     {
      "d": "2026-05-14",
      "a": "Introduced in the House",
-     "x": "Introduced in House"
+     "x": "Referred to the Committee on Energy and Commerce, and in addition to the Committees on Ways and Means, Education and Workforce, the Judiciary, Oversight and Government Reform, Rules, the Budget, Armed Services, and House Administration."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/8840"
@@ -30666,7 +30298,7 @@
     {
      "d": "2026-11-11",
      "a": "Passed the House",
-     "x": "Passed House: On passage Passed by voice vote."
+     "x": "On passage Passed by voice vote."
     },
     {
      "d": "2026-12-11",
@@ -30676,12 +30308,7 @@
     {
      "d": "2026-12-16",
      "a": "Both chambers agreed to one text",
-     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378). (text: CR H7438-7490)"
-    },
-    {
-     "d": "2026-12-21",
-     "a": "Presented to the President",
-     "x": "Presented to President."
+     "x": "On motion that the House suspend the rules and agree to the Senate amendment Agreed to by the Yeas and Nays: (2/3 required): 372 - 51 (Roll no. 378)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9237"
@@ -30873,9 +30500,7 @@
      "derek_tran",
      "steven_horsford",
      "brad_schneider",
-     "greg_landsman",
-     "brittany_pettersen",
-     "kim_schrier"
+     "greg_landsman"
     ]
    },
    "su": {
@@ -31693,7 +31318,7 @@
     {
      "d": "2026-07-14",
      "a": "Introduced in the House",
-     "x": "Introduced in House"
+     "x": "Referred to the Committee on Energy and Commerce, and in addition to the Committee on Ways and Means."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/9672"
@@ -34277,10 +33902,7 @@
      "jonathan_jackson",
      "salud_carbajal",
      "torres",
-     "rick_larsen",
-     "summer_lee",
-     "jahana_hayes",
-     "emanuel_cleaver"
+     "rick_larsen"
     ]
    },
    "h": [
@@ -34363,36 +33985,17 @@
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11236.xml"
     }
    ],
-   "st": "failed",
-   "sl": "Failed — failed on the floor",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
    "o": {
     "c": "house",
     "d": "2026-12-04"
-   },
-   "sp": {
-    "s": [
-     "luna"
-    ],
-    "c": [
-     "fitzpatrick",
-     "tim_burchett",
-     "kat_cammack",
-     "boebert",
-     "maggie_goodlander",
-     "nancy_mace",
-     "chip_roy"
-    ]
    },
    "h": [
     {
      "d": "2026-12-04",
      "a": "Introduced in the House",
      "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-09",
-     "a": "Failed on the House floor",
-     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 242 - 177, 1 Present (Roll no. 345)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11236"
@@ -34545,27 +34148,17 @@
      "r": "Sec. 1606"
     }
    ],
-   "st": "failed",
-   "sl": "Failed — failed on the floor",
+   "st": "pending",
+   "sl": "Pending — no final action yet",
    "o": {
     "c": "house",
     "d": "2026-12-08"
-   },
-   "sp": {
-    "s": [
-     "mike_rogers_al"
-    ]
    },
    "h": [
     {
      "d": "2026-12-08",
      "a": "Introduced in the House",
      "x": "Introduced in House"
-    },
-    {
-     "d": "2026-12-16",
-     "a": "Failed on the House floor",
-     "x": "Failed of passage/not agreed to in House On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 205 - 216 (Roll no. 366)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11244"
@@ -34784,8 +34377,8 @@
      "r": "Title VIII"
     }
    ],
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "enacted",
+   "sl": "Enacted — became law",
    "o": {
     "c": "house",
     "d": "2026-12-09"
@@ -34807,17 +34400,22 @@
     {
      "d": "2026-12-11",
      "a": "Passed the House",
-     "x": "Passed House: On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355). (text: CR H6875-7012)"
+     "x": "On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."
     },
     {
      "d": "2026-12-18",
      "a": "Passed the Senate",
-     "x": "Passed Senate: Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317."
+     "x": "Passed Senate without amendment by Yea-Nay Vote. 88 - 9. Record Vote Number: 317."
     },
     {
      "d": "2026-12-18",
      "a": "Presented to the President",
      "x": "Presented to President."
+    },
+    {
+     "d": "2026-12-23",
+     "a": "Signed by the President",
+     "x": "Signed by President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
@@ -34922,17 +34520,12 @@
     {
      "d": "2026-12-14",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 355 - 9 (Roll no. 357). (text: CR H7123-7144)"
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 355 - 9 (Roll no. 357). (text: CR H7123-7144)"
     },
     {
      "d": "2026-12-16",
      "a": "Passed the Senate",
      "x": "Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-22",
-     "a": "Presented to the President",
-     "x": "Presented to President."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11373"
@@ -35011,21 +34604,11 @@
      "u": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11424.xml"
     }
    ],
-   "st": "passed_both",
-   "sl": "Passed both chambers — not yet law",
+   "st": "passed_house",
+   "sl": "Passed the House — not law",
    "o": {
     "c": "house",
     "d": "2026-12-15"
-   },
-   "sp": {
-    "s": [
-     "sam_graves"
-    ],
-    "c": [
-     "rick_larsen",
-     "mike_collins",
-     "frederica_wilson"
-    ]
    },
    "h": [
     {
@@ -35036,17 +34619,7 @@
     {
      "d": "2026-12-16",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 416 - 4 (Roll no. 368). (text: CR H7327-7390)"
-    },
-    {
-     "d": "2026-12-19",
-     "a": "Passed the Senate",
-     "x": "Passed Senate: Passed Senate without amendment by Unanimous Consent."
-    },
-    {
-     "d": "2026-12-22",
-     "a": "Presented to the President",
-     "x": "Presented to President."
+     "x": "On motion to suspend the rules and pass the bill, as amended Agreed to by the Yeas and Nays: (2/3 required): 416 - 4 (Roll no. 368)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/house-bill/11424"
@@ -36430,17 +36003,6 @@
     "c": "senate",
     "d": "2025-01-21"
    },
-   "sp": {
-    "s": [
-     "grassley"
-    ],
-    "c": [
-     "maggie_hassan",
-     "wicker",
-     "klobuchar",
-     "jon_ossoff"
-    ]
-   },
    "h": [
     {
      "d": "2025-01-21",
@@ -36449,18 +36011,13 @@
     },
     {
      "d": "2026-06-11",
-     "a": "Discharged from Senate committee",
-     "x": "Senate Committee on Finance discharged by Unanimous Consent."
-    },
-    {
-     "d": "2026-06-11",
      "a": "Passed the Senate",
-     "x": "Passed Senate with an amendment by Unanimous Consent. (text: CR S2770-2771)"
+     "x": "Passed Senate with an amendment by Unanimous Consent."
     },
     {
      "d": "2026-12-02",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 382 - 42 (Roll no. 334). (text: CR H6493)"
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 382 - 42 (Roll no. 334)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/162"
@@ -41197,7 +40754,7 @@
     {
      "d": "2026-02-11",
      "a": "Introduced in the Senate",
-     "x": "Introduced in Senate"
+     "x": "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3853"
@@ -41221,37 +40778,11 @@
     "c": "senate",
     "d": "2026-02-24"
    },
-   "sp": {
-    "s": [
-     "gillibrand"
-    ],
-    "c": [
-     "cruz",
-     "shaheen",
-     "coons",
-     "graham",
-     "durbin",
-     "klobuchar",
-     "tillis",
-     "hirono",
-     "blumenthal",
-     "padilla",
-     "welch",
-     "booker",
-     "collins",
-     "merkley"
-    ]
-   },
    "h": [
     {
      "d": "2026-02-24",
      "a": "Introduced in the Senate",
      "x": "Introduced in Senate"
-    },
-    {
-     "d": "2026-05-19",
-     "a": "Reported from Senate committee",
-     "x": "Committee on the Judiciary. Reported by Senator Grassley with an amendment in the nature of a substitute. Without written report."
     },
     {
      "d": "2026-08-07",
@@ -41261,12 +40792,7 @@
     {
      "d": "2026-12-08",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 392 - 8 (Roll no. 340). (text: CR H6574-6575)"
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Presented to the President",
-     "x": "Presented to President."
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 392 - 8 (Roll no. 340)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/3897"
@@ -42027,55 +41553,6 @@
     "c": "senate",
     "d": "2026-04-27"
    },
-   "sp": {
-    "s": [
-     "mccormick"
-    ],
-    "c": [
-     "tina_smith",
-     "tillis",
-     "gallego",
-     "tim_scott",
-     "andy_kim",
-     "kennedy_john",
-     "van_hollen",
-     "ricketts",
-     "cortez_masto",
-     "kevin_cramer",
-     "alsobrooks",
-     "crapo",
-     "warnock",
-     "mike_rounds",
-     "blunt_rochester",
-     "britt",
-     "warner",
-     "hagerty",
-     "schumer",
-     "banks",
-     "moreno",
-     "lummis",
-     "sheehy",
-     "padilla",
-     "capito",
-     "gillibrand",
-     "boozman",
-     "tammy_baldwin",
-     "shaheen",
-     "rosen",
-     "risch",
-     "blumenthal",
-     "jerry_moran",
-     "schatz",
-     "daines",
-     "hirono",
-     "todd_young",
-     "kaine",
-     "deb_fischer",
-     "angus_king",
-     "ted_budd",
-     "lujan"
-    ]
-   },
    "h": [
     {
      "d": "2026-04-27",
@@ -42083,24 +41560,14 @@
      "x": "Introduced in Senate"
     },
     {
-     "d": "2026-09-22",
-     "a": "Reported from Senate committee",
-     "x": "Committee on Banking, Housing, and Urban Affairs. Reported by Senator Scott SC, without amendment. Without written report."
-    },
-    {
-     "d": "2026-09-28",
+     "d": "2026-09-29",
      "a": "Passed the Senate",
-     "x": "Passed Senate without amendment by Unanimous Consent. (consideration: CR S5122-5123; text: CR S5123)"
+     "x": "Passed Senate without amendment by Unanimous Consent."
     },
     {
      "d": "2026-12-08",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 379 - 23 (Roll no. 341). (text: CR H6576)"
-    },
-    {
-     "d": "2026-12-18",
-     "a": "Presented to the President",
-     "x": "Presented to President."
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 379 - 23 (Roll no. 341)."
     }
    ],
    "rs": "https://www.congress.gov/bill/119th-congress/senate-bill/4395"
@@ -44675,14 +44142,6 @@
     "c": "senate",
     "d": "2026-12-16"
    },
-   "sp": {
-    "s": [
-     "grassley"
-    ],
-    "c": [
-     "durbin"
-    ]
-   },
    "h": [
     {
      "d": "2026-12-16",
@@ -44692,12 +44151,12 @@
     {
      "d": "2026-12-16",
      "a": "Passed the Senate",
-     "x": "Introduced in the Senate, read twice, considered, read the third time, and passed without amendment by Unanimous Consent."
+     "x": "Passed Senate without amendment by Unanimous Consent."
     },
     {
      "d": "2026-12-16",
      "a": "Passed the House",
-     "x": "Passed House: On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 423 - 0 (Roll no. 375)."
+     "x": "On motion to suspend the rules and pass the bill Agreed to by the Yeas and Nays: (2/3 required): 423 - 0 (Roll no. 375)."
     },
     {
      "d": "2026-12-18",
