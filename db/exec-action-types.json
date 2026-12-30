@@ -126,6 +126,17 @@
     },
     "secondaryAllowed": true,
     "secondaryMustBeLabelled": true,
-    "_chamberHostsWhy": "Wave 9. `overridden` is the first standing whose actor is a chamber of Congress rather than a court or the President, and the list had no host that could carry a chamber's own record of what it did. congress.gov summarises the action in one line of a bill history; the Clerk of the House publishes the electronic record of the question itself — its text, the date and the result — which is the document the claim actually rests on, and it is as primary as a source gets. Added narrowly: one host, for the one thing congress.gov states less precisely than the chamber does. The Senate's equivalent record is not on this list because no row cites it as its source of record — the enrolled text published by GPO establishes both the Senate's reconsideration and the enactment in one document, so that is what the row cites, and the Senate's own record is named in _verificationPass.wave9 where the chain is proved rather than asserted."
+    "_chamberHostsWhy": "Wave 9. `overridden` is the first standing whose actor is a chamber of Congress rather than a court or the President, and the list had no host that could carry a chamber's own record of what it did. congress.gov summarises the action in one line of a bill history; the Clerk of the House publishes the electronic record of the question itself — its text, the date and the result — which is the document the claim actually rests on, and it is as primary as a source gets. Added narrowly: one host, for the one thing congress.gov states less precisely than the chamber does. The Senate's equivalent record is not on this list because no row cites it as its source of record — the enrolled text published by GPO establishes both the Senate's reconsideration and the enactment in one document, so that is what the row cites, and the Senate's own record is named in _verificationPass.wave9 where the chain is proved rather than asserted.",
+    "reportedActionSources": {
+      "_why": "Wave 32 (December 2026). A narrow exception for military action the President directed, admitted only for directive rows whose standing is reported_action. It does not add any host to primaryHosts or to a class's sourceHosts.",
+      "actionClass": "directive",
+      "houseDocumentPattern": "^https://www\\.govinfo\\.gov/content/pkg/CDOC-\\d{2,3}hdoc\\d+/(?:html/CDOC-\\d{2,3}hdoc\\d+\\.htm|pdf/CDOC-\\d{2,3}hdoc\\d+\\.pdf)$",
+      "_houseDocumentWhy": "A War Powers letter from the President that GPO printed as a House document rather than in the Daily Compilation. Wave 33 admits the PDF copy of the same document, because some HTML copies carry no letter text.",
+      "approvedPosts": [
+        "https://truthsocial.com/@realDonaldTrump/117862674195337436",
+        "https://truthsocial.com/@realDonaldTrump/115782683955516402"
+      ],
+      "_approvedPostsWhy": "A post on Trump's own account that announces, in his words as President, a military strike he directed, before any War Powers letter is published. Each post is approved individually after its text and status ID are checked against an archive copy. No other post qualifies."
+    }
   }
 }

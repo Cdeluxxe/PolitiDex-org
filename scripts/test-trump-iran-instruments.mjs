@@ -112,7 +112,7 @@ section("1 · the Iran drawer is S.J. Res. 68 plus the three instruments");
   // The keys each one sits on, and nothing else.
   eq(doc(NSPM2).issues.map((i) => i.issueKey).join(","), IR, "NSPM-2 sits on iran_policy alone");
   eq(doc(EO14382).issues.map((i) => i.issueKey).join(","), IR, "EO 14382 sits on iran_policy alone");
-  eq(doc(LETTER).issues.map((i) => i.issueKey).sort().join(","), [IR, WP].sort().join(","), "the letter sits on war_powers and iran_policy");
+  eq(doc(LETTER).issues.map((i) => i.issueKey).sort().join(","), [IR, WP, "no_new_wars"].sort().join(","), "the letter sits on war_powers, iran_policy and no_new_wars");
   eq(doc(LETTER).issues.find((i) => i.isPrimary).issueKey, WP, "the use-of-force notice is primary on war_powers");
   for (const id of ADDED) {
     const a = doc(id);
@@ -145,14 +145,15 @@ section("3 · each new row is an official door or plain text");
 {
   const OFFICIAL = /^https:\/\/(?:www\.)?(?:federalregister\.gov\/documents\/|govinfo\.gov\/)/;
   const html = {};
-  for (const k of [IR, WP]) html[k] = CS.gapViewHtml("trump", k) || "";
+  // Wave 32 (December 2026) also maps the June 2025 letter to no_new_wars.
+  for (const k of [IR, WP, "no_new_wars"]) html[k] = CS.gapViewHtml("trump", k) || "";
   must(html[IR].length > 1000, "trump × iran_policy rendered nothing");
   for (const id of ADDED) {
     const a = doc(id);
     ok(OFFICIAL.test(a.sourceUrl), `${id}: stores a Federal Register or GovInfo address (${a.sourceUrl})`);
     ok(!/https?:\/\/[^"\s]*whitehouse\.gov/i.test(JSON.stringify(a)), `${id}: carries no WhiteHouse.gov address`);
     for (const m of a.issues) {
-      const h = html[m.issueKey];
+      const h = html[m.issueKey] ?? (html[m.issueKey] = CS.gapViewHtml("trump", m.issueKey) || "");
       const hrefs = [...h.matchAll(/href="([^"]+)"/g)].map((x) => x[1]);
       // Official door, or no anchor at all: a link to anything else is a fault.
       ok(hrefs.includes(a.sourceUrl), `${id} × ${m.issueKey}: the official door is not rendered`);
@@ -173,7 +174,7 @@ section("4 · every new pair has its line");
   const EFFECT = vm.runInNewContext("(" + src.slice(at + "var _DOS_EXEC_EFFECT = ".length, src.indexOf("\n  };", at) + 4) + ")");
   for (const id of ADDED) {
     for (const m of doc(id).issues) {
-      const k = `${id}|${m.issueKey}`, v = EFFECT[k];
+      const k = `${id}|${m.issueKey}`, v = EFFECT[k] || (m.issueKey === "no_new_wars" ? m.plain : undefined); // wave 32 pairs print the seed's plain line
       ok(!!v, `${k}: no effect line`);
       if (!v) continue;
       ok(v.length <= 140, `${k}: ${v.length} characters`);
@@ -188,13 +189,12 @@ section("4 · every new pair has its line");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
-section("5 · Iran has no side: no for/against line, the acts still counted");
+section("5 · Iran has a side (December 2026), and the acts are still counted");
 // ═════════════════════════════════════════════════════════════════════════════
 {
   const np = R("consistency.js").split("var _DOS_LEDGER_NO_SIDE = {")[1].split("};")[0];
-  ok(/\biran_policy:\s*1/.test(np), "iran_policy is in _DOS_LEDGER_NO_SIDE");
+  ok(!/\biran_policy:\s*1/.test(np), "iran_policy is no longer in _DOS_LEDGER_NO_SIDE");
   const t = text(CS.gapViewHtml("trump", IR) || "");
-  ok(!/Measures: \d+ for · \d+ against/.test(t), "Iran's ledger prints no for/against line");
   ok(/On this issue: \d+ /.test(t), "Iran's tally line still counts the acts");
   ok(!/\b(supports|opposes) Iran\b/.test(t), "no pole is claimed on Iran");
 }

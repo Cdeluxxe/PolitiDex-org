@@ -256,15 +256,15 @@ test("Trump Epstein topic scores 20%: one backing action, one contradiction, one
   assert.equal(ov.score, 20);
   assert.equal(withFlip.PDXStanceTimeline.tier(ov.score).label, "Says one thing, does another");
   assert.equal(noFlip.PDXConsistency.officialRecord("trump", "epstein_files_transparency").score, 50);
-  // Epstein plus the Bitcoin & crypto adoption flip (2019 oppose, 2024 support).
-  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 2/);
+  // Epstein, the Bitcoin & crypto adoption flip (2019 oppose, 2024 support), No New Wars and the Ukraine war result topic.
+  assert.match(withFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 4/);
   const inf = withFlip.PDXStanceTimeline.info("trump", "epstein_files_transparency");
   assert.equal(inf.flip.date, "2026-02-03");
   assert.equal(inf.timeline.length, 7);
   assert.equal(inf.timeline.find((e) => e.date === "2025-07-08").unclear, true);
   assert.match(withFlip.PDXStanceTimeline.timelineHtml(inf), /Are you still talking about Jeffrey Epstein/);
-  // With the Epstein change removed, the Bitcoin & crypto adoption flip still counts.
-  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 1/);
+  // With the Epstein change removed, the Bitcoin and No New Wars flips still count.
+  assert.match(noFlip.PDXStanceTimeline.counterHtml("trump"), /Changed stances: 3/);
 });
 
 test("a flipped topic counts four times in the headline of every lens", () => {
@@ -296,6 +296,21 @@ test("a flipped topic counts four times in the headline of every lens", () => {
   assert.ok(r.pct < base.pct);
 });
 
+test("Trump No New Wars: 2024 promise, March 2025 flip, seven contradicting strikes", () => {
+  const TL = withFlip.PDXStanceTimeline, k = "no_new_wars";
+  const inf = TL.info("trump", k);
+  assert.equal(inf.flip.promise.date, "2024-08-17");
+  assert.equal(inf.flip.date, "2025-03-15");
+  assert.match(inf.flip.sourceUrl, /DCPD-202500362/);
+  assert.doesNotMatch(JSON.stringify(inf.card), /politico/i);
+  assert.equal(TL.flipStanceLabel("trump", k), "Promised no new wars (2024), now says he never promised it (2026)");
+  assert.equal(TL.flipBasisText("trump", k), "Scored against the 2024 campaign promise");
+  assert.match(TL.flipStanceLabel("trump", "epstein_files_transparency"), /\(2024\), now .*\(2026\)$/);
+  const ov = withFlip.PDXConsistency.officialRecord("trump", k);
+  const rec = ov.record || ov.officialActions;
+  assert.equal(rec.actionContradicts, 7);
+  assert.ok(ov.score <= TL.FLIP_SCORE_CAP);
+});
 
 test("issue sheet Changed stance block shows both positions and explains the flip penalty", () => {
   const oppose2019 = s("2019-07-11", "oppose", "I am not a fan of Bitcoin and other Cryptocurrencies, which are not money.", { sourceUrl: "https://x.com/realDonaldTrump/status/1149472282584072192", sourceType: "X post", sourceLabel: "His own X post, July 11, 2019" });

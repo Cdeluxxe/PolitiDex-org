@@ -29,7 +29,6 @@ vm.runInNewContext(grab(PF, "  window._pdxSeatParts = function", "\n  };") + "\n
   grab(PF, "  window._pdxOfficeBar = function", "\n  };") + "\n" +
   grab(PF, "  var _PDX_GUIDE = [", "\n  ];") + "\n" +
   grab(PF, "  function _pdxHyEsc(v) {", "\n  }") + "\n" +
-  grab(PF, "  window._pdxPromiseTally = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxGuideItems = function", "\n  };") + "\n" +
   grab(PF, "  window._pdxGuideHtml = function", "\n  };"), { window: win });
 
@@ -55,7 +54,7 @@ t("On this page is one recap panel: chip values and plain words, with no Promise
   assert.equal(wva.val, "94% · Mixed"); assert.equal(wva.color, "#60a5fa"); assert.equal(wva.what, "8 of 9 tested");
   assert.equal(items.find((g) => g.name === "Money").val, "", "a section with no chip value shows only plain words");
   assert.ok(!items.find((g) => g.name === "Promises"), "no separate Promises tile any more");
-  assert.equal(win._pdxPromiseTally([]), "");
+  assert.doesNotMatch(PF, /window\._pdxPromiseTally = /);
   const html = win._pdxGuideHtml(items, ["Term ends 2027"]);
   assert.match(html, /On this page/);
   assert.match(html, /class="pdx-onpage-fact">Term ends 2027</);
@@ -114,10 +113,9 @@ t("Spotlight and Flashpoints open with one plain line", () => {
   assert.doesNotMatch(PF, /The integrity read — public statements, conduct and rhetoric vs\. reality/);
   assert.match(CT, /<b>What this is:<\/b> the /);
 });
-t("statements ledger (inside Word vs Action) uses the card look and keeps its counts", () => {
-  assert.match(PF, /class="pdx-pl-group" style="--pl:\$\{g\.color\};"/);
-  assert.match(PF, /<span class="pdx-pl-n">\$\{rows\.length\}<\/span>/);
-  assert.match(CSS, /\.pdxwa-stmts \.pdx-pl-row \{/);
+t("the retired statements ledger is gone", () => {
+  assert.doesNotMatch(PF, /class="pdx-pl-group"/);
+  assert.doesNotMatch(PF, /class="pdx-pl-n"/);
 });
 t("boot mark holds on /p/ until the header is ready, capped", () => {
   assert.match(BS, /var HOLD = 3500;/);

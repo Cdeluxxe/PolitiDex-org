@@ -2080,20 +2080,10 @@ window.PDXLazy = (function () {
   //   issue with no reform tied to it renders exactly the same way on
   //   index.html. The person file says nothing instead of guessing.
   //
-  // _pdxPromiseInfo — defined by like-dislike.js; profiles-full.js writes its
-  //   name into an onclick attribute string on the Word vs Act figure. That is
-  //   a click-time TypeError rather than a render throw, so the file would
-  //   still paint — but the figure would be a control that visibly fails. A
-  //   no-op makes it inert: the number still reads, tapping it does nothing.
-  //   .netlify/results.md records that as a deliberate gap in the first split.
-  //
-  // Both are installed only if absent, so a later document that ships the real
-  // definitions overrides these rather than fighting them.
+  // It is installed only if absent, so a later document that ships the real
+  // definition overrides it rather than fighting it.
   if (typeof window._pdxMandateForIssue !== 'function') {
     window._pdxMandateForIssue = function () { return []; };
-  }
-  if (typeof window._pdxPromiseInfo !== 'function') {
-    window._pdxPromiseInfo = function () {};
   }
   </script>
 

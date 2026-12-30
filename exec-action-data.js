@@ -531,11 +531,11 @@
           },
           {
             "issueKey": "yemen_policy",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
             "plain": "Vetoed the resolution directing withdrawal of U.S. forces from hostilities in Yemen that Congress had not authorized.",
-            "counts": "The resolution names Yemen as its subject, so the action taken on it is an act about Yemen as well as about restraint and war powers.",
-            "rationale": "Yemen is the resolution’s own subject: S.J. Res. 7 directed removal of United States Armed Forces from hostilities in the Republic of Yemen. Filed alongside the restraint and war-powers rows, not in place of them. The key names a country, so no side is read on it; the direction field records the resolution, as on the rows above."
+            "counts": "The resolution would have ended U.S. hostilities in Yemen, which opposes U.S. military action there. Vetoing it kept U.S. involvement in place.",
+            "rationale": "Yemen is the resolution’s own subject: S.J. Res. 7 directed removal of United States Armed Forces from hostilities in the Republic of Yemen. Filed alongside the restraint and war-powers rows, not in place of them."
           }
         ],
         "status": [
@@ -703,11 +703,11 @@
           },
           {
             "issueKey": "iran_policy",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
             "plain": "Vetoed the resolution directing withdrawal of U.S. forces from hostilities against Iran that Congress had not authorized.",
-            "counts": "The resolution names Iran as its subject, so the action taken on it is an act about Iran as well as about restraint and war powers.",
-            "rationale": "Iran is the resolution’s own subject: S.J. Res. 68 directed removal of United States Armed Forces from hostilities against the Islamic Republic of Iran. Filed alongside the restraint and war-powers rows, not in place of them. The key names a country, so no side is read on it; the direction field records the resolution, as on the rows above."
+            "counts": "The resolution would have ended U.S. hostilities against Iran, which opposes pressure on Iran’s government. Vetoing it kept that pressure in place.",
+            "rationale": "Iran is the resolution’s own subject: S.J. Res. 68 directed removal of United States Armed Forces from hostilities against the Islamic Republic of Iran. Filed alongside the restraint and war-powers rows, not in place of them."
           }
         ],
         "status": [
@@ -2496,7 +2496,7 @@
             "isPrimary": false,
             "plain": "Authorized a 25 percent duty on goods from any country found to import Venezuelan oil, directly or indirectly.",
             "counts": "Venezuela is the order’s own subject: its one tool is aimed at the countries that buy Venezuela’s oil.",
-            "rationale": "Venezuela is the order’s own subject: issued under the International Emergency Economic Powers Act and the National Emergencies Act, it authorizes a 25 percent ad valorem duty on goods from any country determined to import Venezuelan oil, directly or indirectly, with the determination left to the Secretary of State. Filed alongside the Tariffs & Trade Authority row, not in place of it. The key names a country, so no side is read on it; the direction field records the order’s own action."
+            "rationale": "Venezuela is the order’s own subject: issued under the International Emergency Economic Powers Act and the National Emergencies Act, it authorizes a 25 percent ad valorem duty on goods from any country determined to import Venezuelan oil, directly or indirectly, with the determination left to the Secretary of State. Filed alongside the Tariffs & Trade Authority row, not in place of it."
           }
         ],
         "status": [
@@ -3029,6 +3029,13 @@
             "isPrimary": false,
             "plain": "Raises the federal debt limit by $5 trillion (section 72001), allowing $5 trillion more borrowing instead of balancing the budget.",
             "rationale": "Section 72001: the limitation under section 3101(b) of title 31, United States Code, is increased by $5,000,000,000,000."
+          },
+          {
+            "issueKey": "child_tax_credit",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the larger child tax credit from expiring after 2025 and raises it from $2,000 to $2,200 per child, with yearly inflation increases.",
+            "rationale": "Sec. 70104 of Public Law 119-21 removes the 2025 expiry of the expanded child tax credit, raises it from $2,000 to $2,200 and indexes it to inflation; it also requires a Social Security number for at least one parent."
           }
         ],
         "status": [
@@ -3368,6 +3375,90 @@
             "plain": "Signed the funding law that bars federal funds from being used for any reduction in force, voids the reductions taken since October 1, 2025, and orders those employees reinstated with back pay. Signing it stopped workforce cuts rather than making them.",
             "counts": "Shrinking the federal payroll is a spending cut, and this issue counts it. This law bars reductions in force, voids the ones already taken and orders those employees reinstated with back pay.",
             "rationale": "Section 120(a) provides that no federal funds may be used to initiate, carry out, implement or otherwise notice a reduction in force to reduce the number of employees within any department, agency or office of the Federal Government, and section 120(b) applies that to all civilian positions without regard to the source of their funding. Section 120(e) provides that any reduction in force taken by an Executive Agency between October 1, 2025 and enactment \"shall have no force or effect\", requires each notice to be rescinded, returns the employee to employment status as of September 30, 2025 without interruption, and directs back pay."
+          },
+          {
+            "issueKey": "snap_benefits",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds SNAP food assistance for fiscal year 2026 with $107.5 billion.",
+            "rationale": "Div. B, Title IV appropriates $107,481,218,000 for the Supplemental Nutrition Assistance Program."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds food help for mothers and young children through WIC with $8.2 billion, and school meals and other child nutrition programs with $37.8 billion.",
+            "rationale": "Div. B, Title IV appropriates $8,200,000,000 for WIC and $37,841,674,000 for child nutrition programs."
+          },
+          {
+            "issueKey": "farm_programs",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the 2018 farm bill's programs running through September 2026.",
+            "rationale": "Div. E, Sec. 5002 extends the authorities of the Agriculture Improvement Act of 2018 until at least September 30, 2026."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps community health centers funded and Medicare telehealth visits from home available through January 2026.",
+            "rationale": "Div. F, Sec. 6101 extends community health center funding and Sec. 6208 extends Medicare telehealth flexibilities through January 30, 2026."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues extra Medicare payments for small rural hospitals through January 2026.",
+            "rationale": "Div. F, Sec. 6202 extends the Medicare-Dependent Hospital program."
+          },
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends Medicare telehealth coverage and other Medicare payment programs through January 2026.",
+            "rationale": "Div. F, Title II, including Secs. 6202 and 6208, extends Medicare programs."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends national health security and preparedness programs.",
+            "rationale": "Div. F, Sec. 6103 extends Public Health Service Act health security authorities."
+          },
+          {
+            "issueKey": "homeless",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues treatment and housing help for homeless veterans, including $660 million for services that keep very low-income veteran families housed.",
+            "rationale": "Div. G, Secs. 7301 to 7304 extend homeless veteran programs; Sec. 7303 provides $660,000,000 for fiscal year 2026."
+          },
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds veterans' medical care for fiscal year 2026 and extends expiring VA programs.",
+            "rationale": "Div. D, Title II funds VA medical services and Div. G extends VA authorities."
+          },
+          {
+            "issueKey": "housing_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $1.7 billion in rental assistance for low-income rural renters.",
+            "rationale": "Div. B, Title III appropriates $1,715,000,000 for the rural rental assistance program."
+          },
+          {
+            "issueKey": "cannabis_reform",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Narrows what counts as legal hemp, so intoxicating hemp products above a tight THC limit become illegal a year after enactment.",
+            "rationale": "Div. B, Sec. 781 redefines hemp to count total THC and excludes final products with more than 0.4 milligrams of total THC per container."
+          },
+          {
+            "issueKey": "gmo_rules",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Requires the market name of genetically engineered salmon to include the words genetically engineered.",
+            "rationale": "Div. B, Sec. 761 requires that wording for engineered animals approved before February 19, 2019."
           }
         ],
         "status": [
@@ -3461,14 +3552,6 @@
             "plain": "Declared a new national emergency so the United States could hold another government's oil revenue in Treasury custody, and named that country's economic and political stability an American foreign policy objective the order says must not fail.",
             "counts": "This issue tracks open-ended commitments abroad. The order makes another country's economic and political stability a named United States objective and puts the Treasury in custody of that country's oil revenue, for a period the order does not bound.",
             "rationale": "Section 1 finds that attachment or other judicial process against the covered funds “will substantially interfere with our critical efforts to ensure economic and political stability in Venezuela,” and that the failure of those efforts “would jeopardize major foreign policy objectives of the United States,” which the section lists as ending illegal immigration and illicit narcotics flows, “protecting American interests against malign actors such as Iran and Hezbollah,” and “bringing peace, prosperity, and stability to the Venezuelan people and to the Western Hemisphere more generally.” On that finding the order declares a national emergency under the International Emergency Economic Powers Act and the National Emergencies Act. Section 3 renders any attachment, judgment, lien, execution or garnishment against the covered funds null and void and bars any transfer of them except under a licence issued under the order. Section 4 finds the funds are property of that government, held by the United States “solely in a custodial and governmental capacity,” and “held pending sovereign disposition for public, governmental, or diplomatic purposes determined by the Secretary of State, on behalf of the Government of Venezuela.” Mapped as opposing the America-First chip because that chip is written around questioning open-ended commitments abroad, and this order takes one on: it makes another country’s stabilization a named United States objective and puts the Treasury in the position of custodian for that country’s resource revenue for a period the order does not bound."
-          },
-          {
-            "issueKey": "venezuela_policy",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Declared a national emergency over Venezuelan oil revenue held by the United States, voided any court attachment of it and held it in Treasury custody for the Government of Venezuela.",
-            "counts": "Venezuela is the order’s own subject: every section is addressed to funds the order finds are the property of the Government of Venezuela.",
-            "rationale": "Venezuela is the order’s own subject: section 1 finds that judicial process against the covered funds would interfere with efforts to ensure economic and political stability in Venezuela, section 3 renders any attachment, judgment, lien, execution or garnishment against them null and void, and section 4 holds them pending disposition on behalf of the Government of Venezuela. Filed alongside the America First row, not in place of it. The key names a country, so no side is read on it; the direction field records the order’s own action."
           }
         ],
         "status": [
@@ -4293,6 +4376,13 @@
             "plain": "Reported the June 21, 2025 U.S. strike on three Iranian nuclear facilities, which he had ordered.",
             "counts": "The strike the letter reports was on Iran, against Iran’s nuclear program, so the report is an act about Iran as well as about war powers.",
             "rationale": "Iran is the letter’s own subject: it reports a strike “against three nuclear facilities in Iran used by the Government of the Islamic Republic of Iran for its nuclear weapons development program.” Filed alongside the war-powers row, not in place of it. The key names a country, so no side is read on it; the direction field records the letter’s own act."
+          },
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Bombed three Iranian nuclear facilities on June 21, 2025, opening direct U.S. military strikes inside Iran.",
+            "rationale": "The letter states that “on the night of June 21, 2025, at my direction, United States forces conducted a precision strike against three nuclear facilities in Iran.” Mapped opposes on no_new_wars because ordering a strike on another country's territory is a new use of military force."
           }
         ],
         "status": [
@@ -4670,16 +4760,7 @@
         "frCitation": "90 FR 10451",
         "frDocumentNumber": "2025-03064",
         "publishedAt": "2025-02-24",
-        "issues": [
-          {
-            "issueKey": "ivf_access",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Set a policy of reliable access to IVF and directed recommendations to lower its cost and ease barriers to treatment.",
-            "counts": "This issue is about protecting access to IVF and helping families afford it, which is the policy the order states.",
-            "rationale": "Section 1 states: 'it is the policy of my Administration to ensure reliable access to IVF treatment, including by easing unnecessary statutory or regulatory burdens to make IVF treatment drastically more affordable.' Section 2 directs the Assistant to the President for Domestic Policy to submit recommendations within 90 days."
-          }
-        ],
+        "issues": [],
         "status": [
           {
             "status": "in_force",
@@ -6861,16 +6942,9 @@
         "publishedAt": "2025-07-29",
         "issues": [
           {
-            "issueKey": "homeless",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Directed federal action to encourage civil commitment of people with mental illness living on the streets, and to favor grant applicants that enforce bans on urban camping, loitering and open drug use.",
-            "rationale": "Section 2 directs the Attorney General to seek reversal of precedents and consent decrees that impede civil commitment of people with mental illness living on the streets, and to help states adopt flexible commitment standards. Section 3 directs agencies to consider giving grant priority to jurisdictions that enforce prohibitions on open illicit drug use, urban camping, loitering and squatting. The key's chip includes keeping public spaces clear."
-          },
-          {
             "issueKey": "tough_on_crime",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Tied federal grants to enforcement against street disorder and directed support for encampment removal where public safety is at risk.",
             "rationale": "Section 1 says the administration 'will take a new approach focused on protecting public safety'. Section 3(b)(ii) directs the Attorney General to make Emergency Federal Law Enforcement Assistance funds available to support encampment removal where public safety is at risk."
           },
@@ -7316,13 +7390,6 @@
             "isPrimary": false,
             "plain": "Targeted Tren de Aragua, a designated foreign terrorist organization the proclamation ties to drug trafficking and the Venezuelan regime.",
             "rationale": "The proclamation describes Tren de Aragua as a designated Foreign Terrorist Organization that commits crimes including drug trafficking and operates with the Cartel de los Soles, and finds it is perpetrating an invasion of the United States."
-          },
-          {
-            "issueKey": "venezuela_policy",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Found that Tren de Aragua acts at the direction of the Maduro regime in Venezuela and used that finding to support removal of its members.",
-            "rationale": "Section 1 finds that Tren de Aragua is undertaking hostile actions 'both directly and at the direction, clandestine or otherwise, of the Maduro regime in Venezuela'."
           }
         ],
         "status": [
@@ -7625,13 +7692,6 @@
             "isPrimary": false,
             "plain": "Revoked prior orders restoring legal immigration systems and rebuilding refugee resettlement programs.",
             "rationale": "Section 2(w) revokes Executive Order 14012 on legal immigration systems, and section 2(x) revokes Executive Order 14013 on refugee resettlement."
-          },
-          {
-            "issueKey": "medical_freedom",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Revoked the prior order on moving beyond COVID-19 vaccination requirements for federal workers, as part of unwinding pandemic mandates.",
-            "rationale": "Section 2(fff) revokes Executive Order 14099, Moving Beyond COVID-19 Vaccination Requirements for Federal Workers."
           }
         ],
         "status": [
@@ -7888,16 +7948,9 @@
         "publishedAt": "2025-01-30",
         "issues": [
           {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Ordered a federal hiring plan focused on merit, skill, and shorter time-to-hire, and barred hiring based on race, sex, or religion.",
-            "rationale": "Section 2 directs a Federal Hiring Plan that prioritizes merit and skill, prevents hiring based on race, sex, or religion, and decreases time-to-hire to under 80 days."
-          },
-          {
             "issueKey": "end_dei",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Rejected hiring based on equity preferences or gender identity and directed recruitment around merit and constitutional commitment.",
             "rationale": "Section 1 says federal hiring should not be based on commitment to racial discrimination under the guise of equity or to gender identity over sex."
           },
@@ -7980,15 +8033,7 @@
         "frCitation": "90 FR 8637",
         "frDocumentNumber": "2025-02098",
         "publishedAt": "2025-01-31",
-        "issues": [
-          {
-            "issueKey": "medical_freedom",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Revoked the COVID-19 vaccination requirement for federal employees and the COVID safety protocols for federal contractors.",
-            "rationale": "Section 1 revokes Executive Order 14042, Ensuring Adequate COVID Safety Protocols for Federal Contractors, and Executive Order 14043, Requiring Coronavirus Disease 2019 Vaccination for Federal Employees."
-          }
-        ],
+        "issues": [],
         "status": [
           {
             "status": "in_force",
@@ -8194,13 +8239,6 @@
             "isPrimary": true,
             "plain": "Established a council to review FEMA's disaster response and recommend improvements or structural changes for national resilience.",
             "rationale": "Section 1 says federal responses to Hurricane Helene and other disasters show the need to improve FEMA, and that the agency requires a full-scale review. Section 2 establishes the FEMA Review Council."
-          },
-          {
-            "issueKey": "states_federal_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed the review council to include expertise on federal-state relationships in disaster response.",
-            "rationale": "Section 2(b) says non-federal members shall have expertise in disaster relief, emergency preparedness, natural disasters, federal-state relationships, and budget management."
           }
         ],
         "status": [
@@ -8533,7 +8571,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Paused additional duties on Canadian products until March 4, 2025, while assessing Canada's steps on migration and illicit drugs.",
             "rationale": "Section 3 pauses the additional 25 percent duties, and 10 percent duties on energy products, so they would not take effect until March 4, 2025, and amends the February 1 order to that date."
@@ -8587,7 +8625,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Paused the additional 25 percent duty on Mexican products until March 4, 2025, while assessing Mexico's steps on migration and illicit drugs.",
             "rationale": "Section 3 pauses the additional 25 percent ad valorem duty so it would not take effect until March 4, 2025, and amends the February 1 southern border order."
@@ -8847,13 +8885,6 @@
             "isPrimary": false,
             "plain": "Cited South Africa's genocide case against Israel at the International Court of Justice among the actions the order opposed.",
             "rationale": "Section 1 says South Africa accused Israel, not Hamas, of genocide in the International Court of Justice."
-          },
-          {
-            "issueKey": "iran_policy",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Cited South Africa's renewed relations with Iran, including commercial, military, and nuclear arrangements, among the actions the order opposed.",
-            "rationale": "Section 1 says South Africa has been reinvigorating its relations with Iran to develop commercial, military, and nuclear arrangements."
           }
         ],
         "status": [
@@ -9312,16 +9343,9 @@
         "publishedAt": "2025-02-28",
         "issues": [
           {
-            "issueKey": "tariffs_authority",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Directed a national-security investigation of copper imports under the trade expansion statute, including whether tariffs or quotas are necessary.",
-            "rationale": "Section 2 directs the Secretary of Commerce to investigate the national security effects of copper imports. Section 3 requires recommendations that may include tariffs, export controls, or incentives for domestic production."
-          },
-          {
             "issueKey": "strong_defense",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Framed copper supply as essential to defense applications and directed assessment of defense demand and import dependence.",
             "rationale": "Section 1 says copper plays a vital role in defense applications and that import dependence threatens national security. Section 2 includes defense demand among investigation factors."
           },
@@ -9373,16 +9397,9 @@
         "publishedAt": "2025-03-06",
         "issues": [
           {
-            "issueKey": "tariffs_authority",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Opened a national-security investigation of timber, lumber and wood-product imports under the trade expansion statute, including whether tariffs or quotas are necessary.",
-            "rationale": "Section 2 directs the Secretary of Commerce to investigate the national security effects of imports of timber, lumber, and their derivative products. Section 2(b)(vi) asks whether additional measures, including tariffs or quotas, are necessary."
-          },
-          {
             "issueKey": "strong_defense",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Tied the domestic lumber supply to military construction, noting the military spends over 10 billion dollars a year on construction.",
             "rationale": "Section 1 says wood products are a key input used by the military, which spends over 10 billion dollars each year on construction, and that procurement depends on a robust domestic lumber industry."
           },
@@ -9503,7 +9520,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Kept duty-free treatment for low-value Canadian shipments in place until the Commerce Secretary confirms systems can collect the northern border duties.",
             "rationale": "Section 1 revises section 2(h) of Executive Order 14193 so duty-free de minimis treatment remains available until the Secretary of Commerce notifies the President that adequate systems are in place to collect the tariff revenue."
@@ -9557,7 +9574,7 @@
         "issues": [
           {
             "issueKey": "tariffs_authority",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
             "plain": "Kept duty-free treatment for low-value Mexican shipments in place until the Commerce Secretary confirms systems can collect the southern border duties.",
             "rationale": "Section 1 revises section 2(g) of Executive Order 14194 so duty-free de minimis treatment remains available until the Secretary of Commerce notifies the President that adequate systems are in place to collect the tariff revenue."
@@ -10535,13 +10552,6 @@
             "rationale": "Section 1 determines that listed agencies have national security work and that the labor-management statutes cannot be applied consistently with national security. Sections 2 and 3 amend Executive Order 12171 to add the exclusions."
           },
           {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Removed collective bargaining coverage from listed agencies so management would not have to resolve disputes through grievances and arbitration.",
-            "rationale": "Section 5 says the Transportation Secretary should not be forced to seek relief through grievances, arbitrations, or administrative proceedings where collective bargaining is incompatible with the mission."
-          },
-          {
             "issueKey": "strong_defense",
             "direction": "advances",
             "isPrimary": false,
@@ -10615,13 +10625,6 @@
             "isPrimary": false,
             "plain": "Directed review of federal prosecutorial policies on pretrial detention so people who pose a threat to public safety are detained to the maximum extent permitted by law.",
             "rationale": "Section 3(c)(vi) directs review and revision of prosecutorial policies on seeking pretrial detention."
-          },
-          {
-            "issueKey": "homeless",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed the National Park Service to promptly remove homeless encampments on federal land in the District.",
-            "rationale": "Section 4(c) directs a directive requiring prompt removal and cleanup of all homeless or vagrant encampments and graffiti on federal land in the District."
           }
         ],
         "status": [
@@ -10981,13 +10984,6 @@
             "isPrimary": false,
             "plain": "Set a policy that the grid use all available power generation resources, particularly secure fuel supplies capable of extended operations.",
             "rationale": "Section 2 says the electric grid must utilize all available power generation resources, particularly secure, redundant fuel supplies capable of extended operations."
-          },
-          {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Cited rising electricity demand from artificial intelligence data centers and domestic manufacturing as strain on the grid.",
-            "rationale": "Section 1 says electricity demand is rising due to artificial intelligence data centers and domestic manufacturing."
           }
         ],
         "status": [
@@ -11507,13 +11503,6 @@
             "isPrimary": true,
             "plain": "Opened a national security investigation of imports of processed critical minerals and products made from them, citing their role in defense systems.",
             "rationale": "Section 1 says processed critical minerals are foundational to military infrastructure and defense systems such as jet engines, missile guidance, and radar. Section 3 directs the Secretary of Commerce to investigate under section 232."
-          },
-          {
-            "issueKey": "tariffs_authority",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed the Commerce Secretary to consider tariffs and other import restrictions on processed critical minerals and derivative products.",
-            "rationale": "Section 3(d)(i) says the Secretary shall consider the imposition of tariffs as well as other import restrictions and their appropriate levels."
           },
           {
             "issueKey": "econ_trade",
@@ -12240,7 +12229,7 @@
           },
           {
             "issueKey": "states_federal_power",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
             "plain": "Asserted federal supremacy over immigration and directed action against state and local laws that favor people in the country illegally.",
             "rationale": "Section 1 asserts Federal supremacy with respect to immigration. Section 5 directs action to stop enforcement of State and local laws favoring aliens over American citizens, including in-state tuition laws."
@@ -12610,13 +12599,6 @@
             "rationale": "Section 1 says vulnerability of defense facilities to energy disruption is a strategic risk. Section 3 establishes a program of record for nuclear energy for installation and operational energy."
           },
           {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed designation of AI data centers at or coordinated with Energy Department facilities as critical defense facilities, and authorized reactors to power AI infrastructure.",
-            "rationale": "Section 1 cites advanced computing infrastructure for AI. Section 4(a) directs designating AI data centers at Department of Energy facilities as critical defense facilities. Section 4(c) authorizes reactors for powering AI infrastructure."
-          },
-          {
             "issueKey": "permitting_reform",
             "direction": "advances",
             "isPrimary": false,
@@ -12772,13 +12754,6 @@
             "isPrimary": false,
             "plain": "Cited the national energy emergency and the need for a reliable, diversified energy supply.",
             "rationale": "Section 1 cites Executive Order 14156 and says the United States needs a reliable, diversified, and affordable supply of energy."
-          },
-          {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Named data centers among the applications advanced reactors could support.",
-            "rationale": "Section 1 lists data centers among applications advanced reactors will support."
           }
         ],
         "status": [
@@ -13089,13 +13064,6 @@
             "isPrimary": true,
             "plain": "Ordered consolidation of federal wildland fire programs and steps to improve wildfire prevention, mitigation, and response.",
             "rationale": "Section 1 cites the January 2025 Los Angeles wildfires. Section 2 directs consolidation of Interior and Agriculture wildland fire programs. Section 3 directs partnerships and a technology roadmap for wildfire response."
-          },
-          {
-            "issueKey": "states_federal_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed incentives and partnerships that empower state, local, tribal, and community land management to reduce wildfire risk.",
-            "rationale": "Section 3(a) directs partnerships and measures that empower Federal, State, local, tribal, and community-driven land management and incentivize prevention at the State and local levels."
           },
           {
             "issueKey": "gov_regulation",
@@ -13535,13 +13503,6 @@
             "isPrimary": false,
             "plain": "Directed agencies to find and create categorical exclusions under the environmental review law for qualifying data center projects and to move them onto the expedited federal permitting dashboard.",
             "rationale": "Section 5 directs agencies to identify categorical exclusions under NEPA and directs the Council on Environmental Quality to coordinate new ones. Section 6 lets qualifying projects be placed on the FAST-41 Permitting Dashboard and moved to covered-project status."
-          },
-          {
-            "issueKey": "datacenter_power",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Included transmission lines, gas pipelines, substations, and natural gas, coal, nuclear, and geothermal power equipment built to serve data centers among the projects eligible for faster treatment.",
-            "rationale": "Section 2(b) defines covered components to include transmission lines, natural gas pipelines, substations, and natural gas turbines, coal power equipment, nuclear power equipment, and geothermal power equipment used principally to serve a data center project."
           },
           {
             "issueKey": "tech_innovation",
@@ -14563,13 +14524,6 @@
             "isPrimary": false,
             "plain": "Directed hiring of additional Park Police and creation of specialized law enforcement units that can be deployed in the capital.",
             "rationale": "Section 2(a) directs hiring of additional United States Park Police. Section 2(c) directs law enforcement agencies on the D.C. Safe and Beautiful Task Force to create specialized units dedicated to public safety."
-          },
-          {
-            "issueKey": "guard_authority",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Directed a specialized unit within the District of Columbia National Guard, subject to activation under Title 32, and directed that state Guard members be available to assist law enforcement in quelling civil disturbances.",
-            "rationale": "Section 2(d) directs the Secretary of Defense to create a specialized unit within the District of Columbia National Guard subject to activation under Title 32, and to ensure state Guard members are available for rapid mobilization to assist law enforcement."
           }
         ],
         "status": [
@@ -14643,13 +14597,6 @@
             "isPrimary": true,
             "plain": "Excluded additional federal units from labor-management relations programs, including Bureau of Reclamation hydropower units, Commerce trade and patent offices, weather and satellite units, NASA, and the U.S. Agency for Global Media.",
             "rationale": "Section 1 determines that the listed agencies and subdivisions have a primary function of intelligence, counterintelligence, investigative, or national security work and that the labor-management statute cannot be applied to them consistently with national security. Section 2 amends Executive Order 12171 to add those exclusions."
-          },
-          {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Removed collective bargaining coverage from the newly listed units on national security grounds.",
-            "rationale": "Section 2 adds the listed units to the exclusions from the Federal Labor-Management Relations Program."
           }
         ],
         "status": [
@@ -15135,13 +15082,6 @@
             "isPrimary": true,
             "plain": "Froze filling vacant federal civilian positions and creating new ones unless an exception applies, and required strategic hiring committees and annual staffing plans.",
             "rationale": "Section 2 provides that no federal civilian position that is vacant may be filled, and no new position may be created, except as provided in the order or required by law. It requires Strategic Hiring Committees and Annual Staffing Plans."
-          },
-          {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": false,
-            "plain": "Required hiring to follow the Merit Hiring Plan and placed approval of vacancies with senior agency hiring committees.",
-            "rationale": "Section 2(a) requires hiring to be in line with the Merit Hiring Plan. Section 2(b) requires each agency head to establish a Strategic Hiring Committee to approve creation or filling of vacancies."
           },
           {
             "issueKey": "cut_spending",
@@ -16218,10 +16158,10 @@
           },
           {
             "issueKey": "ukraine_policy",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": false,
-            "plain": "Acted within the national emergency over Russia's actions against Ukraine, removing the India duty after India took steps to address that emergency.",
-            "rationale": "Section 1 describes Executive Order 14066 as addressing continued Russian Federation efforts to undermine the sovereignty and territorial integrity of Ukraine, and modifies duties to deal with that national emergency."
+            "plain": "Removed the additional 25 percent duty on products of India that had been imposed over India's imports of Russian oil.",
+            "rationale": "Section 2 ends, effective February 7, 2026, the additional duty imposed on articles of India under Executive Order 14329 over Russian oil imports, easing that pressure on Russia."
           },
           {
             "issueKey": "cost_living",
@@ -28603,17 +28543,17 @@
         "issues": [
           {
             "issueKey": "tariffs_growth",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
-            "plain": "Scheduled higher wood product tariffs for January 1, 2027, raising upholstered furniture to 30 percent and cabinets to 50 percent.",
-            "rationale": "Proclamation 10976 is amended so that effective January 1, 2027 the duty in clause 2 increases to 30 percent and the duty in clause 3 to 50 percent, except for countries with agreements."
+            "plain": "Put off for one year, to January 1, 2027, the planned tariff increases on imported upholstered furniture (to 30 percent) and cabinets and vanities (to 50 percent).",
+            "rationale": "Amends Proclamation 10976 to delay for an additional year, from January 1, 2026 to January 1, 2027, the increase in the clause 2 duty to 30 percent and the clause 3 duty to 50 percent."
           },
           {
             "issueKey": "tariffs_prices",
-            "direction": "opposes",
+            "direction": "advances",
             "isPrimary": false,
-            "plain": "Set future tariff increases on imported wooden furniture and cabinets.",
-            "rationale": "The scheduled increases raise the cost of the covered imported products."
+            "plain": "Delayed for one year, to January 1, 2027, the scheduled tariff increases on imported upholstered furniture, kitchen cabinets and vanities.",
+            "rationale": "Delays for an additional year the duty increases that Proclamation 10976 had set for January 1, 2026, holding down the cost of the covered imported products."
           }
         ],
         "status": [
@@ -28836,16 +28776,9 @@
         "sourceLabel": "Federal Register — Proclamation 11032, 91 FR 34085",
         "issues": [
           {
-            "issueKey": "tariffs_growth",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Changed which products are covered by the steel, aluminum and copper tariffs and adjusted their rates.",
-            "rationale": "The proclamation modifies the tariff schedule and the product lists of Proclamation 11021 effective June 8, 2026."
-          },
-          {
             "issueKey": "econ_trade",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Adjusted the metal tariff regimes for steel, aluminum and copper imports.",
             "rationale": "The proclamation further adjusts the tariff regimes for imports of aluminum, steel and copper."
           }
@@ -31083,16 +31016,9 @@
         "sourceLabel": "Federal Register — Presidential Memorandum of January 19, 2021, 86 FR 6845",
         "issues": [
           {
-            "issueKey": "venezuela_policy",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Deferred deportation of Venezuelans in the U.S. for 18 months, citing the Maduro regime's abuses.",
-            "rationale": "The memorandum directs the deferral for 18 months of the removal of Venezuelan nationals present in the United States as of January 20, 2021, with exceptions."
-          },
-          {
             "issueKey": "immig_legal",
             "direction": "advances",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Let Venezuelans stay and avoid removal for 18 months.",
             "rationale": "Removal is deferred for 18 months for eligible Venezuelans."
           }
@@ -31384,16 +31310,9 @@
         "sourceLabel": "Federal Register — Presidential Memorandum of January 31, 2025, 90 FR 9581",
         "issues": [
           {
-            "issueKey": "civil_service_control",
-            "direction": "advances",
-            "isPrimary": true,
-            "plain": "Barred agencies from signing or changing union contracts in the 30 days before a change of presidential administration.",
-            "rationale": "Section 2 provides that no agency shall make a collective bargaining agreement in the 30 days prior to a change in administrations that creates new obligations, makes substantive changes, or extends an agreement."
-          },
-          {
             "issueKey": "union_rights",
             "direction": "opposes",
-            "isPrimary": false,
+            "isPrimary": true,
             "plain": "Limited last-minute federal union contracts before a new president takes office.",
             "rationale": "The memorandum restricts lame-duck collective bargaining agreements."
           }
@@ -32009,6 +31928,1176 @@
             "sourceLabel": "Federal Register — Presidential Memorandum, 91 FR 83173 document record, 91 FR 83173",
             "sourceUrl": "https://www.federalregister.gov/documents/2026/12/16/2026-25681/authorizing-the-general-services-administration-to-construct-maintain-and-operate-the-douglas",
             "note": "Signed December 11, 2026 and published December 16, 2026 at 91 FR 83173. The register's disposition record for proclamations and memoranda carries no disposition notes, so later presidential documents were read directly for any revocation. This describes the document's status in the register and is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, DCPD-202500505",
+        "title": "Letter to Congressional Leaders on United States Military Operations in Yemen",
+        "actedAt": "2025-03-28",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500505/html/DCPD-202500505.htm",
+        "sourceLabel": "GovInfo — Daily Compilation of Presidential Documents, DCPD-202500505 (letter of March 28, 2025)",
+        "dcpdNumber": "DCPD-202500505",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Launched large-scale airstrikes on Houthi targets in Yemen in March 2025 and sent more combat forces to the Middle East.",
+            "rationale": "The letter states that “at my direction, forces under United States Central Command have commenced large-scale strikes in Houthi-controlled areas of Yemen” and that “We will continue these decisive military operations until the Houthi threat … has abated.” Mapped opposes on no_new_wars because it opened an open-ended military campaign."
+          }
+        ],
+        "status": [
+          {
+            "status": "published_dcpd",
+            "effectiveAt": "2025-03-28",
+            "authority": "Published by the Office of the Federal Register (GPO) in the Daily Compilation of Presidential Documents",
+            "basis": "published_dcpd",
+            "sourceLabel": "GovInfo — Daily Compilation of Presidential Documents, DCPD-202500505 (letter of March 28, 2025)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/DCPD-202500505/html/DCPD-202500505.htm",
+            "note": "Published in the Daily Compilation of Presidential Documents as DCPD-202500505, under the date March 28, 2025. A letter to congressional leaders is not published in the Federal Register, so there is no register disposition record for it; this records that it was published and does not say anything it reported remains in effect. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, CDOC-119hdoc92",
+        "title": "Letter Informing Congress of Military Action Taken on September 2, 2025, in the Caribbean Sea",
+        "actedAt": "2025-09-04",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc92/html/CDOC-119hdoc92.htm",
+        "sourceLabel": "GovInfo — House Document 119-92 (letter of September 4, 2025)",
+        "cdocNumber": "CDOC-119hdoc92",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Struck a boat in international waters in the Caribbean on September 2, 2025, starting a military campaign against alleged drug traffickers with no set end.",
+            "rationale": "The letter states that “at my direction, on September 2, 2025, United States forces struck a vessel at a location beyond the territorial seas of any nation” and that “It is not possible at this time to know the full scope and duration of military operations that will be necessary.” Mapped opposes on no_new_wars because it began an open-ended military campaign."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2025-09-04",
+            "authority": "Printed by the U.S. Government Publishing Office as a House document",
+            "basis": "reported_action",
+            "sourceLabel": "GovInfo — House Document 119-92 (letter of September 4, 2025)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc92/html/CDOC-119hdoc92.htm",
+            "note": "The President's War Powers letter of September 4, 2025, printed as House Document 119-92. This records that the military action was reported to Congress. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, CDOC-119hdoc124",
+        "title": "Letter Informing Congress of the Introduction of United States Armed Forces into Venezuela on January 3, 2026",
+        "actedAt": "2026-01-05",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc124/html/CDOC-119hdoc124.htm",
+        "sourceLabel": "GovInfo — House Document 119-124 (letter of January 5, 2026)",
+        "cdocNumber": "CDOC-119hdoc124",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Sent U.S. forces into Venezuela on January 3, 2026 to carry out strikes and seize Nicolás Maduro and his wife.",
+            "rationale": "The letter states that “On January 3, 2026, at my direction, and pursuant to a request from the Attorney General of the United States, the Armed Forces of the United States conducted targeted and limited military strikes within the territory of the Bolivarian Republic of Venezuela.” Mapped opposes on no_new_wars because it sent U.S. forces into combat inside another country."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2026-01-05",
+            "authority": "Printed by the U.S. Government Publishing Office as a House document",
+            "basis": "reported_action",
+            "sourceLabel": "GovInfo — House Document 119-124 (letter of January 5, 2026)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc124/html/CDOC-119hdoc124.htm",
+            "note": "The President's War Powers letter of January 5, 2026, printed as House Document 119-124. This records that the military action was reported to Congress. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Statement, Truth Social 117862674195337436",
+        "title": "Statement on the United States Strike Against Cuba",
+        "actedAt": "2026-12-28",
+        "term": "47",
+        "sourceUrl": "https://truthsocial.com/@realDonaldTrump/117862674195337436",
+        "sourceLabel": "Truth Social — President Trump's statement on the strike against Cuba, December 28, 2026",
+        "truthSocialId": "117862674195337436",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Struck Cuba in December 2026, targeting a military facility and naval shipyard in the Port of Havana that he said built attack drones.",
+            "rationale": "The statement says “At my direction, the United States Military and the United States Southern Command have launched a precision strike against Cuba to eliminate its offensive drone and missile program” and “We have destroyed the Military Facility and Naval Shipyard in the Port of Havana.” Mapped opposes on no_new_wars because ordering a strike on another country's territory is a new use of military force."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2026-12-28",
+            "authority": "Announced by the President on his own Truth Social account",
+            "basis": "reported_action",
+            "sourceLabel": "Truth Social — President Trump's statement on the strike against Cuba, December 28, 2026",
+            "sourceUrl": "https://truthsocial.com/@realDonaldTrump/117862674195337436",
+            "note": "Announced by the President in a statement posted to his own account on December 28, 2026. This records that he reported ordering the strike; no War Powers letter for it is on file here. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Letter, CDOC-119hdoc139",
+        "title": "Letter Informing Congress of Military Action Taken Against Iran on February 28, 2026 (Operation Epic Fury)",
+        "actedAt": "2026-03-02",
+        "term": "47",
+        "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc139/pdf/CDOC-119hdoc139.pdf",
+        "sourceLabel": "GovInfo — House Document 119-139 (letter of March 2, 2026)",
+        "cdocNumber": "CDOC-119hdoc139",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Started a war with Iran on February 28, 2026, called Operation Epic Fury, striking missile sites, air defenses and military command targets across the country.",
+            "rationale": "The letter states that “at my direction, on February 28, 2026, United States forces conducted precision strikes against numerous targets within Iran including ballistic missile sites, maritime mining capabilities, air defenses, and command and control capabilities” and that “it is not possible at this time to know the full scope and duration of military operations that may be necessary.” Announcing it the same day, he said “A short time ago, the United States military began major combat operations in Iran.” Mapped opposes on no_new_wars because it opened an open-ended military campaign. This is separate from the June 2025 strike on nuclear sites, which the letter names as Operation Midnight Hammer."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2026-03-02",
+            "authority": "Printed by the U.S. Government Publishing Office as a House document",
+            "basis": "reported_action",
+            "sourceLabel": "GovInfo — House Document 119-139 (letter of March 2, 2026)",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/CDOC-119hdoc139/pdf/CDOC-119hdoc139.pdf",
+            "note": "The President's War Powers letter of March 2, 2026, printed as House Document 119-139. This records that the military action was reported to Congress. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Presidential Statement, Truth Social 115782683955516402",
+        "title": "Statement on the United States Strike Against ISIS in Nigeria",
+        "actedAt": "2025-12-25",
+        "term": "47",
+        "sourceUrl": "https://truthsocial.com/@realDonaldTrump/115782683955516402",
+        "sourceLabel": "Truth Social — President Trump's statement on the strike in Nigeria, December 25, 2025",
+        "truthSocialId": "115782683955516402",
+        "issues": [
+          {
+            "issueKey": "no_new_wars",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Ordered U.S. strikes on ISIS targets in Sokoto State, northwest Nigeria, on December 25, 2025, carried out in coordination with Nigerian authorities.",
+            "rationale": "The statement says “Tonight, at my direction as Commander in Chief, the United States launched a powerful and deadly strike against ISIS Terrorist Scum in Northwest Nigeria.” U.S. Africa Command said it “conducted strikes against ISIS terrorists in Nigeria on Dec. 25, 2025, in Sokoto State” at the direction of the President and “in coordination with Nigerian authorities” (https://www.africom.mil/pressrelease/36158/us-africa-command-conducts-strike-against-isis-in-nigeria). Mapped opposes on no_new_wars because it opened U.S. strikes in another country."
+          }
+        ],
+        "status": [
+          {
+            "status": "reported_action",
+            "effectiveAt": "2025-12-25",
+            "authority": "Announced by the President on his own Truth Social account",
+            "basis": "reported_action",
+            "sourceLabel": "Truth Social — President Trump's statement on the strike in Nigeria, December 25, 2025",
+            "sourceUrl": "https://truthsocial.com/@realDonaldTrump/115782683955516402",
+            "note": "Announced by the President in a statement posted to his own account on December 25, 2025. This records that he reported ordering the strike; no War Powers letter for it is on file here. This is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-155",
+        "measureNumber": "H.R. 2347",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Bipartisan American Affordability and Jobs Act of 2026",
+        "actedAt": "2026-12-03",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
+        "sourceLabel": "Congress.gov: H.R. 2347, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gives federal agencies two years for a full environmental review and one year for a shorter one, and limits lawsuits over permits to 150 days.",
+            "rationale": "Sec. 1106 sets deadlines for environmental reviews and Sec. 1110 limits judicial review of them to 150 days."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the cost of powering new data centers off household electric bills by making the data centers pay it themselves.",
+            "counts": "Utility prices are named in this issue, and this provision is aimed at keeping new grid costs out of other customers' rates.",
+            "rationale": "Sec. 2107 (Ratepayer Protection) requires data center customers to bear the transmission costs they cause and provides that no portion of the retail incremental cost may be allocated to, or recovered in the rates of, any other customer."
+          },
+          {
+            "issueKey": "datacenter_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Makes data centers pay the full cost of the power and grid upgrades built to serve them.",
+            "rationale": "Sec. 2107 directs FERC to revise its transmission pricing policy so computational load customers pay the costs of serving them."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lets more power projects move ahead by protecting permits already issued, dropping some federal drilling permits and opening wholesale markets to on-site generators.",
+            "rationale": "Sec. 1401 keeps issued federal permits in place, Sec. 2211 removes the federal drilling permit for certain wells on non-federal land, and Sec. 2108 opens markets to dispatchable behind-the-meter resources."
+          },
+          {
+            "issueKey": "lands_energy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Opens more federal land to energy and mining work, with yearly geothermal lease sales and more sites for mining operations.",
+            "rationale": "Sec. 2223 moves geothermal lease sales to every year and Sec. 2215 lets a mining claimant locate the mill sites reasonably necessary."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Shortens endangered species reviews and lets the government grant rights-of-way inside protected offshore areas.",
+            "rationale": "Sec. 1302 shortens Endangered Species Act consultation timelines and Sec. 2251 allows rights-of-way inside certain protected offshore areas."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Narrows what states can demand when they certify water permits and lets federal regulators approve interstate power lines over state objections.",
+            "rationale": "Sec. 1202 limits state Clean Water Act certifications and Sec. 2101 widens FERC authority to permit interstate transmission lines."
+          },
+          {
+            "issueKey": "judicial_check",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Stops courts from cancelling or halting a project permit over a flawed environmental review, except in narrow cases.",
+            "rationale": "Sec. 1110 makes remand without vacatur or an injunction the remedy for a NEPA violation, with a narrow exception."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Clears a faster path for building interstate power lines by giving federal regulators more power to approve them.",
+            "rationale": "Sec. 2101 directs FERC to issue construction permits for interstate transmission facilities found to be in the national interest."
+          },
+          {
+            "issueKey": "enviro_balance",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds cleanup of polluted industrial sites so they can be used again.",
+            "rationale": "Sec. 1602 expands and reauthorizes EPA brownfield revitalization grants."
+          },
+          {
+            "issueKey": "gov_transparency",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Puts the status of federal project reviews on a public tracker and adds reporting on data center power use.",
+            "rationale": "Sec. 1132 creates a public environmental review and permitting tracker and Sec. 2114 requires collection of data on computational load."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Makes it easier to run controlled burns that reduce wildfire fuel by keeping their smoke out of air quality compliance counts.",
+            "rationale": "Sec. 1601 treats prescribed fire as an exceptional event for air quality data."
+          },
+          {
+            "issueKey": "nuclear_power",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lets nuclear reactors be licensed without a hearing when nobody asks for one, and lets uranium enrichment plants be built before licensing.",
+            "rationale": "Sec. 1501 drops mandatory hearings for uncontested reactor licenses and Sec. 1502 allows construction of enrichment facilities before a license issues."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-03",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: H.R. 2347 enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm",
+            "note": "Enacted as Public Law 119-155, approved December 3, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-16",
+        "measureNumber": "H.J.Res. 88",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Disapproving the EPA waiver for California's Advanced Clean Cars II rule",
+        "actedAt": "2025-06-12",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/88",
+        "sourceLabel": "Congress.gov: H.J.Res. 88, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "ev_mandates",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Ended the federal approval behind California's rule that a growing share of new cars sold had to be electric or other zero-emission vehicles.",
+            "rationale": "Disapproves the EPA waiver for California's Advanced Clean Cars II regulations (90 Fed. Reg. 642), which set a rising zero-emission sales requirement."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lifted the zero-emission sales quota in states that followed California, so buyers there keep a wider choice of new gas and electric vehicles.",
+            "rationale": "Disapproving the Advanced Clean Cars II waiver (90 Fed. Reg. 642) removes the rising zero-emission sales requirement in the adopting states, leaving the mix of new vehicles offered to the market. Same reading this resolution carries in the congressional record."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps gasoline-powered cars on sale in states that had adopted California's phase-out schedule.",
+            "rationale": "Disapproving the waiver (90 Fed. Reg. 642) keeps internal-combustion vehicles saleable in those markets."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Struck down the approval behind California's rule phasing new car sales toward zero-emission vehicles.",
+            "rationale": "Disapproves the EPA waiver for Advanced Clean Cars II (90 Fed. Reg. 642), a state vehicle climate rule."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancelled a federal approval that let stricter vehicle rules take effect.",
+            "rationale": "Uses the Congressional Review Act to disapprove the EPA waiver at 90 Fed. Reg. 642."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Took away California's permission to set its own stricter car emission rules.",
+            "rationale": "Disapproves the waiver of federal preemption (90 Fed. Reg. 642) that let California enforce its own vehicle standards."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-12",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-16, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ16/html/PLAW-119publ16.htm",
+            "note": "Enacted as Public Law 119-16, approved June 12, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-17",
+        "measureNumber": "H.J.Res. 89",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Disapproving the EPA waiver for California's Omnibus Low NOx truck rule",
+        "actedAt": "2025-06-12",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/89",
+        "sourceLabel": "Congress.gov: H.J.Res. 89, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "air_quality",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Ended the federal approval for California's stricter smog limits on new truck and bus engines.",
+            "rationale": "Disapproves the EPA waiver for California's Omnibus Low NOx Regulation (90 Fed. Reg. 643), which set nitrogen oxide limits for new medium- and heavy-duty engines."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Freed truck buyers in states following California from having to buy engines built to its stricter smog standards.",
+            "rationale": "Disapproving the waiver (90 Fed. Reg. 643) ends the requirement that new medium- and heavy-duty engines meet California's Omnibus Low NOx standards. Same reading this resolution carries in the congressional record."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Removed California's stricter exhaust limits on new diesel truck engines.",
+            "rationale": "Disapproves the EPA waiver for the Omnibus Low NOx Regulation (90 Fed. Reg. 643)."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Struck down the approval for a California rule limiting emissions from new trucks.",
+            "rationale": "Disapproves the EPA waiver for the Omnibus Low NOx Regulation (90 Fed. Reg. 643)."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancelled a federal approval that let stricter truck engine rules take effect.",
+            "rationale": "Uses the Congressional Review Act to disapprove the EPA waiver at 90 Fed. Reg. 643."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Took away California's permission to set its own stricter truck emission rules.",
+            "rationale": "Disapproves the waiver of federal preemption (90 Fed. Reg. 643) that let California enforce its own engine standards."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-06-12",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-17, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ17/html/PLAW-119publ17.htm",
+            "note": "Enacted as Public Law 119-17, approved June 12, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-78",
+        "measureNumber": "H.J.Res. 142",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Disapproving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025",
+        "actedAt": "2026-02-18",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/142",
+        "sourceLabel": "Congress.gov: H.J.Res. 142, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "dc_home_rule",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Cancelled a tax law passed by Washington, D.C.'s elected council.",
+            "rationale": "Disapproves D.C. Act 26-217 under section 602(c)(1) of the District of Columbia Home Rule Act."
+          },
+          {
+            "issueKey": "no_tax_on_tips",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Restored the deduction for tips on Washington, D.C. income taxes after the city council had blocked it.",
+            "rationale": "Disapproving D.C. Act 26-217, which decoupled D.C. from parts of the 2025 federal tax law, restores conformity with the federal deduction for qualified tips (Congressional Research Service summary)."
+          },
+          {
+            "issueKey": "tax_middle_class",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Restored the higher standard deduction and the deductions for overtime, seniors and car loan interest on Washington, D.C. income taxes.",
+            "rationale": "Disapproving D.C. Act 26-217 restores D.C. conformity with the federal standard deduction and the deductions for seniors, overtime and car loan interest (Congressional Research Service summary)."
+          },
+          {
+            "issueKey": "child_tax_credit",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Cancelled the local child tax credit that Washington, D.C.'s council had restored in the same tax law.",
+            "rationale": "Disapproving D.C. Act 26-217 also negates its restoration of the D.C. child tax credit (Congressional Research Service summary: the D.C. legislation restored the D.C. child tax credit and the joint resolution negates these changes)."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-18",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-78, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm",
+            "note": "Enacted as Public Law 119-78, approved February 18, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-111",
+        "measureNumber": "H.R. 5334",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026",
+        "actedAt": "2026-09-18",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5334",
+        "sourceLabel": "Congress.gov: H.R. 5334, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "russia_sanctions",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Requires sanctions on Russian leaders, banks and state companies and bans new American investment in Russia.",
+            "rationale": "Secs. 102 to 111 impose sanctions on persons tied to the Russian government and bar investment in Russia."
+          },
+          {
+            "issueKey": "iran_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the Iran sanctions law in force through 2031 instead of letting it expire in 2026.",
+            "rationale": "Sec. 201 extends the Iran Sanctions Act of 1996 from 2026 to 2031."
+          },
+          {
+            "issueKey": "tariffs_growth",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Uses tariffs of up to 100 percent on the biggest buyers of Russian oil and gas as leverage against Russia.",
+            "rationale": "Sec. 113 requires duties of up to 100 percent on goods from the largest importers of Russian crude oil or natural gas and from countries facilitating sanctions evasion; Sec. 112 requires duties of up to 500 percent on Russian goods."
+          },
+          {
+            "issueKey": "tariffs_prices",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Adds tariffs on all goods imported from the biggest buyers of Russian oil and gas, with no relief for the households and businesses buying them.",
+            "rationale": "Sec. 113(a) requires an increased duty on all goods imported from covered countries, and Sec. 112(b) stacks the Russia duty on top of other duties."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-09-18",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-111, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ111/html/PLAW-119publ111.htm",
+            "note": "Enacted as Public Law 119-111, approved September 18, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-31",
+        "measureNumber": "H.R. 1815",
+        "congress": 119,
+        "chamber": "house",
+        "title": "VA Home Loan Program Reform Act",
+        "actedAt": "2025-07-30",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1815",
+        "sourceLabel": "Congress.gov: H.R. 1815, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "veterans",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Gives veterans who fall behind on a VA home loan new help to avoid foreclosure.",
+            "rationale": "Sec. 2 lets the VA pay what is needed to avoid foreclosure on a guaranteed loan and Sec. 3 creates a partial claim program."
+          },
+          {
+            "issueKey": "homeless",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Raises the funding authorized for housing and services for homeless veterans to $344 million a year for 2025 and 2026.",
+            "rationale": "Sec. 5 increases the authorization of appropriations for comprehensive service programs for homeless veterans to $344,000,000 for each of fiscal years 2025 and 2026 and $257,700,000 thereafter through 2030."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-07-30",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-31, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ31/html/PLAW-119publ31.htm",
+            "note": "Enacted as Public Law 119-31, approved July 30, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-124",
+        "measureNumber": "S. 2403",
+        "congress": 119,
+        "chamber": "senate",
+        "title": "Retire through Ownership Act",
+        "actedAt": "2026-10-15",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2403",
+        "sourceLabel": "Congress.gov: S. 2403, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "retirement_savings",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Makes it simpler to run employee stock ownership retirement plans by letting them rely on an independent appraiser's value for company shares.",
+            "rationale": "Sec. 2 amends ERISA section 3(18) so an employee stock ownership plan fiduciary may rely in good faith on a valuation by an independent appraiser."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-10-15",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-124, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ124/html/PLAW-119publ124.htm",
+            "note": "Enacted as Public Law 119-124, approved October 15, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-75",
+        "measureNumber": "H.R. 7148",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Consolidated Appropriations Act, 2026",
+        "actedAt": "2026-02-03",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7148",
+        "sourceLabel": "Congress.gov: H.R. 7148, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Funds the Defense Department for all of fiscal year 2026.",
+            "rationale": "Div. A, Titles I to VIII, is the fiscal year 2026 Department of Defense appropriation."
+          },
+          {
+            "issueKey": "housing_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds housing vouchers and other rental aid for low-income renters, plus $1.25 billion for the HOME affordable housing program.",
+            "rationale": "Div. D, Title II appropriates $34,438,557,000 for tenant-based rental assistance, $18,143,000,000 for project-based rental assistance and $1,250,000,000 for the HOME Investment Partnerships Program."
+          },
+          {
+            "issueKey": "cost_living",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $4 billion to help low-income households pay their heating and cooling bills.",
+            "counts": "Utility prices are named in this issue, and this money goes directly toward household energy bills.",
+            "rationale": "Div. B, Title II appropriates $4,045,000,000 for Low Income Home Energy Assistance. Utility assistance is read on this key as it is for H.R. 1319 (117th Congress)."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $2.4 billion for highway projects in fiscal year 2026.",
+            "rationale": "Div. D, Title I provides $2,395,880,591 for Highway Infrastructure Programs."
+          },
+          {
+            "issueKey": "transit",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $1.7 billion to build and expand public transit lines, on top of regular transit grants.",
+            "rationale": "Div. D, Title I appropriates $1,700,000,000 for Capital Investment Grants and funds Transit Formula Grants."
+          },
+          {
+            "issueKey": "homeless",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $4.4 billion in grants for homeless housing and services.",
+            "rationale": "Div. D, Title II provides $4,417,000,000 for Homeless Assistance Grants."
+          },
+          {
+            "issueKey": "child_care",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds the child care block grant with $8.8 billion and Head Start with $12.4 billion.",
+            "rationale": "Div. B, Title II provides $8,831,387,000 for the Child Care and Development Block Grant and $12,356,820,000 for Head Start."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps cash assistance for needy families running through December 2026.",
+            "rationale": "Div. J, Sec. 6304 continues Temporary Assistance for Needy Families through December 31, 2026."
+          },
+          {
+            "issueKey": "health_drug_prices",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Requires pharmacy benefit managers to pass all drug rebates through to health plans.",
+            "rationale": "Div. J, Sec. 6702 requires a pharmacy benefit manager to pass 100 percent of rebates through to the plan."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps community health centers funded and extends Medicare telehealth.",
+            "rationale": "Div. J, Sec. 6401 extends community health center funding and Sec. 6209 extends Medicare telehealth flexibilities."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancels scheduled cuts to Medicaid payments for safety-net hospitals and continues help for small rural hospitals.",
+            "rationale": "Div. J, Sec. 6105(b) eliminates scheduled Medicaid disproportionate share hospital reductions."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Lets working adults with disabilities age 65 and older buy into Medicaid.",
+            "rationale": "Div. J, Sec. 6102 removes the under-65 age limit on Medicaid buy-in groups."
+          },
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends Medicare telehealth coverage through 2027 along with other Medicare programs.",
+            "rationale": "Div. J, Title II, Secs. 6201 to 6228, including Sec. 6209."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends national health security programs through December 2026.",
+            "rationale": "Div. J, Sec. 6403 extends several Public Health Service Act programs."
+          },
+          {
+            "issueKey": "opioid_crisis",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds addiction treatment, including state opioid response grants.",
+            "rationale": "Div. B, Title II funds substance use treatment programs, including State Opioid Response Grants."
+          },
+          {
+            "issueKey": "public_schools",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $19.1 billion for schools serving low-income students.",
+            "rationale": "Div. B, Title III provides $19,127,790,000 under Education for the Disadvantaged."
+          },
+          {
+            "issueKey": "military_pay_families",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds military pay, allowances and moves for fiscal year 2026.",
+            "rationale": "Div. A, Title I funds military personnel accounts."
+          },
+          {
+            "issueKey": "taiwan_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Sets aside $1 billion for security cooperation with Taiwan.",
+            "rationale": "Div. A, Sec. 8143 provides $1,000,000,000 for the Taiwan Security Cooperation Initiative."
+          },
+          {
+            "issueKey": "israel_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $500 million for Israeli missile defense programs.",
+            "rationale": "Div. A, Sec. 8071 appropriates $500,000,000 for Israeli Cooperative Programs."
+          },
+          {
+            "issueKey": "israel_military_aid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides at least $3.3 billion in military financing grants for Israel.",
+            "rationale": "Div. F, Sec. 7041(c) makes not less than $3,300,000,000 in Foreign Military Financing available for Israel."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides at least $1.8 billion for the Indo-Pacific strategy and funds efforts to counter China's influence.",
+            "rationale": "Div. F, Sec. 7043(b) funds the Indo-Pacific Strategy and a Countering PRC Influence Fund."
+          },
+          {
+            "issueKey": "ukraine_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Bars aid to governments that back Russia's annexation of Ukrainian territory.",
+            "rationale": "Div. F, Sec. 7047(b) bars such aid and any recognition of Russian sovereignty there."
+          },
+          {
+            "issueKey": "russia_sanctions",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Bars U.S. aid to Russia's central government.",
+            "rationale": "Div. F, Sec. 7047(a) bars funds for assistance to the central Government of the Russian Federation."
+          },
+          {
+            "issueKey": "foreign_balance",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds diplomacy, allied military financing and international peacekeeping.",
+            "rationale": "Div. F, Titles I, IV and V fund diplomatic programs, Foreign Military Financing and multilateral institutions."
+          },
+          {
+            "issueKey": "free_speech",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Bars the IRS from targeting people or groups for their speech or beliefs.",
+            "rationale": "Div. E, Secs. 106 and 107 bar such targeting."
+          },
+          {
+            "issueKey": "pro_life",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps the standing bans on using federal health funds for abortion, with limited exceptions.",
+            "rationale": "Div. B, Secs. 506 and 507 bar Labor-HHS funds for abortion, with life, rape and incest exceptions."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends the National Flood Insurance Program through September 2026.",
+            "rationale": "Div. I, Sec. 5004 extends the program through September 30, 2026."
+          },
+          {
+            "issueKey": "cybersecurity",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends cyber threat information sharing and cybersecurity grants for state and local governments.",
+            "rationale": "Div. I, Secs. 5007 to 5009 extend these cybersecurity authorities."
+          },
+          {
+            "issueKey": "e_verify",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends the E-Verify work eligibility system through September 2026.",
+            "rationale": "Div. I, Sec. 5014 extends E-Verify through September 30, 2026."
+          },
+          {
+            "issueKey": "immig_legal",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends visas for religious workers and allows extra seasonal work visas.",
+            "rationale": "Div. I, Secs. 5015 and 5016 extend the religious worker program and allow additional H-2B visas."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-02-03",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-75, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm",
+            "note": "Enacted as Public Law 119-75, approved February 3, 2026. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "Public Law 119-4",
+        "measureNumber": "H.R. 1968",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Full-Year Continuing Appropriations and Extensions Act, 2025",
+        "actedAt": "2025-03-15",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1968",
+        "sourceLabel": "Congress.gov: H.R. 1968, 119th Congress",
+        "issues": [
+          {
+            "issueKey": "gov_services",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Keeps federal agencies and services funded through the end of fiscal year 2025.",
+            "rationale": "Div. A, Sec. 1101 continues appropriations for the remainder of fiscal year 2025."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $7.6 billion for WIC, which helps mothers and young children buy food.",
+            "rationale": "Div. A, Sec. 1202(2) sets $7,597,000,000 for WIC."
+          },
+          {
+            "issueKey": "housing_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides $32 billion for housing vouchers that help low-income renters pay rent.",
+            "rationale": "Div. A, Sec. 11303(4) sets $32,041,000,000 for Tenant-Based Rental Assistance."
+          },
+          {
+            "issueKey": "healthcare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps community health centers funded and Medicare telehealth from home available through September 2025.",
+            "rationale": "Div. B, Secs. 2101 and 2207 extend these authorities."
+          },
+          {
+            "issueKey": "medicaid",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Delays scheduled cuts to Medicaid payments for hospitals serving low-income patients.",
+            "rationale": "Div. B, Sec. 2401 delays Medicaid disproportionate share hospital reductions."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues extra Medicare payments for small rural hospitals.",
+            "rationale": "Div. B, Sec. 2202 extends the Medicare-Dependent Hospital program."
+          },
+          {
+            "issueKey": "medicare",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends Medicare telehealth coverage and other Medicare programs through September 2025.",
+            "rationale": "Div. B, Title II, including Secs. 2202 and 2207, extends Medicare programs."
+          },
+          {
+            "issueKey": "pandemic_preparedness",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Extends national health security and preparedness programs through September 2025.",
+            "rationale": "Div. B, Sec. 2103 extends Public Health Service Act health security authorities."
+          },
+          {
+            "issueKey": "immig_fentanyl",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Keeps fentanyl-related substances banned as a class through September 2025.",
+            "rationale": "Div. C, Sec. 3105 extends the temporary scheduling order for fentanyl-related substances."
+          },
+          {
+            "issueKey": "border_security",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Provides about $10 billion for immigration enforcement operations.",
+            "rationale": "Div. A, Sec. 1701(1) sets $9,986,542,000 for ICE Operations and Support."
+          },
+          {
+            "issueKey": "strong_defense",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds the Defense Department for fiscal year 2025 above the prior year's level.",
+            "rationale": "Div. A, Title IV sets fiscal year 2025 defense appropriations; the direction follows the existing congressional mapping."
+          },
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds the government for the rest of 2025 at levels that trimmed some domestic programs.",
+            "rationale": "Div. A sets full-year levels for fiscal year 2025; the direction follows the existing congressional mapping."
+          },
+          {
+            "issueKey": "national_debt",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Continues federal spending for the full year at levels that run a deficit.",
+            "rationale": "Div. A continues full-year appropriations; the direction follows the existing congressional mapping."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2025-03-15",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: Public Law 119-4, enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/PLAW-119publ4/html/PLAW-119publ4.htm",
+            "note": "Enacted as Public Law 119-4, approved March 15, 2025. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "signed_law",
+        "documentId": "H.R. 11270 (119th Congress)",
+        "measureNumber": "H.R. 11270",
+        "congress": 119,
+        "chamber": "house",
+        "title": "Farm, Food, and National Security Act of 2026",
+        "actedAt": "2026-12-23",
+        "term": "47",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+        "sourceLabel": "Congress.gov: H.R. 11270, 119th Congress",
+        "publicLawPending": true,
+        "issues": [
+          {
+            "issueKey": "farm_programs",
+            "direction": "advances",
+            "isPrimary": true,
+            "plain": "Renews farm commodity programs and crop insurance through 2031.",
+            "rationale": "Title I (Commodities) and Title XI (Crop Insurance) renew USDA farm programs through fiscal year 2031.",
+            "circularWithStance": true,
+            "circularNote": "Declared. The only farm_programs stance card on file is his backing of this same five-year farm bill, so signing it cannot independently test that card."
+          },
+          {
+            "issueKey": "snap_benefits",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Delays by two years, to 2030, the date states must start paying part of SNAP benefit costs.",
+            "rationale": "Sec. 4102 moves the start of the state cost share from fiscal year 2028 to fiscal year 2030."
+          },
+          {
+            "issueKey": "family_support",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews federal food assistance programs, including fresh produce for schools.",
+            "rationale": "Title IV renews nutrition programs, including Sec. 4303 on fresh fruits and vegetables for schools."
+          },
+          {
+            "issueKey": "rural_ag",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews loans and grants for farm towns, including water, internet and community facilities.",
+            "rationale": "Title VI renews USDA rural development programs."
+          },
+          {
+            "issueKey": "child_care",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Expands federal support for child care in rural communities.",
+            "rationale": "Sec. 6305 (Improving Childcare in Rural America) supports rural child care programs."
+          },
+          {
+            "issueKey": "broadband",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews and updates the ReConnect program that brings internet to rural areas.",
+            "rationale": "Secs. 6201 and 6504 update the ReConnect program and last mile broadband deployment."
+          },
+          {
+            "issueKey": "infrastructure",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews grants and loans for rural water and sewer systems.",
+            "rationale": "Secs. 6401 and 6429 cover rural water, waste disposal and wastewater grants and loans."
+          },
+          {
+            "issueKey": "water",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues watershed protection and water source protection programs.",
+            "rationale": "Secs. 2403 and 8203 continue watershed and water source protection programs."
+          },
+          {
+            "issueKey": "health_rural",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Supports rural hospitals, rural health facilities and telemedicine.",
+            "rationale": "Secs. 6102, 6417 and 6437 cover telemedicine, rural health facilities and rural hospital revitalization."
+          },
+          {
+            "issueKey": "energy_production",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Opens the way for year-round sales of E15 ethanol gasoline and supports biofuel production.",
+            "rationale": "Sec. 12808 applies the vapor pressure allowance to 10 to 15 percent ethanol blends in summer, and Sec. 9005 covers advanced biofuels."
+          },
+          {
+            "issueKey": "climate_action",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues the Rural Energy for America Program for renewable energy and efficiency projects.",
+            "rationale": "Sec. 9007 continues the Rural Energy for America Program."
+          },
+          {
+            "issueKey": "enviro_balance",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues conservation programs on working farmland.",
+            "rationale": "Title II continues working-lands conservation programs."
+          },
+          {
+            "issueKey": "lands_preserve",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Renews conservation programs that protect farmland, wetlands and wildlife habitat.",
+            "rationale": "Title II renews USDA conservation programs."
+          },
+          {
+            "issueKey": "disaster_resilience",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Funds wildfire fuel reduction on federal land and continues emergency conservation help after disasters.",
+            "rationale": "Sec. 8202 authorizes hazardous fuel reduction and Sec. 2404 covers emergency conservation programs."
+          },
+          {
+            "issueKey": "permitting_reform",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Waives new environmental reviews for some broadband projects on national forest land already reviewed.",
+            "rationale": "Sec. 8508 exempts certain communications use authorizations from NEPA review."
+          },
+          {
+            "issueKey": "tribal_consultation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Expands tribal forest management projects and tribal self-determination pilots.",
+            "rationale": "Secs. 8418 and 12206 cover tribal forest protection and self-determination pilot projects."
+          },
+          {
+            "issueKey": "econ_trade",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Continues and updates programs that promote American farm exports abroad.",
+            "rationale": "Sec. 3201 updates agricultural trade promotion and facilitation programs."
+          },
+          {
+            "issueKey": "china_policy",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Tightens reporting on farmland held by China and other foreign adversaries.",
+            "rationale": "Secs. 12401 to 12404 expand foreign farmland disclosure and review."
+          },
+          {
+            "issueKey": "foreign_farmland_ownership",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Tightens reporting of farmland owned or leased by foreign buyers.",
+            "rationale": "Secs. 12401 to 12404 expand AFIDA reporting and information sharing with CFIUS."
+          },
+          {
+            "issueKey": "food_drug_safety",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Supports food safety training and agricultural inspection programs.",
+            "rationale": "Secs. 7301 and 10217 cover food safety training and agriculture quarantine and inspection."
+          },
+          {
+            "issueKey": "gov_regulation",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Stops regulating low-risk plant biostimulants as pesticides.",
+            "rationale": "Sec. 10201 excludes plant biostimulants from pesticide regulation."
+          },
+          {
+            "issueKey": "gmo_rules",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Exempts certain pest-fighting substances grown inside plants from pesticide registration.",
+            "rationale": "Sec. 10201 provides exemptions for certain plant-incorporated protectants."
+          },
+          {
+            "issueKey": "pesticide_rules",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Gives EPA five more years, until 2031, to finish its first round of pesticide reviews.",
+            "rationale": "Sec. 10204 moves the registration review deadline from 2026 to 2031."
+          },
+          {
+            "issueKey": "cannabis_reform",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Counts total THC when testing hemp crops, which narrows what qualifies as legal hemp.",
+            "rationale": "Sec. 10005(a) changes hemp testing from delta-9 THC to total THC."
+          },
+          {
+            "issueKey": "states_federal_power",
+            "direction": "opposes",
+            "isPrimary": false,
+            "plain": "Bars states from setting their own labeling rules for the term natural cheese.",
+            "rationale": "Sec. 12627(d) adds the natural cheese labeling rule to federal national uniformity."
+          },
+          {
+            "issueKey": "cut_spending",
+            "direction": "advances",
+            "isPrimary": false,
+            "plain": "Cancels some unspent agriculture funds, including $200 million for biorefineries.",
+            "rationale": "Sec. 12632 rescinds $200,000,000 in biorefinery assistance and other unobligated balances; the direction follows the existing congressional mapping."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-12-23",
+            "authority": "Passed by Congress and signed by the President",
+            "basis": "enacted_law_published",
+            "sourceLabel": "GovInfo: H.R. 11270 enrolled text as published by GPO",
+            "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+            "note": "Signed into law on December 23, 2026, per Congress.gov; no public law number has been published yet. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
           }
         ]
       }

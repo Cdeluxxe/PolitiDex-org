@@ -81,12 +81,16 @@ const PROCEDURAL_TYPES = ["procedural", "motion", "cloture"];
 // MEASURE advances the ISSUE) — it corrects the vote→measure step, not the measure→issue
 // step. Down-weighting alone cannot fix it: 0.25 × backwards is still backwards.
 // Consumed by stance-helpers.js `_voteEffectiveSupport` via item.advanceInverted.
+// "On the Point of Order S.J.Res. 98" (Senate roll 119/2/9, Jan 14, 2026): a yea
+// sustained the objection that killed the Venezuela war powers resolution. Scoped to
+// that one roll call, because a yea on other points of order can advance a measure.
 export function yeaBlocksMeasure(question: string | null | undefined): boolean {
   const q = String(question || "").toLowerCase();
   return (
     q.indexOf("recommit") !== -1 ||
     q.indexOf("to commit") !== -1 ||
-    q.indexOf("to table") !== -1
+    q.indexOf("to table") !== -1 ||
+    q.indexOf("on the point of order s.j.res. 98") !== -1
   );
 }
 
@@ -142,6 +146,8 @@ export async function mappingVersion(): Promise<string> {
                -- vk-cl1 names the vote-kind rule (cloture is procedural, Dec 17,
                -- 2026): packs cut while cloture still read as substantive retire.
                || '#vk-cl1#'
+               -- inv-po1: the S.J.Res. 98 point of order inverts (Dec 29, 2026).
+               || '#inv-po1#'
                || '#pc2#' || coalesce((
                  select string_agg(
                           p.measure_id || ':' || coalesce(p.issue_key, '') || ':' ||

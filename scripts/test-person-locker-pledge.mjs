@@ -81,23 +81,13 @@ const WEAK = toSpotlightEntry(raw("healthcare", "support",
 
 const views = (win) => {
   const p = win.CMP_DATA[PID];
-  const pe = (pr) => (typeof win._pdxPromiseEvidenceLink === "function" ? win._pdxPromiseEvidenceLink(PID, p, pr) || "" : "");
   return {
     gaps: win.PDXGaps.sectionHtml(PID, p) || "",
     panel: win.PDXGaps.panelHtml(PID, p) || "",
     conn: win._renderEvidenceConnections(PID, p) || "",
     tree: win.PDXStanceTree.sectionHtml(PID) || "",
     wa: win.PDXWordAction.sectionHtml(PID, p) || "",
-    promStrong: pe(p.promises[0]), promWeak: pe(p.promises[1]), promNone: pe(p.promises[2]),
   };
-};
-// The <li> gap row whose label carries `title`.
-const rowOf = (h, title) => {
-  const at = h.indexOf(title);
-  if (at === -1) return "";
-  const start = h.lastIndexOf("<li", at);
-  const end = h.indexOf("</li>", at);
-  return start === -1 || end === -1 ? "" : h.slice(start, end + 5);
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
@@ -113,93 +103,24 @@ try {
   failures.push(`the sandboxed profile failed to boot or render — ${e && e.stack || e}`);
 }
 
-console.log("person: Evidence Locker items tied to pledges");
+console.log("person: Evidence Locker items are not tied to pledges (tracker retired)");
 if (before && empty && after) {
-  ok(rowOf(before.gaps, esc(P_STRONG.title)).includes("Open gap"),
-    "fixture: without the Locker the strong pledge is an Open gap row (the test would pass for the wrong reason)");
-  ok(/no sourced outcome/.test(rowOf(before.gaps, esc(P_STRONG.title))),
-    "fixture: without the Locker the pledge row says it holds no sourced outcome");
-
   // ── No Locker items → every place exactly as before ───────────────────────
   for (const k of Object.keys(before)) {
     ok(empty[k] === before[k], `no items: the ${k} view is byte-identical with the module loaded and nothing ingested`);
   }
 
-  // ── 1. Strong match: the pledge row shows the evidence ────────────────────
   {
-    const row = rowOf(after.gaps, esc(P_STRONG.title));
-    ok(row.includes("Locker excerpt on public_schools") && row.includes("https://example.org/public_schools") &&
-       row.includes("Source: campaign page"),
-      "strong: the pledge section's row shows the Locker excerpt, link and attribution");
-    ok(/data-pdx-gap-locker="strong"/.test(row), "strong: the row is marked as carrying Locker evidence");
-    ok(!/Open gap/.test(row) && !/no sourced outcome/.test(row) && !/pdxg-row-ask/.test(row),
-      "strong: the standalone Open gap / no sourced outcome copy is gone from the row");
-    ok(/Suggest a lead/.test(row), "strong: the row keeps its own lead button");
-    const prow = rowOf(after.panel, esc(P_STRONG.title));
-    ok(!after.panel || (prow.includes("Locker excerpt on public_schools") && !/Open gap/.test(prow)),
-      "strong: the Word vs Action gap list shows the same evidence for the pledge");
-    ok(after.promStrong.includes("Locker excerpt on public_schools") && after.promStrong.includes("https://example.org/public_schools"),
-      "strong: the Promise Tracker row for the pledge carries the Locker excerpt and link");
-    ok(after.promStrong.startsWith(before.promStrong), "strong: the Promise Tracker's own evidence chip is kept");
-
-    // Under the topic leaf, naming the pledge.
+    for (const pr of [P_STRONG, P_WEAK, P_NONE]) {
+      for (const k of ["gaps", "panel", "conn", "tree"]) ok(!after[k].includes(esc(pr.title)), `retired: "${pr.title}" is not shown in the ${k} view`);
+    }
+    ok(!/locker-pledge|data-pdx-gap-locker/.test(Object.values(after).join("")), "retired: no view ties a Locker item to a pledge");
+    ok(typeof wL._pdxPromiseEvidenceLink === "undefined", "retired: there is no Promise Tracker row");
     const leafAt = after.tree.indexOf('data-pdxtree-issue="public_schools"');
     const lineAt = after.tree.indexOf('data-pdxtree-locker-issue="public_schools"');
-    const pledgeAt = after.tree.indexOf('data-pdxtree-locker-pledge="public_schools"');
     const nextLeaf = after.tree.indexOf('data-pdxtree-issue="', leafAt + 1);
-    ok(leafAt !== -1 && lineAt > leafAt && (nextLeaf === -1 || lineAt < nextLeaf),
-      "strong: the Locker excerpt sits under the pledge's topic leaf");
-    ok(pledgeAt > lineAt && (nextLeaf === -1 || pledgeAt < nextLeaf) && after.tree.includes(esc(P_STRONG.title)),
-      "strong: the leaf line names the pledge it is evidence for");
-    ok(!/data-pdxtree-locker-grp="public_schools"/.test(after.tree),
-      "strong: an issue with a leaf is not repeated in the bottom Locker group");
-  }
-
-  // ── 2. Weak-only match: the item, plus a light gap note ───────────────────
-  {
-    const row = rowOf(after.gaps, esc(P_WEAK.title));
-    ok(row.includes("Weak excerpt on healthcare") && row.includes("https://example.org/weak/healthcare"),
-      "weak: the pledge row still shows the weak Locker item with its link");
-    ok(/Weak signal/.test(row) && /data-pdx-gap-locker="weak"/.test(row), "weak: the item carries the Weak signal badge");
-    ok(/data-pdx-gap-note="1"/.test(row) && /no sourced outcome/.test(row),
-      "weak: the row keeps a light gap note");
-    ok(after.promWeak.includes("Weak excerpt on healthcare"), "weak: the Promise Tracker row shows the weak item");
-    const leafAt = after.tree.indexOf('data-pdxtree-issue="healthcare"');
-    const at = after.tree.indexOf("Weak excerpt on healthcare");
-    const next = after.tree.indexOf('data-pdxtree-issue="', leafAt + 1);
-    ok(leafAt === -1 || (at > leafAt && (next === -1 || at < next)),
-      "weak: where the issue has a leaf, the weak item sits under it");
-  }
-
-  // ── 3. No match: the pledge is untouched ──────────────────────────────────
-  {
-    const was = rowOf(before.gaps, esc(P_NONE.title));
-    ok(was && rowOf(after.gaps, esc(P_NONE.title)) === was,
-      "none: a pledge with no matching Locker item renders exactly as before in the pledge section");
-    ok(rowOf(after.panel, esc(P_NONE.title)) === rowOf(before.panel, esc(P_NONE.title)),
-      "none: …and in the Word vs Action gap list");
-    ok(after.promNone === before.promNone, "none: its Promise Tracker row is unchanged");
-  }
-
-  // ── 4. Evidence tab and Word vs Action: evidence for the pledge ───────────
-  {
-    const anchor = wL._pdxEvAnchor(PID, "public_schools");
-    const cardAt = after.conn.indexOf(`id="${anchor}"`);
-    const promAt = after.conn.indexOf(esc(P_STRONG.title), cardAt);
-    const linkAt = after.conn.indexOf('data-evd-locker-pledge="public_schools"', cardAt);
-    ok(cardAt !== -1 && promAt > cardAt && linkAt > promAt,
-      "evidence tab: the Locker item sits under the pledge in its issue card");
-    const hAnchor = wL._pdxEvAnchor(PID, "healthcare");
-    const hAt = after.conn.indexOf(`id="${hAnchor}"`);
-    if (hAt !== -1 && after.conn.indexOf(esc(P_WEAK.title), hAt) !== -1) {
-      ok(after.conn.indexOf('data-evd-locker-pledge="healthcare"', hAt) !== -1,
-        "evidence tab: the weak item sits under its pledge in the issue card");
-      ok(!/data-evd-locker-grp="healthcare"/.test(after.conn),
-        "evidence tab: the weak item is not repeated as a separate weaker-signals track");
-    }
-    ok(/data-pdxwa-locker-pledges="1"/.test(after.wa) && /data-pdxwa-locker-pledge="public_schools"/.test(after.wa) &&
-       after.wa.includes(esc(P_STRONG.title)),
-      "word vs action: the Locker item is listed as evidence for the pledge");
+    ok(leafAt !== -1 && lineAt > leafAt && (nextLeaf === -1 || lineAt < nextLeaf), "the Locker excerpt still sits under its topic leaf");
+    ok(!/data-pdxtree-locker-grp="public_schools"/.test(after.tree), "an issue with a leaf is not repeated in the bottom Locker group");
     const num = (h) => (h.match(/class="pdxwa-num-v">([^<]*)</) || [])[1];
     ok(num(after.wa) === num(before.wa), "word vs action: the figure is unchanged");
   }
@@ -264,4 +185,4 @@ if (failures.length) {
   for (const f of failures) console.error("  • " + f);
   process.exit(1);
 }
-console.log(`✓ ${passed} assertions passed — Locker items read as pledge evidence; the top shows what is on file`);
+console.log(`✓ ${passed} assertions passed — Locker items show as ordinary evidence, not pledge evidence; the top shows what is on file`);

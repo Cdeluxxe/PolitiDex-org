@@ -548,14 +548,29 @@
     return out;
   }
 
-  // Comparison shows the same published All Votes score as the legislator's profile.
+  // The lens a comparison uses (Colt, Dec 29 2026): executives are compared on
+  // Bills Signed or Vetoed, falling back to All Actions only when that lane has
+  // no published score. Everyone else keeps All Votes.
+  function comparisonLens(pid) {
+    try {
+      if (!executiveLenses(pid)) return 'all';
+      var counts = root.PDXVotingRecord.billFocusCounts(pid);
+      if (!counts || !(counts.bundled > 0)) return 'all';
+      var r = readForLens(pid, 'bundled');
+      if (!r || !r.publishable || typeof r.pct !== 'number') return 'all';
+      var e = lensScores(pid).bundled;
+      return e && typeof e.pct === 'number' ? 'bundled' : 'all';
+    } catch (err) { return 'all'; }
+  }
+  // Comparison shows the published score of comparisonLens(pid).
   function comparisonRead(pid, r) {
+    if (executiveLenses(pid) && comparisonLens(pid) === 'bundled') r = readForLens(pid, 'bundled') || r;
     if (!r || !r.publishable || typeof r.pct !== 'number' || !r.verdict) return r;
     if (r.verdict.key === 'flag') return r;
     try {
       var VR = root.PDXVotingRecord;
       if (!VR || typeof VR.billFocusCounts !== 'function' || !VR.billFocusCounts(pid)) return r;
-      var e = lensScores(pid).all;
+      var e = lensScores(pid)[comparisonLens(pid)];
       if (!e || typeof e.pct !== 'number' || !isFinite(e.pct)) return r;
       var out = Object.assign({}, r, { pct: e.pct });
       if (typeof root._pdxHeadlineDescriptor === 'function') out.verdict = root._pdxHeadlineDescriptor(r.verdict, e.pct);
@@ -563,7 +578,8 @@
     } catch (err) { return r; }
   }
 
-  // Compare and tray cells: both executive scores, each read from its own view.
+  // Compare and tray cells: both executive scores, each read from its own view,
+  // with the default (Bills Signed or Vetoed) first.
   function executiveCompareHtml(pid) {
     if (!executiveLenses(pid)) return null;
     var VR = root.PDXVotingRecord;
@@ -579,8 +595,8 @@
     var office = '';
     try { var p = root.CMP_DATA && root.CMP_DATA[pid]; office = p ? String(p.office || p.title || '') : ''; } catch (e2) {}
     var body = /governor/i.test(office) ? 'the state legislature' : 'Congress';
-    var any = false;
-    var html = ['all', 'bundled'].map(function (id) {
+    var any = false, lead = comparisonLens(pid);
+    var html = [lead, lead === 'all' ? 'bundled' : 'all'].map(function (id) {
       var r = null;
       try { r = readForLens(pid, id); } catch (e3) {}
       var e = ls[id], big = '—', word = 'Not enough record yet', color = '#9fb4d4';
@@ -600,13 +616,71 @@
       var explain = id === 'all'
         ? 'Everything this official did: executive orders, proclamations, memoranda, signed bills, and vetoes.'
         : 'Only the bills ' + body + ' sent to this official, which they signed or vetoed.';
-      return '<div class="pdx-exec-compare-item" data-pdx-exec-compare="' + id + '" title="' + escape(explain) + '" style="text-align:center;overflow-wrap:break-word;white-space:normal;">' +
+      return '<div class="pdx-exec-compare-item" data-pdx-exec-compare="' + id + '"' + (id === lead ? ' data-pdx-exec-default="1"' : '') + ' title="' + escape(explain) + '" style="text-align:center;overflow-wrap:break-word;white-space:normal;">' +
         '<div class="pdx-exec-compare-lbl" style="font-size:0.7rem;font-weight:600;color:#cbd9ee;">' + (id === 'all' ? escape(label) : label) + '</div>' +
         '<div class="cmp-score-val" style="font-size:1.15rem;color:' + escape(color) + ';">' + escape(big) + '</div>' +
         '<div style="font-size:0.65rem;color:' + escape(color) + ';">' + escape(word) + '</div></div>';
     }).join('');
     if (!any) return null;
     return '<div class="pdx-exec-compare" data-pdx-exec-compare-grid="1">' + html + '</div>';
+  }
+
+  // ── TREE ROLL-UPS (Colt, Dec 29 2026) ────────────────────────────────────
+  // The headline's own arithmetic over a subset of topics, on the active lens.
+  // The root is the headline figure itself. Nothing tested means no figure.
+  var _rollMemo = null;
+  function rollupContext(pid) {
+    var VR = root.PDXVotingRecord;
+    var lens = (VR && typeof VR.billFocusLens === 'function' && VR.billFocusLens()) || 'all';
+    var ep = typeof root.PDXDataEpoch === 'function' ? root.PDXDataEpoch() : 0;
+    var now = Date.now();
+    if (_rollMemo && _rollMemo.pid === pid && _rollMemo.lens === lens && _rollMemo.ep === ep && now - _rollMemo.at < 1500) return _rollMemo;
+    var ls = lensScores(pid), reads = {};
+    var get = function (l) { if (!(l in reads)) reads[l] = readForLens(pid, l); return reads[l]; };
+    var lc = null;
+    try { lc = VR && typeof VR.billFocusCounts === 'function' ? VR.billFocusCounts(pid) : null; } catch (e) {}
+    var blend = lens === 'all' && !ls.executive && ls.focused && ls.bundled && typeof ls.focused.pct === 'number' &&
+      typeof ls.bundled.pct === 'number' && lc && ((lc.focused || 0) + (lc.bundled || 0)) > 0;
+    _rollMemo = { pid: pid, lens: lens, ep: ep, at: now, head: ls[lens] || ls.all, get: get, blend: blend ? lc : null };
+    return _rollMemo;
+  }
+  function subsetScore(ctx, lens, pick) {
+    var r = ctx.get(lens);
+    var list = ((r && r.tested) || []).filter(function (it) { return it && it.issueKey && pick(it.issueKey, it); });
+    return topicEqualScore(list);
+  }
+  function groupScoreIn(ctx, pick) {
+    if (!ctx.head || typeof ctx.head.pct !== 'number') return null;
+    var te = subsetScore(ctx, ctx.lens, pick);
+    var pct = te.pct, n = te.slotCount;
+    if (ctx.blend) {
+      var f = subsetScore(ctx, 'focused', pick), b = subsetScore(ctx, 'bundled', pick);
+      var nf = f.pct !== null && ctx.blend.focused > 0 ? ctx.blend.focused : 0;
+      var nb = b.pct !== null && ctx.blend.bundled > 0 ? ctx.blend.bundled : 0;
+      if (nf + nb > 0) {
+        pct = Math.round(((nf ? f.exactPct * nf : 0) + (nb ? b.exactPct * nb : 0)) / (nf + nb) + 1e-9);
+        n = n || Math.max(f.slotCount, b.slotCount);
+      }
+    }
+    return typeof pct === 'number' ? { pct: pct, tested: n } : null;
+  }
+  function groupScore(pid, pick) { return groupScoreIn(rollupContext(pid), pick); }
+  // groupOf(issueKey, item) -> group id. Returns { root, groups }.
+  function treeScores(pid, groupOf) {
+    var ctx = rollupContext(pid);
+    var out = { lens: ctx.lens, root: null, groups: {} };
+    if (!ctx.head || typeof ctx.head.pct !== 'number') return out;
+    out.root = { pct: ctx.head.pct, tested: ctx.head.slotCount };
+    var ids = {};
+    (ctx.blend ? [ctx.lens, 'focused', 'bundled'] : [ctx.lens]).forEach(function (l) {
+      var r = ctx.get(l);
+      ((r && r.tested) || []).forEach(function (it) { if (it && it.issueKey) ids[groupOf(it.issueKey, it)] = 1; });
+    });
+    Object.keys(ids).forEach(function (g) {
+      var s = groupScoreIn(ctx, function (k, it) { return groupOf(k, it) === g; });
+      if (s) out.groups[g] = s;
+    });
+    return out;
   }
 
   // Per-topic evidence weight for the topic rows: issueKey -> { actionCount, ramp }
@@ -724,6 +798,8 @@
     BRANCH_META: BRANCH_META,
     BRANCH_BASELINES: BRANCH_BASELINES,
     topicEqualScore: topicEqualScore,
+    groupScore: groupScore,
+    treeScores: treeScores,
     topicEvidenceRamp: topicEvidenceRamp,
     actionCountFromEntry: actionCountFromEntry,
     classifyBranch: classifyBranch,
@@ -733,6 +809,7 @@
     lensScores: lensScores,
     executiveCompareHtml: executiveCompareHtml,
     comparisonRead: comparisonRead,
+    comparisonLens: comparisonLens,
     topicRamps: topicRamps,
     bundledDropBills: bundledDropBills
   };

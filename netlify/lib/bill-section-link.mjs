@@ -73,10 +73,22 @@ export function extractSectionCitation(rationale, refs) {
   return matchCitation(rationale);
 }
 
+// Joint resolutions enacted as one unnumbered resolving clause have no section
+// to cite. Each entry was checked against its official text: the citation names
+// that clause and the deep link opens at its operative words. Keep in step with
+// bdSectionDeepLink in bill-detail.js.
+const SINGLE_CLAUSE = {
+  // H.J.Res. 142 (119th Congress), Public Law 119-78, 140 Stat. 747.
+  "https://www.govinfo.gov/content/pkg/PLAW-119publ78/html/PLAW-119publ78.htm": "That the Congress disapproves",
+};
+
 export function buildSectionDeepLink(sourceUrl, rationale, refs) {
   const raw = String(sourceUrl || "").trim();
   if (!/^https:\/\//i.test(raw)) return null;
-  const cite = extractSectionCitation(rationale, refs);
+  const clause = SINGLE_CLAUSE[raw.split("#")[0]];
+  const cite = clause
+    ? { kind: "clause", label: "Resolving clause", fragment: clause }
+    : extractSectionCitation(rationale, refs);
   const isText = isBillTextUrl(raw);
   const url = isText && cite && cite.fragment && !raw.includes("#")
     ? `${raw}#:~:text=${encodeURIComponent(cite.fragment)}`

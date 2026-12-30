@@ -158,6 +158,7 @@ const STANDING_LABEL = {
   superseded: "Superseded by later action",
   expired: "Lapsed or expired",
   published_dcpd: "Published in the Daily Compilation",
+  reported_action: "Military action reported",
 };
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -495,6 +496,7 @@ const HISTORY_VERB = {
   partly_blocked: "Partly blocked in court",
   challenged_unverified: "Challenged in court",
   published_dcpd: "Published in the Daily Compilation",
+  reported_action: "Military action reported",
 };
 const MONTH_RE = "(January|February|March|April|May|June|July|August|September|October|November|December)\\s+(\\d{1,2}),\\s+(\\d{4})";
 function isoFromWords(mon, day, year) {
@@ -553,7 +555,7 @@ export function execHistoryRows(a) {
     const d = String(s.effectiveAt || "");
     // The opening "in force" row is the issuance itself, already shown as Signed
     // and Published; only later standing changes are milestones of their own.
-    const opening = i === 0 && (st === "in_force" || st === "published_dcpd");
+    const opening = i === 0 && (st === "in_force" || st === "published_dcpd" || st === "reported_action");
     if (opening) return;
     if (st === "in_force" && !seenEnded && (d === a.actedAt || d === a.publishedAt)) return;
     const stage = historyKind(s, seenEnded);

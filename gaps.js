@@ -312,12 +312,11 @@
 
     var c = r.coverage;
     var byReason = {};
-    var issueRows = { no_action_yet: [], pending_pledge: [] };
+    var issueRows = { no_action_yet: [] };
     (r.untested || []).forEach(function (it) {
       var reason = (it.test && it.test.reason) || 'unknown';
       byReason[reason] = (byReason[reason] || 0) + 1;
       if (reason === 'no_action_yet') issueRows.no_action_yet.push(it);
-      else if (reason === 'unresolved') issueRows.pending_pledge.push(it);
     });
 
     // 3 · The formal record itself is still loading or still thin for this person.
@@ -358,34 +357,7 @@
       });
     }
 
-    // 5 · Tracked pledges with no sourced outcome yet. Never counted either way.
-    issueRows.pending_pledge
-      .forEach(function (it) {
-        var lbl = it.label || 'a tracked pledge';
-        push('pending_pledge', {
-          issueKey: it.issueKey || null,
-          slugExtra: it.label || it.issueKey || '',
-          label: 'Pledge still open — ' + lbl,
-          detail: 'We track this pledge and hold no sourced outcome for it yet, so it counts neither for nor against ' + who +
-                  '. It stays open until an outcome can be sourced.',
-          ask: 'Anything that shows what happened to this pledge — a vote, a signed bill, an official announcement, a reversal on the record.'
-        });
-      });
-
-    // 6 · Resolved pledges carried in the tracker that no itemized pledge accounts
-    //     for. word-action.js already surfaces the count; this names it as a gap.
-    var unitemized = 0;
-    if (r.pledgeAggregate) unitemized = r.pledgeAggregate.resolved || 0;
-    else if (r.pledgeRemainder) unitemized = r.pledgeRemainder;
-    if (unitemized > 0) {
-      push('unitemized_pledges', {
-        count: unitemized,
-        detail: unitemized + ' resolved ' + plural(unitemized, 'pledge') + ' ' + plural(unitemized, 'is', 'are') +
-                ' carried in our promise tracker without being written up individually, so this read cannot see inside ' +
-                plural(unitemized, 'it', 'them') + '. Itemizing them is our work, not a mark against ' + who + '.',
-        ask: 'Help us itemize one: name the specific promise, what happened to it, and the source for the outcome.'
-      });
-    }
+    // THE PLEDGE TRACKER IS RETIRED (December 2026).
 
     // 7 · Word we hold that is not tied to one of our tracked issues, so no action
     //     can be matched to it.

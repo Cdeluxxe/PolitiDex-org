@@ -226,6 +226,7 @@ test("selected roll calls are each chamber's final binding passage vote and keep
     assert.ok(keys.every((n) => ["Y", "N", "A"].includes(r.members[n])));
     assert.ok(keys.every((n) => n.startsWith(r.c + ":") && orVotes.memberNames[n]), "member key without printed name");
     for (const [pid, code] of Object.entries(r.v)) {
+      if (CROSSOVERS.includes(pid)) continue; // checked in test-crossover-state-votes.mjs
       assert.ok(ACTIVE_OR_IDS.has(pid), "non-active OR voter ID in roll: " + pid);
       const printed = orAudit.profiledLegislators[pid].matchedRollCallName;
       const key = r.c + ":" + printed.replace(/^(Rep|Sen)\s+(Speaker\s+|President\s+)?/, "");
@@ -242,7 +243,7 @@ test("selected roll calls are each chamber's final binding passage vote and keep
 test("members + memberNames keep both crossover candidates (david_smith, and christine_drazan in the 2025 House and 2026 Senate)", () => {
   for (const id of CROSSOVERS) {
     assert.ok(CMP[id] && CMP[id].state === "Oregon" && /Candidate/.test(CMP[id].office), id + " is an Oregon candidate profile");
-    assert.ok(orVotes.rolls.every((r) => !(id in r.v)), id + " is not linked into v");
+    assert.equal(orVotes.rolls.filter((r) => id in r.v).length, 20, id + " is linked into v");
   }
   const cross = orAudit.candidateProfilesOnRollCalls;
   assert.deepEqual(cross.map((c) => c.id).sort(), CROSSOVERS);
@@ -270,11 +271,11 @@ test("orCountingRolls returns all 40 counting floor roll calls, all contested, a
     const r = orVotes.rolls[idx];
     assert.equal(orMod.orLopsided(r.t), false);
     assert.ok(Object.values(r.v).every((c) => c === "Y" || c === "N" || c === "A"));
-    for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_OR_IDS.has(pid), "non-active OR voter ID in roll: " + pid);
+    for (const pid of Object.keys(r.v)) assert.ok(ACTIVE_OR_IDS.has(pid) || CROSSOVERS.includes(pid), "non-active OR voter ID in roll: " + pid);
   }
   const voters = new Set(orVotes.rolls.flatMap((r) => Object.keys(r.v)));
-  assert.deepEqual([...voters].sort(), PROFILED);
-  assert.equal(orVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 80);
+  assert.deepEqual([...voters].sort(), [...CROSSOVERS, ...PROFILED].sort());
+  assert.equal(orVotes.rolls.reduce((a, r) => a + Object.keys(r.v).length, 0), 120);
 });
 
 test("orStateRecordFrom builds accurate State records for all 4 profiled Oregon legislators and nothing for others", () => {
@@ -291,7 +292,7 @@ test("orStateRecordFrom builds accurate State records for all 4 profiled Oregon 
   }
   const starr = orMod.orStateRecordFrom(orVotes, orBills, "bruce_starr");
   assert.equal(starr.votes.filter((v) => v.position === "nay").length, 16);
-  for (const pid of [...CROSSOVERS, "tina_kotek", "merkley", "wyden", "robert_stivers", "andy_beshear", "chris_welch", "nobody_here"]) {
+  for (const pid of ["tina_kotek", "merkley", "wyden", "robert_stivers", "andy_beshear", "chris_welch", "nobody_here"]) {
     assert.equal(orMod.orStateRecordFrom(orVotes, orBills, pid), null, pid + " should have no Oregon State record");
   }
 });
@@ -310,7 +311,7 @@ test("orAttachStateRecordFrom builds full StateVotesPage for Oregon legislators 
   assert.equal(sen.items[0].chamberLabel, "Oregon Senate");
 
   const untouched = { kind: "other", total: 0, items: [] };
-  for (const pid of ["robert_stivers", "chris_welch", "david_smith", "christine_drazan"]) {
+  for (const pid of ["robert_stivers", "chris_welch"]) {
     assert.strictEqual(orMod.orAttachStateRecordFrom(orVotes, orBills, untouched, pid, { page: 1, pageSize: 20 }), untouched);
   }
   assert.equal(orMod.orAttachStateRecordFrom(orVotes, orBills, null, "tina_kotek", { page: 1, pageSize: 20 }), null);

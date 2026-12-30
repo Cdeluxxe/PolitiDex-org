@@ -24,7 +24,7 @@
 //   "members" map keyed by "S:"/"H:" plus normalized printed roll-call name,
 //   with printed names kept in "memberNames" (capturing all unprofiled 126th GA
 //   members as well as crossover candidates Wes Climer [S D5] and Jermaine L.
-//   Johnson, Sr. [H D52], who remain unlinked in this PR).
+//   Johnson, Sr. [H D52], who are also linked into "v").
 // - The 4 active profiled South Carolina state legislators in cmp-data.js are:
 //     murrell_smith          -> H:Smith, G. Murrell, Jr. (Speaker, HD 67)
 //     thomas_alexander       -> S:Alexander, Thomas C.   (Senate President, SD 1)
@@ -39,6 +39,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { linkCrossovers } from "./link-crossover-state-votes.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -101,7 +102,7 @@ const PROFILED_MAP = new Map([
 ]);
 
 // Crossover candidates in cmp-data.js who served in the 126th SC General Assembly
-// (kept UNLINKED in v; full chamber rows stored in members/memberNames for future decision)
+// (linked into v by link-crossover-state-votes.mjs)
 const CROSSOVER_CANDIDATES = [
   {
     politicianId: "wes_climer",
@@ -483,7 +484,6 @@ function main() {
     profiledVotes,
     crossoverCandidates: CROSSOVER_CANDIDATES.map((c) => ({
       ...c,
-      linkedInThisPR: false,
       capturedInMembersMap: Boolean(allMemberNames[c.memberKey]),
       countingRollVotesCaptured: crossoverCounts[c.politicianId],
     })),
@@ -494,11 +494,12 @@ function main() {
       "For the 19 bills signed by Governor McMaster (including the FY 2025-2026 and FY 2026-2027 General Appropriations Acts with line-item vetoes), each chamber's final binding passage, concurrence, or conference report adoption roll call on the enacted text is selected.",
       "Every roll call tally (Ayes/Yeas, Nays, Excused Absence, Abstain, Not Voting) is recomputed member-by-member from the official scstatehouse.gov roll-call PDF and matches the printed summary identically.",
       "Twelve Senate final passage roll calls had a losing side under 10% of Yes + No and are verified and logged as lopsidedRollsSkipped rather than written as counting rolls, matching the Alabama General Assembly state-record architecture.",
-      "All chamber member rows are stored in members and memberNames so unprofiled 126th GA legislators and the two crossover candidates (Wes Climer, S D5, running for SC-5; Jermaine L. Johnson, Sr., H D52, running for Governor) are captured without linking crossover candidates in this PR.",
+      "All chamber member rows are stored in members and memberNames so unprofiled 126th GA legislators are captured. The two crossover candidates (Wes Climer, S D5, running for SC-5; Jermaine L. Johnson, Sr., H D52, running for Governor) are linked into 'v'.",
     ],
     rollVerification,
   };
 
+  linkCrossovers("sc", votesOut, auditOut);
   fs.writeFileSync(path.join(ROOT, "db/sc-legislature-votes.json"), JSON.stringify(votesOut, null, 1) + "\n");
   fs.writeFileSync(path.join(ROOT, "db/sc-legislature-audit.json"), JSON.stringify(auditOut, null, 1) + "\n");
   console.log("SUCCESS! Wrote db/sc-legislature-votes.json and db/sc-legislature-audit.json");

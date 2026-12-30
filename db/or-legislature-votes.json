@@ -184,7 +184,8 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -234,7 +235,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB243",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "A"
    },
    "members": {
     "H:Andersen": "Y",
@@ -316,7 +318,8 @@
    "v": {
     "bruce_starr": "A",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -366,7 +369,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB916",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "N"
    },
    "members": {
     "H:Andersen": "Y",
@@ -448,7 +452,8 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "Y"
    },
    "members": {
     "S:Anderson": "Y",
@@ -498,7 +503,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2138",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "N"
    },
    "members": {
     "H:Andersen": "Y",
@@ -580,7 +586,8 @@
    "v": {
     "bruce_starr": "A",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "A"
    },
    "members": {
     "S:Anderson": "N",
@@ -630,7 +637,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3054",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "N"
    },
    "members": {
     "H:Andersen": "Y",
@@ -712,7 +720,8 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -762,7 +771,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB605",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "A"
    },
    "members": {
     "H:Andersen": "Y",
@@ -843,7 +853,8 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N"
    },
    "members": {
     "S:Anderson": "Y",
@@ -893,7 +904,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2586",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "N"
    },
    "members": {
     "H:Andersen": "Y",
@@ -975,7 +987,8 @@
    "v": {
     "bruce_starr": "Y",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "Y"
    },
    "members": {
     "S:Anderson": "Y",
@@ -1025,7 +1038,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB827",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "A"
    },
    "members": {
     "H:Andersen": "Y",
@@ -1106,7 +1120,8 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -1156,7 +1171,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2688",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "N"
    },
    "members": {
     "H:Andersen": "Y",
@@ -1238,7 +1254,8 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -1288,7 +1305,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/SB426",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "N"
    },
    "members": {
     "H:Andersen": "Y",
@@ -1369,7 +1387,8 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -1419,7 +1438,8 @@
    ],
    "u": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3644",
    "v": {
-    "julie_fahey": "Y"
+    "julie_fahey": "Y",
+    "christine_drazan": "A"
    },
    "members": {
     "H:Andersen": "Y",
@@ -1501,7 +1521,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N",
+    "christine_drazan": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -1633,7 +1655,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N",
+    "christine_drazan": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -1765,7 +1789,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N",
+    "christine_drazan": "A"
    },
    "members": {
     "S:Anderson": "N",
@@ -1897,7 +1923,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N",
+    "christine_drazan": "A"
    },
    "members": {
     "S:Anderson": "N",
@@ -2029,7 +2057,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N",
+    "christine_drazan": "A"
    },
    "members": {
     "S:Anderson": "N",
@@ -2161,7 +2191,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N",
+    "christine_drazan": "N"
    },
    "members": {
     "S:Anderson": "N",
@@ -2293,7 +2325,9 @@
    "v": {
     "bruce_starr": "Y",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "Y",
+    "christine_drazan": "Y"
    },
    "members": {
     "S:Anderson": "Y",
@@ -2425,7 +2459,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "A",
+    "christine_drazan": "A"
    },
    "members": {
     "S:Anderson": "Y",
@@ -2557,7 +2593,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "N",
+    "christine_drazan": "A"
    },
    "members": {
     "S:Anderson": "N",
@@ -2689,7 +2727,9 @@
    "v": {
     "bruce_starr": "N",
     "kayse_jama": "Y",
-    "rob_wagner": "Y"
+    "rob_wagner": "Y",
+    "david_smith": "Y",
+    "christine_drazan": "N"
    },
    "members": {
     "S:Anderson": "Y",

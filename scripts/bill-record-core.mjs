@@ -117,7 +117,7 @@ export function deriveStatus(sitting, number, rec, endedOn) {
   }
 
   if (both) {
-    if (kind === "concurrent_res") return { st: "adopted", why: "" };
+    if (kind === "concurrent_res") return { st: "adopted", why: "concurrent" };
     // The second chamber passed it with an amendment and the first has not agreed since: both
     // chambers have acted, but on different texts, so it goes back (H.R. 2317, Dec. 3, 2026).
     if (!ended && !utah && kind === "bill" && !resolvedFinal && origin) {
@@ -139,7 +139,7 @@ export function deriveStatus(sitting, number, rec, endedOn) {
     const other = done === "house" ? "senate" : "house";
     if (has("failed_vote", other)) return { st: "failed", why: `passed the ${chamberWord(done)}, failed in the ${chamberWord(other)}` };
     if (ended) return { st: "failed", why: `passed the ${chamberWord(done)}, never passed the ${chamberWord(other)}` };
-    return { st: done === "house" ? "passed_house" : "passed_senate", why: "" };
+    return { st: done === "house" ? "passed_house" : "passed_senate", why: kind === "concurrent_res" ? "concurrent" : "" };
   }
   if (has("failed_vote")) return { st: "failed", why: "failed on the floor" };
   if (has("blocked")) return { st: "failed", why: "stopped on the Senate floor" };
@@ -157,12 +157,12 @@ export function statusLabel(st, why, sitting) {
   const utah = isUtah(sitting);
   switch (st) {
     case "enacted": return utah ? "Enacted — signed into law" : "Enacted — became law";
-    case "vetoed": return `Failed — ${why || "vetoed"}`;
+    case "vetoed": return utah || /Governor/.test(why || "") ? "Passed the Legislature, vetoed" : "Passed Congress, vetoed";
     case "failed": return `Failed — ${why || "did not pass"}`;
     case "passed_both": return why === "amended-senate" ? "Passed the Senate with changes — back to the House" : why === "amended-house" ? "Passed the House with changes — back to the Senate" : why === "agreed-changes-house" ? agreedWithChangesLabel("house") : why === "agreed-changes-senate" ? agreedWithChangesLabel("senate") : "Passed both chambers — not yet law";
-    case "passed_house": return "Passed the House — not law";
-    case "passed_senate": return "Passed the Senate — not law";
-    case "adopted": return "Adopted";
+    case "passed_house": return why === "concurrent" ? "Passed House" : "Passed the House — not law";
+    case "passed_senate": return why === "concurrent" ? "Passed Senate" : "Passed the Senate — not law";
+    case "adopted": return why === "concurrent" ? "Adopted (doesn't go to the president)" : "Adopted";
     case "confirmed": return "Confirmed by the Senate";
     default: return "Pending — no final action yet";
   }

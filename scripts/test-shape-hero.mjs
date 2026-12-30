@@ -441,8 +441,7 @@ section("below the gate, the letterhead stays gated");
   // what a caller gets.
   const tracking = cold.PDXWordAction.heroHtml("no_such_person_at_all", null,
     { trackingLabel: "Tracking", trackingNote: "3 promises on file" });
-  has(tracking, "profile-score-tracking", "the tracked-but-unresolved tile is gone");
-  has(tracking, "pdxwa-hero-cap-wait", "the tracking tile lost its caption class");
+  has(tracking, "pdxwa-hero-none", "the retired tracking tile came back instead of the no-word tile");
   const none = cold.PDXWordAction.heroHtml("no_such_person_at_all", null, {});
   has(none, "pdxwa-hero-none", "the no-word tile is gone");
   has(none, ">Monitoring<", "the no-word tile's caption changed");

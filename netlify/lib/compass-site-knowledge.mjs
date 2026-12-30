@@ -239,7 +239,7 @@ export function classifyWvaScore(consistent, contradicts) {
 // netlify/functions/voting-record.mts and netlify/lib/vr-pack.ts.
 export function compassYeaBlocksMeasure(question) {
   const q = String(question || "").toLowerCase();
-  return q.indexOf("recommit") !== -1 || q.indexOf("to commit") !== -1 || q.indexOf("to table") !== -1;
+  return q.indexOf("recommit") !== -1 || q.indexOf("to commit") !== -1 || q.indexOf("to table") !== -1 || q.indexOf("on the point of order s.j.res. 98") !== -1;
 }
 
 function livePositionAdvances(position) {

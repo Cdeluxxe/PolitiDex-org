@@ -200,7 +200,7 @@ function scope(win) {
 const PROCEDURAL_TYPES = new Set(["procedural", "motion"]);       // vr-federal-fpi.mjs
 const yeaBlocksMeasure = (q) => {
   const s = String(q || "").toLowerCase();
-  return s.indexOf("recommit") !== -1 || s.indexOf("to commit") !== -1 || s.indexOf("to table") !== -1;
+  return s.indexOf("recommit") !== -1 || s.indexOf("to commit") !== -1 || s.indexOf("to table") !== -1 || s.indexOf("on the point of order s.j.res. 98") !== -1;
 };
 async function livePacks(pids) {
   if (NO_DB || !process.env.NETLIFY_DB_URL) return null;

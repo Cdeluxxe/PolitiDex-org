@@ -154,7 +154,7 @@ export function bootApp(opts) {
 const PROCEDURAL_TYPES = ['procedural', 'motion'];
 const yeaBlocks = (q) => {
   const s = String(q || '').toLowerCase();
-  return s.indexOf('recommit') !== -1 || s.indexOf('to commit') !== -1 || s.indexOf('to table') !== -1;
+  return s.indexOf('recommit') !== -1 || s.indexOf('to commit') !== -1 || s.indexOf('to table') !== -1 || s.indexOf('on the point of order s.j.res. 98') !== -1;
 };
 
 // Apply db/vr-issue-seed.json on top of the live rows, exactly the way

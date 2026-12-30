@@ -592,6 +592,7 @@
                 '<span class="pdxif-sofar">' + esc(SO_FAR) + '</span></p>'
             : (inv ? '<p class="pdxif-inv">' + esc(inv) + '</p>' : '')) +
           (clip ? '<p class="pdxif-clip">' + esc(clip) + '</p>' : '') +
+          subIssuesHtml(key) +
         '</div>' +
         '<div class="pdxif-htail">' +
           (reading(c) ? '' : procHtml(c)) +
@@ -600,6 +601,31 @@
           issuePoll(key) +
         '</div>' +
       '</div>';
+  }
+
+  // Sub-issues of a parent topic: every ISSUE_MAP key whose `parent` is this
+  // one, plus the directional children netlify/lib/stance-topic-vocab.mjs files
+  // under a parent or an `also` key (that table is server-side only).
+  var SUB_ISSUE_LINKS = {
+    iran_policy: ['iran_hostilities'],
+    ukraine_policy: ['ukraine_aid', 'russia_sanctions'],
+    war_powers: ['iran_hostilities']
+  };
+  function subIssuesHtml(key) {
+    try {
+      var M = window.ISSUE_MAP, k = String(key || '');
+      if (!M || !k) return '';
+      var kids = Object.keys(M).filter(function (c) { return c !== k && M[c] && M[c].parent === k; });
+      (SUB_ISSUE_LINKS[k] || []).forEach(function (c) { if (M[c] && kids.indexOf(c) < 0) kids.push(c); });
+      if (!kids.length) return '';
+      var pid = '';
+      try { var pm = /[?&]pid=([^&#]*)/.exec((window.location && window.location.search) || ''); if (pm) pid = '?pid=' + pm[1]; } catch (e1) {}
+      return '<nav class="pdxif-subs" data-pdx-subs="' + esc(k) + '" aria-label="Sub-issues of this topic">' +
+        '<span class="pdxif-subs-l">Sub-issues:</span>' +
+        kids.map(function (c) {
+          return '<a class="pdxif-sub" href="/i/' + esc(encodeURIComponent(c) + pid) + '">' + esc(M[c].label || c) + '</a>';
+        }).join('') + '</nav>';
+    } catch (e) { return ''; }
   }
 
   // ── "District Voice" — the room for this issue, in the reader's district ───
@@ -1096,10 +1122,10 @@
     return map;
   }
   var UNIFY_LABEL = {
-    enacted: 'Enacted', failed: 'Did not pass', vetoed: 'Vetoed',
+    enacted: 'Enacted', failed: 'Did not pass', vetoed: 'Passed Congress, vetoed',
     passed_house: 'Passed House', passed_senate: 'Passed Senate',
     passed_both: 'Passed House and Senate', pending: 'Pending',
-    introduced: 'Introduced', adopted: 'Adopted', confirmed: 'Confirmed'
+    introduced: 'Introduced', adopted: 'Adopted', agreed_to: 'Adopted', issued: 'Issued', confirmed: 'Confirmed'
   };
   function unifyStatus(id, map, official) {
     var st = map[id] || '';
@@ -1109,6 +1135,20 @@
       if (last && /^Introduced/i.test(String(last[1] || last[2] || ''))) st = 'introduced';
     }
     var label = st === 'enacted' ? 'Enacted' : (!st ? 'Status not on file' : (UNIFY_LABEL[st] || 'Pending'));
+    if (st === 'vetoed' && !/^\d+\|/.test(id)) label = 'Passed the Legislature, vetoed';
+    if (/\|[HS]\.?\s*Con\.?\s*Res/i.test(id)) {
+      if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return { group: 'not', kind: 'adopted', label: "Adopted (doesn't go to the president)" };
+      var hh = st === 'failed' && official && official.docs && official.docs[id] ? official.docs[id].h : null;
+      if (Array.isArray(hh)) {
+        var won = '', lost = '';
+        hh.forEach(function (x) {
+          var a = String((x && x[1]) || ''), p = /^Passed the (House|Senate)\b/i.exec(a), f = /^Failed on the (House|Senate) floor/i.exec(a);
+          if (p) won = p[1];
+          if (f) lost = f[1];
+        });
+        if (won) label = 'Passed ' + won + (lost && lost !== won ? ', failed in ' + lost : ', not in ' + (won === 'House' ? 'Senate' : 'House'));
+      }
+    }
     return { group: st === 'enacted' ? 'law' : 'not', kind: st ? st.replace(/[^a-z_]/g, '') : 'unknown', label: label };
   }
   function unifyBillLists(key) {
@@ -1182,24 +1222,41 @@
           }
         }
       }
-      if (dir && !card.querySelector('.pdxif-dir')) {
-        var pill = dir.cloneNode(true);
-        var law = card.querySelector('.d1-led-law');
-        if (law && law.nextSibling) card.insertBefore(pill, law.nextSibling);
-        else card.appendChild(pill);
+      // One badge per card: the ledger's own. The live mapping wins; the index
+      // reading fills in only where the card has no side yet.
+      if (dir) {
+        var did = String(dir.getAttribute('data-pdx-dir') || '');
+        var want = did === 'supports' ? 'supported' : did === 'opposes' ? 'opposed' : 'neutral';
+        var badge = card.querySelector('[data-pdx-stbadge]');
+        var fresh = !badge;
+        if (fresh || (want !== 'neutral' && badge.getAttribute('data-pdx-stbadge') === 'neutral' && card.getAttribute('data-pdx-unified-extra') === '1')) {
+          if (fresh) badge = document.createElement('span');
+          badge.className = 'd1-led-stbadge is-' + want;
+          badge.setAttribute('data-pdx-stbadge', want);
+          badge.textContent = want === 'supported' ? 'Supported' : want === 'opposed' ? 'Opposed' : 'Neutral';
+          if (dir.getAttribute('title')) badge.setAttribute('title', dir.getAttribute('title'));
+          if (fresh) {
+            var law = card.querySelector('.d1-led-law');
+            if (law && law.nextSibling) card.insertBefore(badge, law.nextSibling);
+            else card.appendChild(badge);
+          }
+        }
       }
     }
     // Header count and law-filter counts over the one combined list.
     var all = sec.querySelectorAll('li.d1-led-b');
     var n = sec.querySelector('.d1-led-bn');
     if (n) n.textContent = String(all.length);
-    var lawN = 0;
-    for (var q = 0; q < all.length; q++) if (all[q].getAttribute('data-pdx-law') === 'law') lawN++;
+    var lawN = 0, exN = 0;
+    for (var q = 0; q < all.length; q++) {
+      var gq = all[q].getAttribute('data-pdx-law');
+      if (gq === 'law') lawN++; else if (gq === 'exec') exN++;
+    }
     var tabs = sec.querySelectorAll('[data-d1-lawf]');
     for (var t = 0; t < tabs.length; t++) {
       var tid = tabs[t].getAttribute('data-d1-lawf');
       var tn = tabs[t].querySelector('.d1-led-lawtabn');
-      if (tn) tn.textContent = String(tid === 'all' ? all.length : tid === 'law' ? lawN : all.length - lawN);
+      if (tn) tn.textContent = String(tid === 'all' ? all.length : tid === 'law' ? lawN : tid === 'exec' ? exN : all.length - lawN - exN);
     }
     // The topic list's Share image button moves into the one header.
     var head = sec.querySelector('.d1-led-billsh');
@@ -1405,6 +1462,16 @@
 
     var body = d.createElement('div');
     body.className = 'pdxif-body';
+    // Slim header once the reader scrolls. Two thresholds so it cannot flicker,
+    // and no collapse on a page too short to stay scrolled after it shrinks.
+    try {
+      body.addEventListener('scroll', function () {
+        var y = body.scrollTop || 0;
+        var slim = top.classList.contains('is-slim');
+        if (!slim && y > 48 && body.scrollHeight - body.clientHeight > top.offsetHeight + 96) top.classList.add('is-slim');
+        else if (slim && y < 8) top.classList.remove('is-slim');
+      }, { passive: true });
+    } catch (e) {}
 
     // The letterhead, and the ledger under it. Two hosts rather than one, for the
     // same reason the chrome is its own host: the ledger host holds the builder's

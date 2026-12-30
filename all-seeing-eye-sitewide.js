@@ -304,7 +304,7 @@
       if (WA && typeof WA.wordLedger === 'function') ledger = WA.wordLedger(pid) || [];
     } catch (e2) { ledger = []; }
     (ledger || []).forEach(function (w) {
-      if (!w) return;
+      if (!w || w.kind === 'pledge-tracked') return;
       var label = w.label || issueLabel(w.issueKey);
       if (!matches(label + ' ' + (w.text || '') + ' ' + String(w.issueKey || '').replace(/_/g, ' '), toks)) return;
       var k = 'st:' + (w.issueKey || label);

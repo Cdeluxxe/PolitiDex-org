@@ -618,7 +618,7 @@ const LEDGER_STATUS = {
   to_president: ["passed_both", "Passed both chambers — not yet law"],
   enacted: ["enacted", "Enacted — became law"],
   veto_overridden: ["enacted", "Enacted — became law"],
-  vetoed: ["vetoed", "Failed — vetoed"],
+  vetoed: ["vetoed", "Passed Congress, vetoed"],
   failed: ["failed", "Failed — did not pass"],
 };
 export function ledgerDocs(root) {
@@ -641,6 +641,10 @@ export function ledgerDocs(root) {
     const id = L.identity, sitting = String(id.congress), number = String(id.number).trim();
     const own = (L.status && L.status[number.replace(/[^A-Za-z0-9]/g, "")]) || {};
     let [st, sl] = LEDGER_STATUS[own.status] || ["pending", "Pending — no final action yet"];
+    if (/^[HS]\.Con\.Res\. /.test(number)) {
+      if (own.status === "passed_both" || st === "enacted") st = "adopted";
+      if (/^(adopted|passed_house|passed_senate)$/.test(st)) sl = statusLabel(st, "concurrent", sitting);
+    }
     // A bill whose text became law through its floor vehicle (S. 5653 → H.R. 2347, P.L. 119-155).
     // The bill itself did not pass, so its status key stays its own; only the printed label says
     // what happened to the text, and that the bill is still where it was. Needs the vehicle's

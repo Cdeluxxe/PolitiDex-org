@@ -2831,9 +2831,23 @@
     // A bill / measure from the Legislation library. Clicking opens the rich in-app
     // bill detail panel (PDXBills.open → PDXBillDetail), where the omnibus breakdown,
     // sponsors, member actions and related Spotlights live.
-    function billStatusLabel(s) {
-      var M = { introduced: 'Introduced', passed_house: 'Passed House', passed_senate: 'Passed Senate', passed_both: 'Passed both chambers', enacted: 'Enacted', failed: 'Failed', vetoed: 'Vetoed', pending: 'Pending', adopted: 'Adopted', confirmed: 'Confirmed' };
-      return M[s] || '';
+    function plainStatus(st, m) {
+      st = String(st || ''); m = m || {};
+      var num = String(m.number || m.n || ''), type = String(m.measureType || m.type || ''), ch = String(m.chamber || m.c || '').toLowerCase();
+      var sit = String(m.sit || m.sitting || m.congress || m.s || '');
+      if (st === 'vetoed') return (ch && !/^(house|senate|joint|executive)$/.test(ch)) || (sit && !/^\d+$/.test(sit)) ? 'Passed the Legislature, vetoed' : 'Passed Congress, vetoed';
+      if ((st === 'enacted' || st === 'issued') && (ch === 'executive' || /^(executive_order|proclamation|memorandum|directive|executive_action)$/.test(type))) return 'Issued';
+      if (/^[HS]\.?\s*Con\.?\s*Res/i.test(num)) {
+        if (/^(adopted|agreed_to|passed_both|enacted)$/.test(st)) return "Adopted (doesn't go to the president)";
+        if (st === 'passed_house') return 'Passed House';
+        if (st === 'passed_senate') return 'Passed Senate';
+      }
+      if (st === 'agreed_to' || st === 'adopted') return 'Adopted';
+      return '';
+    }
+    function billStatusLabel(s, e) {
+      var M = { introduced: 'Introduced', passed_house: 'Passed House', passed_senate: 'Passed Senate', passed_both: 'Passed both chambers', enacted: 'Enacted', failed: 'Failed', vetoed: 'Passed Congress, vetoed', pending: 'Pending', adopted: 'Adopted', agreed_to: 'Adopted', confirmed: 'Confirmed' };
+      return (e && plainStatus(s, e)) || M[s] || '';
     }
     // The topics a measure is mapped to, as chips rather than as one more clause on
     // the end of the sub line. Read-only labels, not doors: the row itself already
@@ -2886,7 +2900,7 @@
       return '/b/' + encodeURIComponent(String(sitting)) + '/' + encodeURIComponent(String(number));
     }
     function billItem(e, q, terms, idx) {
-      var st = billStatusLabel(e.status);
+      var st = billStatusLabel(e.status, e);
       var badge = st ? '<span class="pdx-eye-tag pdx-eye-tag--src">' + esc(st) + '</span>' : '';
       var meta = billTopicChips(e) + badge + personalBadge(e);
       var shown = e.title;

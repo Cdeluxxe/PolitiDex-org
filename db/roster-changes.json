@@ -3,6 +3,56 @@
  "changes": [
   {
    "date": "2026-12-29",
+   "pid": "adrian_boafo",
+   "state": "maryland",
+   "stateName": "Maryland",
+   "change": "added",
+   "name": "Adrian Boafo",
+   "office": "Maryland State Delegate",
+   "seat": "Maryland"
+  },
+  {
+   "date": "2026-12-29",
+   "pid": "christine_drazan",
+   "state": "oregon",
+   "stateName": "Oregon",
+   "change": "added",
+   "name": "Christine Drazan",
+   "office": "Oregon State Senator",
+   "seat": "Oregon"
+  },
+  {
+   "date": "2026-12-29",
+   "pid": "david_smith",
+   "state": "oregon",
+   "stateName": "Oregon",
+   "change": "added",
+   "name": "David Brock Smith",
+   "office": "Oregon State Senator",
+   "seat": "Oregon"
+  },
+  {
+   "date": "2026-12-29",
+   "pid": "jermaine_johnson",
+   "state": "south-carolina",
+   "stateName": "South Carolina",
+   "change": "added",
+   "name": "Jermaine Johnson",
+   "office": "South Carolina State Representative",
+   "seat": "South Carolina"
+  },
+  {
+   "date": "2026-12-29",
+   "pid": "wes_climer",
+   "state": "south-carolina",
+   "stateName": "South Carolina",
+   "change": "added",
+   "name": "Wes Climer",
+   "office": "South Carolina State Senator",
+   "seat": "South Carolina"
+  },
+  {
+   "date": "2026-12-29",
    "pid": "boebert",
    "state": "colorado",
    "stateName": "Colorado",
@@ -10170,56 +10220,6 @@
    "stateName": "New Hampshire",
    "change": "added",
    "name": "Mike Ouellet",
-   "office": "New Hampshire State Representative",
-   "seat": "New Hampshire"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "paone_nh",
-   "state": "new-hampshire",
-   "stateName": "New Hampshire",
-   "change": "added",
-   "name": "Paul Paone",
-   "office": "New Hampshire State Representative",
-   "seat": "New Hampshire"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "parr_nh",
-   "state": "new-hampshire",
-   "stateName": "New Hampshire",
-   "change": "added",
-   "name": "Sean Parr",
-   "office": "New Hampshire State Representative",
-   "seat": "New Hampshire"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "pat_long_nh",
-   "state": "new-hampshire",
-   "stateName": "New Hampshire",
-   "change": "added",
-   "name": "Pat Long",
-   "office": "New Hampshire State Senator",
-   "seat": "New Hampshire"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "patrick_long_nh",
-   "state": "new-hampshire",
-   "stateName": "New Hampshire",
-   "change": "added",
-   "name": "Patrick Long",
-   "office": "New Hampshire State Representative",
-   "seat": "New Hampshire"
-  },
-  {
-   "date": "2026-12-29",
-   "pid": "pattison_nh",
-   "state": "new-hampshire",
-   "stateName": "New Hampshire",
-   "change": "added",
-   "name": "Camille Pattison",
    "office": "New Hampshire State Representative",
    "seat": "New Hampshire"
   }

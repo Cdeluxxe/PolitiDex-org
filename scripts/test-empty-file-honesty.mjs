@@ -367,52 +367,8 @@ section("4 · the empty brief, and the pledge leftovers that used to outrank it"
     "    arrives below the leftovers it is correcting corrects nothing");
 }
 
-// 4b · the follow-through block does not speak for a record that is not there.
-{
-  const s = { console };
-  s.window = s;
-  vm.createContext(s);
-  for (const n of ["_pdxPromiseTally", "_pdxResolvedPromises", "_pdxHasPromiseRecord",
-                   "_pdxHasItemizedPledges", "_pdxDisplayScore", "_pdxPromiseState"]) {
-    vm.runInContext(extractFn(INDEX, n, "index.html") + ";", s);
-  }
-  for (const n of ["_ftMeta", "_renderFollowThrough"]) {
-    vm.runInContext(extractFn(PROFILES, n, "profiles-full.js") + ";", s);
-  }
-  const W = s.window;
-  must(typeof W._renderFollowThrough === "function", "_renderFollowThrough is no longer extractable");
-
-  // The index the block reads: jknotts empty, chew_h68 deep.
-  W.PDXFormalIndex = { has: (pid) => pid === "chew_h68", measures: (pid) => (pid === "chew_h68" ? 110 : 0) };
-
-  const emptyFile = W._renderFollowThrough(10, 5, 4, "jknotts", null, false);
-  const deepFile = W._renderFollowThrough(10, 5, 4, "chew_h68", null, false);
-
-  has(emptyFile, "Pledge ledger",
-    "the pledge block lost its own label on an empty file — the counts are real receipts and\n" +
-    "    this pass demotes them, it does not delete them");
-  has(emptyFile, "10", "the demoted block dropped the kept count it exists to carry");
-  hasNot(emptyFile, "evidence for the pledge tier",
-    "jknotts: the pledge block still calls itself evidence for a Word vs Action read that does\n" +
-    "    not exist for this file — the leftover claiming to be part of the record");
-  hasNot(emptyFile, "See the Word vs Action read this feeds",
-    "jknotts: the demoted block still offers a jump to a read that is not published for it");
-  has(emptyFile, "no formal act",
-    "jknotts: the demoted block does not say why it is standing on its own");
-
-  has(deepFile, "evidence for the pledge tier",
-    "chew_h68: a file WITH a formal record lost the framing that is true for it. The fix was a\n" +
-    "    gate on the empty case, not a rewrite of the block");
-  has(deepFile, "See the Word vs Action read this feeds",
-    "chew_h68: the jump to the read this feeds disappeared from a file that publishes one");
-
-  // Positive knowledge: with no index at all, the block stays as it was.
-  W.PDXFormalIndex = undefined;
-  const blind = W._renderFollowThrough(10, 5, 4, "jknotts", null, false);
-  has(blind, "evidence for the pledge tier",
-    "with the formal index absent, the pledge block demoted itself anyway — that would demote\n" +
-    "    this block on EVERY profile in a runtime where one file failed to load");
-}
+// 4b · the separate follow-through block is retired (December 2026) on every file.
+hasNot(PROFILES, "window._renderFollowThrough", "the retired pledge ledger block is back on profiles");
 
 // 4c · the hero chip, two lines under the name, is gated on the same knowledge.
 {

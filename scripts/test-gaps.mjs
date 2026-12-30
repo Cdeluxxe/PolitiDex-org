@@ -224,8 +224,6 @@ const untestedItem = (reason, extra = {}) => Object.assign({ test: { reason }, w
   const cases = [
     ['thin_record', { assess: { key: 'thin', records: 2 } }],
     ['thin_formal_action', { coverage: { warming: true } }],
-    ['pending_pledge', { untested: [untestedItem('unresolved', { label: 'Cancel student debt' })] }],
-    ['unitemized_pledges', { pledgeAggregate: { kept: 5, broken: 3, pending: 1, resolved: 8, total: 9 } }],
     ['not_issue_linked', { coverage: { notIssueLinked: 4 } }],
     ['circular_hold', { coverage: { recordDerived: 3 } }],
     ['spoken_for', { untested: [untestedItem('spoken_for', { issueKey: 'gun_policy' })] }],
@@ -236,11 +234,10 @@ const untestedItem = (reason, extra = {}) => Object.assign({ test: { reason }, w
     const gaps = G.forPolitician('booker', { name: 'Cory Booker' });
     ok(gaps.some((g) => g.type === type), `${type} was not derived from the world that should produce it`);
   });
-  // pledgeRemainder is the other route to the same disclosure.
-  const { G } = build({ pledgeRemainder: 172 });
-  const g = G.forPolitician('booker', { name: 'Cory Booker' })
-    .filter((x) => x.type === 'unitemized_pledges')[0];
-  ok(g && g.count === 172, 'the un-itemized pledge remainder should be reported as its own gap');
+  // The pledge tracker is retired: open and un-itemized pledges are not gaps.
+  const { G } = build({ pledgeRemainder: 172, pledgeAggregate: { kept: 5, broken: 3, pending: 1, resolved: 8, total: 9 },
+    untested: [untestedItem('unresolved', { label: 'Cancel student debt' })] });
+  ok(!G.forPolitician('booker', { name: 'Cory Booker' }).some((x) => /pledge/.test(x.type)), 'retired pledge gaps came back');
 }
 {
   // Sorted most-missing first.
@@ -899,14 +896,14 @@ const untestedItem = (reason, extra = {}) => Object.assign({ test: { reason }, w
 // and the single remaining cap discloses itself.
 {
   const many = [];
-  for (let i = 0; i < 9; i++) many.push(untestedItem('no_action_yet', { issueKey: 'climate_action', label: 'Issue ' + i, weight: 9 - i }));
+  for (let i = 0; i < 14; i++) many.push(untestedItem('no_action_yet', { issueKey: 'climate_action', label: 'Issue ' + i, weight: 14 - i }));
   for (let i = 0; i < 5; i++) many.push(untestedItem('unresolved', { label: 'Pledge ' + i }));
   const { G } = build({ untested: many, coverage: { word: 14, scorable: 14, untested: 14, issueLinked: 14 } });
   const gaps = G.forPolitician('booker', { name: 'Cory Booker' });
-  eq(gaps.filter((g) => g.type === 'no_action_yet').length, 9,
+  eq(gaps.filter((g) => g.type === 'no_action_yet').length, 14,
     'derivation must keep every issue gap it found — a silent cap here makes the count a lie');
-  eq(gaps.filter((g) => g.type === 'pending_pledge').length, 5,
-    'derivation must keep every open pledge it found');
+  eq(gaps.filter((g) => g.type === 'pending_pledge').length, 0,
+    'open pledges are no longer listed as gaps');
   const askable = gaps.filter((g) => g.askable).length;
   eq(G.count('booker', { name: 'Cory Booker' }), askable,
     'count() must report every askable gap, not the number that happens to fit on screen');

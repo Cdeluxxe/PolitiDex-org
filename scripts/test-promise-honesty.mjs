@@ -111,7 +111,7 @@ const FROM_INDEX = [
   "_pdxHasItemizedPledges", "_pdxDisplayScore", "_pdxPromiseState",
   "_pdxCountsNote", "_pdxCountsWhy", "_pdxTrackingNote",
 ];
-const FROM_PROFILES = ["_ftMeta", "_renderFollowThrough", "_pdxKeyIssues"];
+const FROM_PROFILES = ["_ftMeta", "_pdxKeyIssues"];
 
 const sandbox = { console };
 sandbox.window = sandbox;
@@ -241,8 +241,8 @@ const EMPTY = { name: "Empty", score: null };
   ok(/promiseState === 'counts'/.test(hero),
     "the hero chip has no 'counts' branch, so a counts-only record falls through to\n" +
     "    \"No voting record yet\" — plainly false on a member with a closed pledge record");
-  ok(hero.indexOf("countsNote") !== -1,
-    "the hero's counts branch does not name the counts, so the chip discloses nothing");
+  ok(hero.indexOf("countsNote") === -1 && hero.indexOf("trackingNote") === -1,
+    "the hero chip prints pledge counts from the retired tracker");
 
   // The compare surfaces, same rule.
   ok(/=== 'counts'|== "counts"/.test(CMP_HUB),
@@ -279,65 +279,15 @@ const EMPTY = { name: "Empty", score: null };
     "omitting the itemized argument changed behaviour — the browse-card strip and\n" +
     "    other older callers pass four arguments and must be unaffected");
 
-  const html = W._renderFollowThrough(27, 8, 2, "massie", 77, false);
-  ok(html.length > 0, "the pledge lane vanished entirely for a counts-only record");
-  ok(!/%/.test(html.replace(/width:\s*100%/g, "").replace(/max-width:\s*100%/g, "")),
-    "the counts-only pledge lane printed a percentage");
-  ok(html.indexOf("27") !== -1 && html.indexOf("8") !== -1,
-    "the counts-only pledge lane dropped the counts it is allowed to show");
-  ok(!/linear-gradient\(90deg,#16a34a/.test(html),
-    "the counts-only lane still draws the split kept/broken bar — a 77/23 proportional\n" +
-    "    bar is the withheld percentage rendered as geometry instead of as a number");
-  ok(!/Tap a count/i.test(html),
-    "the counts-only lane still offers to filter the promises below, and there is no\n" +
-    "    itemized list below to filter to");
-  ok(!/_pdxBadgeClick/.test(html),
-    "the counts-only lane's count chips are still interactive, so they are dead buttons");
-  ok(/pdx-ft-noRate/.test(html),
-    "the counts-only lane has no disclosure block naming why the rate is absent");
-  ok(/pdx-ft-rate-how/.test(html),
-    "the ⓘ explainer is unreachable from the counts-only lane, so a reader cannot\n" +
-    "    learn how the lane works at all");
-
-  // ── THE RETIREMENT, ENFORCED ────────────────────────────────────────────────
-  // The itemized lane used to be the branch that EARNED a percentage: it had an
-  // inspectable ledger, so it published 75% in a disclosure. That distinction is
-  // gone. The rate is retired for every record, so the itemized lane must now be
-  // as silent as the counts-only one — same absence, same explanation block. If
-  // this flips back, a profile has two integrity numbers again.
-  const hi = W._renderFollowThrough(3, 1, 1, "someone", 75, true);
-  ok(hi.length > 0, "the pledge lane vanished entirely for an itemized record");
-  ok(!/%/.test(hi.replace(/width:\s*100%/g, "").replace(/max-width:\s*100%/g, "")),
-    "the itemized pledge lane printed a percentage — the follow-through rate is retired\n" +
-    "    for EVERY record, not just the ones whose counts could not be audited");
-  ok(!/linear-gradient\(90deg,#16a34a/.test(hi),
-    "the itemized lane still draws the split kept/broken bar — a 75/25 proportional bar\n" +
-    "    is the retired percentage rendered as geometry instead of as a number");
-  ok(/_pdxBadgeClick/.test(hi), "the itemized lane lost its clickable count chips");
-  ok(hi.indexOf("3") !== -1 && hi.indexOf("1") !== -1,
-    "the itemized lane dropped the counts it exists to show");
-  ok(/pdx-ft-noRate/.test(hi) && !/<details class="pdx-ft-rate"/.test(hi),
-    "the itemized lane still opens the pledge-only rate disclosure — both branches must\n" +
-    "    now land on the same 'no percentage is published' explanation");
-  ok(/Word vs Action/.test(hi),
-    "the pledge lane never names the one read it feeds, so its receipts look orphaned");
+  // The separate pledge lane is retired (December 2026).
+  ok(!/window\._renderFollowThrough|_pdxBadgeClick/.test(PROFILES), "the retired pledge lane is back in profiles-full.js");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
 // Contract 6 — every publisher routes through the guard
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  // The profile passes the flag down to the renderer. Without it the lane defaults
-  // to legacy behaviour and prints the rate again.
-  ok(/_pdxHasItemizedPledges/.test(PROFILES),
-    "profiles-full.js never consults the itemized guard");
-  // The pledge-ledger panel is no longer mounted on the profile (the items fold into
-  // Word vs Action as "Statements checked against the record"). If it comes back, it
-  // must pass the itemized flag.
-  ok(!/_renderFollowThrough\(/.test(PROFILES.slice(PROFILES.indexOf("const statementsHtml"))) ||
-     /_renderFollowThrough\([\s\S]{0,220}?pledgeItemized/.test(PROFILES),
-    "the profile calls _renderFollowThrough without the itemized flag, so the pledge\n" +
-    "    lane silently reverts to publishing the rate");
+  ok(!/_renderFollowThrough\(|const statementsHtml/.test(PROFILES), "the profile mounts a pledge ledger again");
   // This used to pin the People's Mandate scorecard's "Keeps Promises" tile to
   // the display guard: `var promiseScore = window._pdxDisplayScore(p)`, so the
   // tile could not print a rate the pledge lane on the same profile withholds.
@@ -538,31 +488,8 @@ const EMPTY = { name: "Empty", score: null };
 // Contract 7 — the explainer explains receipts, and works no figure out longhand
 // ═════════════════════════════════════════════════════════════════════════════
 {
-  const info = LIKE.slice(LIKE.indexOf("window._pdxPromiseInfo = function"),
-                          LIKE.indexOf("window._pdxScoreCompareInfo = function"));
-  must(info.length > 100, "like-dislike.js no longer defines _pdxPromiseInfo");
-  // Comments stripped first: the retirement is RECORDED here with a tombstone that
-  // quotes the formula it removed, and a probe that cannot tell the tombstone from
-  // the body would report the fix itself as the regression.
-  const body = info.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
-  ok(/_pdxHasItemizedPledges/.test(body),
-    "the ⓘ promise explainer no longer distinguishes an itemized ledger from bare\n" +
-    "    summary counts, so it tells a reader to go and inspect a list that is not there");
-  // The retirement's most important single site. This popover is opened BY someone
-  // who wants a number, which makes it the last place a retired score survives —
-  // once as the general formula, once as this official's own division.
-  ok(!/%/.test(body),
-    "the promise explainer prints a percentage — it is opened by a reader looking for a\n" +
-    "    number, so a rate surviving here defeats the retirement everywhere else");
-  ok(!/÷/.test(body),
-    "the promise explainer still shows Kept ÷ (Kept + Broken) — a formula published in a\n" +
-    "    popover is the score published in a popover");
-  ok(!/_pdxDisplayScore/.test(body),
-    "the promise explainer reads the stored promise figure again; the counts are what it\n" +
-    "    is allowed to name");
-  ok(/Word vs Action/.test(body),
-    "the promise explainer never says where kept and broken pledges actually go, which is\n" +
-    "    the whole reason the separate grade was retired");
+  // The pledge explainer went with the retired tracker.
+  ok(!/window\._pdxPromiseInfo/.test(LIKE), "the retired pledge explainer is back");
 }
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -751,9 +678,6 @@ const EMPTY = { name: "Empty", score: null };
     "    one line under the rail, grading the same pledges the rail's read already measures");
   const pills = body("_pdxStatPills");
   must(pills.length > 200, "window._pdxStatPills' body did not extract");
-  ok(/tally\s*===\s*false/.test(pills),
-    "_pdxStatPills no longer honours `opts.tally: false` — the compact shell passes it, so\n" +
-    "    losing the mode silently restores the tally on every listing in the app");
   // The status prose is NOT a score and must survive intact — the request is
   // explicit that these lines stay.
   for (const line of [
@@ -769,11 +693,8 @@ const EMPTY = { name: "Empty", score: null };
       `_pdxStatPills dropped the status line "${line}" — it is coverage prose, not a tally,\n` +
       "    and it is the only thing telling a reader why the record looks the way it does");
   }
-  // The status-only branch must not fall through into ledger vocabulary.
-  const tallyOff = pills.slice(pills.indexOf("tally === false"), pills.indexOf("if (resolved > 0)"));
-  ok(!/Kept|Broken|None resolved yet/.test(tallyOff),
-    "_pdxStatPills' status-only mode emits ledger counts — the whole point of the mode is\n" +
-    "    that a caller can have the status prose WITHOUT the ratio");
+  ok(!/pill\('(kept|broken|pending|partial)'|None resolved yet/.test(pills),
+    "_pdxStatPills emits ledger counts from the retired pledge tracker");
 
   // ── Coverage as supporting evidence, never a grade ──
   const cov = body("_pdxCoveragePill");

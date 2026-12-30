@@ -396,7 +396,7 @@ for (const card of CARDS) {
   for (const h of hrefs) {
     ok(EX.sourceOk(h), `a rendered link fails the lane's own source rule: ${h}`);
     const host = (h.match(/^https:\/\/([^/]+)/) || [])[1] || "";
-    ok(hosts.has(host), `a rendered link points at a non-primary host: ${host}`);
+    ok(hosts.has(host) || TYPES.sourceRule.reportedActionSources.approvedPosts.includes(h), `a rendered link points at a non-primary host: ${host}`);
     ok(!/whitehouse\.gov/i.test(host), `a rendered link cites whitehouse.gov: ${h}`);
   }
   ok(!/target="_blank"(?![^>]*rel="noopener")/.test(HTML),

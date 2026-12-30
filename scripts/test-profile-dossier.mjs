@@ -266,8 +266,7 @@ const dot = (issueKey, over = {}) => ({
   ok(/●●●/.test(chips), "the Locker chip drops the strength bars, so depth and strength stop being visible together");
   ok(/🧾 2 on record/.test(chips), "the on-record chip does not state how many receipts back this issue");
   ok(/1 📹/.test(chips) && /2 cited/.test(chips), "the on-record chip hides the video and citation breakdown");
-  ok(/1 kept/.test(chips) && /1 broken/.test(chips) && /1 pending/.test(chips),
-     "the promise chip does not carry the kept/broken/pending ledger for this issue");
+  ok(!/kept|broken|pending/.test(chips), "the retired pledge tracker's kept/broken/pending chip is back");
   ok(/openLocker\('massie','israel_support'\)/.test(chips),
      "the Locker chip does not deep-link to this politician AND this issue — a receipt chip that opens an unfiltered vault is the isolated-vault problem again");
   ok(/aria-label="Strong evidence — 6 items/.test(chips),

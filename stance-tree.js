@@ -45,6 +45,8 @@
         MIN_TESTED_WEIGHT, the record engine's member and judged floors) are not
         read here and not lowered anywhere: a one-item issue shows a Record LINE,
         never a number.
+     (COLT, DEC 29 2026: every core topic node now shows a rolled-up percentage on
+        its face and the root shows the headline. See treeRollup().)
      (COLT APPROVED ONE EXCEPTION to wall 1 and wall 2 — scores plan, phase 1: an
         OPEN branch may print a topic score, a line inside its panel, built by
         PDXWordAction.familyScores from issues Direction Match already tested. The
@@ -1158,6 +1160,13 @@
     } catch (e) { return ''; }
   }
 
+  function resultKidsHtml(lf, id) {
+    var TL = window.PDXStanceTimeline;
+    if (!TL || typeof TL.resultTreeHtml !== 'function' || !lf.pid) return '';
+    try {
+      return TL.resultTreeHtml(lf.pid, lf.key, 'data-pdxtree-dos="' + escAttr(lf.key) + '" data-pdxtree-pid="' + escAttr(lf.pid) + '" data-pdxtree-origin="' + escAttr(id) + '"');
+    } catch (e) { return ''; }
+  }
   function leafHtml(lf, uid) {
     var id = leafId(uid, lf.key);
     var rc = lf.record;
@@ -1205,6 +1214,7 @@
         lockerLeafHtml(lf) +
         scopeCtlHtml(lf) +
         issueFileHtml(lf) +
+        resultKidsHtml(lf, id) +
       '</div>';
   }
 
@@ -1324,19 +1334,68 @@
   // display only, and it feeds no verdict, publish or promotion rule. Printed only
   // in the unfiltered, unsearched topic view, where the issues it counts are the
   // issues the panel lists; with no figure earned the line is simply not there.
+  // ── NODE PERCENTAGES (Colt, Dec 29 2026) ─────────────────────────────────
+  // Each core topic node carries a rolled-up figure on its face, and the root
+  // carries the headline. Both come from PDXBranchFair.treeScores, the same
+  // weighting and lens as the headline. A node with nothing tested gets none.
+  function treeRollup(pid) {
+    var WA = window.PDXWordAction, BF = window.PDXBranchFair;
+    try {
+      if (BF && typeof BF.treeScores === 'function') {
+        if (WA && typeof WA.scoreHold === 'function' && WA.scoreHold(pid)) { waitForScores(); return { root: null, groups: {} }; }
+        return BF.treeScores(pid, function (k, it) { return coreKeyOf((it.test && it.test.parentKey) || k) || 'other'; });
+      }
+      var out = { root: null, groups: {} };
+      if (WA && typeof WA.familyScores === 'function') {
+        (WA.familyScores(pid) || []).forEach(function (f) { if (typeof f.pct === 'number') out.groups[f.key] = f; });
+      }
+      return out;
+    } catch (e) { return { root: null, groups: {} }; }
+  }
+  var _scoreWait = 0, _scoreTries = 0;
+  function repaintScores() {
+    try { window.dispatchEvent(new window.CustomEvent('pdxtree-scores')); } catch (e) {}
+  }
+  function waitForScores() {
+    if (_scoreWait || _scoreTries > 40 || typeof setTimeout !== 'function') return;
+    _scoreWait = setTimeout(function () { _scoreWait = 0; _scoreTries++; repaintScores(); }, 1500);
+  }
+  function rollTier(pct) {
+    try { if (typeof window._pdxHeadlineVerdict === 'function') { var h = window._pdxHeadlineVerdict(pct); if (h) return h; } } catch (e) {}
+    var TL = window.PDXStanceTimeline;
+    return TL && TL.tier ? TL.tier(pct) : { label: '', color: '#e2e8f0' };
+  }
+  function nodePctHtml(fam, key) {
+    if (!fam || typeof fam.pct !== 'number') return '';
+    var v = rollTier(fam.pct);
+    return '<span class="pdxtree-nodepct" data-pdxtree-nodepct="' + escAttr(key) + '" style="color:' + escAttr(v.color) + ';border-color:' + escAttr(v.color) + '">' +
+      '<b>' + esc(fam.pct + '%') + '</b> <span>' + esc(v.label) + '</span></span>';
+  }
+  function rootPctHtml(root) {
+    if (!root || typeof root.pct !== 'number') return '';
+    return '<div class="pdxtree-root" data-pdxtree-root="' + escAttr(root.pct) + '"><span>Overall, all topics</span>' + nodePctHtml(root, 'root') + '</div>';
+  }
   function famLineHtml(fam) {
     if (!fam || fam.pct === null || typeof fam.pct !== 'number') return '';
-    return '<p class="pdxtree-fam" data-pdxtree-fam="' + escAttr(fam.key) + '">' +
-      '<span class="pdxtree-fam-v">' + esc(fam.pct + '%') + '</span> ' +
+    return '<p class="pdxtree-fam" data-pdxtree-fam="' + escAttr(fam.key || '') + '">' +
+      '<span class="pdxtree-fam-v" style="color:' + escAttr(rollTier(fam.pct).color) + '">' + esc(fam.pct + '%') + '</span> ' +
       '<span class="pdxtree-fam-l">topic score \u00b7 ' + esc(fam.tested) + ' tested issue' +
       (fam.tested === 1 ? '' : 's') + '</span></p>';
+  }
+  function midScore(m) {
+    var BF = window.PDXBranchFair, pid = m.leaves[0] && m.leaves[0].pid;
+    if (!pid || !BF || typeof BF.groupScore !== 'function') return null;
+    var keys = {};
+    m.leaves.forEach(function (lf) { keys[lf.key] = 1; });
+    try { return BF.groupScore(pid, function (k, it) { return !!keys[(it.test && it.test.parentKey) || k]; }); } catch (e) { return null; }
   }
   function branchHtml(g, uid, open, fam) {
     var panel = uid + '-p-' + escAttr(g.key);
     var body = g.mids
       ? g.mids.map(function (m) {
+          var ms = fam ? nodePctHtml(midScore(m), g.key + ':' + m.key) : '';
           return '<div class="pdxtree-mid" data-pdxtree-mid="' + escAttr(m.key) + '">' +
-            '<div class="pdxtree-midhd">' + esc(m.label) + '</div>' +
+            '<div class="pdxtree-midhd">' + esc(m.label) + (ms ? ' ' + ms : '') + '</div>' +
             m.leaves.map(function (lf) { return leafHtml(lf, uid); }).join('') +
           '</div>';
         }).join('')
@@ -1357,6 +1416,7 @@
           ' aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + escAttr(panel) + '">' +
           '<span class="pdxtree-caret" aria-hidden="true">▸</span>' +
           '<span class="pdxtree-btitle">' + esc(g.label) + '</span>' +
+          nodePctHtml(fam, g.key) +
           '<span class="pdxtree-bn">' + esc(n) + '</span>' +
           bsumHtml(g) +
         '</button>' +
@@ -1568,21 +1628,14 @@
         return gs.some(function (g) { return g.key === k; });
       });
       // Family scores only in the plain topic view (no chip, no search).
-      var famBy = {};
-      if (active === FILTER_ALL && !searching) {
-        try {
-          var WA = window.PDXWordAction;
-          if (WA && typeof WA.familyScores === 'function') {
-            (WA.familyScores(pid) || []).forEach(function (f) { famBy[f.key] = f; });
-          }
-        } catch (eF) { famBy = {}; }
-      }
+      var roll = (active === FILTER_ALL && !searching) ? treeRollup(pid) : { root: null, groups: {} };
+      var famBy = roll.groups || {};
       var topicsLead = '<div class="pdxtree-topics-lead">' +
         (gs.length === 14
           ? '14 core topics — pick a topic to dive into'
           : (gs.length + ' core ' + (gs.length === 1 ? 'topic' : 'topics') + ' — pick a topic to dive into')) +
         '</div>';
-      body = topicsLead + gs.map(function (g) {
+      body = rootPctHtml(roll.root) + topicsLead + gs.map(function (g) {
         return branchHtml(g, uid, openKeys.indexOf(g.key) !== -1, famBy[g.key]);
       }).join('');
     }
@@ -2104,7 +2157,7 @@
   // tab, including the head prefetch and the offline pack. A tree that waits only
   // on the first event is a tree that never arrives for the members who most need
   // it.
-  var TREE_REPAINT = ['pdx-consistency-warm', 'pdx-voting-warm', 'pdx-record-noted'];
+  var TREE_REPAINT = ['pdx-consistency-warm', 'pdx-voting-warm', 'pdx-record-noted', 'pdx-bill-focus-changed', 'pdxtree-scores'];
 
   function bindHost(host, pid) {
     bindOnce();
@@ -2307,6 +2360,7 @@
     TALLY_WARM: TALLY_WARM,
     midsFor: midsFor,
     groups: groups,
+    rollup: treeRollup,
     count: count,
     // The markup layer.
     html: treeHtml,
@@ -2349,6 +2403,7 @@
       (document.head || document.documentElement).appendChild(_v3l);
       var _v3bf = document.createElement('script');
       _v3bf.src = '/wva-branch-fair.js';
+      _v3bf.onload = function () { repaintScores(); };
       _v3bf.defer = true;
       (document.head || document.documentElement).appendChild(_v3bf);
       var _v3j = document.createElement('script');

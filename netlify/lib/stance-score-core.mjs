@@ -479,8 +479,10 @@ export const CORE_TOPICS = ["cost_living", "healthcare_costs"];
 /** Every topic the scorer has rules for, core topics first. */
 export const SCORED_TOPICS = [...CORE_TOPICS, ...Object.keys(TOPIC_RULES).filter((k) => !CORE_TOPICS.includes(k) && !DIRECTIONAL_TOPICS.includes(k))];
 
-/** Topics that are scored for mentions only (no pole: a subject, not a position). */
-export const NO_POLE_TOPICS = new Set(Object.entries(ISSUE_TOPIC_VOCAB).filter(([, v]) => v.noPole).map(([k]) => k));
+/** Topics the pipeline scores for mentions only. The export keeps its old name
+ *  for its callers; membership now comes from the pipeline-only mentionsOnly
+ *  flag (keys whose rules are bare subject terms), not from a no-side list. */
+export const NO_POLE_TOPICS = new Set(Object.entries(ISSUE_TOPIC_VOCAB).filter(([, v]) => v.mentionsOnly).map(([k]) => k));
 
 export const topicLabel = (topic) => ISSUE_TOPIC_LABELS[topic] || String(topic || "").replace(/_/g, " ");
 

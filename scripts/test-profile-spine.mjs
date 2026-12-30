@@ -655,8 +655,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
      "wiring: a jump to a target inside a closed drawer opens the drawer first");
   ok(jump.indexOf("toggleDD") < jump.indexOf("getBoundingClientRect"),
      "wiring: and it opens it BEFORE measuring, so the scroll offset reflects the expanded layout");
-  ok(/window\._pdxNavJump\('pdx-promise-filter'\)/.test(PF),
-     "wiring: filtering statements routes through the fold-aware jump, not a bare scrollIntoView");
+  ok(!/window\.pdxFilterPromises/.test(PF), "wiring: the retired pledge filter is back");
 
   // 6g. No control was buried by the restaging. The slot at #pdxsec-verify is the
   //     profile's one "how do I know this is real?" action, and it used to be the
@@ -850,9 +849,7 @@ const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "
   const jump = PFC.slice(PFC.indexOf("window._pdxNavJump = function"), PFC.indexOf("window._pdxInitProfileNav"));
   ok(/_pdxRevealTarget/.test(jump) && jump.indexOf("_pdxRevealTarget") < jump.indexOf("getElementById(targetId)"),
      "defer: the quick-jump rail reveals its target before looking it up, so a pill aimed into a deferred drawer still scrolls");
-  const filt = PFC.slice(PFC.indexOf("window.pdxFilterPromises = function"), PFC.indexOf("window.pdxFilterPromises = function") + 900);
-  ok(/_pdxRevealTarget\('pdx-promise-list'\)/.test(filt) && filt.indexOf("_pdxRevealTarget") < filt.indexOf("if (!list) return"),
-     "defer: the hero count chips reveal the promise list before the bail that would otherwise make every one of them do nothing");
+  ok(!/window\.pdxFilterPromises/.test(PFC), "defer: the retired pledge filter is back");
   ok(/window\._pdxRevealTarget = function/.test(PF) && /revealFor/.test(PF),
      "defer: those callers go through one small wrapper, so the spine stays optional — no spine means no reveal, not a throw");
 

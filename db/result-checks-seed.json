@@ -1,0 +1,164 @@
+{
+  "_note": "Curated result promises. scripts/gen-result-checks.mjs reads this and official price data and writes db/result-checks.json. No measured numbers belong here.",
+  "series": {
+    "groceries": {
+      "agency": "bls",
+      "id": "CUUR0000SAF11",
+      "cadence": "monthly",
+      "unit": "index",
+      "label": "BLS Consumer Price Index, Food at home (CUUR0000SAF11)",
+      "url": "https://data.bls.gov/timeseries/CUUR0000SAF11"
+    },
+    "gas": {
+      "agency": "eia",
+      "id": "EMM_EPMR_PTE_NUS_DPG",
+      "cadence": "weekly",
+      "unit": "usd_per_gallon",
+      "label": "EIA weekly U.S. regular gasoline retail price",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W"
+    }
+  },
+  "topics": [
+    {
+      "pid": "trump",
+      "term": "47",
+      "termStart": "2025-01-20",
+      "termYears": 4,
+      "key": "result_end_ukraine_war",
+      "parent": "ukraine_policy",
+      "parentLabel": "Ukraine",
+      "label": "End the Ukraine War",
+      "icon": "🕊️",
+      "kind": "deadline",
+      "promise": {
+        "date": "2024-06-27",
+        "quote": "I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th.",
+        "sourceUrl": "https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia",
+        "sourceType": "presidential debate transcript",
+        "sourceLabel": "The American Presidency Project: Atlanta debate, June 27, 2024"
+      },
+      "alsoPromised": [
+        {
+          "date": "2023-05-10",
+          "quote": "If I'm president, I will have that war settled in one day, 24 hours.",
+          "sourceUrl": "https://www.youtube.com/watch?v=L07fMoafVh4&t=152",
+          "sourceType": "video of campaign town hall",
+          "sourceLabel": "CNN town hall video, May 10, 2023",
+          "timestamp": "2:32"
+        }
+      ],
+      "deadline": "2025-01-20",
+      "measuredAgainst": "the Jan 20, 2025 deadline he set",
+      "outcome": {
+        "status": "not_delivered",
+        "asOf": "2026-01-03",
+        "text": "The war was still going after the deadline. On March 7, 2025 he wrote that Russia was “pounding” Ukraine on the battlefield, and on Jan. 3, 2026 he said settling Russia-Ukraine had not been easy and that “Thirty thousand, mostly soldiers, were killed this last month.”",
+        "sources": [
+          {
+            "label": "Truth Social post, March 7, 2025",
+            "url": "https://truthsocial.com/@realDonaldTrump/114121576367163341"
+          },
+          {
+            "label": "GovInfo: news conference, Jan. 3, 2026",
+            "url": "https://www.govinfo.gov/content/pkg/DCPD-202600003/html/DCPD-202600003.htm"
+          }
+        ]
+      },
+      "phrases": {
+        "support": "Will end the war fast",
+        "oppose": "Walked back the fast deadline"
+      },
+      "flipLabel": "Promised to end the war in 24 hours (2023), now says that was sarcastic (2025)",
+      "timeline": [
+        {
+          "date": "2023-05-10",
+          "quote": "If I'm president, I will have that war settled in one day, 24 hours.",
+          "sourceUrl": "https://www.youtube.com/watch?v=L07fMoafVh4&t=152",
+          "sourceType": "video of campaign town hall",
+          "sourceLabel": "CNN town hall video, May 10, 2023",
+          "timestamp": "2:32",
+          "direction": "support",
+          "campaign": true
+        },
+        {
+          "date": "2024-06-27",
+          "quote": "I will have that war settled between Putin and Zelenskyy as president-elect before I take office on January 20th.",
+          "sourceUrl": "https://www.presidency.ucsb.edu/documents/presidential-debate-atlanta-georgia",
+          "sourceType": "presidential debate transcript",
+          "sourceLabel": "The American Presidency Project: Atlanta debate, June 27, 2024",
+          "direction": "support",
+          "campaign": true
+        },
+        {
+          "date": "2025-03-16",
+          "direction": "oppose",
+          "quote": "Well, I was being a little bit sarcastic when I said that, what I really mean is I'd like to get it settled and I think I'll be successful.",
+          "sourceUrl": "https://www.youtube.com/watch?v=Y16M67qNot8&t=180",
+          "sourceType": "video interview",
+          "sourceLabel": "Full Measure interview video, aired March 16, 2025",
+          "timestamp": "3:00"
+        },
+        {
+          "date": "2025-04-22",
+          "direction": "oppose",
+          "quote": "Well, I said that figuratively, and I said that as an exaggeration, because to make a point … Obviously, people know that when I said that, it was said in jest, but it was also said that it will be ended.",
+          "sourceUrl": "https://time.com/7280114/donald-trump-2025-interview-transcript/",
+          "sourceType": "interview transcript",
+          "sourceLabel": "Time interview transcript, April 22, 2025 (published April 25)"
+        }
+      ]
+    },
+    {
+      "pid": "trump",
+      "term": "47",
+      "termStart": "2025-01-20",
+      "termYears": 4,
+      "key": "result_grocery_prices",
+      "parent": "cost_living",
+      "parentLabel": "Cost of Living",
+      "label": "Grocery Prices",
+      "icon": "🛒",
+      "kind": "annual_average",
+      "series": "groceries",
+      "rule": {
+        "type": "below_baseline"
+      },
+      "measuredAgainst": "inauguration-day baseline, year-long average",
+      "promise": {
+        "date": "2024-11-04",
+        "quote": "A vote for Trump means your groceries will be cheaper.",
+        "sourceUrl": "https://www.youtube.com/watch?v=AtZRWrDJwRM&t=406",
+        "sourceType": "video of campaign rally",
+        "sourceLabel": "Donald J Trump: Pittsburgh rally video, Nov. 4, 2024",
+        "timestamp": "6:46"
+      }
+    },
+    {
+      "pid": "trump",
+      "term": "47",
+      "termStart": "2025-01-20",
+      "termYears": 4,
+      "key": "result_gas_prices",
+      "parent": "cost_living",
+      "parentLabel": "Cost of Living",
+      "label": "Gas Prices",
+      "icon": "⛽",
+      "kind": "annual_average",
+      "series": "gas",
+      "rule": {
+        "type": "below_target",
+        "target": 2
+      },
+      "measuredAgainst": "inauguration-day baseline, year-long average",
+      "targetNote": "Delivered only when the year-long average is below the $2 a gallon he promised.",
+      "promise": {
+        "date": "2024-09-05",
+        "quote": "That means we're going down and getting gasoline below $2 a gallon.",
+        "sourceUrl": "https://www.youtube.com/watch?v=ekGoeX5AW4w&t=1206",
+        "sourceType": "video of campaign speech",
+        "sourceLabel": "Economic Club of New York speech video (CNBC), Sept. 5, 2024",
+        "timestamp": "20:06"
+      }
+    }
+  ]
+}
