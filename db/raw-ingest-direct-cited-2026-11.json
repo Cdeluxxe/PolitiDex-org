@@ -25,8 +25,8 @@
   "db/own-campaign-hosts.json"
  ],
  "summary": {
-  "politicians": 208,
-  "pages": 273,
+  "politicians": 213,
+  "pages": 283,
   "shared_hosts": 0,
   "shared_urls": 2,
   "own_hosts": 2
@@ -359,6 +359,24 @@
     ]
    }
   ],
+  "bogner_mt": [
+   {
+    "url": "https://kennethbogner.com/",
+    "label": "kennethbogner.com — read 2026-12-30",
+    "keys": [
+     "medical_freedom",
+     "edu_parental"
+    ]
+   },
+   {
+    "url": "https://kennethbogner.com/about",
+    "label": "kennethbogner.com — read 2026-12-30",
+    "keys": [
+     "election_integrity",
+     "privacy_rights"
+    ]
+   }
+  ],
   "brent_reinke": [
    {
     "url": "https://reinkeforidaho.com/",
@@ -615,6 +633,20 @@
      "cost_living",
      "public_schools",
      "econ_workers"
+    ]
+   }
+  ],
+  "close_mt": [
+   {
+    "url": "https://brianclose4montana.net/",
+    "label": "brianclose4montana.net — read 2026-12-30",
+    "keys": [
+     "pro_choice",
+     "lgbtq_rights",
+     "child_care",
+     "medicaid",
+     "public_schools",
+     "prop_tax"
     ]
    }
   ],
@@ -944,6 +976,21 @@
     ]
    }
   ],
+  "france_mt": [
+   {
+    "url": "https://tomfranceformontana.com/advocacy/",
+    "label": "tomfranceformontana.com — read 2026-12-30",
+    "keys": [
+     "lands_keep_public",
+     "healthcare",
+     "pro_choice",
+     "climate_action",
+     "housing",
+     "public_schools",
+     "paid_leave"
+    ]
+   }
+  ],
   "gary_dye": [
    {
     "url": "https://garydye2020.wordpress.com/2020/10/07/us-senate-statements/",
@@ -977,6 +1024,22 @@
      "social_security",
      "property_rights",
      "national_debt"
+    ]
+   }
+  ],
+  "gist_mt": [
+   {
+    "url": "https://stevegistformontana.com/the-issues",
+    "label": "stevegistformontana.com — read 2026-12-30",
+    "keys": [
+     "lands_preserve",
+     "lower_taxes",
+     "states_federal_power",
+     "election_integrity",
+     "repro_balance",
+     "public_schools",
+     "energy_production",
+     "gun_rights"
     ]
    }
   ],
@@ -1134,6 +1197,14 @@
     ]
    },
    {
+    "url": "https://jamestalarico.com/issue/foreign-policy/",
+    "label": "jamestalarico.com — Foreign Policy, read 2026-12-30",
+    "keys": [
+     "iran_hostilities",
+     "ukraine_policy"
+    ]
+   },
+   {
     "url": "https://jamestalarico.com/issue/freedom-family-faith/",
     "label": "jamestalarico.com — campaign issue page, 2026-10-12",
     "keys": [
@@ -1142,11 +1213,11 @@
    },
    {
     "url": "https://jamestalarico.com/issue/health-care/",
-    "label": "jamestalarico.com — campaign issue page, 2026-10-12",
+    "label": "jamestalarico.com — Health Care, read 2026-12-30",
     "keys": [
-     "health_drug_prices",
      "healthcare",
-     "pro_choice"
+     "pro_choice",
+     "health_drug_prices"
     ]
    },
    {
@@ -1563,6 +1634,38 @@
      "checks_balances",
      "tariffs_authority",
      "iran_policy"
+    ]
+   }
+  ],
+  "jones_mt": [
+   {
+    "url": "https://votellewjones.com/economic-development",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "lower_taxes",
+     "gov_regulation"
+    ]
+   },
+   {
+    "url": "https://votellewjones.com/education",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "public_schools",
+     "trans_athletes"
+    ]
+   },
+   {
+    "url": "https://votellewjones.com/energy",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "energy_production"
+    ]
+   },
+   {
+    "url": "https://votellewjones.com/rural-health-care",
+    "label": "votellewjones.com — read 2026-12-30",
+    "keys": [
+     "medicaid"
     ]
    }
   ],

@@ -148,6 +148,10 @@ if (base) {
   // Zero-stance daily coverage (Dec 29, 2026) adds first cards for these eight Montana legislators on purpose.
   const DAILY_DEC29 = ["barker_mt","baum_mt","buttrey_mt","daniel_zolnikov_mt","dunwell_mt","ellis_mt","fire_thunder_mt","fitzpatrick_mt"];
   for (const k of DAILY_DEC29) mine.add(k);
+  // Daily coverage (Dec 30, 2026) adds first cards for Gina Hinojosa and six Montana legislators,
+  // and adds primary-source evidence or new cards for Abdul El-Sayed, Jon Ossoff, and James Talarico.
+  const DAILY_DEC30 = ["gina_hinojosa","gist_mt","france_mt","jones_mt","kortum_mt","close_mt","bogner_mt","abdul_el_sayed","jon_ossoff","james_talarico"];
+  for (const k of DAILY_DEC30) mine.add(k);
   ok(baseKeys.every((k) => mine.has(k) || JSON.stringify(B[k]) === JSON.stringify(S[k])), "every person on origin/main has identical cards");
   // Federal Word vs Action gap backfill Batch 2 (Dec 18, 2026) adds first curated cards on voted topics for these five House members on purpose.
   const FED_WVA_B2 = ["h_griffith", "suzanne_bonamici", "alma_adams", "glenn_grothman", "kweisi_mfume"];

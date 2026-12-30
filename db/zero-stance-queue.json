@@ -23,13 +23,13 @@
     "UT"
   ],
   "summary": {
-    "total": 949,
+    "total": 943,
     "house": 0,
-    "state_legislators": 949,
-    "priority_state_legislators": 657,
+    "state_legislators": 943,
+    "priority_state_legislators": 651,
     "remaining_state_legislators": 292,
     "by_state": {
-      "MT": 138,
+      "MT": 132,
       "ND": 135,
       "NM": 109,
       "SD": 102,
@@ -47,7 +47,6 @@
     "beard_mt",
     "bedey_mt",
     "bennett_mt",
-    "bogner_mt",
     "boldman_mt",
     "brewster_mt",
     "byrne_mt",
@@ -55,7 +54,6 @@
     "caleb_hinkle_mt",
     "carter_mt",
     "chip_fitzpatrick_mt",
-    "close_mt",
     "cochran_mt",
     "cohenour_mt",
     "crowe_mt",
@@ -75,14 +73,12 @@
     "fern_mt",
     "fielder_mt",
     "fox_mt",
-    "france_mt",
     "fuller_mt",
     "fyant_mt",
     "galt_mt",
     "george_nikolakakos_mt",
     "gillespie_mt",
     "gillette_mt",
-    "gist_mt",
     "glimm_mt",
     "gregg_mt",
     "griffith_mt",
@@ -95,7 +91,6 @@
     "hunter_mt",
     "isaly_mt",
     "john_fitzpatrick_mt",
-    "jones_mt",
     "joy_mt",
     "karlen_mt",
     "kassmier_mt",
@@ -104,7 +99,6 @@
     "kerr_carpenter_mt",
     "klakken_mt",
     "kmetz_mt",
-    "kortum_mt",
     "lammers_mt",
     "laura_smith_mt",
     "lee_mt",
@@ -1024,13 +1018,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "bogner_mt",
-      "name": "Ken Bogner",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Senator"
-    },
-    {
       "politician_id": "boldman_mt",
       "name": "Ellie Boldman",
       "state": "MT",
@@ -1075,13 +1062,6 @@
     {
       "politician_id": "chip_fitzpatrick_mt",
       "name": "Chip Fitzpatrick",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "close_mt",
-      "name": "Brian Close",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1220,13 +1200,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "france_mt",
-      "name": "Tom France",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "fuller_mt",
       "name": "John Fuller",
       "state": "MT",
@@ -1264,13 +1237,6 @@
     {
       "politician_id": "gillette_mt",
       "name": "Jane Gillette",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "gist_mt",
-      "name": "Steve Gist",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
@@ -1360,13 +1326,6 @@
       "office": "Montana State Representative"
     },
     {
-      "politician_id": "jones_mt",
-      "name": "Llew Jones",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
       "politician_id": "joy_mt",
       "name": "Denise Joy",
       "state": "MT",
@@ -1418,13 +1377,6 @@
     {
       "politician_id": "kmetz_mt",
       "name": "Greg Kmetz",
-      "state": "MT",
-      "priority_state": true,
-      "office": "Montana State Representative"
-    },
-    {
-      "politician_id": "kortum_mt",
-      "name": "Kelly Kortum",
       "state": "MT",
       "priority_state": true,
       "office": "Montana State Representative"
