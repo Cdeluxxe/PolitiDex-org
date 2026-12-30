@@ -11,7 +11,7 @@
 //   bill-pages.js (the in-site bill door), person-bills.json   gen-bill-pages
 //   the formal index, same-text and reader-rationale tables    gen-formal-index …
 //   person-directional-keys.json                               gen-person-directional-keys
-//   share-index / share-stances, stance-person-names           gen-share-index …
+//   share-index / share-stances           gen-share-index …
 //   person-committees.json, cosponsorships.json                gen-committees / gen-cosponsorships (derive only)
 //   congress-changes.json (the /changes feed's bill lanes)     gen-congress-changes
 //   sitemap.xml                                                gen-sitemap (last)
@@ -39,7 +39,6 @@ export const BILL_DERIVED = [
   "gen-reader-rationale.mjs",
   "gen-person-directional-keys.mjs",
   "gen-share-index.mjs",
-  "gen-stance-person-names.mjs",
   "gen-spotlight-index.mjs",
   "gen-committees.mjs",
   "gen-cosponsorships.mjs",

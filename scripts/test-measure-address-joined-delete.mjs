@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Joined deletes remove exactly the named (measure, issue) pairs. Any joined
+// Joined deletes, and OR-ed measure-lookup deletes, remove exactly the named (measure, issue) pairs. Any joined
 // delete the reader does not fully understand stays unresolved.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
@@ -80,5 +80,61 @@ try {
   }
 } finally {
   rmSync(tmp, { recursive: true, force: true });
+}
+// The EO audit cleanup (20270101001090) writes the same kind of delete as OR-ed
+// groups of a measure lookup and its issue key, with one group naming several
+// keys through issue_key IN (…). Exactly those pairs go, and a group the reader
+// does not fully understand leaves the statement unresolved.
+{
+  const tmp2 = mkdtempSync(join(tmpdir(), 'pdx-or-delete-'));
+  try {
+    const dir = join(tmp2, 'netlify', 'database', 'migrations');
+    mkdirSync(dir, { recursive: true });
+    const measures = [
+      ['executive_order', 119, 'executive', 'Executive Order 14253'],
+      ['executive_order', 119, 'executive', 'Executive Order 14213'],
+      ['executive_order', 119, 'executive', 'Executive Order 14395'],
+      ['executive_order', 119, 'executive', 'Executive Order 14408'],
+      ['executive_order', 119, 'executive', 'Executive Order 99999'],
+    ];
+    const keys = ['trans_athletes', 'national_debt', 'medicaid', 'snap_benefits', 'child_care', 'lands_keep_public', 'gov_waste'];
+    const lines = [];
+    measures.forEach(([type, congress, chamber, n], i) => {
+      lines.push("INSERT INTO vr_measures (measure_type, congress, chamber, number, title) VALUES ('" +
+        type + "', " + congress + ", '" + chamber + "', '" + n + "', 'Test " + i + "');");
+      lines.push("SELECT id INTO mid" + i + " FROM vr_measures WHERE number = '" + n + "' AND congress = " + congress + " AND chamber = '" + chamber + "';");
+      lines.push("INSERT INTO vr_measure_issues (measure_id, issue_key) VALUES " +
+        keys.map((k) => "(mid" + i + ", '" + k + "')").join(", ") + ";");
+    });
+    writeFileSync(join(dir, '0001_seed.sql'), lines.join('\n'));
+    const snap = () => Object.fromEntries(all(measureAddresses(tmp2)).map((r) => [r.chamber + '|' + r.sitting + '|' + r.number, [...r.issues].sort()]));
+    const before = snap();
+    for (const v of Object.values(before)) assert.deepEqual(v, [...keys].sort());
+    assert.equal(Object.keys(before).length, measures.length);
+
+    const sql = readFileSync(join(ROOT, 'netlify', 'database', 'migrations', '20270101001090_eo_audit_cleanup_mismatches.sql'), 'utf8');
+    writeFileSync(join(dir, '0002_delete.sql'), sql);
+    assert.deepEqual(measureAddresses(tmp2).stats.unresolvedCorrections, []);
+    const want = structuredClone(before);
+    const drop = (id, ks) => { want[id] = want[id].filter((x) => !ks.includes(x)); };
+    drop('executive|119|Executive Order 14253', ['trans_athletes']);
+    drop('executive|119|Executive Order 14213', ['national_debt']);
+    drop('executive|119|Executive Order 14395', ['medicaid', 'snap_benefits', 'child_care']);
+    drop('executive|119|Executive Order 14408', ['lands_keep_public']);
+    assert.deepEqual(snap(), want);
+
+    for (const bad of [
+      sql.replace("AND issue_key = 'national_debt'", "AND issue_key = 'national_debt' AND source_url = 'x'"),
+      sql.replace("issue_key IN ('medicaid', 'snap_benefits', 'child_care')", "issue_key <> 'gov_waste'"),
+      sql.replace("chamber = 'executive' AND number = 'Executive Order 14408'", "chamber = 'executive' OR number = 'Executive Order 14408'"),
+    ]) {
+      assert.notEqual(bad, sql);
+      writeFileSync(join(dir, '0002_delete.sql'), bad);
+      assert.equal(measureAddresses(tmp2).stats.unresolvedCorrections.length, 1, bad);
+      assert.deepEqual(snap(), before);
+    }
+  } finally {
+    rmSync(tmp2, { recursive: true, force: true });
+  }
 }
 console.log('✓ joined mapping deletes: only the named pairs are removed');

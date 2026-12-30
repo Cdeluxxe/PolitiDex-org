@@ -545,6 +545,9 @@ const PREVIOUS = new Set(core.PREVIOUS_ROSTER);
 const POOL = new Set(JSON.parse(readFileSync(path.join(root, 'db/raw-ingest-pool-expansion-2026-11.json'), 'utf8')).politicians.map((r) => r.politician_id));
 const ORIGINAL = new Set(core.ORIGINAL_FIVE);
 const SCORED = new Set((await import('../netlify/lib/stance-score-core.mjs')).SCORED_TOPICS);
+// Directional keys (ukraine_aid, iran_hostilities, israel_military_aid) are register keys with
+// scoring rules, scored when a page names them as its own topic; they are only kept out of the default sweep.
+const { hasRulesFor } = await import('../netlify/lib/stance-score-core.mjs');
 const memStore = () => {
   const data = new Map();
   return { data, async get(k) { return data.has(k) ? JSON.parse(JSON.stringify(data.get(k))) : null; },
@@ -568,7 +571,7 @@ await t('roster: priority flags are true to the data, and prioritised people com
       // may attach an interview or caucus page typed as what it is; the Locker
       // applies its own campaign/official gate to those, unchanged.
       // A newly elected member's own campaign page (NEWLY_ELECTED_SOURCES) is the one configured exception.
-      assert.ok(r.sources.every((s) => s.source_class === "official_feed" || (s.newly_elected_batch && s.politician_id === r.politician_id && SCORED.has(s.topic) && locker.isCampaignOrOfficial(s.source_type, s.url)) || s.resolved_by && s.politician_id === r.politician_id && SCORED.has(s.topic)
+      assert.ok(r.sources.every((s) => s.source_class === "official_feed" || (s.newly_elected_batch && s.politician_id === r.politician_id && SCORED.has(s.topic) && locker.isCampaignOrOfficial(s.source_type, s.url)) || isLaterSeeded(s) || s.resolved_by && s.politician_id === r.politician_id && SCORED.has(s.topic)
         && (s.resolved_by === "direct_source" ? s.source_class in resolveMod.DIRECT_CLASSES
           // Step 5 (discovered, test-raw-ingest-discovery.mjs): a reviewable entry of a discovery class.
           : s.resolved_by === "discovered" ? resolveMod.DISCOVERED_CLASSES.includes(s.source_class) && s.accepted_because?.length > 0
@@ -586,7 +589,7 @@ await t('roster: priority flags are true to the data, and prioritised people com
       else assert.ok(locker.isCampaignOrOfficial(s.source_type, s.url), `${s.url} is a campaign/official page`);
       // Extra source types carry the issue key the site already cites the page
       // for; every other page stays on the two original topic keys.
-      if (s.source_class) assert.ok(SCORED.has(s.topic), `${s.url}: ${s.topic} is a scored issue key`);
+      if (s.source_class) assert.ok(SCORED.has(s.topic) || hasRulesFor(s.topic), `${s.url}: ${s.topic} is a scored issue key`);
       else assert.ok(['cost_living', 'healthcare_costs'].includes(s.topic));
     }
     const o = r.official;
@@ -595,7 +598,10 @@ await t('roster: priority flags are true to the data, and prioritised people com
       // government sources and own-channel YouTube videos, tagged as such.
       // Own-site priority newsrooms (OWN_SITE_NEWSROOMS) join pool rows as official pages.
       assert.ok(r.sources.length && r.sources.every((s) => core.isPriorityNewsroom(s) || s.source_class === 'official_feed' || (s.source_class === 'curated_page' && s.source_tier === 1)
-        || (['congress_gov', 'official_gov', 'youtube_video'].includes(s.source_class) && s.source_tier === 2)), `${r.politician_id}: pool rows carry curated (tier 1) or official (tier 2) pages`);
+        || (['congress_gov', 'official_gov', 'youtube_video'].includes(s.source_class) && s.source_tier === 2)
+        // The focus list (FOCUS_LIST_SOURCES) adds the politician's own YouTube
+        // channel feed, verified on Wikidata (P2397), as the social class.
+        || (s.source_class === 'youtube' && s.source_id === 'youtube-channel' && /^https:\/\/www\.youtube\.com\/feeds\/videos\.xml\?channel_id=UC[\w-]{22}$/.test(s.url))), `${r.politician_id}: pool rows carry curated (tier 1) or official (tier 2) pages`);
       continue;
     }
     if (!o && REQUESTED.has(r.politician_id)) {

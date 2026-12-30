@@ -445,6 +445,10 @@ function readOrListDelete(stmt, local) {
     const x = item.exec(list);
     if (!x) return null;
     list = list.slice(x[0].length);
+    // The lookup's conditions must all hold together; an OR inside it widens
+    // the delete past the named measure, so the statement stays unresolved.
+    const lookupWhere = /\bWHERE\s+([\s\S]*)$/i.exec(x[1])[1];
+    if (/\bOR\b/i.test(masked(lookupWhere))) return null;
     for (const key of (x[2] || x[3]).match(new RegExp(L, "g"))) {
       const op = readKeyCorrection("DELETE FROM vr_measure_issues WHERE " + x[1] + " AND issue_key = " + key, local);
       if (op.kind !== "delete") return null;
