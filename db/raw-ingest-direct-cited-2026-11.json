@@ -1162,13 +1162,15 @@
     "url": "https://jamestalarico.com/issue/public-education/",
     "label": "jamestalarico.com — campaign issue page",
     "keys": [
+     "public_schools",
      "school_choice"
     ]
    },
    {
     "url": "https://jamestalarico.com/issue/public-safety-justice/",
-    "label": "jamestalarico.com — campaign issue page, 2026-10-12",
+    "label": "jamestalarico.com — campaign issue page",
     "keys": [
+     "gun_safety",
      "cannabis_reform"
     ]
    },

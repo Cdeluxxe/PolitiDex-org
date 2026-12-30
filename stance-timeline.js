@@ -163,7 +163,6 @@
     solid: 'Solid: said the same thing more than once',
     changed: 'Changed position'
   };
-  var STRENGTH_SHORT = { thin: 'Thin', solid: 'Solid', changed: 'Changed' };
   function current(tl) {
     for (var i = tl.length - 1; i >= 0; i--) if (tl[i].direction && !tl[i].unclear) return tl[i];
     return tl.length ? tl[tl.length - 1] : null;
@@ -621,13 +620,132 @@
     return out;
   }
 
+  // ── STATEMENT STRENGTH (display only) ─────────────────────────────────────
+  // Measured from the same evidence set as the "N sources" count
+  // (PDXConsistency.statementEvidence): clear primary statements from every card
+  // on this person + issue key, plus Evidence Locker items, with mentions, votes
+  // and secondary pages left out. Separate from the scoring timeline above, so
+  // Word vs Action scores never read it.
+  var STATEMENT_WORDS = {
+    repeated: 'Repeated on different dates',
+    one: 'One sourced statement',
+    unclear: 'Multiple sources, dates unclear',
+    changed: 'Changed position',
+    unsourced: 'Unsourced'
+  };
+  var STATEMENT_DETAIL = {
+    repeated: 'Repeated on different dates: two or more sourced statements on different dates say the same thing.',
+    one: 'One sourced statement: one clear statement in their own words is on file.',
+    unclear: 'Multiple sources, dates unclear: more than one sourced statement, but not on two different known dates.',
+    changed: 'Changed position: sourced statements point in opposite directions.',
+    unsourced: 'Unsourced: no primary source in their own words is on file for this position.'
+  };
+  var MONTH_NUM = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  function stmtDate(d) {
+    d = String(d == null ? '' : d).trim();
+    var iso = isoDate(d);
+    if (iso) return iso;
+    var m = /^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(d);
+    if (m && MONTH_NUM[m[1].slice(0, 3).toLowerCase()]) {
+      var mm = MONTH_NUM[m[1].slice(0, 3).toLowerCase()];
+      return m[3] + '-' + (mm < 10 ? '0' : '') + mm + '-' + (+m[2] < 10 ? '0' : '') + (+m[2]);
+    }
+    m = /^([A-Za-z]{3,9})\.?\s+(\d{4})$/.exec(d);
+    if (m && MONTH_NUM[m[1].slice(0, 3).toLowerCase()]) {
+      var m2 = MONTH_NUM[m[1].slice(0, 3).toLowerCase()];
+      return m[2] + '-' + (m2 < 10 ? '0' : '') + m2;
+    }
+    return '';
+  }
+  function normQuote(q) {
+    return String(q || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim();
+  }
+  function normUrl(u) {
+    return String(u || '').trim().replace(/[?#].*$/, '').replace(/\/+$/, '').replace(/^http:/, 'https:').replace(/^(https:\/\/)www\./, '$1').toLowerCase();
+  }
+  function fallbackEvidence(pid, issueKey) {
+    // Pages without consistency.js: the cards' own sources, every card on the key.
+    var out = [], seen = {};
+    cardsFor(pid).forEach(function (c) {
+      if (!c || c.issueKey !== issueKey) return;
+      var srcs = Array.isArray(c.sources) && c.sources.length ? c.sources : (c.source ? [c.source] : []);
+      srcs.forEach(function (x) {
+        var u = typeof x === 'string' ? x : (x && (x.url || x.link)) || '';
+        if (!/^https?:\/\//i.test(u) || seen[u]) return;
+        var type = typeof x === 'string' ? '' : String(x.type || x.label || '');
+        if (/\bvote|roll[- ]call|journal/i.test(type) || /journals\.(house|senate)\.|clerk\.house\.gov\/evs|roll_call/i.test(u)) return;
+        if (typeof x !== 'string' && /^(mention|mentioned)$/i.test(String(x.weight || x.kind || ''))) return;
+        if (/ballotpedia\.org|wikipedia\.org|texastribune\.org|nytimes\.com|cnn\.com|apnews\.com|reuters\.com/i.test(u)) return;
+        seen[u] = 1;
+        out.push({ url: u, said: typeof x === 'string' ? '' : String(x.date || ''), dir: c.issueStance || c.pos || '', quote: typeof x === 'string' ? '' : String(x.excerpt || '') });
+      });
+    });
+    return { stated: out.length > 0, items: out };
+  }
+  function statementStrength(pid, issueKey) {
+    if (!pid || !issueKey) return null;
+    var ev = null;
+    try {
+      var CS = window.PDXConsistency;
+      if (CS && typeof CS.statementEvidence === 'function') ev = CS.statementEvidence(pid, issueKey);
+    } catch (e) { ev = null; }
+    if (!ev) ev = fallbackEvidence(pid, issueKey);
+    var inf = info(pid, issueKey);
+    if (!ev.stated && !inf) return null;
+    var items = (ev.items || []).filter(function (x) { return x && x.url; });
+    // One entry per link.
+    var byUrl = {}, list = [];
+    items.forEach(function (x) {
+      var k = normUrl(x.url);
+      if (byUrl[k]) {
+        if (!byUrl[k].said && x.said) byUrl[k].said = x.said;
+        return;
+      }
+      var c = { url: x.url, said: stmtDate(x.said), dir: x.dir || '', quote: normQuote(x.quote || x.summary) };
+      byUrl[k] = c;
+      list.push(c);
+    });
+    // The same statement quoted again on the same date (or with no date) counts once.
+    var kept = [];
+    list.forEach(function (c) {
+      if (c.quote && kept.some(function (k) { return k.quote === c.quote && (!k.said || !c.said || k.said === c.said); })) {
+        var hit = kept.filter(function (k) { return k.quote === c.quote; })[0];
+        if (hit && !hit.said && c.said) hit.said = c.said;
+        return;
+      }
+      kept.push(c);
+    });
+    // Undated pages count as one undated statement.
+    var dated = kept.filter(function (c) { return c.said; });
+    var undated = kept.filter(function (c) { return !c.said; });
+    var statements = dated.length + (undated.length ? 1 : 0);
+    var dates = {};
+    dated.forEach(function (c) { dates[c.said] = 1; });
+    var dirs = {};
+    kept.forEach(function (c) { if (c.dir === 'support' || c.dir === 'oppose') dirs[c.dir] = 1; });
+    var key;
+    if (!statements) key = 'unsourced';
+    else if ((inf && inf.changed) || Object.keys(dirs).length > 1) key = 'changed';
+    else if (statements < 2) key = 'one';
+    else if (Object.keys(dates).length >= 2) key = 'repeated';
+    else key = 'unclear';
+    return { key: key, label: STATEMENT_WORDS[key], detail: STATEMENT_DETAIL[key], statements: statements,
+      sources: list.length, dates: Object.keys(dates).sort(), undated: undated.length };
+  }
+
   // ── Display ──────────────────────────────────────────────────────────────
   function badgeHtml(inf) {
-    var bits = [];
-    if (inf.changed) bits.push('<span class="pdxtl-badge pdxtl-badge-changed">Changed position</span>');
-    if (inf.strength && inf.strength !== 'changed') bits.push('<span class="pdxtl-badge pdxtl-badge-' + esc(inf.strength) + '">' + esc(STRENGTH_SHORT[inf.strength]) + '</span>');
-    return bits.join('');
+    if (!inf) return '';
+    var ss = statementStrength(inf.pid, inf.issueKey);
+    var key = ss ? ss.key : (inf.changed ? 'changed' : '');
+    if (!key) return '';
+    return '<span class="pdxtl-badge pdxtl-badge-' + esc(key) + '" data-pdxtl-stmt="' + esc(inf.pid + '|' + inf.issueKey) + '" title="' + esc(STATEMENT_DETAIL[key] || '') + '">' + esc(STATEMENT_WORDS[key] || '') + '</span>';
   }
+  function statementWords(inf) {
+    var ss = inf ? statementStrength(inf.pid, inf.issueKey) : null;
+    return ss ? ss.detail : (inf ? inf.strengthWords : '');
+  }
+
 
   function timelineHtml(inf) {
     var key = inf.issueKey;
@@ -664,7 +782,7 @@
         (inf.flip ? '<div class="pdxtl-rule">' + esc(ruleText()) + '</div>' : '') + '</div>';
     }
     return '<div class="pdxtl" data-pdxtl-for="' + esc(inf.pid + '|' + key) + '">' +
-      '<div class="pdxtl-strength s-' + esc(inf.strength) + '">' + esc(inf.strengthWords) + '</div>' +
+      '<div class="pdxtl-strength s-' + esc((statementStrength(inf.pid, inf.issueKey) || {}).key || inf.strength) + '">' + esc(statementWords(inf)) + '</div>' +
       head +
       '<details class="pdxtl-details"' + (inf.changed ? ' open' : '') + '><summary>What they said over time (' + inf.timeline.length + ')</summary>' +
       '<ol class="pdxtl-list">' + rows + '</ol></details></div>';
@@ -1039,6 +1157,7 @@
       if (inf.explicit) el.insertAdjacentHTML('beforeend', timelineHtml(inf));
     });
     decorateLeafRows(root);
+    markUnsourced(root);
   }
 
   function put(el, text) {
@@ -1207,6 +1326,10 @@
     '.pdxtl-badge{display:inline-block;margin-left:.3rem;padding:.02rem .38rem;border-radius:.4rem;font-size:.64rem;font-weight:700;vertical-align:middle;border:1px solid rgba(255,255,255,.15)}' +
     '.pdxtl-badge-changed{background:rgba(251,191,36,.18);color:#fcd34d;border-color:rgba(251,191,36,.5)}' +
     '.pdxtl-badge-solid{color:#86efac}.pdxtl-badge-thin{color:#9fb4d4}' +
+    '.pdxtl-badge{white-space:normal}' +
+    '.pdxtl-badge-repeated{color:#86efac}.pdxtl-badge-one{color:#9fb4d4}.pdxtl-badge-unclear{color:#cbd5e1}.pdxtl-badge-unsourced{color:#fca5a5;border-color:rgba(248,113,113,.45)}' +
+    '.pdxtl-strength.s-repeated{color:#86efac}.pdxtl-strength.s-one{color:#9fb4d4}.pdxtl-strength.s-unclear{color:#cbd5e1}.pdxtl-strength.s-unsourced{color:#fca5a5}' +
+    '.pdxtl-unsourced-said{color:#fca5a5;font-weight:700}' +
     '.pdxtl-flip{margin:.45rem 0;padding:.45rem .55rem;border:1px solid rgba(248,113,113,.4);border-radius:.5rem;background:rgba(248,113,113,.08);font-size:.76rem;color:#e2e8f0;text-align:left;white-space:normal}' +
     '.pdxtl-flip-label{color:#fca5a5}.pdxtl-tag-flip{color:#fca5a5;border-color:rgba(248,113,113,.4)}' +
     '.pdxtl-rule{margin-top:.35rem;color:#e2e8f0}' +
@@ -1302,6 +1425,48 @@
     } catch (e) { return false; }
   }
 
+  // Locker items and pipeline cards land after first paint: re-read every badge
+  // and every stated-side chip from the evidence that is on file now.
+  function repaintStatements() {
+    try {
+      document.querySelectorAll('[data-pdxtl-stmt]').forEach(function (b) {
+        var parts = String(b.getAttribute('data-pdxtl-stmt') || '').split('|');
+        var ss = statementStrength(parts[0], parts.slice(1).join('|'));
+        if (!ss) return;
+        if (b.textContent !== ss.label) b.textContent = ss.label;
+        var cls = 'pdxtl-badge pdxtl-badge-' + ss.key;
+        if (b.className !== cls) b.className = cls;
+      });
+      document.querySelectorAll('.pdxtl-strength[data-pdxtl-for], .pdxtl[data-pdxtl-for] .pdxtl-strength').forEach(function (el) {
+        var box = el.closest('[data-pdxtl-for]');
+        var parts = String(box && box.getAttribute('data-pdxtl-for') || '').split('|');
+        var ss = statementStrength(parts[0], parts.slice(1).join('|'));
+        if (ss && el.textContent !== ss.detail) el.textContent = ss.detail;
+      });
+      markUnsourced(document);
+    } catch (e) {}
+  }
+  // A stated position with no primary source is not shown as "Says: Supports".
+  function markUnsourced(root) {
+    root = root || document;
+    if (!root.querySelectorAll) return;
+    root.querySelectorAll('.pdx-hs-said').forEach(function (el) {
+      var badge = el.querySelector('[data-pdxtl-stmt]');
+      if (!badge) return;
+      var uns = /pdxtl-badge-unsourced/.test(badge.className);
+      if (uns && !el.hasAttribute('data-pdxtl-said')) {
+        el.setAttribute('data-pdxtl-said', el.innerHTML);
+        var b = badge.outerHTML;
+        el.innerHTML = b;
+        el.classList.add('is-unsourced');
+      } else if (!uns && el.hasAttribute('data-pdxtl-said')) {
+        el.innerHTML = el.getAttribute('data-pdxtl-said');
+        el.removeAttribute('data-pdxtl-said');
+        el.classList.remove('is-unsourced');
+      }
+    });
+  }
+
   function boot() {
     try {
       wrapPositionMap();
@@ -1317,6 +1482,9 @@
         }, 120);
       });
       mo.observe(document.documentElement, { childList: true, subtree: true });
+      document.addEventListener('pdx-locker-items', repaintStatements);
+      window.addEventListener('pdx-stated-positions', repaintStatements);
+      document.addEventListener('pdx-stated-positions', repaintStatements);
       document.addEventListener('keydown', function (ev) {
         if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('[data-pdxtl-more]')) { ev.preventDefault(); ev.target.click(); }
       });
@@ -1363,7 +1531,7 @@
     positionNote: positionNote,
     flipStanceLabel: flipStanceLabel, flipBasisText: flipBasisText, flipBasisHtml: flipBasisHtml,
     proofFor: proofFor, sourcesForSide: sourcesForSide, scoredSide: scoredSide, cardBacksSide: cardBacksSide, isCampaign: isCampaign,
-    counterListHtml: counterListHtml, ruleText: ruleText, hasPhrase: hasPhrase, badgeHtml: badgeHtml
+    counterListHtml: counterListHtml, ruleText: ruleText, hasPhrase: hasPhrase, badgeHtml: badgeHtml, statementStrength: statementStrength, STATEMENT_WORDS: STATEMENT_WORDS
   };
 
   wrapPositionMap();

@@ -277,8 +277,13 @@ for (const [page, vocab] of [["index.html", "alignment-tool.js"], ["person.html"
     ok(/Stated: Supports/.test(text(hrowOf(h))), `${vocab}: Talarico's header does not read "Stated: Supports"`);
     const ev = (/<section class="pdxgap-ev"[\s\S]*?<\/section>/.exec(h) || [""])[0];
     const items = [...ev.matchAll(/<li class="pdxgap-ev-item"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
-    eq(items.length, 2, `${vocab}: Talarico's drawer shows two evidence blocks`);
-    for (const [i, x] of (c.sources || []).entries()) {
+    // The victory speech is filed as a mention, and a mention is not a statement
+    // of the position, so the stated evidence (and its source count) lists only
+    // the campaign issue page.
+    const shown = (c.sources || []).filter((x) => x.weight !== "mention");
+    eq(shown.length, 1, "one non-mention source on the flagstone record");
+    eq(items.length, shown.length, `${vocab}: Talarico's drawer shows one evidence block (the mention is left out)`);
+    for (const [i, x] of shown.entries()) {
       const it = items[i] || "";
       ok(/<p class="pdxgap-ev-sum">[^<]+<\/p>/.test(it), `${vocab}: evidence block ${i} has no excerpt`);
       ok(text(it).includes(text(x.excerpt).replace(/\s+/g, " ").slice(0, 30)), `${vocab}: evidence block ${i} is not its source's excerpt`);
@@ -292,7 +297,37 @@ for (const [page, vocab] of [["index.html", "alignment-tool.js"], ["person.html"
   const win = boot();
   for (const c of win.ISSUE_STANCE_DATA.james_talarico || []) {
     if (c.issueKey === "cost_living" || c.groundTruth) continue;
+    // public_schools and gun_safety now cite his own campaign pages (the Public
+    // Schools & Teacher Pay card is filed under public_schools).
+    if (c.issueKey === "public_schools" || c.issueKey === "gun_safety") {
+      const expected = c.issueKey === "public_schools"
+        ? "https://jamestalarico.com/issue/public-education/"
+        : "https://jamestalarico.com/issue/public-safety-justice/";
+      eq(c.source && c.source.url, expected, "Talarico " + c.issueKey + ": campaign source");
+      eq(JSON.stringify((c.sources || []).map((x) => x.link)), JSON.stringify([expected]), "Talarico " + c.issueKey + ": campaign evidence");
+      ok(!c.status && !c.position, "Talarico " + c.issueKey + ": no status or position field was added");
+      const CS = win.PDXConsistency;
+      const stated = CS.statedStance("james_talarico", c.issueKey);
+      const list = stated ? (CS.statedStanceSources("james_talarico", c.issueKey, stated) || []) : [];
+      eq(JSON.stringify(list.map((e) => e.url)), JSON.stringify([expected]), "Talarico " + c.issueKey + ": stated sources are exactly the campaign page");
+      continue;
+    }
     ok(!c.sources && !c.status && !c.position, `Talarico ${c.issueKey}: an untouched card gained record fields`);
+  }
+  const w2 = boot({ vocab: "issue-map.js" });
+  for (const w of [win, w2]) {
+    const vocab = w === win ? "alignment-tool.js" : "issue-map.js";
+    for (const [key, url] of [
+      ["public_schools", "https://jamestalarico.com/issue/public-education/"],
+      ["gun_safety", "https://jamestalarico.com/issue/public-safety-justice/"],
+    ]) {
+      const cards = (w.ISSUE_STANCE_DATA.james_talarico || []).filter((c) => c.issueKey === key);
+      eq(cards.length, 1, vocab + ": Talarico " + key + " has one card");
+      const h = w.PDXConsistency.gapViewHtml("james_talarico", key) || "";
+      const ev = (/<section class="pdxgap-ev"[\s\S]*?<\/section>/.exec(h) || [""])[0];
+      ok(ev.includes('href="' + url + '"'), vocab + ": Talarico " + key + ": drawer evidence links his campaign page");
+      ok(!h.includes("ballotpedia.org/James_Talarico"), vocab + ": Talarico " + key + " drawer no longer links Ballotpedia");
+    }
   }
 }
 

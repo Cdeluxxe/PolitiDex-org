@@ -118,10 +118,40 @@
     try {
       if (typeof window._pdxOfficeLine === 'function') {
         var s = window._pdxOfficeLine(p);
-        if (s) return String(s).replace(/^[^\w(]+/, '').replace(/\s*•\s*/g, ' · ').trim();
+        if (s) return dedupeOfficeLine(String(s).replace(/^[^\w(]+/, '').replace(/\s*•\s*/g, ' · ').trim());
       }
     } catch (e) {}
-    return [p.office, p.district, p.state].filter(Boolean).join(' · ');
+    return dedupeOfficeLine([p.office, p.district, p.state].filter(Boolean).join(' · '));
+  }
+
+  // The roster stores a seat twice for some members: office "U.S. Senator — Georgia"
+  // plus district "Georgia — U.S. Senate", and the state again at the end, so the
+  // card read "U.S. Senator — Georgia · Georgia — U.S. Senate · Georgia". Drop a
+  // later "State — Chamber" piece when the line already names that state and that
+  // chamber, drop a later piece identical to an earlier one, and drop a trailing
+  // bare state the line already names. Everything else is printed as before.
+  function dedupeOfficeLine(line) {
+    var parts = String(line || '').split(/\s+·\s+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length < 2) return parts.join(' · ');
+    var chamberOf = function (s) {
+      if (/\bU\.?S\.?\s+Senat(?:e|or)\b/i.test(s)) return 'ussenate';
+      if (/\bU\.?S\.?\s+(?:House|Representative)\b/i.test(s)) return 'ushouse';
+      return '';
+    };
+    var kept = [parts[0]], droppedSeat = false;
+    for (var i = 1; i < parts.length; i++) {
+      var p = parts[i], pl = p.toLowerCase(), before = kept.join(' · ').toLowerCase();
+      if (kept.some(function (k) { return k.toLowerCase() === pl; })) continue;
+      var m = /^(.+?)\s+[—–-]\s+(U\.?S\.?\s+(?:Senate|House))$/i.exec(p);
+      if (m) {
+        var st = m[1].trim().toLowerCase();
+        var ch = /senate/i.test(m[2]) ? 'ussenate' : 'ushouse';
+        if (before.indexOf(st) >= 0 && chamberOf(kept.join(' · ')) === ch) { droppedSeat = true; continue; }
+      }
+      if (droppedSeat && i === parts.length - 1 && new RegExp('(^|[^a-z])' + pl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(before)) continue;
+      kept.push(p);
+    }
+    return kept.join(' · ');
   }
 
   // How many roll-call votes are on file, and how many of them are mapped to a
@@ -1484,8 +1514,15 @@
       if (!lb) return '<span class="pdx-hs-said is-none">No stated side</span>';
       var TL = window.PDXStanceTimeline, inf = TL && TL.info(pid, key);
       var plain = TL && TL.hasPhrase(key) ? TL.phrase(key, inf && inf.explicit ? inf.current : s.side) : '';
+      var badge = inf ? TL.badgeHtml(inf) : '';
+      // No badge from the timeline (no card of its own): still grade the statement
+      // evidence, so a position with no primary source never reads "Says: Supports".
+      if (!badge && TL && typeof TL.statementStrength === 'function') {
+        var ss = TL.statementStrength(pid, key);
+        if (ss) badge = '<span class="pdxtl-badge pdxtl-badge-' + _rcEsc(ss.key) + '" data-pdxtl-stmt="' + _rcEsc(pid + '|' + key) + '" title="' + _rcEsc(ss.detail) + '">' + _rcEsc(ss.label) + '</span>';
+      }
       return '<span class="pdx-hs-said is-' + _rcEsc(s.side) + '"><span class="pdx-hs-said-k">Says:</span> ' +
-        _rcEsc(plain || s.sideLabel || lb) + (inf ? TL.badgeHtml(inf) : '') + '</span>';
+        _rcEsc(plain || s.sideLabel || lb) + badge + '</span>';
     },
     sources: function (pid, key) {
       var n = _rcSrcCount(pid, key);

@@ -23425,8 +23425,8 @@
   // the formal record's (the record section below prints it), so a spotlight
   // item filed as a vote, or a source that is a roll-call page, is never listed
   // as evidence.
-  var _GAP_VOTE_URL = /clerk\.house\.gov\/(?:Votes|evs)\b|senate\.gov\/legislative\/LIS\/roll_call|congress\.gov\/(?:roll-call-vote|votes)\b|\/roll[-_]?call[-_]?votes?\b/i;
-  var _GAP_VOTE_KIND = /^(?:vote|votes|voting|roll[ _-]?call(?:[ _-]?vote)?|floor[ _-]?vote)$/i;
+  var _GAP_VOTE_URL = /clerk\.house\.gov\/(?:Votes|evs)\b|senate\.gov\/legislative\/LIS\/roll_call|congress\.gov\/(?:roll-call-vote|votes)\b|\/roll[-_]?call[-_]?votes?\b|journals\.(?:house|senate)\.[a-z.]+\/|[\/.](?:hjrnl|sjrnl)\/|\/(?:house|senate)[-_]?journals?\b|\/votes?\/(?:house|senate|roll)/i;
+  var _GAP_VOTE_KIND = /^(?:vote|votes|voting|roll[ _-]?call(?:[ _-]?vote)?|floor[ _-]?vote)$|\brecorded[ _-]?votes?\b|\broll[ _-]?call\b|\b(?:house|senate|legislative) journal\b|\bfloor vote\b/i;
   function _gapIsVoteUrl(u) { return _GAP_VOTE_URL.test(String(u || '')); }
   function _gapIsVoteSource(x) {
     if (!x) return false;
@@ -23437,6 +23437,49 @@
     if (!it) return false;
     if (_GAP_VOTE_KIND.test(String(it.category || '').trim()) || _GAP_VOTE_KIND.test(String(it.sourceType || '').trim())) return true;
     return _gapIsVoteUrl(it.source && it.source.url);
+  }
+
+  // ── STATED SOURCES ARE CLEAR PRIMARY STATEMENTS ────────────────────────────
+  // The "N sources" count and the statement-strength badge read one evidence
+  // set: the politician's own words (own site, own posts, videos of them
+  // speaking, official records). Mentions, votes and secondary pages (news,
+  // Ballotpedia, Wikipedia and other reference sites) are not statements.
+  var _GAP_NEWS_HOSTS = new Set("sltrib.com ksl.com deseret.com deseretnews.com standard.net heraldextra.com hjnews.com lehifreepress.com kuer.org stgeorgeutah.com cachevalleydaily.com utahnewsdispatch.com kpcw.org fox13now.com upr.org thehill.com pbs.org montanafreepress.org vpm.org etvnews.com nebraskaexaminer.com breitbart.com kutv.com cbsnews.com iowapublicradio.org kslnewsradio.com basinnow.com texastribune.org abc4.com northdakotamonitor.com sjrnews.com nhpr.org idahocapitalsun.com cnbc.com nbcnews.com foxnews.com parkrecord.com moabtimes.com southdakotasearchlight.com iowacapitaldispatch.com cnn.com ksltv.com mtpr.org nbcmontana.com wlox.com johnsoncountypost.com suntimes.com sanpetemessenger.com yahoo.com tooeleonline.com grist.org insiderutah.com keloland.com mainepublic.org thegazette.com thenevadaindependent.com nevadacurrent.com arkansasadvocate.com mississippifreepress.org nondoc.com kaxe.org arlnow.com shorthillssentinel.com mississippitoday.org cityandstateny.com rhodeislandcurrent.com eenews.net bridgemi.com newsweek.com time.com politico.com dailymontanan.com eastidahonews.com wusf.org bozemandailychronicle.com cowboystatedaily.com alaskabeacon.com bostonglobe.com floridapolitics.com wttw.com jewishinsider.com michiganadvance.com foreignpolicy.com theintercept.com indianacapitalchronicle.com opb.org vermontpublic.org calmatters.org chalkbeat.org spotlightpa.org politifact.com rollcall.com reuters.com apnews.com axios.com notus.org theepochtimes.com washingtonexaminer.com governing.com abqjournal.com usnews.com penncapital-star.com utahpolicy.com abcnews.go.com floridaphoenix.com cardinalnews.org coloradonewsline.com missouriindependent.com postandcourier.com washingtonpost.com seattletimes.com vtdigger.org pressherald.com bangordailynews.com civilbeat.org staradvertiser.com nytimes.com wsj.com usatoday.com nypost.com latimes.com bloomberg.com businessinsider.com huffpost.com huffingtonpost.com thedailybeast.com vox.com slate.com salon.com theatlantic.com newyorker.com npr.org bbc.com bbc.co.uk theguardian.com washingtontimes.com newsmax.com dailywire.com realclearpolitics.com propublica.org nationalreview.com motherjones.com msnbc.com msn.com forbes.com chicagotribune.com startribune.com inquirer.com post-gazette.com baltimoresun.com miamiherald.com denverpost.com dallasnews.com houstonchronicle.com sfchronicle.com sfgate.com gephardtdaily.com".split(/\s+/));
+  var _GAP_REFERENCE_HOST = /(?:^|\.)(?:wikipedia\.org|wikimedia\.org|wikiwand\.com|ballotpedia\.org|votesmart\.org|opensecrets\.org|followthemoney\.org|influencewatch\.org|politicalgraveyard\.com|ontheissues\.org|govtrack\.us|vote411\.org|ivoterguide\.com|freedomvoterguide\.com|ballotready\.org|britannica\.com|cookpolitical\.com)$/;
+  var _GAP_VIDEO_SOCIAL = /(?:^|\.)(?:youtube\.com|youtu\.be|x\.com|twitter\.com|facebook\.com|instagram\.com|truthsocial\.com|bsky\.app|rumble\.com|vimeo\.com)$/;
+  var _GAP_NEWS_LABEL = /(?:^|[.-])(?:news|tribune|gazette|herald|examiner|dispatch|chronicle)(?:[.-]|$)/i;
+  function _gapHostOf(u) {
+    u = String(u || '');
+    var w = /(?:web\.archive\.org\/web\/[0-9a-z_]+\/|archive\.(?:ph|is|today|li)\/)(https?:\/\/.+)$/i.exec(u);
+    if (w) u = w[1];
+    return ((/^https?:\/\/([^\/?#]+)/i.exec(u) || [])[1] || '').toLowerCase().replace(/^www\d?\./, '');
+  }
+  function _gapIsSecondaryUrl(u, type) {
+    var h = _gapHostOf(u);
+    if (!h) return true;
+    if (_GAP_VIDEO_SOCIAL.test(h)) return false;
+    if (_GAP_REFERENCE_HOST.test(h)) return true;
+    var gov = /(?:^|\.)gov$/.test(h) || /\.gov\./.test(h) || /(?:^|\.)mil$/.test(h);
+    if (gov) return false;
+    if (_GAP_NEWS_HOSTS.has(h)) return true;
+    var parts = h.split('.');
+    for (var i = 1; i < parts.length - 1; i++) if (_GAP_NEWS_HOSTS.has(parts.slice(i).join('.'))) return true;
+    if (_GAP_NEWS_LABEL.test(h)) return true;
+    if (/\b(?:news\s+(?:article|report|story|coverage)|newspaper|quoted\s+in\s+news)\b/i.test(String(type || ''))) return true;
+    return false;
+  }
+  // The day a Locker statement was SAID. `date` is the capture day, never used here.
+  function _gapLockerSaid(it) {
+    var pl = (it && it.pipeline) || {};
+    if (pl.stated_date) return String(pl.stated_date);
+    if (pl.statement_date && pl.statement_date_source !== 'fetch_time') return String(pl.statement_date);
+    if (it && it.statementDate && pl.statement_date_source !== 'fetch_time') return String(it.statementDate);
+    return '';
+  }
+  function _gapIsMention(x) {
+    if (!x || typeof x === 'string') return false;
+    return /^(?:mention|mentioned)$/i.test(String(x.weight || '').trim()) || /^(?:mention|mentioned)$/i.test(String(x.kind || '').trim()) ||
+      /^(?:mention|mentioned)$/i.test(String(x.strength || '').trim());
   }
   // ── A VIDEO ITEM'S LINK AND MOMENT ──────────────────────────────────────────
   // A video statement carries the moment it was said: a `t=` start on its link
@@ -23534,6 +23577,7 @@
             if (Array.isArray(items[id])) _gapLkr[id] = items[id].filter(function (it) { return it && it.issueKey && it.source; });
           });
           _gapRepaintOpen(pid);
+          try { document.dispatchEvent(new CustomEvent('pdx-locker-items', { detail: { pids: ids } })); } catch (eD) {}
         })
         .catch(function () {}));
     } catch (e) { return null; }
@@ -23590,8 +23634,9 @@
           var srcs = Array.isArray(c.sources) && c.sources.length ? c.sources : (c.source ? [c.source] : []);
           srcs.forEach(function (x) {
             if (!x) return;
-            if (typeof x === 'string') { if (!_gapIsVoteUrl(x)) add(x, '', c.evidence || c.text, 'stance', _gapVideoOf({ source: { url: x } }), ''); return; }
-            if (_gapIsVoteSource(x)) return;
+            if (typeof x === 'string') { if (!_gapIsVoteUrl(x) && !_gapIsSecondaryUrl(x)) add(x, '', c.evidence || c.text, 'stance', _gapVideoOf({ source: { url: x } }), ''); return; }
+            if (_gapIsVoteSource(x) || _gapIsMention(x)) return;
+            if (_gapIsSecondaryUrl(x.url || x.link, x.type || x.label)) return;
             // The locked stance-record schema names the URL `link` and the
             // kind of source `type`; older cards use `url` and `label`.
             add(x.url || x.link, x.label || x.title || x.type,
@@ -23600,7 +23645,13 @@
               x.date || '');
             // A source the curator marked as the politician's own words (kind
             // "statement") is what Quick proof leads with.
-            if (x.kind && out.length && out[out.length - 1].url === String(x.url || x.link)) out[out.length - 1].kind = String(x.kind);
+            if (out.length && out[out.length - 1].url === String(x.url || x.link)) {
+              var last = out[out.length - 1];
+              if (x.kind) last.kind = String(x.kind);
+              last.dir = c.issueStance || c.pos || '';
+              if (x.date) last.said = String(x.date).trim();
+              last.quote = String(x.excerpt || x.quote || '');
+            }
           });
         });
       } catch (e) {}
@@ -23640,7 +23691,13 @@
         try { if (L2 && typeof L2.strengthOf === 'function' && it.pipeline && L2.strengthOf(it) === 'mention') return; } catch (e3) {}
         if (pl.strength === 'mention') return;
       }
-      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '', pl.stated_date || '');
+      if (_gapIsSecondaryUrl(it.source.url, pl.source_type || '')) return;
+      if (ix < ownItems.length && pl.strength === 'mention') return;
+      add(it.source.url, it.source.label, pl.excerpt || it.facts || it.headline, 'locker', _gapVideoOf(it), it.date || pl.date || '', _gapLockerSaid(it));
+      if (out.length && out[out.length - 1].url === String(it.source.url)) {
+        out[out.length - 1].dir = (pl.position === 'support' || pl.position === 'oppose') ? pl.position : '';
+        out[out.length - 1].quote = String(pl.excerpt || '');
+      }
     });
     // Pipeline Two supporting evidence on the merged card (only agreeing directions).
     try {
@@ -23650,6 +23707,7 @@
         if (!c || c.issueKey !== issueKey || (c.issueStance || c.pos || 'mixed') !== s.side) return;
         (Array.isArray(c.sources) ? c.sources : []).forEach(function (x) {
           if (!x || x.pipelineLabel !== 'pipeline_two' || !_gapHttp(x.url || x.link)) return;
+          if (_gapIsVoteSource(x) || _gapIsMention(x) || _gapIsSecondaryUrl(x.url || x.link, x.type || x.label)) return;
           var u = String(x.url || x.link);
           var norm = function (v) { return String(v || '').replace(/^[“"']+|[”"']+$/g, '').replace(/…$/, '').replace(/\s+/g, ' ').trim(); };
           var quote = norm(x.excerpt), clipped = norm(_gapClip(x.excerpt));
@@ -23714,6 +23772,36 @@
       out.push(x);
     });
     return out;
+  }
+  // The statement evidence behind one stated position, for the strength badge:
+  // the same filtered list the source count reads, plus dated entries from
+  // every card's own timeline on this person + issue key.
+  function _statementEvidence(pid, issueKey) {
+    var s = null;
+    try { s = statedStance(pid, issueKey); } catch (e) { s = null; }
+    var out = [];
+    if (s) { try { out = (_gapEvidence(pid, issueKey, s) || []).slice(); } catch (e2) { out = []; } }
+    var seen = {};
+    out.forEach(function (x) { if (x && x.url) seen[x.url] = 1; });
+    try {
+      var list = (typeof window._resolveStanceList === 'function')
+        ? (window._resolveStanceList(pid, (window.CMP_DATA || {})[pid]) || []) : [];
+      list.forEach(function (c) {
+        if (!c || c.issueKey !== issueKey || !Array.isArray(c.timeline)) return;
+        c.timeline.forEach(function (e) {
+          if (!e) return;
+          var u = String(e.sourceUrl || e.link || '');
+          if (!_gapHttp(u) || seen[u]) return;
+          if (_gapIsVoteSource({ type: e.sourceType || e.type, url: u }) || _gapIsMention(e)) return;
+          if (_gapIsSecondaryUrl(u, e.sourceType || e.type)) return;
+          if (e.unclear || e.vague || e.joking) return;
+          seen[u] = 1;
+          out.push({ url: u, label: String(e.sourceLabel || e.sourceType || 'Source'), from: 'timeline',
+            said: String(e.date || ''), dir: e.direction || '', quote: String(e.quote || '') });
+        });
+      });
+    } catch (e3) {}
+    return { stated: !!s, side: s ? s.side : null, items: out };
   }
   function _gapEvidenceFor(pid, issueKey, s) {
     return s ? _gapEvidence(pid, issueKey, s) : _gapTopicEvidence(pid, issueKey);
@@ -25775,6 +25863,7 @@
     // Home record card: the sources behind a stated position, the same list the
     // issue drawer's Evidence section lists (see _gapEvidence). Read-only.
     statedStanceSources: _gapEvidence,
+    statementEvidence: _statementEvidence,
     stanceCoverage: stanceCoverage,
     stanceCoverageChipHtml: stanceCoverageChipHtml,
     stanceCoverageLineHtml: stanceCoverageLineHtml,
