@@ -131,6 +131,9 @@ const MIGRATION_RELS = [
   "netlify/database/migrations/20270101001121_seed_exec_actions_wave34_nigeria_strike_no_new_wars.sql",
   // Wave 35: ten signed laws on household costs, taxes, tariffs and housing.
   "netlify/database/migrations/20270101001122_seed_exec_actions_wave35_cost_of_living_laws.sql",
+  // Wave 36: the July 3, 2026 pardon of Adam R. Kidan, cited to the signed warrant
+  // published by the Office of the Pardon Attorney.
+  "netlify/database/migrations/20270101001124_seed_exec_actions_wave36_trump_action_leads_batch1.sql",
   // Not a wave: the forward migration that gives wave 13's two DCPD-only
   // documents their published_dcpd standing. Standing rows only.
   "netlify/database/migrations/20261108000000_vr_exec_dcpd_publication_standing.sql"
@@ -157,7 +160,10 @@ const REKEY_RELS = [
   "netlify/database/migrations/20270101001074_exec_rekey_birthright_eos_14418_14419.sql",
   // Trump single-key audit: adds audited issue rows, removes mappings of
   // routine or unsupported orders, and corrects recorded directions and keys.
-  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql"
+  "netlify/database/migrations/20270101001091_trump_single_key_audit.sql",
+  // December 2026: Proclamation 10887 moves from yea_supports to yea_opposes on
+  // pardon_power, matching Proclamation 10989.
+  "netlify/database/migrations/20270101001125_exec_proc_10887_pardon_power_opposes.sql"
 ];
 const REKEY_SQL = REKEY_RELS.map(R).join("\n").replace(/^\s*--.*$/gm, "");
 const SEED_TEXT = R("db/exec-action-seed.json");
@@ -183,6 +189,13 @@ const PRIMARY_HOSTS = TYPES.sourceRule.primaryHosts;
 // Wave 32: a narrow exception for reported military action. Directives only,
 // and only a govinfo.gov House document or an individually approved post.
 const REPORTED = TYPES.sourceRule.reportedActionSources;
+// December 2026: a narrow exception for presidential clemency grants that are not
+// published in the Federal Register or the Daily Compilation. Only a directive
+// whose source of record is a signed warrant published by the Office of the
+// Pardon Attorney on justice.gov qualifies.
+const CLEMENCY = TYPES.sourceRule.clemencyRecordSources || null;
+const clemencyOk = (a, u) => !!CLEMENCY && a.actionClass === CLEMENCY.actionClass &&
+  new RegExp(CLEMENCY.warrantPattern).test(u);
 const reportedOk = (a, u) => a.actionClass === REPORTED.actionClass && u === a.sourceUrl &&
   (a.status || []).some((s) => s.status === "reported_action") &&
   (new RegExp(REPORTED.houseDocumentPattern).test(u) || REPORTED.approvedPosts.includes(u));
@@ -244,7 +257,7 @@ section("1 · shape and vocabulary");
 // Raised from 732 to 736 for the four wave 32 military strikes (December 2026).
 // Raised from 736 to 737 for the wave 33 Iran war letter (December 2026).
 // Raised from 738 to 748 for the ten wave 35 signed laws (December 2026).
-ok(ACTIONS.length === 748, `the seed carries seven hundred forty-eight actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
+ok(ACTIONS.length === 749, `the seed carries seven hundred forty-nine actions — 5 from wave 1, 1 from wave 2, 11 from wave 3, 10 from wave 4, 9 from wave 5, 4 from wave 6, 8 from wave 7, 8 from wave 8, 1 from wave 9, 5 from wave 10, 15 from wave 11, 3 from wave 12, 3 from wave 13, 5 from wave 14, 1 from wave 15, 1 from wave 16, 8 from wave 17, 31 from wave 18, 1 from wave 19 EO 14387, 30 from wave 19 batch 2, 38 from wave 20 batch 3, 38 from wave 21 batch 4, 38 from wave 22 batch 5, 38 from wave 23 batch 6, 38 from wave 24 batch 7, 28 from wave 25 batch 8, 40 from wave 26 Term 1 batch 1, 40 from wave 27 Term 1 batch 2, 40 from wave 28 Term 1 batch 3, 40 from wave 29 Term 1 batch 4, 26 from wave 30 Term 1 batch 5, 168 from wave 31 Trump proclamations and memoranda, 4 from wave 32 military strikes, 1 from wave 33, 1 from wave 34 (got ${ACTIONS.length})`);
 
 /* TERM SCOPE IS REAL, and this is the assertion that keeps it real.
    This line used to read `a.term === EX.currentTerm("trump")`, which was true of
@@ -363,7 +376,7 @@ ok(!SEED_TEXT.includes("%"), "no percent sign anywhere in the seed — the no-sc
 for (const a of ACTIONS) {
   const id = a.documentId;
   ok(EX.sourceOk(a.sourceUrl), `${id}: sourceUrl passes the shipped sourceOk gate`);
-  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
+  ok(PRIMARY_HOSTS.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl) || clemencyOk(a, a.sourceUrl), `${id}: sourceUrl host "${hostOf(a.sourceUrl)}" is a primary host`);
   ok(!!(a.sourceLabel || "").trim(), `${id}: carries a sourceLabel`);
   for (const re of REJECTED) ok(!re.test(a.sourceUrl), `${id}: sourceUrl is not a ${re.source} match`);
 
@@ -371,7 +384,7 @@ for (const a of ACTIONS) {
   // Register, or an order cited to congress.gov, would pass every generic check
   // above while citing the wrong kind of document entirely.
   const expected = TYPES.actionClasses[a.actionClass].sourceHosts;
-  ok(expected.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl),
+  ok(expected.includes(hostOf(a.sourceUrl)) || reportedOk(a, a.sourceUrl) || clemencyOk(a, a.sourceUrl),
     `${id}: cited to the source of record for a ${a.actionClass} (${expected.join(" / ")})`);
 
   // ── STANDING ─────────────────────────────────────────────────────────────
@@ -390,7 +403,7 @@ for (const a of ACTIONS) {
     seenStatusKeys.add(s.status + s.effectiveAt);
 
     ok(EX.sourceOk(s.sourceUrl), `${at}: standing sourceUrl passes the shipped gate`);
-    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)) || reportedOk(a, s.sourceUrl), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
+    ok(PRIMARY_HOSTS.includes(hostOf(s.sourceUrl)) || reportedOk(a, s.sourceUrl) || clemencyOk(a, s.sourceUrl), `${at}: standing cited to a primary host (${hostOf(s.sourceUrl)})`);
     ok(!!(s.sourceLabel || "").trim(), `${at}: standing carries a sourceLabel`);
     // "Never 'a court' — an unnamed authority is not a citation."
     ok((s.authority || "").trim().length > 8, `${at}: standing names its authority`);
@@ -748,8 +761,8 @@ if (sum && sumAll) {
 
   ok(sum.score === null, "summary score is null");
   // Directives raised from 196 to 200 for the four wave 32 military strikes.
-  ok(C.signed_law === 21 && C.executive_order === 518 && C.directive === 202 && C.vetoed_law === 7,
-    `class split is 21 laws + 518 orders + 202 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
+  ok(C.signed_law === 21 && C.executive_order === 518 && C.directive === 203 && C.vetoed_law === 7,
+    `class split is 21 laws + 518 orders + 203 directives + 7 vetoes (got ${C.signed_law}+${C.executive_order}+${C.directive}+${C.vetoed_law})`);
   // The veto class existed in the vocabulary for six waves with no row using it.
   // Pinned so a later edit cannot quietly empty it again: an unexercised class is a
   // pipeline nobody has proven works.

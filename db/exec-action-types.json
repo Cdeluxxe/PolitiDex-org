@@ -137,6 +137,12 @@
         "https://truthsocial.com/@realDonaldTrump/115782683955516402"
       ],
       "_approvedPostsWhy": "A post on Trump's own account that announces, in his words as President, a military strike he directed, before any War Powers letter is published. Each post is approved individually after its text and status ID are checked against an archive copy. No other post qualifies."
+    },
+    "clemencyRecordSources": {
+      "_why": "December 2026. A narrow exception for presidential pardons and commutations that are not published in the Federal Register or the Daily Compilation. The Office of the Pardon Attorney at the Department of Justice publishes the signed clemency warrants and the official list of clemency grants, which are official executive-branch records. Admitted only for directive rows whose source of record is a signed warrant on justice.gov under /pardon/media/. It does not add justice.gov to primaryHosts or to a class's sourceHosts.",
+      "actionClass": "directive",
+      "warrantPattern": "^https://www\\.justice\\.gov/pardon/media/\\d+/dl(\\?inline)?$",
+      "listUrl": "https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present"
     }
   }
 }

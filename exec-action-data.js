@@ -27672,10 +27672,10 @@
         "issues": [
           {
             "issueKey": "pardon_power",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
-            "plain": "Pardoned nearly everyone convicted of offenses tied to January 6, 2021 at the Capitol, and commuted the sentences of 14 others to time served.",
-            "rationale": "The proclamation commutes the sentences of named individuals, including Stewart Rhodes, to time served, and grants a full, complete and unconditional pardon to all other individuals convicted of offenses related to events at or near the United States Capitol on January 6, 2021."
+            "plain": "Pardoned nearly everyone convicted of offenses tied to January 6, 2021 at the Capitol, and commuted the sentences of 14 others to time served, a sweeping use of the pardon power that cuts against limiting it.",
+            "rationale": "The proclamation commutes the sentences of named individuals, including Stewart Rhodes, to time served, and grants a full, complete and unconditional pardon to all other individuals convicted of offenses related to events at or near the United States Capitol on January 6, 2021. pardon_power is about limiting the pardon power; granting these sweeping pardons uses that power, so the action works against limiting it and is recorded as opposes (owner decision, December 2026)."
           },
           {
             "issueKey": "justice_reform",
@@ -33098,6 +33098,35 @@
             "sourceLabel": "GovInfo: H.R. 11270 enrolled text as published by GPO",
             "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
             "note": "Signed into law on December 23, 2026, per Congress.gov; no public law number has been published yet. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Executive Grant of Clemency, Adam R. Kidan",
+        "title": "Executive Grant of Clemency for Adam R. Kidan",
+        "actedAt": "2026-07-03",
+        "term": "47",
+        "sourceUrl": "https://www.justice.gov/pardon/media/1451196/dl?inline",
+        "sourceLabel": "U.S. Department of Justice, Office of the Pardon Attorney: Executive Grant of Clemency for Adam R. Kidan, July 3, 2026",
+        "issues": [
+          {
+            "issueKey": "pardon_power",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Granted a full and unconditional pardon to Adam R. Kidan, convicted of wire fraud and mail fraud conspiracy, whose sentence included $21,701,015.45 in restitution, a use of the pardon power that cuts against limiting it.",
+            "rationale": "The warrant grants Adam R. Kidan a full and unconditional pardon for the offenses in United States v. Kidan, et al., 0:05-CR-60204. The Office of the Pardon Attorney lists the sentence as 70 months' imprisonment, three years' supervised release and $21,701,015.45 restitution. pardon_power is about limiting the pardon power; granting this pardon uses that power, so the action works against limiting it and is recorded as opposes."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-03",
+            "authority": "Granted by the President and recorded by the Office of the Pardon Attorney",
+            "basis": "clemency_record",
+            "sourceLabel": "U.S. Department of Justice, Office of the Pardon Attorney: Executive Grant of Clemency for Adam R. Kidan, July 3, 2026",
+            "sourceUrl": "https://www.justice.gov/pardon/media/1451196/dl?inline",
+            "note": "Signed July 3, 2026 and published by the Office of the Pardon Attorney, which lists the grant under July 3, 2026. The grant is not published in the Federal Register, so this describes the signed warrant and is not a statement about any challenge to it."
           }
         ]
       }

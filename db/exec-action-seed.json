@@ -25,7 +25,8 @@
       "pending_litigation": "Wave 2, and the ONLY basis that may support challenged_unverified. The row is established by a primary court filing showing a live challenge — a complaint or docket document read in this pass — and by the absence of any ruling resolving it in the same docket. It is strictly weaker than court_ruling and can never support blocked, partly blocked or struck down: a complaint is an allegation, and this basis reports that the allegation is on file and unresolved, not that it is correct. Every entry using this basis names the case, the court, and what the docket did and did not contain when it was read.",
       "congressional_action_record": "Wave 7, and the basis that exists because a veto's standing is a question no other basis answers. The four earlier bases all ask what happened to a document AFTER it took effect — was it revoked, did it lapse, did a court reach it. A veto is the opposite kind of object: the question is whether the measure it blocked ever took effect at all, and the only record that settles that is the chamber's own subsequent action on the same measure under Article I, section 7. The row is established by the legislative action history for that measure as published by Congress, naming the date the veto was received, the chamber that attempted the override and the result of that attempt. It is narrow in exactly the way register_disposition is narrow: it says whether the measure became law and says nothing about any challenge to the veto or to anything the veto preserved. WAVE 9 EXTENDS IT, and it is the only basis that may support `overridden`: where the same records show the measure WAS passed over the objections of the President in both chambers, the same source that establishes a failed override establishes a successful one, and the enrolled text published by GPO carries both reconsideration resolutions and the approval date.",
       "published_dcpd": "September 2026, and the ONLY basis that may support the `published_dcpd` standing. The standing is established by the document's own package in GPO's Daily Compilation of Presidential Documents, read in this pass: its DCPD number, its title and the date the compilation carries for it. It exists because a national security presidential memorandum or a letter to Congress is not published in the Federal Register, so none of the other bases can reach it, and filing it as `in_force` would borrow a register disposition that does not exist. It claims exactly one thing: the document was officially published. It is not an executive-order disposition, it says nothing about whether anything later revoked, superseded or overtook the document, and it says nothing about any challenge to it. Honoured only on an action whose own source of record is that DCPD package and which carries no Federal Register citation; never for a speech, a remarks transcript or a pool report.",
-      "reported_action": "Wave 32. The standing rests on the President's own report of a military action he directed, in a House document or an individually approved post. It records that the action was reported and claims nothing about whether operations continue or about any challenge."
+      "reported_action": "Wave 32. The standing rests on the President's own report of a military action he directed, in a House document or an individually approved post. It records that the action was reported and claims nothing about whether operations continue or about any challenge.",
+      "clemency_record": "December 2026. The standing is established by the signed clemency warrant published by the Office of the Pardon Attorney at the Department of Justice, an official executive-branch record, for a presidential pardon or commutation that is not published in the Federal Register or the Daily Compilation. It says the grant stands as signed and says nothing about any challenge to it. Every entry using this basis states that limit in its note."
     }
   },
   "_whyNoScore": "There is no score field anywhere in this file and no count that could become one. See exec-record.js's header: the set of orders a president could have signed is unbounded and self-chosen, so any ratio computed over these rows would divide by a number we picked.",
@@ -27986,10 +27987,10 @@
         "issues": [
           {
             "issueKey": "pardon_power",
-            "direction": "advances",
+            "direction": "opposes",
             "isPrimary": true,
-            "plain": "Pardoned nearly everyone convicted of offenses tied to January 6, 2021 at the Capitol, and commuted the sentences of 14 others to time served.",
-            "rationale": "The proclamation commutes the sentences of named individuals, including Stewart Rhodes, to time served, and grants a full, complete and unconditional pardon to all other individuals convicted of offenses related to events at or near the United States Capitol on January 6, 2021."
+            "plain": "Pardoned nearly everyone convicted of offenses tied to January 6, 2021 at the Capitol, and commuted the sentences of 14 others to time served, a sweeping use of the pardon power that cuts against limiting it.",
+            "rationale": "The proclamation commutes the sentences of named individuals, including Stewart Rhodes, to time served, and grants a full, complete and unconditional pardon to all other individuals convicted of offenses related to events at or near the United States Capitol on January 6, 2021. pardon_power is about limiting the pardon power; granting these sweeping pardons uses that power, so the action works against limiting it and is recorded as opposes (owner decision, December 2026)."
           },
           {
             "issueKey": "justice_reform",
@@ -33445,6 +33446,36 @@
             "sourceLabel": "GovInfo: H.R. 11270 enrolled text as published by GPO",
             "sourceUrl": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
             "note": "Signed into law on December 23, 2026, per Congress.gov; no public law number has been published yet. Nothing on file repeals it. This states that the law exists and stands as published; it is not a statement about any challenge to it."
+          }
+        ]
+      },
+      {
+        "actionClass": "directive",
+        "documentId": "Executive Grant of Clemency, Adam R. Kidan",
+        "title": "Executive Grant of Clemency for Adam R. Kidan",
+        "actedAt": "2026-07-03",
+        "term": "47",
+        "sourceUrl": "https://www.justice.gov/pardon/media/1451196/dl?inline",
+        "sourceLabel": "U.S. Department of Justice, Office of the Pardon Attorney: Executive Grant of Clemency for Adam R. Kidan, July 3, 2026",
+        "_citationNote": "The signed warrant is published by the Office of the Pardon Attorney, which lists the grant under July 3, 2026 (17 Pardons) at https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present, with the sentence of 70 months' imprisonment, three years' supervised release and $21,701,015.45 restitution (March 29, 2006) for conspiracy to commit wire fraud and mail fraud, and wire fraud. The grant is not published in the Federal Register or the Daily Compilation.",
+        "issues": [
+          {
+            "issueKey": "pardon_power",
+            "direction": "opposes",
+            "isPrimary": true,
+            "plain": "Granted a full and unconditional pardon to Adam R. Kidan, convicted of wire fraud and mail fraud conspiracy, whose sentence included $21,701,015.45 in restitution, a use of the pardon power that cuts against limiting it.",
+            "rationale": "The warrant grants Adam R. Kidan a full and unconditional pardon for the offenses in United States v. Kidan, et al., 0:05-CR-60204. The Office of the Pardon Attorney lists the sentence as 70 months' imprisonment, three years' supervised release and $21,701,015.45 restitution. pardon_power is about limiting the pardon power; granting this pardon uses that power, so the action works against limiting it and is recorded as opposes."
+          }
+        ],
+        "status": [
+          {
+            "status": "in_force",
+            "effectiveAt": "2026-07-03",
+            "authority": "Granted by the President and recorded by the Office of the Pardon Attorney",
+            "basis": "clemency_record",
+            "sourceLabel": "U.S. Department of Justice, Office of the Pardon Attorney: Executive Grant of Clemency for Adam R. Kidan, July 3, 2026",
+            "sourceUrl": "https://www.justice.gov/pardon/media/1451196/dl?inline",
+            "note": "Signed July 3, 2026 and published by the Office of the Pardon Attorney, which lists the grant under July 3, 2026. The grant is not published in the Federal Register, so this describes the signed warrant and is not a statement about any challenge to it."
           }
         ]
       }
