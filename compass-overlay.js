@@ -6437,14 +6437,12 @@
           }
           if (typeof setTopStripLine === 'function') setTopStripLine(plan.followup);
           setGlimpse(endText, 'reply', 0, endFollow);
-          if (speakActive) speak(plan.followup, function () { afterSpokenReply(); scheduleEmblemIdleReturn(); });
-          else scheduleEmblemIdleReturn();
+          if (speakActive) speak(plan.followup, afterSpokenReply);
         } else if (speakActive) {
           afterSpokenReply();
-          scheduleEmblemIdleReturn();
-        } else {
-          scheduleEmblemIdleReturn();
         }
+        // Answer finished: float the emblem home after 7s of nothing happening.
+        scheduleEmblemIdleReturn();
         if (ui && ui.root) ui.root.setAttribute('data-compass-guided', 'done');
         return;
       }
