@@ -1268,7 +1268,7 @@ export async function handleAgentRequest(body, deps) {
   } catch (err) {
     try {
       if (!deps || deps.frictionLogging !== false) {
-        logCompassFriction(
+        await logCompassFriction(
           { text: String(body?.message || ""), result: { fallback_to_manual: true, fallback_reason: "unhandled_error" } },
           { store: deps && deps.frictionGapStore }
         );
@@ -1279,7 +1279,9 @@ export async function handleAgentRequest(body, deps) {
   try {
     if ((!deps || deps.frictionLogging !== false) && String(body?.mode || "turn").toLowerCase() !== "interrupt") {
       const text = String((result && result.transcript) || body?.message || "");
-      logCompassFriction(
+      // Awaited: a serverless function can freeze as soon as the response is
+      // sent, so a fire-and-forget write was usually dropped before it landed.
+      await logCompassFriction(
         {
           text,
           result,
