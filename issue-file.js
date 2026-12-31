@@ -593,6 +593,7 @@
             : (inv ? '<p class="pdxif-inv">' + esc(inv) + '</p>' : '')) +
           (clip ? '<p class="pdxif-clip">' + esc(clip) + '</p>' : '') +
           subIssuesHtml(key) +
+          dcGroupHtml(key) +
         '</div>' +
         '<div class="pdxif-htail">' +
           (reading(c) ? '' : procHtml(c)) +
@@ -625,6 +626,77 @@
         kids.map(function (c) {
           return '<a class="pdxif-sub" href="/i/' + esc(encodeURIComponent(c) + pid) + '">' + esc(M[c].label || c) + '</a>';
         }).join('') + '</nav>';
+    } catch (e) { return ''; }
+  }
+
+  // ── DATA CENTERS GROUP (middle layer under Climate & Energy) ──────────────
+  // Shown on the Climate & Energy file, on the three data center files, and on
+  // every topic cross-linked to data centers in #2034. Lists every tied topic.
+  // With ?pid=<person> it also prints that person's rolled-up Data Centers
+  // Word vs Action figure from PDXBranchFair.groupScore (actual topic
+  // percentages) with the five-tier label, and each tied topic's own figure.
+  var DC_CORE_KEYS = ['datacenter_growth', 'datacenter_water', 'datacenter_power'];
+  var DC_CROSS_KEYS = ['lobbying_revolving_door', 'property_tax', 'corporate_tax_rate', 'lands_local',
+    'ai_jobs_automation', 'econ_workers', 'infrastructure', 'chips_manufacturing', 'china_policy'];
+  var _dcBfLoading = false;
+  function dcTier(pct) {
+    try { if (typeof window._pdxHeadlineVerdict === 'function') { var h = window._pdxHeadlineVerdict(pct); if (h) return h; } } catch (e) {}
+    var TL = window.PDXStanceTimeline;
+    if (TL && typeof TL.tier === 'function') return TL.tier(pct);
+    var label = pct >= 85 ? 'Backed up' : pct >= 70 ? 'Mostly backs it up' : pct >= 50 ? 'Mixed record' : pct >= 30 ? 'Mostly contradicts' : 'Says one thing, does another';
+    return { label: label, color: '#e2e8f0' };
+  }
+  function dcEnsureScores() {
+    if (window.PDXBranchFair || _dcBfLoading || typeof document === 'undefined') return;
+    _dcBfLoading = true;
+    try {
+      var sc = document.createElement('script');
+      sc.src = '/wva-branch-fair.js'; sc.defer = true;
+      sc.onload = function () { try { if (_key) repaint(); } catch (e) {} };
+      (document.head || document.documentElement).appendChild(sc);
+    } catch (e) {}
+  }
+  function dcGroupScore(pid, keys) {
+    var BF = window.PDXBranchFair;
+    if (!pid || !BF || typeof BF.groupScore !== 'function') return null;
+    try {
+      var g = BF.groupScore(pid, function (k, it) { return keys.indexOf((it.test && it.test.parentKey) || k) !== -1; });
+      return g && typeof g.pct === 'number' ? g : null;
+    } catch (e) { return null; }
+  }
+  function dcGroupHtml(key) {
+    try {
+      var k = String(key || '');
+      var tied = DC_CORE_KEYS.concat(DC_CROSS_KEYS);
+      if (k !== 'climate_energy' && tied.indexOf(k) === -1) return '';
+      var M = window.ISSUE_MAP || {};
+      var pid = '';
+      try { var pm = /[?&]pid=([^&#]*)/.exec((window.location && window.location.search) || ''); if (pm) pid = decodeURIComponent(pm[1]); } catch (e1) {}
+      if (pid) dcEnsureScores();
+      var g = pid ? dcGroupScore(pid, DC_CORE_KEYS) : null;
+      var head = '';
+      if (g) {
+        var t = dcTier(g.pct);
+        head = '<span class="pdxif-dc-pct" data-pdx-dc-pct="' + esc(g.pct) + '" style="color:' + esc(t.color) + ';border-color:' + esc(t.color) + '"><b>' + esc(g.pct + '%') + '</b> ' + esc(t.label) + '</span>';
+      }
+      var who = '';
+      if (pid) { try { var p = window.CMP_DATA && window.CMP_DATA[pid]; if (p && p.name) who = p.name; } catch (e2) {} }
+      var rows = tied.map(function (c) {
+        var cross = DC_CORE_KEYS.indexOf(c) === -1;
+        var pct = null;
+        if (pid) { var s1 = dcGroupScore(pid, [c]); pct = s1 ? s1.pct : null; }
+        var tt = pct === null ? null : dcTier(pct);
+        return '<li class="pdxif-dc-row' + (c === k ? ' is-here' : '') + '" data-pdx-dc-topic="' + esc(c) + '">' +
+          '<a href="/i/' + esc(encodeURIComponent(c)) + (pid ? '?pid=' + esc(encodeURIComponent(pid)) : '') + '">' + esc((M[c] && M[c].label) || c) + '</a>' +
+          (cross ? '<span class="pdxif-dc-x">linked</span>' : '') +
+          (pid ? (pct === null ? '<span class="pdxif-dc-p is-none">Not tested yet</span>' : '<span class="pdxif-dc-p" style="color:' + esc(tt.color) + '">' + esc(pct + '%') + ' \u00b7 ' + esc(tt.label) + '</span>') : '') +
+          '</li>';
+      }).join('');
+      return '<section class="pdxif-dc" data-pdx-dc-group="1" aria-label="Data Centers group">' +
+        '<div class="pdxif-dc-hd"><span class="pdxif-dc-t">\ud83d\udda5 Data Centers</span>' +
+          '<span class="pdxif-dc-sub">group under Climate &amp; Energy' + (who ? ' \u00b7 ' + esc(who) : '') + '</span>' + head + '</div>' +
+        '<details class="pdxif-dc-list" data-pdx-dc-list="1"' + (tied.indexOf(k) !== -1 ? ' open' : '') + '><summary>All topics tied to data centers (' + tied.length + ')</summary><ul>' + rows + '</ul></details>' +
+      '</section>';
     } catch (e) { return ''; }
   }
 
