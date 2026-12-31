@@ -47666,6 +47666,75 @@
    ],
    "rs": "https://le.utah.gov/~2022/bills/static/HB0121.html"
   },
+  "2022GS|H.B. 131": {
+   "s": "2022GS",
+   "n": "H.B. 131",
+   "c": "utah house",
+   "t": "Watershed Restoration Initiative",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Created a state watershed restoration initiative and a fund to pay for watershed restoration.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0131.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2022-01-18"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2022-01-18",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-01-31",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-02-07",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-07",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-15",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-02-18",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2022-03-10",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2022-03-21",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/HB0131.html"
+  },
   "2022GS|H.B. 177": {
    "s": "2022GS",
    "n": "H.B. 177",
@@ -47808,6 +47877,80 @@
     }
    ],
    "rs": "https://le.utah.gov/~2022/bills/static/HB0242.html"
+  },
+  "2022GS|H.B. 282": {
+   "s": "2022GS",
+   "n": "H.B. 282",
+   "c": "utah house",
+   "t": "Water Wise Landscaping Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Stopped certain entities from banning water wise landscaping.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/HB0282.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2022-02-01"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2022-02-01",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-11",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-02-15",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-16",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2022-03-04",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2022-03-04",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2022-03-10",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2022-03-23",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/HB0282.html"
   },
   "2022GS|H.B. 410": {
    "s": "2022GS",
@@ -47968,6 +48111,149 @@
     }
    ],
    "rs": "https://le.utah.gov/~2022/bills/static/HB0429.html"
+  },
+  "2022GS|S.B. 89": {
+   "s": "2022GS",
+   "n": "S.B. 89",
+   "c": "utah senate",
+   "t": "Water Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required water conservation plans to set conservation goals.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/SB0089.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2022-01-18"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2022-01-18",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-02",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2022-02-11",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-14",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-18",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-02-23",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-03-15",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2022-03-21",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/SB0089.html"
+  },
+  "2022GS|S.B. 110": {
+   "s": "2022GS",
+   "n": "S.B. 110",
+   "c": "utah senate",
+   "t": "Water as Part of General Plan",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Required city and county general plans to include a water use and preservation element.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2022/bills/static/SB0110.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2022-01-18"
+   },
+   "su": {
+    "s": 1,
+    "f": 1
+   },
+   "h": [
+    {
+     "d": "2022-01-18",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-07",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2022-02-11",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2022-02-14",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2022-02-18",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2022-03-02",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2022-03-03",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2022-03-15",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2022-03-23",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2022/bills/static/SB0110.html"
   },
   "2023GS|H.B. 27": {
    "s": "2023GS",
@@ -54157,6 +54443,79 @@
    ],
    "rs": "https://le.utah.gov/~2023/bills/static/SB0050.html"
   },
+  "2023GS|S.B. 53": {
+   "s": "2023GS",
+   "n": "S.B. 53",
+   "c": "utah senate",
+   "t": "Groundwater Use Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Treated qualifying aquifer recharge as a beneficial use and protected it from forfeiture.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/SB0053.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2023-01-17"
+   },
+   "sp": {
+    "s": [
+     "evickers"
+    ],
+    "f": [
+     "carl_albrecht"
+    ]
+   },
+   "h": [
+    {
+     "d": "2023-01-17",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-01-19",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2023-02-01",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2023-02-01",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-07",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2023-02-09",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2023-03-13",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2023-03-14",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2023/bills/static/SB0053.html"
+  },
   "2023GS|S.B. 58": {
    "s": "2023GS",
    "n": "S.B. 58",
@@ -54613,9 +54972,10 @@
     {
      "i": "Water Conservation",
      "k": "water",
-     "l": "Let water conservancy districts receive grants to fund water efficient landscaping incentives, and set when an owner may get one.",
+     "l": "Let water conservancy districts get grants to pay incentives for water efficient landscaping.",
      "d": "s",
-     "u": "https://le.utah.gov/~2023/bills/static/SB0118.html"
+     "u": "https://le.utah.gov/~2023/bills/static/SB0118.html#:~:text=SEC.%203.",
+     "r": "Sec. 3"
     }
    ],
    "st": "enacted",
@@ -56100,6 +56460,74 @@
     }
    ],
    "rs": "https://le.utah.gov/~2023/bills/static/SB0271.html"
+  },
+  "2023GS|S.B. 277": {
+   "s": "2023GS",
+   "n": "S.B. 277",
+   "c": "utah senate",
+   "t": "Water Conservation and Augmentation Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Created a grant program to pay for agricultural water optimization.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2023/bills/static/SB0277.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2023-02-22"
+   },
+   "sp": {
+    "s": [
+     "ssandall"
+    ],
+    "f": [
+     "snider_h5"
+    ]
+   },
+   "h": [
+    {
+     "d": "2023-02-22",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-02-24",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2023-02-28",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension"
+    },
+    {
+     "d": "2023-02-28",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2023-03-01",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2023-03-13",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2023-03-14",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2023/bills/static/SB0277.html"
   },
   "2023GS|S.B. 288": {
    "s": "2023GS",
@@ -58433,6 +58861,84 @@
     }
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0273.html"
+  },
+  "2024GS|H.B. 275": {
+   "s": "2024GS",
+   "n": "H.B. 275",
+   "c": "utah house",
+   "t": "Water Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Addressed homeowners association rules on water wise landscaping and conservation grants.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/HB0275.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "snider_h5"
+    ],
+    "f": [
+     "ssandall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-24",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-02-02",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-05",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-08",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Substitute Recommendation"
+    },
+    {
+     "d": "2024-02-16",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-20",
+     "a": "Both chambers agreed to one text",
+     "x": "House/ concurs with Senate amendment"
+    },
+    {
+     "d": "2024-03-11",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/HB0275.html"
   },
   "2024GS|H.B. 284": {
    "s": "2024GS",
@@ -61129,6 +61635,79 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/HB0562.html"
   },
+  "2024GS|S.B. 18": {
+   "s": "2024GS",
+   "n": "S.B. 18",
+   "c": "utah senate",
+   "t": "Water Modifications",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Protected water saved through conservation from being lost for nonuse.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/SB0018.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2024-01-16"
+   },
+   "sp": {
+    "s": [
+     "ssandall"
+    ],
+    "f": [
+     "snider_h5"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-16",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-01-31",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2024-01-31",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-07",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-14",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2024-03-13",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/SB0018.html"
+  },
   "2024GS|S.B. 44": {
    "s": "2024GS",
    "n": "S.B. 44",
@@ -61711,6 +62290,84 @@
     }
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/SB0118.html"
+  },
+  "2024GS|S.B. 125": {
+   "s": "2024GS",
+   "n": "S.B. 125",
+   "c": "utah senate",
+   "t": "Secondary Water Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Updated secondary water metering rules and the caps on metering grants.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/SB0125.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2024-01-22"
+   },
+   "sp": {
+    "s": [
+     "dhinkins"
+    ],
+    "f": [
+     "carl_albrecht"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-01-22",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-01-23",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-06",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-13",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-16",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Amendment Recommendation"
+    },
+    {
+     "d": "2024-02-21",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-23",
+     "a": "Both chambers agreed to one text",
+     "x": "Senate/ concurs with House amendment"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2024-03-13",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/SB0125.html"
   },
   "2024GS|S.B. 126": {
    "s": "2024GS",
@@ -62802,6 +63459,79 @@
    ],
    "rs": "https://le.utah.gov/~2024/bills/static/SB0233.html"
   },
+  "2024GS|S.B. 242": {
+   "s": "2024GS",
+   "n": "S.B. 242",
+   "c": "utah senate",
+   "t": "Utah Lake Modifications",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Repealed the law that allowed state land in and around Utah Lake to be disposed of for a restoration proposal.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2024/bills/static/SB0242.html#:~:text=SEC.%202.",
+     "r": "Sec. 2"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "senate",
+    "d": "2024-02-13"
+   },
+   "sp": {
+    "s": [
+     "mckell_s25"
+    ],
+    "f": [
+     "brammer_s21"
+    ]
+   },
+   "h": [
+    {
+     "d": "2024-02-13",
+     "a": "Introduced in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-16",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-02-21",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading"
+    },
+    {
+     "d": "2024-02-21",
+     "a": "Received in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2024-02-26",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation"
+    },
+    {
+     "d": "2024-03-01",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading"
+    },
+    {
+     "d": "2024-03-12",
+     "a": "Sent to the Governor",
+     "x": "Senate/ to Governor"
+    },
+    {
+     "d": "2024-03-13",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2024/bills/static/SB0242.html"
+  },
   "2024GS|S.B. 250": {
    "s": "2024GS",
    "n": "S.B. 250",
@@ -63229,6 +63959,79 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0037.html"
+  },
+  "2025GS|H.B. 41": {
+   "s": "2025GS",
+   "n": "H.B. 41",
+   "c": "utah house",
+   "t": "State Water Policy Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Added saved water, watershed monitoring, and water reuse to state water policy.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0041.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "carl_albrecht"
+    ],
+    "f": [
+     "ssandall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-01-24",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Substitute Recommendation (11-0-3)"
+    },
+    {
+     "d": "2025-02-04",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (72-0-3)"
+    },
+    {
+     "d": "2025-02-05",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-10",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (3-0-4)"
+    },
+    {
+     "d": "2025-02-14",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 3rd reading (23-0-6)"
+    },
+    {
+     "d": "2025-02-20",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-02-27",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0041.html"
   },
   "2025GS|H.B. 67": {
    "s": "2025GS",
@@ -65421,6 +66224,79 @@
     }
    ],
    "rs": "https://le.utah.gov/~2025/bills/static/HB0240.html"
+  },
+  "2025GS|H.B. 243": {
+   "s": "2025GS",
+   "n": "H.B. 243",
+   "c": "utah house",
+   "t": "Agricultural Water Optimization Amendments",
+   "m": [
+    {
+     "i": "Water Conservation",
+     "k": "water",
+     "l": "Let the agricultural water optimization program fund research and adjusted who can receive its grants.",
+     "d": "s",
+     "u": "https://le.utah.gov/~2025/bills/static/HB0243.html#:~:text=SEC.%201.",
+     "r": "Sec. 1"
+    }
+   ],
+   "st": "enacted",
+   "sl": "Enacted — signed into law",
+   "o": {
+    "c": "house",
+    "d": "2025-01-21"
+   },
+   "sp": {
+    "s": [
+     "david_shallenberger"
+    ],
+    "f": [
+     "ssandall"
+    ]
+   },
+   "h": [
+    {
+     "d": "2025-01-21",
+     "a": "Introduced in the House",
+     "x": "House/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-12",
+     "a": "Recommended by House committee",
+     "x": "House Comm - Favorable Recommendation (11-0-3)"
+    },
+    {
+     "d": "2025-02-20",
+     "a": "Passed the House",
+     "x": "House/ passed 3rd reading (66-0-9)"
+    },
+    {
+     "d": "2025-02-21",
+     "a": "Received in the Senate",
+     "x": "Senate/ 1st reading (Introduced)"
+    },
+    {
+     "d": "2025-02-27",
+     "a": "Recommended by Senate committee",
+     "x": "Senate Comm - Favorable Recommendation (3-0-4)"
+    },
+    {
+     "d": "2025-03-06",
+     "a": "Passed the Senate",
+     "x": "Senate/ passed 2nd & 3rd readings/ suspension (25-0-4)"
+    },
+    {
+     "d": "2025-03-17",
+     "a": "Sent to the Governor",
+     "x": "House/ to Governor"
+    },
+    {
+     "d": "2025-03-24",
+     "a": "Signed by the Governor",
+     "x": "Governor Signed"
+    }
+   ],
+   "rs": "https://le.utah.gov/~2025/bills/static/HB0243.html"
   },
   "2025GS|H.B. 246": {
    "s": "2025GS",

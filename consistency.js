@@ -22773,6 +22773,32 @@
     'H.R. 7148|119|transit':
       'Funds formula grants for local transit and provides $1.7 billion for grants to build and expand transit lines.',
     // COX UTAH WATER AND DATA CENTERS SLICE 1 (v668). Additional signed Utah bills, and S. 5848.
+    'H.B. 131|2022GS|water':
+      'Created a state watershed restoration initiative and a fund to pay for watershed restoration.',
+    'H.B. 282|2022GS|water':
+      'Stopped certain entities from banning water wise landscaping.',
+    'S.B. 89|2022GS|water':
+      'Required water conservation plans to set conservation goals.',
+    'S.B. 110|2022GS|water':
+      'Required city and county general plans to include a water use and preservation element.',
+    'S.B. 53|2023GS|water':
+      'Treated qualifying aquifer recharge as a beneficial use and protected it from forfeiture.',
+    'S.B. 118|2023GS|water':
+      'Let water conservancy districts get grants to pay incentives for water efficient landscaping.',
+    'S.B. 277|2023GS|water':
+      'Created a grant program to pay for agricultural water optimization.',
+    'H.B. 275|2024GS|water':
+      'Addressed homeowners association rules on water wise landscaping and conservation grants.',
+    'S.B. 18|2024GS|water':
+      'Protected water saved through conservation from being lost for nonuse.',
+    'S.B. 125|2024GS|water':
+      'Updated secondary water metering rules and the caps on metering grants.',
+    'S.B. 242|2024GS|water':
+      'Repealed the law that allowed state land in and around Utah Lake to be disposed of for a restoration proposal.',
+    'H.B. 41|2025GS|water':
+      'Added saved water, watershed monitoring, and water reuse to state water policy.',
+    'H.B. 243|2025GS|water':
+      'Let the agricultural water optimization program fund research and adjusted who can receive its grants.',
     'H.B. 60|2026GS|great_salt_lake':
       'Narrowed the review used to reject new water appropriations, including in the Great Salt Lake basin.',
     'S.B. 199|2021GS|water':
